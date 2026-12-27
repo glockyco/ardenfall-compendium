@@ -6,7 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import type { ItemDocument } from "../../pipeline/src/publish/document.ts";
 import { reached } from "../src/lib/full/character/steps.ts";
-import { withArrows } from "../src/lib/full/arrows.ts";
+import { damageOf } from "../src/lib/full/shots.ts";
 import { everywhere, forNewcomer, mapTest, newcomer, waysOn } from "./support.ts";
 
 test.use({ baseURL: fullUrl });
@@ -120,13 +120,11 @@ const rows = (page: Page) =>
 
 const folder = join(import.meta.dirname, "full/documents/items");
 /** The weapons that a player can get, from the one that does the most damage for a new character. */
-const weapons = withArrows(
-  readdirSync(folder).map(
-    (file) => JSON.parse(readFileSync(join(folder, file), "utf8")) as ItemDocument,
-  ),
-)
-  .items.flatMap(({ name, address, unconfirmed, versions: [first] }) => {
-    const { damage, scale, addsToBow, weight } = first!.facts;
+const weapons = readdirSync(folder)
+  .map((file) => JSON.parse(readFileSync(join(folder, file), "utf8")) as ItemDocument)
+  .flatMap(({ name, address, unconfirmed, versions: [first] }) => {
+    const damage = damageOf(first!.facts);
+    const { scale, addsToBow, weight } = first!.facts;
     if (damage === null || unconfirmed) return [];
     return [{ name, address, weight, damage: Number(reached(damage, scale, newcomer, addsToBow)) }];
   })

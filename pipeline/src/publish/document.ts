@@ -91,6 +91,11 @@ export interface Facts {
   readonly value: number;
   readonly weight: number;
   readonly damage: number | null;
+  /**
+   * What a shot of a bow does with an arrow that a player gets early. The game adds the damage of the arrow to that of
+   * the bow before skill and attribute count. Null for everything but bows.
+   */
+  readonly shot: { readonly arrow: Link; readonly damage: number } | null;
   readonly heavyAttackDamage: number | null;
   /** How the damage or the physical armor follows the character. The numbers beside it are those of the tooltip. */
   readonly scale: Scale | null;

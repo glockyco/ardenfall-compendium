@@ -1,6 +1,5 @@
 import { lookOf, pictureOf } from "#lib/full/cast.server.ts";
-import { arrow, itemAt, items, names, spells } from "#lib/full/documents.server.ts";
-import { isBowItem } from "#lib/full/arrows.ts";
+import { itemAt, items, names, spells } from "#lib/full/documents.server.ts";
 import { rivalsOf } from "#lib/full/compare.server.ts";
 import type { AboutVersion } from "#lib/full/facts.ts";
 import { recipesOf } from "#lib/full/itemsources.server.ts";
@@ -72,7 +71,6 @@ export function load({ params: { address } }: { params: { address: string } }) {
           label: version.label,
           facts,
           offer: offerOf(item.type, version),
-          ...(arrow && isBowItem(item) ? { arrow } : {}),
         };
       }),
       rivals: rivalsOf(item),

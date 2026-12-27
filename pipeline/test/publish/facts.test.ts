@@ -7,7 +7,8 @@ import { applied, effect, equipment, page, potion, problemsOf, publish, recipeFo
 function factsOf(row: Item, lines: readonly string[], members: Partial<Snapshot> = {}): Facts {
   const gameAnswers = [answer(itemRef(row.id), "tooltip", [], [...lines])];
   const { documents } = publish({ items: [row], gameAnswers, ...members });
-  const [version] = documents[0]?.versions ?? [];
+  const page = documents.find(({ name }) => name === row.name) ?? documents[0];
+  const [version] = page?.versions ?? [];
   if (version === undefined) throw new Error("The item has no page.");
   return version.facts;
 }
@@ -263,8 +264,14 @@ describe("a weapon", () => {
     ...members,
   });
   const damaging = told((damage) => `Applies ${damage} Damage over 30 Seconds`);
+  const arrow = item("arrow", {
+    name: "Shell Arrow",
+    weapon: weapon({ kind: "arrow", damage: 8 }),
+  });
   const shown = (members: Partial<Weapon>, row: Partial<Item> = {}, gameAnswers = damaging) => {
-    const facts = factsOf(item("a", { name: "Maul", weapon: weapon(members), ...row }), [], {
+    const one = item("a", { name: "Maul", weapon: weapon(members), ...row });
+    const facts = factsOf(one, [], {
+      items: members.kind === "bow" ? [arrow, one] : [one],
       stats: [...STATS, might, mauls],
       effects: [wound],
       gameAnswers,
@@ -287,6 +294,15 @@ describe("a weapon", () => {
       ["40%", "7 damage over 2 s"],
     ]);
     expect([bow.attribute, bow.skill?.name]).toEqual(["Might", "Aim"]);
+  });
+
+  test("a bow has its own damage, and beside it that of a shot with the first arrow", () => {
+    const { damage, shot } = shown({ kind: "bow" });
+    expect([damage, shot]).toEqual([
+      20,
+      { arrow: { name: "Shell Arrow", address: "shell-arrow" }, damage: 28 },
+    ]);
+    expect(shown({}).shot).toBeNull();
   });
 
   test("a wound without damage is left out, and one that the game doesn't describe stops the pages", () => {

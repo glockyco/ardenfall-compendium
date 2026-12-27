@@ -1,6 +1,7 @@
 import type { Facts, ItemDocument, Version } from "../../../../pipeline/src/publish/document.ts";
 import { character } from "#lib/build.ts";
 import type { GrownText, Scale } from "../../../../pipeline/src/rules/scaling.ts";
+import { damageOf } from "./shots.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import { atPlace } from "../../../../pipeline/src/publish/at-place.ts";
 import { scaleIn } from "./character/steps.ts";
@@ -179,7 +180,7 @@ const plans: Record<string, Plan> = {
   weapons: {
     line: worn,
     columns: [
-      growing("damage", "Damage", (facts) => facts.damage),
+      growing("damage", "Damage", damageOf),
       detail("speed", "Attack speed"),
       skill,
       weight,

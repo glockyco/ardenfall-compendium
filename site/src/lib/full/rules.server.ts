@@ -10,6 +10,7 @@ import { shareOf, textAt } from "../../../../pipeline/src/rules/scaling.ts";
 import type { Numbers } from "../guide/mechanics.ts";
 import { reached } from "./character/steps.ts";
 import { creation, documentsFolder, itemAt, items, people } from "./documents.server.ts";
+import { damageOf } from "./shots.ts";
 
 /** What the page needs has to be in the documents. A sentence with a gap would be worse than a build that stops. */
 function sure<T>(value: T | null | undefined, what: string): T {
@@ -38,7 +39,9 @@ const doneBy = (address: string, skill = startOf(false)) =>
     ),
   );
 /** The damage of a weapon in the hands of a new character. */
-export function damageAtStart({ facts: { damage, scale, addsToBow } }: Version): string | null {
+export function damageAtStart({ facts }: Version): string | null {
+  const damage = damageOf(facts);
+  const { scale, addsToBow } = facts;
   const start = { attribute: startOf(true), skill: startOf(false) };
   return damage === null
     ? null

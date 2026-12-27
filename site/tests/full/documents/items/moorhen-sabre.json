@@ -40,6 +40,7 @@
         "value": 220,
         "weight": 7.3,
         "damage": 22,
+        "shot": null,
         "heavyAttackDamage": 33,
         "scale": {
           "curve": "melee",
@@ -162,6 +163,7 @@
         "value": 330,
         "weight": 7.5,
         "damage": 25,
+        "shot": null,
         "heavyAttackDamage": 38,
         "scale": {
           "curve": "melee",
@@ -290,6 +292,7 @@
         "value": 330,
         "weight": 7.7,
         "damage": 28,
+        "shot": null,
         "heavyAttackDamage": 43,
         "scale": {
           "curve": "melee",

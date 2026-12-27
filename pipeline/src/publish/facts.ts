@@ -103,6 +103,9 @@ const WEAR: Record<string, { perUse: string; unit: string; rest: string; what: s
 
 const TYPED_CLASSES = /^(?:Melee|Bow|Arrow|Throwing|Armor|SlateSpell|StaveSpell)ItemData$/;
 
+/** The arrow in the first cave, which merchants always have too. Every bow is compared with it. */
+const FIRST_ARROW = "Shell Arrow";
+
 /** Turns rows into what a player reads about an item. */
 export class FactReader {
   readonly #tooltips: ReadonlyMap<string, readonly string[]>;
@@ -175,6 +178,18 @@ export class FactReader {
     return isIngredient || isUnder("ingr") ? "Ingredient" : "Miscellaneous";
   }
 
+  #shotOf(damage: number): Facts["shot"] {
+    const arrow = this.loaded.snapshot.items.find(
+      ({ weapon, name }) => weapon?.kind === "arrow" && shownText(name) === FIRST_ARROW,
+    );
+    const link = arrow === undefined ? null : this.link(arrow.id);
+    if (arrow?.weapon == null) throw new Error(`There are bows, but no ${FIRST_ARROW} to shoot.`);
+    return {
+      arrow: link ?? { name: FIRST_ARROW, address: null },
+      damage: rounded(damage + arrow.weapon.damage),
+    };
+  }
+
   facts(item: Item): Facts {
     const { equipment, weapon, armor, spell } = item;
     const { rows } = this.loaded;
@@ -193,6 +208,7 @@ export class FactReader {
       value: worth(item),
       weight: rounded(item.weight),
       damage: weapon === null ? null : rounded(weapon.damage),
+      shot: weapon?.kind === "bow" ? this.#shotOf(weapon.damage) : null,
       heavyAttackDamage:
         weapon?.heavyAttackMultiplier == null
           ? null

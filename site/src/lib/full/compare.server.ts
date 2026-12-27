@@ -6,6 +6,7 @@ import type { Look } from "./photos.ts";
 import type { Piece } from "./links.ts";
 import { wayToItem } from "./named.server.ts";
 import { confirmed } from "./sources.ts";
+import { damageOf } from "./shots.ts";
 
 /** Something that a player could wear or wield instead. */
 export interface Rival {
@@ -31,7 +32,8 @@ export interface Rivals {
 
 const rivalOf = (item: ItemDocument, version: Version): Rival => {
   const { facts } = version;
-  const { damage, heavyAttackDamage: heavy, physicalArmor, magicArmor, scale, magicScale } = facts;
+  const damage = damageOf(facts);
+  const { heavyAttackDamage: heavy, physicalArmor, magicArmor, scale, magicScale } = facts;
   const pairs: [number | null, Scale | null][] =
     damage === null
       ? [

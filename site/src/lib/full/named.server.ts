@@ -5,7 +5,7 @@ import type {
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
 import { castUrl } from "./cast.server.ts";
-import { arrow, creatures, people, questUrl } from "./documents.server.ts";
+import { creatures, items, people, questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Named, type Piece } from "./links.ts";
 import { lockNamed } from "./statlinks.ts";
@@ -35,11 +35,8 @@ export const placeNamed = ({ name, address }: Pick<PlaceLink, "name" | "address"
   }));
 
 /** Stands once where the damage of bows stands beside that of other weapons. */
-export const bowNote: Piece[] | null = arrow && [
-  { text: "The damage of bows includes a " },
-  { text: arrow.name, href: `/items/${arrow.address}` },
-  { text: "." },
-];
+const shot = [...items.values()].flatMap(({ versions }) => versions.flatMap(({ facts }) => facts.shot ?? []))[0]; // prettier-ignore
+export const bowNote: Piece[] | null = shot ? [{ text: "The damage of bows includes a " }, { text: shot.arrow.name, href: `/items/${shot.arrow.address}` }, { text: "." }] : null; // prettier-ignore
 
 /** The quests, people, factions and locks that the text of a condition names. */
 export const namedIn = (condition: Condition): Named[] => [

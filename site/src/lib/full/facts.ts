@@ -3,7 +3,7 @@ import { type Scale, type Share, textAt } from "../../../../pipeline/src/rules/s
 import { reached, scaleIn } from "./character/steps.ts";
 import { type EffectLine, linesOf, type Measure, measuresOf, merged } from "./effects.ts";
 import { isSameForAll } from "./needs.ts";
-import { type Arrow, shotWith } from "./arrows.ts";
+import { damageOf, shotWith } from "./shots.ts";
 import type { Piece } from "./links.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import type { Offer } from "./selling.server.ts";
@@ -41,8 +41,6 @@ export interface AboutVersion {
   facts: Omit<Facts, "book" | "teaches">;
   /** The best price that a merchant pays. Null for what nobody takes. */
   offer: Offer | null;
-  /** What a bow shoots, whose damage counts as its own. */
-  arrow?: Arrow;
 }
 /** What a merchant pays the reader's character for a value. */
 export type PaidFor = (value: number, isOwn: boolean) => number;
@@ -59,7 +57,7 @@ export const manaOf = ({ manaCost, manaNeeded }: Pick<Facts, "manaCost" | "manaN
 /** The numbers of the game's tooltip for a character, in the order in which a player asks. */
 function numbersOf(
   type: string,
-  { facts, offer, arrow }: AboutVersion,
+  { facts, offer }: AboutVersion,
   shareFor: ShareFor,
   paidFor: PaidFor,
 ): Numbered[] {
@@ -73,14 +71,17 @@ function numbersOf(
         { text: name, href: `/spells/${address}` },
       ]),
     });
-  const { damage, heavyAttackDamage: heavy, armorNote, skill, scale, magicScale } = facts;
+  const damage = damageOf(facts);
+  const { heavyAttackDamage: heavy, armorNote, skill, scale, magicScale } = facts;
   const own = (number: number, by = scale) => reached(number, by, shareFor, facts.addsToBow);
   if (damage !== null) {
-    const shot = arrow && shotWith(arrow);
+    const shot = facts.shot && shotWith(facts.shot);
     list.push({
       label: "Damage",
       value: own(damage),
-      note: facts.addsToBow ? "added to the bow's, less with too little skill for the bow" : shot,
+      note: facts.addsToBow
+        ? "added to the bow's, less with too little skill for the bow"
+        : (shot ?? undefined),
       ...(shot ? { remark: [[{ text: "Damage " }, ...shot, { text: "." }]] } : {}),
     });
     if (heavy !== null) add("Heavy attack", own(heavy));
@@ -295,11 +296,11 @@ export function skillTable(
 ): SkillTable | null {
   const over = ({ facts }: AboutVersion): Measure[][] => {
     const rows = skills.map((skill): Measure[] => {
-      const { damage, heavyAttackDamage: heavy, physicalArmor, magicArmor, scale, magicScale } = facts; // prettier-ignore
+      const { heavyAttackDamage: heavy, physicalArmor, magicArmor, scale, magicScale } = facts; // prettier-ignore
       const own = (label: string, number: number | null, by = scale) =>
         number ? [{ label, value: reached(number, by, (one) => shareAt(one, skill), facts.addsToBow) }] : []; // prettier-ignore
       return [
-        ...own(heavy === null ? "Damage" : "Attack", damage),
+        ...own(heavy === null ? "Damage" : "Attack", damageOf(facts)),
         ...own("Heavy attack", heavy),
         ...own("Physical defense", physicalArmor),
         ...own("Magic defense", magicArmor, magicScale),

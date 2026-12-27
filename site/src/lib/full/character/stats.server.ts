@@ -23,6 +23,7 @@ import { movementOf } from "./changes.ts";
 import { isSure } from "./next.ts";
 import { startingWith } from "./starts.ts";
 import { type CheckRow, checksOf, lockLevels, type LockRow, locks } from "./openings.server.ts";
+import { damageOf } from "../shots.ts";
 
 /** An item that follows an attribute or a skill, in the version that is the easiest to get. */
 export interface Follower {
@@ -163,7 +164,8 @@ function followerOf(item: ItemDocument, stat: CharacterStat): Follower | null {
   // An enchantment on something else is one of many things that it does.
   const scale = scalesOf(version).find((one) => one.curve !== "enchantment" && isBy(one, stat));
   if (!scale) return null;
-  const { damage, physicalArmor, skill } = version.facts;
+  const { physicalArmor, skill } = version.facts;
+  const damage = damageOf(version.facts);
   return {
     address: item.address,
     name: item.name,

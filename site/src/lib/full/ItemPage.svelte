@@ -85,14 +85,13 @@
     const others = [statAt(skill).start, valueOf(skill), ...fullStep(full, character.most.skill)];
     const table = skillTable(item.about, at, stepsOf(scales, others, character.most.skill), shareFor); // prettier-ignore
     if (!table) return undefined;
-    const { damage, physicalArmor } = item.about[0]!.facts;
-    const { arrow } = item.about[0]!;
+    const { damage, shot, physicalArmor } = item.about[0]!.facts;
     const own = damage ?? physicalArmor;
     const note =
       full !== null
         ? `The game's tooltip shows the numbers for ${statAt(skill).name} ${full}${full > character.most.skill ? ", which is out of reach here" : ""}.`
         : own
-          ? `The game's tooltip says ${own - (arrow?.damage ?? 0)} for everyone${arrow ? ", without an arrow" : ""}.`
+          ? `The game's tooltip says ${own} for everyone${shot ? ", without an arrow" : ""}.`
           : undefined;
     // Without a title of its own the table is about the open version.
     const title = table.title ?? (item.about.length > 1 ? item.about[at]!.name : "At higher skill");

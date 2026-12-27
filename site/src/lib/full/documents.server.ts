@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDemo } from "#lib/build.ts";
-import { withArrows } from "./arrows.ts";
 import { slug } from "./marks.ts";
 import type {
   BasicsDocument,
@@ -26,16 +25,6 @@ function folder(variable: string): string {
 }
 
 const documents = folder("COMPENDIUM_DOCUMENTS");
-const itemsFolder = join(documents, "items");
-const { items: known, arrow } = withArrows(
-  readdirSync(itemsFolder)
-    .filter((file) => file.endsWith(".json"))
-    .sort()
-    .map((file) => JSON.parse(readFileSync(join(itemsFolder, file), "utf8")) as ItemDocument),
-);
-const items = new Map(known.map((document) => [document.address, document]));
-if (items.size === 0) throw new Error(`${itemsFolder} holds no documents`);
-
 /** The documents of one kind, by their address. */
 function documentsIn<T extends { readonly address: string }>(kind: string): Map<string, T> {
   const found = new Map<string, T>();
@@ -46,6 +35,9 @@ function documentsIn<T extends { readonly address: string }>(kind: string): Map<
   }
   return found;
 }
+const items = documentsIn<ItemDocument>("items");
+if (items.size === 0) throw new Error(`${documents} holds no items`);
+
 const placeDocuments = documentsIn<PlaceDocument>("places");
 const people = documentsIn<PersonDocument>("people");
 const creatures = documentsIn<CreatureDocument>("creatures");
@@ -78,10 +70,8 @@ const shapesPath = (address: string, ground: string) =>
 
 const places = JSON.parse(readFileSync(join(documents, "places.json"), "utf8")) as PlacesDocument;
 
-/** Whether it is a village or a town. The Demo has no kinds of places, but the people of its village are a faction. */
-export const isSettlement = ({ type, name, address }: PlaceDocument): boolean =>
-  type === "Settlement" ||
-  [...factions.values()].some((one) => one.name === name && one.home?.address === address);
+/** Whether it is a village or a town. */
+export const isSettlement = ({ type }: PlaceDocument): boolean => type === "Settlement";
 
 /** What kind of place it is, for readers. */
 export const typeOf = ({ type, isDungeon }: PlaceDocument) => (isDungeon ? "Dungeon" : type);
@@ -102,7 +92,6 @@ const names = places.outdoors
   .map(({ isRegion: _, ...name }) => name);
 
 export {
-  arrow,
   bounties,
   creatures,
   documentsIn,

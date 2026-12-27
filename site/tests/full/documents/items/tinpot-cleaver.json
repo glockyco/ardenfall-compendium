@@ -40,6 +40,7 @@
         "value": 220,
         "weight": 7.3,
         "damage": 22,
+        "shot": null,
         "heavyAttackDamage": 33,
         "scale": {
           "curve": "melee",
