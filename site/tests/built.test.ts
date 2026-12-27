@@ -17,6 +17,7 @@ import { shareOf } from "../../pipeline/src/rules/scaling.ts";
 import { fullBuild, releasedBuild } from "../playwright.config.ts";
 import { compare } from "../scripts/compare.ts";
 import { leaks } from "../scripts/leaks.ts";
+import type { MarkRow } from "../src/lib/full/marks.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
 import { origin } from "../src/lib/site.ts";
@@ -374,16 +375,11 @@ test("the page of a village has the chances for a thief of the pages of its peop
 });
 
 test("each mark of a place on the map has a name of its own, and a village is known as one", async () => {
-  const { nodes } = JSON.parse(await readFile(join(publicSite, "map/__data.json"), "utf8")) as { nodes: ({ data?: unknown[] } | null)[] }; // prettier-ignore
-  // Numbers in it point to other entries of the same list.
-  const rows = nodes.flatMap((node) => {
-    const flat = node?.data ?? [];
-    return flat.flatMap((value) => {
-      if (value === null || typeof value !== "object" || !("kind" in value) || !("spots" in value)) return []; // prettier-ignore
-      const row = value as Record<string, number>;
-      return flat[row.kind!] === "places" ? [{ name: flat[row.name!] as string, isTown: row.isTown !== undefined }] : []; // prettier-ignore
-    });
-  });
+  const html = await readFile(join(publicSite, "map.html"), "utf8");
+  // The page brings its first marks along in the script that starts it.
+  const [, data = ""] = /^\s*data: (\[.*\]),$/m.exec(html) ?? [];
+  const nodes = new Function(`return ${data}`)() as ({ data: { rows?: MarkRow[] } } | null)[];
+  const rows = nodes.flatMap((node) => node?.data.rows ?? []).filter(({ kind }) => kind === "places"); // prettier-ignore
   expect(rows.length).toBeGreaterThan(2);
   expect(new Set(rows.map(({ name }) => name)).size).toBe(rows.length);
   expect(rows.some(({ isTown }) => isTown)).toBe(true);

@@ -4,4 +4,4 @@
   const { data } = $props();
 </script>
 
-{#key data.address}<CreaturePage {data} />{/key}
+<CreaturePage {data} />

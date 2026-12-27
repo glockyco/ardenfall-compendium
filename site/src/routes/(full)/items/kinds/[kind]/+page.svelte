@@ -28,7 +28,7 @@
     }))}
   />
   {#if data.note.length > 0}<p><Pieces pieces={data.note} /></p>{/if}
-  {#key data.id}<ItemList listing={data.listing} label={data.title} />{/key}
+  <ItemList listing={data.listing} label={data.title} />
 </Page>
 
 <style>

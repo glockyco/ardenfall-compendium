@@ -4,4 +4,4 @@
   const { data } = $props();
 </script>
 
-{#key data.address}<SpellPage {data} />{/key}
+<SpellPage {data} />

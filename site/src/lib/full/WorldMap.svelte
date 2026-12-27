@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, tick, untrack } from "svelte";
-  import { afterNavigate, pushState, replaceState } from "$app/navigation";
+  import { pushState, replaceState } from "$app/navigation";
   import { page } from "$app/state";
   import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
   import MapArrow from "#lib/components/MapArrow.svelte";
@@ -774,11 +774,6 @@
     );
     if (other) await pick(other);
   }
-  // A link to the map can stand on the map, such as the one in the header.
-  afterNavigate(({ type }) => {
-    if (type !== "link" || !world) return;
-    void open(world);
-  });
 
   onMount(() => {
     const { within, view: first } = read();

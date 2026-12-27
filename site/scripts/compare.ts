@@ -149,19 +149,6 @@ function shownIn(html: string): string {
   return [body, ...said].join(" ").replace(/&(amp|lt|gt|quot|#39);/g, (_, name) => entity[name]!);
 }
 
-/** SvelteKit writes data as a flat list, in which a number points to another entry. */
-function* spotsIn(data: unknown): Generator<string> {
-  for (const node of (data as { nodes: ({ data?: unknown[] } | null)[] }).nodes) {
-    const flat = node?.data ?? [];
-    for (const value of flat) {
-      if (!value || typeof value !== "object" || Array.isArray(value)) continue;
-      const { map, x, z } = value as Record<string, number>;
-      if (map !== undefined && x !== undefined && z !== undefined && typeof flat[map] === "string")
-        yield `${flat[x] as number},${flat[z] as number}`;
-    }
-  }
-}
-
 type Look = (path: string, data: Uint8Array) => string[];
 interface Expected {
   /** What is wrong with one file, whoever wrote it. */
@@ -367,14 +354,13 @@ export async function expectedOf(
     /^(?:_headers|_app\/version\.json|_app\/immutable\/.*\.(?:js|css|map)|favicon\.ico|(?:apple-touch-icon|icon-\d+)\.png|manifest\.webmanifest|robots\.txt)$/;
 
   function pageAt(path: string): { known: Known[] } | undefined {
-    const quest = /^quests\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    const quest = /^quests\/([a-z0-9-]+)\.html$/.exec(path)?.[1];
     if (quest !== undefined)
       return quests.has(quest) ? { known: [questKnown(quest), said] } : undefined;
-    if (/^quests(?:\.html|\/__data\.json)$/.test(path))
-      return quests.size > 0 ? { known: [all] } : undefined;
-    if (/^(?:404|index)(?:\.html|\/__data\.json)$|^__data\.json$/.test(path))
-      return { known: /^(?:index|__data)\./.test(path) ? [guide, said, counts] : [guide] };
-    if (new RegExp(`^${rulesRoute.slice(1)}(?:\\.html|/__data\\.json)$`).test(path))
+    if (/^quests\.html$/.test(path)) return quests.size > 0 ? { known: [all] } : undefined;
+    if (/^(?:404|index)\.html$/.test(path))
+      return { known: path === "index.html" ? [guide, said, counts] : [guide] };
+    if (new RegExp(`^${rulesRoute.slice(1)}\\.html$`).test(path))
       return isDemo
         ? {
             // What these three do for a new character is an example on the page.
@@ -389,34 +375,31 @@ export async function expectedOf(
             ],
           }
         : undefined;
-    if (/^about(?:\.html|\/__data\.json)$/.test(path)) return { known: [guide] };
-    if (new RegExp(`^${demoRoute.slice(1)}(?:\\.html|/__data\\.json)$`).test(path))
+    if (/^about\.html$/.test(path)) return { known: [guide] };
+    if (new RegExp(`^${demoRoute.slice(1)}\\.html$`).test(path))
       return isDemo
         ? {
             // Its cards say the damage for a new character.
             known: [guide, basics, all, ...["rusted-katana", "old-shortbow", "rusted-dagger", "rusted-greataxe"].map((address) => each.get(address)!)], // prettier-ignore
           }
         : undefined;
-    if (path === "items.html" || path === "items/__data.json")
-      return items.size > 0 ? { known: [all, counts] } : undefined;
-    if (/^map(?:\.html|\/__data\.json)$/.test(path))
-      return hasMap ? { known: [all, counts, clock] } : undefined;
-    if (/^places(?:\.html|\/__data\.json)$/.test(path))
+    if (path === "items.html") return items.size > 0 ? { known: [all, counts] } : undefined;
+    if (/^map\.html$/.test(path)) return hasMap ? { known: [all, counts, clock] } : undefined;
+    if (/^places\.html$/.test(path))
       return placeDocuments.size > 0 ? { known: [all, counts] } : undefined;
-    if (/^(?:people|creatures)(?:\.html|\/__data\.json)$/.test(path))
+    if (/^(?:people|creatures)\.html$/.test(path))
       return cast.size > 0 ? { known: [all, counts] } : undefined;
-    if (/^spells(?:\.html|\/__data\.json)$/.test(path))
-      return spells.size > 0 ? { known: [all, counts] } : undefined;
-    if (/^factions(?:\.html|\/__data\.json)$/.test(path))
+    if (/^spells\.html$/.test(path)) return spells.size > 0 ? { known: [all, counts] } : undefined;
+    if (/^factions\.html$/.test(path))
       return factions.size > 0 ? { known: [all, standings] } : undefined;
-    const faction = /^factions\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    const faction = /^factions\/([a-z0-9-]+)\.html$/.exec(path)?.[1];
     if (faction)
       return factions.has(faction) && factions.size > 1
         ? { known: [factionKnown(faction), standings, errands, said] }
         : undefined;
-    if (/^character(?:\.html|\/__data\.json)$/.test(path))
+    if (/^character\.html$/.test(path))
       return { known: [...character.stats.map(({ address }) => statKnown(address)), created, all, counts, said] }; // prettier-ignore
-    const award = /^achievements(?:\/([a-z0-9-]+))?(?:\.html|\/__data\.json)$/.exec(path);
+    const award = /^achievements(?:\/([a-z0-9-]+))?\.html$/.exec(path);
     if (
       award &&
       (award[1] === undefined
@@ -425,12 +408,12 @@ export async function expectedOf(
     )
       // prettier-ignore
       return { known: [awarded, all] };
-    const stat = /^character\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    const stat = /^character\/([a-z0-9-]+)\.html$/.exec(path)?.[1];
     if (stat)
       return character.stats.some(({ address }) => address === stat)
         ? { known: [statKnown(stat), created, said, all, counts] }
         : undefined;
-    const spell = /^spells\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    const spell = /^spells\/([a-z0-9-]+)\.html$/.exec(path)?.[1];
     if (spell)
       return spells.has(spell)
         ? {
@@ -448,9 +431,9 @@ export async function expectedOf(
             ],
           }
         : undefined;
-    const someone = /^((?:people|creatures)\/[a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    const someone = /^((?:people|creatures)\/[a-z0-9-]+)\.html$/.exec(path)?.[1];
     if (someone) return cast.has(someone) ? { known: castKnown(someone) } : undefined;
-    const kind = /^items\/kinds\/([a-z]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    const kind = /^items\/kinds\/([a-z]+)\.html$/.exec(path)?.[1];
     if (kind)
       return kindsWith([...items.values()].map(({ type }) => type)).some(({ id }) => id === kind)
         ? {
@@ -464,12 +447,12 @@ export async function expectedOf(
             ],
           }
         : undefined;
-    const place = /^places\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    const place = /^places\/([a-z0-9-]+)\.html$/.exec(path)?.[1];
     // The islands lie above a village, whose document holds what is on them.
     if (isDemo && `/places/${place}` === islandsPath) return { known: [all, counts] };
     if (place)
       return placeDocuments.has(place) ? { known: [...placeKnown(place), all, counts] } : undefined;
-    const address = /^items\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    const address = /^items\/([a-z0-9-]+)\.html$/.exec(path)?.[1];
     return address && isItem(address)
       ? {
           known: [
@@ -1036,14 +1019,6 @@ export async function expectedOf(
     }
     const page = pageAt(path);
     if (!page) return ["is no part of the site"];
-    if (path.endsWith(".json"))
-      return [
-        ...links(text),
-        ...lost(path, text),
-        ...[...spotsIn(JSON.parse(text))]
-          .filter((spot) => !all.spots.has(spot))
-          .map((spot) => `holds the spot ${spot}`),
-      ];
     const preview = /property="og:image" content="([^"]*)"/.exec(text)?.[1];
     return [
       ...links(text),
@@ -1213,12 +1188,6 @@ async function plants(files: ReadonlySet<string>, load: (path: string) => Promis
     plant("the marks of an interior", { rows: [...cave.rows, row] });
     plant("a spot in an interior", { rows: [...cave.rows, moved] });
   }
-  const nodes = [{ type: "data", data: [{ map: 1, x: 2, z: 3 }, "world", ...planted.spot] }];
-  add(
-    "the data of a page",
-    item.replace(".html", "/__data.json"),
-    JSON.stringify({ type: "data", nodes }),
-  );
   return made;
 }
 

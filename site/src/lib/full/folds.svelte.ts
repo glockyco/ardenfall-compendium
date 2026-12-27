@@ -17,7 +17,7 @@ export function watchFolds(): { isOpened: (row: { readonly id: string }) => bool
     document.addEventListener("toggle", read, true);
     return () => document.removeEventListener("toggle", read, true);
   });
-  // The next page of the same kind keeps the component, but not its rows.
+  // The address can open a version with rows of its own.
   afterNavigate(read);
   return { isOpened: ({ id }) => opened.includes(id) };
 }

@@ -4,4 +4,4 @@
   const { data } = $props();
 </script>
 
-{#key data.stat.address}<StatPage {data} />{/key}
+<StatPage {data} />

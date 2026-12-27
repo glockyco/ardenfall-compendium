@@ -1,7 +1,7 @@
 import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readdirSync, readFileSync, rmdirSync, rmSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
 import { defineConfig } from "vite";
 import { publicProblem, releaseOf } from "./scripts/release.ts";
 
@@ -15,6 +15,28 @@ const release = releaseOf(documents);
 if (!output) {
   const problem = publicProblem(documents);
   if (problem) throw new Error(`the public site can't show this: ${problem}`);
+}
+
+/**
+ * Every link loads a whole page (`data-sveltekit-reload` in app.html), so nobody asks for the data of a page as a file
+ * of its own. SvelteKit writes one for each page and has no setting against it.
+ */
+function pagesOnly(options: Parameters<typeof adapter>[0]) {
+  const { name, adapt } = adapter(options);
+  return {
+    name,
+    async adapt(builder: Parameters<typeof adapt>[0]) {
+      await adapt(builder);
+      const folder = options?.pages ?? "build";
+      for (const file of readdirSync(folder, { recursive: true, encoding: "utf8" }))
+        if (basename(file) === "__data.json") {
+          rmSync(join(folder, file));
+          // Most of these folders hold nothing else.
+          const own = dirname(join(folder, file));
+          if (readdirSync(own).length === 0) rmdirSync(own);
+        }
+    },
+  };
 }
 
 export default defineConfig({
@@ -44,7 +66,7 @@ export default defineConfig({
       // `not_found_handling` in wrangler.toml serves with status 404.
       // A site without the page about the rules leaves its route out, which isn't `strict`.
       // `compare.ts` sees that no other page is missing.
-      adapter: adapter({ ...(output ? { pages: output } : {}), strict: false }),
+      adapter: pagesOnly({ ...(output ? { pages: output } : {}), strict: false }),
       // The 404 page answers at any depth, so its files need addresses from the root.
       paths: { relative: false },
       prerender: { entries: ["*"] },

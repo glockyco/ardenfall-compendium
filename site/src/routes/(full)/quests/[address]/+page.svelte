@@ -5,6 +5,4 @@
   const { data } = $props();
 </script>
 
-{#key data.address}
-  {#if data.guide}<QuestGuidePage {data} guide={data.guide} />{:else}<QuestPage {data} />{/if}
-{/key}
+{#if data.guide}<QuestGuidePage {data} guide={data.guide} />{:else}<QuestPage {data} />{/if}

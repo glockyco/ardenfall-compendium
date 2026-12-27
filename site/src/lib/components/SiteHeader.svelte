@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { afterNavigate } from "$app/navigation";
   import { page } from "$app/state";
   import { aboutPath, discordUrl, demoUrl, siteName, supportUrl } from "#lib/site.ts";
   import Search from "#lib/full/Search.svelte";
@@ -46,8 +45,6 @@
 
   let nav: HTMLElement;
   const open = () => nav.querySelectorAll<HTMLDetailsElement>("details[open]");
-  // A reader can open a panel before the scripts of the first page run.
-  afterNavigate(({ type }) => type !== "enter" && open().forEach((each) => (each.open = false)));
   function onkeydown(event: KeyboardEvent) {
     const [own] = open();
     if (event.key !== "Escape" || !own) return;
