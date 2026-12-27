@@ -2,7 +2,7 @@
 
 <!-- name: Restore Health = none -->
 
-Reach level 3, which takes 299 XP. <!-- rule of "achivements" #3: giveAchievement LEVEL_TO_3 --> <!-- XP level 3: 299 XP --> Killing everything in both caves gives you enough. Chasa's quest adds another 50, so you can leave out a few creatures. <!-- XP katsowa-coastal-cavern: 95 XP --> <!-- XP bubbledew-cavern: 220 XP --> <!-- page quests/a-lantern-for-the-sea: 50 XP --> <!-- I: added up, not played -->
+Reach level 3, which takes 299 XP. <!-- rule of "achivements" #3: giveAchievement LEVEL_TO_3 --> <!-- XP level 3: 299 XP --> Killing everything in the Katsowa Coastal Cavern and the Bubbledew Cavern gives you enough. Chasa's quest adds another 50, so you can leave out a few creatures. <!-- XP katsowa-coastal-cavern: 95 XP --> <!-- XP bubbledew-cavern: 220 XP --> <!-- page quests/a-lantern-for-the-sea: 50 XP --> <!-- I: added up, not played -->
 
 ## Way
 

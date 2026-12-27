@@ -55,7 +55,7 @@
     content: "";
     position: absolute;
     top: 0.6875rem;
-    left: 0.6875rem;
+    left: 50%;
     width: 1.375rem;
     height: 1.375rem;
     border: 3px solid var(--ground);
@@ -104,6 +104,7 @@
     }
     .start::after {
       top: 50%;
+      left: 0.6875rem;
     }
   }
 </style>

@@ -65,13 +65,22 @@ function questParts(quest: Quest): Other[] {
   const saidIn = (texts: readonly WayText[]) => inAll(texts.map(({ pieces }) => pieces));
   const parts: Other[] = [];
   /** What the part and the parts without a name of their own say. The others become names. */
-  const walk = (part: WayPart, id: string | null, place: string): string => {
+  const walk = (part: WayPart, id: string | null, place: string, above = ""): string => {
     const below = isTable(part) ? [] : part.parts;
-    const inner = [...below, ...part.folds].map((one) => walk(one, one.id, place));
+    const inner = [...below, ...part.folds].map((one) =>
+      walk(one, one.id, place, part.name || above),
+    );
     const text = [saidIn(part.texts), ...inner].join(" ");
     // Nobody looks for a reply by its words.
     if (id === null || part.name === "" || part.name.startsWith('"')) return text;
-    parts.push([part.name, id, place, "", toldIn(text)]);
+    // "Outcome" alone doesn't say of what.
+    parts.push([
+      part.name === "Outcome" ? `Outcome of "${above}"` : part.name,
+      id,
+      place,
+      "",
+      toldIn(text),
+    ]);
     return "";
   };
   for (const [at, step] of guide.steps.entries())

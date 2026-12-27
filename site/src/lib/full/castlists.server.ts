@@ -52,7 +52,7 @@ function lineOf(person: PersonDocument, purpose: Purpose): string {
     case "service":
       if (rides.length > 0) return `Travel to ${firstOf([...new Set(rides.map(({ to }) => to.name))])}`; // prettier-ignore
       if (teaches.length > 0) return `Trains ${firstOf(teaches.map(({ skill }) => skill))}`;
-      return isGuard(person) ? "Takes your bounty" : SERVICES[services[0]!.kind];
+      return isGuard(person) ? "Lets you pay off a bounty" : SERVICES[services[0]!.kind];
     case "part":
       return page.quests[0]?.name ?? "";
     case "gift": {

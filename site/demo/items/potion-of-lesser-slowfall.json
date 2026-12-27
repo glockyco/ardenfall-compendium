@@ -557,8 +557,8 @@
           "conditions": [
             {
               "kind": "way",
-              "text": "From the floating island northeast of Bisawa, fly there with a Potion of Supreme Speed and a Potion of Standard Levitation.",
-              "short": "From the floating island northeast of Bisawa, fly there with a Potion of Supreme Speed and a Potion of Standard Levitation",
+              "text": "Fly there from the first floating island with a Potion of Supreme Speed and a Potion of Standard Levitation.",
+              "short": "Fly there from the first floating island with a Potion of Supreme Speed and a Potion of Standard Levitation",
               "items": [
                 {
                   "name": "Potion of Supreme Speed",
@@ -1021,8 +1021,8 @@
             },
             {
               "kind": "way",
-              "text": "Fly there by way of the islands northeast, southwest and south of Bisawa. From the first island it takes a Potion of Supreme Speed and 3 Potions of Standard Levitation.",
-              "short": "Fly there by way of the islands northeast, southwest and south of Bisawa",
+              "text": "Fly there from the first floating island with a Potion of Supreme Speed and 3 Potions of Standard Levitation.",
+              "short": "Fly there from the first floating island with a Potion of Supreme Speed and 3 Potions of Standard Levitation",
               "items": [
                 {
                   "name": "Potion of Supreme Speed",

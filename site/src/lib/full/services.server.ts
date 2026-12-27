@@ -105,7 +105,7 @@ export function servicesOf(person: PersonDocument): Service[] {
       ? [
           {
             title: "Guard of Bisawa",
-            brief: "Takes your bounty",
+            brief: "Lets you pay off a bounty",
             price: null,
             lines: [
               [{ text: `If you have a bounty, you can pay it to ${them} or go to jail.` }],

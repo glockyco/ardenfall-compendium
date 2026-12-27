@@ -1,5 +1,6 @@
 import type { Condition, Link, Source } from "../../../../pipeline/src/publish/document.ts";
 import { isDemo } from "#lib/build.ts";
+import { islandsPath } from "#lib/guide/islands.ts";
 import { guidePath } from "#lib/site.ts";
 import { items } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
@@ -8,7 +9,12 @@ import { atPlace } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
 /** What the quest guide shows with pictures, by the words of a record in `pipeline/plays`. */
-const shown = isDemo ? [{ name: "the vent in Bisawa", href: `${guidePath}#vent` }] : [];
+const shown = isDemo
+  ? [
+      { name: "the vent in Bisawa", href: `${guidePath}#vent` },
+      { name: "the first floating island", href: islandsPath },
+    ]
+  : [];
 /** The name that a new player has for a place, before they know its real one. */
 const known = new Map([["katsowa-coastal-cavern", "the first cave"]]);
 
@@ -58,19 +64,19 @@ function giverOf(needed: Condition["items"]): Piece[] {
   return [];
 }
 
-/** The only way there, where nobody walks, jumps or swims, and who has what it takes. */
+/**
+ * The way there, where nobody walks, jumps or swims, and who has what it takes. The page about the floating islands
+ * says that and how to fly, so a row only leads to it.
+ */
 export function wayOf(conditions: readonly Condition[]): Piece[] | undefined {
   const way = conditions.find(({ kind }) => kind === "way");
-  return (
-    way && [
-      ...linked(way.text, [
-        ...linksOf(way.items).flatMap((link) => [
-          link,
-          { ...link, name: link.name.replace(/^Potion /, "Potions ") },
-        ]),
-        ...shown,
-      ]),
-      ...giverOf(way.items),
-    ]
-  );
+  if (!way) return undefined;
+  const needed = linksOf(way.items).flatMap((link) => [
+    link,
+    { ...link, name: link.name.replace(/^Potion /, "Potions ") },
+  ]);
+  const pieces = linked(way.text, [...needed, ...shown]);
+  return pieces.some(({ href }) => href === islandsPath)
+    ? pieces
+    : [...pieces, ...giverOf(way.items)];
 }

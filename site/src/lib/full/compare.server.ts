@@ -74,10 +74,12 @@ export function rivalsOf(item: ItemDocument): Rivals | null {
     return isAlike ? [rivalOf(other, version)] : [];
   });
   if (list.length < 2) return null;
-  const word = item.type.replace(/Weapon$/, "weapon").replace(/(?:blade|star)$/i, (kind) => kind.toLowerCase()); // prettier-ignore
+  const curve = facts.scale?.curve;
+  // Shortbows stand beside longbows, and throwing stars beside blades.
+  const word = curve === "bow" ? "Bow" : curve === "thrown" ? "Throwing weapon" : item.type.replace(/Weapon$/, "weapon"); // prettier-ignore
   const hasMagic = list.some(({ numbers }) => numbers.length > 1);
   return {
-    title: isWeapon ? `${word}s compared` : `${facts.slot} armor compared`,
+    title: isWeapon ? `${word}s compared` : `Armor for the ${facts.slot!.toLowerCase()} compared`,
     columns: isWeapon
       ? ["Damage", ...(hasMagic ? ["Heavy attack"] : [])]
       : ["Physical armor", ...(hasMagic ? ["Magic armor"] : [])],

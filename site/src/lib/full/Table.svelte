@@ -471,6 +471,10 @@
     .single .number > i {
       display: inline;
     }
+    /* It ends at the edge, also beside a longer note. */
+    tbody.single:not(.heading) > tr:not(.below) > .number {
+      text-align: right;
+    }
     .words > i {
       display: inline;
       margin-right: 0.25rem;

@@ -9,9 +9,12 @@ import type {
   LockLevel,
   Scale,
 } from "../../../../../pipeline/src/rules/scaling.ts";
-import { character } from "#lib/build.ts";
+import { growthBy } from "../../../../../pipeline/src/rules/scaling.ts";
+import { character, isDemo } from "#lib/build.ts";
+import { demoBonuses } from "#lib/guide/bonuses.ts";
 import { lookOf } from "../cast.server.ts";
-import { items, people } from "../documents.server.ts";
+import { items, people, questUrlAt, spells } from "../documents.server.ts";
+import { questLook } from "../questlinks.server.ts";
 import type { Look } from "../photos.ts";
 import { iconUrl } from "../pictures.ts";
 import { confirmed, easiestVersion, idOf, isCrime, isKilling, type Source } from "../sources.ts";
@@ -277,6 +280,17 @@ function raisesOf(stat: CharacterStat): Raising[] {
     .map(({ share: _, ...raising }) => raising);
 }
 
+/** What the Demo has besides things, first because it lasts. */
+function besidesOf({ id }: CharacterStat): Raising[] {
+  const bonus = isDemo ? demoBonuses[id] : undefined;
+  if (!bonus) return [];
+  const { name, href, points, when } = bonus;
+  const spell = spells.get(href.replace("/spells/", ""));
+  if (!spell && questUrlAt(href.replace("/quests/", "")) !== href) throw new Error(`nothing stands at ${href}`); // prettier-ignore
+  const look = spell?.icon ? iconUrl(spell.icon) : questLook(name);
+  return [{ href, name, look, points: growthBy([points]), scale: null, time: "", way: [{ text: `${when}.` }] }]; // prettier-ignore
+}
+
 const itemUrl = (address: string | null) => (address === null ? undefined : `/items/${address}`);
 /** The dearest weapon that a merchant always has, because a player saves up for one. */
 function wareFor(): Example | null {
@@ -326,7 +340,7 @@ export function statViewOf(stat: CharacterStat): StatView {
     opening: openingOf(stat, followers),
     bows: followers.some(({ scale, number }) => scale.curve === "bow" && number !== null) ? bowNote : null, // prettier-ignore
     followers,
-    raises: raisesOf(stat),
+    raises: [...besidesOf(stat), ...raisesOf(stat)],
     trainers: [...people.values()].flatMap(({ address, name, teaches }) =>
       teaches
         .filter(({ skill }) => skill === stat.name)

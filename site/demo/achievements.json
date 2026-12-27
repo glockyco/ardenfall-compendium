@@ -1173,8 +1173,36 @@
           },
           {
             "mark": null,
-            "text": "Killing everything in both caves gives you enough. Chasa's quest adds another 50, so you can leave out a few creatures.",
+            "text": "Killing everything in the Katsowa Coastal Cavern and the Bubbledew Cavern gives you enough. Chasa's quest adds another 50, so you can leave out a few creatures.",
             "links": [
+              {
+                "text": "Katsowa Coastal Cavern",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Katsowa Coastal Cavern",
+                  "address": "katsowa-coastal-cavern"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "version": null
+              },
+              {
+                "text": "Bubbledew Cavern",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Bubbledew Cavern",
+                  "address": "bubbledew-cavern"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "version": null
+              },
               {
                 "text": "Chasa",
                 "item": null,
@@ -1978,8 +2006,36 @@
       "texts": [
         {
           "mark": null,
-          "text": "Killing everything in both caves gives you enough XP for Well Trained. Chasa's quest adds another 50, so you can leave out a few creatures.",
+          "text": "Killing everything in the Katsowa Coastal Cavern and the Bubbledew Cavern gives you enough XP for Well Trained. Chasa's quest adds another 50, so you can leave out a few creatures.",
           "links": [
+            {
+              "text": "Katsowa Coastal Cavern",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Katsowa Coastal Cavern",
+                "address": "katsowa-coastal-cavern"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            },
+            {
+              "text": "Bubbledew Cavern",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bubbledew Cavern",
+                "address": "bubbledew-cavern"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            },
             {
               "text": "Well Trained",
               "item": null,

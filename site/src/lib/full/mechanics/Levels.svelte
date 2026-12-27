@@ -23,7 +23,7 @@
 <ol>
   {#each steps as { level, xp, health: own, mana: magic, weight: carried }, at (level)}
     <li style:--step={at}>
-      <p class="xp">{xp === undefined ? "Start" : `${xp} XP`}</p>
+      <p class="xp">{xp === undefined ? "Start" : `+${xp} XP`}</p>
       <div class="step">
         <h3>Level {level}</h3>
         <p>{own} health</p>

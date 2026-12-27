@@ -56,7 +56,7 @@
     form > :global(label) {
       flex: 1 1 10rem;
     }
-    form > :global(.typed) {
+    form > :global(:is(.typed, .order)) {
       flex-basis: 100%;
       max-width: none;
     }
