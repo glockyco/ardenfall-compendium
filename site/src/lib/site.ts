@@ -15,6 +15,8 @@ export const demoPages: readonly string[] = [rulesPath, demoPath];
 export const reportUrl =
   "https://github.com/glockyco/ardenfall-compendium-feedback/issues/new?template=mistake.yml";
 export const supportUrl = "https://ko-fi.com/wowmuch";
+/** Leads to a chat with wow_much on Discord. */
+export const contactUrl = "https://ancient-kingdoms.compendiums.org/contact";
 export const demoUrl = "https://store.steampowered.com/app/1837770/Ardenfall_Demo/";
 export const gameUrl = "https://store.steampowered.com/app/1154960/Ardenfall/";
 export const discordUrl = "https://discord.com/invite/cWHusrm";

@@ -19,6 +19,9 @@ export function picture(name: string) {
   return { src: last[1], srcset: all.map(([width, url]) => `${url} ${width}w`).join(", ") };
 }
 
+/** The picture of whoever makes the site. */
+export { default as authorPicture } from "./assets/wow-much.webp?url";
+
 const marks = import.meta.glob<string>("./assets/compendium-*.webp", {
   eager: true,
   query: "?url",
