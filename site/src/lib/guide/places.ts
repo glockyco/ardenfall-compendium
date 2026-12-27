@@ -152,6 +152,17 @@ export const places: Record<string, PlaceText> = {
       "vine-of-chaos":
         "Needed for A Chaotic End. It grows in the red grass at the north end, where a Kimashi guards it.",
     },
+    helps: {
+      title: "Above the forest",
+      rows: [
+        {
+          id: "rock",
+          name: "Sun Kissed Chest",
+          line: "On a floating rock high above the ground. Drink a Potion of Standard Levitation below the rock and fly up. The chest only opens from 8:00 to 16:00.",
+          at: [[-241.2, 71.3, -1000.4]],
+        },
+      ],
+    },
     spots: {
       "-243,-1029": "In a chest at Yogek's camp",
       "-212,-973": "In a chest in the flooded cave below the pond",
