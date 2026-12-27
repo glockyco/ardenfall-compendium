@@ -57,7 +57,7 @@ const spotsOf = (rows: readonly { spots: readonly RowSpot[] }[]) => rows.flatMap
 
 function village(place: PlaceDocument): VillageData {
   const [quests, help, houses] = [startsIn(place), helpIn(place), housesIn(place)];
-  const { pockets, worn } = carriedIn(place);
+  const { pockets, fine, worn } = carriedIn(place);
   const day = dayIn(place.address);
   return {
     kind: "village",
@@ -67,6 +67,7 @@ function village(place: PlaceDocument): VillageData {
     day,
     houses,
     pockets,
+    fine,
     worn,
     theft: textAbout(place.address)?.theft,
     killing: rulesNumbers().bounties.kill.toLocaleString("en-US"),

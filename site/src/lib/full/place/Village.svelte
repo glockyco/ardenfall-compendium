@@ -2,6 +2,8 @@
   import Cards from "../Cards.svelte";
   import Opening from "../Opening.svelte";
   import Part from "../Part.svelte";
+  import { pocketOdds, pocketStats } from "../character/pockets.ts";
+  import YourCharacter from "../character/YourCharacter.svelte";
   import { ruleLink } from "../statlinks.ts";
   import Pieces from "../Pieces.svelte";
   import type { PlaceRow } from "../rows.ts";
@@ -24,6 +26,10 @@
   const quests = $derived(data.quests.map(at));
   const help = $derived(data.help.map(at));
   const near = $derived([...quests, ...help, ...(now?.rows ?? [])]);
+  /** The chance to take a thing stands where a price would. */
+  const pockets = $derived(
+    data.pockets.map((row): PlaceRow => ({ ...row, value: pocketOdds(row.pocket) })),
+  );
   const others = $derived([...data.houses, ...data.pockets, ...data.worn]);
 </script>
 
@@ -60,7 +66,17 @@
           <Part level="h3" title="Houses and stalls"><SpotRows rows={data.houses} {shows} /></Part>
         </div>
         <div>
-          <Part level="h3" title="Pickpocketing"><SpotRows rows={data.pockets} {shows} /></Part>
+          <Part level="h3" title="Pickpocketing">
+            {#if data.fine}
+              <p>
+                Crouch behind someone to pickpocket them. A failed attempt gives you {data.fine
+                  .least} to
+                {data.fine.most} bounty, depending on the value of the thing.
+              </p>
+            {/if}
+            <SpotRows rows={pockets} {shows} />
+            <YourCharacter stats={pocketStats} />
+          </Part>
           <Part level="h3" title="Only by killing">
             <p>Killing someone gives you {data.killing} bounty if anyone sees it.</p>
             <SpotRows rows={data.worn} {shows} />

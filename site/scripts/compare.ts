@@ -763,19 +763,24 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     for (const number of [...known.numbers]) known.numbers.add(`${Math.round(Number(number))}`);
     for (let count = 0; count <= rows.length; count++) known.numbers.add(`${count}`);
     known.shares(document);
-    const startOf = (id: string) => character.stats.find((one) => one.id === id)!.start;
     if (document.kind === "creature")
       for (const { count, drops } of document.dropsAt)
         for (const { carriers } of drops) known.number(carriers / count);
     if (document.kind === "person") {
-      const { pockets } = character;
-      for (const { item, value } of document.carries)
-        for (const { name, facts } of items.get(item.address?.split("#")[0] ?? "")?.versions ?? [])
-          for (const { level } of name === item.name ? document.forms : [])
-            known.number(pocketChance(pockets, { level, weight: facts.weight, value }, startOf(pockets.skill), startOf(pockets.attribute))); // prettier-ignore
+      pocketsOf(document, known);
     }
     // Quotes come from any item, and a quest names anyone who has a part in it.
     return [known, ...own, said, errands];
+  }
+
+  /** The chances of a new character to take what someone carries. */
+  function pocketsOf({ carries, forms }: PersonDocument, known: Known): void {
+    const { pockets } = character;
+    const startOf = (id: string) => character.stats.find((one) => one.id === id)!.start;
+    for (const { item, value } of carries)
+      for (const { name, facts } of items.get(item.address?.split("#")[0] ?? "")?.versions ?? [])
+        for (const { level } of name === item.name ? forms : [])
+          known.number(pocketChance(pockets, { level, weight: facts.weight, value }, startOf(pockets.skill), startOf(pockets.attribute))); // prettier-ignore
   }
 
   /** What a place holds, and what sets the places that it links to apart from their namesakes. */
@@ -806,6 +811,8 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
         rows.reduce((sum, { count }) => sum + count, 0),
       );
     for (let count = 0; count <= most; count++) known.numbers.add(`${count}`);
+    for (const person of everyone)
+      if (person.places.some((one) => one.place.address === address)) pocketsOf(person, known);
     return [known];
   }
 

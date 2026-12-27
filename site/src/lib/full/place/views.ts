@@ -4,7 +4,7 @@ import type { Fact } from "../facts.ts";
 import type { Piece } from "../links.ts";
 import type { Photo } from "../photos.ts";
 import type { DayPart, IslandView } from "../placeviews.server.ts";
-import type { InsideMap, PlaceCard, PlaceRow, Row } from "../rows.ts";
+import type { InsideMap, PlaceCard, PlaceRow, PocketRow, Row } from "../rows.ts";
 
 /** What the page of every kind of place shows. */
 export interface PlaceData {
@@ -25,7 +25,9 @@ export interface VillageData extends PlaceData {
   help: PlaceRow[];
   day: DayPart[];
   houses: PlaceRow[];
-  pockets: PlaceRow[];
+  pockets: PocketRow[];
+  /** The bounty for a failed try. */
+  fine: { least: number; most: number } | null;
   worn: PlaceRow[];
   /** What a thief has to know here. */
   theft: string | undefined;

@@ -17,6 +17,7 @@ import { iconUrl } from "../pictures.ts";
 import { confirmed, easiestVersion, idOf, isCrime, isKilling, type Source } from "../sources.ts";
 import type { Piece } from "../links.ts";
 import { bowNote, wayBy } from "../named.server.ts";
+import { pocketOf } from "../thefts.server.ts";
 import { and } from "../words.ts";
 import { movementOf } from "./changes.ts";
 import { isSure } from "./next.ts";
@@ -284,22 +285,12 @@ function wareFor(): Example | null {
 }
 /** A key that opens something, from the one who watches it best. */
 function pocketFor(): StatView["pocket"] {
-  const all = [...people.values()].flatMap(({ name: from, address: at, carries, forms }) =>
-    carries.flatMap(({ item: { name, address }, type, value, conditions }) => {
-      const weight = items.get(address ?? "")?.versions.find((one) => one.name === name)?.facts.weight; // prettier-ignore
-      const isLoose = conditions.some(({ short }) => short === "Pickpocket or kill");
-      return type === "Key" && isLoose && weight !== undefined
-        ? [
-            {
-              name,
-              href: itemUrl(address),
-              from,
-              owner: `/people/${at}`,
-              value,
-              weight,
-              level: Math.max(...forms.map(({ level }) => level)),
-            },
-          ]
+  const all = [...people.values()].flatMap((person) =>
+    person.carries.flatMap((row) => {
+      const pocket = row.type === "Key" ? pocketOf(person, row) : undefined;
+      const { name, address } = row.item;
+      return pocket
+        ? { name, href: itemUrl(address), from: person.name, owner: `/people/${person.address}`, ...pocket } // prettier-ignore
         : [];
     }),
   );

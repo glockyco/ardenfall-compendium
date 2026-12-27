@@ -344,6 +344,33 @@ test("a bow does the damage of a shot, with its arrow, wherever a page shows it"
   }
 });
 
+test("the page of a village has the chances for a thief of the pages of its people", async () => {
+  const pages = await pagesOf(publicSite);
+  const pockets = (path: string) => {
+    const [, list = ""] = saidIn(pages.get(path)!)
+      .replaceAll("|Only here|", "|")
+      .split("|Pickpocketing|");
+    return new Map([...list.matchAll(/(?<=\|)([^|]+)\|((?:under )?\d+%)\|/g)].map(([, name, chance]) => [name!, chance!])); // prettier-ignore
+  };
+  const people = [...pages.keys()].filter((path) => path.startsWith("/people/"));
+  const chances = new Map(people.map((path) => [path, pockets(path)]));
+  let told = 0;
+  for (const [path, html] of pages) {
+    if (!/^\/places\//.test(path) || !saidIn(html).includes("|Pickpocketing|")) continue;
+    const [, section = ""] = html.split(/>\s*Pickpocketing\s*</);
+    const rows = [...section.split(/>\s*Only by killing\s*</)[0]!.matchAll(/<li[\s>].*?<\/li>/gs)];
+    expect(rows.length).toBeGreaterThan(0);
+    for (const [row] of rows) {
+      const [, who = ""] = /href="(\/people\/[^"#]+)"/.exec(row) ?? [];
+      const [, name = "", chance] = /\|([^|]+)\|((?:under )?\d+%)?/.exec(saidIn(row)) ?? [];
+      expect(chance, `${name} on ${path}`).toBeDefined();
+      expect(chance, `${name} on ${path}`).toBe(chances.get(who)?.get(name) ?? "nothing");
+      told++;
+    }
+  }
+  expect(told).toBeGreaterThan(0);
+});
+
 test("a list and the page of an item give one chance for a place", async () => {
   const text = (html: string) => html.replace(/<!--.*?-->/gs, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " "); // prettier-ignore
   let told = 0;

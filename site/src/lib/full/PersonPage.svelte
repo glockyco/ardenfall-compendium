@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/people/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { character, described, titled } from "#lib/build.ts";
+  import { described, titled } from "#lib/build.ts";
   import { ruleLink, ruleUrl } from "./statlinks.ts";
   import Banner from "./Banner.svelte";
   import CastPage from "./CastPage.svelte";
@@ -17,10 +17,9 @@
   import Rows from "./Rows.svelte";
   import Schedule from "./Schedule.svelte";
   import Sayings from "./Sayings.svelte";
-  import { ALWAYS, money, odds } from "./sources.ts";
-  import { valueOf } from "./character/learned.svelte.ts";
+  import { ALWAYS, money } from "./sources.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
-  import { pocketChance } from "../../../../pipeline/src/rules/scaling.ts";
+  import { pocketOdds, pocketStats } from "./character/pockets.ts";
 
   const { data }: { data: PageData } = $props();
   /**
@@ -35,11 +34,7 @@
     data.shop ? data.homes : data.day.some(({ spots }) => spots.length > 0) ? data.day : data.usual,
   );
   const rows = $derived([...data.usual, ...data.homes, ...data.day]);
-  const { pockets } = character;
   const them = $derived(data.isMany || !data.gender ? "them" : data.gender === "Male" ? "him" : "her"); // prettier-ignore
-  /** How likely the reader takes something out of a pocket. */
-  const chanceOf = ({ pocket }: Ware) =>
-    pocket ? odds(pocketChance(pockets, pocket, valueOf(pockets.skill), valueOf(pockets.attribute))) : null; // prettier-ignore
   /** The place in which all of the day goes on. */
   const isOnePlace = $derived(hasDay && data.day.every(({ lines }) => lines.every((line) => !line.some(({ href }) => href?.startsWith("/places/"))))); // prettier-ignore
   const sells = $derived(data.stockCount > 0);
@@ -96,12 +91,12 @@
 {#snippet wares(list: readonly Ware[], said: string | null = null)}
   <Rows>
     {#each list as each (each.name)}
-      {@const { name, href, look, price, note, named, use, isOnly, versions } = each}
+      {@const { name, href, look, price, pocket, note, named, use, isOnly, versions } = each}
       <ListRow
         {name}
         {href}
         look={look ?? ""}
-        value={price ?? chanceOf(each)}
+        value={price ?? (pocket ? pocketOdds(pocket) : null)}
         unit={price === null ? undefined : money}
         lines={use ? [use] : note && note !== said && !versions ? [linked(note, named ?? [])] : []}
         tags={isOnly ? [{ text: "Only here" }] : []}
@@ -233,7 +228,7 @@
         {/if}
       </p>
       {@render wares(data.pockets)}
-      <YourCharacter stats={[pockets.skill, pockets.attribute]} />
+      <YourCharacter stats={pocketStats} />
     </Part>
   {/if}
   {#if data.worn.length > 0}

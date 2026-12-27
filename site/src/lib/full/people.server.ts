@@ -10,7 +10,7 @@ import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { castUrl, countOf, neededFor, doubtOf, lookOf, isGuard, isSure, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
 import { homesOf, pointsOf, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
-import { bounties, items, people, placeDocuments, worldMap } from "./documents.server.ts";
+import { items, people, placeDocuments, worldMap } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { kindOf, kinds } from "./kinds.ts";
 import { linked, type Piece, textOf } from "./links.ts";
@@ -25,6 +25,8 @@ import { isOn } from "#lib/map/reach.ts";
 import { stillOf } from "#lib/map/still.ts";
 import type { Hour, Row } from "./rows.ts";
 import type { Fact } from "./facts.ts";
+import type { Pocket } from "./character/pockets.ts";
+import { fineFor, pocketOf } from "./thefts.server.ts";
 import { ALWAYS, money, odds, stockOf, told } from "./sources.ts";
 import { and, atPlace, lower, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
@@ -49,7 +51,7 @@ export interface Ware {
   /** What it is good for, which stands instead of the note. */
   use?: Piece[];
   /** What the chance to pickpocket it depends on, besides the thief. */
-  pocket?: { level: number; weight: number; value: number };
+  pocket?: Pocket;
   /** Nobody and nothing else has it. */
   isOnly?: boolean;
   /** Its versions, each with its own price and stock. The row itself says the range of both. */
@@ -621,7 +623,7 @@ export function personAt(address: string) {
 }
 /** What a thief can take from them, and what only their body gives. What nobody else has stands first in both. */
 function carriedBy(person: PersonDocument, treasures: ReadonlySet<string>) {
-  const { carries, canBePickpocketed, forms } = person;
+  const { carries, canBePickpocketed } = person;
   const all = [...new Map(carries.map((row) => [row.item.name, row])).values()].toSorted(
     (a, b) =>
       Number(treasures.has(b.item.name)) - Number(treasures.has(a.item.name)) || b.value - a.value,
@@ -629,10 +631,9 @@ function carriedBy(person: PersonDocument, treasures: ReadonlySet<string>) {
   const takeOf = ({ conditions }: CastItem) =>
     conditions.find(({ kind }) => kind === "take" || kind === "kill");
   const isWorn = (row: CastItem) => takeOf(row)?.text.startsWith("They wear it,") === true;
-  const level = Math.max(...forms.map((form) => form.level));
   const waresOf = (rows: readonly CastItem[], isLoose: boolean) =>
     rows.map((row): Ware => {
-      const weight = weightOf(row);
+      const pocket = isLoose ? pocketOf(person, row) : undefined;
       const use = treasures.has(row.item.name) ? usesOf(person, row) : [];
       return {
         ...wareOf(row),
@@ -640,7 +641,7 @@ function carriedBy(person: PersonDocument, treasures: ReadonlySet<string>) {
         ...(isWorn(row) ? { name: row.item.name } : {}),
         ...(treasures.has(row.item.name) ? { isOnly: true } : {}),
         ...(use.length > 0 ? { use } : {}),
-        ...(isLoose && weight !== undefined ? { pocket: { level, weight, value: row.value } } : {}),
+        ...(pocket ? { pocket } : {}),
       };
     });
   const [pockets, worn] = [true, false].map(
@@ -648,7 +649,6 @@ function carriedBy(person: PersonDocument, treasures: ReadonlySet<string>) {
     waresOf(all.filter((row) => (takeOf(row)?.short === "Pickpocket or kill") === isLoose), isLoose), // prettier-ignore
   );
   const bounty = carries.flatMap(({ conditions }) => conditions).find(({ kind }) => kind === "bounty"); // prettier-ignore
-  const worth = Math.max(0, ...pockets!.map(({ pocket }) => pocket?.value ?? 0));
   return {
     pockets: pockets!,
     worn: worn!,
@@ -657,16 +657,10 @@ function carriedBy(person: PersonDocument, treasures: ReadonlySet<string>) {
     /** Whether anyone cares about a crime against them. */
     isLawful: bounty !== undefined,
     /** What a failed try costs, from the cheapest thing to the dearest. */
-    fine:
-      bounty === undefined || bounties === null
-        ? null
-        : { least: bounties.theftLeast, most: Math.max(bounties.theftLeast, bounties.theftTimes * worth) }, // prettier-ignore
+    fine: bounty === undefined ? null : fineFor(pockets!.flatMap(({ pocket }) => pocket ?? [])),
     kill: bounty?.short ?? null,
   };
 }
-const weightOf = ({ item }: CastItem) =>
-  items.get(item.address?.split("#")[0] ?? "")?.versions.find(({ name }) => name === item.name)
-    ?.facts.weight;
 
 /** What lies in their home for a player to take, as far as it opens something or belongs to a quest. */
 function thingsAt(home: NonNullable<PersonDocument["home"]>): Piece[] {

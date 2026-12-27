@@ -12,11 +12,12 @@ import { linked, type Piece } from "./links.ts";
 import { conditionText, peopleNamed, questNamed } from "./named.server.ts";
 import { namedPhoto, photosOf } from "./photos.server.ts";
 import { figureOf, type Photo } from "./photos.ts";
-import type { PlaceRow, PlaceCard, RowSpot } from "./rows.ts";
+import type { PlaceRow, PlaceCard, PocketRow, RowSpot } from "./rows.ts";
 import { countedName, inOrder, isDull, isOwned, listed, type Stash, stashesIn, worthOfAll } from "./stashes.server.ts"; // prettier-ignore
 import { servicesOf, withQuests } from "./services.server.ts";
 import { questLook } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
+import { fineFor, pocketOf } from "./thefts.server.ts";
 import { money, wares } from "./sources.ts";
 import { isPlaceName, isPlain, lower } from "./words.ts";
 
@@ -444,7 +445,11 @@ export function housesIn(place: PlaceDocument): PlaceRow[] {
   });
 }
 /** What people of a place carry that is worth a crime, by whether a player can pickpocket it. */
-export function carriedIn(place: PlaceDocument): { pockets: PlaceRow[]; worn: PlaceRow[] } {
+export function carriedIn(place: PlaceDocument): {
+  pockets: PocketRow[];
+  fine: { least: number; most: number } | null;
+  worn: PlaceRow[];
+} {
   const rows = stashesIn(place.address)
     .filter(({ kind, where, page }) => kind === "person" && where === place.name && page)
     .flatMap(({ things, page, from }) =>
@@ -476,8 +481,15 @@ export function carriedIn(place: PlaceDocument): { pockets: PlaceRow[]; worn: Pl
   const good = rows.filter(({ thing }) => thing.type === "Key" || (!isDull(thing) && thing.value >= 30) || /Supreme/.test(thing.name)); // prettier-ignore
   const rank = ({ thing }: (typeof rows)[number]) => (thing.type === "Key" ? 1000 : thing.value + (thing.isOnly ? 100 : 0)); // prettier-ignore
   const sorted = good.toSorted((a, b) => rank(b) - rank(a));
+  const pockets = sorted.flatMap((one): PocketRow[] => {
+    const person = people.get(one.page.address);
+    const carried = person?.carries.find(({ item }) => item.name === one.thing.name);
+    const pocket = carried && pocketOf(person!, carried);
+    return pocket ? [{ ...row(one), pocket }] : [];
+  });
   return {
-    pockets: sorted.filter(({ isWorn }) => !isWorn).map(row),
+    pockets,
+    fine: fineFor(pockets.map(({ pocket }) => pocket)),
     worn: sorted
       .filter(({ isWorn }) => isWorn)
       .slice(0, 6)
