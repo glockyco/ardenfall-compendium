@@ -1,7 +1,6 @@
 import type { CreatureDocument } from "../../../../pipeline/src/publish/document.ts";
 import { castUrl, lookOf } from "./cast.server.ts";
 import { creation } from "./character/creation.server.ts";
-import { PERK } from "./creatures.server.ts";
 import {
   creatures,
   factions,
@@ -81,14 +80,13 @@ function questParts(quest: Quest): Other[] {
   return parts;
 }
 
-/** What the attacks of a creature do and need, which its page explains. */
+/** What the attacks of a creature do, which its page explains. */
 const attacksIn = ({ forms }: CreatureDocument) =>
   toldIn(
     ...forms.flatMap(({ attacks }) =>
-      attacks.flatMap(({ applies, damageType, block }) => [
+      attacks.flatMap(({ applies, damageType }) => [
         ...applies.map(({ effect }) => effect),
         damageType ?? "",
-        block === "withPerk" ? PERK : "",
       ]),
     ),
   );

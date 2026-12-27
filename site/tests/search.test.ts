@@ -150,7 +150,6 @@ const searches: [query: string, first: string][] = [
   ["kimashi", "/creatures/kimashi"],
   ["how to beat kimashi", "/creatures/kimashi"],
   ["kill kimashi", "/creatures/kimashi"],
-  ["slicer and dicer", "/creatures/niko"],
   ["wet", "/creatures/red-ogobi"],
   ["treasured ogobi", "/creatures/treasured-ogobi"],
   ["mimic", "/creatures/treasured-ogobi"],
