@@ -45,8 +45,6 @@ export interface PlaceText {
     line: string;
     at: [x: number, y: number, z: number][];
   }>;
-  /** Where people are, by their address and the hour from which. */
-  hours?: Record<string, Record<number, string>>;
   houses?: House[];
   /** What a thief has to know here. */
   theft?: string;
@@ -77,37 +75,6 @@ export const places: Record<string, PlaceText> = {
         "Talk to Iago the Old, who is in front of his house from {hours}. He sends you to Hermit Yogek in Sinang Hollow.",
       "A Lantern for the Sea":
         "Talk to Chasa, who is on the beach until midnight. From {hours} she sits by the campfire. After the quest you can sleep in her house for free.",
-    },
-    // Hiamo and Zoa come to the campfire too. When they stop on the deck, the player stands in their way (sources.md).
-    hours: {
-      "iago-the-old": {
-        6: "Kneels in front of his house",
-        12: "Walks through the village",
-        18: "Sits at the campfire",
-        0: "In bed in his house",
-      },
-      chasa: {
-        6: "On the beach by the campfire",
-        18: "Plays music on the beach, east of the campfire",
-        0: "In bed in her house",
-      },
-      hiamo: {
-        6: "At her stall on the deck",
-        18: "Sits at the campfire",
-        0: "In bed in her house",
-      },
-      zoa: {
-        6: "At the corner of Hiamo's house",
-        18: "Plays music at the campfire",
-        0: "In bed in his house",
-      },
-      "delver-nisa": {
-        6: "Walks through the village",
-        12: "In front of Iago's house",
-        18: "Sits at the campfire",
-        0: "In bed in Iago's house",
-      },
-      mirk: { 6: "Walks around on the deck", 18: "Sits at the campfire", 0: "In bed in his house" },
     },
     houses: [
       {
@@ -142,32 +109,19 @@ export const places: Record<string, PlaceText> = {
       'The entrance to the Bubbledew Cavern, where you get the jellyfish for "A Lantern for the Sea", is at the western edge.',
     ],
     near: ["bisawa", "bubbledew-cavern"],
-    hours: {
-      "hermit-yogek": { 0: "At his camp on the west side" },
-      gekki: { 0: "At his camp just east of the pond" },
-    },
     things: {
       "mysterious-flower":
         "Needed for A Mysterious End. It grows underwater, at the back of the flooded cave below the pond.",
       "vine-of-chaos":
         "Needed for A Chaotic End. It grows in the red grass at the north end, where a Kimashi guards it.",
     },
-    helps: {
-      title: "Above the forest",
-      rows: [
-        {
-          id: "rock",
-          name: "Sun Kissed Chest",
-          line: "On a floating rock high above the ground. Drink a Potion of Standard Levitation below the rock and fly up. The chest only opens from 8:00 to 16:00.",
-          at: [[-241.2, 71.3, -1000.4]],
-        },
-      ],
-    },
     spots: {
       "-243,-1029": "In a chest at Yogek's camp",
       "-212,-973": "In a chest in the flooded cave below the pond",
       "-248,-940": "In a chest beside the Kimashi, at the north end",
       "-279,-978": "In a chest near the Bubbledew Cavern",
+      "-241,-1000":
+        "In the Sun Kissed Chest, on a floating rock high above the ground. Drink a Potion of Standard Levitation below the rock and fly up",
       "-247,-1022": "In two crates at Yogek's camp",
       "-245,-1027": "At Yogek's camp",
       "-265,-1022": "West of Yogek's camp",

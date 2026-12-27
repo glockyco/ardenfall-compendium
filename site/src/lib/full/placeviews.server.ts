@@ -6,6 +6,7 @@ import { islandsPath } from "#lib/guide/islands.ts";
 import { aboutIslands, endings, islands, order, places as told, type House, type PlaceText } from "../guide/places.ts"; // prettier-ignore
 import { castUrl, faceOf, isCutout, isGuard, isSure, lookOf } from "./cast.server.ts";
 import type { CardItem } from "./cards.ts";
+import { doingOf, seenDoing } from "./days.server.ts";
 import { creatures, interiorMaps, items, people, placeDocuments } from "./documents.server.ts";
 import type { Fact } from "./facts.ts";
 import { linked, type Piece } from "./links.ts";
@@ -250,7 +251,6 @@ export interface DayPart {
 }
 /** Where everyone is at each part of the day. */
 export function dayIn(address: string): DayPart[] {
-  const text = textAbout(address)?.hours ?? {};
   const own = [...people.values()].filter(
     ({ day }) =>
       day && day.parts.length > 1 && day.parts.every(({ place }) => place?.address === address),
@@ -261,8 +261,6 @@ export function dayIn(address: string): DayPart[] {
     title: `${clock(from)} to ${clock(DAY[(at + 1) % DAY.length]!)}`,
     rows: own.map(({ address: who, name, day }): PlaceRow => {
       const part = day!.parts.find((each) => from >= each.from && from < each.to)!;
-      const words = text[who];
-      const said = Object.entries(words ?? {}).filter(([hour]) => Number(hour) <= from && from < (part.to || 24)).at(-1)?.[1]; // prettier-ignore
       const { href, look } = personOf(who);
       return {
         id: `who-${who}`,
@@ -270,7 +268,7 @@ export function dayIn(address: string): DayPart[] {
         name,
         ...(href ? { href } : {}),
         ...(look ? { look } : {}),
-        lines: [[{ text: said ?? part.doing }]],
+        lines: [[{ text: doingOf(who, part) }]],
         spots: part.spot ? [{ ...part.spot, who }] : [],
       };
     }),
@@ -288,9 +286,8 @@ const hoursFor = (address: string, hour = 9) => {
   const part = people.get(address)?.day?.parts.find(({ from, to }) => from <= hour && to > hour);
   return part && part.to - part.from < 24 ? `${clock(part.from)} to ${clock(part.to)}` : null;
 };
-/** Such as `kneels in front of his house from 6:00 to 12:00`. */
-const whereabouts = (address: string, place: string) =>
-  textAbout(place)?.hours?.[address]?.[6] ?? textAbout(place)?.hours?.[address]?.[0];
+/** Such as `Kneels in front of his house`: by day, or all day long. */
+const whereabouts = (address: string) => seenDoing(address, 6) ?? seenDoing(address, 0);
 
 /** The quests that start here, with who to talk to and where they are. */
 export function startsIn(place: PlaceDocument): PlaceRow[] {
@@ -323,7 +320,7 @@ export function helpIn(place: PlaceDocument): PlaceRow[] {
       const own = page && personOf(page.address);
       const hours = page && hoursFor(page.address);
       const pays = own?.person.buys;
-      const there = page && whereabouts(page.address, place.address);
+      const there = page && whereabouts(page.address);
       return {
         id: `shop-${merchant}`,
         kind: "shops",
@@ -343,7 +340,7 @@ export function helpIn(place: PlaceDocument): PlaceRow[] {
   const services = place.people.filter(isSure).flatMap(({ page }): PlaceRow[] => {
     if (!page) return [];
     const { person, href, look } = personOf(page.address);
-    const there = whereabouts(page.address, place.address);
+    const there = whereabouts(page.address);
     return servicesOf(person).map(({ title, price, lines }, at) => {
       return {
         id: `service-${page.address}-${at}`,

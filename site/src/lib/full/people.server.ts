@@ -10,6 +10,7 @@ import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { castUrl, countOf, neededFor, doubtOf, lookOf, isGuard, isSure, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
 import { homesOf, pointsOf, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
+import { seenDoing } from "./days.server.ts";
 import { items, people, placeDocuments, worldMap } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { kindOf, kinds } from "./kinds.ts";
@@ -342,13 +343,14 @@ export function hoursOf(person: PersonDocument): Hour[] {
   const only = day.parts.every(({ place }) => place?.address === first.place?.address);
   // The day of a reader begins when most people get up.
   return joined
+    .map((part) => ({ ...part, seen: seenDoing(person.address, part.from) }))
     .map((part) =>
       joined.length > 1 && part.from < 6
         ? { ...part, from: part.from + 24, to: part.to + 24 }
         : part,
     ) // prettier-ignore
     .toSorted((a, b) => a.from - b.from)
-    .map(({ from, to, act, doing, place, spot, ground, round }, at) => {
+    .map(({ from, to, act, doing, seen, place, spot, ground, round }, at) => {
       const isMapped = place !== null && spot !== null;
       const spots = isMapped ? spotsAt([spot], place.address) : [];
       // In an interior without a map, the mark stands at the way into it.
@@ -357,7 +359,7 @@ export function hoursOf(person: PersonDocument): Hour[] {
       return {
         id: `hour-${at}`,
         kind: actId(act),
-        name: isOutside(person, spot, act) ? `${doing} outside the house` : doing,
+        name: seen ?? (isOutside(person, spot, act) ? `${doing} outside the house` : doing),
         label: value.replace(/^m/, "M"),
         value: value.replace(/^m/, "M"),
         from,
