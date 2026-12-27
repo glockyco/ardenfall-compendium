@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "slate-of-fling",
-  "name": "Slate of Fling",
+  "name": "Slate of Lesser Fling",
   "addition": null,
-  "alsoCalled": [
-    "Slate of Lesser Fling"
-  ],
+  "alsoCalled": [],
   "type": "Alteration Magic Slate",
   "icon": {
     "sha256": "9a150dece90cb5ebcb148711b9cb12ff93762c33f1f6494291a3d17fc4452c32",
     "tint": null
   },
   "easiest": {
-    "text": "Hiamo sells Slate of Lesser Fling for 62 Diyuul in Bisawa, but only has it about 49% of the time.",
-    "version": "Slate of Lesser Fling",
+    "text": "Hiamo sells it for 62 Diyuul in Bisawa, but only has it about 49% of the time.",
+    "version": null,
     "kind": "shop",
     "page": {
       "kind": "person",
@@ -60,6 +58,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 21,
+        "manaNeeded": 39,
         "cooldown": 3,
         "attribute": "Intelligence",
         "skill": {
@@ -87,8 +86,7 @@
             "name": "Fling",
             "address": "fling"
           }
-        ],
-        "manaNeeded": 39
+        ]
       },
       "sources": [
         {
@@ -440,6 +438,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

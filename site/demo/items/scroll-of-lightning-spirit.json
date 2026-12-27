@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "scroll-of-lightning-spirit",
-  "name": "Scroll of Lightning Spirit",
+  "name": "Scroll of Greater Lightning Spirit",
   "addition": null,
-  "alsoCalled": [
-    "Scroll of Greater Lightning Spirit"
-  ],
+  "alsoCalled": [],
   "type": "Elemental Magic Scroll",
   "icon": {
     "sha256": "c0ba9fddca1120ca63975c7decf8a573f3ff6a0627831f74f8975116ddf04a9f",
     "tint": "#fff188ff"
   },
   "easiest": {
-    "text": "Scroll of Greater Lightning Spirit lies in Katsowa Coastal Cavern.",
-    "version": "Scroll of Greater Lightning Spirit",
+    "text": "It lies in Katsowa Coastal Cavern.",
+    "version": null,
     "kind": "lying",
     "page": null,
     "place": {
@@ -51,6 +49,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 18,
+        "manaNeeded": 31,
         "cooldown": 10,
         "attribute": "Intelligence",
         "skill": {
@@ -78,8 +77,7 @@
             "name": "Lightning Spirit",
             "address": "lightning-spirit"
           }
-        ],
-        "manaNeeded": 31
+        ]
       },
       "sources": [
         {
@@ -92,7 +90,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -343,6 +341,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

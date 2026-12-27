@@ -10,7 +10,7 @@
     "tint": "#ddd976ff"
   },
   "easiest": {
-    "text": "There is a 30% chance to find it in one of the 2 chests in Sinang Hollow.",
+    "text": "There is a 48% chance to find it in the 3 chests in Sinang Hollow.",
     "version": null,
     "kind": "container",
     "page": null,
@@ -26,7 +26,7 @@
         "from": 0.07143,
         "to": 0.25
       },
-      "any": 0.3036
+      "any": 0.4777
     },
     "condition": null
   },
@@ -54,6 +54,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": null,
@@ -66,8 +67,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -629,7 +629,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -684,6 +684,18 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
         }
       ],
       "withoutSource": null,

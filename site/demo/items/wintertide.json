@@ -58,6 +58,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": "Agility",
         "skill": {
@@ -128,8 +129,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -184,6 +184,18 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
         }
       ],
       "withoutSource": null,

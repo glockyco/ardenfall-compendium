@@ -10,7 +10,7 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "Gekki gives them to you near the start of the game if you have the Vagabond trait.",
+    "text": "Gekki gives them to you on the beach where you start if you have the Vagabond trait.",
     "version": null,
     "kind": "gift",
     "page": {
@@ -20,7 +20,7 @@
     },
     "place": {
       "kind": "place",
-      "name": "Near the start of the game",
+      "name": "On the beach where you start",
       "address": "bisawa"
     },
     "price": null,
@@ -61,6 +61,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": null,
@@ -79,8 +80,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -92,7 +92,7 @@
             "address": "gekki"
           },
           "place": {
-            "name": "Near the start of the game",
+            "name": "On the beach where you start",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -136,7 +136,7 @@
             "address": "gekki"
           },
           "place": {
-            "name": "Near the start of the game",
+            "name": "On the beach where you start",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -170,6 +170,18 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
         }
       ],
       "withoutSource": null,

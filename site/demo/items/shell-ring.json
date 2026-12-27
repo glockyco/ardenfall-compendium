@@ -14,7 +14,7 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "Gekki sells it for 31 Diyuul in Sinang Hollow after you talk to him near the start of the game, but only has it about 63% of the time.",
+    "text": "Gekki sells it for 31 Diyuul in Sinang Hollow after you talk to him on the beach where you start, but only has it about 63% of the time.",
     "version": null,
     "kind": "shop",
     "page": {
@@ -38,7 +38,7 @@
     },
     "condition": {
       "kind": "later",
-      "text": "Moves here after you talk to him near the start of the game.",
+      "text": "Moves here after you talk to him on the beach where you start.",
       "short": "After you talk to him",
       "items": [],
       "factions": [],
@@ -70,6 +70,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": null,
@@ -82,8 +83,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -125,7 +125,7 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after you talk to him near the start of the game.",
+              "text": "Moves here after you talk to him on the beach where you start.",
               "short": "After you talk to him",
               "items": [],
               "factions": [],
@@ -324,7 +324,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -381,6 +381,18 @@
           "recipe": null
         }
       ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        }
+      ],
       "withoutSource": null,
       "unconfirmed": null
     },
@@ -407,6 +419,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": null,
@@ -442,8 +455,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -485,7 +497,7 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after you talk to him near the start of the game.",
+              "text": "Moves here after you talk to him on the beach where you start.",
               "short": "After you talk to him",
               "items": [],
               "factions": [],
@@ -684,7 +696,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -952,6 +964,18 @@
           "recipe": null
         }
       ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        }
+      ],
       "withoutSource": null,
       "unconfirmed": null
     },
@@ -978,6 +1002,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": null,
@@ -1013,8 +1038,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -1056,7 +1080,7 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after you talk to him near the start of the game.",
+              "text": "Moves here after you talk to him on the beach where you start.",
               "short": "After you talk to him",
               "items": [],
               "factions": [],
@@ -1255,7 +1279,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -1523,6 +1547,18 @@
           "recipe": null
         }
       ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        }
+      ],
       "withoutSource": null,
       "unconfirmed": null
     },
@@ -1549,6 +1585,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": null,
@@ -1584,8 +1621,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -1682,7 +1718,7 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after you talk to him near the start of the game.",
+              "text": "Moves here after you talk to him on the beach where you start.",
               "short": "After you talk to him",
               "items": [],
               "factions": [],
@@ -1881,7 +1917,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -2147,6 +2183,18 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
         }
       ],
       "withoutSource": null,

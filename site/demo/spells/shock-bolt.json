@@ -59,6 +59,7 @@
         }
       ],
       "manaCost": 39,
+      "manaNeeded": null,
       "cooldown": 0.8,
       "minimumSkill": null,
       "source": {
@@ -126,8 +127,7 @@
         }
       },
       "summons": null,
-      "unconfirmed": null,
-      "manaNeeded": null
+      "unconfirmed": null
     }
   ],
   "unconfirmed": null

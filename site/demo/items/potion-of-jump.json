@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "potion-of-jump",
-  "name": "Potion of Jump",
+  "name": "Potion of Standard Jump",
   "addition": null,
-  "alsoCalled": [
-    "Potion of Standard Jump"
-  ],
+  "alsoCalled": [],
   "type": "Potion",
   "icon": {
     "sha256": "c44f4382781a87733a6d5d64bebf99a426b696bf708c09d86d8b43bb9a974546",
     "tint": "#c8fa5dff"
   },
   "easiest": {
-    "text": "There is a 36% chance to find Potion of Standard Jump in one of the 2 crates in Sinang Hollow.",
-    "version": "Potion of Standard Jump",
+    "text": "There is a 37% chance to find it in the 2 crates and the chest in Sinang Hollow.",
+    "version": null,
     "kind": "container",
     "page": null,
     "place": {
@@ -25,10 +23,10 @@
     "chance": {
       "kind": "chance",
       "each": {
-        "from": 0.2,
+        "from": 0.009524,
         "to": 0.2
       },
-      "any": 0.36
+      "any": 0.3661
     },
     "condition": null
   },
@@ -56,6 +54,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": {
@@ -104,8 +103,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -647,7 +645,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -702,6 +700,23 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
         }
       ],
       "withoutSource": null,

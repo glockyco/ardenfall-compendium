@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "potion-of-enhance-stealth",
-  "name": "Potion of Enhance Stealth",
+  "name": "Potion of Lesser Enhance Stealth",
   "addition": null,
-  "alsoCalled": [
-    "Potion of Lesser Enhance Stealth"
-  ],
+  "alsoCalled": [],
   "type": "Potion",
   "icon": {
     "sha256": "11c11702513a370acbd400ef804a29bc197170a8c7947be11d221300b9b13d67",
     "tint": "#afff86ff"
   },
   "easiest": {
-    "text": "Gekki sells Potion of Lesser Enhance Stealth for 31 Diyuul in Sinang Hollow after you talk to him near the start of the game, but only has it about 48% of the time.",
-    "version": "Potion of Lesser Enhance Stealth",
+    "text": "Gekki sells it for 31 Diyuul in Sinang Hollow after you talk to him on the beach where you start, but only has it about 48% of the time.",
+    "version": null,
     "kind": "shop",
     "page": {
       "kind": "person",
@@ -36,7 +34,7 @@
     },
     "condition": {
       "kind": "later",
-      "text": "Moves here after you talk to him near the start of the game.",
+      "text": "Moves here after you talk to him on the beach where you start.",
       "short": "After you talk to him",
       "items": [],
       "factions": [],
@@ -68,6 +66,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": {
@@ -137,8 +136,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -180,7 +178,7 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after you talk to him near the start of the game.",
+              "text": "Moves here after you talk to him on the beach where you start.",
               "short": "After you talk to him",
               "items": [],
               "factions": [],
@@ -189,6 +187,23 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
         }
       ],
       "withoutSource": null,

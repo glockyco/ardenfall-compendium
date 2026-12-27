@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "slate-of-ice-spike",
-  "name": "Slate of Ice Spike",
+  "name": "Slate of Lesser Ice Spike",
   "addition": null,
-  "alsoCalled": [
-    "Slate of Lesser Ice Spike"
-  ],
+  "alsoCalled": [],
   "type": "Elemental Magic Slate",
   "icon": {
     "sha256": "2d243ba23e4900b1001432e88bafbcdaee900384fc00fb60a0c4dd4335df87ea",
     "tint": "#72cfffff"
   },
   "easiest": {
-    "text": "Hiamo sells Slate of Lesser Ice Spike for 62 Diyuul in Bisawa, but only has it about 53% of the time.",
-    "version": "Slate of Lesser Ice Spike",
+    "text": "Hiamo sells it for 62 Diyuul in Bisawa, but only has it about 53% of the time.",
+    "version": null,
     "kind": "shop",
     "page": {
       "kind": "person",
@@ -60,6 +58,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 25,
+        "manaNeeded": null,
         "cooldown": 4,
         "attribute": "Intelligence",
         "skill": {
@@ -122,8 +121,7 @@
             "name": "Ice Spike",
             "address": "ice-spike"
           }
-        ],
-        "manaNeeded": null
+        ]
       },
       "sources": [
         {
@@ -264,6 +262,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

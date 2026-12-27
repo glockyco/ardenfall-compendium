@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "slate-of-fortify-charisma",
-  "name": "Slate of Fortify Charisma",
+  "name": "Slate of Lesser Fortify Charisma",
   "addition": null,
-  "alsoCalled": [
-    "Slate of Lesser Fortify Charisma"
-  ],
+  "alsoCalled": [],
   "type": "Alteration Magic Slate",
   "icon": {
     "sha256": "fe7409bbe949c7d10a5f663f0a2ce898599cefb0899256e53c235abde76f5b2b",
     "tint": "#99ff88ff"
   },
   "easiest": {
-    "text": "There is a 4% chance to find Slate of Lesser Fortify Charisma in a chest in Bubbledew Cavern from 20:00 to 4:00.",
-    "version": "Slate of Lesser Fortify Charisma",
+    "text": "There is a 7% chance to find it in the 2 chests in Bubbledew Cavern.",
+    "version": null,
     "kind": "container",
     "page": null,
     "place": {
@@ -28,17 +26,9 @@
         "from": 0.03571,
         "to": 0.03571
       },
-      "any": 0.03571
+      "any": 0.07014
     },
-    "condition": {
-      "kind": "appears",
-      "text": "Available from 20:00 to 4:00.",
-      "short": "20:00 to 4:00",
-      "items": [],
-      "factions": [],
-      "quests": [],
-      "people": []
-    }
+    "condition": null
   },
   "versions": [
     {
@@ -64,6 +54,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 27,
+        "manaNeeded": null,
         "cooldown": 4,
         "attribute": "Intelligence",
         "skill": {
@@ -132,8 +123,7 @@
             "name": "Fortify Charisma",
             "address": "fortify-charisma"
           }
-        ],
-        "manaNeeded": null
+        ]
       },
       "sources": [
         {
@@ -346,6 +336,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

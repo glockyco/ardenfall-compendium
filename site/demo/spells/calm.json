@@ -48,6 +48,7 @@
         }
       ],
       "manaCost": 27,
+      "manaNeeded": null,
       "cooldown": 4,
       "minimumSkill": 5,
       "source": {
@@ -89,7 +90,7 @@
         "conditions": [
           {
             "kind": "later",
-            "text": "Moves here after you talk to him near the start of the game.",
+            "text": "Moves here after you talk to him on the beach where you start.",
             "short": "After you talk to him",
             "items": [],
             "factions": [],
@@ -100,7 +101,7 @@
         "recipe": null
       },
       "way": {
-        "text": "Gekki sells it for 62 Diyuul in Sinang Hollow after you talk to him near the start of the game, but only has it about 70% of the time.",
+        "text": "Gekki sells it for 62 Diyuul in Sinang Hollow after you talk to him on the beach where you start, but only has it about 70% of the time.",
         "version": null,
         "kind": "shop",
         "page": {
@@ -124,7 +125,7 @@
         },
         "condition": {
           "kind": "later",
-          "text": "Moves here after you talk to him near the start of the game.",
+          "text": "Moves here after you talk to him on the beach where you start.",
           "short": "After you talk to him",
           "items": [],
           "factions": [],
@@ -133,8 +134,7 @@
         }
       },
       "summons": null,
-      "unconfirmed": null,
-      "manaNeeded": null
+      "unconfirmed": null
     },
     {
       "item": {
@@ -174,6 +174,7 @@
         }
       ],
       "manaCost": 21,
+      "manaNeeded": 31,
       "cooldown": 4,
       "minimumSkill": null,
       "source": {
@@ -223,8 +224,7 @@
         "condition": null
       },
       "summons": null,
-      "unconfirmed": null,
-      "manaNeeded": 31
+      "unconfirmed": null
     }
   ],
   "unconfirmed": null

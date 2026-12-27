@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "stave-of-firebolt",
-  "name": "Stave of Firebolt",
+  "name": "Stave of Lesser Firebolt",
   "addition": null,
-  "alsoCalled": [
-    "Stave of Lesser Firebolt"
-  ],
+  "alsoCalled": [],
   "type": "Elemental Magic Stave",
   "icon": {
     "sha256": "93c41f16612988fd7c1ca9be9347680c23b0cecf1888e57f121e0ec1f23f5815",
     "tint": "#ff845fff"
   },
   "easiest": {
-    "text": "Stave of Lesser Firebolt lies in Bisawa, but taking it is theft.",
-    "version": "Stave of Lesser Firebolt",
+    "text": "It lies in Bisawa, but taking it is theft.",
+    "version": null,
     "kind": "lying",
     "page": null,
     "place": {
@@ -59,6 +57,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 39,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": "Intelligence",
         "skill": {
@@ -161,8 +160,7 @@
             "name": "Firebolt",
             "address": "firebolt"
           }
-        ],
-        "manaNeeded": null
+        ]
       },
       "sources": [
         {
@@ -505,6 +503,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

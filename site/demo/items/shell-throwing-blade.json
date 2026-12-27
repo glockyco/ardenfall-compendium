@@ -1,0 +1,193 @@
+{
+  "kind": "item",
+  "address": "shell-throwing-blade",
+  "name": "Shell Throwing Blade",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Throwing Blade",
+  "icon": {
+    "sha256": "5e9a0d408dc5c6bf0c882637879490fe604b4e066a41889423793550159b8a41",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": {
+    "text": "There is a 25% chance to find it in the Sun Kissed Chest in Sinang Hollow. Fly up with a Potion of Standard Levitation.",
+    "version": null,
+    "kind": "container",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Sinang Hollow",
+      "address": "sinang-hollow"
+    },
+    "price": null,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.25,
+        "to": 0.25
+      },
+      "any": 0.25
+    },
+    "condition": {
+      "kind": "way",
+      "text": "Fly up with a Potion of Standard Levitation.",
+      "short": "Fly up with a Potion of Standard Levitation",
+      "items": [
+        {
+          "name": "Potion of Standard Levitation",
+          "address": "potion-of-levitation"
+        }
+      ],
+      "factions": [],
+      "quests": [],
+      "people": []
+    }
+  },
+  "versions": [
+    {
+      "name": "Shell Throwing Blade",
+      "label": null,
+      "icon": {
+        "sha256": "5e9a0d408dc5c6bf0c882637879490fe604b4e066a41889423793550159b8a41",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A slow-flying weapon that can be reused",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 3,
+        "weight": 0.1,
+        "damage": 20,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "thrown",
+          "attribute": "agility",
+          "skill": "marksman",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
+        "addedMana": null,
+        "manaCost": null,
+        "manaNeeded": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Marksman",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Bleed chance",
+            "value": "100%",
+            "note": "2.5 damage over 1.5 s"
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5 times the damage",
+            "note": null
+          },
+          {
+            "label": "Chance to pick it up again",
+            "value": "100%",
+            "note": null
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Sun Kissed Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -241.2,
+              "y": 71.3,
+              "z": -1000.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 3,
+            "to": 5
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.25,
+              "to": 0.25
+            },
+            "any": 0.25
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "appears",
+              "text": "Available from 8:00 to 16:00.",
+              "short": "8:00 to 16:00",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "way",
+              "text": "Fly up with a Potion of Standard Levitation.",
+              "short": "Fly up with a Potion of Standard Levitation",
+              "items": [
+                {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

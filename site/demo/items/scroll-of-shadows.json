@@ -58,6 +58,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 21,
+        "manaNeeded": 31,
         "cooldown": 4,
         "attribute": "Intelligence",
         "skill": {
@@ -119,8 +120,7 @@
             "name": "Shroud",
             "address": "shroud"
           }
-        ],
-        "manaNeeded": 31
+        ]
       },
       "sources": [
         {
@@ -382,6 +382,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

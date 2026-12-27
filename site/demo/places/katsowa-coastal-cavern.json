@@ -5,11 +5,11 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": true,
-  "opening": "There are entrances in Bisawa and near the start of the game.",
+  "opening": "There are entrances in Bisawa and on the beach where you start.",
   "region": null,
   "centre": null,
   "places": [],
-  "access": "2 entrances, from Bisawa and near the start of the game.",
+  "access": "2 entrances, from Bisawa and the beach where you start.",
   "ways": [
     {
       "to": {
@@ -43,7 +43,7 @@
     {
       "to": {
         "kind": "place",
-        "name": "Near the start of the game",
+        "name": "On the beach where you start",
         "address": "bisawa"
       },
       "where": null,

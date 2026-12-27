@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "scroll-of-ice-spike",
-  "name": "Scroll of Ice Spike",
+  "name": "Scroll of Standard Ice Spike",
   "addition": null,
-  "alsoCalled": [
-    "Scroll of Standard Ice Spike"
-  ],
+  "alsoCalled": [],
   "type": "Elemental Magic Scroll",
   "icon": {
     "sha256": "2d243ba23e4900b1001432e88bafbcdaee900384fc00fb60a0c4dd4335df87ea",
     "tint": "#72cfffff"
   },
   "easiest": {
-    "text": "Scroll of Standard Ice Spike lies in Katsowa Coastal Cavern.",
-    "version": "Scroll of Standard Ice Spike",
+    "text": "It lies in Katsowa Coastal Cavern.",
+    "version": null,
     "kind": "lying",
     "page": null,
     "place": {
@@ -51,6 +49,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 20,
+        "manaNeeded": 28,
         "cooldown": 4,
         "attribute": "Intelligence",
         "skill": {
@@ -113,8 +112,7 @@
             "name": "Ice Spike",
             "address": "ice-spike"
           }
-        ],
-        "manaNeeded": 28
+        ]
       },
       "sources": [
         {
@@ -127,7 +125,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -378,6 +376,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

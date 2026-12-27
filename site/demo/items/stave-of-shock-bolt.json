@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "stave-of-shock-bolt",
-  "name": "Stave of Shock Bolt",
+  "name": "Stave of Lesser Shock Bolt",
   "addition": null,
-  "alsoCalled": [
-    "Stave of Lesser Shock Bolt"
-  ],
+  "alsoCalled": [],
   "type": "Elemental Magic Stave",
   "icon": {
     "sha256": "9377d95185534ba90a10c148fadd016c3858dabee717c2a0c7b9202122f8b1fc",
     "tint": "#fff188ff"
   },
   "easiest": {
-    "text": "Stave of Lesser Shock Bolt lies on the floating island northeast of Bisawa. Unblock the vent in Bisawa and ride a bubble up.",
-    "version": "Stave of Lesser Shock Bolt",
+    "text": "It lies on the floating island northeast of Bisawa. Unblock the vent in Bisawa and ride a bubble up.",
+    "version": null,
     "kind": "lying",
     "page": null,
     "place": {
@@ -59,6 +57,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 39,
+        "manaNeeded": null,
         "cooldown": 0.8,
         "attribute": "Intelligence",
         "skill": {
@@ -174,8 +173,7 @@
             "name": "Shock Wave",
             "address": "shock-wave"
           }
-        ],
-        "manaNeeded": null
+        ]
       },
       "sources": [
         {
@@ -518,6 +516,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

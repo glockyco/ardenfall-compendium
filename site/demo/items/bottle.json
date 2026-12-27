@@ -10,7 +10,7 @@
     "tint": "#ddd976ff"
   },
   "easiest": {
-    "text": "There is a 36% chance to find it in one of the 10 crates in Katsowa Coastal Cavern.",
+    "text": "There is a 46% chance to find it in the 10 crates, 2 barrels and 2 baskets in Katsowa Coastal Cavern.",
     "version": null,
     "kind": "container",
     "page": null,
@@ -26,7 +26,7 @@
         "from": 0.04348,
         "to": 0.04348
       },
-      "any": 0.3589
+      "any": 0.4633
     },
     "condition": null
   },
@@ -54,6 +54,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": null,
@@ -66,8 +67,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -80,7 +80,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -326,7 +326,7 @@
           "from": "Barrel",
           "page": null,
           "place": {
-            "name": "Near the start of the game",
+            "name": "On the beach where you start",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -366,7 +366,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -428,7 +428,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -769,6 +769,18 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
         }
       ],
       "withoutSource": null,

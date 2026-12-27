@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "dunokuno-drop",
-  "name": "Dunokuno Drop",
+  "name": "Dunokuno Drop Low",
   "addition": null,
-  "alsoCalled": [
-    "Dunokuno Drop Low"
-  ],
+  "alsoCalled": [],
   "type": "Ingredient",
   "icon": {
     "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
     "tint": "#ddd976ff"
   },
   "easiest": {
-    "text": "The Dunokuno in Katsowa Coastal Cavern drops Dunokuno Drop Low when killed.",
-    "version": "Dunokuno Drop Low",
+    "text": "The Dunokuno in Katsowa Coastal Cavern drops it when killed.",
+    "version": null,
     "kind": "creature",
     "page": {
       "kind": "creature",
@@ -55,6 +53,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": null,
@@ -67,8 +66,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -85,7 +83,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -240,6 +238,18 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
         }
       ],
       "withoutSource": null,

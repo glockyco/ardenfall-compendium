@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "slate-of-summon-lyken",
-  "name": "Slate of Summon Lyken",
+  "name": "Slate of Lesser Summon Lyken",
   "addition": null,
-  "alsoCalled": [
-    "Slate of Lesser Summon Lyken"
-  ],
+  "alsoCalled": [],
   "type": "Conjuring Magic Slate",
   "icon": {
     "sha256": "0b0328c2902bd555ef0edff64b198713a556824cbe3d5967992ac8675d400e08",
     "tint": null
   },
   "easiest": {
-    "text": "There is a 7% chance to find Slate of Lesser Summon Lyken in a chest in Sinang Hollow from 20:00 to 4:00.",
-    "version": "Slate of Lesser Summon Lyken",
+    "text": "There is a 7% chance to find it in a chest in Sinang Hollow from 20:00 to 4:00.",
+    "version": null,
     "kind": "container",
     "page": null,
     "place": {
@@ -64,6 +62,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 31,
+        "manaNeeded": null,
         "cooldown": 15,
         "attribute": "Intelligence",
         "skill": {
@@ -121,8 +120,7 @@
             "name": "Summon Lyken",
             "address": "summon-lyken"
           }
-        ],
-        "manaNeeded": null
+        ]
       },
       "sources": [
         {
@@ -214,6 +212,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

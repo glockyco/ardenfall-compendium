@@ -57,6 +57,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 31,
+        "manaNeeded": 40,
         "cooldown": 4,
         "attribute": "Intelligence",
         "skill": {
@@ -108,8 +109,7 @@
             "name": "Fear",
             "address": "fear"
           }
-        ],
-        "manaNeeded": 40
+        ]
       },
       "sources": [
         {
@@ -151,6 +151,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

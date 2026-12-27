@@ -10,13 +10,13 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "It is in a barrel near the start of the game.",
+    "text": "It is in a barrel on the beach where you start.",
     "version": null,
     "kind": "container",
     "page": null,
     "place": {
       "kind": "place",
-      "name": "Near the start of the game",
+      "name": "On the beach where you start",
       "address": "bisawa"
     },
     "price": null,
@@ -49,6 +49,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": null,
@@ -61,8 +62,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -70,7 +70,7 @@
           "from": "Barrel",
           "page": null,
           "place": {
-            "name": "Near the start of the game",
+            "name": "On the beach where you start",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -187,6 +187,18 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
         }
       ],
       "withoutSource": null,

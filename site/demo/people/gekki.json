@@ -6,7 +6,7 @@
     {
       "place": {
         "kind": "place",
-        "name": "Near the start of the game",
+        "name": "On the beach where you start",
         "address": "bisawa"
       },
       "spots": [
@@ -54,7 +54,7 @@
       "conditions": [
         {
           "kind": "later",
-          "text": "Moves here after you talk to him near the start of the game.",
+          "text": "Moves here after you talk to him on the beach where you start.",
           "short": "After you talk to him",
           "items": [],
           "factions": [],
@@ -78,7 +78,7 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "Gekki sells jewelry, slates, potions and more in Sinang Hollow after you talk to him near the start of the game.",
+  "opening": "Gekki sells jewelry, slates, potions and more in Sinang Hollow after you talk to him on the beach where you start.",
   "race": "Karu Elf",
   "gender": "Male",
   "age": "Adult",
@@ -794,7 +794,7 @@
         "doing": "Walks around",
         "place": {
           "kind": "place",
-          "name": "Near the start of the game",
+          "name": "On the beach where you start",
           "address": "bisawa"
         },
         "spot": {

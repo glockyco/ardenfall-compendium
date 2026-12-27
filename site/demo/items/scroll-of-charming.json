@@ -10,13 +10,13 @@
     "tint": "#88ffacff"
   },
   "easiest": {
-    "text": "It is in Gekki's Cache near the start of the game.",
+    "text": "It is in Gekki's Cache on the beach where you start.",
     "version": null,
     "kind": "container",
     "page": null,
     "place": {
       "kind": "place",
-      "name": "Near the start of the game",
+      "name": "On the beach where you start",
       "address": "bisawa"
     },
     "price": null,
@@ -49,6 +49,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 24,
+        "manaNeeded": 76,
         "cooldown": 4,
         "attribute": "Intelligence",
         "skill": {
@@ -110,8 +111,7 @@
             "name": "Charm",
             "address": "charm"
           }
-        ],
-        "manaNeeded": 76
+        ]
       },
       "sources": [
         {
@@ -119,7 +119,7 @@
           "from": "Gekki's Cache",
           "page": null,
           "place": {
-            "name": "Near the start of the game",
+            "name": "On the beach where you start",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -443,6 +443,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

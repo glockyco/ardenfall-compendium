@@ -64,7 +64,7 @@
       "conditions": [
         {
           "kind": "later",
-          "text": "Moves here after you talk to him near the start of the game.",
+          "text": "Moves here after you talk to him on the beach where you start.",
           "short": "After you talk to him",
           "items": [],
           "factions": [],
@@ -306,7 +306,7 @@
       "conditions": [
         {
           "kind": "later",
-          "text": "Moves here after you talk to him near the start of the game.",
+          "text": "Moves here after you talk to him on the beach where you start.",
           "short": "After you talk to him",
           "items": [],
           "factions": [],
@@ -404,6 +404,133 @@
         }
       ],
       "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Light Cuirass",
+        "address": "light-cuirass"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 50,
+      "kind": "container",
+      "from": "Sun Kissed Chest",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -241.2,
+          "y": 71.3,
+          "z": -1000.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "Available from 8:00 to 16:00.",
+          "short": "8:00 to 16:00",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "way",
+          "text": "Fly up with a Potion of Standard Levitation.",
+          "short": "Fly up with a Potion of Standard Levitation",
+          "items": [
+            {
+              "name": "Potion of Standard Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Tsaru Root Longbow",
+        "address": "tsaru-root-longbow"
+      },
+      "version": null,
+      "type": "Longbow",
+      "value": 30,
+      "kind": "container",
+      "from": "Sun Kissed Chest",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -241.2,
+          "y": 71.3,
+          "z": -1000.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "Available from 8:00 to 16:00.",
+          "short": "8:00 to 16:00",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "way",
+          "text": "Fly up with a Potion of Standard Levitation.",
+          "short": "Fly up with a Potion of Standard Levitation",
+          "items": [
+            {
+              "name": "Potion of Standard Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
       "more": 0,
       "reasons": [
         {
@@ -1019,6 +1146,44 @@
         }
       ],
       "conditions": []
+    },
+    {
+      "name": "Sun Kissed Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -241.2,
+          "y": 71.3,
+          "z": -1000.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "Available from 8:00 to 16:00.",
+          "short": "8:00 to 16:00",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "way",
+          "text": "Fly up with a Potion of Standard Levitation.",
+          "short": "Fly up with a Potion of Standard Levitation",
+          "items": [
+            {
+              "name": "Potion of Standard Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
     }
   ],
   "nothing": null,

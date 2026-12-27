@@ -1,24 +1,22 @@
 {
   "kind": "item",
   "address": "potion-of-restore-health",
-  "name": "Potion of Restore Health",
+  "name": "Potion of Lesser Restore Health",
   "addition": null,
-  "alsoCalled": [
-    "Potion of Lesser Restore Health"
-  ],
+  "alsoCalled": [],
   "type": "Potion",
   "icon": {
     "sha256": "fcef36857c1e8703aebd974245c21772becf7b0da1eae3813d9f7c0ad8a5031b",
     "tint": "#ff7979ff"
   },
   "easiest": {
-    "text": "Potion of Lesser Restore Health is in Gekki's Cache near the start of the game.",
-    "version": "Potion of Lesser Restore Health",
+    "text": "It is in Gekki's Cache on the beach where you start.",
+    "version": null,
     "kind": "container",
     "page": null,
     "place": {
       "kind": "place",
-      "name": "Near the start of the game",
+      "name": "On the beach where you start",
       "address": "bisawa"
     },
     "price": null,
@@ -51,6 +49,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": {
@@ -99,8 +98,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -108,7 +106,7 @@
           "from": "Gekki's Cache",
           "page": null,
           "place": {
-            "name": "Near the start of the game",
+            "name": "On the beach where you start",
             "address": "bisawa",
             "region": null,
             "entrances": []
@@ -143,7 +141,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -230,7 +228,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -281,7 +279,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -954,7 +952,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -1009,6 +1007,23 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
         }
       ],
       "withoutSource": null,

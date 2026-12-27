@@ -10,7 +10,7 @@
     "tint": null
   },
   "easiest": {
-    "text": "There is a 20% chance to find it in a chest in Bubbledew Cavern from 20:00 to 4:00.",
+    "text": "There is a 36% chance to find it in the 2 chests in Bubbledew Cavern.",
     "version": null,
     "kind": "container",
     "page": null,
@@ -26,17 +26,9 @@
         "from": 0.2,
         "to": 0.2
       },
-      "any": 0.2
+      "any": 0.36
     },
-    "condition": {
-      "kind": "appears",
-      "text": "Available from 20:00 to 4:00.",
-      "short": "20:00 to 4:00",
-      "items": [],
-      "factions": [],
-      "quests": [],
-      "people": []
-    }
+    "condition": null
   },
   "versions": [
     {
@@ -62,6 +54,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": {
@@ -100,8 +93,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -314,6 +306,23 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
         }
       ],
       "withoutSource": null,

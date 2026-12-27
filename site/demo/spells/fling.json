@@ -25,6 +25,7 @@
         }
       ],
       "manaCost": 21,
+      "manaNeeded": 39,
       "cooldown": 3,
       "minimumSkill": 5,
       "source": {
@@ -102,8 +103,7 @@
         "condition": null
       },
       "summons": null,
-      "unconfirmed": null,
-      "manaNeeded": 39
+      "unconfirmed": null
     },
     {
       "item": {
@@ -120,6 +120,7 @@
         }
       ],
       "manaCost": 14,
+      "manaNeeded": 45,
       "cooldown": 3,
       "minimumSkill": null,
       "source": {
@@ -179,7 +180,7 @@
         "recipe": null
       },
       "way": {
-        "text": "There is less than a 1% chance to find it in a chest in Bubbledew Cavern from 20:00 to 4:00.",
+        "text": "There is a 2% chance to find it in the 2 chests in Bubbledew Cavern.",
         "version": null,
         "kind": "container",
         "page": null,
@@ -195,21 +196,12 @@
             "from": 0.007937,
             "to": 0.007937
           },
-          "any": 0.007937
+          "any": 0.01581
         },
-        "condition": {
-          "kind": "appears",
-          "text": "Available from 20:00 to 4:00.",
-          "short": "20:00 to 4:00",
-          "items": [],
-          "factions": [],
-          "quests": [],
-          "people": []
-        }
+        "condition": null
       },
       "summons": null,
-      "unconfirmed": null,
-      "manaNeeded": 45
+      "unconfirmed": null
     },
     {
       "item": {
@@ -226,6 +218,7 @@
         }
       ],
       "manaCost": 16,
+      "manaNeeded": 60,
       "cooldown": 3,
       "minimumSkill": null,
       "source": {
@@ -293,8 +286,7 @@
         }
       },
       "summons": null,
-      "unconfirmed": null,
-      "manaNeeded": 60
+      "unconfirmed": null
     }
   ],
   "unconfirmed": null

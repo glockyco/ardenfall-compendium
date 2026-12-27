@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "scroll-of-summon-ogobi",
-  "name": "Scroll of Summon Ogobi",
+  "name": "Scroll of Lesser Summon Ogobi",
   "addition": null,
-  "alsoCalled": [
-    "Scroll of Lesser Summon Ogobi"
-  ],
+  "alsoCalled": [],
   "type": "Conjuring Magic Scroll",
   "icon": {
     "sha256": "0b0328c2902bd555ef0edff64b198713a556824cbe3d5967992ac8675d400e08",
     "tint": null
   },
   "easiest": {
-    "text": "There is a 1% chance to find Scroll of Lesser Summon Ogobi in a chest in Bubbledew Cavern from 20:00 to 4:00.",
-    "version": "Scroll of Lesser Summon Ogobi",
+    "text": "There is a 2% chance to find it in the 2 chests in Bubbledew Cavern.",
+    "version": null,
     "kind": "container",
     "page": null,
     "place": {
@@ -28,17 +26,9 @@
         "from": 0.0119,
         "to": 0.0119
       },
-      "any": 0.0119
+      "any": 0.02366
     },
-    "condition": {
-      "kind": "appears",
-      "text": "Available from 20:00 to 4:00.",
-      "short": "20:00 to 4:00",
-      "items": [],
-      "factions": [],
-      "quests": [],
-      "people": []
-    }
+    "condition": null
   },
   "versions": [
     {
@@ -64,6 +54,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 37,
+        "manaNeeded": 24,
         "cooldown": 15,
         "attribute": "Intelligence",
         "skill": {
@@ -121,8 +112,7 @@
             "name": "Summon Ogobi",
             "address": "summon-ogobi"
           }
-        ],
-        "manaNeeded": 24
+        ]
       },
       "sources": [
         {
@@ -335,6 +325,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

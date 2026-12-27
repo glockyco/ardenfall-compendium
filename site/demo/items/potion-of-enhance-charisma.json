@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "potion-of-enhance-charisma",
-  "name": "Potion of Enhance Charisma",
+  "name": "Potion of Lesser Enhance Charisma",
   "addition": null,
-  "alsoCalled": [
-    "Potion of Lesser Enhance Charisma"
-  ],
+  "alsoCalled": [],
   "type": "Potion",
   "icon": {
     "sha256": "11c11702513a370acbd400ef804a29bc197170a8c7947be11d221300b9b13d67",
     "tint": "#afff86ff"
   },
   "easiest": {
-    "text": "Hiamo sells Potion of Lesser Enhance Charisma for 31 Diyuul in Bisawa, but only has it about 34% of the time.",
-    "version": "Potion of Lesser Enhance Charisma",
+    "text": "Hiamo sells it for 31 Diyuul in Bisawa, but only has it about 34% of the time.",
+    "version": null,
     "kind": "shop",
     "page": {
       "kind": "person",
@@ -60,6 +58,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": {
@@ -129,8 +128,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -631,7 +629,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -686,6 +684,23 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
         }
       ],
       "withoutSource": null,

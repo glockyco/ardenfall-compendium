@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "slate-of-lightning-spirit",
-  "name": "Slate of Lightning Spirit",
+  "name": "Slate of Lesser Lightning Spirit",
   "addition": null,
-  "alsoCalled": [
-    "Slate of Lesser Lightning Spirit"
-  ],
+  "alsoCalled": [],
   "type": "Elemental Magic Slate",
   "icon": {
     "sha256": "c0ba9fddca1120ca63975c7decf8a573f3ff6a0627831f74f8975116ddf04a9f",
     "tint": "#fff188ff"
   },
   "easiest": {
-    "text": "There is a 5% chance to find Slate of Lesser Lightning Spirit in a chest in Sinang Hollow from 20:00 to 4:00.",
-    "version": "Slate of Lesser Lightning Spirit",
+    "text": "There is a 5% chance to find it in a chest in Sinang Hollow from 20:00 to 4:00.",
+    "version": null,
     "kind": "container",
     "page": null,
     "place": {
@@ -64,6 +62,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 23,
+        "manaNeeded": null,
         "cooldown": 10,
         "attribute": "Intelligence",
         "skill": {
@@ -91,8 +90,7 @@
             "name": "Lightning Spirit",
             "address": "lightning-spirit"
           }
-        ],
-        "manaNeeded": null
+        ]
       },
       "sources": [
         {
@@ -184,6 +182,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

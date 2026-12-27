@@ -50,7 +50,7 @@
       "address": "katsowa-coastal-cavern",
       "entrances": [
         {
-          "place": "Near the start of the game",
+          "place": "On the beach where you start",
           "address": "bisawa",
           "spot": {
             "map": "world",

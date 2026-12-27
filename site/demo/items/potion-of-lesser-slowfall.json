@@ -36,7 +36,7 @@
   "versions": [
     {
       "name": "Potion of Lesser Slowfall",
-      "label": "Fall slowly for 15 seconds",
+      "label": "15 seconds",
       "icon": {
         "sha256": "ea88b1b1b80c123fb4b778482b464f6ee032c89638299b354dd23e100c4edb0b",
         "tint": "#c28affff"
@@ -57,6 +57,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": {
@@ -85,8 +86,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -668,7 +668,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -725,12 +725,29 @@
           "recipe": null
         }
       ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        }
+      ],
       "withoutSource": null,
       "unconfirmed": null
     },
     {
       "name": "Potion of Lesser Slowfall",
-      "label": "Fall slowly for 30 seconds",
+      "label": "30 seconds",
       "icon": {
         "sha256": "ea88b1b1b80c123fb4b778482b464f6ee032c89638299b354dd23e100c4edb0b",
         "tint": "#c28affff"
@@ -751,6 +768,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": {
@@ -779,8 +797,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -884,6 +901,23 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
         }
       ],
       "withoutSource": null,

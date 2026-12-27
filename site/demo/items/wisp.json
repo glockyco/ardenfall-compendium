@@ -10,7 +10,7 @@
     "tint": "#ddd976ff"
   },
   "easiest": {
-    "text": "There is a 14% chance to find it in one of the 6 crates in Katsowa Coastal Cavern.",
+    "text": "There is a 19% chance to find it in the 6 crates and 2 barrels in Katsowa Coastal Cavern.",
     "version": null,
     "kind": "container",
     "page": null,
@@ -26,7 +26,7 @@
         "from": 0.02564,
         "to": 0.02564
       },
-      "any": 0.1443
+      "any": 0.1876
     },
     "condition": null
   },
@@ -54,6 +54,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": null,
@@ -66,8 +67,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -80,7 +80,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -166,7 +166,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -217,6 +217,18 @@
           "price": null,
           "conditions": [],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
         }
       ],
       "withoutSource": null,

@@ -54,6 +54,7 @@
         }
       ],
       "manaCost": 21,
+      "manaNeeded": null,
       "cooldown": 15,
       "minimumSkill": null,
       "source": {
@@ -113,7 +114,7 @@
         "recipe": null
       },
       "way": {
-        "text": "There is a 1% chance to find it in a chest in Bubbledew Cavern from 20:00 to 4:00.",
+        "text": "There is a 2% chance to find it in the 2 chests in Bubbledew Cavern.",
         "version": null,
         "kind": "container",
         "page": null,
@@ -129,17 +130,9 @@
             "from": 0.0119,
             "to": 0.0119
           },
-          "any": 0.0119
+          "any": 0.02366
         },
-        "condition": {
-          "kind": "appears",
-          "text": "Available from 20:00 to 4:00.",
-          "short": "20:00 to 4:00",
-          "items": [],
-          "factions": [],
-          "quests": [],
-          "people": []
-        }
+        "condition": null
       },
       "summons": {
         "count": 1,
@@ -175,8 +168,7 @@
           }
         ]
       },
-      "unconfirmed": null,
-      "manaNeeded": null
+      "unconfirmed": null
     },
     {
       "item": {
@@ -222,6 +214,7 @@
         }
       ],
       "manaCost": 27,
+      "manaNeeded": null,
       "cooldown": 15,
       "minimumSkill": 5,
       "source": {
@@ -234,7 +227,7 @@
           "region": null,
           "entrances": [
             {
-              "place": "Near the start of the game",
+              "place": "On the beach where you start",
               "address": "bisawa",
               "spot": {
                 "map": "world",
@@ -325,8 +318,7 @@
           }
         ]
       },
-      "unconfirmed": null,
-      "manaNeeded": null
+      "unconfirmed": null
     }
   ],
   "unconfirmed": null

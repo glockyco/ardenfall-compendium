@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "slate-of-dig-attack",
-  "name": "Slate of Dig Attack",
+  "name": "Slate of Lesser Dig Attack",
   "addition": null,
-  "alsoCalled": [
-    "Slate of Lesser Dig Attack"
-  ],
+  "alsoCalled": [],
   "type": "Elemental Magic Slate",
   "icon": {
     "sha256": "797daebd55f113fb042adc15ceabfb2e5c5632a3b6629a21e5e854dbb7379fd6",
     "tint": null
   },
   "easiest": {
-    "text": "There is a 5% chance to find Slate of Lesser Dig Attack in a chest in Sinang Hollow from 20:00 to 4:00.",
-    "version": "Slate of Lesser Dig Attack",
+    "text": "There is a 5% chance to find it in a chest in Sinang Hollow from 20:00 to 4:00.",
+    "version": null,
     "kind": "container",
     "page": null,
     "place": {
@@ -64,6 +62,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 21,
+        "manaNeeded": null,
         "cooldown": 4,
         "attribute": "Intelligence",
         "skill": {
@@ -115,8 +114,7 @@
             "name": "Dig Attack",
             "address": "dig-attack"
           }
-        ],
-        "manaNeeded": null
+        ]
       },
       "sources": [
         {
@@ -208,6 +206,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

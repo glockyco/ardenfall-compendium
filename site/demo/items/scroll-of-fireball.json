@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "scroll-of-fireball",
-  "name": "Scroll of Fireball",
+  "name": "Scroll of Standard Fireball",
   "addition": null,
-  "alsoCalled": [
-    "Scroll of Standard Fireball"
-  ],
+  "alsoCalled": [],
   "type": "Elemental Magic Scroll",
   "icon": {
     "sha256": "93c41f16612988fd7c1ca9be9347680c23b0cecf1888e57f121e0ec1f23f5815",
     "tint": "#ff845fff"
   },
   "easiest": {
-    "text": "There is a 2% chance to find Scroll of Standard Fireball in a chest in Bubbledew Cavern from 20:00 to 4:00.",
-    "version": "Scroll of Standard Fireball",
+    "text": "There is a 3% chance to find it in the 2 chests in Bubbledew Cavern.",
+    "version": null,
     "kind": "container",
     "page": null,
     "place": {
@@ -28,17 +26,9 @@
         "from": 0.01587,
         "to": 0.01587
       },
-      "any": 0.01587
+      "any": 0.03149
     },
-    "condition": {
-      "kind": "appears",
-      "text": "Available from 20:00 to 4:00.",
-      "short": "20:00 to 4:00",
-      "items": [],
-      "factions": [],
-      "quests": [],
-      "people": []
-    }
+    "condition": null
   },
   "versions": [
     {
@@ -64,6 +54,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 16,
+        "manaNeeded": 21,
         "cooldown": 4,
         "attribute": "Intelligence",
         "skill": {
@@ -117,8 +108,7 @@
             "name": "Fireball",
             "address": "fireball"
           }
-        ],
-        "manaNeeded": 21
+        ]
       },
       "sources": [
         {
@@ -331,6 +321,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

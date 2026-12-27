@@ -1019,7 +1019,7 @@
         "name": "Potion of Lesser Slowfall",
         "address": "potion-of-lesser-slowfall"
       },
-      "version": "Fall slowly for 15 seconds",
+      "version": "15 seconds",
       "type": "Potion",
       "value": 10,
       "amount": {

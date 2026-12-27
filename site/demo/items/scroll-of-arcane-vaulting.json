@@ -57,6 +57,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 16,
+        "manaNeeded": 60,
         "cooldown": 3,
         "attribute": "Intelligence",
         "skill": {
@@ -84,8 +85,7 @@
             "name": "Fling",
             "address": "fling"
           }
-        ],
-        "manaNeeded": 60
+        ]
       },
       "sources": [
         {
@@ -127,6 +127,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

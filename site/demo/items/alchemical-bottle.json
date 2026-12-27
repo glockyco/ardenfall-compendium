@@ -10,7 +10,7 @@
     "tint": "#ddd976ff"
   },
   "easiest": {
-    "text": "There is a 31% chance to find it in one of the 2 crates in Sinang Hollow.",
+    "text": "There is a 54% chance to find it in the 2 crates and the chest in Sinang Hollow.",
     "version": null,
     "kind": "container",
     "page": null,
@@ -24,9 +24,9 @@
       "kind": "chance",
       "each": {
         "from": 0.1667,
-        "to": 0.1667
+        "to": 0.3333
       },
-      "any": 0.3056
+      "any": 0.537
     },
     "condition": null
   },
@@ -54,6 +54,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": null,
@@ -66,8 +67,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -155,6 +155,18 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
         }
       ],
       "withoutSource": null,

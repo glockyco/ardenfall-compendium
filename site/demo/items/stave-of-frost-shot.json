@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "stave-of-frost-shot",
-  "name": "Stave of Frost Shot",
+  "name": "Stave of Lesser Frost Shot",
   "addition": null,
-  "alsoCalled": [
-    "Stave of Lesser Frost Shot"
-  ],
+  "alsoCalled": [],
   "type": "Elemental Magic Stave",
   "icon": {
     "sha256": "6facdee8185702ced9e8eb3b1bb87c12646ce81350d70bf48248b2cd53404ebe",
     "tint": "#72cfffff"
   },
   "easiest": {
-    "text": "Stave of Lesser Frost Shot lies in Katsowa Coastal Cavern.",
-    "version": "Stave of Lesser Frost Shot",
+    "text": "It lies in Katsowa Coastal Cavern.",
+    "version": null,
     "kind": "lying",
     "page": null,
     "place": {
@@ -51,6 +49,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 39,
+        "manaNeeded": null,
         "cooldown": 0.8,
         "attribute": "Intelligence",
         "skill": {
@@ -157,8 +156,7 @@
             "name": "Ice Spike",
             "address": "ice-spike"
           }
-        ],
-        "manaNeeded": null
+        ]
       },
       "sources": [
         {
@@ -171,7 +169,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -574,6 +572,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

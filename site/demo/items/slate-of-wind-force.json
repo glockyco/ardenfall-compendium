@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "slate-of-wind-force",
-  "name": "Slate of Wind Force",
+  "name": "Slate of Lesser Wind Force",
   "addition": null,
-  "alsoCalled": [
-    "Slate of Lesser Wind Force"
-  ],
+  "alsoCalled": [],
   "type": "Alteration Magic Slate",
   "icon": {
     "sha256": "0e10494736df3bc89e669c954deb52bb476e6906994f41422d42dc0161067bba",
     "tint": null
   },
   "easiest": {
-    "text": "Slate of Lesser Wind Force lies on the floating island northeast of Bisawa. Unblock the vent in Bisawa and ride a bubble up.",
-    "version": "Slate of Lesser Wind Force",
+    "text": "It lies on the floating island northeast of Bisawa. Unblock the vent in Bisawa and ride a bubble up.",
+    "version": null,
     "kind": "lying",
     "page": null,
     "place": {
@@ -59,6 +57,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 17,
+        "manaNeeded": null,
         "cooldown": 2,
         "attribute": "Intelligence",
         "skill": {
@@ -110,8 +109,7 @@
             "name": "Wind Force",
             "address": "wind-force"
           }
-        ],
-        "manaNeeded": null
+        ]
       },
       "sources": [
         {
@@ -503,6 +501,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

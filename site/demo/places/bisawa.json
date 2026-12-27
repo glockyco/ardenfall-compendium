@@ -51,7 +51,7 @@
         "name": "Katsowa Coastal Cavern",
         "address": "katsowa-coastal-cavern"
       },
-      "where": "Near the start of the game",
+      "where": "On the beach where you start",
       "here": {
         "map": "world",
         "x": -372.5,
@@ -449,7 +449,7 @@
     },
     {
       "name": "Gekki",
-      "where": "Near the start of the game",
+      "where": "On the beach where you start",
       "count": 1,
       "spots": [
         {
@@ -1252,7 +1252,7 @@
       "value": 100,
       "kind": "gift",
       "from": "Gekki",
-      "where": "Near the start of the game",
+      "where": "On the beach where you start",
       "count": 1,
       "amount": {
         "from": 1,
@@ -1538,7 +1538,7 @@
       "value": 12,
       "kind": "lying",
       "from": null,
-      "where": "Near the start of the game",
+      "where": "On the beach where you start",
       "count": 1,
       "amount": {
         "from": 1,
@@ -1668,7 +1668,7 @@
       "value": 10,
       "kind": "container",
       "from": "Gekki's Cache",
-      "where": "Near the start of the game",
+      "where": "On the beach where you start",
       "count": 1,
       "amount": {
         "from": 1,
@@ -2391,7 +2391,7 @@
     },
     {
       "name": "Barrel",
-      "where": "Near the start of the game",
+      "where": "On the beach where you start",
       "count": 3,
       "spots": [
         {
@@ -2579,7 +2579,7 @@
     },
     {
       "name": "Gekki's Cache",
-      "where": "Near the start of the game",
+      "where": "On the beach where you start",
       "count": 1,
       "spots": [
         {

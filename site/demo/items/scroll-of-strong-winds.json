@@ -58,6 +58,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 13,
+        "manaNeeded": 18,
         "cooldown": 2,
         "attribute": "Intelligence",
         "skill": {
@@ -109,8 +110,7 @@
             "name": "Wind Force",
             "address": "wind-force"
           }
-        ],
-        "manaNeeded": 18
+        ]
       },
       "sources": [
         {
@@ -372,6 +372,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

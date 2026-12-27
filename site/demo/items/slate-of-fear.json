@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "slate-of-fear",
-  "name": "Slate of Fear",
+  "name": "Slate of Lesser Fear",
   "addition": null,
-  "alsoCalled": [
-    "Slate of Lesser Fear"
-  ],
+  "alsoCalled": [],
   "type": "Psychic Magic Slate",
   "icon": {
     "sha256": "4f10021e0efb2f455254bbe2312eecb5a17b9436d3e3dfd25c38a695b3f8a2ca",
     "tint": "#ff7979ff"
   },
   "easiest": {
-    "text": "Hiamo sells Slate of Lesser Fear for 62 Diyuul in Bisawa, but only has it about 52% of the time.",
-    "version": "Slate of Lesser Fear",
+    "text": "Hiamo sells it for 62 Diyuul in Bisawa, but only has it about 52% of the time.",
+    "version": null,
     "kind": "shop",
     "page": {
       "kind": "person",
@@ -60,6 +58,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 27,
+        "manaNeeded": null,
         "cooldown": 4,
         "attribute": "Intelligence",
         "skill": {
@@ -111,8 +110,7 @@
             "name": "Fear",
             "address": "fear"
           }
-        ],
-        "manaNeeded": null
+        ]
       },
       "sources": [
         {
@@ -203,7 +201,7 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after you talk to him near the start of the game.",
+              "text": "Moves here after you talk to him on the beach where you start.",
               "short": "After you talk to him",
               "items": [],
               "factions": [],
@@ -513,6 +511,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

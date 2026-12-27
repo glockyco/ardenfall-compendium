@@ -13,7 +13,7 @@
     "tint": "#ddd976ff"
   },
   "easiest": {
-    "text": "There is a 20% chance to find Low Quality Wazumo Egg Sac in one of the 6 crates in Katsowa Coastal Cavern.",
+    "text": "There is a 26% chance to find Low Quality Wazumo Egg Sac in the 6 crates and 2 barrels in Katsowa Coastal Cavern.",
     "version": "Low Quality Wazumo Egg Sac",
     "kind": "container",
     "page": null,
@@ -29,7 +29,7 @@
         "from": 0.03623,
         "to": 0.03623
       },
-      "any": 0.1986
+      "any": 0.2556
     },
     "condition": null
   },
@@ -57,6 +57,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": null,
@@ -69,8 +70,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -83,7 +83,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -169,7 +169,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -222,6 +222,18 @@
           "recipe": null
         }
       ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        }
+      ],
       "withoutSource": null,
       "unconfirmed": null
     },
@@ -248,6 +260,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": null,
+        "manaNeeded": null,
         "cooldown": null,
         "attribute": null,
         "skill": null,
@@ -260,8 +273,7 @@
         "illegal": false,
         "book": null,
         "teaches": null,
-        "spells": [],
-        "manaNeeded": null
+        "spells": []
       },
       "sources": [
         {
@@ -274,7 +286,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -360,7 +372,7 @@
             "region": null,
             "entrances": [
               {
-                "place": "Near the start of the game",
+                "place": "On the beach where you start",
                 "address": "bisawa",
                 "spot": {
                   "map": "world",
@@ -411,6 +423,18 @@
           "price": null,
           "conditions": [],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
         }
       ],
       "withoutSource": null,

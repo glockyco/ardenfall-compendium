@@ -1,0 +1,215 @@
+{
+  "kind": "item",
+  "address": "throwing-potion-of-lesser-charm",
+  "name": "Throwing Potion of Lesser Charm",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Throwing potion",
+  "icon": {
+    "sha256": "d9b6e1259f2f69ad4e8d86f92adb882698176f7e28a43e2dc9cf17ddc650cde9",
+    "tint": "#88ffacff"
+  },
+  "easiest": {
+    "text": "There is a 1% chance to find it in the Sun Kissed Chest in Sinang Hollow. Fly up with a Potion of Standard Levitation.",
+    "version": null,
+    "kind": "container",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Sinang Hollow",
+      "address": "sinang-hollow"
+    },
+    "price": null,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.01471,
+        "to": 0.01471
+      },
+      "any": 0.01471
+    },
+    "condition": {
+      "kind": "way",
+      "text": "Fly up with a Potion of Standard Levitation.",
+      "short": "Fly up with a Potion of Standard Levitation",
+      "items": [
+        {
+          "name": "Potion of Standard Levitation",
+          "address": "potion-of-levitation"
+        }
+      ],
+      "factions": [],
+      "quests": [],
+      "people": []
+    }
+  },
+  "versions": [
+    {
+      "name": "Throwing Potion of Lesser Charm",
+      "label": null,
+      "icon": {
+        "sha256": "d9b6e1259f2f69ad4e8d86f92adb882698176f7e28a43e2dc9cf17ddc650cde9",
+        "tint": "#88ffacff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 4,
+        "weight": 0.2,
+        "damage": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
+        "addedMana": null,
+        "manaCost": null,
+        "manaNeeded": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Radius",
+            "value": "3 m",
+            "note": null
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Hit",
+            "text": "Raises the relationship of the target by 140 for 20 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    100
+                  ],
+                  "isInverse": true,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [
+          {
+            "effect": "Charm",
+            "level": 100,
+            "seconds": 20
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Sun Kissed Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -241.2,
+              "y": 71.3,
+              "z": -1000.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 2,
+            "to": 4
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01471,
+              "to": 0.01471
+            },
+            "any": 0.01471
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "appears",
+              "text": "Available from 8:00 to 16:00.",
+              "short": "8:00 to 16:00",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "way",
+              "text": "Fly up with a Potion of Standard Levitation.",
+              "short": "Fly up with a Potion of Standard Levitation",
+              "items": [
+                {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "unconfirmed": null
+}

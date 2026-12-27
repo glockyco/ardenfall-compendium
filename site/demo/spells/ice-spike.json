@@ -59,6 +59,7 @@
         }
       ],
       "manaCost": 25,
+      "manaNeeded": null,
       "cooldown": 4,
       "minimumSkill": 5,
       "source": {
@@ -136,8 +137,7 @@
         "condition": null
       },
       "summons": null,
-      "unconfirmed": null,
-      "manaNeeded": null
+      "unconfirmed": null
     },
     {
       "item": {
@@ -188,6 +188,7 @@
         }
       ],
       "manaCost": 39,
+      "manaNeeded": null,
       "cooldown": 0.8,
       "minimumSkill": null,
       "source": {
@@ -200,7 +201,7 @@
           "region": null,
           "entrances": [
             {
-              "place": "Near the start of the game",
+              "place": "On the beach where you start",
               "address": "bisawa",
               "spot": {
                 "map": "world",
@@ -258,8 +259,7 @@
         "condition": null
       },
       "summons": null,
-      "unconfirmed": null,
-      "manaNeeded": null
+      "unconfirmed": null
     },
     {
       "item": {
@@ -310,6 +310,7 @@
         }
       ],
       "manaCost": 20,
+      "manaNeeded": 28,
       "cooldown": 4,
       "minimumSkill": null,
       "source": {
@@ -322,7 +323,7 @@
           "region": null,
           "entrances": [
             {
-              "place": "Near the start of the game",
+              "place": "On the beach where you start",
               "address": "bisawa",
               "spot": {
                 "map": "world",
@@ -380,8 +381,7 @@
         "condition": null
       },
       "summons": null,
-      "unconfirmed": null,
-      "manaNeeded": 28
+      "unconfirmed": null
     }
   ],
   "unconfirmed": null

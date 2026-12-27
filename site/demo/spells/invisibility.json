@@ -48,6 +48,7 @@
         }
       ],
       "manaCost": 27,
+      "manaNeeded": null,
       "cooldown": 4,
       "minimumSkill": 5,
       "source": {
@@ -107,7 +108,7 @@
         "recipe": null
       },
       "way": {
-        "text": "There is a 2% chance to find it in a chest in Bubbledew Cavern from 20:00 to 4:00.",
+        "text": "There is a 3% chance to find it in the 2 chests in Bubbledew Cavern.",
         "version": null,
         "kind": "container",
         "page": null,
@@ -123,21 +124,12 @@
             "from": 0.01587,
             "to": 0.01587
           },
-          "any": 0.01587
+          "any": 0.03149
         },
-        "condition": {
-          "kind": "appears",
-          "text": "Available from 20:00 to 4:00.",
-          "short": "20:00 to 4:00",
-          "items": [],
-          "factions": [],
-          "quests": [],
-          "people": []
-        }
+        "condition": null
       },
       "summons": null,
-      "unconfirmed": null,
-      "manaNeeded": null
+      "unconfirmed": null
     },
     {
       "item": {
@@ -177,6 +169,7 @@
         }
       ],
       "manaCost": 21,
+      "manaNeeded": 31,
       "cooldown": 4,
       "minimumSkill": null,
       "source": {
@@ -236,7 +229,7 @@
         "recipe": null
       },
       "way": {
-        "text": "There is less than a 1% chance to find it in a chest in Bubbledew Cavern from 20:00 to 4:00.",
+        "text": "There is a 2% chance to find it in the 2 chests in Bubbledew Cavern.",
         "version": null,
         "kind": "container",
         "page": null,
@@ -252,21 +245,12 @@
             "from": 0.007937,
             "to": 0.007937
           },
-          "any": 0.007937
+          "any": 0.01581
         },
-        "condition": {
-          "kind": "appears",
-          "text": "Available from 20:00 to 4:00.",
-          "short": "20:00 to 4:00",
-          "items": [],
-          "factions": [],
-          "quests": [],
-          "people": []
-        }
+        "condition": null
       },
       "summons": null,
-      "unconfirmed": null,
-      "manaNeeded": 31
+      "unconfirmed": null
     }
   ],
   "unconfirmed": null

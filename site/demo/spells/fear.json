@@ -45,6 +45,7 @@
         }
       ],
       "manaCost": 27,
+      "manaNeeded": null,
       "cooldown": 4,
       "minimumSkill": 5,
       "source": {
@@ -122,8 +123,7 @@
         "condition": null
       },
       "summons": null,
-      "unconfirmed": null,
-      "manaNeeded": null
+      "unconfirmed": null
     },
     {
       "item": {
@@ -163,6 +163,7 @@
         }
       ],
       "manaCost": 21,
+      "manaNeeded": 31,
       "cooldown": 4,
       "minimumSkill": null,
       "source": {
@@ -240,8 +241,7 @@
         "condition": null
       },
       "summons": null,
-      "unconfirmed": null,
-      "manaNeeded": 31
+      "unconfirmed": null
     },
     {
       "item": {
@@ -281,6 +281,7 @@
         }
       ],
       "manaCost": 31,
+      "manaNeeded": 40,
       "cooldown": 4,
       "minimumSkill": null,
       "source": {
@@ -348,8 +349,7 @@
         }
       },
       "summons": null,
-      "unconfirmed": null,
-      "manaNeeded": 40
+      "unconfirmed": null
     }
   ],
   "unconfirmed": null

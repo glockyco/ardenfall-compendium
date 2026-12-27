@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "slate-of-raise-nearby-dead",
-  "name": "Slate of Raise Nearby Dead",
+  "name": "Slate of Lesser Raise Nearby Dead",
   "addition": null,
-  "alsoCalled": [
-    "Slate of Lesser Raise Nearby Dead"
-  ],
+  "alsoCalled": [],
   "type": "Conjuring Magic Slate",
   "icon": {
     "sha256": "c15391302301ff988969ac15d770107bc262ed60e6b142e40cca15809d22effa",
     "tint": "#9f62c5ff"
   },
   "easiest": {
-    "text": "There is a 22% chance to find Slate of Lesser Raise Nearby Dead in a chest in Sinang Hollow from 20:00 to 4:00.",
-    "version": "Slate of Lesser Raise Nearby Dead",
+    "text": "There is a 22% chance to find it in a chest in Sinang Hollow from 20:00 to 4:00.",
+    "version": null,
     "kind": "container",
     "page": null,
     "place": {
@@ -64,6 +62,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 27,
+        "manaNeeded": null,
         "cooldown": 4,
         "attribute": "Intelligence",
         "skill": {
@@ -110,8 +109,7 @@
             "name": "Raise Nearby Dead",
             "address": "raise-nearby-dead"
           }
-        ],
-        "manaNeeded": null
+        ]
       },
       "sources": [
         {
@@ -414,6 +412,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "slate-of-raise-dead",
-  "name": "Slate of Raise Dead",
+  "name": "Slate of Lesser Raise Dead",
   "addition": null,
-  "alsoCalled": [
-    "Slate of Lesser Raise Dead"
-  ],
+  "alsoCalled": [],
   "type": "Conjuring Magic Slate",
   "icon": {
     "sha256": "c15391302301ff988969ac15d770107bc262ed60e6b142e40cca15809d22effa",
     "tint": "#9f62c5ff"
   },
   "easiest": {
-    "text": "Hiamo sells Slate of Lesser Raise Dead for 62 Diyuul in Bisawa, but only has it about 53% of the time.",
-    "version": "Slate of Lesser Raise Dead",
+    "text": "Hiamo sells it for 62 Diyuul in Bisawa, but only has it about 53% of the time.",
+    "version": null,
     "kind": "shop",
     "page": {
       "kind": "person",
@@ -60,6 +58,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 35,
+        "manaNeeded": null,
         "cooldown": 4,
         "attribute": "Intelligence",
         "skill": {
@@ -106,8 +105,7 @@
             "name": "Raise Dead",
             "address": "raise-dead"
           }
-        ],
-        "manaNeeded": null
+        ]
       },
       "sources": [
         {
@@ -158,6 +156,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,

@@ -2663,7 +2663,7 @@
                       {
                         "text": "Potion of Lesser Enhance Intelligence",
                         "item": {
-                          "name": "Potion of Enhance Intelligence",
+                          "name": "Potion of Lesser Enhance Intelligence",
                           "address": "potion-of-enhance-intelligence"
                         },
                         "place": null,
@@ -2674,7 +2674,7 @@
                       {
                         "text": "Lesser Enhance Strength",
                         "item": {
-                          "name": "Potion of Enhance Strength",
+                          "name": "Potion of Lesser Enhance Strength",
                           "address": "potion-of-enhance-strength"
                         },
                         "place": null,

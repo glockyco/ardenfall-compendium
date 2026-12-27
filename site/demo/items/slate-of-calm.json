@@ -1,19 +1,17 @@
 {
   "kind": "item",
   "address": "slate-of-calm",
-  "name": "Slate of Calm",
+  "name": "Slate of Lesser Calm",
   "addition": null,
-  "alsoCalled": [
-    "Slate of Lesser Calm"
-  ],
+  "alsoCalled": [],
   "type": "Psychic Magic Slate",
   "icon": {
     "sha256": "d2abeabf8738887ffec45afc2d54221fb73f93293cd9f8632376cf183f6588c9",
     "tint": "#7cffcbff"
   },
   "easiest": {
-    "text": "Gekki sells Slate of Lesser Calm for 62 Diyuul in Sinang Hollow after you talk to him near the start of the game, but only has it about 70% of the time.",
-    "version": "Slate of Lesser Calm",
+    "text": "Gekki sells it for 62 Diyuul in Sinang Hollow after you talk to him on the beach where you start, but only has it about 70% of the time.",
+    "version": null,
     "kind": "shop",
     "page": {
       "kind": "person",
@@ -36,7 +34,7 @@
     },
     "condition": {
       "kind": "later",
-      "text": "Moves here after you talk to him near the start of the game.",
+      "text": "Moves here after you talk to him on the beach where you start.",
       "short": "After you talk to him",
       "items": [],
       "factions": [],
@@ -68,6 +66,7 @@
         "armorNote": null,
         "addedMana": null,
         "manaCost": 27,
+        "manaNeeded": null,
         "cooldown": 4,
         "attribute": "Intelligence",
         "skill": {
@@ -119,8 +118,7 @@
             "name": "Calm",
             "address": "calm"
           }
-        ],
-        "manaNeeded": null
+        ]
       },
       "sources": [
         {
@@ -162,7 +160,7 @@
           "conditions": [
             {
               "kind": "later",
-              "text": "Moves here after you talk to him near the start of the game.",
+              "text": "Moves here after you talk to him on the beach where you start.",
               "short": "After you talk to him",
               "items": [],
               "factions": [],
@@ -472,6 +470,13 @@
             }
           ],
           "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
         }
       ],
       "withoutSource": null,
