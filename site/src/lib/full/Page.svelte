@@ -2,6 +2,7 @@
   import { tick, type Snippet } from "svelte";
   import { page } from "$app/state";
   import { toMap } from "./mapover.ts";
+  import { toRow } from "./torow.ts";
   import ChosenRow, { type Chosen } from "./ChosenRow.svelte";
 
   interface Props {
@@ -103,12 +104,7 @@
   async function back() {
     const id = chosen?.id;
     await tick();
-    requestAnimationFrame(() => {
-      const row = id && document.getElementById(id);
-      if (!row) return;
-      row.querySelector("button")?.focus({ preventScroll: true });
-      row.scrollIntoView({ block: "nearest" });
-    });
+    requestAnimationFrame(() => void toRow(id));
   }
 </script>
 

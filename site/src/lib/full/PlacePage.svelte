@@ -6,6 +6,7 @@
   import Cards from "./Cards.svelte";
   import { watchFolds } from "./folds.svelte.ts";
   import { toMap } from "./mapover.ts";
+  import { toRow } from "./torow.ts";
   import Groups from "./Groups.svelte";
   import { linked, textOf } from "./links.ts";
   import Opening from "./Opening.svelte";
@@ -68,10 +69,7 @@
   const onShow = $derived(ready && hasMap && !isLost ? show : undefined);
   function pick(id: string | undefined) {
     chosen = all.find((item) => item.id === id);
-    if (!chosen) return;
-    const element = document.getElementById(chosen.id);
-    element?.querySelector("button")?.focus({ preventScroll: true });
-    element?.scrollIntoView({ block: "nearest" });
+    void toRow(chosen?.id);
   }
 </script>
 

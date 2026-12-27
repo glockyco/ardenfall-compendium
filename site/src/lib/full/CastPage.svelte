@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { tick, type Snippet } from "svelte";
+  import type { Snippet } from "svelte";
+  import { toRow } from "./torow.ts";
   import type { GroundName } from "#lib/map/place.ts";
   import CastMap from "./CastMap.svelte";
   import { watchFolds } from "./folds.svelte.ts";
@@ -71,15 +72,9 @@
     chosen = chosen === row ? undefined : row;
     if (chosen) void map?.go(row);
   }
-  async function pick(id: string | undefined) {
+  function pick(id: string | undefined) {
     chosen = rows.find((row) => row.id === id);
-    if (!id) return;
-    const element = document.getElementById(id);
-    const fold = element?.closest("details");
-    if (fold) fold.open = true;
-    await tick();
-    element?.querySelector("button")?.focus({ preventScroll: true });
-    element?.scrollIntoView({ block: "nearest" });
+    void toRow(id);
   }
 </script>
 

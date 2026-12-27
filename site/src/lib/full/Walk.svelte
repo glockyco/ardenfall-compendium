@@ -5,6 +5,7 @@
   import type { StillGround } from "#lib/map/still.ts";
   import { inOne, type Piece } from "./links.ts";
   import { toMap } from "./mapover.ts";
+  import { toRow } from "./torow.ts";
   import More from "./More.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
@@ -45,9 +46,7 @@
   function toStep(label: string) {
     chosen = label;
     map?.go(label);
-    const step = document.getElementById(`step-${label}`);
-    step?.querySelector("button")?.focus({ preventScroll: true });
-    step?.scrollIntoView({ block: "nearest" });
+    void toRow(`step-${label}`);
   }
 </script>
 

@@ -7,6 +7,7 @@
   import { textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
   import { toMap } from "./mapover.ts";
+  import { toRow } from "./torow.ts";
   import More from "./More.svelte";
   import Page from "./Page.svelte";
   import Opening from "./Opening.svelte";
@@ -63,9 +64,7 @@
   function toStep(number: number) {
     chosen = number;
     map?.go(`${number}`);
-    const step = document.getElementById(`step-${number}`);
-    step?.querySelector("button")?.focus({ preventScroll: true });
-    step?.scrollIntoView({ block: "nearest" });
+    void toRow(`step-${number}`);
   }
 </script>
 

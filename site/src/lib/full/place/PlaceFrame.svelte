@@ -3,6 +3,7 @@
   import Head from "#lib/components/Head.svelte";
   import type { GroundName } from "#lib/map/place.ts";
   import { toMap } from "../mapover.ts";
+  import { toRow } from "../torow.ts";
   import Page from "../Page.svelte";
   import PlaceMap from "../PlaceMap.svelte";
   import type { Photo } from "../photos.ts";
@@ -84,9 +85,7 @@
   }
   function pick(id: string | undefined) {
     chosenId = id;
-    const element = id === undefined ? null : document.getElementById(id);
-    element?.querySelector("button")?.focus({ preventScroll: true });
-    element?.scrollIntoView({ block: "nearest" });
+    void toRow(id);
   }
   const hasMap = $derived(Boolean(worldMap ?? insides[0]));
   const shows = $derived<Shows>({

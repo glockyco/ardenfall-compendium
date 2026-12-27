@@ -5,6 +5,7 @@
   import type { GroundName } from "#lib/map/place.ts";
   import { watchFolds } from "./folds.svelte.ts";
   import { toMap } from "./mapover.ts";
+  import { toRow } from "./torow.ts";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
   import PlaceMap from "./PlaceMap.svelte";
@@ -107,16 +108,10 @@
     await toMap();
     map?.go(row);
   }
-  /** Someone chose a mark on the map. Its row can lie in a fold. */
-  async function toRow(id: string | undefined) {
+  /** Someone chose a mark on the map. */
+  function choose(id: string | undefined) {
     chosen = id;
-    const row = id && document.getElementById(id);
-    if (!row) return;
-    const fold = row.closest("details");
-    if (fold) fold.open = true;
-    await tick();
-    row.querySelector("button")?.focus({ preventScroll: true });
-    row.scrollIntoView({ block: "nearest" });
+    void toRow(id);
   }
 </script>
 
@@ -133,7 +128,7 @@
     insides={version.sources.insides}
     whole="Show every source"
     {worldMap}
-    onPick={toRow}
+    onPick={choose}
   />
 {/snippet}
 
