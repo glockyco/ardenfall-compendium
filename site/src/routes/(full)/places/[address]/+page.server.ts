@@ -11,10 +11,19 @@ import {
   restOf,
   withPlaces,
 } from "#lib/full/places.server.ts";
+import { viewFor } from "#lib/full/placepages.server.ts";
+import { hasIslands, ISLANDS } from "#lib/full/placeviews.server.ts";
 
-export const entries = () => [...placeDocuments.keys()].map((address) => ({ address }));
+export const entries = () =>
+  [...placeDocuments.keys(), ...(hasIslands ? [ISLANDS] : [])].map((address) => ({ address }));
 
 export function load({ params: { address } }: { params: { address: string } }) {
+  const written = viewFor(address);
+  return written ? { address, written } : { address, listed: listed(address) };
+}
+
+/** The page of a place that nobody has written about. */
+function listed(address: string) {
   const place = placeAt(address);
   const { name, addition, type, region, centre, opening, access, unconfirmed } = place;
   // The sentence about an interior already says how to get in, and the doubt that nobody knows it.

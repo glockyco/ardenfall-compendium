@@ -61,6 +61,13 @@ export interface Row {
   spots: RowSpot[];
 }
 
+/** A row with a price, its hours or what sets it apart. */
+export interface PlaceRow extends Row {
+  value?: string;
+  unit?: string;
+  tags?: { text: string; isCrime?: boolean }[];
+}
+
 export interface Part {
   id: string;
   title: string;

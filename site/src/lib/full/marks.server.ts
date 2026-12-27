@@ -9,6 +9,8 @@ import type {
   Source,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
+import { aboutIslands } from "#lib/guide/places.ts";
+import { islandsPath } from "#lib/guide/islands.ts";
 import { castUrl, lookOf, whoOf } from "./cast.server.ts";
 import { sentenceFor } from "./castlists.server.ts";
 import { dropsOf } from "./creatures.server.ts";
@@ -34,7 +36,9 @@ import {
 } from "./marks.ts";
 import { foundHere, getHere, homeBehind, needs, openAt } from "./panel.server.ts";
 import { photosOf } from "./photos.server.ts";
-import { figureOf } from "./photos.ts";
+import { figureOf, type Photo } from "./photos.ts";
+import { placePath } from "./placelinks.ts";
+import { hasIslands, islandsView } from "./placeviews.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { servicesIn } from "./services.server.ts";
 import {
@@ -102,9 +106,9 @@ const looking = (address: string | null): Pick<MarkRow, "look"> => {
   const look = lookOf(address);
   return look ? { look } : {};
 };
+const viewOver = (address: string) => viewIn(photosOf("place", address).scene);
 /** The photo of a place, wide enough for the panel of a mark. */
-function viewOver(address: string): Pick<MarkRow, "view"> {
-  const { scene } = photosOf("place", address);
+function viewIn(scene: Photo | undefined): Pick<MarkRow, "view"> {
   if (!scene) return {};
   const files = scene.srcset.split(", ").map((each) => each.split(" ") as [string, string]);
   const [src] = files.find(([, width]) => parseInt(width) >= 640) ?? files.at(-1)!;
@@ -287,6 +291,17 @@ export function markRows(): MarkRow[] {
       spots: outdoors(entrances.map(({ spot }) => spot)),
       ...(unconfirmed ? { unconfirmed } : {}),
     });
+  if (hasIslands)
+    for (const { id, spot, up, picture, centre } of islandsView())
+      add({
+        kind: "places",
+        name: aboutIslands.mark,
+        where: spot.replace(/^Floating island ./, (start) => start.at(-1)!.toUpperCase()),
+        lines: [up],
+        href: `${islandsPath}#${id}`,
+        ...viewIn(picture),
+        spots: outdoors([centre]),
+      });
   for (const place of placeDocuments.values())
     rows.push(...rowsOf(place, (spots) => ({ spots: outdoors(spots) })));
   return rows;
@@ -298,7 +313,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
   const add = (row: Omit<MarkRow, keyof Placed> & { at: readonly Spot[] }) => {
     const { at: spots, ...rest } = row;
     const own = placed(spots);
-    if (own.spots.length > 0) rows.push({ ...rest, whereHref: `/places/${place.address}`, ...own });
+    if (own.spots.length > 0) rows.push({ ...rest, whereHref: placePath({ name: rest.where, address: place.address }), ...own }); // prettier-ignore
   };
   const at = (where: string | null) => where ?? place.name;
   const isHere = ({ map }: Spot) => map === (place.type === "Interior" ? "interior" : "world");
@@ -514,7 +529,7 @@ export function itemSpots({ address, name: item, versions }: ItemDocument): Item
         // The list counts the spots.
         name: giver({ ...source, count: 1 }),
         where: place?.name ?? "",
-        ...(place ? { whereHref: `/places/${place.address}` } : {}),
+        ...(place ? { whereHref: placePath(place) } : {}),
         share: source.chance.kind === "certain" ? 1 : Math.round(source.chance.any * 1000) / 1000,
         brief: [versions.length > 1 ? `${name}:` : "", briefOf(source)].filter(Boolean).join(" "),
         lines: [...(versions.length > 1 ? [name] : []), ...getHere(source)],

@@ -21,6 +21,7 @@ import { odds, thereOf, told } from "./sources.ts";
 import { and } from "./words.ts";
 import { conditionText } from "./named.server.ts";
 import { wayOf } from "./ways.server.ts";
+import { placePath } from "./placelinks.ts";
 
 const least = (numbers: readonly number[]) => Math.min(...numbers);
 const most = (numbers: readonly number[]) => Math.max(...numbers);
@@ -364,7 +365,7 @@ export function homesOf(
         id: `home-${at}`,
         kind,
         name: place.name,
-        href: `/places/${place.address}`,
+        href: placePath(place),
         ...(top > 1 ? { many: count === top ? `${top}` : `${count} to ${top}` } : {}),
         lines: [
           ...(kind === "creatures" ? [[{ text: `Level ${levels}` }]] : []),

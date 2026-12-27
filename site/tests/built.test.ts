@@ -18,6 +18,7 @@ import { leaks } from "../scripts/leaks.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
 import { origin } from "../src/lib/site.ts";
+import { islandsPath } from "../src/lib/guide/islands.ts";
 
 const site = join(import.meta.dirname, "..");
 const documents = join(site, "tests/full/documents");
@@ -184,12 +185,13 @@ test.each([
 test("what is only reachable by air stands apart from the ground of its place", async () => {
   const pages = await pagesOf(publicSite);
   const folder = join(demo, "places");
+  const islands = pages.get(islandsPath) ?? "";
   let count = 0;
   for (const file of await readdir(folder)) {
     const place = JSON.parse(await readFile(join(folder, file), "utf8")) as PlaceDocument;
     const isAloft = ({ conditions }: PlaceDocument["creatures"][number]) =>
       conditions.some(({ kind }) => kind === "way");
-    const [before = "", islands = ""] = (pages.get(`/places/${place.address}`) ?? "").split('id="islands"'); // prettier-ignore
+    const before = pages.get(`/places/${place.address}`) ?? "";
     for (const [name, rows] of Map.groupBy(place.creatures, (row) => row.name)) {
       const page = rows[0]?.page;
       if (!page || !rows.every(isAloft)) continue;
@@ -200,6 +202,26 @@ test("what is only reachable by air stands apart from the ground of its place", 
     }
   }
   expect(count).toBeGreaterThan(0);
+});
+
+test("what lies on a floating island leads to the part of the page about that island", async () => {
+  const pages = await pagesOf(publicSite);
+  const islands = pages.get(islandsPath) ?? "";
+  const parts = new Set<string>();
+  for (const [path, text] of pages) {
+    if (path === islandsPath) continue;
+    for (const [, part, name] of text.matchAll(
+      /<a[^>]* href="\/places\/floating-islands#([^"]*)"[^>]*>([^<]*)</g,
+    )) {
+      // prettier-ignore
+      parts.add(part!);
+      if (/^floating island /i.test(name!)) expect(name!.split(" ")[2], path).toBe(part!);
+    }
+    // The village below has nothing of them.
+    expect(text, path).not.toMatch(/<a[^>]* href="\/places\/[^"#]*"[^>]*>\s*floating island /i);
+  }
+  expect(parts.size).toBeGreaterThan(1);
+  for (const part of parts) expect(islands).toContain(`id="${part}"`);
 });
 
 test("a place that has a picture shows it wherever a list or the search leads there", async () => {
@@ -238,7 +260,7 @@ test("a place that has a picture shows it wherever a list or the search leads th
       .text();
   }
   expect(bare).toEqual([]);
-  expect([...seen].sort()).toEqual(["near", "ways"]);
+  expect([...seen].sort()).toEqual(["near"]);
 });
 
 test("the search shows everyone who has a picture as the lists do", async () => {

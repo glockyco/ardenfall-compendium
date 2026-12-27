@@ -19,7 +19,7 @@
   import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
 
-  const { data }: { data: PageData } = $props();
+  const { data }: { data: NonNullable<PageData["listed"]> } = $props();
   const title = $derived(data.addition ? `${data.name} ${data.addition}` : data.name);
   const centre = $derived(
     data.centre && data.type !== "Region" ? { x: data.centre.x, y: data.centre.z } : undefined,

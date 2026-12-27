@@ -20,6 +20,7 @@ import type {
 import { fingerprint, publicRefusal, type BuildIdentity } from "../../pipeline/src/snapshot/identity.ts"; // prettier-ignore
 import { picturesOf } from "../src/lib/full/pictures.ts";
 import { publicProblem, releaseOf } from "./release.ts";
+import { islandsPath } from "../src/lib/guide/islands.ts";
 
 const [documents, images, photos, ...rest] = Bun.argv.slice(2);
 if (!documents || !images || !photos || rest.length > 0)
@@ -33,9 +34,11 @@ if (fingerprint(owner) !== releaseOf(documents).build)
   throw new Error(`${photos} shows another game build than ${documents}`);
 
 const demo = join(import.meta.dirname, "../demo");
-/** Whether the Demo has what a picture shows. A kind of items has no document of its own, and neither has a race. */
+/** Whether the Demo has what a picture shows. A kind of items has no document of its own, and neither has a race or the page of the floating islands. */
 const isShown = (folder: string) =>
-  /^(?:kinds|races)\//.test(folder) || existsSync(join(documents, `${folder}.json`));
+  /^(?:kinds|races)\//.test(folder) ||
+  `/${folder}` === islandsPath ||
+  existsSync(join(documents, `${folder}.json`));
 const lost = (await readdir(join(demo, "photos"), { recursive: true }).catch(() => []))
   .filter((file) => /\.(?:webp|webm|mp4)$/.test(file))
   .map((file) => file.replace(/\.webp$/, ".png"))
@@ -95,8 +98,8 @@ for (const kind of ["items", "kinds", "people", "creatures", "places", "spells",
       if (!file.endsWith(".png")) continue;
       const target = join(demo, "photos", kind, address, file.replace(/\.png$/, ".webp"));
       await mkdir(dirname(target), { recursive: true });
-      // Both can fill the width of the page.
-      const isScene = /^(?:scene|spot)\b/.test(file);
+      // Every view can fill the width of the page.
+      const isScene = !/^cutout\b/.test(file);
       await sharp(join(photos, kind, address, file))
         .resize({ width: isScene ? 1920 : 960, withoutEnlargement: true })
         .webp({ quality: 85 })

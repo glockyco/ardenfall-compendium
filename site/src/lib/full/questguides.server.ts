@@ -20,6 +20,7 @@ import type { Photo } from "./photos.ts";
 import { questUrlAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
 import { marksOf, whenOf } from "./track.ts";
+import { placePath } from "./placelinks.ts";
 
 export interface WayText {
   /** The words in front of a warning, such as "No way back". */
@@ -57,7 +58,7 @@ const urlOf = ({ item, place, cast, spell, quest }: GuideLink): string | undefin
   item?.address
     ? `/items/${item.address}`
     : place
-      ? `/places/${place.address}`
+      ? placePath(place)
       : cast
         ? castUrl(cast)
         : spell

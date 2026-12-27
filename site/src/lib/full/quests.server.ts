@@ -30,6 +30,7 @@ import { conditionText } from "./named.server.ts";
 import { quests, questUrlAt } from "./questlinks.server.ts";
 import type { Group, PlaceCard, Row } from "./rows.ts";
 import { atPlace } from "./words.ts";
+import { placePath } from "./placelinks.ts";
 
 /** Where a quest is described, by its name. Undefined for one that nobody with a page starts. */
 export const questUrl = (name: string): string | undefined => questUrlAt(slug(name));
@@ -37,8 +38,7 @@ export const questUrl = (name: string): string | undefined => questUrlAt(slug(na
 const listed = (names: readonly string[]) =>
   names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names.join("");
 
-const placeUrl = ({ address }: PlaceLink) => `/places/${address}`;
-const placeLink = (place: PlaceLink) => ({ name: place.name, href: placeUrl(place) });
+const placeLink = (place: PlaceLink) => ({ name: place.name, href: placePath(place) });
 const itemUrl = ({ address }: Link) => (address === null ? undefined : `/items/${address}`);
 const castLinks = (page: CastLink | null, name = page?.name): { name: string; href: string }[] => {
   const href = castUrl(page);
@@ -172,7 +172,7 @@ function linesOf({
     const isInside = whereOf(place).startsWith("in ");
     lines.push([
       ...(isInside ? [{ text: "In " }] : []),
-      { text: place.name, href: placeUrl(place) },
+      { text: place.name, href: placePath(place) },
       { text: "." },
     ]);
   }
@@ -395,7 +395,7 @@ export function questAt(address: string) {
     name,
     opening: linked(
       opening,
-      giver ? [...castLinks(giver.page), { name: placeNameIn(giver.place), href: placeUrl(giver.place) }] : [], // prettier-ignore
+      giver ? [...castLinks(giver.page), { name: placeNameIn(giver.place), href: placePath(giver.place) }] : [], // prettier-ignore
     ),
     about,
     scene,

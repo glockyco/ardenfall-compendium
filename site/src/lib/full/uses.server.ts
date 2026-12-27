@@ -21,6 +21,7 @@ import { questUrl } from "./quests.server.ts";
 import { confirmed, isUnconfirmed } from "./sources.ts";
 import { wayOf } from "./ways.server.ts";
 import { and, atPlace, lower, one, several } from "./words.ts";
+import { placePath } from "./placelinks.ts";
 
 /** One thing that an item is for, as a row that the map beside it can show. */
 export type UseRow = WayRow;
@@ -144,7 +145,7 @@ function doorRows({ name: item, address, uses }: ItemDocument): UseRow[] {
       ...(interior ? { href: `/places/${interior.address}` } : {}),
       ...(look ? { look } : {}),
       lines: [
-        [{ text: place.name, href: `/places/${place.address}` }],
+        [{ text: place.name, href: placePath(place) }],
         ...(inside.length > 0
           ? [[{ text: "The " }, ...sentenceOf(inside, [" lies inside.", " lie inside."])]]
           : []),

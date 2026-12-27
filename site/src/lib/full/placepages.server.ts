@@ -1,0 +1,176 @@
+import type { PlaceDocument } from "../../../../pipeline/src/publish/document.ts";
+import { described, game, titled } from "#lib/build.ts";
+import { guidePath } from "#lib/site.ts";
+import { islandsPath } from "#lib/guide/islands.ts";
+import { aboutIslands, type PlaceText } from "../guide/places.ts";
+import { interiorMaps, names, placeDocuments } from "./documents.server.ts";
+import type { Fact } from "./facts.ts";
+import { insideOf } from "./insides.server.ts";
+import { textOf, type Piece } from "./links.ts";
+import { namedPhoto, photosOf } from "./photos.server.ts";
+import { entrancesOf, onWorldMap } from "./places.server.ts";
+import {
+  beastCards,
+  beastsIn,
+  carriedIn,
+  dayIn,
+  errandsIn,
+  helpIn,
+  housesIn,
+  hasIslands,
+  ISLANDS,
+  islandsView,
+  lootOf,
+  outsideOf,
+  placesInOrder,
+  startsIn,
+  strengthFacts,
+  textAbout,
+  written,
+} from "./placeviews.server.ts";
+import { rulesNumbers } from "./rules.server.ts";
+import type { GroundData, IslandsData, PlaceData, Shelf, VillageData } from "./place/views.ts";
+import type { PlaceRow, RowSpot } from "./rows.ts";
+
+const inOne = (texts: readonly string[], own: string): Piece[] => written(texts.join(" "), own);
+/** The places around one. */
+const nearTo = (own: string) => {
+  const near = (textAbout(own)?.near ?? []).map((address) => `/places/${address}`);
+  return (placesInOrder() ?? []).filter(({ href }) => near.includes(href));
+};
+function common(place: PlaceDocument, spots: readonly RowSpot[]): Omit<PlaceData, "near"> {
+  const { address, name, centre } = place;
+  const intro = inOne(textAbout(address)!.intro, `/places/${address}`);
+  return {
+    head: { title: titled(name), description: `${name} in ${game}. ${textOf(intro)}`, path: `/places/${address}` }, // prettier-ignore
+    name,
+    picture: photosOf("place", address).scene,
+    intro,
+    centre: centre ? { x: centre.x, y: centre.z } : undefined,
+    names,
+    worldMap: onWorldMap(place),
+    insides: interiorMaps.has(address) ? [insideOf(address, spots, false)] : [],
+  };
+}
+const spotsOf = (rows: readonly { spots: readonly RowSpot[] }[]) => rows.flatMap(({ spots }) => spots); // prettier-ignore
+
+function village(place: PlaceDocument): VillageData {
+  const [quests, help, houses] = [startsIn(place), helpIn(place), housesIn(place)];
+  const { pockets, worn } = carriedIn(place);
+  const day = dayIn(place.address);
+  return {
+    kind: "village",
+    ...common(place, []),
+    quests,
+    help,
+    day,
+    houses,
+    pockets,
+    worn,
+    theft: textAbout(place.address)?.theft,
+    killing: rulesNumbers().bounties.kill.toLocaleString("en-US"),
+    near: nearTo(place.address),
+  };
+}
+
+/** The door with its picture. The map shows the ground outside then, because inside nothing has a mark. */
+function doorShelf(place: PlaceDocument, door: NonNullable<PlaceText["door"]>): Shelf {
+  const { title, name, line, picture, alt } = door;
+  const spots = place.ways.map(({ there }) => there).filter(({ map }) => map === "world");
+  return {
+    id: "door",
+    title,
+    rows: [{ id: "way-in", kind: "interiors", name, lines: [written(line)], spots }],
+    picture: { ...namedPhoto(picture), alt },
+  };
+}
+
+function ground(place: PlaceDocument): GroundData {
+  const { address, type } = place;
+  const isInside = type === "Interior";
+  const beasts = beastsIn(place);
+  const cards = beastCards(address, beasts);
+  const [things, loot, help] = [errandsIn(place), lootOf(place), isInside ? [] : helpIn(place)];
+  const shelf = (id: string, title: string, rows: PlaceRow[]): Shelf[] => rows.length > 0 ? [{ id, title, rows }] : []; // prettier-ignore
+  const { helps: told, loot: lootTitle = "Loot", door, before } = textAbout(address)!;
+  const helps = (told?.rows ?? []).map(({ id, name, line, at }): PlaceRow => ({ id, kind: "plants", name, lines: [written(line)], spots: at.map(([x, y, z]) => ({ x, y, z, inside: address })) })); // prettier-ignore
+  const beside = [
+    ...(door ? [doorShelf(place, door)] : []),
+    ...shelf("quests", "For quests", things),
+    ...shelf("services", "Merchants", help),
+    ...(before ? shelf("before", before.title, outsideOf(before)) : []),
+    ...(isInside ? shelf("loot", lootTitle, loot) : []),
+    ...shelf("helps", told?.title ?? "", helps),
+  ];
+  const across = isInside ? [] : shelf("loot", lootTitle, loot);
+  const unlisted = entrancesOf(place);
+  const ways: Fact[] = isInside
+    ? [{ label: unlisted.length > 1 ? "Exits" : "Entrance and exit", value: unlisted.flatMap(({ name, href }, at) => [...(at > 0 ? [{ text: " and " }] : []), { text: name.replace("On the beach where you start", "the beach where you start"), ...(href ? { href } : {}) }]) }] // prettier-ignore
+    : place.ways.map(({ to }) => ({ label: "Cave", value: [{ text: to.name, href: `/places/${to.address}` }] })); // prettier-ignore
+  const locks = isInside ? place.ways.flatMap(({ in: into }) => into?.conditions ?? []).filter(({ kind }) => kind === "locked") : []; // prettier-ignore
+  const lock = locks.map(({ items: [key], text }): Fact => ({ label: "Locked", value: key?.address ? [{ text: key.name, href: `/items/${key.address}` }, { text: " or a lockpick" }] : "Lockpick", note: `${/\(([^)]+)\)/.exec(text)?.[1]} lock` })); // prettier-ignore
+  const facts = [...strengthFacts(beasts), ...lock, ...ways];
+  return {
+    kind: "ground",
+    ...common(place, spotsOf([...things, ...loot, ...helps, ...cards, ...unlisted])), // prettier-ignore
+    ...(door ? { insides: [] } : {}),
+    facts,
+    beside,
+    across,
+    beasts: cards,
+    unlisted: door ? [] : unlisted.map((row) => ({ ...row, name: row.name.replace("On the beach where you start", "The beach where you start") })), // prettier-ignore
+    near: nearTo(address),
+  };
+}
+
+/** The page of a place that someone wrote about. The others keep the lists of their documents. */
+export function viewFor(address: string): VillageData | GroundData | IslandsData | undefined {
+  if (hasIslands && address === ISLANDS) return islandsPage();
+  const place = placeDocuments.get(address);
+  if (!place || !textAbout(address)) return undefined;
+  return place.quests.length > 0 && place.shops.length > 0 ? village(place) : ground(place);
+}
+
+const to = (text: string, links: [name: string, href: string][]): Piece[] => {
+  const pieces: Piece[] = [];
+  let rest = text;
+  for (const [name, href] of links) {
+    const at = rest.indexOf(name);
+    if (at < 0) throw new Error(`"${text}" doesn't name ${name}`);
+    pieces.push({ text: rest.slice(0, at) }, { text: name, href });
+    rest = rest.slice(at + name.length);
+  }
+  return [...pieces, { text: rest }];
+};
+function islandsPage(): IslandsData {
+  const all = islandsView();
+  const path = islandsPath;
+  const { intro } = aboutIslands;
+  return {
+    kind: "islands",
+    head: { title: titled(aboutIslands.name), description: described(intro), path },
+    name: aboutIslands.name,
+    picture: photosOf("place", ISLANDS).scene,
+    intro: written(intro, path),
+    centre: undefined,
+    names,
+    worldMap: "/map?at=-190,-1160,-0.5",
+    insides: [],
+    near: [],
+    facts: [
+      { label: "First island", value: to("A bubble from the vent in Bisawa", [["vent", `${guidePath}#vent`]]) }, // prettier-ignore
+      { label: "The other three", value: to("1 Potion of Supreme Speed and 3 of Standard Levitation", [["Potion of Supreme Speed", "/items/potion-of-speed"], ["Standard Levitation", "/items/potion-of-levitation"]]) }, // prettier-ignore
+      { label: "Who drops the potions", value: to("The Treasured Ogobi in the first cave", [["Treasured Ogobi", "/creatures/treasured-ogobi"], ["first cave", "/places/katsowa-coastal-cavern"]]) }, // prettier-ignore
+    ],
+    marks: all.map(({ id, name, up, centre }): PlaceRow => ({ id: `to-${id}`, kind: "places", name, href: `#${id}`, lines: [[{ text: up }]], spots: [centre] })), // prettier-ignore
+    down: [
+      to("From the first island, drink a Potion of Lesser Slowfall and jump. The chest on its west side holds four.", [["Potion of Lesser Slowfall", "/items/potion-of-lesser-slowfall"]]), // prettier-ignore
+      [
+        {
+          text: "From the others, jump into the sea where you see no rocks. The water breaks the fall.",
+        },
+      ],
+    ],
+    islands: all,
+  };
+}

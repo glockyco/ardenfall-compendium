@@ -22,6 +22,7 @@ import type { Row } from "./rows.ts";
 import type { Fact } from "./facts.ts";
 import { ALWAYS, money, odds, stockOf, told } from "./sources.ts";
 import { and, atPlace, lower, splitPlace, spotName } from "./words.ts";
+import { placePath } from "./placelinks.ts";
 
 const itemUrl = (address: string | null) => `/items/${address}`;
 const shareOf = ({ chance }: CastItem) => (chance.kind === "certain" ? 1 : chance.any);
@@ -228,7 +229,7 @@ function questsOf(person: PersonDocument): QuestRole[] {
         .filter(({ kind }) => kind !== "unconfirmed")
         .map((condition) => conditionText(condition)),
       ...(taken.length > 0 ? [[{ text: `Bring ${them} ` }, ...links(taken), { text: "." }]] : []),
-      ...(found && taken.length === 1 ? [[{ text: "You find it " }, { text: splitPlace(found.name)[0] }, { text: spotName(found.name), href: `/places/${found.address}` }, { text: "." }]] : []), // prettier-ignore
+      ...(found && taken.length === 1 ? [[{ text: "You find it " }, { text: splitPlace(found.name)[0] }, { text: spotName(found.name), href: placePath(found) }, { text: "." }]] : []), // prettier-ignore
       ...(given.length > 0 ? [[{ text: `${They} ${s ? "gives" : "give"} you ` }, ...links(given), { text: "." }]] : []), // prettier-ignore
       ...given.flatMap(({ item, conditions }) => {
         const needed = neededFor(conditions);

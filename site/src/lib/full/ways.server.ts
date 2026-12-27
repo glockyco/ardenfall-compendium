@@ -5,6 +5,7 @@ import { items } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { confirmed, isKilling, isSteady } from "./sources.ts";
 import { atPlace } from "./words.ts";
+import { placePath } from "./placelinks.ts";
 
 /** What the quest guide shows with pictures, by the words of a record in `pipeline/plays`. */
 const shown = isDemo ? [{ name: "the vent in Bisawa", href: `${guidePath}#vent` }] : [];
@@ -50,7 +51,7 @@ function giverOf(needed: Condition["items"]): Piece[] {
       { text: " The " },
       { text: from, href: `/creatures/${page.address}` },
       { text: usual ? " in " : " " },
-      { text: usual ?? atPlace(place.name), href: `/places/${place.address}` },
+      { text: usual ?? atPlace(place.name), href: placePath(place) },
       { text: ` drops ${count}${needed.length > 1 ? " of each" : ""}.` },
     ];
   }

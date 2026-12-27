@@ -30,6 +30,8 @@ const clips = new Map<string, Clip>();
 const veils = new Map<Photo, number>();
 /** The pictures of single steps, by `<address of the quest>/<name>`. */
 const ofQuests = new Map<string, Photo>();
+/** Views of single spots in a place, by `places/<address>/<name>`. */
+const views = new Map<string, Photo>();
 for (const address of under(join(photosFolder, "quests")))
   for (const file of under(join(photosFolder, "quests", address))) {
     const name = file.split(".")[0]!;
@@ -54,6 +56,10 @@ for (const folder of Object.values(folders))
       if (isClip(file)) continue;
       const source = join(photosFolder, folder, address, file);
       const [slot, ending] = file.split(".") as [Slot, string];
+      if (folder === folders.place && !slots.includes(slot)) {
+        views.set(`${folder}/${address}/${slot}`, await read(source, `/photos/${folder}/${address}/${slot}`)); // prettier-ignore
+        continue;
+      }
       if (!slots.includes(slot) || !/^(?:png|jpg|webp)$/.test(ending))
         throw new Error(`${source} fits no slot for a picture`);
       own[slot] = await read(source, `/photos/${folder}/${address}/${slot}`);
@@ -144,6 +150,14 @@ export const clipOf = (spell: string): Clip | undefined => clips.get(spell);
 export function questPhoto(address: string, name: string): Photo {
   const photo = ofQuests.get(`${address}/${name}`);
   if (!photo) throw new Error(`there is no picture "${name}" of the quest ${address}`);
+  return photo;
+}
+/** A picture by its folder and name, such as `places/westford/mill`, for a text that can't do without it. */
+export function namedPhoto(name: string): Photo {
+  const photo = name.startsWith("quests/")
+    ? ofQuests.get(name.slice("quests/".length))
+    : views.get(name);
+  if (!photo) throw new Error(`there is no picture "${name}"`);
   return photo;
 }
 /** What stands at the head of a quest, when it has a picture of its own. */

@@ -46,7 +46,9 @@ import {
 } from "../../pipeline/src/rules/scaling.ts";
 import { isUnconfirmed, odds } from "../src/lib/full/sources.ts";
 import { demoUses } from "../src/lib/guide/items.ts";
+import { aboutIslands } from "../src/lib/guide/places.ts";
 import { demoPages, demoPath, origin, pages, rulesPath } from "../src/lib/site.ts";
+import { islandsPath } from "../src/lib/guide/islands.ts";
 import { releaseOf } from "./release.ts";
 import { disagreements, dropsOf, senseless } from "./sense.ts";
 
@@ -417,6 +419,8 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
           }
         : undefined;
     const place = /^places\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
+    // The islands lie above a village, whose document holds what is on them.
+    if (isDemo && `/places/${place}` === islandsPath) return { known: [all, counts] };
     if (place)
       return placeDocuments.has(place) ? { known: [...placeKnown(place), all, counts] } : undefined;
     const address = /^items\/([a-z0-9-]+)(?:\.html|\/__data\.json)$/.exec(path)?.[1];
@@ -700,6 +704,8 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     }
     // Rows that say the same stand on the page as one with their sum.
     const { people, creatures, plants, containers } = place;
+    // Several of one kind lie together, such as "3 lamps".
+    for (const { versions } of items.values()) for (const { name } of versions) known.text(`${name}s`); // prettier-ignore
     let most = Math.max(place.places.length, place.finds.length);
     most = Math.max(
       most,
@@ -802,7 +808,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
         ...(own?.endings.map(({ name }) => name) ?? []),
         ...[...(own?.steps ?? []), ...(own?.problems ?? [])].flatMap(partsOf),
       ]);
-      const titles = new Set([...listed.map(({ name }) => name), ...started, ...told]);
+      const titles = new Set([...listed.map(({ name }) => name), ...started, ...told, ...(isDemo ? [aboutIslands.name] : [])]); // prettier-ignore
       /** The names from the guide to the Demo and from the page about the rules, whose texts lie in `src`. */
       const isGuide = (url: string | null) => demoPages.some((page) => url?.startsWith(page));
       // The search holds words without capital letters, accents and apostrophes.
@@ -883,7 +889,10 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
       ];
     }
     const isNamed = (name: string) =>
-      isHome(name) || all.texts.has(name) || all.texts.has(name.replace(/ \([^)]*\)$/, ""));
+      (isDemo && name === aboutIslands.mark) ||
+      isHome(name) ||
+      all.texts.has(name) ||
+      all.texts.has(name.replace(/ \([^)]*\)$/, ""));
     if (path === "map/marks.json" && hasMap)
       return wrongMarks(JSON.parse(text) as MarkRow[], [all, counts, clock], all, isNamed);
     if (path === "map/interiors.json" && hasMap) {
@@ -945,6 +954,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     for (const kind of kindsWith([...items.values()].map(({ type }) => type)))
       parts.push(`${listUrl(kind).slice(1)}.html`);
     parts.push("people.html", "creatures.html", "spells.html", "factions.html");
+    if (isDemo) parts.push(`${islandsPath.slice(1)}.html`);
     for (const address of factions.keys()) parts.push(`factions/${address}.html`);
     for (const address of spells.keys()) parts.push(`spells/${address}.html`);
     for (const [address, { kind }] of cast) if (kind === "creature") parts.push(`${address}.html`);

@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import { guidePath, rulesPath } from "../src/lib/site.ts";
+import { islandsPath } from "../src/lib/guide/islands.ts";
 import { coveredAlong, marksOnTexts } from "./covered.ts";
 import { everywhere, unfold } from "./support.ts";
 
@@ -35,8 +36,15 @@ const full = [
   // With an ending chosen, which fades the steps of the others.
   "/quests/between-a-rock-and-a-hard-place#mysterious-end",
 ].map((path) => fullUrl + path);
-/** The public site has the same kinds of pages. Only these don't stand on the other one, too. */
-const pages = ["/", guidePath, rulesPath, missing, ...full];
+/** The public site has the same kinds of pages. Only these don't stand on the other one, or look different there. */
+const places = [
+  "/places",
+  "/places/bisawa",
+  "/places/katsowa-coastal-cavern",
+  "/places/underground-preservium",
+  islandsPath,
+];
+const pages = ["/", guidePath, rulesPath, ...places, missing, ...full];
 
 /** What goes wrong while a page is open: an error of a script, or a file such as a picture that is missing. */
 function errorsOf(page: Page): string[] {
@@ -63,7 +71,7 @@ const faultsOf = async (page: Page) =>
   ]);
 
 for (const address of pages)
-  test(`${address.replace(fullUrl, "")} opens without errors, fits, covers no text and has no accessibility faults`, async ({
+  test(`${address.replace(fullUrl, "the full ")} opens without errors, fits, covers no text and has no accessibility faults`, async ({
     page,
   }) => {
     // The check of the accessibility takes several seconds at each width on a busy machine.

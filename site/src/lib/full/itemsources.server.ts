@@ -17,6 +17,7 @@ import { linked, type Piece } from "./links.ts";
 import type { RowSpot } from "./rows.ts";
 import { conditionsOf, giver, markOf, told, valueOf, worth } from "./sources.ts";
 import { isPlaceName, spotName } from "./words.ts";
+import { placePath } from "./placelinks.ts";
 
 /** Without what the map doesn't need, because an item can have hundreds of spots. */
 const plainSpot = ({ x, y, z, inside, who }: RowSpot): RowSpot => ({
@@ -26,7 +27,6 @@ const plainSpot = ({ x, y, z, inside, who }: RowSpot): RowSpot => ({
   ...(inside ? { inside } : {}),
   ...(who ? { who } : {}),
 });
-const placeUrl = (address: string) => `/places/${address}`;
 const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 
 /** Where the page about the rules explains what a kill costs. */
@@ -97,7 +97,7 @@ function entrancesOf({ place }: Source): Piece[] {
   );
   return ways.flatMap(({ place: name, address }, at) => [
     { text: at === 0 ? `Entrance${ways.length > 1 ? "s" : ""}: ` : at === ways.length - 1 ? " and " : ", " }, // prettier-ignore
-    { text: at > 0 ? spotName(name) : name, href: placeUrl(address) },
+    { text: at > 0 ? spotName(name) : name, href: placePath({ name, address }) },
   ]);
 }
 
@@ -108,7 +108,7 @@ export function rowOf(
   { said, isFolded }: { readonly said: ReadonlySet<string>; readonly isFolded: boolean },
 ): SourceRow {
   const { place, page, from, kind, count, chance } = source;
-  const first = place && { text: place.name, href: placeUrl(place.address) };
+  const first = place && { text: place.name, href: placePath(place) };
   const ways = entrancesOf(source);
   const someone = isSomeone(source);
   const name = someone ? from! : (first?.text ?? giver(source));

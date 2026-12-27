@@ -7,6 +7,7 @@ import { questUrl } from "./quests.server.ts";
 import { confirmed, easiest, told } from "./sources.ts";
 import { linksOf } from "./ways.server.ts";
 import { spotName } from "./words.ts";
+import { placePath } from "./placelinks.ts";
 
 // The data says what a sentence names, so nothing here looks for names in a text. Many of them are ordinary words.
 
@@ -27,7 +28,10 @@ export const peopleNamed = (names: readonly string[]): Named[] =>
 export const questNamed = (name: string): Named[] => to(name, questUrl(name));
 /** The name of a spot, at the start of a sentence and within one. */
 export const placeNamed = ({ name, address }: Pick<PlaceLink, "name" | "address">): Named[] =>
-  [...new Set([name, spotName(name)])].map((each) => ({ name: each, href: `/places/${address}` }));
+  [...new Set([name, spotName(name)])].map((each) => ({
+    name: each,
+    href: placePath({ name, address }),
+  }));
 
 /** The quests, people and factions that the text of a condition names. */
 export const namedIn = ({ quests, people: who, factions }: Condition): Named[] => [

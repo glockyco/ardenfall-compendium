@@ -15,6 +15,7 @@ import { documentsIn, items } from "./documents.server.ts";
 import { slug } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Look, viewOf } from "./photos.ts";
+import { placePath } from "./placelinks.ts";
 
 export const quests = documentsIn<QuestDocument>("quests");
 
@@ -86,7 +87,7 @@ function partsOf(quest: QuestDocument): void {
     add(castUrl(page), at);
   };
   const place = (link: PlaceLink | null, at: At) => {
-    if (link) name(link.name, `/places/${link.address}`);
+    if (link) name(link.name, placePath(link));
     add(link && `/places/${link.address}`, at);
   };
   const item = (link: Link | null, at: At, isReward = false) => {

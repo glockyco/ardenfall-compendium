@@ -5,6 +5,7 @@ import { expect, test } from "bun:test";
 import { searcher, type SearchIndex } from "../src/lib/full/search.ts";
 import { pageWords } from "../src/lib/full/searchlists.ts";
 import { demoPath, guidePath, rulesPath } from "../src/lib/site.ts";
+import { islandsPath } from "../src/lib/guide/islands.ts";
 
 const build = join(import.meta.dirname, "../build");
 const index = JSON.parse(await readFile(join(build, "search.json"), "utf8")) as SearchIndex;
@@ -71,11 +72,11 @@ const searches: [query: string, first: string][] = [
   ["chest", `${demoPath}#bisawa`],
   ["save", `${demoPath}#rock`],
   ["save game", `${demoPath}#rock`],
-  ["island", `${demoPath}#islands`],
-  ["floating island", `${demoPath}#islands`],
-  ["sky island", `${demoPath}#islands`],
-  ["fly", `${demoPath}#islands`],
-  ["vent", `${demoPath}#islands`],
+  ["island", islandsPath],
+  ["floating island", islandsPath],
+  ["sky island", islandsPath],
+  ["fly", islandsPath],
+  ["vent", islandsPath],
   ["akaga", `${demoPath}#end`],
   ["early access", "/#next"],
   ["release date", "/#next"],

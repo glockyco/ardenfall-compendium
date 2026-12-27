@@ -925,7 +925,7 @@ export function entrancesOf(place: PlaceDocument): Row[] {
   const hasMap = interiorMaps.has(place.address);
   return wayRows(place).map((each, at) => {
     const own = place.ways
-      .filter(({ to }) => placeUrl(to.address) === each.href)
+      .filter(({ to }) => placeUrl(to.address) === each.href && nameOf(to) === each.name)
       .map(({ here }) => ({ ...here, inside: place.address }));
     return { ...each, id: `way-${at}`, spots: hasMap ? own : each.spots };
   });

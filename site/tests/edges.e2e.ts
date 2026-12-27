@@ -3,6 +3,7 @@
 import { expect, test } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import { aboutPath, demoPath, rulesPath } from "../src/lib/site.ts";
+import { islandsPath } from "../src/lib/guide/islands.ts";
 import { strayOf } from "./edges.ts";
 import { unfold } from "./support.ts";
 
@@ -10,6 +11,13 @@ const pages = [
   rulesPath,
   aboutPath,
   demoPath,
+  // The Demo has written pages for its places.
+  "/places",
+  "/places/bisawa",
+  "/places/sinang-hollow",
+  "/places/katsowa-coastal-cavern",
+  "/places/underground-preservium",
+  islandsPath,
   ...[
     "/items",
     "/people",

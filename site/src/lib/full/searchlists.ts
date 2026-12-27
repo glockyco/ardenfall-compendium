@@ -3,6 +3,7 @@
 // word here, because `search.server.ts` takes that from the page.
 
 import { aboutPath, demoPath, guidePath, rulesPath } from "#lib/site.ts";
+import { islandsPath } from "#lib/guide/islands.ts";
 
 /** Words that mean the same wherever they stand in a name: what a player types, and what the game says. */
 export const sameWords: ReadonlyMap<string, string> = new Map([
@@ -109,7 +110,7 @@ export const pageWords: Readonly<Record<string, string>> = {
   [`${demoPath}#bisawa`]: "storage stash chest",
   [`${demoPath}#money`]: "make earn rich",
   [`${demoPath}#rock`]: "save saving load game",
-  [`${demoPath}#islands`]: "island sky fly flying air vent bubble",
+  [islandsPath]: "island sky fly flying air vent bubble",
   [`${demoPath}#achievements`]: "achievement steam trophy trophies",
   [`${demoPath}#end`]: "akaga",
   [`${rulesPath}#healing`]: "heal health regeneration",

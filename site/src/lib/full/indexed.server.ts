@@ -1,8 +1,10 @@
 import { character, isDemo } from "#lib/build.ts";
 import { demoPages, pages } from "#lib/site.ts";
+import { islandsPath } from "#lib/guide/islands.ts";
 import { notable } from "./cast.server.ts";
 import { creatures, factions, items, placeDocuments, spells } from "./documents.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
+import { hasIslands } from "./placeviews.server.ts";
 import { quests } from "./questlinks.server.ts";
 
 /** Every page that search engines may index, for the sitemap. The complete lists behind a page aren't in it. */
@@ -16,6 +18,7 @@ export const indexed: string[] = [
   ...[...items.keys()].map((address) => `/items/${address}`),
   "/places",
   ...[...placeDocuments.keys()].map((address) => `/places/${address}`),
+  ...(hasIslands ? [islandsPath] : []),
   "/people",
   ...[...notable.keys()].map((address) => `/people/${address}`),
   "/creatures",

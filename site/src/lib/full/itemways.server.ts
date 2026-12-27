@@ -9,6 +9,7 @@ import type { Piece } from "./links.ts";
 import { together } from "./oneplace.ts";
 import { giver, holdersOf, isCrime, isKilling, isSteady, isTheft, isUnconfirmed, odds, placeKey, waysOf } from "./sources.ts"; // prettier-ignore
 import { and, isPlaceName, several, splitPlace, spotName } from "./words.ts";
+import { placePath } from "./placelinks.ts";
 
 /** So many ways stand open without a choice between them. */
 const MOST = 6;
@@ -113,7 +114,7 @@ function placesOf(sources: readonly Source[], isStart = true): Piece[] {
     const between = at === 0 ? "" : isLast ? " and " : ", ";
     const text = isStart && at === 0 ? name : spotName(name);
     const before = at === 0 && !isStart ? splitPlace(name)[0] : between;
-    return [...(before ? [{ text: before }] : []), { text, href: `/places/${address}` }];
+    return [...(before ? [{ text: before }] : []), { text, href: placePath({ name, address }) }];
   }).concat(rest > 0 ? [{ text: ` and ${rest} more places` }] : []); // prettier-ignore
 }
 
@@ -257,7 +258,7 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
       [
         { text: `${where} ${place ? splitPlace(place.name)[0] : ""}` },
         ...(place
-          ? [{ text: spotName(place.name), href: `/places/${place.address}` }] // prettier-ignore
+          ? [{ text: spotName(place.name), href: placePath(place) }] // prettier-ignore
           : []),
       ],
       ...(isBetterStolen ? [[{ text: "Without stealing." }]] : []),
