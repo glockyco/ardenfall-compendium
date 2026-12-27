@@ -8,6 +8,10 @@ permissions:
 jobs:
   changes:
     runs-on: ubuntu-latest
+    # The filter asks GitHub which files a pull request changes, and a private repository doesn't tell without this.
+    permissions:
+      contents: read
+      pull-requests: read
     outputs:
       pipeline: ${{ steps.filter.outputs.pipeline }}
       csharp: ${{ steps.filter.outputs.csharp }}
@@ -34,6 +38,9 @@ jobs:
               - '.github/workflows/ci.yml'
             site:
               - 'site/**'
+              # The site uses code of the pipeline.
+              - 'pipeline/**'
+              - 'contract/generated/**'
               - 'package.json'
               - 'bun.lock'
               - 'tsconfig.base.json'
@@ -98,12 +105,7 @@ jobs:
         run: dotnet format whitespace . --folder --include mod/src/ mod/demo/ mod-tests/ contract/ --verify-no-changes
       # Building the generator also builds the contract. The pipeline and the controller read the
       # generated files, and nothing else notices when they no longer match the C# records.
-      - name: generate the contract
-        run: |
-          dotnet run --project contract/generate -- contract/generated
-          dotnet run --project mod/demo/generate -- mod/demo/generated
-      - name: compare with the committed files
-        run: git diff --exit-code -- contract/generated mod/demo/generated
+      - run: scripts/check-contract.sh
       # The contract and its generator need only the .NET SDK. The mod and mod-tests compile
       # against the assemblies of the game, which may not be redistributed, so a runner can only
       # check their format. Run the tests that mod/AGENTS.md names on a machine with the game

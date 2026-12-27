@@ -12,9 +12,9 @@
   ],
   "packageRules": [
     {
-      "description": "TypeScript 7 awaits Svelte Check and typescript-eslint support",
+      "description": "typescript-eslint supports no later version yet",
       "matchPackageNames": ["typescript"],
-      "allowedVersions": "<7"
+      "allowedVersions": "<6.1"
     }
   ]
 }

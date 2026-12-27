@@ -115,6 +115,8 @@ if (dryRun) {
 } else {
   const before = await liveVersion();
   const subject = (await Bun.$`git log -1 --format=%s`.cwd(site).text()).trim();
+  const wayBack = `cd site && bunx wrangler rollback ${before} --message "<reason>"`;
+  console.warn(`\nThe way back to the version that is live now:\n  ${wayBack}`);
   await run("wrangler", "deploy", "--message", `${commit.slice(0, 12)} ${subject}`);
   // A new version can take minutes to reach every location.
   let wrong = await differences();
@@ -124,7 +126,7 @@ if (dryRun) {
   }
   if (wrong.length > 0)
     throw new Error(
-      `the live site isn't the build:\n${wrong.join("\n")}\n\nGo back to the version before with:\n  cd site && bunx wrangler rollback ${before} --message "the live site wasn't the build"`,
+      `the live site isn't the build:\n${wrong.join("\n")}\n\nGo back to the version before with:\n  ${wayBack}`,
     );
   console.warn("\nPublished. Every file on the live site matches the build.");
 }

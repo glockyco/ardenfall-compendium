@@ -44,6 +44,9 @@ pre-push:
     # depend on how busy the computer is, and `deploy` waits for them.
     - name: site
       run: scripts/hook.sh bash -c 'bun run --cwd site check && bun run --cwd site build && bun run --cwd site build:test && bun run --cwd site test:built'
+    - name: contract
+      glob: "{mod/demo,contract}/**/*.cs"
+      run: scripts/hook.sh scripts/check-contract.sh
     # GitHub can't build the mod, because it needs the files of the game.
     - name: mod
       glob: "{mod,mod-tests,contract}/**/*.{cs,csproj}"

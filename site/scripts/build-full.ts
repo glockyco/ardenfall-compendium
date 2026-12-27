@@ -23,6 +23,8 @@ for (const folder of [join(documents, "items"), images]) {
 }
 const site = join(import.meta.dirname, "..");
 const target = resolve(output);
+// wrangler.toml publishes this folder without a password.
+if (target === join(site, "build")) throw new Error(`${target} is the folder of the public site`);
 const code = await Bun.spawn(["bunx", "vite", "build"], {
   cwd: site,
   stdio: ["inherit", "inherit", "inherit"],

@@ -2,13 +2,13 @@
 
 A player arrives with a question and leaves with the answer, the place on the map, and what it costs or changes.
 
-Finish one stage before starting the next, and remove what it replaces in the same change. Unfinished sections stay out of the menu. A larger piece of work gets a proposal and a task list in [`openspec/changes`](openspec/changes/).
+Finish one stage before starting the next, and remove what it replaces in the same change. Unfinished sections stay out of the menu. A larger piece of work gets a proposal and a task list in `openspec/changes/`.
 
 ## What gets a page
 
 A page exists for something a player can meet, hold, learn, join, read or visit in normal play, under the name the game shows. A single barrel, plant or coin is a marker on the map and a row on the item it can hold.
 
-What the files hold but no player can reach stays out of pages, lists, search and map: land behind walls, content that the game has disabled and pieces of a future update. Reachability is [proven from the game](openspec/changes/show-the-playable-game/proposal.md) and computed again for every build. The public site shows only what is proven.
+What the files hold but no player can reach stays out of pages, lists, search and map: land behind walls, content that the game has disabled and pieces of a future update. Reachability is [proven from the game](pipeline/AGENTS.md#decide-what-can-be-reached) and computed again for every build. The public site shows only what is proven.
 
 A page is designed, not a dump of what the export knows. What people come for stands first and is easy to see, related facts stand together, long lists are grouped, and trivial things are one step away or left out. The page states facts and leaves the verdict to the player: no "worth buying", no best picks and no records such as the hardest hit or the most common creature.
 

@@ -13,7 +13,7 @@ Run `bun run snapshot:check <folder> --previous <last accepted folder>`, or `--f
 
 The check also reports each member that holds one value in every row, because a reader that fills in a constant looks like that. A member of a record that several kinds share, such as `Check`, is judged over all of them.
 
-Each finding points to a broken reader, a wrong rule or a change in the game. Look for the cause in that order and fix it in the mod or in `src/rules/`. When the finding is true of the game, add its rule, the printed hash and the reason to `src/snapshot/accepted.json`. That file is public, so a reason must not name an id or a name from the game. An entry that no longer covers a finding fails the check, so remove it. When the same true oddity would need dozens of entries, improve the rule instead.
+Each finding points to a broken reader, a wrong rule or a change in the game. Look for the cause in that order and fix it in the mod or in `src/rules/`. When the finding is true of the game, add its rule, the printed hash and the reason to `src/snapshot/accepted.json`. That file becomes public with the repository, so a reason must not name an id or a name from the game. An entry that no longer covers a finding fails the check, so remove it. When the same true oddity would need dozens of entries, improve the rule instead.
 
 ## Follow a game update
 

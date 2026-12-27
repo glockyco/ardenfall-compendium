@@ -42,10 +42,11 @@ bun run --cwd site test
 flowchart LR
   contract["C# contract"] -->|describes| snapshot
   game["Ardenfall with BepInEx and HotRepl"] -->|"mod, driven by the controller"| snapshot["JSON snapshot"]
-  snapshot -->|"pipeline checks it"| verdict["Accepted or refused"]
+  snapshot -->|"pipeline checks it"| documents["Documents of each page"]
+  documents -->|"site is built from them"| website["Website"]
 ```
 
-The mod reads the running game and writes a snapshot in the shape that [`contract/src`](contract/src) defines. The pipeline then decides whether the snapshot can be trusted. The website doesn't read snapshots yet.
+The mod reads the running game and writes a snapshot in the shape that [`contract/src`](contract/src) defines. The pipeline then decides whether the snapshot can be trusted and writes the documents that the website is built from. [`site/demo`](site/demo) holds those of the Demo.
 
 An export needs a local installation of the main game, BepInEx, the .NET SDK and a [HotRepl](https://github.com/glockyco/HotRepl) checkout. Copy the configuration template and fill in your paths:
 
@@ -67,7 +68,7 @@ Keep game assemblies, snapshots and extracted images out of Git.
 
 ## Publish the website
 
-`bun run --cwd site deploy <documents of the beta>` replaces the public website. The documents show that nothing from the closed beta is on it. It takes only the newest commit of `main` on GitHub, after its checks have passed. Add `--dry-run` to see what it would do. Wrangler needs a login first, with `bunx wrangler login` in `site/`. The [site guide](site/AGENTS.md) has the rules for a deployment.
+`bun run --cwd site deploy <documents of the beta>` replaces the public website. The documents show that nothing from the closed beta is on it. It takes only the newest commit of `main` on GitHub, after its checks have passed. Add `--dry-run` to see what it would do. It needs the GitHub CLI and Wrangler with a login, `gh auth login` and `bunx wrangler login` in `site/`. The [site guide](site/AGENTS.md) has the rules for a deployment.
 
 ## Change the project
 
@@ -75,7 +76,7 @@ Keep game assemblies, snapshots and extracted images out of Git.
 
 - [`contract/`](contract/) defines the exported data as C# records and generates its JSON Schema and TypeScript types.
 - [`mod/`](mod/) reads the game, and [`controller/`](controller/) deploys the mod and drives an export.
-- [`pipeline/`](pipeline/) checks a snapshot and turns a map capture into tiles.
+- [`pipeline/`](pipeline/) checks a snapshot, works out what a player can reach, writes the documents of every page and turns a map capture into tiles.
 - [`site/`](site/) holds the website.
 
 ## License
