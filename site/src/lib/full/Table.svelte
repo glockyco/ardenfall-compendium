@@ -88,7 +88,8 @@
     aria-label={label}
     class:pictured={groups.some(({ rows }) => rows.some(({ look }) => look))}
     class:list={sort}
-    class:worded={words > 1 || (words > 0 && numbers >= MANY)}
+    class:worded={words > 1}
+    class:crowded={words > 0 && numbers >= MANY}
   >
     <thead>
       <tr>
@@ -217,7 +218,7 @@
     padding-left: 0;
     font-size: var(--text-small);
   }
-  .worded .words {
+  :is(.worded, .crowded) .words {
     width: calc(var(--room) / var(--words));
     padding-left: var(--space-3);
   }
