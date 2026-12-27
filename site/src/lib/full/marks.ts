@@ -193,7 +193,8 @@ export type Ground = "sure" | "all";
 export type Ranges = { [G in Ground]?: readonly [least: number, most: number] };
 /** Where a mark leads: into an interior, out to the world, or to another spot on the same map. */
 export type Lead =
-  | { to: "inside"; address: string; name: string }
+  /** The spot is that of the other end in there, where only one is meant. */
+  | { to: "inside"; address: string; name: string; spot?: [x: number, y: number] }
   | { to: "world" | "here"; spot: [x: number, y: number] };
 
 /** An interior with a map of its own. */

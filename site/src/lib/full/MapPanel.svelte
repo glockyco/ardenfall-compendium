@@ -24,6 +24,8 @@
     listing: boolean;
     /** The interior that the map shows. */
     inside: { name: string } | undefined;
+    /** The way by which the reader came into it. */
+    entry: Mark | undefined;
     /** The floor of the chosen mark, when the others don't show it. */
     floor: string | undefined;
     /** What stands at the chosen place. */
@@ -52,6 +54,7 @@
     found,
     listing,
     inside,
+    entry,
     floor,
     here,
     beside,
@@ -162,6 +165,7 @@
         </div>
       </div>
       {#if floor}<p class="where">{floor}</p>{/if}
+      {#if selected === entry}<p>You enter here.</p>{/if}
       {#each row.lines as line, index (index)}<p>{line}</p>{/each}
       {#if row.crime}
         <p><a class="crime" href="{rulesPath}#bounty"><Tag text={row.crime} isCrime /></a></p>

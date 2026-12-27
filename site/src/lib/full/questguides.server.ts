@@ -9,6 +9,8 @@ import type {
   QuestGuide,
 } from "../../../../pipeline/src/publish/document.ts";
 import { stillOf } from "#lib/map/still.ts";
+import { peopleNamed } from "./named.server.ts";
+import { placePath } from "./placelinks.ts";
 import { castUrl } from "./cast.server.ts";
 import { creatures, people, places, questUrlAt, worldMap } from "./documents.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
@@ -179,16 +181,22 @@ function partsOf(
 
 const rowOf = ({ label, value }: GuideFact) => ({ label, pieces: piecesOf(value) });
 
+/** The page of someone or of a place, for a column that has nothing but their name. */
+function pageCalled(label: string): string | undefined {
+  const name = label.replace(/^The /, "");
+  const place = places.outdoors.find((each) => each.name === name);
+  return peopleNamed([name])[0]?.href ?? (place && placePath(place));
+}
 /** The endings as a table: a column for each label that one of them has. */
 function endingsOf(
   { endings }: QuestGuide,
   address: string,
-): { columns: string[]; rows: EndingRow[] } {
+): { columns: { label: string; href?: string | undefined }[]; rows: EndingRow[] } {
   const columns = [
     ...new Set(endings.flatMap(({ facts }) => facts.map(({ label }) => label ?? ""))),
   ];
   return {
-    columns,
+    columns: columns.map((label) => ({ label, href: pageCalled(label) })),
     rows: endings.map(({ id, name, facts }) => ({
       id,
       name,

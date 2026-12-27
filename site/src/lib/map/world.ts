@@ -87,6 +87,10 @@ const BEYOND = 240;
  * A map with only a few names shows them all from the start.
  */
 const CLOSER = 0.6;
+/** What stands beside the way by which the reader came. */
+const ENTER = "You enter here";
+/** How long the ring takes that shows it once, in milliseconds. */
+const PULSE = 1400;
 const FEW = 40;
 
 export async function mountWorld(options: Options) {
@@ -96,13 +100,14 @@ export async function mountWorld(options: Options) {
   const tie: Colour = [...colourOf(container, "--ink")];
   const look = { dark, colour: css("--ink"), font: css("--display") };
   const groundFor = groundsOf(colourOf(container, "--beam"), map, options.tileUrl, css("--shallows"), () => stage.refresh()); // prettier-ignore
-  const [outside, middling, large, land] = await Promise.all([
+  const [outside, middling, large, enter, land] = await Promise.all([
     drawNames(options.names, { ...look, size: 18 }),
     drawNames(options.names, { ...look, size: 23 }),
     drawNames(
       options.regions.map(({ name }) => name),
       { ...look, size: 26, colour: css("--ink-soft") },
     ),
+    drawNames([ENTER], { ...look, size: 18, colour: css("--beam") }),
     groundFor(undefined),
   ]);
   const icons = drawMarks(options.looks, dark);
@@ -126,6 +131,11 @@ export async function mountWorld(options: Options) {
   let hits: readonly WorldMark[] | undefined;
   let selected: WorldMark | undefined;
   let pointed: WorldMark | undefined;
+  /** The way by which the reader came into the interior. */
+  let arrived: WorldMark | undefined;
+  /** When its ring began to spread. */
+  let began = -PULSE;
+  let enterSide: Side | undefined;
   /** What the chosen mark keeps to or sees, and where someone is at other hours. */
   let traces: readonly Trace[] = [];
   let stops: readonly (Point & { kind: string; isPicked: boolean })[] = [];
@@ -238,6 +248,8 @@ export async function mountWorld(options: Options) {
       bottom: size.height + beyond,
     };
     const half = radius * stand.scale;
+    /** The chosen mark and the way in are larger and have a ring. */
+    const reachOf = ({ id }: WorldMark) => half + (id === selected?.id || id === arrived?.id ? 9 : 0); // prettier-ignore
     const around = ({ x, y }: Point): Box => ({
       left: x - half,
       right: x + half,
@@ -264,6 +276,7 @@ export async function mountWorld(options: Options) {
       [large, []],
       [small, []],
       [middling, []],
+      [enter, []],
     ]);
 
     /** Names that don't belong at the side of a mark. They choose their place before the others. */
@@ -287,12 +300,53 @@ export async function mountWorld(options: Options) {
       });
       layers.get(atlas)!.push({ ...under(spot), part: name, shift });
     }
+    /** Whether the name of the way in stands below its own words, so that it needs no other place. */
+    let isEntryNamed = false;
+    if (arrived) {
+      const spot = stand.at(arrived);
+      const reach = reachOf(arrived);
+      const sizeIn = (atlas: Atlas, text: string) => {
+        const { width, height } = atlas.parts[text]!;
+        return { width: width / atlas.sharpness, height: height / atlas.sharpness - 6 };
+      };
+      const [words, title] = [sizeIn(enter, ENTER), sizeIn(small, arrived.name!)];
+      const order: Side[] = ["above", "right", "left", "below"];
+      if (enterSide && keeps) order.unshift(enterSide);
+      // Both lines where they fit, or else the words alone.
+      for (const lines of [[words, title], [words]]) {
+        const width = Math.max(...lines.map((line) => line.width));
+        const height = lines.reduce((sum, line) => sum + line.height, 0);
+        const label = { id: ENTER, ...spot, width, height, sides: order };
+        enterSide = placeLabels([label], reach, taken, pane).get(ENTER);
+        if (!enterSide) continue;
+        const [right, down] = [reach + 2 + width / 2, reach + height / 2 + 2];
+        const shifts = {
+          right: [right, 0],
+          left: [-right, 0],
+          below: [0, down],
+          above: [0, -down],
+        };
+        const [across, along] = shifts[enterSide] as [number, number];
+        const [x, y] = [spot.x + across, spot.y + along];
+        taken.push({ left: x - width / 2, right: x + width / 2, top: y - height / 2, bottom: y + height / 2 }); // prettier-ignore
+        isEntryNamed = lines.length === 2;
+        const from = under(spot);
+        /** Beside the mark, both lines begin at it. */
+        const beside = (line: { width: number }) => enterSide === "right" ? across - (width - line.width) / 2 : enterSide === "left" ? across + (width - line.width) / 2 : across; // prettier-ignore
+        layers.get(enter)!.push({ ...from, part: ENTER, shift: [beside(words), along - (height - words.height) / 2] }); // prettier-ignore
+        if (isEntryNamed)
+          layers.get(small)!.push({ ...from, part: arrived.name!, shift: [beside(title), along + (height - title.height) / 2] }); // prettier-ignore
+        break;
+      }
+      if (!enterSide) free(ENTER, ENTER, spot, enter, { x: 120, y: 96 });
+    }
     for (const { mark, spot } of towns)
       free(mark.id, mark.name!, spot, middling, { x: 120, y: 96 });
     for (const { name, x, y } of scene || !isClose ? [] : options.regions)
       free(`region ${name}`, name, at({ x, y }), large, { x: 48, y: 48 });
 
-    const labels = named.map(({ mark, spot }) => {
+    const others = isEntryNamed ? named.filter(({ mark }) => mark.id !== arrived!.id) : named;
+    const labels = others.map(({ mark, spot }) => {
       const { id } = mark;
       const { width, height } = small.parts[titleOf(mark)!]!;
       const order: Side[] = ["below", "right", "left", "above"];
@@ -307,12 +361,11 @@ export async function mountWorld(options: Options) {
       };
     });
     sides = placeLabels(labels, half, taken, pane);
-    for (const { mark } of named) {
+    for (const { mark } of others) {
       const side = sides.get(mark.id);
       if (!side) continue;
       const part = small.parts[titleOf(mark)!]!;
-      // The selected mark is larger and has a ring.
-      const reach = half + (mark.id === selected?.id ? 9 : 0);
+      const reach = reachOf(mark);
       const right = reach + 2 + part.width / small.sharpness / 2;
       const down = reach + part.height / small.sharpness / 2 - 1;
       const shift = { right: [right, 0], left: [-right, 0], below: [0, down], above: [0, -down] };
@@ -348,7 +401,11 @@ export async function mountWorld(options: Options) {
       : [];
     const chosen = selected && moment.under(stand.at(selected));
     // What a reader points at or has chosen lies on top and stands out.
+    const own = arrived && (marks.find(({ id }) => id === arrived!.id) ?? arrived);
+    const spread = Math.min(1, (performance.now() - began) / PULSE);
+    const ring = radius * stand.scale * 1.3 + 3;
     const front = [
+      ...(own && own.id !== selected?.id && own.id !== pointed?.id ? [{ mark: own, scale: 1.3 }] : []), // prettier-ignore
       ...(pointed && pointed !== selected ? [{ mark: pointed, scale: 1.2 }] : []),
       ...(selected ? [{ mark: selected, scale: 1.3 }] : []),
     ];
@@ -377,9 +434,15 @@ export async function mountWorld(options: Options) {
       ),
       signs("names", layers.get(small)!, small),
       signs("towns", layers.get(middling)!, middling),
+      signs("enter", layers.get(enter)!, enter),
+      dots(
+        "pulse",
+        own && spread < 1 ? [{ ...moment.under(stand.at(own)), radius: ring + 30 * spread, fill: [0, 0, 0, 0] }] : [], // prettier-ignore
+        [beam[0], beam[1], beam[2], 255 * (1 - spread)],
+      ),
       dots(
         "selected",
-        chosen ? [{ ...chosen, radius: radius * stand.scale * 1.3 + 3, fill: [0, 0, 0, 0] }] : [],
+        [...(own && own.id !== selected?.id ? [moment.under(stand.at(own))] : []), ...(chosen ? [chosen] : [])].map((at) => ({ ...at, radius: ring, fill: [0, 0, 0, 0] })), // prettier-ignore
         beam,
       ),
       signs(
@@ -498,7 +561,8 @@ export async function mountWorld(options: Options) {
       if (turn !== turns) return false;
       small = words;
       scene = next && Object.fromEntries(grounds);
-      [marks, hits, selected, pointed] = [[], undefined, undefined, undefined];
+      [marks, hits, selected, pointed, arrived] = [[], undefined, undefined, undefined, undefined];
+      enterSide = undefined;
       groups = new Map();
       placed = undefined;
       moves.clear();
@@ -529,6 +593,19 @@ export async function mountWorld(options: Options) {
     select(mark: WorldMark | undefined) {
       selected = mark;
       stage.refresh();
+    },
+    /** Marks the way by which the reader came in. A ring spreads from it once, unless they want no movement. */
+    arrive(mark: WorldMark | undefined) {
+      arrived = mark;
+      stage.refresh();
+      if (!mark || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const start = (began = performance.now());
+      const step = () => {
+        if (began !== start || !container.isConnected) return;
+        stage.refresh();
+        if (performance.now() - start < PULSE) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
     },
     /** Shows what the chosen mark keeps to, and where someone is at other hours. */
     trace(next: readonly Trace[], at: typeof stops) {

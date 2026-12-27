@@ -138,7 +138,7 @@
     <Part id="endings" title="Endings">
       <Table
         title="Ending"
-        columns={guide.endings.columns.map((label) => ({ label, isText: true }))}
+        columns={guide.endings.columns.map((column) => ({ ...column, isText: true }))}
         groups={[
           {
             id: "all-endings",

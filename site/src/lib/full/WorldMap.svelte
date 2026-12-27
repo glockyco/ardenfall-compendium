@@ -67,6 +67,8 @@
   let unsure = $state(false);
   /** The interior that the map shows in place of the world. */
   let inside = $state.raw<Inside>();
+  /** The way by which the reader came into it. Undefined for who opened it by its name. */
+  let entry = $state.raw<Mark>();
   /** How many of its highest layers are gone. */
   let lifted = $state(0);
   const marks = $derived(inside ? marksOf(inside.rows) : worldMarks);
@@ -587,12 +589,13 @@
     const named = selected && !(found && "item" in found.wish) ? selected.id : wanted;
     const query = addressOf({
       within: inside?.address,
-      floor: Math.max(0, floorAt(lifted, floors)),
+      floor: floors.length > 1 ? Math.max(0, floorAt(lifted, floors)) : undefined,
       shown: touched ? shown : undefined,
       unsure: unsure === isAllUnsure(inside) ? undefined : unsure,
       wish: found?.wish,
       view: moved ? world?.view() : undefined,
       mark: named,
+      from: entry?.id,
     });
     // eslint-disable-next-line svelte/no-navigation-without-resolve -- the page stays the same
     await replaceState(query || location.pathname, {});
@@ -618,6 +621,8 @@
     close();
     clearTimeout(writing);
     inside = next;
+    const arrival = marks.find(({ id, row }) => id === asked.from && row.kind === "ways");
+    entry = next && arrival;
     touched = chosen !== undefined;
     const isThere = (id: string) => countOf(id).sure + countOf(id).unsure > 0;
     const isWide = matchMedia("(min-width: 60rem)").matches;
@@ -628,14 +633,16 @@
           : next || first === "everywhere" || (first && isWide),
       )
       .map(({ id }) => id);
-    unsure = asked.unsure ?? isAllUnsure(next);
-    lifted = floors[asked.floor] ?? 0;
+    unsure = asked.unsure ?? (isAllUnsure(next) || entry?.row.unconfirmed !== undefined);
+    lifted = floors[asked.floor ?? 0] ?? 0;
+    if (entry && asked.floor === undefined) lift(entry);
     moved = view !== undefined;
     // The first view keeps clear of the name of the interior and of the buttons.
     isReady = true;
     await tick();
     if (view) stage.jump(view);
     else stage.start();
+    stage.arrive(entry && worldMark(entry));
     // What lies beside the mark is known only in this view.
     wanted = mark;
     if (mark && !next && !marks.some(({ id }) => id === mark)) await load();
@@ -658,8 +665,26 @@
     await open(world);
   }
   async function leave() {
-    if (depth > 0) history.go(-depth);
-    else await go(entranceOf(inside!.address));
+    if (depth > 0) return history.go(-depth);
+    const lead = entry?.row.leads;
+    await go(entranceOf(inside!.address, lead?.to === "world" ? lead.spot : undefined));
+  }
+  /** The other end of the chosen way into an interior, by the id of its mark in there. */
+  async function endOf(address: string, spot: readonly [number, number] | undefined) {
+    if (!selected) return "";
+    await loadInsides();
+    const { x, y } = selected;
+    const ends = marksOf(insides?.find((each) => each.address === address)?.rows ?? []).flatMap(
+      (mark): { id: string; away: number }[] => {
+        const { leads, kind } = mark.row;
+        if (kind !== "ways") return [];
+        if (spot) return [{ id: mark.id, away: Math.hypot(mark.x - spot[0], mark.y - spot[1]) }];
+        return leads?.to === "world" ? [{ id: mark.id, away: Math.hypot(leads.spot[0] - x, leads.spot[1] - y) }] : []; // prettier-ignore
+      },
+    );
+    const [first] = ends.toSorted((a, b) => a.away - b.away);
+    // Farther away it is another way, and a wrong one is worse than none.
+    return first && first.away < 1 ? `&from=${first.id}` : "";
   }
   /** The mark of an interior on the world map, the closest one to a spot. */
   function entranceOf(address: string, [x, y]: readonly [number, number] = [0, 0]) {
@@ -669,11 +694,14 @@
     return first ? `mark=${first.id}` : "";
   }
   async function follow(lead: Lead) {
-    if (lead.to === "inside")
+    if (lead.to === "inside") {
+      const from = await endOf(lead.address, lead.spot);
       // What the reader looks for is what they want to see inside.
-      return go(
-        `inside=${lead.address}${found && "item" in found.wish ? `&item=${found.wish.item}` : ""}`,
-      );
+      const item = found && "item" in found.wish ? `&item=${found.wish.item}` : "";
+      await go(`inside=${lead.address}${from}${item}`);
+      // The button is gone, and the name of the map says where the reader is.
+      return pane.focus({ preventScroll: true });
+    }
     if (lead.to === "world") return go(entranceOf(inside!.address, lead.spot));
     // One end can lie right above the other.
     const other = marks.find(
@@ -780,8 +808,9 @@
       bind:this={pane}
       tabindex="0"
       role="application"
-      aria-label="Map of {inside?.name ??
-        'Ardenfall'}. The arrow keys move it, plus and minus zoom."
+      aria-label="Map of {inside?.name ?? 'Ardenfall'}.{entry
+        ? ` You enter here: ${entry.row.name}.`
+        : ''} The arrow keys move it, plus and minus zoom."
     ></div>
 
     {#if !isShown && !startsInside}
@@ -876,6 +905,7 @@
       {found}
       {listing}
       {inside}
+      {entry}
       floor={levelOf(selected)}
       {here}
       {beside}

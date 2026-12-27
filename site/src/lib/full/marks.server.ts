@@ -82,9 +82,9 @@ function indoors(address: string, spots: readonly Spot[]): Placed {
   };
 }
 /** The way to the map of an interior, for one that has a map. */
-const leadInto = (address: string): { leads?: Lead } =>
+const leadInto = (address: string, spot?: [number, number]): { leads?: Lead } =>
   interiorMaps.has(address)
-    ? { leads: { to: "inside", address, name: placeDocuments.get(address)!.name } }
+    ? { leads: { to: "inside", address, name: placeDocuments.get(address)!.name, ...(spot ? { spot } : {}) } } // prettier-ignore
     : {};
 
 /** What a player has to know at the spot. The doubt stands apart. */
@@ -500,7 +500,7 @@ function wayRows({ address, name, ways }: PlaceDocument): MarkRow[] {
           out,
           there.map === "world"
             ? { leads: { to: "world", spot: spotOf(there) } }
-            : leadInto(to.address),
+            : leadInto(to.address, spotOf(there)),
         ),
       ];
     return [

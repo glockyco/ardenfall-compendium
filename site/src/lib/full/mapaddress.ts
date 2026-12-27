@@ -11,7 +11,8 @@ export type Wish =
 export interface Asked {
   /** The address of an interior. */
   within: string | undefined;
-  floor: number;
+  /** Without one, the map chooses it. */
+  floor: number | undefined;
   /** The kinds of marks, once the reader has chosen some. */
   shown: string[] | undefined;
   /** Whether unconfirmed marks show, when that isn't what the map does by itself. */
@@ -21,6 +22,8 @@ export interface Asked {
   /** The part of the map, once the reader has moved it. */
   view: View | undefined;
   mark: string | undefined;
+  /** The way by which the reader came into the interior, by the id of its mark in there. */
+  from: string | undefined;
 }
 
 export function readAddress(href: string): Asked {
@@ -30,7 +33,7 @@ export function readAddress(href: string): Asked {
   const [within, item, marks, unsure] = [text("inside"), text("item"), text("find"), text("unconfirmed")]; // prettier-ignore
   return {
     within,
-    floor: Number(text("floor") ?? 0),
+    floor: text("floor") === undefined ? undefined : Number(text("floor")),
     shown: text("show")?.split(","),
     unsure: unsure === undefined ? undefined : unsure === "1",
     wish: item ? { item } : marks ? { marks, ...(within ? { within } : {}) } : undefined,
@@ -39,14 +42,17 @@ export function readAddress(href: string): Asked {
         ? { x: numbers[0]!, y: numbers[1]!, zoom: numbers[2]! }
         : undefined,
     mark: text("mark"),
+    from: text("from"),
   };
 }
 
 /** The query for what the map shows. Empty for the first view of the world. */
-export function addressOf({ within, floor, shown, unsure, wish, view, mark }: Asked): string {
+export function addressOf({ within, floor, shown, unsure, wish, view, mark, from }: Asked): string {
   const parts: string[] = [];
   if (within) parts.push(`inside=${within}`);
-  if (floor > 0) parts.push(`floor=${floor}`);
+  if (from) parts.push(`from=${from}`);
+  // The way in can lie on a lower floor, which the map then shows by itself.
+  if (floor !== undefined && (floor > 0 || from)) parts.push(`floor=${floor}`);
   if (shown) parts.push(`show=${shown.join(",")}`);
   if (unsure !== undefined) parts.push(`unconfirmed=${Number(unsure)}`);
   if (wish && "item" in wish) parts.push(`item=${wish.item}`);
