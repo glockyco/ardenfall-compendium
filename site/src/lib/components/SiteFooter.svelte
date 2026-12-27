@@ -88,9 +88,15 @@
     color: var(--ink-soft);
     font-size: var(--text-small);
   }
-  @media (max-width: 40rem) {
+  /* Too narrow for one line, they stand in two or three even ones. */
+  @media (max-width: 68rem) {
     nav ul {
       display: grid;
+      grid-template-columns: repeat(3, auto);
+    }
+  }
+  @media (max-width: 40rem) {
+    nav ul {
       grid-template-columns: 1fr 1fr;
       gap: 0 var(--space-3);
     }
