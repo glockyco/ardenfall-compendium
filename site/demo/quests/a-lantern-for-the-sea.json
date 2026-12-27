@@ -279,6 +279,24 @@
   ],
   "unconfirmed": null,
   "guide": {
+    "roles": [
+      {
+        "page": "people/chasa",
+        "text": {
+          "mark": null,
+          "text": "She starts the quest and lets you sleep at her place for free if you send the offering out to sea.",
+          "links": []
+        }
+      },
+      {
+        "page": "places/bubbledew-cavern",
+        "text": {
+          "mark": null,
+          "text": "You get the glowing jellyfish here.",
+          "links": []
+        }
+      }
+    ],
     "intro": [
       {
         "mark": null,

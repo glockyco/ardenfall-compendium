@@ -1119,6 +1119,18 @@ describe("the day of a person", () => {
     expect(told(round(at(), at(4)))).toEqual(["0-24 Walks the same round, Westford"]);
   });
 
+  test("a home tells who else sleeps there and when all of them are out", () => {
+    const someone = (id: string, name: string, back: number) => ({
+      ...person(id, name),
+      routines: [{ ...bed, during: { from: back, to: 6 } }, { ...wander, during: null, place: { anchor: "fixed" as const, shape: around(at(40)), radius: null } }], // prettier-ignore
+    });
+    const people = [someone("ann", "Ann Example", 22), someone("bo", "Bo Example", 20)];
+    const home = personPage({ people }, "ann-example")?.home;
+    expect(home?.others).toEqual(["Bo Example"]);
+    expect(home?.empty).toEqual([{ from: 6, to: 20 }]);
+    expect(home?.ground.radius).toBe(5);
+  });
+
   test("several people on one page have no day in common", () => {
     const people = ["one", "two"].map((id) => ({
       ...person(id, "Ann Example"),

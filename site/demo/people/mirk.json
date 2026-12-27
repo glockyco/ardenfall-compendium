@@ -59,6 +59,7 @@
   "services": [],
   "rides": [],
   "quests": [],
+  "isGuard": false,
   "canBePickpocketed": true,
   "carries": [
     {
@@ -254,6 +255,7 @@
       {
         "from": 0,
         "to": 6,
+        "act": "sleep",
         "doing": "Sleeps at home",
         "place": {
           "kind": "place",
@@ -265,11 +267,36 @@
           "x": -197.6,
           "y": 37.4,
           "z": -1071.1
-        }
+        },
+        "ground": {
+          "x": -197.6,
+          "z": -1071.1,
+          "radius": null,
+          "corners": [
+            {
+              "x": -190.9,
+              "z": -1071.7
+            },
+            {
+              "x": -194.6,
+              "z": -1065.1
+            },
+            {
+              "x": -204.3,
+              "z": -1070.4
+            },
+            {
+              "x": -200.7,
+              "z": -1077
+            }
+          ]
+        },
+        "round": []
       },
       {
         "from": 6,
         "to": 18,
+        "act": "walk",
         "doing": "Walks around",
         "place": {
           "kind": "place",
@@ -281,11 +308,19 @@
           "x": -209,
           "y": 33.8,
           "z": -1117.1
-        }
+        },
+        "ground": {
+          "x": -209,
+          "z": -1117.1,
+          "radius": 5,
+          "corners": []
+        },
+        "round": []
       },
       {
         "from": 18,
         "to": 24,
+        "act": "fire",
         "doing": "Rests at the campfire on the beach",
         "place": {
           "kind": "place",
@@ -297,7 +332,46 @@
           "x": -182.3,
           "y": 30.4,
           "z": -1108.5
+        },
+        "ground": {
+          "x": -182.3,
+          "z": -1108.5,
+          "radius": 8,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -197.6,
+      "z": -1071.1,
+      "radius": null,
+      "corners": [
+        {
+          "x": -190.9,
+          "z": -1071.7
+        },
+        {
+          "x": -194.6,
+          "z": -1065.1
+        },
+        {
+          "x": -204.3,
+          "z": -1070.4
+        },
+        {
+          "x": -200.7,
+          "z": -1077
         }
+      ]
+    },
+    "others": [],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
       }
     ]
   },

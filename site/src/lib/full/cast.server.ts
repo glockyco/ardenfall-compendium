@@ -74,9 +74,9 @@ export const isGuard = ({ name }: PersonDocument) => isDemo && guards.includes(n
 function isNotable(person: PersonDocument): boolean {
   const { sells, teaches, services, rides, quests, gives, takes, losses } = person;
   return (
+    isGuard(person) ||
     [sells, teaches, services, rides, quests, takes, losses].some(({ length }) => length > 0) ||
     gives.some(isSure) ||
-    isGuard(person) ||
     (countOf(person) === 1 && treasuresOf(person).length > 0)
   );
 }

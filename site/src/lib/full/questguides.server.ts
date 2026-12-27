@@ -1,8 +1,6 @@
-import { creation } from "./character/creation.server.ts";
 import type {
   CastLink,
   GuideFact,
-  GuideLink,
   GuidePart,
   GuideText,
   QuestDocument,
@@ -10,17 +8,15 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { stillOf } from "#lib/map/still.ts";
 import { castUrl } from "./cast.server.ts";
-import { creatures, people, places, worldMap } from "./documents.server.ts";
-import { factionNamed } from "./factionlinks.server.ts";
+import { creatures, people, places, questUrlAt, worldMap } from "./documents.server.ts";
+import { piecesOf } from "./guidetext.server.ts";
 import { insidesOf, onWorld, spotsAt } from "./insides.server.ts";
-import { linked, type Piece } from "./links.ts";
+import type { Piece } from "./links.ts";
 import { slug } from "./marks.ts";
 import { photosOf, questPhoto, type PhotoKind } from "./photos.server.ts";
 import type { Photo } from "./photos.ts";
-import { questUrlAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
 import { marksOf, whenOf } from "./track.ts";
-import { placePath } from "./placelinks.ts";
 
 export interface WayText {
   /** The words in front of a warning, such as "No way back". */
@@ -52,37 +48,6 @@ export interface EndingRow {
   name: string;
   /** One for each column of the table. */
   cells: (Piece[] | null)[];
-}
-
-const urlOf = ({ item, place, cast, spell, quest }: GuideLink): string | undefined =>
-  item?.address
-    ? `/items/${item.address}`
-    : place
-      ? placePath(place)
-      : cast
-        ? castUrl(cast)
-        : spell
-          ? `/spells/${spell.address}`
-          : quest
-            ? questUrlAt(quest.address)
-            : undefined;
-
-const traitsIn = (text: string) =>
-  creation.traits
-    .map(({ name, address }) => ({ name: `${name} trait`, href: `/traits#${address}` }))
-    .filter(({ name }) => text.includes(name));
-
-function piecesOf({ text, links }: GuideText): Piece[] {
-  const faction = / reputation with (?:the )?([\p{L}' ]+?)(?:$|[,.]| and )/u.exec(text)?.[1] ?? "";
-  const href = factionNamed(faction)?.href;
-  return linked(text, [
-    ...links.flatMap((link) => {
-      const url = urlOf(link);
-      return url ? [{ name: link.text, href: url }] : [];
-    }),
-    ...(href ? [{ name: faction, href }] : []),
-    ...traitsIn(text),
-  ]);
 }
 
 /** The folder of the documents that a path begins with. */

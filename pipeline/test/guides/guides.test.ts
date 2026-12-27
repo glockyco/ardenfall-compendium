@@ -219,6 +219,28 @@ describe("the form of a written text", () => {
   });
 });
 
+describe("the roles in a written text", () => {
+  const source = "<!-- page: Old Ada -->";
+  const withRoles = (...roles: string[]) => {
+    const text = guide(source)["the-lost-goose.md"];
+    return checkTexts({ "the-lost-goose.md": `${text}\n## Roles\n\n${roles.join("\n")}\n` }, site);
+  };
+
+  test("belong to the pages that they name", () => {
+    const { guides, problems } = withRoles(`- **people/old-ada:** She lost the goose. ${source}`);
+    expect(problems).toEqual([]);
+    expect(guides.get("the-lost-goose")?.roles).toMatchObject([
+      { page: "people/old-ada", text: { text: "She lost the goose." } },
+    ]);
+  });
+
+  test("stop the publication when there is no such page", () => {
+    expect(withRoles(`- **people/old-bram:** He took it. ${source}`).problems).toEqual([
+      'the-lost-goose.md, line 9: there is no page "people/old-bram"',
+    ]);
+  });
+});
+
 describe("the names in a written text", () => {
   const page = "<!-- page: Old Ada -->";
   const told = (text: string) => {

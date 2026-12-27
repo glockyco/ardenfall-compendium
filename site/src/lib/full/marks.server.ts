@@ -5,6 +5,7 @@ import type {
   ItemDocument,
   Passage,
   PlaceDocument,
+  PlaceLink,
   Range,
   Source,
   Spot,
@@ -13,11 +14,13 @@ import { aboutIslands } from "#lib/guide/places.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 import { castUrl, lookOf, whoOf } from "./cast.server.ts";
 import { sentenceFor } from "./castlists.server.ts";
-import { dropsOf } from "./creatures.server.ts";
+import { dropsAt } from "./creatures.server.ts";
+import { hoursOf } from "./people.server.ts";
 import {
   creatures,
   interiorMaps,
   items,
+  people,
   placeDocuments,
   places,
   typeOf,
@@ -34,7 +37,7 @@ import {
   type Ranges,
   type Region,
 } from "./marks.ts";
-import { foundHere, getHere, homeBehind, needs, openAt } from "./panel.server.ts";
+import { beforeMove, foundHere, getHere, homeBehind, needs, openAt } from "./panel.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo } from "./photos.ts";
 import { placePath } from "./placelinks.ts";
@@ -115,10 +118,10 @@ function viewIn(scene: Photo | undefined): Pick<MarkRow, "view"> {
   return { view: { src, ...(scene.sky ? { sky: scene.sky } : {}) } };
 }
 
-/** What a creature drops, the likeliest first. */
-function dropsIn(address: string): Holds[] {
+/** What a creature drops in this place, the likeliest first. */
+function dropsIn(address: string, place: PlaceLink): Holds[] {
   const creature = creatures.get(address);
-  const all = creature ? dropsOf(creature) : [];
+  const all = creature ? dropsAt(creature, place) : [];
   return holding(
     "Drops",
     all.map(({ name, href, look, amount, chance }) => ({
@@ -338,6 +341,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
       where: at(where),
       lines: [...(wares(sells) ? [`Sells ${lower(wares(sells))}.`] : []), ...openAt(page), ...lines], // prettier-ignore
       at: spots,
+      ...dayAt(page),
       ...about(page),
       ...doubt,
     });
@@ -363,6 +367,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
       const { lines, ...doubt } = split(conditions, page);
       const does = kind === "people" ? serving.get(castUrl(page) ?? "") : undefined;
       const there = thereOf([{ chance, conditions }]);
+      const beast = kind === "creatures" && page ? restOf(page.address) : null;
       add({
         kind,
         name,
@@ -371,13 +376,23 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
           // The price says more than that someone heals.
           ...(does ?? []).map((service) => `${service}.`),
           ...(kind === "people" && page
-            ? [sentenceFor(castUrl(page) ?? "", place) ?? `Level ${range(level)}`].filter((line) => !does?.some((service) => service.split(" ")[0] === line.split(" ")[0])) // prettier-ignore
+            ? [beforeMove(page, { kind: "place", name: at(where), address: place.address }) ?? sentenceFor(castUrl(page) ?? "", place) ?? []].flat().filter((line) => !does?.some((service) => service.split(" ")[0] === line.split(" ")[0])) // prettier-ignore
             : [`Level ${range(level)}`]),
+          ...(beast?.lines ?? []),
           ...(there ? [there.replace(/^There/, "Here")] : []),
           ...lines,
         ],
         at: spots,
-        ...(kind === "creatures" && page ? { holds: dropsIn(page.address) } : {}),
+        ...(kind === "creatures" && page
+          ? {
+              holds: dropsIn(page.address, {
+                kind: "place",
+                name: at(where),
+                address: place.address,
+              }),
+              ...(beast?.radius ? { radius: beast.radius } : {}),
+            }
+          : dayAt(page)),
         ...(does ? { isServing: true as const } : {}), // prettier-ignore
         ...about(page),
         ...doubt,
@@ -431,6 +446,22 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
       });
     }
   return rows;
+}
+
+/** What someone does through the day, for the line of hours in the panel. Also of those without a page. */
+function dayAt(page: CastLink | null): Pick<MarkRow, "hours"> {
+  const person = page?.kind === "person" ? people.get(page.address) : undefined;
+  const hours = person ? hoursOf(person) : [];
+  return hours.length > 1 || hours[0]?.round ? { hours } : {};
+}
+/** What a creature does until it notices someone, and from how near a sleeping one wakes. */
+function restOf(address: string): Pick<MarkRow, "radius"> & { lines: string[] } {
+  const { does, wakes } = creatures.get(address)!.rest;
+  if (does === "mixed") return { lines: [] };
+  if (does === "stands") return { lines: ["Stands still until it notices you."] };
+  return wakes === null
+    ? { lines: ["Sleeps until you come close."] }
+    : { lines: [`Sleeps until you come within ${wakes} m.`], radius: wakes };
 }
 
 /** The ways out of an interior, and those between two parts of it. */

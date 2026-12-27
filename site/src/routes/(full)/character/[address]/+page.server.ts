@@ -1,7 +1,7 @@
 import { error } from "@sveltejs/kit";
 import { character } from "#lib/build.ts";
 import { and } from "#lib/full/words.ts";
-import { derivedOf, hasPrices, movementOf, WORTH } from "#lib/full/character/changes.ts";
+import { derivedOf, movementOf } from "#lib/full/character/changes.ts";
 import { lockChance } from "../../../../../../pipeline/src/rules/scaling.ts";
 import { beginOf, riseOf } from "#lib/full/character/creation.server.ts";
 import { statViewOf } from "#lib/full/character/stats.server.ts";
@@ -28,8 +28,13 @@ export const load = ({ params: { address } }: { params: { address: string } }) =
       ? [`The game shows a slightly lower chance, such as ${first[0]} instead of ${first[1]}.`]
       : []),
     ...(locks.length > 0 ? ["Each failed try costs a lockpick."] : []),
-    ...(hasPrices(stat, character)
-      ? [`Prices in Diyuul for an item with a value of ${WORTH}. Your reputation changes them too.`]
+    ...(view.pocket
+      ? [`${view.pocket.name}: the chance to pickpocket it from ${view.pocket.from}.`]
+      : []),
+    ...(view.ware
+      ? [
+          `Prices in Diyuul for the ${view.ware.name}, which ${view.ware.from} always sells. Your reputation changes them too.`,
+        ]
       : []),
     ...(moves.length > 0 ? [`${and(moves)} compared to a new character.`] : []),
   ];

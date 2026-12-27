@@ -23,6 +23,7 @@ import { markAt } from "./marks.ts";
 import type { Side } from "./pins.ts";
 import { mountStage, type Moment } from "./stage.ts";
 import { closestOf } from "./tiles.ts";
+import { layersOf, type Trace } from "./traces.ts";
 
 export interface WorldMark extends Point {
   id: string;
@@ -125,6 +126,9 @@ export async function mountWorld(options: Options) {
   let hits: readonly WorldMark[] | undefined;
   let selected: WorldMark | undefined;
   let pointed: WorldMark | undefined;
+  /** What the chosen mark keeps to or sees, and where someone is at other hours. */
+  let traces: readonly Trace[] = [];
+  let stops: readonly (Point & { kind: string; isPicked: boolean })[] = [];
   /** The side of each name, so that it stays there while it can. */
   let sides = new Map<string, Side>();
   /** The same for the names of regions and towns. */
@@ -350,6 +354,7 @@ export async function mountWorld(options: Options) {
     ];
     return [
       ...(scene ? (scene[ground]?.cave.layers(moment, lifted) ?? []) : land.layers(moment, 0)),
+      ...layersOf(container, traces, moment),
       signs("regions", layers.get(large)!, large),
       ...(hits || !stand.isParted
         ? [...groups].map(([id, data]) => signs(`marks ${id}`, data, icons, hits ? 0.06 : 1))
@@ -375,6 +380,18 @@ export async function mountWorld(options: Options) {
       dots(
         "selected",
         chosen ? [{ ...chosen, radius: radius * stand.scale * 1.3 + 3, fill: [0, 0, 0, 0] }] : [],
+        beam,
+      ),
+      signs(
+        "stops",
+        stops.map(({ x, y, kind }) => ({ x, y, part: partOf(kind, false) })),
+        icons,
+      ),
+      dots(
+        "stop",
+        stops.flatMap(({ x, y, isPicked }) =>
+          isPicked ? [{ x, y, radius: radius + 3, fill: [0, 0, 0, 0] as Colour }] : [],
+        ),
         beam,
       ),
       signs(
@@ -511,6 +528,11 @@ export async function mountWorld(options: Options) {
     },
     select(mark: WorldMark | undefined) {
       selected = mark;
+      stage.refresh();
+    },
+    /** Shows what the chosen mark keeps to, and where someone is at other hours. */
+    trace(next: readonly Trace[], at: typeof stops) {
+      [traces, stops] = [next, at];
       stage.refresh();
     },
     /** Lets a mark stand out while its row in a list has the focus or the mouse. */

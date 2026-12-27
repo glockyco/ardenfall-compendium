@@ -1,5 +1,11 @@
-import type { Person, Position, Routine, TimeRange } from "../../../contract/generated/snapshot.ts";
-import type { Day, DayPart } from "./document.ts";
+import type {
+  AreaShape,
+  Person,
+  Position,
+  Routine,
+  TimeRange,
+} from "../../../contract/generated/snapshot.ts";
+import type { Act, Day, DayPart, Household, Reach } from "./document.ts";
 import type { World } from "./world.ts";
 
 const HOURS = 24;
@@ -7,20 +13,20 @@ const MORNING = 6;
 const EVENING = 18;
 
 /**
- * What someone does with the objects of a tag. The tags have no name in the game, so this list words them. The game
- * marks work as such, so a tag of work needs an entry only when it says more. Any other tag that isn't here stops
- * the publication, because nothing else tells what it means.
+ * What someone does with the objects of a tag, with its drawing. The tags have no name in the game, so this list words
+ * them. The game marks work as such, so a tag of work needs an entry only when it says more. Any other tag that isn't
+ * here stops the publication, because nothing else tells what it means.
  */
-const WITH: Readonly<Record<string, string>> = {
-  aio_bed: "Sleeps",
-  tag_leisure: "Rests",
-  tag_job_blacksmith: "Works at the forge",
-  tag_shopkeeper: "Keeps the shop",
-  tag_guard: "Stands guard",
-  tag_music: "Plays music",
-  "tag_job-fisherman": "Fishes",
-  tag_purchase: "Goes shopping",
-  tag_idle: "Stands around",
+const WITH: Readonly<Record<string, readonly [Act, string]>> = {
+  aio_bed: ["sleep", "Sleeps"],
+  tag_leisure: ["rest", "Rests"],
+  tag_job_blacksmith: ["work", "Works at the forge"],
+  tag_shopkeeper: ["shop", "Keeps the shop"],
+  tag_guard: ["guard", "Stands guard"],
+  tag_music: ["music", "Plays music"],
+  "tag_job-fisherman": ["fish", "Fishes"],
+  tag_purchase: ["stand", "Goes shopping"],
+  tag_idle: ["stand", "Stands around"],
 };
 
 /**
@@ -32,11 +38,11 @@ const MEETING: readonly { readonly x: number; readonly z: number; readonly where
   { x: -182.3, z: -1108.5, where: "at the campfire on the beach" },
 ];
 
-const WITHOUT: Readonly<Record<string, string>> = {
-  WanderPackage: "Walks around",
-  WaypointPackage: "Stands in one spot",
-  HoldPositionPackage: "Stays in one spot",
-  MonsterSleepPackage: "Sleeps",
+const WITHOUT: Readonly<Record<string, readonly [Act, string]>> = {
+  WanderPackage: ["walk", "Walks around"],
+  WaypointPackage: ["stand", "Stands in one spot"],
+  HoldPositionPackage: ["stand", "Stays in one spot"],
+  MonsterSleepPackage: ["sleep", "Sleeps"],
 };
 
 /**
@@ -118,10 +124,76 @@ function partOf(
   const at = placeOf(routine) ?? start;
   const radius = routine.place?.shape?.radius ?? 0;
   const isShown = isOnGround(world, at, radius) && shown.has(world.link(at).address);
+  const points = routine.waypoints?.points ?? [];
   return {
-    doing: doingOf(routine),
+    ...doingOf(routine),
     place: isShown ? world.link(at) : null,
     spot: isShown ? world.ground(at) : null,
+    ground: isShown && routine.place?.shape ? groundOf(routine.place.shape) : null,
+    round: isShown && points.length > 1 ? points.map((point) => world.ground(point)) : [],
+  };
+}
+
+/** The area of a routine from above. Null for a single spot. */
+function groundOf({ position, radius, width, depth }: AreaShape): Reach | null {
+  const [x, z] = [metres(position.x), metres(position.z)];
+  if (radius !== null) return radius > 0 ? { x, z, radius: metres(radius), corners: [] } : null;
+  if (width === null || depth === null) return null;
+  const corner = (across: number, along: number) => ({
+    x: metres(position.x + (across * width.x + along * depth.x) / 2),
+    z: metres(position.z + (across * width.z + along * depth.z) / 2),
+  });
+  return {
+    x,
+    z,
+    radius: null,
+    corners: [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)],
+  };
+}
+const metres = (value: number) => Math.round(value * 10) / 10;
+
+/** Whether a point lies in an area, seen from above. */
+function isIn({ position, radius, width, depth }: AreaShape, at: Position): boolean {
+  if (at.map.id !== position.map.id) return false;
+  const [x, z] = [at.x - position.x, at.z - position.z];
+  if (radius !== null) return Math.hypot(x, z) <= radius;
+  return [width, depth].every(
+    (edge) => edge !== null && Math.abs(x * edge.x + z * edge.z) <= (edge.x ** 2 + edge.z ** 2) / 2,
+  );
+}
+
+const homeOf = ({ routines }: Person): AreaShape | null =>
+  routines.find(({ uses, place }) => uses.includes("aio_bed") && place?.anchor === "home")?.place
+    ?.shape ?? null;
+
+/** The home of someone: who else sleeps there, and the hours in which none of them has a routine in it. */
+export function householdOf(
+  world: World,
+  person: Person,
+  people: readonly Person[],
+  nameOf: (person: Person) => string,
+): Household | null {
+  const home = homeOf(person);
+  if (home === null || !isOnGround(world, home.position, 0)) return null;
+  const together = people.filter((other) => {
+    const own = homeOf(other);
+    return own !== null && isIn(own, home.position) && isIn(home, own.position);
+  });
+  const empty: { from: number; to: number }[] = [];
+  for (const { from, to } of marksOf(together.flatMap(({ routines }) => routines.filter(canRun)))) {
+    const isEmpty = together.every(({ routines, position }) => {
+      const routine = routines.filter(canRun).find(({ during }) => during === null || covers(during, from)); // prettier-ignore
+      return !isIn(home, (routine && placeOf(routine)) ?? position);
+    });
+    const last = empty.at(-1);
+    if (!isEmpty) continue;
+    if (last?.to === from) last.to = to;
+    else empty.push({ from, to });
+  }
+  return {
+    ground: groundOf(home)!,
+    others: together.filter((other) => other !== person).map(nameOf),
+    empty,
   };
 }
 
@@ -140,19 +212,22 @@ function isOnGround(world: World, at: Position, radius: number): boolean {
   );
 }
 
-function doingOf({ gameClass, uses, assetName, activity, place, waypoints }: Routine): string {
+function doingOf(routine: Routine): Pick<DayPart, "act" | "doing"> {
+  const { gameClass, uses, assetName, activity, place, waypoints } = routine;
   if (gameClass === "WaypointPackage" && (waypoints?.points.length ?? 0) > 1)
-    return "Walks the same round";
+    return { act: "walk", doing: "Walks the same round" };
   const named = gameClass === "ObjectInteractionPackage" ? WITH[uses[0] ?? ""] : WITHOUT[gameClass];
-  const doing = named ?? (activity === "Working" ? "Works" : undefined);
-  if (doing === undefined) throw new Error(`What does someone do with the routine ${assetName}?`);
+  const known = named ?? (activity === "Working" ? (["work", "Works"] as const) : undefined);
+  if (known === undefined) throw new Error(`What does someone do with the routine ${assetName}?`);
+  const [act, doing] = known;
   // The game gives most people a home of their own.
-  if (place?.anchor === "home") return `${doing} at home`;
+  if (place?.anchor === "home") return { act, doing: `${doing} at home` };
   const middle = place?.shape?.position;
-  const known = MEETING.find(
+  const meeting = MEETING.find(
     ({ x, z }) => middle !== undefined && Math.hypot(middle.x - x, middle.z - z) < 1,
   );
-  return known === undefined ? doing : `${doing} ${known.where}`;
+  if (meeting === undefined) return { act, doing };
+  return { act: act === "rest" ? "fire" : act, doing: `${doing} ${meeting.where}` };
 }
 
 const isSame = (a: Omit<DayPart, "from" | "to">, b: Omit<DayPart, "from" | "to">) =>

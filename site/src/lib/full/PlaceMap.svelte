@@ -2,9 +2,12 @@
   import { untrack } from "svelte";
   import type { Point } from "#lib/map/camera.ts";
   import type { GroundName, PlaceMap, PlaceMark, Shown } from "#lib/map/place.ts";
+  import { tracesOf } from "./traces.ts";
+  import type { StillGround } from "#lib/map/still.ts";
+  import type { Reach } from "../../../../pipeline/src/publish/document.ts";
+  import { looks } from "./acts.ts";
   import Floors from "./Floors.svelte";
   import MapFrame, { type Ground } from "./MapFrame.svelte";
-  import { kinds } from "./marks.ts";
   import { onceEach } from "./person.ts";
   import type { InsideMap, RowSpot } from "./rows.ts";
   import {
@@ -18,6 +21,7 @@
     scenesOf,
   } from "./scenes.ts";
   import Scenes from "./Scenes.svelte";
+  import StillMap from "./StillMap.svelte";
 
   /** What stands on the map: a row of the page, or a way out of an interior. */
   interface Marked {
@@ -29,6 +33,9 @@
     unconfirmed?: string;
     crime?: string;
     spots: readonly Pick<RowSpot, "x" | "y" | "z" | "inside" | "name" | "who">[];
+    reaches?: readonly Reach[];
+    round?: readonly Pick<RowSpot, "x" | "z">[];
+    isMapOnly?: boolean;
   }
   interface Props {
     /** The rows that the first view holds. Without them, it holds everything. */
@@ -47,6 +54,10 @@
     worldMap: string | null;
     /** The interiors in which some of the rows lie. */
     insides?: readonly InsideMap[];
+    /** What the ground at the marks means, where the page doesn't say it beside the map. */
+    legend?: string | undefined;
+    /** The ground of the same map without movement. */
+    still?: StillGround | undefined;
     onPick: (row: string | undefined) => void;
     /** Whether the browser can't draw the map. */
     isLost?: boolean;
@@ -61,6 +72,8 @@
     whole = "Show the whole place",
     worldMap,
     insides = [],
+    legend,
+    still,
     onPick,
     isLost = $bindable(false),
   }: Props = $props();
@@ -90,7 +103,7 @@
   let lifted = $state(0);
   const floors = $derived(inside?.floors ?? [0]);
 
-  const rank = ({ kind }: Marked) => kinds.findIndex(({ id }) => id === kind);
+  const rank = ({ kind }: Marked) => looks.findIndex(({ id }) => id === kind);
   const marksOf = (row: Marked, address = now): PlaceMark[] =>
     row.spots
       .filter((spot) => spot.inside === address)
@@ -167,6 +180,13 @@
   const picked = $derived(
     chosen ? [...marksOf(chosen), ...(inside ? [] : entrancesTo([chosen], false))] : [],
   );
+  const drawnFor = (row: Marked, isPicked: boolean) =>
+    row.spots.some((spot) => spot.inside === now) ? tracesOf(row, isPicked) : [];
+  /** The chosen one lies on top. */
+  const traces = $derived([
+    ...rows.filter((row) => row !== chosen).flatMap((row) => drawnFor(row, false)),
+    ...(chosen ? drawnFor(chosen, true) : []),
+  ]);
   const scenes = $derived(
     scenesOf(
       insides,
@@ -178,8 +198,17 @@
     inside: inside && drawnOf(inside),
     marks,
     // The page of an interior shows all of its ground, and any other page the marks with some ground around them.
-    spots: inside?.name === name ? [] : held,
+    spots:
+      inside?.name === name
+        ? []
+        : [
+            ...held,
+            ...(first ?? rows)
+              .flatMap((row) => drawnFor(row, false))
+              .flatMap(({ points }) => points.map(([x, y]) => ({ x, y }))),
+          ],
     picked,
+    traces,
     lifted,
   });
 
@@ -190,7 +219,7 @@
       ...ground,
       ...shown,
       names: names.map((each) => (each.name === name ? { ...each, isMain: true } : each)),
-      looks: kinds.map(({ id, title, tone, drawing }) => ({
+      looks: looks.map(({ id, title, tone, drawing }) => ({
         id,
         title,
         drawing,
@@ -258,7 +287,25 @@
   }
 </script>
 
-<MapFrame {mount} bind:map bind:isLost whole={inside ? `Show all of ${inside.name}` : whole}>
+{#snippet unmoved()}
+  <StillMap
+    ground={still!}
+    pins={[]}
+    dots={[]}
+    ways={[]}
+    hrefOf={(id) => (rows.some((row) => row.id === id && row.isMapOnly) ? undefined : `#${id}`)}
+    marks={marks.filter(({ row }) => row)}
+    {traces}
+  />
+{/snippet}
+
+<MapFrame
+  {mount}
+  bind:map
+  bind:isLost
+  whole={inside ? `Show all of ${inside.name}` : whole}
+  still={still ? unmoved : undefined}
+>
   {#snippet above()}
     {#if scenes.length > 1}<Scenes {scenes} {now} onChoose={enter} />{/if}
   {/snippet}
@@ -279,10 +326,11 @@
   {/if}
   {#if isUnloaded}<p class="unloaded" role="status">This map didn't load.</p>{/if}
   {#snippet links()}
+    {#if legend}<p>{legend}</p>{/if}
     {#if inside}
-      {@const legend = legendOf(floors.length, inside.shapes.endsWith("/all.json"))}
+      {@const depth = legendOf(floors.length, inside.shapes.endsWith("/all.json"))}
       {@const item = worldMap?.match(/item=[^&]+/)?.[0]}
-      {#if legend}<p>{legend}</p>{/if}
+      {#if depth}<p>{depth}</p>{/if}
       <a href="/map?inside={inside.address}{item ? `&${item}` : ''}">Large map</a>
     {:else if worldMap}<a href={worldMap}>Large map</a>{/if}
     {#if inside && inside.name !== name}<a href="/places/{inside.address}">{inside.name}</a>{/if}

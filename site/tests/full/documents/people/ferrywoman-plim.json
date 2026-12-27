@@ -72,5 +72,6 @@
   "losses": [],
   "voice": null,
   "day": null,
+  "home": null,
   "closed": []
 }

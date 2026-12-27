@@ -1,9 +1,7 @@
 import type { Range, Source } from "../../../../pipeline/src/publish/document.ts";
 import { creatures, items } from "./documents.server.ts";
-import { linked, type Piece } from "./links.ts";
-import { placeNamed } from "./named.server.ts";
 import { confirmed, isSteady, isUnconfirmed } from "./sources.ts";
-import { and, atPlace, splitPlace } from "./words.ts";
+import { splitPlace } from "./words.ts";
 
 /** Whether a creature leaves an item: every one of them, those in some places, or some without a pattern. */
 type Dropped = "every" | "some" | { places: string[]; of: number };
@@ -22,23 +20,6 @@ function droppedBy(address: string, name: string): Dropped | null {
   return places.length === 0 || places.length >= of ? "some" : { places, of };
 }
 
-/** For the row of an item on the page of the creature, such as `Always` or `In 3 of 5 places`. */
-export function dropShare(address: string, name: string): string {
-  const dropped = droppedBy(address, name);
-  if (dropped === null || dropped === "some") return "Not always";
-  return dropped === "every" ? "Always" : `In ${dropped.places.length} of ${dropped.of} places`;
-}
-/** So few places fit into a row. The page of the item has them all. */
-const FEW = 2;
-/** Which places those are, such as `Only in Westford`. Null when they are many, or when it isn't about places. */
-export function dropPlaces(address: string, name: string): Piece[] | null {
-  const dropped = droppedBy(address, name);
-  if (dropped === null || typeof dropped === "string" || dropped.places.length > FEW) return null;
-  return linked(
-    `Only ${and(dropped.places.map((place) => atPlace(place)))}`,
-    creatures.get(address)!.places.flatMap(({ place }) => (dropped.places.includes(place.name) ? placeNamed(place) : [])), // prettier-ignore
-  );
-}
 const amountIn = ({ from, to }: Range) =>
   to > 1 ? (from === to ? `${from}` : `${from} to ${to}`) : "it";
 /**

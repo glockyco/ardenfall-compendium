@@ -371,7 +371,7 @@
   }
   @container (max-width: 20rem) {
     .short .number {
-      padding-left: 0.25rem;
+      padding-left: 0.125rem;
       font-size: var(--text-small);
     }
   }

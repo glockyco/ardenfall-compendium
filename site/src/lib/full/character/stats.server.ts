@@ -77,7 +77,18 @@ export interface Begun {
   name: string;
   look: Look;
 }
+/** Something that a player buys or steals, which stands for the others in a table. */
+export interface Example {
+  name: string;
+  value: number;
+  /** Whose it is. */
+  from: string;
+}
 export interface StatView {
+  /** What a merchant always sells, for the prices. */
+  ware: Example | null;
+  /** What someone carries that is worth stealing, for the chance to pickpocket it. */
+  pocket: (Example & { level: number; weight: number }) | null;
   /** The replies, gaps and things that it opens. */
   checks: CheckRow[];
   /** How hard the locks are that a player can meet, for the attribute and the skill that open them. */
@@ -170,6 +181,9 @@ function followerOf(item: ItemDocument, stat: CharacterStat): Follower | null {
 
 const MOVES = { Running: "run faster", Jumping: "jump higher", Dodging: "dodge farther" };
 
+const has = ({ id }: CharacterStat, rule: { skill: string; attribute: string | null }) =>
+  id === rule.skill || id === rule.attribute;
+
 /** The first sentence, such as "Light Weapon increases your damage with light weapons. So does Agility." */
 function openingOf(stat: CharacterStat, followers: readonly Follower[]): string {
   // The kind with the most items first.
@@ -196,13 +210,16 @@ function openingOf(stat: CharacterStat, followers: readonly Follower[]): string 
       ? [`makes ${stat.isAttribute ? "" : `${stat.name.toLowerCase().replace(/ magic$/, "")} `}spells stronger`] // prettier-ignore
       : []),
   ];
-  const has = (...rules: readonly { skill: string; attribute: string | null }[]) =>
-    rules.some(({ skill, attribute }) => stat.id === skill || stat.id === attribute);
   const moves = movementOf(stat, character).map(({ name }) => MOVES[name]);
   if (moves.length > 0) says.push(`lets you ${and(moves)}`);
-  if (has(character.trade)) says.push("gets you better prices");
-  if (stat.id === character.locks.skill) says.push("makes lockpicking and pickpocketing easier");
-  else if (has(character.locks)) says.push("makes lockpicking easier");
+  if (has(stat, character.trade)) says.push("gets you better prices");
+  const { helps, ...pockets } = character.pockets;
+  const easier = [
+    ...(has(stat, character.locks) ? ["lockpicking"] : []),
+    ...(has(stat, pockets) && (stat.id === pockets.skill || helps) ? ["pickpocketing"] : []),
+  ];
+  if (easier.length > 0) says.push(`makes ${and(easier)} easier`);
+  if (stat.id === pockets.attribute && !helps) says.push("makes pickpocketing harder");
   if (stat.id === "stealth") says.push("makes you harder to see and hear");
   if (says.length === 0) return "";
   return [
@@ -256,6 +273,32 @@ function raisesOf(stat: CharacterStat): Raising[] {
     .map(({ share: _, ...raising }) => raising);
 }
 
+/** The dearest weapon that a merchant always has, because a player saves up for one. */
+function wareFor(): Example | null {
+  const all = [...people.values()].flatMap(
+    ({ name: from, sells }) =>
+    sells
+      .filter(({ chance, conditions }) => chance.kind === "certain" && !conditions.some(({ kind }) => /^(?:later|quest|needs|unconfirmed)$/.test(kind)))
+      .map(({ item: { name }, type, value }) => ({ name, value, from, isWeapon: / Weapon$/.test(type) })), // prettier-ignore
+  );
+  const [best] = all.toSorted((a, b) => Number(b.isWeapon) - Number(a.isWeapon) || b.value - a.value); // prettier-ignore
+  return best ?? null;
+}
+/** A key that opens something, from the one who watches it best. */
+function pocketFor(): StatView["pocket"] {
+  const all = [...people.values()].flatMap(({ name: from, carries, forms }) =>
+    carries.flatMap(({ item: { name, address }, type, value, conditions }) => {
+      const weight = items.get(address ?? "")?.versions.find((one) => one.name === name)?.facts.weight; // prettier-ignore
+      const isLoose = conditions.some(({ short }) => short === "Pickpocket or kill");
+      return type === "Key" && isLoose && weight !== undefined
+        ? [{ name, from, value, weight, level: Math.max(...forms.map(({ level }) => level)) }]
+        : [];
+    }),
+  );
+  return all.toSorted((a, b) => b.level - a.level)[0] ?? null;
+}
+const [ware, pocket] = [wareFor(), pocketFor()];
+
 export function statViewOf(stat: CharacterStat): StatView {
   const followers = [...items.values()]
     .flatMap((item) => followerOf(item, stat) ?? [])
@@ -273,6 +316,8 @@ export function statViewOf(stat: CharacterStat): StatView {
       href: `/character/${address}`,
       look: icon ? iconUrl(icon) : "",
     })),
+    ware: has(stat, character.trade) ? ware : null,
+    pocket: has(stat, character.pockets) ? pocket : null,
     opening: openingOf(stat, followers),
     followers,
     raises: raisesOf(stat),

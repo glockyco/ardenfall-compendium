@@ -281,6 +281,7 @@
   "ending": ["The ferry runs again."],
   "unconfirmed": null,
   "guide": {
+    "roles": [],
     "intro": [
       {
         "mark": null,

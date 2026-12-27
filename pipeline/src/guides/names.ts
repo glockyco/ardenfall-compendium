@@ -99,6 +99,11 @@ export class Names {
       .filter((name) => !this.#byName.has(name));
   }
 
+  /** Whether a page has this path, such as `people/old-ada`. */
+  has(path: string): boolean {
+    return this.#byPath.has(path);
+  }
+
   /** The names in the texts of one step. Each page is linked where the step names it first. */
   linker({ names, name: own }: Guide): (passage: Passage) => GuideText {
     const done = new Set([`quest ${own}`]);

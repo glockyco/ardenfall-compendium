@@ -3,6 +3,7 @@
   import type { GroundName } from "#lib/map/place.ts";
   import { toMap } from "./mapover.ts";
   import PlaceMap from "./PlaceMap.svelte";
+  import type { StillGround } from "#lib/map/still.ts";
   import type { InsideMap, Row } from "./rows.ts";
 
   interface Props {
@@ -11,6 +12,8 @@
     names: GroundName[];
     insides: readonly InsideMap[];
     worldMap: string;
+    legend?: string | undefined;
+    still?: StillGround | undefined;
     chosen: Row | undefined;
     /** Undefined for a press beside the marks. */
     onPick: (id: string | undefined) => void;
@@ -25,6 +28,8 @@
     names,
     insides,
     worldMap,
+    legend,
+    still,
     chosen,
     onPick,
     ready = $bindable(),
@@ -50,6 +55,8 @@
   {names}
   {insides}
   {worldMap}
+  {legend}
+  {still}
   {onPick}
   bind:isLost
 />

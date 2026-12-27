@@ -1,12 +1,12 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/people/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { described, isDemo, titled } from "#lib/build.ts";
+  import { character, described, isDemo, titled } from "#lib/build.ts";
   import { rulesPath } from "#lib/site.ts";
   import Banner from "./Banner.svelte";
   import CastPage from "./CastPage.svelte";
-  import Day from "./Day.svelte";
   import Homes from "./Homes.svelte";
+  import Hours from "./Hours.svelte";
   import { linked, type Piece, textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
   import More from "./More.svelte";
@@ -15,9 +15,12 @@
   import type { Ware } from "./people.server.ts";
   import Quote from "./Quote.svelte";
   import Rows from "./Rows.svelte";
+  import Schedule from "./Schedule.svelte";
   import Sayings from "./Sayings.svelte";
-  import type { Row } from "./rows.ts";
-  import { ALWAYS, money } from "./sources.ts";
+  import { ALWAYS, money, odds } from "./sources.ts";
+  import { valueOf } from "./character/learned.svelte.ts";
+  import YourCharacter from "./character/YourCharacter.svelte";
+  import { pocketChance } from "../../../../pipeline/src/rules/scaling.ts";
 
   const { data }: { data: PageData } = $props();
   /**
@@ -25,26 +28,27 @@
    * before all of the goods.
    */
   const OPEN = 3;
-  const hours = $derived(data.day.map((part, at) => ({ ...part, id: `hour-${at}` })));
+  /** Who does the same at every hour needs no list of them. */
+  const hasDay = $derived(data.day.length > 1);
+  /** Where they are through the day says more than the one spot where they stand in the files of the game. */
+  const first = $derived(
+    data.shop ? data.homes : data.day.some(({ spots }) => spots.length > 0) ? data.day : data.usual,
+  );
+  const rows = $derived([...data.usual, ...data.homes, ...data.day]);
+  const { pockets } = character;
+  const them = $derived(data.isMany || !data.gender ? "them" : data.gender === "Male" ? "him" : "her"); // prettier-ignore
+  const theyDont = $derived(them === "them" ? "they don't" : them === "him" ? "he doesn't" : "she doesn't"); // prettier-ignore
+  /** How likely the reader takes something out of a pocket. */
+  const chanceOf = ({ pocket }: Ware) =>
+    pocket ? odds(pocketChance(pockets, pocket, valueOf(pockets.skill), valueOf(pockets.attribute))) : null; // prettier-ignore
   /** The place in which all of the day goes on. */
-  const only = $derived(
-    hours.every(({ place }) => place && place.href === hours[0]!.place?.href)
-      ? hours[0]?.place
-      : undefined,
-  );
-  /** The hours that have a spot of their own on the map. */
-  const spots = $derived(
-    hours.map(
-      ({ id, text, from, spots }): Row => ({ id, kind: "people", name: `${text}, from ${from % 24}:00`, lines: [], spots }), // prettier-ignore
-    ),
-  );
-  const rows = $derived([...data.usual, ...data.homes, ...spots]);
+  const isOnePlace = $derived(hasDay && data.day.every(({ lines }) => lines.every((line) => !line.some(({ href }) => href?.startsWith("/places/"))))); // prettier-ignore
   const sells = $derived(data.stockCount > 0);
   /** The day names its place. Only a home that adds something stands below it. */
   const homes = $derived(
     data.homes.filter(
       ({ lines, unconfirmed, href }) =>
-        !only || unconfirmed || lines.length > 0 || href !== only.href,
+        !isOnePlace || unconfirmed || lines.length > 0 || href !== data.homes[0]?.href,
     ),
   );
   /** Said once when it holds for everything on sale. */
@@ -81,14 +85,15 @@
 <!-- `said` is the note that stands above them already, such as the days on which all versions are there. -->
 {#snippet wares(list: readonly Ware[], said: string | null = null)}
   <Rows>
-    {#each list as { name, href, look, price, note, named, isOnly, versions } (name)}
+    {#each list as each (each.name)}
+      {@const { name, href, look, price, note, named, use, isOnly, versions } = each}
       <ListRow
         {name}
         {href}
         look={look ?? ""}
-        value={price}
-        unit={money}
-        lines={note && note !== said && !versions ? [linked(note, named ?? [])] : []}
+        value={price ?? chanceOf(each)}
+        unit={price === null ? undefined : money}
+        lines={use ? [use] : note && note !== said && !versions ? [linked(note, named ?? [])] : []}
         tags={isOnly ? [{ text: "Only here" }] : []}
       >
         {#if versions}
@@ -141,11 +146,13 @@
   </Banner>
 {/snippet}
 
+{#snippet line(chosen: string | undefined, show: ((id: string) => void) | undefined)}
+  <Hours hours={data.day} {chosen} onShow={show} />
+{/snippet}
 {#snippet day(chosen: string | undefined, show: ((id: string) => void) | undefined)}
-  {#if hours.length > 0}
-    <Part id="day" title={only ? `A day in ${only.name}` : "A day"}>
-      {#if data.dayLine}<p>{data.dayLine}</p>
-      {:else}<Day {hours} {chosen} onShow={show} isOnePlace={false} />{/if}
+  {#if hasDay}
+    <Part id="day" title="Schedule">
+      <Schedule hours={data.day} {chosen} onShow={show} />
     </Part>
   {/if}
 {/snippet}
@@ -200,23 +207,33 @@
     </Part>
   {/if}
 {/snippet}
-{#snippet pockets()}
+{#snippet stolen()}
   {#if data.pockets.length > 0}
     <Part id="pockets" title="Pickpocketing">
-      <p class="before">You can pickpocket it or take it from the body.</p>
+      <p class="before">
+        Crouch behind {them} where {theyDont} see you.
+        {#if data.fine}
+          If you fail, you get
+          {data.fine.least === data.fine.most
+            ? data.fine.least
+            : `${data.fine.least} to ${data.fine.most}`}
+          <a href="{rulesPath}#bounty">bounty</a>.
+        {:else if !data.isLawful}
+          Nobody else minds a crime against {them}.
+        {/if}
+      </p>
       {@render wares(data.pockets)}
+      <YourCharacter stats={[pockets.skill, pockets.attribute]} />
     </Part>
   {/if}
   {#if data.worn.length > 0}
-    <Part id="carries" title={data.wearsAll ? "Wears" : "Carries"}>
+    <Part id="carries" title={data.wearsAll ? "Clothes" : "Belongings"}>
       <p class="before">
-        {#if data.canBePickpocketed && !data.wearsAll}
-          You can only take what they wear from the body. You can also pickpocket the rest.
-        {:else}
-          You can only take it from the body.
-        {/if}
+        You only get {data.wearsAll ? "them" : "what they wear"} by killing {them}{data.kill
+          ? `, which costs ${data.kill}`
+          : ""}.
       </p>
-      {@render wares(data.worn)}
+      <More title="Show all {data.worn.length}">{@render wares(data.worn)}</More>
     </Part>
   {/if}
 {/snippet}
@@ -229,18 +246,25 @@
 
 <!-- A trader is first of all a shop. What else there is to them stands below the map. -->
 {#snippet beside(chosen: string | undefined, show: ((id: string) => void) | undefined)}
+  {@render day(chosen, show)}
   {@render services()}
   {@render others(chosen, show)}
-  {@render day(chosen, show)}
   {@render terms()}
-  {@render pockets()}
+  {@render stolen()}
 {/snippet}
 
 <CastPage
   name={data.name}
-  side={sells ? beside : undefined}
+  under={hasDay ? line : undefined}
+  rest={!sells && data.pockets.length + data.worn.length > 0 ? stolen : undefined}
+  side={sells ? beside : hasDay ? day : undefined}
+  still={data.still}
+  legend={data.day.length === 1 && data.homes.length === 1 && !data.shop
+    ? "Here day and night."
+    : undefined}
   {rows}
-  first={data.usual}
+  {first}
+  start={data.shop}
   names={data.names}
   insides={data.insides}
   worldMap={data.worldMap}
@@ -250,10 +274,13 @@
   {#snippet children(chosen, show)}
     {#if sells}
       <Part id="shop" title="For sale">
-        {#if show && data.usual.some(({ spots }) => spots.length > 0)}
-          {@const { id } = data.usual.find(({ spots }) => spots.length > 0)!}
+        {@const at =
+          data.homes.find(({ id }) => id === data.shop) ??
+          data.usual.find(({ spots }) => spots.length > 0)}
+        {#if show && at}
+          {@const { id } = at}
           <!-- Back from the map, the page looks for this row. -->
-          <p class="find" {id}>
+          <p class="find" id={id === data.shop ? undefined : id}>
             <button type="button" class="link" onclick={() => show(id)}>
               Show {data.name} on the map
             </button>
@@ -266,10 +293,8 @@
         {@render shelves(data.stock)}
       </Part>
     {:else}
-      {@render services()}
       {@render others(chosen, show)}
-      {@render day(chosen, show)}
-      {@render pockets()}
+      {@render services()}
     {/if}
   {/snippet}
 </CastPage>

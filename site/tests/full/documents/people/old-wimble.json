@@ -161,6 +161,7 @@
       {
         "from": 0,
         "to": 24,
+        "act": "walk",
         "doing": "Walks around",
         "place": {
           "kind": "place",
@@ -172,9 +173,12 @@
           "x": -230,
           "y": 20,
           "z": -1050
-        }
+        },
+        "ground": null,
+        "round": []
       }
     ]
   },
+  "home": null,
   "closed": []
 }

@@ -1,18 +1,25 @@
 <script lang="ts">
   import { height, width, type Area } from "#lib/map/area.ts";
   import type { Dot, Numbered, Path } from "#lib/map/spots.ts";
+  import type { PlaceMark } from "#lib/map/place.ts";
+  import type { Trace } from "#lib/map/traces.ts";
   import { spread } from "#lib/map/spread.ts";
   import { STILL_WIDTH, type StillGround } from "#lib/map/still.ts";
+  import KindIcon from "./KindIcon.svelte";
 
   interface Props {
     ground: StillGround;
     pins: readonly Numbered[];
     dots: readonly Dot[];
     ways: readonly Path[];
-    /** Where a pin leads. */
-    hrefOf: (label: string) => string;
+    /** Where a pin leads. Undefined when the page tells nothing more about it. */
+    hrefOf: (label: string) => string | undefined;
+    /** The marks of rows, each a link to its row. */
+    marks?: readonly PlaceMark[];
+    /** What the marks keep to, see or walk along. */
+    traces?: readonly Trace[];
   }
-  const { ground, pins, dots, ways, hrefOf }: Props = $props();
+  const { ground, pins, dots, ways, hrefOf, marks = [], traces = [] }: Props = $props();
 
   const { area, tiles } = $derived(ground);
   /** Shares of the width and the height, so that everything keeps its place at every size. */
@@ -21,6 +28,8 @@
   const boxOf = (part: Area) =>
     `left:${right(part.west)}%;top:${down(part.north)}%;width:${(width(part) / width(area)) * 100}%;height:${(height(part) / height(area)) * 100}%`;
 
+  const lineOf = (points: Trace["points"]) =>
+    points.map(([x, y]) => `${right(x)},${down(y)}`).join(" ");
   /** A pin is 28 pixels wide. On a larger map they only lie further apart. */
   const placed = $derived(
     spread(
@@ -37,8 +46,14 @@
       <img src={tile.src} style={boxOf(tile.area)} alt="" loading="lazy" />
     {/each}
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {#each traces as { points, isGround, tone }, index (index)}
+        {@const line = lineOf(points)}
+        {#if isGround}<polygon points={line} style:fill="var({tone})" />{/if}
+        <polyline class="casing" points={line} />
+        <polyline class="way" points={line} style:stroke="var({tone})" />
+      {/each}
       {#each ways as { points, tone }, index (index)}
-        {@const line = points.map(([x, y]) => `${right(x)},${down(y)}`).join(" ")}
+        {@const line = lineOf(points)}
         <polyline class="casing" points={line} />
         <polyline class="way" points={line} style:stroke="var({tone})" />
       {/each}
@@ -53,6 +68,17 @@
         style:top="{down(y)}%"
         style:--tone={tone && `var(${tone})`}
       ></span>
+    {/each}
+    {#each marks as { row, name, kind, unconfirmed, x, y }, index (index)}
+      <a
+        class="mark"
+        href={hrefOf(row)}
+        aria-label={name}
+        style:left="{right(x)}%"
+        style:top="{down(y)}%"
+      >
+        <KindIcon id={kind} {unconfirmed} />
+      </a>
     {/each}
     {#each pins as { label, name, tone }, index (label)}
       <a
@@ -141,5 +167,12 @@
   }
   a:hover {
     background: var(--beam);
+  }
+  polygon {
+    stroke: none;
+    fill-opacity: 0.16;
+  }
+  .mark {
+    background: var(--ground-deep);
   }
 </style>

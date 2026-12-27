@@ -163,13 +163,30 @@ test("a creature says how to fight it, and its item leads back to it", async ({ 
   await expect(page.getByRole("definition").filter({ hasText: weakness.against })).toBeVisible();
   await expect(page.getByRole("region", { name: "Combat" })).toContainText("When it wakes");
   const [drop] = common.drops;
-  await page
-    .getByRole("region", { name: "Drops" })
-    .getByRole("link", { name: drop!.item.name })
-    .click();
+  const { place } = common.dropsAt.find(({ drops }) => drops.some(({ item }) => item.name === drop!.item.name))!; // prettier-ignore
+  const drops = page.getByRole("region", { name: "Drops" });
+  // Only the first place stands open.
+  await drops.getByText(`The one in ${place.name}`, { exact: true }).click();
+  await drops.getByRole("link", { name: drop!.item.name }).click();
   await expect(title(page)).toHaveText(drop!.item.name);
   await page.getByRole("link", { name: common.name }).first().click();
   await expect(title(page)).toHaveText(common.name);
+});
+
+mapTest("the numbers and drops of a creature are those of the chosen place", async ({ page }) => {
+  await page.goto(`/creatures/${common.address}`);
+  const [weak, strong] = [common.places[0]!, common.places.at(-1)!];
+  const healthAt = ({ level }: typeof weak) =>
+    `${common.forms.find((form) => form.level === level.from)!.health}`;
+  const health = page.getByRole("term").filter({ hasText: /^Health$/ }).locator("xpath=following-sibling::dd"); // prettier-ignore
+  await expect(health).toHaveText(healthAt(weak));
+  const button = page.getByRole("button", { name: new RegExp(`^Show ${strong.place.name}.* on the map$`) }); // prettier-ignore
+  await button.click();
+  await expect(health).toHaveText(healthAt(strong));
+  const drops = page.getByRole("region", { name: "Drops" }).getByRole("listitem");
+  const own = common.dropsAt.find(({ place }) => place.name === strong.place.name)!.drops;
+  await expect(drops.first()).toContainText(own[0]!.item.name);
+  await expect(drops.first()).toContainText("Always");
 });
 
 test("a page without a picture shows nobody else's", async ({ page }) => {

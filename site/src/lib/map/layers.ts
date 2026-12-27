@@ -1,5 +1,11 @@
 // What the maps draw on their canvas.
-import { BitmapLayer, IconLayer, PathLayer, ScatterplotLayer } from "@deck.gl/layers";
+import {
+  BitmapLayer,
+  IconLayer,
+  PathLayer,
+  ScatterplotLayer,
+  SolidPolygonLayer,
+} from "@deck.gl/layers";
 import type { Area } from "./area.ts";
 import type { Point } from "./camera.ts";
 
@@ -55,6 +61,15 @@ export const paths = (
     capRounded: true,
     jointRounded: true,
     updateTriggers: { getColor: colour, getWidth: width },
+  });
+
+/** Ground that belongs to a mark, as a thin wash of its colour. */
+export const washes = (id: string, data: { ring: Spot[]; fill: Colour }[]) =>
+  new SolidPolygonLayer<{ ring: Spot[]; fill: Colour }>({
+    id,
+    data,
+    getPolygon: ({ ring }) => ring,
+    getFillColor: ({ fill }) => fill,
   });
 
 export interface Dot extends Point {

@@ -6,6 +6,7 @@ import {
   growthBy,
   lockChance,
   mixedAt,
+  pocketChance,
   shareOf,
 } from "../../src/rules/scaling.ts";
 import { strengthRules } from "../../src/rules/strength.ts";
@@ -98,6 +99,22 @@ describe("measured in the Demo", () => {
       const isSure = measured[at] === 0 || measured[at] === 1;
       expect(shown).toBeCloseTo(isSure ? measured[at]! : measured[at]! - 0.08, 5);
     });
+  });
+
+  test("the chance to pickpocket Iago's Key from him at Thievery 5 and Agility 4", () => {
+    const pockets = {
+      skill: "thievery",
+      attribute: "agility",
+      helps: false,
+      add: -0.04,
+      target: [0.5, 1],
+      weight: [0.05, 0.01],
+      value: [1, 0.1],
+      bySkill: [-0.1, 0.8],
+      byAttribute: [-0.1, 0.3],
+    } as const;
+    const chance = pocketChance(pockets, { level: 5, weight: 0.1, value: 0 }, 5, 4);
+    expect(Math.round(chance * 100)).toBe(92);
   });
 
   test.each([

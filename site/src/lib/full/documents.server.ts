@@ -1,12 +1,15 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { isDemo } from "#lib/build.ts";
 import type {
+  BasicsDocument,
   CreatureDocument,
   FactionDocument,
   ItemDocument,
   PersonDocument,
   PlaceDocument,
   PlacesDocument,
+  QuestDocument,
   SpellDocument,
   StandingsDocument,
 } from "../../../../pipeline/src/publish/document.ts";
@@ -43,6 +46,13 @@ const placeDocuments = documentsIn<PlaceDocument>("places");
 const people = documentsIn<PersonDocument>("people");
 const creatures = documentsIn<CreatureDocument>("creatures");
 const spells = documentsIn<SpellDocument>("spells");
+const quests = documentsIn<QuestDocument>("quests");
+const questUrlAt = (address: string): string | undefined =>
+  quests.has(address) ? `/quests/${address}` : undefined;
+/** What a crime costs. The full game has no page about its rules yet, and so no numbers for them. */
+const bounties = isDemo
+  ? (JSON.parse(readFileSync(join(documents, "basics.json"), "utf8")) as BasicsDocument).bounties
+  : null;
 const factions = documentsIn<FactionDocument>("factions");
 /** What holds for the standing with every faction. */
 const standings = JSON.parse(
@@ -81,6 +91,7 @@ const names = places.outdoors
   .map(({ isRegion: _, ...name }) => name);
 
 export {
+  bounties,
   creatures,
   documentsIn,
   factions,
@@ -90,6 +101,8 @@ export {
   people,
   placeDocuments,
   places,
+  quests,
+  questUrlAt,
   shapesPath,
   spells,
   standings,

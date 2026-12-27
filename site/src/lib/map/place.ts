@@ -21,6 +21,7 @@ import { colourOf, dots, paths, signs, type Colour, type Sign } from "./layers.t
 import { markAt } from "./marks.ts";
 import { mountStage, type Moment } from "./stage.ts";
 import { closestOf } from "./tiles.ts";
+import { layersOf, type Trace } from "./traces.ts";
 
 export interface PlaceMark extends Point {
   /** The row that it belongs to. */
@@ -80,6 +81,8 @@ export interface Shown {
   spots: readonly Point[];
   /** The chosen marks, which stand out with their name. */
   picked: readonly PlaceMark[];
+  /** What the marks keep to, see or walk along. */
+  traces: readonly Trace[];
   /** How many of the highest layers of an interior are gone. */
   lifted: number;
 }
@@ -156,7 +159,7 @@ export async function mountPlace(options: Options) {
       north: area.north + margin,
     };
   };
-  let { lifted, picked } = options;
+  let { lifted, picked, traces } = options;
   let pointed: PlaceMark | undefined;
   /** The name at the chosen marks. */
   let label: Awaited<ReturnType<typeof drawNames>> | undefined;
@@ -167,7 +170,8 @@ export async function mountPlace(options: Options) {
     if (spots.length === 0) return { ...middle(map), zoom: fitting(reach(), size) };
     const area = around(spots);
     const zoom = Math.min(
-      inside ? 4 : spots.length > 5 ? CLOSEST : CLOSE,
+      // Ground around a few spots tells something only from close by.
+      inside ? 4 : traces.length > 0 ? closestOf(map) : spots.length > 5 ? CLOSEST : CLOSE,
       fitting(area, size, { width: EDGE + BUTTONS, height: 2 * EDGE }),
     );
     const { x, y } = middle(area);
@@ -354,6 +358,7 @@ export async function mountPlace(options: Options) {
     const ring = radius * scale * 1.2 + 3;
     return [
       ...ground.layers(moment, lifted),
+      ...layersOf(container, traces, moment),
       signs("names", namesAt(moment), words),
       paths(
         "ties",
@@ -527,7 +532,7 @@ export async function mountPlace(options: Options) {
       }
       drawn = ground;
       const isNew = picked.map(({ name }) => name).join() !== next.picked.map(({ name }) => name).join(); // prettier-ignore
-      ({ marks, spots: held, picked, lifted } = next);
+      ({ marks, spots: held, picked, lifted, traces } = next);
       pointed = undefined;
       if (isNew) void write();
       if (isSame) {

@@ -4,6 +4,7 @@
   import CastMap from "./CastMap.svelte";
   import { watchFolds } from "./folds.svelte.ts";
   import Page from "./Page.svelte";
+  import type { StillGround } from "#lib/map/still.ts";
   import type { InsideMap, Row } from "./rows.ts";
 
   type Shown = Snippet<[chosen: string | undefined, show: ((id: string) => void) | undefined]>;
@@ -16,16 +17,41 @@
     insides: readonly InsideMap[];
     worldMap: string;
     /** A picture with the title, across the page. Without it, the text begins with the title. */
-    top?: Snippet | undefined;
+    top?: Snippet<[chosen: string | undefined]> | undefined;
+    /** The id of the row that the map points at until the reader chooses. */
+    start?: string | null | undefined;
+    /** What the ground at the marks means. */
+    legend?: string | undefined;
+    /** The same map without movement. */
+    still?: StillGround | undefined;
+    /** What moves the map and stays with it, also while it covers a phone. */
+    under?: Shown | undefined;
     /** Short parts below the map, beside a long list. */
     side?: Shown | undefined;
+    /** What only some readers want to know, after the text. A phone shows it below the map. */
+    rest?: Shown | undefined;
     /** What follows across the page. */
     below?: Shown | undefined;
     /** The text beside the map. It gets the id of the row that the map shows, and what it needs to move the map. */
     children: Shown;
   }
-  const { name, rows, first, names, insides, worldMap, top, side, below, children }: Props =
-    $props();
+  const {
+    name,
+    rows,
+    first,
+    names,
+    insides,
+    worldMap,
+    legend,
+    still,
+    top,
+    start,
+    under,
+    side,
+    rest,
+    below,
+    children,
+  }: Props = $props();
 
   const { isOpened } = watchFolds();
   /** The map shows what stands open in the text. */
@@ -33,7 +59,9 @@
   let map = $state<CastMap>();
   let ready = $state(false);
   let isLost = $state(false);
-  let chosen = $state.raw<Row>();
+  // Only the page of someone else brings another start.
+  // svelte-ignore state_referenced_locally
+  let chosen = $state.raw<Row | undefined>(rows.find(({ id }) => id === start));
   const hasMap = $derived(rows.some(({ spots }) => spots.length > 0));
 
   const canShow = $derived(ready && hasMap && !isLost ? show : undefined);
@@ -65,20 +93,26 @@
     {names}
     {insides}
     {worldMap}
+    {legend}
+    {still}
     {chosen}
     onPick={pick}
   />
 {/snippet}
 
+{#snippet moving()}{@render under?.(chosen?.id, canShow)}{/snippet}
 {#snippet parts()}{@render side?.(chosen?.id, canShow)}{/snippet}
+{#snippet end()}{@render rest?.(chosen?.id, canShow)}{/snippet}
 {#snippet across()}{@render below?.(chosen?.id, canShow)}{/snippet}
 
-{@render top?.()}
+{@render top?.(chosen?.id)}
 <Page
   map={hasMap ? castMap : undefined}
+  under={under ? moving : undefined}
   label="Where to find {name}"
   {chosen}
   side={side ? parts : undefined}
+  rest={rest ? end : undefined}
   below={below ? across : undefined}
 >
   {@render children(chosen?.id, canShow)}

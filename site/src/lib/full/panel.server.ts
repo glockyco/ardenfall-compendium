@@ -4,13 +4,14 @@ import type {
   Condition,
   PersonDocument,
   PlaceFind,
+  PlaceLink,
   Source,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
 import { people } from "./documents.server.ts";
 import { foundAt } from "./found.ts";
 import { money, valueOf } from "./sources.ts";
-import { and, lower } from "./words.ts";
+import { and, atPlace, lower } from "./words.ts";
 
 const pronoun = ({ gender }: Pick<PersonDocument, "gender">) =>
   gender === "Male" ? "He" : gender === "Female" ? "She" : null;
@@ -36,6 +37,18 @@ export function whenHere(conditions: readonly Condition[], page: CastLink | null
     return they ? `${they} ${lower(text)}` : text;
   }
   return text.replace(/^Not there /, "Not here ");
+}
+
+/** What someone who trades only after a move wants first, at the spot where they stand before it. */
+export function beforeMove(page: CastLink | null, place: PlaceLink): string | null {
+  const person = page?.kind === "person" ? people.get(page.address) : undefined;
+  if (!person || person.sells.length === 0) return null;
+  const isMove = ({ text }: Condition) => /^Moves here after you talk to /.test(text);
+  const [shop] = person.places.filter(({ conditions }) => conditions.some(isMove));
+  const isHere = person.places.some((home) => home.place.name === place.name && !home.conditions.some(isMove)); // prettier-ignore
+  if (!shop || !isHere) return null;
+  const they = pronoun(person);
+  return `Talk to ${they === "He" ? "him" : they === "She" ? "her" : "them"} first. Then ${they ? `${lower(they)} opens` : "they open"} the shop ${atPlace(shop.place.name)}.`; // prettier-ignore
 }
 
 /** The one condition that a player has to know at the spot. The pages say the rest. */

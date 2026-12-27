@@ -59,6 +59,7 @@
   "services": [],
   "rides": [],
   "quests": [],
+  "isGuard": true,
   "canBePickpocketed": true,
   "carries": [
     {
@@ -347,6 +348,7 @@
       {
         "from": 0,
         "to": 6,
+        "act": "sleep",
         "doing": "Sleeps at home",
         "place": {
           "kind": "place",
@@ -358,11 +360,36 @@
           "x": -222.8,
           "y": 40.1,
           "z": -1082.4
-        }
+        },
+        "ground": {
+          "x": -222.8,
+          "z": -1082.4,
+          "radius": null,
+          "corners": [
+            {
+              "x": -216.1,
+              "z": -1082.9
+            },
+            {
+              "x": -220,
+              "z": -1076.4
+            },
+            {
+              "x": -229.5,
+              "z": -1082
+            },
+            {
+              "x": -225.7,
+              "z": -1088.5
+            }
+          ]
+        },
+        "round": []
       },
       {
         "from": 6,
         "to": 12,
+        "act": "walk",
         "doing": "Walks around",
         "place": {
           "kind": "place",
@@ -374,11 +401,19 @@
           "x": -213.1,
           "y": 32.1,
           "z": -1108.9
-        }
+        },
+        "ground": {
+          "x": -213.1,
+          "z": -1108.9,
+          "radius": 10,
+          "corners": []
+        },
+        "round": []
       },
       {
         "from": 12,
         "to": 18,
+        "act": "work",
         "doing": "Works",
         "place": {
           "kind": "place",
@@ -390,11 +425,19 @@
           "x": -214.3,
           "y": 33.9,
           "z": -1088.6
-        }
+        },
+        "ground": {
+          "x": -214.3,
+          "z": -1088.6,
+          "radius": 4,
+          "corners": []
+        },
+        "round": []
       },
       {
         "from": 18,
         "to": 24,
+        "act": "fire",
         "doing": "Rests at the campfire on the beach",
         "place": {
           "kind": "place",
@@ -406,7 +449,48 @@
           "x": -182.3,
           "y": 30.4,
           "z": -1108.5
+        },
+        "ground": {
+          "x": -182.3,
+          "z": -1108.5,
+          "radius": 8,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -222.8,
+      "z": -1082.4,
+      "radius": null,
+      "corners": [
+        {
+          "x": -216.1,
+          "z": -1082.9
+        },
+        {
+          "x": -220,
+          "z": -1076.4
+        },
+        {
+          "x": -229.5,
+          "z": -1082
+        },
+        {
+          "x": -225.7,
+          "z": -1088.5
         }
+      ]
+    },
+    "others": [
+      "Iago the Old"
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
       }
     ]
   },

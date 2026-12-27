@@ -1754,6 +1754,7 @@
   "services": [],
   "rides": [],
   "quests": [],
+  "isGuard": false,
   "canBePickpocketed": true,
   "carries": [
     {
@@ -1903,6 +1904,7 @@
       {
         "from": 0,
         "to": 6,
+        "act": "sleep",
         "doing": "Sleeps at home",
         "place": {
           "kind": "place",
@@ -1914,11 +1916,36 @@
           "x": -199.3,
           "y": 36.6,
           "z": -1114.3
-        }
+        },
+        "ground": {
+          "x": -199.3,
+          "z": -1114.3,
+          "radius": null,
+          "corners": [
+            {
+              "x": -200.4,
+              "z": -1121
+            },
+            {
+              "x": -193.6,
+              "z": -1117.8
+            },
+            {
+              "x": -198.3,
+              "z": -1107.7
+            },
+            {
+              "x": -205.1,
+              "z": -1110.9
+            }
+          ]
+        },
+        "round": []
       },
       {
         "from": 6,
         "to": 18,
+        "act": "shop",
         "doing": "Keeps the shop",
         "place": {
           "kind": "place",
@@ -1930,11 +1957,36 @@
           "x": -217.6,
           "y": 35.3,
           "z": -1122.1
-        }
+        },
+        "ground": {
+          "x": -217.6,
+          "z": -1122.1,
+          "radius": null,
+          "corners": [
+            {
+              "x": -223.4,
+              "z": -1118.4
+            },
+            {
+              "x": -218.4,
+              "z": -1128.9
+            },
+            {
+              "x": -211.8,
+              "z": -1125.8
+            },
+            {
+              "x": -216.8,
+              "z": -1115.3
+            }
+          ]
+        },
+        "round": []
       },
       {
         "from": 18,
         "to": 24,
+        "act": "fire",
         "doing": "Rests at the campfire on the beach",
         "place": {
           "kind": "place",
@@ -1946,7 +1998,48 @@
           "x": -182.3,
           "y": 30.4,
           "z": -1108.5
+        },
+        "ground": {
+          "x": -182.3,
+          "z": -1108.5,
+          "radius": 8,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -199.3,
+      "z": -1114.3,
+      "radius": null,
+      "corners": [
+        {
+          "x": -200.4,
+          "z": -1121
+        },
+        {
+          "x": -193.6,
+          "z": -1117.8
+        },
+        {
+          "x": -198.3,
+          "z": -1107.7
+        },
+        {
+          "x": -205.1,
+          "z": -1110.9
         }
+      ]
+    },
+    "others": [
+      "Bisawa Villager"
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
       }
     ]
   },

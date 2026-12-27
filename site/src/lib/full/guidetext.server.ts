@@ -1,0 +1,39 @@
+// The written texts about quests, with links to everything that they name.
+import type { GuideLink, GuideText } from "../../../../pipeline/src/publish/document.ts";
+import { castUrl } from "./cast.server.ts";
+import { creation } from "./character/creation.server.ts";
+import { questUrlAt } from "./documents.server.ts";
+import { factionNamed } from "./factionlinks.server.ts";
+import { linked, type Piece } from "./links.ts";
+import { placePath } from "./placelinks.ts";
+
+const urlOf = ({ item, place, cast, spell, quest }: GuideLink): string | undefined =>
+  item?.address
+    ? `/items/${item.address}`
+    : place
+      ? placePath(place)
+      : cast
+        ? castUrl(cast)
+        : spell
+          ? `/spells/${spell.address}`
+          : quest
+            ? questUrlAt(quest.address)
+            : undefined;
+
+const traitsIn = (text: string) =>
+  creation.traits
+    .map(({ name, address }) => ({ name: `${name} trait`, href: `/traits#${address}` }))
+    .filter(({ name }) => text.includes(name));
+
+export function piecesOf({ text, links }: GuideText): Piece[] {
+  const faction = / reputation with (?:the )?([\p{L}' ]+?)(?:$|[,.]| and )/u.exec(text)?.[1] ?? "";
+  const href = factionNamed(faction)?.href;
+  return linked(text, [
+    ...links.flatMap((link) => {
+      const url = urlOf(link);
+      return url ? [{ name: link.text, href: url }] : [];
+    }),
+    ...(href ? [{ name: faction, href }] : []),
+    ...traitsIn(text),
+  ]);
+}

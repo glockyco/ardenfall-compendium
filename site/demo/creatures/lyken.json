@@ -244,7 +244,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": false
+      "isSure": false,
+      "carriers": 2
     },
     {
       "item": {
@@ -263,7 +264,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": false
+      "isSure": false,
+      "carriers": 2
     },
     {
       "item": {
@@ -282,7 +284,184 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": false
+      "isSure": false,
+      "carriers": 3
     }
-  ]
+  ],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Lyken Claws",
+            "address": "lyken-claws"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 2,
+            "to": 2
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Meat",
+            "address": "meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Lyken Claws",
+            "address": "lyken-claws"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Lyken Teeth",
+            "address": "lyken-teeth"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 2,
+            "to": 2
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Meat",
+            "address": "meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Lyken Teeth",
+            "address": "lyken-teeth"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 2,
+            "to": 2
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Meat",
+            "address": "meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    }
+  ],
+  "rest": {
+    "does": "stands",
+    "wakes": null
+  }
 }

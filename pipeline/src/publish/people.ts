@@ -1,6 +1,6 @@
 import type { RequiredPerson } from "../../../contract/generated/snapshot.ts";
 import { Contents } from "../rules/contents.ts";
-import { MOVES_AFTER, type CastPage } from "./cast.ts";
+import { MOVES_AFTER, nameOfCharacter, type CastPage } from "./cast.ts";
 import type {
   CastItem,
   Condition,
@@ -10,11 +10,13 @@ import type {
   ItemDocument,
   PersonDocument,
   PersonNeed,
+  PlaceLink,
+  Rest,
   Source,
   Version,
 } from "./document.ts";
 import { closedHours } from "./closed.ts";
-import { dayOf } from "./days.ts";
+import { canRun, dayOf, householdOf } from "./days.ts";
 import { armorOf, formsOf } from "./fights.ts";
 import { doubtAbout, doubtIn } from "./gate.ts";
 import type { PublishedItems } from "./items.ts";
@@ -151,8 +153,45 @@ class CastPublisher {
       ),
       boss: page.appearances.some(({ facts }) => facts.boss),
       armor: armorOf(this.items.context.loaded, someone.forms),
-      drops: this.#drops(page),
+      drops: this.#drops(page.appearances),
+      dropsAt: this.#dropsAt(page),
+      rest: this.#rest(page),
     };
+  }
+
+  /** `IdleStackAIState` does nothing for a creature without a routine, so it stands where the game puts it. */
+  #rest({ appearances }: CastPage): Rest {
+    const { rows } = this.items.context.loaded;
+    const all = appearances.map(({ figure: { origin, characterId }, facts }) => {
+      const own =
+        origin.kind === "spawner"
+          ? rows.spawner.get(origin.id)?.routines
+          : origin.kind === "person"
+            ? rows.person.get(origin.id)?.routines
+            : null;
+      const routines = (own ?? rows.character.get(characterId)?.routines ?? []).filter(canRun);
+      const [first] = routines;
+      if (first !== undefined && !/^(?:MonsterSleep|HoldPosition|Waypoint)Package$/.test(first.gameClass)) return null; // prettier-ignore
+      const sleeps = first?.gameClass === "MonsterSleepPackage";
+      return { sleeps, wakes: sleeps ? (facts.wakingBlow?.wakesWithin ?? null) : null };
+    });
+    const [first] = all;
+    const isAlike = first != null && all.every((one) => one?.sleeps === first.sleeps);
+    if (!isAlike) return { does: "mixed", wakes: null };
+    const isOne = all.every((one) => one?.wakes === first.wakes);
+    return { does: first.sleeps ? "sleeps" : "stands", wakes: isOne ? first.wakes : null };
+  }
+
+  /** Empty when those in every place drop the same. */
+  #dropsAt({ appearances }: CastPage): CreatureDocument["dropsAt"] {
+    const { world } = this.items.context;
+    const places = Map.groupBy(appearances, ({ position }) => JSON.stringify(world.link(position)));
+    const all = [...places].map(([place, here]) => ({
+      place: JSON.parse(place) as PlaceLink,
+      count: here.length,
+      drops: this.#drops(here),
+    }));
+    return new Set(all.map(({ drops }) => JSON.stringify(drops.map(({ carriers: _, ...drop }) => drop)))).size > 1 ? all : []; // prettier-ignore
   }
 
   #someone(page: CastPage) {
@@ -228,7 +267,7 @@ class CastPublisher {
   }
 
   /** What one of them leaves behind. The pages of items count in how often it is there at all. */
-  #drops({ appearances }: CastPage): Drop[] {
+  #drops(appearances: CastPage["appearances"]): Drop[] {
     const found = new Map<Version, { item: CastItem; chances: number[] }>();
     for (const { carries, level } of appearances) {
       for (const [id, { chance, least, max }] of this.#contents.ofPerson(carries, level)) {
@@ -252,6 +291,7 @@ class CastPublisher {
       .map(({ item, chances }) => ({
         ...item,
         isSure: chances.length === appearances.length && new Set(chances).size === 1,
+        carriers: chances.length,
       }))
       .sort(compareItems);
   }
@@ -324,7 +364,7 @@ class CastPublisher {
   }
 
   /** What only a single person has, and not several of one name. */
-  #life({ appearances }: CastPage): Pick<PersonDocument, "voice" | "day" | "closed"> {
+  #life({ appearances }: CastPage): Pick<PersonDocument, "voice" | "day" | "home" | "closed"> {
     const { loaded, world } = this.items.context;
     const ids = new Set(appearances.map(({ figure: { origin } }) => origin.id));
     const people = [...ids].flatMap((id) => loaded.rows.person.get(id) ?? []);
@@ -336,6 +376,11 @@ class CastPublisher {
     return {
       voice: isOne ? this.#voices.of(person) : null,
       day: isOne ? dayOf(world, person, this.#places) : null,
+      home: isOne
+        ? householdOf(world, person, loaded.snapshot.people, ({ facts }) =>
+            nameOfCharacter(loaded.rows, facts),
+          )
+        : null,
       // All who sell on one page keep the same hours, or the page can't tell any.
       closed: isAlike && people.length === ids.size ? (closed[0] ?? []) : [],
     };

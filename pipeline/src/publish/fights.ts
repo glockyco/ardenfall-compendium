@@ -245,8 +245,7 @@ function attackRows(
       hits: strikes === null ? null : { from: strikes, to: strikes },
       shots: attack.shots === null ? [] : [shootingOf(attack.shots)],
       range: kind === "Melee" || range === null ? null : rounded(range),
-      // A move without damage has nothing to block.
-      block: block ?? "nobody",
+      block: blockedBy(loaded, block),
       canParry: canParry === true,
       pierceChance: chance(attack.pierceChance),
       stunChance: chance(attack.stunChance),
@@ -257,6 +256,28 @@ function attackRows(
     found.set(key, known === undefined ? row : merged(known, row));
   }
   return [...found.values()];
+}
+
+const checked = new WeakSet<LoadedSnapshot>();
+/**
+ * Whether a player can block an attack. A move without damage has nothing to block. Shots ask for a perk whose
+ * `MeleeEffect` stops them, and only the debug menu calls `AddPerk`. An update that gives the effect to players in
+ * another way stops the publication, because the pages then have to say how.
+ */
+function blockedBy(loaded: LoadedSnapshot, block: Attack["block"]): AttackRow["block"] {
+  if (block !== "withPerk") return block ?? "nobody";
+  if (!checked.has(loaded)) {
+    const { perks, enchantments, spells, traits, items, dialogues, quests } = loaded.snapshot;
+    const known = perks.flatMap(({ id, effects }) => [
+      id,
+      ...effects.map(({ effect }) => effect.id),
+    ]);
+    const giving = JSON.stringify([enchantments, spells, traits, items, dialogues, quests]);
+    const way = known.find((id) => giving.includes(`"${id}"`));
+    if (way !== undefined) throw new Error(`Something gives a player the perk or effect ${way}. Say on the pages who can block shots.`); // prettier-ignore
+    checked.add(loaded);
+  }
+  return "nobody";
 }
 
 /** Nobody can block it, because it is no attack. */

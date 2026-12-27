@@ -181,7 +181,7 @@
             }
           ],
           "range": 20,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -206,7 +206,7 @@
             }
           ],
           "range": 20,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -243,7 +243,7 @@
             }
           ],
           "range": 20,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -268,7 +268,7 @@
             }
           ],
           "range": 20,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -305,7 +305,7 @@
             }
           ],
           "range": 20,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -330,7 +330,7 @@
             }
           ],
           "range": 20,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -363,7 +363,13 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": true
+      "isSure": true,
+      "carriers": 9
     }
-  ]
+  ],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null
+  }
 }

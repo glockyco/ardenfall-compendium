@@ -65,6 +65,7 @@
   "services": [],
   "rides": [],
   "quests": [],
+  "isGuard": false,
   "canBePickpocketed": true,
   "carries": [
     {
@@ -293,5 +294,6 @@
   "losses": [],
   "voice": null,
   "day": null,
+  "home": null,
   "closed": []
 }

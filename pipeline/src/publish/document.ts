@@ -7,6 +7,7 @@ import type {
   Growth,
   Locks,
   Mixed,
+  Pockets,
   Scale,
 } from "../rules/scaling.ts";
 import type { Blocking, Icon } from "../../../contract/generated/snapshot.ts";
@@ -582,7 +583,7 @@ export interface AttackRow {
   /** In metres, how far it shoots, leaps, charges or reaches around itself. Null for a strike. */
   readonly range: number | null;
   /** Who can take damage off it by blocking with a melee weapon. */
-  readonly block: Blocking;
+  readonly block: Exclude<Blocking, "withPerk">;
   readonly canParry: boolean;
   /** The chance to ignore armour, and to stun. */
   readonly pierceChance: number | null;
@@ -609,6 +610,8 @@ export interface CastItem {
 export interface Drop extends CastItem {
   /** Whether every one of them carries it with this chance. Otherwise only some do, such as those at one place. */
   readonly isSure: boolean;
+  /** How many of them carry it. */
+  readonly carriers: number;
 }
 
 interface CastDocument {
@@ -667,6 +670,8 @@ export interface PersonDocument extends CastDocument {
   readonly voice: string | null;
   /** What they do through the day. Null for several people on one page and for who only stands there. */
   readonly day: Day | null;
+  /** Null for someone without a home that a page shows. */
+  readonly home: Household | null;
   /** The hours from 0 to 24 in which they don't open their shop. Empty when nothing proves any. */
   readonly closed: readonly { readonly from: number; readonly to: number }[];
 }
@@ -706,12 +711,40 @@ export interface DayPart {
   /** The hours of the day. People start a little later than the hour. */
   readonly from: number;
   readonly to: number;
+  readonly act: Act;
   /** Such as `Sleeps at home` or `Keeps the shop`. */
   readonly doing: string;
   /** Null for a place that no page shows. */
   readonly place: PlaceLink | null;
-  /** The middle of the area in which they do it. */
+  /** Where they do it, or the middle of the ground on which they do it. */
   readonly spot: Spot | null;
+  /** The ground that they keep to. Null for someone who stays in the spot. */
+  readonly ground: Reach | null;
+  /** The stops of a round in the order in which they walk it. From the last one they go to the first. */
+  readonly round: readonly Spot[];
+}
+
+/** What someone does at an hour of the day, as far as it has a drawing of its own. */
+export type Act =
+  "sleep" | "rest" | "fire" | "walk" | "stand" | "shop" | "work" | "music" | "guard" | "fish";
+
+/** Ground around a spot, seen from above: a circle or an outline. */
+export interface Reach {
+  readonly x: number;
+  readonly z: number;
+  /** Of the circle, in metres. Null for an outline. */
+  readonly radius: number | null;
+  /** Of the outline, one beside the other. Empty for a circle. */
+  readonly corners: readonly { readonly x: number; readonly z: number }[];
+}
+
+/** Who lives in the home of someone, and when all of them are out. */
+export interface Household {
+  readonly ground: Reach;
+  /** The others who sleep there. */
+  readonly others: readonly string[];
+  /** The hours of the day in which nobody of them has anything to do there. */
+  readonly empty: readonly { readonly from: number; readonly to: number }[];
 }
 
 export interface PersonNeed {
@@ -721,13 +754,28 @@ export interface PersonNeed {
   readonly quest: string | null;
 }
 
+/** What a creature does until it notices someone. `mixed` when they don't all do the same. */
+export interface Rest {
+  readonly does: "stands" | "sleeps" | "mixed";
+  /** From how near a sleeping one wakes, in metres. Null for one that doesn't sleep or wakes in another way. */
+  readonly wakes: number | null;
+}
+
 export interface CreatureDocument extends CastDocument {
   readonly kind: "creature";
+  readonly rest: Rest;
   readonly boss: boolean;
   /** What its armor does to the hits of a player, over all its forms. Null without armor. */
   readonly armor: string | null;
   /** From the most likely to the rarest. */
   readonly drops: readonly Drop[];
+  /** What those in one place drop, where that isn't the same everywhere. */
+  readonly dropsAt: readonly {
+    readonly place: PlaceLink;
+    /** How many `carriers` count. */
+    readonly count: number;
+    readonly drops: readonly Drop[];
+  }[];
 }
 
 export interface SpellDocument {
@@ -876,6 +924,7 @@ export interface CharacterDocument {
   readonly curves: Partial<Readonly<Record<CurveName, Curve>>>;
   readonly derived: readonly DerivedValue[];
   readonly locks: Locks;
+  readonly pockets: Pockets;
   readonly trade: Trade;
   readonly movement: readonly Movement[];
   readonly beginning: Beginning;
@@ -1015,7 +1064,15 @@ export interface GuidePart {
   /** What only some readers need. It stays closed. */
   readonly folds: readonly GuidePart[];
 }
+/** What someone or something has to do with a quest, for their own page. */
+export interface GuideRole {
+  /** The page, such as `people/old-ada`. */
+  readonly page: string;
+  readonly text: GuideText;
+}
 export interface QuestGuide {
+  /** Empty when the text tells no roles. */
+  readonly roles: readonly GuideRole[];
   readonly intro: readonly GuideText[];
   readonly glance: readonly GuideFact[];
   readonly endings: readonly GuideEnding[];

@@ -39,6 +39,7 @@ import {
   derivedAt,
   lockChance,
   mixedAt,
+  pocketChance,
   type Scale,
   shareOf,
   textAt,
@@ -309,6 +310,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     errands.text(name);
     const titles = guide?.steps.map(({ title }) => title!.text) ?? own.map(({ title }) => title);
     for (const [at, title] of titles.entries()) errands.text(`Step ${at + 1}: ${title}`);
+    for (const { text } of guide?.roles ?? []) errands.text(text.text);
   }
   for (const { versions } of items.values())
     for (const { facts } of versions)
@@ -481,6 +483,18 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     return [heading, ...rivals];
   }
   const stats = new Map<string, Known>();
+  const everyone = [...cast.values()].flatMap((one) => (one.kind === "person" ? one : []));
+  /** What the wares are worth, whose prices follow the Speech. */
+  const worth = new Set(everyone.flatMap(({ sells }) => sells.map(({ value }) => value)));
+  /** What the keys in the pockets of people take, for the chance to steal them. */
+  const keys = everyone.flatMap(({ carries, forms }) =>
+    carries.flatMap(({ item: { name, address }, type, value }) => {
+      const { weight } = items.get(address ?? "")?.versions.find((one) => one.name === name)?.facts ?? {}; // prettier-ignore
+      return type === "Key" && weight !== undefined
+        ? forms.map(({ level }) => ({ level, weight, value }))
+        : [];
+    }),
+  );
   /**
    * What the page of an attribute or a skill can say: the numbers of everything that follows it for a new character
    * with any number of points in it. Which of them it shows is up to the page.
@@ -493,7 +507,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     const stat = character.stats.find((one) => one.address === address)!;
     known.document(stat);
     const startOf = (id: string | null) => character.stats.find((one) => one.id === id)?.start ?? 0;
-    const { locks, trade, movement, derived, curves } = character;
+    const { locks, pockets, trade, movement, derived, curves } = character;
     for (let points = 1; points <= stat.most; points++) {
       known.number(points);
       const at = (id: string | null) => (id === stat.id ? points : startOf(id));
@@ -525,10 +539,15 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
           ))
             // prettier-ignore
             known.number(Math.round(chance * 100));
+      if (isOf(pockets))
+        for (const key of keys)
+          known.number(pocketChance(pockets, key, at(pockets.skill), at(pockets.attribute)));
       if (isOf(trade)) {
         const rate = mixedAt(trade, at(trade.skill), at(trade.attribute));
-        known.number(Math.round((100 * trade.asks) / rate));
-        known.number(Math.round(100 * trade.pays * rate));
+        for (const value of worth) {
+          known.number(Math.round((value * trade.asks) / rate));
+          known.number(Math.round(value * trade.pays * rate));
+        }
       }
       for (const rule of movement)
         if (isOf(rule)) {
@@ -704,6 +723,22 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     for (const number of [...known.numbers]) known.numbers.add(`${Math.round(Number(number))}`);
     for (let count = 0; count <= rows.length; count++) known.numbers.add(`${count}`);
     known.shares(document);
+    const startOf = (id: string) => character.stats.find((one) => one.id === id)!.start;
+    // How many hits a new character survives, or one of the creature's level.
+    const health = character.derived.find(({ name }) => name === "Health");
+    if (document.kind === "creature" && health)
+      for (const level of [1, ...document.forms.map((form) => form.level)])
+        known.number(derivedAt(health, level, startOf));
+    if (document.kind === "creature")
+      for (const { count, drops } of document.dropsAt)
+        for (const { carriers } of drops) known.number(carriers / count);
+    if (document.kind === "person") {
+      const { pockets } = character;
+      for (const { item, value } of document.carries)
+        for (const { name, facts } of items.get(item.address?.split("#")[0] ?? "")?.versions ?? [])
+          for (const { level } of name === item.name ? document.forms : [])
+            known.number(pocketChance(pockets, { level, weight: facts.weight, value }, startOf(pockets.skill), startOf(pockets.attribute))); // prettier-ignore
+    }
     // Quotes come from any item, and a quest names anyone who has a part in it.
     return [known, ...own, said, errands];
   }

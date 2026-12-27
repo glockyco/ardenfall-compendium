@@ -82,7 +82,7 @@
             }
           ],
           "range": 15,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -132,7 +132,7 @@
             }
           ],
           "range": 15,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -209,7 +209,7 @@
             }
           ],
           "range": 15,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -259,7 +259,7 @@
             }
           ],
           "range": 15,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -332,7 +332,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": false
+      "isSure": false,
+      "carriers": 1
     },
     {
       "item": {
@@ -351,7 +352,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": false
+      "isSure": false,
+      "carriers": 1
     },
     {
       "item": {
@@ -370,7 +372,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": false
+      "isSure": false,
+      "carriers": 1
     },
     {
       "item": {
@@ -389,7 +392,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": false
+      "isSure": false,
+      "carriers": 1
     },
     {
       "item": {
@@ -408,7 +412,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": true
+      "isSure": true,
+      "carriers": 2
     },
     {
       "item": {
@@ -427,7 +432,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": false
+      "isSure": false,
+      "carriers": 1
     },
     {
       "item": {
@@ -446,7 +452,194 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": false
+      "isSure": false,
+      "carriers": 1
     }
-  ]
+  ],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Shell Ring of Slicing",
+            "address": "shell-ring"
+          },
+          "version": null,
+          "type": "Ring",
+          "value": 30,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Shell",
+            "address": "ogobi-shell"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Diyuul",
+            "address": "diyuul"
+          },
+          "version": null,
+          "type": "Money",
+          "value": 1,
+          "amount": {
+            "from": 56,
+            "to": 56
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Potion of Supreme Speed",
+            "address": "potion-of-speed"
+          },
+          "version": null,
+          "type": "Potion",
+          "value": 90,
+          "amount": {
+            "from": 4,
+            "to": 4
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Potion of Standard Levitation",
+            "address": "potion-of-levitation"
+          },
+          "version": null,
+          "type": "Potion",
+          "value": 20,
+          "amount": {
+            "from": 4,
+            "to": 4
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Meat",
+            "address": "meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Shell",
+            "address": "ogobi-shell"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Throwing Potion of Standard Poison",
+            "address": "throwing-potion-of-poison"
+          },
+          "version": null,
+          "type": "Throwing potion",
+          "value": 4,
+          "amount": {
+            "from": 4,
+            "to": 4
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    }
+  ],
+  "rest": {
+    "does": "sleeps",
+    "wakes": 3
+  }
 }

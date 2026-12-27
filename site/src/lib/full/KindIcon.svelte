@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { kinds } from "./marks.ts";
+  import { looks } from "./acts.ts";
 
   /** The mark of a kind as it stands on the map, for lists and buttons. */
   const { id, unconfirmed = false }: { id: string; unconfirmed?: boolean } = $props();
-  const kind = $derived(kinds.find((each) => each.id === id)!);
+  const kind = $derived(looks.find((each) => each.id === id)!);
 </script>
 
 <svg class:unconfirmed viewBox="0 0 24 24" aria-hidden="true" style:--tone="var({kind.tone})">

@@ -1,4 +1,4 @@
-import type { Spot } from "../../../../pipeline/src/publish/document.ts";
+import type { Reach, Spot } from "../../../../pipeline/src/publish/document.ts";
 import type { Area } from "#lib/map/area.ts";
 import type { CardItem } from "./cards.ts";
 import type { Piece } from "./links.ts";
@@ -27,6 +27,14 @@ export interface InsideMap {
   entrances: { x: number; z: number }[];
   /** The ways out of it on its own map. */
   ways: { name: string; x: number; y: number; z: number }[];
+}
+/** What someone does at some hours of the day. */
+export interface Hour extends Row {
+  /** Hours from 0, which can go on into the next day. */
+  from: number;
+  to: number;
+  /** Such as `6:00 to 18:00`. */
+  value: string;
 }
 /** One thing on the page of a place. */
 export interface Row {
@@ -57,8 +65,16 @@ export interface Row {
   way?: Piece[];
   /** Why we don't know whether a player gets to it. */
   unconfirmed?: string;
+  /** Which of the numbers of the page hold there, by their index. */
+  view?: number;
   /** Where it is, on the ground of the world or of the interior that the page is about. */
   spots: RowSpot[];
+  /** The ground at its spots that it keeps to or sees. */
+  reaches?: Reach[];
+  /** Only the map shows it, because the first sentence of the page says the rest. */
+  isMapOnly?: true;
+  /** The stops of a round, in the order of the walk. */
+  round?: RowSpot[];
 }
 
 /** A row with a price, its hours or what sets it apart. */

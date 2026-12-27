@@ -32,3 +32,8 @@ Chasa from Bisawa needs a glowing jellyfish as an offering to the sea spirits. <
 
 - **Chasa is dead:** you can't start or complete the quest anymore. <!-- quest: needs Chasa BeforeQuest, DuringQuest -->
 - **You told her that the task is beneath you, or kept the jellyfish for yourself:** the quest fails, and she doesn't offer it again. She doesn't let you sleep at her place then. <!-- D: Chasa's talk, spikes/guides/evidence.md line 78 --> <!-- page: You can't start it anymore after the reply "Such mundane tasks are beneath me. --> <!-- talk 4876 #12: I'll keep it for myself. -->
+
+## Roles
+
+- **people/chasa:** She starts the quest and lets you sleep at her place for free if you send the offering out to sea. <!-- page: Chasa lets you sleep for free. -->
+- **places/bubbledew-cavern:** You get the glowing jellyfish here. <!-- talk 2060 #6: [Grab a jellyfish] -->

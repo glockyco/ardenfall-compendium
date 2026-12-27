@@ -1,5 +1,4 @@
-import { names } from "#lib/full/documents.server.ts";
-import { quests } from "#lib/full/questlinks.server.ts";
+import { names, quests } from "#lib/full/documents.server.ts";
 import { questAt } from "#lib/full/quests.server.ts";
 
 export const entries = () => [...quests.keys()].map((address) => ({ address }));

@@ -5,7 +5,7 @@ import { factions, people, standings } from "./documents.server.ts";
 import { type Change, factionAt, factionList } from "./factions.server.ts";
 import { namedPhoto } from "./photos.server.ts";
 import { textOf } from "./links.ts";
-import { quests } from "./questlinks.server.ts";
+import { quests } from "./documents.server.ts";
 import { servicesOf } from "./services.server.ts";
 import { and, lower } from "./words.ts";
 

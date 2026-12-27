@@ -5,10 +5,12 @@ import { statViewOf } from "./stats.server.ts";
 /** Every attribute and skill with what its numbers follow. The rows need no pictures and no places. */
 export const views = () =>
   character.stats.map((stat) => {
-    const { followers, locks, opening, checks } = statViewOf(stat);
+    const { followers, locks, opening, checks, ware, pocket } = statViewOf(stat);
     return {
       stat,
       locks,
+      ware,
+      pocket,
       group: groupOf({ followers }),
       checks: checks.map(({ points, thing }) => ({ points, thing })),
       opening: opening.replace(/ So does .*$/, ""),

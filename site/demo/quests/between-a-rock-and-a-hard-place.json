@@ -842,6 +842,345 @@
   "ending": [],
   "unconfirmed": null,
   "guide": {
+    "roles": [
+      {
+        "page": "people/iago-the-old",
+        "text": {
+          "mark": null,
+          "text": "He starts the quest. After A Serene End, A Mysterious End or A Crushing End he pays you 200 Diyuul if you ask him with Speech 5 or the Capitalist trait.",
+          "links": []
+        }
+      },
+      {
+        "page": "people/hermit-yogek",
+        "text": {
+          "mark": null,
+          "text": "He gives you the Incomplete Mixture for free. Three of the endings need it.",
+          "links": [
+            {
+              "text": "Incomplete Mixture",
+              "item": {
+                "name": "Incomplete Mixture",
+                "address": "incomplete-mixture"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      },
+      {
+        "page": "people/gekki",
+        "text": {
+          "mark": null,
+          "text": "He sells lockpicks for the trapdoor to the food store.",
+          "links": []
+        }
+      },
+      {
+        "page": "people/hiamo",
+        "text": {
+          "mark": null,
+          "text": "She sometimes sells potions for the vent below the Blossom of Serenity.",
+          "links": [
+            {
+              "text": "Blossom of Serenity",
+              "item": {
+                "name": "Blossom of Serenity",
+                "address": "blossom-of-serenity"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      },
+      {
+        "page": "creatures/giant-creature",
+        "text": {
+          "mark": null,
+          "text": "It blocks the pass to Akaga. The quest has five ways to get it out of there.",
+          "links": []
+        }
+      },
+      {
+        "page": "creatures/red-ogobi",
+        "text": {
+          "mark": null,
+          "text": "The one in Sinang Hollow is near the way to Hermit Yogek. He won't talk to you while it's after you.",
+          "links": [
+            {
+              "text": "Sinang Hollow",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Sinang Hollow",
+                "address": "sinang-hollow"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null
+            },
+            {
+              "text": "Hermit Yogek",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Hermit Yogek",
+                "address": "hermit-yogek"
+              },
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      },
+      {
+        "page": "creatures/hollow-horn",
+        "text": {
+          "mark": null,
+          "text": "The one near the pond in Sinang Hollow shoots at you on your way to the Mysterious Flower. Get into the water quickly.",
+          "links": [
+            {
+              "text": "Sinang Hollow",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Sinang Hollow",
+                "address": "sinang-hollow"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null
+            },
+            {
+              "text": "Mysterious Flower",
+              "item": {
+                "name": "Mysterious Flower",
+                "address": "mysterious-flower"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      },
+      {
+        "page": "creatures/coratiba",
+        "text": {
+          "mark": null,
+          "text": "One stands right beside the Blossom of Serenity. You can take the blossom without a fight.",
+          "links": [
+            {
+              "text": "Blossom of Serenity",
+              "item": {
+                "name": "Blossom of Serenity",
+                "address": "blossom-of-serenity"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      },
+      {
+        "page": "creatures/kimashi",
+        "text": {
+          "mark": null,
+          "text": "One guards the Vine of Chaos. Sprint in, take the vine and run back to the east bank of the pond, where it gives up.",
+          "links": [
+            {
+              "text": "Vine of Chaos",
+              "item": {
+                "name": "Vine of Chaos",
+                "address": "vine-of-chaos"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      },
+      {
+        "page": "places/sinang-hollow",
+        "text": {
+          "mark": null,
+          "text": "Hermit Yogek lives here. The Mysterious Flower and the Vine of Chaos grow here.",
+          "links": [
+            {
+              "text": "Hermit Yogek",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Hermit Yogek",
+                "address": "hermit-yogek"
+              },
+              "spell": null,
+              "quest": null
+            },
+            {
+              "text": "Mysterious Flower",
+              "item": {
+                "name": "Mysterious Flower",
+                "address": "mysterious-flower"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null
+            },
+            {
+              "text": "Vine of Chaos",
+              "item": {
+                "name": "Vine of Chaos",
+                "address": "vine-of-chaos"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      },
+      {
+        "page": "places/underground-preservium",
+        "text": {
+          "mark": null,
+          "text": "This is the food store right under the Giant Creature. You break its beam for A Crushing End.",
+          "links": [
+            {
+              "text": "Giant Creature",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Giant Creature",
+                "address": "giant-creature"
+              },
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      },
+      {
+        "page": "items/food-store-key",
+        "text": {
+          "mark": null,
+          "text": "It opens the trapdoor to the food store, so you need no lockpicks.",
+          "links": []
+        }
+      },
+      {
+        "page": "items/lockpick",
+        "text": {
+          "mark": null,
+          "text": "You need a few for the trapdoor to the food store.",
+          "links": []
+        }
+      },
+      {
+        "page": "items/incomplete-mixture",
+        "text": {
+          "mark": null,
+          "text": "You mix a plant into it for A Serene End, A Mysterious End or A Chaotic End.",
+          "links": []
+        }
+      },
+      {
+        "page": "items/blossom-of-serenity",
+        "text": {
+          "mark": null,
+          "text": "Mix it in for A Serene End.",
+          "links": []
+        }
+      },
+      {
+        "page": "items/mysterious-flower",
+        "text": {
+          "mark": null,
+          "text": "Mix it in for A Mysterious End.",
+          "links": []
+        }
+      },
+      {
+        "page": "items/vine-of-chaos",
+        "text": {
+          "mark": null,
+          "text": "Mix it in for A Chaotic End.",
+          "links": []
+        }
+      },
+      {
+        "page": "items/potion-of-enhance-intelligence",
+        "text": {
+          "mark": null,
+          "text": "With Intelligence 4, the lesser one gives you the point that you need for the vent.",
+          "links": []
+        }
+      },
+      {
+        "page": "items/potion-of-enhance-strength",
+        "text": {
+          "mark": null,
+          "text": "With Strength 4, the lesser one gives you the point that you need for the vent.",
+          "links": []
+        }
+      },
+      {
+        "page": "items/throwing-potion-of-poison",
+        "text": {
+          "mark": null,
+          "text": "It opens the vent below the Blossom of Serenity.",
+          "links": [
+            {
+              "text": "Blossom of Serenity",
+              "item": {
+                "name": "Blossom of Serenity",
+                "address": "blossom-of-serenity"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      },
+      {
+        "page": "items/potion-of-lesser-slowfall",
+        "text": {
+          "mark": null,
+          "text": "It brings you down from the island with the Blossom of Serenity without damage.",
+          "links": [
+            {
+              "text": "Blossom of Serenity",
+              "item": {
+                "name": "Blossom of Serenity",
+                "address": "blossom-of-serenity"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null
+            }
+          ]
+        }
+      }
+    ],
     "intro": [
       {
         "mark": null,

@@ -20,6 +20,8 @@
   import type { Look } from "./photos.ts";
   import { isAllUnsure, sceneOf } from "./mapscene.ts";
   import { isSamePlace, onceEach } from "./person.ts";
+  import { looks } from "./acts.ts";
+  import { tracesOf } from "./traces.ts";
   import { floorAt, floorNames, legendOf, liftedFor, nextFloor } from "./scenes.ts";
   import {
     kinds,
@@ -259,6 +261,37 @@
   $effect(() => world?.show(hits ? visible.map(worldMark) : drawnOf(visible)));
   $effect(() => world?.find(hits && drawnOf(hits)));
   $effect(() => world?.select(selected && worldMark(selected)));
+  /** The part of the day that the reader looks at. */
+  let hour = $state<string>();
+  /** What someone does at the hours that this map can show. */
+  const hours = $derived(
+    selected?.row.hours?.filter(({ spots }) => spots.some((spot) => spot.inside === inside?.address)) ?? [], // prettier-ignore
+  );
+  $effect(() => {
+    if (!selected) return world?.trace([], []);
+    const { x, y, row } = selected;
+    const { kind, radius } = row;
+    world?.trace(
+      [
+        ...(radius ? tracesOf({ kind, reaches: [{ x, z: y, radius, corners: [] }] }, false) : []),
+        ...hours
+          .toSorted((a, b) => Number(a.id === hour) - Number(b.id === hour))
+          .flatMap((each) => tracesOf(each, each.id === hour)),
+      ],
+      hours.flatMap(({ id, kind, spots }) => spots.map(({ x, z }) => ({ x, y: z, kind, isPicked: id === hour }))), // prettier-ignore
+    );
+  });
+  function showHour(id: string) {
+    hour = hour === id ? undefined : id;
+    const spots = hours.find((each) => each.id === hour)?.spots.map(({ x, z }) => ({ x, y: z }));
+    if (!spots || !moment || !world) return;
+    const { left, right, top, bottom } = free(moment.size, true);
+    const isThere = spots.every((spot) => {
+      const { x, y } = moment!.at(spot);
+      return x > left + 24 && x < right - 24 && y > top + 24 && y < bottom - 24;
+    });
+    if (!isThere) world.reach(spots[0]!, free(moment.size, true));
+  }
   $effect(() => {
     if (!wanted) return;
     const mark = marks.find(({ id }) => id === wanted);
@@ -379,6 +412,7 @@
   }
   function select(mark: Mark | undefined) {
     pointed = undefined;
+    hour = undefined;
     lift(mark);
     selected = mark;
     // Whoever heals or rents a bed there stands among the marks that come later.
@@ -675,7 +709,7 @@
           container: pane,
           map,
           tileUrl: (tile) => `/tiles/${tile}.webp`,
-          looks: kinds.map(({ id, title, tone, drawing }) => ({
+          looks: looks.map(({ id, title, tone, drawing }) => ({
             id,
             title,
             drawing,
@@ -835,6 +869,8 @@
     {/if}
 
     <MapPanel
+      {hour}
+      onHour={showHour}
       bind:element={panel}
       {selected}
       {found}

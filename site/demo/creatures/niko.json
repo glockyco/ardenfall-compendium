@@ -87,7 +87,7 @@
             }
           ],
           "range": 100,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -120,7 +120,13 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": true
+      "isSure": true,
+      "carriers": 3
     }
-  ]
+  ],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null
+  }
 }

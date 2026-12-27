@@ -152,8 +152,15 @@ export function tellGuide(
     ),
     ...block(guide.endings).after,
   ];
+  const roleOf = ({ line, title, passages }: GuideItem) => {
+    if (title === null || !names.has(title)) return stop(line, `there is no page "${title}"`);
+    const [passage, ...others] = passages;
+    if (passage === undefined || others.length > 0) return stop(line, "a role is one passage");
+    return { page: title, text: names.linker(guide)(passage) };
+  };
   const intro = names.linker(guide);
   return {
+    roles: block(guide.roles).items.map(roleOf),
     intro: guide.intro.map(intro),
     glance: block(guide.glance).items.flatMap((item) => factOf(item, names.linker(guide))),
     endings: (guide.endings?.items ?? []).map(({ title, items }) => ({

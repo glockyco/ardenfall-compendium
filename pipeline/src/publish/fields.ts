@@ -26,6 +26,7 @@ import type {
   QuestOption,
   QuestReward,
   QuestStep,
+  Reach,
   RecipeFacts,
   Source,
   SpellDocument,
@@ -136,6 +137,12 @@ const [code, term, game, ours, written, doubt] = [
 
 const spot: ShapeOf<Spot> = fields({ map: code, x: value, y: value, z: value });
 const range = fields({ from: value, to: value });
+const reach: ShapeOf<Reach> = fields({
+  x: value,
+  z: value,
+  radius: value,
+  corners: list(fields({ x: value, z: value } as const)),
+} as const);
 const chance = fields({ kind: code, each: range, any: value });
 const icon: ShapeOf<Icon> = fields({ sha256: code, tint: code });
 
@@ -498,11 +505,19 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
       fields({
         from: value,
         to: value,
+        act: code,
         doing: term,
         place: placeLink("liesIn"),
         spot,
+        ground: reach,
+        round: list(spot),
       } as const),
     ),
+  } as const),
+  home: fields({
+    ground: reach,
+    others: list(ours),
+    empty: list(fields({ from: value, to: value } as const)),
   } as const),
   closed: list(fields({ from: value, to: value } as const)),
 };
@@ -512,7 +527,15 @@ export const CREATURE_FIELDS: FieldsOf<CreatureDocument> = {
   ...someone,
   boss: value,
   armor: ours,
-  drops: list(fields({ ...castItem, isSure: value } as const)),
+  drops: list(fields({ ...castItem, isSure: value, carriers: value } as const)),
+  dropsAt: list(
+    fields({
+      place: placeLink("liesIn"),
+      count: value,
+      drops: list(fields({ ...castItem, isSure: value, carriers: value } as const)),
+    } as const),
+  ),
+  rest: fields({ does: code, wakes: value } as const),
 };
 
 export const SPELL_FIELDS: FieldsOf<SpellDocument> = {
@@ -714,6 +737,7 @@ export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
   ending: list(game),
   unconfirmed: doubt,
   guide: fields({
+    roles: list(fields({ page: code, text: guideText } as const)),
     intro: list(guideText),
     glance: list(guideFact),
     endings: list(fields({ id: code, name: written, facts: list(guideFact) } as const)),

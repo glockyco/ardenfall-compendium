@@ -169,19 +169,26 @@ interface Drop {
   readonly says: string;
 }
 const shareIn = (text: string) => / ?\b[Ii]n (\d+ of \d+) places\b/.exec(text)?.[1];
+/** At some places. The page of the item counts them. */
+const PARTLY = "at some places";
 /** The drops that a page tells. The one of an item names the creature in a row, and the other way around. */
 export function dropsOf(path: string, html: string): Drop[] {
   const { name, parts } = read(html);
-  if (path.startsWith("creatures/"))
-    return parts
-      .filter(({ heading }) => heading === "Drops")
-      .flatMap(({ rows }) =>
-        rows.flatMap((row) => {
-          const says = shareIn(row) ?? (/\bAlways\b/.test(row) ? "every" : /\bNot always\b/.test(row) ? "some" : null); // prettier-ignore
-          const [item = ""] = row.split(/ \(| \| /);
-          return says === null ? [] : [{ creature: name, item, says }];
-        }),
-      );
+  if (path.startsWith("creatures/")) {
+    const rows = parts.flatMap((part) => (part.heading === "Drops" ? part.rows : []));
+    // Where the places differ, each has a list of its own, and all but the first are closed.
+    const lists = 1 + (html.match(/<summary\b[^>]*>\s*(?:The one|Those) /g)?.length ?? 0);
+    const told = rows.map((row) => ({
+      item: row.split(/ \(| \| /)[0]!,
+      isAlways: isAlways(row),
+      isSome: /\bNot always\b/.test(row),
+    }));
+    return [...Map.groupBy(told, ({ item }) => item)].flatMap(([item, same]) => {
+      const isEvery = same.length === lists && same.every((row) => row.isAlways);
+      const says = isEvery ? "every" : lists > 1 ? PARTLY : same[0]!.isSome ? "some" : null;
+      return says === null ? [] : [{ creature: name, item, says }];
+    });
+  }
   if (!path.startsWith("items/")) return [];
   return parts.flatMap(({ heading, rows, sentences }) => {
     const isAll = sentences.some((text) => /^Each of them drops /.test(text));
@@ -199,7 +206,10 @@ export function dropsOf(path: string, html: string): Drop[] {
 export function disagreements(drops: readonly Drop[]): string[] {
   const pairs = Map.groupBy(drops, ({ creature, item }) => `${item} from ${creature}`);
   return [...pairs].flatMap(([what, same]) => {
-    const said = [...new Set(same.map(({ says }) => says))];
+    const all = new Set(same.map(({ says }) => says));
+    // Anything but "every" fits to it.
+    if (!all.has("every")) all.delete(PARTLY);
+    const said = [...all];
     return said.length > 1 ? [`two pages disagree about ${what}: ${said.join(", ")}`] : [];
   });
 }

@@ -112,7 +112,7 @@
             }
           ],
           "range": 15,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -144,7 +144,7 @@
             }
           ],
           "range": 15,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -199,7 +199,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": true
+      "isSure": true,
+      "carriers": 1
     },
     {
       "item": {
@@ -218,7 +219,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": true
+      "isSure": true,
+      "carriers": 1
     },
     {
       "item": {
@@ -237,7 +239,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": true
+      "isSure": true,
+      "carriers": 1
     },
     {
       "item": {
@@ -256,7 +259,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": true
+      "isSure": true,
+      "carriers": 1
     },
     {
       "item": {
@@ -275,7 +279,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": true
+      "isSure": true,
+      "carriers": 1
     },
     {
       "item": {
@@ -294,7 +299,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": true
+      "isSure": true,
+      "carriers": 1
     },
     {
       "item": {
@@ -313,7 +319,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": true
+      "isSure": true,
+      "carriers": 1
     },
     {
       "item": {
@@ -332,7 +339,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": true
+      "isSure": true,
+      "carriers": 1
     },
     {
       "item": {
@@ -351,7 +359,13 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": true
+      "isSure": true,
+      "carriers": 1
     }
-  ]
+  ],
+  "dropsAt": [],
+  "rest": {
+    "does": "sleeps",
+    "wakes": 3
+  }
 }

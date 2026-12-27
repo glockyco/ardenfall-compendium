@@ -7,13 +7,12 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import type { CardItem } from "./cards.ts";
 import { castUrl, faceOf, lookOf, isSure } from "./cast.server.ts";
-import { factions, items, people, placeDocuments, standings } from "./documents.server.ts";
+import { factions, items, people, placeDocuments, quests, standings } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import type { Look, Photo } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
-import { quests } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { withQuests } from "./services.server.ts";
 import { and, atPlace } from "./words.ts";

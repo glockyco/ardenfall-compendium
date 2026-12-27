@@ -11,6 +11,7 @@ import {
   type LockLevel,
   type Mixed,
   mixedAt,
+  pocketChance,
   type Scale,
   type Learned,
   type Share,
@@ -93,7 +94,13 @@ export const shareAt =
     });
 
 export function changesOf(
-  { stat, followers, locks }: Pick<StatView, "stat" | "followers" | "locks">,
+  {
+    stat,
+    followers,
+    locks,
+    ware,
+    pocket,
+  }: Pick<StatView, "stat" | "followers" | "locks" | "ware" | "pocket">,
   character: CharacterDocument,
   shareAt: (scale: Scale, points: number) => Share,
   valueOf: (id: string) => number,
@@ -125,7 +132,20 @@ export function changesOf(
       tells: instead(`${level.name} locks`),
       at: (points: number) => percent(chanceAt(level, character, at, points).real),
     })),
-    ...(isIn(character.trade, stat)
+    ...(pocket
+      ? [
+          {
+            name: pocket.name,
+            isGear: false,
+            tells: instead(`Pickpocketing ${pocket.name}`),
+            at: (points: number) => {
+              const { pockets } = character;
+              return percent(pocketChance(pockets, pocket, at(pockets.skill, points), at(pockets.attribute, points))); // prettier-ignore
+            },
+          },
+        ]
+      : []),
+    ...(ware
       ? (["Buying", "Selling"] as const).map((name) => ({
           name,
           isGear: false,
@@ -134,7 +154,7 @@ export function changesOf(
             const { trade } = character;
             const rate = mixedAt(trade, at(trade.skill, points), at(trade.attribute, points));
             const price = name === "Buying" ? trade.asks / rate : trade.pays * rate;
-            return `${Math.round(price * WORTH)}`;
+            return `${Math.round(price * ware.value)}`;
           },
         }))
       : []),
@@ -162,8 +182,6 @@ export function changesOf(
   return all.filter(({ at: cell }) => new Set(points.map(cell)).size > 1);
 }
 const instead = (name: string, unit = "") => (to: string, from: string) => `${name} ${to}${unit} instead of ${from}`; // prettier-ignore
-/** The value of the item whose prices the table shows. */
-export const WORTH = 100;
 const isIn = ({ skill, attribute }: Mixed, { id }: CharacterStat) =>
   id === skill || id === attribute;
 const atStart = (rule: Mixed, { stats }: CharacterDocument) => {
@@ -178,7 +196,6 @@ export const movementOf = (stat: CharacterStat, character: CharacterDocument): M
     const most = stat.id === rule.skill ? perSkill * FULL.skill : perAttribute * FULL.attribute;
     return isIn(rule, stat) && most / add >= FELT;
   });
-export const hasPrices = (stat: CharacterStat, { trade }: CharacterDocument) => isIn(trade, stat);
 const signed = (share: number) => `${Math.round(share * 100) < 0 ? "" : "+"}${percent(share)}`;
 const percent = (chance: number) => `${Math.round(chance * 100)}%`;
 const chanceAt = (

@@ -151,7 +151,7 @@
             }
           ],
           "range": 15,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -201,7 +201,7 @@
             }
           ],
           "range": 15,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -278,7 +278,7 @@
             }
           ],
           "range": 15,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -328,7 +328,7 @@
             }
           ],
           "range": 15,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -405,7 +405,7 @@
             }
           ],
           "range": 15,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -455,7 +455,7 @@
             }
           ],
           "range": 15,
-          "block": "withPerk",
+          "block": "nobody",
           "canParry": false,
           "pierceChance": null,
           "stunChance": null,
@@ -528,7 +528,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": false
+      "isSure": false,
+      "carriers": 2
     },
     {
       "item": {
@@ -547,7 +548,8 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": false
+      "isSure": false,
+      "carriers": 1
     },
     {
       "item": {
@@ -566,7 +568,174 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": false
+      "isSure": false,
+      "carriers": 3
     }
-  ]
+  ],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Meat",
+            "address": "meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Legs",
+            "address": "ogobi-legs"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island southeast of Bisawa",
+        "address": "bisawa"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Meat",
+            "address": "meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Shell",
+            "address": "ogobi-shell"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Ogobi Shell",
+            "address": "ogobi-shell"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Ogobi Shell",
+            "address": "ogobi-shell"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    }
+  ],
+  "rest": {
+    "does": "sleeps",
+    "wakes": 4
+  }
 }

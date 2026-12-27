@@ -1,24 +1,28 @@
 import type {
   CastLink,
   AttackRow,
-  CastItem,
   CreatureDocument,
+  Drop as DropRow,
   Form,
   Habitat,
+  PlaceLink,
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
+import { derivedAt } from "../../../../pipeline/src/rules/scaling.ts";
+import { character, isDemo } from "#lib/build.ts";
 import { awayLine, doubtOf, lookOf, isSure, openingOf, reasonOf, whoOf } from "./cast.server.ts";
-import { creatures, interiorMaps, items, placeDocuments } from "./documents.server.ts";
+import { creatures, interiorMaps, items, placeDocuments, worldMap } from "./documents.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
 import { slug } from "./marks.ts";
-import { dropPlaces, dropShare } from "./drops.server.ts";
 import type { Piece } from "./links.ts";
 import type { Look } from "./photos.ts";
 import { photosOf, veiled } from "./photos.server.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
+import { stillOf } from "#lib/map/still.ts";
+import { ringOf } from "#lib/map/reach.ts";
 import { odds, thereOf, told } from "./sources.ts";
-import { and } from "./words.ts";
+import { and, splitPlace } from "./words.ts";
 import { conditionText } from "./named.server.ts";
 import { wayOf } from "./ways.server.ts";
 import { placePath } from "./placelinks.ts";
@@ -130,19 +134,61 @@ function glanceOf(creature: CreatureDocument): Glance[] {
     { label: "XP", value: range(forms.map(({ experience }) => experience)) },
   ].flat();
 }
-/** What sets the fight against it apart from others, the most dangerous first. */
+const COUNTS = ["", "One", "Two", "Three", "Four", "Five", "Six"];
+/** One hit of a kind and several. */
+const HITS: Record<AttackRow["kind"], readonly [one: string, many: string]> = {
+  Melee: ["strike", "strikes"],
+  Ranged: ["shot", "shots"],
+  Charge: ["charge", "charges"],
+  Leap: ["leap", "leaps"],
+  Teleport: ["blow when it teleports to you", "blows when it teleports to you"],
+  Area: ["area attack", "area attacks"],
+  Waking: ["blow when it wakes", "blows when it wakes"],
+};
+/** How many of its hardest hits someone takes who begins, or who has its level. Empty when they are many. */
+function dangerOf(creature: CreatureDocument): string[] {
+  // The blow when it wakes comes only once.
+  const attacks = formsOf(creature).flatMap((form) => form.attacks.filter(({ kind }) => kind !== "Waking")); // prettier-ignore
+  const [hardest] = attacks.toSorted((a, b) => reachOf(b) - reachOf(a));
+  const rule = character.derived.find(({ name }) => name === "Health");
+  if (!hardest || !rule || reachOf(hardest) === 0) return [];
+  const level = isDemo ? 1 : levelsOf(creature).from;
+  const health = derivedAt(rule, level, (id) => character.stats.find((stat) => stat.id === id)!.start); // prettier-ignore
+  const count = Math.ceil(health / reachOf(hardest));
+  if (count >= COUNTS.length) return [];
+  const isHead = (hardest.headDamage ?? 0) > (hardest.damage ?? 0);
+  const [one, many] = isHead ? ["headshot", "headshots"] : HITS[hardest.kind];
+  const who = level === 1 ? "a new character" : `a character of level ${level}`;
+  return [`${COUNTS[count]} ${count === 1 ? `${one} kills` : `${many} kill`} ${who}, who has ${grouped(health)} health.`]; // prettier-ignore
+}
+/** What an effect of the game does to a player, where its name doesn't say it. */
+const EFFECTS: Readonly<Record<string, string>> = {
+  Wet: "Its hits make you Wet. You take more Shock Damage then, and fire on you goes out.",
+};
+/**
+ * What sets the fight against it apart from others, the most dangerous first. The game's code says how it behaves until
+ * someone tries it: `IdleStackAIState` lets a creature without a routine stand, `NPCSensors.IsInViewAngle` leaves out
+ * what is behind it, and `AITargetter.RecalculateTarget` drops a target out of its sight distance.
+ */
 function adviceOf(creature: CreatureDocument): string[] {
   const forms = formsOf(creature);
   const attacks = forms.flatMap((form) => form.attacks);
-  const lines: string[] = attacks.length === 0 ? ["It doesn't attack you."] : [];
+  const lines = attacks.length === 0 ? ["It doesn't attack you."] : dangerOf(creature);
   const waking = attacks.filter(({ kind }) => kind === "Waking");
-  if (waking.length > 0) {
-    const [{ range: metres }] = waking as [AttackRow];
-    const isAll = forms.every((form) => form.attacks.some(({ kind }) => kind === "Waking"));
+  const { does, wakes } = creature.rest;
+  const blow = waking[0]
+    ? ` When it wakes, everyone within ${waking[0].range} m takes damage.`
+    : "";
+  if (does === "sleeps")
     lines.push(
-      `${isAll ? "It sleeps until something disturbs it. When it wakes" : "Some of them sleep until something disturbs them. When one wakes"}, everyone within ${metres} m takes damage.`,
+      `It sleeps until you ${wakes === null ? "come close" : `come within ${wakes} m`} or hit it. Crouching doesn't help.${blow}`,
     );
-  }
+  else if (does === "stands")
+    lines.push(
+      `It stands still until it notices you. It sees nothing behind it, so crouch and come from behind to get close.`, // prettier-ignore
+    );
+  else if (waking.length > 0) lines.push(`Some of them sleep until something disturbs them.${blow}`); // prettier-ignore
+  if (attacks.length > 0) lines.push("If you run far enough away, it gives up.");
   const stuns = attacks.filter(({ applies }) => applies.some(({ effect }) => effect === "Stunned"));
   if (stuns.length > 0) {
     const [{ kind, applies }] = stuns as [AttackRow];
@@ -156,7 +202,7 @@ function adviceOf(creature: CreatureDocument): string[] {
   if (shots.length > 0) {
     const how = volleyOf(shots);
     lines.push(
-      `It shoots at you from afar${how ? `, ${how.isSometimes ? "sometimes " : ""}${how.text}` : ""}.${how && !how.eachHurts ? " Only one of them hurts you." : ""}${blockOf(shots, "the shots")}`, // prettier-ignore
+      `It shoots at you from afar${how ? `, ${how.isSometimes ? "sometimes " : ""}${how.text}` : ""}.${how && !how.eachHurts ? " Only one of them hurts you." : ""}${dodgeOf(shots)}`, // prettier-ignore
     );
   }
   const strikes = attacks.filter(({ kind, damage }) => kind === "Melee" && damage !== null);
@@ -172,17 +218,20 @@ function adviceOf(creature: CreatureDocument): string[] {
     for (const { effect, helps } of attack.applies)
       if (helps === false && !/^(?:Stunned|Pull)$/.test(effect) && !effects.has(effect))
         effects.set(effect, attack);
-  if (effects.size > 0) lines.push(`Its hits apply ${and([...effects.keys()])} to you.`);
+  const plain = [...effects.keys()].filter((effect) => EFFECTS[effect] === undefined);
+  if (plain.length > 0) lines.push(`Its hits apply ${and(plain)} to you.`);
+  lines.push(...[...effects.keys()].flatMap((effect) => EFFECTS[effect] ?? []));
   if (attacks.some(({ applies }) => applies.some(({ helps }) => helps)))
     lines.push("It makes the creatures around it stronger.");
   const unstoppable = attacks.filter(
-    ({ block, damage, kind }) => block === "nobody" && damage !== null && kind !== "Waking",
+    ({ block, damage, kind }) =>
+      block === "nobody" && damage !== null && kind !== "Waking" && kind !== "Ranged",
   );
   if (unstoppable.length > 0) {
     const kinds = [...new Set(unstoppable.map(({ kind }) => STOPPED[kind]))];
     lines.push(`You can't block ${and(kinds, "or")}.`);
   }
-  return lines.slice(0, 6);
+  return lines.slice(0, 8);
 }
 /** The attack with the most shots, such as `13 shots in all directions, twice`. Null when each has only one. */
 function volleyOf(rows: readonly AttackRow[]) {
@@ -197,13 +246,14 @@ function volleyOf(rows: readonly AttackRow[]) {
       : `${volley} shots ${isAround ? "in all directions" : "side by side"}${again}`;
   return { text, eachHurts, isSometimes: all.length > 1 };
 }
-/** The perk that lets a melee weapon block what flies. It has this name in both games. */
-const PERK = "Slicer and Dicer";
+/** What a player does against shots, which only some of them let a melee weapon block. */
+const dodgeOf = (shots: readonly AttackRow[]) =>
+  shots.every(({ block }) => block === "nobody")
+    ? " You can't block the shots, so dodge them."
+    : blockOf(shots, "the shots");
 /** A sentence about who can block some attacks. Empty when they differ, or when nobody can and another line says so. */
 function blockOf(attacks: readonly AttackRow[], what: string): string {
   if (attacks.every(({ block }) => block === "everybody")) return ` You can block ${what}.`;
-  if (attacks.every(({ block }) => block === "withPerk"))
-    return ` You can only block ${what} with the perk ${PERK}.`;
   return "";
 }
 const STOPPED: Record<AttackRow["kind"], string> = {
@@ -245,11 +295,13 @@ function attacksOf(creature: CreatureDocument): Attack[] {
         ...(hits > 1 ? [`up to ${hits} hits in a row`] : []),
         ...(reach > 0 ? [`${first.kind === "Waking" || first.kind === "Area" ? "within" : "up to"} ${whole(reach)} m`] : []),
         ...first.applies.map(({ effect, seconds }) => `${effect}${seconds ? ` for ${range(same.flatMap(({ applies }) => applies.filter((each) => each.effect === effect).map((each) => each.seconds ?? 0)))} s` : ""}`),
-        ...(damages.length === 0 || first.kind === "Waking"
+        ...(damages.length === 0
+          ? ["no damage"]
+          : first.kind === "Waking"
           ? []
           : stops.length > 0
             ? [`you can ${and(stops, "or")} it`]
-            : [same.every(({ block }) => block === "withPerk") ? `you can only block it with the perk ${PERK}` : "you can't block it"]),
+            : ["you can't block it"]),
       ]; // prettier-ignore
       return {
         name: NAMES[first.kind],
@@ -272,33 +324,49 @@ export interface Drop {
   name: string;
   href: string;
   look?: Look;
-  type: string;
   value: number;
   amount: string | null;
+  /** Such as `Always` or `12%`, also when only some of them carry it. */
   chance: string;
-  /** The few places where it drops, when not all of them do. */
-  where: Piece[] | null;
 }
-const shareOf = ({ chance }: CastItem) => (chance.kind === "certain" ? 1 : chance.any);
-/** The most likely first. The same item from two kinds of forms is one row with the better chance. */
-export function dropsOf({ address, drops }: CreatureDocument): Drop[] {
-  return [...Map.groupBy(drops, ({ item }) => item.name).values()].map((same) => {
-    const [best] = same.toSorted((a, b) => shareOf(b) - shareOf(a)) as [(typeof same)[number]];
-    const { item, type, value, amount, chance } = best;
-    const look = lookOf(item.address);
-    const counts = same.flatMap((row) => [row.amount.from, row.amount.to]);
-    const amounts = [...new Set([amount.from, amount.to, ...counts])];
-    return {
-      name: item.name,
-      href: `/items/${item.address}`,
-      ...(look ? { look } : {}),
-      type,
-      value,
-      amount: most(amounts) > 1 ? range(amounts) : null,
-      chance: chance.kind === "chance" ? odds(chance.any) : dropShare(address, item.name),
-      where: chance.kind === "chance" ? null : dropPlaces(address, item.name),
-    };
-  });
+const shareOf = ({ chance }: DropRow) => (chance.kind === "certain" ? 1 : chance.any);
+/** The most likely first. `count` is how many of them there are, when the rows are about those in one place. */
+function listed(drops: readonly DropRow[], count: number | null): Drop[] {
+  return [...Map.groupBy(drops, ({ item }) => item.name).values()]
+    .map((same) => {
+      const [best] = same.toSorted((a, b) => shareOf(b) - shareOf(a)) as [DropRow];
+      const { item, value, amount, chance, isSure, carriers } = best;
+      const look = lookOf(item.address);
+      const amounts = [...new Set(same.flatMap((row) => [row.amount.from, row.amount.to]))];
+      return {
+        name: item.name,
+        href: `/items/${item.address}`,
+        ...(look ? { look } : {}),
+        value,
+        amount: most(amounts) > 1 ? range([amount.from, amount.to, ...amounts]) : null,
+        chance:
+          chance.kind === "chance"
+            ? odds(chance.any)
+            : isSure
+              ? "Always"
+              : count === null
+                ? "Not always"
+                : odds(carriers / count),
+        share: shareOf(best) * (isSure || count === null ? 1 : carriers / count),
+      };
+    })
+    .toSorted((a, b) => b.share - a.share || b.value - a.value)
+    .map(({ share: _, ...drop }) => drop);
+}
+/** What those in one place drop, or what all of them do when no place says anything else. */
+export function dropsAt({ drops, dropsAt: all }: CreatureDocument, place: PlaceLink): Drop[] {
+  const own = all.find((each) => each.place.name === place.name && each.place.address === place.address); // prettier-ignore
+  return own ? listed(own.drops, own.count) : listed(drops, null);
+}
+/** The same drops of several places once, with the places. */
+export interface DropGroup {
+  places: Piece[];
+  drops: Drop[];
 }
 
 /** The large map with the marks of someone or something. Who is only in interiors has none in the world. */
@@ -328,6 +396,8 @@ export function homesOf(
   habitats: readonly Habitat[],
   kind: string,
   page: CastLink | null = null,
+  /** What the page of a creature says of those in one place, and from how near they wake. */
+  about?: { of: (home: Habitat) => Pick<Row, "view" | "lines">; wakes: number | null },
 ): Row[] {
   const shown = (conditions: Habitat["conditions"]) =>
     conditions.filter((each) => /^(?:later|appears|quest|needs)$/.test(each.kind));
@@ -356,7 +426,15 @@ export function homesOf(
         (kind === "creatures" ? a.level.from - b.level.from : 0) ||
         b.most - a.most,
     ) // prettier-ignore
-    .map(({ place, spots, count, most: top, level, chance, conditions }, at) => {
+    .map((home, at) => {
+      const { place, spots, count, most: top, level, chance, conditions } = home;
+      const { lines: said, ...view } = about?.of(home) ?? { lines: [] };
+      const own = spotsAt(
+        spots.map((spot) => ({ ...spot, ...whoOf(page) })),
+        place.address,
+      );
+      // In an interior without a map, the marks stand at the ways into it.
+      const isHere = spots[0]?.map === "world" || own.some(({ inside }) => inside);
       const doubt = reasonOf(conditions);
       const way = wayOf(conditions);
       const levels = level.from === level.to ? `${level.from}` : `${level.from} to ${level.to}`;
@@ -368,17 +446,19 @@ export function homesOf(
         href: placePath(place),
         ...(top > 1 ? { many: count === top ? `${top}` : `${count} to ${top}` } : {}),
         lines: [
-          ...(kind === "creatures" ? [[{ text: `Level ${levels}` }]] : []),
+          ...(kind === "creatures" && said.length === 0 ? [[{ text: `Level ${levels}` }]] : []),
+          ...said,
           ...(there ? [[{ text: there }]] : []),
           ...shown(conditions).map((each) => conditionText(each)),
           ...awayLine([{ conditions }]),
         ],
         ...(way ? { way } : {}),
         ...(doubt ? { unconfirmed: doubt } : {}),
-        spots: spotsAt(
-          spots.map((spot) => ({ ...spot, ...whoOf(page) })),
-          place.address,
-        ),
+        spots: own,
+        ...view,
+        ...(about?.wakes && isHere
+          ? { reaches: own.map(({ x, z }) => ({ x, z, radius: about.wakes, corners: [] })) }
+          : {}),
       };
     });
 }
@@ -416,10 +496,64 @@ export function sayingsOf(name: string, exclude: string | null = null): Saying[]
   return found.toSorted((a, b) => b.text.length - a.text.length).slice(0, 3);
 }
 
+/** Everything of these rows that the world map shows, with the edges of its ground. */
+export const pointsOf = (rows: readonly Row[]) =>
+  rows.flatMap(({ spots, reaches = [], round = [] }) =>
+    spots.some(({ inside }) => inside)
+      ? []
+      : [
+          ...[...spots, ...round].map(({ x, z }) => ({ x, y: z })),
+          ...reaches.flatMap((reach) => ringOf(reach).map(([x, y]) => ({ x, y }))),
+        ],
+  );
+
+/** Everything that differs between those in two places. */
+interface View {
+  glance: Glance[];
+  advice: string[];
+  attacks: Attack[];
+}
+/** The creature as it is in one place: with the level that it has there. */
+function formIn(creature: CreatureDocument, { level }: Habitat): CreatureDocument {
+  const forms = creature.forms.filter((form) => form.level >= level.from && form.level <= level.to);
+  return { ...creature, places: [], forms: forms.length > 0 ? forms : creature.forms };
+}
+const viewOf = (creature: CreatureDocument): View => ({
+  glance: glanceOf(creature),
+  advice: adviceOf(creature),
+  attacks: attacksOf(creature),
+});
+
 export function creatureAt(address: string) {
   const creature = creatures.get(address);
   if (!creature) throw new Error(`there is no creature "${address}"`);
-  const homes = homesOf(creature.places, "creatures");
+  const { does, wakes } = creature.rest;
+  const views: View[] = [];
+  const told = new Map(
+    creature.places.map((home) => {
+      const own = formIn(creature, home);
+      const view = viewOf(own);
+      const known = views.findIndex((each) => JSON.stringify(each) === JSON.stringify(view));
+      const hit = hardestHit(own);
+      const line = `Level ${levelText(own)}, ${healthText(own)} health${hit > 0 ? `, hits for up to ${whole(hit)}` : ""}`; // prettier-ignore
+      return [JSON.stringify([home.place, home.level]), { view: known >= 0 ? known : views.push(view) - 1, line }] as const; // prettier-ignore
+    }),
+  );
+  const isAlike = views.length === 1;
+  const homes = homesOf(creature.places, "creatures", null, {
+    // One that is the same everywhere has its numbers at the top.
+    of: ({ place, level }) => {
+      const { view, line } = told.get(JSON.stringify([place, level]))!;
+      return { view, lines: isAlike ? [] : [[{ text: line }]] };
+    },
+    wakes,
+  });
+  const sure = creature.places.filter(isSure);
+  const groups = Map.groupBy(sure.length > 0 ? sure : creature.places, ({ place }) => JSON.stringify(dropsAt(creature, place))); // prettier-ignore
+  const drops = [...groups].map(([own, here]): DropGroup => ({
+    places: linksTo(here),
+    drops: JSON.parse(own) as Drop[],
+  }));
   const { cutout: figure, ...others } = photosOf("creature", address);
   const { places } = creature;
   // Best a place where a player meets it for certain. "South of Westford" isn't Westford, whose picture shows its houses.
@@ -438,15 +572,29 @@ export function creatureAt(address: string) {
     scene: scene && veiled(scene),
     /** The page shows these only without a figure, and the build makes only what a page shows. */
     photos: figure ? {} : others,
-    glance: glanceOf(creature),
-    advice: adviceOf(creature),
-    attacks: attacksOf(creature),
+    views,
     armor: creature.armor,
-    drops: dropsOf(creature),
+    drops,
     quests: questPartsAt(`/creatures/${address}`, new Set()),
     homes,
+    legend:
+      does === "sleeps" && wakes !== null
+        ? `Circle: it wakes when you come this close, ${wakes} m.`
+        : undefined,
+    still: stillOf(worldMap, pointsOf(homes)),
     insides: insidesOf(homes),
     worldMap: worldMapOf("creatures", creature.name, creature.places),
     sayings: sayingsOf(creature.name),
   };
+}
+/** Such as `in Westford and north of Eastford`, with a link for each. */
+function linksTo(homes: readonly Habitat[]): Piece[] {
+  const unique = [...new Map(homes.map(({ place }) => [place.name, place])).values()];
+  return unique.flatMap((place, at) => {
+    const [before, name] = splitPlace(place.name);
+    return [
+      { text: `${at === 0 ? "" : at === unique.length - 1 ? " and " : ", "}${before}` },
+      { text: name, href: placePath(place) },
+    ];
+  });
 }

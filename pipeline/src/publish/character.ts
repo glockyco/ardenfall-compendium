@@ -96,6 +96,11 @@ function locksOf(game: Game, number: (name: string) => number): Locks {
 export function publishCharacter({ snapshot, rules }: LoadedSnapshot): CharacterDocument {
   const { balance, stats, build } = snapshot;
   const number = (name: string) => balanceNumber(balance, name);
+  const pair = (what: string) =>
+    [
+      number(`RPGBalance.pickpocket${what}Add`),
+      number(`RPGBalance.pickpocket${what}Mult`),
+    ] as const;
   const { charisma, speech } = newCharacter(balance);
   const cap = number("RPGBalance.skillLevelCap");
   // `CalculateSkillMult` of the Demo has the number in its code.
@@ -153,6 +158,18 @@ export function publishCharacter({ snapshot, rules }: LoadedSnapshot): Character
       round: field === "carryWeight" ? "up" : "whole",
     })),
     locks: locksOf(gameOf(build), number),
+    pockets: {
+      skill: "thievery",
+      ...(gameOf(build) === "main"
+        ? { attribute: "perception", helps: true }
+        : { attribute: "agility", helps: false }),
+      add: number("RPGBalance.pickpocketAdd"),
+      target: pair("Target"),
+      weight: pair("ItemWeight"),
+      value: pair("ItemValue"),
+      bySkill: pair("Skill"),
+      byAttribute: pair("Attribute"),
+    },
     trade: {
       skill: "speech",
       attribute: "charisma",

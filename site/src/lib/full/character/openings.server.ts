@@ -14,7 +14,7 @@ import type { Piece } from "../links.ts";
 import type { Look } from "../photos.ts";
 import { viewOf } from "../photos.ts";
 import { photosOf, questPhoto } from "../photos.server.ts";
-import { quests, questUrlAt } from "../questlinks.server.ts";
+import { quests, questUrlAt } from "../documents.server.ts";
 import { confirmed, getting, isSteady, isUnconfirmed, type Source } from "../sources.ts";
 import { atPlace } from "../words.ts";
 import type { Check } from "./next.ts";

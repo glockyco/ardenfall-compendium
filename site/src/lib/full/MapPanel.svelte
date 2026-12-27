@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Hours from "./Hours.svelte";
   import Icon from "./Icon.svelte";
   import KindIcon from "./KindIcon.svelte";
   import ListRow from "./ListRow.svelte";
@@ -35,6 +36,9 @@
     /** The lists of marks in view and out of it. */
     near: Mark[];
     far: Mark[];
+    /** The part of the day that the map shows, by its id. */
+    hour: string | undefined;
+    onHour: (id: string) => void;
     onChoose: (mark: Mark) => void;
     onPoint: (mark: Mark | undefined) => void;
     onBeside: (mark: Mark) => void;
@@ -55,6 +59,8 @@
     ways,
     near,
     far,
+    hour,
+    onHour,
     onChoose,
     onPoint,
     onBeside,
@@ -159,6 +165,13 @@
       {#each row.lines as line, index (index)}<p>{line}</p>{/each}
       {#if row.crime}
         <p><a class="crime" href="{rulesPath}#bounty"><Tag text={row.crime} isCrime /></a></p>
+      {/if}
+      {#if row.hours}
+        {@const part = row.hours.find(({ id }) => id === hour)}
+        <div class="day">
+          <Hours hours={row.hours} chosen={hour} onShow={onHour} />
+          {#if part}<p><strong>{part.value}</strong><br />{part.name}</p>{/if}
+        </div>
       {/if}
       {#if row.unconfirmed}
         <p class="doubt">
@@ -324,6 +337,11 @@
     display: block;
   }
   .view + div {
+    margin-top: var(--space-3);
+  }
+  .day {
+    display: grid;
+    gap: var(--space-2);
     margin-top: var(--space-3);
   }
   .more {

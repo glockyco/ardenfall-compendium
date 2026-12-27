@@ -2,23 +2,28 @@ import type {
   CastLink,
   CastItem,
   Condition,
+  DayPart,
   PersonDocument,
+  Spot,
 } from "../../../../pipeline/src/publish/document.ts";
 import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import { countOf, neededFor, doubtOf, lookOf, isGuard, isSure, notable, onlyWith, openingOf, treasuresOf, whoOf } from "./cast.server.ts"; // prettier-ignore
-import { homesOf, sayingsOf, worldMapOf } from "./creatures.server.ts";
+import { castUrl, countOf, neededFor, doubtOf, lookOf, isGuard, isSure, notable, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
+import { homesOf, pointsOf, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
-import { items } from "./documents.server.ts";
+import { bounties, items, people, placeDocuments, worldMap } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { kindOf, kinds } from "./kinds.ts";
 import { linked, type Piece, textOf } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
-import { PART, questLook, questPartsAt } from "./questlinks.server.ts";
+import { PART, questLook, questPartsAt, rolesOf } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { conditionText, namedIn, placeNamed, questNamed } from "./named.server.ts";
 import { lossesOf, type Service, servicesOf } from "./services.server.ts";
 import { viewOf, type Look } from "./photos.ts";
-import type { Row } from "./rows.ts";
+import { actId } from "./acts.ts";
+import { isOn } from "#lib/map/reach.ts";
+import { stillOf } from "#lib/map/still.ts";
+import type { Hour, Row } from "./rows.ts";
 import type { Fact } from "./facts.ts";
 import { ALWAYS, money, odds, stockOf, told } from "./sources.ts";
 import { and, atPlace, lower, splitPlace, spotName } from "./words.ts";
@@ -41,6 +46,10 @@ export interface Ware {
   note: string;
   /** What the note names. */
   named?: { name: string; href: string }[];
+  /** What it is good for, which stands instead of the note. */
+  use?: Piece[];
+  /** What the chance to pickpocket it depends on, besides the thief. */
+  pocket?: { level: number; weight: number; value: number };
   /** Nobody and nothing else has it. */
   isOnly?: boolean;
   /** Its versions, each with its own price and stock. The row itself says the range of both. */
@@ -198,13 +207,17 @@ function questsOf(person: PersonDocument): QuestRole[] {
     const look = questLook(name, `/people/${person.address}`);
     return look ? { look } : {};
   };
-  const roles = [...questNames(person)].map((name) => {
+  const told = rolesOf(`/people/${person.address}`);
+  const roles = [...new Set([...told.keys(), ...questNames(person)])].map((name) => {
     const starts = quests.filter(({ quest }) => quest === name);
     const sure = starts.filter(isSure);
     const start = sure[0] ?? starts[0];
     /** The first sentence of the page says it. */
+    const role = told.get(name);
     const isSaid =
-      / starts the quests? /.test(person.opening) && person.opening.includes(`"${name}"`);
+      role === undefined &&
+      / starts the quests? /.test(person.opening) &&
+      person.opening.includes(`"${name}"`);
     const doubt = start && doubtOf(start.conditions);
     const given = gives.filter((row) => isSure(row) && isDuring(row, name));
     const taken = takes.filter(({ quest }) => quest === name);
@@ -223,22 +236,30 @@ function questsOf(person: PersonDocument): QuestRole[] {
       return easy?.kind === "gift" && easy.page === null && easy.place ? [easy.place] : [];
     });
     const [found] = places;
-    const lines: Piece[][] = [
-      ...(start && !isSaid ? [[{ text: `${They} ${s ? "starts" : "start"} this quest.` }]] : []),
-      ...(start?.conditions ?? [])
-        .filter(({ kind }) => kind !== "unconfirmed")
-        .map((condition) => conditionText(condition)),
-      ...(taken.length > 0 ? [[{ text: `Bring ${them} ` }, ...links(taken), { text: "." }]] : []),
-      ...(found && taken.length === 1 ? [[{ text: "You find it " }, { text: splitPlace(found.name)[0] }, { text: spotName(found.name), href: placePath(found) }, { text: "." }]] : []), // prettier-ignore
-      ...(given.length > 0 ? [[{ text: `${They} ${s ? "gives" : "give"} you ` }, ...links(given), { text: "." }]] : []), // prettier-ignore
-      ...given.flatMap(({ item, conditions }) => {
-        const needed = neededFor(conditions);
-        return needed ? [[{ text: `${item.name}: ${lower(needed)}` }]] : [];
-      }),
-      ...(loss
-        ? [[{ text: `The quest fails if ${they} ${s ? "dies" : "die"}${loss.replace(/^.*if they die/, "").replace(" it.", " it.")}` }]] // prettier-ignore
-        : []),
-    ];
+    const ends = loss
+      ? [[{ text: `The quest fails if ${they} ${s ? "dies" : "die"}${loss.replace(/^.*if they die/, "").replace(" it.", " it.")}` }]] // prettier-ignore
+      : [];
+    // The written text says it for a player, so what the data says of the same would only repeat it.
+    const lines: Piece[][] = role
+      ? [role, ...ends]
+      : [
+          ...(start && !isSaid
+            ? [[{ text: `${They} ${s ? "starts" : "start"} this quest.` }]]
+            : []),
+          ...(start?.conditions ?? [])
+            .filter(({ kind }) => kind !== "unconfirmed")
+            .map((condition) => conditionText(condition)),
+          ...(taken.length > 0
+            ? [[{ text: `Bring ${them} ` }, ...links(taken), { text: "." }]]
+            : []),
+          ...(found && taken.length === 1 ? [[{ text: "You find it " }, { text: splitPlace(found.name)[0] }, { text: spotName(found.name), href: placePath(found) }, { text: "." }]] : []), // prettier-ignore
+          ...(given.length > 0 ? [[{ text: `${They} ${s ? "gives" : "give"} you ` }, ...links(given), { text: "." }]] : []), // prettier-ignore
+          ...given.flatMap(({ item, conditions }) => {
+            const needed = neededFor(conditions);
+            return needed ? [[{ text: `${item.name}: ${lower(needed)}` }]] : [];
+          }),
+          ...ends,
+        ];
     return {
       name,
       // Without a page of its own, a quest leads to whoever starts it, which can be this page.
@@ -257,60 +278,99 @@ function questsOf(person: PersonDocument): QuestRole[] {
     ...shown,
     ...questPartsAt(`/people/${person.address}`, known)
       .filter(({ name, text }) => text !== PART || !sentenceOf(person).includes(`"${name}"`))
-      .map(({ text, named, ...part }) => ({
-        ...part,
-        isStart: false,
-        lines: [linked(text, named)],
-      })),
+      .map(({ text: _, pieces, ...part }) => ({ ...part, isStart: false, lines: [pieces] })),
   ];
 }
 
-export interface Hours {
-  from: number;
-  to: number;
-  text: string;
-  place?: { name: string; href: string };
-  isNight: boolean;
-  /** Where the map shows it. */
-  spots: Row["spots"];
-}
 const linkTo = ({ name, address }: Pick<PersonDocument, "name" | "address">): CastLink => ({
   kind: "person",
   name,
   address,
 });
 
-/** The day from the morning on, with what goes on over midnight as one part. */
-function hoursOf({ day, ...person }: PersonDocument): Hours[] {
-  // Someone who does the same at every hour has no day to tell.
-  if (!day || day.parts.length < 2) return [];
-  const parts = day.parts.map(({ from, to, doing, place, spot }) => ({
-    from,
-    to,
-    text: doing,
-    ...(place ? { place: { name: place.name, href: `/places/${place.address}` } } : {}),
-    isNight: doing.startsWith("Sleeps"),
-    spots: place && spot ? spotsAt([{ ...spot, ...whoOf(linkTo(person)) }], place.address) : [],
-  }));
-  const [first, last] = [parts[0]!, parts.at(-1)!];
-  const isOver = parts.length > 1 && first.text === last.text && first.place?.name === last.place?.name; // prettier-ignore
-  const joined = isOver ? [...parts.slice(1, -1), { ...last, to: first.to + 24 }] : parts;
-  // The day of a reader begins when most people get up.
-  return joined
-    .map((part) => (part.from < 6 ? { ...part, from: part.from + 24, to: part.to + 24 } : part)) // prettier-ignore
-    .toSorted((a, b) => a.from - b.from);
-}
-
 const clock = (hour: number) => (hour % 24 === 0 ? "midnight" : `${hour % 24}:00`);
 
-/** The day in one sentence, when all of it goes on in one place. */
-function dayOf(hours: readonly Hours[]): string | null {
-  if (hours.length === 0 || hours.some(({ place }) => place?.href !== hours[0]!.place?.href)) return null; // prettier-ignore
-  const said = hours.map(({ from, to, text }, at) => {
-    if (at === 0) return `${text} from ${clock(from)} to ${clock(to)}`;
-    return at === hours.length - 1 ? `then ${lower(text)}` : `${lower(text)} until ${clock(to)}`;
+/** What a thief wants to know about the hours in which someone is in bed. */
+function asleepOf(person: PersonDocument): Piece[][] {
+  const { home, gender, canBePickpocketed } = person;
+  const [they, them, s] = gender === "Male" ? ["He", "him", "s"] : gender === "Female" ? ["She", "her", "s"] : ["They", "them", ""]; // prettier-ignore
+  const { others, empty } = home ?? { others: [], empty: [] };
+  const out = and(empty.map(({ from, to }) => `from ${clock(from)} to ${clock(to)}`));
+  return [
+    [{ text: `${they} see${s} and hear${s} nothing then${canBePickpocketed ? `, but you can't pickpocket ${them}` : ""}.` }], // prettier-ignore
+    ...(others.length > 0 && out !== ""
+      ? [[{ text: `${they} live${s} with ${and(others.map((name) => (name.endsWith(" Villager") ? `a ${name}` : name)))}. ${others.length > 1 ? "All of them" : "Both"} are out ${out}.` }]] // prettier-ignore
+      : []),
+  ];
+}
+/** So close to each other, people sit or stand together. */
+const TOGETHER = 12;
+/** Who else spends these hours there, which a thief wants to know. Nobody keeps company on a walk. */
+function companyOf(
+  person: PersonDocument,
+  { from, to, act, spot }: Pick<DayPart, "from" | "to" | "act" | "spot">,
+): Piece[][] {
+  if (spot === null || act === "walk") return [];
+  const hour = ((from + to) / 2) % 24;
+  const others = [...people.values()].flatMap((other) => {
+    const part = other === person ? undefined : other.day?.parts.find((each) => each.from <= hour && hour < each.to); // prettier-ignore
+    const isHere = part?.spot && part.act !== "walk" && part.act !== "sleep" && part.spot.map === spot.map && Math.hypot(part.spot.x - spot.x, part.spot.z - spot.z) <= TOGETHER; // prettier-ignore
+    const href = castUrl({ kind: "person", name: other.name, address: other.address });
+    return isHere ? [{ text: other.name, ...(href ? { href } : {}) }] : [];
   });
-  return `${said.join(", ")}.`;
+  if (others.length === 0) return [];
+  return [others.flatMap((other, at) => [{ text: at === 0 ? "With " : at === others.length - 1 ? " and " : ", " }, other])]; // prettier-ignore
+}
+/** Whether someone spends these hours right beside their home. */
+const isOutside = ({ home }: PersonDocument, spot: Spot | null, act: DayPart["act"]) =>
+  act === "rest" &&
+  home !== null &&
+  spot?.map === "world" &&
+  !isOn(home.ground, spot) &&
+  Math.hypot(spot.x - home.ground.x, spot.z - home.ground.z) < BESIDE;
+const BESIDE = 8;
+/** The day from the morning on, with what goes on over midnight as one part. */
+export function hoursOf(person: PersonDocument): Hour[] {
+  const { day } = person;
+  if (!day) return [];
+  const [first, last] = [day.parts[0]!, day.parts.at(-1)!];
+  const isOver = day.parts.length > 1 && first.doing === last.doing && first.place?.name === last.place?.name; // prettier-ignore
+  const joined = isOver ? [...day.parts.slice(1, -1), { ...last, to: first.to + 24 }] : day.parts;
+  /** The place in which all of the day goes on. */
+  const only = day.parts.every(({ place }) => place?.address === first.place?.address);
+  // The day of a reader begins when most people get up.
+  return joined
+    .map((part) =>
+      joined.length > 1 && part.from < 6
+        ? { ...part, from: part.from + 24, to: part.to + 24 }
+        : part,
+    ) // prettier-ignore
+    .toSorted((a, b) => a.from - b.from)
+    .map(({ from, to, act, doing, place, spot, ground, round }, at) => {
+      const isMapped = place !== null && spot !== null;
+      const spots = isMapped ? spotsAt([spot], place.address) : [];
+      // In an interior without a map, the mark stands at the way into it.
+      const isHere = isMapped && (spot.map === "world" || spots.some(({ inside }) => inside));
+      const value = `${clock(from)} to ${clock(to)}`;
+      return {
+        id: `hour-${at}`,
+        kind: actId(act),
+        name: isOutside(person, spot, act) ? `${doing} outside the house` : doing,
+        label: value.replace(/^m/, "M"),
+        value: value.replace(/^m/, "M"),
+        from,
+        to,
+        lines: [
+          ...(place && !only ? [[{ text: splitPlace(place.name)[0].replace(/^./, (c) => c.toUpperCase()) }, { text: spotName(place.name), href: placePath(place) }]] : []), // prettier-ignore
+          ...(act === "sleep" ? asleepOf(person) : companyOf(person, { from, to, act, spot })),
+        ],
+        spots,
+        // Who does the same all day has no list of hours.
+        ...(joined.length === 1 ? { isMapOnly: true as const } : {}),
+        ...(isHere && ground ? { reaches: [ground] } : {}),
+        ...(isHere && round.length > 0 ? { round: spotsAt(round, place.address) } : {}),
+      };
+    });
 }
 
 /** Such as `Only during the quest "Light the Lamp".` */
@@ -357,10 +417,11 @@ export function purposesOf(person: PersonDocument): Purpose[] {
     ...(sells.length > 0 ? (["trade"] as const) : []),
     ...(quests.length > 0 ? (["quests"] as const) : []),
     // A quest says more about someone than that they also heal.
-    ...(services.length > 0 && rides.length + teaches.length === 0 ? (["service"] as const) : []),
+    ...((services.length > 0 || isGuard(person)) && rides.length + teaches.length === 0
+      ? (["service"] as const)
+      : []),
   ];
   if (found.length > 0) return found;
-  if (isGuard(person)) return ["service"];
   if (questNames(person).size > 0) return ["part"];
   return gives.length > 0 ? ["gift"] : ["treasure"];
 }
@@ -418,18 +479,24 @@ function backdropOf({ address, places, opening }: PersonDocument) {
  */
 function glanceOf(person: PersonDocument): Fact[] {
   const { buys } = person;
-  const work = person.day?.parts.find(({ doing }) => /^(?:Works|Keeps the shop)$/.test(doing));
+  const work = person.day?.parts.find(({ act }) => act === "shop");
   const [closed] = person.closed.length === 1 ? person.closed : [];
   const open = closed ? { from: closed.to, to: closed.from } : work;
   const isShop = person.sells.length > 0;
   return [
-    ...(open ? [{ label: isShop ? "Open" : "Works", value: `${clock(open.from)} to ${clock(open.to)}` }] : []), // prettier-ignore
+    ...(open && isShop ? [{ label: "Open", value: `${clock(open.from)} to ${clock(open.to)}` }] : []), // prettier-ignore
     ...servicesOf(person).filter(isBrief).map(({ title, price }) => ({ label: title, value: `${price} ${money}` })), // prettier-ignore
     ...(buys ? [{ label: "Buys for up to", value: `${grouped(buys.money)} ${money}` }] : []),
     ...person.groups.flatMap((group) => factionNamed(group) ?? []).slice(0, 1).map(({ name, href }) => ({ label: "Faction", value: [{ text: name, href }] })), // prettier-ignore
   ];
 }
 const isBrief = ({ price, lines }: Service) => price !== null && lines.length === 0;
+
+const isShop = (address: string, spot: { x: number; z: number }) =>
+  [...placeDocuments.values()].some(
+    ({ shops }) =>
+    shops.some(({ page, spots }) => page?.address === address && spots.some(({ x, z }) => x === spot.x && z === spot.z)), // prettier-ignore
+  );
 
 export function personAt(address: string) {
   const person = notable.get(address);
@@ -457,7 +524,18 @@ export function personAt(address: string) {
   const usually = homesOf(usual, "people", linkTo(person)).map((row) => ({
     ...row,
     id: `usual-${row.id}`,
+    isMapOnly: true as const,
   }));
+  const [shop] = homes.filter(({ spots }) => spots.some((spot) => isShop(address, spot)));
+  /** Someone who trades only after a move: the page shows both places and points at the shop. */
+  const isMoving = shop !== undefined && usually.every(({ spots }) => !spots.some((spot) => isShop(address, spot))); // prettier-ignore
+  if (isMoving) {
+    shop.kind = "shops";
+    const start = homes.find((row) => row !== shop);
+    const they = person.gender === "Male" ? "he" : person.gender === "Female" ? "she" : "they";
+    if (start && /^Once you talk to /.test(shop.name))
+      start.lines = [...start.lines, [{ text: `Talk to ${person.gender === "Male" ? "him" : person.gender === "Female" ? "her" : "them"} here first. Then ${they} open${they === "they" ? "" : "s"} the shop.` }]]; // prettier-ignore
+  }
   return {
     address,
     name,
@@ -518,21 +596,24 @@ export function personAt(address: string) {
       ),
     ].map(([needed, rows]) => ({ needed, wares: rows.map(wareOf) })),
     day,
-    /** The whole day, when the page needs no list of it. */
-    dayLine: dayOf(day),
     isMany: countOf(person) > 1,
+    gender: person.gender,
     canBePickpocketed,
     ...carriedBy(person, treasures),
     homes,
     homeNotes: everywhere.filter((line) => !isSaid(textOf(line))),
     usual: usually,
+    /** The row of their shop, when it isn't where they stand at first. */
+    shop: isMoving ? shop.id : null,
     insides: insidesOf([...usually, ...homes, ...day]),
+    still: stillOf(worldMap, pointsOf(day.length > 0 ? day : usually)),
     sayings: sayingsOf(name),
     worldMap: worldMapOf("people", name, person.places),
   };
 }
 /** What a thief can take from them, and what only their body gives. What nobody else has stands first in both. */
-function carriedBy({ carries, canBePickpocketed }: PersonDocument, treasures: ReadonlySet<string>) {
+function carriedBy(person: PersonDocument, treasures: ReadonlySet<string>) {
+  const { carries, canBePickpocketed, forms } = person;
   const all = [...new Map(carries.map((row) => [row.item.name, row])).values()].toSorted(
     (a, b) =>
       Number(treasures.has(b.item.name)) - Number(treasures.has(a.item.name)) || b.value - a.value,
@@ -540,29 +621,74 @@ function carriedBy({ carries, canBePickpocketed }: PersonDocument, treasures: Re
   const takeOf = ({ conditions }: CastItem) =>
     conditions.find(({ kind }) => kind === "take" || kind === "kill");
   const isWorn = (row: CastItem) => takeOf(row)?.text.startsWith("Worn") === true;
-  const waresOf = (rows: readonly CastItem[]) =>
-    rows.map((row) => ({
-      ...wareOf(row),
-      // Nobody wears two of a thing. Another one of it lies in the bag, which says nothing here.
-      ...(isWorn(row) ? { name: row.item.name } : {}),
-      ...(treasures.has(row.item.name) ? { ...opensOf(row), isOnly: true } : {}),
-    }));
-  const [pockets, worn] = [true, false].map((isLoose) =>
-    all.filter((row) => (takeOf(row)?.short === "Pickpocket or kill") === isLoose),
+  const level = Math.max(...forms.map((form) => form.level));
+  const waresOf = (rows: readonly CastItem[], isLoose: boolean) =>
+    rows.map((row): Ware => {
+      const weight = weightOf(row);
+      const use = treasures.has(row.item.name) ? usesOf(person, row) : [];
+      return {
+        ...wareOf(row),
+        // Nobody wears two of a thing. Another one of it lies in the bag, which says nothing here.
+        ...(isWorn(row) ? { name: row.item.name } : {}),
+        ...(treasures.has(row.item.name) ? { isOnly: true } : {}),
+        ...(use.length > 0 ? { use } : {}),
+        ...(isLoose && weight !== undefined ? { pocket: { level, weight, value: row.value } } : {}),
+      };
+    });
+  const [pockets, worn] = [true, false].map(
+    (isLoose) =>
+    waresOf(all.filter((row) => (takeOf(row)?.short === "Pickpocket or kill") === isLoose), isLoose), // prettier-ignore
   );
+  const bounty = carries.flatMap(({ conditions }) => conditions).find(({ kind }) => kind === "bounty"); // prettier-ignore
+  const worth = Math.max(0, ...pockets!.map(({ pocket }) => pocket?.value ?? 0));
   return {
-    pockets: waresOf(pockets!),
-    worn: waresOf(worn!),
+    pockets: pockets!,
+    worn: worn!,
     /** Of several things for one place, they wear the best. */
-    wearsAll: canBePickpocketed && worn!.every(isWorn),
+    wearsAll: canBePickpocketed && worn!.length > 0 && all.filter((row) => takeOf(row)?.short !== "Pickpocket or kill").every(isWorn), // prettier-ignore
+    /** Whether anyone cares about a crime against them. */
+    isLawful: bounty !== undefined,
+    /** What a failed try costs, from the cheapest thing to the dearest. */
+    fine:
+      bounty === undefined || bounties === null
+        ? null
+        : { least: bounties.theftLeast, most: Math.max(bounties.theftLeast, bounties.theftTimes * worth) }, // prettier-ignore
+    kill: bounty?.short ?? null,
   };
 }
-/** What the key of someone opens, with the places that the text names. */
-const opensOf = ({ item }: CastItem) => {
-  const uses = items.get(item.address ?? "")?.uses.opens ?? [];
-  const opens = [...new Set(uses.map(({ name, place }) => `${name === "Door" ? "a door" : name} ${atPlace(place.name)}`))]; // prettier-ignore
-  return {
-    note: opens.length > 0 ? `Opens ${and(opens.slice(0, 2))}` : "",
-    named: uses.flatMap(({ place }) => placeNamed(place)),
-  };
-};
+const weightOf = ({ item }: CastItem) =>
+  items.get(item.address?.split("#")[0] ?? "")?.versions.find(({ name }) => name === item.name)
+    ?.facts.weight;
+
+/** What lies in their home for a player to take, as far as it opens something or belongs to a quest. */
+function thingsAt(home: NonNullable<PersonDocument["home"]>): Piece[] {
+  return [...items.values()].flatMap(({ name, address, type, versions }) =>
+    /^(?:Key|Quest item)$/.test(type) &&
+    versions.some(({ sources }) =>
+      sources.some(
+        ({ kind, spots, conditions }) =>
+          /^(?:lying|container)$/.test(kind) &&
+          isSure({ conditions }) &&
+          spots.some((spot) => spot.map === "world" && isOn(home.ground, spot)),
+      ),
+    )
+      ? [{ text: name, href: itemUrl(address) }]
+      : [],
+  );
+}
+/** Such as `Opens his house, where the Food Store Key lies.` */
+function usesOf({ home, gender }: PersonDocument, { item }: CastItem): Piece[] {
+  const opens = items.get(item.address ?? "")?.uses.opens ?? [];
+  if (opens.length === 0) return [];
+  if (home && opens.every(({ spot }) => spot && spot.map === "world" && isOn(home.ground, spot))) {
+    const whose = gender === "Male" ? "his" : gender === "Female" ? "her" : "their";
+    const things = thingsAt(home);
+    return [
+      { text: `Opens ${whose} house${things.length > 0 ? ", where the " : "."}` },
+      ...things.flatMap((thing, at) => [...(at > 0 ? [{ text: at === things.length - 1 ? " and the " : ", the " }] : []), thing]), // prettier-ignore
+      ...(things.length > 0 ? [{ text: things.length > 1 ? " lie." : " lies." }] : []),
+    ];
+  }
+  const doors = [...new Set(opens.map(({ name, place }) => `${name === "Door" ? "a door" : name} ${atPlace(place.name)}`))]; // prettier-ignore
+  return [{ text: `Opens ${and(doors.slice(0, 2))}` }];
+}

@@ -9,6 +9,7 @@ import {
   placeDocuments,
   spells,
   typeOf,
+  quests,
 } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { character, isDemo } from "#lib/build.ts";
@@ -24,7 +25,7 @@ import { figureOf, type Photo, viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { hasIslands, ISLANDS, placeCard } from "./placeviews.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
-import { quests, questLook } from "./questlinks.server.ts";
+import { questLook } from "./questlinks.server.ts";
 import { guideOf, type WayPart, type WayText } from "./questguides.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { rulesPage } from "./rules.server.ts";

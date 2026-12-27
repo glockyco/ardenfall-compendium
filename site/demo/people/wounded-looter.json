@@ -59,6 +59,7 @@
   "services": [],
   "rides": [],
   "quests": [],
+  "isGuard": false,
   "canBePickpocketed": true,
   "carries": [
     {
@@ -265,6 +266,7 @@
       {
         "from": 0,
         "to": 24,
+        "act": "stand",
         "doing": "Stands in one spot",
         "place": {
           "kind": "place",
@@ -276,9 +278,12 @@
           "x": 2611.2,
           "y": 33.1,
           "z": -792.6
-        }
+        },
+        "ground": null,
+        "round": []
       }
     ]
   },
+  "home": null,
   "closed": []
 }

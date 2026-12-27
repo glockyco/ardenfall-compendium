@@ -11,16 +11,13 @@ import type {
   QuestStep,
 } from "../../../../pipeline/src/publish/document.ts";
 import { castUrl } from "./cast.server.ts";
-import { documentsIn, items } from "./documents.server.ts";
+import { items, quests, questUrlAt } from "./documents.server.ts";
+import { piecesOf } from "./guidetext.server.ts";
+import { linked, type Piece, textOf } from "./links.ts";
 import { slug } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Look, viewOf } from "./photos.ts";
 import { placePath } from "./placelinks.ts";
-
-export const quests = documentsIn<QuestDocument>("quests");
-
-export const questUrlAt = (address: string): string | undefined =>
-  quests.has(address) ? `/quests/${address}` : undefined;
 
 /**
  * What a player sees at the start of a quest, which stands for it in every list: who starts it, or else the place.
@@ -45,10 +42,12 @@ interface Named {
 export interface QuestPart {
   name: string;
   href: string;
-  /** Such as `Step 3: Find the well`. An ending stays untold. */
+  /** Such as `Step 3: Find the well`, or what the written text says of its role. An ending stays untold. */
   text: string;
   /** What the text names. */
   named: Named[];
+  /** The same with links. */
+  pieces: Piece[];
   look?: Look;
 }
 
@@ -176,16 +175,39 @@ function partsOf(quest: QuestDocument): void {
 }
 for (const quest of quests.values()) partsOf(quest);
 
-/** The quests that lead to a page, by the name of the quest, without those that the page tells of already. */
+/** What the written text of a quest says of a page. Undefined when the text tells no roles. */
+function roleIn({ guide }: QuestDocument, href: string): Piece[] | null | undefined {
+  if (guide === null || guide.roles.length === 0) return undefined;
+  const role = guide.roles.find(({ page }) => `/${page}` === href);
+  return role ? piecesOf(role.text) : null;
+}
+
+/** The quests in whose texts a page has a role, with that role. */
+export const rolesOf = (href: string): Map<string, Piece[]> =>
+  new Map(
+    [...quests.values()].flatMap((quest) => {
+      const role = roleIn(quest, href);
+      return role ? [[quest.name, role] as const] : [];
+    }),
+  );
+
+/**
+ * The quests that lead to a page, by the name of the quest, without those that the page tells of already. Where the
+ * text of a quest tells the roles, whoever has none only stands in its way and needs no row.
+ */
 export function questPartsAt(href: string, known: ReadonlySet<string>): QuestPart[] {
   return [...(parts.get(href) ?? [])]
     .flatMap(([address, { numbers, isReward }]) => {
-      const { name } = quests.get(address)!;
+      const quest = quests.get(address)!;
+      const { name } = quest;
+      const role = roleIn(quest, href);
+      if (role === null && !isReward) return [];
       const url = questUrlAt(address);
       const steps = [...numbers].toSorted(([a], [b]) => a - b);
       const [first] = steps;
-      const text =
-        first === undefined
+      const text = role
+        ? textOf(role)
+        : first === undefined || role === null
           ? isReward
             ? "A reward of the quest"
             : PART
@@ -197,7 +219,16 @@ export function questPartsAt(href: string, known: ReadonlySet<string>): QuestPar
       const look = questLook(name, href);
       return known.has(name) || !url || url.startsWith(`${href}#`)
         ? []
-        : [{ name, href: url, text, named: namesIn.get(address)!, ...(look ? { look } : {}) }];
+        : [
+            {
+              name,
+              href: url,
+              text,
+              named: namesIn.get(address)!,
+              pieces: role ?? linked(text, namesIn.get(address)!),
+              ...(look ? { look } : {}),
+            },
+          ];
     })
     .toSorted((a, b) => a.name.localeCompare(b.name, "en"));
 }

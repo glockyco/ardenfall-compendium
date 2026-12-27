@@ -11,6 +11,8 @@
     children?: Snippet | undefined;
     /** The map of what the text names. */
     map?: Snippet | undefined;
+    /** What belongs to the map and lies below it, also while the map covers a phone. */
+    under?: Snippet | undefined;
     /** Whether the map belongs to everything on the page. On a phone it then stands once, before the text. */
     isMapFirst?: boolean;
     /** Whether readers come for the map, as on the page of a place. It then has the wide column, and the text the other. */
@@ -21,6 +23,8 @@
     chosen?: Chosen | undefined;
     /** Short parts beside a long list, below its map. */
     side?: Snippet | undefined;
+    /** What only some readers want to know. It ends the wide column, and a phone shows it below the map. */
+    rest?: Snippet | undefined;
     /**
      * Whether the map goes along with the text: it stays in view down to its end, beside which the side stands. On a phone it comes before the text.
      */
@@ -36,11 +40,13 @@
     above,
     children,
     map,
+    under,
     isMapFirst = false,
     isMapMain = false,
     label = "Map",
     chosen,
     side,
+    rest,
     isMapKept = false,
     below,
   }: Props = $props();
@@ -130,12 +136,13 @@
       </div>
     {/if}
     <div class="map" id="map">{@render map!()}</div>
+    {#if under}<div class="under">{@render under()}</div>{/if}
     {#if isOver}<ChosenRow row={chosen} />{/if}
   </aside>
 {/snippet}
 {#snippet text()}{#if children}<div class="text">{@render children()}</div>{/if}{/snippet}
 
-<div class="page" class:split={map || side} bind:this={root}>
+<div class="page" class:split={map || side} class:rested={rest} bind:this={root}>
   {#if above}<div class="whole">{@render above()}</div>{/if}
   {#if map && isMapMain}
     <div class="main">{@render mapped()}</div>
@@ -152,6 +159,7 @@
       </div>
     {/if}
   {/if}
+  {#if rest}<div class="main"><div class="text">{@render rest()}</div></div>{/if}
   {#if below}<div class="whole">{@render below()}</div>{/if}
 </div>
 {#if isAway && !isOver}
@@ -233,6 +241,13 @@
     }
     .split > .side {
       grid-column: 8 / span 5;
+    }
+    /* The other column goes on beside both parts of the wide one. */
+    .rested {
+      grid-template-rows: auto 1fr;
+    }
+    .rested > .side {
+      grid-row: span 2;
     }
     .whole,
     :not(.split) > .main {
@@ -320,6 +335,13 @@
     flex: 1;
     height: auto;
     min-height: 0;
+  }
+  .over .under {
+    flex: none;
+    padding: 0 var(--gutter) var(--space-2);
+  }
+  .under {
+    margin-top: var(--space-3);
   }
   .over :global(figcaption) {
     padding: 0.5rem var(--gutter) 0.75rem;

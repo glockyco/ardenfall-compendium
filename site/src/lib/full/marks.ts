@@ -2,6 +2,7 @@
 // lies on top of the others.
 import type { Drawing } from "../../../../pipeline/src/map/interiors.ts";
 import type { Look } from "./photos.ts";
+import type { Hour } from "./rows.ts";
 
 export interface Kind {
   id: string;
@@ -160,6 +161,10 @@ export interface MarkRow {
   look?: Look;
   /** A photo of the place, and how much of its height is empty sky. */
   view?: { src: string; sky?: number };
+  /** What someone does through the day. */
+  hours?: Hour[];
+  /** How far from each of its spots it notices a player, in metres. */
+  radius?: number;
   /** Everything that one of its marks can hold. */
   holds?: Holds[];
   /** Which of these each spot holds. Without it, all hold the first. */

@@ -6,7 +6,7 @@ import { demoGuide } from "./demoguide.server.ts";
 import { kinds } from "./kinds.ts";
 import { sampleOf } from "./samples.server.ts";
 import { photosOf, questPhoto, questScene } from "./photos.server.ts";
-import { quests } from "./questlinks.server.ts";
+import { quests } from "./documents.server.ts";
 import { questShelves } from "./quests.server.ts";
 import type { Photo } from "./photos.ts";
 import { isDemo } from "../build.ts";

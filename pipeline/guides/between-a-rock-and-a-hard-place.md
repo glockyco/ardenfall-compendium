@@ -101,3 +101,27 @@ After every ending but A Violent End, Zoa heals you and Chasa lets you sleep for
 ## If something goes wrong
 
 - **Yogek is dead** <!-- id: hermit-dead --> <!-- T: played --> You can still get A Crushing End or A Violent End without him. <!-- T: played --> For the three plant endings you need his mixture. If you didn't get it before he died, load an earlier save. <!-- T: played --> Monsters can kill him if they follow you to his camp. <!-- T: played -->
+
+## Roles
+
+- **people/iago-the-old:** He starts the quest. After A Serene End, A Mysterious End or A Crushing End he pays you 200 Diyuul if you ask him with Speech 5 or the Capitalist trait. <!-- talk 2309 #96: Speech 5 --> <!-- talk 2309 #97: the Capitalist trait --> <!-- page: 200 Diyuul --> <!-- T: played -->
+- **people/hermit-yogek:** He gives you the Incomplete Mixture for free. Three of the endings need it. <!-- talk 2328 #6: giveItem player Incomplete Mixture 1 --> <!-- T: played -->
+- **people/gekki:** He sells lockpicks for the trapdoor to the food store. <!-- near -96, 43, -1065: FullyLocked Very Easy, Food Store Key --> <!-- T: played -->
+- **people/hiamo:** She sometimes sells potions for the vent below the Blossom of Serenity. <!-- T: read in the game -->
+- **creatures/giant-creature:** It blocks the pass to Akaga. The quest has five ways to get it out of there. <!-- T: played -->
+- **creatures/red-ogobi:** The one in Sinang Hollow is near the way to Hermit Yogek. He won't talk to you while it's after you. <!-- T: played -->
+- **creatures/hollow-horn:** The one near the pond in Sinang Hollow shoots at you on your way to the Mysterious Flower. Get into the water quickly. <!-- T: played -->
+- **creatures/coratiba:** One stands right beside the Blossom of Serenity. You can take the blossom without a fight. <!-- T: played -->
+- **creatures/kimashi:** One guards the Vine of Chaos. Sprint in, take the vine and run back to the east bank of the pond, where it gives up. <!-- T: played -->
+- **places/sinang-hollow:** Hermit Yogek lives here. The Mysterious Flower and the Vine of Chaos grow here. <!-- near -209, 33, -967: Mysterious Flower --> <!-- near -245, 52, -932: Vine of Chaos --> <!-- T: played -->
+- **places/underground-preservium:** This is the food store right under the Giant Creature. You break its beam for A Crushing End. <!-- talk 2606 #6: [Break the Beam] --> <!-- T: played -->
+- **items/food-store-key:** It opens the trapdoor to the food store, so you need no lockpicks. <!-- near -96, 43, -1065: FullyLocked Very Easy, Food Store Key -->
+- **items/lockpick:** You need a few for the trapdoor to the food store. <!-- near -96, 43, -1065: FullyLocked Very Easy, Food Store Key -->
+- **items/incomplete-mixture:** You mix a plant into it for A Serene End, A Mysterious End or A Chaotic End. <!-- talk 4656 #4: [Mix the Blossom of Serenity with the incomplete mixture] -->
+- **items/blossom-of-serenity:** Mix it in for A Serene End. <!-- talk 4656 #4: [Mix the Blossom of Serenity with the incomplete mixture] -->
+- **items/mysterious-flower:** Mix it in for A Mysterious End. <!-- talk 4656 #32: [Mix the Mysterious Flower with the incomplete mixture] -->
+- **items/vine-of-chaos:** Mix it in for A Chaotic End. <!-- talk 4656 #18: [Mix the Vine of Chaos with the incomplete mixture] -->
+- **items/potion-of-enhance-intelligence:** With Intelligence 4, the lesser one gives you the point that you need for the vent. <!-- T: read in the game -->
+- **items/potion-of-enhance-strength:** With Strength 4, the lesser one gives you the point that you need for the vent. <!-- T: read in the game -->
+- **items/throwing-potion-of-poison:** It opens the vent below the Blossom of Serenity. <!-- T: played -->
+- **items/potion-of-lesser-slowfall:** It brings you down from the island with the Blossom of Serenity without damage. <!-- T: played -->

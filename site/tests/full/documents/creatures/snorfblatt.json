@@ -248,7 +248,8 @@
       },
       "price": null,
       "isSure": false,
-      "conditions": []
+      "conditions": [],
+      "carriers": 1
     },
     {
       "item": {
@@ -272,7 +273,104 @@
       },
       "price": null,
       "isSure": true,
-      "conditions": []
+      "conditions": [],
+      "carriers": 3
     }
-  ]
+  ],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Quaggy End",
+        "address": "quaggy-end"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Quibblewort",
+            "address": "quibblewort"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3,
+              "to": 0.3
+            },
+            "any": 0.3
+          },
+          "price": null,
+          "isSure": true,
+          "conditions": [],
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Zorbleton Cellar",
+        "address": "zorbleton-cellar"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Gloamgate Key",
+            "address": "gloamgate-key"
+          },
+          "version": null,
+          "type": "Key",
+          "value": 0,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "isSure": true,
+          "conditions": [],
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Quibblewort",
+            "address": "quibblewort"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3,
+              "to": 0.3
+            },
+            "any": 0.3
+          },
+          "price": null,
+          "isSure": true,
+          "conditions": [],
+          "carriers": 1
+        }
+      ]
+    }
+  ],
+  "rest": {
+    "does": "sleeps",
+    "wakes": 3
+  }
 }

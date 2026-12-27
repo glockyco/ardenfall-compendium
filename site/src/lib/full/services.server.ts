@@ -3,11 +3,10 @@ import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { SERVICE_WORDS } from "../../../../pipeline/src/publish/service-words.ts";
 import { rulesPath } from "#lib/site.ts";
 import { castUrl, isGuard, isSure } from "./cast.server.ts";
-import { people } from "./documents.server.ts";
+import { people, quests } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { conditionText } from "./named.server.ts";
-import { quests } from "./questlinks.server.ts";
 import { questUrl } from "./quests.server.ts";
 import { money } from "./sources.ts";
 import { and } from "./words.ts";
@@ -113,7 +112,7 @@ export function servicesOf(person: PersonDocument): Service[] {
             brief: "Takes your bounty",
             price: null,
             lines: [
-              [{ text: "Pay your bounty here, or go to jail for it." }],
+              [{ text: `You pay your bounty to ${them} or go to jail.` }],
               [{ text: "Crime and bounty", href: `${rulesPath}#bounty` }],
             ],
           },

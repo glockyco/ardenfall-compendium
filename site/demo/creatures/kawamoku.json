@@ -89,5 +89,10 @@
   "opening": "The Kawamoku lives on the floating island south of Bisawa. It is level 1 with 42 health.",
   "boss": false,
   "armor": null,
-  "drops": []
+  "drops": [],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null
+  }
 }

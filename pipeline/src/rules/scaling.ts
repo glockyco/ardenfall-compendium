@@ -233,6 +233,34 @@ export function lockChance(
   return { shown: Math.min(shown, 1), real: shown > 0 ? Math.min(shown + hidden, 1) : 0 };
 }
 
+/** How likely a player takes something from someone without being noticed. */
+export interface Pockets {
+  readonly skill: string;
+  readonly attribute: string;
+  /** Whether the attribute makes it easier. In one of the games it makes it harder. */
+  readonly helps: boolean;
+  readonly add: number;
+  /** The first number stands alone, and the second one is for each point, Diyuul or unit of weight. */
+  readonly target: Range;
+  readonly weight: Range;
+  readonly value: Range;
+  readonly bySkill: Range;
+  readonly byAttribute: Range;
+}
+/** `GetPickpocketChance`, from 0 to 1, for one thing. */
+export function pocketChance(
+  { helps, add, target, weight, value, bySkill, byAttribute }: Pockets,
+  item: { readonly level: number; readonly weight: number; readonly value: number },
+  skill: number,
+  attribute: number,
+): number {
+  const at = ([own, each]: Range, points: number) => own + each * points;
+  const risk = (add + at(target, item.level)) * at(weight, item.weight) * at(value, item.value);
+  const own = at(byAttribute, attribute);
+  const skilled = helps ? at(bySkill, skill) * own : at(bySkill, skill) / own;
+  return Math.min(Math.max(1 - risk / skilled, 0), 1);
+}
+
 /** What a skill and an attribute give together, such as better prices or a higher jump. */
 export interface Mixed {
   readonly skill: string;
