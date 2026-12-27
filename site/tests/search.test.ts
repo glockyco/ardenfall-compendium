@@ -183,7 +183,7 @@ const searches: [query: string, first: string][] = [
   ["yogek", "/people/hermit-yogek"],
   ["hermit", "/people/hermit-yogek"],
   ["zoa", "/people/zoa"],
-  ["mirk", "/places/bisawa"],
+  ["mirk", "/people/mirk"],
   ["delver nisa", "/people/delver-nisa"],
   ["underground preservium", "/places/underground-preservium"],
   // This site.

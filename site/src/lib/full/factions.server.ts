@@ -24,12 +24,6 @@ export interface Face {
   href: string;
   picture?: Photo;
 }
-/** Everyone in a faction whom a player can meet. */
-export interface Members {
-  cards: CardItem[];
-  /** Those without a page of their own, with where they are. */
-  others: { name: string; lines: Piece[][] }[];
-}
 /** Something that raises or lowers a reputation, with how much. */
 export interface Change {
   id: string;
@@ -226,38 +220,25 @@ function homesOf({ address, home, members }: FactionDocument) {
     .map(([place]) => placeLink(placeDocuments.get(place)!));
 }
 
-/** Those who do something for a player as cards. Outside the home of the faction their place stands on the card too. */
-function membersOf({ members, home }: FactionDocument): Members {
-  const all = members.map((member) => {
-    const own = people.get(member.address)!.places;
+/** Everyone in a faction whom a player can meet. Outside its home their place stands on the card too. */
+const membersOf = ({ members, home }: FactionDocument): CardItem[] =>
+  members.map((member) => {
+    const { kind, address, name } = member;
+    const own = people.get(address)!.places;
     const sure = own.filter(isSure);
-    const places = [...new Map((sure.length > 0 ? sure : own).map(({ place }) => [place.address, placeLink(placeDocuments.get(place.address)!)])).values()]; // prettier-ignore
-    return { ...member, href: castUrl(member), places };
+    const places = [...new Set((sure.length > 0 ? sure : own).map(({ place }) => placeDocuments.get(place.address)!.name))]; // prettier-ignore
+    const href = castUrl(member)!;
+    const picture = faceOf(kind, address);
+    const isAway = places.length === 1 && places[0] !== home?.name;
+    return {
+      name,
+      href,
+      kind: "people",
+      line: lineFor(href),
+      ...(isAway ? { when: places[0]! } : {}),
+      ...(picture ? { picture, isCutout: isCutout(kind, address) } : {}),
+    };
   });
-  return {
-    cards: all.flatMap(({ kind, address, name, href, places }): CardItem[] => {
-      if (href === undefined) return [];
-      const picture = faceOf(kind, address);
-      const isAway = places.length === 1 && places[0]!.name !== home?.name;
-      return [
-        {
-          name,
-          href,
-          kind: "people",
-          line: lineFor(href),
-          ...(isAway ? { when: places[0]!.name } : {}),
-          ...(picture ? { picture, isCutout: isCutout(kind, address) } : {}),
-        },
-      ];
-    }),
-    others: all
-      .filter(({ href }) => href === undefined)
-      .map(({ name, places }) => ({
-        name,
-        lines: places.length > 0 ? [linked(and(places.map((place) => place.name)), places)] : [],
-      })),
-  };
-}
 
 /** The place where a player meets most of them, of those that belong to no other faction more. */
 function sceneOf({

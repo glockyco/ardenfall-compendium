@@ -1,7 +1,15 @@
 import type { CardItem } from "./cards.ts";
-import { faceOf, isCutout, notable, pictureOf } from "./cast.server.ts";
+import { faceOf, isCutout, pictureOf } from "./cast.server.ts";
 import type { ItemDocument, PlaceDocument } from "../../../../pipeline/src/publish/document.ts";
-import { creatures, itemAt, items, names, placeDocuments, worldMap } from "./documents.server.ts";
+import {
+  creatures,
+  itemAt,
+  items,
+  names,
+  people as everyone,
+  placeDocuments,
+  worldMap,
+} from "./documents.server.ts";
 import { demoGuide } from "./demoguide.server.ts";
 import { kinds } from "./kinds.ts";
 import { sampleOf } from "./samples.server.ts";
@@ -54,7 +62,7 @@ const SOME = 6;
  * say how many there are.
  */
 export function homeParts() {
-  const seen = [...notable.values()].filter(({ address }) => isCutout("person", address));
+  const seen = [...everyone.values()].filter(({ address }) => isCutout("person", address));
   const givers = seen
     .filter(({ quests }) => quests.length > 0)
     .toSorted((a, b) => b.quests.length - a.quests.length || byName(a, b));
@@ -76,7 +84,7 @@ export function homeParts() {
   );
   return {
     people: {
-      count: notable.size,
+      count: everyone.size,
       shown: [...people, ...others]
         .slice(0, SOME)
         .flatMap(({ name, address }) =>

@@ -66,7 +66,7 @@ describe("the first sentence of a person", () => {
   test("counts people who share a name", () => {
     const places = [lives("Westford", { most: 2 }), lives("Near Old Hut")];
     expect(says({ wares: ["Food"] }, places)).toBe(
-      "3 people in Westford and near Old Hut are called Ann. They sell food.",
+      "You can find 3 people with this name in Westford and near Old Hut. They sell food.",
     );
   });
 });
@@ -114,7 +114,7 @@ describe("what the first sentence of a person promises", () => {
     const places = [lives("Westford", { most: 2 }), lives("East of Farwatch")];
     const quests = [{ quest: "Light the Lamp", where: "East of Farwatch" }];
     expect(says({ quests }, places)).toBe(
-      '3 people in Westford and east of Farwatch are called Ann. One of them, east of Farwatch, starts the quest "Light the Lamp".',
+      'You can find 3 people with this name in Westford and east of Farwatch. One of them, east of Farwatch, starts the quest "Light the Lamp".',
     );
   });
 

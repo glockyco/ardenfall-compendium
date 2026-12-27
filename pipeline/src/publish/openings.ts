@@ -108,7 +108,7 @@ export function personOpening(
     const all = [...does, ...(isLimited ? [sale] : [])];
     const spots = [...new Set(quests.map((one) => atPlace(one.where)))];
     return [
-      `${count} people${where} are called ${name}.`,
+      `You can find ${count} people with this name${where}.`,
       ...(all.length > 0 ? [`They ${listed(all, "and")}${trust}${only || "."}`] : []),
       // A name that many share says nothing about which of them has the quest.
       ...(tasks.length > 0

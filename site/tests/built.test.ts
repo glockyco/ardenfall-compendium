@@ -239,12 +239,7 @@ test("a place that has a picture shows it wherever a list or the search leads th
   const index = JSON.parse(await readFile(join(publicSite, "search.json"), "utf8")) as SearchIndex;
   const found = index.entries.filter(([url]) => url?.startsWith("/places/") && has(url));
   expect(found.length).toBeGreaterThan(0);
-  // Someone without a page leads to their place too, and has no picture of it.
-  for (const [url, same] of Map.groupBy(found, ([address]) => address))
-    expect(
-      same.some(([, , , icon]) => icon >= 0),
-      url!,
-    ).toBe(true);
+  for (const [url, , , icon] of found) expect(icon, url!).toBeGreaterThanOrEqual(0);
 
   const [seen, bare]: [Set<string>, string[]] = [new Set(), []];
   for (const [path, text] of pages) {

@@ -153,7 +153,7 @@
   {:else}
     <div class="main">{@render text()}</div>
     {#if map || side}
-      <div class="side" class:long={side && !isMapKept} class:kept={isMapKept}>
+      <div class="side" class:long={(side || under) && !isMapKept} class:kept={isMapKept}>
         {#if map}{@render mapped()}{/if}
         {#if side}<div class="text">{@render side()}</div>{/if}
       </div>

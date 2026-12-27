@@ -2,8 +2,15 @@ import { character, isDemo } from "#lib/build.ts";
 import { demoPages, pages } from "#lib/site.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 import { achievements, listPath, withGuides } from "./achievementlinks.server.ts";
-import { notable } from "./cast.server.ts";
-import { creatures, factions, items, placeDocuments, quests, spells } from "./documents.server.ts";
+import {
+  creatures,
+  factions,
+  items,
+  people,
+  placeDocuments,
+  quests,
+  spells,
+} from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
 import { hasIslands } from "./placeviews.server.ts";
@@ -23,7 +30,7 @@ export const indexed: string[] = [
   ...[...placeDocuments.keys()].map((address) => `/places/${address}`),
   ...(hasIslands ? [islandsPath] : []),
   "/people",
-  ...[...notable.keys()].map((address) => `/people/${address}`),
+  ...[...people.keys()].map((address) => `/people/${address}`),
   "/creatures",
   ...[...creatures.keys()].map((address) => `/creatures/${address}`),
   "/factions",

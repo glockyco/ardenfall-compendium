@@ -245,13 +245,10 @@ export interface DayPart {
 /** Where everyone is at each part of the day. */
 export function dayIn(address: string): DayPart[] {
   const text = textAbout(address)?.hours ?? {};
-  const own = [...people.values()]
-    .filter(
-      ({ day }) =>
-        day && day.parts.length > 1 && day.parts.every(({ place }) => place?.address === address),
-    )
-    // A player looks only for those who do something for them.
-    .filter(({ address: who, name }) => castUrl({ kind: "person", name, address: who }));
+  const own = [...people.values()].filter(
+    ({ day }) =>
+      day && day.parts.length > 1 && day.parts.every(({ place }) => place?.address === address),
+  );
   if (own.length === 0) return [];
   return DAY.map((from, at) => ({
     id: `hour-${from}`,

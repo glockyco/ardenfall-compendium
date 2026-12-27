@@ -152,9 +152,7 @@ export function searchIndex(): SearchIndex {
   }
   for (const someone of [...people.values(), ...creatures.values()]) {
     const { kind, address, name, places, unconfirmed } = someone;
-    const [home] = places;
-    // Someone without a page stands on that of their place.
-    const url = castUrl({ kind, address, name }) ?? (home ? `/places/${home.place.address}` : null);
+    const url = castUrl({ kind, address, name })!;
     const where = places.length > 2 ? `${places.length} places` : places.map(({ place }) => place.name).join(" and "); // prettier-ignore
     const figure = figureOf(kind, photosOf(kind, address).cutout);
     entries.push([

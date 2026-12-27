@@ -7,7 +7,7 @@ import type {
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
 import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import { castUrl, countOf, neededFor, doubtOf, lookOf, isGuard, isSure, notable, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
+import { castUrl, countOf, neededFor, doubtOf, lookOf, isGuard, isSure, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
 import { homesOf, pointsOf, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
 import { bounties, items, people, placeDocuments, worldMap } from "./documents.server.ts";
@@ -193,7 +193,7 @@ const questsWith = (person: PersonDocument) =>
 function sentenceOf(person: PersonDocument): string {
   const { opening } = person;
   const names = [...questsWith(person)];
-  if (countOf(person) > 1 || !/^(?:part|gift|treasure)$/.test(purposesOf(person)[0]!) || names.length === 0) return opening; // prettier-ignore
+  if (countOf(person) > 1 || !/^(?:part|gift|treasure|other)$/.test(purposesOf(person)[0]!) || names.length === 0) return opening; // prettier-ignore
   const said = ` and has a part in the quest${names.length > 1 ? "s" : ""} ${and(names.map((name) => `"${name}"`))}`; // prettier-ignore
   return opening.replace(/\.(?= They aren't there |$)/, `${said}.`);
 }
@@ -408,7 +408,15 @@ function closedOf({ closed }: PersonDocument): string | null {
 }
 
 /** What they mean to a player, in the order in which one would ask. */
-export const purposes = ["quests", "trade", "service", "part", "gift", "treasure"] as const;
+export const purposes = [
+  "quests",
+  "trade",
+  "service",
+  "part",
+  "gift",
+  "treasure",
+  "other",
+] as const;
 export type Purpose = (typeof purposes)[number];
 export function purposesOf(person: PersonDocument): Purpose[] {
   const { sells, quests, rides, teaches, services, gives } = person;
@@ -423,7 +431,9 @@ export function purposesOf(person: PersonDocument): Purpose[] {
   ];
   if (found.length > 0) return found;
   if (questNames(person).size > 0) return ["part"];
-  return gives.length > 0 ? ["gift"] : ["treasure"];
+  if (gives.some(isSure)) return ["gift"];
+  // What one of a hundred bandits carries says nothing about the others.
+  return countOf(person) === 1 && treasuresOf(person).length > 0 ? ["treasure"] : ["other"];
 }
 
 const LATER = /^Not there until (.+)\.$/;
@@ -499,7 +509,7 @@ const isShop = (address: string, spot: { x: number; z: number }) =>
   );
 
 export function personAt(address: string) {
-  const person = notable.get(address);
+  const person = people.get(address);
   if (!person) throw new Error(`there is no page for a person "${address}"`);
   const { name, rides, gives, canBePickpocketed } = person;
   const treasures = new Set(treasuresOf(person).map(({ item }) => item.name));

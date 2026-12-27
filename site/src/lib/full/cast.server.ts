@@ -65,30 +65,11 @@ export function countOf({ places }: PersonDocument): number {
 /** Whether they take a player's bounty. The documents don't say it, only our rules of the Demo. */
 export const isGuard = ({ name }: PersonDocument) => isDemo && guards.includes(name);
 
-/**
- * Whether there is something to tell about someone: they trade, train, heal, take bounties, carry travelers, take part in a quest,
- * give something away or are the only one to carry something. Everyone else stands on the page of their place
- * and on the map. What one of a hundred bandits carries says nothing about the others, so it counts only for
- * a single person.
- */
-function isNotable(person: PersonDocument): boolean {
-  const { sells, teaches, services, rides, quests, gives, takes, losses } = person;
-  return (
-    isGuard(person) ||
-    [sells, teaches, services, rides, quests, takes, losses].some(({ length }) => length > 0) ||
-    gives.some(isSure) ||
-    (countOf(person) === 1 && treasuresOf(person).length > 0)
-  );
-}
-
-/** Everyone with a page, by their address. */
-export const notable = new Map([...people].filter(([, person]) => isNotable(person)));
-
-/** The page of someone. Undefined for a person about whom there is nothing to tell. */
+/** The page of someone. Undefined for a person who has no document. */
 export function castUrl(page: CastLink | null): string | undefined {
   if (page === null) return undefined;
   if (page.kind === "creature") return `/creatures/${page.address}`;
-  return notable.has(page.address) ? `/people/${page.address}` : undefined;
+  return people.has(page.address) ? `/people/${page.address}` : undefined;
 }
 
 /** Someone of whom there is only one, by the address of their page. */

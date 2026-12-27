@@ -2,9 +2,9 @@ import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
 import type { CreatureDocument, Habitat, PersonDocument, PlaceDocument } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
 import type { Card, Shelf } from "./castlist.ts";
-import { countOf, faceOf, isCutout, isGuard, isSure, notable } from "./cast.server.ts";
+import { countOf, faceOf, isCutout, isGuard, isSure } from "./cast.server.ts";
 import { levelText, levelsOf } from "./creatures.server.ts"; // prettier-ignore
-import { creatures, items, placeDocuments } from "./documents.server.ts";
+import { creatures, items, people, placeDocuments } from "./documents.server.ts";
 import { and } from "./words.ts";
 import { many, personAt, purposes, purposesOf, type Purpose } from "./people.server.ts";
 
@@ -61,6 +61,8 @@ function lineOf(person: PersonDocument, purpose: Purpose): string {
     }
     case "treasure":
       return `Has ${[...page.pockets, ...page.worn].find(({ isOnly }) => isOnly)?.name}`;
+    case "other":
+      return "";
   }
 }
 
@@ -69,9 +71,9 @@ function lineOf(person: PersonDocument, purpose: Purpose): string {
  * shares a name with others starts only the quests that start there.
  */
 export function lineFor(href: string, place?: PlaceDocument): string | undefined {
-  const person = notable.get(href.replace("/people/", ""));
+  const person = people.get(href.replace("/people/", ""));
   const [purpose] = person ? purposesOf(person) : [];
-  if (!person || !purpose) return undefined;
+  if (!person || !purpose || purpose === "other") return undefined;
   const line = lineOf(person, purpose);
   // In a list of quest givers the name of the quest is enough.
   if (purpose === "quests") {
@@ -85,7 +87,7 @@ export function lineFor(href: string, place?: PlaceDocument): string | undefined
 export function sentenceFor(href: string, place: PlaceDocument): string | undefined {
   const line = lineFor(href, place);
   if (line === undefined) return undefined;
-  const to = notable.get(href.replace("/people/", ""))!.rides.map(({ to }) => to.name);
+  const to = people.get(href.replace("/people/", ""))!.rides.map(({ to }) => to.name);
   return `${line
     .replace(/^Starts "/, 'Starts the quest "')
     .replace(/^Part of "/, 'Has a part in the quest "')
@@ -109,7 +111,7 @@ export const peopleShelves = (): Shelf[] =>
     .map((purpose) => ({
       id: purpose,
       title: titles[purpose] ?? null,
-      cards: [...notable.values()]
+      cards: [...people.values()]
         .filter((person) => purposesOf(person).includes(purpose))
         .toSorted((a, b) => a.name.localeCompare(b.name, "en"))
         .map((person) => personCard(person, purpose)),

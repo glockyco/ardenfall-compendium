@@ -73,6 +73,17 @@
   const isStanding = $derived(
     data.homes.length === 1 && data.homes[0]!.spots.length > 0 && data.homes[0]!.lines.length === 0,
   );
+  /** Someone who does nothing for a player. Their day then takes the wide column, or their clothes stand open in it. */
+  const isPlain = $derived(
+    !sells &&
+      data.quests.length +
+        data.gifts.length +
+        data.rides.length +
+        data.services.length +
+        data.losses.length ===
+        0 && // prettier-ignore
+      (isStanding || homes.length === 0),
+  );
 </script>
 
 <Head
@@ -232,7 +243,8 @@
           ? `, which costs ${data.kill}`
           : ""}.
       </p>
-      <More title="Show all {data.worn.length}">{@render wares(data.worn)}</More>
+      {#if isPlain && !hasDay}{@render wares(data.worn)}
+      {:else}<More title="Show all {data.worn.length}">{@render wares(data.worn)}</More>{/if}
     </Part>
   {/if}
 {/snippet}
@@ -256,7 +268,7 @@
   name={data.name}
   under={hasDay ? line : undefined}
   rest={!sells && data.pockets.length + data.worn.length > 0 ? stolen : undefined}
-  side={sells ? beside : hasDay ? day : undefined}
+  side={sells ? beside : hasDay && !isPlain ? day : undefined}
   still={data.still}
   legend={data.day.length === 1 && data.homes.length === 1 && !data.shop
     ? "Here day and night."
@@ -291,6 +303,8 @@
         {/each}
         {@render shelves(data.stock)}
       </Part>
+    {:else if isPlain}
+      {@render day(chosen, show)}
     {:else}
       {@render others(chosen, show)}
       {@render services()}
