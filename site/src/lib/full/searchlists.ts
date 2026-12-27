@@ -21,8 +21,10 @@ export const sameWords: ReadonlyMap<string, string> = new Map([
   ["persuasion", "speech"],
   ["persuade", "speech"],
   ["companion", "summon"],
-  ["pet", "summon"],
 ]);
+
+/** Words with which the game ends others, such as "Shortbow", "Greatsword" and "Greataxe". */
+export const compounds: ReadonlySet<string> = new Set(["bow", "sword", "axe"]);
 
 /** What the search leads to besides the pages of the documents. */
 export interface Listed {
@@ -39,7 +41,7 @@ export const lists: readonly Listed[] = [
     href: "/character",
     kind: "Your character",
     words:
-      "stats build attributes attribute points skill points major skills mage warrior create creation",
+      "stats build attributes attribute points skill points major skills mage warrior create creation class classes",
   },
   { name: "Race", href: "/character#race", kind: "Your character", words: "races" },
   {
@@ -52,26 +54,26 @@ export const lists: readonly Listed[] = [
   { name: "Services", href: travelList, kind: "List of people", words: "fast travel boat ferry ride train trainer training" }, // prettier-ignore
   { name: "People", href: "/people", kind: "List of people", words: "npc character" },
   { name: "Creatures", href: "/creatures", kind: "List of creatures", words: "creature monster enemy animal beast boss" }, // prettier-ignore
-  { name: "Places", href: "/places", kind: "List of places", words: "place location town village city region cave dungeon entrance" }, // prettier-ignore
+  { name: "Places", href: "/places", kind: "List of places", words: "place location town village city region cave dungeon entrance loot treasure" }, // prettier-ignore
   { name: "Spells", href: "/spells", kind: "List of spells", words: "spell magic mana cast casting school damage" }, // prettier-ignore
   { name: "Factions", href: "/factions", kind: "List of factions", words: "faction reputation standing guild" }, // prettier-ignore
   { name: "Map", href: "/map", kind: "Map", words: "world maps" },
-  { name: "Achievements", href: "/achievements", kind: "List of achievements", words: "achievement steam trophy trophies" }, // prettier-ignore
-  { name: "About", href: aboutPath, kind: "About this site", words: "contact mistake error bug report kofi donate support" }, // prettier-ignore
+  { name: "Achievements", href: "/achievements", kind: "List of achievements", words: "achievement trophy trophies" }, // prettier-ignore
+  { name: "About", href: aboutPath, kind: "About this site", words: "contact mistake error bug report kofi donate support discord" }, // prettier-ignore
 ];
 /** What About says of the full game, as long as the site is about the Demo. */
 export const early: Listed = { name: "Early Access", href: `${aboutPath}#game`, kind: "About this site", words: "release date full game" }; // prettier-ignore
 
 /** By the id of the list in `kinds.ts`. */
 export const itemWords: Readonly<Record<string, string>> = {
-  weapons: "weapon knife dagger sword axe mace blade bow arrow",
+  weapons: "weapon knife dagger sword axe mace spear blade bow arrow critical crit",
   armor: "armour defense helmet shield",
   clothes: "bag clothes cloth outfit mask pouch",
   jewelry: "jewel ring amulet necklace earring",
   potions: "potion poison perfume",
-  food: "drink eat eating hungry hunger meal tea alcohol",
+  food: "drink eat eating hungry hunger meal tea alcohol cook cooking",
   magic: "slate scroll stave staff wand tablet",
-  ingredients: "ingredient herb material brew brewing craft crafting",
+  ingredients: "ingredient herb material brew brewing craft crafting recipe",
   recipes: "recipe brew brewing craft crafting cook cooking",
   books: "book note read lore",
   keys: "key",
@@ -88,7 +90,7 @@ export const questList = {
 /** By what someone does for a player. */
 export const serviceWords = {
   heal: "heal healer healing health cure",
-  bed: "bed sleep sleeping rest inn wait",
+  bed: "bed bedroll sleep sleeping rest inn wait",
   repair: "repair fix blacksmith smith",
 } as const;
 
@@ -120,7 +122,7 @@ export const pageWords: Readonly<Record<string, string>> = {
   [`${demoRoute}#money`]: "make earn rich",
   [islandsPath]: "island sky fly flying air vent bubble",
   "/achievements/thief": "steal",
-  "/achievements/rule-breaker": "swim sea release beast around",
+  "/achievements/rule-breaker": "swim sea beast around",
   [`${demoRoute}#end`]: "akaga",
   // The words of the drawings too, which the search doesn't read.
   [`${rulesRoute}#healing`]: "heal health regeneration red mist",
@@ -132,21 +134,27 @@ export const pageWords: Readonly<Record<string, string>> = {
   [`${rulesRoute}#armor`]: "armour defense threshold",
   [`${rulesRoute}#spells`]: "slate stave scroll magic",
   [`${rulesRoute}#lockpicking`]: "lock lockpick pick chance",
-  [`${rulesRoute}#bounty`]: "bounty crime jail prison guard arrest murder kill killing steal stealing thief theft", // prettier-ignore
+  [`${rulesRoute}#bounty`]: "bounty crime jail prison guard arrest murder kill killing steal stealing thief theft pay", // prettier-ignore
   [`${rulesRoute}#stolen`]: "stolen steal stealing seller",
   [`${rulesRoute}#pickpocketing`]: "pickpocket steal",
+  [`${rulesRoute}#selling`]: "restock",
   [`${rulesRoute}#money`]: "price trade buy sell selling",
-  [`${rulesRoute}#levels`]: "level up xp experience weight carry inventory",
-  [`${rulesRoute}#controls`]: "control key keys keybind keybinds keybinding keyboard mouse controller gamepad button save saving quicksave load autosave", // prettier-ignore
+  [`${rulesRoute}#levels`]: "level up xp experience weight carry inventory encumbered overweight",
+  [`${rulesRoute}#controls`]: "control key keys keybind keybinds keybinding keyboard mouse controller gamepad button save saving savegame quicksave load autosave", // prettier-ignore
   [`${rulesRoute}#third-person`]: "camera view first",
   [guidePath]:
     "guide walkthrough start ending endings crushing serene violent chaotic mysterious end",
   "/quests/a-lantern-for-the-sea": "jellyfish boat",
   "/places/katsowa-coastal-cavern": "start beginning beginner tutorial first cave",
   "/items/potion-of-restore-health": "heal healing",
+  "/items/blossom-of-serenity": "flower",
+  "/items/vine-of-chaos": "corrupted lands",
   "/items/torch": "light dark darkness night vision see",
   "/items/lockpick": "lock lockpicking",
   "/creatures/treasured-ogobi": "mimic",
+  "/creatures/giant-creature": "pass whale big fish",
+  "/spells/summon-javak": "pet",
+  "/character/marksman": "archer archery",
   "/character/thievery": "lockpicking lockpick lock pickpocket pickpocketing",
   "/character/athletics": "run running jump jumping",
 };

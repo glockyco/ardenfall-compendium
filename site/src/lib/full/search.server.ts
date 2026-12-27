@@ -1,4 +1,4 @@
-import type { CreatureDocument } from "../../../../pipeline/src/publish/document.ts";
+import type { CreatureDocument, ItemDocument } from "../../../../pipeline/src/publish/document.ts";
 import { achievements, listPath } from "./achievementlinks.server.ts";
 import { castUrl, lookOf } from "./cast.server.ts";
 import { creation } from "./character/creation.server.ts";
@@ -41,7 +41,7 @@ import {
   travelList,
 } from "./searchlists.ts";
 import { servicesOf } from "./services.server.ts";
-import { confirmed, easiest, easiestOf, idOf, inside, type Source } from "./sources.ts";
+import { confirmed, easiest, easiestOf, idOf, inside, rankOf, type Source } from "./sources.ts";
 import { isTable } from "./track.ts";
 
 /** Words that stand in every text. Nobody looks for what a page says by one of them. */
@@ -81,6 +81,24 @@ function questParts(quest: Quest): Other[] {
   for (const { id, name: title, cells } of guide.endings.rows)
     parts.push([title, id, name, "", toldIn(id, inAll(cells.map((cell) => cell ?? [])))]);
   return parts;
+}
+
+/** The things in a place that a player can use only with enough points, such as a board that takes strength. */
+const checked = creation.openings.flatMap(({ stat, rewards }) =>
+  rewards
+    .filter(({ kind }) => kind === "object")
+    .flatMap(({ text, places }) => places.map(({ address }) => ({ text, stat, place: address }))),
+);
+const checkedIn = (isHere: (one: (typeof checked)[number]) => boolean) =>
+  toldIn(...checked.filter(isHere).map(({ text }) => text));
+
+/** What a merchant always has comes first, then what surely lies somewhere, then what takes luck or a crime. */
+function effortOf({ versions }: ItemDocument): number {
+  const all = versions.map(({ sources }) => confirmed(sources));
+  const isSold = all
+    .flat()
+    .some(({ kind, chance }) => kind === "shop" && chance.kind === "certain");
+  return isSold ? 0 : 1 + Math.floor(Math.min(...all.map(rankOf)));
 }
 
 /** What the attacks of a creature do, which its page explains. */
@@ -124,6 +142,9 @@ export function searchIndex(): SearchIndex {
       look ? at(icons, look) : -1,
       way,
       others,
+      "",
+      "",
+      effortOf(item),
     ]);
   }
   for (const place of placeDocuments.values()) {
@@ -142,6 +163,8 @@ export function searchIndex(): SearchIndex {
       view ? at(icons, view) : -1,
       unconfirmed ? "Unconfirmed" : around,
       [],
+      "",
+      checkedIn(({ place: where }) => where === address),
     ]);
   }
   if (hasIslands) {
@@ -192,7 +215,7 @@ export function searchIndex(): SearchIndex {
       unconfirmed ? "Unconfirmed" : (skill ?? ""),
       [],
     ]);
-  for (const { address, name, icon } of creation.traits)
+  for (const { address, name, icon, description, rewards } of creation.traits)
     entries.push([
       `/character#${address}`,
       name,
@@ -200,10 +223,12 @@ export function searchIndex(): SearchIndex {
       icon ? at(icons, iconUrl(icon)) : -1,
       "",
       [],
+      "",
+      toldIn(description ?? "", ...rewards.flatMap(({ text, reply }) => [text, reply ?? ""])),
     ]);
   for (const { address, name } of creation.races)
     entries.push([`/character#${address}`, name, at(kinds, "Race"), -1, "", []]);
-  for (const { address, name, icon, isAttribute } of character.stats)
+  for (const { id, address, name, icon, isAttribute } of character.stats)
     entries.push([
       `/character/${address}`,
       name,
@@ -211,6 +236,8 @@ export function searchIndex(): SearchIndex {
       icon ? at(icons, iconUrl(icon)) : -1,
       "",
       [],
+      "",
+      checkedIn(({ stat }) => stat === id),
     ]);
   for (const { address, name, icon, home } of factions.values())
     entries.push([

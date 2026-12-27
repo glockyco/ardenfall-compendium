@@ -2,6 +2,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
+import type { CreationDocument } from "../../pipeline/src/publish/document.ts";
 import { searcher, type SearchIndex } from "../src/lib/full/search.ts";
 import { pageWords } from "../src/lib/full/searchlists.ts";
 import { demoRoute, guidePath, rulesRoute } from "../src/lib/site.ts";
@@ -190,6 +191,30 @@ const searches: [query: string, first: string][] = [
   ["about", "/about"],
   ["kofi", "/about"],
   ["report a mistake", "/about"],
+  // What the game calls otherwise, or what stands only in a text.
+  ["class", "/character"],
+  ["archer", "/character/marksman"],
+  ["spear", "/items/kinds/weapons"],
+  ["critical", "/items/kinds/weapons"],
+  ["cook", "/items/kinds/food"],
+  ["recipe", "/items/kinds/ingredients"],
+  ["loot", "/places"],
+  ["quest list", "/quests"],
+  ["release", "/about#game"],
+  ["discord", "/about"],
+  ["pass", "/creatures/giant-creature"],
+  ["whale", "/creatures/giant-creature"],
+  ["big fish", "/creatures/giant-creature"],
+  ["serenity flower", "/items/blossom-of-serenity"],
+  ["corrupted lands", "/items/vine-of-chaos"],
+  ["bedroll", "/people/chasa"],
+  ["pet", "/spells/summon-javak"],
+  ["pet the creature", "/character#apothecary"],
+  ["pay bounty", `${rulesRoute}#bounty`],
+  ["restock", `${rulesRoute}#selling`],
+  ["savegame", `${rulesRoute}#controls`],
+  ["encumbered", `${rulesRoute}#levels`],
+  ["overweight", `${rulesRoute}#levels`],
   // Typos still find a name when nothing fits as it was typed.
   ["kimshi", "/creatures/kimashi"],
   ["how to beat kimshi", "/creatures/kimashi"],
@@ -205,7 +230,7 @@ test.each(searches)("%s leads to %s", (query, first) => {
 });
 
 /** What nothing on the site answers. The window then offers other ways, so no result may pretend to. */
-const unanswered = ["respawn", "difficulty", "crash"]; // prettier-ignore
+const unanswered = ["respawn", "difficulty", "crash", "brightness", "undead", "necromancy", "lighthouse", "whirlpool", "steam deck"]; // prettier-ignore
 test.each(unanswered)("%s has no result", (query) => {
   expect(find(query)).toEqual([]);
 });
@@ -235,6 +260,39 @@ test("every address of the search is a page, and every part of one stands on it"
 test("every page that has words of its own is still there", () => {
   const known = new Set(index.entries.flatMap(([url, , , , , others]) => [url, ...others.map(([, part]) => `${url?.replace(/#.*$/, "")}#${part}`)])); // prettier-ignore
   expect(Object.keys(pageWords).filter((url) => !known.has(url))).toEqual([]);
+});
+
+test("of equal results, what a merchant always has comes before what lies only in one spot", () => {
+  // Nothing is as useful to someone who types "potion" as the one that heals.
+  const potions = find("potion").map(({ url }) => url);
+  expect(potions.indexOf("/items/potion-of-restore-health")).toBeWithin(1, 4);
+});
+
+test("a thing that takes points leads to its place and to the page of its attribute", async () => {
+  const file = join(import.meta.dirname, "../demo/creation.json");
+  const { openings } = JSON.parse(await readFile(file, "utf8")) as CreationDocument;
+  const things = openings.flatMap(({ stat, rewards }) => rewards.filter(({ kind }) => kind === "object").map((reward) => ({ ...reward, stat }))); // prettier-ignore
+  // A name of one word, such as "Vent", belongs to other things too.
+  const named = things.filter(({ text }) => text.includes(" "));
+  expect(named.length).toBeGreaterThan(0);
+  for (const { text, stat, places } of named) {
+    const found = find(text).map(({ url }) => url);
+    for (const { address } of places) expect(found).toContain(`/places/${address}`);
+    expect(found).toContain(`/character/${stat}`);
+  }
+});
+
+test("a part of a word counts only when nothing else fits", () => {
+  expect(
+    find("ring")
+      .filter(({ name }) => !/\brings?\b/i.test(name))
+      .map(({ url }) => url),
+  ).toEqual(["/items/kinds/jewelry"]);
+  const [longest] = index.entries
+    .flatMap(([url, name]) => (url && !name.includes(" ") ? [name] : []))
+    .toSorted((a, b) => b.length - a.length);
+  // Nothing else holds so many letters of it in a row.
+  expect(find(longest!.slice(1, -1)).map(({ name }) => name)).toContain(longest!);
 });
 
 test("a word that the site knows is no typo of another one", () => {
