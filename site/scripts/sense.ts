@@ -84,8 +84,7 @@ export const checks: Record<string, Check> = {
       : [],
 
   /**
-   * What every row says belongs above them. A row can join two ways to one spot, such as "14% chance." after the first
-   * one, and what follows holds only for the second, so it can't stand above them.
+   * What every row says belongs above them.
    */
   "repeats a sentence on every row": ({ parts }, path) =>
     path.startsWith("items/")
@@ -94,10 +93,9 @@ export const checks: Record<string, Check> = {
           others.length < 2
             ? []
             : first
-                .split(/(?<=\s)\d+% chance\.(?=\s)/)[0]!
                 .split(/(?<=\.) | \| /)
                 // How many are there, how likely one is and where a cave opens belongs to each row.
-                .filter((text) => !/^(?:You find|The entrances?|It can be in|The chance is|You need at least|Each .+ chance to) /.test(text) && /^\p{Lu}.* .*\.$/u.test(text) && others.every((row) => row.includes(text))), // prettier-ignore
+                .filter((text) => !/^(?:You find|The entrances?|It can be in|The chance is|You need at least|Together they have) |\(\d+\)\.$/.test(text) && /^\p{Lu}.* .*\.$/u.test(text) && others.every((row) => row.includes(text))), // prettier-ignore
         )
       : [],
 

@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import Icon from "./Icon.svelte";
+  import type { Find } from "./itemsources.ts";
   import type { Piece } from "./links.ts";
   import type { Look } from "./photos.ts";
   import Pieces from "./Pieces.svelte";
@@ -15,6 +16,8 @@
     /** A price or a chance, which stands on the right. */
     value?: string | null | undefined;
     unit?: string | undefined;
+    /** Several things to search in the place, each with its own chance on the right. */
+    finds?: readonly Find[] | undefined;
     lines?: readonly (readonly Piece[])[];
     /** In a word or two what sets it apart. A crime is red. */
     tags?: readonly { text: string; isCrime?: boolean }[];
@@ -37,6 +40,7 @@
     many,
     value,
     unit,
+    finds = [],
     lines = [],
     tags = [],
     look,
@@ -47,7 +51,7 @@
     children,
   }: Props = $props();
   /** Only then may the unit stand below its value, after the name has taken all the lines it can. */
-  const isChance = $derived(unit === "chance");
+  const isChance = $derived(unit?.startsWith("chance"));
   const isLed = $derived(mark !== undefined || look !== undefined);
 
   /**
@@ -98,6 +102,17 @@
         </p>
       {/if}
     </div>
+    {#each finds as { what, value, unit, takes, isTheft }, at (at)}
+      <div class="find">
+        <p>
+          {what}{#if takes.length > 0}. <Pieces pieces={takes} />{/if}
+          {#if isTheft}<Tag text="Theft" isCrime />{/if}
+        </p>
+        {#if value}<p class="value">
+            {value}{unit ? " " : ""}<small>{unit}</small>
+          </p>{/if}
+      </div>
+    {/each}
     {#each lines as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
     {@render children?.()}
     {#if !children}{@render marks()}{/if}
@@ -224,6 +239,19 @@
     display: grid;
     grid-template-columns: minmax(min-content, 1fr) auto;
   }
+  .find {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-3);
+    margin-top: 0.25rem;
+    font-size: var(--text-small);
+  }
+  .find > p:first-child {
+    color: var(--ink-soft);
+  }
+  .find + p {
+    margin-top: 0.25rem;
+  }
   .name {
     color: var(--ink);
     font:
@@ -253,9 +281,13 @@
     margin-top: 0.25rem;
   }
   /* What a row says in several lines belongs to its name, and so does what sets it apart. */
+  .name:has(.tags) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.375rem;
+  }
   .name .tags {
-    display: inline-flex;
-    margin: 0 0 0 0.375rem;
-    vertical-align: middle;
+    margin: 0;
   }
 </style>

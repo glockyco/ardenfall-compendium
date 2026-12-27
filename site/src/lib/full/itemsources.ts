@@ -1,7 +1,18 @@
-import type { Piece } from "./links.ts";
+import { joined, type Piece } from "./links.ts";
 import type { Look } from "./photos.ts";
 import type { InsideMap, RowSpot } from "./rows.ts";
 
+/** One of several things that a player can search in a place. */
+export interface Find {
+  /** Such as `Chest` or `Crate (10)`, or a sentence for what lies around. */
+  what: string;
+  /** The chance of one of them, or `Always` beside others with a chance. */
+  value?: string;
+  unit?: string;
+  /** What it takes to open or reach it. */
+  takes: Piece[];
+  isTheft?: boolean;
+}
 /** One source of an item as its page and the map beside it show it. */
 export interface SourceRow {
   /** Unique within its version. */
@@ -12,12 +23,20 @@ export interface SourceRow {
   label?: string;
   href?: string;
   many?: string;
-  /** What holds them, such as `in a barrel and on a body`, where several things do. */
-  holders?: string;
-  /** The price or the chance. */
+  /** What a player can search in the place, where that is several things. They have the chances then. */
+  finds?: Find[];
+  /** The price, or the chance of one of them. */
   value?: string;
   unit?: string;
-  /** The place or what holds it, and then everything that a player has to know. */
+  /** What holds it, or how it is there, such as `Chest` or `You find it there`. */
+  what?: string;
+  /** Where someone is. */
+  at?: Piece[];
+  /** The chance of several together, as a sentence. */
+  together?: string;
+  /** The ways into the interior, as a sentence. */
+  ways?: Piece[];
+  /** Everything else that a player has to know. */
   lines: Piece[][];
   isTheft?: boolean;
   /** The picture of whoever gives it. */
@@ -55,3 +74,8 @@ export interface VersionSources {
   /** The maps of the interiors in which some of them lie. */
   insides: InsideMap[];
 }
+
+const said = (text: string | undefined): Piece[] => (text === undefined ? [] : [{ text }]);
+/** What stands below the name of a row, line by line. */
+export const linesOf = ({ what, at = [], together, ways = [], lines }: SourceRow): Piece[][] =>
+  [joined([said(what), at, said(together), ways]), ...lines].filter(({ length }) => length > 0);

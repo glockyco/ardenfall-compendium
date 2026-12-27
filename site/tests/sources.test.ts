@@ -1,6 +1,6 @@
 // How a row of an item page tells its chance, its price and its days.
 import { expect, test } from "bun:test";
-import { crimeOf, easiest, rankOf, type Source, thereOf, valueOf, worth } from "../src/lib/full/sources.ts"; // prettier-ignore
+import { crimeOf, eachValueOf, easiest, odds, rankOf, type Source, thereOf, togetherOf, valueOf, worth } from "../src/lib/full/sources.ts"; // prettier-ignore
 
 const condition = (kind: Source["conditions"][number]["kind"], short: string) => ({ kind, text: `${short}.`, short, items: [], factions: [], quests: [], people: [] }); // prettier-ignore
 const source = (members: Partial<Source>): Source => ({
@@ -24,7 +24,7 @@ const usual = condition("stock", "New stock daily");
 const cases: [what: string, members: Partial<Source>, value: string, unit: string, note: string | null][] = [
   ["one chest", { chance: share(0.5) }, "50%", "chance", null],
   ["one chest with several", { chance: share(0.5), amount: { from: 1, to: 2 } }, "50%", "chance of 1 to 2", null],
-  ["many chests", { chance: share(0.5, 0.04), count: 19 }, "50%", "chance of at least one", "Each chest has a 4% chance to contain it"],
+  ["many chests", { chance: share(0.5, 0.04), count: 19 }, "50%", "chance together", null],
   ["goods of a shop", { kind: "shop", price: 1559, chance: share(0.8), conditions: [usual] }, "1,559", "Diyuul", "In stock on 80% of days"],
 ]; // prettier-ignore
 for (const [what, members, value, unit, note] of cases)
@@ -33,6 +33,19 @@ for (const [what, members, value, unit, note] of cases)
     expect(valueOf(row)).toEqual({ value, unit });
     expect(worth(row).note).toBe(note);
   });
+
+test("a chance rounds like every other number, and only what would be all or nothing gets words", () => {
+  expect([0.0049, 0.0081, 0.0161, 0.994, 0.996].map(odds)).toEqual(["under 1%", "1%", "2%", "99%", "over 99%"]); // prettier-ignore
+});
+
+test("a row that names several chests has the chance of one of them, and a sentence has that of all", () => {
+  const chests = source({ chance: share(0.5, 0.04), count: 19 });
+  expect(eachValueOf(chests)).toEqual({ value: "4%", unit: "chance each" });
+  expect(eachValueOf({ ...chests, amount: { from: 1, to: 2 } }).unit).toBe("chance of 1 to 2 each");
+  expect(eachValueOf(source({ chance: share(0.04) }))).toEqual({ value: "4%", unit: "chance" });
+  expect(togetherOf(0.08)).toBe("Together they have an 8% chance.");
+  expect(togetherOf(0.004)).toBe("Together they have a chance of under 1%.");
+});
 
 test("only what no condition tells gets a sentence of its own about how often it is there", () => {
   expect(thereOf([source({ chance: share(0.1) })])).toContain("10%");
@@ -56,7 +69,7 @@ test("a way in a few words counts everything that a player searches in the place
     held("Chest", 1, 0.9, { place: elsewhere }),
     held("Guard", 1, 0.5, { kind: "body" }),
   ];
-  expect(easiest(all)).toBe("Old Cellar, in 6 crates and 2 barrels and on a body, 80% chance of at least one"); // prettier-ignore
+  expect(easiest(all)).toBe("Old Cellar, in 6 crates and 2 barrels and on a body, 80% chance together"); // prettier-ignore
   // Where all of it belongs to someone, the theft holds for everything.
   expect(easiest([all[2]!])).toBe("Old Cellar, 90% chance, theft");
 });
@@ -70,7 +83,7 @@ test("a way in a few words says who has it, where and how often, and of which ve
     [{ kind: "person", from: "Bo", place, conditions: [condition("kill", "Only by killing")] }, null, "Only by killing Bo north of Westford"],
     [{ kind: "person", from: "Bo", place, conditions: [condition("kill", "Only by killing")] }, "Red Axe", "Red Axe: only by killing Bo north of Westford"],
     [{ kind: "gift", from: "Ann", place }, null, "Ann north of Westford, as a gift"],
-    [{ kind: "container", from: "Chest", place, count: 2, chance: share(0.36, 0.2) }, null, "North of Westford, in 2 chests, 36% chance of at least one"],
+    [{ kind: "container", from: "Chest", place, count: 2, chance: share(0.36, 0.2) }, null, "North of Westford, in 2 chests, 36% chance together"],
     [{ kind: "lying", from: null, place }, null, "North of Westford"],
     [{ kind: "lying", from: null, place, conditions: [condition("locked", "Lore Magic 70")] }, null, "North of Westford, Lore Magic 70"],
   ]; // prettier-ignore

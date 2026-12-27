@@ -3,11 +3,11 @@ import type { Range, Source, Version } from "../../../../pipeline/src/publish/do
 import { amountIn, dropHere, dropLine, isDroppedByAll } from "./drops.server.ts";
 import { insidesOf } from "./insides.server.ts";
 import { onlyFirst } from "./named.server.ts";
-import { commonOf, isSomeone, joined, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
-import type { SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
-import type { Piece } from "./links.ts";
+import { commonOf, isSomeone, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
+import type { Find, SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
+import { joined, type Piece } from "./links.ts";
 import { together } from "./oneplace.ts";
-import { giver, holdersOf, isCrime, isKilling, isSteady, isTheft, isUnconfirmed, odds, placeKey, waysOf } from "./sources.ts"; // prettier-ignore
+import { eachValueOf, giver, holdersOf, isCrime, isKilling, isSteady, isTheft, isUnconfirmed, odds, placeKey, TOGETHER, togetherOf, waysOf } from "./sources.ts"; // prettier-ignore
 import { and, isPlaceName, several, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
@@ -23,6 +23,9 @@ type Way = readonly [Source, ...Source[]];
 
 const isContainer = ({ kind }: Source) => kind === "container" || kind === "body";
 const shareOf = ({ chance }: Source) => (chance.kind === "certain" ? 1 : chance.any);
+/** A source with the chance of one of its containers or creatures. */
+const oneOf = (source: Source): Source =>
+  source.chance.kind === "certain" ? source : { ...source, chance: { ...source.chance, any: source.chance.each.to } }; // prettier-ignore
 /** The spots of a source under the name of its place, because its row stands for several. */
 const spotsOf = ({ spots, label, name }: SourceRow) => spots.map((spot) => ({ ...spot, name: label ?? name })); // prettier-ignore
 /** `up to 40%`, or the chance itself when all have the same. */
@@ -117,23 +120,33 @@ function placesOf(sources: readonly Source[], isStart = true): Piece[] {
   }).concat(rest > 0 ? [{ text: ` and ${rest} more places` }] : []); // prettier-ignore
 }
 
-/** All containers of a place as a row, which names each kind with its chance. */
+/** All containers of a place as a row. Those with the same chance stand together. */
 function holdersRow(way: Way, id: string, said: ReadonlySet<string>, isFolded: boolean): SourceRow {
   const [first] = way;
   const notes = way.map((source) => noteOf(source) ?? "");
   const row = rowOf(first, id, { said: new Set([...said, ...notes]), isFolded });
-  const each = way.map((source) => `${giver(source)}${isSteady(source) ? "" : ` ${odds(shareOf(source))}`}`); // prettier-ignore
-  const { many: _, value: __, unit: ___, lines, ...rest } = row;
-  const [[, ...beside] = [], ...details] = lines;
-  const sum = (end: "from" | "to") =>
-    way.reduce((total, { count, amount }) => total + count * amount[end], 0);
+  const { many: _, value: __, unit: ___, what: ____, together: _____, ...rest } = row;
+  const spots = way.flatMap((source) => rowOf(source, id, { said, isFolded }).spots);
+  const namesOf = (sources: readonly Source[]) => and(sources.map(giver));
+  if (isSteady(first)) {
+    const sum = (end: "from" | "to") =>
+      way.reduce((total, { count, amount }) => total + count * amount[end], 0);
+    return { ...rest, many: range(sum("from"), sum("to")), what: namesOf(way), spots };
+  }
+  const finds = [...Map.groupBy(way, (source) => JSON.stringify(eachValueOf(source))).values()].map(
+    (same): Find => {
+      const { value, unit } = eachValueOf(same[0]!);
+      return { what: namesOf(same), value: value!, unit: unit!, takes: [] };
+    },
+  );
+  const [only] = finds;
   return {
     ...rest,
-    ...(isSteady(first)
-      ? { many: range(sum("from"), sum("to")), holders: holdersOf(way) }
-      : { value: odds(shareOf({ ...first, chance: chanceIn(way) })), unit: "chance of at least one" }), // prettier-ignore
-    lines: [[{ text: each.join(", ") }, ...beside], ...details],
-    spots: way.flatMap((source) => rowOf(source, id, { said, isFolded }).spots),
+    ...(finds.length > 1
+      ? { finds }
+      : { what: only!.what, value: only!.value!, unit: only!.unit! }),
+    together: togetherOf(shareOf({ ...first, chance: chanceIn(way) })),
+    spots,
   };
 }
 
@@ -144,25 +157,29 @@ function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): 
   if (isContainer(first) && others.length > 0) return { ...holdersRow(way, id, said, false), ...plain }; // prettier-ignore
   const how = said.has(first.kind) ? null : howOf(way, item);
   if (others.length === 0) {
-    const { lines, many, ...row } = rowOf(first, id, { said: how ? new Set([...said, noteOf(first) ?? ""]) : said, isFolded: false }); // prettier-ignore
-    if (!how) return { ...row, ...(many ? { many } : {}), lines, ...plain };
-    const count = first.kind === "creature" && first.count > 1 ? { many: `${first.count}` } : {};
-    // Who drops it stands before the place. A place itself has one line for all that is to say.
-    const [next = [], ...details] = lines;
-    const here = first.kind === "creature" ? dropHere(first, item) : null;
-    const [where, ...after] = next;
-    const line =
-      here && where
-        ? [
-            { text: here.before },
-            { ...where, text: spotName(where.text) },
-            { text: here.after },
-            ...(after.length > 0 ? after : [{ text: "." }]),
-          ]
-        : next.length > 0
-          ? joined([[{ text: `${how}.` }], next])
-          : [{ text: how }];
-    return { ...row, ...count, lines: [line, ...details], ...plain };
+    const row = rowOf(first, id, { said: how ? new Set([...said, noteOf(first) ?? ""]) : said, isFolded: false }); // prettier-ignore
+    if (!how) return { ...row, ...plain };
+    const { many: _, ...rest } = row;
+    // Who drops it stands before the place.
+    if (first.kind === "creature") {
+      const here = dropHere(first, item);
+      const [where] = row.at ?? [];
+      return {
+        ...rest,
+        ...(first.count > 1 ? { many: `${first.count}` } : {}),
+        ...(where && here
+          ? {
+              at: [
+                { text: here.before },
+                { ...where, text: spotName(where.text) },
+                { text: here.after },
+              ],
+            }
+          : { what: how }),
+        ...plain,
+      };
+    }
+    return { ...rest, what: how, ...plain };
   }
   const notes = new Set(way.map(noteOf));
   const [note = null] = notes.size === 1 ? notes : [];
@@ -179,8 +196,8 @@ function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): 
       for (const { kind, text } of conditions) if (kind === "respawn") own.add(text);
   const rows = way.map((source) => rowOf(source, id, { said: own, isFolded: false }));
   const values = new Set(rows.map(({ value, unit }) => `${value} ${unit}`));
-  /** What a player has to know of each place, after the line that names it. */
-  const details = rows.map(({ lines }, at) => lines.slice(way[at]!.place ? 1 : 0));
+  /** What a player has to know of each place, after its name. */
+  const details = rows.map(({ lines }) => lines);
   const isPlain = values.size === 1 && details.every(({ length }) => length === 0);
   const lines = joined([
     ...(how ? [[{ text: `${how}.` }]] : []),
@@ -193,7 +210,9 @@ function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): 
       ? { value: range(Math.min(...prices), Math.max(...prices)), unit: rows[0]!.unit! }
       : isSteady(first)
         ? {}
-        : { value: upTo(way), unit: "chance" };
+        : values.size === 1
+          ? { value: rows[0]!.value!, unit: rows[0]!.unit! }
+          : { value: upTo(way.map(oneOf)), unit: way.some(({ count }) => count > 1) ? "chance each" : "chance" }; // prettier-ignore
   /** A place with what a player has to know there. */
   const lineOf = ({ value: each, unit }: SourceRow, at: number) =>
     joined([
@@ -209,7 +228,7 @@ function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): 
           lineOf(rows[0]!, 0),
           ...(away.length > 0 ? [[{ text: "Also " }, ...placesOf(away, false)]] : []),
         ];
-  const { label: _, many: __, unconfirmed, ...row } = rows[0]!;
+  const { label: _, many: __, what: ___, at: ____, ways: _____, together: ______, unconfirmed, ...row } = rows[0]!; // prettier-ignore
   return {
     ...row,
     ...value,
@@ -242,7 +261,8 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
   const places = new Set(sources.map(placeKey)).size;
   const { place } = best;
   const doubt = best.conditions.find(({ kind }) => kind === "unconfirmed");
-  const what = holdersOf(holdersAt(best, sources));
+  const holders = holdersAt(best, sources);
+  const what = holdersOf(holders);
   const isEven = new Set(wholes.map((source) => odds(shareOf(source)))).size === 1;
   const where =
     places === 1
@@ -254,7 +274,7 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
     id,
     name: names.charAt(0).toUpperCase() + names.slice(1),
     value,
-    unit: "chance",
+    unit: holders.length > 1 || best.count > 1 ? TOGETHER : "chance",
     lines: [
       [
         { text: `${where} ${place ? splitPlace(place.name)[0] : ""}` },
@@ -282,10 +302,8 @@ function commonTo(sources: readonly Source[], isFolded: boolean) {
   const common = commonOf(sources);
   const notes = new Set(sources.map(noteOf));
   const [note = null] = sources.length > 1 && notes.size === 1 ? notes : [];
-  // Before anyone has read of a chest, "4% in each" says nothing. The rows have the chance.
-  const isEach = note !== null && sources.every((source) => isContainer(source) && !isSteady(source)); // prettier-ignore
   return {
-    notes: [...(note === null || isEach ? [] : [[{ text: note }]]), ...common.map((each) => toldOf(each, isFolded))], // prettier-ignore
+    notes: [...(note === null ? [] : [[{ text: note }]]), ...common.map((each) => toldOf(each, isFolded))], // prettier-ignore
     said: new Set([...common.map(({ text }) => text), ...(note === null ? [] : [note])]),
   };
 }
@@ -297,7 +315,12 @@ function once<T extends SourceRow>({ notes, rows }: { notes: Piece[][]; rows: T[
   const first = (pieces: Piece[]) => pieces.flatMap((piece) => (isAsked(piece) ? onlyFirst([piece], seen) : [piece])); // prettier-ignore
   return {
     notes: notes.map(first),
-    rows: rows.map((row) => ({ ...row, lines: row.lines.map(first) })),
+    rows: rows.map((row) => ({
+      ...row,
+      ...(row.at ? { at: first(row.at) } : {}),
+      ...(row.finds ? { finds: row.finds.map((find) => ({ ...find, takes: first(find.takes) })) } : {}), // prettier-ignore
+      lines: row.lines.map(first),
+    })),
   };
 }
 
@@ -324,11 +347,15 @@ export function sourcesOf(
     own.set(id, way);
     return id;
   };
-  /** The chance of a place over all its rows, as lists and the search have it. */
-  const chanceOfAll = (rows: readonly SourceRow[]) => {
+  /** What several finds in a place give together, as lists and the search have it. */
+  const togetherIn = (rows: readonly SourceRow[]) => {
     const all = rows.flatMap(({ id }) => own.get(id)!);
-    const first = all.find((source) => !isTheft(source)) ?? all[0]!;
-    return all.every(isChance) ? odds(shareOf(wholeOf(first, all))) : null;
+    const honest = all.filter((source) => !isTheft(source));
+    const open = honest.length > 0 ? honest : all;
+    // A single find says its chance itself.
+    if (!all.every(isChance) || open.reduce((sum, { count }) => sum + count, 0) < 2) return null;
+    const sentence = togetherOf(shareOf(wholeOf(open[0]!, all)));
+    return open.length < all.length ? sentence.replace(/\.$/, " without stealing.") : sentence;
   };
 
   const isChance = (source: Source) => isContainer(source) && !isSteady(source);
@@ -365,7 +392,7 @@ export function sourcesOf(
             : rowOf(same[0]!, nextId(same), { said: above.said, isFolded }),
         ),
         isAbout,
-        chanceOfAll,
+        togetherIn,
         true,
       ),
     });
@@ -374,7 +401,7 @@ export function sourcesOf(
     ...together(
       shown.map((way) => rowFor(way, nextId(way), said, name)),
       isAbout,
-      chanceOfAll,
+      togetherIn,
     ),
     ...(bulk.length > 0 && !isShort ? [bulkOf(bulk, nextId(bulk), said)] : []),
   ];

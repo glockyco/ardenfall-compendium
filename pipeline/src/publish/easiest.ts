@@ -254,7 +254,7 @@ function sentence(
     ? `, but taking ${item.again} is theft`
     : odds === null
       ? ""
-      : `, but only has ${item.again} ${odds < 0.01 ? "less than 1%" : `about ${percentOf(odds)}`} of the time`;
+      : `, but only has ${item.again} ${odds < 0.005 ? "less than 1%" : `about ${percentOf(odds)}`} of the time`;
   const isSaid = ending !== "" && main?.kind !== "locked";
   // Every door and the chest itself can have a lock.
   const untold = locks.length > 0 ? locks : main === null || isSaid ? [] : [main];
@@ -332,7 +332,7 @@ const at = ({ place }: Source): string => (place === null ? "" : ` ${atPlace(pla
 const percentOf = (share: number): string => `${Math.min(99, Math.round(share * 100))}%`;
 
 const chanceOf = (share: number): string =>
-  share < 0.01 ? "less than a 1% chance" : `${withArticle(percentOf(share))} chance`;
+  share < 0.005 ? "less than a 1% chance" : `${withArticle(percentOf(share))} chance`;
 
 function oddsOf(chance: Chance): number | null {
   return chance.kind === "certain" ? null : chance.any;

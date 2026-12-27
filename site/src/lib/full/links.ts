@@ -41,3 +41,12 @@ export function linked(text: string, links: readonly Named[]): Piece[] {
 /** Several sentences as one paragraph. */
 export const inOne = (sentences: readonly (readonly Piece[])[]): Piece[] =>
   sentences.flatMap((pieces, index) => [...(index > 0 ? [{ text: " " }] : []), ...pieces]);
+
+/** Sentences one after the other, without the empty ones. The link of a key can end one without a full stop. */
+export const joined = (sentences: readonly (readonly Piece[])[]): Piece[] =>
+  sentences
+    .filter(({ length }) => length > 0)
+    .flatMap((pieces, at, all) => {
+      const before = all[at - 1]?.at(-1);
+      return before ? [{ text: /[.!?]$/.test(before.text) ? " " : ". " }, ...pieces] : pieces;
+    });

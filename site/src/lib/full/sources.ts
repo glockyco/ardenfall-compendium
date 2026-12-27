@@ -94,8 +94,9 @@ export function waysOf(sources: readonly Source[]): WayGroup[] {
 
 /** A share as a player reads it. The site never says "1 in 33". */
 export function odds(share: number): string {
-  if (share > 0.99) return "over 99%";
-  if (share < 0.01) return "under 1%";
+  // Only what would round to all or nothing gets words, so that two chances of 1% add up to 2% for a reader too.
+  if (share >= 0.995) return "over 99%";
+  if (share < 0.005) return "under 1%";
   return `${Math.round(share * 100)}%`;
 }
 
@@ -137,15 +138,8 @@ const chanceOf = (share: string) =>
   /^\d/.test(share)
     ? `${/^(?:8|11%|18%)/.test(share) ? "an" : "a"} ${share} chance`
     : `a chance of ${share}`;
-const verbs: Partial<Record<Source["kind"], string>> = { creature: "drop", minko: "drop", person: "carry", plant: "give" }; // prettier-ignore
-/** The chance of each of several, as `Each crate has a 33% chance to contain 1 or 2`. */
-function eachOf({ kind, from, chance, amount }: Source & { chance: { each: Range } }): string {
-  const what =
-    kind === "body" ? "body" : /^(?:lying|plant)$/.test(kind) || from === null ? "one" : from;
-  const name = isPlain(what) ? lower(what) : what;
-  const verb = kind === "lying" ? "be there" : `${verbs[kind] ?? "contain"} ${amount.to > 1 ? range(amount).replace(/^(\d+) to (\d+)$/, (all, least, most) => (+most === +least + 1 ? `${least} or ${most}` : all)) : "it"}`; // prettier-ignore
-  return `Each ${name} has ${chanceOf(each(chance.each))} to ${verb}`;
-}
+/** What all of them give together, for a row that has the chance of one. */
+export const togetherOf = (share: number) => `Together they have ${chanceOf(odds(share))}.`;
 
 /** The value of a row and what the reader has to know to read it right. */
 export function worth(source: Source): { value: string; note: string | null } {
@@ -158,19 +152,26 @@ export function worth(source: Source): { value: string; note: string | null } {
     const all = { from: count * amount.from, to: count * amount.to };
     return { value: range(all), note: amount.to > 1 ? `${range(amount)} from each` : null };
   }
-  if (count === 1) return { value: odds(chance.any), note: null };
-  return { value: odds(chance.any), note: eachOf({ ...source, chance }) };
+  return { value: odds(chance.any), note: null };
 }
 
+/** The chance that at least one of several has it. */
+export const TOGETHER = "chance together";
 /** What stands beside the place in a row: how many there are, the price or the chance. */
 export function valueOf(source: Source): { many?: string; value?: string; unit?: string } {
   const { chance, kind, price, count, amount } = source;
   if (kind === "shop") return { value: grouped(price ?? 0), unit: money };
   const { value } = worth(source);
   if (chance.kind === "certain") return value === "1" ? {} : { many: value };
-  // The chance is that of at least one, and the note below the place says that of each.
-  if (count > 1) return { value, unit: "chance of at least one" };
+  if (count > 1) return { value, unit: TOGETHER };
   return { value, unit: amount.to > 1 ? `chance of ${range(amount)}` : "chance" };
+}
+/** What stands beside a row that names what it is about, such as `Crate (10)`: the chance of one of them. */
+export function eachValueOf(source: Source): ReturnType<typeof valueOf> {
+  const { chance, count, amount } = source;
+  if (source.kind === "shop" || chance.kind === "certain" || count === 1) return valueOf(source);
+  const unit = amount.to > 1 ? `chance of ${range(amount)} each` : "chance each";
+  return { value: each(chance.each), unit };
 }
 /** The same in a few words. Empty for a single one that is always there. */
 export function getting(source: Source): string {

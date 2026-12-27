@@ -1,6 +1,7 @@
 // One person or place stands once among the ways to an item, whatever a player can do there.
 import { expect, test } from "bun:test";
-import type { SourceRow } from "../src/lib/full/itemsources.ts";
+import { linesOf, type SourceRow } from "../src/lib/full/itemsources.ts";
+import { textOf } from "../src/lib/full/links.ts";
 import { together } from "../src/lib/full/oneplace.ts";
 
 const place = { text: "Westford", href: "/places/westford" };
@@ -14,13 +15,15 @@ const row = (id: string, more: Partial<SourceRow>): SourceRow => ({
   ...more,
 });
 const isSomeone = ({ href }: SourceRow) => !href!.startsWith("/places/");
-const texts = ({ lines }: SourceRow) => lines.map((line) => line.map(({ text }) => text).join(""));
+const texts = (row: SourceRow) => linesOf(row).map(textOf);
+const findsOf = ({ finds = [] }: SourceRow) =>
+  finds.map(({ what, value, unit = "", takes, isTheft }) => [what, `${value ?? ""} ${unit}`.trim(), textOf(takes), isTheft ? "theft" : ""].filter(Boolean).join(" | ")); // prettier-ignore
 
 test("a gift and a kill are one row with one mark, and the gift leads", () => {
   const [bo, ...others] = together(
     [
-      row("1", { lines: [[{ text: "Gift" }, { text: ". " }, place], [{ text: "Needs the Vagabond trait." }]] }), // prettier-ignore
-      row("2", { lines: [[place], [{ text: "Bo wears it, and you can take it from his body if you kill him." }]], spots: [{ x: 8, y: 0, z: 3 }] }), // prettier-ignore
+      row("1", { what: "Gift", at: [place], lines: [[{ text: "Needs the Vagabond trait." }]] }), // prettier-ignore
+      row("2", { at: [place], lines: [[{ text: "Bo wears it, and you can take it from his body if you kill him." }]], spots: [{ x: 8, y: 0, z: 3 }] }), // prettier-ignore
     ],
     isSomeone,
     () => null,
@@ -37,9 +40,9 @@ test("a gift and a kill are one row with one mark, and the gift leads", () => {
 
 test("a second way in the same place doesn't tell its entrance again", () => {
   const cave = { text: "Old Cellar", href: "/places/old-cellar" };
-  const line = [cave, { text: ". " }, { text: "The entrance is in " }, place, { text: "." }];
+  const there = { at: [cave], ways: [{ text: "The entrance is in " }, place, { text: "." }] };
   const [bo] = together(
-    [row("1", { lines: [line] }), row("2", { lines: [line, [{ text: "Back after 1 day." }]] })],
+    [row("1", there), row("2", { ...there, lines: [[{ text: "Back after 1 day." }]] })],
     isSomeone,
     () => null,
   );
@@ -55,41 +58,62 @@ test("someone in two places keeps both marks", () => {
   expect(bo!.spots).toHaveLength(2);
 });
 
-test("chests of one place are one row that says of each what it takes, and all keep their marks", () => {
-  const chest = (id: string, value: string, own: string, takes: string) =>
+test("each chest of a place has its own chance and what it takes, and the sentence about all of them stands once", () => {
+  const chest = (id: string, takes: string) =>
     row(id, {
       name: "Old Cellar",
       href: "/places/old-cellar",
       kind: "containers",
-      value,
+      what: "Chest",
+      value: "under 1%",
       unit: "chance",
-      lines: [[{ text: own }, { text: ". " }, { text: "The entrance is in " }, place], ...(takes ? [[{ text: takes }]] : [])], // prettier-ignore
+      ways: [{ text: "The entrance is in " }, place, { text: "." }],
+      lines: [[{ text: takes }]],
       spots: [{ x: Number(id), y: 0, z: 0 }],
     });
   const [cellar, ...others] = together(
-    [chest("1", "3%", "Chest", ""), chest("2", "12%", "Chest", "Lockpick: Easy.")],
+    [chest("1", "Available from 20:00 to 4:00."), chest("2", "Lockpick: Easy.")],
     isSomeone,
-    (rows) => (rows.length === 2 ? "15%" : null),
+    (rows) => (rows.length === 2 ? "Together they have a 2% chance." : null),
   );
   expect(others).toEqual([]);
-  expect(`${cellar!.value} ${cellar!.unit}`).toBe("15% chance of at least one");
+  expect(cellar!.value).toBeUndefined();
   expect(cellar!.spots).toHaveLength(2);
-  expect(texts(cellar!)).toEqual(["Chest, 3% chance.", "Chest, 12% chance. Lockpick: Easy.", "The entrance is in Westford"]); // prettier-ignore
+  expect(findsOf(cellar!)).toEqual([
+    "Chest | under 1% chance | Available from 20:00 to 4:00.",
+    "Chest | under 1% chance | Lockpick: Easy.",
+  ]);
+  expect(texts(cellar!)).toEqual(["Together they have a 2% chance. The entrance is in Westford."]);
 });
 
-test("a find that a sentence describes keeps its number before the sentence", () => {
+test("what always lies in a place stands beside a chest with a chance", () => {
+  const there = { name: "Westford", href: "/places/westford" };
   const [ground] = together(
     [
-      row("1", { name: "Westford", href: "/places/westford", many: "3", lines: [[{ text: "Not there until noon." }]] }), // prettier-ignore
-      row("2", { name: "Westford", href: "/places/westford", many: "2", lines: [], isTheft: true }),
+      row("1", { ...there, many: "3", lines: [[{ text: "Not there until noon." }]] }),
+      row("2", { ...there, what: "Barrel (2)", many: "5", isTheft: true }),
+      row("3", { ...there, what: "Chest", value: "12%", unit: "chance" }),
     ],
     isSomeone,
     () => null,
   );
-  expect(texts(ground!)).toEqual([
-    "You find 3 there. Not there until noon.",
-    "You find 2 there. Theft.",
+  expect(findsOf(ground!)).toEqual([
+    "You find 3 there | Always | Not there until noon.",
+    "Barrel (2), 5 in all | Always | theft",
+    "Chest | 12% chance",
   ]);
+  expect(ground!.isTheft).toBeUndefined();
+});
+
+test("where everything is a theft, the row says it once", () => {
+  const there = { name: "Westford", href: "/places/westford", isTheft: true };
+  const [cellar] = together(
+    [row("1", { ...there, what: "Chest" }), row("2", { ...there, what: "Barrel" })],
+    isSomeone,
+    () => null,
+  );
+  expect(cellar!.isTheft).toBe(true);
+  expect(findsOf(cellar!)).toEqual(["Chest", "Barrel"]);
 });
 
 test("a list by places keeps someone apart in each of them", () => {

@@ -13,9 +13,9 @@ import { linksOf, wayOf } from "./ways.server.ts";
 import { castUrl, countOf, faceOf, whoOf } from "./cast.server.ts";
 import { spotsAt } from "./insides.server.ts";
 import type { SourceRow } from "./itemsources.ts";
-import { linked, type Piece } from "./links.ts";
+import { joined, linked, type Piece } from "./links.ts";
 import type { RowSpot } from "./rows.ts";
-import { conditionsOf, giver, markOf, told, valueOf, worth } from "./sources.ts";
+import { conditionsOf, giver, eachValueOf, markOf, told, togetherOf, worth } from "./sources.ts";
 import { isPlaceName, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
@@ -40,12 +40,6 @@ function piecesOf(text: string, items: Condition["items"], named = NONE, others 
   const unsaid = things.filter(({ href }) => !pieces.some((piece) => piece.href === href));
   return [...pieces, ...unsaid.flatMap(({ name, href }) => [{ text: " " }, { text: name, href }])];
 }
-/** Sentences one after the other. The link of a key can end one without a full stop. */
-export const joined = (sentences: readonly Piece[][]) =>
-  sentences.flatMap((pieces, at) => {
-    const before = sentences[at - 1]?.at(-1);
-    return before ? [{ text: /[.!?]$/.test(before.text) ? " " : ". " }, ...pieces] : pieces;
-  });
 /** What a player needs or risks. */
 export const toldOf = (condition: Condition, isFolded: boolean) =>
   wayOf([condition]) ??
@@ -137,19 +131,14 @@ export function rowOf(
   const note = noteOf(source);
   /** What the heading of the group doesn't say already. */
   // Nobody gives what lies ready for a quest, and the condition names the quest.
-  const what = kind === "gift" ? (from === null ? "" : "Gift") : kind === "reward" ? "Reward" : /^(?:lying|plant)$/.test(kind) ? "" : giver(source); // prettier-ignore
-  const beside = [
-    ...(someone ? [[{ text: what }]].filter(() => /^(?:gift|reward)$/.test(kind)) : what && place ? [[{ text: what }]] : []), // prettier-ignore
-    ...(someone && first ? [[first]] : []),
-    ...(ways.length > 0 ? [ways] : []),
-  ].flatMap((pieces, at) => (at > 0 ? [{ text: ". " }, ...pieces] : pieces));
+  const what = kind === "gift" ? (from === null ? "" : "Gift") : kind === "reward" ? "Reward" : someone || /^(?:lying|plant)$/.test(kind) ? "" : giver(source); // prettier-ignore
   const details = joined([
     ...(note && !said.has(note) ? [[{ text: note }]] : []),
     ...sayable(source)
       .filter(({ text }) => !said.has(text))
       .map((condition) => toldOf(condition, isFolded)),
   ]);
-  const { value, unit, many } = valueOf(source);
+  const { value, unit, many } = eachValueOf(source);
   const doubt = source.conditions.find(({ kind: about }) => about === "unconfirmed");
   return {
     id,
@@ -164,7 +153,14 @@ export function rowOf(
         : {}),
     ...(value ? { value } : {}),
     ...(unit ? { unit } : {}),
-    lines: [beside, details].filter(({ length }) => length > 0),
+    // A row that is named after what holds it doesn't repeat it.
+    ...(what && (someone || place) ? { what } : {}),
+    ...(someone && first ? { at: [first] } : {}),
+    ...(count > 1 && chance.kind === "chance" && kind !== "shop"
+      ? { together: togetherOf(chance.any) }
+      : {}),
+    ways,
+    lines: details.length > 0 ? [details] : [],
     ...(source.conditions.some(({ kind: about }) => about === "theft") ? { isTheft: true } : {}),
     kind: markOf[kind],
     ...(face ? { face } : {}),

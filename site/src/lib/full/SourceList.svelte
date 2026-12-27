@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { SourceRow, VersionSources } from "./itemsources.ts";
+  import { linesOf, type SourceRow, type VersionSources } from "./itemsources.ts";
   import KindIcon from "./KindIcon.svelte";
   import ListRow from "./ListRow.svelte";
   import More from "./More.svelte";
@@ -27,7 +27,7 @@
 {#snippet list(rows: readonly SourceRow[])}
   <Rows>
     {#each rows as row (row.id)}
-      {@const { id, name, href, many, value, unit, lines, isTheft, face, kind, unconfirmed } = row}
+      {@const { id, name, href, many, value, unit, finds, isTheft, face, kind, unconfirmed } = row}
       {@const isUnsure = unconfirmed !== undefined}
       {#snippet mark()}
         {#if onShow && row.spots.length > 0}
@@ -47,7 +47,8 @@
         {many}
         {value}
         {unit}
-        {lines}
+        {finds}
+        lines={linesOf(row)}
         tags={isTheft ? [{ text: "Theft", isCrime: true }] : []}
         isChosen={id === chosen}
         look={face ? { src: face, figure: kind === "creatures" ? "creature" : "person" } : row.look}
