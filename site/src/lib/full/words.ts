@@ -17,8 +17,8 @@ export { atPlace, isPlaceName, spotName };
 export const isPlain = (name: string) => !/\s\p{Lu}/u.test(name);
 export const one = (name: string) =>
   isPlain(name) ? `${/^[aeiou]/i.test(name) ? "an" : "a"} ${lower(name)}` : name;
-/** `barrels` or `Dead Looters`, inside a sentence. */
+/** `barrels` or `Dead Looters`, inside a sentence. Goods are several already. */
 export const several = (name: string) =>
   /shelf$/.test(name)
     ? `${lower(name).slice(0, -1)}ves`
-    : `${isPlain(name) ? lower(name) : name}${/(?:s|x|ch|sh)$/.test(name) ? "es" : "s"}`;
+    : `${isPlain(name) ? lower(name) : name}${/goods$/i.test(name) ? "" : /(?:s|x|ch|sh)$/.test(name) ? "es" : "s"}`;

@@ -2,8 +2,10 @@ import type { Facts } from "../../../../pipeline/src/publish/document.ts";
 import { type Scale, type Share, textAt } from "../../../../pipeline/src/rules/scaling.ts";
 import { reached, scaleIn } from "./character/steps.ts";
 import { type EffectLine, linesOf, type Measure, measuresOf, merged } from "./effects.ts";
-import type { Piece } from "./links.ts";
 import { isSameForAll } from "./needs.ts";
+import { type Piece, textOf } from "./links.ts";
+import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
+import type { Offer } from "./selling.server.ts";
 import { money } from "./sources.ts";
 
 export interface Fact {
@@ -11,7 +13,7 @@ export interface Fact {
   /** What explains the number. */
   href?: string;
   value: string | readonly Piece[];
-  note?: string | undefined;
+  note?: string | readonly Piece[] | undefined;
   /** The answer is that there is nothing, which is said quietly. */
   isNone?: boolean;
   /** The reader's character lacks it, and the note says what that costs. */
@@ -34,7 +36,11 @@ export interface AboutVersion {
   name: string;
   label: string | null;
   facts: Omit<Facts, "book" | "teaches">;
+  /** The best price that a merchant pays. Null for what nobody takes. */
+  offer: Offer | null;
 }
+/** What a merchant pays the reader's character for a value. */
+export type PaidFor = (value: number, isOwn: boolean) => number;
 
 /** The Mana that a player has to have for a cast, and what it uses where that is another number. */
 export const manaOf = ({ manaCost, manaNeeded }: Pick<Facts, "manaCost" | "manaNeeded">) => ({
@@ -43,7 +49,11 @@ export const manaOf = ({ manaCost, manaNeeded }: Pick<Facts, "manaCost" | "manaN
 });
 
 /** The numbers of the game's tooltip for a character, in the order in which a player asks. */
-function numbersOf(facts: AboutVersion["facts"], shareFor: ShareFor): Numbered[] {
+function numbersOf(
+  { facts, offer }: AboutVersion,
+  shareFor: ShareFor,
+  paidFor: PaidFor,
+): Numbered[] {
   const list: Numbered[] = [];
   const add = (label: string, value: string, note?: string) => list.push({ label, value, note });
   if (facts.spells.length > 0)
@@ -79,14 +89,19 @@ function numbersOf(facts: AboutVersion["facts"], shareFor: ShareFor): Numbered[]
     });
   }
   if (facts.slot) add("Slot", facts.slot);
-  if (facts.value > 0)
+  if (offer) {
+    const paid = paidFor(offer.value, offer.isOwn);
     list.push({
-      label: "Value",
-      value: `${facts.value} ${money}`,
-      cell: { label: "Value", value: `${facts.value}` },
+      label: "Sells for",
+      value: paid === 0 ? "Nothing" : `${grouped(paid)} ${money}`,
+      note: paid === 0 ? undefined : offer.to,
+      cell: { label: "Sells for", value: grouped(paid) },
     });
+  }
   for (const { label, value, note } of facts.details)
     list.push({ label, value, note: note ?? undefined, isMinor: true });
+  // What a theft costs and how hard it is to pickpocket follow the value.
+  if (facts.value > 0) list.push({ label: "Value", value: `${facts.value} ${money}`, isMinor: true }); // prettier-ignore
   if (facts.weight > 0) list.push({ label: "Weight", value: `${facts.weight}`, isMinor: true });
   return list;
 }
@@ -156,14 +171,19 @@ export function aboutOf(
   type: string,
   versions: readonly AboutVersion[],
   shareFor: ShareFor,
+  paidFor: PaidFor,
 ): About {
   // prettier-ignore
   const all = versions.map(({ facts }) => facts);
-  const numbers = all.map((facts) => numbersOf(facts, shareFor));
+  const numbers = versions.map((version) => numbersOf(version, shareFor, paidFor));
   const labels = [...new Set(numbers.flatMap((own) => own.map(({ label }) => label)))];
   const at = (own: readonly Numbered[], label: string) => own.find((each) => each.label === label);
   const shared = labels.filter((label) => isSame(numbers.map((own) => at(own, label))));
-  const columns = labels.filter((label) => !shared.includes(label));
+  const differing = labels.filter((label) => !shared.includes(label));
+  /** What it sells for follows its value and is what a player asks, so versions have room for only one of them. */
+  const columns = differing.filter(
+    (label) => label !== "Value" || !differing.includes("Sells for"),
+  );
   /** Such as `Light Weapon` over the levels, when all of them ask for one skill. */
   const isLevel = isSame(all.map(({ skill }) => skill?.name));
   const cellOf = (own: readonly Numbered[], label: string): Measure => {
@@ -177,7 +197,7 @@ export function aboutOf(
   };
   const { common, measures, own } = effectsOf(versions, shareFor);
   /** A note is a sentence and has no room in a column. */
-  const remarks = numbers.map((own) => own.filter(({ label, note }) => note && columns.includes(label)).map(({ label, note }) => ({ label, text: `${note}.` }))); // prettier-ignore
+  const remarks = numbers.map((own) => own.filter(({ label, note }) => note && columns.includes(label)).map(({ label, note }) => typeof note === "string" ? { label, text: `${note}.` } : { label: null, text: `Sells best ${textOf(note!)}.` })); // prettier-ignore
   const isTold = isSame(all.map(({ description }) => description));
   const facts = numbers[0]!.filter(({ label }) => shared.includes(label));
   const plain = ({ isMinor: _, cell: __, ...fact }: Numbered): Fact => fact;

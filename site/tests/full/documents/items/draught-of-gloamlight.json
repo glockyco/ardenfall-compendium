@@ -1090,6 +1090,13 @@
           "page": null
         }
       ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Merla Thistlewick",
+          "address": "merla-thistlewick"
+        }
+      ],
       "withoutSource": null,
       "unconfirmed": null
     },
@@ -1193,6 +1200,13 @@
           "conditions": [],
           "recipe": null,
           "page": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Merla Thistlewick",
+          "address": "merla-thistlewick"
         }
       ],
       "withoutSource": null,

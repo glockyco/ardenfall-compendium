@@ -17,6 +17,7 @@ import {
   type Listing,
   rangeOf,
   type Row,
+  type Sale,
 } from "./listing.ts";
 import {
   confirmed,
@@ -29,11 +30,12 @@ import {
   waysOf as waysTo,
 } from "./sources.ts";
 import { isSameForAll } from "./needs.ts";
+import { offerOf } from "./selling.server.ts";
 import { castsOf, lineOf } from "./spells.server.ts";
 import { and } from "./words.ts";
 
 type Entry = { item: ItemDocument; versions: readonly Version[] };
-type ColumnOf = Column & { cell: (entry: Entry) => Cell | Growing | Casting };
+type ColumnOf = Column & { cell: (entry: Entry) => Cell | Growing | Casting | Sale };
 interface Plan {
   /** What it is in a few words, below its name. */
   line?: (entry: Entry) => string;
@@ -82,7 +84,26 @@ const growing = (
   }),
 });
 
-const value = number("value", "Value", (facts) => facts.value);
+/** The best price that a merchant pays, for the reader's character. */
+const sells: ColumnOf = {
+  id: "sells",
+  label: "Sells for",
+  cell: ({ versions }) => ({
+    offers: versions.flatMap((version) => {
+      const offer = offerOf(version);
+      return offer ? [{ value: offer.value, isOwn: offer.isOwn }] : [];
+    }),
+  }),
+};
+/** What it brings for the room that it takes. */
+const perWeight: ColumnOf = {
+  id: "per-weight",
+  label: "For its weight",
+  cell: (entry) => {
+    const own = entry.versions[0]!.facts.weight;
+    return own > 0 ? { ...(sells.cell(entry) as Sale), weight: own } : { text: "" };
+  },
+};
 const weight = number("weight", "Weight", (facts) => facts.weight);
 const slotsOf = ({ versions }: Entry) =>
   unique(versions.flatMap(({ facts }) => (facts.slot ? [facts.slot] : [])));
@@ -160,7 +181,7 @@ const plans: Record<string, Plan> = {
       detail("speed", "Attack speed"),
       skill,
       weight,
-      value,
+      sells,
     ],
     sort: { by: "damage", down: true },
     filters: [slotFilter],
@@ -172,20 +193,20 @@ const plans: Record<string, Plan> = {
       growing("magic", "Magic", (facts) => facts.magicArmor, (facts) => facts.magicScale), // prettier-ignore
       skill,
       weight,
-      value,
+      sells,
     ],
     sort: { by: "physical", down: true },
     filters: [slotFilter],
   },
   clothes: {
     line: (entry) => slotsOf(entry).join(" or "),
-    columns: [weight, value],
+    columns: [weight, sells],
     sort: { by: "name", down: false },
     filters: [slotFilter],
   },
-  jewelry: { isTold: true, columns: [value], sort: { by: "name", down: false }, byVersion: true },
-  potions: { isTold: true, columns: [value], sort: { by: "name", down: false } },
-  food: { isTold: true, columns: [value], sort: { by: "name", down: false } },
+  jewelry: { isTold: true, columns: [sells], sort: { by: "name", down: false }, byVersion: true },
+  potions: { isTold: true, columns: [sells], sort: { by: "name", down: false } },
+  food: { isTold: true, columns: [sells], sort: { by: "name", down: false } },
   magic: {
     line: ({ item }) => schoolOf(item.type),
     hasEffects: false,
@@ -194,7 +215,7 @@ const plans: Record<string, Plan> = {
       mana,
       number("cooldown", "Cooldown", (facts) => facts.cooldown, " s"),
       skill,
-      value,
+      sells,
     ],
     sort: { by: "source", down: false },
     filters: [
@@ -210,7 +231,7 @@ const plans: Record<string, Plan> = {
         label: "Recipes",
         cell: ({ item }) => rangeOf([item.uses.ingredientOf.length].filter(Boolean)),
       },
-      value,
+      sells,
     ],
     sort: { by: "recipes", down: true },
     filters: [{ id: "property", label: "Property", of: properties }],
@@ -221,7 +242,7 @@ const plans: Record<string, Plan> = {
       const needed = and(ingredients.map(({ count, name: own }) => amountOf(own, count)));
       return name ? `Makes ${name}${needed ? ` from ${needed}` : ""}` : "";
     },
-    columns: [value],
+    columns: [sells],
     sort: { by: "name", down: false },
     filters: [
       {
@@ -236,7 +257,7 @@ const plans: Record<string, Plan> = {
       const raises = versions[0]!.facts.book?.raises;
       return raises ? `Raises ${raises.name} by ${raises.by}` : "";
     },
-    columns: [value],
+    columns: [sells],
     sort: { by: "name", down: false },
   },
   keys: {
@@ -250,7 +271,7 @@ const plans: Record<string, Plan> = {
     columns: [],
     sort: { by: "name", down: false },
   },
-  other: { columns: [weight, value], sort: { by: "value", down: true } },
+  other: { columns: [sells, weight, perWeight], sort: { by: "sells", down: true } },
 };
 
 /** The effects of every version, when they say the same around other numbers. */
@@ -314,13 +335,13 @@ export function listingOf(kind: Kind): Listing {
     );
   const full = entries.map((entry) => rowOf(entry, plan));
   // The Demo has nothing for some columns, such as recipes or magic armor.
-  const isUsed = (cell: Row["cells"][number]) => ("grows" in cell ? cell.grows.length > 0 : "casts" in cell || cell.text !== ""); // prettier-ignore
+  const isUsed = (cell: Row["cells"][number]) => ("grows" in cell ? cell.grows.length > 0 : "offers" in cell ? cell.offers.length > 0 : "casts" in cell || cell.text !== ""); // prettier-ignore
   const used = plan.columns.map((_, at) => full.some(({ cells }) => isUsed(cells[at]!)));
   const rows = full.map((row) => ({ ...row, cells: row.cells.filter((_, at) => used[at]) }));
   const columns = plan.columns.filter((_, at) => used[at]).map(({ cell: _, ...column }) => column);
   const isSorted =
     /^(?:name|source)$/.test(plan.sort.by) || columns.some(({ id }) => id === plan.sort.by);
-  const worth = columns.some(({ id }) => id === "value") ? { by: "value", down: true } : { by: "name", down: false }; // prettier-ignore
+  const worth = columns.some(({ id }) => id === "sells") ? { by: "sells", down: true } : { by: "name", down: false }; // prettier-ignore
   const sort = isSorted ? plan.sort : worth;
   const order: Record<string, readonly string[]> = {
     type: kind.types,

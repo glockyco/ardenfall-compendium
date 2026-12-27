@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
   import Filters from "./Filters.svelte";
   import { lackOf, shareFor, statsOf } from "./character/learned.svelte.ts";
+  import { paidFor, tradeStats } from "./character/selling.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import { type Counted, countedFor, filtered, type Listing, queryOf, scalesIn, sorted } from "./listing.ts"; // prettier-ignore
   import Table from "./Table.svelte";
@@ -25,7 +26,7 @@
 
   /** With the numbers of the reader's character, by which the list also sorts. */
   const counted = $derived(
-    rows.map((row) => countedFor(row, shareFor, (scale) => lackOf(scale) !== null)),
+    rows.map((row) => countedFor(row, shareFor, (scale) => lackOf(scale) !== null, paidFor)),
   );
   const found = $derived(sorted(filtered(counted, picked, typed), columns, sort));
   const shown = $derived(ready && !unsure ? found.filter(({ source }) => source) : found);
@@ -41,7 +42,8 @@
   /** What the numbers in view follow. A list of one kind of weapon needs only one skill. */
   const stats = $derived.by(() => {
     const hrefs = new Set(shown.map(({ href }) => href));
-    return statsOf(rows.filter(({ href }) => hrefs.has(href)).flatMap(scalesIn));
+    const isSold = columns.some(({ id }) => id === "sells");
+    return [...new Set([...statsOf(rows.filter(({ href }) => hrefs.has(href)).flatMap(scalesIn)), ...(isSold ? tradeStats : [])])]; // prettier-ignore
   });
   const code = $derived((sort.down ? "-" : "") + sort.by);
 

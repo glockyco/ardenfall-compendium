@@ -6,7 +6,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
 import sharp from "sharp";
-import type { ItemDocument, PlaceDocument } from "../../pipeline/src/publish/document.ts";
+import type {
+  CharacterDocument,
+  ItemDocument,
+  PlaceDocument,
+} from "../../pipeline/src/publish/document.ts";
+import { sellingPrice } from "../../pipeline/src/rules/prices.ts";
 import { fullBuild, releasedBuild } from "../playwright.config.ts";
 import { compare } from "../scripts/compare.ts";
 import { leaks } from "../scripts/leaks.ts";
@@ -317,4 +322,32 @@ test("what a key opens or a quest takes stands before where to get it, and names
     }
   }
   expect(told).toBeGreaterThan(0);
+});
+
+test("what a merchant pays stands on the page of an item and in its list, with who pays it", async () => {
+  const { stats, trade } = JSON.parse(await readFile(join(documents, "character.json"), "utf8")) as CharacterDocument; // prettier-ignore
+  const startOf = (id: string) => stats.find((stat) => stat.id === id)!.start;
+  const seller = { speech: startOf(trade.skill), charisma: startOf(trade.attribute) };
+  const lists = (await pagesOf(fullSite)).entries().filter(([path]) => path.startsWith("/items/kinds/")).map(([, html]) => html).toArray(); // prettier-ignore
+  const text = (html: string) => html.replace(/<!--.*?-->/gs, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " "); // prettier-ignore
+  const seen = { full: 0, less: 0, never: 0 };
+  for (const file of await readdir(join(documents, "items"))) {
+    const { address, versions } = JSON.parse(await readFile(join(documents, "items", file), "utf8")) as ItemDocument; // prettier-ignore
+    const [version, ...others] = versions;
+    if (others.length > 0) continue;
+    const { facts, dealers } = version!;
+    const page = text(await readFile(join(fullSite, `items/${address}.html`), "utf8"));
+    if (facts.value === 0 || facts.questItem) {
+      seen.never++;
+      expect(page, address).not.toContain("Sells for");
+      continue;
+    }
+    seen[dealers.length > 0 ? "full" : "less"]++;
+    const paid = sellingPrice(trade, seller, facts.value, dealers.length > 0);
+    expect(page, address).toContain(`Sells for ${paid} Diyuul to `);
+    const row = lists.flatMap((html) => html.match(/<tr[\s>].*?<\/tr>/gs) ?? []).find((each) => each.includes(`href="/items/${address}"`)); // prettier-ignore
+    expect(text(row!), address).toContain(`${paid}`);
+  }
+  // Someone deals in it, nobody does, and nobody takes it.
+  expect(Math.min(...Object.values(seen))).toBeGreaterThan(0);
 });

@@ -26,7 +26,9 @@
       </dt>
       <dd>
         <Pieces pieces={typeof value === "string" ? [{ text: value }] : value} />
-        {#if note}<small>{note}</small>{/if}
+        {#if note}<small>
+            {#if typeof note === "string"}{note}{:else}<Pieces pieces={note} />{/if}
+          </small>{/if}
       </dd>
     </div>
   {/each}

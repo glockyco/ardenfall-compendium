@@ -41,6 +41,16 @@
       "most": 12
     },
     {
+      "id": "charisma",
+      "name": "Charisma",
+      "address": "charisma",
+      "isAttribute": true,
+      "icon": null,
+      "start": 5,
+      "startAsMajor": null,
+      "most": 12
+    },
+    {
       "id": "alchemy",
       "name": "Alchemy",
       "address": "alchemy",
@@ -104,6 +114,16 @@
       "id": "marksman",
       "name": "Marksman",
       "address": "marksman",
+      "isAttribute": false,
+      "icon": null,
+      "start": 3,
+      "startAsMajor": 8,
+      "most": 100
+    },
+    {
+      "id": "speech",
+      "name": "Speech",
+      "address": "speech",
       "isAttribute": false,
       "icon": null,
       "start": 3,
@@ -248,7 +268,8 @@
     "perAttribute": 0.02,
     "share": 0.5,
     "asks": 2,
-    "pays": 0.4
+    "pays": 0.4,
+    "paysOther": 0.5
   },
   "movement": [
     {

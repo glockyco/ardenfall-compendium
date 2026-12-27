@@ -25,6 +25,7 @@ import type {
   StandingsDocument,
 } from "../../pipeline/src/publish/document.ts";
 import { wholeOf } from "../../pipeline/src/publish/chances.ts";
+import { sellingPrice } from "../../pipeline/src/rules/prices.ts";
 import type { InteriorMap } from "../../pipeline/src/map/interiors.ts";
 import type { WorldMap } from "../../pipeline/src/map/world.ts";
 import { said as written } from "../src/lib/full/effects.ts";
@@ -535,6 +536,7 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
     const names = one ? [one] : (several?.split(/, | and /) ?? []);
     return names.length > 0 && names.every((each) => settled.has(each));
   };
+  const traders = [...cast.values()].flatMap((one) => (one.kind === "person" && one.buys !== null && one.unconfirmed === null ? [one] : [])); // prettier-ignore
   function tally(address: string): Known {
     const known = new Known();
     // The folds of the sources count up to their number.
@@ -580,6 +582,29 @@ export async function expectedOf(documents: string, files: ReadonlySet<string>):
           for (const number of numbersIn(odds(chance.any))) known.numbers.add(number);
       }
     }
+    // What a merchant pays a new character, for what they deal in and for the rest, and that for its weight.
+    const [charisma, speech] = [character.trade.attribute, character.trade.skill].map((id) => character.stats.find((stat) => stat.id === id)!.start); // prettier-ignore
+    for (const { facts } of items.get(address)!.versions)
+      for (const isOwn of [true, false]) {
+        const paid = sellingPrice(
+          character.trade,
+          { charisma: charisma!, speech: speech! },
+          facts.value,
+          isOwn,
+        );
+        known.number(paid);
+        if (facts.weight > 0) known.numbers.add(`${Number((paid / facts.weight).toFixed(1))}`);
+      }
+    // Two of the merchants stand by name, and the others are counted.
+    for (const { name } of traders) known.text(name);
+    for (const { dealers } of items.get(address)!.versions)
+      for (const some of [traders, traders.filter(({ buys }) => buys!.takesStolen)])
+        for (const all of [
+          some,
+          some.filter((one) => dealers.some((dealer) => dealer.address === one.address)),
+        ])
+          // prettier-ignore
+          known.number(all.length - 2);
     // In how many of its places a creature drops it.
     for (const { page } of items.get(address)!.versions.flatMap(({ sources }) => sources)) {
       const someone = page?.kind === "creature" ? cast.get(`creatures/${page.address}`) : undefined;

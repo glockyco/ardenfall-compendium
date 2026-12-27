@@ -12,6 +12,7 @@
     statsOf,
     valueOf,
   } from "./character/learned.svelte.ts";
+  import { paidFor, tradeStats } from "./character/selling.ts";
   import { stepsOf } from "./character/steps.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import Banner from "./Banner.svelte";
@@ -38,9 +39,11 @@
   const { data }: { data: PageData } = $props();
   const item = $derived(data.item);
   /** What the item is, with the numbers of the reader's character. */
-  const about = $derived(aboutOf(item.type, item.about, shareFor));
+  const about = $derived(aboutOf(item.type, item.about, shareFor, paidFor));
   const scales = $derived(scalesOf(item.about));
-  const stats = $derived(statsOf(scales));
+  const stats = $derived([
+    ...new Set([...statsOf(scales), ...(item.about.some(({ offer }) => offer) ? tradeStats : [])]),
+  ]);
   const called = $derived(item.addition ? `${item.name} (${item.addition})` : item.name);
   const ids = $derived(item.about.map(({ id }) => id));
   const start = $derived(ids[data.first]!);

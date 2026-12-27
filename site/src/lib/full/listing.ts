@@ -2,6 +2,7 @@ import type { GrownText, Scale, Share } from "../../../../pipeline/src/rules/sca
 import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
 import { reached, scaleIn } from "./character/steps.ts";
 import { merged } from "./effects.ts";
+import type { PaidFor } from "./facts.ts";
 import type { Look } from "./photos.ts";
 import { type Casts, effectOf, scaleOf } from "./versions.ts";
 
@@ -25,6 +26,12 @@ export interface Casting {
   /** What the spell does, for one without damage. */
   does: string;
 }
+/** What a merchant pays for each version. */
+export interface Sale {
+  offers: { value: number; isOwn: boolean }[];
+  /** For a list of what is worth its room in a bag, the weight that shares the price. */
+  weight?: number;
+}
 /** The range over all versions, such as "80 to 200 s". */
 export function rangeOf(values: readonly number[], unit = ""): Cell {
   if (values.length === 0) return { text: "" };
@@ -47,7 +54,7 @@ export interface Row {
   note: string;
   /** What it does, for each version in the same words. */
   effects: GrownText[][];
-  cells: (Cell | Growing | Casting)[];
+  cells: (Cell | Growing | Casting | Sale)[];
   /** The first source in a few words. Null when no source is confirmed. */
   source: string | null;
   /** How surely a player gets it that way, from 0 for the surest. */
@@ -97,6 +104,7 @@ export function countedFor(
   row: Row,
   shareFor: ShareFor,
   isLow: (scale: Scale) => boolean,
+  paidFor: PaidFor,
 ): Counted {
   const { effects, cells, note, ...rest } = row;
   const lacking = cells.flatMap((cell) => ("asks" in cell && cell.asks && isLow(cell.asks) ? [cell.asks] : []))[0]; // prettier-ignore
@@ -114,7 +122,9 @@ export function countedFor(
         ? { ...rangeOf(cell.grows.map(({ number, scale, isAdded }) => Number(reached(number, scale, shareFor, isAdded)))), note: lacking && at === main ? onceLearned(row, lacking, shareFor) : null } // prettier-ignore
         : "casts" in cell
           ? castOf(cell, shareFor)
-          : cell,
+          : "offers" in cell
+            ? rangeOf(cell.offers.map(({ value, isOwn }) => Number((paidFor(value, isOwn) / (cell.weight ?? 1)).toFixed(cell.weight ? 1 : 0)))) // prettier-ignore
+            : cell,
     ),
   };
 }
