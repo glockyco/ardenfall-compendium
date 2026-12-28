@@ -76,10 +76,17 @@
   {#each notes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
 {/snippet}
 
+{#snippet flown(isOpen: boolean)}
+  {#if sources.flight?.isOpen === isOpen}
+    <p class="flight"><Pieces pieces={sources.flight.pieces} /></p>
+  {/if}
+{/snippet}
+
 {#if sources.rows.length > 0}
   <div>
     {@render above(sources.notes)}
     {@render list(sources.rows)}
+    {@render flown(true)}
   </div>
 {/if}
 {#if others > 0}
@@ -90,6 +97,7 @@
         {@render list(rows)}
       </Part>
     {/each}
+    {@render flown(false)}
   </More>
 {/if}
 {#if sources.unsure.rows.length > 0}
@@ -103,5 +111,8 @@
   p {
     margin-bottom: var(--space-2);
     color: var(--ink-soft);
+  }
+  .flight {
+    margin-top: var(--space-2);
   }
 </style>

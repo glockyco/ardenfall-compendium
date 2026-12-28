@@ -4,6 +4,7 @@ import type { Range, Source, Version } from "../../../../pipeline/src/publish/do
 import { amountIn, dropHere, dropLine, isDroppedByAll } from "./drops.server.ts";
 import { insideOf } from "./houses.server.ts";
 import { insidesOf } from "./insides.server.ts";
+import { flightFor } from "./ways.server.ts";
 import { onlyFirst } from "./named.server.ts";
 import { commonOf, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
 import type { Find, SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
@@ -471,9 +472,12 @@ export function sourcesOf(
           true,
         )
       : { notes: [], rows: [] };
+  const first = flightFor(shown.flat());
+  const flight = first ?? flightFor(left);
   return {
     ...once({ notes, rows }),
     rest,
+    ...(flight ? { flight: { pieces: flight, isOpen: first !== undefined } } : {}),
     unsure,
     insides: insidesOf([
       ...others,

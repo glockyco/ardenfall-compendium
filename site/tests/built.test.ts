@@ -259,15 +259,19 @@ test("what lies on a floating island leads to the part of the page about that is
   for (const part of parts) expect(islands).toContain(`id="${part}"`);
 });
 
-test("a page whose rows ask a player to fly says once how", async () => {
+test("a list whose rows ask a player to fly says once how", async () => {
   // A link in a sentence would take the spaces around it.
   const lettersOf = (text: string) => saidIn(text).replace(/[|\s]/g, "");
   let told = 0;
   for (const [path, html] of await pagesOf(publicSite)) {
     if (!/^\/(?:items|spells)\/./.test(path)) continue;
-    const isAsked = html.includes(`href="${islandsPath}#up"`);
-    if (isAsked) told++;
-    if (isAsked) expect(lettersOf(html).split(lettersOf(islandFlight)), path).toHaveLength(2);
+    if (!html.includes(`href="${islandsPath}#up"`)) continue;
+    told++;
+    // Each version has a list of its own, and a reader sees that of one.
+    const lists = Math.max(1, [...html.matchAll(/class="ways[ "]/g)].length);
+    const flights = lettersOf(html).split(lettersOf(islandFlight)).length - 1;
+    expect(flights, path).toBeGreaterThan(0);
+    expect(flights, path).toBeLessThanOrEqual(lists);
   }
   expect(told).toBeGreaterThan(1);
 });

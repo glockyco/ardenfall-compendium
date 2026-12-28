@@ -74,6 +74,8 @@ export interface VersionSources {
   rest: SourceGroup[];
   /** What nobody has confirmed, when there is something that is certain. */
   unsure: Pick<SourceGroup, "notes" | "rows">;
+  /** How to fly to the islands, once for all rows that ask for it, and whether one of the first rows does. */
+  flight?: { pieces: Piece[]; isOpen: boolean } | undefined;
   /** The maps of the interiors in which some of them lie. */
   insides: InsideMap[];
 }

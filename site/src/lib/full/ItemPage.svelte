@@ -268,7 +268,6 @@
   isMapFirst={item.versions.some(({ book }) => book && book.pages.length > 0)}
   before={uses.isFirst ? purpose : undefined}
   uses={uses.rows}
-  flight={item.flight}
   below={item.rivals || item.casters.length > 0 ? compared : undefined}
 >
   {#each recipes as { facts, learned } (facts.name)}

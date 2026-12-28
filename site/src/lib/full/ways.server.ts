@@ -1,10 +1,5 @@
 import { itemUrl } from "./itemlinks.server.ts";
-import type {
-  Condition,
-  Link,
-  Source,
-  Version,
-} from "../../../../pipeline/src/publish/document.ts";
+import type { Condition, Link, Source } from "../../../../pipeline/src/publish/document.ts";
 import { isDemo } from "#lib/build.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 import { islandFlight } from "#lib/guide/items.ts";
@@ -105,10 +100,8 @@ export const toFly: Piece[] = [
   { text: "fly there", href: `${islandsPath}#up` },
   { text: "." },
 ];
-/** The flight, for a page on which some row only says that a player has to fly. */
-export function flightFor(versions: readonly Pick<Version, "sources">[]): Piece[] | undefined {
-  const flight = versions
-    .flatMap(({ sources }) => sources.flatMap(({ conditions }) => conditions))
-    .find(isFlight);
+/** The flight, for a list in which some row only says that a player has to fly. */
+export function flightFor(sources: readonly Pick<Source, "conditions">[]): Piece[] | undefined {
+  const flight = sources.flatMap(({ conditions }) => conditions).find(isFlight);
   return flight && wayOf([{ ...flight, text: islandFlight }]);
 }

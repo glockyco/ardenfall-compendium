@@ -201,7 +201,6 @@
   names={data.names}
   worldMap="/map?item={open.item}"
   title={only ? `Where to get the ${only.name}` : undefined}
-  flight={data.flight}
   below={data.others.length > 0 ? others : undefined}
 >
   {#if data.strength}
