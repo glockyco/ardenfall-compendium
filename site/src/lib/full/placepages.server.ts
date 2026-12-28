@@ -160,7 +160,7 @@ function islandsPage(): IslandsData {
     insides: [],
     near: [],
     facts: [
-      { label: "Potions for the flight", value: to("1 Potion of Supreme Speed and 4 of Standard Levitation, or 3 if you take the bubble", [["Potion of Supreme Speed", "/items/potion-of-speed#supreme"], ["Standard Levitation", "/items/potion-of-levitation#standard"]]) }, // prettier-ignore
+      { label: "Potions", value: to("1 Potion of Supreme Speed and 4 of Standard Levitation, or 3 if you take the bubble", [["Potion of Supreme Speed", "/items/potion-of-speed#supreme"], ["Standard Levitation", "/items/potion-of-levitation#standard"]]) }, // prettier-ignore
       { label: "Who drops the potions", value: to("The Treasured Ogobi in the first cave", [["Treasured Ogobi", "/creatures/treasured-ogobi"], ["first cave", "/places/katsowa-coastal-cavern"]]) }, // prettier-ignore
       { label: "The flight step by step", value: to("Island Hopper", [["Island Hopper", "/achievements/island-hopper"]]) }, // prettier-ignore
     ],
