@@ -143,7 +143,7 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       text: [
-        "You get from the beach to Bisawa through the Katsowa Coastal Cavern. Nothing in it belongs to anyone, so you can take whatever you find. If you get hurt, step into the glowing red sparks near the Wounded Looter to heal. Most creatures stop chasing you once you are more than 20 m away.",
+        "You get from the beach to Bisawa through the Katsowa Coastal Cavern. Nothing in it belongs to anyone, so you can take whatever you find. Most creatures stop chasing you once you are more than 20 m away.",
       ],
       sections: [
         {
@@ -167,7 +167,12 @@ export function partsOf(n: Finds): Part[] {
         {
           title: "Wounded Looter",
           spot: { inside: CAVE, x: 2611, y: -793, height: 33 },
+          picture: {
+            name: "demo-red-sparks",
+            alt: "Red sparks float over a wooden floor and light up the rock behind it",
+          },
           text: [
+            "If you get hurt, step into the glowing red sparks near the Wounded Looter to heal.",
             "The Wounded Looter wears the Reinforced Cuirass and carries the Rusted Greatsword, which you can use without any skill. You can take both from his body if you kill him.",
           ],
         },
@@ -199,6 +204,10 @@ export function partsOf(n: Finds): Part[] {
         {
           title: "Treasured Ogobi",
           spot: { inside: CAVE, x: 2672, y: -893, height: 34 },
+          picture: {
+            name: "demo-treasured-ogobi",
+            alt: "The Treasured Ogobi, a chest on many pointed legs",
+          },
           text: [
             "The chest on the way to the exit is really a Treasured Ogobi. It drops the potions that you need for the floating islands.",
           ],

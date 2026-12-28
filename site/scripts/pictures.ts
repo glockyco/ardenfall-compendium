@@ -413,6 +413,20 @@ const drawDemoGuide = () =>
       light: 1.3,
     },
     {
+      name: "demo-red-sparks",
+      from: capture("red-sparks"),
+      part: { left: 640, top: 360, width: 1600, height: 800 },
+      widths: [640, 1280],
+      light: 1.3,
+    },
+    {
+      name: "demo-treasured-ogobi",
+      from: capture("treasured-ogobi"),
+      part: { left: 700, top: 60, width: 2800, height: 1400 },
+      widths: [640, 1280],
+      light: 1.4,
+    },
+    {
       name: "effects-play",
       from: capture("effects-play"),
       part: { left: 2880, top: 1620, width: 960, height: 480 },
