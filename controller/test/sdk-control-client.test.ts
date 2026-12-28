@@ -1,17 +1,8 @@
 import { describe, expect, it } from "bun:test";
 import { connect, HotReplError, type RuntimeRequest, type RuntimeTransport } from "@hotrepl/sdk";
-import type { ArtifactRef, HandshakeMessage, ServerMessage } from "@hotrepl/protocol";
+import type { HandshakeMessage, ServerMessage } from "@hotrepl/protocol";
 import { ControlCommandError } from "../src/control-types";
 import { SdkControllerClient } from "../src/sdk-control-client";
-
-const artifactRef: ArtifactRef = {
-  uri: "file:///tmp/manifest.json",
-  path: "/tmp/manifest.json",
-  contentType: "application/json",
-  byteSize: 2,
-  sha256: "abc",
-  finalized: true,
-};
 
 class FakeRuntimeTransport implements RuntimeTransport {
   readonly requests: RuntimeRequest[] = [];
@@ -88,7 +79,7 @@ class FakeRuntimeTransport implements RuntimeTransport {
           id: request.id,
           status: "ok",
           output: { ok: true },
-          artifacts: { manifest: artifactRef },
+          artifacts: {},
           durationMs: 0,
         };
       case "job_status":
@@ -162,9 +153,9 @@ describe("SdkControllerClient", () => {
     const commands = await client.describeCommands();
 
     expect(commands).toEqual([
-      { name: "compendium.info", version: 1, kind: "sync", mutatesState: false },
-      { name: "compendium.fail", version: 1, kind: "sync", mutatesState: false },
-      { name: "export.read", version: 1, kind: "job", mutatesState: true },
+      { name: "compendium.info", version: 1, kind: "sync" },
+      { name: "compendium.fail", version: 1, kind: "sync" },
+      { name: "export.read", version: 1, kind: "job" },
     ]);
   });
 
@@ -179,19 +170,13 @@ describe("SdkControllerClient", () => {
     await client.close();
   });
 
-  it("maps SDK command results and artifact refs to controller results", async () => {
+  it("maps SDK command results to controller results", async () => {
     const runtime = new FakeRuntimeTransport();
     const client = await testClient(runtime);
 
     const result = await client.call("compendium.info", { verbose: true }, { timeoutMs: 42 });
 
-    expect(result).toEqual({
-      status: "ok",
-      output: { ok: true },
-      artifacts: {
-        manifest: { logicalName: "manifest", ...artifactRef },
-      },
-    });
+    expect(result).toEqual({ output: { ok: true } });
     expect(runtime.requests.at(-1)).toMatchObject({
       type: "command_call",
       name: "compendium.info",
@@ -230,7 +215,7 @@ describe("SdkControllerClient", () => {
     const result = await client.jobStatus(accepted.jobId);
 
     expect(accepted).toEqual({ jobId: "job-1", state: "running" });
-    expect(result).toEqual({ status: "ok", output: { written: 3 }, artifacts: {} });
+    expect(result).toEqual({ output: { written: 3 } });
     expect(runtime.requests.map((request) => request.type)).toEqual([
       "commands_list",
       "command_call",

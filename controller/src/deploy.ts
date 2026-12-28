@@ -5,9 +5,9 @@ export interface DeployOptions {
   hotReplOutDir: string;
   ardenfallModOutDir: string;
   pluginsDir: string;
-  bindHost?: string;
+  bindHost: string;
   allowRemoteRepl?: boolean;
-  port?: number;
+  port: number;
 }
 
 export interface DeployResult {
@@ -20,7 +20,6 @@ const ARDENFALL_DLLS = ["ArdenfallCompendium.dll", "ArdenfallCompendium.Contract
 
 export async function deployPlugins(options: DeployOptions): Promise<DeployResult> {
   await requireLoader(options.pluginsDir);
-  await removeObsoletePlugins(options.pluginsDir);
 
   for (const name of REQUIRED_HOTREPL_DLLS) await requireFile(join(options.hotReplOutDir, name));
   const hotReplSources = await hotReplDllSources(options.hotReplOutDir, options.pluginsDir);
@@ -91,10 +90,6 @@ async function requireLoader(pluginsDir: string): Promise<void> {
   );
 }
 
-async function removeObsoletePlugins(pluginsDir: string): Promise<void> {
-  await rm(join(pluginsDir, "ArdenfallArchives"), { recursive: true, force: true });
-}
-
 async function hotReplDllSources(hotReplOutDir: string, pluginsDir: string) {
   const entries = await readdir(hotReplOutDir);
   return entries
@@ -116,13 +111,11 @@ async function requireFile(path: string): Promise<void> {
   }
 }
 
-const DEFAULT_HOTREPL_PORT = 18590;
 const SAFE_HOTREPL_BIND_HOSTS = new Set(["127.0.0.1", "::1", "localhost"]);
 const REMOTE_REPL_WARNING =
   "WARNING: HotRepl has no authentication, so this non-loopback bind grants arbitrary code execution as the desktop user to any host that can reach the port. HOTREPL_BIND_HOST=127.0.0.1 is the safe loopback value.";
 
 async function writeHotReplConfig(options: DeployOptions): Promise<void> {
-  if (options.bindHost === undefined) return;
   if (!SAFE_HOTREPL_BIND_HOSTS.has(options.bindHost)) {
     if (!options.allowRemoteRepl) {
       throw new Error(
@@ -136,7 +129,7 @@ async function writeHotReplConfig(options: DeployOptions): Promise<void> {
   await writeFile(
     join(configDir, HOTREPL_CONFIG),
     `[Server]
-Port = ${options.port ?? DEFAULT_HOTREPL_PORT}
+Port = ${options.port}
 BindHost = ${options.bindHost}
 `,
   );
@@ -167,15 +160,11 @@ function parseArgs(args: string[]): DeployOptions {
   if (!hotReplOutDir) throw new Error("--hotrepl-out is required");
   if (!ardenfallModOutDir) throw new Error("--mod-out is required");
   if (!pluginsDir) throw new Error("--plugins is required");
-  const options: DeployOptions = { hotReplOutDir, ardenfallModOutDir, pluginsDir, allowRemoteRepl };
-  if (bindHost !== undefined) options.bindHost = bindHost;
-  if (rawPort !== undefined) {
-    const port = Number(rawPort);
-    if (!Number.isInteger(port) || port < 1 || port > 65535)
-      throw new Error(`--port must be an integer in 1-65535, got '${rawPort}'`);
-    options.port = port;
-  }
-  return options;
+  if (!bindHost) throw new Error("--bind-host is required");
+  const port = Number(rawPort);
+  if (!Number.isInteger(port) || port < 1 || port > 65535)
+    throw new Error(`--port must be an integer in 1-65535, got '${rawPort}'`);
+  return { hotReplOutDir, ardenfallModOutDir, pluginsDir, bindHost, port, allowRemoteRepl };
 }
 
 if (import.meta.main) {

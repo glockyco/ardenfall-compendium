@@ -102,7 +102,6 @@ export class FakeGame implements ControllerClient {
       name,
       version: 1,
       kind,
-      mutatesState: true,
     }));
   }
 
@@ -156,7 +155,7 @@ export class FakeGame implements ControllerClient {
     const failure =
       this.failures.get(name) ?? this.failures.get(`${name} ${String(args.member ?? "")}`);
     if (failure) throw failure;
-    return { status: "ok", output: this.answer(name, args), artifacts: {} };
+    return { output: this.answer(name, args) };
   }
 
   private answer(name: string, args: Record<string, unknown>): Record<string, unknown> {

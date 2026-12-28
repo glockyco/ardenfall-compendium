@@ -53,7 +53,6 @@ export async function shotsOf(
   const days = new Map(site.cast.people.map((person) => [person.address, person.day]));
   const shots = cast.pages.flatMap(({ link, appearances }) => {
     const { kind, address } = link;
-    if (address === null) return [];
     // One who is there for sure and from the start is worth more than one of a group that may come.
     const [first] = appearances.toSorted(
       (a, b) =>

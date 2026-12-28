@@ -1,5 +1,12 @@
 import type { Game } from "../../../pipeline/src/snapshot/identity";
-import { isRecord, requireNumber, requireString, requireStrings } from "../values";
+import {
+  onlyKeys,
+  requireList,
+  requireNumber,
+  requireRecord,
+  requireString,
+  requireStrings,
+} from "../values";
 
 export type Point = readonly [number, number, number];
 
@@ -93,16 +100,16 @@ const SHARED = [
 
 /** Reads a list and refuses whatever it doesn't know, because a misspelled setting would go unnoticed. */
 export function parseShotList(value: unknown): ShotList {
-  const list = record(value, "The list");
+  const list = requireRecord(value, "The list");
   onlyKeys(list, ["game", "defaults", "scoutDefaults", "shots", "scouts"], "The list");
   if (list.game !== "demo" && list.game !== "main")
     throw new Error('The list needs "game" with "demo" or "main".');
-  const defaults = record(list.defaults, "defaults");
+  const defaults = requireRecord(list.defaults, "defaults");
   onlyKeys(defaults, SHARED, "defaults");
-  const scoutDefaults = record(list.scoutDefaults, "scoutDefaults");
+  const scoutDefaults = requireRecord(list.scoutDefaults, "scoutDefaults");
   onlyKeys(scoutDefaults, SHARED, "scoutDefaults");
-  const shots = array(list.shots, "shots").map((entry) => shot(entry, defaults));
-  const scouts = array(list.scouts, "scouts").map((entry) =>
+  const shots = requireList(list.shots, "shots").map((entry) => shot(entry, defaults));
+  const scouts = requireList(list.scouts, "scouts").map((entry) =>
     scout(entry, { ...defaults, ...scoutDefaults }),
   );
   const names = [...shots.map(({ name }) => name), ...scouts.map((entry) => entry.shot.name)];
@@ -156,7 +163,7 @@ export function chosen(shots: readonly Shot[], names: readonly string[]): Shot[]
 }
 
 function shot(value: unknown, defaults: Record<string, unknown>): Shot {
-  const given = record(value, "A shot");
+  const given = requireRecord(value, "A shot");
   const name = nameOf(given.name);
   onlyKeys(given, ["name", "position", "look", "around", "subject", ...SHARED], name);
   if ((given.position === undefined) === (given.around === undefined))
@@ -170,7 +177,7 @@ function shot(value: unknown, defaults: Record<string, unknown>): Shot {
 }
 
 function scout(value: unknown, defaults: Record<string, unknown>): Scout {
-  const given = record(value, "A scout");
+  const given = requireRecord(value, "A scout");
   const name = nameOf(given.name);
   onlyKeys(
     given,
@@ -214,7 +221,7 @@ function shared(
     if (typeof found !== "boolean") throw new Error(`${name} ${key} must be true or false.`);
     return found;
   };
-  const subject = record(value.subject, `${name} subject`);
+  const subject = requireRecord(value.subject, `${name} subject`);
   onlyKeys(subject, ["character", "id", "point", "radius", "head"], `${name} subject`);
   return {
     name,
@@ -260,7 +267,7 @@ function head(subject: Record<string, unknown>, name: string): boolean {
 }
 
 function around(value: unknown, name: string): Around {
-  const given = record(value, `${name} around`);
+  const given = requireRecord(value, `${name} around`);
   onlyKeys(
     given,
     ["angles", "distance", "fills", "heights", "aboveGround", "turn", "tilt"],
@@ -304,22 +311,7 @@ function point(value: unknown, label: string): Point {
 }
 
 function numbers(value: unknown, label: string): number[] {
-  const found = array(value, label).map((entry) => requireNumber(entry, label));
+  const found = requireList(value, label).map((entry) => requireNumber(entry, label));
   if (found.length === 0) throw new Error(`${label} is empty.`);
   return found;
-}
-
-function array(value: unknown, label: string): unknown[] {
-  if (!Array.isArray(value)) throw new Error(`${label} must be a list.`);
-  return value as unknown[];
-}
-
-function record(value: unknown, label: string): Record<string, unknown> {
-  if (!isRecord(value)) throw new Error(`${label} must be an object.`);
-  return value;
-}
-
-function onlyKeys(value: Record<string, unknown>, known: readonly string[], label: string): void {
-  const unknown = Object.keys(value).filter((key) => !known.includes(key));
-  if (unknown.length > 0) throw new Error(`${label} has unknown settings: ${unknown.join(", ")}.`);
 }

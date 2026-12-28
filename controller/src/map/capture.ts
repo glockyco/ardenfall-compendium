@@ -1,4 +1,4 @@
-import { mkdir, rename, writeFile } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import {
@@ -19,7 +19,7 @@ import {
 import { waitForGame } from "../game-session";
 import { JobRunner } from "../jobs";
 import { gameFootprint, type Footprint } from "../photos/memory";
-import { sha256 } from "../photos/record";
+import { sha256, writeRecord } from "../photos/record";
 import { requireNumber, requireString, requireStrings } from "../values";
 import { type Cell, type MapLook, type MapPlan, nameOf } from "./plan";
 
@@ -74,7 +74,7 @@ export async function captureMap(options: MapCaptureOptions) {
           ? { empty: [...record.empty, nameOf(cell)] }
           : { cells: [...record.cells, drawn.picture] }),
       };
-      await writeRecord(folder, record);
+      await writeRecord(folder, MAP_RECORD, record);
       const footprint = await (options.measure ?? gameFootprint)();
       peak = Math.max(peak, footprint.peak);
       log({
@@ -157,11 +157,4 @@ async function openRecord(
   if (!isDeepStrictEqual({ ...before, weather: "" }, { ...look, weather: "" }))
     throw new Error(`${folder} holds a map with other settings. Take a new folder.`);
   return found;
-}
-
-/** Whole or not at all, because the watch over the memory can end the run at any time. */
-async function writeRecord(folder: string, record: MapCapture): Promise<void> {
-  const path = join(folder, MAP_RECORD);
-  await writeFile(`${path}.tmp`, `${JSON.stringify(record, null, 2)}\n`);
-  await rename(`${path}.tmp`, path);
 }

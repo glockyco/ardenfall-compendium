@@ -127,6 +127,6 @@ export async function measureLight(file: string): Promise<Light> {
   };
 }
 
-function percent(share: number): string {
+export function percent(share: number): string {
   return `${Math.round(100 * share)} percent`;
 }

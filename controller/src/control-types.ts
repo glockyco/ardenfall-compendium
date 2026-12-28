@@ -20,28 +20,10 @@ export interface ControlCommandDescriptor {
   name: string;
   version: number;
   kind: "sync" | "job";
-  mutatesState: boolean;
-  inputSchema?: unknown;
-  outputSchema?: unknown;
-  artifactsSchema?: unknown;
 }
-
-export interface ArtifactRef {
-  logicalName: string;
-  uri: string;
-  path?: string;
-  contentType: string;
-  byteSize: number;
-  sha256: string;
-  finalized: boolean;
-}
-
-export type ArtifactMap = Record<string, ArtifactRef>;
 
 export interface CommandResult {
-  status: string;
   output: Record<string, unknown>;
-  artifacts: ArtifactMap;
 }
 
 export interface CommandAccepted {

@@ -1,3 +1,4 @@
+import { percent } from "./judge";
 import type { Glow, Lift, Measured } from "./matte";
 
 /** Something to draw alone, by its kind and id in the snapshot. */
@@ -150,8 +151,4 @@ export function modelProblems(
       `Its outline hardly stands out from the page. The contrast is ${outline.toFixed(2)}.`,
     );
   return found;
-}
-
-function percent(share: number): string {
-  return `${Math.round(100 * share)} percent`;
 }

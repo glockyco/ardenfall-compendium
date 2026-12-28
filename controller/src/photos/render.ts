@@ -1,4 +1,4 @@
-import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { gameOf, type BuildIdentity, type Game } from "../../../pipeline/src/snapshot/identity";
@@ -25,7 +25,7 @@ import {
   type Setup,
   type Subject,
 } from "./models";
-import { sha256 } from "./record";
+import { sha256, writeRecord } from "./record";
 import { drawSheets } from "./sheet";
 
 /** The picture of one subject, or the reason why there is none. */
@@ -87,7 +87,7 @@ export async function renderModels(options: RenderOptions) {
       const at = record.models.findIndex((old) => isSame(old.subject, subject));
       if (at === -1) record.models.push(entry);
       else record.models[at] = entry;
-      await writeRecord(folder, record);
+      await writeRecord(folder, MODELS, record);
       const footprint = await (options.measure ?? gameFootprint)();
       peak = Math.max(peak, footprint.peak);
       log({
@@ -214,12 +214,6 @@ async function openRecord(folder: string, fresh: ModelRecord): Promise<ModelReco
       `${folder} holds models of another build or in another light. Take a new folder.`,
     );
   return found;
-}
-
-async function writeRecord(folder: string, record: ModelRecord): Promise<void> {
-  const path = join(folder, MODELS);
-  await writeFile(`${path}.tmp`, `${JSON.stringify(record, null, 2)}\n`);
-  await rename(`${path}.tmp`, path);
 }
 
 function isDone(record: ModelRecord, subject: Subject): boolean {
