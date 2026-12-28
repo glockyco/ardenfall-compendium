@@ -28,6 +28,8 @@ export interface Crossing {
 const MIDDLE = 20;
 /** Quests name a spot without a size, or one of a few centimetres. In metres. */
 const CLOSE = 3;
+/** Whoever opens a chest also takes what lies this close to it, sideways and up or down. In metres. */
+const BESIDE = { aside: 1.5, up: 0.5 };
 
 /**
  * What the export proves about where a player gets and what they can have. It is computed once for a build.
@@ -137,6 +139,12 @@ export class Evidence {
       // Whoever was there knows it better than the ground.
       this.#spots.set(row.position, reachable("Someone got there in the running game."));
     }
+    for (const [position, { row, way, door }] of this.#besideChests(fitting)) {
+      this.#told.set(position, way);
+      if (door !== null) this.#played.set(position, door);
+      solver.rule(spotKey(position), fact(spotKey(row.position)));
+      this.#spots.set(position, reachable("It lies beside a chest that someone opened."));
+    }
     // Something that no list, shop or quest names has no way to it that we know.
     for (const { id } of snapshot.items)
       if (!solver.isDecided(itemKey(id))) solver.rule(itemKey(id), unread(NO_SOURCE));
@@ -160,6 +168,23 @@ export class Evidence {
       ...passage,
       reach: allOf(this.reachOf(all(passage.at, passage.need)), this.#beyond(passage.to)),
     }));
+  }
+
+  /**
+   * The loose things beside a chest that someone opened, each with that play. A chest on a ledge has no ground of its
+   * own, so the export can't tell that they lie on the same ledge.
+   */
+  #besideChests(fitting: Plays["fitting"]): [Position, Plays["fitting"][number]][] {
+    const opened = fitting.filter(({ kind, shows }) => kind === "container" && shows === "thing");
+    const played = new Set(fitting.map(({ row }) => row.position));
+    return this.loaded.snapshot.placedItems.flatMap(({ position }) => {
+      if (played.has(position)) return [];
+      const chest = opened.find(({ row: { position: at } }) => {
+        if (at.map.id !== position.map.id || Math.abs(at.y - position.y) > BESIDE.up) return false;
+        return Math.hypot(at.x - position.x, at.z - position.z) <= BESIDE.aside;
+      });
+      return chest === undefined ? [] : [[position, chest]];
+    });
   }
 
   /** The class of anything that a need can say. */

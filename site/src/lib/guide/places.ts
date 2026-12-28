@@ -254,7 +254,7 @@ export const places: Record<string, PlaceText> = {
       "2672,-893":
         'Dropped by the Treasured Ogobi, which looks like a chest on the way to the exit. Throw one of the poison potions at the vent in Bisawa to unblock it for "Between a rock and a hard place"',
       "2676,-909":
-        "In a chest high above the exit to Bisawa. Stand below it and drink a Potion of Standard Levitation to fly up",
+        "In and beside a chest high above the exit to Bisawa. Stand below it and drink a Potion of Standard Levitation to fly up",
       "2706,-893": "At the exit to Bisawa",
     },
   },

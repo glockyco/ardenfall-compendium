@@ -14,8 +14,8 @@ import {
 } from "../../src/reach/plays.ts";
 import { DEMO_PRODUCT_NAME, PUBLIC_BUILDS } from "../../src/snapshot/identity.ts";
 import { indexSnapshot, type LoadedSnapshot } from "../../src/snapshot/load.ts";
-import { at, container, door, lock, part, sceneSwitch, WORLD } from "../publish/support.ts";
-import { check, floors, quest, snapshotOf } from "../snapshot/support.ts";
+import { at, container, door, lock, part, placed, sceneSwitch, WORLD } from "../publish/support.ts";
+import { check, floors, item, quest, snapshotOf } from "../snapshot/support.ts";
 
 // A chest on an island, to which no ground leads from where a new character starts.
 
@@ -112,6 +112,32 @@ describe("a record that names the only way", () => {
     const evidence = new Evidence(high, fitPlays(high, [record]));
     expect(evidence.at({ ...row.position, y: 0 }).kind).toBe("reachable");
     expect(evidence.wayThereOf(row.position)).toEqual(flight);
+  });
+
+  test("counts for loose things on the ledge of an opened chest, and not for those farther away", () => {
+    const ledge = { ...at(500), y: 17 };
+    const loose = { onLedge: at(501), below: at(500), farther: at(503) };
+    const high = world(
+      { position: ledge },
+      {
+        grounds: [floors("outside", [-10, -10, 20, 10])],
+        items: [item("ring")],
+        placedItems: [
+          placed("ring", { id: "onLedge", position: { ...loose.onLedge, y: 17.2 } }),
+          placed("ring", { id: "below", position: { ...loose.below, y: 15 } }),
+          placed("ring", { id: "farther", position: { ...loose.farther, y: 17 } }),
+        ],
+      },
+    );
+    const evidenceOf = (shows: PlayRecord["shows"]) =>
+      new Evidence(high, fitPlays(high, [{ ...played(high, shows), way: flight }]));
+    const [opened, seen] = [evidenceOf("thing"), evidenceOf("ground")];
+    const onLedge = high.rows.placedItem.get("onLedge")!.position;
+    expect(opened.of("placedItem", "onLedge").kind).toBe("reachable");
+    expect(opened.wayThereOf(onLedge)).toEqual(flight);
+    expect(opened.of("placedItem", "below").kind).toBe("unconfirmed");
+    expect(opened.of("placedItem", "farther").kind).toBe("unconfirmed");
+    expect(seen.of("placedItem", "onLedge").kind).toBe("unconfirmed");
   });
 
   test("tells it for a thing that also lies beside ground to which nobody gets", () => {
