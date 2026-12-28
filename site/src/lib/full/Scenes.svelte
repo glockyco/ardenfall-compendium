@@ -56,8 +56,10 @@
   }
   button {
     display: flex;
-    flex: none;
+    /* Each line fills the width of the map. */
+    flex: auto;
     align-items: center;
+    justify-content: center;
     gap: var(--space-1);
     min-height: 2.75rem;
     padding: 0 var(--space-3);
