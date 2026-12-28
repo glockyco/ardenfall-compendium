@@ -40,6 +40,8 @@ export interface PlaceText {
   };
   /** What a quest needs from here, by the address of the item. */
   things?: Record<string, string>;
+  /** What players come to a merchant for although it fills no shelf: an item for each of them, by address. */
+  goods?: Record<string, string>;
   /** What helps a player there and is no item. */
   helps?: Titled<{
     id: string;
@@ -76,7 +78,7 @@ export const places: Record<string, PlaceText> = {
       "Between a rock and a hard place":
         "Talk to Iago the Old, who is in front of his house from {hours}. He sends you to Hermit Yogek in Sinang Hollow.",
       "A Lantern for the Sea":
-        "Talk to Chasa, who is on the beach until midnight. From {hours} she sits by the campfire. After the quest you can sleep in her house for free.",
+        "Talk to Chasa, who is on the beach until midnight. From {hours} she sits by the campfire. If you make a wish at the end, you can sleep in her house for free.",
     },
     houses: [
       {
@@ -122,7 +124,7 @@ export const places: Record<string, PlaceText> = {
   "sinang-hollow": {
     intro: [
       "A coral forest north of Bisawa.",
-      'Hermit Yogek, whom you need for most endings of "Between a rock and a hard place", has his camp here.',
+      'Hermit Yogek has his camp here. You need him for three of the five endings of "Between a rock and a hard place".',
       'The entrance to the Bubbledew Cavern, where you get the jellyfish for "A Lantern for the Sea", is at the western edge.',
     ],
     near: ["bisawa", "bubbledew-cavern"],
@@ -132,6 +134,7 @@ export const places: Record<string, PlaceText> = {
       "vine-of-chaos":
         "Needed for A Chaotic End. It grows in the red grass at the north end, where a Kimashi guards it.",
     },
+    goods: { gekki: "lockpick" },
     spots: {
       "-243,-1029": "In a chest at Yogek's camp",
       "-212,-973": "In a chest in the flooded cave below the pond",
@@ -139,16 +142,14 @@ export const places: Record<string, PlaceText> = {
       "-279,-978":
         "In a chest near the Bubbledew Cavern, behind a Heavy Board. You need Strength 5 to shove it away",
       "-241,-1000":
-        "In the Sun Kissed Chest, on a floating rock high above the ground. Drink a Potion of Standard Levitation below the rock and fly up",
+        "In the Sun Kissed Chest, on a floating rock high above the ground. Drink a Potion of Standard Levitation below the rock and fly up. The Treasured Ogobi drops four of them, and you need all four for Island Hopper unless you take the bubble to the first island",
       "-247,-1022": "In two crates at Yogek's camp",
       "-245,-1027": "At Yogek's camp",
       "-265,-1022": "West of Yogek's camp",
     },
   },
   "bubbledew-cavern": {
-    intro: [
-      "This is where you get the jellyfish for A Lantern for the Sea. The creatures here are much stronger than the ones in the first cave.",
-    ],
+    intro: ["This is where you get the jellyfish for A Lantern for the Sea."],
     things: {
       "glowing-cave-jellyfish": "In the pool at the lowest point of the cave, on the west side.",
     },
@@ -194,7 +195,7 @@ export const places: Record<string, PlaceText> = {
         {
           id: "mist",
           name: "Glowing red sparks",
-          line: "Restores about 50 health each time you step into it.",
+          line: "Restore about 50 health each time you step into them.",
           at: [
             [2601.9, 33.9, -782],
             [2606.3, 35.6, -884.1],
@@ -267,7 +268,7 @@ export const islands: Island[] = [
     name: "Northeast island",
     picture: "places/floating-islands/northeast",
     alt: "A Coratiba stands among ruins on the northeast island, with a bubble beside its edge",
-    up: "Take a bubble from the vent in Bisawa, or fly up from the beach.",
+    up: "Take a bubble from the vent in Bisawa after you unblock it, or fly up from the beach.",
   },
   {
     id: "southwest",

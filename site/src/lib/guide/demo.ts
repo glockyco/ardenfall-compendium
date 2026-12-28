@@ -16,8 +16,6 @@ export interface Finds {
   /** The potions behind the entrance of the cave, and those in the barrel at its exit. */
   potions: string;
   barrelPotions: string;
-  /** The health of the Treasured Ogobi. */
-  ogobiHealth: string;
   scrolls: string;
   lockpicks: string;
   /** The skill that the Old Shortbow needs for its full damage. */
@@ -40,9 +38,7 @@ export interface Finds {
   /** Where the most money lies: on the skeleton on one island and in the monster on another. */
   skeletonMoney: string;
   ogobiMoney: string;
-  lockpick: string;
-  /** The backpack that Hiamo sells, and how much more one can carry with the one that lies in a cave. */
-  backpack: string;
+  /** How much more one can carry with the backpack that a player finds in a cave. */
   backpackWeight: string;
 }
 
@@ -89,6 +85,7 @@ export const links: Record<string, string> = {
   "stolen things": "/game-mechanics#stolen",
   "Rusted Katana": "/items/rusted-katana",
   "Potion of Lesser Restore Health": "/items/potion-of-restore-health",
+  "Scroll of Charming": "/items/scroll-of-charming",
   "Potions of Lesser Restore Health": "/items/potion-of-restore-health",
   "Katsowa Coastal Cavern": "/places/katsowa-coastal-cavern",
   "Wounded Looter": "/people/wounded-looter",
@@ -133,7 +130,7 @@ export function partsOf(n: Finds): Part[] {
       portrait: { name: "demo-gekki", alt: "Gekki, a man with horns and a green shirt" },
       text: [
         "You wake up on a beach after a shipwreck. Talk to Gekki at the campfire before you leave, because he only opens his shop in Sinang Hollow after that. He sells lockpicks there and is the only merchant who buys stolen things.",
-        `Gekki's Cache, a little north of the fire, contains a Potion of Lesser Restore Health and ${n.cacheMoney} Diyuul.`,
+        `Gekki's Cache, a little north of the fire, contains a Potion of Lesser Restore Health, a Scroll of Charming and ${n.cacheMoney} Diyuul.`,
         "Just east of the camp, vines block the entrance to a cave. Pick up the Rusted Katana in front of them and cut the vines with it.",
       ],
     },
@@ -148,7 +145,7 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       text: [
-        "The Katsowa Coastal Cavern connects the beach with Bisawa. Nothing in it belongs to anyone, so you can take whatever you find. If you get hurt, step into the glowing red sparks near the Wounded Looter to heal. If a creature is too strong for you, run. Most of them stop chasing you once you are more than 20 m away.",
+        "The Katsowa Coastal Cavern connects the beach with Bisawa. Nothing in it belongs to anyone, so you can take whatever you find. If you get hurt, step into the glowing red sparks near the Wounded Looter to heal. Most creatures stop chasing you once you are more than 20 m away.",
       ],
       sections: [
         {
@@ -205,14 +202,15 @@ export function partsOf(n: Finds): Part[] {
           title: "Treasured Ogobi",
           spot: { inside: CAVE, x: 2672, y: -893, height: 34 },
           text: [
-            `The chest on the way to the exit is really a Treasured Ogobi. With ${n.ogobiHealth} health it is by far the toughest enemy in this cave, but it drops the potions that you need for the floating islands. You can leave it alone for now and come back when you are stronger.`,
+            "The chest on the way to the exit is really a Treasured Ogobi. It drops the potions that you need for the floating islands.",
           ],
         },
         {
           title: "The exit",
           spot: { inside: CAVE, x: 2706, y: -893, height: 43 },
           text: [
-            `The Rusted Greataxe at the exit is the strongest weapon you can use this early. It deals ${n.greataxe} damage, compared to ${n.katana} for the katana. There are also ${n.barrelPotions} health potions in the barrel here.`,
+            `The Rusted Greataxe at the exit needs no skill and deals ${n.greataxe} damage, compared to ${n.katana} for the katana. There are also ${n.barrelPotions} health potions in the barrel here.`,
+            "You get the achievement Civilization At Last when you arrive in Bisawa.",
           ],
         },
       ],
@@ -229,7 +227,7 @@ export function partsOf(n: Finds): Part[] {
       text: [
         `Hiamo runs a stall on the deck from ${n.hours.stall}. She always has Potions of Lesser Restore Health for ${n.potion} Diyuul, while most of her other goods change from day to day.`,
         `Zoa heals you completely for ${n.heal} Diyuul. If you make a wish at the end of Chasa's quest, you can also sleep in her house for free, which restores your health as well.`,
-        "If you carry too much, you can store things in the Public Storage Chest on the deck.",
+        `If you carry too much, you can store things in the Public Storage Chest on the deck. A Scrap Leather Backpack in the Bubbledew Cavern raises your carry weight by ${n.backpackWeight}.`,
       ],
       sections: [
         {
@@ -237,7 +235,6 @@ export function partsOf(n: Finds): Part[] {
           text: [
             `The floating islands have the most money in the Demo: ${n.skeletonMoney} Diyuul on a skeleton on the southwest island, and ${n.ogobiMoney} from the Overburdened Treasured Ogobi on the southeast island.`,
             "Until you can get there, you can sell your loot to Hiamo and Gekki. Gekki pays twice as much for light and heavy armor, scrolls, slates, staves and backpacks, and he is the only one who buys stolen things. For most other items both pay the same, but Hiamo has more money.",
-            `Gekki sells lockpicks for ${n.lockpick} Diyuul each. If you need to carry more, you can find a Scrap Leather Backpack in the Bubbledew Cavern, which raises your carry weight by ${n.backpackWeight}. The backpack in Hiamo's shop costs ${n.backpack} Diyuul.`,
             `After three of the five endings, Iago the Old pays you ${n.iago} if you ask for a reward. This takes Speech 5 or the Capitalist trait.`,
           ],
           more: [
@@ -289,7 +286,7 @@ export function partsOf(n: Finds): Part[] {
       ],
       more: [
         { name: "Island Hopper", href: "/achievements/island-hopper" },
-        { name: "Loot, enemies and the way down", href: islandsPath },
+        { name: "Floating islands", href: islandsPath },
       ],
     },
     {
