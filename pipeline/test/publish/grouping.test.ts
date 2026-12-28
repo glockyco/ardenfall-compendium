@@ -82,11 +82,11 @@ describe("versions", () => {
   });
 
   test("versions that differ in their seconds are told apart by them alone", () => {
-    const both = [30, 15].map((seconds) =>
-      potion(`p${seconds}`, "Potion of Slowfall", `Fall slowly for ${seconds} seconds.`, [
-        applied("fall", 1, seconds),
-      ]),
-    );
+    const both = [30, 15].map((seconds) => {
+      const made = potion(`p${seconds}`, "Potion of Slowfall", `Fall slowly for ${seconds} seconds.`, [applied("fall", 1, seconds)]); // prettier-ignore
+      // What they cost says less than what they do.
+      return { ...made, row: { ...made.row, value: seconds / 3 } };
+    });
     const published = publish({
       items: both.map(({ row }) => row),
       effects: [effect("fall")],
