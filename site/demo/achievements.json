@@ -621,7 +621,7 @@
               },
               {
                 "mark": null,
-                "text": "The Potion of Supreme Speed only lasts 60 seconds, so don't stop on the islands.",
+                "text": "The Potion of Supreme Speed only lasts 60 seconds. If you want to look around on an island, drink another one before you fly on.",
                 "links": [
                   {
                     "text": "Potion of Supreme Speed",
@@ -1117,7 +1117,7 @@
       "address": "a-serene-end",
       "name": "A Serene End",
       "key": "BEAST_ENDING_FREED",
-      "action": "Mix in the Blossom of Serenity",
+      "action": "Mix the Blossom of Serenity into Yogek's mixture",
       "explained": "quests/between-a-rock-and-a-hard-place#serene-end",
       "guide": null
     },
@@ -1126,7 +1126,7 @@
       "address": "a-mysterious-end",
       "name": "A Mysterious End",
       "key": "BEAST_ENDING_SHRUNK",
-      "action": "Mix in the Mysterious Flower",
+      "action": "Mix the Mysterious Flower into Yogek's mixture",
       "explained": "quests/between-a-rock-and-a-hard-place#mysterious-end",
       "guide": null
     },
@@ -1135,7 +1135,7 @@
       "address": "a-chaotic-end",
       "name": "A Chaotic End",
       "key": "BEAST_ENDING_EXPLODED",
-      "action": "Mix in the Vine of Chaos",
+      "action": "Mix the Vine of Chaos into Yogek's mixture",
       "explained": "quests/between-a-rock-and-a-hard-place#chaotic-end",
       "guide": null
     },

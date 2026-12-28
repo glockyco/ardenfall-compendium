@@ -26,7 +26,7 @@
     "behind": null,
     "way": {
       "text": "The chest is under water, right below the Glowing Cave Jellyfish.",
-      "items": ["60fa4578df2c1cd479bf48c1d850b9ba.11400000"]
+      "items": []
     },
     "did": "Dived from the ground beside the Glowing Cave Jellyfish to the chest in 1.5 seconds, opened it without a key, found the Amulet of The Delver in it and swam back in 1.2 seconds without damage. The walk to the jellyfish wasn't tried.",
     "on": "2026-12-27",

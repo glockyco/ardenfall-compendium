@@ -758,12 +758,7 @@
               "kind": "way",
               "text": "The chest is under water, right below the Glowing Cave Jellyfish.",
               "short": "The chest is under water, right below the Glowing Cave Jellyfish",
-              "items": [
-                {
-                  "name": "Glowing Cave Jellyfish",
-                  "address": "glowing-cave-jellyfish"
-                }
-              ],
+              "items": [],
               "factions": [],
               "quests": [],
               "people": []

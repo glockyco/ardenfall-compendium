@@ -11,7 +11,7 @@ import { fingerprintOf, PLAYABLE_KINDS, type PlayableKind } from "./fingerprint.
 export interface WayThere {
   /** Whole sentences, such as "Fly there with a Potion of Flight.". */
   readonly text: string;
-  /** The ids of the items that the text names. */
+  /** The ids of the items that a player uses up on the way. What the text only names for direction stays out. */
   readonly items: readonly string[];
 }
 

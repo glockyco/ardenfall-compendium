@@ -10,9 +10,9 @@ The Demo has twelve achievements, and one character can get all of them. <!-- T:
 - **A Gift to the Sea** <!-- key: JELLYFISH_ENDING_GIFT --> <!-- in: quests/a-lantern-for-the-sea#a-gift-to-the-sea --> Make a wish with Chasa's boat <!-- rule of "achivements" #19: A Lantern for the Sea -->
 - **Island Hopper** <!-- key: VISIT_ALL_ISLANDS --> Visit the four floating islands <!-- rule of "achivements" #29: IslandCount -->
 - **Rule Breaker** <!-- key: GO_AROUND --> Swim around the Giant Creature <!-- rule of "Between a rock and a hard place" #75: giveAchievement GO_AROUND -->
-- **A Serene End** <!-- key: BEAST_ENDING_FREED --> <!-- in: quests/between-a-rock-and-a-hard-place#serene-end --> Mix in the Blossom of Serenity <!-- rule of "achivements" #8: OgobiFreed -->
-- **A Mysterious End** <!-- key: BEAST_ENDING_SHRUNK --> <!-- in: quests/between-a-rock-and-a-hard-place#mysterious-end --> Mix in the Mysterious Flower <!-- rule of "achivements" #11: OgobiShrunk -->
-- **A Chaotic End** <!-- key: BEAST_ENDING_EXPLODED --> <!-- in: quests/between-a-rock-and-a-hard-place#chaotic-end --> Mix in the Vine of Chaos <!-- rule of "achivements" #5: OgobiExploded -->
+- **A Serene End** <!-- key: BEAST_ENDING_FREED --> <!-- in: quests/between-a-rock-and-a-hard-place#serene-end --> Mix the Blossom of Serenity into Yogek's mixture <!-- rule of "achivements" #8: OgobiFreed -->
+- **A Mysterious End** <!-- key: BEAST_ENDING_SHRUNK --> <!-- in: quests/between-a-rock-and-a-hard-place#mysterious-end --> Mix the Mysterious Flower into Yogek's mixture <!-- rule of "achivements" #11: OgobiShrunk -->
+- **A Chaotic End** <!-- key: BEAST_ENDING_EXPLODED --> <!-- in: quests/between-a-rock-and-a-hard-place#chaotic-end --> Mix the Vine of Chaos into Yogek's mixture <!-- rule of "achivements" #5: OgobiExploded -->
 - **A Crushing End** <!-- key: BEAST_ENDING_CRUSHED --> <!-- in: quests/between-a-rock-and-a-hard-place#crushing-end --> Break the beam in the food store <!-- rule of "achivements" #17: Collapsed -->
 - **A Violent End** <!-- key: BEAST_ENDING_SLAUGHTERED --> <!-- in: quests/between-a-rock-and-a-hard-place#violent-end --> Attack the Giant Creature <!-- rule of "achivements" #14: OgobiKilledTown -->
 - **Well Trained** <!-- key: LEVEL_TO_3 --> Reach level 3 <!-- rule of "achivements" #3: giveAchievement LEVEL_TO_3 -->
