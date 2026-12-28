@@ -1,11 +1,19 @@
 import { effectGroups, effectLinks } from "../guide/effects.ts";
-import { creatures, items, spells, states } from "./documents.server.ts";
+import {
+  creatures,
+  itemAt,
+  items,
+  people,
+  placeDocuments,
+  spells,
+  states,
+} from "./documents.server.ts";
 import { linked } from "./links.ts";
 import { iconUrl } from "./pictures.ts";
 import { sure } from "./rules.server.ts";
 
 const NAMES = Object.entries(effectLinks).map(([name, href]) => ({ name, href }));
-const pages = { items, creatures, spells };
+const pages = { items, creatures, spells, people, places: placeDocuments };
 /** The effects with their icons, in the groups of `effects.ts`. Stops the build when a text names what the Demo no longer has. */
 export function shownEffects() {
   for (const { href } of NAMES) {
@@ -16,10 +24,12 @@ export function shownEffects() {
   return effectGroups.map(({ id, title, effects }) => ({
     id,
     title,
-    effects: effects.map(({ id: effect, name, text }) => ({
+    effects: effects.map(({ id: effect, name, text, iconOf }) => ({
       id: effect,
       name,
-      look: iconUrl(sure(states.get(name), `the effect ${name}`).icon),
+      look: iconUrl(
+        sure(iconOf ? itemAt(iconOf).icon : states.get(name)?.icon, `the icon of ${name}`),
+      ),
       pieces: linked(text, NAMES),
     })),
   }));

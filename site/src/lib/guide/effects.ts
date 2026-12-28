@@ -7,6 +7,8 @@ export interface Effect {
   /** As the game calls it on the screen, and in `effects.json`, which holds its icon. */
   name: string;
   text: string;
+  /** A potion with the same effect, whose icon stands for it. Only for one that `effects.json` lacks. */
+  iconOf?: string;
 }
 export const effectGroups: readonly { id: string; title: string; effects: readonly Effect[] }[] = [
   {
@@ -38,6 +40,33 @@ export const effectGroups: readonly { id: string; title: string; effects: readon
         name: "Bubble Dew",
         text: "A weather that makes you take 1% less physical damage.",
       },
+      {
+        id: "on-fire",
+        name: "Fire",
+        text: "A campfire sets you on fire. You take 5 damage per second until 4 seconds after you leave it, or until you get wet.",
+      },
+      {
+        id: "slowed",
+        name: "Frost",
+        text: "Sacks hang from the ceiling of the Katsowa Coastal Cavern. If one bursts within 3 m of you, you move at half speed for 6 seconds.",
+      },
+      {
+        id: "speed-effect",
+        name: "Speed",
+        iconOf: "potion-of-speed",
+        text: "You move faster for 12 seconds after you step into the glowing sparks beside the Ogobi statue in the Katsowa Coastal Cavern.",
+      },
+      {
+        id: "jump-effect",
+        name: "Jump",
+        iconOf: "potion-of-jump",
+        text: "You jump higher for 10 seconds after you step into the glowing sparks in the Bubbledew Cavern.",
+      },
+      {
+        id: "well-rested",
+        name: "Well Rested",
+        text: "You slept in Chasa's house. For 36 minutes, you get only 1% of all XP, so a Hollow Horn gives 1 XP instead of 10.",
+      },
     ],
   },
   {
@@ -67,7 +96,7 @@ export const effectGroups: readonly { id: string; title: string; effects: readon
       {
         id: "shock",
         name: "Shock",
-        text: "Deals damage over time. Shock Bolt, Shock Wave and weapons with Shock cause it.",
+        text: "Deals damage over time, and more of it if the enemy is wet. Shock Bolt, Shock Wave and weapons with Shock cause it.",
       },
       {
         id: "poison",
@@ -85,6 +114,10 @@ export const effectGroups: readonly { id: string; title: string; effects: readon
 
 /** What their texts name, by the page that it leads to. */
 export const effectLinks: Readonly<Record<string, string>> = {
+  "Katsowa Coastal Cavern": "/places/katsowa-coastal-cavern",
+  "Bubbledew Cavern": "/places/bubbledew-cavern",
+  Chasa: "/people/chasa",
+  "Hollow Horn": "/creatures/hollow-horn",
   "Red Ogobis": "/creatures/red-ogobi",
   "Treasured Ogobis": "/creatures/treasured-ogobi",
   "Shell Throwing Blade": "/items/shell-throwing-blade",
