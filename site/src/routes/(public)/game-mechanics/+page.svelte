@@ -19,7 +19,7 @@
 </script>
 
 <Head
-  title={titled(title)}
+  title={titled(`${title} and controls`)}
   description="How to heal, block, pick locks, cast spells, get rid of a bounty and trade in the Ardenfall Demo, with all controls."
   path={rulesRoute}
 />

@@ -570,6 +570,8 @@ export function creatureAt(address: string) {
     address,
     name: creature.name,
     opening: openingOf(creature),
+    /** All of them in one line, for search results. */
+    numbers: numbersOf(creature),
     unconfirmed: creature.unconfirmed,
     /** The whole creature in front of nothing. */
     figure,

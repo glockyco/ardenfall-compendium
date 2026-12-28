@@ -55,7 +55,7 @@
 
 <Head
   title={titled(data.name)}
-  description={described(textOf(data.opening))}
+  description={described([textOf(data.opening), `${data.numbers}.`].join(" ").trim())}
   path="/creatures/{data.address}"
 />
 

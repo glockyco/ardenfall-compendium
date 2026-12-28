@@ -7,7 +7,7 @@
 </script>
 
 <Head
-  title={titled("Map")}
+  title={titled("Interactive map")}
   description="Places, quests, shops, creatures and items of {game} on one map."
   path="/map"
 />

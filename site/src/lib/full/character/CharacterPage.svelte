@@ -89,7 +89,7 @@
 </script>
 
 <Head
-  title={titled("Character")}
+  title={titled("Character creation, attributes and skills")}
   description={described(
     `At character creation you have ${data.points.count} points to spend on attributes. ${data.rises.skills}`,
   )}

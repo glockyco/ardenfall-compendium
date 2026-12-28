@@ -106,7 +106,9 @@
 </script>
 
 <Head
-  title={titled(data.name)}
+  title={titled(
+    endings.length > 2 ? `${data.name}: all ${endings.length} endings` : `${data.name} walkthrough`,
+  )}
   description="Walkthrough for the quest {data.name} in {game}. {textOf(inOne(guide.intro))}"
   {path}
 />
