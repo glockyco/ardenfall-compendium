@@ -92,7 +92,7 @@
 
 <Head
   title={titled(title)}
-  description="You wake up on a beach after a shipwreck. Talk to Gekki, pick up the Rusted Katana and go through the Katsowa Coastal Cavern to Bisawa."
+  description="The Ardenfall Demo begins with a shipwreck. Talk to Gekki on the beach, pick up the Rusted Katana and go through the Katsowa Coastal Cavern to Bisawa."
   path={demoRoute}
 />
 

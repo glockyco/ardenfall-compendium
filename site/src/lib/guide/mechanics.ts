@@ -253,7 +253,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "pickpocketing",
           title: "Pickpocketing",
-          text: "Crouch behind someone to pickpocket them. You have a better chance with more Thievery, but in the Demo a worse one with more Agility. Heavy and valuable items are harder to steal, and so is anything from people of a high level.",
+          text: "Crouch behind someone to pickpocket them. You have a better chance with more Thievery, but in the Demo a worse one with more Agility. The chance is also lower for heavy or valuable items and for people of a high level.",
         },
       ],
     },
