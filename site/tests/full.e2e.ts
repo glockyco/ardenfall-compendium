@@ -467,31 +467,37 @@ mapTest("a phone reaches the map from every part of a long page", async ({ page 
   expect(await page.evaluate(() => scrollY)).toBe(0);
 });
 
-mapTest("a phone opens the map over the page, and Back returns to the row", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 640 });
-  const map = page.getByRole("dialog");
-  const mark = page.getByRole("button", { name: /^Show .* on the map$/ }).first();
-  // One page of each kind with a map.
-  for (const address of [
-    potion,
-    "/people/merla-thistlewick",
-    "/creatures/snorfblatt",
-    "/spells/glimmerbolt",
-    "/places/zorbleton",
-    "/quests/the-missing-teapot",
-  ]) {
+const overPage = (page: Page) => page.getByRole("dialog");
+const firstMark = (page: Page) =>
+  page.getByRole("button", { name: /^Show .* on the map$/ }).first();
+// One page of each kind with a map.
+for (const address of [
+  potion,
+  "/people/merla-thistlewick",
+  "/creatures/snorfblatt",
+  "/spells/glimmerbolt",
+  "/places/zorbleton",
+  "/quests/the-missing-teapot",
+])
+  mapTest(`a phone opens the map over ${address}, and leaves it at the row`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 640 });
     await page.goto(address);
+    const mark = firstMark(page);
     await mark.click();
-    await expect(map.getByRole("button", { name: "Zoom in" }), address).toBeInViewport();
+    await expect(overPage(page).getByRole("button", { name: "Zoom in" })).toBeInViewport();
     await page.keyboard.press("Escape");
-    await expect(map).toHaveCount(0);
+    await expect(overPage(page)).toHaveCount(0);
     await expect(mark).toBeFocused();
     await expect(mark).toBeInViewport();
-  }
+  });
+mapTest("Back closes the map over a page and returns to the row", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 640 });
   await page.goto(potion);
+  const mark = firstMark(page);
   await mark.click();
+  await expect(overPage(page)).toBeVisible();
   await page.goBack();
-  await expect(map).toHaveCount(0);
+  await expect(overPage(page)).toHaveCount(0);
   await expect(page).toHaveURL(new RegExp(`${potion}$`));
   await expect(mark).toBeInViewport();
 });

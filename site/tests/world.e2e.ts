@@ -240,16 +240,15 @@ mapTest("unconfirmed marks show on demand and say why", async ({ page }) => {
 });
 
 mapTest("the map can't be lost, and one button shows all of it", async ({ page }) => {
-  await open(page, closer);
-  const box = (await map(page).boundingBox())!;
-  for (let time = 0; time < 5; time++) {
-    await page.mouse.move(box.x + 200, box.y + box.height - 100);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width - 60, box.y + 90, { steps: 4 });
-    await page.mouse.up();
-  }
-  // The five drags are longer than the land is wide, but its edge still stands in the middle.
   const land = (await (await page.request.get("/map/map.json")).json()) as WorldMap;
+  // In the south-west, so near the edge that one drag leads beyond it.
+  await open(page, `at=${Math.round(land.west) + 100},${Math.round(land.south) + 60},1`);
+  const box = (await map(page).boundingBox())!;
+  await page.mouse.move(box.x + 200, box.y + box.height - 100);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width - 60, box.y + 90, { steps: 4 });
+  await page.mouse.up();
+  // The edge of the land still stands in the middle.
   await expect.poll(() => Math.round(viewOf(page).x)).toBe(Math.round(land.west));
   expect(viewOf(page).z).toBeGreaterThanOrEqual(Math.round(land.south));
   await page.getByRole("button", { name: "Show the whole map" }).click();
@@ -293,8 +292,20 @@ mapTest(
     await expect(page.getByRole("application", { name: "Map of Ardenfall" })).toBeVisible();
     await expect(caption(page)).toHaveText(cellar);
     await expect.poll(() => new URL(page.url()).search).toBe(before);
+  },
+);
+
+mapTest(
+  "Forward leads into an interior again, and the button from there to its mark",
+  async ({ page }) => {
+    await open(page, `show=interiors&${closer}&mark=interiors/zorbleton-cellar`);
+    await way(page, `Map of ${cellar}`).click();
+    const inside = page.getByRole("application", { name: `Map of ${cellar}` });
+    await expect(inside).toBeVisible();
+    await page.goBack();
+    await expect(caption(page)).toHaveText(cellar);
     await page.goForward();
-    await expect(caption(page)).toHaveText("Zorbleton");
+    await expect(inside).toBeVisible();
     await page.getByRole("button", { name: "World map", exact: true }).click();
     await expect(page.getByRole("application", { name: "Map of Ardenfall" })).toBeVisible();
     await expect(caption(page)).toHaveText(cellar);

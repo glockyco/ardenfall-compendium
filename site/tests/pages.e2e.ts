@@ -48,15 +48,26 @@ test("a result opens the fold that it leads to, and an empty search offers other
     await expect(search.locator(`a[href="${href}"]`)).toBeVisible();
 });
 
-test("reduced motion keeps the fades and drops what travels, grows or never ends", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const path of ["/", guidePath, "/people"]) {
+for (const path of ["/", guidePath, "/people"])
+  test(`reduced motion keeps the fades of ${path} and drops what travels, grows or never ends`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
-    // Point at everything that answers, and open what folds, so that every movement has its chance.
-    for (const part of await page.locator("a:visible, button:visible").all())
-      await part.hover({ force: true, timeout: 1000 }).catch(() => undefined);
+    // Points at one of each kind that answers, and opens what folds, so that every movement has its chance. Things of
+    // one kind share their classes, and those around them.
+    const parts = page.locator("a:visible, button:visible");
+    const firsts = await parts.evaluateAll((all) => {
+      const kindOf = (part: Element) => [part, part.parentElement!, part.parentElement!.parentElement!].map(({ tagName, classList }) => `${tagName} ${[...classList].join(" ")}`).join(" < "); // prettier-ignore
+      const kinds = all.map(kindOf);
+      return kinds.flatMap((kind, at) => (kinds.indexOf(kind) === at ? [at] : []));
+    });
+    expect(firsts.length).toBeGreaterThan(5);
+    for (const at of firsts)
+      await parts
+        .nth(at)
+        .hover({ force: true, timeout: 1000 })
+        .catch(() => undefined);
     const moves = await page.evaluate(async () => {
       document.querySelectorAll("details").forEach((part) => (part.open = true));
       await new Promise((done) => requestAnimationFrame(done));
@@ -78,9 +89,8 @@ test("reduced motion keeps the fades and drops what travels, grows or never ends
           : [];
       });
     });
-    expect(moves, path).toEqual([]);
-  }
-});
+    expect(moves).toEqual([]);
+  });
 
 test("home leads to the search and the map", async ({ page }) => {
   await page.goto("/");
