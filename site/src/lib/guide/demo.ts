@@ -148,7 +148,7 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       text: [
-        "The Katsowa Coastal Cavern connects the beach with Bisawa. Nothing in it belongs to anyone, so you can take whatever you find. If you get hurt, step into the glowing red sparks to heal.",
+        "The Katsowa Coastal Cavern connects the beach with Bisawa. Nothing in it belongs to anyone, so you can take whatever you find. If you get hurt, step into the glowing red sparks near the Wounded Looter to heal. If a creature is too strong for you, run. Most of them stop chasing you once you are more than 20 m away.",
       ],
       sections: [
         {

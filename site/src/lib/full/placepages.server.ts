@@ -95,7 +95,7 @@ function ground(place: PlaceDocument): GroundData {
   const [things, loot, help] = [errandsIn(place), lootOf(place), isInside ? [] : helpIn(place)];
   const shelf = (id: string, title: string, rows: PlaceRow[]): Shelf[] => rows.length > 0 ? [{ id, title, rows }] : []; // prettier-ignore
   const { helps: told, loot: lootTitle = "Loot", door, before } = textAbout(address)!;
-  const helps = (told?.rows ?? []).map(({ id, name, line, at }): PlaceRow => ({ id, kind: "plants", name, lines: [written(line)], spots: at.map(([x, y, z]) => ({ x, y, z, inside: address })) })); // prettier-ignore
+  const helps = (told?.rows ?? []).map(({ id, name, line, at }): PlaceRow => ({ id, kind: "places", name, lines: [written(line)], spots: at.map(([x, y, z]) => ({ x, y, z, inside: address })) })); // prettier-ignore
   const beside = [
     ...(door ? [doorShelf(place, door)] : []),
     ...shelf("quests", "For quests", things),
@@ -160,7 +160,7 @@ function islandsPage(): IslandsData {
     insides: [],
     near: [],
     facts: [
-      { label: "Northeast island", value: to("A bubble from the vent in Bisawa", [["vent", `${guidePath}#vent`]]) }, // prettier-ignore
+      { label: "Northeast island", value: to("A bubble from the vent in Bisawa, after you unblock it", [["unblock it", `${guidePath}#vent`]]) }, // prettier-ignore
       { label: "The other three", value: to("1 Potion of Supreme Speed and 3 of Standard Levitation", [["Potion of Supreme Speed", "/items/potion-of-speed"], ["Standard Levitation", "/items/potion-of-levitation"]]) }, // prettier-ignore
       { label: "Who drops the potions", value: to("The Treasured Ogobi in the first cave", [["Treasured Ogobi", "/creatures/treasured-ogobi"], ["first cave", "/places/katsowa-coastal-cavern"]]) }, // prettier-ignore
       { label: "The flight step by step", value: to("Island Hopper", [["Island Hopper", "/achievements/island-hopper"]]) }, // prettier-ignore

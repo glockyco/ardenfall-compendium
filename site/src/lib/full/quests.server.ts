@@ -367,7 +367,7 @@ function castOf({ starts, steps, guide }: QuestDocument): PlaceCard[] {
 /** People and creatures apart, because a player talks to some and fights the others. */
 const groupsOf = (cards: readonly PlaceCard[]): Group[] =>
   [
-    { id: "cast", title: "Characters", cards: cards.filter(({ kind }) => kind === "people") },
+    { id: "cast", title: "People", cards: cards.filter(({ kind }) => kind === "people") },
     { id: "creatures", title: "Creatures", cards: cards.filter(({ kind }) => kind !== "people") },
   ].filter((group) => group.cards.length > 0);
 
@@ -447,10 +447,12 @@ export const fewQuests = () =>
         .toSorted((a, b) => a.name.localeCompare(b.name, "en"))
         .map((quest): CardItem => {
           const scene = sceneAt(quest);
+          const [first] = quest.starts;
           return {
             name: quest.name,
             href: `/quests/${quest.address}`,
             kind: "quests",
+            ...(first ? { line: `Starts with ${first.name}${first.place ? ` ${atPlace(first.place.name)}` : ""}` } : {}), // prettier-ignore
             ...(scene ? { picture: scene } : {}),
           };
         });

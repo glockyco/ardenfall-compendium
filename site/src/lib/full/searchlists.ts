@@ -68,7 +68,7 @@ export const early: Listed = { name: "Early Access", href: `${aboutPath}#game`, 
 
 /** By the id of the list in `kinds.ts`. */
 export const itemWords: Readonly<Record<string, string>> = {
-  weapons: "weapon knife dagger sword axe mace spear blade bow arrow critical crit",
+  weapons: "weapon knife dagger sword axe mace spear blade bow critical crit strongest best",
   armor: "armour defense helmet shield",
   clothes: "bag clothes cloth outfit mask pouch",
   jewelry: "jewel ring amulet necklace earring",
@@ -140,21 +140,23 @@ export const pageWords: Readonly<Record<string, string>> = {
   [`${rulesRoute}#plants`]: "xp experience farm mushroom",
   [`${rulesRoute}#resting`]: "rest resting wait waiting time",
   [`${rulesRoute}#respawning`]: "respawn respawning reset refill regrow again back",
-  [`${rulesRoute}#saves`]: "save saves transfer carry keep early access folder file location",
-  [`${rulesRoute}#blocking`]: "block parry",
+  [`${rulesRoute}#saves`]:
+    "save saves progress transfer carry keep early access folder file location",
+  [`${rulesRoute}#blocking`]: "block blocking parry parrying",
   [`${rulesRoute}#dodging`]: "dodge evade roll",
   [`${rulesRoute}#bleeding`]: "stun stunned bleed",
   [`${rulesRoute}#durability`]: "durability repair broken break wear",
   [`${rulesRoute}#armor`]: "armour defense threshold",
   [`${rulesRoute}#spells`]: "slate stave scroll magic",
-  [`${rulesRoute}#lockpicking`]: "lock lockpick pick chance",
+  [`${rulesRoute}#lockpicking`]: "lock locked lockpick pick chance open chest door",
+  [`${rulesRoute}#mana`]: "mana regeneration regenerate regen refill restore",
   [`${rulesRoute}#bounty`]: "bounty crime jail prison guard arrest murder kill killing steal stealing thief theft pay", // prettier-ignore
   [`${rulesRoute}#stolen`]: "stolen steal stealing seller",
   [`${rulesRoute}#pickpocketing`]: "pickpocket steal",
   [`${rulesRoute}#selling`]: "restock",
   [`${rulesRoute}#money`]: "price trade buy sell selling",
   [`${rulesRoute}#levels`]: "level up xp experience weight carry inventory encumbered overweight",
-  [`${rulesRoute}#controls`]: "control keybind keybinds keybinding keyboard mouse controller gamepad button save saving savegame quicksave load autosave die death dead", // prettier-ignore
+  [`${rulesRoute}#controls`]: "control keybind keybinds keybinding key binding bindings keyboard mouse controller gamepad button save saving savegame quicksave load autosave die death dead", // prettier-ignore
   [`${rulesRoute}#third-person`]: "camera view first",
   [guidePath]:
     "guide walkthrough start ending endings crushing serene violent chaotic mysterious end",
@@ -166,12 +168,14 @@ export const pageWords: Readonly<Record<string, string>> = {
   "/items/torch": "light lamp dark darkness night vision see",
   "/items/lockpick": "lock lockpicking",
   "/creatures/treasured-ogobi": "mimic crab",
-  "/creatures/giant-creature": "pass whale big fish catfish beast",
+  "/creatures/giant-creature":
+    "pass whale big fish catfish beast monster blocking blocks blocked road way",
   "/creatures/kimashi": "wooden guy black skeleton",
   "/creatures/hollow-horn": "yellow flower turret mushroom plant shooting",
   "/creatures/coratiba": "angry anemone",
   "/places/sinang-hollow": "coral forest",
   "/spells/summon-javak": "pet",
+  "/spells/invisibility": "invisible",
   "/character/marksman": "archer archery",
   "/character/thievery": "lockpicking lockpick lock pickpocket pickpocketing",
   "/character/athletics": "run running jump jumping",

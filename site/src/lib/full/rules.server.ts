@@ -129,6 +129,7 @@ export function rulesNumbers(): Numbers {
       skill: `${asked}`,
     },
     lockpick: priceAt("lockpick", "Gekki"),
+    firstPicks: `${itemAt("lockpick").versions[0]!.sources.filter(({ kind, place }) => kind === "lying" && place?.address === "katsowa-coastal-cavern").reduce((sum, { count, amount }) => sum + count * amount.from, 0)}`, // prettier-ignore
     perLevel: { points: level.points, ...sure(level.most, "how many points a skill can take") },
     uses: only(wear, "how long items last"),
   };

@@ -23,6 +23,8 @@ export interface Numbers extends BasicsDocument {
   /** How many hits, shots or casts an item lasts. */
   uses: string;
   torches: string;
+  /** The lockpicks that lie in the first cave. */
+  firstPicks: string;
   /** By how much the Thieves Backpack muffles footsteps, in percent. */
   muffled: string;
 }
@@ -69,6 +71,7 @@ export const links: Record<string, string> = {
   Speech: "/character/speech",
   Charisma: "/character/charisma",
   Endurance: "/character/endurance",
+  Intelligence: "/character/intelligence",
   "attributes and skills": "/character",
   traits: "/character#traits",
   torches: "/items/torch",
@@ -181,7 +184,7 @@ export function topicsOf(n: Numbers): Topic[] {
       title: "Sneaking",
       advice:
         "Crouch and come from behind, where enemies can't see you but can still hear your steps.",
-      lead: "From the front, crouching hardly helps. Most enemies notice you from about 16 m away by day and 12 m at night, however high your Stealth is.",
+      lead: "From the front, neither crouching nor Stealth helps much. Most enemies can see 20 m, but they only notice you from about 16 m by day and 12 m at night.",
       notes: [
         {
           id: "unnoticed",
@@ -208,7 +211,13 @@ export function topicsOf(n: Numbers): Topic[] {
       title: "Spells",
       advice: "Spells are cast from staves, scrolls and slates, and all of them use Mana.",
       lead: "Staves and scrolls work for every character. Most slates need a certain skill level for their full effect.",
-      notes: [],
+      notes: [
+        {
+          id: "mana",
+          title: "Mana",
+          text: "Your Mana comes back by itself, but not while you attack or aim. You get more of it with Intelligence.",
+        },
+      ],
     },
     {
       id: "potions",
@@ -221,8 +230,9 @@ export function topicsOf(n: Numbers): Topic[] {
     {
       id: "lockpicking",
       title: "Lockpicking",
-      advice: "Every failed attempt breaks a lockpick, so it's worth carrying several.",
-      lead: `Gekki sells them for ${n.lockpick} Diyuul each. All locks in the Demo are Very Easy or Easy. If a lock belongs to someone, picking it is a crime, and every attempt that is seen adds ${n.bounties.lock} to your bounty.`,
+      advice:
+        "With a lockpick in your inventory, use the locked door or chest to try the lock. Every failed attempt breaks a lockpick, so it's worth carrying several.",
+      lead: `You find ${n.firstPicks} in the first cave, and Gekki sells them for ${n.lockpick} Diyuul each. All locks in the Demo are Very Easy or Easy. If a lock belongs to someone, picking it is a crime, and every attempt that is seen adds ${n.bounties.lock} to your bounty.`,
       notes: [],
     },
     {
@@ -324,7 +334,7 @@ export function topicsOf(n: Numbers): Topic[] {
       id: "controls",
       title: "Controls",
       advice: "F5 saves the game, and F9 loads that save.",
-      lead: "The game also saves automatically every 5 minutes and after every loading screen. If you die, you can load your last save or any other one.",
+      lead: "The game also saves automatically every 5 minutes and after every loading screen. If you die, you can load your last save or any other one. You can't load a save from the Demo in Early Access.",
       notes: [
         {
           id: "third-person",
@@ -334,7 +344,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "saves",
           title: "Demo saves",
-          text: "You can't load a save from the Demo in Early Access. Don't delete your saves anyway, because the reward for playing the Demo depends on a file in the same folder. On Windows it is %USERPROFILE%\\AppData\\LocalLow\\Spellcast Studios\\Ardenfall Demo 2025\\Saves.",
+          text: "Don't delete your saves when you move on to Early Access. There is a small reward for players of the Demo, and the game checks a file in the same folder for it. On Windows it is %USERPROFILE%\\AppData\\LocalLow\\Spellcast Studios\\Ardenfall Demo 2025\\Saves.",
         },
         {
           id: "fast-travel",

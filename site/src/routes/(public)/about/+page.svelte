@@ -1,6 +1,6 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { isDemo, titled } from "#lib/build.ts";
+  import { isDemo, rulesPath, titled } from "#lib/build.ts";
   import Page from "#lib/full/Page.svelte";
   import Part from "#lib/full/Part.svelte";
   import Scene from "#lib/full/Scene.svelte";
@@ -66,7 +66,7 @@
         <p>
           All pages are about the <a href={demoUrl}>Ardenfall Demo</a>, which is free on Steam.
           Early Access is planned for 25 January 2027. Pages about the full game will be added after
-          that.
+          that. <a href="{rulesPath}#saves">Saves from the Demo</a> don't load in Early Access.
         </p>
       {:else}<p>All pages are about the full game.</p>{/if}
     </Part>

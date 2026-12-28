@@ -2,7 +2,7 @@ import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { guidePath } from "#lib/site.ts";
 import { endings } from "../guide/places.ts";
 import { factions, people, standings } from "./documents.server.ts";
-import { factionAt, factionList } from "./factions.server.ts";
+import { factionAt, factionList, reachOf } from "./factions.server.ts";
 import { namedPhoto } from "./photos.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { quests } from "./documents.server.ts";
@@ -54,6 +54,8 @@ export function onlyFaction() {
       texts: [...step.texts, ...does(step.name)],
     })),
     raises,
+    /** How far all quests together bring a player. */
+    reach: reachOf(faction),
     lowers,
     endings: byEnding(faction.name),
   };

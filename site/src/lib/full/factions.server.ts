@@ -300,7 +300,7 @@ function lineOf({ gains, losses, traders, raises }: FactionDocument): string {
 
 const WORDS: Record<number, string> = { 3: "three", 4: "four", 5: "five", 6: "six" };
 /** How far the quests of a faction bring a player, and what is left for something that works again and again. */
-function reachOf({ raises }: FactionDocument): string {
+export function reachOf({ raises }: FactionDocument): string {
   const own = raises.filter(({ quest }) => quest !== null);
   const documents = own.flatMap(
     ({ quest }) => [...quests.values()].find(({ name }) => name === quest) ?? [],

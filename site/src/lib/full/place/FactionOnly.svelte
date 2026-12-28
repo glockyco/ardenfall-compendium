@@ -42,9 +42,9 @@
     </Opening>
     <Part id="levels" title="Reputation"><Standings steps={data.steps} start={data.start} /></Part>
   {/snippet}
-  <Part id="raises" title="Reputation gains"><ChangeRows changes={data.raises} /></Part>
-  {#snippet side()}
-    <Part id="lowers" title="Reputation losses"><ChangeRows changes={data.lowers} /></Part>
+  <Part id="raises" title="Reputation gains">
+    <ChangeRows changes={data.raises} />
+    {#if data.reach}<p class="reach">{data.reach}</p>{/if}
     <More title="Reputation by ending">
       <Rows>
         {#each data.endings as { name, href, points, step } (name)}
@@ -52,6 +52,9 @@
         {/each}
       </Rows>
     </More>
+  </Part>
+  {#snippet side()}
+    <Part id="lowers" title="Reputation losses"><ChangeRows changes={data.lowers} /></Part>
   {/snippet}
   {#snippet below()}
     <Members members={data.members} />
@@ -77,6 +80,9 @@
 <style>
   p {
     max-width: 42rem;
+  }
+  .reach {
+    margin-block: var(--space-3);
   }
   p + :global(div) {
     margin-top: var(--space-3);
