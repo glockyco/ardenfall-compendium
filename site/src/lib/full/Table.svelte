@@ -266,9 +266,11 @@
       "Alegreya Sans Fallback",
       sans-serif;
   }
-  .number small {
+  td small {
     display: block;
     margin: 0;
+  }
+  .number small {
     white-space: nowrap;
   }
   .line {

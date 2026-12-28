@@ -62,6 +62,8 @@ export interface Row {
   cells: (Cell | Growing | Casting | Sale)[];
   /** The first source in a few words. Null when no source is confirmed. */
   source: Piece[] | null;
+  /** What that leaves out of its versions and of the ways to them. */
+  more: string | null;
   /** How surely a player gets it that way, from 0 for the surest. */
   rank: number;
   /** Why nobody can say that a player gets it. Null when a source is confirmed. */

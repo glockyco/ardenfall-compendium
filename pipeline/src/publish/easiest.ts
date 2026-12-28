@@ -14,6 +14,7 @@ import type {
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { holdersAt, wholeOf } from "./chances.ts";
 import { marksIn } from "./gate.ts";
+import { needWords } from "./need-words.ts";
 import { grouped } from "./numbers.ts";
 import { coinOf } from "./stories.ts";
 import { atPlace } from "./at-place.ts";
@@ -297,9 +298,7 @@ function inSentence(condition: Condition): string {
       return condition.moment?.relation === "after" ? ` after ${condition.moment.clause}` : "";
     case "needs": {
       const { ask } = condition;
-      if (ask === null) return "";
-      const before = { has: "if you have", plays: "if you play", gives: "for", unless: "unless" };
-      return ` ${before[ask.form]} ${ask.words}`;
+      return ask === null ? "" : ` ${needWords(ask)}`;
     }
     default:
       return "";

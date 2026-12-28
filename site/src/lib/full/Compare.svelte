@@ -35,7 +35,7 @@
       return sum + number * times + plus;
     }, 0);
   const rowOf = (rival: Rival): TableRow => {
-    const { address: at, name, look, slot, numbers, speed, way } = rival;
+    const { address: at, name, look, slot, numbers, speed, way, more } = rival;
     const [first] = numbers;
     const isLack = Boolean(first?.scale && lackOf(first.scale));
     // What the skill is worth stands beside it, or a reader takes a weak number for the last word.
@@ -56,7 +56,7 @@
         })),
         ...(hasSpeed ? [speed ?? ""] : []),
         { text: neededOf(rival), isLack },
-        { text: way },
+        { text: way, note: more },
       ],
     };
   };

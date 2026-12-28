@@ -84,6 +84,7 @@
     names,
     cells,
     source,
+    more,
     unconfirmed,
   }: Counted): TableRow => ({
     id: href.replace(/^.*\//, "").replace("#", "-"),
@@ -98,7 +99,7 @@
         note: then,
         isLack: asks !== undefined && lackOf(asks) !== null,
       })),
-      { text: source ?? `Unconfirmed. ${unconfirmed ?? ""}` },
+      { text: source ?? `Unconfirmed. ${unconfirmed ?? ""}`, note: more },
     ],
   });
   function clear() {

@@ -21,7 +21,15 @@ import {
   type Row,
   type Sale,
 } from "./listing.ts";
-import { confirmed, easiestVersion, idOf, rankOf, ways, waysOf as waysTo } from "./sources.ts";
+import {
+  confirmed,
+  easiestVersion,
+  idOf,
+  leftOut,
+  rankOf,
+  ways,
+  waysOf as waysTo,
+} from "./sources.ts";
 import { placeNamed, questNamed, wayBy, wayToItem } from "./named.server.ts";
 import { isSameForAll } from "./needs.ts";
 import { offerOf } from "./selling.server.ts";
@@ -323,6 +331,7 @@ function rowOf(entry: Entry, plan: Plan): Row {
     effects: plan.hasEffects === false ? [] : effectsOf(versions),
     cells: plan.columns.map((column) => column.cell(entry)),
     source: single && many ? (first ? wayBy(confirmed(first.sources)) : null) : wayToItem(item),
+    more: leftOut(versions),
     rank: rankOf(first ? confirmed(first.sources) : []),
     unconfirmed: first ? null : (versions.find((each) => each.unconfirmed)?.unconfirmed ?? null),
     picks: {

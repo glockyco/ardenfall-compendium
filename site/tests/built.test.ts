@@ -418,11 +418,11 @@ test("a list and the page of an item give one chance for a place", async () => {
       if (!path.startsWith("/items/kinds/")) continue;
       for (const [row] of html.matchAll(/<tr[\s>].*?<\/tr>/gs)) {
         const [, item = ""] = /href="(\/items\/[^"#]+)/.exec(row) ?? [];
-        const [, share] = /((?:under )?\d+%) chance together/.exec(text(row)) ?? [];
+        const [, share] = /, ((?:under )?\d+%) chance/.exec(text(row)) ?? [];
         if (share === undefined) continue;
         told++;
         expect(`${item}: ${text(pages.get(item)!)}`).toMatch(
-          new RegExp(`Together they have (?:an? ${share} chance|a chance of ${share})`),
+          new RegExp(`(?<!\\d)${share} chance|a chance of ${share}`),
         );
       }
     }

@@ -20,7 +20,7 @@ import type { Look } from "../photos.ts";
 import { iconUrl } from "../pictures.ts";
 import { confirmed, easiestVersion, isCrime, isKilling, type Source } from "../sources.ts";
 import type { Piece } from "../links.ts";
-import { bowNote, wayBy } from "../named.server.ts";
+import { bowNote, wayBy, wayToItem } from "../named.server.ts";
 import { pocketOf } from "../thefts.server.ts";
 import { and } from "../words.ts";
 import { movementOf } from "./changes.ts";
@@ -181,7 +181,7 @@ function followerOf(item: ItemDocument, stat: CharacterStat): Follower | null {
     isWeapon: damage !== null,
     growing: growingOf(version),
     scale,
-    way: wayBy(confirmed(version.sources)),
+    way: wayToItem(item)!,
     share: shareIn(confirmed(version.sources)),
   };
 }

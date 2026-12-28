@@ -12,7 +12,7 @@
   const { list }: Props = $props();
   /** Some spells have no number at all, and then all of them do the same. */
   const hasEffect = $derived(list.some(({ casts }) => strengthOf(casts, shareFor).text !== ""));
-  const rowOf = ({ id, name, href, look, casts, mana, skill, way }: Caster): TableRow => {
+  const rowOf = ({ id, name, href, look, casts, mana, skill, way, more }: Caster): TableRow => {
     const scale = scaleOf(casts);
     return {
       id,
@@ -23,7 +23,7 @@
         ...(hasEffect ? [strengthOf(casts, shareFor).text] : []),
         `${mana.spent}`,
         { text: skill === null ? "None" : `${skill}`, isLack: Boolean(scale && lackOf(scale)) },
-        { text: way },
+        { text: way, note: more },
       ],
     };
   };
