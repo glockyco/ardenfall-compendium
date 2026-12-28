@@ -299,7 +299,7 @@ export interface Drop {
   look?: Look;
   value: number;
   amount: string | null;
-  /** Such as `Always` or `12%`, also when only some of them carry it. */
+  /** Such as `Always`, `12%` or `2 of 3` when only some of those in a place carry it. */
   chance: string;
 }
 const shareOf = ({ chance }: DropRow) => (chance.kind === "certain" ? 1 : chance.any);
@@ -324,7 +324,7 @@ function listed(drops: readonly DropRow[], count: number | null): Drop[] {
               ? "Always"
               : count === null
                 ? "Not always"
-                : odds(carriers / count),
+                : `${carriers} of ${count}`,
         share: shareOf(best) * (isSure || count === null ? 1 : carriers / count),
       };
     })
@@ -339,6 +339,8 @@ export function dropsAt({ drops, dropsAt: all }: CreatureDocument, place: PlaceL
 /** The same drops of several places once, with the places. */
 export interface DropGroup {
   places: Piece[];
+  /** Whether only a single one lives there. */
+  isSingle: boolean;
   drops: Drop[];
 }
 
@@ -526,6 +528,7 @@ export function creatureAt(address: string) {
   const groups = Map.groupBy(sure.length > 0 ? sure : creature.places, ({ place }) => JSON.stringify(dropsAt(creature, place))); // prettier-ignore
   const drops = [...groups].map(([own, here]): DropGroup => ({
     places: linksTo(here),
+    isSingle: here.length === 1 && here[0]!.most === 1,
     drops: JSON.parse(own) as Drop[],
   }));
   const { cutout: figure, ...others } = photosOf("creature", address);
