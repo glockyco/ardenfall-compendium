@@ -37,6 +37,17 @@
 
   const { data }: { data: PageData } = $props();
   onMount(recall);
+  /** The part that the reader is in. The line that stays in view leads to all four. */
+  let current = $state<string>();
+  let bar = $state<HTMLElement>();
+  function follow() {
+    const line = bar!.getBoundingClientRect().bottom + 24;
+    current = ["race", "attributes", "skills", "traits"].findLast(
+      (id) => document.getElementById(id)!.getBoundingClientRect().top <= line,
+    );
+  }
+  onMount(follow);
+  const raceName = $derived(data.races.find(({ address }) => address === raceOf())?.name);
   type View = PageData["views"][number];
   const ids = character.stats.map(({ id }) => id);
   const attributes = $derived(data.views.filter(({ stat }) => stat.isAttribute));
@@ -84,6 +95,12 @@
   path="/character"
 />
 
+<svelte:window onscroll={follow} onresize={follow} />
+
+{#snippet part(id: string, name: string)}
+  <dt><a href="#{id}" aria-current={current === id ? "true" : undefined}>{name}</a></dt>
+{/snippet}
+
 <Page>
   {#snippet above()}
     <header>
@@ -103,7 +120,7 @@
     </header>
   {/snippet}
   <!-- What the choices below change stays in view. -->
-  <dl class="bar">
+  <dl class="bar" bind:this={bar}>
     {#each values as { name, value } (name)}
       <div>
         <dt>{name}</dt>
@@ -111,15 +128,19 @@
       </div>
     {/each}
     <div>
-      <dt>Attributes</dt>
+      {@render part("race", "Race")}
+      <dd>{raceName ?? "None"}</dd>
+    </div>
+    <div>
+      {@render part("attributes", "Attributes")}
       <dd class:lack={spread > data.points.count}>{spread}/{data.points.count}</dd>
     </div>
     <div>
-      <dt>Major skills</dt>
+      {@render part("skills", "Major skills")}
       <dd>{majorCount()}/{data.majorSkills}</dd>
     </div>
     <div>
-      <dt>Traits</dt>
+      {@render part("traits", "Traits")}
       <dd>{traitCount()}/{data.picks}</dd>
     </div>
   </dl>
@@ -257,6 +278,13 @@
     font-weight: 800;
     line-height: 1.2;
   }
+  /* The part that a link names stands below the line. */
+  :global(html:has(.bar)) {
+    scroll-padding-top: calc(var(--header) + 4.75rem);
+  }
+  dt a[aria-current] {
+    color: var(--beam);
+  }
   .lack {
     color: var(--accent);
   }
@@ -277,6 +305,9 @@
     color: var(--beam);
   }
   @media (max-width: 62rem) {
+    :global(html:has(.bar)) {
+      scroll-padding-top: calc(var(--header) + 8rem);
+    }
     .bar {
       display: grid;
       grid-template-columns: repeat(4, auto);

@@ -1,0 +1,32 @@
+import { getContext, setContext } from "svelte";
+import type { MenuArt } from "../menu.ts";
+
+/** A part of a long page, whose heading stays below the header while the reader is in it. */
+export interface HeldPart {
+  id: string;
+  name: string;
+  /** What stands for it in the overview and beside its heading. */
+  art?: MenuArt;
+  /** Its number on the map beside the text. */
+  number?: number | undefined;
+}
+/** The id of the window that lists the parts. A page has one. */
+export const OVERVIEW = "overview";
+
+class Held {
+  /** The part whose heading stands below the header now. */
+  current = $state<string>();
+  readonly parts: () => readonly HeldPart[];
+  /** What a screen reader hears at the button of a heading. */
+  readonly label: string;
+  constructor(parts: () => readonly HeldPart[], label: string) {
+    this.parts = parts;
+    this.label = label;
+  }
+}
+const HELD = Symbol("the parts whose headings stay in view");
+/** Call it in the component of a page. Every `Part` below that is in the list then keeps its heading in view. */
+export function holdHeadings(parts: () => readonly HeldPart[], label: string): Held {
+  return setContext(HELD, new Held(parts, label));
+}
+export const heldHeadings = () => getContext<Held | undefined>(HELD);
