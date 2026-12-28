@@ -34,8 +34,8 @@ async function goIn(page: Page, mark: string) {
   await expect(inside(page)).toBeFocused();
 }
 
-for (const { mark, exit } of entrances)
-  mapTest(`a cave opens with the entrance ${exit}, and leads back to it`, async ({ page }) => {
+for (const { mark, exit } of entrances) {
+  mapTest(`a cave keeps the entrance ${exit} on a reload, back and forward`, async ({ page }) => {
     await goIn(page, mark);
     await expect(inside(page)).toHaveAccessibleName(enteredBy(exit));
     await page.reload();
@@ -45,16 +45,24 @@ for (const { mark, exit } of entrances)
     await expect(page).toHaveURL(new RegExp(`mark=${mark}$`));
     await page.goForward();
     await expect(inside(page)).toHaveAccessibleName(enteredBy(exit));
-    // Someone else opens the copied address, without a way that lies behind them.
-    const copied = page.url();
-    await page.goto("/about");
-    await page.goto(copied);
-    await expect(inside(page)).toHaveAccessibleName(enteredBy(exit));
-    await expect(page.locator(".pane.ready")).toBeVisible();
-    await button(page, "World map").click();
-    await expect(world(page)).toBeVisible();
-    await expect(page).toHaveURL(new RegExp(`mark=${mark}(?:&|$)`));
   });
+
+  // Someone else opens the copied address, without a way that lies behind them.
+  mapTest(
+    `the address of a cave holds the entrance ${exit}, and leads back to it`,
+    async ({ page }) => {
+      await goIn(page, mark);
+      const copied = page.url();
+      await page.goto("/about");
+      await page.goto(copied);
+      await expect(inside(page)).toHaveAccessibleName(enteredBy(exit));
+      await expect(page.locator(".pane.ready")).toBeVisible();
+      await button(page, "World map").click();
+      await expect(world(page)).toBeVisible();
+      await expect(page).toHaveURL(new RegExp(`mark=${mark}(?:&|$)`));
+    },
+  );
+}
 
 mapTest("another way out of a cave leads to its own entrance", async ({ page }) => {
   await goIn(page, first.mark);
