@@ -109,7 +109,9 @@
   function laterOf(label: string, scale: Scale): string | null {
     const { facts } = item.about[at]!;
     const number = label === "Damage" ? damageOf(facts) : label === "Physical armor" ? facts.physicalArmor : null; // prettier-ignore
-    return number === null || facts.scale !== scale
+    // Each version has a scale of its own, and only the numbers in it say whether it is the same one.
+    const isSame = facts.scale?.skill === scale.skill && facts.scale.minimum === scale.minimum;
+    return number === null || !isSame
       ? null
       : `${reached(number, scale, (one) => shareFor(one, scale.minimum))} with skill ${scale.minimum}`;
   }

@@ -359,6 +359,18 @@ test("a bow does the damage of a shot, with its arrow, wherever a page shows it"
   }
 });
 
+test("a number that a missing skill halves has the whole one beside it, whatever the version", async () => {
+  const halved = [...(await pagesOf(publicSite))].flatMap(([address, html]) => {
+    const [top] = saidIn(html).split("|Your character:");
+    const label = /\|or half (damage|armor)\|/.exec(top!)?.[1];
+    return label ? [{ address, top: top!, label }] : [];
+  });
+  expect(new Set(halved.map(({ label }) => label)).size).toBe(2);
+  const isTold = ({ top, label }: (typeof halved)[number]) =>
+    (label === "damage" ? /\|Damage\|[\d.]+\|[\d.]+ with skill \d/ : /\|Physical armor\|[\d.]+\|[\d.]+ with skill \d/).test(top); // prettier-ignore
+  expect(halved.filter((page) => !isTold(page)).map(({ address }) => address)).toEqual([]);
+});
+
 test("the page of a village has the chances for a thief of the pages of its people", async () => {
   const pages = await pagesOf(publicSite);
   const pockets = (path: string) => {

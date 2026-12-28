@@ -27,7 +27,11 @@
   const near = $derived([...quests, ...now.rows]);
   /** The chance to take a thing stands where a price would. */
   const pockets = $derived(
-    data.pockets.map((row): PlaceRow => ({ ...row, value: pocketOdds(row.pocket) })),
+    data.pockets.map((row): PlaceRow => ({
+      ...row,
+      value: pocketOdds(row.pocket),
+      unit: "chance",
+    })),
   );
   const others = $derived([...data.houses, ...data.pockets, ...data.worn]);
 </script>
