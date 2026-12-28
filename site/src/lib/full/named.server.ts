@@ -36,7 +36,7 @@ export const placeNamed = ({ name, address }: Pick<PlaceLink, "name" | "address"
 
 /** Stands once where the damage of bows stands beside that of other weapons. */
 const shot = [...items.values()].flatMap(({ versions }) => versions.flatMap(({ facts }) => facts.shot ?? []))[0]; // prettier-ignore
-export const bowNote: Piece[] | null = shot ? [{ text: "The damage of bows includes a " }, { text: shot.arrow.name, href: `/items/${shot.arrow.address}` }, { text: "." }] : null; // prettier-ignore
+export const bowNote: Piece[] | null = shot ? [{ text: "The damage of a bow is with a " }, { text: shot.arrow.name, href: `/items/${shot.arrow.address}` }, { text: "." }] : null; // prettier-ignore
 
 /** The quests, people, factions and locks that the text of a condition names. */
 export const namedIn = (condition: Condition): Named[] => [

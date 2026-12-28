@@ -104,7 +104,10 @@ function howOf(way: Way, item: string): string | null {
   const [{ kind, count, amount, chance }] = way;
   const isMany = chance.kind === "certain" && count * amount.to > 1;
   const all = range({ from: count * amount.from, to: count * amount.to });
-  if (kind === "lying") return `You find ${isMany ? all : "it"} ${insideOf(way[0]) ?? "there"}`;
+  const house = insideOf(way[0]);
+  // The row names the place, and a single thing there needs no words.
+  if (kind === "lying")
+    return isMany || house ? `You find ${isMany ? all : "it"} ${house ?? "there"}` : null;
   if (kind === "plant") return isMany ? `${all} grow there` : "One grows there";
   if (kind === "gift" && way.length > 1) return "Gift";
   return kind === "creature" && chance.kind === "certain" ? dropOf(way, item) : null;
@@ -287,10 +290,8 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
   const less = places.length - alike;
   // One place stands for all with its chance. The others have less.
   const where =
-    alike === 1
-      ? capitalized(what)
-      : `In ${less > 0 ? `${alike} of ${places.length}` : `each of ${alike}`} places, such as ${what}`;
-  const after = `${isBetterStolen ? " without stealing" : ""}${alike === 1 && less > 0 ? `, less in ${less} other place${less === 1 ? "" : "s"}` : ""}.`; // prettier-ignore
+    alike === 1 ? capitalized(what) : `The same chance in ${alike} places, for example ${what}`;
+  const after = `${isBetterStolen ? " without stealing" : ""}${less > 0 ? `, less in ${less} other place${less === 1 ? "" : "s"}` : ""}.`; // prettier-ignore
   return {
     id,
     name: capitalized(names),

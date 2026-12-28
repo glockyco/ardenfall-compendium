@@ -434,7 +434,7 @@ export function errandsIn(place: PlaceDocument): PlaceRow[] {
       name: find.item.name,
       href: itemUrl(find.item)!,
       ...(look ? { look } : {}),
-      lines: [linked(line, namesHere)],
+      lines: [linked(line, [...namesHere, ...questNames()])],
       spots: spotsOn(place.address, find.spots),
     };
   });
@@ -460,9 +460,8 @@ export function housesIn(place: PlaceDocument): PlaceRow[] {
       ...(worthy[0]?.look ? { look: worthy[0].look } : {}),
       lines: [
         listed(worthy, 9),
-        ...(owner && !key ? [[{ text: "Opens with a lockpick." }]] : key ? [linked(`Opens with ${key.name}, which ${personOf(owner!).person.name} carries, or a lockpick.`, [{ name: key.name, href: `/items/${key.address}` }, ...peopleNamed([personOf(owner!).person.name])])] : lines.map((text) => [{ text: text.replace("{hours}", hoursAt(works!) ?? "") }])), // prettier-ignore
+        ...(owner ? [linked(`You can open the door with ${key ? `${key.name} or ` : ""}a lockpick (${level}).`, key ? [{ name: key.name, href: `/items/${key.address}` }] : [])] : lines.map((text) => [{ text: text.replace("{hours}", hoursAt(works!) ?? "") }])), // prettier-ignore
       ],
-      tags: level ? [{ text: `Lock: ${level}` }] : [],
       spots: [{ ...(door ?? own[0]!).spot }],
     };
   });

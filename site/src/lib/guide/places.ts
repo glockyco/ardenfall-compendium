@@ -21,8 +21,10 @@ interface Titled<Row> {
   rows: Row[];
 }
 export interface PlaceText {
-  /** What it is and why to go there. */
+  /** What it is and why to go there. Empty where the rows below say it. */
   intro: string[];
+  /** What search engines show in place of an empty introduction. */
+  about?: string;
   /** What stands above the loot, when a player finds it on the way through. */
   loot?: string;
   /** Where something lies, in words, in the order in which a player gets to it. */
@@ -125,7 +127,7 @@ export const places: Record<string, PlaceText> = {
     intro: [
       "A coral forest north of Bisawa.",
       'Hermit Yogek has his camp here. You need him for three of the five endings of "Between a rock and a hard place".',
-      'The entrance to the Bubbledew Cavern, where you get the jellyfish for "A Lantern for the Sea", is at the western edge.',
+      'The entrance to the Bubbledew Cavern is at the western edge. You get the jellyfish for "A Lantern for the Sea" there.',
     ],
     near: ["bisawa", "bubbledew-cavern"],
     things: {
@@ -149,9 +151,11 @@ export const places: Record<string, PlaceText> = {
     },
   },
   "bubbledew-cavern": {
-    intro: ["This is where you get the jellyfish for A Lantern for the Sea."],
+    intro: [],
+    about: 'You get the jellyfish for "A Lantern for the Sea" here.',
     things: {
-      "glowing-cave-jellyfish": "In the pool at the lowest point of the cave, on the west side.",
+      "glowing-cave-jellyfish":
+        'Needed for "A Lantern for the Sea". It is in the pool at the lowest point of the cave, on the west side.',
     },
     helps: {
       title: "A shorter way in",
@@ -215,7 +219,7 @@ export const places: Record<string, PlaceText> = {
       "2578,-884": "On the wall next to the blue vines, which can only be broken with ice",
       "2646,-878": "On the body of a looter",
       "2672,-893":
-        'Dropped by the Treasured Ogobi, which looks like a chest on the way to the exit. The throwing potions can open the vent in "Between a rock and a hard place"',
+        'Dropped by the Treasured Ogobi, which looks like a chest on the way to the exit. Throw one of the poison potions at the vent in Bisawa to unblock it for "Between a rock and a hard place"',
       "2706,-893": "At the exit to Bisawa",
     },
   },
@@ -258,8 +262,7 @@ interface Island {
 }
 export const aboutIslands = {
   name: "Floating islands",
-  intro:
-    "Four islands float around Bisawa. A bubble can take you up to the one in the northeast, and with potions from the first cave you can fly to all of them.",
+  intro: "Four islands float around Bisawa, and three of them have an amulet.",
 };
 export const islands: Island[] = [
   {

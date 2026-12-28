@@ -177,7 +177,7 @@ const chanceOf = (share: string) =>
     : `a chance of ${share}`;
 /** What all of them give together, for a row that has the chance of one. `where` can leave out some, such as a theft. */
 export const togetherOf = (share: number, where = "") =>
-  `Together they have ${chanceOf(odds(share))}${where}.`;
+  `You have ${chanceOf(odds(share))} if you search all of them${where}.`;
 
 /** The value of a row and what the reader has to know to read it right. */
 export function worth(source: Source): { value: string; note: string | null } {

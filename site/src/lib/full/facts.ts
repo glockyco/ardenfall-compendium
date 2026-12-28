@@ -80,7 +80,7 @@ function numbersOf(
       label: "Damage",
       value: own(damage),
       note: facts.addsToBow
-        ? "added to the bow's, less with too little skill for the bow"
+        ? "added to the damage of the bow, less if your skill is too low for the bow"
         : (shot ?? undefined),
       ...(shot ? { remark: [[{ text: "Damage " }, ...shot, { text: "." }]] } : {}),
     });

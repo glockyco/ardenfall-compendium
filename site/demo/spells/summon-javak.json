@@ -8,7 +8,7 @@
     "tint": null
   },
   "skill": "Conjuring Magic",
-  "strength": "The duration applies to fights. Outside of a fight, a summoned creature stays 2.5 times as long. Every hit that it takes shortens its stay by a second. A summoned creature has half the health of a wild one.",
+  "strength": "Your creature stays this long during a fight, and 2.5 times as long outside of one. Each hit it takes costs it a second. A summoned creature has half the health of a wild one.",
   "castings": [
     {
       "item": {

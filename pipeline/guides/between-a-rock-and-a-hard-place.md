@@ -87,13 +87,13 @@ After every ending but A Violent End, Zoa heals you for free and Chasa lets you 
 
 ## Roles
 
-- **people/iago-the-old:** He starts the quest. After A Serene End, A Mysterious End or A Crushing End he pays you 200 Diyuul if you ask him with Speech 5 or the Capitalist trait. <!-- talk 2309 #96: Speech 5 --> <!-- talk 2309 #97: the Capitalist trait --> <!-- page: 200 Diyuul --> <!-- T: played -->
+- **people/iago-the-old:** After A Serene End, A Mysterious End or A Crushing End he pays you 200 Diyuul if you ask him with Speech 5 or the Capitalist trait. <!-- talk 2309 #96: Speech 5 --> <!-- talk 2309 #97: the Capitalist trait --> <!-- page: 200 Diyuul --> <!-- T: played -->
 - **people/hermit-yogek:** He gives you the Incomplete Mixture for free. You need it for three of the endings. <!-- talk 2328 #6: giveItem player Incomplete Mixture 1 --> <!-- T: played -->
 - **people/gekki:** He sells lockpicks, which you can use on the trapdoor to the food store. <!-- near -96, 43, -1065: FullyLocked Very Easy, Food Store Key --> <!-- T: played -->
-- **people/hiamo:** She sometimes sells potions that help you open the vent below the Blossom of Serenity. <!-- T: read in the game -->
-- **creatures/giant-creature:** It is stuck in the pass to Akaga, and you decide what happens to it. <!-- T: played -->
-  - **Fight:** Hitting it four times ends the quest with A Violent End, which costs you 10,000 reputation with Bisawa. Save first. <!-- rule #28: graphVariable hitsOnOgobi is 4 --> <!-- page: -10,000 reputation with Bisawa -->
-- **creatures/red-ogobi:** One of them lives near the way to Hermit Yogek in Sinang Hollow. Shake it off first, because Yogek won't talk to you while it follows you. <!-- T: played -->
+- **people/hiamo:** She sometimes sells Potions of Lesser Enhance Strength, Potions of Lesser Enhance Intelligence and Throwing Potions of Lesser Poison. Any of them can help you unblock the vent below the Blossom of Serenity. <!-- T: read in the game -->
+- **creatures/giant-creature:** It is stuck in the pass to Akaga. <!-- T: played -->
+  - **Fight:** If you hit it four times, the quest ends with A Violent End and you lose 10,000 reputation with Bisawa. Save first. <!-- rule #28: graphVariable hitsOnOgobi is 4 --> <!-- page: -10,000 reputation with Bisawa -->
+- **creatures/red-ogobi:** One of them lives near the way to Hermit Yogek in Sinang Hollow. Yogek won't talk to you while it chases you, so run away from it before you go to him. <!-- T: played -->
 - **creatures/hollow-horn:** The one at the pond in Sinang Hollow shoots at you on the way to the Mysterious Flower, until you dive into the water. <!-- T: played -->
 - **creatures/coratiba:** One of them stands right next to the Blossom of Serenity. You can take the blossom without fighting it. <!-- T: played -->
 - **creatures/kimashi:** One of them guards the Vine of Chaos. You don't have to fight it: sprint in, take the vine and run back to the east bank of the pond, where it stops chasing you. <!-- T: played -->
@@ -105,10 +105,10 @@ After every ending but A Violent End, Zoa heals you for free and Chasa lets you 
 - **items/blossom-of-serenity:** Mix it with the Incomplete Mixture for A Serene End. <!-- talk 4656 #4: [Mix the Blossom of Serenity with the incomplete mixture] -->
 - **items/mysterious-flower:** Mix it with the Incomplete Mixture for A Mysterious End. <!-- talk 4656 #32: [Mix the Mysterious Flower with the incomplete mixture] -->
 - **items/vine-of-chaos:** Mix it with the Incomplete Mixture for A Chaotic End. <!-- talk 4656 #18: [Mix the Vine of Chaos with the incomplete mixture] -->
-- **items/potion-of-enhance-intelligence:** If you have Intelligence 4, the lesser potion raises it to the 5 that you need to unblock the vent. <!-- T: read in the game -->
-- **items/potion-of-enhance-strength:** If you have Strength 4, the lesser potion raises it to the 5 that you need to unblock the vent. <!-- T: read in the game -->
+- **items/potion-of-enhance-intelligence:** With Intelligence 4, drink the lesser potion to get the 5 you need to unblock the vent. <!-- T: read in the game -->
+- **items/potion-of-enhance-strength:** With Strength 4, drink the lesser potion to get the 5 you need to unblock the vent. <!-- T: read in the game -->
 - **items/throwing-potion-of-poison:** Throw it at the vent below the Blossom of Serenity to unblock it. <!-- T: played -->
-- **items/potion-of-lesser-slowfall:** Drink it before you jump off the island with the Blossom of Serenity, and the fall does no damage. <!-- T: played -->
+- **items/potion-of-lesser-slowfall:** Drink it before you jump off the northeast island, and you take no damage from the fall. <!-- T: played -->
 - **creatures/treasured-ogobi:** The one in the first cave drops the potions that let you fly to the Blossom of Serenity without the vent. <!-- T: flown in the Demo on 26 December, 4 seconds from Bisawa -->
-- **items/potion-of-speed:** The supreme potion, together with a Potion of Standard Levitation, lets you fly from the beach of Bisawa to the Blossom of Serenity. <!-- T: flown in the Demo on 26 December, 4 seconds from Bisawa -->
-- **items/potion-of-levitation:** The standard potion, together with a Potion of Supreme Speed, lets you fly from the beach of Bisawa to the Blossom of Serenity. <!-- T: flown in the Demo on 26 December, 4 seconds from Bisawa -->
+- **items/potion-of-speed:** With a supreme one and a Potion of Standard Levitation, you can fly from the beach of Bisawa to the Blossom of Serenity. <!-- T: flown in the Demo on 26 December, 4 seconds from Bisawa -->
+- **items/potion-of-levitation:** With a standard one and a Potion of Supreme Speed, you can fly from the beach of Bisawa to the Blossom of Serenity. <!-- T: flown in the Demo on 26 December, 4 seconds from Bisawa -->

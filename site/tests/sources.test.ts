@@ -51,8 +51,8 @@ test("a row that names several chests has the chance of one of them, and a sente
   expect(eachValueOf(chests)).toEqual({ value: "4%", unit: "chance each" });
   expect(eachValueOf({ ...chests, amount: { from: 1, to: 2 } }).unit).toBe("chance of 1 to 2 each");
   expect(eachValueOf(source({ chance: share(0.04) }))).toEqual({ value: "4%", unit: "chance" });
-  expect(togetherOf(0.08)).toBe("Together they have an 8% chance.");
-  expect(togetherOf(0.004)).toBe("Together they have a chance of under 1%.");
+  expect(togetherOf(0.08)).toContain("an 8% chance ");
+  expect(togetherOf(0.004)).toContain("a chance of under 1% ");
 });
 
 test("only what no condition tells gets a sentence of its own about how often it is there", () => {

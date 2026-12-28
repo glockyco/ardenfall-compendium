@@ -76,6 +76,7 @@ export function servicesOf(person: PersonDocument): Service[] {
   const { services, teaches, gender } = person;
   const [faction] = person.groups.flatMap((group) => factionNamed(group) ?? []);
   const [them, are, trusts] = gender === "Male" ? ["him", "he is", "he trusts"] : gender === "Female" ? ["her", "she is", "she trusts"] : ["them", "they are", "they trust"]; // prettier-ignore
+  const [They, their, heal, repair] = gender === "Male" ? ["He", "his", "heals", "repairs"] : gender === "Female" ? ["She", "her", "heals", "repairs"] : ["They", "their", "heal", "repair"]; // prettier-ignore
   /** A standing belongs to the faction, and to the person only when they have none. */
   const group = faction?.name ?? them;
   return [
@@ -83,12 +84,13 @@ export function servicesOf(person: PersonDocument): Service[] {
       const { kind, price, free, from, upTo } = service;
       const quests = free?.quests.map(({ name }) => name) ?? [];
       if (isAfterQuest(service)) {
-        const when = withQuests(`${capitalized(free!.text)}.`, quests);
+        const offer = { heal: `${They} ${heal} you`, bed: `You can sleep at ${their} place`, repair: `${They} ${repair} your things` }[kind]; // prettier-ignore
+        const when = withQuests(`${offer} ${free!.text.replace(/^once /, "after ")}.`, quests);
         return {
-          title: { heal: "Heals you for free", bed: "Lets you sleep for free", repair: "Repairs your things for free" }[kind], // prettier-ignore
+          title: { heal: "Free healing", bed: "Free bed", repair: "Free repairs" }[kind],
           brief: `${{ heal: "Heals for free", bed: "Free bed", repair: "Repairs for free" }[kind]} after a quest`,
           price: null,
-          lines: [...(kind === "bed" ? [bedLine] : []), when],
+          lines: [when, ...(kind === "bed" ? [bedLine] : [])],
           terms: [when],
         };
       }

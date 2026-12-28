@@ -193,8 +193,8 @@
             },
             {
               "kind": "way",
-              "text": "The chest is on a floating rock high above the ground, and a Potion of Standard Levitation takes you up from below it.",
-              "short": "The chest is on a floating rock high above the ground, and a Potion of Standard Levitation takes you up from below it",
+              "text": "The chest is on a floating rock high above the ground. Stand below it and drink a Potion of Standard Levitation to fly up.",
+              "short": "The chest is on a floating rock high above the ground",
               "items": [
                 {
                   "name": "Potion of Standard Levitation",

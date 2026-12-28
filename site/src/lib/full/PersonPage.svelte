@@ -35,7 +35,6 @@
   );
   const rows = $derived([...data.usual, ...data.homes, ...data.day]);
   const them = $derived(data.isMany || !data.gender ? "them" : data.gender === "Male" ? "him" : "her"); // prettier-ignore
-  const [They, body] = $derived(them === "them" ? ["They", `their ${data.isMany ? "bodies" : "body"}`] : them === "him" ? ["He", "his body"] : ["She", "her body"]); // prettier-ignore
   /** The place in which all of the day goes on. */
   const isOnePlace = $derived(hasDay && data.day.every(({ lines }) => lines.every((line) => !line.some(({ href }) => href?.startsWith("/places/"))))); // prettier-ignore
   const sells = $derived(data.stockCount > 0);
@@ -58,7 +57,7 @@
   const prices = $derived<Piece[][]>([
     [
       {
-        text: `These are the prices at the start of the game with 5 Charisma. They get better with higher Speech and Charisma, and when ${data.isMany ? "they like" : `${data.name} likes`} you. They get slightly worse while you wear raggy clothes.`,
+        text: `These are the prices for a new character with 5 Charisma. They get better with more Speech and Charisma and when ${data.isMany ? "they like" : `${data.name} likes`} you, and a little worse in raggy clothes.`,
       },
     ],
     ...data.priceChanges,
@@ -237,11 +236,8 @@
   {#if data.worn.length > 0}
     <Part id="carries" title={data.wearsAll ? "Clothes" : "Belongings"}>
       <p class="before">
-        {#if data.wearsAll}{They}
-          {them === "them" ? "wear" : "wears"} these. You can take them{:else}You can take these{/if}
-        from {body} if you kill {them}{data.kill
-          ? `, which gives you ${data.kill} if someone sees it`
-          : ""}.
+        You have to kill {them} to take these.
+        {#if data.kill}That gives you {data.kill} if anyone sees it.{/if}
       </p>
       {#if isBare}{@render wares(data.worn)}
       {:else}<More title="Show all {data.worn.length}">{@render wares(data.worn)}</More>{/if}

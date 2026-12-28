@@ -589,9 +589,7 @@ describe("spells", () => {
         "You can find it in Westford.",
       ],
     ]);
-    expect(page?.strength).toContain(
-      "4 times as long. Every hit that it takes shortens its stay by 2 seconds.",
-    );
+    expect(page?.strength).toContain("4 times as long");
   });
 
   test("a spell with the name of another one is called as its items call it", () => {

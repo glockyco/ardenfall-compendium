@@ -31,8 +31,8 @@
   const needsOf = ({ skill, school, casts }: SpellRow) => {
     const scale = scaleOf(casts);
     return skill === null || !scale
-      ? "It needs no skill."
-      : `It needs ${school} ${skill}${isUsableWithout(scale) ? " for its full effect" : ""}.`;
+      ? "You don't need any skill for it."
+      : `You need ${school} ${skill}${isUsableWithout(scale) ? " for its full effect" : ""}.`;
   };
   /** Some spells work the same at every skill, but still ask for one. */
   const isLacking = (school: string | null, skill: number | null) => {
@@ -107,8 +107,8 @@
   <More title="Casting spells">
     <ul>
       <li>
-        <strong>Slate or scroll:</strong> select it in your inventory and press a number key. The same
-        key then casts it when the inventory is closed. A scroll can only be used once.
+        <strong>Slate or scroll:</strong> select it in your inventory and press a number key. Close the
+        inventory and press the same key to cast it. A scroll can only be used once.
       </li>
       <li>
         <strong>Stave:</strong> equip it like a weapon. The left mouse button casts its primary spell,

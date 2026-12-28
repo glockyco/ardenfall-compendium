@@ -141,8 +141,8 @@ describe("the numbers of a spell", () => {
   });
 
   test("the note says what the time of a creature means", () => {
-    expect(summonTime(shown("", {}).loaded)).toContain(
-      "4 times as long. Every hit that it takes shortens its stay by 2 seconds.",
-    );
+    const note = summonTime(shown("", {}).loaded);
+    expect(note).toContain("4 times as long");
+    expect(note).toContain("2 seconds");
   });
 });

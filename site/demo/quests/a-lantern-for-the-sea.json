@@ -313,15 +313,6 @@
   "guide": {
     "roles": [
       {
-        "page": "people/chasa",
-        "text": {
-          "mark": null,
-          "text": "She starts the quest. If you send the offering out to sea, you can sleep in her house for free.",
-          "links": []
-        },
-        "fight": null
-      },
-      {
         "page": "places/bubbledew-cavern",
         "text": {
           "mark": null,

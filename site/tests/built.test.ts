@@ -425,7 +425,7 @@ test("a bow does the damage of a shot, with its arrow, wherever a page shows it"
 test("a number that a missing skill halves has the whole one beside it, whatever the version", async () => {
   const halved = [...(await pagesOf(publicSite))].flatMap(([address, html]) => {
     const [top] = saidIn(html).split("|Your character:");
-    const label = /\|or half (damage|armor)\|/.exec(top!)?.[1];
+    const label = /\|half (damage|armor) below that\|/.exec(top!)?.[1];
     return label ? [{ address, top: top!, label }] : [];
   });
   expect(new Set(halved.map(({ label }) => label)).size).toBe(2);
@@ -448,7 +448,9 @@ test("the page of a village has the chances for a thief of the pages of its peop
   for (const [path, html] of pages) {
     if (!/^\/places\//.test(path) || !saidIn(html).includes("|Pickpocketing|")) continue;
     const [, section = ""] = html.split(/>\s*Pickpocketing\s*</);
-    const rows = [...section.split(/>\s*Only by killing\s*</)[0]!.matchAll(/<li[\s>].*?<\/li>/gs)];
+    const rows = [
+      ...section.split(/>\s*Clothes and weapons\s*</)[0]!.matchAll(/<li[\s>].*?<\/li>/gs),
+    ];
     expect(rows.length).toBeGreaterThan(0);
     for (const [row] of rows) {
       const [, who = ""] = /href="(\/people\/[^"#]+)"/.exec(row) ?? [];

@@ -302,9 +302,9 @@ function asleepOf(person: PersonDocument): Piece[][] {
   const { others, empty } = home ?? { others: [], empty: [] };
   const out = and(empty.map(({ from, to }) => `from ${clock(from)} to ${clock(to)}`));
   return [
-    [{ text: `${they} see${s} and hear${s} nothing then${canBePickpocketed ? `, but you can't pickpocket ${them}` : ""}.` }], // prettier-ignore
+    [{ text: `${they} do${s && "es"}n't notice you while ${they.toLowerCase()} sleep${s}${canBePickpocketed ? `, but you can't pickpocket ${them} then` : ""}.` }], // prettier-ignore
     ...(others.length > 0 && out !== ""
-      ? [linked(`${they} live${s} with ${and(others.map(({ called }) => called))}. ${others.length > 1 ? "All of them" : "Both"} are out ${out}.`, peopleNamed(others.map(({ name }) => name)))] // prettier-ignore
+      ? [linked(`${they} live${s} with ${and(others.map(({ called }) => called))}. Nobody is home ${out}.`, peopleNamed(others.map(({ name }) => name)))] // prettier-ignore
       : []),
   ];
 }
@@ -392,12 +392,12 @@ function buysOf(person: PersonDocument): string[] {
   const { buys } = person;
   if (buys === null) return [];
   const gender = countOf(person) > 1 ? null : person.gender;
-  const [they, deal, buy, pay] = gender === "Male" ? ["he", "doesn't", "buys", "pays"] : gender === "Female" ? ["she", "doesn't", "buys", "pays"] : ["they", "don't", "buy", "pay"]; // prettier-ignore
+  const [they, not, buy, pay] = gender === "Male" ? ["he", "doesn't", "buys", "pays"] : gender === "Female" ? ["she", "doesn't", "buys", "pays"] : ["they", "don't", "buy", "pay"]; // prettier-ignore
   const They = capitalized(they);
-  const less = buys.otherShare === null ? "" : `, or ${buys.otherShare}% for items that ${they} ${deal} normally trade in`; // prettier-ignore
+  const less = buys.otherShare === null ? "" : `, and ${buys.otherShare}% for things ${they} ${not} usually buy`; // prettier-ignore
   return [
-    `At the start, ${they} ${pay} about ${buys.share}% of an item's value${less}.`,
-    buys.takesStolen ? `${They} also ${buy} stolen items.` : `${They} ${deal} buy stolen items.`,
+    `At first ${they} ${pay} about ${buys.share}% of an item's value${less}.`,
+    buys.takesStolen ? `${They} also ${buy} stolen items.` : `${They} ${not} buy stolen items.`,
   ];
 }
 

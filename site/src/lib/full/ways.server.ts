@@ -96,7 +96,7 @@ const flights = new Set(
 export const isFlight = ({ kind, text }: Condition) => kind === "way" && flights.has(text);
 /** What a row says instead of the flight. The page of the islands shows it step by step. */
 export const toFly: Piece[] = [
-  { text: "You can only " },
+  { text: "You have to " },
   { text: "fly there", href: `${islandsPath}#up` },
   { text: "." },
 ];

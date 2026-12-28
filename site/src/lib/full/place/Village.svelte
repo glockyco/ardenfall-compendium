@@ -77,8 +77,11 @@
             <SpotRows rows={pockets} {shows} />
             <YourCharacter stats={pocketStats} />
           </Part>
-          <Part level="h3" title="Only by killing">
-            <p>Killing someone gives you {data.killing} bounty if someone sees it.</p>
+          <Part level="h3" title="Clothes and weapons">
+            <p>
+              You have to kill someone to take these. That gives you {data.killing} bounty if anyone sees
+              it.
+            </p>
             <SpotRows rows={data.worn} {shows} />
           </Part>
         </div>

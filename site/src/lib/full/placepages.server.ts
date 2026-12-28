@@ -42,9 +42,10 @@ const nearTo = (own: string) => {
 };
 function common(place: PlaceDocument, spots: readonly RowSpot[]): Omit<PlaceData, "near"> {
   const { address, name, centre } = place;
-  const intro = inOne(textAbout(address)!.intro, `/places/${address}`);
+  const text = textAbout(address)!;
+  const intro = inOne(text.intro, `/places/${address}`);
   return {
-    head: { title: titled(name), description: `${name} in ${game}. ${textOf(intro)}`, path: `/places/${address}` }, // prettier-ignore
+    head: { title: titled(name), description: `${name} in ${game}. ${text.about ?? textOf(intro)}`, path: `/places/${address}` }, // prettier-ignore
     name,
     picture: photosOf("place", address).scene,
     intro,
@@ -161,7 +162,7 @@ function islandsPage(): IslandsData {
     near: [],
     facts: [
       { label: "Potions", value: to("1 Potion of Supreme Speed and 4 of Standard Levitation, or 3 if you take the bubble", [["Potion of Supreme Speed", "/items/potion-of-speed#supreme"], ["Standard Levitation", "/items/potion-of-levitation#standard"]]) }, // prettier-ignore
-      { label: "Who drops the potions", value: to("The Treasured Ogobi in the first cave", [["Treasured Ogobi", "/creatures/treasured-ogobi"], ["first cave", "/places/katsowa-coastal-cavern"]]) }, // prettier-ignore
+      { label: "Potions from", value: to("The Treasured Ogobi in the first cave", [["Treasured Ogobi", "/creatures/treasured-ogobi"], ["first cave", "/places/katsowa-coastal-cavern"]]) }, // prettier-ignore
       { label: "The flight step by step", value: to("Island Hopper", [["Island Hopper", "/achievements/island-hopper"]]) }, // prettier-ignore
     ],
     marks: all.map(({ id, name, up, centre }): PlaceRow => ({ id: `to-${id}`, kind: "places", name, href: `#${id}`, lines: [linked(up, [{ name: "vent", href: `${guidePath}#vent` }])], spots: [centre] })), // prettier-ignore
