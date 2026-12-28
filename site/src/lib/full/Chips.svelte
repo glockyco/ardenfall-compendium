@@ -12,23 +12,21 @@
   interface Props {
     label: string;
     chips: readonly Chip[];
-    /** In columns of one width, for long names. */
-    isEven?: boolean;
     /** For chips that change what the page shows instead of leading elsewhere. */
     onPick?: ((href: string) => void) | undefined;
   }
-  /** Links to the parts of a page, to its sisters or to its versions. */
+  const { label, chips, onPick }: Props = $props();
   /** On a phone the row is wider than the page. It starts where the reader is. */
   function show(row: HTMLElement) {
     const current = row.querySelector<HTMLElement>("[aria-current]");
     if (current && row.scrollWidth > row.clientWidth)
       row.scrollLeft = current.offsetLeft - (row.clientWidth - current.offsetWidth) / 2;
   }
-  const { label, chips, isEven = false, onPick }: Props = $props();
 </script>
 
+<!-- Links to the parts of a page, to its sisters or to its versions. -->
 <nav aria-label={label}>
-  <ul class:even={isEven} {@attach show}>
+  <ul {@attach show}>
     {#each chips as { href, title, count, kind, isCurrent } (href)}
       <li>
         <a
@@ -87,10 +85,6 @@
     color: var(--ink-soft);
     font-size: var(--text-small);
     font-weight: 400;
-  }
-  .even {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
   }
   /* Many of them would fill half of a phone, so they lie in one line that a finger moves. */
   @media (max-width: 40rem) {

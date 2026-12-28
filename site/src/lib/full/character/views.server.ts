@@ -17,4 +17,3 @@ export const views = () =>
       followers: followers.map((each) => ({ ...each, look: undefined, way: [] })),
     };
   });
-export type StatRow = ReturnType<typeof views>[number];

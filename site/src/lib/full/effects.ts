@@ -98,19 +98,6 @@ export function shared(castings: readonly (readonly string[])[]): string[] {
   });
 }
 
-/** What every strength says alike stands once at the top. The rest belongs to each of them. */
-export function split(castings: readonly (readonly string[])[]): {
-  common: string[];
-  own: string[][];
-} {
-  const [first = [], ...others] = castings;
-  const common = first.filter((text) => others.every((texts) => texts.includes(text)));
-  return {
-    common: common.map(said),
-    own: castings.map((texts) => texts.filter((text) => !common.includes(text)).map(said)),
-  };
-}
-
 /** One number that grows with the strength of a spell, such as `Agility` with `+1`. */
 export interface Measure {
   label: string;

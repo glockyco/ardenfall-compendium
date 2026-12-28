@@ -213,8 +213,10 @@ function joined([first, ...others]: readonly Stash[]): Stash {
     conditions: [first!, ...others].flatMap(({ conditions }) => conditions),
   };
 }
+/** So many finds stand on the page of a place whose text names none. */
+const MOST_LOOT = 12;
 /** What lies in a place for the taking: in the order of its text, or the most valuable first. */
-export function lootOf(place: PlaceDocument, most = 12): PlaceRow[] {
+export function lootOf(place: PlaceDocument): PlaceRow[] {
   const { address } = place;
   const all = stashesIn(address).filter(
     (stash) => stash.kind !== "person" && !isOwned(stash) && isPlaceName(stash.where),
@@ -239,7 +241,7 @@ export function lootOf(place: PlaceDocument, most = 12): PlaceRow[] {
     .filter(({ kind }) => kind !== "creature")
     .filter((stash) => worthOfAll(stash) >= 20)
     .toSorted((a, b) => worthOfAll(b) - worthOfAll(a))
-    .slice(0, most)
+    .slice(0, MOST_LOOT)
     .map((stash, at) => stashRow(address, joined([stash]), `loot-${at}`));
 }
 

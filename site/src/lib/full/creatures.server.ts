@@ -442,14 +442,13 @@ export interface Saying {
   href: string;
 }
 /** What books and items of the game say about someone, in the game's own words. */
-export function sayingsOf(name: string, exclude: string | null = null): Saying[] {
+export function sayingsOf(name: string): Saying[] {
   // A name inside a longer one, such as "Golden" before it or "Watch" after it, is about something else.
   const before =
     "(?<!\\p{L})(?<!\\b(?!(?:The|A|An|Some|Many|Most|All|These|If|When) )\\p{Lu}\\p{L}+ )";
   const word = new RegExp(`${before}${name.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&")}s?(?!\\p{L}|(?:'s)? \\p{Lu})`, "u"); // prettier-ignore
   const found: Saying[] = [];
   for (const { address, name: title, versions } of items.values()) {
-    if (address === exclude) continue;
     const [first] = versions;
     const { description, book } = first!.facts;
     const texts = [description ?? "", ...(book?.pages ?? [])];

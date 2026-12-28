@@ -88,10 +88,7 @@ export async function mountSpots(options: Options) {
       north: north + margin,
     };
   };
-  const colour = (name: string, alpha = 255): Colour => {
-    const [red, green, blue] = colourOf(container, name);
-    return [red, green, blue, alpha];
-  };
+  const colour = (name: string) => colourOf(container, name);
   const [red, green, blue] = colour("--ink");
   const edge = colour("--ground-deep");
   const fill = colour("--tone-blossom");
