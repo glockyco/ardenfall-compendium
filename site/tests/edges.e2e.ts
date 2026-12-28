@@ -46,13 +46,12 @@ const pages = [
 ];
 
 for (const address of pages)
-  test(`${address} keeps to the edges of the frame`, async ({ page }) => {
-    for (const width of [390, 1024, 1280, 1920]) {
+  for (const width of [390, 1024, 1280, 1920])
+    test(`${address} keeps to the edges of the frame at ${width} px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(address);
       await unfold(page);
       const { stray, sizes } = await strayOf(page);
-      expect(stray, `at ${width} px`).toEqual([]);
-      expect(sizes.length, `sizes of a part's heading at ${width} px`).toBeLessThan(2);
-    }
-  });
+      expect(stray).toEqual([]);
+      expect(sizes.length, "sizes of a part's heading").toBeLessThan(2);
+    });

@@ -126,8 +126,10 @@ for (const [width, height] of [
     }
   });
 
-test("a guard's page says that they take bounties, and leads to the rules", async ({ page }) => {
-  for (const name of guards) {
+for (const name of guards)
+  test(`the page of ${name} says that they take bounties, and leads to the rules`, async ({
+    page,
+  }) => {
     await page.goto("/people");
     await page.getByRole("main").getByRole("link", { name }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
@@ -137,8 +139,7 @@ test("a guard's page says that they take bounties, and leads to the rules", asyn
       .click();
     await expect(page).toHaveURL(new RegExp(`${rulesRoute}#bounty$`));
     await expect(page.locator("#bounty")).toBeInViewport();
-  }
-});
+  });
 
 test("the pictures at the top of the rules lead to each of them", async ({ page }) => {
   await page.goto(rulesRoute);
