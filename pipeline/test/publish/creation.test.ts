@@ -42,8 +42,8 @@ describe("what the points of an attribute or a skill open", () => {
     });
     const given = { kind: "money", text: "30 Pennies", from: "Bo", reply: '"Pay me."', also: [] };
     expect(openings).toMatchObject([
-      { stat: "intelligence", points: 7, rewards: [{ ...given, instead: ["Aim 5"] }] },
-      { stat: "marksman", points: 5, rewards: [{ ...given, instead: ["Wits 7"] }] },
+      { stat: "intelligence", points: 7, rewards: [{ ...given, instead: [{ text: "Aim 5" }] }] },
+      { stat: "marksman", points: 5, rewards: [{ ...given, instead: [{ text: "Wits 7" }] }] },
     ]);
   });
 
@@ -131,8 +131,8 @@ describe("what the points of an attribute or a skill open", () => {
       ],
     });
     expect(openings).toMatchObject([
-      { stat: "intelligence", rewards: [{ instead: ["Aim 5"] }] },
-      { stat: "marksman", rewards: [{ instead: ["Wits 6"] }] },
+      { stat: "intelligence", rewards: [{ instead: [{ text: "Aim 5" }] }] },
+      { stat: "marksman", rewards: [{ instead: [{ text: "Wits 6" }] }] },
     ]);
   });
 

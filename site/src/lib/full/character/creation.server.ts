@@ -2,6 +2,7 @@ import { itemUrl } from "../itemlinks.server.ts";
 import type {
   CharacterStat,
   Reward,
+  RewardNeed,
   TraitChoice,
 } from "../../../../../pipeline/src/publish/document.ts";
 import { castUrl, lookOf } from "../cast.server.ts";
@@ -58,14 +59,14 @@ const lookFor = ({ kind, item, page, places }: Reward): Look =>
   (page && figureOf(page.kind, photosOf(page.kind, page.address).cutout)) ||
   places.flatMap(({ address }) => viewOf(photosOf("place", address).scene) ?? [])[0] ||
   "";
-/** Links to the attributes, skills, traits and items that a requirement names. */
-const choicesIn = (text: string): Piece[] =>
-  linked(text, [
-    ...character.stats.flatMap(({ name, address }) =>
-      [...text.matchAll(new RegExp(`(?<!\\p{L})${name} \\d+`, "gu"))].map(([found]) => ({
-        name: found,
-        href: `/character/${address}`,
-      })),
+/** What a reply also asks for or takes instead, with links to the attributes, skills, traits and items in it. */
+const choicesIn = (start: string, needs: readonly RewardNeed[], last: string): Piece[] =>
+  linked(`${start} ${needs.map(({ text }) => text).join(` ${last} `)}`, [
+    ...needs.flatMap(({ stats }) =>
+      stats.flatMap(({ words, stat }) => {
+        const page = character.stats.find(({ id }) => id === stat);
+        return page ? [{ name: words, href: `/character/${page.address}` }] : [];
+      }),
     ),
     ...creation.traits.map(({ name, address }) => ({ name, href: `/character#${address}` })),
     ...[...items.values()].map(({ name, address }) => ({ name, href: `/items/${address}` })),
@@ -88,8 +89,8 @@ export function rowOf(reward: Reward): RewardRow {
     ...(isThing ? (at.length > 0 ? [at] : []) : from === null ? [] : [[{ text: from, ...(who ? { href: who } : {}) }]]), // prettier-ignore
     ...(reply === null ? [] : [[{ text: reply }]]),
     ...(isWay || quest === null ? [] : [[{ text: quest, ...(url ? { href: url } : {}) }]]),
-    ...(instead.length > 0 ? [choicesIn(`Or with ${instead.join(" or ")}`)] : []),
-    ...(also.length > 0 ? [choicesIn(`Also needs ${also.join(" and ")}`)] : []),
+    ...(instead.length > 0 ? [choicesIn("Or with", instead, "or")] : []),
+    ...(also.length > 0 ? [choicesIn("Also needs", also, "and")] : []),
   ];
   return {
     id: `${text} ${from} ${quest}`,

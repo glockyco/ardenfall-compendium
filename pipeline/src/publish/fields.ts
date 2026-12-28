@@ -33,6 +33,7 @@ import type {
   QuestNote,
   QuestOption,
   QuestReward,
+  RewardNeed,
   QuestStep,
   Reach,
   RecipeFacts,
@@ -911,6 +912,10 @@ export const STANDINGS_FIELDS: FieldsOf<StandingsDocument> = {
   worn: list(worn),
 };
 
+const rewardNeed: ShapeOf<RewardNeed> = fields({
+  text: ours,
+  stats: list(fields({ words: ours, stat: code } as const)),
+} as const);
 const reward: ShapeOf<Reward> = fields({
   kind: code,
   text: ours,
@@ -921,8 +926,8 @@ const reward: ShapeOf<Reward> = fields({
   places: list(placeLink("liesIn")),
   quest: text("quest"),
   spot,
-  also: list(ours),
-  instead: list(ours),
+  also: list(rewardNeed),
+  instead: list(rewardNeed),
 } as const);
 const rewards = list(reward);
 

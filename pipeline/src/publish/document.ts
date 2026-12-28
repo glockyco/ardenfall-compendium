@@ -1049,9 +1049,15 @@ export interface Reward {
   /** Where the thing stands that opens. Null for everything else. */
   readonly spot: Spot | null;
   /** What else it takes, such as an item. */
-  readonly also: readonly string[];
+  readonly also: readonly RewardNeed[];
   /** What does as well, such as `Agility 6`. */
-  readonly instead: readonly string[];
+  readonly instead: readonly RewardNeed[];
+}
+/** What a reply asks for besides, in words such as `Agility 6 or an iron key`. */
+export interface RewardNeed {
+  readonly text: string;
+  /** The points that the text names, such as `Agility 6`, with their attribute or skill. */
+  readonly stats: readonly { readonly words: string; readonly stat: string }[];
 }
 
 /** What the pages in the browser need to calculate for the reader's character, by the rules of the game. */

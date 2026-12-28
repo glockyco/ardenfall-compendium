@@ -30,7 +30,15 @@
           "spot": null,
           "also": [],
           "instead": [
-            "Speech 5"
+            {
+              "text": "Speech 5",
+              "stats": [
+                {
+                  "words": "Speech 5",
+                  "stat": "speech"
+                }
+              ]
+            }
           ]
         },
         {
@@ -137,7 +145,15 @@
           "spot": null,
           "also": [],
           "instead": [
-            "Agility 5"
+            {
+              "text": "Agility 5",
+              "stats": [
+                {
+                  "words": "Agility 5",
+                  "stat": "agility"
+                }
+              ]
+            }
           ]
         }
       ]
@@ -350,8 +366,19 @@
           },
           "also": [],
           "instead": [
-            "Intelligence 5",
-            "a Throwing Potion of Poison"
+            {
+              "text": "Intelligence 5",
+              "stats": [
+                {
+                  "words": "Intelligence 5",
+                  "stat": "intelligence"
+                }
+              ]
+            },
+            {
+              "text": "a Throwing Potion of Poison",
+              "stats": []
+            }
           ]
         },
         {
@@ -407,8 +434,19 @@
           },
           "also": [],
           "instead": [
-            "Strength 5",
-            "a Throwing Potion of Poison"
+            {
+              "text": "Strength 5",
+              "stats": [
+                {
+                  "words": "Strength 5",
+                  "stat": "strength"
+                }
+              ]
+            },
+            {
+              "text": "a Throwing Potion of Poison",
+              "stats": []
+            }
           ]
         }
       ]
@@ -440,7 +478,10 @@
           "spot": null,
           "also": [],
           "instead": [
-            "the Survivalist trait"
+            {
+              "text": "the Survivalist trait",
+              "stats": []
+            }
           ]
         }
       ]
@@ -465,7 +506,10 @@
           "spot": null,
           "also": [],
           "instead": [
-            "the Capitalist trait"
+            {
+              "text": "the Capitalist trait",
+              "stats": []
+            }
           ]
         }
       ]

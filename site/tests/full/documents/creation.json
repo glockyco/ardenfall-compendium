@@ -121,7 +121,9 @@
             "z": 0
           },
           "also": [],
-          "instead": ["Agility 6"]
+          "instead": [
+            { "text": "Agility 6", "stats": [{ "words": "Agility 6", "stat": "agility" }] }
+          ]
         }
       ]
     },
