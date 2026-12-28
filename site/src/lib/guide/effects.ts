@@ -38,7 +38,7 @@ export const effectGroups: readonly { id: string; title: string; effects: readon
       {
         id: "bubble-dew",
         name: "Bubble Dew",
-        text: "You get it from the weather. You take 1% less physical damage.",
+        text: "Bubble dew is a kind of weather on the coast. You take 1% less physical damage while it lasts.",
       },
       {
         id: "on-fire",
