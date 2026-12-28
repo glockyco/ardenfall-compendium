@@ -109,12 +109,6 @@ function drawings() {
         look: faceOf("person", "zoa"),
         line: named(`${n.heal} Diyuul. Free after Between a rock and a hard place`),
       },
-      chasa: {
-        name: "Chasa's bed",
-        href: "/people/chasa",
-        look: faceOf("person", "chasa"),
-        line: named("Free after Between a rock and a hard place, or after a wish at the end of A Lantern for the Sea"), // prettier-ignore
-      },
     },
     hits: {
       katana: {

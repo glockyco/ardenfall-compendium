@@ -100,8 +100,6 @@ export function rulesNumbers(): Numbers {
   const [level, ...others] = creation.levelPoints;
   if (!level || level.isAttribute || others.length > 0)
     throw new Error("the page says that a level brings points for skills only, and it doesn't");
-  if (priceOf("chasa", "bed") !== "0")
-    throw new Error("the page says that nobody pays for Chasa's bed, and a player can");
   return {
     ...basics,
     potion: {

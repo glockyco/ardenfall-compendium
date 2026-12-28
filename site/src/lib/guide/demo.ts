@@ -226,7 +226,7 @@ export function partsOf(n: Finds): Part[] {
       pictures: [{ person: "hiamo", alt: "Hiamo's stall under an awning on the deck of Bisawa" }],
       text: [
         `Hiamo runs a stall on the deck from ${n.hours.stall}. She always has Potions of Lesser Restore Health for ${n.potion} Diyuul, while most of her other goods change from day to day.`,
-        `Zoa heals you completely for ${n.heal} Diyuul. If you make a wish at the end of Chasa's quest, you can also sleep in her house for free, which restores your health as well.`,
+        `Zoa heals you completely for ${n.heal} Diyuul.`,
         `If you carry too much, you can store things in the Public Storage Chest on the deck. A Scrap Leather Backpack in the Bubbledew Cavern raises your carry weight by ${n.backpackWeight}.`,
       ],
       sections: [

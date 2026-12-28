@@ -78,7 +78,7 @@ export const places: Record<string, PlaceText> = {
       "Between a rock and a hard place":
         "Talk to Iago the Old, who is in front of his house from {hours}. He sends you to Hermit Yogek in Sinang Hollow.",
       "A Lantern for the Sea":
-        "Talk to Chasa, who is on the beach until midnight. From {hours} she sits by the campfire. If you make a wish at the end, you can sleep in her house for free.",
+        "Talk to Chasa, who is on the beach until midnight. From {hours} she sits by the campfire.",
     },
     houses: [
       {

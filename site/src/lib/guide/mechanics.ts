@@ -59,7 +59,6 @@ export const links: Record<string, string> = {
   "Hermit Yogek": "/people/hermit-yogek",
   Gekki: "/people/gekki",
   Zoa: "/people/zoa",
-  Chasa: "/people/chasa",
   "Iago the Old": "/people/iago-the-old",
   "Delver Nisa": "/people/delver-nisa",
   Bisawa: "/places/bisawa",
