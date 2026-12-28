@@ -294,7 +294,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "night-eye",
           title: "Amulet of The Delver",
-          text: "Dark places look brighter while you wear the Amulet of The Delver, and you can hold a weapon at the same time. By day it has no effect. You find it in a chest under water in the Bubbledew Cavern, right below the Glowing Cave Jellyfish.",
+          text: "You can see better in dark places while you wear the Amulet of The Delver, and you can hold a weapon at the same time. By day it has no effect. You find it in a chest under water in the Bubbledew Cavern, right below the Glowing Cave Jellyfish.",
         },
         {
           id: "brightness",
