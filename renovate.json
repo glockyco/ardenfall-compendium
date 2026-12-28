@@ -15,6 +15,11 @@
       "description": "typescript-eslint supports no later version yet",
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<6.1"
+    },
+    {
+      "description": "9.4 crashes the graphics process of the browser in Steam's overlay on Windows",
+      "matchPackageNames": ["@deck.gl/**", "@luma.gl/**"],
+      "allowedVersions": "<9.4"
     }
   ]
 }
