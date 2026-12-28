@@ -42,7 +42,7 @@
   let current = $state<string>();
   let bar = $state<HTMLElement>();
   function follow() {
-    const line = bar!.getBoundingClientRect().bottom + 24;
+    const line = bar!.getBoundingClientRect().bottom + 32;
     const parts = ["race", "attributes", "skills", "traits"];
     current =
       endOf(parts) ??
