@@ -266,6 +266,8 @@ export type Condition =
   | RewardCondition
   | NeedCondition
   | AppearCondition
+  | SkillCondition
+  | LearnCondition
   | PlainCondition;
 
 interface Told {
@@ -364,6 +366,20 @@ export interface AppearCondition extends Told {
   readonly share: string | null;
 }
 
+/** The level of a skill at which a recipe gives this product. The short form names both. */
+export interface SkillCondition extends Told {
+  readonly kind: "skill";
+  /** Whether a new character has it, because it only says when a better product comes out. */
+  readonly isMet: boolean;
+}
+
+/** How a player learns a recipe. */
+export interface LearnCondition extends Told {
+  readonly kind: "learn";
+  /** Such as `from Recipe: Stew` or `in a conversation`. Null for a recipe that every character knows. */
+  readonly how: string | null;
+}
+
 export interface PlainCondition extends Told {
   readonly kind:
     /** The only way there, when nobody walks, jumps or swims there. */
@@ -379,8 +395,6 @@ export interface PlainCondition extends Told {
     | "regrows"
     | "stock"
     | "display"
-    | "skill"
-    | "learn"
     /** We don't know whether a player gets that far. The text says why. The public site has none of these. */
     | "unconfirmed";
 }
@@ -829,6 +843,8 @@ export interface DayPart {
   readonly act: Act;
   /** Such as `Sleeps at home` or `Keeps the shop`. */
   readonly doing: string;
+  /** Whether they do it in a home of their own. */
+  readonly isAtHome: boolean;
   /** Null for a place that no page shows. */
   readonly place: PlaceLink | null;
   /** Where they do it, or the middle of the ground on which they do it. */

@@ -1,3 +1,4 @@
+import { isNameless, whoseBody } from "./nameless.ts";
 import type { Cast } from "./cast.ts";
 import { isBehindDoor, isBreakIn } from "./conditions.ts";
 import type {
@@ -202,11 +203,11 @@ function mainCondition({ kind: way, conditions }: Source): Condition | null {
 const isOnlyByHours = (condition: Condition): boolean =>
   isBehindDoor(condition) && condition.isByHours;
 
-const KNOWN = "Recipe known from the start.";
-
-/** Nothing that a reader has to do. A limit such as `up to 15` only says when a better version comes out. */
-const isMet = ({ kind, text }: Condition): boolean =>
-  text === KNOWN || (kind === "skill" && text.includes(" up to "));
+/** Whether a new character can do it already. */
+const isMet = (condition: Condition): boolean =>
+  condition.kind === "learn"
+    ? condition.how === null
+    : condition.kind === "skill" && condition.isMet;
 
 interface ItemWords {
   /** At the start of a sentence. */
@@ -230,13 +231,12 @@ function itemWords(name: string | null, itemName: string, type: string): ItemWor
   return { subject: isPlural ? "They" : "It", object: again, again, isPlural };
 }
 
-const BODY_OF = "Body of ";
-
 /** Whoever has it, in the middle of a sentence. Null for an object. */
 function calledIn({ from }: Source, cast: Cast): string | null {
-  const name = from?.startsWith(BODY_OF) === true ? from.slice(BODY_OF.length) : from;
+  if (from === null) return null;
+  const name = whoseBody(from) ?? from;
   const link = cast.linkOf(name);
-  return name === null || link === null ? null : cast.called(name, link);
+  return link === null ? null : cast.called(name, link);
 }
 
 function sentence(
@@ -281,7 +281,7 @@ function inSentence(condition: Condition): string {
     case "appears":
       return condition.hours === null ? "" : ` from ${condition.hours}`;
     case "skill":
-      return ` with${words.slice("With".length)}`;
+      return ` with ${condition.short}`;
     case "later":
       return condition.moment?.relation === "after" ? ` after ${condition.moment.clause}` : "";
     case "needs": {
@@ -306,8 +306,7 @@ function afterwards(condition: Condition, { from }: Source): string {
     if (of === "door") return ` ${opens}`;
     return isOpenable ? ` The ${noun(from).name} ${uncapitalized(opens)}` : ` ${text}`;
   }
-  if (condition.kind === "learn")
-    return ` ${text.replace(/^Recipe learned/, "You learn the recipe")}`;
+  if (condition.kind === "learn") return ` You learn the recipe ${condition.how}.`;
   return ` ${text}`;
 }
 
@@ -378,7 +377,7 @@ function onBody(
 ): string {
   const { count, from } = source;
   const odds = oddsOf(source.chance);
-  const whose = from?.startsWith(BODY_OF) === true ? from.slice(BODY_OF.length) : null;
+  const whose = from === null ? null : whoseBody(from);
   const one = whose === null ? (from ?? "body") : `body of ${called ?? whose}`;
   const many = whose === null ? `${count} ${one}s` : `bodies of ${count} ${whose}s`;
   if (odds !== null) {
@@ -392,12 +391,10 @@ function onBody(
       : `${subject} ${isPlural ? "are" : "is"} on the ${many}${at(source)}`;
 }
 
+/** In the middle of a sentence, such as `Ann`, `the Dock Hermit` or `a stranger`. */
 function who(from: string | null, called: string | null): string {
-  if (from === null) return "Someone";
-  // They have another name in every game.
-  const stranger = /^(?:Merchant|Stranger)(?= \(|$)/.exec(from)?.[0];
-  if (stranger !== undefined) return `A ${stranger.toLowerCase()}${from.slice(stranger.length)}`;
-  return capitalized(called ?? from);
+  if (from === null) return "someone";
+  return isNameless(from) ? `a ${uncapitalized(from)}` : (called ?? from);
 }
 
 /** The sentence for each kind of source, up to its condition. */
@@ -410,15 +407,15 @@ const clauses: Record<
   container: contained,
   body: onBody,
   shop: (source, { object }, called, currency) =>
-    `${who(source.from, called)} sells ${object} for ${grouped(source.price ?? 0)} ${currency()}${at(source)}`,
+    `${capitalized(who(source.from, called))} sells ${object} for ${grouped(source.price ?? 0)} ${currency()}${at(source)}`,
   person: (source, { object }, called) => {
     const canBeRobbed = source.conditions.some((one) => one.kind === "take" && one.isInPockets);
     const name = `${who(source.from, called)}${at(source)}`;
     if (source.conditions.some((condition) => condition.kind === "kill"))
-      return `You get ${object} by killing ${name.replace(/^(?:An?|The) /, (article) => article.toLowerCase())}`;
+      return `You get ${object} by killing ${name}`;
     return canBeRobbed
-      ? `${name} carries ${object} and can be pickpocketed`
-      : `${name} drops ${object} when killed`;
+      ? `${capitalized(name)} carries ${object} and can be pickpocketed`
+      : `${capitalized(name)} drops ${object} when killed`;
   },
   creature: (source, { object }) => {
     const odds = oddsOf(source.chance);
@@ -431,11 +428,11 @@ const clauses: Record<
   gift: (source, { object }, called) =>
     source.from === null
       ? `You get ${object}${at(source)}`
-      : `${who(source.from, called)} gives ${object} to you${at(source)}`,
+      : `${capitalized(who(source.from, called))} gives ${object} to you${at(source)}`,
   reward: (source, { subject, isPlural }) =>
     `${subject} ${isPlural ? "are" : "is"} a reward for the quest "${source.from}"`,
   recipe: ({ recipe, from, conditions }, { object }) => {
-    const isKnown = conditions.some(({ text }) => text === KNOWN);
+    const isKnown = conditions.some((one) => one.kind === "learn" && one.how === null);
     const verb = recipe?.craft === "Cooking" ? "cook" : "brew";
     return `You can ${verb} ${object} from the recipe ${from}${isKnown ? ", which you know from the start" : ""}`;
   },

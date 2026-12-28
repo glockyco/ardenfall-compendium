@@ -506,19 +506,16 @@ class Finder {
             text: `With ${facts.skill} ${range}.`,
             short: `${facts.skill} ${range}`,
             ...UNNAMED,
+            isMet: skill.from === 0 && skill.to !== null,
           });
         }
         const items = teachers.flatMap(({ id }) => this.context.link(id) ?? []);
+        const names = items.map(({ name }) => name);
+        const how = names.length === 0 ? "in a conversation" : `from ${listed(names, "or")}`;
         conditions.push({
           kind: "learn",
-          text: recipe.knownAtStart
-            ? "Recipe known from the start."
-            : items.length === 0
-              ? "Recipe learned in a conversation."
-              : `Recipe learned from ${listed(
-                  items.map(({ name }) => name),
-                  "or",
-                )}.`,
+          how: recipe.knownAtStart ? null : how,
+          text: recipe.knownAtStart ? "Recipe known from the start." : `Recipe learned ${how}.`,
           short: recipe.knownAtStart
             ? "Known from the start"
             : items.length === 0

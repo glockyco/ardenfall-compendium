@@ -831,6 +831,7 @@
         "to": 24,
         "act": "walk",
         "doing": "Walks around",
+        "isAtHome": false,
         "place": {
           "kind": "place",
           "name": "On the beach where you start",

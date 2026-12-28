@@ -1,3 +1,4 @@
+import { MERCHANT } from "./nameless.ts";
 import type { Action, Position } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { type Appearance, type Cast, kindOf } from "./cast.ts";
@@ -65,7 +66,7 @@ export function merchantsOf(context: OfferContext, steps: readonly Step[]): Merc
     const isRandom = appearance.facts.randomName;
     return [
       {
-        merchant: isRandom ? "Merchant" : name,
+        merchant: isRandom ? MERCHANT : name,
         page: isRandom ? null : cast.linkOf(name, kindOf(appearance.facts)),
         position,
         chance,
@@ -87,7 +88,7 @@ export function merchantsOf(context: OfferContext, steps: readonly Step[]): Merc
             !merchants.some((known) => known.shopId === id && known.position === position),
         )
         .map(({ name, position, marks }) => ({
-          merchant: name ?? "Merchant",
+          merchant: name ?? MERCHANT,
           page: cast.linkOf(name),
           position,
           chance: 1,

@@ -1,3 +1,4 @@
+import { factionOfStranger } from "../../../../pipeline/src/publish/nameless.ts";
 import type {
   CastLink,
   Condition,
@@ -86,8 +87,7 @@ export const isSomeone = ({ kind, from }: Source) =>
   from !== null && /^(?:shop|person|minko|creature|gift|reward)$/.test(kind);
 
 /** Nobody knows the name of a stranger, but whom they belong to. */
-const strangerUrl = (from: string) =>
-  factionNamed(/^Stranger \((.+)\)$/.exec(from)?.[1] ?? "")?.href;
+const strangerUrl = (from: string) => factionNamed(factionOfStranger(from) ?? "")?.href;
 const faceUrl = (page: CastLink | null) =>
   page ? faceOf(page.kind, page.address)?.srcset.split(" ")[0] : undefined;
 

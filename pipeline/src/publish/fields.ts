@@ -259,8 +259,8 @@ const condition: ShapeOf<Condition> = {
     regrows: told,
     stock: told,
     display: told,
-    skill: told,
-    learn: told,
+    skill: { ...told, isMet: value },
+    learn: { ...told, how: ours },
     unconfirmed: told,
   },
 };
@@ -595,6 +595,7 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
         to: value,
         act: code,
         doing: term,
+        isAtHome: value,
         place: placeLink("liesIn"),
         spot,
         ground: reach,

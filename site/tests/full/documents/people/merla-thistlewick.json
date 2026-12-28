@@ -243,7 +243,8 @@
           "radius": 8,
           "corners": []
         },
-        "round": []
+        "round": [],
+        "isAtHome": false
       },
       {
         "from": 2,
@@ -262,7 +263,8 @@
           "z": 2
         },
         "ground": null,
-        "round": []
+        "round": [],
+        "isAtHome": true
       },
       {
         "from": 7,
@@ -281,7 +283,8 @@
           "z": -1070
         },
         "ground": null,
-        "round": []
+        "round": [],
+        "isAtHome": false
       },
       {
         "from": 18,
@@ -305,7 +308,8 @@
           "radius": 8,
           "corners": []
         },
-        "round": []
+        "round": [],
+        "isAtHome": false
       },
       {
         "from": 20,
@@ -329,7 +333,8 @@
           "radius": 8,
           "corners": []
         },
-        "round": []
+        "round": [],
+        "isAtHome": false
       }
     ]
   },

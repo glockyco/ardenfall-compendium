@@ -273,10 +273,15 @@ function isOnGround(world: World, at: Position, radius: number): boolean {
   );
 }
 
-function doingOf(routine: Routine, seats: readonly UsableObject[]): Pick<DayPart, "act" | "doing"> {
+function doingOf(
+  routine: Routine,
+  seats: readonly UsableObject[],
+): Pick<DayPart, "act" | "doing" | "isAtHome"> {
   const { gameClass, uses, assetName, activity, place, waypoints } = routine;
+  // The game gives most people a home of their own.
+  const isAtHome = place?.anchor === "home";
   if (gameClass === "WaypointPackage" && (waypoints?.points.length ?? 0) > 1)
-    return { act: "walk", doing: "Walks the same round" };
+    return { act: "walk", doing: "Walks the same round", isAtHome };
   const named = gameClass === "ObjectInteractionPackage" ? WITH[uses[0] ?? ""] : WITHOUT[gameClass];
   const known = named ?? (activity === "Working" ? (["work", "Works"] as const) : undefined);
   if (known === undefined) throw new Error(`What does someone do with the routine ${assetName}?`);
@@ -286,11 +291,10 @@ function doingOf(routine: Routine, seats: readonly UsableObject[]): Pick<DayPart
   );
   const seen = names.size === 1 && known[0] !== "shop" ? AT[[...names][0]!] : undefined;
   const [act, doing] = seen ?? known;
-  // The game gives most people a home of their own.
-  if (place?.anchor === "home") return { act, doing: `${doing} at home` };
+  if (isAtHome) return { act, doing: `${doing} at home`, isAtHome };
   const meeting = MEETING.find((spot) => isAt(spot, routine));
-  if (meeting === undefined) return { act, doing };
-  return { act: act === "rest" ? "fire" : act, doing: `${doing} ${meeting.where}` };
+  if (meeting === undefined) return { act, doing, isAtHome };
+  return { act: act === "rest" ? "fire" : act, doing: `${doing} ${meeting.where}`, isAtHome };
 }
 
 const isSame = (a: Omit<DayPart, "from" | "to">, b: Omit<DayPart, "from" | "to">) =>

@@ -292,6 +292,7 @@
         "to": 24,
         "act": "stand",
         "doing": "Stands in one spot",
+        "isAtHome": false,
         "place": {
           "kind": "place",
           "name": "Katsowa Coastal Cavern",

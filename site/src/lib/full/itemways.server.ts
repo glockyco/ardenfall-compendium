@@ -1,3 +1,4 @@
+import { whoseBody } from "../../../../pipeline/src/publish/nameless.ts";
 import { chanceIn, holdersAt, wholeOf } from "../../../../pipeline/src/publish/chances.ts";
 import type { Range, Source, Version } from "../../../../pipeline/src/publish/document.ts";
 import { amountIn, dropHere, dropLine, isDroppedByAll } from "./drops.server.ts";
@@ -259,7 +260,7 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
   for (const { from, count } of sources) counts.set(from!, (counts.get(from!) ?? 0) + count);
   const kinds = [...counts]
     .toSorted((a, b) => b[1] - a[1])
-    .map(([name]) => several(name.startsWith("Body of ") ? "Bodie" : name).toLowerCase());
+    .map(([name]) => (whoseBody(name) === null ? several(name).toLowerCase() : "bodies"));
   const names = and(kinds.length > EACH ? [...kinds.slice(0, 2), "more"] : kinds);
   const places = new Set(sources.map(placeKey)).size;
   const { place } = best;

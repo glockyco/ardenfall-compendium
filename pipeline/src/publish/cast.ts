@@ -24,6 +24,7 @@ import type { CastLink, Condition } from "./document.ts";
 import { doubtIn, together } from "./gate.ts";
 import { atPlace } from "./at-place.ts";
 import { counted, percent, shownText, slug, withArticle } from "./text.ts";
+import { strangerOf } from "./nameless.ts";
 import { isRole } from "./roles.ts";
 import { pronounsOf } from "./pronouns.ts";
 import type { World } from "./world.ts";
@@ -322,7 +323,7 @@ export function nameOfCharacter(rows: RowIndex, facts: CharacterFacts): string {
   const faction = facts.factions
     .map(({ id }) => rows.faction.get(id))
     .find((row) => row?.shownToPlayer === true && shownText(row.name) !== null);
-  return faction === undefined ? "Stranger" : `Stranger (${shownText(faction.name)})`;
+  return strangerOf(faction === undefined ? null : shownText(faction.name));
 }
 
 /** The factions whose people attack a player on sight. The game calls that of the player Player. */

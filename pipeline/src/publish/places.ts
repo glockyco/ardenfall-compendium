@@ -1,3 +1,4 @@
+import { strangerOf } from "./nameless.ts";
 import type { Door, Position } from "../../../contract/generated/snapshot.ts";
 import type { SceneKind } from "../reach/keys.ts";
 import { byClass, type Reach } from "../reach/reach.ts";
@@ -507,7 +508,7 @@ class PlacePublisher {
       if (!talking.some((speaker) => speaker.position === position && speaker.name === name))
         continue;
       const from = this.#link(position);
-      const who = facts.randomName ? "Stranger" : name;
+      const who = facts.randomName ? strangerOf(null) : name;
       for (const { place: ref, cost } of facts.travelRoutes) {
         const place = loaded.rows.place.get(ref.id);
         const to = place === undefined ? null : world.linkOf(place);

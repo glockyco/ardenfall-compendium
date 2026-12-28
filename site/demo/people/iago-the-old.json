@@ -275,6 +275,7 @@
         "to": 6,
         "act": "sleep",
         "doing": "Sleeps at home",
+        "isAtHome": true,
         "place": {
           "kind": "place",
           "name": "Bisawa",
@@ -316,6 +317,7 @@
         "to": 12,
         "act": "rest",
         "doing": "Rests",
+        "isAtHome": false,
         "place": {
           "kind": "place",
           "name": "Bisawa",
@@ -335,6 +337,7 @@
         "to": 18,
         "act": "walk",
         "doing": "Walks around",
+        "isAtHome": false,
         "place": {
           "kind": "place",
           "name": "Bisawa",
@@ -359,6 +362,7 @@
         "to": 24,
         "act": "fire",
         "doing": "Rests at the campfire on the beach",
+        "isAtHome": false,
         "place": {
           "kind": "place",
           "name": "Bisawa",

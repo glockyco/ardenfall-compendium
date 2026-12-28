@@ -19,6 +19,7 @@ import type {
   NeedCondition,
 } from "./document.ts";
 import { reachedAfter } from "./gates.ts";
+import { bodyOf } from "./nameless.ts";
 import type { Moments, Way } from "./moments.ts";
 import type { World } from "./world.ts";
 import { needsOf, type Step, type Story, stepsOf } from "./stories.ts";
@@ -378,7 +379,7 @@ export function containerName(rows: RowIndex, { name, body, gameClass }: Contain
   const whose = facts?.randomName ? null : shownText(facts?.name ?? null);
   if (whose === null) return "Dead body";
   // Some characters are bodies already.
-  return /skeleton|corpse|body/i.test(whose) ? whose : `Body of ${whose}`;
+  return /skeleton|corpse|body/i.test(whose) ? whose : bodyOf(whose);
 }
 
 export interface LockContext {

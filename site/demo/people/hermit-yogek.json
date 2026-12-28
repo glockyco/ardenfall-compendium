@@ -692,6 +692,7 @@
         "to": 24,
         "act": "walk",
         "doing": "Walks around",
+        "isAtHome": false,
         "place": {
           "kind": "place",
           "name": "Sinang Hollow",

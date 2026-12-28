@@ -212,7 +212,8 @@
           "z": -1050
         },
         "ground": null,
-        "round": []
+        "round": [],
+        "isAtHome": false
       }
     ]
   },

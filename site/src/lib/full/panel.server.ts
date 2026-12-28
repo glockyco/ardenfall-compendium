@@ -3,14 +3,12 @@ import type {
   CastLink,
   Condition,
   PersonDocument,
-  PlaceFind,
   PlaceLink,
   Source,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
 import { people } from "./documents.server.ts";
-import { foundAt } from "./found.ts";
-import { clauseOf, isTimed, money, valueOf } from "./sources.ts";
+import { clauseOf, isTaking, isTimed, money, valueOf } from "./sources.ts";
 import { and, atPlace, lower } from "./words.ts";
 
 const pronoun = ({ gender }: Pick<PersonDocument, "gender">) =>
@@ -64,23 +62,6 @@ export const needs = (conditions: readonly Condition[], page: CastLink | null = 
     (line) => line !== null,
   );
 
-/** What only repeats the mark. */
-const isPlain = (line: string) => /^(?:Lies|Grows) here\.$/.test(line);
-/** How a player gets something, unless it simply lies or grows here. */
-export const foundHere = (find: PlaceFind): string[] =>
-  [howHere(find)].filter((line) => !isPlain(line));
-function howHere(find: PlaceFind): string {
-  const text = foundAt(find)
-    .replace(/\bthere\b/, "here")
-    .replace(/, (\S+(?: \d+%)?) chance$/, " with a chance of $1");
-  if (/^(?:container|body)$/.test(find.kind))
-    return `${/^\d/.test(text) ? text.replace(/^(\d+(?: to \d+)?) /, "$1 lie ") : `Lies ${lower(text)}`}.`;
-  return `${text
-    .replace(/^Carried by (.+?)(?= with a chance|$)/, "$1 carries it")
-    .replace(/^Dropped by (.+?)(?= with a chance|$)/, "$1 drops it")
-    .replace(/^(Pickpocket or kill .+)$/, "$1 to get it")}.`;
-}
-
 /** What a source gives and what a player has to do for it. */
 export function getHere(source: Source): string[] {
   const { kind, from, count, chance, conditions, page } = source;
@@ -88,7 +69,7 @@ export function getHere(source: Source): string[] {
   const isSure = chance.kind === "certain";
   const { from: least, to: most } = source.amount;
   const all = isSure ? (many ?? "it") : most > 1 ? (least === most ? `${most}` : `${least} to ${most}`) : "it"; // prettier-ignore
-  const canRob = conditions.some(({ short }) => short === "Pickpocket or kill");
+  const canRob = conditions.some((one) => isTaking(one) && one.isInPockets);
   /** With luck, or for several together. */
   const by = (does: string) =>
     isSure
@@ -110,13 +91,15 @@ export function getHere(source: Source): string[] {
     creature: by("drops"),
     minko: by("drops"),
     shop: `Sells it for ${value} ${money}.`,
-    person: `${by("carries").replace("Always carries", "Carries")} ${canRob ? "Pickpocket or kill them to get it." : "You can take it from their body."}`,
+    person: `${isSure ? `Carries ${all}.` : by("carries")} ${canRob ? "Pickpocket or kill them to get it." : "You can take it from their body."}`,
     gift: from === null ? "You get it here." : `You get ${all} from ${from}.`,
     reward: from === null ? "You get it as a reward." : `Reward of the quest "${from}".`,
     recipe: "You make it here.",
     start: "You start with it.",
   }[kind];
-  return [how, ...needs(conditions, page)].filter((line) => !isPlain(line));
+  // The mark itself says that one thing lies or grows there.
+  const isPlain = (kind === "lying" || kind === "plant") && isSure && many === undefined;
+  return [...(isPlain ? [] : [how]), ...needs(conditions, page)];
 }
 
 /** An hour as a player reads it. */
@@ -124,8 +107,8 @@ export const clock = (hour: number) => (hour % 24 === 0 ? "midnight" : `${hour}:
 
 /** Everyone who sleeps at home, with the spot of their bed and the place of it. */
 const homes = [...people.values()].flatMap(({ name, day }) =>
-  (day?.parts ?? []).flatMap(({ doing, spot, place }) =>
-    doing === "Sleeps at home" && spot ? [{ name, spot, address: place?.address }] : [],
+  (day?.parts ?? []).flatMap(({ act, isAtHome, spot, place }) =>
+    act === "sleep" && isAtHome && spot ? [{ name, spot, address: place?.address }] : [],
   ),
 );
 /** The game puts the bed of someone about two metres behind their door. */

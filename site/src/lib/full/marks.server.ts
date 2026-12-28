@@ -39,7 +39,8 @@ import {
   type Ranges,
   type Region,
 } from "./marks.ts";
-import { beforeMove, foundHere, getHere, homeBehind, needs } from "./panel.server.ts";
+import { foundHere } from "./found.ts";
+import { beforeMove, getHere, homeBehind, needs } from "./panel.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo } from "./photos.ts";
 import { placePath } from "./placelinks.ts";
@@ -238,7 +239,7 @@ function insideHolds({ quests, shops, creatures, finds }: PlaceDocument): Held[]
       .filter((find) => isKnown(find) && isSteady(find) && find.kind !== "creature")
       .map((find) => ({
         name: find.item.name,
-        ...(foundHere(find)[0] ? { line: foundHere(find)[0]! } : {}),
+        line: foundHere(find),
         ...(find.item.address ? { href: itemUrl(find.item)! } : {}),
         ...looking(find.item.address),
         ...forbidden(find),
@@ -408,7 +409,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
         kind,
         name: find.version ? `${find.item.name} (${find.version})` : find.item.name,
         where: at(find.where),
-        lines: [...(kind === "finds" ? foundHere(find) : []), ...lines],
+        lines: [...(kind === "finds" ? [foundHere(find)] : []), ...lines],
         at: find.spots,
         ...(find.item.address ? { href: itemUrl(find.item)! } : {}),
         ...looking(find.item.address),
