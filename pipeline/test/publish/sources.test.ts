@@ -66,6 +66,24 @@ describe("containers", () => {
     expect(row?.spots).toEqual([{ map: "world", x: 0, y: 0, z: 0 }]);
   });
 
+  test("containers that hold another number stand in rows of their own, each with what it can hold", () => {
+    const some = (id: string, minCount: number, maxCount: number) =>
+      list(id, [group([entry({ item: itemRef("gem"), minCount, maxCount })])]);
+    const rows = sources({
+      lootLists: [some("few", 90, 180), some("many", 120, 240)],
+      containers: ["few", "many", "many"].map((held, at) =>
+        container(`${at}`, { lootLists: [count(listRef(held))] }),
+      ),
+    });
+    expect(rows.map((row) => [row.count, row.amount])).toEqual(
+      expect.arrayContaining([
+        [1, { from: 90, to: 180 }],
+        [2, { from: 120, to: 240 }],
+      ]),
+    );
+    expect(rows).toHaveLength(2);
+  });
+
   test("a container rolls a list that it holds twice two times, and nested lists too", () => {
     const outer = list("outer", [group([entry({ list: listRef("flip") })])]);
     const [row] = sources({

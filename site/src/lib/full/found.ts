@@ -1,6 +1,6 @@
 import type { PlaceFind } from "../../../../pipeline/src/publish/document.ts";
 import { whoseBody } from "../../../../pipeline/src/publish/nameless.ts";
-import { isTaking, odds, range } from "./sources.ts";
+import { amountHere, isTaking, odds, range } from "./sources.ts";
 import { capitalized, isPlain, lower, one, several } from "./words.ts";
 
 const many = (name: string, count: number) => `${count} ${several(name)}`;
@@ -62,7 +62,9 @@ export function foundAt(find: PlaceFind): string {
 /** The same as a sentence at a mark of the map, where a reader looks at the spot itself. */
 export function foundHere(find: PlaceFind): string {
   const { kind, from, count } = find;
-  const { held, all, odds: luck, inside, canRob, victim } = partsOf(find);
+  const { held, odds: luck, inside, canRob, victim } = partsOf(find);
+  const here = amountHere(find);
+  const all = luck === null && here.to > 1 ? range(here) : null;
   const chance = luck === null ? "" : ` with a chance of ${luck}`;
   const where = `${held === null ? "Lies" : `${held} lie`} ${inside}${chance}`;
   const how = {

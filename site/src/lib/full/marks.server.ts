@@ -554,6 +554,10 @@ export function itemSpots({ address, name: item, versions }: ItemDocument): Item
       const { place, kind } = source;
       const { lines: _, ...doubt } = split(source.conditions);
       const isInside = source.spots.some(({ map }) => map !== "world");
+      const linesAt = (isEntrance: boolean) => [
+        ...(versions.length > 1 ? [name] : []),
+        ...getHere(source, isEntrance),
+      ];
       // Whoever has it stands there with their picture, and everything else with that of the item.
       const { look = lookOf(address), who } = about(source.page);
       const row = {
@@ -566,14 +570,14 @@ export function itemSpots({ address, name: item, versions }: ItemDocument): Item
         ...(place ? { whereHref: placePath(place) } : {}),
         share: source.chance.kind === "certain" ? 1 : Math.round(source.chance.any * 1000) / 1000,
         brief: [versions.length > 1 ? `${name}:` : "", briefOf(source)].filter(Boolean).join(" "),
-        lines: [...(versions.length > 1 ? [name] : []), ...getHere(source)],
+        lines: linesAt(false),
         ...(isSteady(source) && !isCrime(source) ? { isSteady: true as const } : {}),
         ...forbidden(source),
         ...doubt,
       };
       const spots = goTo(source).map(({ x, z }): [number, number] => [x, z]);
       if (spots.length > 0)
-        rows.push({ ...row, ...(isInside && place ? leadInto(place.address) : {}), spots });
+        rows.push({ ...row, lines: linesAt(isInside), ...(isInside && place ? leadInto(place.address) : {}), spots }); // prettier-ignore
       if (!place || !interiorMaps.has(place.address)) continue;
       const own = indoors(place.address, source.spots);
       if (own.spots.length > 0) (inside[place.address] ??= []).push({ ...row, ...own });
