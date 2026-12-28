@@ -34,14 +34,14 @@ export const weaponKinds: readonly WeaponKind[] = [
     part: "daggers",
     name: "Dagger",
     weapons: ["rusted-dagger", "shell-dagger", "wintertide"],
-    melee: { attacks: 1.9, stamina: { attack: 7, heavy: 20 }, chargeSpeed: 80 },
+    melee: { attacks: 1.8, stamina: { attack: 7, heavy: 20 }, chargeSpeed: 80 },
     brief: "A heavy attack flings you up to 2 m forward.",
   },
   {
     part: "katanas",
     name: "Katana",
     weapons: ["rusted-katana", "shell-katana"],
-    melee: { attacks: 1.6, stamina: { attack: 7, heavy: 24 }, chargeSpeed: 60 },
+    melee: { attacks: 1.5, stamina: { attack: 7, heavy: 24 }, chargeSpeed: 60 },
     brief: "A heavy attack flings you up to 4 m forward.",
   },
   {
@@ -105,7 +105,7 @@ export const weaponTexts = (n: WeaponNumbers) => [
   {
     id: "bows",
     title: "Bows",
-    text: "A shot costs 10 Stamina with a shortbow and 50 with a longbow. You can still shoot when you have none left. While you aim a longbow, you move at half speed. A shortbow doesn't slow you down.",
+    text: "A shot costs 10 Stamina with a shortbow and 50 with a longbow. Both can shoot 0.8 seconds after you start to aim. You can still shoot when you have no Stamina left. While you aim a longbow, you move at half speed. A shortbow doesn't slow you down.",
   },
   {
     id: "throwing",
