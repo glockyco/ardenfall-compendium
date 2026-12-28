@@ -182,7 +182,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "dodging",
           title: "Dodging",
-          text: `Most shots and charges can't be blocked, so you have to dodge them. Every dodge costs ${n.moving.dodgeStamina} Stamina.`,
+          text: `Most shots and charges can't be blocked, so you have to dodge them. Every dodge moves you about 2 m and costs ${n.moving.dodgeStamina} Stamina.`,
         },
         {
           id: "stamina",
@@ -200,14 +200,14 @@ export function topicsOf(n: Numbers): Topic[] {
       id: "weapons",
       title: "Weapon kinds",
       advice: "Every kind of weapon has a different heavy attack.",
-      lead: "While you hold the button to charge it, you move more slowly. You can't attack with a melee weapon when you have no Stamina left.",
+      lead: "While you hold the button to charge it, you move more slowly. You can't attack with a melee weapon when you have no Stamina left. Katanas, greatswords and greataxes reach about equally far, just under 2 m.",
       notes: [],
     },
     {
       id: "moving",
       title: "Moving",
       advice: "Running, jumping and swimming cost no Stamina, but it doesn't refill while you run.",
-      lead: `Your Stamina starts to refill one second after you last used it. An empty bar is full again after ${n.moving.refill.from} to ${n.moving.refill.to} seconds, faster with more Agility.`,
+      lead: `Your Stamina starts to refill one second after you last used it. It then takes ${n.moving.refill.to} seconds to fill an empty bar with Agility 1, and ${n.moving.refill.from} seconds with Agility 10.`,
       notes: [
         {
           id: "falling",
