@@ -3,7 +3,7 @@
 // word here, because `search.server.ts` takes that from the page.
 
 import { aboutPath, demoRoute, guidePath, rulesRoute } from "#lib/site.ts";
-import { islandsPath } from "#lib/guide/islands.ts";
+import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
 
 /** Words that mean the same wherever they stand in a name: what a player types, and what the game says. */
 export const sameWords: ReadonlyMap<string, string> = new Map([
@@ -122,6 +122,7 @@ export const pageWords: Readonly<Record<string, string>> = {
   [`${demoRoute}#blue-vines`]: "frost ice",
   [`${demoRoute}#bisawa`]: "storage stash public community chest",
   [`${demoRoute}#money`]: "make earn rich",
+  [cavernPath]: "hidden secret cave underwater passage trench katana",
   [islandsPath]: "island sky fly flying air vent bubble",
   "/achievements/thief": "steal",
   "/achievements/rule-breaker": "swim sea beast around",

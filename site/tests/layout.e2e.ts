@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import { guidePath, rulesRoute } from "../src/lib/site.ts";
-import { islandsPath } from "../src/lib/guide/islands.ts";
+import { cavernPath, islandsPath } from "../src/lib/guide/islands.ts";
 import { coveredAlong, crampedLists, deadOnes, marksOnTexts } from "./covered.ts";
 import { everywhere, unfold } from "./support.ts";
 
@@ -41,6 +41,7 @@ const places = [
   "/places/katsowa-coastal-cavern",
   "/places/underground-preservium",
   islandsPath,
+  cavernPath,
   "/achievements",
   "/achievements/island-hopper",
   "/achievements/well-trained",

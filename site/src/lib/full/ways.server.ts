@@ -1,7 +1,7 @@
 import { itemUrl } from "./itemlinks.server.ts";
 import type { Condition, Link, Source } from "../../../../pipeline/src/publish/document.ts";
 import { isDemo } from "#lib/build.ts";
-import { islandsPath } from "#lib/guide/islands.ts";
+import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
 import { islandFlight } from "#lib/guide/items.ts";
 import { guidePath } from "#lib/site.ts";
 import { items } from "./documents.server.ts";
@@ -15,6 +15,7 @@ const shown = isDemo
   ? [
       { name: "the vent in Bisawa", href: `${guidePath}#vent` },
       { name: "the northeast island", href: `${islandsPath}#northeast` },
+      { name: "the narrow opening", href: cavernPath },
     ]
   : [];
 /** The name that a new player has for a place, before they know its real one. */

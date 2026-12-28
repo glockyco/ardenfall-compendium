@@ -63,6 +63,7 @@ export interface PlaceText {
 /** The order in which a player comes to them. */
 export const order = [
   "katsowa-coastal-cavern",
+  "strange-cavern",
   "bisawa",
   "sinang-hollow",
   "bubbledew-cavern",
@@ -258,6 +259,51 @@ export const places: Record<string, PlaceText> = {
     },
   },
 };
+
+/** The cave behind the western cliffs, by what a player does there. */
+export const cavern = {
+  name: "Strange Cavern",
+  intro: "A small cave behind the cliffs at the western end of the beach where you start.",
+  /** What the map says at the spot where a player dives. */
+  dive: "Dive here and swim west under the flat rock, down to the bottom of the trench.",
+  steps: [
+    {
+      id: "way-in",
+      title: "The way in",
+      name: "Flat rock",
+      line: "Go to the western end of the beach and swim to the dark spot in front of the cliffs. Dive on its east side and swim west under the flat rock, down to the bottom of the trench.",
+      at: [-511, 28, -1212],
+      picture: {
+        name: "trench",
+        alt: "A dark blue flat rock covers a trench in the sea floor, with blue and purple plants below it",
+      },
+    },
+    {
+      id: "opening",
+      title: "The opening",
+      name: "Narrow opening",
+      line: 'Look at it, press E and choose "[Squeeze through the tight space]". Every character can do that.',
+      at: [-526.8, 2, -1209.7],
+      picture: { name: "opening", alt: "A dark hole in the sea floor between large blue stones" },
+    },
+  ],
+  loot: {
+    title: "Loot",
+    from: "bisawa",
+    where: "West of Bisawa",
+    people: [],
+    spots: {
+      "-580,-1154":
+        "In and around the Pirate's Chest, which isn't locked. It also contains a Dyamu Gemstone",
+    },
+  },
+  out: {
+    id: "way-out",
+    title: "The way out",
+    name: "Pool",
+    line: "Jump back into the pool where you came in, look down at the opening and press E. You come out in the trench.",
+  },
+} as const;
 
 /** The islands above Bisawa, by the direction in the name of each. */
 interface Island {

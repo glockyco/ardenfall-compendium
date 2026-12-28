@@ -10,7 +10,9 @@ import type {
   Source,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
-import { islandsPath } from "#lib/guide/islands.ts";
+import { isDemo } from "#lib/build.ts";
+import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
+import { cavern } from "#lib/guide/places.ts";
 import { castUrl, lookOf, whoOf } from "./cast.server.ts";
 import { sentenceFor } from "./castlists.server.ts";
 import { dropsAt } from "./creatures.server.ts";
@@ -43,7 +45,7 @@ import { beforeMove, getHere, homeBehind, needs } from "./panel.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo } from "./photos.ts";
 import { placePath } from "./placelinks.ts";
-import { hasIslands, islandsView } from "./placeviews.server.ts";
+import { CAVERN, hasIslands, islandsView, spotAt } from "./placeviews.server.ts";
 import { servicesIn } from "./services.server.ts";
 import {
   markOf,
@@ -305,6 +307,16 @@ export function markRows(): MarkRow[] {
         ...viewIn(picture),
         spots: outdoors([centre]),
       });
+  if (isDemo)
+    add({
+      kind: "interiors",
+      name: cavern.name,
+      where: cavern.loot.where,
+      lines: [cavern.dive],
+      href: cavernPath,
+      ...viewOver(CAVERN),
+      spots: outdoors([spotAt(cavern.steps[0].at)]),
+    });
   for (const place of placeDocuments.values())
     rows.push(...rowsOf(place, (spots) => ({ spots: outdoors(spots) })));
   return rows;

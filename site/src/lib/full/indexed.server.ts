@@ -1,6 +1,6 @@
 import { character, isDemo } from "#lib/build.ts";
 import { demoPages, pages } from "#lib/site.ts";
-import { islandsPath } from "#lib/guide/islands.ts";
+import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
 import { achievements, listPath, withGuides } from "./achievementlinks.server.ts";
 import {
   creatures,
@@ -28,7 +28,7 @@ export const indexed: string[] = [
   ...[...items.keys()].map((address) => `/items/${address}`),
   "/places",
   ...[...placeDocuments.keys()].map((address) => `/places/${address}`),
-  ...(hasIslands ? [islandsPath] : []),
+  ...(hasIslands ? [islandsPath, cavernPath] : []),
   "/people",
   ...[...people.keys()].map((address) => `/people/${address}`),
   "/creatures",

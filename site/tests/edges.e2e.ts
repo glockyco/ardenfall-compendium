@@ -3,7 +3,7 @@
 import { expect, test } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import { aboutPath, demoRoute, rulesRoute } from "../src/lib/site.ts";
-import { islandsPath } from "../src/lib/guide/islands.ts";
+import { cavernPath, islandsPath } from "../src/lib/guide/islands.ts";
 import { strayOf } from "./edges.ts";
 import { unfold } from "./support.ts";
 
@@ -21,6 +21,7 @@ const pages = [
   "/places/katsowa-coastal-cavern",
   "/places/underground-preservium",
   islandsPath,
+  cavernPath,
   "/factions",
   ...[
     "/items",

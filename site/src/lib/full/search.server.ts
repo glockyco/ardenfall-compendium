@@ -17,14 +17,14 @@ import { factionUrl } from "./factionlinks.server.ts";
 import { character, demoPath, isDemo, rulesPath } from "#lib/build.ts";
 import { title as demoTitle } from "#lib/guide/demo.ts";
 import { title as rulesTitle } from "#lib/guide/mechanics.ts";
-import { islandsPath } from "#lib/guide/islands.ts";
+import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
 import { demoGuide } from "./demoguide.server.ts";
 import { type Piece, textOf } from "./links.ts";
 import { capitalized, lower } from "./words.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo, viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
-import { hasIslands, ISLANDS, placeCard } from "./placeviews.server.ts";
+import { CAVERN, hasIslands, ISLANDS, placeCard } from "./placeviews.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
 import { questLook } from "./questlinks.server.ts";
 import { guideOf, type WayPart, type WayText } from "./questguides.server.ts";
@@ -176,10 +176,16 @@ export function searchIndex(): SearchIndex {
       checkedIn(({ place: where }) => where === address),
     ]);
   }
-  if (hasIslands) {
-    const { name, picture } = placeCard(ISLANDS);
+  for (const [path, address] of isDemo && hasIslands
+    ? ([
+        [islandsPath, ISLANDS],
+        [cavernPath, CAVERN],
+      ] as const)
+    : []) {
+    // prettier-ignore
+    const { name, picture } = placeCard(address);
     const view = viewOf(picture);
-    entries.push([islandsPath, name, at(kinds, "Place"), view ? at(icons, view) : -1, "Bisawa", []]); // prettier-ignore
+    entries.push([path, name, at(kinds, "Place"), view ? at(icons, view) : -1, "Bisawa", []]); // prettier-ignore
   }
   for (const someone of [...people.values(), ...creatures.values()]) {
     const { kind, address, name, places, unconfirmed } = someone;

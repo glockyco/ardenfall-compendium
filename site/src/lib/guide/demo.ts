@@ -1,7 +1,7 @@
 // The page "Demo guide" for Demo 0.0.10.91: the way through the Demo in the order in which a player meets things.
 // sources.md beside this file names the evidence. A number that the documents hold comes in through `Finds`.
 
-import { islandsPath } from "./islands.ts";
+import { cavernPath, islandsPath } from "./islands.ts";
 
 const CAVE = "katsowa-coastal-cavern";
 
@@ -115,6 +115,8 @@ export const links: Record<string, string> = {
   "Capitalist trait": "/character#capitalist",
   lockpicks: "/items/lockpick",
   "floating islands": islandsPath,
+  "underwater passage": cavernPath,
+  "Shell Katana": "/items/shell-katana",
   vent: "/quests/between-a-rock-and-a-hard-place#vent",
 };
 
@@ -130,6 +132,7 @@ export function partsOf(n: Finds): Part[] {
         "You wake up on a beach after a shipwreck. Talk to Gekki at the campfire before you leave, because he only opens his shop in Sinang Hollow after that. He sells lockpicks there and is the only merchant who buys stolen things.",
         `Gekki's Cache, a little north of the fire, contains a Potion of Lesser Restore Health, a Scroll of Charming and ${n.cacheMoney} Diyuul.`,
         "Just east of the camp, vines block the entrance to a cave. Pick up the Rusted Katana in front of them and cut the vines with it.",
+        "At the western end of the beach, an underwater passage leads to a small cave with a Shell Katana and a chest.",
       ],
     },
     {

@@ -1,10 +1,10 @@
 import { textAbout } from "./houses.server.ts";
 import { itemUrl } from "./itemlinks.server.ts";
 import type { PlaceDocument } from "../../../../pipeline/src/publish/document.ts";
-import { described, game, titled } from "#lib/build.ts";
+import { described, game, isDemo, titled } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
-import { islandsPath } from "#lib/guide/islands.ts";
-import { aboutIslands, type PlaceText } from "../guide/places.ts";
+import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
+import { aboutIslands, cavern, type PlaceText } from "../guide/places.ts";
 import { interiorMaps, names, placeDocuments } from "./documents.server.ts";
 import type { Fact } from "./facts.ts";
 import { insideOf } from "./insides.server.ts";
@@ -15,6 +15,7 @@ import {
   beastCards,
   beastsIn,
   carriedIn,
+  CAVERN,
   dayIn,
   errandsIn,
   helpIn,
@@ -25,6 +26,7 @@ import {
   lootOf,
   outsideOf,
   placesInOrder,
+  spotAt,
   startsIn,
   strengthFacts,
   written,
@@ -129,9 +131,39 @@ function ground(place: PlaceDocument): GroundData {
 /** The page of a place that someone wrote about. The others keep the lists of their documents. */
 export function viewFor(address: string): VillageData | GroundData | IslandsData | undefined {
   if (hasIslands && address === ISLANDS) return islandsPage();
+  if (isDemo && address === CAVERN) return cavernPage();
   const place = placeDocuments.get(address);
   if (!place || !textAbout(address)) return undefined;
   return place.quests.length > 0 && place.shops.length > 0 ? village(place) : ground(place);
+}
+
+/** A cave that lies outdoors in the game, so its loot comes from the document of the village. */
+function cavernPage(): GroundData {
+  const { name, intro, steps, loot, out } = cavern;
+  const { x, z: y } = spotAt(steps[1].at);
+  const row = (id: string, called: string, line: string): Omit<PlaceRow, "spots"> => ({ id: `${id}-row`, kind: "interiors", name: called, lines: [written(line)] }); // prettier-ignore
+  const near = ["katsowa-coastal-cavern", "bisawa"].map((own) => `/places/${own}`);
+  return {
+    kind: "ground",
+    head: { title: titled(name), description: described(intro), path: cavernPath },
+    name,
+    picture: photosOf("place", CAVERN).scene,
+    intro: written(intro, cavernPath),
+    centre: undefined,
+    names,
+    worldMap: `/map?at=${Math.round(x)},${Math.round(y)},0.5`,
+    insides: [],
+    facts: strengthFacts([]),
+    beside: [
+      ...steps.map(({ id, title, name: called, line, at, picture: { name: photo, alt } }): Shelf => ({ id, title, rows: [{ ...row(id, called, line), spots: [spotAt(at)] }], picture: { ...namedPhoto(`${cavernPath.slice(1)}/${photo}`), alt } })), // prettier-ignore
+      { id: "loot", title: loot.title, rows: outsideOf({ ...loot, people: [] }) },
+      { id: out.id, title: out.title, rows: [{ ...row(out.id, out.name, out.line), spots: [] }] },
+    ],
+    across: [],
+    beasts: [],
+    unlisted: [],
+    near: (placesInOrder() ?? []).filter(({ href }) => near.includes(href)),
+  };
 }
 
 const to = (text: string, links: [name: string, href: string][]): Piece[] => {

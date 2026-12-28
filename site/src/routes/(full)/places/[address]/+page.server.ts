@@ -12,10 +12,12 @@ import {
   withPlaces,
 } from "#lib/full/places.server.ts";
 import { viewFor } from "#lib/full/placepages.server.ts";
-import { hasIslands, ISLANDS } from "#lib/full/placeviews.server.ts";
+import { CAVERN, hasIslands, ISLANDS } from "#lib/full/placeviews.server.ts";
 
 export const entries = () =>
-  [...placeDocuments.keys(), ...(hasIslands ? [ISLANDS] : [])].map((address) => ({ address }));
+  [...placeDocuments.keys(), ...(hasIslands ? [ISLANDS, CAVERN] : [])].map((address) => ({
+    address,
+  }));
 
 export function load({ params: { address } }: { params: { address: string } }) {
   const written = viewFor(address);

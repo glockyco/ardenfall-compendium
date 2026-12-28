@@ -9,8 +9,8 @@ import type {
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { isDemo } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
-import { islandsPath } from "#lib/guide/islands.ts";
-import { aboutIslands, endings, islands, order, type PlaceText } from "../guide/places.ts"; // prettier-ignore
+import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
+import { aboutIslands, cavern, endings, islands, order, type PlaceText } from "../guide/places.ts"; // prettier-ignore
 import { castUrl, faceOf, isCutout, isSure, lookOf } from "./cast.server.ts";
 import type { CardItem } from "./cards.ts";
 import { doingOf, hoursAt, seenDoing } from "./days.server.ts";
@@ -536,6 +536,7 @@ const below = [...placeDocuments.values()].find((place) =>
   [...place.creatures, ...place.finds].some(({ where }) => isAloft(where)),
 );
 export const hasIslands = isDemo && below !== undefined;
+export const CAVERN = cavernPath.replace("/places/", "");
 export interface IslandView {
   id: string;
   name: string;
@@ -604,10 +605,14 @@ export function islandsView(): IslandView[] {
 
 // The list of places, and those around one.
 
+export const spotAt = ([x, y, z]: readonly [number, number, number]): Spot => ({ map: "world", x, y, z }); // prettier-ignore
+
 /** A place as a card, with the level of its creatures. */
 export function placeCard(address: string): CardItem & { id: string; spots: RowSpot[] } {
   if (address === ISLANDS)
     return { id: `to-${address}`, name: aboutIslands.name, href: islandsPath, kind: "places", ...levelIn(below!, isAloft), picture: photosOf("place", ISLANDS).scene!, spots: islandsView().map(({ centre }) => centre) }; // prettier-ignore
+  if (address === CAVERN)
+    return { id: `to-${address}`, name: cavern.name, href: cavernPath, kind: "interiors", picture: photosOf("place", CAVERN).scene!, spots: [spotAt(cavern.steps[0].at)] }; // prettier-ignore
   const place = placeDocuments.get(address)!;
   const { scene } = photosOf("place", address);
   const doors = place.ways.filter(({ there }) => there.map === "world").map(({ there }) => there);

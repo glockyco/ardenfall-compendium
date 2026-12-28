@@ -6,7 +6,7 @@ import type { CreationDocument } from "../../pipeline/src/publish/document.ts";
 import { searcher, type SearchIndex } from "../src/lib/full/search.ts";
 import { pageWords } from "../src/lib/full/searchlists.ts";
 import { demoRoute, guidePath, rulesRoute } from "../src/lib/site.ts";
-import { islandsPath } from "../src/lib/guide/islands.ts";
+import { cavernPath, islandsPath } from "../src/lib/guide/islands.ts";
 
 const build = join(import.meta.dirname, "../build");
 const index = JSON.parse(await readFile(join(build, "search.json"), "utf8")) as SearchIndex;
@@ -70,6 +70,8 @@ const searches: [query: string, first: string][] = [
   ["stash", `${demoRoute}#bisawa`],
   ["chest", `${demoRoute}#bisawa`],
   ["island", islandsPath],
+  ["strange cavern", cavernPath],
+  ["hidden cave", cavernPath],
   ["floating island", islandsPath],
   ["sky island", islandsPath],
   ["fly", islandsPath],

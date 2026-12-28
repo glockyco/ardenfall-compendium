@@ -1691,6 +1691,53 @@
     },
     {
       "item": {
+        "name": "Shell Katana",
+        "address": "shell-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 30,
+      "kind": "lying",
+      "from": null,
+      "where": "West of Bisawa",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -580.9,
+          "y": 31,
+          "z": -1152.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Dive to the narrow opening at the western end of the beach where you start and squeeze through.",
+          "short": "Dive to the narrow opening at the western end of the beach where you start and squeeze through",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
         "name": "Wintertide",
         "address": "wintertide"
       },
@@ -2770,6 +2817,30 @@
     },
     {
       "name": "Elf Skeleton",
+      "where": "West of Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -579.4,
+          "y": 29.8,
+          "z": -1153.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Dive to the narrow opening at the western end of the beach where you start and squeeze through.",
+          "short": "Dive to the narrow opening at the western end of the beach where you start and squeeze through",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Elf Skeleton",
       "where": "Floating island south of Bisawa",
       "count": 1,
       "spots": [
@@ -2847,6 +2918,30 @@
         }
       ],
       "conditions": []
+    },
+    {
+      "name": "Pirate's Chest",
+      "where": "West of Bisawa",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -579.7,
+          "y": 31.2,
+          "z": -1153.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Dive to the narrow opening at the western end of the beach where you start and squeeze through.",
+          "short": "Dive to the narrow opening at the western end of the beach where you start and squeeze through",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
     },
     {
       "name": "Sun Kissed Chest",

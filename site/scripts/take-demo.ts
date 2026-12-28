@@ -21,7 +21,7 @@ import type {
 import { fingerprint, publicRefusal, type BuildIdentity } from "../../pipeline/src/snapshot/identity.ts"; // prettier-ignore
 import { picturesOf } from "../src/lib/full/pictures.ts";
 import { publicProblem, releaseOf } from "./release.ts";
-import { islandsPath } from "../src/lib/guide/islands.ts";
+import { cavernPath, islandsPath } from "../src/lib/guide/islands.ts";
 
 const [documents, images, photos, ...rest] = Bun.argv.slice(2);
 if (!documents || !images || !photos || rest.length > 0)
@@ -41,6 +41,7 @@ const drawn = ["quests", "achievements"];
 const isShown = (folder: string) =>
   /^(?:kinds|races)\//.test(folder) ||
   `/${folder}` === islandsPath ||
+  `/${folder}` === cavernPath ||
   existsSync(join(documents, `${folder}.json`));
 const lost = (await readdir(join(demo, "photos"), { recursive: true }).catch(() => []))
   .filter((file) => /\.(?:webp|webm|mp4)$/.test(file))

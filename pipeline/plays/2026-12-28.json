@@ -223,5 +223,100 @@
       "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
     },
     "fingerprint": "7c1f17766cfafc6b"
+  },
+  {
+    "kind": "placedItem",
+    "id": "f29f08e4-09f4-4e7f-b19e-aafc975daaea",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": {
+      "text": "Dive to the narrow opening at the western end of the beach where you start and squeeze through.",
+      "items": []
+    },
+    "did": "Swam from the beach, dived under the flat rock to the opening with 53 of 65 breath left, went through with the reply that has no check and lost no health. Took the katana.",
+    "on": "2026-12-28",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "5f90ca7b079f8c93"
+  },
+  {
+    "kind": "placedItem",
+    "id": "55e546e1-09bd-4171-b0ac-bfdca96037b0",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": {
+      "text": "Dive to the narrow opening at the western end of the beach where you start and squeeze through.",
+      "items": []
+    },
+    "did": "Swam from the beach, dived under the flat rock to the opening with 53 of 65 breath left, went through with the reply that has no check and lost no health. The money lay there and nobody owns it.",
+    "on": "2026-12-28",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "ccf37d1ccfb31828"
+  },
+  {
+    "kind": "placedItem",
+    "id": "723658db-6f2d-4b1b-8635-46b0ed24f628",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": {
+      "text": "Dive to the narrow opening at the western end of the beach where you start and squeeze through.",
+      "items": []
+    },
+    "did": "Swam from the beach, dived under the flat rock to the opening with 53 of 65 breath left, went through with the reply that has no check and lost no health. The money lay there and nobody owns it.",
+    "on": "2026-12-28",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "755b47288fad5889"
+  },
+  {
+    "kind": "placedItem",
+    "id": "4d8f8667-9a0b-4e53-8389-12d655eccede",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": {
+      "text": "Dive to the narrow opening at the western end of the beach where you start and squeeze through.",
+      "items": []
+    },
+    "did": "Swam from the beach, dived under the flat rock to the opening with 53 of 65 breath left, went through with the reply that has no check and lost no health. The money lay there and nobody owns it.",
+    "on": "2026-12-28",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "2dba27414defd049"
+  },
+  {
+    "kind": "container",
+    "id": "f7ef33ce-2939-488e-b1a5-da173dc34187",
+    "shows": "thing",
+    "by": "person",
+    "behind": null,
+    "way": {
+      "text": "Dive to the narrow opening at the western end of the beach where you start and squeeze through.",
+      "items": []
+    },
+    "did": "Two players open it without a lock in their videos, 1nuVLSQk4jk at 490 seconds with 74 Diyuul and a Dyamu Gemstone, and kx51MIaNGog at 870 seconds with 67 Diyuul and a Dyamu Gemstone. Both swim back out through the same opening, without a check.",
+    "on": "2026-12-28",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "d4f2736ea092e11a"
   }
 ]

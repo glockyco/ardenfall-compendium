@@ -1062,6 +1062,132 @@
           "recipe": null
         },
         {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "West of Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -579,
+              "y": 30.9,
+              "z": -1154.7
+            },
+            {
+              "map": "world",
+              "x": -579.6,
+              "y": 30.9,
+              "z": -1155.2
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Dive to the narrow opening at the western end of the beach where you start and squeeze through.",
+              "short": "Dive to the narrow opening at the western end of the beach where you start and squeeze through",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Pirate's Chest",
+          "page": null,
+          "place": {
+            "name": "West of Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -579.7,
+              "y": 31.2,
+              "z": -1153.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 60,
+            "to": 75
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Dive to the narrow opening at the western end of the beach where you start and squeeze through.",
+              "short": "Dive to the narrow opening at the western end of the beach where you start and squeeze through",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "West of Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -580.4,
+              "y": 30.8,
+              "z": -1153.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 5,
+            "to": 5
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Dive to the narrow opening at the western end of the beach where you start and squeeze through.",
+              "short": "Dive to the narrow opening at the western end of the beach where you start and squeeze through",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
           "kind": "container",
           "from": "Chest",
           "page": null,
