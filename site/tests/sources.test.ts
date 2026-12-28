@@ -5,7 +5,7 @@ import type {
   PlainCondition,
   TakeCondition,
 } from "../../pipeline/src/publish/document.ts";
-import { crimeOf, eachValueOf, easiest, odds, rankOf, type Source, thereOf, togetherOf, valueOf, worth } from "../src/lib/full/sources.ts"; // prettier-ignore
+import { crimeOf, eachValueOf, easiest, odds, rankOf, type Source, surelyIn, thereOf, togetherOf, valueOf, worth } from "../src/lib/full/sources.ts"; // prettier-ignore
 
 const condition = (kind: PlainCondition["kind"], short: string): PlainCondition => ({ kind, text: `${short}.`, short, items: [], factions: [], quests: [], people: [] }); // prettier-ignore
 const taken = (kind: TakeCondition["kind"], short: string): TakeCondition => ({ ...condition("theft", short), kind, isInPockets: false, isWorn: false }); // prettier-ignore
@@ -61,6 +61,24 @@ test("only what no condition tells gets a sentence of its own about how often it
   );
   expect(thereOf([source({ chance: share(0.1) }), source({})])).toBeNull();
   expect(thereOf([source({ chance: share(0.14), conditions: [daily] })])).toBeNull();
+});
+
+test("a sum of what a place surely holds counts loose things, containers and bodies, and no luck, theft or shop", () => {
+  const place = { name: "Old Cellar", address: "old-cellar", region: null, entrances: [] };
+  const here = (members: Partial<Source>) => source({ place, ...members });
+  const sure = [
+    here({ kind: "lying", from: null, count: 7 }),
+    here({ from: "Barrel", amount: { from: 4, to: 6 } }),
+    here({ kind: "body", from: "Guard", amount: { from: 3, to: 3 } }),
+  ];
+  const others = [
+    here({ chance: share(0.5) }),
+    here({ conditions: [condition("theft", "Theft")] }),
+    here({ conditions: [condition("unconfirmed", "Nobody knows")] }),
+    here({ kind: "shop", price: 31 }),
+    source({ place: { ...place, address: "westford" } }),
+  ];
+  expect(surelyIn([...sure, ...others], "old-cellar")).toBe(14);
 });
 
 test("a way in a few words counts everything that a player searches in the place", () => {

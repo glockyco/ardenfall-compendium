@@ -11,9 +11,8 @@ export interface Numbers extends BasicsDocument {
   /** What a Potion of Lesser Restore Health costs, and how long it takes. */
   potion: { seconds: string; found: string; price: string };
   food: { meat: string; anduli: string; seconds: string };
-  /** What people ask for a healing and for a bed. */
+  /** What Zoa asks for a healing. */
   heal: string;
-  bed: string;
   /** Whoever has the most money first. */
   merchants: { name: string; money: string }[];
   javak: { start: string; seconds: string; skill: string };
@@ -23,7 +22,7 @@ export interface Numbers extends BasicsDocument {
   /** How many hits, shots or casts an item lasts. */
   uses: string;
   torches: string;
-  /** The lockpicks that lie in the first cave. */
+  /** The lockpicks that a player finds in the first cave. */
   firstPicks: string;
   /** By how much the Thieves Backpack muffles footsteps, in percent. */
   muffled: string;
@@ -72,7 +71,7 @@ export const links: Record<string, string> = {
   Charisma: "/character/charisma",
   Endurance: "/character/endurance",
   Intelligence: "/character/intelligence",
-  "attributes and skills": "/character",
+  "skill points": "/character",
   traits: "/character#traits",
   torches: "/items/torch",
   "Amulet of The Delver": "/items/amulet-of-the-delver",
@@ -83,6 +82,8 @@ export const links: Record<string, string> = {
   reputation: "/factions",
   "Pearl Lichen": "/items/pearl-lichen",
   "Isani Mushroom": "/items/isani-mushroom",
+  "Isani Mushrooms": "/items/isani-mushroom",
+  "Buni Roots": "/items/buni-root",
 };
 
 /** From how far a Hollow Horn hears someone who comes from behind, in meters. */
@@ -150,7 +151,7 @@ export function topicsOf(n: Numbers): Topic[] {
       title: "Fighting",
       advice:
         "Heavy attacks deal more damage than normal ones, and so do attacks on enemies who haven't noticed you.",
-      lead: "Hold the attack button for a heavy attack, and crouch to get close to an enemy without being seen.",
+      lead: "Hold the attack button for a heavy attack. To reach an enemy unnoticed, crouch and come from behind.",
       notes: [
         {
           id: "blocking",
@@ -175,7 +176,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "durability",
           title: "Durability",
-          text: `Weapons, armor and slates in the Demo break after ${n.uses} hits, shots or casts. You can still use them, but their damage, armor or spell effect drops to ${n.broken.item}%, and the effect of their enchantments to ${n.broken.enchantments}%. Nobody in the Demo repairs them.`,
+          text: `Weapons, armor and slates in the Demo wear out after ${n.uses} hits, shots or casts. They then have only ${n.broken.item}% of their damage, armor or effect, and nobody repairs them.`,
         },
       ],
     },
@@ -184,7 +185,7 @@ export function topicsOf(n: Numbers): Topic[] {
       title: "Sneaking",
       advice:
         "Crouch and come from behind, where enemies can't see you but can still hear your steps.",
-      lead: "From the front, neither crouching nor Stealth helps much. Most enemies can see 20 m, but they only notice you from about 16 m by day and 12 m at night.",
+      lead: "From the front, neither crouching nor Stealth helps much. Most enemies notice you from about 16 m by day and 12 m at night.",
       notes: [
         {
           id: "unnoticed",
@@ -224,7 +225,7 @@ export function topicsOf(n: Numbers): Topic[] {
       title: "Potions",
       advice:
         "If you drink a second health potion while the first one is still working, their durations add up and you get the full effect of both. With potions such as Speed, the second one only restarts the timer.",
-      lead: `Potions get stronger with your Alchemy skill and reach the values in their description at Alchemy ${n.fullAlchemy}. Food always has its full effect.`,
+      lead: `Potions get stronger with your Alchemy skill. Below Alchemy ${n.fullAlchemy}, they do less than their description says. Food always has its full effect.`,
       notes: [],
     },
     {
@@ -302,7 +303,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "respawning",
           title: "Respawning",
-          text: "Creatures don't respawn, and their bodies stay where they are. A container stays empty after you take something from it. If you leave everything in it, it can have different contents when you come back. About half of the plants grow back, most of them after 1 or 4 days. Merchants have new goods after a day or two.",
+          text: "Creatures don't respawn, and their bodies stay where they are. A container stays empty after you take something from it. If you leave everything in it, it can have different contents when you come back. Some plants grow back, such as Isani Mushrooms after a day and Buni Roots after 4 days. If you buy something from a merchant, they have new goods after one or two nights.",
         },
       ],
     },
@@ -323,18 +324,13 @@ export function topicsOf(n: Numbers): Topic[] {
           title: "XP for plants",
           text: "You get 10 XP for picking Pearl Lichen and 5 XP for an Isani Mushroom. The mushrooms grow back after a day, and Pearl Lichen after 14 days.",
         },
-        {
-          id: "raising",
-          title: "Attributes and skills",
-          text: "On the character page you can see what each point in an attribute or skill does.",
-        },
       ],
     },
     {
       id: "controls",
       title: "Controls",
       advice: "F5 saves the game, and F9 loads that save.",
-      lead: "The game also saves automatically every 5 minutes and after every loading screen. If you die, you can load your last save or any other one. You can't load a save from the Demo in Early Access.",
+      lead: "The game also saves automatically every 5 minutes and after every loading screen. You can't load a save from the Demo in Early Access.",
       notes: [
         {
           id: "third-person",

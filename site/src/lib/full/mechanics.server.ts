@@ -100,13 +100,13 @@ function drawings() {
         name: "Potion of Lesser Restore Health",
         effect: factsOf("potion-of-restore-health").effects[0]!,
         line: named(
-          `In ${n.potion.seconds} seconds. ${n.potion.found} lie in the first cave. ${n.potion.price} Diyuul from Hiamo or Yogek`,
+          `In ${n.potion.seconds} seconds. You can find ${n.potion.found} in the first cave. ${n.potion.price} Diyuul from Hiamo or Yogek`,
         ),
       },
       meat: { ...wayTo("meat"), name: "Common Meat", health: Number(n.food.meat) },
       anduli: { ...wayTo("anduli"), health: Number(n.food.anduli) },
       seconds: n.food.seconds,
-      sparks: { name: "Glowing red sparks", look: { src: picture("red-sparks").src, isScene: true as const }, line: named("Each time you step into it, in the first cave") }, // prettier-ignore
+      sparks: { name: "Glowing red sparks", look: { src: picture("red-sparks").src, isScene: true as const }, line: named("Each time you step into them, in the first cave") }, // prettier-ignore
       zoa: {
         name: "Zoa",
         href: "/people/zoa",
@@ -117,7 +117,7 @@ function drawings() {
         name: "Chasa's bed",
         href: "/people/chasa",
         look: faceOf("person", "chasa"),
-        line: named(`${n.bed} Diyuul once your reputation is Accepted. Free after either quest`),
+        line: named("Free after Between a rock and a hard place, or after a wish at the end of A Lantern for the Sea"), // prettier-ignore
       },
     },
     hits: {
