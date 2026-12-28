@@ -206,6 +206,8 @@ const searches: [query: string, first: string][] = [
   ["wet", "/creatures/red-ogobi"],
   ["treasured ogobi", "/creatures/treasured-ogobi"],
   ["mimic", "/creatures/treasured-ogobi"],
+  ["enforced treasured ogobi", "/creatures/treasured-ogobi"],
+  ["burning dunokuno", "/creatures/dunokuno"],
   ["wounded looter", "/people/wounded-looter"],
   ["yogek", "/people/hermit-yogek"],
   ["hermit", "/people/hermit-yogek"],

@@ -29,6 +29,7 @@
         "from": 2,
         "to": 2
       },
+      "forms": ["Level 2"],
       "chance": {
         "kind": "certain"
       },
@@ -54,6 +55,7 @@
         "from": 5,
         "to": 5
       },
+      "forms": ["Level 5"],
       "chance": {
         "kind": "certain"
       },
@@ -63,6 +65,7 @@
   "forms": [
     {
       "label": "Level 2",
+      "name": "Snorfblatt",
       "level": 2,
       "health": 40,
       "physicalArmor": 9,
@@ -145,6 +148,7 @@
     },
     {
       "label": "Level 5",
+      "name": "Gloomy Snorfblatt",
       "level": 5,
       "health": 90,
       "physicalArmor": 9,
@@ -223,7 +227,7 @@
           "share": 1
         }
       ],
-      "effects": []
+      "effects": ["Gloomy"]
     }
   ],
   "unconfirmed": null,

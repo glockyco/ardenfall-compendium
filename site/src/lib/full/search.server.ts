@@ -186,13 +186,22 @@ export function searchIndex(): SearchIndex {
     const url = castUrl({ kind, address, name })!;
     const where = places.length > 2 ? `${places.length} places` : places.map(({ place }) => place.name).join(" and "); // prettier-ignore
     const figure = figureOf(kind, photosOf(kind, address).cutout);
+    // The game puts some effects in front of the name, such as "Burning Wolf".
+    const called = new Set(
+      someone.kind === "creature" ? someone.forms.map((form) => form.name) : [],
+    );
+    called.delete(name);
     entries.push([
       url,
       name,
       at(kinds, kind === "person" ? "Person" : "Creature"),
       figure ? at(icons, figure) : -1,
       unconfirmed ? "Unconfirmed" : where,
-      [],
+      [...called].map((other): [string, string, string] => [
+        other,
+        "",
+        someone.places.find(({ forms }) => forms.some((label) => someone.forms.some((form) => form.label === label && form.name === other)))?.place.name ?? where, // prettier-ignore
+      ]),
       "",
       someone.kind === "creature" ? attacksIn(someone) : "",
     ]);

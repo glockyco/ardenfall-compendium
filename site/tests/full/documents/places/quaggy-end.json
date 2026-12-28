@@ -60,6 +60,7 @@
       "chance": {
         "kind": "certain"
       },
+      "forms": ["Level 2"],
       "spots": [
         {
           "map": "world",

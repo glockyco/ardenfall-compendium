@@ -54,6 +54,7 @@
       "chance": {
         "kind": "certain"
       },
+      "forms": ["Level 14"],
       "spots": [
         {
           "map": "interior",

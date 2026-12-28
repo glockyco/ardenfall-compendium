@@ -133,9 +133,17 @@ function glanceOf(creature: CreatureDocument): Glance[] {
     { label: "XP", value: range(forms.map(({ experience }) => experience)) },
   ].flat();
 }
+const SHOCK = "Shock";
+/** Whether a creature deals Shock damage to a player. In the Demo, none does. */
+const hasShock = [...creatures.values()].some(({ forms }) =>
+  forms.some(
+    ({ attacks }) =>
+    attacks.some(({ damageType, applies }) => damageType === SHOCK || applies.some(({ effect }) => effect === SHOCK)), // prettier-ignore
+  ),
+);
 /** What an effect of the game does to a player, where its name doesn't say it. */
 const EFFECTS: Readonly<Record<string, string>> = {
-  Wet: "Its attacks make you Wet, which puts out fire on you but increases the Shock Damage you take.",
+  Wet: `Its attacks make you Wet, which puts out fire on you${hasShock ? " but increases the Shock Damage you take" : ""}.`,
 };
 /**
  * What to know for a fight against it. How it behaves comes from the game's code: `IdleStackAIState` lets a creature
@@ -375,10 +383,11 @@ export function homesOf(
   const shown = (conditions: Habitat["conditions"]) =>
     conditions.filter((each) => /^(?:later|appears|quest|needs)$/.test(each.kind));
   // What sets two rows apart may be nothing that this list tells, such as after how many days they come back.
-  const same = Map.groupBy(habitats, ({ place, level, chance, conditions }) =>
+  const same = Map.groupBy(habitats, ({ place, level, forms, chance, conditions }) =>
     JSON.stringify([
       place,
       level,
+      forms,
       chance,
       shown(conditions).map(told),
       wayOf(conditions),
@@ -485,10 +494,16 @@ interface View {
   advice: string[];
   attacks: Attack[];
 }
-/** The creature as it is in one place: with the level that it has there. */
-function formIn(creature: CreatureDocument, { level }: Habitat): CreatureDocument {
-  const forms = creature.forms.filter((form) => form.level >= level.from && form.level <= level.to);
-  return { ...creature, places: [], forms: forms.length > 0 ? forms : creature.forms };
+/** The creature as it is in one place: with the forms that it has there. */
+const formIn = (creature: CreatureDocument, { forms }: Habitat): CreatureDocument => ({
+  ...creature,
+  places: [],
+  forms: creature.forms.filter(({ label }) => forms.includes(label)),
+});
+/** What the game calls those of these forms, such as `Burning Wolf`. Null when that is the name of the page or not one name. */
+function calledIn({ name, forms }: CreatureDocument): string | null {
+  const [first, ...others] = new Set(forms.map((form) => form.name));
+  return first === undefined || others.length > 0 || first === name ? null : first;
 }
 const viewOf = (creature: CreatureDocument): View => ({
   glance: glanceOf(creature),
@@ -501,22 +516,24 @@ export function creatureAt(address: string) {
   if (!creature) throw new Error(`there is no creature "${address}"`);
   const { does, sees } = creature.rest;
   const views: View[] = [];
+  const keyOf = ({ place, forms }: Habitat) => JSON.stringify([place, forms]);
   const told = new Map(
     creature.places.map((home) => {
       const own = formIn(creature, home);
+      const called = calledIn(own);
       const view = viewOf(own);
       const known = views.findIndex((each) => JSON.stringify(each) === JSON.stringify(view));
       const hit = hardestHit(own);
       const line = `Level ${levelText(own)}, ${healthText(own)} health${hit > 0 ? `, hits for up to ${whole(hit)}` : ""}`; // prettier-ignore
-      return [JSON.stringify([home.place, home.level]), { view: known >= 0 ? known : views.push(view) - 1, line }] as const; // prettier-ignore
+      return [keyOf(home), { called, view: known >= 0 ? known : views.push(view) - 1, line }] as const; // prettier-ignore
     }),
   );
   const isAlike = views.length === 1;
   const homes = homesOf(creature.places, "creatures", null, {
     // One that is the same everywhere has its numbers at the top.
-    of: ({ place, level }) => {
-      const { view, line } = told.get(JSON.stringify([place, level]))!;
-      return { view, lines: isAlike ? [] : [[{ text: line }]] };
+    of: (home) => {
+      const { called, view, line } = told.get(keyOf(home))!;
+      return { view, lines: [...(called ? [[{ text: called }]] : []), ...(isAlike ? [] : [[{ text: line }]])] }; // prettier-ignore
     },
     // Only one that stands looks around.
     notices: does === "stands" ? sees : null,

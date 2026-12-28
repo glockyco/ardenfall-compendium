@@ -23,6 +23,7 @@
         "from": 3,
         "to": 3
       },
+      "forms": ["Level 3"],
       "chance": {
         "kind": "certain"
       },
@@ -32,6 +33,7 @@
   "forms": [
     {
       "label": "Level 3",
+      "name": "Merla Thistlewick",
       "level": 3,
       "health": 100,
       "physicalArmor": null,

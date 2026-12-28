@@ -81,9 +81,8 @@ export function beastsIn(
   return [...Map.groupBy(rows, ({ page }) => page!.address)]
     .map(([address, same]) => {
       const [from, to] = [Math.min(...same.map(({ level }) => level.from)), Math.max(...same.map(({ level }) => level.to))]; // prettier-ignore
-      const all = creatures.get(address)!.forms;
-      const here = all.filter(({ level }) => level >= from && level <= to);
-      const forms = here.length > 0 ? here : all;
+      const labels = new Set(same.flatMap((row) => row.forms));
+      const forms = creatures.get(address)!.forms.filter(({ label }) => labels.has(label));
       const hits = forms.flatMap(({ attacks }) => attacks.map(({ damage }) => damage ?? 0));
       return {
         address,

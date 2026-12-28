@@ -112,6 +112,7 @@
       "chance": {
         "kind": "certain"
       },
+      "forms": ["Level 3"],
       "spots": [
         {
           "map": "world",
@@ -139,6 +140,7 @@
       "chance": {
         "kind": "certain"
       },
+      "forms": ["Level 3"],
       "spots": [
         {
           "map": "world",
@@ -181,6 +183,7 @@
       "chance": {
         "kind": "certain"
       },
+      "forms": ["Level 3"],
       "spots": [
         {
           "map": "world",
@@ -235,6 +238,7 @@
       "chance": {
         "kind": "certain"
       },
+      "forms": ["Level 3"],
       "page": {
         "kind": "person",
         "name": "Merla Thistlewick",
@@ -262,6 +266,7 @@
       "chance": {
         "kind": "certain"
       },
+      "forms": ["Level 3"],
       "page": {
         "kind": "person",
         "name": "Ferrywoman Plim",

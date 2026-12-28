@@ -196,6 +196,7 @@
       "chance": {
         "kind": "certain"
       },
+      "forms": ["Level 5"],
       "spots": [
         {
           "map": "interior",
@@ -229,6 +230,7 @@
       "chance": {
         "kind": "certain"
       },
+      "forms": ["Level 5"],
       "spots": [
         {
           "map": "interior",
@@ -256,6 +258,7 @@
       "chance": {
         "kind": "certain"
       },
+      "forms": ["Level 5"],
       "spots": [
         {
           "map": "interior",
