@@ -62,6 +62,13 @@ function read(html: string): Page {
 const CONDITION =
   /(?:^|[|.] )(?:Only (?!here)|Not there |Once |During |After |There on |From some |For sale (?:once|after) )/;
 const isAlways = (text: string) => /\bAlways\b(?! have\b)/.test(text);
+/** An "Always" at the edge is about the thing before it, and any other about the whole row. */
+const promisesTooMuch = (row: string) => {
+  const cells = row.split(" | ").filter((cell) => cell !== "Theft");
+  return cells.some((cell, at) =>
+    cell === "Always" ? CONDITION.test(cells[at - 1] ?? "") : isAlways(cell) && CONDITION.test(row),
+  );
+};
 
 type Check = (page: Page, path: string) => string[];
 export const checks: Record<string, Check> = {
@@ -71,7 +78,7 @@ export const checks: Record<string, Check> = {
   /** "Always in stock" in a shop that opens during a quest, or "Always" on a thing that only some leave. */
   "says always beside a condition": ({ parts }) =>
     parts.flatMap(({ sentences, rows }) => [
-      ...rows.filter((row) => isAlways(row) && CONDITION.test(row)),
+      ...rows.filter(promisesTooMuch),
       ...(sentences.some((text) => CONDITION.test(text)) ? sentences.filter(isAlways) : []),
     ]),
 

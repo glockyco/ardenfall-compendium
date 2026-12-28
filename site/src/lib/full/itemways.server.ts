@@ -8,7 +8,7 @@ import { commonOf, isSomeone, noteOf, rowOf, toldOf } from "./itemsources.server
 import type { Find, SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
 import { joined, type Piece } from "./links.ts";
 import { together } from "./oneplace.ts";
-import { eachValueOf, giver, holdersOf, isCrime, isKilling, isSteady, isTheft, isUnconfirmed, odds, placeKey, TOGETHER, togetherOf, waysOf } from "./sources.ts"; // prettier-ignore
+import { eachValueOf, giver, holdersOf, isCrime, isKilling, isSteady, isTheft, isUnconfirmed, odds, placeKey, TOGETHER, togetherOf, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
 import { and, isPlaceName, several, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
@@ -327,6 +327,24 @@ function once<T extends SourceRow>({ notes, rows }: { notes: Piece[][]; rows: T[
   };
 }
 
+/** What comes only at one point of the game has a list of its own, so that the point stands once above it. */
+function byMoment({ id, title, rows }: WayGroup): WayGroup[] {
+  const momentOf = ({ conditions }: Source) =>
+    conditions.find(({ kind }) => kind === "later" || kind === "quest")?.text;
+  const later = [...Map.groupBy(rows, momentOf)].flatMap(([moment, own]) =>
+    moment !== undefined && own.length >= EACH && own.length < rows.length ? [own] : [],
+  );
+  const plain = rows.filter((row) => !later.some((own) => own.includes(row)));
+  return [
+    ...(plain.length > 0 ? [{ id, title, rows: plain }] : []),
+    ...later.map((own, at) => ({
+      id: `${id}-later-${at + 1}`,
+      title: `${title} later`,
+      rows: own,
+    })),
+  ];
+}
+
 /**
  * Every source of a version but its recipes. First the few ways that a player is told, then all others, and at the
  * end what nobody has confirmed. Lists and the search name the first source, which the first row holds.
@@ -410,7 +428,7 @@ export function sourcesOf(
   ];
   const rest = isShort
     ? []
-    : waysOf(left).map(({ id, title, rows }): SourceGroup => ({ id, title, ...listOf(rows, false) })); // prettier-ignore
+    : waysOf(left).flatMap(byMoment).map(({ id, title, rows }): SourceGroup => ({ id, title, ...listOf(rows, false) })); // prettier-ignore
   const unsure =
     sure.length > 0 && doubted.length > 0
       ? listOf(

@@ -26,7 +26,9 @@ function findsOf({ finds, what, many, value, unit, lines, isTheft }: SourceRow):
 function placeOf<T extends SourceRow>(rows: readonly T[], sentence: string | null): T {
   const { many: _, value: __, unit: ___, what: ____, together: _____, isTheft: ______, ...rest } = rows[0]!; // prettier-ignore
   const own = rows.flatMap(findsOf);
-  const finds = own.some(({ value }) => value) ? own.map((find) => ({ value: "Always", ...find })) : own; // prettier-ignore
+  // Beside a chance, what is there for sure says so, unless it asks for something first.
+  const isMixed = own.some(({ value }) => value);
+  const finds = own.map((find) => (isMixed && find.takes.length === 0 ? { value: "Always", ...find } : find)); // prettier-ignore
   // The row says it once where all of them are thefts.
   const isAll = finds.every(({ isTheft }) => isTheft);
   return {

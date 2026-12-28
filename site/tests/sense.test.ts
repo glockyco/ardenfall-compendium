@@ -30,6 +30,14 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
     ),
   ],
   [
+    "says always beside a condition",
+    "items/cup.html",
+    rows(
+      "Westford <p>Chest. Not there until you've met Ann.</p> <b>Always</b> <p>Crate</p> <b>5%</b>",
+    ),
+    rows("Westford <p>Chest</p> <b>Always</b> <p>Crate. Not there until you've met Ann.</p>"),
+  ],
+  [
     "makes someone the condition of their own page",
     "people/bo.html",
     rows('Westford <p>Not there until you\'ve talked to Bo in the quest "Light the Lamp".</p>'),

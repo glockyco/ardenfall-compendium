@@ -463,6 +463,10 @@
     .below td {
       padding: 0.25rem 0 0.75rem;
     }
+    /* A skill with its level can be longer than a column. */
+    td.number:not(.long) > span {
+      white-space: normal;
+    }
     .number > i {
       display: block;
       align-self: end;

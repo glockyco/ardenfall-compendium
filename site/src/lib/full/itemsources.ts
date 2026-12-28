@@ -6,7 +6,7 @@ import type { InsideMap, RowSpot } from "./rows.ts";
 export interface Find {
   /** Such as `Chest` or `Crate (10)`, or a sentence for what lies around. */
   what: string;
-  /** The chance of one of them, or `Always` beside others with a chance. */
+  /** The chance of one of them, or `Always` for what is there for sure beside others with a chance. */
   value?: string;
   unit?: string;
   /** What it takes to open or reach it. */
