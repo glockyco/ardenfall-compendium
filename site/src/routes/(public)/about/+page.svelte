@@ -1,6 +1,8 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { isDemo, rulesPath, titled } from "#lib/build.ts";
+  import { isDemo, titled } from "#lib/build.ts";
+  import MenuArt from "#lib/components/MenuArt.svelte";
+  import { cavernPath } from "#lib/guide/islands.ts";
   import Page from "#lib/full/Page.svelte";
   import Part from "#lib/full/Part.svelte";
   import Scene from "#lib/full/Scene.svelte";
@@ -16,8 +18,8 @@
     supportUrl,
   } from "#lib/site.ts";
 
+  const { data } = $props();
   const campfire = { ...picture("demo-campfire"), width: 3840, height: 1920 };
-  const game = picture(isDemo ? "demo-beach" : "harbor-wide");
   const map = picture("map");
 </script>
 
@@ -45,75 +47,103 @@
         Studios. I hope you enjoy using it as much as I enjoyed making it!
       </p>
       <p>
-        I also make compendiums for other games, which you can find at the bottom of every page. If
-        you want to support my work, you can do so <a href={supportUrl}>on Ko-fi</a>.
+        I also make compendiums for other games, which are at the bottom of every page. If you like
+        them, you can support me <a href={supportUrl}>on&nbsp;Ko-fi</a>.
       </p>
     </div>
   </div>
 {/snippet}
+{#snippet shot(src: string, srcset: string, isMap = false)}
+  <span class="shot" class:map={isMap}>
+    <img {src} {srcset} sizes="(max-width: 40rem) 92vw, 24rem" alt="" loading="lazy" />
+  </span>
+{/snippet}
 
 <Page above={hello}>
-  <div class="row">
-    <img
-      src={game.src}
-      srcset={game.srcset}
-      sizes="(min-width: 62rem) 36rem, 100vw"
-      alt=""
-      loading="lazy"
-    />
-    <Part id="game" title={isDemo ? "Demo and full game" : "The game"}>
-      {#if isDemo}
+  <Part id="holds" title="In the compendium">
+    <ul class="holds">
+      {#each data.holds as { name, href, art } (href)}
+        <li>
+          <a {href}>
+            <span class="tile"><MenuArt {art} sizes="(max-width: 40rem) 45vw, 14rem" /></span>
+            <b>{name}</b>
+          </a>
+        </li>
+      {/each}
+    </ul>
+  </Part>
+  <Part id="sources" title="Data and pictures">
+    <ul class="three">
+      <li>
+        {@render shot(map.src, map.srcset, true)}
+        <h3>Game data</h3>
         <p>
-          All pages are about the <a href={demoUrl}>Ardenfall Demo</a>, which is free on Steam.
-          Early Access is planned for 25 January 2027. Pages about the full game will be added after
-          that. <a href="{rulesPath}#saves">Saves from the Demo</a> don't load in Early Access.
+          My tools extract the items, creatures, prices, drop chances and maps from the game's
+          files.
         </p>
-      {:else}<p>All pages are about the full game.</p>{/if}
-    </Part>
-  </div>
-  <div class="row">
-    <div class="map">
-      <img
-        src={map.src}
-        srcset={map.srcset}
-        sizes="(min-width: 62rem) 36rem, 100vw"
-        alt=""
-        loading="lazy"
-      />
-    </div>
-    <Part id="sources" title="Data and pictures">
-      <p>
-        The data about items, prices, chances, people, creatures and places comes from the game's
-        files. The guides are written by hand.
-      </p>
-      <p>
-        Most pictures are screenshots and item models from the game. A few are from the studio's
-        press kit and trailer.
-      </p>
-    </Part>
-  </div>
-  <div class="row top">
-    <Part id="mistakes" title="Questions and mistakes">
-      <p>
-        If you couldn't find something or spotted a mistake, message
-        <a href={contactUrl}>wow_much on Discord</a> or
-        <a href={reportUrl}>report it on GitHub</a>. For a mistake, please include the page and what
-        you saw in the game.
-      </p>
-    </Part>
-    <Part id="rights" title="Fan-made project">
-      <p>
-        Ardenfall and its names, artwork and assets belong to Spellcast Studios. This site isn't
-        affiliated with the studio. The developers are on the
-        <a href={discordUrl}>Ardenfall Discord</a>.
-      </p>
-    </Part>
-  </div>
+      </li>
+      <li>
+        {#if data.played}{@render shot(data.played.src, data.played.srcset)}{/if}
+        <h3>Tests</h3>
+        <p>
+          {#if isDemo}
+            If the files don't answer something, a script tests it in the Demo, such as the way into <a
+              href={cavernPath}
+            >
+              a hidden cave
+            </a>.
+          {:else}If the files don't answer something, a script tests it in the game.{/if}
+        </p>
+      </li>
+      <li>
+        {#if data.written}{@render shot(data.written.src, data.written.srcset)}{/if}
+        <h3>Guides</h3>
+        <p>
+          The guides use the same data. After a game update, my tools show me which steps have
+          changed.
+        </p>
+      </li>
+    </ul>
+    <p class="credit">
+      Most pictures are screenshots and item models from the game. A few are from the studio's press
+      kit and trailer.
+    </p>
+  </Part>
+  <Part id="project" title="About the site">
+    <ul class="three">
+      <li id="game">
+        <h3>{isDemo ? "Demo and full game" : "The game"}</h3>
+        <p>
+          {#if isDemo}
+            All pages are about the <a href={demoUrl}>Ardenfall Demo</a>, which is free on Steam.
+            The full game follows once Early Access starts, planned for 25&nbsp;January 2027.
+          {:else}All pages are about the full game.{/if}
+        </p>
+      </li>
+      <li id="mistakes">
+        <h3>Questions and mistakes</h3>
+        <p>
+          Message <a href={contactUrl}>wow_much on Discord</a> or
+          <a href={reportUrl}>report it on GitHub</a>. If it's a mistake, please tell me the page
+          and what you saw in the game.
+        </p>
+      </li>
+      <li id="rights">
+        <h3>Fan-made project</h3>
+        <p>
+          Ardenfall and its artwork belong to Spellcast Studios. This site isn't affiliated with
+          them. You can find the developers on the <a href={discordUrl}>Ardenfall Discord</a>.
+        </p>
+      </li>
+    </ul>
+  </Part>
 </Page>
 
 <style>
+  /* These texts are short enough to have lines of about the same length, so none ends in a single word. */
   p {
     max-width: var(--reading);
+    text-wrap: balance;
   }
   p + p {
     margin-top: var(--space-2);
@@ -121,11 +151,13 @@
   .hello {
     display: grid;
     justify-items: start;
-    gap: var(--space-4);
+    gap: var(--space-4) var(--space-5);
+    font-size: var(--text-lead);
+    line-height: 1.45;
   }
   .hello img {
-    width: 9rem;
-    height: 9rem;
+    width: 12rem;
+    height: 12rem;
   }
   .greeting {
     font: 700 var(--title-part) / 1.1 var(--display);
@@ -133,63 +165,87 @@
   .greeting + p {
     margin-top: var(--space-3);
   }
-  .row {
+  .holds {
     display: grid;
-    gap: var(--space-4) var(--space-5);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-2);
   }
-  .row + .row {
-    margin-top: var(--space-part);
+  .holds a {
+    display: grid;
+    gap: var(--space-2);
+    color: var(--ink);
+    text-align: center;
+    text-decoration: none;
   }
-  .row img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+  .holds a:hover b {
+    color: var(--beam);
   }
-  .row > img,
-  .map {
+  .holds b {
+    font: 700 var(--title-4) / 1.1 var(--display);
+  }
+  .tile {
+    position: relative;
+    aspect-ratio: 4 / 3;
     clip-path: var(--chipped);
   }
-  .map {
+  .three {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .shot {
+    display: block;
     overflow: clip;
+    aspect-ratio: 16 / 9;
+    margin-bottom: var(--space-3);
+    clip-path: var(--chipped);
+  }
+  .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   /* Close to the village, because around it the map is empty. */
   .map img {
     scale: 2;
     transform-origin: 48% 62%;
   }
-  .top {
-    gap: var(--space-part) var(--space-5);
+  .credit {
+    max-width: none;
+    margin-top: var(--space-4);
+    color: var(--ink-soft);
+    font-size: var(--text-small);
   }
-  .row > :global(section:not(:first-child)) {
-    margin-top: 0;
+  h3 {
+    margin-bottom: var(--space-1);
+    font: 700 var(--title-4) / 1.1 var(--display);
   }
   @media (min-width: 40.01rem) {
+    .holds {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
     .hello {
       grid-template-columns: auto minmax(0, 1fr);
       align-items: center;
     }
   }
+  /* A tablet has no room for three columns of text, so a picture stands beside its text. */
+  @media (min-width: 40.01rem) and (max-width: 62rem) {
+    .three > li:has(.shot) {
+      display: grid;
+      grid-template: "shot name" auto "shot text" 1fr / 15rem minmax(0, 1fr);
+      column-gap: var(--space-4);
+    }
+    .three .shot {
+      grid-area: shot;
+      margin: 0;
+    }
+  }
   @media (min-width: 62.01rem) {
-    .row {
-      /* The columns of `Page`. */
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      align-items: center;
+    .holds {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
-    .row > :global(:first-child) {
-      grid-column: span 7;
-    }
-    .row > :global(:last-child) {
-      grid-column: span 5;
-    }
-    .top {
-      align-items: start;
-    }
-    .row > .map {
-      order: 1;
-      grid-column: span 5;
-    }
-    .row > .map + :global(section) {
-      grid-column: span 7;
+    .three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>
