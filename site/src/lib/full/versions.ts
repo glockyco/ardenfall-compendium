@@ -7,10 +7,10 @@ import {
 } from "../../../../pipeline/src/rules/scaling.ts";
 import { scaleIn } from "./character/steps.ts";
 import { formOf } from "./character/learned.svelte.ts";
-import { isPictured, marked, type Measure, numbersOf, SUMMONED } from "./effects.ts";
+import { marked, type Measure, numbersOf, phraseOf, withNumbers } from "./effects.ts";
 import type { Named } from "./links.ts";
 import type { Strength } from "./spells.server.ts";
-import { fixedText } from "./spelltext.ts";
+import { countedText, fixedText } from "./spelltext.ts";
 
 /** The attribute and the skill that the numbers of a version follow. Null when nothing changes them. */
 export const scaleOf = ({ attacks, summons }: Casts) =>
@@ -86,13 +86,6 @@ export function attackFact(
     ? { value: `${first.value} ${first.label}`, ...(first.note ? { note: first.note } : {}) }
     : null;
 }
-/** `+1 Agility`, `15% harder to see` or `for 60 s`. */
-function phraseOf({ label, value }: Measure): string {
-  if (label === "Duration") return `for ${value}`;
-  if (label === "Hardest hit") return `hits for up to ${value}`;
-  if (label === SUMMONED) return `${value} at once`;
-  return `${value} ${/^\p{Lu}\p{Ll}+$/u.test(label) && value.startsWith("+") && label !== "Relationship" ? label : label.toLowerCase()}`;
-}
 /**
  * What one casting does, in the few numbers by which a player chooses: `26 Frost damage, 2.9 of it over time`, or `53 health, for 7 s`. A stave with two attacks has both. `damage` sorts a list.
  */
@@ -108,7 +101,9 @@ export function strengthOf(
   if (first && first.length > 0) {
     const numbers = hits.map((own) => own.map(({ value }) => value));
     const kind = first[0]!.label.replace(OVER, "");
-    const sums = numbers.map((own) => own.reduce((sum, value) => sum + Number(value), 0));
+    const sums = numbers.map((own) =>
+      own.reduce((sum, value) => sum + Number(value.replaceAll(",", "")), 0),
+    );
     const [, later] = numbers[0]!;
     // Two attacks of a stave differ in too much for a line. Their sums say which hits harder.
     const slow = later !== undefined && sums.length === 1 ? `, ${later} of it over time` : "";
@@ -131,9 +126,11 @@ export function effectOf(
 ): { text: string; damage: number } {
   const { text, damage, others } = strengthOf(casts, shareFor);
   if (damage > 0) return { text, damage };
-  const fixed = scaleOf(casts) ? null : fixedText(casts.attacks[0]!.effects.map((effect) => effect.text)); // prettier-ignore
-  const words = (fixed ?? does).replace(/\.$/, "");
-  return { text: fixed ? words : [words, ...others.filter(isPictured).map(phraseOf)].filter(Boolean).join(", "), damage }; // prettier-ignore
+  const { effects } = casts.attacks[0]!;
+  const fixed = scaleOf(casts) ? null : fixedText(effects.map((effect) => effect.text));
+  const whole = fixed ?? countedText(effects.map((effect) => textAt(effect, shareFor)));
+  if (whole !== null) return { text: whole.replace(/\.$/, ""), damage };
+  return { text: withNumbers(does, others), damage };
 }
 const longOf = (seconds: string) =>
   seconds.replace(/ s$/, seconds === "1 s" ? " second" : " seconds");

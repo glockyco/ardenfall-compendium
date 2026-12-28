@@ -1,3 +1,4 @@
+import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import type { GrownText } from "../../../../pipeline/src/rules/scaling.ts";
 
 /** What an item does, and what sets it off. */
@@ -119,8 +120,23 @@ export interface Measure {
 /** How many creatures one cast brings. */
 export const SUMMONED = "Number summoned";
 const sentenceCase = (words: string) => words.charAt(0) + words.slice(1).toLowerCase();
+/** `+1 Agility`, `15% harder to see` or `for 60 s`. */
+export function phraseOf({ label, value }: Measure): string {
+  if (label === "Duration") return `for ${value}`;
+  if (label === "Hardest hit") return `hits for up to ${value}`;
+  if (label === SUMMONED) return `${value} at once`;
+  return `${value} ${/^\p{Lu}\p{Ll}+$/u.test(label) && value.startsWith("+") && label !== "Relationship" ? label : label.toLowerCase()}`;
+}
+/** What a spell does with its numbers: `Makes a target run away for 8 s`, or `Summons a Snorf, 53 health, for 7 s`. */
+export function withNumbers(does: string, measures: readonly Measure[]): string {
+  const isTime = ({ label }: Measure) => label === "Duration";
+  const told = [does.replace(/\.$/, ""), ...measures.filter((each) => !isTime(each)).map(phraseOf)].filter(Boolean); // prettier-ignore
+  const times = measures.filter(isTime).map(phraseOf);
+  return [told.join(", "), ...times].join(told.length > 1 ? ", " : " ");
+}
 /** What a number means, by the words before and after it. */
-function measureOf(before: string, number: string, after: string): Measure | null {
+function measureOf(before: string, given: string, after: string): Measure | null {
+  const number = given.replace(/\d{4,}/g, (digits) => grouped(Number(digits)));
   const digits = number.replace(/^[+-]/, "");
   const points = /(?:the (\p{L}+(?: \p{L}+)*)|every) (?:attribute|skill)(?: of the target)? by $/u.exec(before); // prettier-ignore
   if (points) return { label: points[1] ?? "Every attribute", value: `+${digits}` };
