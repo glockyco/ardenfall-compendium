@@ -163,6 +163,23 @@ public sealed class CellScene
     public IEnumerable<Ref> RowsUnder(Transform root) =>
         _rows.Where(row => row.At.IsChildOf(root)).Select(row => row.Row);
 
+    /// <summary>
+    /// The rows that nobody can touch without this part of their object. A door can lie above the part that a switch
+    /// takes away, which holds its picture and its colliders.
+    /// </summary>
+    public IEnumerable<Ref> RowsTouchedBy(Transform part) =>
+        _rows.Where(row => IsTouchedBy(row.At, part)).Select(row => row.Row);
+
+    /// <summary>The same for the talking objects, by their `Speaker.ObjectId`.</summary>
+    public IEnumerable<string> SpeakersTouchedBy(Transform part) =>
+        _speakers.Where(speaker => IsTouchedBy(speaker.At, part)).Select(speaker => speaker.Id);
+
+    private static bool IsTouchedBy(Transform thing, Transform part) =>
+        thing != part && part.IsChildOf(thing) && Presence.HoldsAll(
+            part,
+            thing.GetComponentsInChildren<Collider>(includeInactive: true).Select(body => body.transform),
+            Above);
+
     /// <summary>The `Speaker.ObjectId` of each talking object that is the given one or lies below it.</summary>
     public IEnumerable<string> SpeakersUnder(Transform root) =>
         _speakers.Where(speaker => speaker.At.IsChildOf(root)).Select(speaker => speaker.Id);

@@ -40,4 +40,21 @@ public sealed class PresenceTests
 
         Assert.Equal(isThere, Presence.CanBeThere(lowest!, thing => thing.Above, thing => thing.IsOn, switched));
     }
+
+    [Fact]
+    public void A_part_takes_a_thing_away_only_when_it_holds_all_that_a_player_can_touch()
+    {
+        var door = new Thing(true, null);
+        var part = new Thing(true, new Thing(true, door));
+        var leaf = new Thing(true, part);
+        var frame = new Thing(true, door);
+        bool Takes(params Thing[] bodies) => Presence.HoldsAll(part, bodies, thing => thing.Above);
+
+        Assert.True(Takes(part));
+        Assert.True(Takes(part, leaf));
+        Assert.False(Takes(leaf, frame));
+        Assert.False(Takes(door));
+        // Without a body, nothing tells how a player uses it.
+        Assert.False(Takes());
+    }
 }
