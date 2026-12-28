@@ -1,5 +1,5 @@
 import type { Facts, ItemDocument, Version } from "../../../../pipeline/src/publish/document.ts";
-import { character } from "#lib/build.ts";
+import { character, isDemo } from "#lib/build.ts";
 import type { GrownText, Scale } from "../../../../pipeline/src/rules/scaling.ts";
 import { damageOf } from "./shots.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
@@ -36,6 +36,7 @@ import { offerOf } from "./selling.server.ts";
 import { castsOf, lineOf } from "./spells.server.ts";
 import { interiorAt, openedBy } from "./uses.server.ts";
 import { linksOf } from "./ways.server.ts";
+import { detailsOf, speedLabel } from "./weapons.server.ts";
 import { and } from "./words.ts";
 import type { Named } from "./links.ts";
 
@@ -161,20 +162,20 @@ const mana: ColumnOf = {
   },
 };
 
-/** What the game says of a weapon in percent. */
-const detail = (id: string, label: string): ColumnOf => ({
-  id,
-  label,
+/** How fast a weapon is, in percent of the game's own measure where nobody has counted its attacks. */
+const speed: ColumnOf = {
+  id: "speed",
+  label: speedLabel,
   isPartial: true,
-  cell: ({ versions }) =>
+  cell: ({ item: { address }, versions }) =>
     rangeOf(
       versions.flatMap(({ facts }) => {
-        const found = facts.details.find((each) => each.label === label);
+        const found = detailsOf(address, facts).find(({ label }) => label === speedLabel);
         return found ? [Number.parseFloat(found.value)] : [];
       }),
-      "%",
+      isDemo ? "" : "%",
     ),
-});
+};
 
 const properties = ({ item }: Entry) =>
   unique(item.uses.ingredientOf.flatMap(({ as }) => (as ? [as] : []))).sort();
@@ -187,13 +188,7 @@ const worn = (entry: Entry) =>
 const plans: Record<string, Plan> = {
   weapons: {
     line: worn,
-    columns: [
-      growing("damage", "Damage", damageOf),
-      detail("speed", "Attack speed"),
-      skill,
-      weight,
-      sells,
-    ],
+    columns: [growing("damage", "Damage", damageOf), speed, skill, weight, sells],
     sort: { by: "damage", down: true },
     filters: [slotFilter],
   },

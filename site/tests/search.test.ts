@@ -105,7 +105,15 @@ const searches: [query: string, first: string][] = [
   ["endings", guidePath],
   ["all endings", guidePath],
   ["blocked vent", `${guidePath}#vent`],
-  ["breath", `${guidePath}#dive-into-the-cave`],
+  ["breath", `${rulesRoute}#breath`],
+  ["drowning", `${rulesRoute}#breath`],
+  ["fall damage", `${rulesRoute}#falling`],
+  ["sprint", `${rulesRoute}#moving`],
+  ["whirlpool", `${rulesRoute}#whirlpools`],
+  ["weapon types", `${rulesRoute}#weapons`],
+  ["attack speed", `${rulesRoute}#weapons`],
+  ["dash", `${rulesRoute}#daggers`],
+  ["dialogue xp", `${rulesRoute}#replies`],
   ["trapdoor", `${guidePath}#store`],
   ["support beam", `${guidePath}#break-the-beam`],
   ["yogek dead", `${guidePath}#hermit-dead`],
@@ -264,7 +272,7 @@ test.each(searches)("%s leads to %s", (query, first) => {
 });
 
 /** What nothing on the site answers. The window then offers other ways, so no result may pretend to. */
-const unanswered = ["difficulty", "crash", "undead", "necromancy", "lighthouse", "whirlpool", "steam deck"]; // prettier-ignore
+const unanswered = ["difficulty", "crash", "undead", "necromancy", "lighthouse", "steam deck"]; // prettier-ignore
 test.each(unanswered)("%s has no result", (query) => {
   expect(find(query)).toEqual([]);
 });

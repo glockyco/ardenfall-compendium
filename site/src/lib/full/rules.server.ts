@@ -6,7 +6,13 @@ import type {
   CharacterDocument,
   ItemDocument,
 } from "../../../../pipeline/src/publish/document.ts";
-import { lockChance, shareOf, textAt } from "../../../../pipeline/src/rules/scaling.ts";
+import {
+  FULL,
+  lockChance,
+  mixedAt,
+  shareOf,
+  textAt,
+} from "../../../../pipeline/src/rules/scaling.ts";
 import type { Numbers } from "../guide/mechanics.ts";
 import { reached } from "./character/steps.ts";
 import { creation, documentsFolder, itemAt, items, people } from "./documents.server.ts";
@@ -23,7 +29,7 @@ const only = (values: Iterable<string>, what: string) => {
   if (others.length > 0) throw new Error(`the documents say several things about ${what}`);
   return sure(value, what);
 };
-const { curves, stats, locks } = JSON.parse(
+const { curves, stats, locks, movement } = JSON.parse(
   readFileSync(join(documentsFolder, "character.json"), "utf8"),
 ) as CharacterDocument;
 const startOf = (isAttribute: boolean) =>
@@ -109,8 +115,25 @@ export function rulesNumbers(): Numbers {
   const [level, ...others] = creation.levelPoints;
   if (!level || level.isAttribute || others.length > 0)
     throw new Error("the page says that a level brings points for skills only, and it doesn't");
+  if (basics.moving.jumpStamina !== 0)
+    throw new Error("the page says that a jump costs no Stamina, and it does");
+  const replies = [
+    ...creation.traits.flatMap(({ rewards }) => rewards),
+    ...creation.openings.flatMap(({ rewards }) => rewards),
+  ].flatMap(({ experience }) => experience ?? []);
+  if (replies.length === 0) throw new Error("the documents don't say what XP a reply gives");
+  const running = sure(
+    movement.find(({ name }) => name === "Running"),
+    "how fast a character runs",
+  );
+  const run = (agility: number) => mixedAt(running, startOf(false), agility);
   return {
     ...basics,
+    agility: {
+      points: FULL.attribute,
+      faster: Math.round((run(FULL.attribute) / run(1) - 1) * 100),
+    },
+    replies: { least: Math.min(...replies), most: Math.max(...replies) },
     potion: {
       seconds: quick,
       found: `${surelyIn(itemAt(potion).versions[0]!.sources, "katsowa-coastal-cavern")}`,

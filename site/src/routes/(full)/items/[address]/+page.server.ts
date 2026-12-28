@@ -11,6 +11,7 @@ import { offerOf } from "#lib/full/selling.server.ts";
 import { castersOf } from "#lib/full/spells.server.ts";
 import { easiestVersion, idOf } from "#lib/full/sources.ts";
 import { usesOf } from "#lib/full/uses.server.ts";
+import { detailsOf, fightingWith } from "#lib/full/weapons.server.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 
 export const entries = () => [...items.keys()].map((address) => ({ address }));
@@ -75,10 +76,11 @@ export function load({ params: { address } }: { params: { address: string } }) {
           id: idOf(version),
           name: version.name,
           label: version.label,
-          facts,
+          facts: { ...facts, details: detailsOf(address, facts) },
           offer: offerOf(item.type, version),
         };
       }),
+      fighting: fightingWith(address),
       rivals: rivalsOf(item),
       reach: reachOf(
         item.versions.map(({ name, facts }) => ({

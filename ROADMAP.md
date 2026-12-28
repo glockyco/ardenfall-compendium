@@ -20,7 +20,7 @@ Facts are generated from the game. Quest steps, decisions and short guides are w
 
 Nothing from the closed beta is public before the game is released. Until then the site at ardenfall.compendiums.org covers the Demo, built only from the released Demo.
 
-1. **Finish the Demo.** Add what moving costs, what each kind of weapon does, the replies that skills and traits open, and the loading screen tips that don't hold in the Demo.
+1. **Finish the Demo.** One short play has to settle what the files leave open: where the Small Gap in Bubbledew Cavern leads, how far each kind of weapon reaches, and how long a bow takes until it can shoot.
 2. **Be found.** Link the site from the other compendiums, name the content in titles and descriptions, give links a picture of their page, register the sitemap with the search engines, and publish a Steam guide.
 3. **Show the developers the full site** at a preview address that only they can open. It has to answer what a beginner asks: healing, locks, crime, light, levels, controls and the first hour, checked in the full game. The Demo's text can't be copied, because some rules differ.
 4. **Rehearse an update** from one build of the game to the next. A patch must not make pictures outdated whose subject hasn't changed.

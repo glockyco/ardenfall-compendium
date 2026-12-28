@@ -23,7 +23,7 @@
   const hasSpeed = $derived(new Set(rivals.list.map(({ speed }) => speed)).size > 1);
   const columns = $derived([
     ...rivals.columns.map((label) => ({ label })),
-    ...(hasSpeed ? [{ label: "Attack speed" }] : []),
+    ...(hasSpeed ? [{ label: rivals.speedLabel }] : []),
     { label: shared ? "Needs skill" : "Needs" },
     { label: "Where to get it", isText: true },
   ]);
