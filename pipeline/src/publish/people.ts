@@ -120,7 +120,10 @@ class CastPublisher {
           wares: this.#wares(page),
           limit: limitOf(sells),
           skills: teaches.map(({ skill }) => skill),
-          services: services.map(({ kind, from }) => ({ kind, isEarned: from !== null })),
+          // What comes only with a quest stands on the page of the quest and in the part about services.
+          services: services
+            .filter(({ price, free }) => price !== 0 || free === null)
+            .map(({ kind, from }) => ({ kind, isEarned: from !== null })),
           quests: this.#starts(page),
           rides,
         },

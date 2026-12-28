@@ -26,6 +26,10 @@ export interface Service {
 export const withQuests = (text: string, names: readonly string[]): Piece[] =>
   linked(text, names.flatMap(questNamed));
 
+/** Whether someone does it only after a quest, and then for free. */
+const isAfterQuest = ({ price, free }: PersonDocument["services"][number]) =>
+  price === 0 && free !== null;
+
 /** What someone no longer does after a quest, once for each thing with all the quests that end it. */
 export function lossesOf({ name, services, sells }: PersonDocument): Piece[][] {
   // The shop itself names the quest after which it closes.
@@ -34,7 +38,9 @@ export function lossesOf({ name, services, sells }: PersonDocument): Piece[][] {
     about?.kind === "service" &&
     about.isLost &&
     about.who === name &&
-    !(about.service === "shop" && isSaidAbove);
+    !(about.service === "shop" && isSaidAbove) &&
+    // Another quest still brings it, and nobody has it before.
+    !services.some((one) => one.kind === about.service && isAfterQuest(one));
   const found = [...quests.values()].flatMap((quest) => {
     const options = quest.steps.flatMap(({ choice }) => choice?.options ?? []);
     const some = `after some choices in "${quest.name}"`;
@@ -67,14 +73,29 @@ export function servicesOf(person: PersonDocument): Service[] {
   /** A standing belongs to the faction, and to the person only when they have none. */
   const group = faction?.name ?? them;
   return [
-    ...services.map(({ kind, price, free, from, upTo }): Service => {
+    ...services.map((service): Service => {
+      const { kind, price, free, from, upTo } = service;
+      const quests = free?.quests.map(({ name }) => name) ?? [];
+      if (isAfterQuest(service)) {
+        const when = withQuests(`${capitalized(free!.text)}.`, quests);
+        return {
+          title: { heal: "Heals you for free", bed: "Lets you sleep for free", repair: "Repairs your things for free" }[kind], // prettier-ignore
+          brief: `${{ heal: "Heals for free", bed: "Free bed", repair: "Repairs for free" }[kind]} after a quest`,
+          price: null,
+          lines: [
+            ...(kind === "bed" ? [[{ text: "Sleeping here restores all of your health." }]] : []),
+            when,
+          ],
+          terms: [when],
+        };
+      }
       /** The page of the faction tells what raises it. */
       const byStanding = (text: string) =>
         linked(text, faction ? [{ name: "reputation", href: faction.href }] : []);
       const terms = [
         ...(from ? [byStanding(`Only if your reputation with ${group} is ${from}${upTo === null ? " or better" : upTo === from ? "" : ` to ${upTo}`}.`)] : []), // prettier-ignore
         ...(!from && upTo ? [byStanding(`Not if your reputation with ${group} is better than ${upTo}.`)] : []), // prettier-ignore
-        ...(free ? [withQuests(`Free ${free.text}.`, free.quests.map(({ name }) => name))] : []), // prettier-ignore
+        ...(free ? [withQuests(`Free ${free.text}.`, quests)] : []),
       ];
       const lines = [
         ...(kind === "bed" ? [[{ text: "Sleeping here restores all of your health." }]] : []),

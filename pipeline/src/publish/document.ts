@@ -806,7 +806,7 @@ export interface PersonService {
   readonly kind: "heal" | "bed" | "repair";
   /** For a repair, the price of one point of durability. Null when the game doesn't name one price. */
   readonly price: number | null;
-  /** When it costs nothing, such as `once you complete "Light the Lamp"`. */
+  /** When it costs nothing, such as `once you complete "Light the Lamp"`. With the price 0 they never do it before that. */
   readonly free: {
     readonly text: string;
     /** The quests that the text names, and whether every end of one counts or only some choices in it. */
@@ -1301,7 +1301,9 @@ export type NoteFact =
   /** They attack a player who talks to them. */
   | { readonly kind: "fight"; readonly who: string }
   /** They don't talk to a player any more. */
-  | { readonly kind: "silence"; readonly who: string };
+  | { readonly kind: "silence"; readonly who: string }
+  /** These people die. */
+  | { readonly kind: "death"; readonly whose: readonly string[] };
 
 export interface QuestStep {
   /** The task in the words of the journal. */

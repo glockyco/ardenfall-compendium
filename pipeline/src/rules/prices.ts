@@ -8,8 +8,15 @@ export interface Buyer {
   readonly charisma: number;
 }
 
-/** With this Charisma `CharacterRelationshipController.GetCharismaModifier` changes no opinion. */
+/** With this Charisma `likedFor` changes no opinion. */
 const NEUTRAL_CHARISMA = 5;
+/** What the Charisma of a player adds to every opinion, as `CharacterRelationshipController.GetCharismaModifier`. */
+export const likedFor = (balance: Balance, charisma: number): number =>
+  Math.round(
+    (balanceNumber(balance, "RPGBalanceLegacy.charismaRelationshipModifier") *
+      (charisma - NEUTRAL_CHARISMA)) /
+      NEUTRAL_CHARISMA,
+  );
 
 const float = Math.fround;
 

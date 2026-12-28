@@ -232,6 +232,8 @@ class FactionPublisher {
       case "passTime": {
         const { services = [] } = this.cast.people.find(({ address }) => address === page.address) ?? {}; // prettier-ignore
         const { price, free } = services.find(({ kind }) => kind === "bed") ?? {};
+        // It comes with a quest and with no standing.
+        if (price === 0 && free) return null;
         const cost = price ? ` for ${grouped(price)} ${this.#wording.currency()}` : "";
         const isFree = free ? ` It's free ${free.text}.` : "";
         return {

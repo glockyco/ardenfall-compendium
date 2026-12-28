@@ -4,6 +4,8 @@ import type { PersonService } from "./document.ts";
 import { type Asks, reachedAt } from "./gates.ts";
 import type { Appearance } from "./cast.ts";
 import type { OfferContext } from "./merchants.ts";
+import { mostLiked } from "./most-liked.ts";
+import type { SourceContext } from "./sources.ts";
 import type { Step } from "./stories.ts";
 import { listed } from "./text.ts";
 
@@ -15,7 +17,7 @@ const personal: Asks = ({ kind, who, towards }) =>
 
 /** What someone does for a player in a conversation besides trading, training and traveling, with its price. */
 export function servicesOf(
-  context: Pick<OfferContext, "loaded" | "world">,
+  context: Pick<SourceContext, "loaded" | "world" | "stories">,
   steps: readonly Step[],
   appearances: readonly Appearance[],
 ): PersonService[] {
@@ -38,12 +40,20 @@ export function servicesOf(
     const paid = ways.find((way) => way.isPaid);
     const free = ways.find((way) => !way.isPaid);
     const { nodeId, story } = (paid ?? free)!.step;
-    return {
+    const { standings } = context.loaded.rules;
+    const asked = standingFor(standings, story.graph, nodeId);
+    const service: PersonService = {
       kind,
       price: paid === undefined ? 0 : kind === "repair" ? REPAIR_COST : priceIn(story.graph),
       free: paid === undefined || free === undefined ? null : questsBefore(context, free.step),
-      ...standingFor(context.loaded.rules.standings, story.graph, nodeId),
+      ...asked,
     };
+    if (service.free === null || asked.from === null) return service;
+    // Before the quests that make it free, a player may have no way to the standing that the price asks for.
+    const { from } = standings.steps.find(({ name }) => name === asked.from)!;
+    const quests = service.free.quests.filter(({ isAnyEnd }) => isAnyEnd).map(({ name }) => name);
+    const isNeverPaid = mostLiked(context, appearances, new Set(quests)) < from!;
+    return isNeverPaid ? { ...service, price: 0, from: null, upTo: null } : service;
   });
 }
 
