@@ -5,7 +5,6 @@
   import Chips from "#lib/full/Chips.svelte";
   import { toMap } from "#lib/full/mapover.ts";
   import Medals from "#lib/full/Medals.svelte";
-  import Opening from "#lib/full/Opening.svelte";
   import Page from "#lib/full/Page.svelte";
   import Part from "#lib/full/Part.svelte";
   import Pieces from "#lib/full/Pieces.svelte";
@@ -13,7 +12,7 @@
   import Show from "#lib/full/Show.svelte";
   import SpotMap from "#lib/full/SpotMap.svelte";
   import Title from "#lib/full/Title.svelte";
-  import { intro, title } from "#lib/guide/demo.ts";
+  import { title } from "#lib/guide/demo.ts";
   import { demoRoute, reportUrl } from "#lib/site.ts";
 
   const { data } = $props();
@@ -82,7 +81,7 @@
 
 <Head
   title={titled(title)}
-  description="Walkthrough of the Ardenfall Demo: the shipwreck beach, the Katsowa Coastal Cavern, Bisawa, both quests and the floating islands."
+  description="You wake up on a beach after a shipwreck. Talk to Gekki, pick up the Rusted Katana and go through the Katsowa Coastal Cavern to Bisawa."
   path={demoRoute}
 />
 
@@ -105,7 +104,6 @@
 
 {#snippet opening()}
   <div class="opening">
-    <Opening pieces={[{ text: intro }]} />
     <Chips
       label="Parts of the guide"
       chips={data.parts.map(({ id, title: name }) => ({ href: `#${id}`, title: name }))}

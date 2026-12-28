@@ -6,8 +6,6 @@ import { islandsPath } from "./islands.ts";
 const CAVE = "katsowa-coastal-cavern";
 
 export const title = "Demo guide";
-export const intro =
-  "A walkthrough of the Ardenfall Demo, from the beach where you wake up to the road to Akaga.";
 
 /** What lies on the way, as the documents of the items say. */
 export interface Finds {
@@ -145,7 +143,7 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       text: [
-        "The Katsowa Coastal Cavern connects the beach with Bisawa. Nothing in it belongs to anyone, so you can take whatever you find. If you get hurt, step into the glowing red sparks near the Wounded Looter to heal. Most creatures stop chasing you once you are more than 20 m away.",
+        "You get from the beach to Bisawa through the Katsowa Coastal Cavern. Nothing in it belongs to anyone, so you can take whatever you find. If you get hurt, step into the glowing red sparks near the Wounded Looter to heal. Most creatures stop chasing you once you are more than 20 m away.",
       ],
       sections: [
         {
@@ -163,14 +161,14 @@ export function partsOf(n: Finds): Part[] {
           title: "Shortbow and arrows",
           spot: { inside: CAVE, x: 2593, y: -778, height: 34 },
           text: [
-            `You find the Old Shortbow here, together with ${n.arrows} arrows. It needs Marksman ${n.marksman} for its full damage.`,
+            `You find the Old Shortbow here, together with ${n.arrows} arrows. You need Marksman ${n.marksman} to do its full damage.`,
           ],
         },
         {
           title: "Wounded Looter",
           spot: { inside: CAVE, x: 2611, y: -793, height: 33 },
           text: [
-            "The Wounded Looter wears the Reinforced Cuirass and carries the Rusted Greatsword, which needs no skill. You can take both from his body if you kill him.",
+            "The Wounded Looter wears the Reinforced Cuirass and carries the Rusted Greatsword, which you can use without any skill. You can take both from his body if you kill him.",
           ],
         },
         {
@@ -209,7 +207,7 @@ export function partsOf(n: Finds): Part[] {
           title: "The exit",
           spot: { inside: CAVE, x: 2706, y: -893, height: 43 },
           text: [
-            `The Rusted Greataxe at the exit needs no skill and deals ${n.greataxe} damage, compared to ${n.katana} for the katana. There are also ${n.barrelPotions} health potions in the barrel here.`,
+            `You can use the Rusted Greataxe at the exit without any skill. It deals ${n.greataxe} damage, and the katana ${n.katana}. There are also ${n.barrelPotions} health potions in the barrel here.`,
             "You get the achievement Civilization At Last when you arrive in Bisawa.",
           ],
         },
@@ -294,7 +292,7 @@ export function partsOf(n: Finds): Part[] {
       title: "Achievements",
       pictures: [],
       text: [
-        `The Demo has ${n.achievements} achievements. Five are the endings of Between a rock and a hard place.`,
+        `The Demo has ${n.achievements} achievements. You get five of them for the endings of Between a rock and a hard place.`,
       ],
       hasMedals: true,
       more: [{ name: "All achievements with one character", href: "/achievements" }],
