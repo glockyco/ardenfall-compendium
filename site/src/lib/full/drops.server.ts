@@ -71,5 +71,6 @@ export function dropLine({ page, from }: Source, name: string, amount: Range, is
   if (dropped === "some") return someOf(page!.address, name, from!, what);
   if (dropped === "every") return `${isMany ? "Every" : "The"} ${from} drops ${what}`;
   const { places, of } = dropped;
+  if (places.length <= FEW) return `${plural(from!)} ${and(places.map(atPlace))} drop ${what}`;
   return `${plural(from!)} drop ${what} in ${places.length} of their ${of} places`;
 }

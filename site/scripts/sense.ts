@@ -204,7 +204,11 @@ export function dropsOf(path: string, html: string): Drop[] {
       const first = row.split(" | ").find((text) => / drops? /.test(text)) ?? "";
       const isEvery = [`Every ${creature} drops `, `The ${creature} drops `].some((start) => first.startsWith(start)); // prettier-ignore
       const isSome = /^Not every |^\d+ of the \d+ |, and so do \d/.test(first);
-      const says = shareIn(first) ?? (isSome ? "some" : isAll || isEvery ? "every" : null);
+      // Few places stand by name: "Wolves in Westford drop it".
+      const isNamed = /^(?!\d|Not |Every |The ).+ drop /.test(first);
+      const says =
+        shareIn(first) ??
+        (isNamed ? "in named places" : isSome ? "some" : isAll || isEvery ? "every" : null);
       if (says === null) return [];
       // Of an item with versions, the heading above the rows names the one that they give.
       return [{ creature, item: heading === "Where to get it" ? name : heading, says }];

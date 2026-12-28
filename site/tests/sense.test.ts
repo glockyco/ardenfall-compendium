@@ -129,14 +129,17 @@ test("the build stops when the pages of an item and a creature disagree about a 
     dropsOf("items/wolf-fang.html", page(`<h2>Where to get it</h2>${rows(`Wolf <p>${says}. Westford</p>`)}`, "Wolf Fang")); // prettier-ignore
   const [every, some, none] = ["Every Wolf drops 2", "Wolves drop 2 in 3 of their 5 places", "3 of the 5 Wolfs there drop 2"]; // prettier-ignore
   expect(disagreements([...wolf("Always"), ...fang(every)])).toEqual([]);
+  const named = "Wolves in Westford drop 2";
   const byPlace = (first: string, other: string) =>
     dropsOf("creatures/wolf.html", page(`<h2>Drops</h2><p>The one in Westford:</p>${rows(first)}<details><summary>The one in Eastford</summary>${rows(other)}</details>`, "Wolf")); // prettier-ignore
   const [always, other] = ["Wolf Fang <p>Always</p>", "Wolf Fur <p>Always</p>"];
   expect(disagreements([...byPlace(always, other), ...fang(some)])).toEqual([]);
   expect(disagreements([...byPlace(always, always), ...fang(every)])).toEqual([]);
+  expect(disagreements([...byPlace(always, other), ...fang(named)])).toEqual([]);
   expect(disagreements([...wolf("Not always"), ...fang(none)])).toEqual([]);
   for (const [wrong, says] of [
     [wolf("Always"), some],
+    [wolf("Always"), named],
     [wolf("Not always"), some],
     [byPlace(always, always), some],
     [byPlace(always, other), every],
