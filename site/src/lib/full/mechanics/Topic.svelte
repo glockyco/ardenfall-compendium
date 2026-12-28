@@ -34,7 +34,7 @@
       {#if id === "controls"}<Controls />
       {:else if id === "healing"}<Healing data={drawings.healing} />
       {:else if id === "fighting"}<Hits data={drawings.hits} />
-      {:else if id === "weapons"}<div class="numbers"><Table {...drawings.weapons} /></div>
+      {:else if id === "weapons"}<div class="tables"><Table {...drawings.weapons} /></div>
       {:else if id === "moving"}
         <div class="tables">
           {#each drawings.moving as table (table.title)}<Table {...table} isShort />{/each}
@@ -85,15 +85,22 @@
   .drawing {
     margin-top: var(--space-3);
   }
-  /* Over the whole page, the numbers would stand far from their names. */
-  .numbers {
-    max-width: 49rem;
-  }
   .tables {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    align-items: start;
     gap: var(--space-4) var(--space-5);
+  }
+  /* Over the whole page, the numbers would stand far from their names. So the tables have the columns of `Page`. */
+  @media (min-width: 62.01rem) {
+    .tables {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: start;
+    }
+    .tables > :global(:first-child) {
+      grid-column: span 7;
+    }
+    .tables > :global(:last-child:not(:first-child)) {
+      grid-column: span 5;
+    }
   }
   /* The columns end at about the same height, so no note stands alone in a row of its own. */
   .notes {
