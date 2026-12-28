@@ -217,11 +217,11 @@ export class Chain {
   reward(quest: Quest, { number, given, enabledAtStart }: Quest["rewardSets"][number]): Need {
     const steps = (kind: Action["kind"]) =>
       this.#steps.filter(
-        ({ action, scope }) =>
+        ({ action }) =>
           action.kind === kind &&
           action.value !== "False" &&
           action.questPart?.rewardSet === number &&
-          (action.questPart.quest.id ?? scope.quest?.id) === quest.id,
+          action.questPart.quest.id === quest.id,
       );
     const stepOf = (kind: Action["kind"]): Need[] => steps(kind).map(({ key }) => fact(key));
     if (quest.disabled) return cut(NEVER_CREATED, quest.id);

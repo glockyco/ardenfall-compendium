@@ -19,8 +19,8 @@ const bo = (): NonNullable<Snapshot["people"]>[number] => {
   const plain = person("bo", "Bo");
   return { ...plain, facts: { ...plain.facts, dialogues: [{ kind: "dialogue", id: "talk" }] } };
 };
-const openingsOf = (members: Partial<Snapshot>, audience: "public" | "protected" = "protected") =>
-  publishCreation(publishedSite({ items: [COIN], ...members }, audience)).openings;
+const openingsOf = (members: Partial<Snapshot>) =>
+  publishCreation(publishedSite({ items: [COIN], ...members })).openings;
 
 describe("what the points of an attribute or a skill open", () => {
   const pays = { actions: [action("changeMoney", { who: PLAYER, amount: 30 })] };

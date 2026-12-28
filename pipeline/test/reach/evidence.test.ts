@@ -39,8 +39,7 @@ function evidenceOf(members: Partial<Snapshot>): Evidence {
   );
 }
 
-const spot = (members: Partial<Snapshot>, x: number, z = 0): Reach =>
-  evidenceOf(members).at(at(x, z));
+const spot = (members: Partial<Snapshot>, x: number): Reach => evidenceOf(members).at(at(x, 0));
 
 function startingAt(startPosition: Position): Partial<Snapshot> {
   const { balance } = snapshotOf(WORLD);
@@ -259,8 +258,8 @@ describe("ways that the export tested with the player's body", () => {
   });
 
   test("only a clear one is proof, and only in its direction", () => {
-    const kind = (members: Partial<Crossing>, others: Partial<Snapshot> = {}) =>
-      spot({ grounds, crossings: [crossing(members)], ...others }, 80).kind;
+    const kind = (members: Partial<Crossing>) =>
+      spot({ grounds, crossings: [crossing(members)] }, 80).kind;
     expect(kind({})).toBe("reachable");
     expect(kind({ result: "blocked", by: "a fence" })).toBe("unconfirmed");
     expect(kind({ result: "untested", by: "water" })).toBe("unconfirmed");

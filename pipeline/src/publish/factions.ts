@@ -10,7 +10,7 @@ import type {
   StandingsDocument,
   WornStanding,
 } from "./document.ts";
-import { type Asks, type AtStep, reachedAt } from "./gates.ts";
+import { type Asks, asksPersonal, type AtStep, reachedAt } from "./gates.ts";
 import { isHouseKey } from "./keys.ts";
 import type { PublishedItems } from "./items.ts";
 import type { PublishedCast } from "./people.ts";
@@ -164,11 +164,9 @@ class FactionPublisher {
       );
       const own: Asks = ({ kind, subjects }) =>
         kind === "factionStanding" && subjects.some(({ id }) => id === faction.id);
-      const personal: Asks = ({ kind, who, towards }) =>
-        kind === "relationship" && who?.role === "speaker" && towards?.role === "player";
       for (const [asks, isPersonal] of [
         [own, false],
-        [personal, true],
+        [asksPersonal, true],
       ] as const) {
         // prettier-ignore
         if (isPersonal && !isMember) continue;

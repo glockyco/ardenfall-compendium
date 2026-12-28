@@ -297,7 +297,7 @@ export function startedQuest(id: string, members: Partial<Quest> = {}): Quest {
   return quest(id, { graph: talk("rules", [{ actions: [starting] }]).graph, ...members });
 }
 
-export function sceneSwitch(id: string, members: Partial<Switch> = {}): Switch {
+export function sceneSwitch(id: string, members: Partial<Switch>): Switch {
   return {
     id,
     hasSavedId: true,
@@ -374,7 +374,7 @@ export function person(id: string, name: string, members: Partial<Person["facts"
   };
 }
 
-export function spawner(id: string, members: Partial<Spawner> = {}): Spawner {
+export function spawner(id: string, members: Partial<Spawner>): Spawner {
   return {
     id,
     hasSavedId: true,
@@ -504,8 +504,8 @@ export const written = (kind: "effect" | "enchantment", id: string, low: string,
       [text],
     ),
   );
-export const effect = (id: string, negative = false, actionClasses: readonly string[] = []) =>
-  ({ id, name: id, icon: null, hostile: false, negative, minLevel: null, tooltip: null, appliesTo: [], actionClasses, changes: [] }) as unknown as Effect; // prettier-ignore
+export const effect = (id: string, negative = false) =>
+  ({ id, name: id, icon: null, hostile: false, negative, minLevel: null, tooltip: null, appliesTo: [], actionClasses: [], changes: [] }) as unknown as Effect; // prettier-ignore
 export const applied = (id: string, level: number, lifetime = 9) => ({
   effect: { kind: "effect" as const, id },
   level,

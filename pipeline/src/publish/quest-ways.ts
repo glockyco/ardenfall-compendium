@@ -7,6 +7,7 @@ import type {
   Reply,
 } from "../../../contract/generated/snapshot.ts";
 import {
+  isOver,
   isStanding,
   type Assumption,
   type Happening,
@@ -94,8 +95,6 @@ const MOST_HITS = 9;
 /** No quest has nearly as many tasks. */
 const MOST_STEPS = 80;
 
-export const isOver = (state: string) => state === "succeeded" || state === "failed";
-
 /** Whether a player is worse at something than a reply wants. Some replies are only for them. */
 export function isUnskilled({ check: { kind, comparison }, holds }: Assumption): boolean {
   const isForWorse = comparison === "LessThan" || comparison === "LessOrEqualTo";
@@ -110,7 +109,7 @@ function costOf(need: Assumption): number {
   if (!holds) return check.kind === "race" || check.kind === "trait" ? 0.5 : 0;
   switch (check.kind) {
     case "stat":
-      return holds && check.comparison?.startsWith("Less") !== true ? 3 : 0;
+      return check.comparison?.startsWith("Less") ? 0 : 3;
     case "trait":
     case "race":
       return 5;

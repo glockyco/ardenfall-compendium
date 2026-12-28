@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { gathered, isHeap } from "../src/lib/map/heap.ts";
 
-const at = (kind: string, x: number, y = 0) => ({ kind, x, y });
+const at = (kind: string, x: number) => ({ kind, x, y: 0 });
 const gather = (marks: ReturnType<typeof at>[], pixels = 1) =>
   gathered(marks, pixels, {
     reach: 30,

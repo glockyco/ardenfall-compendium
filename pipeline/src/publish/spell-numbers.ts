@@ -108,7 +108,7 @@ function meaningsOf(loaded: LoadedSnapshot, action: SpellAction): Meaning[] {
         isWhole: true,
         least: 1,
       });
-    for (const { value, conversion } of loaded.rows.effect.get(effect.id)?.tooltip?.values ?? [])
+    for (const { value, conversion } of loaded.rows.effect.get(effect.id)?.tooltip.values ?? [])
       if (value !== null && /^(?:None|Absolute)$/.test(conversion))
         addAll("amount", (levels) =>
           Math.abs(valueAt({ ...value, slot: 0 }, [valueAt(level, levels)])),
@@ -156,7 +156,7 @@ function fixedIn({ rows }: LoadedSnapshot, { casts }: Spell): ReadonlySet<string
   return new Set(
     casts.flatMap(({ action }) =>
       action.effects.flatMap(({ effect }) => {
-        const text = rows.effect.get(effect.id)?.tooltip?.text ?? null;
+        const text = rows.effect.get(effect.id)?.tooltip.text ?? null;
         if (text === null || text.includes("{")) return [];
         return sentencesOf(effectText(text) ?? "").map(plainEnd);
       }),
@@ -236,7 +236,7 @@ function withCreature(loaded: LoadedSnapshot, { casts }: Spell, text: string): s
     casts.flatMap(({ action: { summons } }) =>
       summons.flatMap(({ character }) => {
         const row = loaded.rows.character.get(character?.id ?? "");
-        return row === undefined ? [] : (nameOfCharacter(loaded.rows, row.facts) ?? []);
+        return row === undefined ? [] : nameOfCharacter(loaded.rows, row.facts);
       }),
     ),
   );

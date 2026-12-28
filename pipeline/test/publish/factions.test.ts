@@ -21,8 +21,8 @@ const SPEAKER: Check["who"] = {
   questObject: null,
   name: null,
 };
-const standing = (comparison: string, value: string, members: Partial<Check> = {}): Check =>
-  check({ kind: "factionStanding", subjects: [ref("faction", "Snorfs")], comparison, value, ...members }); // prettier-ignore
+const standing = (comparison: string, value: string): Check =>
+  check({ kind: "factionStanding", subjects: [ref("faction", "Snorfs")], comparison, value }); // prettier-ignore
 const own = (comparison: string, value: string): Check =>
   check({ kind: "relationship", who: SPEAKER, towards: PLAYER, comparison, value });
 

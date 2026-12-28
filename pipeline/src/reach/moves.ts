@@ -95,7 +95,7 @@ function alwaysCloses({ graph: { nodes, edges } }: Dialogue, checks: Checks): bo
   const seen = new Set(greetings.map(({ id }) => id));
   for (const id of seen) {
     const node = rows.get(id);
-    if (node === undefined || node.closesConversation === true) continue;
+    if (node === undefined || node.closesConversation) continue;
     // Whoever attacks doesn't talk on.
     if (node.actions.some(({ kind }) => kind === "startFight")) continue;
     const following = next.get(id) ?? [];
