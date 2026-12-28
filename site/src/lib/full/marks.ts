@@ -146,6 +146,7 @@ export interface MarkRow {
   whereHref?: string;
   /** What a player has to know, one fact to a line. */
   lines: string[];
+  /** A town, whose name the map always shows. */
   isTown?: boolean;
   /** The page behind it. */
   href?: string;

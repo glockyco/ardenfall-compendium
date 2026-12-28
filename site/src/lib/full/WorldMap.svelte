@@ -256,7 +256,6 @@
       unconfirmed: row.unconfirmed !== undefined,
       ...(["places", "interiors", "ways"].includes(row.kind) ? { name: row.name } : {}),
       ...(row.isNotable ? { label: row.name } : {}),
-      ...(row.isTown ? { isTown: true } : {}),
       ...(row.crime ? { isCrime: true } : {}),
       ...(height ? { height } : {}),
     };
@@ -805,6 +804,9 @@
             colour: color.getPropertyValue(tone).trim(),
           })),
           regions,
+          towns: rows.flatMap(({ name, isTown, spots: [spot] }) =>
+            isTown && spot ? [{ name, x: spot[0], y: spot[1] }] : [],
+          ),
           names: [
             ...rows.filter(isNamed).map((row) => row.name),
             ...((await answer.json()) as string[]),

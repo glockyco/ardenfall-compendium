@@ -36,7 +36,6 @@ export interface WorldMark extends Point {
   /** Written beside the mark where it stands alone. */
   label?: string;
   /** A town keeps its name where other marks crowd around it. */
-  isTown?: boolean;
   /** Other ground lies over it, or the ground below it is taken away. */
   height?: Height;
   /** The marks that this one stands for, because they would cover each other. */
@@ -62,6 +61,8 @@ interface Options {
   tileUrl: (tile: string) => string;
   looks: MarkLook[];
   regions: { name: string; x: number; y: number }[];
+  /** The towns, whose names always show, also while their marks are hidden. */
+  towns: { name: string; x: number; y: number }[];
   /** Every name that a mark can have, because they are drawn once. */
   names: string[];
   first?: View | undefined;
@@ -222,6 +223,7 @@ export async function mountWorld(options: Options) {
     };
   }
   const radius = markSize / 2;
+  const towns = new Set<string | undefined>(options.towns.map(({ name }) => name));
 
   /**
    * Finds a place for the names. While the reader drags the map, they move with it as they are, so that none
@@ -258,7 +260,6 @@ export async function mountWorld(options: Options) {
     });
     const taken = still ? [...options.covers()] : [];
     const named: { mark: WorldMark; spot: Point }[] = [];
-    const towns: { mark: WorldMark; spot: Point }[] = [];
     const far = still ? 60 : 60 + BEYOND;
     for (const mark of hits ? marks : stand.all) {
       const spot = stand.at(mark);
@@ -266,8 +267,7 @@ export async function mountWorld(options: Options) {
         spot.x < -far || spot.y < -far || spot.x > size.width + far || spot.y > size.height + far;
       if (isOut) continue;
       taken.push(around(spot));
-      if (mark.isTown) towns.push({ mark, spot });
-      else if (titleOf(mark) && isClose && !hits) named.push({ mark, spot });
+      if (titleOf(mark) && isClose && !hits && !towns.has(mark.name)) named.push({ mark, spot });
     }
     if (hits) for (const hit of stand.all) taken.push(around(stand.at(hit)));
     // A name that shows goes before one that comes into sight.
@@ -340,8 +340,8 @@ export async function mountWorld(options: Options) {
       }
       if (!enterSide) free(ENTER, ENTER, spot, enter, { x: 120, y: 96 });
     }
-    for (const { mark, spot } of towns)
-      free(mark.id, mark.name!, spot, middling, { x: 120, y: 96 });
+    for (const { name, x, y } of scene ? [] : options.towns)
+      free(`town ${name}`, name, at({ x, y }), middling, { x: 120, y: 96 });
     for (const { name, x, y } of scene || !isClose ? [] : options.regions)
       free(`region ${name}`, name, at({ x, y }), large, { x: 48, y: 48 });
 

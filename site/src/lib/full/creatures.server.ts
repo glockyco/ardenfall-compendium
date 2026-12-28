@@ -500,7 +500,7 @@ const viewOf = (creature: CreatureDocument): View => ({
 export function creatureAt(address: string) {
   const creature = creatures.get(address);
   if (!creature) throw new Error(`there is no creature "${address}"`);
-  const { does, wakes, sees } = creature.rest;
+  const { does, sees } = creature.rest;
   const views: View[] = [];
   const told = new Map(
     creature.places.map((home) => {
@@ -520,7 +520,7 @@ export function creatureAt(address: string) {
       return { view, lines: isAlike ? [] : [[{ text: line }]] };
     },
     // Only one that stands looks around.
-    notices: does === "stands" ? sees : wakes,
+    notices: does === "stands" ? sees : null,
   });
   const sure = creature.places.filter(isSure);
   const groups = Map.groupBy(sure.length > 0 ? sure : creature.places, ({ place }) => JSON.stringify(dropsAt(creature, place))); // prettier-ignore
@@ -553,11 +553,9 @@ export function creatureAt(address: string) {
     quests: questPartsAt(`/creatures/${address}`, new Set()),
     homes,
     legend:
-      does === "sleeps" && wakes !== null
-        ? `The circle shows how close you can get before it wakes up: ${wakes} m.`
-        : does === "stands" && sees !== null
-          ? `The circle shows how far it can see: ${sees} m.`
-          : undefined,
+      does === "stands" && sees !== null
+        ? `The circle shows how far it can see: ${sees} m.`
+        : undefined,
     still: stillOf(worldMap, pointsOf(homes)),
     insides: insidesOf(homes),
     worldMap: worldMapOf("creatures", creature.name, creature.places),

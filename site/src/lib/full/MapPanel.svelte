@@ -9,7 +9,6 @@
   import type { Look } from "./photos.ts";
   import Rows from "./Rows.svelte";
   import Tag from "./Tag.svelte";
-  import { ruleUrl } from "./statlinks.ts";
 
   /** What the reader has looked for. */
   interface Found {
@@ -179,14 +178,7 @@
       {#if selected === entry}<p>You enter here.</p>{/if}
       {#each row.lines as line, index (index)}<p>{line}</p>{/each}
       {#if row.crime}
-        {@const href = ruleUrl("bounty")}
-        <p>
-          {#if href}
-            <a class="crime" {href}><Tag text={row.crime} isCrime /></a>
-          {:else}
-            <Tag text={row.crime} isCrime />
-          {/if}
-        </p>
+        <p><Tag text={row.crime} isCrime /></p>
       {/if}
       {#if row.hours}
         {@const part = row.hours.find(({ id }) => id === hour)}
@@ -296,6 +288,8 @@
   .panel.open {
     opacity: 1;
     visibility: visible;
+    /* At once, because the focus moves to its name as it opens. */
+    transition: opacity var(--quick);
   }
   .panel p {
     margin: 0 0 0.375rem;
