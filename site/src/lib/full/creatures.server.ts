@@ -14,7 +14,7 @@ import { creatures, interiorMaps, items, placeDocuments, worldMap } from "./docu
 import { insidesOf, spotsAt } from "./insides.server.ts";
 import { slug } from "./marks.ts";
 import type { Piece } from "./links.ts";
-import type { Look } from "./photos.ts";
+import type { Look, Photo } from "./photos.ts";
 import { photosOf, veiled } from "./photos.server.ts";
 import { fightsAt, questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
@@ -517,6 +517,20 @@ const viewOf = (creature: CreatureDocument): View => ({
   attacks: attacksOf(creature),
 });
 
+/** Its own picture of where it lives, or else that of a place. */
+export function homeScene({ address, places }: CreatureDocument): Photo | undefined {
+  // Best a place where a player meets it for certain. "South of Westford" isn't Westford, whose picture shows its houses.
+  const isIn = ({ place }: Habitat) => place.name === placeDocuments.get(place.address)?.name;
+  const home = () => [...places.filter(isSure), ...places].filter(isIn).map(({ place }) => photosOf("place", place.address).scene).find(Boolean); // prettier-ignore
+  return photosOf("creature", address).scene ?? home();
+}
+
+/** `Level 3, 180 health, hits for up to 40` */
+function numbersOf(creature: CreatureDocument): string {
+  const hit = hardestHit(creature);
+  return `Level ${levelText(creature)}, ${healthText(creature)} health${hit > 0 ? `, hits for up to ${whole(hit)}` : ""}`; // prettier-ignore
+}
+
 export function creatureAt(address: string) {
   const creature = creatures.get(address);
   if (!creature) throw new Error(`there is no creature "${address}"`);
@@ -529,8 +543,7 @@ export function creatureAt(address: string) {
       const called = calledIn(own);
       const view = viewOf(own);
       const known = views.findIndex((each) => JSON.stringify(each) === JSON.stringify(view));
-      const hit = hardestHit(own);
-      const line = `Level ${levelText(own)}, ${healthText(own)} health${hit > 0 ? `, hits for up to ${whole(hit)}` : ""}`; // prettier-ignore
+      const line = numbersOf(own);
       return [keyOf(home), { called, view: known >= 0 ? known : views.push(view) - 1, line }] as const; // prettier-ignore
     }),
   );
@@ -552,11 +565,7 @@ export function creatureAt(address: string) {
     drops: JSON.parse(own) as Drop[],
   }));
   const { cutout: figure, ...others } = photosOf("creature", address);
-  const { places } = creature;
-  // Best a place where a player meets it for certain. "South of Westford" isn't Westford, whose picture shows its houses.
-  const isIn = ({ place }: (typeof places)[number]) => place.name === placeDocuments.get(place.address)?.name; // prettier-ignore
-  const home = () => [...places.filter(isSure), ...places].filter(isIn).map(({ place }) => photosOf("place", place.address).scene).find(Boolean); // prettier-ignore
-  const scene = figure && (others.scene ?? home());
+  const scene = figure && homeScene(creature);
   return {
     address,
     name: creature.name,

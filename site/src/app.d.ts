@@ -12,6 +12,8 @@ declare global {
     interface PageData {
       /** What the header shows, on every page of the site. */
       menu?: import("#lib/menu.ts").MenuParts;
+      /** The picture that a chat shows beside a link to the page, when the page has one of its own. */
+      preview?: { src: string; alt: string };
     }
   }
 }
