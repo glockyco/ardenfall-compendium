@@ -4,12 +4,12 @@ import { type Finds, links, type Part, partsOf } from "../guide/demo.ts";
 import { picture } from "../pictures.ts";
 import { guidePath } from "../site.ts";
 import { hoursAt } from "./days.server.ts";
-import { creatures, itemAt, items, names, people, quests } from "./documents.server.ts";
+import { itemAt, items, names, people, quests } from "./documents.server.ts";
 import { insidesOf } from "./insides.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { slug } from "./marks.ts";
 import { photosOf, questPhoto } from "./photos.server.ts";
-import { damageAtStart, priceAt, rulesNumbers } from "./rules.server.ts";
+import { damageAtStart, rulesNumbers } from "./rules.server.ts";
 
 const CAVE = "katsowa-coastal-cavern";
 const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]; // prettier-ignore
@@ -80,8 +80,6 @@ function checkMerchants(): void {
 const word = (count: number) => words[count] ?? `${count}`;
 
 function finds(): Finds {
-  const form = creatures.get("treasured-ogobi")?.forms[0];
-  if (!form) throw new Error("the Demo guide doesn't find the Treasured Ogobi");
   const potion = ["potion-of-restore-health", "Potion of Lesser Restore Health"] as const;
   lying(...potion, "container", "Gekki's Cache");
   checkMerchants();
@@ -91,6 +89,7 @@ function finds(): Finds {
     if (!hours) throw new Error(`the Demo guide doesn't find when ${address} is there`);
     return hours;
   };
+  lying("scroll-of-charming", "Scroll of Charming", "container", "Gekki's Cache");
   const paid = quests.get(guidePath.split("/").at(-1)!)?.afterwards.flatMap(({ rewards }) => rewards) ?? []; // prettier-ignore
   const marksman = itemAt("old-shortbow").versions[0]!.facts.skill?.minimum;
   if (paid.length !== 1 || !marksman)
@@ -103,7 +102,6 @@ function finds(): Finds {
     cacheMoney: `${lying("diyuul", "Diyuul", "container", "Gekki's Cache")}`,
     potions: word(lying(...potion, "lying")),
     barrelPotions: word(lying(...potion, "container", "Barrel")),
-    ogobiHealth: `${form.health}`,
     scrolls: word(lying("scroll-of-ice-spike", "Scroll of Standard Ice Spike", "lying")),
     lockpicks: word(lying("lockpick", "Lockpick", "lying")),
     javak: { start: rules.javak.start, trained: rules.javak.seconds, skill: rules.javak.skill },
@@ -115,8 +113,6 @@ function finds(): Finds {
     heal: rules.heal,
     skeletonMoney: moneyFrom("Elf Skeleton", "southwest"),
     ogobiMoney: moneyFrom("Overburdened Treasured Ogobi", "southeast"),
-    lockpick: rules.lockpick,
-    backpack: priceAt("javak-leather-backpack", "Hiamo"),
     backpackWeight: carrying("scrap-leather-backpack"),
   };
 }

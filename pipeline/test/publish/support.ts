@@ -52,6 +52,7 @@ export const BALANCE = balance([
   // A new character barters with exactly 1, so a price is 2.5 times the value.
   { name: "RPGBalanceLegacy.autoSkillBase", values: [0] },
   { name: "RPGBalanceLegacy.autoSkillMult", values: [0] },
+  { name: "RPGBalanceLegacy.charismaRelationshipModifier", values: [20] },
   { name: "RPGBalance.merchantSellValueMult", values: [2.5] },
   { name: "RPGBalance.merchantBuyValueMult", values: [0.25] },
   { name: "RPGBalance.merchantUnsupportedBuyMult", values: [0.5] },

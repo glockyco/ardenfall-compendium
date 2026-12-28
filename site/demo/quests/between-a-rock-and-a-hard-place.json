@@ -720,7 +720,18 @@
                     "address": "delver-nisa"
                   }
                 ],
-                "about": null
+                "about": {
+                  "kind": "death",
+                  "whose": [
+                    "Zoa",
+                    "Mirk",
+                    "Chasa",
+                    "Hiamo",
+                    "Iago the Old",
+                    "Bisawa Villager",
+                    "Delver Nisa"
+                  ]
+                }
               }
             ],
             "changes": [],
@@ -2005,46 +2016,7 @@
     "shared": [
       {
         "mark": null,
-        "text": "At level 1, A Crushing End and A Mysterious End are the easiest endings if you don't want to destroy Bisawa. The plant for A Chaotic End is guarded by a Kimashi that can kill you in two or three hits, and the one for A Serene End is on a floating island.",
-        "links": [
-          {
-            "text": "Bisawa",
-            "item": null,
-            "place": {
-              "kind": "place",
-              "name": "Bisawa",
-              "address": "bisawa"
-            },
-            "cast": null,
-            "spell": null,
-            "quest": null,
-            "achievement": null,
-            "version": null
-          },
-          {
-            "text": "Kimashi",
-            "item": null,
-            "place": null,
-            "cast": {
-              "kind": "creature",
-              "name": "Kimashi",
-              "address": "kimashi"
-            },
-            "spell": null,
-            "quest": null,
-            "achievement": null,
-            "version": null
-          }
-        ]
-      },
-      {
-        "mark": null,
-        "text": "To see all five endings, bring the mixture, all three plants and a few lockpicks to the creature and save there. You can load that save after each ending. Play A Violent End last, because some players report that people in the game stop moving if you load a save after it, until you restart the game. Then load your save once more and play the ending that you want to keep.",
-        "links": []
-      },
-      {
-        "mark": null,
-        "text": "After every ending but A Violent End, Zoa heals you and Chasa lets you sleep for free.",
+        "text": "After every ending but A Violent End, Zoa heals you for free and Chasa lets you sleep in her house.",
         "links": [
           {
             "text": "Zoa",
@@ -2429,7 +2401,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "The chance that the game shows you is 8 percentage points too low. These are the real numbers:",
+                    "text": "A new character has a chance of 38%, although the game shows 30%. With Thievery 10 it is 68%, and from Thievery 16 on the lock always opens.",
                     "links": []
                   }
                 ],
@@ -2438,176 +2410,7 @@
                 "spots": [],
                 "below": "points",
                 "isNumbered": false,
-                "parts": [
-                  {
-                    "id": null,
-                    "alt": null,
-                    "path": [],
-                    "title": null,
-                    "isOptional": false,
-                    "endings": [
-                      "crushing-end"
-                    ],
-                    "texts": [
-                      {
-                        "mark": null,
-                        "text": "Thievery 1 to 3: 38%",
-                        "links": []
-                      }
-                    ],
-                    "picture": null,
-                    "at": null,
-                    "spots": [],
-                    "below": "points",
-                    "isNumbered": false,
-                    "parts": [],
-                    "folds": []
-                  },
-                  {
-                    "id": null,
-                    "alt": null,
-                    "path": [],
-                    "title": null,
-                    "isOptional": false,
-                    "endings": [
-                      "crushing-end"
-                    ],
-                    "texts": [
-                      {
-                        "mark": null,
-                        "text": "Thievery 4 to 6: 48%",
-                        "links": []
-                      }
-                    ],
-                    "picture": null,
-                    "at": null,
-                    "spots": [],
-                    "below": "points",
-                    "isNumbered": false,
-                    "parts": [],
-                    "folds": []
-                  },
-                  {
-                    "id": null,
-                    "alt": null,
-                    "path": [],
-                    "title": null,
-                    "isOptional": false,
-                    "endings": [
-                      "crushing-end"
-                    ],
-                    "texts": [
-                      {
-                        "mark": null,
-                        "text": "Thievery 7 to 9: 58%",
-                        "links": []
-                      }
-                    ],
-                    "picture": null,
-                    "at": null,
-                    "spots": [],
-                    "below": "points",
-                    "isNumbered": false,
-                    "parts": [],
-                    "folds": []
-                  },
-                  {
-                    "id": null,
-                    "alt": null,
-                    "path": [],
-                    "title": null,
-                    "isOptional": false,
-                    "endings": [
-                      "crushing-end"
-                    ],
-                    "texts": [
-                      {
-                        "mark": null,
-                        "text": "Thievery 10 to 12: 68%",
-                        "links": []
-                      }
-                    ],
-                    "picture": null,
-                    "at": null,
-                    "spots": [],
-                    "below": "points",
-                    "isNumbered": false,
-                    "parts": [],
-                    "folds": []
-                  },
-                  {
-                    "id": null,
-                    "alt": null,
-                    "path": [],
-                    "title": null,
-                    "isOptional": false,
-                    "endings": [
-                      "crushing-end"
-                    ],
-                    "texts": [
-                      {
-                        "mark": null,
-                        "text": "Thievery 13 or 14: 78%",
-                        "links": []
-                      }
-                    ],
-                    "picture": null,
-                    "at": null,
-                    "spots": [],
-                    "below": "points",
-                    "isNumbered": false,
-                    "parts": [],
-                    "folds": []
-                  },
-                  {
-                    "id": null,
-                    "alt": null,
-                    "path": [],
-                    "title": null,
-                    "isOptional": false,
-                    "endings": [
-                      "crushing-end"
-                    ],
-                    "texts": [
-                      {
-                        "mark": null,
-                        "text": "Thievery 15: 88%",
-                        "links": []
-                      }
-                    ],
-                    "picture": null,
-                    "at": null,
-                    "spots": [],
-                    "below": "points",
-                    "isNumbered": false,
-                    "parts": [],
-                    "folds": []
-                  },
-                  {
-                    "id": null,
-                    "alt": null,
-                    "path": [],
-                    "title": null,
-                    "isOptional": false,
-                    "endings": [
-                      "crushing-end"
-                    ],
-                    "texts": [
-                      {
-                        "mark": null,
-                        "text": "Thievery 16 or more: 100%",
-                        "links": []
-                      }
-                    ],
-                    "picture": null,
-                    "at": null,
-                    "spots": [],
-                    "below": "points",
-                    "isNumbered": false,
-                    "parts": [],
-                    "folds": []
-                  }
-                ],
+                "parts": [],
                 "folds": []
               },
               {
@@ -2626,18 +2429,22 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "The key is in the left stove in Iago's house. Taking it is theft, which also unlocks the Thief achievement if you don't have it yet.",
-                    "links": []
-                  },
-                  {
-                    "mark": null,
-                    "text": "The front door is locked, and Iago carries the key to it. You can pickpocket him while he kneels in front of the house. Save first, then crouch behind him. With Thievery 5 and Agility 4, your chance is 92%.",
-                    "links": []
-                  },
-                  {
-                    "mark": null,
-                    "text": "From Thievery 10 on, you can also pick the lock of the front door, with a chance of 28%. Opening the door is a crime even with the key, and every attempt at the lock adds 50 to your bounty if someone sees you.",
-                    "links": []
+                    "text": "The key is in the left stove in Iago's house. The house is locked, and Iago carries the key to it. The page of the Thief achievement describes how to steal both.",
+                    "links": [
+                      {
+                        "text": "Thief achievement",
+                        "item": null,
+                        "place": null,
+                        "cast": null,
+                        "spell": null,
+                        "quest": null,
+                        "achievement": {
+                          "name": "Thief",
+                          "address": "thief"
+                        },
+                        "version": null
+                      }
+                    ]
                   }
                 ],
                 "picture": "quests/between-a-rock-and-a-hard-place/stop-key-in-stove",
@@ -2704,12 +2511,7 @@
               },
               {
                 "mark": null,
-                "text": "Save first. Some players report that the game hangs if you kill it before its scene starts.",
-                "links": []
-              },
-              {
-                "mark": null,
-                "text": "You don't need Yogek or a plant for this ending.",
+                "text": "Save first. You don't need Yogek or a plant for this ending.",
                 "links": []
               }
             ],
@@ -3297,7 +3099,7 @@
                   },
                   {
                     "mark": null,
-                    "text": "The Treasured Ogobi in the Katsowa Coastal Cavern always drops four Throwing Potions of Standard Poison. With 402 health it is by far the toughest enemy in this cave.",
+                    "text": "The Treasured Ogobi in the Katsowa Coastal Cavern always drops four Throwing Potions of Standard Poison.",
                     "links": [
                       {
                         "text": "Treasured Ogobi",
@@ -3387,7 +3189,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "The blossom grows on the rocks next to some skeletons. A level 3 Coratiba stands right next to it, so save before you go up. You can take the blossom without fighting it.",
+                    "text": "The blossom grows on the rocks next to some skeletons. A Coratiba stands right next to it, but you can take the blossom without fighting it.",
                     "links": [
                       {
                         "text": "Coratiba",
@@ -3957,7 +3759,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "A level 4 Kimashi guards the vine, and at level 1 it kills you in two or three hits. Save first. You don't have to fight it: sprint in, take the vine and run back to the east bank of the pond, where the Kimashi stops chasing you. A Potion of Supreme Speed from the Treasured Ogobi makes this easier.",
+                    "text": "A Kimashi guards the vine. You don't have to fight it: sprint in, take the vine and run back to the east bank of the pond, where the Kimashi stops chasing you.",
                     "links": [
                       {
                         "text": "Kimashi",
@@ -4057,7 +3859,7 @@
         "texts": [
           {
             "mark": null,
-            "text": "The creature is stuck in the pass at the east end of the beach. Save here if you want to see the other endings too.",
+            "text": "The creature is stuck in the pass at the east end of the beach. Save here if you want to see the other endings, and load that save after each one.",
             "links": []
           },
           {

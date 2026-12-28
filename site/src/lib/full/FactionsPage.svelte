@@ -46,7 +46,7 @@
       <Pieces
         pieces={[
           {
-            text: "What each person thinks of you also depends on your Charisma, your clothes and how you have treated them. A crime doesn't change your reputation with their faction, but the people who see it will like you less.",
+            text: "Merchants also charge less if they like you personally. What someone thinks of you depends on your Charisma, your clothes and how you have treated them. A crime doesn't change your reputation with their faction, but the people who see it will like you less.",
           },
         ]}
       />

@@ -34,7 +34,7 @@ import { servicesOf, withQuests } from "./services.server.ts";
 import { questLook } from "./questlinks.server.ts";
 import { fineFor, pocketOf } from "./thefts.server.ts";
 import { money, range, wares } from "./sources.ts";
-import { isPlaceName, isPlain, lower } from "./words.ts";
+import { isPlaceName, isPlain, lower, several } from "./words.ts";
 
 /** The names that a written text can hold. */
 const namesHere = [
@@ -166,7 +166,7 @@ function tagsOf(stash: Stash): NonNullable<PlaceRow["tags"]> {
 const an = (name: string) => `${/^[aeiou]/i.test(name) ? "an" : "a"} ${name}`;
 /** Where something lies, when no text says it better. */
 function whereIn({ kind, from }: Stash): string {
-  if (from === null) return "Lies there";
+  if (from === null) return "On the ground";
   if (kind === "creature") return `Dropped by the ${from}`;
   return `${kind === "container" ? "In" : "On"} ${isPlain(from) ? an(lower(from)) : an(from)}`;
 }
@@ -308,6 +308,9 @@ function offersIn(place: PlaceDocument): Offer[] {
     const own = page && personOf(page.address);
     const hours = page && hoursAt(page.address);
     const pays = own?.person.buys;
+    const special = page && textAbout(place.address)?.goods?.[page.address];
+    if (special && !own!.person.sells.some(({ item }) => item.address === special)) throw new Error(`${merchant} doesn't sell ${special}`); // prettier-ignore
+    const goods = [...(special ? [several(items.get(special)!.name)] : []), lower(wares(sells))].join(", "); // prettier-ignore
     return {
       who: page?.address ?? null,
       id: `shop-${merchant}`,
@@ -317,7 +320,7 @@ function offersIn(place: PlaceDocument): Offer[] {
       ...(own?.look ? { look: own.look } : {}),
       ...(hours ? { value: hours } : {}),
       lines: [
-        [{ text: `Sells ${lower(wares(sells))}.` }],
+        [{ text: `Sells ${goods}.` }],
         ...conditions.filter(({ kind }) => kind === "later" || kind === "quest").map((each) => conditionText(each)), // prettier-ignore
         ...(pays?.takesStolen ? [[{ text: "Buys stolen things too." }]] : []),
       ],

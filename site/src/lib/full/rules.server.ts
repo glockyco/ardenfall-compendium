@@ -11,6 +11,7 @@ import type { Numbers } from "../guide/mechanics.ts";
 import { reached } from "./character/steps.ts";
 import { creation, documentsFolder, itemAt, items, people } from "./documents.server.ts";
 import { damageOf } from "./shots.ts";
+import { surelyIn } from "./sources.ts";
 
 /** What the page needs has to be in the documents. A sentence with a gap would be worse than a build that stops. */
 export function sure<T>(value: T | null | undefined, what: string): T {
@@ -65,7 +66,7 @@ const priceOf = (address: string, kind: string) =>
   `${sure(personAt(address).services.find((service) => service.kind === kind)?.price, `what ${address} asks`)}`;
 
 /** The one price that a merchant asks for an item, whatever its version. */
-export function priceAt(address: string, merchant: string): string {
+function priceAt(address: string, merchant: string): string {
   const prices = new Set(itemAt(address).versions.flatMap(({ sources }) => sources.flatMap(({ from, price }) => (from === merchant ? (price ?? []) : [])))); // prettier-ignore
   const [price] = prices;
   if (price === undefined || prices.size !== 1)
@@ -99,16 +100,13 @@ export function rulesNumbers(): Numbers {
   const [level, ...others] = creation.levelPoints;
   if (!level || level.isAttribute || others.length > 0)
     throw new Error("the page says that a level brings points for skills only, and it doesn't");
+  if (priceOf("chasa", "bed") !== "0")
+    throw new Error("the page says that nobody pays for Chasa's bed, and a player can");
   return {
     ...basics,
     potion: {
       seconds: quick,
-      /** How many lie around in the first cave. */
-      found: `${itemAt(potion)
-        .versions[0]!.sources.filter(
-          ({ kind, place }) => kind === "lying" && place?.address === "katsowa-coastal-cavern",
-        ) // prettier-ignore
-        .reduce((sum, { count }) => sum + count, 0)}`,
+      found: `${surelyIn(itemAt(potion).versions[0]!.sources, "katsowa-coastal-cavern")}`,
       price: only(
         pricesOf([itemAt(potion)], () => true),
         "the price of the potion",
@@ -118,7 +116,6 @@ export function rulesNumbers(): Numbers {
     muffled: read("thieves-backpack", /Muffles footsteps by (\d+)%/)[0]!,
     food: { meat, anduli, seconds: only([seconds, same], "how long food takes") },
     heal: priceOf("zoa", "heal"),
-    bed: priceOf("chasa", "bed"),
     merchants: [...people.values()]
       .flatMap(({ name, buys }) => (buys === null ? [] : [{ name, money: `${buys.money}` }]))
       .toSorted((a, b) => Number(b.money) - Number(a.money)),
@@ -129,7 +126,7 @@ export function rulesNumbers(): Numbers {
       skill: `${asked}`,
     },
     lockpick: priceAt("lockpick", "Gekki"),
-    firstPicks: `${itemAt("lockpick").versions[0]!.sources.filter(({ kind, place }) => kind === "lying" && place?.address === "katsowa-coastal-cavern").reduce((sum, { count, amount }) => sum + count * amount.from, 0)}`, // prettier-ignore
+    firstPicks: `${surelyIn(itemAt("lockpick").versions[0]!.sources, "katsowa-coastal-cavern")}`,
     perLevel: { points: level.points, ...sure(level.most, "how many points a skill can take") },
     uses: only(wear, "how long items last"),
   };

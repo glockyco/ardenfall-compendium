@@ -1,0 +1,57 @@
+---
+name: site-text
+description: Write or revise text on the Ardenfall website, such as a guide, a page of a place, a heading, a description or a sentence that the pipeline words. Use before drafting it.
+---
+
+# Text on the website
+
+Write like a player who knows the game and keeps a good fan wiki, such as UESP: whole, connected sentences that name who does what and what follows from it. Rows, table cells and descriptions can be phrases. Read `skill://user-text` too where it is available.
+
+## Leave out
+
+- What a reader already sees in a picture, a pin or a heading, and lists of what a page contains.
+- How the page works, how it was made, and how a fact was found or tested. Evidence goes into `sources.md` or a source comment.
+- Advice about strength, such as "at level 1 it kills you in two hits" or "come back when you are stronger". Players find that out for themselves, and nobody here can judge how a fight feels. The level, health and damage of a creature stand on its page as numbers.
+- Verdicts such as "easiest", "best" or "toughest", and advice that nobody can act on. "Gekki pays twice as much as Hiamo for armor" stays, "buy little and sell what you find" goes.
+- Hearsay, such as "some players report". Test it or drop it.
+- Jokes, drama and selling.
+
+## Word it plainly
+
+| Instead of                                                      | Write                                                            |
+| --------------------------------------------------------------- | ---------------------------------------------------------------- |
+| This ending works without Yogek.                                | You don't need Yogek for this ending.                            |
+| Once you have unblocked it                                      | After you unblock it                                             |
+| It lies in the first cave. The whole set takes 3 off every hit. | The set is in the first cave and reduces every hit by 3 damage.  |
+| It gives up.                                                    | It stops chasing you once you are more than 20 m away.           |
+| How to get 200 Diyuul from Iago (heading)                       | Iago's reward                                                    |
+| What raises it (heading)                                        | Reputation gains                                                 |
+| Healing, armor, crime and trade (below "Game Mechanics")        | Nothing. A description for search engines gives the first facts. |
+
+- Only the steps of a walkthrough are commands in a heading.
+- Don't begin every page with the same frame, such as "X wants Y".
+
+## Use one word for one thing
+
+Call a thing what the game shows on the screen, or else what most players say. When players say another word, add it to `meant` in [`search.ts`](../../../site/src/lib/full/search.ts).
+
+- A merchant sells, and a shop is the place. Merchants ask for Diyuul, and only quotes say "gold".
+- Reputation is with a faction. You steal what is lying around and pickpocket a person.
+- You say a reply and get an answer. You complete a quest.
+- A dungeon is an interior with a fight. Any other is an interior.
+- The site is "fan-made", never "unofficial".
+
+Numbers from 1,000 take a comma, and a count stands behind the name, as in "Lockpick (5)". Rows say "+25%", "12 s" and "3 m", and sentences "for 12 seconds". Chances are whole percentages: "under 1%" in a row and "less than a 1% chance" in a sentence. Numbers about the full game come from the studio's press kit.
+
+## Read the page as a player
+
+Each sentence can be right and the page still wrong. Read it from top to bottom and check:
+
+- What holds for a whole part stands once above it.
+- "Always", "never" and "only" stand beside no condition and no chance.
+- Joined rows say of how many something is true, such as theft.
+- A chance counts how often someone is there at all, or a sentence says both.
+- People who share a name are told apart, such as by who starts the quest.
+- What a person does for a player, and what a quest takes away again, stands on that person's page.
+- A heading promises what stands below it.
+- A place in a sentence goes through `atPlace`, because its name can begin with "North of".

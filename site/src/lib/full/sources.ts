@@ -64,6 +64,17 @@ export const isKilling = ({ conditions }: Pick<Source, "conditions">) =>
 /** What a player pays for with their reputation. Whoever carries something has to be robbed or killed. */
 export const isCrime = (source: Pick<Source, "conditions" | "kind">) =>
   isTheft(source) || source.kind === "person";
+/** How many of an item a player may take in a place for certain: what lies around, in containers and on bodies. */
+export const surelyIn = (sources: readonly Source[], address: string): number =>
+  confirmed(sources)
+    .filter(
+      (source) =>
+        /^(?:lying|container|body)$/.test(source.kind) &&
+        source.place?.address === address &&
+        isSteady(source) &&
+        !isCrime(source),
+    )
+    .reduce((sum, { count, amount }) => sum + count * amount.from, 0);
 
 /** What the law forbids about it, in a few words with the bounty. Null when a player may simply take it. */
 export function crimeOf({
