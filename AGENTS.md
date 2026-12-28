@@ -17,7 +17,7 @@ This repository builds a map and reference for players of Ardenfall. [`ROADMAP.m
 
 - Run checks, builds and local previews without asking. Ask before anything that touches the game installation, a save or a live site: installing BepInEx, deploying the mod, starting the game, a probe that changes state, a push or a deployment.
 - Base a claim about the game on the running game or a recording of the same build. Decompiled code shows how something works, not which values the game holds. `skill://live-extraction` covers exports and probes.
-- Export from the accepted build of the main game or from the released Demo. The controller and `bun run snapshot:check` refuse everything else. The roadmap says what the public site may show from the Demo [before the game's release](ROADMAP.md#before-the-games-release).
+- Export from the accepted build of the main game or from the released Demo. The controller and `bun run snapshot:check` refuse everything else. The roadmap says what the public site may show from the Demo [before the game's release](ROADMAP.md#before-the-release-on-25-january-2027).
 - The repository is private until the release of the game and becomes public then, with its history. Until then, keep everything learned from the closed beta or Alpha builds out of tracked files, commit messages and pull requests. Players report mistakes in `glockyco/ardenfall-compendium-feedback`, which is public. Facts from the released Demo are fine. Put the rest in `spikes/`, which Git ignores.
 
 ## Records

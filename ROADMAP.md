@@ -2,45 +2,49 @@
 
 A player arrives with a question and leaves with the answer, the place on the map, and what it costs or changes.
 
-Finish one stage before starting the next, and remove what it replaces in the same change. Unfinished sections stay out of the menu. A larger piece of work gets a proposal and a task list in `openspec/changes/`.
+Unfinished parts stay out of the menu, and a change removes what it replaces. A larger piece of work gets a proposal and a task list in `openspec/changes/`.
 
 ## What gets a page
 
 A page exists for something a player can meet, hold, learn, join, read or visit in normal play, under the name the game shows. A single barrel, plant or coin is a marker on the map and a row on the item it can hold.
 
-What the files hold but no player can reach stays out of pages, lists, search and map: land behind walls, content that the game has disabled and pieces of a future update. Reachability is [proven from the game](pipeline/AGENTS.md#decide-what-can-be-reached) and computed again for every build. The public site shows only what is proven.
+What the files hold but no player can reach stays out of pages, lists, search and map: land behind walls, content that the game has disabled and pieces of a future update. Reachability is [proven from the game](pipeline/AGENTS.md#decide-what-can-be-reached) and computed again for every build. Something that a player can see and that no proven way leads to gets a sentence, not silence.
 
-A page is designed, not a dump of what the export knows. What people come for stands first and is easy to see, related facts stand together, long lists are grouped, and trivial things are one step away or left out. The page states facts and leaves the verdict to the player: no "worth buying", no best picks and no records such as the hardest hit or the most common creature.
+A page is designed, not a dump of what the export knows. What people come for stands first and is easy to see, related facts stand together, long lists are grouped, and trivial things are one step away or left out. The page states facts and leaves the verdict to the player: no "worth buying", no best picks and no advice by level.
 
-Pictures show the world, not only decorate it. Places, people and creatures open with a screenshot from the game, taken where a player meets them, and items show a render of their own model. They come from the running game through the [shot lists](controller/photos/) and are taken again after an update. Until one exists, the page does without it.
+Pictures answer a question that the text can't, such as where an icon stands on the screen or what the vines look like. Places, people and creatures open with a screenshot from the game, taken where a player meets them, and items show a render of their own model. Until a picture exists, the page does without it.
 
 Facts are generated from the game. Quest steps, decisions and short guides are written, and each step names the game objects it relies on so that a build stops when an update changes them.
 
-## Before the game's release
+## Before the release on 25 January 2027
 
-Nothing from the closed beta is public before the game is released, planned for 25 January 2027.
+Nothing from the closed beta is public before the game is released. Until then the site at ardenfall.compendiums.org covers the Demo, built only from the released Demo.
 
-- The public site replaces the Demo compendium. It starts with the finished guide to one quest. Then it adds the Demo's map and the items, people, creatures, spells and places that can be reached in the Demo, built only from the released Demo. Search engines may index it.
-- The look is called Chart: the map stays beside the text and shows the place the text names. It is a starting point, so improve it with every stage.
-- The full compendium goes to a separate address behind a password, once its data passes stage 1.
+1. **Finish the Demo.** Add what moving costs, what each kind of weapon does, the replies that skills and traits open, and the loading screen tips that don't hold in the Demo.
+2. **Be found.** Link the site from the other compendiums, name the content in titles and descriptions, give links a picture of their page, register the sitemap with the search engines, and publish a Steam guide.
+3. **Show the developers the full site** at a preview address that only they can open. It has to answer what a beginner asks: healing, locks, crime, light, levels, controls and the first hour, checked in the full game. The Demo's text can't be copied, because some rules differ.
+4. **Rehearse an update** from one build of the game to the next. A patch must not make pictures outdated whose subject hasn't changed.
+5. **Rehearse the release day** with the full documents, built the way they go public.
 
-## Stages
+## On the release day
 
-| Stage                               | A player can                                                     | Finished when                                                                                                                                                                                                              |
-| ----------------------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. True data from the current game  | see nothing yet                                                  | The mod builds against the installed game. An export agrees with the game's own tooltips, stock, recipes, door names and books. No value is a stand-in. A wrong product, an old build or an emptied column stops a release |
-| 2. Items, places and the map        | find an item, see what it is worth and walk to it                | Every item, place and mark on the map is proven reachable. Every source has a place and a price, chance or condition. The public site shows the same for the Demo                                                          |
-| 3. People and creatures             | find who sells, trains or transports, and know what they face    | Shops match the game's own stock. Each creature has health, attacks and drops with chances                                                                                                                                 |
-| 4. Quests and dialogue checks       | finish any quest, compare its endings and see what a reply needs | Every quest a player can start has written steps, checked in the game                                                                                                                                                      |
-| 5. Character, magic and first hours | choose a race, skills and perks, brew a potion and heal          | Numbers match the character screen. Each recipe leads from ingredient to plant                                                                                                                                             |
-| 6. First public version             | use the full site                                                | The questions below are answered at phone and desktop width. One update to a new game build has been rehearsed. compendiums.org and the other compendiums link here                                                        |
-| 7. Factions, crime and lore         | join a faction, survive an arrest and look up a name             | The same checks as in stages 2 to 5                                                                                                                                                                                        |
+- The full game takes the place of the Demo at ardenfall.compendiums.org, the one address that players are told. The Demo's pages and texts go. A page that both have keeps its address, and an address that only the Demo had leads to the nearest page.
+- The preview address closes, or serves to look at the next update.
+- A page about something unconfirmed is public with a clear mark that says what isn't known. Something proven to be out of reach stays out.
+- Every page says which version of the game it describes.
+- The date isn't a gate. If the full site isn't right by then, the Demo's stays until it is.
 
-The release date is not a gate. If the full site isn't finished by then, it opens later.
+## After the release
 
-## Questions that decide the first public version
+- Correct the numbers on the day of a patch, and say what changed.
+- Answer what players then ask on Steam, Reddit and Discord, the most frequent questions first.
+- What works against a creature, which quests exclude each other or can be missed, where to brew and cook, and the names and words of the world.
+- Clips of the attacks of each kind of weapon, as spells have them.
+- Marks for places that a player has already found.
 
-They come from the game's Steam forum.
+## Questions that the site has to answer
+
+They come from the game's Steam forum. The Demo's site answers them, except what works against a Kimashi. Each one has to be answered again for the full game.
 
 1. How do I reach [each ending](https://steamcommunity.com/app/1154960/discussions/0/567053482373153582/) of "Between a Rock and a Hard Place"?
 2. Where is the [Vine of Chaos](https://steamcommunity.com/app/1154960/discussions/0/758430465206133731/)?
@@ -51,6 +55,6 @@ They come from the game's Steam forum.
 7. How do I start as a mage when I [own no spell](https://steamcommunity.com/app/1154960/discussions/0/804594567087230409/)?
 8. How do I [get down](https://steamcommunity.com/app/1154960/discussions/0/567053482373263350/) from the island after the tutorial?
 9. How do I get the [Island Hopper](https://steamcommunity.com/app/1154960/discussions/0/686365798279710013/) achievement?
-10. How do I reach the [chest above the first cave](https://steamcommunity.com/app/1154960/discussions/0/809096595266183838/)?
-11. How do I beat a [Kimashi](https://steamcommunity.com/app/1154960/discussions/0/758430465206005920/)?
-12. What do [summoned creatures](https://steamcommunity.com/app/1154960/discussions/0/562532756309060569/) do at each spell level?
+10. What do [summoned creatures](https://steamcommunity.com/app/1154960/discussions/0/562532756309060569/) do at each spell level?
+11. How do I reach the [chest above the first cave](https://steamcommunity.com/app/1154960/discussions/0/809096595266183838/)?
+12. How do I beat a [Kimashi](https://steamcommunity.com/app/1154960/discussions/0/758430465206005920/)?
