@@ -28,6 +28,10 @@ commit-msg:
   jobs:
     - name: commitlint
       run: scripts/hook.sh bunx commitlint --edit {1}
+    # Merging from another clone puts its path into the message, and commitlint skips merges.
+    - name: local-paths
+      run: "! grep -nE '(/Users|/home)/[A-Za-z]' {1}"
+      fail_text: "The message names a folder of this computer. Give a merge its own message with -m."
 
 pre-push:
   jobs:
