@@ -7,7 +7,8 @@ import { shotWith } from "./shots.ts";
 import type { CardItem } from "./cards.ts";
 import type { MenuArt } from "../menu.ts";
 import { lookOf, pictureOf } from "./cast.server.ts";
-import { creatures, itemAt, items } from "./documents.server.ts";
+import { creatures, itemAt, items, states } from "./documents.server.ts";
+import { shownEffects } from "./effects.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Look } from "./photos.ts";
@@ -69,6 +70,7 @@ const EMBLEMS: Record<TopicId, () => Emblem> = {
   controls: () => symbol(character.stats.find(({ id }) => id === "athletics")?.icon, "Athletics"),
   healing: () => symbol(itemAt("potion-of-restore-health").icon, "healing"),
   fighting: () => thing("rusted-katana"),
+  effects: () => symbol(states.get("Wet")?.icon, "Wet"),
   armor: () => thing("reinforced-cuirass"),
   spells: () => thing("stave-of-frost-shot"),
   potions: () => symbol(itemAt("potion-of-speed").icon, "Speed"),
@@ -131,6 +133,7 @@ function drawings() {
         head: n.headshot,
       },
     },
+    effects: shownEffects(),
     armor: {
       least: n.armor.least / 100,
       sets: [

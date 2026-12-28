@@ -14,6 +14,7 @@ import type {
   QuestDocument,
   SpellDocument,
   StandingsDocument,
+  StateDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import type { InteriorMap } from "../../../../pipeline/src/map/interiors.ts";
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
@@ -56,6 +57,8 @@ const factions = documentsIn<FactionDocument>("factions");
 const standings = JSON.parse(
   readFileSync(join(documents, "standings.json"), "utf8"),
 ) as StandingsDocument;
+/** The effects that someone can have without choosing them, by the name that the game shows. */
+const states = new Map((JSON.parse(readFileSync(join(documents, "effects.json"), "utf8")) as StateDocument[]).map((state) => [state.name, state])); // prettier-ignore
 /** The game's own map, cut to the playable area. */
 const worldMap = JSON.parse(readFileSync(join(documents, "map.json"), "utf8")) as WorldMap;
 const tilePath = (tile: string) => join(documents, "map", `${tile}.webp`);
@@ -108,6 +111,7 @@ export {
   shapesPath,
   spells,
   standings,
+  states,
   tilePath,
   worldMap,
 };

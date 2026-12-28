@@ -33,6 +33,7 @@ export type TopicId =
   | "controls"
   | "healing"
   | "fighting"
+  | "effects"
   | "armor"
   | "spells"
   | "potions"
@@ -163,11 +164,6 @@ export function topicsOf(n: Numbers): Topic[] {
           text: "Most shots and charges can't be blocked, so you have to dodge them. Every dodge costs Stamina.",
         },
         {
-          id: "bleeding",
-          title: "Stun and bleeding",
-          text: "Some weapons can stun an enemy or make it bleed. Melee weapons only do this with heavy attacks, while arrows and throwing weapons can do it with every hit.",
-        },
-        {
           id: "stamina",
           title: "Stamina",
           text: "When your Stamina is almost empty, your melee attacks deal less damage, down to half.",
@@ -178,6 +174,14 @@ export function topicsOf(n: Numbers): Topic[] {
           text: `Weapons, armor and slates wear out after ${n.uses} hits, shots or casts. After that, they only have ${n.broken.item}% of their damage, armor or effect. You can't repair them in the Demo.`,
         },
       ],
+    },
+    {
+      id: "effects",
+      title: "Status effects",
+      advice:
+        "The icons on your screen are the effects you have right now. To see an icon's name and how long the effect lasts, open your inventory and hover over it.",
+      lead: "The effects on an enemy appear next to its health bar.",
+      notes: [],
     },
     {
       id: "sneaking",

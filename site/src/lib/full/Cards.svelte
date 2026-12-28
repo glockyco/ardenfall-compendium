@@ -97,12 +97,17 @@
   ul {
     display: grid;
     /* The same columns as those of the page: two of its twelve for each card. */
+    /* A page with a few more of them can ask for a longer line. */
     /* Whoever puts several lists into one row says how many columns this one has. */
     grid-template-columns: repeat(
       var(--cards, auto-fill),
       minmax(
         min(
-          max(var(--least, 9rem), (100% - 5.001 * var(--gap, var(--between, var(--space-5)))) / 6),
+          max(
+            var(--least, 9rem),
+            (100% - (var(--most, 6) - 0.999) * var(--gap, var(--between, var(--space-5)))) /
+              var(--most, 6)
+          ),
           45%
         ),
         1fr

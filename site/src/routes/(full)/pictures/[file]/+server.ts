@@ -1,16 +1,27 @@
 import sharp, { type Sharp } from "sharp";
 import { character } from "#lib/build.ts";
 import { contrast, ground, ink, meanOf, type Rgb } from "#lib/full/contrast.ts";
-import { creation, factions, imagePath, items, spells } from "#lib/full/documents.server.ts";
+import {
+  creation,
+  factions,
+  imagePath,
+  items,
+  spells,
+  states,
+} from "#lib/full/documents.server.ts";
 import { iconUrl, picturesOf } from "#lib/full/pictures.ts";
 
 export const prerender = true;
 
 const sources = new Map([
   ...[...items.values()].flatMap((document) => [...picturesOf(document)]),
-  ...[...spells.values(), ...factions.values(), ...character.stats, ...creation.traits].flatMap(
-    ({ icon }) => (icon ? [[iconUrl(icon), icon.sha256] as const] : []),
-  ),
+  ...[
+    ...spells.values(),
+    ...factions.values(),
+    ...states.values(),
+    ...character.stats,
+    ...creation.traits,
+  ].flatMap(({ icon }) => (icon ? [[iconUrl(icon), icon.sha256] as const] : [])),
 ]);
 
 export const entries = () => [...sources.keys()].map((url) => ({ file: url.split("/").at(-1)! }));
