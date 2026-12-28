@@ -10,7 +10,7 @@
     "tint": null
   },
   "easiest": {
-    "text": "There is a 4% chance to find it in the 3 chests in Bubbledew Cavern.",
+    "text": "There is a 5% chance to find it in the 4 chests in Bubbledew Cavern.",
     "version": null,
     "kind": "container",
     "page": null,
@@ -26,7 +26,7 @@
         "from": 0.0119,
         "to": 0.0119
       },
-      "any": 0.03528
+      "any": 0.04676
     },
     "condition": null
   },
@@ -352,6 +352,62 @@
                   "address": "potion-of-levitation"
                 }
               ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bubbledew Cavern",
+            "address": "bubbledew-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Sinang Hollow",
+                "address": "sinang-hollow",
+                "spot": {
+                  "map": "world",
+                  "x": -274.4,
+                  "y": 42.3,
+                  "z": -974.2
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3244.4,
+              "y": 23.2,
+              "z": 3788.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.0119,
+              "to": 0.0119
+            },
+            "any": 0.0119
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Squeeze through the Small Gap at the western end of the cave. You need Agility 5 or the Survivalist trait.",
+              "short": "Squeeze through the Small Gap at the western end of the cave",
+              "items": [],
               "factions": [],
               "quests": [],
               "people": []

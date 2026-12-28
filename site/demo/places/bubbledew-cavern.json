@@ -189,6 +189,64 @@
       "spots": [
         {
           "map": "interior",
+          "x": -3238,
+          "y": 23,
+          "z": 3792.2
+        },
+        {
+          "map": "interior",
+          "x": -3245.4,
+          "y": 23,
+          "z": 3780.9
+        },
+        {
+          "map": "interior",
+          "x": -3249.3,
+          "y": 23,
+          "z": 3792.9
+        },
+        {
+          "map": "interior",
+          "x": -3240.4,
+          "y": 23,
+          "z": 3785.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Squeeze through the Small Gap at the western end of the cave. You need Agility 5 or the Survivalist trait.",
+          "short": "Squeeze through the Small Gap at the western end of the cave",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 4,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Hollow Horn",
+        "address": "hollow-horn"
+      },
+      "forms": [
+        "Level 4"
+      ]
+    },
+    {
+      "name": "Hollow Horn",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "interior",
           "x": -3136.7,
           "y": 37.9,
           "z": 3803.2
@@ -929,6 +987,30 @@
           "short": "20:00 to 4:00",
           "hours": "20:00 to 4:00",
           "share": null
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3244.4,
+          "y": 23.2,
+          "z": 3788.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Squeeze through the Small Gap at the western end of the cave. You need Agility 5 or the Survivalist trait.",
+          "short": "Squeeze through the Small Gap at the western end of the cave",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },

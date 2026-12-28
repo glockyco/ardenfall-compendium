@@ -56,6 +56,11 @@ export interface PlaceText {
   theft?: string;
   /** The way in, for a place whose door is easy to miss. */
   door?: { title: string; name: string; line: string; picture: string; alt: string };
+  /**
+   * A narrow gap in the cave and what is behind it. `{points}` in its line stands for the attribute that its reply needs,
+   * `{fit}` for the XP of that reply and `{trained}` for the XP of the reply that a trait opens.
+   */
+  gap?: { id: string; title: string; name: string; line: string; at: [x: number, y: number, z: number]; picture: string; alt: string }; // prettier-ignore
   /** The places around it, by address. */
   near?: string[];
 }
@@ -166,6 +171,15 @@ export const places: Record<string, PlaceText> = {
       "glowing-cave-jellyfish":
         'Needed for "A Lantern for the Sea". It is in the pool at the lowest point of the cave, on the west side.',
     },
+    gap: {
+      id: "small-gap",
+      title: "Hidden room",
+      name: "Small Gap",
+      line: 'At the western end of the cave, north of the pool with the jellyfish. With Agility {points}, choose "[Slide through]" for {fit} XP. With the Survivalist trait, choose "Breath in deeply and squeeze through." for {trained} XP. Four Hollow Horns and a chest are in the room behind it. You can leave through the same gap.',
+      at: [-3229.9, 25.9, 3789.9],
+      picture: "places/bubbledew-cavern/small-gap",
+      alt: "A chest in a large white shell in a dark cave, with four Hollow Horns around it",
+    },
     spots: {
       "-3235,3747": "In a chest under water, right below the Glowing Cave Jellyfish",
       "-3234,3755": "Next to the pool with the jellyfish",
@@ -174,6 +188,7 @@ export const places: Record<string, PlaceText> = {
       "-3201,3732": "In a chest near the Alpha Lyken",
       "-3161,3791":
         "In a chest high above the glowing sparks. Stand below it and fly up with two Potions of Standard Levitation",
+      "-3244,3789": "In the chest behind the Small Gap",
     },
   },
   "katsowa-coastal-cavern": {

@@ -318,5 +318,24 @@
       "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
     },
     "fingerprint": "d4f2736ea092e11a"
+  },
+  {
+    "kind": "container",
+    "id": "0e84f1b5-56f5-4877-8ddd-fe2e631a7a3d",
+    "shows": "ground",
+    "by": "script",
+    "behind": null,
+    "way": {
+      "text": "Squeeze through the Small Gap at the western end of the cave. You need Agility 5 or the Survivalist trait.",
+      "items": []
+    },
+    "did": "Went through the gap with Agility 5 and, in a second try, with Survivalist and Agility 1. Jumped down to the floor of the room, went back up to the gap and through it again, without a check. The script got stuck on a rock on its way to the chest, so nobody opened it. The walkable ground of the export joins the floor below the gap with the chest, which has no lock.",
+    "on": "2026-12-28",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "1dd4bcbdaf005c04"
   }
 ]
