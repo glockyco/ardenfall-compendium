@@ -13,6 +13,7 @@
   import Levels from "./Levels.svelte";
   import Locks from "./Locks.svelte";
   import Night from "./Night.svelte";
+  import Shot from "./Shot.svelte";
   import Prices from "./Prices.svelte";
   import Sneaking from "./Sneaking.svelte";
 
@@ -45,9 +46,23 @@
     </div>
     {#if notes.length > 0}
       <ul class="notes" style:--notes={Math.min(notes.length, 3)}>
-        {#each notes as { id: noteId, title: name, pieces } (noteId)}
+        {#each notes as { id: noteId, title: name, pieces, pictures } (noteId)}
           <li>
-            <Part id={noteId} title={name} level="h3"><p><Pieces {pieces} /></p></Part>
+            <Part id={noteId} title={name} level="h3">
+              <p><Pieces {pieces} /></p>
+              {#if pictures.length > 0}
+                <div class="pair">
+                  {#each pictures as shot (shot.name)}
+                    <Shot
+                      {...shot}
+                      width={480}
+                      height={360}
+                      sizes="(max-width: 40rem) 50vw, 12rem"
+                    />
+                  {/each}
+                </div>
+              {/if}
+            </Part>
           </li>
         {/each}
       </ul>
@@ -74,5 +89,11 @@
     max-width: var(--reading);
     padding-bottom: var(--space-4);
     break-inside: avoid;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
   }
 </style>

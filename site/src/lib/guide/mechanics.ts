@@ -51,7 +51,13 @@ interface Topic {
   /** What else helps to read the drawing. */
   lead: string;
   /** What the drawing leaves open. */
-  notes: { id: string; title: string; text: string }[];
+  notes: { id: string; title: string; text: string; pictures?: readonly NotePicture[] }[];
+}
+/** A capture beside a note, by its name in `src/lib/assets`. */
+export interface NotePicture {
+  name: string;
+  alt: string;
+  caption: string;
 }
 
 /** The names that lead to a page. A topic links each of them where it stands first. */
@@ -179,8 +185,8 @@ export function topicsOf(n: Numbers): Topic[] {
       id: "effects",
       title: "Status effects",
       advice:
-        "The icons on your screen are the effects you have right now. To see an icon's name and how long the effect lasts, open your inventory and hover over it.",
-      lead: "The effects on an enemy appear next to its health bar.",
+        "You see your effects in the lower right corner, beside the small map. To see an effect's name and how long it lasts, open your inventory and hover over its icon.",
+      lead: "The effects on an enemy are below its health bar.",
       notes: [],
     },
     {
@@ -242,7 +248,8 @@ export function topicsOf(n: Numbers): Topic[] {
     {
       id: "bounty",
       title: "Crime and bounty",
-      advice: "If someone sees you commit a crime, you get a bounty.",
+      advice:
+        "An action is a crime if its text is red. If someone sees you commit a crime, you get a bounty.",
       lead: "It disappears if you kill everyone who saw it.",
       notes: [
         {
@@ -296,6 +303,14 @@ export function topicsOf(n: Numbers): Topic[] {
           id: "moon",
           title: "Moon and sun",
           text: "Some chests and doors are only there at certain hours. Moon Kissed ones appear from 20:00 to 4:00, and Sun Kissed ones from 8:00 to 16:00.",
+          pictures: [
+            {
+              name: "moon-chest-night",
+              alt: "A glowing blue chest in the grass",
+              caption: "22:00",
+            },
+            { name: "moon-chest-noon", alt: "The same grass without the chest", caption: "12:00" },
+          ],
         },
         {
           id: "resting",

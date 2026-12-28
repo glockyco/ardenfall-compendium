@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Drawings } from "../mechanics.server.ts";
   import Pieces from "../Pieces.svelte";
+  import Shot from "./Shot.svelte";
 
   const { data }: { data: Drawings["bounty"] } = $props();
   const crimes = $derived([
@@ -12,6 +13,22 @@
   const line = $derived(data.stopAt / data.kill);
 </script>
 
+<div class="shots">
+  <Shot
+    name="crime-steal"
+    alt="&quot;Steal&quot; is written in red below a potion on a merchant's table"
+    width={1000}
+    height={800}
+    sizes="(max-width: 40rem) 100vw, 24rem"
+  />
+  <Shot
+    name="crime-pickpocket"
+    alt="&quot;Take Selected Item&quot; and &quot;Pickpocket&quot; are written in red below Iago the Old"
+    width={1000}
+    height={800}
+    sizes="(max-width: 40rem) 100vw, 24rem"
+  />
+</div>
 <ul class="crimes">
   {#each crimes as { name, value } (name)}
     <li><strong>{value}</strong> {name}</li>
@@ -50,6 +67,13 @@
 </ul>
 
 <style>
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    max-width: 49rem;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
   .crimes {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

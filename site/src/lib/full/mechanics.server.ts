@@ -1,7 +1,7 @@
 import { itemUrl } from "./itemlinks.server.ts";
 import { character } from "#lib/build.ts";
 import type { Facts } from "../../../../pipeline/src/publish/document.ts";
-import { links, type TopicId, topicsOf } from "../guide/mechanics.ts";
+import { links, type NotePicture, type TopicId, topicsOf } from "../guide/mechanics.ts";
 import type { Icon } from "../../../../contract/generated/snapshot.ts";
 import { shotWith } from "./shots.ts";
 import type { CardItem } from "./cards.ts";
@@ -194,7 +194,7 @@ export interface ShownTopic {
   title: string;
   advice: Piece[];
   lead: Piece[];
-  notes: { id: string; title: string; pieces: Piece[] }[];
+  notes: { id: string; title: string; pieces: Piece[]; pictures: readonly NotePicture[] }[];
   emblem: Emblem;
   art: MenuArt;
 }
@@ -211,7 +211,7 @@ export function mechanics() {
       title,
       advice: pieces(advice),
       lead: pieces(lead),
-      notes: notes.map((note) => ({ id: note.id, title: note.title, pieces: pieces(note.text) })),
+      notes: notes.map(({ id: note, title: name, text, pictures = [] }) => ({ id: note, title: name, pieces: pieces(text), pictures })), // prettier-ignore
       emblem: EMBLEMS[id](),
       art: artOf(EMBLEMS[id]()),
     };
