@@ -937,7 +937,7 @@
         "texts": [
           {
             "mark": null,
-            "text": "If you want both achievements, save before you use the boat. Choose \"Push it out to sea\", then decide what happens to the offering.",
+            "text": "If you want both achievements, save before you use the boat. Choose \"Push it out to sea\", then make a wish or eat the offering.",
             "links": []
           }
         ],
@@ -970,7 +970,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "Make a wish. It raises one of your skills by 10: Thievery if you wish for wealth, Athletics for power, or Alteration Magic for wisdom.",
+                "text": "Make a wish. You get +10 Thievery if you wish for wealth, +10 Athletics for power or +10 Alteration Magic for wisdom.",
                 "links": []
               }
             ],

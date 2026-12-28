@@ -2192,7 +2192,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "The creature is stuck right above the village's food store, which the map calls Underground Preservium. You can make the store collapse, and you need neither Yogek nor a plant for it.",
+                "text": "The creature is stuck right above the village's food store, called Underground Preservium on the map. You can make the store collapse. You don't need Yogek or a plant for this ending.",
                 "links": [
                   {
                     "text": "Underground Preservium",
@@ -2454,8 +2454,21 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "The key is in the left stove in Iago's house. The house is locked, and Iago carries the key to it. The page of the Thief achievement describes how to steal both.",
+                    "text": "You find the key in the left stove in Iago's house. The house is locked. Pickpocket Iago's Key from him to get in, as in the guide to the Thief achievement.",
                     "links": [
+                      {
+                        "text": "Iago's Key",
+                        "item": {
+                          "name": "Iago's Key",
+                          "address": "iagos-key"
+                        },
+                        "place": null,
+                        "cast": null,
+                        "spell": null,
+                        "quest": null,
+                        "achievement": null,
+                        "version": null
+                      },
                       {
                         "text": "Thief achievement",
                         "item": null,
@@ -2531,12 +2544,12 @@
             "texts": [
               {
                 "mark": null,
-                "text": "Hit the creature four times.",
+                "text": "Save first, then hit the creature four times.",
                 "links": []
               },
               {
                 "mark": null,
-                "text": "Save first. You don't need Yogek or a plant for this ending.",
+                "text": "You don't need Yogek or a plant for this ending.",
                 "links": []
               }
             ],
@@ -3004,7 +3017,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "The orange Blossom of Serenity grows on the island floating above Bisawa. A vent in Bisawa can take you up there, but you have to unblock it first.",
+                "text": "The orange Blossom of Serenity grows on the island floating above Bisawa. You can ride a bubble up there from a vent in Bisawa, but you have to unblock the vent first.",
                 "links": [
                   {
                     "text": "Blossom of Serenity",
@@ -3124,7 +3137,7 @@
                   },
                   {
                     "mark": null,
-                    "text": "The Treasured Ogobi in the Katsowa Coastal Cavern always drops four Throwing Potions of Standard Poison.",
+                    "text": "You always get four Throwing Potions of Standard Poison from the Treasured Ogobi in the Katsowa Coastal Cavern.",
                     "links": [
                       {
                         "text": "Treasured Ogobi",
@@ -3158,7 +3171,7 @@
                   },
                   {
                     "mark": null,
-                    "text": "With its other potions you can also fly to the island without the vent.",
+                    "text": "You can also skip the vent and fly to the island with its other potions.",
                     "links": []
                   }
                 ],
@@ -3319,7 +3332,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "If one of them is at 4, a Potion of Lesser Enhance Intelligence or Lesser Enhance Strength gives you the missing point for 60 seconds. Yogek and Hiamo, the merchant on Bisawa's deck, sometimes sell these potions, and their stock changes every day.",
+                    "text": "If your Intelligence or Strength is 4, drink a Potion of Lesser Enhance Intelligence or Lesser Enhance Strength to get the missing point for 60 seconds. Yogek and Hiamo, the merchant on Bisawa's deck, sometimes sell these potions, and their stock changes every day.",
                     "links": [
                       {
                         "text": "Potion of Lesser Enhance Intelligence",
@@ -3412,12 +3425,12 @@
                   },
                   {
                     "mark": null,
-                    "text": "If you drink one before you jump, the fall does no damage.",
+                    "text": "Drink one before you jump, and you take no damage from the fall.",
                     "links": []
                   },
                   {
                     "mark": null,
-                    "text": "Without a potion, sprint off the north edge onto the cliff below and drop from ledge to ledge. This costs you about 90 health, while jumping straight down costs about 130.",
+                    "text": "Without a potion, sprint off the north edge onto the cliff below and drop from ledge to ledge. You lose about 90 health this way, or about 130 if you jump straight down.",
                     "links": []
                   }
                 ],
