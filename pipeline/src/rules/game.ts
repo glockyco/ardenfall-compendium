@@ -11,7 +11,7 @@ import { buyingPrice, newCharacter } from "./prices.ts";
 import { type Standings, standingsOf } from "./standings.ts";
 import { type StrengthRules, strengthRules } from "./strength.ts";
 
-interface Fighter {
+export interface Fighter {
   readonly health: number;
   /** The ratings that `StrengthRules.damageAfterArmor` takes. */
   readonly physicalArmor: number;

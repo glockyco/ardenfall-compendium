@@ -505,8 +505,8 @@ export const written = (kind: "effect" | "enchantment", id: string, low: string,
       [text],
     ),
   );
-export const effect = (id: string, negative = false) =>
-  ({ id, name: id, icon: null, hostile: false, negative, minLevel: null, tooltip: null, appliesTo: [], actionClasses: [], changes: [] }) as unknown as Effect; // prettier-ignore
+export const effect = (id: string, negative = false, actionClasses: readonly string[] = []) =>
+  ({ id, name: id, icon: null, hostile: false, negative, minLevel: null, tooltip: null, appliesTo: [], actionClasses, changes: [] }) as unknown as Effect; // prettier-ignore
 export const applied = (id: string, level: number, lifetime = 9) => ({
   effect: { kind: "effect" as const, id },
   level,

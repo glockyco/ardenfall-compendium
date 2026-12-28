@@ -23,6 +23,8 @@ export interface StrengthRules {
   readonly curve: (name: CurveName) => Curve | null;
   /** The attribute that the enchantments of bows, arrows and throwing weapons follow, by its id in the code. */
   readonly rangedEnchantments: string;
+  /** The ids of the attributes that the hits of a creature follow, as in `CharacterAIUtility.CalculateSimpleDamage`. */
+  readonly hitsFollow: readonly string[];
   /** What a shot of `SimpleProjectileAttack` does to a head, as a multiple. Null when it does no more than elsewhere. */
   readonly headshotOnPlayer: (() => number) | null;
   /** Sentences of tooltips whose number the page takes from the game although it says nothing true, with the reason. */
@@ -56,6 +58,7 @@ function rulesFrom(
     StrengthRules,
     | "armorTakes"
     | "rangedEnchantments"
+    | "hitsFollow"
     | "headshotOnPlayer"
     | "summonedHealth"
     | "summonedDamage"
@@ -113,6 +116,8 @@ function fullGame(balance: Balance): StrengthRules {
     castsEverySlate: false,
     hasMagicArmor: true,
     rangedEnchantments: "perception",
+    // Each creature has a number of its own.
+    hitsFollow: [],
     // `SimpleProjectileAttack` hits the character, and only `CharacterBodyPart` knows a head. Arrows hit that one.
     headshotOnPlayer: null,
     unscaled: [],
@@ -135,6 +140,7 @@ function demo(balance: Balance): StrengthRules {
     hasMagicArmor: false,
     // `BowItem.ItemAttributeId`, although the damage of a bow follows the strength
     rangedEnchantments: "agility",
+    hitsFollow: ["att_strength", "att_intelligence"],
     // `SimpleProjectileAttack` hits a `CharacterBodyPart`. Played: a shot of a Kimashi did 56 and 112.
     headshotOnPlayer: () => balanceNumber(balance, "RPGBalanceLegacy.headDamageMultiplier"),
     unscaled: [
@@ -156,8 +162,8 @@ function demo(balance: Balance): StrengthRules {
 
 /**
  * The rules of each game, with the builds in whose code somebody has read them, as `fingerprint` computes them.
- * After an update, compare the named methods of the old and the new build, also those in standings.ts and crimes.ts,
- * before you add the new one.
+ * After an update, compare the named methods of the old and the new build, also those in standings.ts, crimes.ts and
+ * starting-effects.ts, before you add the new one.
  */
 const GAMES: Readonly<
   Record<string, { rules: (balance: Balance) => StrengthRules; builds: readonly string[] }>
@@ -186,6 +192,6 @@ export function rulesRefusal(build: ReleasedBuild): string | null {
   const offered = fingerprint(build);
   return GAMES[build.productName]?.builds.includes(offered) === true
     ? null
-    : `Nobody has compared the rules in strength.ts, standings.ts and crimes.ts with "${build.productName}" ${build.gameVersion}. ` +
+    : `Nobody has compared the rules in strength.ts, standings.ts, crimes.ts and starting-effects.ts with "${build.productName}" ${build.gameVersion}. ` +
         `Read the methods that they name in that build, then add ${offered}.`;
 }

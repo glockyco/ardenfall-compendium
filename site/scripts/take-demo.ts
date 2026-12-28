@@ -16,6 +16,7 @@ import type {
   FactionDocument,
   ItemDocument,
   SpellDocument,
+  StateDocument,
 } from "../../pipeline/src/publish/document.ts";
 import { fingerprint, publicRefusal, type BuildIdentity } from "../../pipeline/src/snapshot/identity.ts"; // prettier-ignore
 import { picturesOf } from "../src/lib/full/pictures.ts";
@@ -76,6 +77,7 @@ const drawings = new Map<string, number>([
     ...(await read<FactionDocument>("factions")),
     ...(JSON.parse(await readFile(join(documents, "character.json"), "utf8")) as CharacterDocument).stats, // prettier-ignore
     ...(JSON.parse(await readFile(join(documents, "creation.json"), "utf8")) as CreationDocument).traits, // prettier-ignore
+    ...(JSON.parse(await readFile(join(documents, "effects.json"), "utf8")) as StateDocument[]),
   ].flatMap(({ icon }) => (icon ? [[icon.sha256, 192] as const] : [])),
 ]);
 await mkdir(join(demo, "images"));

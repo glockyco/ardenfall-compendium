@@ -13,6 +13,7 @@ import { publishCreation } from "./publish/creation.ts";
 import { mapRefusals, refusals, type RuleDocuments, rulesRefusals } from "./publish/refusals.ts";
 import { replaceDocuments } from "./publish/replace.ts";
 import { staleMeetings } from "./publish/days.ts";
+import { publishStates } from "./publish/states.ts";
 import { publishSite } from "./publish/site.ts";
 import { rulesRefusal } from "./rules/strength.ts";
 import { fingerprint, gameOf, publicRefusal } from "./snapshot/identity.ts";
@@ -56,6 +57,7 @@ async function main(): Promise<number> {
   const rules: RuleDocuments = {
     creation: publishCreation(site),
     character: publishCharacter(loaded),
+    effects: publishStates(loaded),
     // The page about the rules tells those of the Demo, like the written guide.
     basics: gameOf(build) === "demo" ? basicsOf(loaded) : null,
   };
