@@ -1,4 +1,5 @@
 import type {
+  AppliedEffect,
   CharacterFacts,
   Check,
   Position,
@@ -46,6 +47,8 @@ export interface Figure {
   readonly facts: CharacterFacts;
   readonly position: Position;
   readonly level: number;
+  /** What they have from the start: the effects of the character and those that its spawner adds. */
+  readonly effects: readonly AppliedEffect[];
   readonly carries: Carried;
   readonly presence: Presence;
   readonly shop: Ref | null;
@@ -94,6 +97,7 @@ export function figuresOf(loaded: LoadedSnapshot): Figure[] {
         facts,
         position: at,
         level: levelAt(rows, facts.level, at),
+        effects: facts.effects,
         carries: { items: carries },
         presence: ALWAYS,
         shop: keptBy === null ? facts.shop : null,
@@ -126,6 +130,7 @@ export function figuresOf(loaded: LoadedSnapshot): Figure[] {
           facts,
           position,
           level: levelAt(rows, spawner.level, position),
+          effects: [...facts.effects, ...(additions?.effects ?? [])],
           carries: {
             items: carries ?? rules.carries(character, levelAt(rows, spawner.level, position)),
           },
@@ -155,6 +160,7 @@ export function figuresOf(loaded: LoadedSnapshot): Figure[] {
           facts,
           position,
           level: levelAt(rows, level, position),
+          effects: facts.effects,
           carries: drawsItems
             ? { lists: facts.lootLists, always: facts.items }
             : { items: rules.carries(character, levelAt(rows, level, position)) },

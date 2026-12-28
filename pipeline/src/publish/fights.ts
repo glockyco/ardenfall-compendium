@@ -1,4 +1,5 @@
 import type {
+  AppliedEffect,
   Attack,
   CharacterFacts,
   Effect,
@@ -6,6 +7,8 @@ import type {
   Shots,
   WakingBlow,
 } from "../../../contract/generated/snapshot.ts";
+import type { Fighter } from "../rules/game.ts";
+import { dealtWith, nameWith } from "../rules/starting-effects.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Appearance } from "./cast.ts";
 import type { AttackEffect, AttackRow, Form, Link, Shooting, SummonedForm } from "./document.ts";
@@ -43,19 +46,38 @@ export interface FightContext {
   readonly link: (itemId: string) => Link | null;
 }
 
-/** What someone is like at each level at which a player meets them. */
-export function formsOf(context: FightContext, appearances: readonly Appearance[]): Form[] {
+const known = new WeakMap<readonly Appearance[], ReadonlyMap<Appearance, Form>>();
+/** What each of those who share a page is like where a player meets it. Equal ones have one form. */
+export function formsByAppearance(
+  context: FightContext,
+  appearances: readonly Appearance[],
+): ReadonlyMap<Appearance, Form> {
+  const found = known.get(appearances);
+  if (found !== undefined) return found;
+  const keys = new Map<Appearance, string>();
   const forms = new Map<string, Form>();
   for (const appearance of appearances) {
-    const { figure, facts, level } = appearance;
-    const form = formAt(context, figure.characterId, facts, level);
-    forms.set(JSON.stringify(form), form);
+    const form = formOf(context, appearance);
+    const key = JSON.stringify(form);
+    keys.set(appearance, key);
+    forms.set(key, form);
   }
-  const all = [...forms.values()].sort((a, b) => a.level - b.level || a.health - b.health);
-  return all.map((form) => {
+  const all = [...forms.values()];
+  for (const [key, form] of forms) {
     const same = all.filter(({ level }) => level === form.level);
-    return same.length === 1 ? form : { ...form, label: `${form.label}, ${toldApart(form, same)}` };
-  });
+    if (same.length > 1)
+      forms.set(key, { ...form, label: `${form.label}, ${toldApart(form, same)}` });
+  }
+  const told = new Map([...keys].map(([appearance, key]) => [appearance, forms.get(key)!]));
+  known.set(appearances, told);
+  return told;
+}
+
+/** What someone is like at each level at which a player meets them. */
+export function formsOf(context: FightContext, appearances: readonly Appearance[]): Form[] {
+  return [...new Set(formsByAppearance(context, appearances).values())].sort(
+    (a, b) => a.level - b.level || a.health - b.health,
+  );
 }
 
 /** What a player can tell a form apart by, the easiest to notice first. */
@@ -108,23 +130,21 @@ function toldApart(form: Form, same: readonly Form[]): string {
   return telling.map((read) => read(form)).join(", ");
 }
 
-/** What a character is like at one level, whoever brings it into the world. */
-export function formAt(
-  { loaded, link }: FightContext,
-  characterId: string,
-  facts: CharacterFacts,
-  level: number,
-): Form {
+function formOf(context: FightContext, appearance: Appearance): Form {
+  const { loaded, link } = context;
+  const { name, facts, level, figure } = appearance;
+  const { characterId, effects } = figure;
   const { rows, rules } = loaded;
-  const { health, physicalArmor, magicArmor, damage, wakingDamage } = rules.fighter(
-    characterId,
-    facts,
-    level,
+  const { health, physicalArmor, magicArmor, damage, wakingDamage } = hitting(
+    loaded,
+    rules.fighter(characterId, facts, level),
+    effects,
   );
   // A tenth of a point is nothing to a player.
   const armor = (value: number) => (Math.round(value) === 0 ? null : rounded(value));
   return {
     label: `Level ${level}`,
+    name: nameWith(name, effects),
     level,
     health: Math.max(1, Math.round(health)),
     physicalArmor: armor(physicalArmor),
@@ -139,20 +159,43 @@ export function formAt(
       const share = rounded(resistance.amount);
       return against === null || share === 0 ? [] : [{ against, share }];
     }),
-    effects: facts.effects.flatMap(
+    effects: effects.flatMap(
       ({ effect }) => shownText(rows.effect.get(effect.id)?.name ?? null) ?? [],
     ),
   };
 }
 
+/** Someone with the effects that they have from the start. */
+function hitting(
+  loaded: LoadedSnapshot,
+  fighter: Fighter,
+  effects: readonly AppliedEffect[],
+): Fighter {
+  const left = dealtWith(loaded, effects);
+  const { damage, wakingDamage } = fighter;
+  return {
+    ...fighter,
+    damage: (attack) => {
+      const whole = damage(attack);
+      return whole === null ? null : whole * left(attack);
+    },
+    wakingDamage: wakingDamage === null ? null : wakingDamage * left({ damageType: null }),
+  };
+}
+
 /** What a character is like when a spell calls it to fight for the player. */
 export function summonedAt(
-  { rules }: LoadedSnapshot,
+  loaded: LoadedSnapshot,
   characterId: string,
   facts: CharacterFacts,
   level: number,
 ): SummonedForm {
-  const { health, damage } = rules.fighter(characterId, facts, level);
+  const { rules } = loaded;
+  const { health, damage } = hitting(
+    loaded,
+    rules.fighter(characterId, facts, level),
+    facts.effects,
+  );
   const { summonedHealth, summonedDamage } = rules.strength;
   const hits = facts.attacks.flatMap((attack) => {
     const kind = kindOf(attack);

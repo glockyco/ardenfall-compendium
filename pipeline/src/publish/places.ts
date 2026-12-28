@@ -36,6 +36,7 @@ import { merchantsOf } from "./merchants.ts";
 import type { PublishedItems } from "./items.ts";
 import { eitherOf, needCondition } from "./asks.ts";
 import { questName } from "./quests.ts";
+import { formsByAppearance } from "./fights.ts";
 import { chanceOf, meeting } from "./chances.ts";
 import type { SourceContext } from "./sources.ts";
 import { startsOf } from "./starts.ts";
@@ -392,11 +393,15 @@ class PlacePublisher {
           this.#skip(kind, "bring nobody", row.id);
       }
     }
+    const forms = new Map(
+      cast.pages.flatMap(({ appearances }) => [...formsByAppearance(this.context, appearances)]),
+    );
     for (const section of ["people", "creatures"] as const) {
       const all = cast.appearances
         .filter(({ facts }) => facts.humanoid === (section === "people"))
         .map((one) => ({
           ...one,
+          form: forms.get(one)?.label,
           conditions: [...this.#behind(one.position), ...one.conditions],
         }));
       for (const [place, same] of this.#grouped(all, ({ name, conditions, chance }) => [
@@ -407,6 +412,7 @@ class PlacePublisher {
         this.#of(place.address)[section].push({
           ...resident(this.#row(place, same), same),
           page: pageOf(this.context, same[0]),
+          forms: [...new Set(same.flatMap(({ form }) => form ?? []))].sort(),
         });
       }
     }
@@ -708,7 +714,7 @@ function pageOf({ cast }: SourceContext, appearance: Appearance | undefined): Re
     : cast.linkOf(appearance.name, kindOf(appearance.facts));
 }
 
-function resident(row: PlaceRow, same: readonly Appearance[]): Omit<Resident, "page"> {
+function resident(row: PlaceRow, same: readonly Appearance[]): Omit<Resident, "page" | "forms"> {
   const levels = same.map(({ level }) => level);
   const chance = chanceOf(same);
   const isCertain = chance.kind === "certain";

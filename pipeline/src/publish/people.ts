@@ -226,12 +226,13 @@ class CastPublisher {
     const found = this.places.documents.flatMap((place) =>
       [...place.people, ...place.creatures]
         .filter(({ page }) => page !== null && keyOf(page) === keyOf(link))
-        .map(({ where, spots, count, most, level, chance, conditions }): Habitat => ({
+        .map(({ where, spots, count, most, level, forms, chance, conditions }): Habitat => ({
           place: { kind: "place", name: where ?? place.name, address: place.address },
           spots,
           count,
           most,
           level,
+          forms,
           chance,
           conditions,
         })),

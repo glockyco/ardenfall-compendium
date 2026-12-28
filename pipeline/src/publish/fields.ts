@@ -287,6 +287,7 @@ const resident = fields({
   most: value,
   level: range,
   chance,
+  forms: list(ours),
 });
 const passage = fields({ door: ours, conditions: list(condition) });
 const find = fields({
@@ -499,11 +500,13 @@ const habitat: ShapeOf<Habitat> = fields({
   count: value,
   most: value,
   level: range,
+  forms: list(ours),
   chance,
   conditions: list(condition),
 } as const);
 const form: ShapeOf<Form> = fields({
   label: ours,
+  name: ours,
   level: value,
   health: value,
   physicalArmor: value,

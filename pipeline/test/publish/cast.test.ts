@@ -17,6 +17,7 @@ import type {
 import { staleMeetings } from "../../src/publish/days.ts";
 import type { CreatureDocument, PersonDocument } from "../../src/publish/document.ts";
 import { refusals } from "../../src/publish/refusals.ts";
+import { ENFORCED, WEAKENED } from "../../src/rules/starting-effects.ts";
 import { inSteps } from "../../src/publish/trade.ts";
 import {
   answer,
@@ -35,12 +36,15 @@ import {
 } from "../snapshot/support.ts";
 import {
   action,
+  applied,
   at,
   count,
+  effect,
   equipment,
   part,
   person,
   placed,
+  placePage,
   PLAYER,
   publishedSite,
   reply,
@@ -279,6 +283,43 @@ describe("creatures", () => {
       ["Unread", null],
       ["Itch", false],
     ]);
+  });
+
+  test("what a spawner puts on a creature counts in its place and nowhere else", () => {
+    const wakingBlow = { damageMultiplier: 2, damageForm: "physical", radius: 3, wakesWithin: 4, effects: [] }; // prettier-ignore
+    const weak = {
+      ...bringing("b", "w", 1, 500),
+      additions: {
+        outfit: null, lootLists: [], items: [], joinsFactions: [], dialogues: null,
+        effects: [WEAKENED, ENFORCED].map((id) => ({
+          ...applied(id, 50, -1),
+          stacking: { type: "RefillLifetime", factor: null, addedLevel: 0, maxLevel: null },
+        })),
+      },
+    }; // prettier-ignore
+    const members = {
+      effects: [
+        { ...effect(WEAKENED), name: "Tired" },
+        { ...effect(ENFORCED), name: "Bulky" },
+      ],
+      places: [village("Westford"), village("Eastford", 500)],
+      characters: [wolf("w", { attacks: [attack("SimpleDamageAttack")], wakingBlow })],
+      spawners: [bringing("a", "w", 1), weak],
+    };
+    const { forms, places } = creature(members);
+    expect(
+      forms.map(({ name, health, effects, attacks }) => [name, health, effects, attacks.map(({ damage }) => damage)]), // prettier-ignore
+    ).toEqual([
+      ["Grey Wolf", 40, [], [20, 10]],
+      ["Enforced Grey Wolf", 40, ["Tired", "Bulky"], [7, 3.5]],
+    ]);
+    const [strong, tired] = forms.map(({ label }) => label);
+    expect(strong).not.toBe(tired);
+    expect(places.map(({ place, forms: own }) => [place.name, own])).toEqual([
+      ["Eastford", [tired!]],
+      ["Westford", [strong!]],
+    ]);
+    expect(placePage(members, "eastford").creatures.map((row) => row.forms)).toEqual([[tired!]]);
   });
 
   test("an attack that no rule knows stops the build", () => {

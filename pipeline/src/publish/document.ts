@@ -574,6 +574,8 @@ export interface Resident extends PlaceRow {
   readonly level: Range;
   /** That at least one of them is there. */
   readonly chance: Chance;
+  /** The labels of the forms on their page that they have here. Empty without a page. */
+  readonly forms: readonly string[];
 }
 
 export interface QuestStart {
@@ -628,10 +630,11 @@ export interface FindReason {
 export interface Habitat {
   readonly place: PlaceLink;
   readonly spots: readonly Spot[];
-  /** `count` and `most` as in `Resident`. */
+  /** `count`, `most` and `forms` as in `Resident`. */
   readonly count: number;
   readonly most: number;
   readonly level: Range;
+  readonly forms: readonly string[];
   readonly chance: Chance;
   readonly conditions: readonly Condition[];
 }
@@ -640,6 +643,8 @@ export interface Habitat {
 export interface Form {
   /** Such as `Level 3`, and more where two forms have one level. */
   readonly label: string;
+  /** What stands above its health, such as `Burning Wolf` for a wolf with that effect. */
+  readonly name: string;
   readonly level: number;
   readonly health: number;
   /** Null when it is nothing. */
