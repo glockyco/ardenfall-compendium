@@ -122,7 +122,7 @@
     max-width: 32rem;
   }
   h3 {
-    margin-bottom: var(--space-1);
+    margin-bottom: var(--space-3);
     font-size: var(--title-4);
   }
   dl {
