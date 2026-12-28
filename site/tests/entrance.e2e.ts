@@ -79,7 +79,11 @@ mapTest("a cave that opens by its name marks no entrance", async ({ page }) => {
 mapTest("the marked entrance stands still for who wants no movement", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await goIn(page, first.mark);
-  const seen = await page.locator(".pane").screenshot();
-  await page.waitForTimeout(500);
-  expect((await page.locator(".pane").screenshot()).equals(seen)).toBe(true);
+  const pane = page.locator(".pane");
+  // The ground can still load at first.
+  await expect(async () => {
+    const seen = await pane.screenshot();
+    await page.waitForTimeout(500);
+    expect((await pane.screenshot()).equals(seen)).toBe(true);
+  }).toPass();
 });

@@ -156,7 +156,7 @@ export const pageWords: Readonly<Record<string, string>> = {
   [`${rulesRoute}#selling`]: "restock",
   [`${rulesRoute}#money`]: "price trade buy sell selling",
   [`${rulesRoute}#levels`]: "level up xp experience weight carry inventory encumbered overweight",
-  [`${rulesRoute}#controls`]: "control keybind keybinds keybinding key binding bindings keyboard mouse controller gamepad button save saving savegame quicksave load autosave die death dead", // prettier-ignore
+  [`${rulesRoute}#controls`]: "control keybind keybinds keybinding binding bindings keyboard mouse controller gamepad button save saving savegame quicksave load autosave die death dead", // prettier-ignore
   [`${rulesRoute}#third-person`]: "camera view first",
   [guidePath]:
     "guide walkthrough start ending endings crushing serene violent chaotic mysterious end",
@@ -168,8 +168,7 @@ export const pageWords: Readonly<Record<string, string>> = {
   "/items/torch": "light lamp dark darkness night vision see",
   "/items/lockpick": "lock lockpicking",
   "/creatures/treasured-ogobi": "mimic crab",
-  "/creatures/giant-creature":
-    "pass whale big fish catfish beast monster blocking blocks blocked road way",
+  "/creatures/giant-creature": "pass whale big fish catfish beast monsters blocks blocked road way",
   "/creatures/kimashi": "wooden guy black skeleton",
   "/creatures/hollow-horn": "yellow flower turret mushroom plant shooting",
   "/creatures/coratiba": "angry anemone",

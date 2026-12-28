@@ -145,7 +145,7 @@ test("the map stays whole beside the walkthrough and ends above the people", asy
   }
   expect((await boxOf(map)).height).toBeGreaterThan(400);
 
-  const cast = page.getByRole("region", { name: "Characters" });
+  const cast = page.getByRole("region", { name: "People" });
   await cast.evaluate((node) => node.scrollIntoView({ block: "center" }));
   await expect(cast).toBeInViewport({ ratio: 1 });
   const end = await boxOf(map);

@@ -353,7 +353,7 @@
     margin: 0 0 var(--space-3) var(--space-3);
     object-fit: contain;
   }
-  .large > .card {
+  .large > .scene {
     grid-template-columns: auto minmax(0, 1fr);
   }
   /* No position, because the link has to span the photo and not the text. */

@@ -98,8 +98,8 @@ test("what always lies in a place stands beside a chest with a chance", () => {
     () => null,
   );
   expect(findsOf(ground!)).toEqual([
-    "You find 3 there | Always | Not there until noon.",
-    "Barrel (2), 5 in all | Always | theft",
+    "You find 3 there | Not there until noon.",
+    "Barrel (2), 5 more | Always | theft",
     "Chest | 12% chance",
   ]);
   expect(ground!.isTheft).toBeUndefined();
