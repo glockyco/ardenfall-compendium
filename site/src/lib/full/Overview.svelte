@@ -120,6 +120,12 @@
   [aria-current] .number:not(:empty) {
     background: var(--beam);
   }
+  /* Four names in a row would touch. */
+  @media (max-width: 22.5rem) {
+    .suns {
+      --suns: 3;
+    }
+  }
   @media (min-width: 40.01rem) {
     .suns {
       --suns: 6;
