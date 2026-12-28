@@ -13,7 +13,7 @@
 </script>
 
 <Head
-  title={titled(data.name)}
+  title={titled(`${data.name} achievement`)}
   description={described(textOf(inOne(data.intro)))}
   path="{data.listPath}/{data.address}"
 />

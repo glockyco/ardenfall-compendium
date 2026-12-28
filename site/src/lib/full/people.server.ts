@@ -475,7 +475,7 @@ function movesOf(person: PersonDocument): Row[] {
 }
 
 /** Where they are: their own spot, their own picture when it is wide, or else that of the place that the first sentence names. */
-function backdropOf({ address, places, opening }: PersonDocument) {
+export function backdropOf({ address, places, opening }: PersonDocument) {
   const { spot, scene } = photosOf("person", address);
   // They stand in the middle of their own picture, and a band around their head shows them best.
   const own = spot ?? (scene && scene.width > scene.height ? { ...scene, focus: 36 } : undefined);

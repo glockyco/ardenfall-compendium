@@ -30,7 +30,7 @@ Read the skill for your task first:
 - Keep the id of a part when its title changes, because links from outside lead there.
 - One code base makes the site of the Demo and that of the full game. Ask [`build.ts`](src/lib/build.ts) for what you mean: `isDemo` for the game in the texts, `isIndexed` for who may see it.
 - Every page works without scripts. Style a part that needs them for both `scripting: none` and `.scriptless`.
-- A new kind of page needs an entry in [`indexed.server.ts`](src/lib/full/indexed.server.ts), [`search.server.ts`](src/lib/full/search.server.ts), [`layout.e2e.ts`](tests/layout.e2e.ts) and `edges.e2e.ts`. A page without documents goes into [`pages`](src/lib/site.ts). One that search engines should skip must not pass `path` to `Head`.
+- A new kind of page needs an entry in [`indexed.server.ts`](src/lib/full/indexed.server.ts), [`search.server.ts`](src/lib/full/search.server.ts), [`layout.e2e.ts`](tests/layout.e2e.ts) and `edges.e2e.ts`, and its picture for links in [`previews.server.ts`](src/lib/full/previews.server.ts). A page without documents goes into [`pages`](src/lib/site.ts). One that search engines should skip must not pass `path` to `Head`.
 - In the Demo, what comes of an ending stays inside the folded parts. Keep it out of tiles, map labels, picture texts and descriptions.
 
 ## Tests

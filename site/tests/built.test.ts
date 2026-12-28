@@ -96,9 +96,12 @@ test("the public site shows nothing of other documents, and the check would noti
     const told =
       '<a href="/quests/a-goose-too-far">A Goose Too Far</a> helps the Wibble Guild South of Flumpton.';
     await writeFile(join(build, "told.html"), told);
+    await mkdir(join(build, "previews/items"), { recursive: true });
+    await writeFile(join(build, "previews/items/gloamgate-key.jpg"), "");
     const found = (await check(build)).join("\n");
     for (const trace of [
       "is about something that only the beta has",
+      "/previews/items/gloamgate-key.jpg is about",
       "is a picture",
       "names Gloamgate Key",
       "leads to /items/gloamgate-key",
@@ -189,6 +192,7 @@ test("the sitemap lists every page that search engines may show, each in words o
   expect(listed.toSorted()).toEqual(shown.map(([address]) => origin + address).toSorted());
   expect(await readFile(join(publicSite, "robots.txt"), "utf8")).toContain(`${origin}/sitemap.xml`);
   const seen = new Map<string, string>();
+  const own: [address: string, preview: string][] = [];
   for (const [address, text] of shown) {
     for (const words of [
       /<title>([^<]*)<\/title>/.exec(text)?.[1],
@@ -199,10 +203,19 @@ test("the sitemap lists every page that search engines may show, each in words o
       seen.set(words!, address);
     }
     expect(text, address).toContain(`<link rel="canonical" href="${origin}${address}"`);
-    // The picture that a chat shows for a link.
-    const preview = /<meta property="og:image" content="([^"]*)"/.exec(text)?.[1];
-    expect(existsSync(join(publicSite, new URL(preview!).pathname)), address).toBeTrue();
+    // The picture that a chat shows for a link. Not all of them can read AVIF or WebP.
+    const preview = new URL(/<meta property="og:image" content="([^"]*)"/.exec(text)![1]!).pathname;
+    const { format, width, height } = await sharp(join(publicSite, preview)).metadata();
+    expect({ format, width, height }, address).toEqual({
+      format: "jpeg",
+      width: 1200,
+      height: 630,
+    });
+    // A page with a picture of its own shows it there, too.
+    if (text.includes(`"/photos${address}/`)) own.push([address, preview]);
   }
+  expect(own.length).toBeGreaterThan(20);
+  for (const [address, preview] of own) expect(preview).toBe(`/previews${address}.jpg`);
 });
 
 test.each([

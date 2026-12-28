@@ -104,7 +104,7 @@ export async function leaks(
   for (const path of (await readdir(build, { recursive: true })).map((file) => `/${file}`)) {
     for (const picture of theirs.pictures)
       if (!ours.pictures.has(picture) && path.includes(picture)) found.push(`${path} is a picture`);
-    const page = path.replace(/^\/photos/, "").replace(/(?:\.html|\/(?:all\.html|[\w-]+\.(?:avif|webm|mp4)))$/, ""); // prettier-ignore
+    const page = path.replace(/^\/(?:photos|previews)/, "").replace(/(?:\.html|\.jpg|\/(?:all\.html|[\w-]+\.(?:avif|webm|mp4)))$/, ""); // prettier-ignore
     if (theirs.addresses.has(page) && !ours.addresses.has(page))
       found.push(`${path} is about something that only the beta has`);
   }

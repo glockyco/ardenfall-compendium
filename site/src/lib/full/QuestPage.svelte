@@ -69,7 +69,7 @@
 </script>
 
 <Head
-  title={titled(data.name)}
+  title={titled(`${data.name} walkthrough`)}
   description={["Walkthrough for the quest", data.name, `in ${game}.`, textOf(data.opening)]
     .join(" ")
     .trim()}
