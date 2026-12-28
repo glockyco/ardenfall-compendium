@@ -1,10 +1,10 @@
 # Rule Breaker
 
-Get past the Giant Creature toward Akaga while it still blocks the pass. <!-- rule of "Between a rock and a hard place" #74: OgobiFreed --> It doesn't matter which way you take. <!-- T: the edge of the area was crossed from four sides --> The easiest way is to swim there from Bisawa, which takes about 45 seconds. <!-- T: swum in 43 seconds without a hit -->
+Get past the Giant Creature toward Akaga while it still blocks the pass. <!-- rule of "Between a rock and a hard place" #74: OgobiFreed --> You can swim there from Bisawa in about 45 seconds. <!-- T: swum in 43 seconds without a hit -->
 
 ## At a glance
 
-- Only before: the five endings of Between a rock and a hard place <!-- rule of "Between a rock and a hard place" #74: OgobiKilledTown -->
+- Not possible after: any ending of Between a rock and a hard place <!-- rule of "Between a rock and a hard place" #74: OgobiKilledTown -->
 
 ## Way
 
