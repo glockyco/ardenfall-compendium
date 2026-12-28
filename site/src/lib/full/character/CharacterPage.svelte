@@ -163,8 +163,8 @@
   </Part>
   <Part id="skills" title="Skills">
     <p class="lead">
-      Each skill starts at half the value of its attributes, rounded up, and choosing it as a major
-      skill adds {character.beginning.major}.
+      Each skill starts at half the value of its attributes, rounded up, and you get {character
+        .beginning.major} more if you choose it as a major skill.
       {data.rises.skills}
     </p>
     {#each groups as { title, views } (title)}

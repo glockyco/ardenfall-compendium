@@ -35,8 +35,7 @@
     <Opening>
       <p>
         {#if data.home}<a href={data.home.href}>{data.name}</a>{:else}{data.name}{/if} is the only faction
-        in {game}. You can't join it, but its people treat you better or worse depending on your
-        reputation.
+        in {game}. You can't join it.
       </p>
     </Opening>
     <Part id="levels" title="Reputation"><Standings steps={data.steps} start={data.start} /></Part>
