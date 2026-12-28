@@ -1,3 +1,4 @@
+import { chanceEachDay, TRY_AGAIN } from "../../../../pipeline/src/publish/daily.ts";
 import { factionOfStranger } from "../../../../pipeline/src/publish/nameless.ts";
 import type {
   CastLink,
@@ -16,7 +17,16 @@ import { spotsAt } from "./insides.server.ts";
 import type { SourceRow } from "./itemsources.ts";
 import { joined, linked, type Piece } from "./links.ts";
 import type { RowSpot } from "./rows.ts";
-import { conditionsOf, giver, eachValueOf, markOf, told, togetherOf, worth } from "./sources.ts";
+import {
+  clauseOf,
+  conditionsOf,
+  giver,
+  eachValueOf,
+  markOf,
+  told,
+  togetherOf,
+  worth,
+} from "./sources.ts";
 import { isPlaceName, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
@@ -62,17 +72,18 @@ export function noteOf(source: Source): string | null {
 const sayable = (source: Source): Condition[] =>
   conditionsOf(source)
     .filter(({ kind }) => kind !== "theft")
-    .flatMap(
-      (condition): Condition[] =>
-      // The chance of a day differs from place to place, and what to do about it doesn't.
-      condition.kind === "appears"
-        ? condition.text.split(/(?<=\.) /).map((text) => ({ ...condition, text }))
-        : // A row that names the house needs no words for its locked door.
-          condition.kind === "locked" && condition.of === "door" && condition.opens && insideOf(source)
-          ? [{ ...condition, text: condition.opens }]
-          : // Above a list or beside a map, nobody would know who moves.
-            [{ ...condition, text: condition.text.replace(/^Moves here/, `${source.from} moves here`) }], // prettier-ignore
-    );
+    .flatMap((condition) => sentencesOf(condition, source).map((text) => ({ ...condition, text })));
+function sentencesOf(condition: Condition, source: Source): string[] {
+  // The chance of a day differs from place to place, and what to do about it doesn't.
+  if (condition.kind === "appears" && condition.share !== null)
+    return [chanceEachDay(condition.share), TRY_AGAIN];
+  // A row that names the house needs no words for its locked door.
+  if (condition.kind === "locked" && condition.of === "door" && condition.opens && insideOf(source))
+    return [condition.opens];
+  const move = clauseOf(condition, "after");
+  // Above a list or beside a map, nobody would know who moves.
+  return [move === undefined ? condition.text : `${source.from} moves here after ${move}.`];
+}
 /** What all rows of a list ask for, so that it stands once above them. A single row says it itself. */
 export function commonOf(sources: readonly Source[]): Condition[] {
   const [first, ...others] = sources;

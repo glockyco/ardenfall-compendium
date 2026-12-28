@@ -24,6 +24,7 @@ import type { CastLink, Condition } from "./document.ts";
 import { doubtIn, together } from "./gate.ts";
 import { atPlace } from "./at-place.ts";
 import { counted, percent, shownText, slug, withArticle } from "./text.ts";
+import { chanceEachDay, TRY_AGAIN } from "./daily.ts";
 import { strangerOf } from "./nameless.ts";
 import { isRole } from "./roles.ts";
 import { pronounsOf } from "./pronouns.ts";
@@ -244,7 +245,7 @@ export class Cast {
         // `RandomEncounterPoint.Update` draws again a day later, once the player was away in between.
         const random: Condition = {
           kind: "appears",
-          text: `${share} chance each day. Leave and come back a day later to try again.`,
+          text: `${chanceEachDay(share)} ${TRY_AGAIN}`,
           short: `${share} each day`,
           ...UNNAMED,
           hours: null,
