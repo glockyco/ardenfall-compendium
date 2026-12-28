@@ -44,7 +44,7 @@
       <p class="greeting">Hi, I'm WoW_Much!</p>
       <p>
         I made this compendium for <a href={gameUrl}>Ardenfall</a>, the open-world RPG by Spellcast
-        Studios. I hope you enjoy using it as much as I enjoyed making it!
+        Studios. I hope you enjoy using it as much as I enjoyed making&nbsp;it!
       </p>
       <p>
         I also make compendiums for other games, which are at the bottom of every page. If you like
@@ -78,8 +78,8 @@
         {@render shot(map.src, map.srcset, true)}
         <h3>Game data</h3>
         <p>
-          My tools extract the items, creatures, prices, drop chances and maps from the game's
-          files.
+          My tools extract the items, creatures, prices, drop chances and maps from the
+          game's&nbsp;files.
         </p>
       </li>
       <li>
@@ -99,8 +99,7 @@
         {#if data.written}{@render shot(data.written.src, data.written.srcset)}{/if}
         <h3>Guides</h3>
         <p>
-          The guides use the same data. After a game update, my tools show me which steps have
-          changed.
+          The guides use this data too. After an update, my tools show me which steps&nbsp;changed.
         </p>
       </li>
     </ul>
@@ -125,7 +124,7 @@
         <p>
           Message <a href={contactUrl}>wow_much on Discord</a> or
           <a href={reportUrl}>report it on GitHub</a>. If it's a mistake, please tell me the page
-          and what you saw in the game.
+          and what you saw in the&nbsp;game.
         </p>
       </li>
       <li id="rights">
@@ -140,10 +139,8 @@
 </Page>
 
 <style>
-  /* These texts are short enough to have lines of about the same length, so none ends in a single word. */
   p {
     max-width: var(--reading);
-    text-wrap: balance;
   }
   p + p {
     margin-top: var(--space-2);
