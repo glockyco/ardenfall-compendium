@@ -3,6 +3,7 @@ import type { Check, Node, Snapshot } from "../../../contract/generated/snapshot
 import { check, faction, facts } from "../snapshot/support.ts";
 import {
   action,
+  COIN,
   part,
   person,
   PLAYER,
@@ -40,6 +41,7 @@ function servicesOf(
   const [found] = publishedSite({
     people: [bo],
     factions: [faction("Snorfs")],
+    items: [COIN],
     ...members,
     dialogues: [talk("talk", nodes, edges), ...(members.dialogues ?? [])],
     quests: [startedQuest("q", { name: "The Long Night" }), ...(members.quests ?? [])],
