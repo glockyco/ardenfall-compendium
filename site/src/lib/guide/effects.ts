@@ -48,19 +48,19 @@ export const effectGroups: readonly { id: string; title: string; effects: readon
       {
         id: "slowed",
         name: "Frost",
-        text: "Some sacks hang from the ceiling in the Katsowa Coastal Cavern. If one bursts within 3 m of you, you move at half speed for 6 seconds.",
+        text: "Sacks hang from the ceiling in some spots of the Katsowa Coastal Cavern. If one bursts within 3 m of you, you move at half speed for 6 seconds.",
       },
       {
         id: "speed-effect",
         name: "Speed",
         iconOf: "potion-of-speed",
-        text: "You get it from the glowing sparks next to the Ogobi statue in the Katsowa Coastal Cavern. You move faster for 12 seconds.",
+        text: "Step into the glowing sparks next to the Ogobi statue in the Katsowa Coastal Cavern to move faster for 12 seconds.",
       },
       {
         id: "jump-effect",
         name: "Jump",
         iconOf: "potion-of-jump",
-        text: "You get it from the glowing sparks in the Bubbledew Cavern. You jump higher for 10 seconds.",
+        text: "Step into the glowing sparks in the Bubbledew Cavern to jump higher for 10 seconds.",
       },
       {
         id: "well-rested",
@@ -76,7 +76,7 @@ export const effectGroups: readonly { id: string; title: string; effects: readon
       {
         id: "bleeding",
         name: "Bleeding",
-        text: "Deals damage over time. You can cause it with a heavy attack from a dagger or katana, or with any shot from a bow. The Shell Throwing Blade always causes it.",
+        text: "The enemy takes damage over time. You can cause it with a heavy attack from a dagger or katana, or with any shot from a bow. The Shell Throwing Blade always causes it.",
       },
       {
         id: "stunned",
@@ -86,27 +86,27 @@ export const effectGroups: readonly { id: string; title: string; effects: readon
       {
         id: "frost",
         name: "Frost",
-        text: "The enemy moves at half speed and takes damage over time. Frost Shot, Ice Spike and weapons with Frost cause it.",
+        text: "The enemy moves at half speed and takes damage over time. You cause it with Frost Shot, Ice Spike and weapons with Frost.",
       },
       {
         id: "fire",
         name: "Fire",
-        text: "Deals damage over time. Water puts the fire out. Firebolt, Fireball and weapons with Burning cause it.",
+        text: "The enemy takes damage over time, but water puts the fire out. You cause it with Firebolt, Fireball and weapons with Burning.",
       },
       {
         id: "shock",
         name: "Shock",
-        text: "Deals damage over time. Wet enemies take more. Shock Bolt, Shock Wave and weapons with Shock cause it.",
+        text: "The enemy takes damage over time, and more if it's wet. You cause it with Shock Bolt, Shock Wave and weapons with Shock.",
       },
       {
         id: "poison",
         name: "Poison",
-        text: "Deals damage over time. Throwing Potions of Poison cause it.",
+        text: "The enemy takes damage over time. You cause it with Throwing Potions of Poison.",
       },
       {
         id: "blind",
         name: "Blind",
-        text: "The enemy can't see as far for 10 seconds. Throwing Potions of Blind cause it.",
+        text: "The enemy can't see as far for 10 seconds. You cause it with Throwing Potions of Blind.",
       },
     ],
   },

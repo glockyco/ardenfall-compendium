@@ -28,7 +28,7 @@ Say each sentence aloud as if to someone who plays beside you. If you wouldn't s
 | A neat contrast                        | It helps most against enemies that hit often but not hard.                  | It helps most against many weak hits.                                          |
 | A word explains itself                 | Heavy Armor makes heavy armor protect you better.                           | Heavy Armor increases the protection of heavy armor.                           |
 | A grand frame                          | However much you wear, at least 25% of the damage always gets through.      | You always take at least 25% of the damage, no matter how much armor you wear. |
-| A vague rest                           | You can restore it with potions, food and a few other things.               | These are the ways to heal in the Demo.                                        |
+| A vague rest                           | You can restore it with potions, food and a few other things.               | Nothing, when the ways to heal stand right below.                              |
 
 An introduction earns its place with something a player can use and doesn't find below it. Otherwise leave it out.
 

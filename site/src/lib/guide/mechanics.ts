@@ -142,8 +142,8 @@ export function topicsOf(n: Numbers): Topic[] {
     {
       id: "healing",
       title: "Healing",
-      advice: "You don't get health back over time, and resting with T doesn't help either.",
-      lead: "These are the ways to heal in the Demo.",
+      advice: "You don't get health back over time.",
+      lead: "Resting with T doesn't heal you either. If you drink two health potions, you get the full effect of both.",
       notes: [],
     },
     {
@@ -151,12 +151,12 @@ export function topicsOf(n: Numbers): Topic[] {
       title: "Fighting",
       advice:
         "Hold the attack button for a heavy attack, which deals more damage than a normal one.",
-      lead: "You also deal more damage to enemies who haven't noticed you. Crouch and come up from behind to get close to them.",
+      lead: "You also deal more damage if you're crouched and the enemy hasn't noticed you. Come up from behind to get close.",
       notes: [
         {
           id: "blocking",
           title: "Blocking and parrying",
-          text: "Hold the right mouse button with a melee weapon to block. You then take half the damage. If you start to block less than 0.3 seconds before the hit, you parry it. You take no damage, and the attacker is stunned for a moment.",
+          text: "Hold the right mouse button with a melee weapon to block half the damage of a hit. If you start less than 0.3 seconds before the hit, you parry it. You then take no damage and stun the attacker for 1.5 seconds.",
         },
         {
           id: "dodging",
@@ -166,7 +166,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "stamina",
           title: "Stamina",
-          text: "When your Stamina is almost empty, your melee attacks deal less damage, down to half.",
+          text: "When you're almost out of Stamina, you deal less damage with melee weapons, down to half.",
         },
         {
           id: "durability",
@@ -227,7 +227,7 @@ export function topicsOf(n: Numbers): Topic[] {
       id: "potions",
       title: "Potions",
       advice:
-        "If you drink a second health potion while the first one is still working, their durations add up and you get the full effect of both. If you drink a second Potion of Speed or a similar potion, only the timer starts again.",
+        "If you drink a second health potion while the first one is still working, their durations add up and you get the full effect of both. If you drink a second Potion of Speed or a similar potion, you only restart the timer.",
       lead: `The higher your Alchemy, the stronger your potions. Below Alchemy ${n.fullAlchemy}, they do less than their description says. Food always has its full effect.`,
       notes: [],
     },
@@ -253,7 +253,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "pickpocketing",
           title: "Pickpocketing",
-          text: "Crouch behind someone to pickpocket them. Thievery raises your chance. It is lower if the item is heavy or valuable or if the person has a high level. In the Demo, it also gets lower with more Agility.",
+          text: "Crouch behind someone to pickpocket them. You have a better chance with more Thievery, but in the Demo a worse one with more Agility. Heavy and valuable items are harder to steal, and so is anything from people of a high level.",
         },
       ],
     },
@@ -262,7 +262,7 @@ export function topicsOf(n: Numbers): Topic[] {
       title: "Trading",
       advice:
         "Merchants charge about three times the value of an item, and they pay you less than a third of it.",
-      lead: "You get better prices with more Speech and Charisma, and with a better reputation with the merchant's faction.",
+      lead: "You get better prices with more Speech and Charisma, and with a good reputation with the merchant's faction.",
       notes: [
         {
           id: "selling",
@@ -300,7 +300,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "resting",
           title: "Resting",
-          text: "Press T to wait for 1 to 23 hours. This also works in caves, but not in the air, while you swim or when an enemy is within 15 m. It doesn't restore Health, Mana or Stamina, and your potions keep their remaining time.",
+          text: "Press T to wait for 1 to 23 hours. You can do this in caves too, but not in the air, while you swim or when an enemy is within 15 m. You don't get back any Health, Mana or Stamina, and your potions keep their remaining time.",
         },
         {
           id: "respawning",
@@ -313,7 +313,7 @@ export function topicsOf(n: Numbers): Topic[] {
       id: "levels",
       title: "Levels",
       advice:
-        "You gain XP by killing enemies and completing quests. Replies that need a certain skill, race or trait give some as well.",
+        "You get XP for killing enemies, for completing quests and for replies that need a certain skill, race or trait.",
       lead: `Every level gives you ${n.perLevel.points} skill points. You can put up to ${n.perLevel.skill} of them into one skill, or up to ${n.perLevel.major} into a major skill. You can't raise attributes after character creation.`,
       notes: [
         {
@@ -331,18 +331,18 @@ export function topicsOf(n: Numbers): Topic[] {
     {
       id: "controls",
       title: "Controls",
-      advice: "F5 saves the game, and F9 loads that save.",
+      advice: "Press F5 to save the game and F9 to load that save.",
       lead: "The game also saves automatically every 5 minutes and after every loading screen. You can't load a save from the Demo in Early Access.",
       notes: [
         {
           id: "third-person",
           title: "Third person",
-          text: "V switches between first and third person. While you hold a weapon, this only works if you allow it in the options.",
+          text: "Press V to switch between first and third person. While you hold a weapon, this only works if you allow it in the options.",
         },
         {
           id: "saves",
           title: "Demo saves",
-          text: "Don't delete your saves when you move on to Early Access. There is a small reward for players of the Demo, and the game checks a file in the same folder for it. On Windows it is %USERPROFILE%\\AppData\\LocalLow\\Spellcast Studios\\Ardenfall Demo 2025\\Saves.",
+          text: "Don't delete your saves when you move on to Early Access. Players of the Demo get a small reward there, and the game looks for a file in the folder of your saves to give it to you. On Windows, the folder is %USERPROFILE%\\AppData\\LocalLow\\Spellcast Studios\\Ardenfall Demo 2025\\Saves.",
         },
         {
           id: "fast-travel",

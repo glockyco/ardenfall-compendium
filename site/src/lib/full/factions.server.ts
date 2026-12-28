@@ -311,10 +311,9 @@ export function reachOf({ raises }: FactionDocument): string {
   const good = standings.steps.filter(({ edge }) => edge > 0);
   const reached = good.findLast(({ edge }) => edge <= sum);
   const [only] = own;
-  const start =
-    own.length === 1 ? `"${only!.quest}" brings` : `${own.length === 2 ? "Both" : `All ${WORDS[own.length] ?? own.length}`} quests together bring`; // prettier-ignore
+  const which = own.length === 1 ? `"${only!.quest}"` : own.length === 2 ? "both quests" : `all ${WORDS[own.length] ?? own.length} quests`; // prettier-ignore
   const upTo = own.some(({ amounts }) => amounts.length > 1) ? "up to " : "";
-  const first = `${start} ${upTo}${sum}${reached ? ` and make${own.length === 1 ? "s" : ""} you ${reached.name}` : ""}.`;
+  const first = `With ${which}, you get ${upTo}${sum} reputation${reached ? ` and become ${reached.name}` : ""}.`;
   const repeated = raises.find(({ object }) => object !== null);
   if (!repeated) return first;
   const times = good.filter(({ edge }) => edge > sum).map(({ name, edge }) => `${Math.ceil((edge - sum) / repeated.amounts[0]!)} times for ${name}`); // prettier-ignore

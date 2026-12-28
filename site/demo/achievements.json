@@ -7,7 +7,7 @@
     },
     {
       "mark": null,
-      "text": "Achievements stay unlocked on Steam when you load an older save, so you can save before a decision and then try the other options.",
+      "text": "You keep your achievements on Steam when you load an older save, so you can save before a decision and then try the other options.",
       "links": []
     }
   ],
@@ -33,7 +33,7 @@
         "intro": [
           {
             "mark": null,
-            "text": "Steal any item. You can take something that belongs to someone, for example from a table or a chest, or pickpocket someone.",
+            "text": "Take something that belongs to someone, for example from a table or a chest, or pickpocket someone.",
             "links": []
           }
         ],
@@ -125,7 +125,7 @@
               },
               {
                 "mark": null,
-                "text": "Crouch behind him and take the key, which unlocks the achievement.",
+                "text": "Crouch behind him and take the key to unlock the achievement.",
                 "links": []
               },
               {
@@ -177,7 +177,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "If you play on without loading the save, you can use this key for A Crushing End, where it saves you from picking a lock.",
+                "text": "If you don't load the save, take this key too. With it, you don't have to pick the lock for A Crushing End.",
                 "links": [
                   {
                     "text": "A Crushing End",
@@ -196,7 +196,7 @@
               },
               {
                 "mark": null,
-                "text": "It is in the left stove in Iago's house, which you can open with his key.",
+                "text": "Open Iago's house with his key and look in the left stove.",
                 "links": [
                   {
                     "text": "Iago",
@@ -494,7 +494,7 @@
               },
               {
                 "mark": null,
-                "text": "Once you are above it, let go of the jump key and hold the crouch key to land.",
+                "text": "When you're above it, let go of the jump key and hold the crouch key to land.",
                 "links": []
               },
               {
@@ -531,12 +531,12 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "You can also unblock the vent at the northeast edge of Bisawa and let a bubble take you up, which saves one Potion of Standard Levitation.",
+                    "text": "You can also unblock the vent at the northeast edge of Bisawa and ride a bubble up. You then only need three Potions of Standard Levitation.",
                     "links": []
                   },
                   {
                     "mark": null,
-                    "text": "The walkthrough of Between a rock and a hard place describes how.",
+                    "text": "You find the steps in the walkthrough of Between a rock and a hard place.",
                     "links": [
                       {
                         "text": "Between a rock and a hard place",
@@ -1084,7 +1084,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "The end screen of the Demo appears on the way, and you get the achievement. Choose \"Keep playing\" to return to the pass.",
+                "text": "On the way, you get the achievement and see the end screen of the Demo. Choose \"Keep playing\" to return to the pass.",
                 "links": []
               }
             ],
@@ -1482,7 +1482,7 @@
         },
         {
           "mark": null,
-          "text": "On the way, the Treasured Ogobi in the Katsowa Coastal Cavern drops the potions that you need for Island Hopper.",
+          "text": "On the way, kill the Treasured Ogobi in the Katsowa Coastal Cavern to get the potions that you need for Island Hopper.",
           "links": [
             {
               "text": "Treasured Ogobi",
@@ -1571,7 +1571,7 @@
       "texts": [
         {
           "mark": null,
-          "text": "Pickpocket Iago's Key while Iago kneels in front of his house, which unlocks Thief. The key opens his house, where you find the Food Store Key for A Crushing End.",
+          "text": "Pickpocket Iago's Key while Iago kneels in front of his house. You get Thief for this. Then open his house with the key and take the Food Store Key for A Crushing End.",
           "links": [
             {
               "text": "Iago's Key",
@@ -1825,7 +1825,7 @@
       "texts": [
         {
           "mark": null,
-          "text": "This unlocks Rule Breaker. You can only get it before you finish the quest about the Giant Creature.",
+          "text": "You get Rule Breaker for this, but only before you finish the quest about the Giant Creature.",
           "links": [
             {
               "text": "Rule Breaker",
@@ -1932,7 +1932,7 @@
         },
         {
           "mark": null,
-          "text": "Save in front of the Giant Creature and load that save after each ending: A Serene End, A Mysterious End, A Chaotic End, A Crushing End and A Violent End.",
+          "text": "Save in front of the Giant Creature. Play A Serene End, A Mysterious End, A Chaotic End, A Crushing End and A Violent End, and load that save after each of them.",
           "links": [
             {
               "text": "Giant Creature",

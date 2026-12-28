@@ -35,10 +35,10 @@ export function beginOf({ from }: CharacterStat): string {
   // Two thirds against one third.
   const double = isEven ? undefined : named.find(({ share }) => share === most)!.name;
   const mix = named.map(({ name }) => name);
-  const what = mix.length === 1 ? `your ${mix[0]}` : `the average of your ${mix.join(" and ")}`;
-  const part = add === 0 && each === 0.5 ? "half of" : `${add} and ${each} times`;
-  const counts = double ? `, where ${double} counts twice` : "";
-  return `It starts at ${part} ${what}${counts}, rounded up. Choosing it as a major skill adds ${major}.`;
+  const of = mix.length === 1 ? `your ${mix[0]}` : `the average of your ${mix.join(" and ")}`;
+  const part = add === 0 && each === 0.5 ? "half" : `${add} and ${each} times`;
+  const counts = double ? ` ${double} counts twice.` : "";
+  return `It starts at ${part} ${of}, rounded up.${counts} You get ${major} more if you choose it as a major skill.`;
 }
 
 /** One reward as a row. */

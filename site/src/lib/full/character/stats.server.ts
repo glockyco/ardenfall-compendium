@@ -245,7 +245,7 @@ function alsoOf(followers: readonly Follower[]): string[] {
   if (groups.length === 0) return [];
   if (groups.length === 1) return [`So does ${groups[0]![0]}.`];
   // One attribute can stand behind the bows and another one behind the throwing weapons.
-  return groups.map(([by, own]) => `${by} helps with ${and([...new Set(own.map(({ kind }) => kind))])}.`); // prettier-ignore
+  return [`${and(groups.map(([by, own], at) => `more ${by} ${at === 0 ? "also helps " : ""}with ${and([...new Set(own.map(({ kind }) => kind))])}`)).replace(/^m/, "M")}.`]; // prettier-ignore
 }
 
 function raisesOf(stat: CharacterStat): Raising[] {
