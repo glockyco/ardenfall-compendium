@@ -47,6 +47,8 @@ export class FakeGame implements ControllerClient {
   static readonly AFTER_WALK = ["recipes"];
 
   readonly log: string[] = [];
+  /** Cells that the build lists and can't load. */
+  unloadable: string[] = [];
   /** What the cells left in memory. */
   memory: Record<string, unknown> = {};
   state: "booting" | "menu" | "world" = "menu";
@@ -191,7 +193,7 @@ export class FakeGame implements ControllerClient {
           cells: FakeGame.CELLS,
           pendingCells: FakeGame.CELLS - run!.walked,
           pendingCrossings: FakeGame.CELLS - run!.crossed,
-          unloadableCells: [],
+          unloadableCells: this.unloadable,
         };
       case "export.read": {
         const member = String(args.member);

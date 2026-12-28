@@ -99,6 +99,12 @@ export async function exportSnapshot(
   try {
     const plan = await readPlan(client, runId);
     log({ phase: "export.plan", status: "completed", ...plan });
+    if (plan.unloadableCells.length > 0)
+      log({
+        phase: "export.plan",
+        status: "warning",
+        message: `The build lists cells that it can't load. The export leaves them out: ${plan.unloadableCells.join(", ")}.`,
+      });
     await readMembers(jobs, runId, plan.pendingMembers, log);
     const pendingCrossings =
       options.trial === undefined
