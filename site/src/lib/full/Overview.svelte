@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import MenuSuns from "../components/MenuSuns.svelte";
-  import { heldHeadings, OVERVIEW } from "./held.svelte.ts";
+  import { endOf, heldHeadings, OVERVIEW } from "./held.svelte.ts";
 
   /** The parts of a long page in a drawer below the heading that is held. It opens like the drawers of the header. */
   const held = heldHeadings()!;
@@ -17,6 +17,7 @@
       const box = document.getElementById(id)?.getBoundingClientRect();
       return box && box.top <= edge && box.bottom > edge;
     })?.id;
+    held.read = endOf(parts.map(({ id }) => id)) ?? held.current;
   }
   onMount(follow);
   function opening(event: ToggleEvent) {
@@ -45,14 +46,14 @@
     <div class="suns">
       <MenuSuns
         entries={parts.map(({ id, name, art }) => ({ name, href: `#${id}`, art: art! }))}
-        at={held.current && `#${held.current}`}
+        at={held.read && `#${held.read}`}
       />
     </div>
   {:else}
     <ul>
       {#each parts as { id, name, number } (id)}
         <li>
-          <a href="#{id}" aria-current={id === held.current ? "true" : undefined}>
+          <a href="#{id}" aria-current={id === held.read ? "true" : undefined}>
             <span class="number">{number}</span>{name}
           </a>
         </li>

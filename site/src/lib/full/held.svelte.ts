@@ -16,6 +16,8 @@ export const OVERVIEW = "overview";
 class Held {
   /** The part whose heading stands below the header now. */
   current = $state<string>();
+  /** The part that the overview marks. A short last part never reaches the header. */
+  read = $state<string>();
   readonly parts: () => readonly HeldPart[];
   /** What a screen reader hears at the button of a heading. */
   readonly label: string;
@@ -30,3 +32,13 @@ export function holdHeadings(parts: () => readonly HeldPart[], label: string): H
   return setContext(HELD, new Held(parts, label));
 }
 export const heldHeadings = () => getContext<Held | undefined>(HELD);
+
+/** The last part once a page can't scroll any further, or the one that the address names there. */
+export function endOf(ids: readonly string[]): string | undefined {
+  if (scrollY === 0 || innerHeight + scrollY < document.documentElement.scrollHeight - 2)
+    return undefined;
+  const shown = ids.filter(
+    (id) => document.getElementById(id)!.getBoundingClientRect().top < innerHeight - 64,
+  );
+  return shown.find((id) => id === location.hash.slice(1)) ?? shown.at(-1);
+}

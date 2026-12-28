@@ -26,6 +26,7 @@
     traitCount,
     valueOf,
   } from "./learned.svelte.ts";
+  import { endOf } from "../held.svelte.ts";
   import { gainsOf, gearIn, nextOf } from "./next.ts";
   import { linked, type Piece } from "../links.ts";
   import Pieces from "../Pieces.svelte";
@@ -42,12 +43,12 @@
   let bar = $state<HTMLElement>();
   function follow() {
     const line = bar!.getBoundingClientRect().bottom + 24;
-    current = ["race", "attributes", "skills", "traits"].findLast(
-      (id) => document.getElementById(id)!.getBoundingClientRect().top <= line,
-    );
+    const parts = ["race", "attributes", "skills", "traits"];
+    current =
+      endOf(parts) ??
+      parts.findLast((id) => document.getElementById(id)!.getBoundingClientRect().top <= line);
   }
   onMount(follow);
-  const raceName = $derived(data.races.find(({ address }) => address === raceOf())?.name);
   type View = PageData["views"][number];
   const ids = character.stats.map(({ id }) => id);
   const attributes = $derived(data.views.filter(({ stat }) => stat.isAttribute));
@@ -129,7 +130,7 @@
     {/each}
     <div>
       {@render part("race", "Race")}
-      <dd>{raceName ?? "None"}</dd>
+      <dd>{raceOf() ? 1 : 0}/1</dd>
     </div>
     <div>
       {@render part("attributes", "Attributes")}

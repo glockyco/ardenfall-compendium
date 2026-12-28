@@ -35,7 +35,7 @@
 {#if held && own}
   <!-- The address leads to the part. A browser would look for a held heading where it is held. -->
   <section class="h2 held" id={name} aria-labelledby="{name}-heading">
-    <div class="heading" class:now={held.current === id}>
+    <div class="heading" class:now={held.current === id} class:long={title.length > 24}>
       {#if own.art}<span class="art"><MenuArt art={own.art} sizes="2.5rem" /></span>{/if}
       {@render heading(`${name}-heading`)}
       {@render mark?.()}
@@ -111,6 +111,20 @@
   .heading > :global(h2) {
     font-size: var(--title-part);
     line-height: 1;
+  }
+  /* On a phone a long name still finds room in one line. */
+  @media (max-width: 40rem) {
+    .long > :global(h2) {
+      font-size: 1.25rem;
+    }
+  }
+  @media (max-width: 23rem) {
+    .heading > :global(h2) {
+      font-size: 1.5rem;
+    }
+    .long > :global(h2) {
+      font-size: 1.125rem;
+    }
   }
   /* The text goes below a painted edge, as it does below the header. */
   .heading::after {
@@ -203,11 +217,21 @@
     rotate: 225deg;
     translate: 0 0.15rem;
   }
+  /* It becomes one area with the drawer, which reaches from edge to edge. */
   :global(body:has(#overview:popover-open)) .now {
     background: var(--ground-deep);
+    box-shadow: 0 0 0 100vmax var(--ground-deep);
+    clip-path: inset(0 -100vmax -1px);
   }
   :global(body:has(#overview:popover-open)) .now::after {
     opacity: 0;
+  }
+  /* Without scripts nothing says which heading is held. The browser opens the overview by itself. */
+  @media (scripting: none) {
+    .heading button {
+      opacity: 1;
+      pointer-events: auto;
+    }
   }
   /* A low window, such as one at 400% zoom, needs its room for the text. */
   @media (max-height: 30rem) {
