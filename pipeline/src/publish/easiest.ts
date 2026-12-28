@@ -234,7 +234,11 @@ function itemWords(name: string | null, itemName: string, type: string): ItemWor
     !/\blens$/i.test(head) &&
     (/(?:[^su]|[aeiou]e)s$/i.test(head) || /(?:Teeth|Antennae)$/.test(head));
   const again = isPlural ? "them" : "it";
-  if (name !== null) return { subject: name, object: name, again, isPlural };
+  if (name !== null) {
+    // Nobody finds "a Common Meat".
+    const object = isPlural || isText || type === "Food" ? name : withArticle(name);
+    return { subject: capitalized(object), object, again, isPlural };
+  }
   return { subject: isPlural ? "They" : "It", object: again, again, isPlural };
 }
 
@@ -346,12 +350,7 @@ function oddsOf(chance: Chance): number | null {
   return chance.kind === "certain" ? null : chance.any;
 }
 
-function lying(verb: "lie" | "grow") {
-  return (source: Source, { subject, isPlural }: ItemWords): string => {
-    const spots = source.count > 1 ? ` in ${source.count} spots` : "";
-    return `${subject} ${isPlural ? verb : `${verb}s`}${spots}${at(source)}`;
-  };
-}
+const spotsOf = ({ count }: Source): string => (count > 1 ? ` in ${count} spots` : "");
 
 function contained(source: Source, { subject, object, isPlural }: ItemWords): string {
   const odds = oddsOf(source.chance);
@@ -409,8 +408,9 @@ const clauses: Record<
   SourceKind,
   (source: Source, item: ItemWords, called: string | null, currency: () => string) => string
 > = {
-  lying: lying("lie"),
-  plant: lying("grow"),
+  lying: (source, { object }) => `You can find ${object}${spotsOf(source)}${at(source)}`,
+  plant: (source, { subject, isPlural }) =>
+    `${subject} ${isPlural ? "grow" : "grows"}${spotsOf(source)}${at(source)}`,
   container: contained,
   body: onBody,
   shop: (source, { object }, called, currency) =>

@@ -78,7 +78,7 @@ describe("versions", () => {
       "public",
     );
     const { name, alsoCalled, easiest } = page(published, "potion-of-luck");
-    expect([name, alsoCalled, easiest?.text]).toEqual(["Potion of Lesser Luck", [], "It lies in Westford."]); // prettier-ignore
+    expect([name, alsoCalled, easiest?.text]).toEqual(["Potion of Lesser Luck", [], "You can find it in Westford."]); // prettier-ignore
   });
 
   test("versions that differ in their seconds are told apart by them alone", () => {
@@ -148,6 +148,8 @@ describe("versions", () => {
     );
     const far = placed("sword_iron", { position: at(600) });
     expect(wayTo({ placedItems: [glowing, far] })).toBeNull();
+    const found = page(publish({ items, enchantments, placedItems: [glowing] }), "iron-sword");
+    expect(found.easiest?.text).toBe("You can find a Glowing Iron Sword in Westford.");
     const owners = [{ kind: "person" as const, id: "bo" }];
     const stolen = placed("sword_iron", { owners });
     expect(wayTo({ placedItems: [glowing, stolen], people: [person("bo", "Bo")] })).toBe(

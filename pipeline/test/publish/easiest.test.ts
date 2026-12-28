@@ -97,7 +97,7 @@ describe("the easiest way", () => {
         containers: [container("c", { lootLists: rolls(2) })],
       },
       "lying",
-      "It lies in Westford, but taking it is theft.",
+      "You can find it in Westford, but taking it is theft.",
     ],
     [
       "a good chance in a shop before next to none for free",
@@ -127,7 +127,7 @@ describe("the easiest way", () => {
         containers: [container("sky", { items: [count(CUP)], position: { ...at(80), y: 60 } })],
       },
       "lying",
-      "It lies in Westford, but taking it is theft.",
+      "You can find it in Westford, but taking it is theft.",
     ],
     [
       "a bought thing before a stolen one",
@@ -143,7 +143,7 @@ describe("the easiest way", () => {
         placedItems: [placed("cup", { position: at(600) })],
       },
       "lying",
-      "It lies in Farwatch.",
+      "You can find it in Farwatch.",
     ],
     [
       "a bought thing before a locked chest",
@@ -159,7 +159,7 @@ describe("the easiest way", () => {
         placedItems: [placed("cup", { position: at(600) })],
       },
       "lying",
-      "It lies in Farwatch.",
+      "You can find it in Farwatch.",
     ],
     [
       "the nearest of two",
@@ -168,7 +168,7 @@ describe("the easiest way", () => {
         placedItems: [placed("cup", { position: at(600) }), placed("cup")],
       },
       "lying",
-      "It lies in Westford.",
+      "You can find it in Westford.",
     ],
   ];
   for (const [name, members, kind, text] of pairs)
@@ -302,7 +302,7 @@ describe("the first sentence of an item", () => {
     };
     const published = publishItems(loaded, "protected", fitPlays(loaded, [record]));
     expect(page(published, "tin-cup").easiest?.text).toBe(
-      "It lies in Westford behind a locked door, but taking it is theft. You can open the door with the Brass Key or a lockpick (Hard).",
+      "You can find it in Westford behind a locked door, but taking it is theft. You can open the door with the Brass Key or a lockpick (Hard).",
     );
   });
 
@@ -311,7 +311,7 @@ describe("the first sentence of an item", () => {
       publish({ items: [item("b", { name: "Old Boots" })], placedItems: [placed("b")] }),
       "old-boots",
     );
-    expect(found?.text).toBe("They lie in Westford.");
+    expect(found?.text).toBe("You can find them in Westford.");
   });
 
   test("tells that a recipe is known from the start", () => {
