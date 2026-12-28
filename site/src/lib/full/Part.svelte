@@ -60,7 +60,7 @@
     margin-top: 0;
   }
   .h3 > :global(h3) {
-    margin: 0 0 var(--space-1);
+    margin: 0 0 var(--space-3);
     font: 700 var(--title-4) / 1.1 var(--display);
   }
 </style>

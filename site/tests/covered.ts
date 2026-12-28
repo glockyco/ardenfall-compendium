@@ -152,3 +152,37 @@ export function deadOnes(): string[] {
   scrollTo({ top, behavior: "instant" });
   return dead;
 }
+
+/** The lists whose first row stands closer to the heading or text above them than the rows stand to each other. Runs in the page. */
+export function crampedLists(): string[] {
+  const cramped: string[] = [];
+  for (const list of document.querySelectorAll("ul")) {
+    const rows = [...list.children].filter(
+      (row) => row.querySelector(":scope > .text > .head") && row.getClientRects().length > 0,
+    );
+    if (rows.length < 2) continue;
+    /** The upper and lower edge of what a row holds, without its padding. */
+    const inner = (row: Element) => {
+      const { left, top, bottom } = row.getBoundingClientRect();
+      const { paddingTop, paddingBottom } = getComputedStyle(row);
+      return {
+        left,
+        top: top + parseFloat(paddingTop),
+        bottom: bottom - parseFloat(paddingBottom),
+      };
+    };
+    const [first, ...others] = rows.map(inner);
+    const next = others.find(({ left, top }) => left === first!.left && top > first!.top);
+    // What isn't drawn, such as the short line of a version that stands open, has no edge to measure from.
+    let above: Element | null = list;
+    do above = above.previousElementSibling ?? above.parentElement;
+    while (above && (above.contains(list) || above.getClientRects().length === 0));
+    const heading = above?.matches("h2, h3, h4, p") ? above : above?.querySelector(":scope > :is(h2, h3, h4)"); // prettier-ignore
+    if (!next || !above || !heading) continue;
+    const below = first!.top - above.getBoundingClientRect().bottom;
+    const between = next.top - first!.bottom;
+    if (below < between)
+      cramped.push(`${heading.textContent}: ${below} px below, ${between} px between`);
+  }
+  return cramped;
+}
