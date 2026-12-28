@@ -39,6 +39,10 @@ pre-push:
       run: scripts/hook.sh bun run typecheck
     - name: tests
       run: scripts/hook.sh bun run test
+    # GitHub has no export of the Demo.
+    - name: compare-demo
+      glob: "{pipeline,contract/generated,site/demo}/**/*"
+      run: scripts/hook.sh scripts/with-env.sh scripts/compare-demo.sh
     - name: guide-links
       run: scripts/hook.sh bun run check:guide-links
     # The checks of the finished files need both builds. GitHub runs the tests in a browser, because they
