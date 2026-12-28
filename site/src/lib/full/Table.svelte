@@ -376,29 +376,10 @@
     position: relative;
     padding-left: var(--space-3);
   }
-  /* The area of the chosen one reaches beyond what it holds, and beyond the areas of the rows in it. Its cells draw
-     it, because WebKit places nothing by a part of a table, and neither it nor Firefox draws the shadow of one. */
-  .chosen > tr > * {
-    position: relative;
-    z-index: 0;
-    background: var(--lit);
-  }
-  .chosen > tr > :is(:first-child, :last-child)::before {
-    content: "";
-    position: absolute;
-    inset: 0 var(--right, 0) 0 var(--left, 0);
-    z-index: -1;
-    background: var(--lit);
-  }
-  .chosen > tr > :first-child {
-    --left: -1rem;
-  }
-  .chosen > tr > :last-child {
-    --right: -1rem;
-  }
-  /* A row in it stands out from the lit area. */
-  .chosen .below {
-    --panel: color-mix(in srgb, var(--panel-raised) 86%, var(--ink));
+  /* The chosen one has the color of the open page in the menu. */
+  .chosen th,
+  .chosen th > div a {
+    color: var(--beam);
   }
   i {
     display: none;
@@ -472,15 +453,6 @@
       content: "";
     }
     .toned th::before {
-      content: none;
-    }
-    .chosen {
-      background: var(--lit);
-      box-shadow:
-        -1rem 0 var(--lit),
-        1rem 0 var(--lit);
-    }
-    .chosen > tr > :is(:first-child, :last-child)::before {
       content: none;
     }
     tbody.toned:not(.heading) > tr:not(.below) {
