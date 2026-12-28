@@ -11,6 +11,7 @@
     statsOf,
     valueOf,
   } from "./character/learned.svelte.ts";
+  import { pocketStats } from "./character/pockets.ts";
   import { paidFor, tradeStats } from "./character/selling.ts";
   import { fullStep, reached, stepsOf } from "./character/steps.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
@@ -42,8 +43,18 @@
   /** What the item is, with the numbers of the reader's character. */
   const about = $derived(aboutOf(item.type, item.about, shareFor, paidFor));
   const scales = $derived(scalesOf(item.about));
+  /** Whether a thief gets it from someone, which depends on the character too. */
+  const isPocketed = $derived(
+    item.versions.some(({ sources: { rows, rest } }) =>
+      [...rows, ...rest.flatMap((group) => group.rows)].some(({ pocket }) => pocket),
+    ),
+  );
   const stats = $derived([
-    ...new Set([...statsOf(scales), ...(item.about.some(({ offer }) => offer) ? tradeStats : [])]),
+    ...new Set([
+      ...statsOf(scales),
+      ...(item.about.some(({ offer }) => offer) ? tradeStats : []),
+      ...(isPocketed ? pocketStats : []),
+    ]),
   ]);
   const called = $derived(item.addition ? `${item.name} (${item.addition})` : item.name);
   const ids = $derived(item.about.map(({ id }) => id));
@@ -257,6 +268,7 @@
   isMapFirst={item.versions.some(({ book }) => book && book.pages.length > 0)}
   before={uses.isFirst ? purpose : undefined}
   uses={uses.rows}
+  flight={item.flight}
   below={item.rivals || item.casters.length > 0 ? compared : undefined}
 >
   {#each recipes as { facts, learned } (facts.name)}

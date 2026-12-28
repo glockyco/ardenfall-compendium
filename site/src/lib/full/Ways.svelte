@@ -10,6 +10,8 @@
   import Part from "./Part.svelte";
   import PlaceMap from "./PlaceMap.svelte";
   import type { WayRow } from "./itemsources.ts";
+  import type { Piece } from "./links.ts";
+  import Pieces from "./Pieces.svelte";
   import SourceList from "./SourceList.svelte";
   import type { VersionGroup } from "./versiongroups.ts";
   import Versions from "./Versions.svelte";
@@ -32,6 +34,8 @@
     before?: Snippet<[string | undefined, ((id: string) => void) | undefined]> | undefined;
     /** The rows in it, which the map shows for every version. */
     uses?: readonly WayRow[];
+    /** How to fly to the islands, once for all rows that only ask for it. */
+    flight?: readonly Piece[] | undefined;
     /** What follows below the versions, beside the map. */
     children?: Snippet | undefined;
     below?: Snippet | undefined;
@@ -48,6 +52,7 @@
     title = "Where to get it",
     before,
     uses = [],
+    flight,
     children,
     below,
   }: Props = $props();
@@ -132,6 +137,10 @@
   />
 {/snippet}
 
+{#snippet flown()}
+  {#if flight}<p class="flight"><Pieces pieces={flight} /></p>{/if}
+{/snippet}
+
 <Page
   {below}
   map={hasMap ? sourceMap : undefined}
@@ -143,10 +152,12 @@
   {#if all.length > 1}
     <Part id="versions" title="Versions">
       <Versions {groups} {now} {isReady} onPick={pick} {chosen} onShow={canShow} />
+      {@render flown()}
     </Part>
   {:else if version.sources.rows.length > 0 || version.withoutSource}
     <Part id="sources" {title}>
       <SourceList sources={version.sources} {chosen} onShow={canShow} />
+      {@render flown()}
       {#if version.withoutSource}<p>{version.withoutSource}</p>{/if}
     </Part>
   {/if}
@@ -157,5 +168,8 @@
   p {
     margin-bottom: var(--space-2);
     color: var(--ink-soft);
+  }
+  .flight {
+    margin-top: var(--space-2);
   }
 </style>

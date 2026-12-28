@@ -1,5 +1,6 @@
 <script lang="ts">
   import { linesOf, type SourceRow, type VersionSources } from "./itemsources.ts";
+  import { pocketOdds } from "./character/pockets.ts";
   import KindIcon from "./KindIcon.svelte";
   import ListRow from "./ListRow.svelte";
   import More from "./More.svelte";
@@ -27,7 +28,20 @@
 {#snippet list(rows: readonly SourceRow[])}
   <Rows>
     {#each rows as row (row.id)}
-      {@const { id, name, href, many, value, unit, finds, isTheft, face, kind, unconfirmed } = row}
+      {@const {
+        id,
+        name,
+        href,
+        many,
+        value,
+        unit,
+        pocket,
+        finds,
+        isTheft,
+        face,
+        kind,
+        unconfirmed,
+      } = row}
       {@const isUnsure = unconfirmed !== undefined}
       {#snippet mark()}
         {#if onShow && row.spots.length > 0}
@@ -45,8 +59,8 @@
         {name}
         {href}
         {many}
-        {value}
-        {unit}
+        value={value ?? (pocket ? pocketOdds(pocket) : undefined)}
+        unit={value === undefined && pocket ? "chance to pickpocket" : unit}
         {finds}
         lines={linesOf(row)}
         tags={isTheft ? [{ text: "Theft", isCrime: true }] : []}

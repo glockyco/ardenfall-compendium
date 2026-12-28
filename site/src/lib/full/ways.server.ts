@@ -1,7 +1,13 @@
 import { itemUrl } from "./itemlinks.server.ts";
-import type { Condition, Link, Source } from "../../../../pipeline/src/publish/document.ts";
+import type {
+  Condition,
+  Link,
+  Source,
+  Version,
+} from "../../../../pipeline/src/publish/document.ts";
 import { isDemo } from "#lib/build.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
+import { islandFlight } from "#lib/guide/items.ts";
 import { guidePath } from "#lib/site.ts";
 import { items } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
@@ -67,10 +73,7 @@ function giverOf(needed: Condition["items"]): Piece[] {
   return [];
 }
 
-/**
- * The way there, where nobody walks, jumps or swims, and who has what it takes. The page about the floating islands
- * says that and how to fly, so a row only leads to it.
- */
+/** The way there, where nobody walks, jumps or swims, and who has what it takes. */
 export function wayOf(conditions: readonly Condition[]): Piece[] | undefined {
   const way = conditions.find(({ kind }) => kind === "way");
   if (!way) return undefined;
@@ -78,8 +81,34 @@ export function wayOf(conditions: readonly Condition[]): Piece[] | undefined {
     link,
     { ...link, name: link.name.replace(/^Potion /, "Potions ") },
   ]);
-  const pieces = linked(way.text, [...needed, ...shown]);
-  return pieces.some(({ href }) => href === islandsPath)
-    ? pieces
-    : [...pieces, ...giverOf(way.items)];
+  return [...linked(way.text, [...needed, ...shown]), ...giverOf(way.items)];
+}
+
+/** The texts of the flights to the islands, which take something. A bubble goes to the nearest one. */
+const flights = new Set(
+  [...items.values()].flatMap(({ versions }) =>
+    versions.flatMap(({ sources }) =>
+      sources.flatMap(({ place, conditions }) =>
+        place && placePath(place).startsWith(`${islandsPath}#`)
+          ? conditions.flatMap(({ kind, items: needed, text }) =>
+              kind === "way" && needed.length > 0 ? [text] : [],
+            )
+          : [],
+      ),
+    ),
+  ),
+);
+export const isFlight = ({ kind, text }: Condition) => kind === "way" && flights.has(text);
+/** What a row says instead of the flight. The page of the islands shows it step by step. */
+export const toFly: Piece[] = [
+  { text: "You can only " },
+  { text: "fly there", href: `${islandsPath}#up` },
+  { text: "." },
+];
+/** The flight, for a page on which some row only says that a player has to fly. */
+export function flightFor(versions: readonly Pick<Version, "sources">[]): Piece[] | undefined {
+  const flight = versions
+    .flatMap(({ sources }) => sources.flatMap(({ conditions }) => conditions))
+    .find(isFlight);
+  return flight && wayOf([{ ...flight, text: islandFlight }]);
 }

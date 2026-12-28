@@ -11,6 +11,8 @@ import { offerOf } from "#lib/full/selling.server.ts";
 import { castersOf } from "#lib/full/spells.server.ts";
 import { easiestVersion, idOf } from "#lib/full/sources.ts";
 import { usesOf } from "#lib/full/uses.server.ts";
+import { flightFor } from "#lib/full/ways.server.ts";
+import { islandsPath } from "#lib/guide/islands.ts";
 
 export const entries = () => [...items.keys()].map((address) => ({ address }));
 
@@ -35,7 +37,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
     teaches: version.facts.teaches,
     withoutSource: version.withoutSource,
     recipes: recipesOf(version),
-    sources: sourcesOf(version, at, uses.rows),
+    sources: sourcesOf(version, at, uses.rows, item.type === "Money"),
   }));
   collect([versions, item.uses.ingredientOf]);
   const looks: Record<string, Look> = {};
@@ -83,6 +85,10 @@ export function load({ params: { address } }: { params: { address: string } }) {
       casters: castersOf(item),
       versions,
       ways,
+      // What a player needs for the flight says so itself.
+      flight: uses.rows.some(({ href }) => href === islandsPath)
+        ? undefined
+        : flightFor(item.versions),
     },
     first: start ? item.versions.indexOf(start) : 0,
     /** The item itself, as it looks in the game. Several items can share one look, which has no picture. */

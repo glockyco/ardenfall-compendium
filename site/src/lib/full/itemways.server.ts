@@ -5,11 +5,13 @@ import { amountIn, dropHere, dropLine, isDroppedByAll } from "./drops.server.ts"
 import { insideOf } from "./houses.server.ts";
 import { insidesOf } from "./insides.server.ts";
 import { onlyFirst } from "./named.server.ts";
-import { commonOf, isSomeone, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
+import { commonOf, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
 import type { Find, SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
 import { joined, type Piece } from "./links.ts";
-import { together } from "./oneplace.ts";
-import { eachValueOf, giver, holdersOf, isCrime, isKilling, isSteady, isTheft, isUnconfirmed, odds, placeKey, TOGETHER, togetherOf, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
+import { type Joint, together } from "./oneplace.ts";
+import { people } from "./documents.server.ts";
+import { pocketOf } from "./thefts.server.ts";
+import { eachValueOf, giver, holdersOf, isCrime, isKilling, isSomeone, isSteady, isTaking, isTheft, isUnconfirmed, odds, placeKey, TOGETHER, togetherOf, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
 import { and, isPlaceName, several, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
@@ -50,25 +52,39 @@ function bundled(sources: readonly Source[]): Way[] {
   return [...Map.groupBy(sources, keyOf).values()].map((own) => own as [Source, ...Source[]]);
 }
 
+/** Whether a player searches or picks up something. Everything else has someone behind it. */
+const isFind = ([{ kind }]: Way) => /^(?:lying|plant|container|body|start)$/.test(kind);
+const isHonest = ([first]: Way) => isSteady(first) && !isCrime(first) && !isKilling(first);
+const most = (way: Way) => way.reduce((sum, { count, amount }) => sum + count * amount.to, 0);
+/** The finds of the nearest places, because all finds in a place share a row. Of money, those with the most of it. */
+function nearest(finds: readonly Way[], isMoney: boolean): Way[] {
+  const places = [...Map.groupBy(finds, ([first]) => placeKey(first) ?? giver(first)).values()];
+  const [first = [], ...others] = places;
+  const sum = (ways: readonly Way[]) => ways.reduce((total, way) => total + most(way), 0);
+  const order = isMoney ? others.toSorted((a, b) => sum(b) - sum(a)) : others;
+  return [first, ...order].slice(0, EACH).flat();
+}
 /**
  * The ways that a player is told first, in the order of effort. Those that always work come before a chance, and a
  * crime counts only where little else works. Without any, the three nearest chances stand there. How to buy it is
  * always among them.
  */
-function chosenOf(all: readonly Way[]): readonly Way[] {
+function chosenOf(all: readonly Way[], isMoney: boolean): readonly Way[] {
   // Nobody is sent to kill someone peaceful while anything else gives it.
   const gentle = all.filter(([first]) => !isKilling(first));
   const ways = gentle.length > 0 ? gentle : all;
   const steady = ways.filter(([first]) => isSteady(first));
-  const honest = steady.filter(([first]) => !isCrime(first));
+  const honest = steady.filter(isHonest);
   if (all.length <= MOST && honest.length < EACH) return all;
-  const kindOf = ([{ kind }]: Way) => (/^(?:lying|plant|container|body|start)$/.test(kind) ? "find" : kind); // prettier-ignore
   // A chest that hardly ever holds it is no better than the others.
   const isLikely = ([first]: Way) => !isContainer(first) || shareOf(first) >= 0.01;
   const chosen = new Set(
     steady.length === 0
       ? ways.filter((way, at) => at === 0 || isLikely(way)).slice(0, EACH)
-      : [...Map.groupBy(honest, kindOf).values()].flatMap((own) => own.slice(0, EACH)),
+      : [
+          ...nearest(honest.filter(isFind), isMoney),
+          ...[...Map.groupBy(honest.filter((way) => !isFind(way)), ([{ kind }]) => kind).values()].flatMap((own) => own.slice(0, EACH)), // prettier-ignore
+        ],
   );
   for (const way of steady) if (chosen.size < EACH) chosen.add(way);
   const isShop = ([{ kind }]: Way) => kind === "shop";
@@ -99,7 +115,7 @@ function howOfAll(ways: readonly Way[], item: string): string | null {
   const [first] = ways;
   if (!first || ways.length < EACH || ways.some(([{ kind }]) => kind !== first[0].kind)) return null; // prettier-ignore
   const { kind } = first[0];
-  if (kind === "lying") return "It lies around in these places.";
+  if (kind === "lying") return "You find it in these places.";
   if (kind === "plant") return "It grows in these places.";
   if (kind !== "creature" || !ways.every(([source]) => isSteady(source) && isDroppedByAll(source, item))) return null; // prettier-ignore
   const amounts = new Set(ways.map((way) => amountIn(amountOf(way))));
@@ -189,7 +205,7 @@ function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): 
   const [note = null] = notes.size === 1 ? notes : [];
   const shared = commonOf(way).filter(({ text }) => !said.has(text));
   // What a kill costs stands after the sentence that asks for one.
-  const asksToKill = shared.some(({ kind }) => kind === "kill");
+  const asksToKill = shared.some((each) => isTaking(each));
   const common = shared.filter(({ kind }) => kind !== "bounty" || asksToKill);
   const own = new Set([...said, ...common.map(({ text }) => text), ...(note ? [note] : [])]);
   if (first.kind === "creature" && isSteady(first)) for (const each of notes) own.add(each ?? "");
@@ -249,44 +265,45 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
   const rows = sources.map((source) => rowOf(source, id, { said, isFolded: false }));
   const honest = sources.filter((source) => !isTheft(source));
   const open = honest.length > 0 ? honest : sources;
-  /** Each place counts as a whole, as in its own row. */
-  const wholes = open.map((source) => wholeOf(source, sources));
-  const best = open[wholes.reduce((at, one, other) => (shareOf(one) > shareOf(wholes[at]!) ? other : at), 0)]!; // prettier-ignore
-  const value = upTo(wholes);
-  const most = (all: readonly Source[]) => Math.max(...all.map(shareOf));
-  const stolen = Map.groupBy(sources, placeKey).values().map((own) => ({ ...own[0]!, chance: chanceIn(own) })); // prettier-ignore
-  const isBetterStolen = honest.length > 0 && odds(most([...stolen])) !== odds(most(wholes));
+  /** Each place counts as a whole, as in its own row. The first one has the best chance. */
+  const wholes = [...Map.groupBy(open, placeKey).values()]
+    .map(([own]) => wholeOf(own!, sources))
+    .toSorted((a, b) => shareOf(b) - shareOf(a));
+  const [best, ...others] = wholes as [Source, ...Source[]];
+  const value = odds(Math.min(shareOf(best), 0.99));
+  const stolen = [...Map.groupBy(sources, placeKey).values()].map((own) => shareOf({ ...own[0]!, chance: chanceIn(own) })); // prettier-ignore
+  const isBetterStolen = honest.length > 0 && odds(Math.max(...stolen)) !== odds(shareOf(best));
   const counts = new Map<string, number>();
   for (const { from, count } of sources) counts.set(from!, (counts.get(from!) ?? 0) + count);
   const kinds = [...counts]
     .toSorted((a, b) => b[1] - a[1])
-    .map(([name]) => (whoseBody(name) === null ? several(name).toLowerCase() : "bodies"));
+    .map(([name]) => (whoseBody(name) === null ? several(name) : "bodies"));
   const names = and(kinds.length > EACH ? [...kinds.slice(0, 2), "more"] : kinds);
-  const places = new Set(sources.map(placeKey)).size;
   const { place } = best;
   const doubt = best.conditions.find(({ kind }) => kind === "unconfirmed");
-  const holders = holdersAt(best, sources);
-  const what = holdersOf(holders);
-  const isEven = new Set(wholes.map((source) => odds(shareOf(source)))).size === 1;
+  const what = holdersOf(holdersAt(open.find((source) => placeKey(source) === placeKey(best))!, sources)); // prettier-ignore
+  const less = others.filter((other) => odds(shareOf(other)) !== odds(shareOf(best))).length;
+  const alike = others.length - less;
   const where =
-    places === 1
+    others.length === 0 || less > 0
       ? what.charAt(0).toUpperCase() + what.slice(1)
-      : isEven
-        ? `The chance is the same in ${places} places, such as ${what}`
-        : `It can be in ${places} places. Your best chance is ${what}`;
+      : `In each of ${wholes.length} places, such as ${what}`;
+  const elsewhere = [
+    ...(less > 0 && alike > 0 ? [`the same in ${alike} other${alike === 1 ? "" : "s"}`] : []),
+    ...(less > 0 ? [`less in ${less} other place${less === 1 ? "" : "s"}`] : []),
+  ];
+  const after = [...(isBetterStolen ? [" without stealing"] : []), ...elsewhere.map((text) => `, ${text}`), "."].join(""); // prettier-ignore
   return {
     id,
     name: names.charAt(0).toUpperCase() + names.slice(1),
     value,
-    unit: holders.length > 1 || best.count > 1 ? TOGETHER : "chance",
+    unit: "chance",
     lines: [
       [
-        { text: `${where} ${place ? splitPlace(place.name)[0] : ""}` },
-        ...(place
-          ? [{ text: spotName(place.name), href: placePath(place) }, { text: "." }] // prettier-ignore
-          : []),
+        { text: `${where}${place ? ` ${splitPlace(place.name)[0]}` : ""}` },
+        ...(place ? [{ text: spotName(place.name), href: placePath(place) }] : []),
+        { text: after },
       ],
-      ...(isBetterStolen ? [[{ text: "Without stealing." }]] : []),
       ...(doubt && !said.has(doubt.text) ? [toldOf(doubt, false)] : []),
     ],
     ...(honest.length === 0 ? { isTheft: true } : {}),
@@ -355,6 +372,8 @@ export function sourcesOf(
   at: number,
   /** What stands beside the sources on the same map, such as the door of a key. */
   others: readonly Pick<SourceRow, "spots">[],
+  /** For money, the largest sums count more than the nearest ones. */
+  isMoney = false,
 ): VersionSources {
   const sources = all.filter(({ recipe }) => !recipe);
   const sure = sources.filter((source) => !isUnconfirmed(source));
@@ -370,14 +389,27 @@ export function sourcesOf(
     return id;
   };
   /** What several finds in a place give together, as lists and the search have it. */
-  const togetherIn = (rows: readonly SourceRow[]) => {
+  const togetherIn = (rows: readonly SourceRow[]): Joint | null => {
     const all = rows.flatMap(({ id }) => own.get(id)!);
     const honest = all.filter((source) => !isTheft(source));
     const open = honest.length > 0 ? honest : all;
     // A single find says its chance itself.
     if (!all.every(isChance) || open.reduce((sum, { count }) => sum + count, 0) < 2) return null;
-    const sentence = togetherOf(shareOf(wholeOf(open[0]!, all)));
-    return open.length < all.length ? sentence.replace(/\.$/, " without stealing.") : sentence;
+    const share = shareOf(wholeOf(open[0]!, all));
+    // Three numbers of 1% beside a sum of 2% look like a mistake, and nobody opens only one of the chests.
+    const isAlike = new Set(all.flatMap(({ chance }) => (chance.kind === "certain" ? [] : [odds(chance.each.from), odds(chance.each.to)]))).size === 1; // prettier-ignore
+    if (isAlike && open.length === all.length && all.every(({ amount }) => amount.to === 1))
+      return { value: odds(share), unit: TOGETHER };
+    return { text: togetherOf(share, open.length < all.length ? " without stealing" : "") };
+  };
+
+  /** Who has it in their pockets, with what the chance of a thief depends on. */
+  const pocketed = <T extends SourceRow>(row: T): T => {
+    const holder = own.get(row.id)?.find(({ conditions }) => conditions.some((one) => isTaking(one) && one.isInPockets)); // prettier-ignore
+    const person = people.get(holder?.page?.address ?? "");
+    const thing = person?.carries.find(({ item }) => item.name === name);
+    const pocket = person && thing && pocketOf(person, thing);
+    return pocket ? { ...row, pocket } : row;
   };
 
   const isChance = (source: Source) => isContainer(source) && !isSteady(source);
@@ -385,7 +417,7 @@ export function sourcesOf(
   const isNone = !told.some(isSteady);
   // Where nothing always works, a chest can be the best chance.
   const ways = bundled(hasBulk && !isNone ? told.filter((source) => !isChance(source)) : told);
-  const best = new Set(chosenOf(ways));
+  const best = new Set(chosenOf(ways, isMoney));
   // A place has one row and one chance, so all its containers come with the first of them.
   const searched = new Set([...best].flatMap(([first]) => (isChance(first) ? placeKey(first) ?? [] : []))); // prettier-ignore
   const chosen = ways.filter((way) => best.has(way) || (isChance(way[0]) && searched.has(placeKey(way[0])!))); // prettier-ignore
@@ -394,10 +426,13 @@ export function sourcesOf(
   const isWhole = (way: Way) => way.length <= EACH || isContainer(way[0]);
   const whole = new Set(chosen.filter(isWhole).flat());
   const left = told.filter((source) => !whole.has(source));
+  /** Nobody needs a chance while the fold holds something that always lies there. */
+  const isBulkTold = bulk.length > 0 && !ways.some((way) => isFind(way) && isHonest(way) && !best.has(way)); // prettier-ignore
   const isShort = left.length <= FEW;
   const shown = isShort ? [...chosen, ...left.map((source): Way => [source])] : chosen;
 
-  const { notes, said } = commonTo([...shown.flat(), ...(isShort ? [] : bulk)], false);
+  const isBulkShown = isBulkTold && !isShort;
+  const { notes, said } = commonTo([...shown.flat(), ...(isBulkShown ? bulk : [])], false);
   const how = bulk.length > 0 ? null : howOfAll(shown, name);
   if (how) {
     notes.unshift([{ text: how }]);
@@ -416,7 +451,7 @@ export function sourcesOf(
         isAbout,
         togetherIn,
         true,
-      ),
+      ).map(pocketed),
     });
   };
   const rows = [
@@ -424,8 +459,8 @@ export function sourcesOf(
       shown.map((way) => rowFor(way, nextId(way), said, name)),
       isAbout,
       togetherIn,
-    ),
-    ...(bulk.length > 0 && !isShort ? [bulkOf(bulk, nextId(bulk), said)] : []),
+    ).map(pocketed),
+    ...(isBulkShown ? [bulkOf(bulk, nextId(bulk), said)] : []),
   ];
   const rest = isShort
     ? []

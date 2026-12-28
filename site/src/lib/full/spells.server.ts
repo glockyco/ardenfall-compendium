@@ -13,7 +13,7 @@ import type { VersionSources } from "./itemsources.ts";
 import { sourcesOf } from "./itemways.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { fixedText, spellText } from "./spelltext.ts";
-import { whereFirst } from "./ways.server.ts";
+import { flightFor, whereFirst } from "./ways.server.ts";
 import { clipOf, photosOf } from "./photos.server.ts";
 import { iconUrl } from "./pictures.ts";
 import type { Casts } from "./versions.ts";
@@ -206,6 +206,7 @@ export function spellAt(address: string) {
     ),
     unconfirmed: spell.unconfirmed,
     parts,
+    flight: flightFor(things.flatMap(([casting]) => versionOf(casting!) ?? [])),
     /** The creature that it summons. Its figure opens the page only when no picture of the spell shows it. */
     creature:
       called.length > 0 && page
