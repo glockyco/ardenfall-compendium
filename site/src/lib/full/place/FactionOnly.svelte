@@ -6,7 +6,6 @@
   import type { OneFaction } from "../onefaction.server.ts";
   import ListRow from "../ListRow.svelte";
   import Members from "../Members.svelte";
-  import More from "../More.svelte";
   import Opening from "../Opening.svelte";
   import Pieces from "../Pieces.svelte";
   import Page from "../Page.svelte";
@@ -42,28 +41,24 @@
     </Opening>
     <Part id="levels" title="Reputation"><Standings steps={data.steps} start={data.start} /></Part>
   {/snippet}
-  <Part id="raises" title="Reputation gains">
-    <ChangeRows changes={data.raises} />
-    {#if data.reach}<p class="reach">{data.reach}</p>{/if}
-    <More title="Reputation by ending">
+  <Part id="quests" title="Reputation from quests">
+    <ChangeRows changes={data.changes} />
+    <Part level="h3" title={data.quest.name} href={data.quest.href}>
       <Rows>
-        {#each data.endings as { name, href, points, step } (name)}
-          <ListRow {name} {href} value={points} lines={[[{ text: `From 0 to ${step}` }]]} />
+        {#each data.quest.endings as { name, href, points } (name)}
+          <ListRow {name} {href} value={points} />
         {/each}
       </Rows>
-    </More>
+    </Part>
+    {#if data.reach}<p class="reach">{data.reach}</p>{/if}
   </Part>
   {#snippet side()}
-    <Part id="lowers" title="Reputation losses"><ChangeRows changes={data.lowers} /></Part>
-  {/snippet}
-  {#snippet below()}
-    <Members members={data.members} />
     <Part id="people" title="Personal relationships">
       <p>
         <Pieces
           pieces={[
             {
-              text: "What each person thinks of you also depends on your Charisma, your clothes and how you have treated them. A ",
+              text: "Merchants also charge less if they like you personally. What someone thinks of you depends on your Charisma, your clothes and how you have treated them. A ",
             },
             ruleLink("crime", "bounty"),
             {
@@ -75,6 +70,7 @@
       <ChangeRows changes={data.clothes} />
     </Part>
   {/snippet}
+  {#snippet below()}<Members members={data.members} />{/snippet}
 </Page>
 
 <style>
