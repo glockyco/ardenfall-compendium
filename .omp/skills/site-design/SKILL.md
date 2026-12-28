@@ -1,0 +1,59 @@
+---
+name: site-design
+description: Build or change what the Ardenfall website looks like, such as a page, a list, a card, a picture, a map, an icon or an animation. Use before editing its components or styles.
+---
+
+# Design of the website
+
+Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full). A page has no columns, widths, links, cards, rows or headings of its own. Look at the result at phone and desktop width, beside its siblings.
+
+## Choose the part
+
+| For                                                    | Use                                                     |
+| ------------------------------------------------------ | ------------------------------------------------------- |
+| Columns and the place of the map                       | `Page`, with `isMapMain` where readers come for the map |
+| The top of an item, person or spell                    | `Banner`                                                |
+| The top of a creature                                  | `CreatureHero`                                          |
+| The top of a place, faction or quest                   | `Scene`                                                 |
+| A heading with its part                                | `Part`                                                  |
+| Things that have a page and a picture                  | `Cards`, with `isLarge` for fewer than four             |
+| Any other list                                         | `RowList` with `ListRow`                                |
+| Things that differ in numbers                          | `Table`, with what they share once above it             |
+| Versions of an item or spell with the ways to get them | `Ways`                                                  |
+| The rest of a long list                                | `More`, which says only how much it holds               |
+| A crime or another word that sets a row apart          | `Tag`                                                   |
+| A row's place on the map                               | `Show`                                                  |
+
+## Arrange a page
+
+- Answer first what a reader comes for: the goods of a merchant, how to fight a creature, where to get an item. What the map doesn't help with follows across the page.
+- A card holds the name and one line that the name and picture don't say. Prices, times and conditions stand on the page behind it.
+- A row has its value at the right edge, without dots leading there. The number beside a chest is the chance of that one chest.
+- An item shows its picture or else the symbol of the game, as `lookOf` decides. A quest shows who starts it, as `questLook` decides. Figures stand free before their sun, without a box.
+- Only `ListRow` and `Cards` put a mark on a picture. Marks covered texts wherever a page did it itself.
+- Home and the menu name pages without saying what they contain. A page that few visitors look for belongs in the menu only.
+
+## Style
+
+- Take colours, sizes, spaces and times from the custom properties in [`app.css`](../../../site/src/app.css). `--beam` marks the next thing to click, the place being read about and focus. `--lit` marks what the reader chose, and `--panel` what is under the pointer.
+- Leave the look of links to `app.css`. The header keeps its size and position on every page.
+- Meet WCAG 2.2 AA from 320 to 1920 px, also for text over a picture.
+- Icons that stand together share one style. Compare a new one with its neighbours enlarged.
+- The fonts hold Basic Latin and a few signs, so a name with another letter needs a new subset.
+- Use the site's own name and mark, never the logo of the game or studio or key art that contains it. The footer credits the studio for its pictures.
+- [`brush.ts`](../../../site/scripts/brush.ts) and [`pictures.ts`](../../../site/scripts/pictures.ts) draw the assets. Change the script instead of its output. Home opens on a phone with less than 600 KB.
+
+## Motion
+
+- Animate `transform`, `rotate`, `scale` and `opacity`. Only a fold animates its height.
+- Put movement behind `prefers-reduced-motion: no-preference`, and keep short fades without it. Look at both modes.
+- A map stands still until the reader moves it or asks for something out of sight. Nothing on it fades with time.
+
+## Maps
+
+- [`stage.ts`](../../../site/src/lib/map/stage.ts) carries every map. Give a new one a file beside [`spots.ts`](../../../site/src/lib/map/spots.ts). Draw ground, lines and marks as layers, and only links, buttons and names as HTML.
+- Position everything in game units. Never paint over or invent terrain.
+- Names, marks and lines never cover each other. At rest a map names only the settlements.
+- On a page with text, one finger or a plain wheel over the map scrolls the page. [`gestures.ts`](../../../site/src/lib/map/gestures.ts) does that, so deck.gl's own controller stays off.
+- Keep deck.gl on 9.3. Version 9.4 crashed the graphics process of Steam's overlay browser on Windows, where players read this site. Try a newer one there first.
+- A legend says only what the marks and lines mean.

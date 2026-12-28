@@ -62,13 +62,13 @@ Check a new snapshot against the last accepted one:
 bun run snapshot:check <snapshot folder> --previous <last accepted folder>
 ```
 
-Use `--first` instead of `--previous` when there is no accepted snapshot yet. The command refuses another build of the game and fails on every finding that has no recorded reason. The [pipeline guide](pipeline/AGENTS.md) explains what to do with a finding.
+Use `--first` instead of `--previous` when there is no accepted snapshot yet. The command refuses another build of the game and fails on every finding that has no recorded reason. The [procedure for a new snapshot](.omp/skills/snapshot-update/SKILL.md) explains what to do with a finding.
 
 Keep game assemblies, snapshots and extracted images out of Git.
 
 ## Publish the website
 
-`bun run --cwd site deploy <documents of the beta>` replaces the public website. The documents show that nothing from the closed beta is on it. It takes only the newest commit of `main` on GitHub, after its checks have passed. Add `--dry-run` to see what it would do. It needs the GitHub CLI and Wrangler with a login, `gh auth login` and `bunx wrangler login` in `site/`. The [site guide](site/AGENTS.md) has the rules for a deployment.
+`bun run --cwd site deploy <documents of the beta>` replaces the public website. The documents show that nothing from the closed beta is on it. It takes only the newest commit of `main` on GitHub, after its checks have passed. Add `--dry-run` to see what it would do. It needs the GitHub CLI and Wrangler with a login, `gh auth login` and `bunx wrangler login` in `site/`. The [procedure for a release](.omp/skills/site-release/SKILL.md) has the steps.
 
 ## Change the project
 
