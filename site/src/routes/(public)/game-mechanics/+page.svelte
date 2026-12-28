@@ -2,6 +2,8 @@
   import Head from "#lib/components/Head.svelte";
   import { titled } from "#lib/build.ts";
   import Cards from "#lib/full/Cards.svelte";
+  import { holdHeadings } from "#lib/full/held.svelte.ts";
+  import Overview from "#lib/full/Overview.svelte";
   import Topic from "#lib/full/mechanics/Topic.svelte";
   import Page from "#lib/full/Page.svelte";
   import Scene from "#lib/full/Scene.svelte";
@@ -10,6 +12,10 @@
   import { rulesRoute } from "#lib/site.ts";
 
   const { data } = $props();
+  holdHeadings(
+    () => data.topics.map(({ id, title: name, art }) => ({ id, name, art })),
+    "All of Game Mechanics",
+  );
 </script>
 
 <Head
@@ -41,6 +47,7 @@
   <Title name={title} />
 </Scene>
 <Page {below} />
+<Overview />
 
 <style>
   /* On a phone they are a short way to a rule and not the page itself. */
