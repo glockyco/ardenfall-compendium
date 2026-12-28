@@ -544,7 +544,6 @@ const castItems = list<ShapeOf<CastItem>>(fields(castItem));
 const someone = {
   address: code,
   name: ours,
-  opening: ours,
   places: list(habitat),
   forms: list(form),
   unconfirmed: doubt,
@@ -553,6 +552,14 @@ const someone = {
 export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
   kind: code,
   ...someone,
+  opening: fields({
+    first: ours,
+    others: list(ours),
+    place: placeLink("liesIn"),
+    quests: list(text("quest")),
+    tells: list(ours),
+    tellsRace: value,
+  } as const),
   race: term,
   gender: term,
   age: term,
@@ -606,6 +613,8 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
 export const CREATURE_FIELDS: FieldsOf<CreatureDocument> = {
   kind: code,
   ...someone,
+  opening: ours,
+  isPlaced: value,
   boss: value,
   armor: ours,
   drops: list(fields({ ...castItem, isSure: value, carriers: value } as const)),

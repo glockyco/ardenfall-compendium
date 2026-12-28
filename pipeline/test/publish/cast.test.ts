@@ -1,3 +1,4 @@
+import { textOfOpening } from "../../src/publish/openings.ts";
 import { describe, expect, test } from "bun:test";
 import type {
   AreaShape,
@@ -216,7 +217,7 @@ describe("creatures", () => {
       damageForm: "physical",
       effects: [],
     };
-    const { forms, opening } = creature({
+    const { forms } = creature({
       characters: [wolf("w", { attacks: [attack("SimpleDamageAttack")], wakingBlow })],
       spawners: [bringing("a", "w", 1)],
     });
@@ -226,7 +227,6 @@ describe("creatures", () => {
       ["Waking", 15, 3, "nobody"],
       ["Melee", 10, null, "everybody"],
     ]);
-    expect(opening).toEndWith("one hit does up to 15 damage.");
   });
 
   test("an effect helps the side of the creature when it raises its stats", () => {
@@ -706,7 +706,7 @@ describe("someone whom a quest moves", () => {
     expect(
       site.cast.people[0]?.sells.map(({ conditions }) => conditions.map(({ kind }) => kind)),
     ).toEqual([[]]);
-    expect(site.cast.people[0]?.opening).toBe(
+    expect(textOfOpening(site.cast.people[0]!.opening)).toBe(
       "Trader Bo sells miscellaneous items in Farwatch after you talk to them in Westford.",
     );
     expect(refusals(site, "protected")).toEqual([]);
@@ -955,7 +955,7 @@ describe("someone whom a quest puts somewhere when the game creates it", () => {
     expect(
       page?.places.map(({ place, conditions }) => [place.name, conditions.map(({ text }) => text)]),
     ).toEqual([["Westford", [LATER]]]);
-    expect(page?.opening).toBe(
+    expect(textOfOpening(page!.opening)).toBe(
       'Trader Bo sells miscellaneous items in Westford, but not until the quest "The Long Night" is over.',
     );
     expect(shops(site)).toEqual([["Westford", LATER]]);
@@ -1208,7 +1208,7 @@ describe("the day of a person", () => {
       sleeps("ann", "Ann Example", 0),
       sleeps("bo", "Bo Example", 60),
     ];
-    expect(personPage({ people }, "dock-guard")?.opening).toContain(
+    expect(textOfOpening(personPage({ people }, "dock-guard")!.opening)).toContain(
       "One lives with Ann Example and the other with Bo Example.",
     );
     expect(personPage({ people }, "ann-example")?.home?.others).toEqual([

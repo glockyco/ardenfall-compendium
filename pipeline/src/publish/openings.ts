@@ -1,15 +1,16 @@
 import type {
   Condition,
-  Form,
   Habitat,
   Moment,
   MomentCondition,
   PersonDocument,
+  PersonOpening,
   PersonService,
+  PlaceLink,
 } from "./document.ts";
+import { phraseOf } from "./conditions.ts";
 import { goodsOf } from "./goods.ts";
-import { grouped } from "./numbers.ts";
-import { atPlace, isFloating } from "./at-place.ts";
+import { atPlace, isFloating, isPlaceName } from "./at-place.ts";
 import { capitalized, listed, uncapitalized, withArticle } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
 import { isRole } from "./roles.ts";
@@ -17,17 +18,9 @@ import { isRole } from "./roles.ts";
 interface Someone {
   readonly name: string;
   readonly places: readonly Habitat[];
-  readonly forms: readonly Form[];
 }
 
 const MANY = 3;
-
-/**
- * Less health than any weapon takes with one hit. The field once held a multiplier of about 1 for each kind, and
- * `CharacterStatsController` now reads it as health. The full game still brings in some characters with the old
- * number, and those have no more health than that.
- */
-const FRAIL = 10;
 
 /** The spots by name, or how many there are when naming them all would fill the page. */
 function spotsOf(places: readonly Habitat[]): string {
@@ -61,16 +54,22 @@ const SERVICES: Record<PersonService["kind"], (s: string) => string> = {
   repair: (s) => `repair${s} your things`,
 };
 
-/** What has to have happened before the conditions of a spot hold. */
-const clauseIn = (
+/** What has to have happened before the conditions of a spot hold, with the condition that says so. */
+const momentIn = (
   conditions: readonly Condition[],
   relation: Moment["relation"],
-): string | undefined =>
+): { readonly clause: string; readonly condition: MomentCondition } | undefined =>
   conditions.flatMap((one) =>
-    (one.kind === "later" || one.kind === "quest") && one.moment?.relation === relation
-      ? (one.moment.clause ?? [])
+    (one.kind === "later" || one.kind === "quest") &&
+    one.moment?.relation === relation &&
+    one.moment.clause !== null
+      ? [{ clause: one.moment.clause, condition: one }]
       : [],
   )[0];
+
+/** The whole text of an opening. */
+export const textOfOpening = ({ first, others }: Pick<PersonOpening, "first" | "others">): string =>
+  [`${first}.`, ...others].join(" ");
 
 /** `One lives with Ann and the other with Ben.` */
 function homesOf(housemates: readonly (readonly string[])[], count: number): string {
@@ -98,16 +97,16 @@ export function personOpening(
     readonly housemates: readonly (readonly string[])[];
   },
   { wares, limit, skills, services, quests, rides }: Services,
-): string {
-  const isMoved = ({ conditions }: Habitat) => clauseIn(conditions, "after") !== undefined;
+): PersonOpening {
+  const isMoved = ({ conditions }: Habitat) => momentIn(conditions, "after") !== undefined;
   // Someone whom a quest brings to another spot is still one person.
   const isLater = ({ conditions }: Habitat) => conditions.some(({ kind }) => kind === "later");
   const atStart = places.filter((one) => !isLater(one));
   const first = atStart.length > 0 ? atStart : places.filter((one) => !isMoved(one)).slice(0, 1);
   const moved = places.find(isMoved);
   // Someone whom only a quest brings to the first spot does nothing for a new character.
-  const bringing = atStart.length > 0 ? undefined : clauseIn(first[0]?.conditions ?? [], "until");
-  const later = bringing === undefined ? "" : ` until ${bringing}`;
+  const bringing = atStart.length > 0 ? undefined : momentIn(first[0]?.conditions ?? [], "until");
+  const later = bringing === undefined ? "" : ` until ${bringing.clause}`;
   const where = first.length === 0 ? "" : ` ${spotsOf(first)}`;
   const count = first.reduce((sum, { most }) => sum + most, 0);
 
@@ -124,7 +123,7 @@ export function personOpening(
     sale !== null &&
     limit !== null &&
     limit.moment?.relation !== "after" &&
-    (limit.moment?.relation !== "until" || limit.moment.clause !== bringing);
+    (limit.moment?.relation !== "until" || limit.moment.clause !== bringing?.clause);
   const starting = `start${s} the quest${tasks.length > 1 ? "s" : ""} ${listed(tasks, "and")}`;
   const { subject: they, isPlural } = pronounsOf(count > 1 ? null : gender);
   const who = `${they} ${isPlural ? "trust" : "trusts"}`;
@@ -141,61 +140,88 @@ export function personOpening(
   ];
   // It comes last, so that it doesn't hold for the rest.
   const trust = earned.length > 0 ? ` once ${who} you` : "";
-  const only = isLimited ? `, but only ${uncapitalized(limit.text)}` : "";
+  const only = isLimited ? `, but only ${uncapitalized(phraseOf(limit))}` : "";
+  const facts = (told: readonly MomentCondition[], spots: readonly Habitat[]) => ({
+    place: linkIn(spots),
+    quests: [
+      ...new Set([
+        ...quests.map(({ quest }) => quest),
+        ...told.flatMap((condition) => condition.quests),
+      ]),
+    ],
+    tells: told.map(({ text }) => text),
+  });
+  const limiting = isLimited ? [limit] : [];
   if (count > 1) {
     const all = [...does, ...(isLimited ? [sale] : [])];
     const spots = [...new Set(quests.map((one) => atPlace(one.where)))];
-    return [
-      isRole(name)
-        ? `The ${count === 2 ? "two" : count} people${where} who are called ${name} have no name of their own.`
-        : `There are ${count === 2 ? "two" : count} people called ${name}${where}.`,
-      ...(housemates.length > 0 && housemates.length <= MANY ? [homesOf(housemates, count)] : []),
-      ...(all.length > 0 ? [`They ${listed(all, "and")}${trust}${only || "."}`] : []),
-      // A name that many share says nothing about which of them has the quest.
-      ...(tasks.length > 0
-        ? [`One of them, ${listed(spots, "or")}, starts${starting.slice("start".length)}.`]
-        : []),
-    ].join(" ");
+    const many = count === 2 ? "two" : count;
+    return {
+      ...facts(limiting, first),
+      first: isRole(name)
+        ? `The ${many} people${where} who are called ${name} have no name of their own`
+        : `There are ${many} people called ${name}${where}`,
+      others: [
+        ...(housemates.length > 0 && housemates.length <= MANY ? [homesOf(housemates, count)] : []),
+        ...(all.length > 0 ? [`They ${listed(all, "and")}${trust}${only}.`] : []),
+        // A name that many share says nothing about which of them has the quest.
+        ...(tasks.length > 0
+          ? [`One of them, ${listed(spots, "or")}, starts${starting.slice("start".length)}.`]
+          : []),
+      ],
+      tellsRace: false,
+    };
   }
-  const people = `${age === "Old" ? "old " : ""}${race ?? "person"}`;
   const known = isRole(name) ? `The ${name}` : name;
   const [main, ...others] = does;
-  if (main === undefined && isLimited) return `${known} ${sale}${where}${only}`;
+  if (main === undefined && sale !== null)
+    return {
+      ...facts(limiting, first),
+      first: `${known} ${sale}${where}${only}`,
+      others: [],
+      tellsRace: false,
+    };
+  const told = [...(bringing === undefined ? [] : [bringing.condition]), ...limiting];
   if (main === undefined)
-    return `${known} is ${withArticle(people)}${where}.${later && ` They aren't there${later}.`}`;
-  const after = clauseIn(moved?.conditions ?? [], "after");
+    return {
+      ...facts(told, first),
+      first: `${known} is ${withArticle(`${age === "Old" ? "old " : ""}${race ?? "person"}`)}${where}`,
+      others: later === "" ? [] : [`They aren't there${later}.`],
+      tellsRace: race !== null,
+    };
+  const after = momentIn(moved?.conditions ?? [], "after");
   // Whoever moves to a shop trades only there.
+  const shop = goods === "" ? undefined : moved;
   const there =
-    moved !== undefined && goods !== ""
-      ? ` ${atPlace(moved.place.name)} after ${after}`
+    shop !== undefined && after !== undefined
+      ? ` ${atPlace(shop.place.name)} after ${after.clause}`
       : from === ""
         ? where
         : "";
-  const They = capitalized(they);
-  const shop = isLimited ? ` ${They} also ${isPlural ? "sell" : "sells"} ${goods}${only}` : "";
-  return `${known} ${listed([`${main}${there}`, ...others], "and")}${trust}${later && `, but not${later}`}.${shop}`;
+  return {
+    ...facts(
+      [...told, ...(shop !== undefined && after !== undefined ? [after.condition] : [])],
+      shop === undefined ? first : [shop],
+    ),
+    first: `${known} ${listed([`${main}${there}`, ...others], "and")}${trust}${later && `, but not${later}`}`,
+    others: isLimited
+      ? [`${capitalized(they)} also ${isPlural ? "sell" : "sells"} ${goods}${only}.`]
+      : [],
+    tellsRace: false,
+  };
 }
 
-/** Where a creature lives and how dangerous it is. One that was placed by hand stands in one spot. */
-export function creatureOpening({ name, places, forms }: Someone, isPlaced: boolean): string {
+/** The page of the first place that has a name of its own. "South of Westford" isn't Westford. */
+function linkIn(spots: readonly Habitat[]): PlaceLink | null {
+  const { place } = spots.find((one) => isPlaceName(one.place.name)) ?? spots[0] ?? {};
+  return place === undefined ? null : { kind: "place", name: place.name, address: place.address };
+}
+
+/** Where a creature lives. One that was placed by hand stands in one spot. */
+export function creatureOpening({ name, places }: Someone, isPlaced: boolean): string {
   // Whoever looks for one tries the ground first.
   const byHeight = places.toSorted(
     (a, b) => Number(isFloating(a.place.name)) - Number(isFloating(b.place.name)),
   );
-  const lives = `The ${name} ${isPlaced ? "is" : "lives"} ${spotsOf(byHeight)}.`;
-  if (forms.length === 0) return lives;
-  const range = (numbers: readonly number[]): string => {
-    const [least, most] = [Math.min(...numbers), Math.max(...numbers)];
-    return least === most ? grouped(most) : `${grouped(least)} to ${grouped(most)}`;
-  };
-  const attacks = forms.flatMap((form) => form.attacks);
-  const hardest = Math.max(0, ...attacks.map(({ damage }) => damage ?? 0));
-  const hits = hardest === 0 ? "" : ` does up to ${Math.round(hardest)} damage`;
-  const level = `${lives} It is level ${range(forms.map((form) => form.level))}`;
-  const sturdy = forms.filter(({ health }) => health >= FRAIL);
-  if (sturdy.length === 0)
-    return `${level} and dies to one hit with any weapon.${hits === "" ? "" : ` Its hardest hit${hits}.`}`;
-  const some =
-    sturdy.length === forms.length ? "" : " Some have next to no health and die to one hit.";
-  return `${level} with ${range(sturdy.map(({ health }) => health))} health${hits === "" ? "" : `, and one hit${hits}`}.${some}`;
+  return `The ${name} ${isPlaced ? "is" : "lives"} ${spotsOf(byHeight)}.`;
 }

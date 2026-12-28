@@ -147,13 +147,12 @@ class CastPublisher {
 
   creature(page: CastPage): CreatureDocument {
     const someone = this.#someone(page);
+    const isPlaced = page.appearances.every(({ figure }) => figure.origin.kind === "person");
     return {
       kind: "creature",
       ...someone,
-      opening: creatureOpening(
-        someone,
-        page.appearances.every(({ figure }) => figure.origin.kind === "person"),
-      ),
+      opening: creatureOpening(someone, isPlaced),
+      isPlaced,
       boss: page.appearances.some(({ facts }) => facts.boss),
       armor: armorOf(this.items.context.loaded, someone.forms),
       drops: this.#drops(page.appearances),
@@ -481,7 +480,7 @@ const isMove = (condition: Condition): boolean =>
  * else, which reads there as if they had to be found first.
  */
 function inOwnWords(person: PersonDocument): PersonDocument {
-  const { name, gender, places } = person;
+  const { name, gender, places, opening } = person;
   const isBrought = places.every(({ conditions }) => conditions.some(({ kind }) => kind === "later")); // prettier-ignore
   const them = pronounsOf(gender).object;
   const say = (text: string) =>
@@ -495,7 +494,12 @@ function inOwnWords(person: PersonDocument): PersonDocument {
   });
   return {
     ...person,
-    opening: say(person.opening),
+    opening: {
+      ...opening,
+      first: say(opening.first),
+      others: opening.others.map(say),
+      tells: opening.tells.map(say),
+    },
     places: places.map(told),
     sells: person.sells.map(told),
     priceChanges: person.priceChanges.map((one) => ({ ...one, text: one.text.replace(/\b(talked to|conversations with) them\b/, `$1 ${them}`) })), // prettier-ignore

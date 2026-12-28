@@ -137,7 +137,7 @@ export const placeNames = (places: readonly Habitat[]) =>
 
 /** The first sentence, with links to the places in it. */
 export const openingOf = (
-  { name, opening, places }: PersonDocument | CreatureDocument,
+  { name, opening, places }: Pick<CreatureDocument, "name" | "opening" | "places">,
   others: readonly { name: string; href: string }[] = [],
 ): Piece[] =>
   // Someone can have the name of the place, such as a merchant in a merchant's camp.

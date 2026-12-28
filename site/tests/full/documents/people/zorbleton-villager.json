@@ -43,7 +43,18 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "You can find 4 people with this name in Zorbleton.",
+  "opening": {
+    "first": "You can find 4 people with this name in Zorbleton",
+    "others": [],
+    "place": {
+      "kind": "place",
+      "name": "Zorbleton",
+      "address": "zorbleton"
+    },
+    "quests": [],
+    "tells": [],
+    "tellsRace": false
+  },
   "race": "Marsh Elf",
   "gender": "Female",
   "age": "Adult",

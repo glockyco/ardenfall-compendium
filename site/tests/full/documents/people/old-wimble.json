@@ -83,7 +83,18 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "Old Wimble starts the quest \"The Missing Teapot\" in Zorbleton.",
+  "opening": {
+    "first": "Old Wimble starts the quest \"The Missing Teapot\" in Zorbleton",
+    "others": [],
+    "place": {
+      "kind": "place",
+      "name": "Zorbleton",
+      "address": "zorbleton"
+    },
+    "quests": ["The Missing Teapot"],
+    "tells": [],
+    "tellsRace": false
+  },
   "race": "Marsh Elf",
   "gender": "Male",
   "age": "Old",

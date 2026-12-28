@@ -43,7 +43,18 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "Mirk is a Karu Elf in Bisawa.",
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "Mirk is a Karu Elf in Bisawa",
+    "others": [],
+    "tellsRace": true
+  },
   "race": "Karu Elf",
   "gender": "Male",
   "age": "Adult",

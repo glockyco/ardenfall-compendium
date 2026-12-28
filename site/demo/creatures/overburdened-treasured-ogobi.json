@@ -178,7 +178,8 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "The Overburdened Treasured Ogobi lives on the floating island southeast of Bisawa. It is level 1 with 644 health, and one hit does up to 44 damage.",
+  "opening": "The Overburdened Treasured Ogobi lives on the floating island southeast of Bisawa.",
+  "isPlaced": false,
   "boss": false,
   "armor": null,
   "drops": [

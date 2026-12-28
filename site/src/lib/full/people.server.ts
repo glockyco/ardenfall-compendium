@@ -7,6 +7,7 @@ import type {
   PersonDocument,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
+import { textOfOpening } from "../../../../pipeline/src/publish/openings.ts";
 import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { castUrl, countOf, neededFor, doubtOf, lookOf, isGuard, isSure, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
 import { homesOf, pointsOf, sayingsOf, worldMapOf } from "./creatures.server.ts";
@@ -191,15 +192,18 @@ const questsWith = (person: PersonDocument) =>
     ...questPartsAt(`/people/${person.address}`, new Set()).map(({ name }) => name),
   ]);
 /**
- * The first sentence. Of someone who does nothing else for a player, it also names the quests that they belong to,
+ * The opening with the quests that it names. Of someone who does nothing else for a player, it also tells the quests that they belong to,
  * because that is why a player looks for them.
  */
-function sentenceOf(person: PersonDocument): string {
-  const { opening } = person;
+function openingFor(person: PersonDocument): { text: string; quests: ReadonlySet<string> } {
+  const { first, others, quests } = person.opening;
   const names = [...questsWith(person)];
-  if (countOf(person) > 1 || !/^(?:part|gift|treasure|other)$/.test(purposesOf(person)[0]!) || names.length === 0) return opening; // prettier-ignore
+  if (countOf(person) > 1 || !/^(?:part|gift|treasure|other)$/.test(purposesOf(person)[0]!) || names.length === 0) return { text: textOfOpening(person.opening), quests: new Set(quests) }; // prettier-ignore
   const said = ` and has a part in the quest${names.length > 1 ? "s" : ""} ${and(names.map((name) => `"${name}"`))}`; // prettier-ignore
-  return opening.replace(/\.(?= They aren't there |$)/, `${said}.`);
+  return {
+    text: textOfOpening({ first: `${first}${said}`, others }),
+    quests: new Set([...quests, ...names]),
+  };
 }
 
 function questsOf(person: PersonDocument): QuestRole[] {
@@ -216,12 +220,9 @@ function questsOf(person: PersonDocument): QuestRole[] {
     const starts = quests.filter(({ quest }) => quest === name);
     const sure = starts.filter(isSure);
     const start = sure[0] ?? starts[0];
-    /** The first sentence of the page says it. */
     const role = told.get(name);
-    const isSaid =
-      role === undefined &&
-      / starts the quests? /.test(person.opening) &&
-      person.opening.includes(`"${name}"`);
+    /** The first sentence of the page names every quest that starts with them. */
+    const isSaid = role === undefined && starts.length > 0;
     const doubt = start && doubtOf(start.conditions);
     const given = gives.filter((row) => isSure(row) && isDuring(row, name));
     const taken = takes.filter(({ quest }) => quest === name);
@@ -277,11 +278,12 @@ function questsOf(person: PersonDocument): QuestRole[] {
   });
   // Whose only part is unconfirmed has nothing to tell a player, and a start stands in the first sentence.
   const shown = roles.filter(({ isStart, isSaid, lines, unconfirmed }) => lines.length > 0 || (isStart && (!isSaid || unconfirmed !== undefined))); // prettier-ignore
+  const { quests: named } = openingFor(person);
   const known = new Set([...shown, ...roles.filter(({ isSaid }) => isSaid)].map(({ name }) => name)); // prettier-ignore
   return [
     ...shown,
     ...questPartsAt(`/people/${person.address}`, known)
-      .filter(({ name, text }) => text !== PART || !sentenceOf(person).includes(`"${name}"`))
+      .filter(({ name, text }) => text !== PART || !named.has(name))
       .map(({ text: _, pieces, ...part }) => ({ ...part, isStart: false, lines: [pieces] })),
   ];
 }
@@ -478,9 +480,8 @@ function backdropOf({ address, places, opening }: PersonDocument) {
   const { spot, scene } = photosOf("person", address);
   // They stand in the middle of their own picture, and a band around their head shows them best.
   const own = spot ?? (scene && scene.width > scene.height ? { ...scene, focus: 36 } : undefined);
-  const { place } = places.find(({ place }) => opening.includes(place.name)) ?? places[0] ?? {};
   if (own) return own;
-  const { scene: around } = photosOf("place", place?.address ?? "");
+  const { scene: around } = photosOf("place", (opening.place ?? places[0]?.place)?.address ?? "");
   return around?.sky ? { ...around, focus: 50 + 100 * around.sky } : around;
 }
 
@@ -516,13 +517,7 @@ export function personAt(address: string) {
   const treasures = new Set(treasuresOf(person).map(({ item }) => item.name));
   const day = hoursOf(person);
   /** The first sentence says since when they are there. */
-  const isSaid = (text: string) => {
-    const all = [...person.places, ...person.sells].flatMap(({ conditions }) => conditions);
-    const clause = all.flatMap((one) =>
-      one.text === text ? (clauseOf(one, "until") ?? []) : [],
-    )[0];
-    return person.opening.includes(clause ?? lower(text).replace(/\.$/, ""));
-  };
+  const isSaid = (text: string) => person.opening.tells.includes(text);
   const moves = movesOf(person);
   const [only, ...others] = moves;
   // Beside other places, the row has to keep what tells it apart.
@@ -543,19 +538,13 @@ export function personAt(address: string) {
   const [shop] = homes.filter(({ spots }) => spots.some((spot) => isShop(address, spot)));
   /** Someone who trades only after a move: the page shows both places and points at the shop. */
   const isMoving = shop !== undefined && usually.every(({ spots }) => !spots.some((spot) => isShop(address, spot))); // prettier-ignore
-  if (isMoving) {
-    shop.kind = "shops";
-    const start = homes.find((row) => row !== shop);
-    const they = person.gender === "Male" ? "he" : person.gender === "Female" ? "she" : "they";
-    if (start && /^Once you talk to /.test(shop.name))
-      start.lines = [...start.lines, [{ text: `Talk to ${person.gender === "Male" ? "him" : person.gender === "Female" ? "her" : "them"} here first. Then ${they} open${they === "they" ? "" : "s"} the shop.` }]]; // prettier-ignore
-  }
+  if (isMoving) shop.kind = "shops";
   return {
     address,
     name,
     /** Such as `Old Marsh Elf`, unless the first sentence says it. */
-    kind: countOf(person) > 1 || person.opening.includes(person.race ?? "") ? null : [person.age === "Old" ? "Old" : null, person.race].filter(Boolean).join(" ") || null, // prettier-ignore
-    opening: openingOf({ ...person, opening: sentenceOf(person) }, [
+    kind: countOf(person) > 1 || person.race === null || person.opening.tellsRace ? null : [person.age === "Old" ? "Old" : null, person.race].filter(Boolean).join(" "), // prettier-ignore
+    opening: openingOf({ ...person, opening: openingFor(person).text }, [
       // A quest without a page leads to whoever starts it, which can be this page.
       ...[...questsWith(person)]
         .flatMap(questNamed)

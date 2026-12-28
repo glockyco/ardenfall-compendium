@@ -43,7 +43,18 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "Hermit Yogek sells potions and throwing potions in Sinang Hollow.",
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Sinang Hollow",
+      "address": "sinang-hollow"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "Hermit Yogek sells potions and throwing potions in Sinang Hollow",
+    "others": [],
+    "tellsRace": false
+  },
   "race": "Karu Elf",
   "gender": "Male",
   "age": "Old",

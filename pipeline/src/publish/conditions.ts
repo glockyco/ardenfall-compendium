@@ -76,23 +76,24 @@ export function momentCondition(
   during: string | null,
   { short, quests, people }: Named,
 ): MomentCondition {
-  const text = textAt(moment, during);
+  const text = `${phraseOf({ moment, during })}.`;
   return { ...UNNAMED, kind, text, short, quests, people, moment, during };
 }
 
-function textAt(moment: Moment | null, during: string | null): string {
-  if (moment === null) return `During the quest "${during}".`;
+/** The sentence of a moment without its full stop, for one that goes on around it. */
+export function phraseOf({ moment, during }: Pick<MomentCondition, "moment" | "during">): string {
+  if (moment === null) return `During the quest "${during}"`;
   const { relation, clause } = moment;
-  if (clause === null) return "Not there at the start of the game.";
+  if (clause === null) return "Not there at the start of the game";
   switch (relation) {
     case "until":
-      return `Not there until ${clause}.`;
+      return `Not there until ${clause}`;
     case "after":
-      return `Moves here after ${clause}.`;
+      return `Moves here after ${clause}`;
     case "once":
-      return during === null ? `Once ${clause}.` : `During the quest "${during}", once ${clause}.`;
+      return during === null ? `Once ${clause}` : `During the quest "${during}", once ${clause}`;
     case "sale":
-      return `For sale ${clause}.`;
+      return `For sale ${clause}`;
   }
 }
 

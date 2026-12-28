@@ -83,7 +83,20 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "Gekki sells jewelry, slates, potions and more in Sinang Hollow after you talk to him on the beach where you start.",
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Sinang Hollow",
+      "address": "sinang-hollow"
+    },
+    "quests": [],
+    "tells": [
+      "Moves here after you talk to him on the beach where you start."
+    ],
+    "first": "Gekki sells jewelry, slates, potions and more in Sinang Hollow after you talk to him on the beach where you start",
+    "others": [],
+    "tellsRace": false
+  },
   "race": "Karu Elf",
   "gender": "Male",
   "age": "Adult",

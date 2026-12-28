@@ -43,7 +43,20 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "Chasa starts the quest \"A Lantern for the Sea\" in Bisawa and rents you a bed once she trusts you.",
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "quests": [
+      "A Lantern for the Sea"
+    ],
+    "tells": [],
+    "first": "Chasa starts the quest \"A Lantern for the Sea\" in Bisawa and rents you a bed once she trusts you",
+    "others": [],
+    "tellsRace": false
+  },
   "race": "Karu Elf",
   "gender": "Female",
   "age": "Old",

@@ -99,7 +99,8 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "The Niko lives in Bubbledew Cavern. It is level 4 with 358 health, and one hit does up to 28 damage.",
+  "opening": "The Niko lives in Bubbledew Cavern.",
+  "isPlaced": false,
   "boss": false,
   "armor": null,
   "drops": [

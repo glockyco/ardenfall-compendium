@@ -43,7 +43,18 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "Delver Nisa is an old Karu Elf in Bisawa.",
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "Delver Nisa is an old Karu Elf in Bisawa",
+    "others": [],
+    "tellsRace": true
+  },
   "race": "Karu Elf",
   "gender": "Female",
   "age": "Old",

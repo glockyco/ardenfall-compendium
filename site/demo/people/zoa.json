@@ -43,7 +43,18 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "Zoa heals you in Bisawa.",
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "Zoa heals you in Bisawa",
+    "others": [],
+    "tellsRace": false
+  },
   "race": "Karu Elf",
   "gender": "Male",
   "age": "Adult",

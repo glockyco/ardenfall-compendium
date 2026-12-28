@@ -223,7 +223,8 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "The Lyken lives in Katsowa Coastal Cavern, in Sinang Hollow and in Bubbledew Cavern. It is level 1 to 4 with 194 to 318 health, and one hit does up to 25 damage.",
+  "opening": "The Lyken lives in Katsowa Coastal Cavern, in Sinang Hollow and in Bubbledew Cavern.",
+  "isPlaced": false,
   "boss": false,
   "armor": null,
   "drops": [

@@ -712,8 +712,6 @@ interface CastDocument {
   /** Readable, such as `red-ogobi`. It is unique within the kind. */
   readonly address: string;
   readonly name: string;
-  /** The first sentence of the page: who they are and where, or how dangerous. */
-  readonly opening: string;
   readonly places: readonly Habitat[];
   /** From the lowest level to the highest. */
   readonly forms: readonly Form[];
@@ -721,8 +719,24 @@ interface CastDocument {
   readonly unconfirmed: string | null;
 }
 
+/** The first sentences of the page of someone: what they do for a player and where, or who they are. */
+export interface PersonOpening {
+  /** The first one without its full stop, because a page can go on with what else is true of them. */
+  readonly first: string;
+  readonly others: readonly string[];
+  /** The place that it names first, or a spot near one when it names no place itself. */
+  readonly place: PlaceLink | null;
+  /** The quests that it names. */
+  readonly quests: readonly string[];
+  /** The texts of the conditions that it tells. */
+  readonly tells: readonly string[];
+  /** Whether it tells the race. */
+  readonly tellsRace: boolean;
+}
+
 export interface PersonDocument extends CastDocument {
   readonly kind: "person";
+  readonly opening: PersonOpening;
   readonly race: string | null;
   readonly gender: string | null;
   readonly age: string | null;
@@ -866,6 +880,10 @@ export interface Rest {
 
 export interface CreatureDocument extends CastDocument {
   readonly kind: "creature";
+  /** The first sentence of the page: where it lives. */
+  readonly opening: string;
+  /** Whether all of them were placed by hand, such as for a quest. */
+  readonly isPlaced: boolean;
   readonly rest: Rest;
   readonly boss: boolean;
   /** What its armor does to the hits of a player, over all its forms. Null without armor. */

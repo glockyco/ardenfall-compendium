@@ -1,7 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { duringQuest, momentCondition } from "../../src/publish/conditions.ts";
-import type { Form, Habitat, Moment } from "../../src/publish/document.ts";
-import { creatureOpening, personOpening, type Services } from "../../src/publish/openings.ts";
+import type { Habitat, Moment } from "../../src/publish/document.ts";
+import {
+  creatureOpening,
+  personOpening,
+  type Services,
+  textOfOpening,
+} from "../../src/publish/openings.ts";
 import { floors, itemRef, item } from "../snapshot/support.ts";
 import { at, door, lock, placed, placePage, portal, village } from "./support.ts";
 import { UNNAMED } from "../../src/publish/unnamed.ts";
@@ -13,7 +18,7 @@ const laterWith = (relation: Moment["relation"], clause: string | null) =>
 const NOBODY = { race: null, gender: null, age: null, housemates: [] };
 
 describe("the first sentence of a person", () => {
-  const ann = { name: "Ann", places: [lives("Westford")], forms: [] };
+  const ann = { name: "Ann", places: [lives("Westford")] };
   const nothing: Services = {
     wares: [],
     limit: null,
@@ -25,12 +30,11 @@ describe("the first sentence of a person", () => {
   const starts = (quest: string, where = "Westford") => ({ quest, where });
   const to = (name: string) => ({ to: { name } }) as unknown as Services["rides"][number];
   const says = (services: Partial<Services>, places = ann.places) =>
-    personOpening({ ...ann, places }, NOBODY, { ...nothing, ...services });
+    textOfOpening(personOpening({ ...ann, places }, NOBODY, { ...nothing, ...services }));
 
   test("says who someone is who does nothing for a player", () => {
-    expect(personOpening(ann, { ...NOBODY, race: "Hill Elf", age: "Old" }, nothing)).toBe(
-      "Ann is an old Hill Elf in Westford.",
-    );
+    const opening = personOpening(ann, { ...NOBODY, race: "Hill Elf", age: "Old" }, nothing);
+    expect(textOfOpening(opening)).toBe("Ann is an old Hill Elf in Westford.");
   });
 
   test("says what someone does, and the rest of a stock only when there is nothing else", () => {
@@ -69,10 +73,12 @@ describe("the first sentence of a person", () => {
 
   test("people who are only called by what they are have no name, but homes", () => {
     const guards = (most: number, housemates: string[][] = []) =>
-      personOpening(
-        { name: "Dock Guard", places: [lives("Westford", { most })], forms: [] },
-        { ...NOBODY, race: "Hill Elf", housemates },
-        nothing,
+      textOfOpening(
+        personOpening(
+          { name: "Dock Guard", places: [lives("Westford", { most })] },
+          { ...NOBODY, race: "Hill Elf", housemates },
+          nothing,
+        ),
       );
     expect(guards(1)).toBe("The Dock Guard is a Hill Elf in Westford.");
     expect(guards(2, [["Ann"], ["Ben", "Cleo"]])).toBe(
@@ -97,7 +103,7 @@ describe("what the first sentence of a person promises", () => {
     rides: [],
   };
   const says = (services: Partial<Services>, places = [lives("Westford")]) =>
-    personOpening({ name: "Ann", places, forms: [] }, { ...NOBODY, gender: "Female" }, { ...nothing, ...services }); // prettier-ignore
+    textOfOpening(personOpening({ name: "Ann", places }, { ...NOBODY, gender: "Female" }, { ...nothing, ...services })); // prettier-ignore
   const during = duringQuest("Light the Lamp");
 
   test("a shop that opens for a quest only isn't promised to everyone", () => {
@@ -146,43 +152,59 @@ describe("what the first sentence of a person promises", () => {
   });
 });
 
-describe("the first sentence of a creature", () => {
-  const form = (level: number, health: number, damage: number, headDamage: number | null) =>
-    ({ level, health, attacks: [{ damage, headDamage }] }) as unknown as Form;
+describe("what an opening knows about itself", () => {
+  const nothing: Services = {
+    wares: [],
+    limit: null,
+    skills: [],
+    services: [],
+    quests: [],
+    rides: [],
+  };
+  const over = momentCondition("later", { relation: "until", clause: 'the quest "Light the Lamp" is over' }, null, { ...UNNAMED, short: "Later", quests: ["Light the Lamp"] }); // prettier-ignore
+  const opens = (places: Habitat[], services: Partial<Services> = {}) =>
+    personOpening({ name: "Ann", places }, { ...NOBODY, race: "Hill Elf" }, { ...nothing, ...services }); // prettier-ignore
 
-  test("tells the range of all its forms and the hardest hit, not counting the head", () => {
-    const places = ["Westford", "Farwatch", "Old Hut", "Lost Cellar"].map((name) => lives(name));
-    const forms = [form(1, 40, 10, null), form(4, 1200, 20, 41)];
-    expect(creatureOpening({ name: "Grey Wolf", places, forms }, false)).toBe(
-      "The Grey Wolf lives in Westford, in Farwatch, in Old Hut and in Lost Cellar. It is level 1 to 4 with 40 to 1,200 health, and one hit does up to 20 damage.",
-    );
+  test("who does nothing for a player is told by race, place and the quest that brings them", () => {
+    const opening = opens([lives("Westford", { conditions: [over] })]);
+    expect(opening).toMatchObject({
+      first: "Ann is a Hill Elf in Westford",
+      others: ['They aren\'t there until the quest "Light the Lamp" is over.'],
+      place: { name: "Westford" },
+      quests: ["Light the Lamp"],
+      tells: [over.text],
+      tellsRace: true,
+    });
   });
 
+  test("a merchant who moves is told by the shop, and one beside other spots by the place itself", () => {
+    const later = laterWith("after", "you talk to them in Westford");
+    const moving = [lives("Westford"), lives("Farwatch", { conditions: [later] })];
+    expect(opens(moving, { wares: ["Food"] })).toMatchObject({
+      place: { name: "Farwatch" },
+      tells: [later.text],
+      tellsRace: false,
+    });
+    expect(opens([lives("Near Old Hut"), lives("Farwatch")]).place?.name).toBe("Farwatch");
+  });
+
+  test("the start of a quest is one that it names", () => {
+    const quests = [{ quest: "Light the Lamp", where: "Westford" }];
+    expect(opens([lives("Westford")], { quests }).quests).toEqual(["Light the Lamp"]);
+  });
+});
+
+describe("the first sentence of a creature", () => {
   test("names the ground before an island in the sky", () => {
     const places = [lives("Floating island north of Westford"), lives("Farwatch")];
-    expect(creatureOpening({ name: "Grey Wolf", places, forms: [] }, false)).toBe(
+    expect(creatureOpening({ name: "Grey Wolf", places }, false)).toBe(
       "The Grey Wolf lives in Farwatch and on the floating island north of Westford.",
     );
   });
 
-  test("says of those with next to no health that they die to one hit", () => {
-    const places = [lives("Westford")];
-    const frail = form(9, 1, 2, null);
-    const opening = (forms: readonly Form[]) =>
-      creatureOpening({ name: "Grey Wolf", places, forms }, false);
-    expect(opening([frail])).toBe(
-      "The Grey Wolf lives in Westford. It is level 9 and dies to one hit with any weapon. Its hardest hit does up to 2 damage.",
-    );
-    expect(opening([form(1, 40, 10, null), frail])).toBe(
-      "The Grey Wolf lives in Westford. It is level 1 to 9 with 40 health, and one hit does up to 10 damage. Some have next to no health and die to one hit.",
-    );
-  });
-
-  test("one that was placed by hand is in its spot, and one without attacks of its own has no hit", () => {
-    const forms = [{ level: 2, health: 50, attacks: [] } as unknown as Form];
-    const places = [lives("Westford")];
-    expect(creatureOpening({ name: "Old Bear", places, forms }, true)).toBe(
-      "The Old Bear is in Westford. It is level 2 with 50 health.",
+  test("one that was placed by hand is in its spot", () => {
+    expect(creatureOpening({ name: "Old Bear", places: [lives("Westford")] }, true)).toBe(
+      "The Old Bear is in Westford.",
     );
   });
 });

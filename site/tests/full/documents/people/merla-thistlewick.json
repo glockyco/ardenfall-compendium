@@ -43,7 +43,18 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "Merla Thistlewick sells potions and weapons in Zorbleton.",
+  "opening": {
+    "first": "Merla Thistlewick sells potions and weapons in Zorbleton",
+    "others": [],
+    "place": {
+      "kind": "place",
+      "name": "Zorbleton",
+      "address": "zorbleton"
+    },
+    "quests": [],
+    "tells": [],
+    "tellsRace": false
+  },
   "race": "Marsh Elf",
   "gender": "Female",
   "age": "Adult",
@@ -346,7 +357,12 @@
         }
       ]
     },
-    "others": [{ "name": "Old Wimble", "called": "Old Wimble" }],
+    "others": [
+      {
+        "name": "Old Wimble",
+        "called": "Old Wimble"
+      }
+    ],
     "empty": [
       {
         "from": 7,

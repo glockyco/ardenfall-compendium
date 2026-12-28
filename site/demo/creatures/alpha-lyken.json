@@ -99,7 +99,8 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "The Alpha Lyken lives in Bubbledew Cavern. It is level 4 with 634 health, and one hit does up to 29 damage.",
+  "opening": "The Alpha Lyken lives in Bubbledew Cavern.",
+  "isPlaced": false,
   "boss": false,
   "armor": null,
   "drops": [

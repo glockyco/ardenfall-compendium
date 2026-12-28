@@ -227,7 +227,7 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "The Snorfblatt lives in Zorbleton Cellar and Quaggy End. It is level 2 to 5 with 40 to 90 health, and one hit does up to 24 damage.",
+  "opening": "The Snorfblatt lives in Zorbleton Cellar and Quaggy End.",
   "boss": false,
   "armor": "Weapon hits of 9 damage and spells of 3 damage lose half to its defense. Stronger ones lose less.",
   "drops": [
@@ -373,5 +373,6 @@
     "does": "sleeps",
     "wakes": 3,
     "sees": 20
-  }
+  },
+  "isPlaced": false
 }

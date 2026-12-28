@@ -45,7 +45,18 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "The Wounded Looter is a Karu Elf in Katsowa Coastal Cavern.",
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Katsowa Coastal Cavern",
+      "address": "katsowa-coastal-cavern"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "The Wounded Looter is a Karu Elf in Katsowa Coastal Cavern",
+    "others": [],
+    "tellsRace": true
+  },
   "race": "Karu Elf",
   "gender": "Male",
   "age": "Adult",

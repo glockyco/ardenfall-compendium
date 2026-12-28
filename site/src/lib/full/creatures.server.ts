@@ -149,12 +149,11 @@ function adviceOf(creature: CreatureDocument): string[] {
   const waking = attacks.find(({ kind }) => kind === "Waking");
   const { does, wakes, sees } = creature.rest;
   const blow = waking ? ` When it wakes up, it damages everyone within ${waking.range} m.` : "";
-  /** One that was placed by hand, such as for a quest, can be stuck or tied to its scene. */
-  const isWild = !creature.opening.startsWith(`The ${creature.name} is `);
   if (does === "sleeps")
     lines.push(`It sleeps until you hit it or ${wakes === null ? "come close" : `come within ${wakes} m`}, and crouching doesn't help.${blow}`); // prettier-ignore
   else if (waking) lines.push(`Some of them sleep until something disturbs them.${blow}`);
-  if (isWild && sees !== null)
+  // One that was placed by hand can be stuck or tied to its scene.
+  if (!creature.isPlaced && sees !== null)
     lines.push(
       does === "stands"
         ? `It can see you from up to ${sees} m away, and it stops chasing you once you are farther away than that.`
@@ -538,8 +537,7 @@ export function creatureAt(address: string) {
   return {
     address,
     name: creature.name,
-    // The answers beside the picture tell its level and strength.
-    opening: openingOf({ ...creature, opening: creature.opening.replace(/ It is level .*$/, "") }),
+    opening: openingOf(creature),
     unconfirmed: creature.unconfirmed,
     /** The whole creature in front of nothing. */
     figure,

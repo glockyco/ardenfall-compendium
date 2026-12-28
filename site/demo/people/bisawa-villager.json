@@ -49,7 +49,20 @@
     }
   ],
   "unconfirmed": null,
-  "opening": "The two people in Bisawa who are called Bisawa Villager have no name of their own. One lives with Hiamo and the other with Zoa.",
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Bisawa",
+      "address": "bisawa"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "The two people in Bisawa who are called Bisawa Villager have no name of their own",
+    "others": [
+      "One lives with Hiamo and the other with Zoa."
+    ],
+    "tellsRace": false
+  },
   "race": "Karu Elf",
   "gender": "Male",
   "age": "Adult",
