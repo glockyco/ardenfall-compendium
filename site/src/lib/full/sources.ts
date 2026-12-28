@@ -193,6 +193,17 @@ export function worth(source: Source): { value: string; note: string | null } {
   return { value: odds(chance.any), note: null };
 }
 
+/** What a player gets at one spot of a row. Where several things share a spot, only their sum is known. */
+export const amountHere = ({
+  kind,
+  count,
+  amount,
+  spots,
+}: Pick<Source, "amount" | "count" | "kind" | "spots">): Range =>
+  /^(?:lying|plant)$/.test(kind) && count !== spots.length
+    ? { from: count * amount.from, to: count * amount.to }
+    : amount;
+
 /** The chance that at least one of several has it. */
 export const TOGETHER = "chance together";
 /** What stands beside the place in a row: how many there are, the price or the chance. */

@@ -659,8 +659,9 @@ function rowsOf(
       place?.address,
       place?.region,
       find.odds.chance >= CERTAIN,
-      // Each of the things that lie in a row holds the same, so that the row can say how many there are.
-      find.kind === "lying" ? find.odds.max : null,
+      // Each of the things in a row gives the same, so that the amount of the row holds for every spot.
+      find.odds.least,
+      find.odds.max,
       find.price,
       find.doors,
       find.conditions,

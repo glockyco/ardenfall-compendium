@@ -6,7 +6,7 @@ import type {
   PlainCondition,
   TakeCondition,
 } from "../../pipeline/src/publish/document.ts";
-import { crimeOf, eachValueOf, easiest, holdersOf, leftOut, odds, rankOf, type Source, surelyIn, thereOf, togetherOf, valueOf, worth } from "../src/lib/full/sources.ts"; // prettier-ignore
+import { amountHere, crimeOf, eachValueOf, easiest, holdersOf, leftOut, odds, rankOf, type Source, surelyIn, thereOf, togetherOf, valueOf, worth } from "../src/lib/full/sources.ts"; // prettier-ignore
 
 const condition = (kind: PlainCondition["kind"], short: string): PlainCondition => ({ kind, text: `${short}.`, short, items: [], factions: [], quests: [], people: [] }); // prettier-ignore
 const taken = (kind: TakeCondition["kind"], short: string): TakeCondition => ({ ...condition("theft", short), kind, isInPockets: false, isWorn: false }); // prettier-ignore
@@ -53,6 +53,14 @@ test("a row that names several chests has the chance of one of them, and a sente
   expect(eachValueOf(source({ chance: share(0.04) }))).toEqual({ value: "4%", unit: "chance" });
   expect(togetherOf(0.08)).toContain("an 8% chance ");
   expect(togetherOf(0.004)).toContain("a chance of under 1% ");
+});
+
+test("one spot of a row gives what one of them holds, and only things in a heap count together", () => {
+  const spots = [1, 2, 3].map((x) => ({ map: "world" as const, x, y: 0, z: 0 }));
+  const amount = { from: 30, to: 60 };
+  for (const kind of ["container", "lying", "plant"] as const)
+    expect(amountHere(source({ kind, spots, count: 3, amount }))).toEqual(amount);
+  expect(amountHere(source({ kind: "lying", spots, count: 5 }))).toEqual({ from: 5, to: 5 });
 });
 
 test("only what no condition tells gets a sentence of its own about how often it is there", () => {

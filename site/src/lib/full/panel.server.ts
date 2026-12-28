@@ -8,7 +8,7 @@ import type {
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
 import { people } from "./documents.server.ts";
-import { clauseOf, isTaking, isTimed, money, valueOf } from "./sources.ts";
+import { amountHere, clauseOf, isTaking, isTimed, money, range, valueOf } from "./sources.ts";
 import { and, atPlace, capitalized, lower } from "./words.ts";
 
 const pronoun = ({ gender }: Pick<PersonDocument, "gender">) =>
@@ -62,18 +62,24 @@ export const needs = (conditions: readonly Condition[], page: CastLink | null): 
     (line) => line !== null,
   );
 
-/** What a source gives and what a player has to do for it. */
-export function getHere(source: Source): string[] {
+/**
+ * What a source gives and what a player has to do for it: at one of its spots, or at the entrance of the place, where
+ * one mark stands for all of them.
+ */
+export function getHere(source: Source, isEntrance = false): string[] {
   const { kind, from, count, chance, conditions, page } = source;
-  const { many, value } = valueOf(source);
+  const { value } = valueOf(source);
   const isSure = chance.kind === "certain";
-  const { from: least, to: most } = source.amount;
-  const all = isSure ? (many ?? "it") : most > 1 ? (least === most ? `${most}` : `${least} to ${most}`) : "it"; // prettier-ignore
+  const manyOf = (amount: Source["amount"]) => (amount.to > 1 ? range(amount) : undefined);
+  const all = manyOf(source.amount) ?? "it";
+  const many = isEntrance ? valueOf(source).many : manyOf(amountHere(source));
   const canRob = conditions.some((one) => isTaking(one) && one.isInPockets);
   /** With luck, or for several together. */
   const by = (does: string) =>
     isSure
-      ? `Always ${does} ${all}.`
+      ? isEntrance && count > 1
+        ? `Each of the ${count} always ${does} ${all}.`
+        : `Always ${does} ${all}.`
       : count > 1
         ? `There's a ${value} chance that at least one of the ${count} ${does} it.`
         : `${capitalized(does)} ${all} with a ${value} chance.`;

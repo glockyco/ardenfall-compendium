@@ -140,6 +140,10 @@ function placesOf(sources: readonly Source[], isStart = true): Piece[] {
   }).concat(rest > 0 ? [{ text: ` and ${rest} more places` }] : []); // prettier-ignore
 }
 
+/** Containers of one name as one, since `Chest (2) and Chest` says less than `Chest (3)`. */
+const alike = (sources: readonly Source[]): Source[] =>
+  [...Map.groupBy(sources, ({ from }) => from).values()].map((same) => ({ ...same[0]!, count: same.reduce((sum, { count }) => sum + count, 0) })); // prettier-ignore
+
 /** All containers of a place as a row. Those with the same chance stand together. */
 function holdersRow(way: Way, id: string, said: ReadonlySet<string>, isFolded: boolean): SourceRow {
   const [first] = way;
@@ -149,7 +153,7 @@ function holdersRow(way: Way, id: string, said: ReadonlySet<string>, isFolded: b
   const spots = way.flatMap((source) => rowOf(source, id, { said, isFolded }).spots);
   const house = insideOf({ ...first, spots: way.flatMap((source) => source.spots) });
   const namesOf = (sources: readonly Source[]) =>
-    [and(sources.map(giver)), ...(house ? [house] : [])].join(" ");
+    [and(alike(sources).map(giver)), ...(house ? [house] : [])].join(" ");
   if (isSteady(first)) {
     const sum = (end: "from" | "to") =>
       way.reduce((total, { count, amount }) => total + count * amount[end], 0);
