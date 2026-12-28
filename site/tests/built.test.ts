@@ -23,6 +23,7 @@ import type { SearchIndex } from "../src/lib/full/search.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
 import { origin } from "../src/lib/site.ts";
 import { islandsPath } from "../src/lib/guide/islands.ts";
+import { islandFlight } from "../src/lib/guide/items.ts";
 
 const site = join(import.meta.dirname, "..");
 const documents = join(site, "tests/full/documents");
@@ -256,6 +257,19 @@ test("what lies on a floating island leads to the part of the page about that is
   }
   expect(parts.size).toBeGreaterThan(1);
   for (const part of parts) expect(islands).toContain(`id="${part}"`);
+});
+
+test("a page whose rows ask a player to fly says once how", async () => {
+  // A link in a sentence would take the spaces around it.
+  const lettersOf = (text: string) => saidIn(text).replace(/[|\s]/g, "");
+  let told = 0;
+  for (const [path, html] of await pagesOf(publicSite)) {
+    if (!/^\/(?:items|spells)\/./.test(path)) continue;
+    const isAsked = html.includes(`href="${islandsPath}#up"`);
+    if (isAsked) told++;
+    if (isAsked) expect(lettersOf(html).split(lettersOf(islandFlight)), path).toHaveLength(2);
+  }
+  expect(told).toBeGreaterThan(1);
 });
 
 test("a place that has a picture shows it wherever a list or the search leads there", async () => {

@@ -265,14 +265,16 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
   const rows = sources.map((source) => rowOf(source, id, { said, isFolded: false }));
   const honest = sources.filter((source) => !isTheft(source));
   const open = honest.length > 0 ? honest : sources;
-  /** Each place counts as a whole, as in its own row. The first one has the best chance. */
-  const wholes = [...Map.groupBy(open, placeKey).values()]
-    .map(([own]) => wholeOf(own!, sources))
-    .toSorted((a, b) => shareOf(b) - shareOf(a));
-  const [best, ...others] = wholes as [Source, ...Source[]];
-  const value = odds(Math.min(shareOf(best), 0.99));
-  const stolen = [...Map.groupBy(sources, placeKey).values()].map((own) => shareOf({ ...own[0]!, chance: chanceIn(own) })); // prettier-ignore
-  const isBetterStolen = honest.length > 0 && odds(Math.max(...stolen)) !== odds(shareOf(best));
+  const told = (source: Source) => odds(Math.min(shareOf(source), 0.99));
+  /** Each place counts as a whole, as in its own row, without what belongs to someone where it has anything else. */
+  const wholesOf = (some: readonly Source[]) => [...Map.groupBy(some, placeKey).values()].map(([own]) => wholeOf(own!, sources)); // prettier-ignore
+  const fair = wholesOf(open);
+  const value = told(fair.reduce((most, one) => (shareOf(one) > shareOf(most) ? one : most)));
+  // Of places with the same chance, the first one takes the least effort.
+  const best = fair.find((source) => told(source) === value)!;
+  const stolen = Map.groupBy(sources, placeKey).values().map((own) => shareOf({ ...best, chance: chanceIn(own) })); // prettier-ignore
+  const isBetterStolen = odds(Math.min(Math.max(...stolen), 0.99)) !== value;
+  const places = isBetterStolen ? fair : wholesOf(sources);
   const counts = new Map<string, number>();
   for (const { from, count } of sources) counts.set(from!, (counts.get(from!) ?? 0) + count);
   const kinds = [...counts]
@@ -282,17 +284,14 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
   const { place } = best;
   const doubt = best.conditions.find(({ kind }) => kind === "unconfirmed");
   const what = holdersOf(holdersAt(open.find((source) => placeKey(source) === placeKey(best))!, sources)); // prettier-ignore
-  const less = others.filter((other) => odds(shareOf(other)) !== odds(shareOf(best))).length;
-  const alike = others.length - less;
+  const alike = places.filter((source) => told(source) === value).length;
+  const less = places.length - alike;
+  // One place stands for all with its chance. The others have less.
   const where =
-    others.length === 0 || less > 0
+    alike === 1
       ? what.charAt(0).toUpperCase() + what.slice(1)
-      : `In each of ${wholes.length} places, such as ${what}`;
-  const elsewhere = [
-    ...(less > 0 && alike > 0 ? [`the same in ${alike} other${alike === 1 ? "" : "s"}`] : []),
-    ...(less > 0 ? [`less in ${less} other place${less === 1 ? "" : "s"}`] : []),
-  ];
-  const after = [...(isBetterStolen ? [" without stealing"] : []), ...elsewhere.map((text) => `, ${text}`), "."].join(""); // prettier-ignore
+      : `In ${less > 0 ? `${alike} of ${places.length}` : `each of ${alike}`} places, such as ${what}`;
+  const after = `${isBetterStolen ? " without stealing" : ""}${alike === 1 && less > 0 ? `, less in ${less} other place${less === 1 ? "" : "s"}` : ""}.`; // prettier-ignore
   return {
     id,
     name: names.charAt(0).toUpperCase() + names.slice(1),
