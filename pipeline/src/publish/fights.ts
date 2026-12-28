@@ -8,11 +8,12 @@ import type {
   WakingBlow,
 } from "../../../contract/generated/snapshot.ts";
 import type { Fighter } from "../rules/game.ts";
-import { dealtWith, nameWith } from "../rules/starting-effects.ts";
+import { dealtWith, nameWith, strengthens } from "../rules/starting-effects.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
-import type { Appearance } from "./cast.ts";
+import type { Appearance, Cast } from "./cast.ts";
 import type { AttackEffect, AttackRow, Form, Link, Shooting, SummonedForm } from "./document.ts";
 import { listed, percent, rounded, shownText } from "./text.ts";
+import type { World } from "./world.ts";
 
 /** Null for what uses an item, calls others or only shows something. */
 const KINDS: Record<string, AttackRow["kind"] | null> = {
@@ -44,6 +45,8 @@ function kindOf({ gameClass }: Attack): AttackRow["kind"] | null {
 export interface FightContext {
   readonly loaded: LoadedSnapshot;
   readonly link: (itemId: string) => Link | null;
+  readonly cast: Pick<Cast, "appearances">;
+  readonly world: Pick<World, "link">;
 }
 
 const known = new WeakMap<readonly Appearance[], ReadonlyMap<Appearance, Form>>();
@@ -140,6 +143,7 @@ function formOf(context: FightContext, appearance: Appearance): Form {
     rules.fighter(characterId, facts, level),
     effects,
   );
+  const attacks = facts.attacks.filter((attack) => isUsed(context, appearance, attack));
   // A tenth of a point is nothing to a player.
   const armor = (value: number) => (Math.round(value) === 0 ? null : rounded(value));
   return {
@@ -151,7 +155,7 @@ function formOf(context: FightContext, appearance: Appearance): Form {
     magicArmor: armor(magicArmor),
     experience: facts.experienceOnKill,
     attacks: [
-      ...attackRows(loaded, facts, damage, level),
+      ...attackRows(loaded, attacks, facts.humanoid, damage, level),
       ...wakingRow(loaded, facts.wakingBlow, wakingDamage, level),
     ].sort((a, b) => (b.damage ?? 0) - (a.damage ?? 0)),
     resistances: facts.resistances.flatMap((resistance) => {
@@ -181,6 +185,22 @@ function hitting(
     },
     wakingDamage: wakingDamage === null ? null : wakingDamage * left({ damageType: null }),
   };
+}
+
+/** An attack that strengthens others needs someone near for whom it is. */
+function isUsed(
+  { loaded: { rows }, cast, world }: FightContext,
+  { figure, position }: Appearance,
+  { assetName, effects }: Attack,
+): boolean {
+  const isHelp = effects.some(({ effect }) => raisesStats(rows.effect.get(effect.id)));
+  if (!isHelp || strengthens(rows, assetName, figure.characterId)) return true;
+  const { address } = world.link(position);
+  return cast.appearances.some(
+    (other) =>
+      strengthens(rows, assetName, other.figure.characterId) &&
+      world.link(other.position).address === address,
+  );
 }
 
 /** What a character is like when a spell calls it to fight for the player. */
@@ -258,7 +278,8 @@ export function armorOf({ rules }: LoadedSnapshot, forms: readonly Form[]): stri
 
 function attackRows(
   loaded: LoadedSnapshot,
-  { attacks, humanoid: isPerson }: CharacterFacts,
+  attacks: readonly Attack[],
+  isPerson: boolean,
   damageOf: (attack: Attack) => number | null,
   level: number,
 ): AttackRow[] {
@@ -370,23 +391,20 @@ function appliedBy(
         effect: name,
         level: rounded(at(applied.level)),
         seconds: seconds < 0 ? null : rounded(seconds),
-        helps: raisesStats(row, at(applied.level)),
+        helps: raisesStats(row),
       },
     ];
   });
 }
 
-/** By the numbers of the effect, because the game doesn't export whom an attack is for. */
-function raisesStats({ actionClasses, tooltip }: Effect, level: number): boolean | null {
-  if (actionClasses.length === 0 || actionClasses.some((action) => action !== "ModStatEffect"))
-    return false;
-  const numbers = (tooltip.values ?? []).flatMap(({ member, value }) =>
-    member === "ModStatEffect.modification" && value !== null
-      ? value.base + value.perLevel * level
-      : [],
+/** An effect that only raises attributes and skills is for the side of the attacker. */
+const raisesStats = (effect: Effect | undefined): boolean =>
+  effect !== undefined &&
+  effect.actionClasses.length > 0 &&
+  effect.actionClasses.every((action) => action === "ModStatEffect") &&
+  effect.statChanges.every(
+    ({ isFactor, amount: { base, perLevel } }) => !isFactor && base >= 0 && perLevel >= 0,
   );
-  return numbers.length === 0 ? null : numbers.every((number) => number > 0);
-}
 
 /** Degrees by which the rounded angles of a full circle can miss it. */
 const NEARLY = 1;

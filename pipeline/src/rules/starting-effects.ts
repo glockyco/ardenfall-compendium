@@ -1,13 +1,13 @@
 import type { AppliedEffect, Attack } from "../../../contract/generated/snapshot.ts";
-import type { LoadedSnapshot } from "../snapshot/load.ts";
+import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 
 // What the effects do that someone has from the start. `LocalNPCSpawner` adds those of its override to those of the
 // character, and `NonPlayerCharacter.InitializePrebuiltStatusEffects` applies them all. None of them changes the health,
 // because `CharacterStatsController.CalculateRangeStats` takes `StaticValue`, which leaves effects out.
 //
-// The export lacks two members that decide here: the direction of an effect on damage and the pattern of the name. The
-// tables below hold them by id, from the files of both games. Compare them again before `strength.ts` accepts a new
-// build.
+// The export lacks three members that decide here: the direction of an effect on damage, the pattern of the name and
+// whom the attack of a creature strengthens. The tables below hold them by id, from the files of both games. Compare them
+// again before `strength.ts` accepts a new build.
 
 export const WEAKENED = "fbf55c2110c8bb24e90b465b84a1b85b.11400000";
 export const ENFORCED = "9c3a03fe726df814f9ed285a3dc7de7a.11400000";
@@ -106,3 +106,24 @@ export const nameWith = (name: string, effects: readonly AppliedEffect[]): strin
     const prefix = PREFIXES[effect.id];
     return prefix === undefined ? long : `${prefix} ${long}`;
   }, name);
+
+/** The only entry of `AOEAttack.characterDataFilter`, by the name of the attack. */
+export const STRENGTHENED: Readonly<Record<string, string>> = {
+  attack_lyken_embolden: "213cf797227b56647adda912b55a19f9.11400000",
+};
+
+/**
+ * Whether an attack that strengthens others is for someone of this kind. `AOEAttack.PassesFilter` asks each of them,
+ * also the attacker, and `AOEAttack.GetCost` never lets a creature start the attack while nobody is near it whom it is for.
+ */
+export function strengthens({ character }: RowIndex, attackName: string, characterId: string) {
+  const kind = STRENGTHENED[attackName];
+  if (kind === undefined) throw new Error(`Nobody has read whom ${attackName} strengthens.`);
+  for (
+    let id: string | undefined = characterId;
+    id !== undefined;
+    id = character.get(id)?.parent?.id
+  )
+    if (id === kind) return true;
+  return false;
+}

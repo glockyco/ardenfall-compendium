@@ -17,7 +17,7 @@ import type {
 import { staleMeetings } from "../../src/publish/days.ts";
 import type { CreatureDocument, PersonDocument } from "../../src/publish/document.ts";
 import { refusals } from "../../src/publish/refusals.ts";
-import { ENFORCED, WEAKENED } from "../../src/rules/starting-effects.ts";
+import { ENFORCED, STRENGTHENED, WEAKENED } from "../../src/rules/starting-effects.ts";
 import { inSteps } from "../../src/publish/trade.ts";
 import {
   answer,
@@ -80,6 +80,22 @@ const wolf = (id: string, members: Partial<Character["facts"]>, carries: string[
     facts: facts({ name: "Grey Wolf", maxHealth: 40, simpleDamage: 10, ...members }),
     carries: carries.map((one) => ({ item: itemRef(one), count: 1, durability: null })),
   });
+
+const [[HOWL, PACK]] = Object.entries(STRENGTHENED) as [[string, string]];
+const changing = (id: string, points: number[]): Effect => ({
+  ...effect(id, false, ["ModStatEffect"]),
+  statChanges: points.map((base) => ({
+    stat: { kind: "stat", id: STATS[0]!.id },
+    isFactor: false,
+    amount: { slot: null, base, perLevel: 0, rounded: false },
+  })),
+});
+const leaving = (id: string): Attack["effects"][number] => ({
+  effect: { kind: "effect", id },
+  level: { base: 1, perLevel: 0 },
+  lifetime: { base: 5, perLevel: 0 },
+  stacking: { type: "RefillLifetime", factor: 1, addedLevel: null, maxLevel: null },
+});
 
 const bringing = (id: string, characterId: string, level: number, x = 0) =>
   spawner(id, {
@@ -234,55 +250,51 @@ describe("creatures", () => {
   });
 
   test("an effect helps the side of the creature when it raises its stats", () => {
-    const effect = (id: string, actionClass: string, values: number[] | null): Effect => ({
-      id,
-      name: id,
-      icon: null,
-      hostile: false,
-      negative: false,
-      minLevel: 0,
-      tooltip: {
-        text: null,
-        values:
-          values?.map((base, index) => ({
-            index,
-            member: "ModStatEffect.modification",
-            value: { slot: null, base, perLevel: 0, rounded: false },
-            conversion: "None",
-            rounding: "None",
-          })) ?? null,
-      },
-      appliesTo: [],
-      actionClasses: [actionClass],
-      changes: [],
-      statChanges: [],
-      touches: [],
-    });
     const rows = [
-      effect("Pep", "ModStatEffect", [1, 2]),
-      effect("Gloom", "ModStatEffect", [1, -2]),
-      effect("Unread", "ModStatEffect", null),
-      effect("Itch", "DamageEffect", [1]),
+      changing("Pep", [1, 2]),
+      changing("Gloom", [1, -2]),
+      effect("Itch", false, ["DamageEffect"]),
     ];
-    const effects = rows.map(({ id }) => ({
-      effect: { kind: "effect" as const, id },
-      level: { base: 1, perLevel: 0 },
-      lifetime: { base: 5, perLevel: 0 },
-      stacking: { type: "RefillLifetime", factor: 1, addedLevel: null, maxLevel: null },
-    }));
+    const attacks = [
+      attack("SimpleDamageAttack", { assetName: HOWL, effects: rows.map(({ id }) => leaving(id)) }),
+    ];
     const { forms } = creature({
       effects: rows,
-      characters: [wolf("w", { attacks: [attack("SimpleDamageAttack", { effects })] })],
-      spawners: [bringing("a", "w", 1)],
+      characters: [wolf(PACK, { attacks })],
+      spawners: [bringing("a", PACK, 1)],
     });
     expect(
       forms[0]?.attacks.flatMap(({ applies }) => applies.map(({ effect: name, helps }) => [name, helps])), // prettier-ignore
     ).toEqual([
       ["Pep", true],
       ["Gloom", false],
-      ["Unread", null],
       ["Itch", false],
     ]);
+  });
+
+  test("an attack that strengthens others stands only where one of them is", () => {
+    const howl = attack("AOEAttack", { assetName: HOWL, damageMultiplier: null, effects: [leaving("Pep")] }); // prettier-ignore
+    const own = { effects: [changing("Pep", [1])], places: [village("Westford"), village("Eastford", 500)] }; // prettier-ignore
+    const characters = [
+      wolf("leader", { attacks: [attack("SimpleDamageAttack"), howl] }),
+      wolf(PACK, { name: "Brown Wolf" }),
+      {
+        ...wolf("child", { name: "Small Wolf" }),
+        parent: { kind: "character" as const, id: PACK },
+      },
+    ];
+    const kinds = (follower: string, x: number) =>
+      creature({
+        ...own,
+        characters,
+        spawners: [bringing("a", "leader", 1), bringing("b", follower, 1, x)],
+      }).forms.flatMap(({ attacks }) => attacks.map(({ kind }) => kind));
+    expect(kinds(PACK, 5)).toEqual(["Melee", "Area"]);
+    expect(kinds("child", 5)).toEqual(["Melee", "Area"]);
+    expect(kinds(PACK, 500)).toEqual(["Melee"]);
+    // Nobody knows for whom another one is.
+    const strange = [wolf("leader", { attacks: [{ ...howl, assetName: "hum" }] })];
+    expect(() => creature({ ...own, characters: strange, spawners: [bringing("a", "leader", 1)] })).toThrow("hum"); // prettier-ignore
   });
 
   test("what a spawner puts on a creature counts in its place and nowhere else", () => {

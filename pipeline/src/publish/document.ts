@@ -661,11 +661,8 @@ export interface Form {
 
 /** What an attack leaves on whom it reaches. */
 export interface AttackEffect extends Applied {
-  /**
-   * It raises attributes or skills, so it is for the side of the creature and not for the player. Null when an
-   * export doesn't tell whether it raises or lowers them.
-   */
-  readonly helps: boolean | null;
+  /** It raises attributes or skills, so it is for the side of the creature and not for the player. */
+  readonly helps: boolean;
 }
 
 /** What one attack shoots. The shots of a volley leave at once, side by side. */
