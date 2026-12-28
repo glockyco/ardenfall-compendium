@@ -76,7 +76,7 @@ export const places: Record<string, PlaceText> = {
     ],
     quests: {
       "Between a rock and a hard place":
-        "Talk to Iago the Old, who is in front of his house from {hours}. He sends you to Hermit Yogek in Sinang Hollow.",
+        "Talk to Iago the Old from 6:00 to midnight. From {hours} he is in front of his house. He sends you to Hermit Yogek in Sinang Hollow.",
       "A Lantern for the Sea":
         "Talk to Chasa, who is on the beach until midnight. From {hours} she sits by the campfire.",
     },
@@ -152,17 +152,6 @@ export const places: Record<string, PlaceText> = {
     intro: ["This is where you get the jellyfish for A Lantern for the Sea."],
     things: {
       "glowing-cave-jellyfish": "In the pool at the lowest point of the cave, on the west side.",
-    },
-    helps: {
-      title: "A shorter way in",
-      rows: [
-        {
-          id: "gap",
-          name: "Small Gap",
-          line: "With Agility 5 or the Survivalist trait, you can squeeze through a gap at the north end of Sinang Hollow, next to the Vine of Chaos and the Kimashi that guards it. It brings you out about 40 m from the jellyfish.",
-          at: [],
-        },
-      ],
     },
     spots: {
       "-3235,3747": "In a chest under water, right below the Glowing Cave Jellyfish",

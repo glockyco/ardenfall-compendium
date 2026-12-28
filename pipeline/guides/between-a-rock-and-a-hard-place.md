@@ -8,7 +8,7 @@ A giant creature is stuck in the pass between Bisawa and Akaga and blocks the ro
 
 ## At a glance
 
-- Starts with: Iago the Old in Bisawa, 6:00 to 12:00 <!-- person Iago the Old: 6:00 to 12:00 -->
+- Starts with: Iago the Old in Bisawa, 6:00 to midnight <!-- T: played, he starts the quest at 14:00 and at 20:00 too, and only sleeps from midnight on --> <!-- person Iago the Old: 18:00 to 0:00 -->
 - Helps: Speech 5 or the Capitalist trait, for Iago's 200 Diyuul <!-- talk 2309 #96: Speech 5 --> <!-- talk 2309 #97: the Capitalist trait -->
 
 ## Endings
@@ -33,11 +33,11 @@ A giant creature is stuck in the pass between Bisawa and Akaga and blocks the ro
   - How: hit the creature four times <!-- rule #28: graphVariable hitsOnOgobi is 4 -->
   - Afterwards: -10,000 reputation with Bisawa <!-- page: -10,000 reputation with Bisawa -->
 
-After every ending but A Violent End, Zoa heals you for free and Chasa lets you sleep in her house. <!-- page: Zoa heals you for free. --> <!-- page: Chasa lets you sleep for free. -->
+After every ending but A Violent End, Zoa heals you for free and Chasa lets you sleep in her house. <!-- page: Zoa heals you for free. --> <!-- page: Chasa lets you sleep for free. --> Sleeping there makes you Well Rested for 36 minutes. During that time you only get 1% of the usual XP, for example 1 XP instead of 10 for a Hollow Horn. <!-- T: played on 28 December, 2,160 seconds, and 1 XP instead of 10 for a Hollow Horn -->
 
 ## Way
 
-1. **Talk to Iago the Old in Bisawa.** <!-- id: iago --> <!-- picture: quests/between-a-rock-and-a-hard-place/scene-iago = Iago, an old man with a white beard, kneels in front of his house beside a large yellow coral --> <!-- at: -216.7,49,-1084.9 --> When you ask him about the creature, he sends you to Yogek, a hermit who brews potions in Sinang Hollow. <!-- talk 2309 #0: Seek out Yogek, the hermit of the Sinang Hallow. --> Iago is in front of his house from 6:00 to 12:00. <!-- person Iago the Old: 6:00 to 12:00 --> <!-- T: played -->
+1. **Talk to Iago the Old in Bisawa.** <!-- id: iago --> <!-- picture: quests/between-a-rock-and-a-hard-place/scene-iago = Iago, an old man with a white beard, kneels in front of his house beside a large yellow coral --> <!-- at: -216.7,49,-1084.9 --> When you ask him about the creature, he sends you to Yogek, a hermit who brews potions in Sinang Hollow. <!-- talk 2309 #0: Seek out Yogek, the hermit of the Sinang Hallow. --> You can talk to Iago from 6:00 to midnight. <!-- T: played at 14:00 and at 20:00 too --> He is in front of his house from 6:00 to 12:00. <!-- person Iago the Old: 6:00 to 12:00 --> <!-- T: played -->
    - **Iago's schedule** <!-- folded --> <!-- T: played -->
      - 0:00 to 6:00: in bed in his house <!-- person Iago the Old: 0:00 to 6:00 -->
      - 6:00 to 12:00: in front of his house <!-- person Iago the Old: 6:00 to 12:00 -->

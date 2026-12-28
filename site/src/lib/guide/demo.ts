@@ -266,7 +266,7 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       text: [
-        `A Giant Creature is stuck in the pass and blocks the road to Akaga. To start the quest, talk to Iago the Old, who is in front of his house from ${n.hours.iago}.`,
+        `A Giant Creature is stuck in the pass and blocks the road to Akaga. To start the quest, talk to Iago the Old from 6:00 to midnight. From ${n.hours.iago} he is in front of his house.`,
         "The quest has five endings, and each one unlocks an achievement. Save before you talk to the creature, so that you can load the game and see the other endings.",
       ],
       more: [{ name: "Walkthrough", href: "/quests/between-a-rock-and-a-hard-place" }],

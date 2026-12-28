@@ -509,7 +509,7 @@
             "label": "Afterwards",
             "value": {
               "mark": null,
-              "text": "+10 Thievery, Athletics or Alteration Magic, 50 XP, +30 reputation with Bisawa and with Chasa, and a free bed at Chasa's place",
+              "text": "+10 Thievery, Athletics or Alteration Magic, 50 XP, +30 reputation with Bisawa and with Chasa, and a free bed at Chasa's place. Sleeping there makes you Well Rested for 36 minutes. During that time you only get 1% of the usual XP, for example 1 XP instead of 10 for a Hollow Horn.",
               "links": [
                 {
                   "text": "Bisawa",
@@ -538,6 +538,20 @@
                   "quest": null,
                   "achievement": null,
                   "version": null
+                },
+                {
+                  "text": "Hollow Horn",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "creature",
+                    "name": "Hollow Horn",
+                    "address": "hollow-horn"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "version": null
                 }
               ]
             }
@@ -560,7 +574,7 @@
             "label": "Afterwards",
             "value": {
               "mark": null,
-              "text": "20 XP, but no free bed at Chasa's place",
+              "text": "20 XP, but no free bed at Chasa's place unless you complete \"Between a rock and a hard place\" without A Violent End",
               "links": [
                 {
                   "text": "Chasa",
@@ -573,6 +587,19 @@
                   },
                   "spell": null,
                   "quest": null,
+                  "achievement": null,
+                  "version": null
+                },
+                {
+                  "text": "Between a rock and a hard place",
+                  "item": null,
+                  "place": null,
+                  "cast": null,
+                  "spell": null,
+                  "quest": {
+                    "name": "Between a rock and a hard place",
+                    "address": "between-a-rock-and-a-hard-place"
+                  },
                   "achievement": null,
                   "version": null
                 }
@@ -731,65 +758,7 @@
         "below": "points",
         "isNumbered": false,
         "parts": [],
-        "folds": [
-          {
-            "id": null,
-            "alt": null,
-            "path": [],
-            "title": {
-              "mark": null,
-              "text": "Short way in",
-              "links": []
-            },
-            "isOptional": false,
-            "endings": [
-              "a-gift-to-the-sea",
-              "a-salty-snack"
-            ],
-            "texts": [
-              {
-                "mark": null,
-                "text": "With Agility 5 or the Survivalist trait, you can squeeze through the Small Gap at the north end of Sinang Hollow, right next to the Vine of Chaos and the Kimashi that guards it. It brings you out about 40 m from the jellyfish.",
-                "links": [
-                  {
-                    "text": "Vine of Chaos",
-                    "item": {
-                      "name": "Vine of Chaos",
-                      "address": "vine-of-chaos"
-                    },
-                    "place": null,
-                    "cast": null,
-                    "spell": null,
-                    "quest": null,
-                    "achievement": null,
-                    "version": null
-                  },
-                  {
-                    "text": "Kimashi",
-                    "item": null,
-                    "place": null,
-                    "cast": {
-                      "kind": "creature",
-                      "name": "Kimashi",
-                      "address": "kimashi"
-                    },
-                    "spell": null,
-                    "quest": null,
-                    "achievement": null,
-                    "version": null
-                  }
-                ]
-              }
-            ],
-            "picture": null,
-            "at": null,
-            "spots": [],
-            "below": "points",
-            "isNumbered": false,
-            "parts": [],
-            "folds": []
-          }
-        ]
+        "folds": []
       },
       {
         "id": null,
