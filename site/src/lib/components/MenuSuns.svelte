@@ -95,6 +95,9 @@
     background: none;
   }
   b {
+    /* Something that lies across its sun may reach the name, which stays readable before it. */
+    position: relative;
+    z-index: 1;
     font: var(--sun-name);
     text-wrap: balance;
   }
