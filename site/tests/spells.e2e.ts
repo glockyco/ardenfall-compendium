@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import type { SpellDocument } from "../../pipeline/src/publish/document.ts";
-import { forNewcomer } from "./support.ts";
+import { forNewcomer } from "./newcomer.ts";
 
 test.use({ baseURL: fullUrl });
 

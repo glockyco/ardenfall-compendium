@@ -25,6 +25,7 @@ import type { MarkRow } from "../src/lib/full/marks.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
 import { origin } from "../src/lib/site.ts";
+import { pagesOf, saidIn } from "./pages.ts";
 import { islandsPath } from "../src/lib/guide/islands.ts";
 import { islandFlight } from "../src/lib/guide/items.ts";
 
@@ -33,27 +34,6 @@ const documents = join(site, "tests/full/documents");
 const demo = join(site, "demo");
 const publicSite = join(site, "build");
 const fullSite = join(site, fullBuild);
-
-/** The text of each page of a finished site by its address. */
-async function pagesOf(build: string): Promise<Map<string, string>> {
-  const files = (await readdir(build, { recursive: true })).filter((file) =>
-    file.endsWith(".html"),
-  );
-  const read = async (file: string) =>
-    [
-      `/${file.replace(/(^|\/)index\.html$/, "").replace(/\.html$/, "")}`,
-      await readFile(join(build, file), "utf8"),
-    ] as const;
-  return new Map(await Promise.all(files.map(read)));
-}
-
-/** What a page says, with a bar between its parts. */
-const saidIn = (html: string) =>
-  html
-    .replace(/<(script|style)[\s>].*?<\/\1>|<!--.*?-->/gs, "")
-    .replace(/<[^>]*>/g, "|")
-    .replace(/&#39;/g, "'")
-    .replace(/\s*(?:\|\s*)+/g, "|");
 
 /** Calls `use` with a folder that is gone afterwards. */
 async function withFolder(use: (folder: string) => Promise<void>) {

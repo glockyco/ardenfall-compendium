@@ -7,7 +7,8 @@ import { fullUrl } from "../playwright.config.ts";
 import type { ItemDocument } from "../../pipeline/src/publish/document.ts";
 import { reached } from "../src/lib/full/character/steps.ts";
 import { damageOf } from "../src/lib/full/shots.ts";
-import { everywhere, forNewcomer, mapTest, newcomer, waysOn } from "./support.ts";
+import { forNewcomer, newcomer } from "./newcomer.ts";
+import { everywhere, mapTest, waysOn } from "./support.ts";
 
 test.use({ baseURL: fullUrl });
 
