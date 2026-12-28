@@ -16,6 +16,22 @@ Write like a player who knows the game and keeps a good fan wiki, such as UESP: 
 - Hearsay, such as "some players report". Test it or drop it.
 - Jokes, drama and selling.
 
+## Sound like a person
+
+Say each sentence aloud as if to someone who plays beside you. If you wouldn't say it that way, write it again. These patterns give a text away as generated:
+
+| Pattern                                | Instead of                                                                  | Write                                                                          |
+| -------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| A thing acts like a person             | Your inventory names them.                                                  | Hover over an icon in your inventory to see its name.                          |
+| An introduction repeats the rows below | If you're suddenly slow, you either carry too much or your Stamina ran out. | What the rows don't say, such as where the game shows the effects.             |
+| Nobody does anything                   | Walking toward Akaga brings up the end screen.                              | Walk toward Akaga to see the end screen.                                       |
+| A neat contrast                        | It helps most against enemies that hit often but not hard.                  | It helps most against many weak hits.                                          |
+| A word explains itself                 | Heavy Armor makes heavy armor protect you better.                           | Heavy Armor increases the protection of heavy armor.                           |
+| A grand frame                          | However much you wear, at least 25% of the damage always gets through.      | You always take at least 25% of the damage, no matter how much armor you wear. |
+| A vague rest                           | You can restore it with potions, food and a few other things.               | These are the ways to heal in the Demo.                                        |
+
+An introduction earns its place with something a player can use and doesn't find below it. Otherwise leave it out.
+
 ## Word it plainly
 
 | Instead of                                                      | Write                                                            |

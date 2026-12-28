@@ -164,7 +164,7 @@ function adviceOf(creature: CreatureDocument): string[] {
   if (!creature.isPlaced && sees !== null)
     lines.push(
       does === "stands"
-        ? `It can see you from up to ${sees} m away, and it stops chasing you once you are farther away than that.`
+        ? `It sees you from up to ${sees} m away and stops chasing you when you are farther away.`
         : `It stops chasing you once you are more than ${sees} m away.`,
     );
   const stuns = attacks.filter(({ applies }) => applies.some(({ effect }) => effect === "Stunned"));

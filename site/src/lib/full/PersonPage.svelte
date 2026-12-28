@@ -58,7 +58,7 @@
   const prices = $derived<Piece[][]>([
     [
       {
-        text: `These are the prices at the start of the game with 5 Charisma. They get better with higher Speech and Charisma, and when ${data.isMany ? "they like" : `${data.name} likes`} you. Raggy clothes make them slightly worse.`,
+        text: `These are the prices at the start of the game with 5 Charisma. They get better with higher Speech and Charisma, and when ${data.isMany ? "they like" : `${data.name} likes`} you. They get slightly worse while you wear raggy clothes.`,
       },
     ],
     ...data.priceChanges,

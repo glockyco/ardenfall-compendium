@@ -26,9 +26,7 @@ export const load = ({ params: { address } }: { params: { address: string } }) =
   const notes = [
     ...(own.length > 0 ? [`${and(own.map(({ name }) => name))} at level 1.`] : []),
     ...(first
-      ? [
-          `The chance that the game shows you is too low. It says ${first[0]} where the real one is ${first[1]}.`,
-        ]
+      ? [`The game shows a chance that is too low, such as ${first[0]} instead of ${first[1]}.`]
       : []),
     ...(locks.length > 0 ? ["Every failed attempt breaks a lockpick."] : []),
     ...(view.pocket

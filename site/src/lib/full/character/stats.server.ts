@@ -215,7 +215,7 @@ function openingOf(stat: CharacterStat, followers: readonly Follower[]): string 
   ];
   const says = [
     ...(increases.length > 0 ? [`increases ${and(increases)}`] : []),
-    ...(armor.length > 0 ? [`makes ${and(armor)} protect you better`] : []),
+    ...(armor.length > 0 ? [`increases the protection of ${and(armor)}`] : []),
     ...(kindsOf("potion").length > 0 ? ["makes potions stronger"] : []),
     ...(hasMagic
       ? [`makes ${stat.isAttribute ? "" : `${stat.name.toLowerCase().replace(/ magic$/, "")} `}spells stronger`] // prettier-ignore
@@ -223,7 +223,7 @@ function openingOf(stat: CharacterStat, followers: readonly Follower[]): string 
   ];
   const moves = movementOf(stat, character).map(({ name }) => MOVES[name]);
   if (moves.length > 0) says.push(`lets you ${and(moves)}`);
-  if (has(stat, character.trade)) says.push("gets you better prices");
+  if (has(stat, character.trade)) says.push("gives you better prices");
   const { helps, ...pockets } = character.pockets;
   const easier = [
     ...(has(stat, character.locks) ? ["lockpicking"] : []),
@@ -232,7 +232,7 @@ function openingOf(stat: CharacterStat, followers: readonly Follower[]): string 
   if (easier.length > 0) says.push(`makes ${and(easier)} easier`);
   if (stat.id === pockets.attribute && !helps) says.push("makes pickpocketing harder");
   if (stat.id === "stealth") says.push("makes your steps quieter");
-  const lack = bows.length > 0 ? [`With ${and(bows)} you only need the level that they ask for, because more adds almost nothing.`] : []; // prettier-ignore
+  const lack = bows.length > 0 ? [`For ${and(bows)}, you only need the level listed on the bow. More than that adds almost nothing.`] : []; // prettier-ignore
   if (says.length + lack.length === 0) return "";
   return [...(says.length > 0 ? [`${stat.name} ${and(says)}.`] : []), ...lack, ...(stat.isAttribute ? [] : alsoOf(followers))].join(" "); // prettier-ignore
 }

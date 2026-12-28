@@ -1004,7 +1004,7 @@
         "page": "people/hermit-yogek",
         "text": {
           "mark": null,
-          "text": "He gives you the Incomplete Mixture for free. Three of the endings need it.",
+          "text": "He gives you the Incomplete Mixture for free. You need it for three of the endings.",
           "links": [
             {
               "text": "Incomplete Mixture",
@@ -3900,7 +3900,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "Once the road is clear, walking toward Akaga brings up the end screen. Choose \"Keep playing\" to return to the pass.",
+                "text": "When the road is clear, walk toward Akaga to see the end screen. Choose \"Keep playing\" to return to the pass.",
                 "links": []
               }
             ],
