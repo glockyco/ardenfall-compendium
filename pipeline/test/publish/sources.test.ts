@@ -375,7 +375,7 @@ describe("what people wear", () => {
     const published = publish({ items, people: [{ ...person("a", "Ann"), carries }] });
     return items.map(({ id }) => texts(sourcesOf(published, id.toLowerCase())[0]!)[0]);
   };
-  const POCKET = "Pickpocket it or take it from the body.";
+  const POCKET = "You can pickpocket it from them, or take it from their body if you kill them.";
   const WORN = "Ann wears it, and you can take it from their body if you kill them.";
   const MAYBE = "You can take it from their body if you kill them, or pickpocket it while they don't wear it."; // prettier-ignore
 
@@ -413,18 +413,25 @@ describe("what people wear", () => {
 test("a kill names its bounty only where one counts", () => {
   const hat = item("hat", { name: "Hat", equipment: equipment({ slots: ["Head"] }) });
   const carries = [{ item: itemRef("hat"), count: 1, durability: null }];
-  const wayIn = (region: string | null) => {
+  const wayIn = (region: string | null, worn = true) => {
     const cells = (WORLD.cells ?? []).map((cell) => ({
       ...cell,
       crimeRegion: region === null ? null : { kind: "crimeRegion" as const, id: region },
     }));
-    const members = { items: [hat], people: [{ ...person("a", "Ann"), carries }], cells };
+    const members = {
+      items: [worn ? hat : item("hat", { name: "Hat" })],
+      people: [{ ...person("a", "Ann"), carries }],
+      cells,
+    };
     const crimeRegions = [{ id: "west", name: "Westlands", subtext: null, prisons: [] }];
     return texts(sourcesOf(publish({ ...members, crimeRegions }), "hat")[0]!);
   };
   const kill = "Ann wears it, and you can take it from their body if you kill them.";
   expect(wayIn(null)).toEqual([kill]);
-  expect(wayIn("west")).toEqual([kill, "A kill costs 1,200 bounty if someone sees it."]);
+  const bounty = "A kill costs 1,200 bounty if someone sees it.";
+  expect(wayIn("west")).toEqual([kill, bounty]);
+  // Whoever can't pickpocket it has to kill for it too.
+  expect(wayIn("west", false)[1]).toBe(bounty);
 });
 
 describe("shops", () => {

@@ -45,7 +45,7 @@ export function takeCondition(
     return {
       ...facts,
       kind: "take",
-      text: "Pickpocket it or take it from the body.",
+      text: `You can pickpocket it from ${object}, or take it from ${body} if you kill ${object}.`,
       short: "Pickpocket or kill",
     };
   return {
