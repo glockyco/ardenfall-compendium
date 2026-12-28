@@ -175,11 +175,11 @@
     ]).reverse(),
   ];
   const marks = $derived([...waysOut, ...shownOf(rows)]);
-  /** What the first view has in it. The ways out of an interior would take it to the whole ground. */
+  /** What the first view of the world has in it. */
   const held = $derived(shownOf(first ?? rows));
-  const picked = $derived(
-    chosen ? [...marksOf(chosen), ...(inside ? [] : entrancesTo([chosen], false))] : [],
-  );
+  /** Every mark of a row on this map. What lies in an interior has the ways in there. */
+  const allOf = (row: Marked) => [...marksOf(row), ...(inside ? [] : entrancesTo([row], false))];
+  const picked = $derived(chosen ? allOf(chosen) : []);
   const drawnFor = (row: Marked, isPicked: boolean) =>
     row.spots.some((spot) => spot.inside === now) ? tracesOf(row, isPicked) : [];
   /** The chosen one lies on top. */
@@ -197,16 +197,16 @@
   const shown = $derived<Shown>({
     inside: inside && drawnOf(inside),
     marks,
-    // The page of an interior shows all of its ground, and any other page the marks with some ground around them.
-    spots:
-      inside?.name === name
-        ? []
-        : [
-            ...held,
-            ...(first ?? rows)
-              .flatMap((row) => drawnFor(row, false))
-              .flatMap(({ points }) => points.map(([x, y]) => ({ x, y }))),
-          ],
+    // An interior shows all of its ground, so that a reader sees where in it a mark is. The world shows the marks with
+    // some ground around them.
+    spots: inside
+      ? []
+      : [
+          ...held,
+          ...(first ?? rows)
+            .flatMap((row) => drawnFor(row, false))
+            .flatMap(({ points }) => points.map(([x, y]) => ({ x, y }))),
+        ],
     picked,
     traces,
     lifted,
@@ -272,7 +272,7 @@
     if (!map || !wanted) return;
     const row = wanted;
     wanted = undefined;
-    void map.show(shown).then(() => map?.frame(marksOf(row)));
+    void map.show(shown).then(() => map?.frame(allOf(row)));
   });
 
   /** Shows the spots of a row, in the interior where they lie. */

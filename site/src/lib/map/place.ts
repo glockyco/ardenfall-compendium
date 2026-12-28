@@ -511,6 +511,12 @@ export async function mountPlace(options: Options) {
 
   return {
     ...stage,
+    /** Shows the first view again, or one with the chosen marks in it when they lie outside of that. */
+    reset() {
+      const isHeld = ({ x, y }: Point) => held.some((spot) => spot.x === x && spot.y === y);
+      if (inside || picked.every(isHeld)) return stage.reset();
+      stage.aimAt((size) => framing([...held, ...picked], size));
+    },
     /**
      * Shows this. The map starts again when the ground is another one, and moves when it has to hold other spots.
      * While a ground loads, the old one stays with its marks.
