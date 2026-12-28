@@ -39,6 +39,9 @@
     display: grid;
     justify-items: center;
     padding-block: var(--space-2);
+    /* A stave stands so far out of its sun that it would widen the page on a narrow phone. */
+    margin-inline: calc(-1 * var(--gutter));
+    overflow-x: clip;
   }
   h3 {
     margin-top: var(--space-2);
