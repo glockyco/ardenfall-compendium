@@ -1619,7 +1619,7 @@
         "label": "Starts with",
         "value": {
           "mark": null,
-          "text": "Iago the Old in Bisawa, 6:00 to 12:00",
+          "text": "Iago the Old in Bisawa, 6:00 to midnight",
           "links": [
             {
               "text": "Iago the Old",
@@ -2072,6 +2072,26 @@
             "version": null
           }
         ]
+      },
+      {
+        "mark": null,
+        "text": "Sleeping there makes you Well Rested for 36 minutes. During that time you only get 1% of the usual XP, for example 1 XP instead of 10 for a Hollow Horn.",
+        "links": [
+          {
+            "text": "Hollow Horn",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "creature",
+              "name": "Hollow Horn",
+              "address": "hollow-horn"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "version": null
+          }
+        ]
       }
     ],
     "changes": [],
@@ -2159,7 +2179,12 @@
           },
           {
             "mark": null,
-            "text": "Iago is in front of his house from 6:00 to 12:00.",
+            "text": "You can talk to Iago from 6:00 to midnight.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "He is in front of his house from 6:00 to 12:00.",
             "links": []
           }
         ],

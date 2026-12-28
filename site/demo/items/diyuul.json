@@ -769,6 +769,190 @@
           "recipe": null
         },
         {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "On the beach where you start",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2624.6,
+              "y": 50.5,
+              "z": -743.2
+            },
+            {
+              "map": "interior",
+              "x": 2627.1,
+              "y": 45.7,
+              "z": -753.3
+            },
+            {
+              "map": "interior",
+              "x": 2676.1,
+              "y": 44.5,
+              "z": -909.1
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 30,
+            "to": 90
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Stand below it and drink a Potion of Standard Levitation to fly up.",
+              "short": "Stand below it and drink a Potion of Standard Levitation to fly up",
+              "items": [
+                {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Raider's Cache",
+          "page": null,
+          "place": {
+            "name": "Katsowa Coastal Cavern",
+            "address": "katsowa-coastal-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "On the beach where you start",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -372.5,
+                  "y": 36.5,
+                  "z": -1098.2
+                }
+              },
+              {
+                "place": "Bisawa",
+                "address": "bisawa",
+                "spot": {
+                  "map": "world",
+                  "x": -284.2,
+                  "y": 31.2,
+                  "z": -1086.7
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 2617.9,
+              "y": 22.3,
+              "z": -870.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 90,
+            "to": 180
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Dive down to it.",
+              "short": "Dive down to it",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "On the beach where you start",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -372.9,
+              "y": 43.7,
+              "z": -1094.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 15,
+            "to": 30
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Stand below it and drink a Potion of Standard Levitation to fly up.",
+              "short": "Stand below it and drink a Potion of Standard Levitation to fly up",
+              "items": [
+                {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
           "kind": "body",
           "from": "Elf Skeleton",
           "page": null,
@@ -869,6 +1053,62 @@
           "recipe": null
         },
         {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bubbledew Cavern",
+            "address": "bubbledew-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Sinang Hollow",
+                "address": "sinang-hollow",
+                "spot": {
+                  "map": "world",
+                  "x": -274.4,
+                  "y": 42.3,
+                  "z": -974.2
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3161,
+              "y": 62.5,
+              "z": 3790.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 30,
+            "to": 90
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Stand below it and fly up with 2 Potions of Standard Levitation.",
+              "short": "Stand below it and fly up with 2 Potions of Standard Levitation",
+              "items": [
+                {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
           "kind": "body",
           "from": "Elf Skeleton",
           "page": null,
@@ -950,6 +1190,142 @@
               "text": "Unblock the vent in Bisawa and ride a bubble up.",
               "short": "Unblock the vent in Bisawa and ride a bubble up",
               "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -265.5,
+              "y": 52.1,
+              "z": -924.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 30,
+            "to": 60
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Squeeze through the Small Gap next to the Vine of Chaos. You need Agility 5 or the Survivalist trait.",
+              "short": "Squeeze through the Small Gap next to the Vine of Chaos",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -162.6,
+              "y": 66.1,
+              "z": -1005.3
+            },
+            {
+              "map": "world",
+              "x": -156.3,
+              "y": 52.2,
+              "z": -1024.2
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 90,
+            "to": 240
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Stand below it and drink a Potion of Standard Levitation to fly up.",
+              "short": "Stand below it and drink a Potion of Standard Levitation to fly up",
+              "items": [
+                {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -166.5,
+              "y": 56,
+              "z": -971.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 60,
+            "to": 120
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Fly up with 2 Potions of Standard Levitation.",
+              "short": "Fly up with 2 Potions of Standard Levitation",
+              "items": [
+                {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
               "factions": [],
               "quests": [],
               "people": []
@@ -1567,9 +1943,15 @@
               "x": -3172.5,
               "y": 31.9,
               "z": 3835.6
+            },
+            {
+              "map": "interior",
+              "x": -3177,
+              "y": 16.3,
+              "z": 3799.4
             }
           ],
-          "count": 1,
+          "count": 2,
           "amount": {
             "from": 15,
             "to": 30
@@ -1580,7 +1962,7 @@
               "from": 0.7143,
               "to": 0.7143
             },
-            "any": 0.7143
+            "any": 0.9184
           },
           "price": null,
           "conditions": [],

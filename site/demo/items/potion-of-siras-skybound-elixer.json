@@ -10,23 +10,23 @@
     "tint": "#c8fa5dff"
   },
   "easiest": {
-    "text": "There is a 49% chance to find it in the 3 chests in Bubbledew Cavern.",
+    "text": "There is a 59% chance to find it in the 2 chests in Sinang Hollow.",
     "version": null,
     "kind": "container",
     "page": null,
     "place": {
       "kind": "place",
-      "name": "Bubbledew Cavern",
-      "address": "bubbledew-cavern"
+      "name": "Sinang Hollow",
+      "address": "sinang-hollow"
     },
     "price": null,
     "chance": {
       "kind": "chance",
       "each": {
         "from": 0.2,
-        "to": 0.2
+        "to": 0.488
       },
-      "any": 0.488
+      "any": 0.5904
     },
     "condition": null
   },
@@ -125,6 +125,56 @@
         "spells": []
       },
       "sources": [
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -162.6,
+              "y": 66.1,
+              "z": -1005.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.488,
+              "to": 0.488
+            },
+            "any": 0.488
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Stand below it and drink a Potion of Standard Levitation to fly up.",
+              "short": "Stand below it and drink a Potion of Standard Levitation to fly up",
+              "items": [
+                {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
         {
           "kind": "container",
           "from": "Chest",
@@ -415,6 +465,56 @@
               "text": "The chest is under water, right below the Glowing Cave Jellyfish.",
               "short": "The chest is under water, right below the Glowing Cave Jellyfish",
               "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -166.5,
+              "y": 56,
+              "z": -971.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.2,
+              "to": 0.2
+            },
+            "any": 0.2
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Fly up with 2 Potions of Standard Levitation.",
+              "short": "Fly up with 2 Potions of Standard Levitation",
+              "items": [
+                {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
               "factions": [],
               "quests": [],
               "people": []

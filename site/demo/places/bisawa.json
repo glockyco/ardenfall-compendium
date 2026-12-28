@@ -2638,6 +2638,35 @@
     },
     {
       "name": "Chest",
+      "where": "On the beach where you start",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -372.9,
+          "y": 43.7,
+          "z": -1094.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Stand below it and drink a Potion of Standard Levitation to fly up.",
+          "short": "Stand below it and drink a Potion of Standard Levitation to fly up",
+          "items": [
+            {
+              "name": "Potion of Standard Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Chest",
       "where": "Floating island south of Bisawa",
       "count": 1,
       "spots": [

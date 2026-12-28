@@ -102,6 +102,51 @@
       ]
     },
     {
+      "name": "Coratiba",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3163.4,
+          "y": 62.8,
+          "z": 3796.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Stand below it and fly up with 2 Potions of Standard Levitation.",
+          "short": "Stand below it and fly up with 2 Potions of Standard Levitation",
+          "items": [
+            {
+              "name": "Potion of Standard Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Coratiba",
+        "address": "coratiba"
+      },
+      "forms": [
+        "Level 4"
+      ]
+    },
+    {
       "name": "Dunokuno",
       "where": null,
       "count": 2,
@@ -683,7 +728,7 @@
         }
       ],
       "conditions": [],
-      "more": 0,
+      "more": 1,
       "reasons": [
         {
           "kind": "only",
@@ -838,7 +883,7 @@
     {
       "name": "Chest",
       "where": null,
-      "count": 2,
+      "count": 3,
       "spots": [
         {
           "map": "interior",
@@ -851,6 +896,12 @@
           "x": -3201.4,
           "y": 21.2,
           "z": 3732
+        },
+        {
+          "map": "interior",
+          "x": -3177,
+          "y": 16.3,
+          "z": 3799.4
         }
       ],
       "conditions": []
@@ -878,6 +929,35 @@
           "short": "20:00 to 4:00",
           "hours": "20:00 to 4:00",
           "share": null
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3161,
+          "y": 62.5,
+          "z": 3790.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Stand below it and fly up with 2 Potions of Standard Levitation.",
+          "short": "Stand below it and fly up with 2 Potions of Standard Levitation",
+          "items": [
+            {
+              "name": "Potion of Standard Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },

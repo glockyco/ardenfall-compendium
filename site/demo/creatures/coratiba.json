@@ -50,6 +50,49 @@
       "spots": [
         {
           "map": "world",
+          "x": -168.3,
+          "y": 56.3,
+          "z": -988.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Fly up with 2 Potions of Standard Levitation.",
+          "short": "Fly up with 2 Potions of Standard Levitation",
+          "items": [
+            {
+              "name": "Potion of Standard Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
           "x": -254.4,
           "y": 42,
           "z": -983
@@ -68,6 +111,49 @@
         "kind": "certain"
       },
       "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3163.4,
+          "y": 62.8,
+          "z": 3796.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "forms": [
+        "Level 4"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Stand below it and fly up with 2 Potions of Standard Levitation.",
+          "short": "Stand below it and fly up with 2 Potions of Standard Levitation",
+          "items": [
+            {
+              "name": "Potion of Standard Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
     }
   ],
   "forms": [
@@ -138,14 +224,102 @@
       ],
       "resistances": [],
       "effects": []
+    },
+    {
+      "label": "Level 4",
+      "name": "Coratiba",
+      "level": 4,
+      "health": 349,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 27.3,
+          "headDamage": 54.6,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            },
+            {
+              "volley": 1,
+              "volleys": 2,
+              "isAround": false,
+              "eachHurts": false
+            },
+            {
+              "volley": 13,
+              "volleys": 2,
+              "isAround": true,
+              "eachHurts": false
+            }
+          ],
+          "range": 100,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 21.84,
+          "headDamage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
     }
   ],
   "unconfirmed": null,
-  "opening": "The Coratiba lives in Sinang Hollow and on the floating island northeast of Bisawa.",
+  "opening": "The Coratiba lives in Sinang Hollow, in Bubbledew Cavern and on the floating island northeast of Bisawa.",
   "isPlaced": false,
   "boss": false,
   "armor": null,
   "drops": [
+    {
+      "item": {
+        "name": "Venuki Jaw",
+        "address": "venuki-jaw"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 2
+    },
     {
       "item": {
         "name": "Venuki Leaf",
@@ -163,11 +337,122 @@
       },
       "price": null,
       "conditions": [],
-      "isSure": true,
+      "isSure": false,
       "carriers": 2
     }
   ],
-  "dropsAt": [],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island northeast of Bisawa",
+        "address": "bisawa"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Venuki Leaf",
+            "address": "venuki-leaf"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Venuki Jaw",
+            "address": "venuki-jaw"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Venuki Leaf",
+            "address": "venuki-leaf"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Venuki Jaw",
+            "address": "venuki-jaw"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    }
+  ],
   "rest": {
     "does": "stands",
     "wakes": null,
