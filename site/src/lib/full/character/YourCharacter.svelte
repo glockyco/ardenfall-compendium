@@ -35,16 +35,16 @@
   <!-- The names in it are links, which can't stand in the summary of a fold. -->
   <div class="line">
     <p>Your character: <b><Pieces pieces={whom} /></b></p>
-    {#if isReady}
-      <button
-        type="button"
-        aria-expanded={isOpen}
-        aria-controls={uid}
-        onclick={() => (isOpen = !isOpen)}
-      >
-        Change
-      </button>
-    {/if}
+    <button
+      class="change"
+      class:waiting={!isReady}
+      type="button"
+      aria-expanded={isOpen}
+      aria-controls={uid}
+      onclick={() => (isOpen = !isOpen)}
+    >
+      Change
+    </button>
   </div>
   {#if isOpen}
     <div id={uid} class="panel" class:both={steps}>
@@ -144,6 +144,15 @@
   }
   .steps :global(table) {
     margin-block: var(--space-1) var(--space-2);
+  }
+  /* It holds its place until it works. Else the page grows after Back has scrolled to where the reader was. */
+  .waiting {
+    visibility: hidden;
+  }
+  @media (scripting: none) {
+    .change {
+      display: none;
+    }
   }
   @container (min-width: 40rem) {
     .both {

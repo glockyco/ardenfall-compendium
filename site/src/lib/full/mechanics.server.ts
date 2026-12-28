@@ -5,8 +5,10 @@ import { links, type TopicId, topicsOf } from "../guide/mechanics.ts";
 import type { Icon } from "../../../../contract/generated/snapshot.ts";
 import { shotWith } from "./shots.ts";
 import type { CardItem } from "./cards.ts";
+import type { MenuArt } from "../menu.ts";
 import { lookOf, pictureOf } from "./cast.server.ts";
-import { creatures, itemAt, items } from "./documents.server.ts";
+import { creatures, itemAt, items, states } from "./documents.server.ts";
+import { shownEffects } from "./effects.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Look } from "./photos.ts";
@@ -61,10 +63,14 @@ const symbol = (icon: Icon | null | undefined, what: string): Emblem => ({
   kind: "finds",
   icon: iconUrl(sure(icon, `the symbol of ${what}`)),
 });
+/** The same as a small circle. */
+const artOf = ({ picture: cutout, icon }: Emblem): MenuArt =>
+  cutout ? { cutout, sun: "thing" } : { symbol: icon!, sun: "thing" };
 const EMBLEMS: Record<TopicId, () => Emblem> = {
   controls: () => symbol(character.stats.find(({ id }) => id === "athletics")?.icon, "Athletics"),
   healing: () => symbol(itemAt("potion-of-restore-health").icon, "healing"),
   fighting: () => thing("rusted-katana"),
+  effects: () => symbol(states.get("Wet")?.icon, "Wet"),
   armor: () => thing("reinforced-cuirass"),
   spells: () => thing("stave-of-frost-shot"),
   potions: () => symbol(itemAt("potion-of-speed").icon, "Speed"),
@@ -127,6 +133,7 @@ function drawings() {
         head: n.headshot,
       },
     },
+    effects: shownEffects(),
     armor: {
       least: n.armor.least / 100,
       sets: [
@@ -189,6 +196,7 @@ export interface ShownTopic {
   lead: Piece[];
   notes: { id: string; title: string; pieces: Piece[] }[];
   emblem: Emblem;
+  art: MenuArt;
 }
 export function mechanics() {
   const topics = topicsOf(rulesNumbers()).map(({ id, title, advice, lead, notes }): ShownTopic => {
@@ -205,6 +213,7 @@ export function mechanics() {
       lead: pieces(lead),
       notes: notes.map((note) => ({ id: note.id, title: note.title, pieces: pieces(note.text) })),
       emblem: EMBLEMS[id](),
+      art: artOf(EMBLEMS[id]()),
     };
   });
   return {

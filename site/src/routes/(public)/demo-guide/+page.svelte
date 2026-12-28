@@ -3,8 +3,10 @@
   import Head from "#lib/components/Head.svelte";
   import { titled } from "#lib/build.ts";
   import Chips from "#lib/full/Chips.svelte";
+  import { holdHeadings } from "#lib/full/held.svelte.ts";
   import { toMap } from "#lib/full/mapover.ts";
   import Medals from "#lib/full/Medals.svelte";
+  import Overview from "#lib/full/Overview.svelte";
   import Page from "#lib/full/Page.svelte";
   import Part from "#lib/full/Part.svelte";
   import Pieces from "#lib/full/Pieces.svelte";
@@ -16,6 +18,10 @@
   import { demoRoute, reportUrl } from "#lib/site.ts";
 
   const { data } = $props();
+  holdHeadings(
+    () => data.parts.map(({ id, title: name, number }) => ({ id, name, number })),
+    "Parts of the guide",
+  );
 
   /** What has a number: a place in the world, or a stop inside a cave with the number of its part and a letter. */
   interface Station {
@@ -51,9 +57,14 @@
    */
   function follow() {
     const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 8;
-    const last = stations.findLast(
-      ({ id }) => document.getElementById(id)!.getBoundingClientRect().top <= line,
-    );
+    const last = stations.findLast(({ id }) => {
+      const part = document.getElementById(id)!;
+      // A stop comes to rest below the heading that is held.
+      return (
+        part.getBoundingClientRect().top <=
+        line + parseFloat(getComputedStyle(part).scrollMarginTop)
+      );
+    });
     // Nothing is marked until the first part is reached, and above it the first one stays.
     const next = last ?? (chosen === undefined ? undefined : stations[0]);
     if (!next || next.label === chosen) return;
@@ -189,6 +200,7 @@
   {/each}
   <p class="basis"><a href={reportUrl}>Report a mistake</a></p>
 </Page>
+<Overview />
 
 <style>
   .scene {

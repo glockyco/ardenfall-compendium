@@ -7,6 +7,7 @@
   import Controls from "./Controls.svelte";
   import Casting from "./Casting.svelte";
   import Doses from "./Doses.svelte";
+  import Effects from "./Effects.svelte";
   import Healing from "./Healing.svelte";
   import Hits from "./Hits.svelte";
   import Levels from "./Levels.svelte";
@@ -31,6 +32,7 @@
       {#if id === "controls"}<Controls />
       {:else if id === "healing"}<Healing data={drawings.healing} />
       {:else if id === "fighting"}<Hits data={drawings.hits} />
+      {:else if id === "effects"}<Effects groups={drawings.effects} />
       {:else if id === "armor"}<Armor data={drawings.armor} />
       {:else if id === "spells"}<Casting data={drawings.casting} />
       {:else if id === "potions"}<Doses data={drawings.doses} />
@@ -42,7 +44,7 @@
       {:else}<Levels data={drawings.levels} />{/if}
     </div>
     {#if notes.length > 0}
-      <ul class="notes">
+      <ul class="notes" style:--notes={Math.min(notes.length, 3)}>
         {#each notes as { id: noteId, title: name, pieces } (noteId)}
           <li>
             <Part id={noteId} title={name} level="h3"><p><Pieces {pieces} /></p></Part>
@@ -62,13 +64,15 @@
   .drawing {
     margin-top: var(--space-3);
   }
+  /* The columns end at about the same height, so no note stands alone in a row of its own. */
   .notes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
-    gap: var(--space-4) var(--space-5);
-    margin-top: var(--space-5);
+    columns: 18rem var(--notes);
+    column-gap: var(--space-5);
+    margin: var(--space-5) 0 calc(-1 * var(--space-4));
   }
   .notes > li {
     max-width: var(--reading);
+    padding-bottom: var(--space-4);
+    break-inside: avoid;
   }
 </style>

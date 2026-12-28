@@ -297,18 +297,22 @@ export function searchIndex(): SearchIndex {
   for (const { name, href, kind, words } of [...lists, ...(isDemo ? [early] : [])])
     if ((isServed || href !== travelList) && (achievements.length > 0 || href !== listPath)) entries.push([href, name, at(kinds, kind), -1, "", [], words]); // prettier-ignore
   // A list of the same name stands before the rule.
-  if (rulesPath)
-    for (const { id, title, advice, lead, notes, emblem } of mechanics().topics)
+  if (rulesPath) {
+    const { topics, drawings } = mechanics();
+    // Each effect has an address, as the notes do.
+    const effects = drawings.effects.flatMap((group) => group.effects.map(({ id, name, pieces }) => ({ id, title: name, pieces }))); // prettier-ignore
+    for (const { id, title, advice, lead, notes, emblem } of topics)
       entries.push([
         `${rulesPath}#${id}`,
         title,
         at(kinds, rulesTitle),
         at(icons, emblem.picture ? viewOf(emblem.picture)! : emblem.icon!),
         "",
-        notes.map((note): Other => [note.title, note.id, title, pageWords[`${rulesPath}#${note.id}`] ?? "", toldIn(textOf(note.pieces))]), // prettier-ignore
+        (id === "effects" ? effects : notes).map((note): Other => [note.title, note.id, title, pageWords[`${rulesPath}#${note.id}`] ?? "", toldIn(textOf(note.pieces))]), // prettier-ignore
         "",
         toldIn(inAll([advice, lead])),
       ]);
+  }
   entries.push([questList.href, questList.name, at(kinds, questList.kind), -1, "", [], questList.words]); // prettier-ignore
   for (const person of people.values()) {
     const { name, address, services } = person;

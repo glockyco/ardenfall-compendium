@@ -40,7 +40,7 @@
     position: relative;
     width: var(--sun-size);
     height: calc(var(--sun-size) * 1.08);
-    --sun-foot: 0;
+    --sun-foot: 0cqh;
     --sun-width: 90;
     --foot: 5cqh;
     --broad: 95;

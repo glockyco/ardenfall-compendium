@@ -1,5 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import MenuArt from "../components/MenuArt.svelte";
+  import { heldHeadings, OVERVIEW } from "./held.svelte.ts";
   import { linkOnce } from "./statlinks.ts";
 
   interface Props {
@@ -18,20 +20,43 @@
   const uid = $props.id();
   linkOnce();
   const name = $derived(id ?? uid);
+  const held = heldHeadings();
+  /** What the overview of the page says about this part, when its heading stays in view. */
+  const own = $derived(level === "h2" ? held?.parts().find((part) => part.id === id) : undefined);
 </script>
 
-{#snippet heading()}
-  <svelte:element this={level} id={name}>
+{#snippet heading(at: string)}
+  <svelte:element this={level} id={at}>
     {#if href}<a {href}>{title}</a>{:else}{title}{/if}
   </svelte:element>
 {/snippet}
 
 <!-- A part inside another one is no landmark. Several on a page can have the same heading. -->
-<section class={level} aria-labelledby={level === "h3" ? undefined : name}>
-  {#if mark}<div class="marked">{@render heading()}{@render mark()}</div>
-  {:else}{@render heading()}{/if}
-  {@render children()}
-</section>
+{#if held && own}
+  <!-- The address leads to the part. A browser would look for a held heading where it is held. -->
+  <section class="h2 held" id={name} aria-labelledby="{name}-heading">
+    <div
+      class="heading"
+      class:now={held.current === id}
+      class:past={held.past === id}
+      class:long={title.length > 24}
+    >
+      {#if own.art}<span class="art"><MenuArt art={own.art} sizes="2.5rem" /></span>{/if}
+      {@render heading(`${name}-heading`)}
+      {@render mark?.()}
+      <button type="button" popovertarget={OVERVIEW} aria-label={held.label}>
+        <span></span>
+      </button>
+    </div>
+    {@render children()}
+  </section>
+{:else}
+  <section class={level} aria-labelledby={level === "h3" ? undefined : name}>
+    {#if mark}<div class="marked">{@render heading(name)}{@render mark()}</div>
+    {:else}{@render heading(name)}{/if}
+    {@render children()}
+  </section>
+{/if}
 
 <style>
   /* A heading stands closer to what it names than to what comes before it. */
@@ -62,5 +87,190 @@
   .h3 > :global(h3) {
     margin: 0 0 var(--space-3);
     font: 700 var(--title-4) / 1.1 var(--display);
+  }
+
+  /* The held heading. Its size never changes, so nothing moves when it stops below the header. */
+  :global(html:has(.held)) {
+    --held: calc(var(--title-part) + 1.875rem);
+    scroll-padding-top: var(--header);
+  }
+  /* What a link or the keyboard brings into view stands below the held line. The line itself is always in view. */
+  .held > :global(:not(.heading)),
+  .held > :global(:not(.heading) :is(a, button, input, select, summary, [id])) {
+    scroll-margin-top: calc(var(--held) + 0.5rem);
+  }
+  .heading {
+    position: sticky;
+    top: var(--header);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    height: var(--held);
+    /* It reaches a little beyond the text, so that nothing looks out beside it. */
+    margin: 0 -1rem 0.25rem;
+    /* The rough edge of the header hangs over it. */
+    padding: 1rem 1rem 0.375rem;
+    background: var(--ground);
+  }
+  .past {
+    position: static;
+  }
+  .heading > :global(h2) {
+    font-size: var(--title-part);
+    line-height: 1;
+  }
+  /* On a phone a long name still finds room in one line. */
+  @media (max-width: 40rem) {
+    .long > :global(h2) {
+      font-size: 1.25rem;
+    }
+  }
+  @media (max-width: 23rem) {
+    .heading > :global(h2) {
+      font-size: 1.5rem;
+    }
+    .long > :global(h2) {
+      font-size: 1.125rem;
+    }
+  }
+  /* The text goes below a painted edge, as it does below the header. */
+  .heading::after {
+    content: "";
+    position: absolute;
+    inset: calc(100% - 1px) 0 auto;
+    height: 0.75rem;
+    background: var(--ground);
+    mask: url("../assets/brush-edge.svg") 0 100% / auto 100% repeat-x;
+    scale: 1 -1;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .now::after {
+    opacity: 1;
+  }
+  .art {
+    position: relative;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    --sun-foot: 0cqh;
+    --sun-width: 95;
+    --foot: 0cqh;
+    --broad: 95;
+    --high: 95;
+  }
+  .art > :global(.art) {
+    overflow: visible;
+    background: none;
+  }
+  button {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-left: -0.25rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--quick);
+  }
+  .now button,
+  button:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  /* The whole line answers, because a finger goes for the name. */
+  .now button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  button:focus-visible {
+    outline: none;
+  }
+  .heading:has(button:focus-visible)::before {
+    content: "";
+    position: absolute;
+    inset: 0.875rem 0.5rem 0;
+    border: 3px solid var(--beam);
+    border-radius: 2px;
+  }
+  /* The arrow of the menus in the header. */
+  button span {
+    width: 0.6rem;
+    height: 0.6rem;
+    border: solid currentColor;
+    border-width: 0 2.5px 2.5px 0;
+    rotate: 45deg;
+    translate: 0 -0.15rem;
+  }
+  .now:has(button:hover) {
+    color: var(--beam);
+  }
+  .now button:hover {
+    color: var(--beam);
+  }
+  /* The number leads to the map, also while the line opens the overview. */
+  .heading > :global(button:not([popovertarget])) {
+    position: relative;
+    z-index: 1;
+  }
+  :global(body:has(#overview:popover-open)) .now button span {
+    rotate: 225deg;
+    translate: 0 0.15rem;
+  }
+  /* It becomes one area with the drawer, which reaches from edge to edge. */
+  :global(body:has(#overview:popover-open)) .now {
+    background: var(--ground-deep);
+    box-shadow: 0 0 0 100vmax var(--ground-deep);
+    clip-path: inset(0 -100vmax -1px);
+  }
+  :global(body:has(#overview:popover-open)) .now::after {
+    opacity: 0;
+  }
+  /* Without scripts nothing says which heading is held. The browser opens the overview by itself. */
+  @media (scripting: none) {
+    .heading button {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+  /* A low window, such as one at 400% zoom, needs its room for the text. */
+  @media (max-height: 30rem) {
+    .heading {
+      position: static;
+      height: auto;
+    }
+    .heading::after,
+    .heading button {
+      display: none;
+    }
+    :global(html:has(.held)) {
+      --held: 0rem;
+      scroll-padding-top: calc(var(--header) + 1rem);
+    }
+  }
+  /* Beside the text, the map already shows where the reader is, and leads to every part. */
+  @media (min-width: 62.01rem) {
+    :global(.split) .heading {
+      position: static;
+      height: auto;
+      margin: 0 0 var(--space-3);
+      padding: 0;
+    }
+    :global(.split) .heading::after,
+    :global(.split) .heading button {
+      display: none;
+    }
+    :global(html:has(.split .held)) {
+      --held: 0rem;
+      scroll-padding-top: calc(var(--header) + 1rem);
+    }
   }
 </style>

@@ -33,6 +33,7 @@ export type TopicId =
   | "controls"
   | "healing"
   | "fighting"
+  | "effects"
   | "armor"
   | "spells"
   | "potions"
@@ -142,7 +143,7 @@ export function topicsOf(n: Numbers): Topic[] {
       id: "healing",
       title: "Healing",
       advice: "You don't get health back over time.",
-      lead: "Resting with T doesn't heal you either.",
+      lead: "Resting with T doesn't heal you either. If you drink two health potions, you get the full effect of both.",
       notes: [],
     },
     {
@@ -155,17 +156,12 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "blocking",
           title: "Blocking and parrying",
-          text: "Hold the right mouse button with a melee weapon to block half the damage of a hit. If you start less than 0.3 seconds before the hit, you parry it. You then take no damage and stun the attacker for a moment.",
+          text: "Hold the right mouse button with a melee weapon to block half the damage of a hit. If you start less than 0.3 seconds before the hit, you parry it. You then take no damage and stun the attacker for 1.5 seconds.",
         },
         {
           id: "dodging",
           title: "Dodging",
           text: "Most shots and charges can't be blocked, so you have to dodge them. Every dodge costs Stamina.",
-        },
-        {
-          id: "bleeding",
-          title: "Stun and bleeding",
-          text: "Some weapons can stun an enemy or make it bleed. With melee weapons, you need a heavy attack for this. With arrows and throwing weapons, it can happen on every hit.",
         },
         {
           id: "stamina",
@@ -178,6 +174,14 @@ export function topicsOf(n: Numbers): Topic[] {
           text: `Weapons, armor and slates wear out after ${n.uses} hits, shots or casts. After that, they only have ${n.broken.item}% of their damage, armor or effect. You can't repair them in the Demo.`,
         },
       ],
+    },
+    {
+      id: "effects",
+      title: "Status effects",
+      advice:
+        "The icons on your screen are the effects you have right now. To see an icon's name and how long the effect lasts, open your inventory and hover over it.",
+      lead: "The effects on an enemy appear next to its health bar.",
+      notes: [],
     },
     {
       id: "sneaking",
