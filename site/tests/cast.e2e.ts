@@ -78,20 +78,19 @@ mapTest("a part of the day shows its place on the map", async ({ page }) => {
   await expect(page.getByRole("region", { name: "Map" })).toBeInViewport();
 });
 
-mapTest("the large map shows whom the page was about", async ({ page }) => {
-  const resident = find(people, "person whom a place lists", ({ name }) =>
-    all<PlaceDocument>("places").some((place) => place.people.some((each) => each.name === name)),
-  );
-  for (const [folder, { address, name }] of [
-    ["people", resident],
-    ["creatures", common],
-  ] as const) {
+const resident = find(people, "person whom a place lists", ({ name }) =>
+  all<PlaceDocument>("places").some((place) => place.people.some((each) => each.name === name)),
+);
+for (const [folder, { address, name }] of [
+  ["people", resident],
+  ["creatures", common],
+] as const)
+  mapTest(`the large map shows whom a page of /${folder} was about`, async ({ page }) => {
     await page.goto(`/${folder}/${address}`);
     await page.getByRole("link", { name: "Large map" }).click();
     await expect(page).toHaveURL(/\/map\?/);
     await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
-  }
-});
+  });
 
 test("someone whom a quest moves stands first where they are at the start", async ({ page }) => {
   const moved = find(people, "person whom a quest moves", ({ places }) =>
