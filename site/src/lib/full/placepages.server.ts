@@ -117,7 +117,7 @@ function ground(place: PlaceDocument): GroundData {
   const [things, loot, help] = [errandsIn(place), lootOf(place), isInside ? [] : helpIn(place)];
   const shelf = (id: string, title: string, rows: PlaceRow[]): Shelf[] => rows.length > 0 ? [{ id, title, rows }] : []; // prettier-ignore
   const { helps: told, loot: lootTitle = "Loot", door, gap, room, before } = textAbout(address)!;
-  const helps = (told?.rows ?? []).map(({ id, name, line, at }): PlaceRow => ({ id, kind: "places", name, lines: [written(line)], spots: at.map(([x, y, z]) => ({ x, y, z, inside: address })) })); // prettier-ignore
+  const helps = (told?.rows ?? []).map(({ id, name, line, at, isSpark }): PlaceRow => ({ id, kind: isSpark ? "sparks" : "places", name, lines: [written(line)], spots: at.map(([x, y, z]) => ({ x, y, z, inside: address })) })); // prettier-ignore
   const behind = room ? [roomRow(place, room)] : [];
   const beside = [
     ...(door ? [doorShelf(place, door)] : []),
@@ -125,9 +125,9 @@ function ground(place: PlaceDocument): GroundData {
     ...shelf("services", "Merchants", help),
     ...(before ? shelf("before", before.title, outsideOf(before)) : []),
     ...(isInside ? shelf("loot", lootTitle, loot) : []),
-    ...shelf("helps", told?.title ?? "", helps),
     ...(gap ? [gapShelf(address, gap)] : []),
     ...shelf(room?.id ?? "", room?.title ?? "", behind),
+    ...shelf("helps", told?.title ?? "", helps),
   ];
   const across = isInside ? [] : shelf("loot", lootTitle, loot);
   const unlisted = entrancesOf(place);
