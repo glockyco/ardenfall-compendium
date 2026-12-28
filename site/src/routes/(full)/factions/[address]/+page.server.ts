@@ -6,5 +6,5 @@ export const prerender = factions.size > 1;
 export const entries = () => [...factions.keys()].map((address) => ({ address }));
 
 export const load = ({ params: { address } }: { params: { address: string } }) => ({
-  ...factionAt(address),
+  ...factionAt(address, "Depends on your choices."),
 });

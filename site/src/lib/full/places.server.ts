@@ -20,7 +20,7 @@ import {
   reasonOf,
   whoOf,
 } from "./cast.server.ts";
-import { isHelpful, lineFor, namesFor } from "./castlists.server.ts";
+import { isHelpful, isTrader, lineFor, namesFor } from "./castlists.server.ts";
 import {
   interiorMaps,
   isSettlement,
@@ -843,7 +843,7 @@ function workersOf({ address }: PlaceDocument): { row: Row; line: string }[] {
   return [...people.values()].flatMap((person) => {
     const link: CastLink = { kind: "person", name: person.name, address: person.address };
     const href = castUrl(link);
-    const work = person.day?.parts.find(({ doing, place }) => place?.address === address && /^(?:Works|Keeps the shop)$/.test(doing)); // prettier-ignore
+    const work = person.day?.parts.find(({ act, isAtHome, place }) => place?.address === address && (act === "work" || act === "shop") && !isAtHome); // prettier-ignore
     if (!href || !work) return [];
     const row: Row = {
       id: person.address,
@@ -896,7 +896,7 @@ function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
         does.length > 0
           ? does.join(". ")
           : // Whoever trades here has a shop here.
-            (lineFor(row.href!, place) ?? "").replace(/^Sells .+$/, `$& ${shopPlace(row.href!)}`),
+            `${lineFor(row.href!, place) ?? ""}${isTrader(row.href!) ? ` ${shopPlace(row.href!)}` : ""}`,
       when,
     };
   });

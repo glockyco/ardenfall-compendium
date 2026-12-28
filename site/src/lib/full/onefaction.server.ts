@@ -2,12 +2,12 @@ import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { guidePath } from "#lib/site.ts";
 import { endings } from "../guide/places.ts";
 import { factions, people, standings } from "./documents.server.ts";
-import { type Change, factionAt, factionList } from "./factions.server.ts";
+import { factionAt, factionList } from "./factions.server.ts";
 import { namedPhoto } from "./photos.server.ts";
-import { linked, type Piece, textOf } from "./links.ts";
+import { linked, type Piece } from "./links.ts";
 import { quests } from "./documents.server.ts";
 import { servicesOf } from "./services.server.ts";
-import { and, lower } from "./words.ts";
+import { lower } from "./words.ts";
 
 /** The points of each ending, by its name. */
 function byEnding(faction: string): { name: string; href: string; step: string; points: string }[] {
@@ -21,18 +21,13 @@ function byEnding(faction: string): { name: string; href: string; step: string; 
   });
 }
 
-/** The list of endings below says which of them does what. */
-const byItsEnding = (change: Change): Change => ({
-  ...change,
-  lines: change.lines.map((line) => (textOf(line).startsWith("Depends on") ? [{ text: "Depends on the ending." }] : line)), // prettier-ignore
-});
-
 /** The only faction of the game, for the page of all of them. Undefined when there are several. */
 export function onlyFaction() {
   const [faction, ...others] = [...factions.values()];
   if (!faction || others.length > 0) return undefined;
-  const { steps, start, clothes } = factionList();
-  const { raises, lowers, icon, members: all, merchants } = factionAt(faction.address);
+  // The list of endings below says which of them does what.
+  const { raises, lowers, icon, members: all, merchants } = factionAt(faction.address, "Depends on the ending."); // prettier-ignore
+  const { steps, start, clothes } = factionList(merchants);
   const members = faction.members.flatMap(({ address }) => people.get(address) ?? []);
   /** What someone does from a step on, which the prices don't tell. */
   const does = (step: string): Piece[][] =>
@@ -56,10 +51,10 @@ export function onlyFaction() {
     clothes,
     steps: steps.map((step) => ({
       ...step,
-      texts: [...step.texts.map((pieces) => linked(textOf(pieces).replace(/ prices$/, ` prices from ${and(faction.traders.map(({ name }) => name))}`), merchants)), ...does(step.name)], // prettier-ignore
+      texts: [...step.texts, ...does(step.name)],
     })),
-    raises: raises.map(byItsEnding),
-    lowers: lowers.map(byItsEnding),
+    raises,
+    lowers,
     endings: byEnding(faction.name),
   };
 }

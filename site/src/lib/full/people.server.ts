@@ -580,7 +580,9 @@ export function personAt(address: string) {
       linked(text, quest === null ? [] : questNamed(quest)),
     ),
     buys: buysOf(person),
-    services: servicesOf(person).filter((service) => !isBrief(service)),
+    services: servicesOf(person)
+      .filter((service) => !isBrief(service))
+      .map(({ terms: _, ...service }) => service),
     /** What a quest takes away again, unless it stands above their shop. */
     losses: lossesOf(person),
     rides: rides

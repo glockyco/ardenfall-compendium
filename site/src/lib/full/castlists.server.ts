@@ -74,17 +74,22 @@ function lineOf(person: PersonDocument, purpose: Purpose): string {
  * shares a name with others starts only the quests that start there.
  */
 export function lineFor(href: string, place?: PlaceDocument): string | undefined {
+  const { purpose, line } = firstFor(href, place) ?? {};
+  // In a list of quest givers the name of the quest is enough.
+  if (purpose === "quests") return `Starts "${line}"`;
+  return purpose === "part" ? `Part of "${line}"` : line;
+}
+function firstFor(href: string, place?: PlaceDocument) {
   const person = people.get(href.replace("/people/", ""));
   const [purpose] = person ? purposesOf(person) : [];
   if (!person || !purpose || purpose === "other") return undefined;
   const line = lineOf(person, purpose);
-  // In a list of quest givers the name of the quest is enough.
-  if (purpose === "quests") {
-    const isHere = place === undefined || countOf(person) === 1 || place.quests.some(({ quest }) => quest === line); // prettier-ignore
-    return isHere ? `Starts "${line}"` : undefined;
-  }
-  return purpose === "part" ? `Part of "${line}"` : line;
+  const isHere = place === undefined || countOf(person) === 1 || place.quests.some(({ quest }) => quest === line); // prettier-ignore
+  return purpose === "quests" && !isHere ? undefined : { person, purpose, line };
 }
+
+/** Whether the first thing that a player gets from someone is their goods. */
+export const isTrader = (href: string) => firstFor(href)?.purpose === "trade";
 
 /** Whether a player gets anything from them. Most people of a large town only live there. */
 export const isHelpful = (href: string) => {
@@ -107,13 +112,14 @@ export function namesFor(href: string): Named[] {
 
 /** The same as a sentence, for a map that says nothing else about them. */
 export function sentenceFor(href: string, place: PlaceDocument): string | undefined {
-  const line = lineFor(href, place);
-  if (line === undefined) return undefined;
-  const to = people.get(href.replace("/people/", ""))!.rides.map(({ to }) => to.name);
-  return `${line
-    .replace(/^Starts "/, 'Starts the quest "')
-    .replace(/^Part of "/, 'Has a part in the quest "')
-    .replace(/^Travel to .*$/, `Takes you to ${and([...new Set(to)])}`)}.`;
+  const first = firstFor(href, place);
+  if (first === undefined) return undefined;
+  const { person, purpose, line } = first;
+  if (purpose === "quests") return `Starts the quest "${line}".`;
+  if (purpose === "part") return `Has a part in the quest "${line}".`;
+  if (purpose === "service" && person.rides.length > 0)
+    return `Takes you to ${and([...new Set(person.rides.map(({ to }) => to.name))])}.`;
+  return `${line}.`;
 }
 
 function personCard(person: PersonDocument, purpose: Purpose): Card {

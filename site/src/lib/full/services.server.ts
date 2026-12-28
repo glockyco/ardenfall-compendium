@@ -18,6 +18,8 @@ export interface Service {
   /** The number at the end of its row, when it is the whole price. */
   price: string | null;
   lines: Piece[][];
+  /** Those of the lines that say for whom or when they do it, and when it is free. */
+  terms: Piece[][];
 }
 
 /** A sentence with links to the quests that it names. */
@@ -66,18 +68,19 @@ export function servicesOf(person: PersonDocument): Service[] {
   const group = faction?.name ?? them;
   return [
     ...services.map(({ kind, price, free, from, upTo }): Service => {
+      /** The page of the faction tells what raises it. */
+      const byStanding = (text: string) =>
+        linked(text, faction ? [{ name: "reputation", href: faction.href }] : []);
+      const terms = [
+        ...(from ? [byStanding(`Only if your reputation with ${group} is ${from}${upTo === null ? " or better" : upTo === from ? "" : ` to ${upTo}`}.`)] : []), // prettier-ignore
+        ...(!from && upTo ? [byStanding(`Not if your reputation with ${group} is better than ${upTo}.`)] : []), // prettier-ignore
+        ...(free ? [withQuests(`Free ${free.text}.`, free.quests.map(({ name }) => name))] : []), // prettier-ignore
+      ];
       const lines = [
-        ...(kind === "bed" ? ["Sleeping here restores all of your health."] : []),
-        ...(from ? [`Only if your reputation with ${group} is ${from}${upTo === null ? " or better" : upTo === from ? "" : ` to ${upTo}`}.`] : []), // prettier-ignore
-        ...(!from && upTo ? [`Not if your reputation with ${group} is better than ${upTo}.`] : []),
-        ...(free ? [`Free ${free.text}.`] : []),
-        ...(kind === "repair" ? [`${price} ${money} for each missing point of durability.`] : []),
-      ].map((line) =>
-        // The page of the faction tells what raises it.
-        faction && /^(?:Only|Not) if your reputation /.test(line)
-          ? linked(line, [{ name: "reputation", href: faction.href }])
-          : withQuests(line, free?.quests.map(({ name }) => name) ?? []),
-      );
+        ...(kind === "bed" ? [[{ text: "Sleeping here restores all of your health." }]] : []),
+        ...terms,
+        ...(kind === "repair" ? [[{ text: `${price} ${money} for each missing point of durability.` }]] : []), // prettier-ignore
+      ];
       const isPlain = kind !== "repair" && price !== null && price > 0;
       return {
         title: { heal: "Heals you completely", bed: "Rents you a bed", repair: "Repairs your things" }[kind], // prettier-ignore
@@ -85,6 +88,7 @@ export function servicesOf(person: PersonDocument): Service[] {
         brief: `${{ heal: "Heals", bed: "Rents a bed", repair: "Repairs" }[kind]}${from ? ` once ${trusts} you` : kind === "repair" || price === null ? "" : price === 0 ? " for free" : ` for ${grouped(price)} ${money}`}`, // prettier-ignore
         price: isPlain ? grouped(price) : null,
         lines,
+        terms,
       };
     }),
     ...teaches.map(({ skill, price, conditions }): Service => {
@@ -100,6 +104,7 @@ export function servicesOf(person: PersonDocument): Service[] {
             .filter(({ kind }) => kind !== "unconfirmed")
             .map((each) => conditionText(each, each.text)),
         ],
+        terms: [],
       };
     }),
     ...(isGuard(person)
@@ -112,6 +117,7 @@ export function servicesOf(person: PersonDocument): Service[] {
               [{ text: `If you have a bounty, you can pay it to ${them} or go to jail.` }],
               [ruleLink("Crime and bounty", "bounty")],
             ],
+            terms: [],
           },
         ]
       : []),

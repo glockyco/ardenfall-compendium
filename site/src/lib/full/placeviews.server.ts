@@ -1,3 +1,4 @@
+import { isFloating } from "../../../../pipeline/src/publish/at-place.ts";
 import { itemUrl } from "./itemlinks.server.ts";
 import type {
   LockCondition,
@@ -10,7 +11,7 @@ import { isDemo } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 import { aboutIslands, endings, islands, order, type PlaceText } from "../guide/places.ts"; // prettier-ignore
-import { castUrl, faceOf, isCutout, isGuard, isSure, lookOf } from "./cast.server.ts";
+import { castUrl, faceOf, isCutout, isSure, lookOf } from "./cast.server.ts";
 import type { CardItem } from "./cards.ts";
 import { doingOf, hoursAt, seenDoing } from "./days.server.ts";
 import {
@@ -57,7 +58,7 @@ export const written = (text: string, own?: string): Piece[] =>
     ...questNames(),
     ...[...items.values()].filter(({ name }) => text.includes(name)).map(({ name, address }) => ({ name, href: `/items/${address}` })), // prettier-ignore
   ]);
-const isAloft = (where: string | null) => /^Floating island /.test(where ?? "");
+const isAloft = (where: string | null) => isFloating(where ?? "");
 
 // How strong a player has to be.
 
@@ -320,7 +321,7 @@ function offersIn(place: PlaceDocument): Offer[] {
   const services = place.people.filter(isSure).flatMap(({ page }): Offer[] => {
     if (!page) return [];
     const { person, href, look } = personOf(page.address);
-    return servicesOf(person).map(({ title, price, lines }, at) => {
+    return servicesOf(person).map(({ title, price, terms }, at) => {
       return {
         who: page.address,
         id: `service-${page.address}-${at}`,
@@ -329,13 +330,7 @@ function offersIn(place: PlaceDocument): Offer[] {
         ...(href ? { href } : {}),
         ...(look ? { look } : {}),
         ...(price ? { value: price, unit: money } : {}),
-        lines: [
-          // What a guard does for a player says enough.
-          ...(isGuard(person) && lines[0]?.[0]?.text.startsWith("Pay ")
-            ? []
-            : [[{ text: `${title}.` }]]),
-          ...lines.filter(([first]) => /^(?:Only|Free|Pay) /.test(first?.text ?? "")),
-        ],
+        lines: [[{ text: `${title}.` }], ...terms],
         spots: bySpot(page.address),
       };
     });
