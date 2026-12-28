@@ -35,14 +35,14 @@ export const weaponKinds: readonly WeaponKind[] = [
     name: "Dagger",
     weapons: ["rusted-dagger", "shell-dagger", "wintertide"],
     melee: { attacks: 1.8, stamina: { attack: 7, heavy: 20 }, chargeSpeed: 80 },
-    brief: "A heavy attack flings you up to 2 m forward.",
+    brief: "You dash up to 2 m forward with a heavy attack.",
   },
   {
     part: "katanas",
     name: "Katana",
     weapons: ["rusted-katana", "shell-katana"],
     melee: { attacks: 1.5, stamina: { attack: 7, heavy: 24 }, chargeSpeed: 60 },
-    brief: "A heavy attack flings you up to 4 m forward.",
+    brief: "You dash up to 4 m forward with a heavy attack.",
   },
   {
     part: "greatswords",
@@ -85,12 +85,12 @@ export const weaponTexts = (n: WeaponNumbers) => [
   {
     id: "daggers",
     title: "Daggers",
-    text: `A heavy attack flings you up to 2 m forward, and the enemy bleeds with a chance of ${n.daggerBleeds}. The game says that daggers are best for attacks from hiding and stun the enemy. In the Demo, they never stun, and like every melee weapon they deal ${n.stealth} times the damage from hiding.`,
+    text: `You dash up to 2 m forward with a heavy attack, and the enemy bleeds with a chance of ${n.daggerBleeds}. The game says that daggers are best for attacks from hiding and stun the enemy. In the Demo, they never stun, and like every melee weapon they deal ${n.stealth} times the damage from hiding.`,
   },
   {
     id: "katanas",
     title: "Katanas",
-    text: `A heavy attack flings you up to 4 m forward, even if there is no enemy, and stops in front of the first one. The enemy bleeds with a chance of ${n.katanaBleeds}.`,
+    text: `You dash up to 4 m forward with a heavy attack, even if there is no enemy, and stop in front of the first one. The enemy bleeds with a chance of ${n.katanaBleeds}.`,
   },
   {
     id: "greatswords",

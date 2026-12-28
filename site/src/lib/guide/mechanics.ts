@@ -199,8 +199,8 @@ export function topicsOf(n: Numbers): Topic[] {
     {
       id: "weapons",
       title: "Weapon kinds",
-      advice: "Every kind of weapon has a different heavy attack.",
-      lead: "While you hold the button to charge it, you move more slowly. You can't attack with a melee weapon when you have no Stamina left. Katanas, greatswords and greataxes reach about equally far, just under 2 m.",
+      advice: "While you hold the button for a heavy attack, you move more slowly.",
+      lead: "You can't attack with a melee weapon when you have no Stamina left. Katanas, greatswords and greataxes reach about equally far, just under 2 m.",
       notes: [],
     },
     {
