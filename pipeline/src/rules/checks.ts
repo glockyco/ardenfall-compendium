@@ -10,6 +10,17 @@ export interface StatCheck {
   readonly isAttribute: boolean;
 }
 
+/** A check that someone passes in a conversation. */
+export interface PassedCheck {
+  /** As in `StatCheck`. */
+  readonly level: number;
+  /** Null for a check of a trait or a race. A `custom` difficulty compares with a number of its own. */
+  readonly stat: {
+    readonly difficulty: Difficulty | "custom";
+    readonly isAttribute: boolean;
+  } | null;
+}
+
 const ATTRIBUTE_RANGE = { low: [5, 7], medium: [7, 12], high: [9, 14] } as const;
 const SKILL_BASE = { low: 30, medium: 60, high: 90 } as const;
 const SKILL_MINIMUM = { low: -Infinity, medium: 10, high: 20 } as const;

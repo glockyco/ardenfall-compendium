@@ -14,7 +14,7 @@ import { growthBy } from "../../../../../pipeline/src/rules/scaling.ts";
 import { character, isDemo } from "#lib/build.ts";
 import { demoBonuses } from "#lib/guide/bonuses.ts";
 import { lookOf } from "../cast.server.ts";
-import { items, people, questUrlAt, spells } from "../documents.server.ts";
+import { basics, items, people, questUrlAt, spells } from "../documents.server.ts";
 import { questLook } from "../questlinks.server.ts";
 import type { Look } from "../photos.ts";
 import { iconUrl } from "../pictures.ts";
@@ -232,9 +232,11 @@ function openingOf(stat: CharacterStat, followers: readonly Follower[]): string 
   if (easier.length > 0) says.push(`makes ${and(easier)} easier`);
   if (stat.id === pockets.attribute && !helps) says.push("makes pickpocketing harder");
   if (stat.id === "stealth") says.push("makes your steps quieter");
+  if (basics && stat.id === "endurance") says.push("lets you stay under water longer");
+  const slows = basics && stat.id === "heavy_armor" ? [`You move ${100 - basics.moving.heavyArmorSpeed}% slower while you wear heavy armor.`] : []; // prettier-ignore
   const lack = bows.length > 0 ? [`For ${and(bows)}, you only need the level listed on the bow. More than that adds almost nothing.`] : []; // prettier-ignore
   if (says.length + lack.length === 0) return "";
-  return [...(says.length > 0 ? [`${stat.name} ${and(says)}.`] : []), ...lack, ...(stat.isAttribute ? [] : alsoOf(followers))].join(" "); // prettier-ignore
+  return [...(says.length > 0 ? [`${stat.name} ${and(says)}.`] : []), ...slows, ...lack, ...(stat.isAttribute ? [] : alsoOf(followers))].join(" "); // prettier-ignore
 }
 /** The attributes behind the numbers of a skill. Armor and potions have none. */
 function alsoOf(followers: readonly Follower[]): string[] {

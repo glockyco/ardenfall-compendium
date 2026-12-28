@@ -10,6 +10,7 @@ import { photosOf } from "../photos.server.ts";
 import { creation, items, questUrl } from "../documents.server.ts";
 import { character } from "#lib/build.ts";
 import { linked, type Piece } from "../links.ts";
+import { placePath } from "../placelinks.ts";
 import { figureOf, viewOf, type Look, type Photo } from "../photos.ts";
 
 /** Where the points of attributes or of skills come from. A game that raises both does it in turns. */
@@ -48,6 +49,8 @@ export interface RewardRow {
   href: string | undefined;
   look: Look | undefined;
   lines: Piece[][];
+  /** The XP that the reply itself gives. */
+  experience: number | null;
 }
 /** The item itself, a pile of the money, or else the place or whoever gives it. */
 const lookFor = ({ kind, item, page, places }: Reward): Look =>
@@ -69,13 +72,15 @@ const choicesIn = (start: string, needs: readonly RewardNeed[], last: string): P
     ...[...items.values()].map(({ name, address }) => ({ name, href: `/items/${address}` })),
   ]);
 export function rowOf(reward: Reward): RewardRow {
-  const { kind, text, item, from, reply, page, places, quest, also, instead } = reward;
+  const { kind, text, item, from, reply, experience, page, places, quest, also, instead } = reward;
   const who = page ? castUrl(page) : undefined;
   const url = quest === null ? undefined : questUrl(quest);
   // Another way is about its quest. Everything else is what someone gives.
   const isWay = kind === "way" && quest !== null;
   /** Something in the world that lets a player through. Each place has one of its own. */
   const isThing = kind === "shortcut" || kind === "object" || kind === "lock";
+  // A reply without a reward stands under the name of whoever or whatever hears it.
+  const isReply = kind === "reply" && from !== null;
   const at = places.flatMap(({ name, address }, index): Piece[] => {
     const before = index === 0 ? "" : index === places.length - 1 ? " and " : ", ";
     const one = places.length === 1 ? "In " : index === 0 ? "One in " : "one in ";
@@ -83,18 +88,19 @@ export function rowOf(reward: Reward): RewardRow {
   });
   const lines: Piece[][] = [
     ...(isWay ? [[{ text }]] : []),
-    ...(isThing ? (at.length > 0 ? [at] : []) : from === null ? [] : [[{ text: from, ...(who ? { href: who } : {}) }]]), // prettier-ignore
+    ...(isThing ? (at.length > 0 ? [at] : []) : from === null || isReply ? [] : [[{ text: from, ...(who ? { href: who } : {}) }]]), // prettier-ignore
     ...(reply === null ? [] : [[{ text: reply }]]),
     ...(isWay || quest === null ? [] : [[{ text: quest, ...(url ? { href: url } : {}) }]]),
     ...(instead.length > 0 ? [choicesIn("Or with", instead, "or")] : []),
     ...(also.length > 0 ? [choicesIn("Also needs", also, "and")] : []),
   ];
   return {
-    id: `${text} ${from} ${quest}`,
-    name: isWay ? quest : kind === "shortcut" ? (from ?? text) : text,
-    href: isWay ? url : item ? itemUrl(item) : undefined,
+    id: `${text} ${from} ${quest} ${reply}`,
+    name: isWay ? quest : kind === "shortcut" || isReply ? (from ?? text) : text,
+    href: isWay ? url : isReply ? (who ?? (places[0] && placePath(places[0]))) : item ? itemUrl(item) : undefined, // prettier-ignore
     look: lookFor(reward),
     lines,
+    experience,
   };
 }
 
@@ -128,6 +134,18 @@ export interface TraitView {
   icon: TraitChoice["icon"];
   needs: TraitChoice["needs"];
   rewards: RewardRow[];
+  /** Whether its replies bring more than XP. */
+  isPaid: boolean;
+}
+/** Several rewards can wait behind one reply, whose XP a player gets only once. */
+function onceEach(rows: readonly RewardRow[]): RewardRow[] {
+  const said = new Set<string>();
+  return rows.map((row) => {
+    const reply = JSON.stringify(row.lines);
+    if (said.has(reply)) return { ...row, experience: null };
+    said.add(reply);
+    return row;
+  });
 }
 /** All choices for a new character, in the order of the game. */
 export function creationView() {
@@ -145,7 +163,8 @@ export function creationView() {
       address,
       icon,
       needs,
-      rewards: rewards.map(rowOf),
+      rewards: onceEach(rewards.map(rowOf)),
+      isPaid: rewards.some(({ kind }) => kind !== "reply"),
     })),
     picks,
     majorSkills,

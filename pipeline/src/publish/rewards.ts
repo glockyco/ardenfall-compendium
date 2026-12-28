@@ -1,4 +1,4 @@
-import type { Action, Check, Graph } from "../../../contract/generated/snapshot.ts";
+import type { Action, Check, Graph, Reply } from "../../../contract/generated/snapshot.ts";
 import type { CastLink, Reward, RewardNeed, StatOpening } from "./document.ts";
 import { amountOf, grouped } from "./numbers.ts";
 import { paidBy } from "../rules/quest-rewards.ts";
@@ -8,7 +8,7 @@ import { type Ask, askOf, type DemandSet, textOf, together as allOf, wordsOf } f
 import { listed, said, shownText, unique, withArticle } from "./text.ts";
 
 /** The most useful first. */
-export const ORDER: readonly Reward["kind"][] = ["money", "item", "shortcut", "object", "lock", "standing", "experience", "reputation", "way"]; // prettier-ignore
+export const ORDER: readonly Reward["kind"][] = ["money", "item", "shortcut", "object", "lock", "standing", "experience", "reputation", "way", "reply"]; // prettier-ignore
 /** What moves a quest on, so a reply that leads there is another way through it. */
 const MOVES = /^(?:setObjective|setQuestState|setQuestPhase|triggerQuestEvent|enableRewards)$/;
 
@@ -32,7 +32,8 @@ interface Sized {
   readonly size: number;
 }
 type Gain = Pick<Reward, "kind" | "text" | "item"> & Sized;
-type Found = Reward & Sized;
+/** With the reply whose check opens it. */
+type Found = Reward & Sized & { readonly asking: Reply | null };
 
 export function rewardsOf(site: Published): Rewards {
   const { context, pageOf } = site.items;
@@ -147,8 +148,13 @@ export function rewardsOf(site: Published): Rewards {
    * The replies that a player has to choose, in the words of the game: the one that asks for this, and the one that
    * brings the reward when that comes later. The game marks a reply for a trait, because a plain one can read the same.
    */
-  const replyTo = ({ graph, speakers }: Story, nodeId: number, way: DemandSet): string | null => {
+  const replyTo = (
+    { graph, speakers }: Story,
+    nodeId: number,
+    way: DemandSet,
+  ): { readonly said: string | null; readonly asking: Reply | null } => {
     const words = wordsOf(way);
+    const whom = speakers?.[0]?.name ?? null;
     const wording = new CheckWording(loaded, speakers?.[0]?.level ?? 1);
     const isAsked = (check: Check | null) =>
       check !== null && wording.of(check).ways.some((other) => wordsOf(other) === words);
@@ -156,24 +162,23 @@ export function rewardsOf(site: Published): Rewards {
     const choices = new Set(replies.map(({ id }) => id));
     const isStraight = ({ id, reply }: (typeof replies)[number]) =>
       id === nodeId || leads(graph, id, reply.port, nodeId, choices);
-    const asking = replies.filter(
+    const all = replies.filter(
       ({ id, reply }) =>
         (isAsked(reply.condition) || isAsked(reply.check)) &&
         (id === nodeId || leads(graph, id, reply.port, nodeId)),
     );
-    const first = asking.find(isStraight) ?? asking[0];
-    const text = first === undefined ? null : spoken(first.reply.text);
-    if (first === undefined || text === null) return null;
-    const of = way.length === 1 ? way[0]?.of : undefined;
-    const mark = of?.kind === "trait" || of?.kind === "race" ? listed(of.names, "or") : null;
-    const marked = mark ? `(${mark}) ${text}` : text;
-    if (isStraight(first)) return marked;
+    const first = all.find(isStraight) ?? all[0];
+    const text = first === undefined ? null : spoken(first.reply.text, whom);
+    if (first === undefined || text === null) return { said: null, asking: first?.reply ?? null };
+    const asking = first.reply;
+    const marked = markedFor(way, text);
+    if (isStraight(first)) return { said: marked, asking };
     const [last, other] = replies.filter(
       (each) =>
         each.id !== nodeId && isStraight(each) && leads(graph, first.id, first.reply.port, each.id),
     );
-    const then = last === undefined || other !== undefined ? null : spoken(last.reply.text);
-    return then === null ? marked : `${marked}, then ${then}`;
+    const then = last === undefined || other !== undefined ? null : spoken(last.reply.text, whom);
+    return { said: then === null ? marked : `${marked}, then ${then}`, asking };
   };
   const collect = (
     { story, speakers, marks, nodeId }: Pick<Step, "story" | "speakers" | "marks" | "nodeId">,
@@ -187,10 +192,13 @@ export function rewardsOf(site: Published): Rewards {
       for (const { name, way } of names)
         for (const reward of rewards) {
           const isPlace = /^(?:shortcut|object|lock)$/.test(reward.kind);
+          const { said: words, asking } = replyTo(story, nodeId, way);
           add(name, {
             ...reward,
             from,
-            reply: replyTo(story, nodeId, way),
+            reply: words,
+            asking,
+            experience: null,
             page: from === null ? null : (pages.get(from) ?? null),
             places: isPlace ? placesOf(speakers) : [],
             quest: world.questName(story.quest),
@@ -293,6 +301,7 @@ export function rewardsOf(site: Published): Rewards {
     }
     objects(story);
   }
+  for (const story of stories) checks(story);
   // Two replies to the same person can bring the same thing, one for a trait and one for a skill.
   const all = [...collected].flatMap(([choice, own]) => [...own].map(([key, reward]) => ({ choice, key, reward }))); // prettier-ignore
   for (const { choice, key, reward } of all) {
@@ -332,10 +341,82 @@ export function rewardsOf(site: Published): Rewards {
     }
   }
 
+  /** Every passed check of a conversation gives XP, also where the reply brings nothing else. */
+  function checks(story: Story) {
+    const { graph, speakers, quest } = story;
+    const heard = (speakers ?? []).filter(({ marks }) => marks.length === 0);
+    const [speaker] = heard;
+    if (speaker === undefined) return;
+    for (const { id: nodeId, replies } of graph.nodes)
+      for (const reply of replies) {
+        const { check } = reply;
+        if (check === null || (check.kind !== "stat" && check.kind !== "trait" && check.kind !== "race")) continue; // prettier-ignore
+        const amounts = unique(heard.flatMap(({ level }) => experienceOf(check, level) ?? []), String); // prettier-ignore
+        const [experience, other] = amounts;
+        if (experience === undefined) continue;
+        const text = spoken(reply.text, speaker.name);
+        const wording = new CheckWording(loaded, speaker.level);
+        const asked = wording.ask(check);
+        const before = needsOf(loaded, { story, nodeId });
+        if (text === null || asked === null || before === null) continue;
+        const opened = reply.condition && wording.ask(reply.condition);
+        const also = opened ? [...before, opened] : before;
+        if (other !== undefined)
+          throw new Error(`The XP for ${text} differs between those who hear it.`);
+        for (const way of asked.ways) {
+          const stat = statIn(way);
+          for (const choice of stat === null ? madeIn(way) : [stat]) {
+            const own = collected.get(choice) ?? new Map<string, Found>();
+            const known = [...own].filter(([, { asking }]) => asking === reply);
+            for (const [key, reward] of known) own.set(key, { ...reward, experience });
+            if (known.length > 0) continue;
+            const { name: from } = speaker;
+            const said = markedFor(way, text);
+            // The game holds the same reply for several courses of one conversation.
+            own.set(`reply ${said} ${from}`, {
+              kind: "reply",
+              text: `${experience} XP`,
+              item: null,
+              from,
+              reply: said,
+              asking: reply,
+              experience,
+              page: from === null ? null : (pages.get(from) ?? null),
+              places: speaker.isPerson ? [] : placesOf(heard),
+              quest: world.questName(quest),
+              spot: null,
+              also: unique(also.map(needIn), ({ text: words }) => words),
+              instead: [],
+              size: experience,
+            });
+            collected.set(choice, own);
+          }
+        }
+      }
+  }
+  function experienceOf({ kind, value, subjects }: Check, level: number): number | null {
+    if (kind !== "stat") return loaded.rules.checkExperience({ level, stat: null });
+    const difficulty = value?.toLowerCase();
+    const stat = rows.stat.get(subjects[0]?.id ?? "");
+    if (
+      stat === undefined ||
+      (difficulty !== "low" &&
+        difficulty !== "medium" &&
+        difficulty !== "high" &&
+        difficulty !== "custom")
+    )
+      // prettier-ignore
+      throw new Error(`The check of a reply has the difficulty ${value}, which nobody has read.`);
+    return loaded.rules.checkExperience({
+      level,
+      stat: { difficulty, isAttribute: stat.isAttribute },
+    });
+  }
+
   const sorted = (rewards: Iterable<Found>): Reward[] =>
     [...rewards]
       .toSorted((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || b.size - a.size)
-      .map(({ size: _, ...reward }) => reward);
+      .map(({ size: _, asking: __, ...reward }) => reward);
   return {
     of: (names) => sorted(names.flatMap((name) => [...(collected.get(name)?.values() ?? [])])),
     openings: stats.flatMap(({ id }) =>
@@ -366,9 +447,14 @@ function leads(
   }
   return false;
 }
+/** A reply for a trait or a race begins with it, as the game has it. */
+function markedFor(way: DemandSet, text: string): string {
+  const of = way.length === 1 ? way[0]?.of : undefined;
+  return of?.kind === "trait" || of?.kind === "race" ? `(${listed(of.names, "or")}) ${text}` : text;
+}
 /** What a player says in quotes, and what they do as the game writes it, such as `[Pet the creature]`. */
-function spoken(text: string): string | null {
-  const own = said(text);
+function spoken(text: string, to: string | null): string | null {
+  const own = said(to === null ? text : text.replaceAll("[npc]", to));
   return own === null || own.startsWith("[") ? own : `"${own}"`;
 }
 

@@ -8,7 +8,14 @@
 </script>
 
 <Rows>
-  {#each rewards as { id, name, href, look, lines } (id)}
-    <ListRow {name} {href} {look} {lines} />
+  {#each rewards as { id, name, href, look, lines, experience } (id)}
+    <ListRow
+      {name}
+      {href}
+      {look}
+      {lines}
+      value={experience ? `+${experience}` : null}
+      unit={experience ? "XP" : undefined}
+    />
   {/each}
 </Rows>

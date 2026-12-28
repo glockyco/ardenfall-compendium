@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDemo } from "#lib/build.ts";
+import { cavernReplies } from "../guide/replies.ts";
 import { slug } from "./marks.ts";
 import type {
   BasicsDocument,
@@ -48,10 +49,12 @@ const questUrlAt = (address: string): string | undefined =>
   quests.has(address) ? `/quests/${address}` : undefined;
 /** Where a quest is described, by its name. Undefined for one that nobody with a page starts. */
 const questUrl = (name: string): string | undefined => questUrlAt(slug(name));
-/** What a crime costs. The full game has no page about its rules yet, and so no numbers for them. */
-const bounties = isDemo
-  ? (JSON.parse(readFileSync(join(documents, "basics.json"), "utf8")) as BasicsDocument).bounties
+/** The numbers of the rules. The full game has no page about them yet, and so no numbers. */
+const basics = isDemo
+  ? (JSON.parse(readFileSync(join(documents, "basics.json"), "utf8")) as BasicsDocument)
   : null;
+/** What a crime costs. */
+const bounties = basics?.bounties ?? null;
 const factions = documentsIn<FactionDocument>("factions");
 /** What holds for the standing with every faction. */
 const standings = JSON.parse(
@@ -95,6 +98,7 @@ const names = places.outdoors
   .map(({ isRegion: _, ...name }) => name);
 
 export {
+  basics,
   bounties,
   creatures,
   documentsIn,
@@ -129,6 +133,25 @@ export function itemAt(address: string): ItemDocument {
 export const imagePath = (sha256: string) => join(folder("COMPENDIUM_IMAGES"), `${sha256}.png`);
 
 /** What a player chooses for a new character, and what each level brings. */
-export const creation = JSON.parse(
-  readFileSync(join(documents, "creation.json"), "utf8"),
-) as CreationDocument;
+export const creation = withCavern(
+  JSON.parse(readFileSync(join(documents, "creation.json"), "utf8")) as CreationDocument,
+);
+/** With the replies that only `guide/replies.ts` knows. */
+function withCavern(all: CreationDocument): CreationDocument {
+  if (!isDemo) return all;
+  const { trait, stat } = cavernReplies;
+  const { id, points, reward } = stat;
+  if (
+    !all.traits.some(({ name }) => name === trait.name) ||
+    all.openings.some((one) => one.stat === id)
+  )
+    // prettier-ignore
+    throw new Error("guide/replies.ts doesn't fit the traits and openings of the documents");
+  return {
+    ...all,
+    traits: all.traits.map((one) =>
+      one.name === trait.name ? { ...one, rewards: [...one.rewards, trait.reward] } : one,
+    ),
+    openings: [...all.openings, { stat: id, points, rewards: [reward] }],
+  };
+}

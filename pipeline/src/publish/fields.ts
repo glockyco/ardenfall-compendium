@@ -927,6 +927,7 @@ const reward: ShapeOf<Reward> = fields({
   item: itemLink("gives"),
   from: ours,
   reply: game,
+  experience: value,
   page: castLink("from"),
   places: list(placeLink("liesIn")),
   quest: text("quest"),
@@ -1081,6 +1082,16 @@ export const BASICS_FIELDS: FieldsOf<BasicsDocument> = {
   broken: fields({ item: value, enchantments: value } as const),
   levels: list(fields({ level: value, xp: value } as const)),
   carries: list(fields({ endurance: value, weight: value } as const)),
+  moving: fields({
+    runSpeed: value,
+    crouchSpeed: value,
+    heavyArmorSpeed: value,
+    jumpStamina: value,
+    dodgeStamina: value,
+    refill: fields({ from: value, to: value } as const),
+    fall: fields({ free: value, least: value, eachMeter: value } as const),
+    breath: fields({ seconds: value, eachEndurance: value, damage: value } as const),
+  } as const),
 };
 
 const extent = { west: value, east: value, south: value, north: value } as const;
