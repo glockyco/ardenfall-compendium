@@ -301,7 +301,13 @@
     background: none;
     color: inherit;
     font: inherit;
+    /* A name in two lines ends where its numbers do. */
+    text-align: inherit;
     cursor: pointer;
+  }
+  /* The arrow of the next column has its room here. */
+  .list .number {
+    padding-left: 1.75rem;
   }
   thead button:hover {
     color: var(--beam);

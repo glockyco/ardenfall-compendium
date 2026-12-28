@@ -97,7 +97,7 @@ const sells: ColumnOf = {
 /** What it brings for the room that it takes. */
 const perWeight: ColumnOf = {
   id: "per-weight",
-  label: "For its weight",
+  label: "Price per weight",
   cell: (entry) => {
     const own = entry.versions[0]!.facts.weight;
     return own > 0 ? { ...(sells.cell(entry) as Sale), weight: own } : { text: "" };
