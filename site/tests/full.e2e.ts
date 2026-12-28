@@ -84,7 +84,7 @@ test("the containers of one place are one row, and a locked one says so in its o
   await expect(rows.first()).toContainText(/Crate\s+48% chance/);
   await expect(rows.first()).toContainText(/Barrel \(2\)\s+10% chance each/);
   // One of four can give it: 1 - 0.522 * 0.81 * 0.95.
-  await expect(rows.first()).toContainText("Together they have a 60% chance.");
+  await expect(rows.first()).toContainText("You have a 60% chance if you search all of them.");
   await expect(rows.last()).toContainText("Lockpick: Easy");
 });
 

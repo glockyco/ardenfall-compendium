@@ -66,7 +66,7 @@ test("a trader opens with their own words and the goods with prices, and then te
   await expect(headings).toHaveText(["Always in stock", "Weapons", "Potions"]);
   // What they pay for the things of a player stands with the prices, beside the goods.
   const prices = page.getByRole("region", { name: "Prices" });
-  await expect(prices).toContainText("the prices at the start of the game");
+  await expect(prices).toContainText("the prices for a new character");
   await expect(prices).toContainText(/pays? about \d+% of an item's value/);
 });
 

@@ -30,7 +30,7 @@
   .groups {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
-    gap: var(--space-4) var(--space-6);
+    gap: var(--space-4) var(--space-5);
     align-items: start;
   }
   /* The gap keeps the groups apart. */

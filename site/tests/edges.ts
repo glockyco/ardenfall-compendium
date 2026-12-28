@@ -26,7 +26,11 @@ export const strayOf = (page: Page) =>
     const stray = parts
       .filter((part) => seen(part) && !isInner(part))
       .flatMap((part) => {
-        const { left: from, right: to } = part.getBoundingClientRect();
+        const { right: to } = part.getBoundingClientRect();
+        // A heading that stays in view starts with the picture of its topic.
+        const first =
+          (part.tagName === "H2" && part.closest(".heading")?.firstElementChild) || part;
+        const { left: from } = first.getBoundingClientRect();
         // Cards take two columns each, and short groups of them share a line.
         const isCard = isWide && part.closest(".groups") !== null;
         const starts = isCard ? [1, 3, 5, 7, 9, 11].map(start) : lines.starts;
@@ -44,6 +48,7 @@ export const strayOf = (page: Page) =>
       for (const part of [banner, facts])
         if (part && !isOn(part.getBoundingClientRect().left, [lines.text]))
           stray.push(`${part.tagName} beside the figure starts at ${Math.round(part.getBoundingClientRect().left)}`); // prettier-ignore
-    const sizes = [...frame.querySelectorAll("h2")].filter(seen).map((part) => getComputedStyle(part).fontSize); // prettier-ignore
+    // A long one gets smaller on a phone, so that it stays in one line.
+    const sizes = [...frame.querySelectorAll("h2")].filter((part) => seen(part) && !part.closest(".long")).map((part) => getComputedStyle(part).fontSize); // prettier-ignore
     return { stray, sizes: [...new Set(sizes)] };
   });

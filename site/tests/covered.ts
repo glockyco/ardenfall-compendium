@@ -48,6 +48,8 @@ function coveredTexts(): string[] {
           // A text that scrolls below what stays comes out again on the other side.
           const over: Element | null = top ? staying(top) : null;
           if (over && !over.contains(owner)) continue;
+          // The button of a heading that stays in view answers along the whole line and paints nothing over it.
+          if (top?.matches("button[popovertarget]") && top.parentElement!.contains(owner)) continue;
           if (top && !owner.contains(top) && !top.contains(owner))
             found.add(
               `"${node.textContent.trim().slice(0, 50)}" lies under ${top.tagName.toLowerCase()}.${top.classList[0] ?? ""}`,
