@@ -10,7 +10,7 @@
     "tint": "#77cbe0ff"
   },
   "easiest": {
-    "text": "It lies in 2 spots in Bisawa, but taking it is theft.",
+    "text": "You can find it in 2 spots in Bisawa, but taking it is theft.",
     "version": null,
     "kind": "lying",
     "page": null,
@@ -66,7 +66,7 @@
         "effects": [
           {
             "when": "On Consume",
-            "text": "Reduces Intelligence and increases Charisma by 1 for 20 seconds.",
+            "text": "Reduces Intelligence to 0 and increases Charisma by 1 for 20 seconds.",
             "grows": null
           }
         ],

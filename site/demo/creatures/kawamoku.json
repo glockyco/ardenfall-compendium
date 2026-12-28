@@ -47,6 +47,9 @@
         "from": 1,
         "to": 1
       },
+      "forms": [
+        "Level 1"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -75,6 +78,7 @@
   "forms": [
     {
       "label": "Level 1",
+      "name": "Kawamoku",
       "level": 1,
       "health": 42,
       "physicalArmor": null,

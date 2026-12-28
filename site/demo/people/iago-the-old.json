@@ -23,6 +23,9 @@
         "from": 5,
         "to": 5
       },
+      "forms": [
+        "Level 5"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -32,6 +35,7 @@
   "forms": [
     {
       "label": "Level 5",
+      "name": "Iago the Old",
       "level": 5,
       "health": 450,
       "physicalArmor": null,
@@ -260,8 +264,17 @@
           "isInPockets": true,
           "isWorn": false,
           "kind": "take",
-          "text": "Pickpocket it or take it from the body.",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
           "short": "Pickpocket or kill"
+        },
+        {
+          "kind": "bounty",
+          "text": "A kill costs 1,000 bounty if someone sees it.",
+          "short": "1,000 bounty",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     }

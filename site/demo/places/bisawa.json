@@ -311,7 +311,10 @@
         "kind": "person",
         "name": "Bisawa Villager",
         "address": "bisawa-villager"
-      }
+      },
+      "forms": [
+        "Level 1"
+      ]
     },
     {
       "name": "Chasa",
@@ -338,7 +341,10 @@
         "kind": "person",
         "name": "Chasa",
         "address": "chasa"
-      }
+      },
+      "forms": [
+        "Level 1"
+      ]
     },
     {
       "name": "Delver Nisa",
@@ -365,7 +371,10 @@
         "kind": "person",
         "name": "Delver Nisa",
         "address": "delver-nisa"
-      }
+      },
+      "forms": [
+        "Level 6"
+      ]
     },
     {
       "name": "Hiamo",
@@ -392,7 +401,10 @@
         "kind": "person",
         "name": "Hiamo",
         "address": "hiamo"
-      }
+      },
+      "forms": [
+        "Level 1"
+      ]
     },
     {
       "name": "Iago the Old",
@@ -419,7 +431,10 @@
         "kind": "person",
         "name": "Iago the Old",
         "address": "iago-the-old"
-      }
+      },
+      "forms": [
+        "Level 5"
+      ]
     },
     {
       "name": "Mirk",
@@ -446,7 +461,10 @@
         "kind": "person",
         "name": "Mirk",
         "address": "mirk"
-      }
+      },
+      "forms": [
+        "Level 1"
+      ]
     },
     {
       "name": "Zoa",
@@ -473,7 +491,10 @@
         "kind": "person",
         "name": "Zoa",
         "address": "zoa"
-      }
+      },
+      "forms": [
+        "Level 1"
+      ]
     },
     {
       "name": "Gekki",
@@ -500,7 +521,10 @@
         "kind": "person",
         "name": "Gekki",
         "address": "gekki"
-      }
+      },
+      "forms": [
+        "Level 1"
+      ]
     }
   ],
   "creatures": [
@@ -539,7 +563,10 @@
         "kind": "creature",
         "name": "Coratiba",
         "address": "coratiba"
-      }
+      },
+      "forms": [
+        "Level 3"
+      ]
     },
     {
       "name": "Giant Creature",
@@ -566,7 +593,10 @@
         "kind": "creature",
         "name": "Giant Creature",
         "address": "giant-creature"
-      }
+      },
+      "forms": [
+        "Level 10"
+      ]
     },
     {
       "name": "Hollow Horn",
@@ -612,7 +642,10 @@
         "kind": "creature",
         "name": "Hollow Horn",
         "address": "hollow-horn"
-      }
+      },
+      "forms": [
+        "Level 1"
+      ]
     },
     {
       "name": "Kawamoku",
@@ -682,7 +715,10 @@
         "kind": "creature",
         "name": "Kawamoku",
         "address": "kawamoku"
-      }
+      },
+      "forms": [
+        "Level 1"
+      ]
     },
     {
       "name": "Kimashi",
@@ -728,7 +764,10 @@
         "kind": "creature",
         "name": "Kimashi",
         "address": "kimashi"
-      }
+      },
+      "forms": [
+        "Level 3"
+      ]
     },
     {
       "name": "Overburdened Treasured Ogobi",
@@ -774,7 +813,10 @@
         "kind": "creature",
         "name": "Overburdened Treasured Ogobi",
         "address": "overburdened-treasured-ogobi"
-      }
+      },
+      "forms": [
+        "Level 1"
+      ]
     },
     {
       "name": "Red Ogobi",
@@ -820,7 +862,10 @@
         "kind": "creature",
         "name": "Red Ogobi",
         "address": "red-ogobi"
-      }
+      },
+      "forms": [
+        "Level 1, without an effect"
+      ]
     }
   ],
   "quests": [
@@ -1527,8 +1572,17 @@
           "isInPockets": true,
           "isWorn": false,
           "kind": "take",
-          "text": "Pickpocket it or take it from the body.",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
           "short": "Pickpocket or kill"
+        },
+        {
+          "kind": "bounty",
+          "text": "A kill costs 1,000 bounty if someone sees it.",
+          "short": "1,000 bounty",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,
@@ -1576,8 +1630,17 @@
           "isInPockets": true,
           "isWorn": false,
           "kind": "take",
-          "text": "Pickpocket it or take it from the body.",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
           "short": "Pickpocket or kill"
+        },
+        {
+          "kind": "bounty",
+          "text": "A kill costs 1,000 bounty if someone sees it.",
+          "short": "1,000 bounty",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ],
       "more": 0,

@@ -23,6 +23,9 @@
         "from": 1,
         "to": 1
       },
+      "forms": [
+        "Level 1"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -79,6 +82,9 @@
         "from": 1,
         "to": 1
       },
+      "forms": [
+        "Level 1"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -104,6 +110,9 @@
         "from": 3,
         "to": 3
       },
+      "forms": [
+        "Level 3"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -147,6 +156,9 @@
         "from": 4,
         "to": 4
       },
+      "forms": [
+        "Level 4"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -156,6 +168,7 @@
   "forms": [
     {
       "label": "Level 1",
+      "name": "Hollow Horn",
       "level": 1,
       "health": 127,
       "physicalArmor": null,
@@ -218,6 +231,7 @@
     },
     {
       "label": "Level 3",
+      "name": "Hollow Horn",
       "level": 3,
       "health": 162,
       "physicalArmor": null,
@@ -280,6 +294,7 @@
     },
     {
       "label": "Level 4",
+      "name": "Hollow Horn",
       "level": 4,
       "health": 180,
       "physicalArmor": null,

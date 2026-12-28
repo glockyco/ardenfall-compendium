@@ -14,42 +14,24 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "Gekki sells it for 31 Diyuul in Sinang Hollow after you talk to him on the beach where you start, but only has it about 63% of the time.",
-    "version": null,
-    "kind": "shop",
+    "text": "The Treasured Ogobi in Bubbledew Cavern drops a Shell Ring of Slicing when killed.",
+    "version": "Shell Ring of Slicing",
+    "kind": "creature",
     "page": {
-      "kind": "person",
-      "name": "Gekki",
-      "address": "gekki"
+      "kind": "creature",
+      "name": "Treasured Ogobi",
+      "address": "treasured-ogobi"
     },
     "place": {
       "kind": "place",
-      "name": "Sinang Hollow",
-      "address": "sinang-hollow"
+      "name": "Bubbledew Cavern",
+      "address": "bubbledew-cavern"
     },
-    "price": 31,
+    "price": null,
     "chance": {
-      "kind": "chance",
-      "each": {
-        "from": 0.6315,
-        "to": 0.6315
-      },
-      "any": 0.6315
+      "kind": "certain"
     },
-    "condition": {
-      "items": [],
-      "factions": [],
-      "quests": [],
-      "people": [],
-      "kind": "later",
-      "text": "Moves here after you talk to him on the beach where you start.",
-      "short": "After you talk to him",
-      "moment": {
-        "relation": "after",
-        "clause": "you talk to him on the beach where you start"
-      },
-      "during": null
-    }
+    "condition": null
   },
   "versions": [
     {

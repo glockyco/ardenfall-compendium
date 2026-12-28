@@ -46,7 +46,7 @@
   "versions": [
     {
       "name": "Throwing Potion of Lesser Stunned",
-      "label": "Worth 8",
+      "label": "8 seconds",
       "icon": {
         "sha256": "b0de810f05624d1294e65f3c30c9ece634cf9da39ef4135951a1d1ad6db9a1e4",
         "tint": "#ffe461ff"
@@ -190,7 +190,7 @@
     },
     {
       "name": "Throwing Potion of Lesser Stunned",
-      "label": "Worth 16",
+      "label": "12 seconds",
       "icon": {
         "sha256": "b0de810f05624d1294e65f3c30c9ece634cf9da39ef4135951a1d1ad6db9a1e4",
         "tint": "#ffe461ff"

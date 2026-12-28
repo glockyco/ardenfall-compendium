@@ -23,6 +23,9 @@
         "from": 3,
         "to": 3
       },
+      "forms": [
+        "Level 3"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -67,6 +70,9 @@
         "from": 4,
         "to": 4
       },
+      "forms": [
+        "Level 4"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -76,6 +82,7 @@
   "forms": [
     {
       "label": "Level 3",
+      "name": "Kimashi",
       "level": 3,
       "health": 880,
       "physicalArmor": null,
@@ -154,6 +161,7 @@
     },
     {
       "label": "Level 4",
+      "name": "Kimashi",
       "level": 4,
       "health": 1040,
       "physicalArmor": null,

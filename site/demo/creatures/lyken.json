@@ -23,6 +23,9 @@
         "from": 1,
         "to": 1
       },
+      "forms": [
+        "Level 1"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -48,6 +51,9 @@
         "from": 3,
         "to": 3
       },
+      "forms": [
+        "Level 3"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -79,6 +85,9 @@
         "from": 4,
         "to": 4
       },
+      "forms": [
+        "Level 4"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -88,6 +97,7 @@
   "forms": [
     {
       "label": "Level 1",
+      "name": "Lyken",
       "level": 1,
       "health": 194,
       "physicalArmor": null,
@@ -96,7 +106,7 @@
       "attacks": [
         {
           "kind": "Melee",
-          "damage": 19.8,
+          "damage": 9.9,
           "headDamage": null,
           "damageType": null,
           "isMagic": false,
@@ -129,10 +139,13 @@
         }
       ],
       "resistances": [],
-      "effects": []
+      "effects": [
+        "Weakened"
+      ]
     },
     {
       "label": "Level 3",
+      "name": "Lyken",
       "level": 3,
       "health": 277,
       "physicalArmor": null,
@@ -178,6 +191,7 @@
     },
     {
       "label": "Level 4",
+      "name": "Lyken",
       "level": 4,
       "health": 318,
       "physicalArmor": null,

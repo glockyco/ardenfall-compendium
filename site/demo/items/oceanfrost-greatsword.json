@@ -13,25 +13,28 @@
     "tint": "#7ae9c7ff"
   },
   "easiest": {
-    "text": "There is a 6% chance to find it in a chest in Sinang Hollow.",
-    "version": null,
+    "text": "A Steaming Shell Greatsword is in a chest in Bubbledew Cavern. The chest is under water, right below the Glowing Cave Jellyfish.",
+    "version": "Steaming Shell Greatsword",
     "kind": "container",
     "page": null,
     "place": {
       "kind": "place",
-      "name": "Sinang Hollow",
-      "address": "sinang-hollow"
+      "name": "Bubbledew Cavern",
+      "address": "bubbledew-cavern"
     },
     "price": null,
     "chance": {
-      "kind": "chance",
-      "each": {
-        "from": 0.05556,
-        "to": 0.05556
-      },
-      "any": 0.05556
+      "kind": "certain"
     },
-    "condition": null
+    "condition": {
+      "kind": "way",
+      "text": "The chest is under water, right below the Glowing Cave Jellyfish.",
+      "short": "The chest is under water, right below the Glowing Cave Jellyfish",
+      "items": [],
+      "factions": [],
+      "quests": [],
+      "people": []
+    }
   },
   "versions": [
     {

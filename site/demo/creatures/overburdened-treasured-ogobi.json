@@ -23,6 +23,9 @@
         "from": 1,
         "to": 1
       },
+      "forms": [
+        "Level 1"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -51,6 +54,7 @@
   "forms": [
     {
       "label": "Level 1",
+      "name": "Overburdened Treasured Ogobi",
       "level": 1,
       "health": 644,
       "physicalArmor": null,

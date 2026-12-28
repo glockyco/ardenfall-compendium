@@ -67,7 +67,7 @@
         "effects": [
           {
             "when": "On Consume",
-            "text": "Reduces Intelligence and increases Charisma by 1 for 20 seconds.",
+            "text": "Reduces Intelligence to 0 and increases Charisma by 1 for 20 seconds.",
             "grows": null
           }
         ],
