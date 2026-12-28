@@ -254,6 +254,93 @@ describe("quests", () => {
     expect(found).toEqual(classes.map(([name, , kind]) => [name, kind]));
   });
 
+  test("what a check asks for has to be there first", () => {
+    const named = (id: string): Participant => ({
+      role: "named",
+      ref: { kind: "person", id },
+      quest: null,
+      questObject: null,
+      name: null,
+    });
+    const asked = (kind: CheckKind, members: Partial<Check> = {}) => check({ kind, ...members });
+    const meadow = { objectId: null, objectName: null, who: null };
+    const spotAt = (z: number) => ({
+      quests: [
+        rules("q", [{ actions: [state("q", "started")] }], {
+          objects: [questObject({ number: 7, places: [{ ...meadow, position: at(5, z) }] })],
+        }),
+      ],
+    });
+    const doing = (...actions: Action[]) => ({
+      quests: [rules("q", [{ actions: [state("q", "started"), ...actions] }])],
+    });
+    const ann = (cell: "field" | "cellar") => ({
+      people: [{ ...person("ann", "Ann"), position: at(5, 0, cell) }],
+    });
+    const phase = { ...part("q"), phase: 2 };
+    const task = { ...phase, objective: 1 };
+    const key = { who: PLAYER, subjects: [itemRef("key")] };
+    const [nothing, lies]: Partial<Snapshot>[] = [{}, { placedItems: [placed("key")] }];
+    const cases: [what: string, check: Check, without: Partial<Snapshot>, given: Partial<Snapshot>][] = [
+      ["an item in the bag", asked("item", key), nothing!, lies!],
+      ["a book that was read", asked("bookRead", key), nothing!, lies!],
+      ["a quest that failed", isIn("q", "failed"), doing(), doing(state("q", "failed"))],
+      ["a stage of a quest", asked("questPhase", { questPart: phase }), doing(), doing(action("setQuestPhase", { questPart: phase }))],
+      ["a task that is done", asked("questObjective", { questPart: task }), doing(), doing(action("setObjective", { value: "succeeded", questPart: task }))],
+      ["a spot of a quest", asked("atQuestLocation", { who: PLAYER, questPart: { ...part("q"), questObject: 7 } }), spotAt(-900), spotAt(0)],
+      ["someone to meet", asked("spawned", { who: named("ann") }), ann("cellar"), ann("field")],
+      ["someone to kill", asked("dead", { who: named("ann") }), ann("cellar"), ann("field")],
+    ]; // prettier-ignore
+    const giving = (condition: Check, { people = [], ...members }: Partial<Snapshot>) =>
+      evidenceOf({
+        items,
+        people: [person("bo", "Bo", { dialogues: [{ kind: "dialogue", id: "talk" }] }), ...people],
+        dialogues: [
+          talk("talk", [
+            {
+              condition,
+              actions: [action("giveItem", { who: PLAYER, subjects: [itemRef("gem")] })],
+            },
+          ]),
+        ],
+        ...members,
+      }).item("gem").kind;
+    expect(
+      cases.map(([what, asks, without, given]) => [
+        what,
+        giving(asks, without),
+        giving(asks, given),
+      ]),
+    ).toEqual(cases.map(([what]) => [what, "unconfirmed", "reachable"]));
+  });
+
+  test("a reward comes only with its own end of the quest, and once a step has switched it on", () => {
+    const [set] = prize().rewardSets;
+    const gem = (changes: Partial<NonNullable<typeof set>>, ...actions: Action[]) =>
+      evidenceOf({
+        items,
+        quests: [
+          rules("q", [{ actions: [state("q", "started"), ...actions] }], {
+            rewardSets: [{ ...set!, ...changes }],
+          }),
+        ],
+      }).item("gem").kind;
+    const switching = action("enableRewards", { questPart: { ...part("q"), rewardSet: 1 } });
+    const [won, lost] = [state("q", "succeeded"), state("q", "failed")];
+    expect({
+      failure: [gem({ given: "OnFailure" }, won), gem({ given: "OnFailure" }, lost)],
+      success: [gem({}, lost), gem({}, won)],
+      switched: [
+        gem({ enabledAtStart: false }, won),
+        gem({ enabledAtStart: false }, won, switching),
+      ],
+    }).toEqual({
+      failure: ["unconfirmed", "reachable"],
+      success: ["unconfirmed", "reachable"],
+      switched: ["unavailable", "reachable"],
+    });
+  });
+
   test("a step after a check that nobody can read is unconfirmed, and so is what follows", () => {
     const evidence = evidenceOf({
       items,

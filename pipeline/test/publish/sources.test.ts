@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import type { Snapshot } from "../../../contract/generated/snapshot.ts";
+import type { Equipment, Snapshot } from "../../../contract/generated/snapshot.ts";
 import {
   faction,
   character,
@@ -481,6 +481,22 @@ describe("shops", () => {
     expect(texts(sourcesOf(published, "cheese")[0] ?? never())).toEqual([
       "The stock changes every day.",
     ]);
+  });
+
+  test("a shop asks for the enchantment of a sword too", () => {
+    const enchantments = [{ enchantment: { ref: { kind: "enchantment" as const, id: "glow" }, levels: [1] }, hidden: false, changesName: null }]; // prettier-ignore
+    const priceOf = (enchanted: Partial<Equipment>) =>
+      sourcesOf(
+        publish({
+          ...members,
+          items: [item("Bread", { name: "Sword", value: 4, equipment: equipment(enchanted) })],
+          lootLists: [],
+          shops: [shop("stall", { items: stock.items })],
+          enchantments: [{ id: "glow", name: "Glow", itemNamePattern: null, icon: null, tooltip: { text: null, values: [] }, slots: [], actions: [] }], // prettier-ignore
+        }),
+        "sword",
+      )[0]?.price;
+    expect([priceOf({}), priceOf({ enchantments, enchantedCost: 20 })]).toEqual([10, 60]);
   });
 
   test("the goods of a merchant whom a draw brings count the days without the merchant", () => {

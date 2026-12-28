@@ -1805,6 +1805,12 @@ describe("a rule of the game", () => {
     );
   });
 
+  test("a number passes for more than another only above it", () => {
+    const more = (amount: number) => check({ ...geese(amount), comparison: "GreaterThan" });
+    const run = after(variable("Add", 2));
+    expect([1, 2, 3].map((amount) => run.holds(more(amount), scope))).toEqual([true, false, false]);
+  });
+
   const paidWith = (gameClass: string) =>
     page(
       goose({
@@ -1822,6 +1828,26 @@ describe("a rule of the game", () => {
     expect(paidWith("Ardenfall.Questing.CharacterRepQuestReward")).toEqual([
       "+30 reputation with Old Ada",
     ]);
+  });
+  test("a reply can give experience of its own", () => {
+    const { rewards } = page(
+      goose(
+        {},
+        {
+          dialogues: [
+            conversation("with ada", [
+              { text: "Yes.", when: isStarted("unstarted"), does: [setState("started")] },
+              {
+                text: "I found this feather.",
+                when: inPhase(2),
+                does: [doTask(2, 0), action("giveExperience", { who: PLAYER, amount: 35 })],
+              },
+            ]),
+          ],
+        },
+      ),
+    );
+    expect(rewards.map(({ text }) => text)).toEqual(["40 Pennies", "35 XP"]);
   });
   test("a kind of reward that nobody has read stops the publication", () => {
     expect(() => paidWith("Ardenfall.Questing.TitleQuestReward")).toThrow("TitleQuestReward");
