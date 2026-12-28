@@ -19,6 +19,7 @@ import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
+import keys from "../assets/keys.svg?no-inline";
 import { picture } from "../pictures.ts";
 import { rulesNumbers, sure } from "./rules.server.ts";
 import { levelsOf } from "./sources.ts";
@@ -74,11 +75,12 @@ const symbol = (icon: Icon | null | undefined, what: string): Emblem => ({
 const artOf = ({ picture: cutout, icon }: Emblem): MenuArt =>
   cutout ? { cutout, sun: "thing" } : { symbol: icon!, sun: "thing" };
 const EMBLEMS: Record<TopicId, () => Emblem> = {
-  controls: () => symbol(character.stats.find(({ id }) => id === "athletics")?.icon, "Athletics"),
+  // The game has no symbol for its keys, so this one is drawn.
+  controls: () => ({ kind: "finds", icon: keys }),
   healing: () => symbol(itemAt("potion-of-restore-health").icon, "healing"),
   fighting: () => thing("rusted-katana"),
   weapons: () => thing("rusted-greataxe"),
-  moving: () => thing("pearl-lichen-shoes"),
+  moving: () => symbol(character.stats.find(({ id }) => id === "athletics")?.icon, "Athletics"),
   effects: () => symbol(states.get("Wet")?.icon, "Wet"),
   armor: () => thing("reinforced-cuirass"),
   spells: () => thing("stave-of-frost-shot"),
