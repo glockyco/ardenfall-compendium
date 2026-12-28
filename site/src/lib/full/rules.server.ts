@@ -6,7 +6,7 @@ import type {
   CharacterDocument,
   ItemDocument,
 } from "../../../../pipeline/src/publish/document.ts";
-import { shareOf, textAt } from "../../../../pipeline/src/rules/scaling.ts";
+import { lockChance, shareOf, textAt } from "../../../../pipeline/src/rules/scaling.ts";
 import type { Numbers } from "../guide/mechanics.ts";
 import { reached } from "./character/steps.ts";
 import { creation, documentsFolder, itemAt, items, people } from "./documents.server.ts";
@@ -23,7 +23,7 @@ const only = (values: Iterable<string>, what: string) => {
   if (others.length > 0) throw new Error(`the documents say several things about ${what}`);
   return sure(value, what);
 };
-const { curves, stats } = JSON.parse(
+const { curves, stats, locks } = JSON.parse(
   readFileSync(join(documentsFolder, "character.json"), "utf8"),
 ) as CharacterDocument;
 const startOf = (isAttribute: boolean) =>
@@ -74,6 +74,15 @@ function priceAt(address: string, merchant: string): string {
   return price.toLocaleString("en-US");
 }
 
+/** How a Very Easy lock looks to someone with the lowest skill. */
+function chanceAtStart() {
+  const level = sure(
+    locks.levels.find(({ name }) => name === "Very Easy"),
+    "a lock that is very easy",
+  );
+  const { shown, real } = lockChance(locks, level, level.from.skill, 0);
+  return { shown: Math.round(shown * 100), real: Math.round(real * 100) };
+}
 export function rulesNumbers(): Numbers {
   const basics = JSON.parse(
     readFileSync(join(documentsFolder, "basics.json"), "utf8"),
@@ -111,6 +120,7 @@ export function rulesNumbers(): Numbers {
       ),
     },
     torches: `${itemAt("torch").versions[0]!.sources.reduce((sum, { count }) => sum + count, 0)}`,
+    lock: chanceAtStart(),
     muffled: read("thieves-backpack", /Muffles footsteps by (\d+)%/)[0]!,
     food: { meat, anduli, seconds: only([seconds, same], "how long food takes") },
     heal: priceOf("zoa", "heal"),

@@ -137,6 +137,7 @@ export const pageWords: Readonly<Record<string, string>> = {
   [`${rulesRoute}#night-eye`]: "night vision eye dark darkness see",
   [`${rulesRoute}#brightness`]: "brightness bright gamma dark options settings",
   [`${rulesRoute}#moon`]: "moon sun kissed door doors hours",
+  [`${rulesRoute}#skills`]: "sk",
   [`${rulesRoute}#plants`]: "xp experience farm mushroom",
   [`${rulesRoute}#resting`]: "rest resting wait waiting time",
   [`${rulesRoute}#respawning`]: "respawn respawning reset refill regrow again back",

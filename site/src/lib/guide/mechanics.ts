@@ -24,6 +24,8 @@ export interface Numbers extends BasicsDocument {
   torches: string;
   /** The lockpicks that a player finds in the first cave. */
   firstPicks: string;
+  /** The chance that a Very Easy lock shows a new character, and the real one, in percent. */
+  lock: { shown: number; real: number };
   /** By how much the Thieves Backpack muffles footsteps, in percent. */
   muffled: string;
 }
@@ -242,7 +244,7 @@ export function topicsOf(n: Numbers): Topic[] {
       title: "Lockpicking",
       advice:
         "You need a lockpick in your inventory to try a locked door or chest. Every failed attempt breaks one.",
-      lead: `You find ${n.firstPicks} in the first cave, and Gekki sells them for ${n.lockpick} Diyuul each. All locks in the Demo are Very Easy or Easy. If a lock belongs to someone, picking it is a crime, and your bounty goes up by ${n.bounties.lock} for every attempt that someone sees.`,
+      lead: `You find ${n.firstPicks} in the first cave, and Gekki sells them for ${n.lockpick} Diyuul each. All locks in the Demo are Very Easy or Easy. If a lock belongs to someone, picking it is a crime, and your bounty goes up by ${n.bounties.lock} for every attempt that someone sees. The game shows your chance ${n.lock.real - n.lock.shown} percentage points too low, for example ${n.lock.shown}% instead of ${n.lock.real}%.`,
       notes: [],
     },
     {
@@ -334,7 +336,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "skills",
           title: "Items above your skill",
-          text: `You can use weapons and armor even if your skill is too low for them, but they only have ${n.belowSkill.item}% of their damage or armor. Slates get weaker as well.`,
+          text: `You can use weapons and armor even if your skill is too low for them, but they only have ${n.belowSkill.item}% of their damage or armor. Slates get weaker as well. While you wear or hold such an item, you see "SK" with a red arrow above your effects.`,
         },
         {
           id: "plants",
