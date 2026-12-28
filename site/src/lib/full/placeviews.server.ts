@@ -117,19 +117,11 @@ function levelIn(
     line: `Level ${range(levelsAmong(beasts))}`,
   };
 }
-const toBeast = ({ name, address }: Beast): Piece[] => [
-  { text: name, href: `/creatures/${address}` },
-];
-/** What a player compares with their own character before they go in. */
-export function strengthFacts(beasts: readonly Beast[]): Fact[] {
+/** How many creatures a player meets, and their levels. */
+export function creatureFacts(beasts: readonly Beast[]): Fact[] {
   if (beasts.length === 0) return [{ label: "Creatures", value: "None", isNone: true }];
   const count = beasts.reduce((sum, beast) => sum + beast.count, 0);
-  const hardest = beasts.toSorted((a, b) => b.hit - a.hit)[0]!;
-  const levels = range(levelsAmong(beasts));
-  return [
-    { label: "Creatures", value: `${count}, level ${levels}` },
-    { label: "Hardest hit", value: toBeast(hardest), note: `${hardest.hit} damage` },
-  ];
+  return [{ label: "Creatures", value: `${count}, level ${range(levelsAmong(beasts))}` }];
 }
 
 const spotsOn = (address: string, spots: readonly Spot[]): RowSpot[] =>

@@ -29,7 +29,7 @@ import {
   roomRow,
   spotAt,
   startsIn,
-  strengthFacts,
+  creatureFacts,
   written,
 } from "./placeviews.server.ts";
 import { locksPath } from "./statlinks.ts";
@@ -136,7 +136,7 @@ function ground(place: PlaceDocument): GroundData {
     : place.ways.map(({ to }) => ({ label: "Cave", value: [{ text: to.name, href: `/places/${to.address}` }] })); // prettier-ignore
   const locks = isInside ? place.ways.flatMap(({ in: into }) => into?.conditions ?? []).filter((condition) => condition.kind === "locked") : []; // prettier-ignore
   const lock = locks.map(({ items: [key], level }): Fact => ({ label: "Locked", value: key?.address ? [{ text: key.name, href: itemUrl(key)! }, { text: " or a lockpick" }] : "Lockpick", ...(level === null ? {} : { note: [{ text: `${level} lock`, href: locksPath }] }) })); // prettier-ignore
-  const facts = [...strengthFacts(beasts), ...lock, ...ways];
+  const facts = [...creatureFacts(beasts), ...lock, ...ways];
   return {
     kind: "ground",
     ...common(place, spotsOf([...things, ...loot, ...helps, ...behind, ...cards, ...unlisted])), // prettier-ignore
@@ -174,7 +174,7 @@ function cavernPage(): GroundData {
     names,
     worldMap: `/map?at=${Math.round(x)},${Math.round(y)},0.5`,
     insides: [],
-    facts: strengthFacts([]),
+    facts: creatureFacts([]),
     beside: [
       ...steps.map(({ id, title, name: called, line, at, picture: { name: photo, alt } }): Shelf => ({ id, title, rows: [{ ...row(id, called, line), spots: [spotAt(at)] }], picture: { ...namedPhoto(`${cavernPath.slice(1)}/${photo}`), alt } })), // prettier-ignore
       { id: "loot", title: loot.title, rows: outsideOf({ ...loot, people: [] }) },
