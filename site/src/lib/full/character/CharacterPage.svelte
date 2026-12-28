@@ -96,7 +96,7 @@
       <Opening
         pieces={[
           {
-            text: "Choose your race, attributes, skills and traits here. The pages of items and spells then show the damage, the prices you get for your things and other numbers for your character.",
+            text: "Choose your race, attributes, skills and traits here. The pages of items and spells then show the damage and prices for your character.",
           },
         ]}
       />
@@ -151,7 +151,9 @@
     <div class="stats">
       {#each attributes as view (view.stat.id)}
         <StatSlider id={view.stat.id}>
-          {#each open(view) as line (line)}<p class="open">{line}</p>{/each}
+          {#each open(view) as line (line)}<p class="open">
+              <Pieces pieces={linked(line, gearIn(view))} />
+            </p>{/each}
           {#each together([next(view), higher(view)]) as line (line)}
             <p><Pieces pieces={linked(line, gearIn(view))} /></p>
           {/each}
@@ -172,7 +174,9 @@
             <StatSlider id={view.stat.id}>
               <div class="skill">
                 <div>
-                  {#each open(view) as line (line)}<p class="open">{line}</p>{/each}
+                  {#each open(view) as line (line)}<p class="open">
+                      <Pieces pieces={linked(line, gearIn(view))} />
+                    </p>{/each}
                   <p><Pieces pieces={linked(next(view), gearIn(view))} /></p>
                 </div>
                 <Pick

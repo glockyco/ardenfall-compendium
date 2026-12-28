@@ -137,9 +137,10 @@ function growingOf({ facts: { effects } }: Version): Growing | null {
     if (at < 0) continue;
     const after = text.slice(numbers[at]!.index + numbers[at]![0].length);
     const isTime = /^ seconds?\b/.test(after);
+    const isPush = /^ knockback\b/i.test(after);
     return {
       growth: grows!.numbers[at]!,
-      unit: isTime ? " s" : after.startsWith("%") ? "%" : "",
+      unit: isTime ? " s" : isPush ? " knockback" : after.startsWith("%") ? "%" : "",
       kind: isTime ? "duration" : /^ (?:\w+ )?damage\b/i.test(after) ? "damage" : "strength",
       isRestored: text.startsWith("Restores"),
     };

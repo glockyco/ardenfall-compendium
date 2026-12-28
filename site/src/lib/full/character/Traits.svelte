@@ -50,9 +50,7 @@
 </ul>
 {#if plain.length > 0}
   <Part level="h3" title="Only replies">
-    <p class="note">
-      These traits only add replies in conversations, and none of those replies leads to a reward.
-    </p>
+    <p class="note">The replies of these traits give you a little XP, but no items or Diyuul.</p>
     <ul class="plain">
       {#each plain as trait (trait.address)}
         <li id={trait.address}>{@render head(trait, "h4")}</li>

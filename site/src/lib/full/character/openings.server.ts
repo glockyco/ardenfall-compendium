@@ -17,7 +17,7 @@ import { viewOf } from "../photos.ts";
 import { photosOf, questPhoto } from "../photos.server.ts";
 import { quests, questUrlAt } from "../documents.server.ts";
 import { confirmed, getting, isSteady, isUnconfirmed, levelsOf, type Source } from "../sources.ts";
-import { atPlace } from "../words.ts";
+import { and, atPlace } from "../words.ts";
 import { houseAt } from "../houses.server.ts";
 import type { Check } from "./next.ts";
 import { rowOf, type RewardRow } from "./creation.server.ts";
@@ -97,6 +97,7 @@ export function checksOf({ id, name }: CharacterStat): CheckRow[] {
     const row = rowOf(reward);
     const step = stepWith(`${name} ${points}`, reward);
     const isThing = reward.kind === "object" || reward.kind === "lock";
+    const isInWorld = isThing || reward.kind === "shortcut";
     // The step says better where the thing stands, and leads to it on the map.
     const lines = step
       ? [
@@ -110,7 +111,13 @@ export function checksOf({ id, name }: CharacterStat): CheckRow[] {
       ...row,
       id: `${points} ${row.id}`,
       points,
-      thing: thingOf(reward),
+      thing:
+        !step && isInWorld && reward.places.length > 0
+          ? `${thingOf(reward)} ${and(reward.places.map(({ name }) => atPlace(name)))}`
+          : thingOf(reward),
+      links: step
+        ? [{ name: thingOf(reward), href: step.quest.href }]
+        : reward.places.map(({ name, address }) => ({ name, href: `/places/${address}` })),
       look: step?.look ?? row.look,
       lines: isThing ? [...behind(reward), ...lines] : lines,
     };

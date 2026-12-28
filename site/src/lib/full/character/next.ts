@@ -5,8 +5,13 @@ import type { Named } from "../links.ts";
 import type { StatView } from "./stats.server.ts";
 import { reached } from "./steps.ts";
 
-/** The items that such a step can name. */
-export const gearIn = ({ followers, pocket }: Pick<StatView, "followers" | "pocket">): Named[] => [
+/** What such a step can name. */
+export const gearIn = ({
+  followers,
+  pocket,
+  checks,
+}: Pick<StatView, "followers" | "pocket"> & { checks: readonly Check[] }): Named[] => [
+  ...checks.flatMap(({ links }) => links),
   ...followers.flatMap(({ name, address }) =>
     [name, shortOf(name)].map((said) => ({ name: said, href: `/items/${address}` })),
   ),
@@ -16,8 +21,10 @@ export const gearIn = ({ followers, pocket }: Pick<StatView, "followers" | "pock
 /** Something that an attribute or a skill opens. */
 export interface Check {
   points: number;
-  /** Such as `Vent` or `200 Diyuul from Iago the Old`. */
+  /** Such as `Heavy Board in Sinang Hollow` or `200 Diyuul from Iago the Old`. */
   thing: string;
+  /** The pages behind the names in it. */
+  links: readonly Named[];
 }
 /** What the browser needs to say what points bring. */
 export type Row = Pick<StatView, "stat" | "followers" | "locks"> & { checks: readonly Check[] };
@@ -55,7 +62,7 @@ export function gainsOf(
   const gear = followers.some(({ number }) => number !== null)
     ? strongestOf(usable, { from, to }, shareAt)
     : (grown ??
-      doubledOf(
+      fullOf(
         usable.filter(({ minimum }) => minimum > from),
         curves,
       ));
@@ -83,10 +90,10 @@ function strongestOf(
   return `${best.name} ${best.after} ${best.isWeapon ? "damage" : "armor"} ${than}`;
 }
 /** For spells without a number that grows. Below their skill they keep only a part of the effect. */
-function doubledOf(followers: Row["followers"], curves: Rules["curves"]): string | null {
+function fullOf(followers: Row["followers"], curves: Rules["curves"]): string | null {
   const halved = followers.filter(({ scale: { curve } }) => curves[curve]?.tooLow === 0.5);
   const one = halved.find(isSure) ?? halved[0];
-  return one ? `${one.name} with twice the effect` : null;
+  return one ? `${one.name} at full strength` : null;
 }
 
 /** The next points that are worth it, and what they bring. Null when nothing within reach changes. */

@@ -125,8 +125,8 @@ export function changesOf(
           name: short,
           href: `/items/${address}`,
           isGear: true,
-          // The strength of a push has no unit that a player knows.
-          tells: kind === "strength" && !isRestored ? null : instead(short, kind === "damage" ? " damage" : ""), // prettier-ignore
+          // A number without a unit says nothing outside its table.
+          tells: kind === "strength" && !isRestored && unit === "" ? null : instead(short, kind === "damage" ? " damage" : ""), // prettier-ignore
           at: (points: number) =>
             `${written(grownTo(growth, shareAt(scale, points)), kind === "duration")}${unit}`,
         };
