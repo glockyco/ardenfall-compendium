@@ -133,6 +133,51 @@
       "spots": [
         {
           "map": "world",
+          "x": -168.3,
+          "y": 56.3,
+          "z": -988.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Fly up with 2 Potions of Standard Levitation.",
+          "short": "Fly up with 2 Potions of Standard Levitation",
+          "items": [
+            {
+              "name": "Potion of Standard Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Coratiba",
+        "address": "coratiba"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Coratiba",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
           "x": -254.4,
           "y": 42,
           "z": -983
@@ -1110,6 +1155,41 @@
     {
       "name": "Chest",
       "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -162.6,
+          "y": 66.1,
+          "z": -1005.3
+        },
+        {
+          "map": "world",
+          "x": -156.3,
+          "y": 52.2,
+          "z": -1024.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Stand below it and drink a Potion of Standard Levitation to fly up.",
+          "short": "Stand below it and drink a Potion of Standard Levitation to fly up",
+          "items": [
+            {
+              "name": "Potion of Standard Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
       "count": 1,
       "spots": [
         {
@@ -1130,6 +1210,59 @@
           "short": "20:00 to 4:00",
           "hours": "20:00 to 4:00",
           "share": null
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -166.5,
+          "y": 56,
+          "z": -971.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Fly up with 2 Potions of Standard Levitation.",
+          "short": "Fly up with 2 Potions of Standard Levitation",
+          "items": [
+            {
+              "name": "Potion of Standard Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -265.5,
+          "y": 52.1,
+          "z": -924.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Squeeze through the Small Gap next to the Vine of Chaos. You need Agility 5 or the Survivalist trait.",
+          "short": "Squeeze through the Small Gap next to the Vine of Chaos",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
         }
       ]
     },

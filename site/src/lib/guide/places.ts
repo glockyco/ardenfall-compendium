@@ -143,6 +143,14 @@ export const places: Record<string, PlaceText> = {
         "In a chest near the Bubbledew Cavern, behind a Heavy Board. You need Strength 5 to shove it away",
       "-241,-1000":
         "In the Sun Kissed Chest, on a floating rock high above the ground. Drink a Potion of Standard Levitation below the rock and fly up. The Treasured Ogobi drops four of them, and you need all four for Island Hopper unless you take the bubble to the first island",
+      "-265,-924":
+        "In a chest behind the Small Gap, next to the Vine of Chaos. You need Agility 5 or the Survivalist trait to squeeze through",
+      "-166,-972":
+        "In a chest beside the round tower, high above the pond. Fly up with two Potions of Standard Levitation",
+      "-163,-1005":
+        "In a chest high on the cliff in the east, about 45 m north of the vent in Bisawa. Stand below it and drink a Potion of Standard Levitation to fly up",
+      "-156,-1024":
+        "In a chest high on the cliff in the east, about 25 m north of the vent in Bisawa. Stand below it and drink a Potion of Standard Levitation to fly up",
       "-247,-1022": "In two crates at Yogek's camp",
       "-245,-1027": "At Yogek's camp",
       "-265,-1022": "West of Yogek's camp",
@@ -159,6 +167,8 @@ export const places: Record<string, PlaceText> = {
       "-3094,3846": "In a chest at the east end, high up",
       "-3098,3835": "In a chest at the east end, high up",
       "-3201,3732": "In a chest near the Alpha Lyken",
+      "-3161,3791":
+        "In a chest high above the glowing sparks. Stand below it and fly up with two Potions of Standard Levitation",
     },
   },
   "katsowa-coastal-cavern": {
@@ -176,6 +186,8 @@ export const places: Record<string, PlaceText> = {
       spots: {
         "-400,-1105": "In Gekki's Cache, north of the fire",
         "-372,-1099": "In front of the cave. Use it to cut the vines that block the entrance",
+        "-373,-1095":
+          "In a chest on the ledge above the entrance. Stand below it and drink a Potion of Standard Levitation to fly up",
       },
     },
     helps: {
@@ -197,14 +209,24 @@ export const places: Record<string, PlaceText> = {
       "2607,-717": "Behind the entrance",
       "2615,-728": "On a flat rock between burning torches",
       "2631,-733": "East of the torches",
+      "2625,-743":
+        "In a chest high on the wall, south of the torches. Stand below it and drink a Potion of Standard Levitation to fly up",
+      "2627,-753":
+        "In another chest high on the same wall, 10 m further south. Stand below it and drink a Potion of Standard Levitation to fly up",
       "2593,-778": "Shortly before the Wounded Looter",
       "2611,-793": "On the Wounded Looter",
       "2612,-821": "Next to a locked chest",
       "2582,-846": "Next to a dead Javak",
       "2578,-884": "On the wall next to the blue vines, which can only be broken with ice",
+      "2585,-923":
+        "On a body on the ledge behind the blue vines. Break the vines with ice and jump up",
+      "2618,-871":
+        "In the Raider's Cache, under water beside the Ogobi statue with the glowing sparks",
       "2646,-878": "On the body of a looter",
       "2672,-893":
         'Dropped by the Treasured Ogobi, which looks like a chest on the way to the exit. The throwing potions can open the vent in "Between a rock and a hard place"',
+      "2676,-909":
+        "In a chest high above the exit to Bisawa. Stand below it and drink a Potion of Standard Levitation to fly up",
       "2706,-893": "At the exit to Bisawa",
     },
   },

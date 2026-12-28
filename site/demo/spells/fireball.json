@@ -55,21 +55,42 @@
       "cooldown": 4,
       "minimumSkill": 5,
       "source": {
-        "kind": "container",
-        "from": "Chest",
+        "kind": "lying",
+        "from": null,
         "page": null,
         "place": {
-          "name": "Sinang Hollow",
-          "address": "sinang-hollow",
+          "name": "Katsowa Coastal Cavern",
+          "address": "katsowa-coastal-cavern",
           "region": null,
-          "entrances": []
+          "entrances": [
+            {
+              "place": "On the beach where you start",
+              "address": "bisawa",
+              "spot": {
+                "map": "world",
+                "x": -372.5,
+                "y": 36.5,
+                "z": -1098.2
+              }
+            },
+            {
+              "place": "Bisawa",
+              "address": "bisawa",
+              "spot": {
+                "map": "world",
+                "x": -284.2,
+                "y": 31.2,
+                "z": -1086.7
+              }
+            }
+          ]
         },
         "spots": [
           {
-            "map": "world",
-            "x": -247.7,
-            "y": 52.1,
-            "z": -940.3
+            "map": "interior",
+            "x": 2582.4,
+            "y": 43.2,
+            "z": -924.3
           }
         ],
         "count": 1,
@@ -78,58 +99,44 @@
           "to": 1
         },
         "chance": {
-          "kind": "chance",
-          "each": {
-            "from": 0.05,
-            "to": 0.05
-          },
-          "any": 0.05
+          "kind": "certain"
         },
         "price": null,
         "conditions": [
           {
+            "kind": "way",
+            "text": "Break the blue vines with ice and jump up to the ledge behind them.",
+            "short": "Break the blue vines with ice and jump up to the ledge behind them",
             "items": [],
             "factions": [],
             "quests": [],
-            "people": [],
-            "kind": "appears",
-            "text": "Available from 20:00 to 4:00.",
-            "short": "20:00 to 4:00",
-            "hours": "20:00 to 4:00",
-            "share": null
+            "people": []
           }
         ],
         "recipe": null
       },
       "way": {
-        "text": "There is a 5% chance to find it in a chest in Sinang Hollow from 20:00 to 4:00.",
+        "text": "You can find it in Katsowa Coastal Cavern. Break the blue vines with ice and jump up to the ledge behind them.",
         "version": null,
-        "kind": "container",
+        "kind": "lying",
         "page": null,
         "place": {
           "kind": "place",
-          "name": "Sinang Hollow",
-          "address": "sinang-hollow"
+          "name": "Katsowa Coastal Cavern",
+          "address": "katsowa-coastal-cavern"
         },
         "price": null,
         "chance": {
-          "kind": "chance",
-          "each": {
-            "from": 0.05,
-            "to": 0.05
-          },
-          "any": 0.05
+          "kind": "certain"
         },
         "condition": {
+          "kind": "way",
+          "text": "Break the blue vines with ice and jump up to the ledge behind them.",
+          "short": "Break the blue vines with ice and jump up to the ledge behind them",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": [],
-          "kind": "appears",
-          "text": "Available from 20:00 to 4:00.",
-          "short": "20:00 to 4:00",
-          "hours": "20:00 to 4:00",
-          "share": null
+          "people": []
         }
       },
       "summons": null,

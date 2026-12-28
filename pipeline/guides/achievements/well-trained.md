@@ -1,6 +1,6 @@
 # Well Trained
 
-Reach level 3, which takes 299 XP. <!-- rule of "achivements" #3: giveAchievement LEVEL_TO_3 --> <!-- XP level 3: 299 XP --> The creatures in the Katsowa Coastal Cavern give 95 XP together, and those in the Bubbledew Cavern 220. Chasa's quest gives 50. <!-- XP katsowa-coastal-cavern: 95 XP --> <!-- XP bubbledew-cavern: 220 XP --> <!-- page quests/a-lantern-for-the-sea: 50 XP --> The five Kawamoku on the floating island in the south give 10 XP each. <!-- numbers creatures/kawamoku: experience 10 --> <!-- D: the spots on the page of the Kawamoku -->
+Reach level 3, which takes 299 XP. <!-- rule of "achivements" #3: giveAchievement LEVEL_TO_3 --> <!-- XP level 3: 299 XP --> The creatures in the Katsowa Coastal Cavern give 95 XP together, and those in the Bubbledew Cavern 245. Chasa's quest gives 50. <!-- XP katsowa-coastal-cavern: 95 XP --> <!-- XP bubbledew-cavern: 245 XP --> <!-- page quests/a-lantern-for-the-sea: 50 XP --> The five Kawamoku on the floating island in the south give 10 XP each. <!-- numbers creatures/kawamoku: experience 10 --> <!-- D: the spots on the page of the Kawamoku -->
 
 ## Way
 

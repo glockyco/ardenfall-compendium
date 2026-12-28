@@ -216,7 +216,7 @@
         "recipe": null
       },
       "way": {
-        "text": "There is a 22% chance to find it in a chest in Sinang Hollow from 20:00 to 4:00.",
+        "text": "There is a 27% chance to find it in the 3 chests in Sinang Hollow.",
         "version": null,
         "kind": "container",
         "page": null,
@@ -229,22 +229,12 @@
         "chance": {
           "kind": "chance",
           "each": {
-            "from": 0.2222,
+            "from": 0.01587,
             "to": 0.2222
           },
-          "any": 0.2222
+          "any": 0.2704
         },
-        "condition": {
-          "items": [],
-          "factions": [],
-          "quests": [],
-          "people": [],
-          "kind": "appears",
-          "text": "Available from 20:00 to 4:00.",
-          "short": "20:00 to 4:00",
-          "hours": "20:00 to 4:00",
-          "share": null
-        }
+        "condition": null
       },
       "summons": null,
       "unconfirmed": null

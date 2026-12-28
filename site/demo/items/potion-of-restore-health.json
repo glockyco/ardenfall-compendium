@@ -1,17 +1,20 @@
 {
   "kind": "item",
   "address": "potion-of-restore-health",
-  "name": "Potion of Lesser Restore Health",
+  "name": "Potion of Restore Health",
   "addition": null,
-  "alsoCalled": [],
+  "alsoCalled": [
+    "Potion of Lesser Restore Health",
+    "Potion of Standard Restore Health"
+  ],
   "type": "Potion",
   "icon": {
     "sha256": "fcef36857c1e8703aebd974245c21772becf7b0da1eae3813d9f7c0ad8a5031b",
     "tint": "#ff7979ff"
   },
   "easiest": {
-    "text": "It is in Gekki's Cache on the beach where you start.",
-    "version": null,
+    "text": "A Potion of Lesser Restore Health is in Gekki's Cache on the beach where you start.",
+    "version": "Potion of Lesser Restore Health",
     "kind": "container",
     "page": null,
     "place": {
@@ -28,7 +31,7 @@
   "versions": [
     {
       "name": "Potion of Lesser Restore Health",
-      "label": null,
+      "label": "Lesser",
       "icon": {
         "sha256": "fcef36857c1e8703aebd974245c21772becf7b0da1eae3813d9f7c0ad8a5031b",
         "tint": "#ff7979ff"
@@ -644,6 +647,64 @@
           "spots": [
             {
               "map": "interior",
+              "x": -3172.5,
+              "y": 31.9,
+              "z": 3835.6
+            },
+            {
+              "map": "interior",
+              "x": -3201.4,
+              "y": 21.2,
+              "z": 3732
+            },
+            {
+              "map": "interior",
+              "x": -3177,
+              "y": 16.3,
+              "z": 3799.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.2381,
+              "to": 0.2381
+            },
+            "any": 0.5577
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bubbledew Cavern",
+            "address": "bubbledew-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Sinang Hollow",
+                "address": "sinang-hollow",
+                "spot": {
+                  "map": "world",
+                  "x": -274.4,
+                  "y": 42.3,
+                  "z": -974.2
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
               "x": -3093.9,
               "y": 52.5,
               "z": 3845.6
@@ -737,51 +798,49 @@
           "from": "Chest",
           "page": null,
           "place": {
-            "name": "Bubbledew Cavern",
-            "address": "bubbledew-cavern",
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
             "region": null,
-            "entrances": [
-              {
-                "place": "Sinang Hollow",
-                "address": "sinang-hollow",
-                "spot": {
-                  "map": "world",
-                  "x": -274.4,
-                  "y": 42.3,
-                  "z": -974.2
-                }
-              }
-            ]
+            "entrances": []
           },
           "spots": [
             {
-              "map": "interior",
-              "x": -3172.5,
-              "y": 31.9,
-              "z": 3835.6
-            },
-            {
-              "map": "interior",
-              "x": -3201.4,
-              "y": 21.2,
-              "z": 3732
+              "map": "world",
+              "x": -162.6,
+              "y": 66.1,
+              "z": -1005.3
             }
           ],
-          "count": 2,
+          "count": 1,
           "amount": {
             "from": 1,
-            "to": 1
+            "to": 6
           },
           "chance": {
             "kind": "chance",
             "each": {
-              "from": 0.2381,
-              "to": 0.2381
+              "from": 0.8581,
+              "to": 0.8581
             },
-            "any": 0.4195
+            "any": 0.8581
           },
           "price": null,
-          "conditions": [],
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Stand below it and drink a Potion of Standard Levitation to fly up.",
+              "short": "Stand below it and drink a Potion of Standard Levitation to fly up",
+              "items": [
+                {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
           "recipe": null
         },
         {
@@ -962,6 +1021,56 @@
               "text": "The chest is under water, right below the Glowing Cave Jellyfish.",
               "short": "The chest is under water, right below the Glowing Cave Jellyfish",
               "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -166.5,
+              "y": 56,
+              "z": -971.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.4784,
+              "to": 0.4784
+            },
+            "any": 0.4784
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Fly up with 2 Potions of Standard Levitation.",
+              "short": "Fly up with 2 Potions of Standard Levitation",
+              "items": [
+                {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
               "factions": [],
               "quests": [],
               "people": []
@@ -1187,6 +1296,210 @@
               "level": "Very Easy",
               "isByHours": false,
               "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Bubbledew Cavern",
+            "address": "bubbledew-cavern",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Sinang Hollow",
+                "address": "sinang-hollow",
+                "spot": {
+                  "map": "world",
+                  "x": -274.4,
+                  "y": 42.3,
+                  "z": -974.2
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -3161,
+              "y": 62.5,
+              "z": 3790.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.2381,
+              "to": 0.2381
+            },
+            "any": 0.2381
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Stand below it and fly up with 2 Potions of Standard Levitation.",
+              "short": "Stand below it and fly up with 2 Potions of Standard Levitation",
+              "items": [
+                {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        }
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
+    },
+    {
+      "name": "Potion of Standard Restore Health",
+      "label": "Standard",
+      "icon": {
+        "sha256": "fcef36857c1e8703aebd974245c21772becf7b0da1eae3813d9f7c0ad8a5031b",
+        "tint": "#ff7979ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "armorNote": null,
+        "addedMana": null,
+        "manaCost": null,
+        "manaNeeded": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "text": "Restores 179 Health over 3 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    250
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [
+          {
+            "effect": "Restore Health",
+            "level": 250,
+            "seconds": 3
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -162.6,
+              "y": 66.1,
+              "z": -1005.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 3,
+            "to": 3
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "way",
+              "text": "Stand below it and drink a Potion of Standard Levitation to fly up.",
+              "short": "Stand below it and drink a Potion of Standard Levitation to fly up",
+              "items": [
+                {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

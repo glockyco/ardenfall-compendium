@@ -13,6 +13,7 @@ import type {
   PersonDocument,
   PlaceDocument,
 } from "../../pipeline/src/publish/document.ts";
+import { isFloating } from "../../pipeline/src/publish/at-place.ts";
 import { ACCEPTED_BUILD } from "../../pipeline/src/snapshot/identity.ts";
 import { sellingPrice } from "../../pipeline/src/rules/prices.ts";
 import { shareOf } from "../../pipeline/src/rules/scaling.ts";
@@ -218,15 +219,14 @@ test.each([
   }
 });
 
-test("what is only reachable by air stands apart from the ground of its place", async () => {
+test("what lives on a floating island stands apart from the ground below it", async () => {
   const pages = await pagesOf(publicSite);
   const folder = join(demo, "places");
   const islands = pages.get(islandsPath) ?? "";
   let count = 0;
   for (const file of await readdir(folder)) {
     const place = JSON.parse(await readFile(join(folder, file), "utf8")) as PlaceDocument;
-    const isAloft = ({ conditions }: PlaceDocument["creatures"][number]) =>
-      conditions.some(({ kind }) => kind === "way");
+    const isAloft = ({ where }: PlaceDocument["creatures"][number]) => isFloating(where ?? "");
     const before = pages.get(`/places/${place.address}`) ?? "";
     for (const [name, rows] of Map.groupBy(place.creatures, (row) => row.name)) {
       const page = rows[0]?.page;
