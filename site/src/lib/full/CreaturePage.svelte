@@ -66,7 +66,6 @@
   {#if data.figure}
     <CreatureHero
       name={data.name}
-      opening={data.opening}
       unconfirmed={data.unconfirmed}
       figure={data.figure}
       scene={data.scene}
@@ -75,7 +74,6 @@
   {:else}
     <Banner
       name={data.name}
-      opening={data.opening}
       unconfirmed={data.unconfirmed}
       scene={data.photos.scene}
       glance={glanceAt(chosen)}

@@ -164,7 +164,7 @@ function adviceOf(creature: CreatureDocument): string[] {
   if (!creature.isPlaced && sees !== null)
     lines.push(
       does === "stands"
-        ? `It sees you from up to ${sees} m away and stops chasing you when you are farther away.`
+        ? `It sees you from ${sees} m away. Run farther than that and it stops chasing you.`
         : `It stops chasing you once you are more than ${sees} m away.`,
     );
   const stuns = attacks.filter(({ applies }) => applies.some(({ effect }) => effect === "Stunned"));
@@ -179,9 +179,17 @@ function adviceOf(creature: CreatureDocument): string[] {
   const shots = attacks.filter(({ kind, damage }) => kind === "Ranged" && damage !== null);
   if (shots.length > 0) {
     const how = volleyOf(shots);
+    const isFirstOnly = how !== null && !how.eachHurts;
+    const isUnblocked = shots.every(({ block }) => block === "nobody");
     lines.push(
-      `It shoots at you from a distance${how ? `, ${how.isSometimes ? "sometimes" : "with"} ${how.text}` : ""}.${how && !how.eachHurts ? " Only the first shot that hits you does damage." : ""}${dodgeOf(shots)}`, // prettier-ignore
-    );
+      [
+        "It shoots at you from a distance.",
+        ...(how ? [`${how.isSometimes ? "Sometimes it fires" : "It fires"} ${how.told}.`] : []),
+        ...(isFirstOnly
+          ? [`Only the first shot that hits you does damage${isUnblocked ? ", and you can't block the shots" : ""}.`]
+          : isUnblocked ? ["You can't block the shots."] : []),
+      ].join(" ") + (isUnblocked ? "" : blockOf(shots, "the shots")),
+    ); // prettier-ignore
   }
   const strikes = attacks.filter(({ kind, damage }) => kind === "Melee" && damage !== null);
   if (strikes.length > 0) {
@@ -213,25 +221,23 @@ function adviceOf(creature: CreatureDocument): string[] {
   }
   return lines.slice(0, 8);
 }
-/** The attack with the most shots, such as `13 shots in all directions, twice`. Null when each has only one. */
+/** The attack with the most shots, such as `13 shots in all directions at once`. Null when each has only one. */
 function volleyOf(rows: readonly AttackRow[]) {
   const all = rows.flatMap(({ shots }) => shots);
   const [best] = all.toSorted((a, b) => b.volley * b.volleys - a.volley * a.volleys);
   if (!best || best.volley * best.volleys === 1) return null;
   const { volley, volleys, isAround, eachHurts } = best;
-  const again =
-    volleys === 1 ? "" : volleys === 2 ? ", twice in a row" : `, ${volleys} times in a row`;
+  const times = volleys === 2 ? "twice" : `${volleys} times`;
+  const once = `${volley} shots ${isAround ? "in all directions " : ""}at once`;
   const text =
     volley === 1
       ? `${volleys} shots in a row`
-      : `${volley} shots at once${isAround ? " in all directions" : ""}${again}`;
-  return { text, eachHurts, isSometimes: all.length > 1 };
+      : volleys === 1
+        ? once
+        : `${once}, ${times} in a row`;
+  const told = volley > 1 && volleys === 2 ? `${once}, and then does it again` : text;
+  return { text, told, eachHurts, isSometimes: all.length > 1 };
 }
-/** What a player does against shots, which only some of them let a melee weapon block. */
-const dodgeOf = (shots: readonly AttackRow[]) =>
-  shots.every(({ block }) => block === "nobody")
-    ? " You can't block the shots, so dodge them."
-    : blockOf(shots, "the shots");
 /** A sentence about who can block some attacks. Empty when they differ, or when nobody can and another line says so. */
 function blockOf(attacks: readonly AttackRow[], what: string): string {
   if (attacks.every(({ block }) => block === "everybody")) return ` You can block ${what}.`;
@@ -569,10 +575,7 @@ export function creatureAt(address: string) {
     drops,
     quests: questPartsAt(`/creatures/${address}`, new Set()),
     homes,
-    legend:
-      does === "stands" && sees !== null
-        ? `The circle shows how far it can see: ${sees} m.`
-        : undefined,
+    legend: does === "stands" && sees !== null ? "The circle is how far it sees." : undefined,
     still: stillOf(worldMap, pointsOf(homes)),
     insides: insidesOf(homes),
     worldMap: worldMapOf("creatures", creature.name, creature.places),

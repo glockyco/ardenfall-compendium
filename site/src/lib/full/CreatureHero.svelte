@@ -1,14 +1,12 @@
 <script lang="ts">
   import type { Fact } from "./facts.ts";
   import Facts from "./Facts.svelte";
-  import type { Piece } from "./links.ts";
   import type { Photo } from "./photos.ts";
   import Opening from "./Opening.svelte";
   import Title from "./Title.svelte";
 
   interface Props {
     name: string;
-    opening: Piece[];
     unconfirmed: string | null;
     /** The whole creature in front of nothing. */
     figure: Photo;
@@ -16,7 +14,7 @@
     scene: Photo | undefined;
     glance: readonly Fact[];
   }
-  const { name, opening, unconfirmed, figure, scene, glance }: Props = $props();
+  const { name, unconfirmed, figure, scene, glance }: Props = $props();
   /** The facts stand on both sides of the figure. */
   const middle = $derived(Math.ceil(glance.length / 2));
   const sides = $derived([glance.slice(0, middle), glance.slice(middle)]);
@@ -28,7 +26,7 @@
   </div>
   <div class="title">
     <Title {name} />
-    <Opening pieces={opening} {unconfirmed} />
+    <Opening {unconfirmed} />
   </div>
   <div class="figure sun">
     <img
