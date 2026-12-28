@@ -44,6 +44,7 @@ import type {
   Spot,
   StandingEffect,
   StandingsDocument,
+  StateDocument,
   WornStanding,
 } from "./document.ts";
 
@@ -933,6 +934,12 @@ const reward: ShapeOf<Reward> = fields({
   instead: list(rewardNeed),
 } as const);
 const rewards = list(reward);
+
+export const STATE_FIELDS: FieldsOf<StateDocument> = {
+  name: term,
+  icon,
+  ends: list(term),
+};
 
 export const CREATION_FIELDS: FieldsOf<CreationDocument> = {
   picks: value,

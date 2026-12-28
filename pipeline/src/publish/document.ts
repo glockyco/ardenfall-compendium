@@ -977,6 +977,14 @@ export interface Casting {
   readonly unconfirmed: string | null;
 }
 
+/** An effect that someone can have without choosing it, such as `Wet`. */
+export interface StateDocument {
+  readonly name: string;
+  readonly icon: Icon;
+  /** The names of the others here that it ends and keeps away. */
+  readonly ends: readonly string[];
+}
+
 /** What a player chooses for a new character. */
 export interface CreationDocument {
   /** How many traits a player picks. */
