@@ -9,7 +9,7 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { people } from "./documents.server.ts";
 import { clauseOf, isTaking, isTimed, money, valueOf } from "./sources.ts";
-import { and, atPlace, lower } from "./words.ts";
+import { and, atPlace, capitalized, lower } from "./words.ts";
 
 const pronoun = ({ gender }: Pick<PersonDocument, "gender">) =>
   gender === "Male" ? "He" : gender === "Female" ? "She" : null;
@@ -57,7 +57,7 @@ export function beforeMove(page: CastLink | null, place: PlaceLink): string | nu
 }
 
 /** The one condition that a player has to know at the spot. The pages say the rest. */
-export const needs = (conditions: readonly Condition[], page: CastLink | null = null): string[] =>
+export const needs = (conditions: readonly Condition[], page: CastLink | null): string[] =>
   [conditions.find(({ kind }) => kind === "locked")?.text ?? whenHere(conditions, page)].filter(
     (line) => line !== null,
   );
@@ -76,7 +76,7 @@ export function getHere(source: Source): string[] {
       ? `Always ${does} ${all}.`
       : count > 1
         ? `There's a ${value} chance that at least one of the ${count} ${does} it.`
-        : `${does.charAt(0).toUpperCase()}${does.slice(1)} ${all} with a ${value} chance.`;
+        : `${capitalized(does)} ${all} with a ${value} chance.`;
   const lies = (does: string) =>
     isSure
       ? many

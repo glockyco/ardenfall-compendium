@@ -5,6 +5,7 @@ export const and = (names: readonly string[], last = "and") =>
   names.length < 2 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} ${last} ${names.at(-1)}`;
 
 export const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+export const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** Where something is, in two parts for a link that begins with the name: `in ` and `Westford`. */
 export const splitPlace = (name: string): readonly [before: string, name: string] => [

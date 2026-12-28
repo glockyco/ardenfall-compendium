@@ -8,7 +8,7 @@ export interface Box {
 }
 
 /** Whether two boxes come closer than `apart`. */
-export const meet = (a: Box, b: Box, apart = 0) =>
+export const meet = (a: Box, b: Box, apart: number) =>
   a.right + apart > b.left &&
   a.left - apart < b.right &&
   a.bottom + apart > b.top &&

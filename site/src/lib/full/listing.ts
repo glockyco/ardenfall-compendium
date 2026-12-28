@@ -112,7 +112,7 @@ export function countedFor(
   paidFor: PaidFor,
 ): Counted {
   const { effects, cells, note, ...rest } = row;
-  const lacking = cells.flatMap((cell) => ("asks" in cell && cell.asks && isLow(cell.asks) ? [cell.asks] : []))[0]; // prettier-ignore
+  const lacking = cells.flatMap((cell) => ("asks" in cell && isLow(cell.asks) ? [cell.asks] : []))[0]; // prettier-ignore
   const main = cells.findIndex((cell) => "grows" in cell);
   const cast = cells.flatMap((cell) => ("casts" in cell ? [castOf(cell, shareFor).text] : []));
   const [first = []] = effects;

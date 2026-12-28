@@ -1,7 +1,7 @@
 // The map of the whole world: the game's own picture, the names of its places and thousands of marks. The same
 // stage shows an interior in its place, so that a phone never holds two.
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
-import { around, type Area } from "./area.ts";
+import { around, aroundSpots, type Area } from "./area.ts";
 import { parting } from "./apart.ts";
 import {
   countPart,
@@ -532,7 +532,7 @@ export async function mountWorld(options: Options) {
     const least = stage.view().zoom + 1;
     stage.aimAt((size) => {
       const [room = { left: 0, right: size.width, top: 0, bottom: size.height }] = options.rooms();
-      const area = around(heap.map(({ x, y }) => ({ west: x, east: x, south: y, north: y })));
+      const area = aroundSpots(heap);
       const pane = { width: room.right - room.left, height: room.bottom - room.top };
       const zoom = Math.min(closest(), Math.max(least, fitting(area, pane, { width: 120, height: 80 }))); // prettier-ignore
       const { x, y } = middle(area);
@@ -650,13 +650,8 @@ export async function mountWorld(options: Options) {
       });
     },
     /** Shows all of these spots in the part that nothing covers. */
-    frame(spots: readonly Point[], free: Box, jumps = false) {
-      const area = {
-        west: Math.min(...spots.map(({ x }) => x)),
-        east: Math.max(...spots.map(({ x }) => x)),
-        south: Math.min(...spots.map(({ y }) => y)),
-        north: Math.max(...spots.map(({ y }) => y)),
-      };
+    frame(spots: readonly Point[], free: Box, jumps: boolean) {
+      const area = aroundSpots(spots);
       const room = { width: free.right - free.left, height: free.bottom - free.top };
       stage.aimAt((size) => {
         const zoom = Math.min(scene ? 3 : 1.2, fitting(area, room, { width: 40, height: 40 }));

@@ -7,7 +7,6 @@ import type {
   Passage,
   PlaceDocument,
   PlaceLink,
-  Range,
   Source,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
@@ -59,12 +58,11 @@ import {
   isTheft,
   isUnconfirmed,
   odds,
+  range,
   valueOf,
   wares,
 } from "./sources.ts";
 import { and, lower, spotName } from "./words.ts";
-
-const range = ({ from, to }: Range) => (from === to ? `${from}` : `${from} to ${to}`);
 
 /** Where something stands on one of the maps. */
 type Placed = Pick<MarkRow, "spots" | "ranges">;

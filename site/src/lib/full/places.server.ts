@@ -72,7 +72,7 @@ export const keysTo = ({ ways }: PlaceDocument) =>
 export const withPlaces = (
   text: string,
   own: string,
-  others: readonly { name: string; href: string }[] = [],
+  others: readonly { name: string; href: string }[],
 ): Piece[] =>
   // prettier-ignore
   linked(text, [...known.filter(({ href }) => href !== placeUrl(own)), ...others]);
@@ -191,7 +191,7 @@ function tellOf(
     ...(crime ? { crime: crime.short } : {}),
   };
 }
-function row(kind: string, name: string, rows: readonly Lying[], more: Partial<Draft> = {}): Draft {
+function row(kind: string, name: string, rows: readonly Lying[], more: Partial<Draft>): Draft {
   const where = whereOf(rows);
   const stands = kind === "shops" || kind === "people";
   const doubt = reasonOf(rows[0]!.conditions);

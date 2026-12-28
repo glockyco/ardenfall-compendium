@@ -38,18 +38,18 @@ export const isSure = ({ conditions }: { readonly conditions: readonly Condition
   doubtOf(conditions) === undefined;
 
 /** Whether nothing and nobody else has it. Several versions can have one name, and a player sees only that. */
-export function onlyWith(kind: CastLink["kind"], address: string, { item }: CastItem): boolean {
+export function onlyWith(address: string, { item }: CastItem): boolean {
   const sources = (items.get(item.address ?? "")?.versions ?? [])
     .filter(({ name }) => name === item.name)
     .flatMap((version) => version.sources);
-  return sources.length > 0 && sources.every(({ page }) => page?.kind === kind && page.address === address); // prettier-ignore
+  return sources.length > 0 && sources.every(({ page }) => page?.kind === "person" && page.address === address); // prettier-ignore
 }
 
 /** What someone carries that a player gets nowhere else: a key that opens something, a text or good gear. */
 export const treasuresOf = ({ address, carries }: PersonDocument): CastItem[] =>
   carries.filter(
     (row) =>
-      onlyWith("person", address, row) &&
+      onlyWith(address, row) &&
       (row.value >= 25 || /^(?:Key|Quest item|Note|Book|Recipe)$/.test(row.type)),
   );
 

@@ -1,4 +1,5 @@
 import { said } from "./effects.ts";
+import { capitalized, lower } from "./words.ts";
 
 // What a spell does, in the words of a player. The game writes a line for each part of a spell, such as "Casts Calm on
 // the target up to Level 5 on Touch" and "Forces the target to leave combat for 6 seconds". The numbers of a version
@@ -6,7 +7,6 @@ import { said } from "./effects.ts";
 
 const N = String.raw`[\d.]+(?: to [\d.]+)?`;
 const pattern = (source: string) => new RegExp(`^${source.replaceAll("#", N)}$`, "iu");
-const lower = (word: string) => word.charAt(0).toLowerCase() + word.slice(1);
 /** Several things do what one does. */
 const isMany = (text: string) =>
   /\b(?:several|many|\p{L}+[^s\s]s)\b(?! of\b)/u.test(text.replace(/^\S+/, ""));
@@ -39,7 +39,7 @@ const wholes: [RegExp, (near: string, ...found: string[]) => string][] = [
   ],
   [
     pattern("Raises the relationship of the target by # for # seconds?"),
-    (near) => `${near.charAt(0).toUpperCase()}${near.slice(1)} likes you more for a while`,
+    (near) => `${capitalized(near)} likes you more for a while`,
   ],
   [pattern("Makes the target run away for # seconds?"), (near) => `Makes ${near} run away`],
   [pattern("Flings you in targeted direction"), () => "Flings you where you aim"],
@@ -96,9 +96,7 @@ function harmOf(
   const then = parts.map((part) => after.exec(part)).find(Boolean);
   if (!first && !then) return null;
   const kind = first?.[1] ?? then?.[2];
-  const damage = kind
-    ? `${kind.charAt(0).toUpperCase()}${kind.slice(1).toLowerCase()} damage`
-    : "damage";
+  const damage = kind ? `${capitalized(kind.toLowerCase())} damage` : "damage";
   return {
     rest: parts.filter((part) => !hit.test(part) && !after.test(part)),
     text: (many) => {

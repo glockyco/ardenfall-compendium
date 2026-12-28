@@ -27,7 +27,7 @@ import {
   togetherOf,
   worth,
 } from "./sources.ts";
-import { isPlaceName, splitPlace, spotName } from "./words.ts";
+import { capitalized, isPlaceName, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
 /** Without what the map doesn't need, because an item can have hundreds of spots. */
@@ -38,15 +38,19 @@ const plainSpot = ({ x, y, z, inside, who }: RowSpot): RowSpot => ({
   ...(inside ? { inside } : {}),
   ...(who ? { who } : {}),
 });
-const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 
-/** Where the page about the rules explains what a kill costs. */
 const NONE: { name: string; href: string }[] = [];
+/** Where the page about the rules explains what a kill costs. */
 const BOUNTY = ruleNamed("bounty", "bounty");
 
 /** A sentence with links to what it names, and to the keys and items that it is about without naming them. */
-function piecesOf(text: string, items: Condition["items"], named = NONE, others = NONE): Piece[] {
+function piecesOf(
+  text: string,
+  items: Condition["items"],
+  named: { name: string; href: string }[],
+  others = NONE,
+): Piece[] {
   const things = [...linksOf(items), ...others];
   const pieces = linked(sentence(text), [...things, ...named]);
   const unsaid = things.filter(({ href }) => !pieces.some((piece) => piece.href === href));
@@ -66,7 +70,7 @@ export const toldOf = (condition: Condition, isFolded: boolean) =>
 /** How to read the value of a row, as a sentence. */
 export function noteOf(source: Source): string | null {
   const { note } = worth(source);
-  return note && sentence(note.charAt(0).toUpperCase() + note.slice(1));
+  return note && sentence(capitalized(note));
 }
 /** What a row has to say itself, one sentence at a time. A theft has a tag. */
 const sayable = (source: Source): Condition[] =>

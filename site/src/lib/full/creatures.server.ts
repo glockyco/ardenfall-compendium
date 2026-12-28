@@ -20,8 +20,8 @@ import { fightsAt, questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
 import { stillOf } from "#lib/map/still.ts";
 import { ringOf } from "#lib/map/reach.ts";
-import { odds, thereOf, told } from "./sources.ts";
-import { and, splitPlace } from "./words.ts";
+import { odds, shareOf, thereOf, told } from "./sources.ts";
+import { and, capitalized, splitPlace } from "./words.ts";
 import { conditionText } from "./named.server.ts";
 import { wayOf } from "./ways.server.ts";
 import { placePath } from "./placelinks.ts";
@@ -244,7 +244,6 @@ export interface Attack {
   damage: string | null;
   notes: string;
 }
-const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 /** Its attacks over all levels. Those that a player meets in the same way are one row. */
 function attacksOf(creature: CreatureDocument): Attack[] {
   const all = formsOf(creature).flatMap(({ attacks }) => attacks);
@@ -302,7 +301,6 @@ export interface Drop {
   /** Such as `Always` or `12%`, also when only some of them carry it. */
   chance: string;
 }
-const shareOf = ({ chance }: DropRow) => (chance.kind === "certain" ? 1 : chance.any);
 /** The most likely first. `count` is how many of them there are, when the rows are about those in one place. */
 function listed(drops: readonly DropRow[], count: number | null): Drop[] {
   return [...Map.groupBy(drops, ({ item }) => item.name).values()]
@@ -368,7 +366,7 @@ export function worldMapOf(
 export function homesOf(
   habitats: readonly Habitat[],
   kind: string,
-  page: CastLink | null = null,
+  page: CastLink | null,
   /** What the page of a creature says of those in one place, and how far around them they notice someone. */
   about?: { of: (home: Habitat) => Pick<Row, "view" | "lines">; notices: number | null },
 ): Row[] {

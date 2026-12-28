@@ -13,7 +13,7 @@ import { creation, documentsFolder, itemAt, items, people } from "./documents.se
 import { damageOf } from "./shots.ts";
 
 /** What the page needs has to be in the documents. A sentence with a gap would be worse than a build that stops. */
-function sure<T>(value: T | null | undefined, what: string): T {
+export function sure<T>(value: T | null | undefined, what: string): T {
   if (value === null || value === undefined) throw new Error(`the documents don't say ${what}`);
   return value;
 }

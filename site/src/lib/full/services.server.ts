@@ -7,7 +7,7 @@ import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { conditionText, questNamed } from "./named.server.ts";
 import { money } from "./sources.ts";
-import { and } from "./words.ts";
+import { and, capitalized } from "./words.ts";
 
 /** Something that someone does for a player besides trading and traveling. */
 export interface Service {
@@ -57,8 +57,6 @@ export function lossesOf({ name, services, sells }: PersonDocument): Piece[][] {
     withQuests(`${capitalized(and(same.map(({ when }) => when), "or"))}, ${text}`, same.map(({ quest }) => quest)), // prettier-ignore
   );
 }
-
-const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 export function servicesOf(person: PersonDocument): Service[] {
   const { services, teaches, gender } = person;

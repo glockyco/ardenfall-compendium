@@ -29,11 +29,9 @@ import type { Hour, Row } from "./rows.ts";
 import type { Fact } from "./facts.ts";
 import type { Pocket } from "./character/pockets.ts";
 import { fineFor, pocketOf } from "./thefts.server.ts";
-import { ALWAYS, clauseOf, isTaking, isTimed, money, odds, stockOf, told } from "./sources.ts";
-import { and, atPlace, lower, splitPlace, spotName } from "./words.ts";
+import { ALWAYS, clauseOf, isTaking, isTimed, money, odds, shareOf, stockOf, told } from "./sources.ts"; // prettier-ignore
+import { and, atPlace, capitalized, lower, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
-
-const shareOf = ({ chance }: CastItem) => (chance.kind === "certain" ? 1 : chance.any);
 
 /** `rings` or `food`, as a player says it. */
 export const many = (type: string) => {
@@ -107,7 +105,7 @@ function stockOfAll({ address, sells }: PersonDocument): Shelf[] {
   // What holds for the whole shop stands above it.
   const usual = groups.size === 1 ? sells : (groups.get(undefined) ?? []);
   const added = groups.size === 1 ? [] : [...groups].filter(([text]) => text !== undefined);
-  const isOnly = (row: CastItem) => Boolean(onlyWith("person", address, row));
+  const isOnly = (row: CastItem) => onlyWith(address, row);
   const shelf = (title: string, own: readonly CastItem[], note?: string): Shelf => {
     // Two stocks can hold the same thing in other numbers, which nobody sees before buying.
     const once = new Map(own.map((row) => [`${row.item.name}|${row.price}|${stockOf(row)}`, row]));
@@ -210,7 +208,7 @@ function openingFor(person: PersonDocument): { text: string; quests: ReadonlySet
 function questsOf(person: PersonDocument): QuestRole[] {
   const { quests, gives, takes, losses, gender } = person;
   const [they, them] = gender === "Male" ? ["he", "him"] : gender === "Female" ? ["she", "her"] : ["they", "them"]; // prettier-ignore
-  const They = they!.charAt(0).toUpperCase() + they!.slice(1);
+  const They = capitalized(they);
   const s = they === "they" ? "" : "s";
   const lookFor = (name: string) => {
     const look = questLook(name, `/people/${person.address}`);
@@ -395,7 +393,7 @@ function buysOf(person: PersonDocument): string[] {
   if (buys === null) return [];
   const gender = countOf(person) > 1 ? null : person.gender;
   const [they, deal, buy, pay] = gender === "Male" ? ["he", "doesn't", "buys", "pays"] : gender === "Female" ? ["she", "doesn't", "buys", "pays"] : ["they", "don't", "buy", "pay"]; // prettier-ignore
-  const They = they.charAt(0).toUpperCase() + they.slice(1);
+  const They = capitalized(they);
   const less = buys.otherShare === null ? "" : `, or ${buys.otherShare}% for items that ${they} ${deal} normally trade in`; // prettier-ignore
   return [
     `At the start, ${they} ${pay} about ${buys.share}% of an item's value${less}.`,
@@ -682,7 +680,7 @@ function thingsAt(home: NonNullable<PersonDocument["home"]>): Piece[] {
 function usesOf({ home, gender }: PersonDocument, { item }: CastItem): Piece[] {
   const opens = items.get(item.address ?? "")?.uses.opens ?? [];
   if (opens.length === 0) return [];
-  if (home && opens.every(({ spot }) => spot && spot.map === "world" && isOn(home.ground, spot))) {
+  if (home && opens.every(({ spot }) => spot.map === "world" && isOn(home.ground, spot))) {
     const whose = gender === "Male" ? "his" : gender === "Female" ? "her" : "their";
     const things = thingsAt(home);
     return [

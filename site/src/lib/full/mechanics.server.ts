@@ -12,14 +12,10 @@ import { photosOf } from "./photos.server.ts";
 import { figureOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { picture } from "../pictures.ts";
-import { rulesNumbers } from "./rules.server.ts";
+import { rulesNumbers, sure } from "./rules.server.ts";
 import { levelsOf } from "./sources.ts";
 
 const factsOf = (address: string): Facts => itemAt(address).versions[0]!.facts;
-function sure<T>(value: T | null | undefined, what: string): T {
-  if (value === null || value === undefined) throw new Error(`the documents don't say ${what}`);
-  return value;
-}
 const stealthOf = (address: string) =>
   Number(sure(/^[\d.]+/.exec(factsOf(address).details.find(({ label }) => label === "Stealth attack")?.value ?? "")?.[0], `what a stealth attack with ${address} does`)); // prettier-ignore
 const itemLook = (address: string) => sure(lookOf(address), `how ${address} looks`);
