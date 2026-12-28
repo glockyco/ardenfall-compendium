@@ -76,7 +76,7 @@ test("a place that always has it is in view beside places that only sometimes do
   // Several finds in one place are one row, so they must not push out the next place.
   const isCrowded = (item: ItemDocument) =>
     item.versions.length === 1 &&
-    finds(item).length > 2 &&
+    finds(item).length > placesOf(finds(item)).size &&
     placesOf(finds(item)).size <= 3 &&
     knownOf(item.versions[0]!).some((source) => isChest(source) && !isSteady(source));
   const [item] = some("items with several finds in one place", items.filter(isCrowded));
