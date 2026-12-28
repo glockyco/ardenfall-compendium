@@ -14,6 +14,7 @@ import type {
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { holdersAt, wholeOf } from "./chances.ts";
 import { marksIn } from "./gate.ts";
+import { needWords } from "./need-words.ts";
 import { grouped } from "./numbers.ts";
 import { coinOf } from "./stories.ts";
 import { atPlace } from "./at-place.ts";
@@ -22,6 +23,9 @@ import type { World } from "./world.ts";
 
 /** Between two of these, one chance is as good as another. */
 const STEPS = [1, 0.5, 0.25, 0.1, 0.01];
+
+/** So many numbers of the effort say how sure a way is: the ones up to the chance. */
+const SURENESS = 4;
 
 /** What has to be done or awaited before. */
 const WAITING: ReadonlySet<ConditionKind> = new Set([
@@ -122,27 +126,31 @@ const isFair = ({ kind, conditions }: Source): boolean =>
   !(kind === "person" && conditions.some((one) => one.kind === "take" && one.isInPockets));
 
 /**
- * The first sentence of the page of an item. Whoever looks for a name wants the version that has it, so that one counts
- * when there is a fair way to it. Otherwise the easiest way of all does, and of equal ones that to the first version.
+ * The way that the page of an item, the lists and the search name first: the easiest of all versions, and of equal ones
+ * that to the first version. The version with the name of the page comes before others that are as sure, when there is a
+ * fair way to it. A poor chance to get it never hides a sure way to another one.
  */
 export function easiestWay(
   { name: pageName, type }: Pick<ItemDocument, "name" | "type">,
   versions: readonly Version[],
   context: Context,
 ): Easiest | null {
-  const named = versions.filter(({ name, sources }) => name === pageName && sources.some(isFair));
-  let best: { version: Version; source: Source } | null = null;
-  for (const version of named.length > 0 ? named : versions) {
+  const all = versions.flatMap((version) => {
     const source = easiestSource(version.sources, context.world);
-    if (source === null) continue;
-    if (
-      best === null ||
-      compare(effortOf(source, context.world), effortOf(best.source, context.world)) < 0
-    )
-      best = { version, source };
-  }
-  if (best === null) return null;
-  const { version, source } = best;
+    return source === null ? [] : [{ version, source, effort: effortOf(source, context.world) }];
+  });
+  const [first, ...others] = all;
+  if (first === undefined) return null;
+  type Way = typeof first;
+  const easier = (best: Way, one: Way) => (compare(one.effort, best.effort) < 0 ? one : best);
+  const best = others.reduce(easier, first);
+  const [named, ...namesakes] = all.filter(
+    ({ version, effort }) =>
+      version.name === pageName &&
+      version.sources.some(isFair) &&
+      compare(effort.slice(0, SURENESS), best.effort.slice(0, SURENESS)) === 0,
+  );
+  const { version, source } = named === undefined ? best : namesakes.reduce(easier, named);
   const name = version.name === pageName ? null : version.name;
   return wayOf(source, version.sources, { name, itemName: version.name, type }, context);
 }
@@ -227,7 +235,11 @@ function itemWords(name: string | null, itemName: string, type: string): ItemWor
     !/\blens$/i.test(head) &&
     (/(?:[^su]|[aeiou]e)s$/i.test(head) || /(?:Teeth|Antennae)$/.test(head));
   const again = isPlural ? "them" : "it";
-  if (name !== null) return { subject: name, object: name, again, isPlural };
+  if (name !== null) {
+    // Nobody finds "a Common Meat".
+    const object = isPlural || isText || type === "Food" ? name : withArticle(name);
+    return { subject: capitalized(object), object, again, isPlural };
+  }
   return { subject: isPlural ? "They" : "It", object: again, again, isPlural };
 }
 
@@ -286,9 +298,7 @@ function inSentence(condition: Condition): string {
       return condition.moment?.relation === "after" ? ` after ${condition.moment.clause}` : "";
     case "needs": {
       const { ask } = condition;
-      if (ask === null) return "";
-      const before = { has: "if you have", plays: "if you play", gives: "for", unless: "unless" };
-      return ` ${before[ask.form]} ${ask.words}`;
+      return ask === null ? "" : ` ${needWords(ask)}`;
     }
     default:
       return "";
@@ -339,12 +349,7 @@ function oddsOf(chance: Chance): number | null {
   return chance.kind === "certain" ? null : chance.any;
 }
 
-function lying(verb: "lie" | "grow") {
-  return (source: Source, { subject, isPlural }: ItemWords): string => {
-    const spots = source.count > 1 ? ` in ${source.count} spots` : "";
-    return `${subject} ${isPlural ? verb : `${verb}s`}${spots}${at(source)}`;
-  };
-}
+const spotsOf = ({ count }: Source): string => (count > 1 ? ` in ${count} spots` : "");
 
 function contained(source: Source, { subject, object, isPlural }: ItemWords): string {
   const odds = oddsOf(source.chance);
@@ -402,8 +407,9 @@ const clauses: Record<
   SourceKind,
   (source: Source, item: ItemWords, called: string | null, currency: () => string) => string
 > = {
-  lying: lying("lie"),
-  plant: lying("grow"),
+  lying: (source, { object }) => `You can find ${object}${spotsOf(source)}${at(source)}`,
+  plant: (source, { subject, isPlural }) =>
+    `${subject} ${isPlural ? "grow" : "grows"}${spotsOf(source)}${at(source)}`,
   container: contained,
   body: onBody,
   shop: (source, { object }, called, currency) =>

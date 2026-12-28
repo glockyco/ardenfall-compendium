@@ -11,6 +11,7 @@ import { offerOf } from "#lib/full/selling.server.ts";
 import { castersOf } from "#lib/full/spells.server.ts";
 import { easiestVersion, idOf } from "#lib/full/sources.ts";
 import { usesOf } from "#lib/full/uses.server.ts";
+import { islandsPath } from "#lib/guide/islands.ts";
 
 export const entries = () => [...items.keys()].map((address) => ({ address }));
 
@@ -28,6 +29,8 @@ export function load({ params: { address } }: { params: { address: string } }) {
     if ("address" in value && typeof value.address === "string") linked.add(value.address);
     for (const [key, part] of Object.entries(value)) if (!elsewhere.has(key)) collect(part);
   };
+  // What a player needs for the flight says how to fly itself.
+  const isTold = uses.rows.some(({ href }) => href === islandsPath);
   const versions = item.versions.map((version, at) => ({
     name: version.name,
     book: version.facts.book && { pages: version.facts.book.pages, pictureSha256: version.facts.book.pictureSha256 }, // prettier-ignore
@@ -35,7 +38,10 @@ export function load({ params: { address } }: { params: { address: string } }) {
     teaches: version.facts.teaches,
     withoutSource: version.withoutSource,
     recipes: recipesOf(version),
-    sources: sourcesOf(version, at, uses.rows),
+    sources: {
+      ...sourcesOf(version, at, uses.rows, item.type === "Money"),
+      ...(isTold ? { flight: undefined } : {}),
+    },
   }));
   collect([versions, item.uses.ingredientOf]);
   const looks: Record<string, Look> = {};

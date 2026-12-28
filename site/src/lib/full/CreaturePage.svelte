@@ -36,9 +36,12 @@
   /** Each place has two pieces: the word before it and its name. */
   const FEW = 2;
   /** Which of them a group is about: `The one in Westford`, `Those in Westford and in Eastford` or a number of places. */
-  const whichOf = (places: readonly Piece[], isOther: boolean): Piece[] => {
+  const whichOf = (
+    { places, isSingle }: (typeof data.drops)[number],
+    isOther: boolean,
+  ): Piece[] => {
     const count = places.length / 2;
-    if (count <= FEW) return [{ text: count > 1 ? "Those " : "The one " }, ...places];
+    if (count <= FEW) return [{ text: isSingle ? "The one " : "Those " }, ...places];
     return [{ text: `Those in ${count} ${isOther ? "other " : ""}places` }];
   };
   /** What is dropped at the place that the page shows stands open. */
@@ -98,11 +101,12 @@
   {#if here && here.drops.length + others.length > 0}
     <Part id="drops" title="Drops">
       {#if others.length > 0}
-        <p class="before"><Pieces pieces={whichOf(here.places, false)} />:</p>
+        <p class="before"><Pieces pieces={whichOf(here, false)} />:</p>
       {/if}
       {@render list(here.drops)}
-      {#each others as { places: own, drops } (textOf(own))}
-        <More title={textOf(whichOf(own, true))}>
+      {#each others as group (textOf(group.places))}
+        {@const { places: own, drops } = group}
+        <More title={textOf(whichOf(group, true))}>
           {#if own.length / 2 > FEW}<p class="before"><Pieces pieces={own} /></p>{/if}
           {@render list(drops)}
         </More>

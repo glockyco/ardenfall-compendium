@@ -578,7 +578,7 @@ describe("spells", () => {
           ["0.00", 1, 20],
           ["3.00", 5, 50],
         ],
-        "It lies in Westford.",
+        "You can find it in Westford.",
       ],
       [
         7,
@@ -586,7 +586,7 @@ describe("spells", () => {
           ["0.00", 1, 20],
           ["0.86", 5, 50],
         ],
-        "It lies in Westford.",
+        "You can find it in Westford.",
       ],
     ]);
     expect(page?.strength).toContain(

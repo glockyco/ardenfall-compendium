@@ -12,4 +12,4 @@ export const demoUses: Readonly<Record<string, string>> = {
 };
 /** What takes a player from the northeast island, which the bubbles reach, to all others. */
 export const islandFlight =
-  "The flight from the northeast island to the other three takes a Potion of Supreme Speed and 3 Potions of Standard Levitation.";
+  "The flight from the northeast island to all other floating islands takes a Potion of Supreme Speed and 3 Potions of Standard Levitation.";

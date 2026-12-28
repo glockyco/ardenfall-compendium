@@ -1,3 +1,4 @@
+import type { Pocket } from "./character/pockets.ts";
 import { joined, type Piece } from "./links.ts";
 import type { Look } from "./photos.ts";
 import type { InsideMap, RowSpot } from "./rows.ts";
@@ -28,6 +29,8 @@ export interface SourceRow {
   /** The price, or the chance of one of them. */
   value?: string;
   unit?: string;
+  /** What a thief's chance to take it depends on. The page shows that of the reader's character as the value. */
+  pocket?: Pocket;
   /** What holds it, or how it is there, such as `Chest` or `You find it there`. */
   what?: string;
   /** Where someone is. */
@@ -71,6 +74,8 @@ export interface VersionSources {
   rest: SourceGroup[];
   /** What nobody has confirmed, when there is something that is certain. */
   unsure: Pick<SourceGroup, "notes" | "rows">;
+  /** How to fly to the islands, once for all rows that ask for it, and whether one of the first rows does. */
+  flight?: { pieces: Piece[]; isOpen: boolean } | undefined;
   /** The maps of the interiors in which some of them lie. */
   insides: InsideMap[];
 }

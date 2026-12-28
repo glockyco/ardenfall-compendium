@@ -102,7 +102,7 @@ const checks: Record<string, Check> = {
             : first
                 .split(/(?<=\.) | \| /)
                 // How many are there, how likely one is and where a cave opens belongs to each row.
-                .filter((text) => !/^(?:You find|The entrances?|It can be in|The chance is|You need at least|Together they have) |\(\d+\)\.$/.test(text) && /^\p{Lu}.* .*\.$/u.test(text) && others.every((row) => row.includes(text))), // prettier-ignore
+                .filter((text) => !/^(?:You find|The entrances?|You can only fly|You need at least|Together they have) |\(\d+\)\.$/.test(text) && /^\p{Lu}.* .*\.$/u.test(text) && others.every((row) => row.includes(text))), // prettier-ignore
         )
       : [],
 

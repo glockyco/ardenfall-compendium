@@ -237,10 +237,7 @@ class Finder {
           ofDraw: chance,
           count: appearance.count,
           taking: { ...taking, gender: facts.gender },
-          conditions: [
-            ...(takeCondition(taking, null).kind === "kill" ? bounty : []),
-            ...appearance.conditions,
-          ],
+          conditions: [...bounty, ...appearance.conditions],
         });
       }
     }

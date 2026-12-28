@@ -39,7 +39,7 @@ const wholes: [RegExp, (near: string, ...found: string[]) => string][] = [
   ],
   [
     pattern("Raises the relationship of the target by # for # seconds?"),
-    (near) => `${capitalized(near)} likes you more for a while`,
+    (near) => `${capitalized(near)} likes you more`,
   ],
   [pattern("Makes the target run away for # seconds?"), (near) => `Makes ${near} run away`],
   [pattern("Flings you in targeted direction"), () => "Flings you where you aim"],
@@ -170,6 +170,28 @@ export function spellText(effects: readonly string[], creature?: string): string
     else sentences.unshift(harm.text(false).replace(/^./, (letter) => letter.toUpperCase()));
   }
   return [...sentences, ...says].map((sentence) => said(sentence)).join(" ");
+}
+
+/** The sentences of a list that hold numbers which would only repeat the words before them. */
+const counts: [RegExp, (...found: string[]) => string][] = [
+  [
+    /^Makes you (\S+%) less (?:visually )?detectable for (\S+) seconds?$/iu,
+    (much, seconds) => `Makes you ${much} harder to see for ${seconds} s.`,
+  ],
+  [
+    /^Increases (.+) by (\S+) and muffles footsteps by (\S+%) during (\p{L}+) weather$/iu,
+    (what, by, much, weather) => `In ${lower(weather!)} weather, +${by} ${what} and ${much} quieter footsteps.`, // prettier-ignore
+  ],
+];
+/** What a version of a spell does, with its numbers in the sentence. Null for one whose numbers stand behind it. */
+export function countedText(effects: readonly string[]): string | null {
+  const parts = effects.flatMap((effect) => effect.split(/(?<=\.)\s+/)).map((part) => part.trim().replace(/\.$/, "")); // prettier-ignore
+  for (const part of parts)
+    for (const [form, say] of counts) {
+      const [whole, ...found] = form.exec(part) ?? [];
+      if (whole !== undefined) return say(...found);
+    }
+  return null;
 }
 
 /** The sentence with its numbers, for a spell that does the same for everyone. Null for what it has no words for. */

@@ -55,7 +55,9 @@ test("chests that hold it only sometimes are one row, and each of them one step 
   );
   const known = knownOf(item!.versions[0]!);
   await page.goto(`/items/${item!.address}`);
-  const row = rowsOf(page).filter({ hasText: /It can be in \d+ places/ });
+  const row = rowsOf(page).filter({
+    hasText: /less in \d+ other places?\.|In (?:each|\d+) of \d+ places|In each of \d+ places/,
+  });
   await expect(row).toHaveCount(1);
   const open = await rowsOf(page).count();
   expect(open).toBeLessThan(10);
@@ -64,6 +66,23 @@ test("chests that hold it only sometimes are one row, and each of them one step 
   await fold.click();
   await expect(rowsOf(page)).toHaveCount(open + hidden);
   for (const { place } of known) await expect(rowsOf(page).filter({ hasText: new RegExp(place!.name, "i") }).first()).toBeVisible(); // prettier-ignore
+});
+
+test("a place that always has it is in view beside places that only sometimes do", async ({
+  page,
+}) => {
+  const placesOf = (sources: readonly Source[]) => new Set(sources.map(({ place }) => place!.name));
+  const finds = ({ versions }: ItemDocument) => knownOf(versions[0]!).filter((source) => (isChest(source) || source.kind === "lying") && isSteady(source) && !isCrime(source)); // prettier-ignore
+  // Several finds in one place are one row, so they must not push out the next place.
+  const isCrowded = (item: ItemDocument) =>
+    item.versions.length === 1 &&
+    finds(item).length > 3 &&
+    placesOf(finds(item)).size <= 3 &&
+    knownOf(item.versions[0]!).some((source) => isChest(source) && !isSteady(source));
+  const [item] = some("items with several finds in one place", items.filter(isCrowded));
+  await page.goto(`/items/${item!.address}`);
+  for (const name of placesOf(finds(item!)))
+    await expect(rowsOf(page).filter({ has: page.getByRole("link", { name, exact: true }) }).first()).toBeVisible(); // prettier-ignore
 });
 
 test("a creature with several homes is one row that leads to each of them", async ({ page }) => {

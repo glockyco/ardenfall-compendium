@@ -19,7 +19,7 @@ import { iconUrl } from "./pictures.ts";
 import type { Casts } from "./versions.ts";
 import { lookOf } from "./cast.server.ts";
 import type { Look } from "./photos.ts";
-import { confirmed, idOf, rankOf } from "./sources.ts";
+import { confirmed, idOf, leftOut, rankOf } from "./sources.ts";
 import { isSameForAll } from "./needs.ts";
 import { reachOf } from "./reach.server.ts";
 import { placeNamed, wayBy, wayTo } from "./named.server.ts";
@@ -43,6 +43,10 @@ const shownOf = ({ castings }: SpellDocument) => {
   const sure = castings.filter(({ unconfirmed }) => unconfirmed === null);
   return sure.length > 0 ? sure : castings;
 };
+
+/** The version of an item that casts it. */
+const versionOf = ({ item }: Casting) =>
+  items.get(item.address ?? "")?.versions.find(({ name }) => name === item.name);
 
 /** The skill that a casting asks for. Null when it asks for none, or when less of it changes nothing. */
 const skillOf = ({ minimumSkill, effects }: Casting) =>
@@ -129,7 +133,7 @@ export function spellAt(address: string) {
   const strengths = things.map((same, at): Strength & { casting: Casting } => {
     const casting = same[0]!;
     const { item, cooldown, summons, slot } = casting;
-    const version = items.get(item.address!)!.versions.find(({ name }) => name === item.name)!;
+    const version = versionOf(casting)!;
     return {
       casting,
       id: idOf(casting),
@@ -253,6 +257,8 @@ export interface SpellRow {
   line: string;
   tool: { name: string; href: string; look: Look | undefined };
   way: readonly Piece[];
+  /** What the row leaves out of all things that cast it and of all ways to them. */
+  more: string | null;
   casts: Casts;
   mana: ReturnType<typeof manaOf>;
   skill: number | null;
@@ -264,8 +270,7 @@ export interface School {
   sure: SpellRow[];
   unsure: SpellRow[];
 }
-const sourcesFor = ({ item }: Casting) =>
-  confirmed(items.get(item.address ?? "")?.versions.find(({ name }) => name === item.name)?.sources ?? []); // prettier-ignore
+const sourcesFor = (casting: Casting) => confirmed(versionOf(casting)?.sources ?? []);
 /** A scroll works once, so it comes after a thing that stays and is as sure to be found. */
 const easeOf = (casting: Casting) => rankOf(sourcesFor(casting)) + (casting.type.endsWith("Scroll") ? 0.01 : 0); // prettier-ignore
 
@@ -285,6 +290,7 @@ function rowOf(spell: SpellDocument): SpellRow {
     line: lineOf(spell),
     tool: { name: item.name, href: itemUrl(item)!, look: lookOf(item.address ?? "") },
     way: wayBy(sourcesFor(casting)),
+    more: leftOut([...Map.groupBy(shownOf(spell), (one) => one.item.name).values()].flatMap(([one]) => versionOf(one!) ?? []), "item"), // prettier-ignore
     casts: { attacks: own.map(({ effects }) => ({ effects })), summons },
     mana: manaOf(casting),
     skill: skillOf(casting),
@@ -325,10 +331,12 @@ export function firstSpells(): SpellRow[] {
       if (!/(?:Slate|Stave)$/.test(casting.type) || !source) return [];
       if (rankOf([source]) !== 0 || source.conditions.length > 0) return [];
       const row = rowOf(spell);
-      const thing = source.kind === "lying" ? "Lies" : source.kind === "container" && source.from ? `In a ${source.from.toLowerCase()}` : null; // prettier-ignore
-      return thing && source.place
-        ? { ...row, way: [{ text: `${thing} ` }, ...firstCave(source.place)] }
-        : row;
+      const { kind, from, place } = source;
+      if (!place || !(kind === "lying" || (kind === "container" && from))) return row;
+      const [first, ...others] = firstCave(place);
+      const { text } = first!;
+      const start = kind === "lying" ? text.charAt(0).toUpperCase() + text.slice(1) : `In a ${from!.toLowerCase()} ${text}`; // prettier-ignore
+      return { ...row, way: [{ ...first!, text: start }, ...others] };
     });
 }
 
@@ -354,6 +362,8 @@ export interface Caster {
   mana: ReturnType<typeof manaOf>;
   skill: number | null;
   way: readonly Piece[];
+  /** How many more ways lead to it. */
+  more: string | null;
 }
 /** Everything that casts the same as an item, by spell. Null where nothing else does. */
 export function castersOf({ address }: ItemDocument): { spell: string; list: Caster[] }[] {
@@ -376,6 +386,7 @@ export function castersOf({ address }: ItemDocument): { spell: string; list: Cas
         mana: manaOf(own[0]!),
         skill: skillOf(own[0]!),
         way: wayBy(sourcesFor(own[0]!)),
+        more: leftOut([versionOf(own[0]!)!]),
       };
     });
     return [{ spell: titleOf(spell), list }];

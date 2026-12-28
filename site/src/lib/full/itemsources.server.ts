@@ -10,7 +10,7 @@ import { ruleNamed } from "./statlinks.ts";
 import { questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { namedIn } from "./named.server.ts";
-import { linksOf, wayOf } from "./ways.server.ts";
+import { isFlight, linksOf, toFly, wayOf } from "./ways.server.ts";
 import { insideOf } from "./houses.server.ts";
 import { castUrl, faceOf, whoOf } from "./cast.server.ts";
 import { spotsAt } from "./insides.server.ts";
@@ -22,6 +22,7 @@ import {
   conditionsOf,
   giver,
   eachValueOf,
+  isSomeone,
   markOf,
   told,
   togetherOf,
@@ -56,9 +57,9 @@ function piecesOf(
   const unsaid = things.filter(({ href }) => !pieces.some((piece) => piece.href === href));
   return [...pieces, ...unsaid.flatMap(({ name, href }) => [{ text: " " }, { text: name, href }])];
 }
-/** What a player needs or risks. */
+/** What a player needs or risks. The page says once how to fly to the islands. */
 export const toldOf = (condition: Condition, isFolded: boolean) =>
-  wayOf([condition]) ??
+  (isFlight(condition) ? toFly : wayOf([condition])) ??
   piecesOf(
     condition.kind === "unconfirmed"
       ? `${isFolded ? "" : "Unconfirmed. "}${condition.text}`
@@ -92,14 +93,13 @@ function sentencesOf(condition: Condition, source: Source): string[] {
 export function commonOf(sources: readonly Source[]): Condition[] {
   const [first, ...others] = sources;
   if (first === undefined || others.length === 0) return [];
-  return sayable(first).filter(({ text }) =>
-    others.every((other) => sayable(other).some((each) => each.text === text)),
+  // Above a list, nobody would know where to fly.
+  return sayable(first).filter(
+    (condition) =>
+      !isFlight(condition) &&
+      others.every((other) => sayable(other).some((each) => each.text === condition.text)),
   );
 }
-
-/** Whoever has a name stands first. A chest is only known by its place. */
-export const isSomeone = ({ kind, from }: Source) =>
-  from !== null && /^(?:shop|person|minko|creature|gift|reward)$/.test(kind);
 
 /** Nobody knows the name of a stranger, but whom they belong to. */
 const strangerUrl = (from: string) => factionNamed(factionOfStranger(from) ?? "")?.href;

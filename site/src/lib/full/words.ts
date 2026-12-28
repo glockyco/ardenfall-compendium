@@ -4,6 +4,10 @@ import { atPlace, isPlaceName, spotName } from "../../../../pipeline/src/publish
 export const and = (names: readonly string[], last = "and") =>
   names.length < 2 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} ${last} ${names.at(-1)}`;
 
+/** `A, B, C and 12 more`, for a description of a list. */
+export const someOf = (names: readonly string[]) =>
+  names.length <= 4 ? and(names) : `${names.slice(0, 3).join(", ")} and ${names.length - 3} more`;
+
 export const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 export const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 

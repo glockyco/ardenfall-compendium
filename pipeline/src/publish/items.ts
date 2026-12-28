@@ -353,9 +353,9 @@ function traits(facts: Facts): Map<string, string> {
   if (damage !== null) found.set("damage", `${damage} damage`);
   if (physicalArmor !== null) found.set("physical", `physical defense ${physicalArmor}`);
   if (magicArmor !== null) found.set("magic", `magic defense ${magicArmor}`);
-  found.set("value", `worth ${value}`).set("weight", `weighs ${weight}`);
   const effects = facts.effects.map(({ text }) => text.replace(/\.$/, ""));
   found.set("effects", effects.length === 0 ? "without an effect" : effects.join(", "));
+  found.set("value", `worth ${value}`).set("weight", `weighs ${weight}`);
   for (const { label, value: shown, note } of facts.details) {
     found.set(label, `${label.toLowerCase()} ${shown}`);
     // The last resort, for two versions that differ in nothing shorter.

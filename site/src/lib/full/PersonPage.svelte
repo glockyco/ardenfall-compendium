@@ -35,6 +35,7 @@
   );
   const rows = $derived([...data.usual, ...data.homes, ...data.day]);
   const them = $derived(data.isMany || !data.gender ? "them" : data.gender === "Male" ? "him" : "her"); // prettier-ignore
+  const [They, body] = $derived(them === "them" ? ["They", `their ${data.isMany ? "bodies" : "body"}`] : them === "him" ? ["He", "his body"] : ["She", "her body"]); // prettier-ignore
   /** The place in which all of the day goes on. */
   const isOnePlace = $derived(hasDay && data.day.every(({ lines }) => lines.every((line) => !line.some(({ href }) => href?.startsWith("/places/"))))); // prettier-ignore
   const sells = $derived(data.stockCount > 0);
@@ -236,8 +237,10 @@
   {#if data.worn.length > 0}
     <Part id="carries" title={data.wearsAll ? "Clothes" : "Belongings"}>
       <p class="before">
-        You can only get {data.wearsAll ? "them" : "what they wear"} by killing {them}{data.kill
-          ? `, which gives you ${data.kill} if anyone sees it`
+        {#if data.wearsAll}{They}
+          {them === "them" ? "wear" : "wears"} these. You can take them{:else}You can take these{/if}
+        from {body} if you kill {them}{data.kill
+          ? `, which gives you ${data.kill} if someone sees it`
           : ""}.
       </p>
       {#if isBare}{@render wares(data.worn)}
