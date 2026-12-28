@@ -54,7 +54,7 @@ export interface PlaceText {
   houses?: House[];
   /** What a thief has to know here. */
   theft?: string;
-  /** The way in, for a place whose map would show nothing but its door. */
+  /** The way in, for a place whose door is easy to miss. */
   door?: { title: string; name: string; line: string; picture: string; alt: string };
   /** The places around it, by address. */
   near?: string[];
@@ -253,7 +253,8 @@ export const places: Record<string, PlaceText> = {
           id: "beam",
           name: "Support beam",
           line: 'The leaning beam next to the shell lantern. Choose "Lean Against Support Beam" and then "Break the Beam".',
-          at: [],
+          // The export places the beam at its upper end. This is its foot, where it blocks the ground.
+          at: [[-3408.3, 40.5, -692.5]],
         },
       ],
     },

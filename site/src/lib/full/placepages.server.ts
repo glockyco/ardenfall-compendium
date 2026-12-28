@@ -78,7 +78,7 @@ function village(place: PlaceDocument): VillageData {
   };
 }
 
-/** The door with its picture. The map shows the ground outside then, because inside nothing has a mark. */
+/** The door with its picture, and its mark on the ground outside. */
 function doorShelf(place: PlaceDocument, door: NonNullable<PlaceText["door"]>): Shelf {
   const { title, name, line, picture, alt } = door;
   const spots = place.ways.map(({ there }) => there).filter(({ map }) => map === "world");
@@ -118,12 +118,11 @@ function ground(place: PlaceDocument): GroundData {
   return {
     kind: "ground",
     ...common(place, spotsOf([...things, ...loot, ...helps, ...cards, ...unlisted])), // prettier-ignore
-    ...(door ? { insides: [] } : {}),
     facts,
     beside,
     across,
     beasts: cards,
-    unlisted: door ? [] : unlisted.map((row) => ({ ...row, name: row.name.replace("On the beach where you start", "The beach where you start") })), // prettier-ignore
+    unlisted: unlisted.map((row) => ({ ...row, name: row.name.replace("On the beach where you start", "The beach where you start") })), // prettier-ignore
     near: nearTo(address),
   };
 }
