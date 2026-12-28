@@ -12,7 +12,7 @@ For a player, the pages gain what the list finds. The first of it is the hours o
 
 In the code:
 
-- **Switches.** `SwitchReader` finds a row whose touchable part a switch takes away. A door lies above the part with its picture and its colliders, so the reader lost the switch of the Entryway without a report. A switch of a known type that still changes no row is reported when its object holds something that a player can use.
+- **Switches.** `SwitchReader` finds a row or a talking object whose touchable part a switch takes away. A door lies above the part with its picture and its colliders, so the reader lost the switch of the Entryway without a report. A switch of a known type that still changes no row is reported when its object holds something that a player can use.
 - **Types.** `UsableComponents` lists every type that a player can use or hit, beside the lists for types that place something, watch the player or switch objects. Each type is read or left out with a reason, and the export reports one that neither list names.
 - **Things.** The export gets a member `things` with one entry for each component whose type stands in one of these lists: its id, game class, object name, position, whether it is there at the start, and the rows that a reader made of it.
 - **Verdicts.** The publisher gives each entry one verdict: "on the site", "left out because ..." or "unknown". It takes the reason from the class or from the calculation of what a player can reach. It prints a count for each class and each reason, and every unknown entry with its position. It stops at a class for which nobody has decided.
@@ -35,5 +35,5 @@ In the code:
 
 ## Open questions
 
-- Whether the colliders of the Moon Kissed Entryway all lie in the part that its switch takes away. The next export settles it: `switches.json` then has a row for the Entryway from 20:00 to 4:00, and its play record expires.
+- Whether the switches that the reader now finds change a page. In the files of the Demo the rule adds the Moon Kissed Entryway, the jellyfish of the Bubbledew Cavern and the player's boat, and nothing else. The next export shows it: `switches.json` then has a row for the Entryway from 20:00 to 4:00, and its play record expires.
 - How many entries the full game has. The first export with `things` shows whether the file needs a shorter form.
