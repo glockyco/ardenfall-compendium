@@ -728,10 +728,10 @@ describe("the prices of a merchant", () => {
     appliesToSelling: isForSales,
   });
   const ids = ["dearer", "stingy", "same", "elsewhere"];
-  const changes = (isLater: boolean) => {
+  const changes = (isLater: boolean, name = "Trader Bo") => {
     const discounts = ids.map((id) => ({ kind: "tradeDiscount" as const, id }));
     const isOver = check({ kind: "questState", value: "succeeded", questPart: part("q") });
-    const bo = person("bo", "Trader Bo", {
+    const bo = person("bo", name, {
       shop: { kind: "shop", id: "s" },
       dialogues: [{ kind: "dialogue", id: "trade" }],
     });
@@ -767,6 +767,12 @@ describe("the prices of a merchant", () => {
     ]);
   });
 
+  test("of someone who is only called by what they do have an article", () => {
+    expect(changes(false, "Dock Fisherman")?.[0]?.text).toBe(
+      "The Dock Fisherman's prices rise by 20% once you've talked to them.",
+    );
+  });
+
   test("change after a quest only in the next talk", () => {
     expect(changes(true)?.[0]?.text).toBe(
       "Trader Bo's prices rise by 20% once the quest \"The Long Night\" is over and you've talked to them again.",
@@ -778,7 +784,7 @@ test("two price changes after one quest are one sentence, and an opposite one st
   const quest = "The Long Night";
   const over = `once the quest "${quest}" is over`;
   const talk = "you've talked to them again";
-  const prices = (percent: number, isAbout: boolean) => ({ kind: "asks" as const, who: "Bo", percent, isAbout }); // prettier-ignore
+  const prices = (percent: number, isAbout: boolean) => ({ kind: "asks" as const, who: { name: "Bo", called: "Bo" }, percent, isAbout }); // prettier-ignore
   const first = [{ change: prices(11, true), when: over, quest, talk: null }];
   const then = (percent: number) => [
     { change: prices(percent, false), when: `${over} and ${talk}`, quest, talk },

@@ -607,11 +607,12 @@ class QuestReader {
           before.some(
             ({ about }) =>
               about?.kind === "prices" &&
-              about.whose.includes(change.who) &&
+              about.whose.includes(change.who.name) &&
               about.way === wayOfPrices(change),
           );
         const text = tradeText(change, isMore);
-        const whom = change.who === who.name ? this.#facts.pronounOf(who.name, "object") : who.name;
+        const whom =
+          change.who.name === who.name ? this.#facts.pronounOf(who.name, "object") : who.name;
         return note(
           at > 0
             ? `From then on ${text}.`

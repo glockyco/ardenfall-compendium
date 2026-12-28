@@ -23,7 +23,7 @@ import { type Move, NO_GRAPH, type QuestScene, QuestWays, type Way } from "./que
 import { CheckWording, coinOf, type Step, stepsOf } from "./stories.ts";
 import { capitalized, listed, said, shownText, slug, unique } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
-import { merchantNames, priceChanges, type TradeChange } from "./trade.ts";
+import { priceChanges, type TradeChange, type Trader, tradersOf } from "./trade.ts";
 
 /** In place of a step, for what only the end of a quest brings. */
 export const END = "";
@@ -136,9 +136,9 @@ export class QuestFacts {
     return shownText(cast.people.get(personId)?.name ?? own);
   }
 
-  #merchants(shopId: string): string[] {
+  #merchants(shopId: string): Trader[] {
     const { loaded, cast } = this.context;
-    return merchantNames(loaded, cast, shopId);
+    return tradersOf(loaded, cast, shopId);
   }
 
   /** What a discount does to the prices of everyone whose shop accepts it. */

@@ -22,7 +22,15 @@ import {
 import { standingBy } from "./quest-results.ts";
 import { type Service, SERVICE_WORDS, type ServiceWords } from "./service-words.ts";
 import type { Speaker } from "./stories.ts";
-import { listed, said, shownText, uncapitalized, unique, withArticle } from "./text.ts";
+import {
+  capitalized,
+  listed,
+  said,
+  shownText,
+  uncapitalized,
+  unique,
+  withArticle,
+} from "./text.ts";
 import { pricesAfterStanding, pricesMove, wayOfPrices } from "./trade.ts";
 
 /** What a player gets, or that they get nothing because the other one doesn't talk to them. */
@@ -396,18 +404,19 @@ export class ChangeReader {
     const least = loaded.rules.standings.steps[1]?.from ?? 0;
     const changes = pricesAfterStanding(loaded, cast, standingBy(moves, this.#quest), least).filter(
       ({ who }) =>
-        !gone.has(who) &&
+        !gone.has(who.name) &&
         !others.some(
           ({ about }) =>
             about?.kind === "service" &&
             about.service === "shop" &&
             about.isLost &&
-            about.who === who,
+            about.who === who.name,
         ),
     );
     return [...Map.groupBy(changes, (change) => pricesMove(change))].map(([move, all]) => {
-      const names = all.map(({ who }) => who);
-      const whose = names.length > 1 ? `The prices of ${listed(names, "and")}` : `${names[0]}'s prices`; // prettier-ignore
+      const names = all.map(({ who }) => who.name);
+      const called = all.map(({ who }) => who.called);
+      const whose = called.length > 1 ? `The prices of ${listed(called, "and")}` : `${capitalized(called[0]!)}'s prices`; // prettier-ignore
       return note(
         `${whose} ${move}.`,
         names.map((name) => cast.linkOf(name)),

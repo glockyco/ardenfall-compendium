@@ -10,8 +10,9 @@ import { doubtIn } from "./gate.ts";
 import type { Merchant } from "./merchants.ts";
 import { type QuestNames, until } from "./conditions.ts";
 import type { StandingChanges } from "./quest-results.ts";
+import { isRole } from "./roles.ts";
 import type { Step } from "./stories.ts";
-import { listed, shownText } from "./text.ts";
+import { capitalized, listed, shownText } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** What someone who trades with a shop gives for the things of a new character. */
@@ -47,12 +48,23 @@ export function dealersIn(
   return [...new Map(found).values()].sort((a, b) => a.name.localeCompare(b.name, "en"));
 }
 
-/** The names of whoever trades with the goods of a shop. */
-export function merchantNames(loaded: LoadedSnapshot, cast: Cast, shopId: string): string[] {
+/** Someone whose trade changes: the name, and how it stands in the middle of a sentence, such as `the Dock Hermit`. */
+export interface Trader {
+  readonly name: string;
+  readonly called: string;
+}
+/** Of several with one name only the merchant has prices, so the article is always the same. */
+export const traderOf = (name: string): Trader => ({
+  name,
+  called: isRole(name) ? `the ${name}` : name,
+});
+
+/** Whoever trades with the goods of a shop. */
+export function tradersOf(loaded: LoadedSnapshot, cast: Cast, shopId: string): Trader[] {
   const names = loaded.snapshot.people
     .filter(({ facts }) => facts.shop?.id === shopId)
     .flatMap(({ id, facts }) => shownText(cast.people.get(id)?.name ?? facts.name) ?? []);
-  return [...new Set(names)];
+  return [...new Set(names)].map((name) => traderOf(name));
 }
 
 /**
@@ -62,7 +74,7 @@ export function merchantNames(loaded: LoadedSnapshot, cast: Cast, shopId: string
 export function priceChanges(
   { snapshot, rows }: LoadedSnapshot,
   discountId: string,
-  merchantsOf: (shopId: string) => readonly string[],
+  merchantsOf: (shopId: string) => readonly Trader[],
 ): PriceChange[] {
   const row = rows.tradeDiscount.get(discountId);
   const percent = Math.round(((row?.valueMultiplier ?? 1) - 1) * 100);
@@ -80,12 +92,12 @@ export function priceChanges(
 export type TradeChange =
   | PriceChange
   /** They sell more things. */
-  | { readonly kind: "goods"; readonly who: string; readonly goods: string };
+  | { readonly kind: "goods"; readonly who: Trader; readonly goods: string };
 
 /** What someone asks for their goods, or what they pay for those of a player. */
 export interface PriceChange {
   readonly kind: "asks" | "pays";
-  readonly who: string;
+  readonly who: Trader;
   readonly percent: number;
   /** Whether the number is rounded from what a player gets to see. */
   readonly isAbout: boolean;
@@ -100,7 +112,8 @@ export function pricesMove(change: PriceChange, isMore = false): string {
 
 /** A sentence without its end, such as `Bo's prices fall by 20%`. */
 export function tradeText(change: TradeChange, isMore = false): string {
-  const { kind, who } = change;
+  const { kind } = change;
+  const who = capitalized(change.who.called);
   if (kind === "goods") return `${who} also sells ${change.goods}`;
   if (kind === "asks") return `${who}'s prices ${pricesMove(change, isMore)}`;
   const { percent } = change;
@@ -114,7 +127,7 @@ const NOTICED = 5;
  * What a change of a standing does to prices, such as `Bo's prices rise by about 10%`. It counts from Neutral,
  * where a new character stands, because a point above it weighs less than one below.
  */
-function pricesAfter({ snapshot }: LoadedSnapshot, by: number, who: string): PriceChange[] {
+function pricesAfter({ snapshot }: LoadedSnapshot, by: number, who: Trader): PriceChange[] {
   const percent = Math.round((1 / tradeFactor(snapshot.balance, by) - 1) * 100);
   return Math.abs(percent) < NOTICED ? [] : [{ kind: "asks", who, percent, isAbout: true }];
 }
@@ -137,7 +150,7 @@ export function pricesAfterStanding(
     return name === null || by < least ? [] : [{ name, by }];
   });
   // What costs a player the most stands first.
-  const changes = changed.toSorted((a, b) => Math.abs(b.by) - Math.abs(a.by)).flatMap(({ name, by }) => pricesAfter(loaded, by, name)); // prettier-ignore
+  const changes = changed.toSorted((a, b) => Math.abs(b.by) - Math.abs(a.by)).flatMap(({ name, by }) => pricesAfter(loaded, by, traderOf(name))); // prettier-ignore
   return [...new Map(changes.map((change) => [tradeText(change), change])).values()];
 }
 
@@ -150,7 +163,7 @@ export function pricesAfterQuests(
   facts: CharacterFacts,
   /** The rows of the merchant, who can stand in several places. */
   ids: ReadonlySet<string>,
-  name: string,
+  who: Trader,
   /** Whether they stop trading with the end of a quest, so that no price of theirs matters afterwards. */
   stopsAfter: (title: string) => boolean,
 ): LaterPrice[] {
@@ -168,7 +181,7 @@ export function pricesAfterQuests(
     const theirs = paid.flatMap((one) => (one.kind === "faction" && factions.has(one.faction.id) ? one : [])); // prettier-ignore
     // The page of a faction can't tell what an opinion of their own adds.
     const by = own + sum(theirs.filter(({ faction }) => own !== 0 || !isShown(faction.id)));
-    return pricesAfter(loaded, by, name).map((change) => ({
+    return pricesAfter(loaded, by, who).map((change) => ({
       change,
       when: `once the quest "${title}" is over`,
       quest: title,
@@ -218,11 +231,13 @@ export function pricesOf(
   { loaded, world }: { readonly loaded: LoadedSnapshot; readonly world: World },
   steps: readonly Step[],
   shopId: string,
-  name: string,
+  trader: Trader,
+  /** How a sentence goes on about them, such as `her`. */
+  them: string,
 ): LaterPrice[] {
   const discounts = loaded.rows.shop.get(shopId)?.discounts ?? [];
   return discounts.flatMap(({ id }) => {
-    const changes = priceChanges(loaded, id, (other) => (other === shopId ? [name] : []));
+    const changes = priceChanges(loaded, id, (other) => (other === shopId ? [trader] : []));
     const switching = steps.filter(
       ({ action }) =>
         action.kind === "switchDiscount" &&
@@ -234,7 +249,7 @@ export function pricesOf(
       switching.flatMap(({ speakers }) => (speakers ?? []).flatMap((one) => one.name ?? [])),
     );
     const who = listed(
-      [...people].map((one) => (one === name ? "them" : one)),
+      [...people].map((one) => (one === trader.name ? them : one)),
       "or",
     );
     const nameOf: QuestNames = (quest) => world.questName(quest);

@@ -27,11 +27,11 @@ import type { PublishedPlaces } from "./places.ts";
 import { chanceOf } from "./chances.ts";
 import { servicesOf } from "./services.ts";
 import { type Step, stepsOf } from "./stories.ts";
-import { isBehindDoor, sellsUntil } from "./conditions.ts";
+import { isBehindDoor } from "./conditions.ts";
 import { creatureOpening, personOpening, type Services } from "./openings.ts";
 import { shownText } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
-import { inSteps, pricesAfterQuests, pricesOf, purchasesOf } from "./trade.ts";
+import { inSteps, pricesAfterQuests, pricesOf, purchasesOf, traderOf } from "./trade.ts";
 import { Voices } from "./voices.ts";
 import { versionName } from "./version-name.ts";
 
@@ -266,6 +266,7 @@ class CastPublisher {
     const shops = new Set(appearances.flatMap(({ shop }) => shop?.id ?? []));
     const facts = appearances[0]?.facts;
     if (shops.size === 0 || facts === undefined) return [];
+    const trader = traderOf(link.name);
     return inSteps(
       pricesAfterQuests(
         this.items.context,
@@ -275,14 +276,15 @@ class CastPublisher {
             origin.kind === "person" ? origin.id : [],
           ),
         ),
-        link.name,
+        trader,
         (title) => {
           // prettier-ignore
-          const { text } = sellsUntil(title);
-          return sells.every(({ conditions }) => conditions.some((one) => one.text === text));
+          return sells.every(({ conditions }) => conditions.some((one) => one.kind === "needs" && one.until === title));
         },
       ),
-      [...shops].flatMap((id) => pricesOf(this.items.context, this.#steps, id, link.name)),
+      [...shops].flatMap((id) =>
+        pricesOf(this.items.context, this.#steps, id, trader, pronounsOf(facts.gender).object),
+      ),
     );
   }
 
@@ -502,7 +504,6 @@ function inOwnWords(person: PersonDocument): PersonDocument {
     },
     places: places.map(told),
     sells: person.sells.map(told),
-    priceChanges: person.priceChanges.map((one) => ({ ...one, text: one.text.replace(/\b(talked to|conversations with) them\b/, `$1 ${them}`) })), // prettier-ignore
     teaches: person.teaches.map(told),
   };
 }
