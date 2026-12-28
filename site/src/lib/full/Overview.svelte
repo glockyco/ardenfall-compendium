@@ -60,6 +60,7 @@
       <MenuSuns
         entries={parts.map(({ id, name, art }) => ({ name, href: `#${id}`, art: art! }))}
         at={held.read && `#${held.read}`}
+        most={[3, 4, 6, 12]}
       />
     </div>
   {:else}
@@ -92,7 +93,6 @@
     box-shadow: 0 2rem 3rem #000b;
   }
   .suns {
-    --suns: 4;
     --sun-size: 4.5rem;
     --sun-name: 800 1rem / 1.15 "Alegreya Sans", sans-serif;
   }
@@ -133,20 +133,8 @@
   [aria-current] .number:not(:empty) {
     background: var(--beam);
   }
-  /* Four names in a row would touch. */
-  @media (max-width: 22.5rem) {
-    .suns {
-      --suns: 3;
-    }
-  }
-  @media (min-width: 40.01rem) {
-    .suns {
-      --suns: 6;
-    }
-  }
   @media (min-width: 62.01rem) {
     .suns {
-      --suns: 12;
       --sun-size: 5rem;
     }
   }

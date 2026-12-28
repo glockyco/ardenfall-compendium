@@ -90,8 +90,9 @@
         >
           <summary class="page" class:here={holds(entries)}>{name}</summary>
           {#if id === "items"}
-            <div class="drawer items" style:--suns={Math.ceil(entries.length / 2)}>
-              <MenuSuns {entries} at={here} />
+            {@const half = Math.ceil(entries.length / 2)}
+            <div class="drawer items">
+              <MenuSuns {entries} at={here} most={[half, half, half, half]} />
             </div>
           {:else}
             <ul class="drawer slats {id}">{@render tiles(entries, "30rem")}</ul>
@@ -106,7 +107,11 @@
         {#each groups as { id, name, entries } (id)}
           {#if id === "items"}
             <h2>{name} <a href="/items">All items</a></h2>
-            <MenuSuns entries={entries.filter(({ href }) => href !== "/items")} at={here} />
+            <MenuSuns
+              entries={entries.filter(({ href }) => href !== "/items")}
+              at={here}
+              most={[4, 4, 4, 4]}
+            />
           {:else}
             {#if id !== "world"}<h2>{name}</h2>{/if}
             <ul class="bands">{@render tiles(entries, "60vw")}</ul>
@@ -340,7 +345,6 @@
     }
     .narrow .drawer {
       padding: var(--space-0) var(--space-2) var(--space-2);
-      --suns: 4;
       --sun-size: 4.5rem;
       --sun-name: 800 1rem / 1.15 "Alegreya Sans", sans-serif;
       --tile-name: 1.5rem;

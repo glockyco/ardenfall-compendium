@@ -1,7 +1,7 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
   import { titled } from "#lib/build.ts";
-  import Cards from "#lib/full/Cards.svelte";
+  import MenuSuns from "#lib/components/MenuSuns.svelte";
   import { holdHeadings } from "#lib/full/held.svelte.ts";
   import Overview from "#lib/full/Overview.svelte";
   import Topic from "#lib/full/mechanics/Topic.svelte";
@@ -26,13 +26,10 @@
 
 {#snippet below()}
   <div class="topics">
-    <Cards
-      items={data.topics.map(({ id, title: name, emblem }) => ({
-        ...emblem,
-        name,
-        href: `#${id}`,
-      }))}
-      heading="p"
+    <MenuSuns
+      entries={data.topics.map(({ id, title: name, art }) => ({ name, href: `#${id}`, art }))}
+      most={[3, 3, 5, 7]}
+      sizes="9rem"
     />
   </div>
   {#each data.topics as topic (topic.id)}<Topic {topic} drawings={data.drawings} />{/each}
@@ -50,20 +47,18 @@
 <Overview />
 
 <style>
-  /* On a phone they are a short way to a rule and not the page itself. */
-  @media (max-width: 40rem) {
+  .topics {
+    --sun-size: clamp(5.5rem, 27vw, 6.5rem);
+    --sun-name: 700 var(--title-4) / 1.1 var(--display);
+  }
+  @media (max-width: 22.5rem) {
     .topics {
-      --least: 6.25rem;
-      --between: var(--space-2);
+      --sun-name: 700 1.0625rem / 1.1 var(--display);
     }
   }
-  /* Thirteen of them stand in two lines. */
-  @media (min-width: 62.01rem) {
+  @media (min-width: 40.01rem) {
     .topics {
-      --cards: 7;
-      --most: 7;
-      --least: 6.25rem;
-      --between: 1.25rem;
+      --sun-size: 8rem;
     }
   }
 </style>
