@@ -65,7 +65,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "If you load this save after the theft, you keep the achievement and avoid the bounty.",
+                "text": "You keep the achievement if you load this save after the theft.",
                 "links": []
               }
             ],
@@ -125,7 +125,12 @@
               },
               {
                 "mark": null,
-                "text": "Crouch behind him and take the key, which unlocks the achievement. With Thievery 5 and Agility 4, your chance is 92%.",
+                "text": "Crouch behind him and take the key, which unlocks the achievement.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "A new character with Thievery 3 and Agility 5 has a chance of 83%.",
                 "links": []
               }
             ],
@@ -172,7 +177,7 @@
             "texts": [
               {
                 "mark": null,
-                "text": "This key is only useful for A Crushing End, where it saves you from picking a lock.",
+                "text": "If you play on without loading the save, you can use this key for A Crushing End, where it saves you from picking a lock.",
                 "links": [
                   {
                     "text": "A Crushing End",
@@ -402,11 +407,6 @@
                     "version": "Standard"
                   }
                 ]
-              },
-              {
-                "mark": null,
-                "text": "With 402 health it is by far the toughest enemy in this cave, so you can also come back for it later.",
-                "links": []
               }
             ],
             "picture": "none",
@@ -834,12 +834,7 @@
           },
           {
             "mark": null,
-            "text": "It doesn't matter which way you take.",
-            "links": []
-          },
-          {
-            "mark": null,
-            "text": "The easiest way is to swim there from Bisawa, which takes about 45 seconds.",
+            "text": "You can swim there from Bisawa in about 45 seconds.",
             "links": [
               {
                 "text": "Bisawa",
@@ -860,10 +855,10 @@
         ],
         "glance": [
           {
-            "label": "Only before",
+            "label": "Not possible after",
             "value": {
               "mark": null,
-              "text": "The five endings of Between a rock and a hard place",
+              "text": "Any ending of Between a rock and a hard place",
               "links": [
                 {
                   "text": "Between a rock and a hard place",
@@ -1174,7 +1169,7 @@
           },
           {
             "mark": null,
-            "text": "Killing everything in the Katsowa Coastal Cavern and the Bubbledew Cavern gives you enough. Chasa's quest adds another 50, so you can leave out a few creatures.",
+            "text": "The creatures in the Katsowa Coastal Cavern give 95 XP together, and those in the Bubbledew Cavern 220. Chasa's quest gives 50.",
             "links": [
               {
                 "text": "Katsowa Coastal Cavern",
@@ -1212,6 +1207,26 @@
                   "kind": "person",
                   "name": "Chasa",
                   "address": "chasa"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "The five Kawamoku on the floating island in the south give 10 XP each.",
+            "links": [
+              {
+                "text": "Kawamoku",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "creature",
+                  "name": "Kawamoku",
+                  "address": "kawamoku"
                 },
                 "spell": null,
                 "quest": null,
@@ -1317,15 +1332,16 @@
             "texts": [
               {
                 "mark": null,
-                "text": "They are level 4, so bring a few Potions of Lesser Restore Health.",
+                "text": "The entrance is at the western edge of Sinang Hollow.",
                 "links": [
                   {
-                    "text": "Potions of Lesser Restore Health",
-                    "item": {
-                      "name": "Potion of Lesser Restore Health",
-                      "address": "potion-of-restore-health"
+                    "text": "Sinang Hollow",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Sinang Hollow",
+                      "address": "sinang-hollow"
                     },
-                    "place": null,
                     "cast": null,
                     "spell": null,
                     "quest": null,
@@ -1555,8 +1571,35 @@
       "texts": [
         {
           "mark": null,
-          "text": "This unlocks Thief, and the key is useful for A Crushing End later.",
+          "text": "Pickpocket Iago's Key while Iago kneels in front of his house, which unlocks Thief. The key opens his house, where you find the Food Store Key for A Crushing End.",
           "links": [
+            {
+              "text": "Iago's Key",
+              "item": {
+                "name": "Iago's Key",
+                "address": "iagos-key"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            },
+            {
+              "text": "Iago",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Iago the Old",
+                "address": "iago-the-old"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            },
             {
               "text": "Thief",
               "item": null,
@@ -1971,11 +2014,6 @@
               "version": null
             }
           ]
-        },
-        {
-          "mark": null,
-          "text": "Leave A Violent End for last. Some players report that the characters in the game stop moving if you load a save after it, until you restart the game.",
-          "links": []
         }
       ],
       "picture": "none",
@@ -2007,8 +2045,21 @@
       "texts": [
         {
           "mark": null,
-          "text": "Killing everything in the Katsowa Coastal Cavern and the Bubbledew Cavern gives you enough XP for Well Trained. Chasa's quest adds another 50, so you can leave out a few creatures.",
+          "text": "You need 299 XP for Well Trained. The creatures in the Katsowa Coastal Cavern give 95 XP together, and those in the Bubbledew Cavern 220. Chasa's quest gives 50.",
           "links": [
+            {
+              "text": "Well Trained",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": {
+                "name": "Well Trained",
+                "address": "well-trained"
+              },
+              "version": null
+            },
             {
               "text": "Katsowa Coastal Cavern",
               "item": null,
@@ -2035,19 +2086,6 @@
               "spell": null,
               "quest": null,
               "achievement": null,
-              "version": null
-            },
-            {
-              "text": "Well Trained",
-              "item": null,
-              "place": null,
-              "cast": null,
-              "spell": null,
-              "quest": null,
-              "achievement": {
-                "name": "Well Trained",
-                "address": "well-trained"
-              },
               "version": null
             },
             {
