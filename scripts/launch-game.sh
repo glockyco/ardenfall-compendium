@@ -9,13 +9,8 @@
 set -euo pipefail
 
 : "${ARDENFALL_GAME_DIR:?set ARDENFALL_GAME_DIR}"
-wine=/Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine
-bottle=${ARDENFALL_GAME_DIR%%/drive_c/*}
-bottle=${bottle##*/}
 
-# With an app id in its environment the game doesn't ask Steam to start it again. A game that Steam starts
-# gets Steam's environment, and a HOTREPL_PORT in there wins over the deployed configuration.
-export SteamAppId=1154960 SteamGameId=1154960
+# A game that Steam starts gets Steam's environment, and a HOTREPL_PORT in there wins over the deployed configuration.
 export HOTREPL_PORT=${HOTREPL_PORT:-18590}
 
 if lsof -nP -iTCP:"$HOTREPL_PORT" -sTCP:LISTEN >/dev/null 2>&1; then
@@ -31,8 +26,7 @@ fi
 
 log="$ARDENFALL_GAME_DIR/BepInEx/LogOutput.log"
 rm -f "$log"
-nohup "$wine" --bottle "$bottle" --workdir "$ARDENFALL_GAME_DIR" "$ARDENFALL_GAME_DIR/Ardenfall.exe" \
-  "${display[@]}" "$@" >/dev/null 2>&1 &
+"$(dirname "${BASH_SOURCE[0]}")/start-game.sh" "$ARDENFALL_GAME_DIR" 1154960 "${display[@]}" "$@"
 
 for _ in $(seq 1 240); do
   sleep 0.5
