@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Fact } from "./facts.ts";
+  import { listed } from "./links.ts";
   import Pieces from "./Pieces.svelte";
 
   interface Props {
@@ -18,18 +19,23 @@
   class:wide={isWide}
   class:few={isWide && facts.length < 4}
   class:many={facts.length > 3}
+  class:lone={facts.length === 1}
 >
-  {#each facts as { label, href, value, note, isNone, isLack } (label)}
+  {#each facts as { label, href, value, isList, note, isNone, isLack } (label)}
     <div class:none={isNone} class:lack={isLack}>
       <dt>
         {#if href}<a {href}>{label}</a>{:else}{label}{/if}
       </dt>
-      <dd>
-        <Pieces pieces={typeof value === "string" ? [{ text: value }] : value} />
-        {#if note}<small>
-            {#if typeof note === "string"}{note}{:else}<Pieces pieces={note} />{/if}
-          </small>{/if}
-      </dd>
+      {#if isList && typeof value !== "string"}
+        {#each listed(value) as thing, index (index)}<dd><Pieces pieces={thing} /></dd>{/each}
+      {:else}
+        <dd>
+          <Pieces pieces={typeof value === "string" ? [{ text: value }] : value} />
+          {#if note}<small>
+              {#if typeof note === "string"}{note}{:else}<Pieces pieces={note} />{/if}
+            </small>{/if}
+        </dd>
+      {/if}
     </div>
   {/each}
 </dl>
@@ -53,6 +59,9 @@
   .few {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .lone {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .column {
     grid-template-columns: minmax(0, 1fr);
     align-content: end;
@@ -66,6 +75,9 @@
     margin: 0;
     font-weight: 800;
     line-height: 1.25;
+  }
+  dd + dd {
+    margin-top: var(--space-1);
   }
   small {
     display: block;
@@ -103,6 +115,9 @@
       grid-template-columns: 8rem minmax(0, 1fr);
       align-items: baseline;
       padding: var(--space-2) 0;
+    }
+    dl:not(.column) dd {
+      grid-column: 2;
     }
     dl:not(.column) > div + div {
       border-top: 1px solid var(--line);

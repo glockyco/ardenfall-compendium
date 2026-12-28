@@ -45,7 +45,7 @@ function wayOf(address: string, guide: QuestGuide) {
   const way = guideOf({ address, leadsTo: [], steps: [], guide }, undefined)!;
   return {
     ground: way.ground,
-    glance: way.glance.map(({ label, pieces }) => ({ label: label ?? "", value: withParts(pieces) })), // prettier-ignore
+    glance: way.glance.map(({ label, pieces }) => ({ label: label ?? "", value: withParts(pieces), isList: true })), // prettier-ignore
     steps: way.steps.map(linkedIn),
     problems: way.problems,
   };

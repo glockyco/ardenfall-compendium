@@ -58,10 +58,10 @@
     text-wrap: balance;
   }
   .small {
-    --medallion: 4.5rem;
-    /* Twelve of them fill whole lines. */
-    grid-template-columns: repeat(var(--in-line, 12), minmax(0, 1fr));
-    gap: var(--space-3) var(--space-2);
+    --medallion: 5.5rem;
+    /* Twelve of them fill two lines. */
+    grid-template-columns: repeat(var(--in-line, 6), minmax(0, 1fr));
+    gap: var(--space-4) var(--space-2);
   }
   .small .name {
     margin-top: var(--space-0);
@@ -75,11 +75,6 @@
       --medallion: 7rem;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: var(--space-4) var(--space-3);
-    }
-  }
-  @media (max-width: 75rem) {
-    .small {
-      grid-template-columns: repeat(var(--in-line, 6), minmax(0, 1fr));
     }
   }
   /* On a phone the names stand beside the icons, where a long list is easier to scan. */
@@ -110,6 +105,7 @@
       margin: 0;
     }
     .small {
+      --medallion: 4.5rem;
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }

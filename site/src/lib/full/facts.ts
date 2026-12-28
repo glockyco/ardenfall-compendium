@@ -14,6 +14,8 @@ export interface Fact {
   /** What explains the number. */
   href?: string;
   value: string | readonly Piece[];
+  /** The value names several things between commas, and each has a line of its own. */
+  isList?: boolean;
   note?: string | readonly Piece[] | undefined;
   /** The answer is that there is nothing, which is said quietly. */
   isNone?: boolean;

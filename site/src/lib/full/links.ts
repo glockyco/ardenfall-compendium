@@ -50,3 +50,15 @@ export const joined = (sentences: readonly (readonly Piece[])[]): Piece[] =>
       const before = all[at - 1]?.at(-1);
       return before ? [{ text: /[.!?]$/.test(before.text) ? " " : ". " }, ...pieces] : pieces;
     });
+
+/** The things of a list such as `1 Potion of Speed, 4 Potions of Levitation`, each without its comma. */
+export function listed(pieces: readonly Piece[]): Piece[][] {
+  const things: Piece[][] = [[]];
+  for (const piece of pieces) {
+    // A name with a comma in it stays whole.
+    const [first, ...rest] = piece.href ? [piece.text] : piece.text.split(", ");
+    if (first) things.at(-1)!.push({ ...piece, text: first });
+    for (const text of rest) things.push(text ? [{ text }] : []);
+  }
+  return things;
+}
