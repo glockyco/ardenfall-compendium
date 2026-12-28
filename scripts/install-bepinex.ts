@@ -3,9 +3,7 @@
  * Installs the BepInEx loader into an Ardenfall install.
  *
  * `hotrepl:setup` copies the HotRepl host and this repository's plugin into
- * `<game>/BepInEx/plugins`, but nothing created that directory, so a fresh game
- * install could not run the extraction mod and the failure looked like a HotRepl
- * connection problem rather than a missing loader.
+ * `<game>/BepInEx/plugins`, which only a game with the loader reads.
  */
 import { createHash } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -37,7 +35,7 @@ const DOORSTOP_PROXY = "winhttp";
 
 type Args = { gameDir: string };
 
-function parseArgs(argv: string[] = Bun.argv.slice(2)): Args {
+function parseArgs(argv: string[]): Args {
   let gameDir: string | undefined;
   for (let index = 0; index < argv.length; index++) {
     const arg = argv[index];
@@ -151,7 +149,7 @@ async function ensureWineOverride(bottle: string): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  const { gameDir } = parseArgs();
+  const { gameDir } = parseArgs(Bun.argv.slice(2));
   await assertGameDir(gameDir);
 
   const staging = await mkdtemp(join(tmpdir(), "ardenfall-bepinex-"));
@@ -172,11 +170,7 @@ async function main(): Promise<void> {
   process.stdout.write(`set ${DOORSTOP_PROXY}=native,builtin in CrossOver bottle ${bottle}\n`);
 }
 
-if (import.meta.main) {
-  main().catch((error: unknown) => {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exit(1);
-  });
-}
-
-export { RELEASE, crossoverBottle, parseArgs };
+main().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exit(1);
+});
