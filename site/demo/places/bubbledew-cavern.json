@@ -32,10 +32,23 @@
       },
       "out": {
         "door": "Moon Kissed Entryway",
+        "conditions": [
+          {
+            "kind": "way",
+            "text": "It is only there from 20:00 to 4:00.",
+            "short": "It is only there from 20:00 to 4:00",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ]
+      },
+      "in": {
+        "door": "Moon Kissed Entryway",
         "conditions": []
       },
-      "in": null,
-      "oneWay": "You can't come back through it."
+      "oneWay": null
     },
     {
       "to": {
@@ -511,6 +524,55 @@
         }
       ],
       "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Moon Kissed Amulet",
+        "address": "moon-kissed-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 100,
+      "kind": "container",
+      "from": "Chest",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3093.9,
+          "y": 52.5,
+          "z": 3845.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "appears",
+          "text": "Available from 20:00 to 4:00.",
+          "short": "20:00 to 4:00",
+          "hours": "20:00 to 4:00",
+          "share": null
+        }
+      ],
+      "more": 1,
       "reasons": [
         {
           "kind": "only",
@@ -1153,6 +1215,30 @@
         }
       ],
       "conditions": []
+    },
+    {
+      "name": "Grave marker",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3150.5,
+          "y": 19.6,
+          "z": 3995.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "way",
+          "text": "Go through the Moon Kissed Entryway at the eastern end of the cave. It is only there from 20:00 to 4:00.",
+          "short": "Go through the Moon Kissed Entryway at the eastern end of the cave",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
     },
     {
       "name": "Seaworn Chest",

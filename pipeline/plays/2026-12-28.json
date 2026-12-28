@@ -337,5 +337,59 @@
       "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
     },
     "fingerprint": "1dd4bcbdaf005c04"
+  },
+  {
+    "kind": "door",
+    "id": "927be1d9-7d6f-4066-a09a-ec544ef4a63f",
+    "shows": "thing",
+    "by": "person",
+    "behind": null,
+    "way": {
+      "text": "It is only there from 20:00 to 4:00.",
+      "items": []
+    },
+    "did": "A player opens it in the video Rf2YyXVOFq0 at 2191 seconds and comes into a dark room. The video shows it beside the Moon Kissed Chest and names no hour. The hours come from the files of the build, where the door has the same switch by the hour as that chest. The export lacks this switch. Once it has it, this record expires.",
+    "on": "2026-12-28",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "5c8cd5abf41a8e04"
+  },
+  {
+    "kind": "container",
+    "id": "f8889b56-0f51-483f-a1a1-ea9c6819a5c2",
+    "shows": "thing",
+    "by": "person",
+    "behind": null,
+    "way": {
+      "text": "Go through the Moon Kissed Entryway at the eastern end of the cave. It is only there from 20:00 to 4:00.",
+      "items": []
+    },
+    "did": "The player who goes through the Moon Kissed Entryway in the video Rf2YyXVOFq0 looks at the Grave marker at 2197 seconds, and it offers a Moon Kissed Amulet without a lock.",
+    "on": "2026-12-28",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "5f2a658be1bed214"
+  },
+  {
+    "kind": "door",
+    "id": "e7e58bc0-f97e-4634-881e-40c0f941708a",
+    "shows": "thing",
+    "by": "person",
+    "behind": null,
+    "way": null,
+    "did": "The same player walks to this door in the video Rf2YyXVOFq0 at 2203 seconds, goes through it and stands in the Bubbledew Cavern again at 2205 seconds.",
+    "on": "2026-12-28",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "f555b00a0860c74a"
   }
 ]

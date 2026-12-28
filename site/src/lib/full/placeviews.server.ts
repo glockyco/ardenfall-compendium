@@ -28,6 +28,7 @@ import { conditionText, peopleNamed, questNamed } from "./named.server.ts";
 import { namedPhoto, photosOf } from "./photos.server.ts";
 import { figureOf, type Photo } from "./photos.ts";
 import { isInside, textAbout } from "./houses.server.ts";
+import { onDrawing } from "./insides.server.ts";
 import type { PlaceRow, PlaceCard, PocketRow, RowSpot } from "./rows.ts";
 import { countedName, inOrder, isDull, isOwned, listed, type Stash, stashesIn, worthOfAll } from "./stashes.server.ts"; // prettier-ignore
 import { servicesOf, withQuests } from "./services.server.ts";
@@ -133,7 +134,9 @@ export function strengthFacts(beasts: readonly Beast[]): Fact[] {
 
 const spotsOn = (address: string, spots: readonly Spot[]): RowSpot[] =>
   interiorMaps.has(address)
-    ? spots.filter(({ map }) => map === "interior").map((spot) => ({ ...spot, inside: address }))
+    ? spots
+        .filter(({ map }) => map === "interior")
+        .map((spot) => ({ ...onDrawing(address, spot), inside: address }))
     : spots.filter(({ map }) => map === "world");
 
 /** `For one of them: fly up with 2 Potions of Standard Levitation.`, or the sentence alone when it holds for all. */
@@ -255,6 +258,16 @@ export function lootOf(place: PlaceDocument): PlaceRow[] {
     .toSorted((a, b) => worthOfAll(b) - worthOfAll(a))
     .slice(0, MOST_LOOT)
     .map((stash, at) => stashRow(address, joined([stash]), `loot-${at}`));
+}
+
+/** The one thing worth going for in a room behind a door. */
+export function roomRow(
+  { address, name }: PlaceDocument,
+  { id, spot, line }: NonNullable<PlaceText["room"]>,
+): PlaceRow {
+  const own = byKey(stashesIn(address), [spot]).get(spot);
+  if (!own) throw new Error(`nothing lies at ${spot} in ${name}`);
+  return stashRow(address, joined(own), `${id}-row`, line);
 }
 
 // A village.

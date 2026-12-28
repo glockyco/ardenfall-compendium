@@ -61,6 +61,8 @@ export interface PlaceText {
    * `{fit}` for the XP of that reply and `{trained}` for the XP of the reply that a trait opens.
    */
   gap?: { id: string; title: string; name: string; line: string; at: [x: number, y: number, z: number]; picture: string; alt: string }; // prettier-ignore
+  /** A room behind a door inside the cave, with the one thing worth going there for. */
+  room?: { id: string; title: string; spot: SpotKey; line: string };
   /** The places around it, by address. */
   near?: string[];
 }
@@ -179,6 +181,12 @@ export const places: Record<string, PlaceText> = {
       at: [-3229.9, 25.9, 3789.9],
       picture: "places/bubbledew-cavern/small-gap",
       alt: "A chest in a large white shell in a dark cave, with four Hollow Horns around it",
+    },
+    room: {
+      id: "moon-kissed-entryway",
+      title: "Moon Kissed Entryway",
+      spot: "-3150,3996",
+      line: "In a Grave marker in the dark room behind the Moon Kissed Entryway, next to the Moon Kissed Chest at the east end. The entryway is only there from 20:00 to 4:00. The door in the room takes you back",
     },
     spots: {
       "-3235,3747": "In a chest under water, right below the Glowing Cave Jellyfish",

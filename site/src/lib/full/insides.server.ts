@@ -9,6 +9,31 @@ const entrancesOf = (address: string): readonly Spot[] =>
     ({ spot }) => spot,
   );
 
+/**
+ * The spot that the map of an interior shows for something. A room without ground of its own lies far outside of the
+ * drawing, so there it is the door that leads to it.
+ */
+export function onDrawing<T extends Spot>(address: string, spot: T): T {
+  if (!interiorMaps.has(address) || isDrawn(address, spot)) return spot;
+  const away = ({ x, y, z }: Spot) => Math.hypot(x - spot.x, y - spot.y, z - spot.z);
+  const [door] = (placeDocuments.get(address)?.ways ?? [])
+    .filter(({ to }) => to.address === address)
+    .flatMap(({ here, there }) => [
+      { near: here, far: there },
+      { near: there, far: here },
+    ])
+    .filter(({ near }) => isDrawn(address, near))
+    .toSorted((a, b) => away(a.far) - away(b.far));
+  return door ? { ...spot, ...door.near } : spot;
+}
+/** Whether the map of an interior reaches as far as a spot. */
+export function isDrawn(address: string, { x, z }: Spot): boolean {
+  const map = interiorMaps.get(address);
+  return [map?.sure, map?.all].some(
+    (area) => area && x > area.west && x < area.east && z > area.south && z < area.north,
+  );
+}
+
 /** Where something of a place lies on the world map, which is where a player gets in when it lies in an interior. */
 export function onWorld(spots: readonly (Spot & RowSpot)[], address: string): RowSpot[] {
   const outside = spots.filter(({ map }) => map === "world");
@@ -22,7 +47,7 @@ export function onWorld(spots: readonly (Spot & RowSpot)[], address: string): Ro
 export function spotsAt(spots: readonly (Spot & RowSpot)[], address: string): RowSpot[] {
   if (spots.some(({ map }) => map === "world") || !interiorMaps.has(address))
     return onWorld(spots, address);
-  return spots.map((spot) => ({ ...spot, inside: address }));
+  return spots.map((spot) => ({ ...onDrawing(address, spot), inside: address }));
 }
 
 /** The maps of the interiors in which some of these rows lie, the one with the most spots first. */

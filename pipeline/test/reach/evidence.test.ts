@@ -315,6 +315,19 @@ describe("ground of its own", () => {
     expect(evidence.at({ ...at(30.5, 0.5), y: 1 }).kind).toBe("reachable");
   });
 
+  test("whoever goes through a door gets back, even from a room without ground", () => {
+    const evidence = evidenceOf({
+      doors: [
+        door("front", { position: at(9), portal: { kind: "portal", id: "in" } }),
+        door("inner", { position: at(501), portal: { kind: "portal", id: "out" } }),
+      ],
+      portals: [portal("in", at(10), "out"), portal("out", at(500), "in")],
+    });
+    const back = evidence.crossings.find(({ portalId }) => portalId === "out");
+    expect(evidence.at(at(500)).kind).not.toBe("reachable");
+    expect(back?.reach.kind).toBe("reachable");
+  });
+
   test("a door leads on to ground that nothing else reaches", () => {
     const grounds = [floors("outside", [-10, -10, 40, 10], [80, -10, 100, 10]), hut];
     const members = {

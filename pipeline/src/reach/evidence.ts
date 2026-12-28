@@ -126,6 +126,9 @@ export class Evidence {
           : [],
       ),
     });
+    // The spot behind a door needs no ground of its own, because the door puts a player right there. A room without
+    // walkable ground would otherwise look as if nobody could leave it through the door that they came in by.
+    for (const { to, at, need } of passages) solver.rule(spotKey(to), all(at, need));
     for (const { kind, id, shows, row, way, door } of fitting) {
       if (way === null || !this.#told.has(row.position)) this.#told.set(row.position, way);
       if (door !== null) this.#played.set(row.position, door);

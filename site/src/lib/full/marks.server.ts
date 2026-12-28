@@ -41,6 +41,7 @@ import {
   type Region,
 } from "./marks.ts";
 import { foundHere } from "./found.ts";
+import { isDrawn, onDrawing } from "./insides.server.ts";
 import { beforeMove, getHere, homeBehind, needs } from "./panel.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo } from "./photos.ts";
@@ -73,7 +74,7 @@ const outdoors = (spots: readonly Spot[]) =>
 /** The spots of an interior, with what has to be gone to show them. */
 function indoors(address: string, spots: readonly Spot[]): Placed {
   const map = interiorMaps.get(address);
-  const own = spots.filter((spot) => spot.map === "interior");
+  const own = spots.filter(({ map }) => map === "interior").map((spot) => onDrawing(address, spot));
   const ranges = own.map(({ x, y, z }): Ranges | null => {
     const [sure, all] = [map?.sure, map?.all].map((drawing) => drawing?.spots[`${x},${y},${z}`]);
     return sure || all ? { ...(sure ? { sure } : {}), ...(all ? { all } : {}) } : null;
@@ -83,6 +84,12 @@ function indoors(address: string, spots: readonly Spot[]): Placed {
     ...(ranges.some(Boolean) ? { ranges } : {}),
   };
 }
+/** How a player gets into a room that the map doesn't show, because the mark then stands at its door. */
+const intoRoom = (address: string, spots: readonly Spot[], conditions: readonly Condition[]) =>
+  interiorMaps.has(address) &&
+  spots.some((spot) => spot.map === "interior" && !isDrawn(address, spot))
+    ? conditions.flatMap(({ kind, text }) => (kind === "way" ? [text] : []))
+    : [];
 /** The way to the map of an interior, for one that has a map. */
 const leadInto = (address: string, spot?: [number, number]): { leads?: Lead } =>
   interiorMaps.has(address)
@@ -435,7 +442,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
       kind: "containers",
       name,
       where: at(where),
-      lines,
+      lines: [...intoRoom(place.address, own, conditions), ...lines],
       at: own,
       ...lootOf(own),
       ...forbidden({ kind: "container", from: name, conditions }),
@@ -484,20 +491,17 @@ function wayRows({ address, name, ways }: PlaceDocument): MarkRow[] {
   return ways.flatMap(({ to, here, there, out, in: back, oneWay }): MarkRow[] => {
     const isInner = to.address === address;
     /** The far end of a door inside, as far as the map shows it. */
-    const beyond = (spot: Spot): { leads?: Lead } => {
-      const map = interiorMaps.get(address);
-      const isDrawn = [map?.sure, map?.all].some(
-        (area) => area && spot.x > area.west && spot.x < area.east && spot.z > area.south && spot.z < area.north, // prettier-ignore
-      );
-      return isDrawn ? { leads: { to: "here", spot: spotOf(spot) } } : {};
-    };
+    const beyond = (spot: Spot): { leads?: Lead } =>
+      isDrawn(address, spot) ? { leads: { to: "here", spot: spotOf(spot) } } : {};
     const row = (from: Spot, passage: Passage | null, lead: { leads?: Lead }): MarkRow => {
       const { lines, ...doubt } = split(passage?.conditions ?? []);
+      // What a player has to know about a door in the cave itself, such as its hours.
+      const about = (passage?.conditions ?? []).flatMap(({ kind, text }) => isInner && kind === "way" ? [text] : []); // prettier-ignore
       return {
         kind: "ways",
         name: isInner ? (passage?.door ?? "Passage") : to.name,
         where: name,
-        lines: [...lines, ...(oneWay ? [oneWay] : [])],
+        lines: [...about, ...lines, ...(oneWay ? [oneWay] : [])],
         type: passage ? (isInner ? "Door" : "Exit") : "Entrance",
         ...indoors(address, [from]),
         ...doubt,
@@ -516,8 +520,8 @@ function wayRows({ address, name, ways }: PlaceDocument): MarkRow[] {
         ),
       ];
     return [
-      ...(out ? [row(here, out, beyond(there))] : []),
-      ...(back ? [row(there, back, beyond(here))] : []),
+      ...(out && isDrawn(address, here) ? [row(here, out, beyond(there))] : []),
+      ...(back && isDrawn(address, there) ? [row(there, back, beyond(here))] : []),
     ];
   });
 }
@@ -569,6 +573,7 @@ export function itemSpots({ address, name: item, versions }: ItemDocument): Item
       const linesAt = (isEntrance: boolean) => [
         ...(versions.length > 1 ? [name] : []),
         ...getHere(source, isEntrance),
+        ...(place ? intoRoom(place.address, source.spots, source.conditions) : []),
       ];
       // Whoever has it stands there with their picture, and everything else with that of the item.
       const { look = lookOf(address), who } = about(source.page);
