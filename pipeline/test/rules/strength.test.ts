@@ -7,11 +7,11 @@ import { balance } from "../snapshot/support.ts";
 const [DEMO] = PUBLIC_BUILDS;
 if (DEMO === undefined) throw new Error("There is no public build.");
 
-const rulesOf = (productName: string, spell: number[], least = 0.2): StrengthRules =>
+const rulesOf = (productName: string, spell: number[]): StrengthRules =>
   strengthRules(
     { productName },
     balance([
-      { name: "RPGBalance.maxDamageThresholdMult", values: [least] },
+      { name: "RPGBalance.maxDamageThresholdMult", values: [0.2] },
       { name: "RPGBalance.spellLevelAttrMult", values: spell },
       { name: "RPGBalance.spellLevelSkillMult", values: spell },
       { name: "RPGBalance.spellLevelMinimumSkillMultiplier", values: [0.4] },

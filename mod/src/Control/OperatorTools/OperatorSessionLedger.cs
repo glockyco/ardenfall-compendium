@@ -63,8 +63,6 @@ public sealed class OperatorSessionLedger
 
     public void ForgetChange(string key) => _changed.Remove(key);
 
-    public bool HasChanged(string key) => _changed.Contains(key);
-
     /// <summary>Every value the session changed and has not restored, in a stable order.</summary>
     public IReadOnlyList<string> ChangedKeys
     {

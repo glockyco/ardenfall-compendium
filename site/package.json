@@ -30,7 +30,6 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@deck.gl/core": "9.3.12",
-    "@deck.gl/extensions": "9.3.12",
     "@deck.gl/layers": "9.3.12",
     "@playwright/test": "1.66.0",
     "@sveltejs/adapter-static": "4.0.1",

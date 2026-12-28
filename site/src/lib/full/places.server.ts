@@ -51,8 +51,7 @@ export function placeAt(address: string): PlaceDocument {
   if (!document) throw new Error(`there is no place "${address}"`);
   return document;
 }
-export const titleOf = ({ name, addition }: PlaceDocument) =>
-  addition ? `${name} ${addition}` : name;
+const titleOf = ({ name, addition }: PlaceDocument) => (addition ? `${name} ${addition}` : name);
 /** The name of a place as a link says it, with what sets it apart from its namesakes. */
 const nameOf = ({ name, address }: PlaceLink) => {
   const place = placeAt(address);
@@ -72,7 +71,7 @@ export const keysTo = ({ ways }: PlaceDocument) =>
 export const withPlaces = (
   text: string,
   own: string,
-  others: readonly { name: string; href: string }[] = [],
+  others: readonly { name: string; href: string }[],
 ): Piece[] =>
   // prettier-ignore
   linked(text, [...known.filter(({ href }) => href !== placeUrl(own)), ...others]);
@@ -191,7 +190,7 @@ function tellOf(
     ...(crime ? { crime: crime.short } : {}),
   };
 }
-function row(kind: string, name: string, rows: readonly Lying[], more: Partial<Draft> = {}): Draft {
+function row(kind: string, name: string, rows: readonly Lying[], more: Partial<Draft>): Draft {
   const where = whereOf(rows);
   const stands = kind === "shops" || kind === "people";
   const doubt = reasonOf(rows[0]!.conditions);
@@ -544,7 +543,7 @@ function placeRows({ places: within }: PlaceDocument): Draft[] {
 }
 
 /** Everything on the page of a place, the most useful first. */
-export function partsOf(place: PlaceDocument): Part[] {
+function partsOf(place: PlaceDocument): Part[] {
   const isInside = place.type === "Interior";
   const part = (id: string, title: string, kind: string, rows: Draft[]): Part => ({
     id,

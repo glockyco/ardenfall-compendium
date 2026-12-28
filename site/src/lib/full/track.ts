@@ -3,7 +3,7 @@ import type { Dot, Numbered, Path } from "#lib/map/spots.ts";
 import type { WayPart } from "./questguides.server.ts";
 
 /** One line within one row. */
-export interface Lane {
+interface Lane {
   /** The id of the ending, or null in a quest without any. */
   ending: string | null;
   /** Whether it comes in from the row above. */
@@ -13,7 +13,7 @@ export interface Lane {
   /** How many lines turn off above it to a branch of this row. Null when this one doesn't. */
   turn: number | null;
 }
-export interface TrackRow {
+interface TrackRow {
   kind: "step" | "branch" | "join";
   part: WayPart | null;
   /** The number of a step within its list. */

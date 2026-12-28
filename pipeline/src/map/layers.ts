@@ -64,7 +64,7 @@ export interface Stack {
   readonly radius: number;
 }
 /** What a reader can choose, each as the number of layers that it takes away, and where that shows other ground. */
-export interface Floors {
+interface Floors {
   readonly floors: readonly number[];
   readonly stacks: readonly Stack[];
 }
@@ -253,7 +253,7 @@ function split(cells: readonly (readonly Ground[])[], { width }: Grid) {
 }
 
 /** Visits the cells whose middle lies in a piece without a dent, with its height there. */
-export function fill(
+function fill(
   points: readonly Point[],
   width: number,
   height: number,

@@ -69,6 +69,20 @@ describe("exportSnapshot", () => {
     },
   );
 
+  it("names the cells that the build lists and can't load", async () => {
+    const running = game();
+    running.unloadable = ["cell_Cut", "cell_Old"];
+    const warned: unknown[] = [];
+
+    await exportSnapshot(
+      options(running, {
+        log: ({ status, message }) => status === "warning" && warned.push(message),
+      }),
+    );
+
+    expect(warned).toEqual([expect.stringContaining("cell_Cut, cell_Old")]);
+  });
+
   it("leaves the game running when asked", async () => {
     const running = game();
     await exportSnapshot(options(running, { noQuit: true }));

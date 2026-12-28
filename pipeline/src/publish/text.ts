@@ -41,8 +41,8 @@ export function capitalized(text: string): string {
 /** For a sentence that goes on within another one. */
 export const uncapitalized = (text: string): string => text.charAt(0).toLowerCase() + text.slice(1);
 
-export function counted(count: number, singular: string, plural = `${singular}s`): string {
-  return `${count} ${count === 1 ? singular : plural}`;
+export function counted(count: number, singular: string): string {
+  return `${count} ${singular}${count === 1 ? "" : "s"}`;
 }
 
 /** A number as a player reads it, without the noise of 32 bit floats. */

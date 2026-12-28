@@ -5,7 +5,7 @@ import type { Light, Taken } from "./judge";
 import type { Shot } from "./shot-list";
 
 /** One entry of a run: a picture, or the reason why there is none. */
-export type Entry = { shot: Shot } & (Picture | { failure: string });
+type Entry = { shot: Shot } & (Picture | { failure: string });
 
 export interface Picture {
   file: string;
@@ -38,8 +38,8 @@ export async function readRecord(folder: string): Promise<PhotoRecord | null> {
 }
 
 /** Whole or not at all, because the watch over the memory can end the run at any time. */
-export async function writeRecord(folder: string, record: PhotoRecord): Promise<void> {
-  const path = join(folder, RECORD);
+export async function writeRecord(folder: string, name: string, record: object): Promise<void> {
+  const path = join(folder, name);
   await writeFile(`${path}.tmp`, `${JSON.stringify(record, null, 2)}\n`);
   await rename(`${path}.tmp`, path);
 }

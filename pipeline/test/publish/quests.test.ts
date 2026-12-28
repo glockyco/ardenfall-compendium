@@ -1857,8 +1857,8 @@ describe("a rule of the game", () => {
 });
 
 describe("states that a search takes for one", () => {
-  const flag = (name: string, value = "True") =>
-    action("setQuestVariable", { name, value, operation: "Set", questPart: part(LOST) });
+  const flag = (name: string) =>
+    action("setQuestVariable", { name, value: "True", operation: "Set", questPart: part(LOST) });
   const has = (name: string) =>
     check({
       kind: "questVariable",
@@ -1894,7 +1894,7 @@ describe("states that a search takes for one", () => {
     icon: null,
     requirement: null,
   };
-  const isCook = (negated = false) =>
+  const isCook = (negated: boolean) =>
     check({ kind: "trait", subjects: [{ kind: "trait", id: "cook" }], negated });
   const persuades = check({
     kind: "stat",

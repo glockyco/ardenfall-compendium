@@ -15,10 +15,8 @@ const site = publishedSite({
   dialogues: [gives("aa11.7755", "GOOSE")],
 });
 
-const list = (
-  points: string,
-  step = "**Find a feather.** You get Light as Air. <!-- T: played -->",
-) => `# Achievements\n\n## Achievements\n\n${points}\n\n## Way\n\n1. ${step}\n`;
+const list = (points: string) =>
+  `# Achievements\n\n## Achievements\n\n${points}\n\n## Way\n\n1. **Find a feather.** You get Light as Air. <!-- T: played -->\n`;
 const FEATHER = "- **Light as Air** <!-- key: FEATHER --> Find a feather <!-- T: played -->";
 const own =
   "# Light as Air\n\nFind a Goose Feather. <!-- near -30, 0, 5: Goose Feather -->\n\n## Way\n\n1. **Look around.** <!-- T: played -->\n";

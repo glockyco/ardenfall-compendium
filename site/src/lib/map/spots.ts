@@ -1,6 +1,6 @@
 // The map of a quest page: numbered steps, a dot for each spot, and the names of places nearby.
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
-import type { Area } from "./area.ts";
+import { aroundSpots, type Area } from "./area.ts";
 import { fitting, middle, scaleOf, type Point, type Size, type View } from "./camera.ts";
 import { drawMarks, partOf, type MarkLook } from "./atlas.ts";
 import { groundsOf, wholeOf, type Ground } from "./ground.ts";
@@ -64,12 +64,6 @@ const pinSize = 28;
 /** So much closer than at first, in steps of the zoom, the names of small places come. */
 const CLOSER = 0.5;
 
-const around = (spots: readonly Point[]): Area => ({
-  west: Math.min(...spots.map(({ x }) => x)),
-  east: Math.max(...spots.map(({ x }) => x)),
-  south: Math.min(...spots.map(({ y }) => y)),
-  north: Math.max(...spots.map(({ y }) => y)),
-});
 const place = (element: HTMLElement, { x, y }: Point) =>
   (element.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`);
 
@@ -88,10 +82,7 @@ export async function mountSpots(options: Options) {
       north: north + margin,
     };
   };
-  const colour = (name: string, alpha = 255): Colour => {
-    const [red, green, blue] = colourOf(container, name);
-    return [red, green, blue, alpha];
-  };
+  const colour = (name: string) => colourOf(container, name);
   const [red, green, blue] = colour("--ink");
   const edge = colour("--ground-deep");
   const fill = colour("--tone-blossom");
@@ -283,7 +274,7 @@ export async function mountSpots(options: Options) {
         return { ...pin, button };
       });
       const all: readonly Point[] = next.pins.length > 0 ? next.pins : next.dots;
-      shown = all.length ? around(all) : map;
+      shown = all.length ? aroundSpots(all) : map;
       if (isSameGround) stage.reset();
       else if (before) stage.jump(before);
       else stage.start();

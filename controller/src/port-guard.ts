@@ -1,4 +1,4 @@
-export interface HotReplProcess {
+interface HotReplProcess {
   pid: number;
   name: string;
 }
@@ -31,7 +31,7 @@ function readHotReplPort(url: string): number {
   return port;
 }
 
-export async function listHotReplProcesses(port: number): Promise<HotReplProcess[]> {
+async function listHotReplProcesses(port: number): Promise<HotReplProcess[]> {
   let processList: Bun.Subprocess<"ignore", "pipe", "pipe">;
   try {
     processList = Bun.spawn(["lsof", "-nP", "-a", `-iTCP:${port}`, "-sTCP:LISTEN", "-Fpcn"], {

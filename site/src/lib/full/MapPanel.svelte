@@ -267,8 +267,6 @@
 
 <style>
   .panel {
-    /* The names of all rows stand in one line, with and without a picture before them. */
-    --lead: 3.5rem;
     position: absolute;
     top: var(--panel-top);
     left: var(--start);

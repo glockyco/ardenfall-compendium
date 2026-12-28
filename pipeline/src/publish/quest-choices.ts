@@ -1,5 +1,5 @@
 import type { Action, Check, Graph, Quest } from "../../../contract/generated/snapshot.ts";
-import type { QuestRun } from "../rules/quest-run.ts";
+import { isOver, type QuestRun } from "../rules/quest-run.ts";
 import type {
   CountedTalk,
   QuestAfter,
@@ -14,7 +14,6 @@ import { plural, type StepReader } from "./quest-steps.ts";
 import {
   asksForQuest,
   costOfMove,
-  isOver,
   isUnskilled,
   type Move,
   nameOfMove,
@@ -27,7 +26,7 @@ import { listed, said, unique } from "./text.ts";
 import { type TradeChange, tradeText } from "./trade.ts";
 import { plainNeed } from "./asks.ts";
 
-export type Talk = Extract<Move["act"], { readonly kind: "talk" }>;
+type Talk = Extract<Move["act"], { readonly kind: "talk" }>;
 
 export interface Alternative {
   readonly move: Move;

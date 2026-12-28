@@ -31,7 +31,7 @@ export class Names {
   /** Only a text about achievements finds their names, because many are plain words, such as `Thief`. */
   constructor(
     { items, places, cast, spells, quests, factions }: Published,
-    achievements: readonly AchievementLink[] = [],
+    achievements: readonly AchievementLink[],
     areFound = false,
   ) {
     const all: Named[] = [

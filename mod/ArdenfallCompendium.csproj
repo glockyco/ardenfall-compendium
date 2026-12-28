@@ -13,6 +13,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="../contract/src/Polyfill.cs" LinkBase="Shared" />
     <ProjectReference Include="../contract/src/ArdenfallCompendium.Contract.csproj" />
   </ItemGroup>
 

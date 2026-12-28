@@ -50,7 +50,7 @@ export interface Follower {
   /** With what chance a player gets it without theft or killing. 1 for sure. */
   share: number;
 }
-export interface Growing {
+interface Growing {
   growth: Growth;
   /** Such as `%` or ` s`. */
   unit: string;
@@ -59,7 +59,7 @@ export interface Growing {
   isRestored: boolean;
 }
 /** Something that raises it. */
-export interface Raising {
+interface Raising {
   href: string;
   name: string;
   look: Look | undefined;
@@ -71,14 +71,14 @@ export interface Raising {
   way: Piece[];
 }
 /** A skill that starts with points from an attribute. */
-export interface Begun {
+interface Begun {
   id: string;
   href: string;
   name: string;
   look: Look;
 }
 /** Something that a player buys or steals, which stands for the others in a table. */
-export interface Example {
+interface Example {
   name: string;
   value: number;
   /** Its page. Undefined for something without one. */

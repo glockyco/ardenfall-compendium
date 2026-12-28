@@ -10,7 +10,7 @@ import {
 import { isRecord, requireString } from "./values";
 
 /** Plugin assembly the deploy step copies into the game's plugin directory. */
-export const DEPLOYED_PLUGIN = join("ArdenfallCompendium", "ArdenfallCompendium.dll");
+const DEPLOYED_PLUGIN = join("ArdenfallCompendium", "ArdenfallCompendium.dll");
 
 export interface WaitOptions {
   /** The folder the deploy step writes, so that the running plugin can be compared with it. */

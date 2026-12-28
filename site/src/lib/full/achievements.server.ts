@@ -74,7 +74,7 @@ const beasts = (): CardItem[] =>
     .filter(({ address }) => address !== NEVER)
     .map(({ address, name, forms }) => ({
       picture: faceOf("creature", address),
-      xp: Math.max(...forms.map(({ experience }) => experience ?? 0)),
+      xp: Math.max(...forms.map(({ experience }) => experience)),
       card: { kind: "creatures", name, href: `/creatures/${address}` },
     }))
     .toSorted((a, b) => b.xp - a.xp || a.card.name.localeCompare(b.card.name, "en"))

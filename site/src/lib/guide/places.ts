@@ -3,7 +3,7 @@
 // and `placeviews.server.ts` stops the build when a spot here holds nothing.
 
 /** The spot of a chest, a body or a loose thing, as `x, z` in whole metres. */
-export type SpotKey = `${number},${number}`;
+type SpotKey = `${number},${number}`;
 
 /** A house or a stall whose things belong to someone. Its box is west, east, south and north. */
 export interface House {
@@ -16,7 +16,7 @@ export interface House {
   works?: string;
   lines: string[];
 }
-export interface Titled<Row> {
+interface Titled<Row> {
   title: string;
   rows: Row[];
 }
@@ -244,7 +244,7 @@ export const places: Record<string, PlaceText> = {
 };
 
 /** The islands above Bisawa, by the direction in the name of each. */
-export interface Island {
+interface Island {
   id: string;
   /** The end of its name in the documents, such as `northeast of Bisawa`. */
   match: string;

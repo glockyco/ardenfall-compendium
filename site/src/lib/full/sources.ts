@@ -12,7 +12,7 @@ import type {
 import { holdersAt, wholeOf } from "../../../../pipeline/src/publish/chances.ts";
 import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import { and, atPlace, isPlain, lower, one, several } from "./words.ts";
+import { and, atPlace, capitalized, isPlain, lower, one, several } from "./words.ts";
 
 export type { Source, Version } from "../../../../pipeline/src/publish/document.ts";
 
@@ -119,7 +119,11 @@ export function odds(share: number): string {
   return `${Math.round(share * 100)}%`;
 }
 
-const range = ({ from, to }: Range) => (from === to ? `${from}` : `${from} to ${to}`);
+/** `2 to 3`, or one number when both are the same. */
+export const range = ({ from, to }: Range) => (from === to ? `${from}` : `${from} to ${to}`);
+/** How often it gives the item, from 0 to 1. */
+export const shareOf = ({ chance }: Pick<Source, "chance">) =>
+  chance.kind === "certain" ? 1 : chance.any;
 
 /** "4%" for equal containers, or "25% to 50%" from the worst to the best. */
 function each({ from, to }: Range): string {
@@ -254,7 +258,7 @@ export function keyFor(conditions: readonly Condition[]): string | null {
 /** What a merchant sells, in one short line. */
 export const wares = (sells: readonly string[]): string => {
   const text = goodsOf(sells);
-  return text.charAt(0).toUpperCase() + text.slice(1);
+  return capitalized(text);
 };
 
 /** What a player has to do or wait for before. */

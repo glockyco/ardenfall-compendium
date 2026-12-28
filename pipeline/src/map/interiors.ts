@@ -90,7 +90,7 @@ interface Documents {
 }
 
 /** The ground of each interior that has a spot in the documents and ground below it, with its spots. */
-export function groundsOf(
+function groundsOf(
   { snapshot }: LoadedSnapshot,
   { area }: Pick<Evidence, "area">,
   documents: Documents,

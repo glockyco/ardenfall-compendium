@@ -11,6 +11,9 @@ const PASSED: Chance = { pass: true, fail: false };
 
 /** Which checks ask for the standing that is looked at. */
 export type Asks = (check: Check) => boolean;
+/** Those for what the person who talks thinks of the player. */
+export const asksPersonal: Asks = ({ kind, who, towards }) =>
+  kind === "relationship" && who?.role === "speaker" && towards?.role === "player";
 
 /** One step of the standing that `asks` tells of. */
 export interface AtStep {

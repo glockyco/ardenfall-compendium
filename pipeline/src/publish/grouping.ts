@@ -61,7 +61,7 @@ export interface ItemRoles {
   readonly cut: ReadonlySet<string>;
 }
 
-export type LeftOut =
+type LeftOut =
   | "hidden in the inventory"
   | "without a name of its own"
   | "a template"

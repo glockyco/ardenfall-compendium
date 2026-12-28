@@ -55,7 +55,6 @@
   --line-control: #a4686a;
   /* It fills whole areas and never carries small text in another red. */
   --crimson: #9c2f29;
-  --crimson-deep: #7a221f;
 
   --ink: #fff1dd;
   --ink-soft: #dfbfb0;
@@ -108,7 +107,6 @@
   --space-4: 1.625rem;
   --space-5: 2.625rem;
   --space-6: 4.25rem;
-  --space-7: 6.875rem;
   /* Between the parts of a page in the full site. */
   --space-part: 3.75rem;
 

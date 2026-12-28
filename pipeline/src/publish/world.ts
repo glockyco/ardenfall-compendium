@@ -301,7 +301,7 @@ export class World {
       const from = beside === null ? "" : region === null ? ` ${beside}` : `, ${beside}`;
       return `${name} is a settlement${around}${from}.${through}`;
     }
-    if (isInTown && town !== undefined) {
+    if (isInTown) {
       const isAside = Math.hypot(centre.x - town.centre.x, centre.z - town.centre.z) > MIDDLE;
       return `${name} is in ${isAside ? `the ${beside}` : town.name}.${through}`;
     }
@@ -471,11 +471,14 @@ export class World {
       }
     } else {
       const around = this.#places.find((place) => this.#pageOf(place).address === address);
-      for (const place of around === undefined ? [] : this.#places) {
-        const isInside = around?.boxes.some((box) => isOver(box, place.centre)) === true;
-        if (place !== around && isInside && place.area < (around?.area ?? 0))
+      if (around === undefined) return [];
+      for (const place of this.#places)
+        if (
+          place !== around &&
+          place.area < around.area &&
+          around.boxes.some((box) => isOver(box, place.centre))
+        )
           inside.push(this.#pageOf(place));
-      }
     }
     return inside.sort((x, y) => x.address.localeCompare(y.address, "en")).map(linkTo);
   }

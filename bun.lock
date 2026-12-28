@@ -47,7 +47,6 @@
       "devDependencies": {
         "@axe-core/playwright": "4.14.1",
         "@deck.gl/core": "9.3.12",
-        "@deck.gl/extensions": "9.3.12",
         "@deck.gl/layers": "9.3.12",
         "@playwright/test": "1.66.0",
         "@sveltejs/adapter-static": "4.0.1",
@@ -137,8 +136,6 @@
     "@cspotcode/source-map-support": ["@cspotcode/source-map-support@0.8.1", "", { "dependencies": { "@jridgewell/trace-mapping": "0.3.9" } }, "sha512-IchNf6dN4tHoMFIn/7OE8LWZ19Y6q/67Bmf6vnGREv8RSbBVb9LPJxEcnwrcwX6ixSvaiGoomAUvu4YSxXrVgw=="],
 
     "@deck.gl/core": ["@deck.gl/core@9.3.12", "", { "dependencies": { "@loaders.gl/core": "^4.4.3", "@loaders.gl/images": "^4.4.3", "@luma.gl/core": "~9.3.5", "@luma.gl/engine": "~9.3.5", "@luma.gl/shadertools": "~9.3.5", "@luma.gl/webgl": "~9.3.5", "@math.gl/core": "^4.1.0", "@math.gl/sun": "^4.1.0", "@math.gl/types": "^4.1.0", "@math.gl/web-mercator": "^4.1.0", "@probe.gl/env": "^4.1.1", "@probe.gl/log": "^4.1.1", "@probe.gl/stats": "^4.1.1", "@types/offscreencanvas": "^2019.6.4", "gl-matrix": "^3.0.0", "mjolnir.js": "^3.0.0" } }, "sha512-ZMrtx4PhiKAIYznNsVCZaC2yz7XXWz6GCRWmmk4xYt4PszotNmnEUOxpxf1n39mk8oSkWtKIUGyExp4Kj6zIHQ=="],
-
-    "@deck.gl/extensions": ["@deck.gl/extensions@9.3.12", "", { "dependencies": { "@luma.gl/shadertools": "~9.3.5", "@luma.gl/webgl": "~9.3.5", "@math.gl/core": "^4.1.0" }, "peerDependencies": { "@deck.gl/core": "~9.3.0", "@luma.gl/core": "~9.3.5", "@luma.gl/engine": "~9.3.5" } }, "sha512-YFTAwSDW9RldQ0n8aaxBlJt0kDcNwPxAFfSmbauH42EG81kW5bBN5gXsB/I/msfO146aqmXKBogK7QU8D5juzA=="],
 
     "@deck.gl/layers": ["@deck.gl/layers@9.3.12", "", { "dependencies": { "@loaders.gl/images": "^4.4.3", "@loaders.gl/schema": "^4.4.3", "@luma.gl/shadertools": "~9.3.5", "@mapbox/tiny-sdf": "^2.0.5", "@math.gl/core": "^4.1.0", "@math.gl/polygon": "^4.1.0", "@math.gl/web-mercator": "^4.1.0", "@types/geojson": "^7946.0.16", "earcut": "^2.2.4" }, "peerDependencies": { "@deck.gl/core": "~9.3.0", "@loaders.gl/core": "^4.4.3", "@luma.gl/core": "~9.3.5", "@luma.gl/engine": "~9.3.5" } }, "sha512-fswBWoDHod5huxxpjRBwZiMf1IRAf0Tmf1gv4e+qGb1+CMtfQPaL3D4RFnx9o3qWjQuDF8fJG+GRnp7Q6LEpRQ=="],
 

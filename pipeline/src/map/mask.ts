@@ -38,7 +38,7 @@ export function differing(one: Pixels, other: Pixels): Uint8Array {
   return shrunk(grown(differs, side, AROUND), side, AROUND);
 }
 
-export const grown = (values: Uint8Array, side: number, reach: number) =>
+const grown = (values: Uint8Array, side: number, reach: number) =>
   along(along(values, side, 1, reach, Math.max), side, side, reach, Math.max);
 export const shrunk = (values: Uint8Array, side: number, reach: number) =>
   along(along(values, side, 1, reach, Math.min), side, side, reach, Math.min);

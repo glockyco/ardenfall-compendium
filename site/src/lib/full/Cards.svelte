@@ -5,8 +5,6 @@
 
   interface Props {
     items: readonly CardItem[];
-    /** Whether the figure stands beside the name. Else it stands above it. */
-    isFlat?: boolean;
     /** Whether it stands beside the name on a phone, where a long list is easier to scan that way. */
     isSlim?: boolean;
     /** Whether a few photos take the room of many, up to three to a line and one below the other on a phone. */
@@ -20,7 +18,6 @@
   }
   const {
     items,
-    isFlat = false,
     isSlim = false,
     isLarge = false,
     heading = "h3",
@@ -32,7 +29,7 @@
   const drawingOf = (id: string) => kinds.find((kind) => kind.id === id)!;
 </script>
 
-<ul class:flat={isFlat} class:slim={isSlim} class:large={isLarge}>
+<ul class:slim={isSlim} class:large={isLarge}>
   {#each items as item (item.id ?? item.href)}
     {@const { id, name, href, line, when, picture, isCutout, icon, kind, emblem } = item}
     <li
@@ -54,15 +51,13 @@
             style:--sky={picture.sky}
             src={picture.src}
             srcset={picture.srcset}
-            sizes={isFlat
-              ? "6rem"
-              : isSlim
-                ? "(max-width: 40rem) 5rem, 12rem"
-                : isCutout
-                  ? "(max-width: 40rem) 42vw, 12rem"
-                  : isLarge
-                    ? `(max-width: 40rem) 92vw, ${items.length < 3 ? 42 : 28}rem`
-                    : "(max-width: 40rem) 45vw, 18rem"}
+            sizes={isSlim
+              ? "(max-width: 40rem) 5rem, 12rem"
+              : isCutout
+                ? "(max-width: 40rem) 42vw, 12rem"
+                : isLarge
+                  ? `(max-width: 40rem) 92vw, ${items.length < 3 ? 42 : 28}rem`
+                  : "(max-width: 40rem) 45vw, 18rem"}
             alt=""
             loading="lazy"
           />
@@ -119,10 +114,6 @@
     ul {
       --between: 1.25rem;
     }
-  }
-  .flat {
-    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
-    gap: 0.9rem var(--space-4);
   }
   /* The figure stands free before a painted sun, as the creature does on the poster of the quest. */
   .card {
@@ -258,39 +249,6 @@
     font-size: var(--text-small);
     line-height: 1.3;
     text-wrap: balance;
-  }
-
-  .flat .card {
-    display: grid;
-    grid-template-columns: 5.25rem minmax(0, 1fr);
-    column-gap: var(--space-3);
-    align-items: center;
-    min-height: 5.75rem;
-    text-align: left;
-  }
-  .flat .figure {
-    width: 5.25rem;
-    height: 5.75rem;
-    aspect-ratio: auto;
-  }
-  .flat .figure::before {
-    width: 100%;
-  }
-  .flat .drawn .figure > :is(img, svg) {
-    bottom: 50%;
-  }
-  .flat .drawn .figure {
-    height: 5.25rem;
-  }
-  .flat .mark {
-    top: 0.75rem;
-    left: 0.5rem;
-  }
-  .flat .text {
-    padding: 0;
-  }
-  .flat p:not(.name) {
-    text-wrap: pretty;
   }
 
   /* A place has a photo, which holds the name as on the first page of the site. */

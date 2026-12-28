@@ -57,10 +57,10 @@ const KINDS = [
   "quests",
   "containers",
 ] as const;
-export type CountedKind = (typeof KINDS)[number];
+type CountedKind = (typeof KINDS)[number];
 
 /** How many rows of the export the pages show, and why the others are left out. */
-export interface Coverage {
+interface Coverage {
   readonly total: number;
   readonly shown: number;
   /** The ids by reason. For the person who runs the build, never for readers. */

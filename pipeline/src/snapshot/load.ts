@@ -9,7 +9,7 @@ import { type GameRules, rulesOf } from "../rules/game.ts";
 export type Member = keyof Snapshot;
 
 /** Where the rows of each kind live. */
-export const MEMBER_OF_KIND = {
+const MEMBER_OF_KIND = {
   item: "items",
   itemCategory: "itemCategories",
   itemTag: "itemTags",
@@ -57,7 +57,7 @@ export const MEMBER_OF_KIND = {
 export type RowOf<K extends Kind> = Snapshot[(typeof MEMBER_OF_KIND)[K]][number];
 export type RowIndex = { readonly [K in Kind]: ReadonlyMap<string, RowOf<K>> };
 
-export const KINDS = Object.keys(MEMBER_OF_KIND) as Kind[];
+const KINDS = Object.keys(MEMBER_OF_KIND) as Kind[];
 export const SNAPSHOT_MEMBERS = Object.keys(schema.$defs.Snapshot.properties) as Member[];
 
 export interface LoadedSnapshot {

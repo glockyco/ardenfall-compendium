@@ -15,18 +15,8 @@
     onDoubt: () => void;
     /** The reader has opened or closed the second row, which the map has to leave free. */
     onWhole: () => void;
-    element?: HTMLElement | undefined;
   }
-  let {
-    kinds,
-    shown,
-    doubts,
-    unsure,
-    onToggle,
-    onDoubt,
-    onWhole,
-    element = $bindable(),
-  }: Props = $props();
+  const { kinds, shown, doubts, unsure, onToggle, onDoubt, onWhole }: Props = $props();
 
   /** Whether a screen with too little room shows the kinds that few readers ask for. */
   let isWhole = $state(false);
@@ -42,14 +32,7 @@
 </script>
 
 <!-- One row, so that it takes as little of the map as it can. More kinds go on below it, and a phone moves them with a finger. -->
-<div
-  class="kinds"
-  class:whole={isWhole}
-  class:ready
-  role="group"
-  aria-label="Shown on the map"
-  bind:this={element}
->
+<div class="kinds" class:whole={isWhole} class:ready role="group" aria-label="Shown on the map">
   {#each kinds as kind (kind.id)}
     <button
       type="button"

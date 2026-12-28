@@ -91,9 +91,11 @@ const bringing = (id: string, characterId: string, level: number, x = 0) =>
     ],
   });
 
-function creature(members: Partial<Snapshot>, address = "grey-wolf"): CreatureDocument {
-  const found = publishedSite(members).cast.creatures.find((one) => one.address === address);
-  if (found === undefined) throw new Error(`There is no creature ${address}.`);
+function creature(members: Partial<Snapshot>): CreatureDocument {
+  const found = publishedSite(members).cast.creatures.find(
+    ({ address }) => address === "grey-wolf",
+  );
+  if (found === undefined) throw new Error("There is no grey wolf.");
   return found;
 }
 

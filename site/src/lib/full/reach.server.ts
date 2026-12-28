@@ -4,7 +4,7 @@ import { castUrl } from "./cast.server.ts";
 import { creatures, people } from "./documents.server.ts";
 import type { Piece } from "./links.ts";
 import { onlyFirst } from "./named.server.ts";
-import { and } from "./words.ts";
+import { and, capitalized } from "./words.ts";
 
 /** More names than that say less than the level. */
 const MOST = 4;
@@ -25,7 +25,7 @@ const listed = (names: readonly Piece[]): Piece[] =>
   ]);
 
 /** One strength of a spell or an item, with what it says of its effect. */
-export interface Reaching {
+interface Reaching {
   readonly name: string;
   readonly texts: readonly string[];
 }
@@ -46,7 +46,7 @@ export function reachOf(all: readonly Reaching[]): Piece[] | null {
     const exceptions = above(level);
     const names = [...new Set(own.map(({ name }) => titled(name)))];
     const who = names.length > NAMED ? `the versions up to level ${level}` : and(names);
-    const works = levels.length === 1 ? "Works" : `${who.charAt(0).toUpperCase()}${who.slice(1)} ${names.length > 1 ? "work" : "works"}`; // prettier-ignore
+    const works = levels.length === 1 ? "Works" : `${capitalized(who)} ${names.length > 1 ? "work" : "works"}`; // prettier-ignore
     const start = `${at > 0 ? " " : ""}${works} on everyone${at === 0 ? " in the Demo" : ""}`;
     return exceptions.length === 0
       ? [{ text: `${start}.` }]

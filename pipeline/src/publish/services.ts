@@ -1,7 +1,7 @@
 import type { Check, Graph, Quest } from "../../../contract/generated/snapshot.ts";
 import type { Standings } from "../rules/standings.ts";
 import type { PersonService } from "./document.ts";
-import { type Asks, reachedAt } from "./gates.ts";
+import { asksPersonal, reachedAt } from "./gates.ts";
 import type { Appearance } from "./cast.ts";
 import type { OfferContext } from "./merchants.ts";
 import type { Step } from "./stories.ts";
@@ -9,9 +9,6 @@ import { listed } from "./text.ts";
 
 /** `RepairUILayer.CalculateNPCRepairCost`: so much for each missing point of durability. */
 const REPAIR_COST = 1;
-
-const personal: Asks = ({ kind, who, towards }) =>
-  kind === "relationship" && who?.role === "speaker" && towards?.role === "player";
 
 /** What someone does for a player in a conversation besides trading, training and traveling, with its price. */
 export function servicesOf(
@@ -54,7 +51,7 @@ function standingFor(
   nodeId: number,
 ): Pick<PersonService, "from" | "upTo"> {
   const isDoneAt = (step: number) =>
-    reachedAt(graph, { asks: personal, standings, step }).has(nodeId);
+    reachedAt(graph, { asks: asksPersonal, standings, step }).has(nodeId);
   const { steps, neutral } = standings;
   const better = steps.map((_, step) => step).filter((step) => step >= neutral);
   const first = better.find(isDoneAt);

@@ -20,8 +20,8 @@ import { fightsAt, questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
 import { stillOf } from "#lib/map/still.ts";
 import { ringOf } from "#lib/map/reach.ts";
-import { odds, thereOf, told } from "./sources.ts";
-import { and, splitPlace } from "./words.ts";
+import { odds, shareOf, thereOf, told } from "./sources.ts";
+import { and, capitalized, splitPlace } from "./words.ts";
 import { conditionText } from "./named.server.ts";
 import { wayOf } from "./ways.server.ts";
 import { placePath } from "./placelinks.ts";
@@ -42,7 +42,7 @@ const formsOf = ({ forms }: CreatureDocument): readonly Form[] => {
   return sturdy.length > 0 ? sturdy : forms;
 };
 const hitOf = ({ damage }: AttackRow) => damage ?? 0;
-export const hardestHit = (creature: CreatureDocument) =>
+const hardestHit = (creature: CreatureDocument) =>
   most([0, ...formsOf(creature).flatMap(({ attacks }) => attacks.map(hitOf))]);
 export const levelsOf = ({ places, forms }: CreatureDocument) => {
   const levels = [...places.flatMap(({ level }) => [level.from, level.to]), ...forms.map(({ level }) => level)]; // prettier-ignore
@@ -52,7 +52,7 @@ export const levelText = (creature: CreatureDocument) => {
   const { from, to } = levelsOf(creature);
   return from === to ? `${from}` : `${from} to ${to}`;
 };
-export const healthText = (creature: CreatureDocument) =>
+const healthText = (creature: CreatureDocument) =>
   range(formsOf(creature).map(({ health }) => health));
 
 /** The resistances of all its forms, in shares from 0 to 1. A negative one is a weakness. */
@@ -66,7 +66,7 @@ function resistancesOf(creature: CreatureDocument) {
 }
 const percent = (share: number) => `${Math.round(Math.abs(share) * 100)}%`;
 
-export interface Glance {
+interface Glance {
   label: string;
   value: string;
   note?: string;
@@ -239,12 +239,11 @@ const STOPPED: Record<AttackRow["kind"], string> = {
   Waking: "the blow when it wakes",
 };
 
-export interface Attack {
+interface Attack {
   name: string;
   damage: string | null;
   notes: string;
 }
-const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 /** Its attacks over all levels. Those that a player meets in the same way are one row. */
 function attacksOf(creature: CreatureDocument): Attack[] {
   const all = formsOf(creature).flatMap(({ attacks }) => attacks);
@@ -293,7 +292,7 @@ const NAMES: Record<AttackRow["kind"], string> = {
   Waking: "Waking up",
 };
 
-export interface Drop {
+interface Drop {
   name: string;
   href: string;
   look?: Look;
@@ -302,7 +301,6 @@ export interface Drop {
   /** Such as `Always` or `12%`, also when only some of them carry it. */
   chance: string;
 }
-const shareOf = ({ chance }: DropRow) => (chance.kind === "certain" ? 1 : chance.any);
 /** The most likely first. `count` is how many of them there are, when the rows are about those in one place. */
 function listed(drops: readonly DropRow[], count: number | null): Drop[] {
   return [...Map.groupBy(drops, ({ item }) => item.name).values()]
@@ -337,7 +335,7 @@ export function dropsAt({ drops, dropsAt: all }: CreatureDocument, place: PlaceL
   return own ? listed(own.drops, own.count) : listed(drops, null);
 }
 /** The same drops of several places once, with the places. */
-export interface DropGroup {
+interface DropGroup {
   places: Piece[];
   drops: Drop[];
 }
@@ -368,7 +366,7 @@ export function worldMapOf(
 export function homesOf(
   habitats: readonly Habitat[],
   kind: string,
-  page: CastLink | null = null,
+  page: CastLink | null,
   /** What the page of a creature says of those in one place, and how far around them they notice someone. */
   about?: { of: (home: Habitat) => Pick<Row, "view" | "lines">; notices: number | null },
 ): Row[] {
@@ -442,14 +440,13 @@ export interface Saying {
   href: string;
 }
 /** What books and items of the game say about someone, in the game's own words. */
-export function sayingsOf(name: string, exclude: string | null = null): Saying[] {
+export function sayingsOf(name: string): Saying[] {
   // A name inside a longer one, such as "Golden" before it or "Watch" after it, is about something else.
   const before =
     "(?<!\\p{L})(?<!\\b(?!(?:The|A|An|Some|Many|Most|All|These|If|When) )\\p{Lu}\\p{L}+ )";
   const word = new RegExp(`${before}${name.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&")}s?(?!\\p{L}|(?:'s)? \\p{Lu})`, "u"); // prettier-ignore
   const found: Saying[] = [];
   for (const { address, name: title, versions } of items.values()) {
-    if (address === exclude) continue;
     const [first] = versions;
     const { description, book } = first!.facts;
     const texts = [description ?? "", ...(book?.pages ?? [])];

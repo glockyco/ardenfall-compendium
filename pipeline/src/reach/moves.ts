@@ -3,7 +3,7 @@ import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { Checks } from "./checks.ts";
 
 /** Where a quest puts someone before a new game begins. */
-export interface Placement {
+interface Placement {
   readonly quest: Quest;
   readonly position: Position;
   /** Whether they talk only about the quest there, so that nobody can trade with them. */
@@ -44,7 +44,7 @@ export function placementsOf(loaded: LoadedSnapshot): Map<string, Placement> {
  * The nodes that always run when the game creates a quest. The other exit of the same node runs when a saved game
  * is loaded. What asks for something isn't certain, so the way ends there.
  */
-export function nodesAtCreation({ graph }: Quest): ReadonlySet<number> {
+function nodesAtCreation({ graph }: Quest): ReadonlySet<number> {
   const { nodes, edges } = graph ?? { nodes: [], edges: [] };
   const rows = new Map(nodes.map((node) => [node.id, node]));
   const isPlain = (id: number): boolean => {
@@ -95,7 +95,7 @@ function alwaysCloses({ graph: { nodes, edges } }: Dialogue, checks: Checks): bo
   const seen = new Set(greetings.map(({ id }) => id));
   for (const id of seen) {
     const node = rows.get(id);
-    if (node === undefined || node.closesConversation === true) continue;
+    if (node === undefined || node.closesConversation) continue;
     // Whoever attacks doesn't talk on.
     if (node.actions.some(({ kind }) => kind === "startFight")) continue;
     const following = next.get(id) ?? [];

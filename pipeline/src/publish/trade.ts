@@ -95,7 +95,7 @@ export type TradeChange =
   | { readonly kind: "goods"; readonly who: Trader; readonly goods: string };
 
 /** What someone asks for their goods, or what they pay for those of a player. */
-export interface PriceChange {
+interface PriceChange {
   readonly kind: "asks" | "pays";
   readonly who: Trader;
   readonly percent: number;
@@ -191,7 +191,7 @@ export function pricesAfterQuests(
 }
 
 /** A change of the prices with the moment from which it counts. */
-export interface LaterPrice {
+interface LaterPrice {
   readonly change: PriceChange;
   readonly when: string;
   readonly quest: string | null;

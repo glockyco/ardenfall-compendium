@@ -6,9 +6,9 @@ import type {
   Node,
   Quest,
 } from "../../../contract/generated/snapshot.ts";
-import { CHANGING, QuestRules, type RunScope } from "../rules/quest-run.ts";
+import { CHANGING, isOver, QuestRules, type RunScope } from "../rules/quest-run.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
-import { isOver, type Move, type QuestScene } from "./quest-ways.ts";
+import type { Move, QuestScene } from "./quest-ways.ts";
 import type { Story } from "./stories.ts";
 
 /**

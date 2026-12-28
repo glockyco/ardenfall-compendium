@@ -26,7 +26,6 @@
   interface Props {
     head: { title: string; description: string; path: string };
     name: string;
-    addition?: string | null;
     picture: Photo | undefined;
     /** The marks from the start. */
     marked: readonly Marked[];
@@ -38,21 +37,14 @@
     names: GroundName[];
     worldMap: string | null;
     insides?: readonly InsideMap[];
-    /** Whether the map has the wide column. */
-    isMapMain?: boolean;
-    isMapFirst?: boolean;
-    what?: Snippet;
     above?: Snippet<[Shows]>;
     beside: Snippet<[Shows]>;
-    /** Above the map in its column, such as a choice of the hour. */
-    overMap?: Snippet<[Shows]>;
     below?: Snippet<[Shows]>;
   }
   /** The scene of a place, its map with what the page lists, and the parts around it. */
   const {
     head,
     name,
-    addition = null,
     picture,
     marked,
     first,
@@ -61,12 +53,8 @@
     names,
     worldMap,
     insides = [],
-    isMapMain = true,
-    isMapFirst = false,
-    what,
     above,
     beside,
-    overMap,
     below,
   }: Props = $props();
 
@@ -96,12 +84,11 @@
 
 <Head title={head.title} description={head.description} path={head.path} />
 <Scene {picture} position="50% {50 + 100 * (picture?.sky ?? 0)}%" alt={name}>
-  <Title {name} {addition} kind={what} />
+  <Title {name} />
 </Scene>
 
 {#snippet placeMap()}
   <div class="column">
-    {@render overMap?.(shows)}
     <div class="map">
       <PlaceMap
         bind:this={map}
@@ -125,8 +112,7 @@
 <Page
   above={above && top}
   map={hasMap ? placeMap : undefined}
-  {isMapMain}
-  {isMapFirst}
+  isMapMain
   label="Map of {name}"
   chosen={chosen && { id: chosen.id, name: chosen.name }}
   below={below && bottom}

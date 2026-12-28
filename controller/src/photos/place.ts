@@ -24,7 +24,7 @@ const FOLDERS = {
 } as const;
 
 /** A model alone is a cutout. A scene comes from the running game. */
-export type Slot = "scene" | "cutout";
+type Slot = "scene" | "cutout";
 
 /** The most that a visitor loads for one picture, in kilobytes, and the widest one it may have. */
 export const BUDGETS: Record<Slot | "item", { width: number; kilobytes: number }> = {

@@ -43,7 +43,7 @@ for (const { key, address } of all) {
   if (!found.ok) throw new Error(`Steam has no icon for ${address}`);
   // The game's own frame around each icon is cut off, because the site sets it in a painted ring.
   const picture = sharp(await found.arrayBuffer());
-  const { width = 0 } = await picture.metadata();
+  const { width } = await picture.metadata();
   const edge = Math.round(width * 0.08);
   const cut = await picture
     .extract({ left: edge, top: edge, width: width - 2 * edge, height: width - 2 * edge })

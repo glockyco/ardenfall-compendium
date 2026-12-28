@@ -13,7 +13,7 @@ import { nameOf } from "./names.ts";
  * The chance that correct loot rules fail anywhere in one export. Each comparison gets an equal
  * share of it.
  */
-export const FALSE_ALARM_CHANCE = 1e-6;
+const FALSE_ALARM_CHANCE = 1e-6;
 
 const DIFFICULTIES: readonly Difficulty[] = ["low", "medium", "high"];
 

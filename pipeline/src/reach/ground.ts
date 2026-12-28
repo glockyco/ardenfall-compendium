@@ -56,7 +56,7 @@ const GRAIN = 2;
 export type Part = number;
 
 /** A way over a gap or an edge that the player's body fits through. */
-export interface Tested {
+interface Tested {
   readonly to: Part;
   /** The areas on the way, by their numbers, without those in which it starts and ends. */
   readonly through: readonly number[];

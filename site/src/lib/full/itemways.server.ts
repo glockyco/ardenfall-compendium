@@ -9,8 +9,8 @@ import { commonOf, isSomeone, noteOf, rowOf, toldOf } from "./itemsources.server
 import type { Find, SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
 import { joined, type Piece } from "./links.ts";
 import { together } from "./oneplace.ts";
-import { eachValueOf, giver, holdersOf, isCrime, isKilling, isSteady, isTheft, isUnconfirmed, odds, placeKey, TOGETHER, togetherOf, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
-import { and, isPlaceName, several, splitPlace, spotName } from "./words.ts";
+import { eachValueOf, giver, holdersOf, isCrime, isKilling, isSteady, isTheft, isUnconfirmed, odds, placeKey, range, shareOf, TOGETHER, togetherOf, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
+import { and, capitalized, isPlaceName, several, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
 /** So many ways stand open without a choice between them. */
@@ -24,7 +24,6 @@ const FEW = 2;
 type Way = readonly [Source, ...Source[]];
 
 const isContainer = ({ kind }: Source) => kind === "container" || kind === "body";
-const shareOf = ({ chance }: Source) => (chance.kind === "certain" ? 1 : chance.any);
 /** A source with the chance of one of its containers or creatures. */
 const oneOf = (source: Source): Source =>
   source.chance.kind === "certain" ? source : { ...source, chance: { ...source.chance, any: source.chance.each.to } }; // prettier-ignore
@@ -36,7 +35,6 @@ function upTo(sources: readonly Source[]): string {
   const [most] = sources.map(shareOf).toSorted((a, b) => b - a);
   return all.size > 1 ? `up to ${odds(Math.min(most!, 0.99))}` : odds(most!);
 }
-const range = (from: number, to: number) => (from === to ? `${from}` : `${from} to ${to}`);
 
 /** What tells the containers of one place apart: a lock or a crime holds only for some of them. */
 const holderKey = (source: Source) =>
@@ -88,7 +86,7 @@ const dropOf = (way: Way, item: string) =>
 function howOf(way: Way, item: string): string | null {
   const [{ kind, count, amount, chance }] = way;
   const isMany = chance.kind === "certain" && count * amount.to > 1;
-  const all = range(count * amount.from, count * amount.to);
+  const all = range({ from: count * amount.from, to: count * amount.to });
   if (kind === "lying") return `You find ${isMany ? all : "it"} ${insideOf(way[0]) ?? "there"}`;
   if (kind === "plant") return isMany ? `${all} grow there` : "One grows there";
   if (kind === "gift" && way.length > 1) return "Gift";
@@ -135,7 +133,7 @@ function holdersRow(way: Way, id: string, said: ReadonlySet<string>, isFolded: b
   if (isSteady(first)) {
     const sum = (end: "from" | "to") =>
       way.reduce((total, { count, amount }) => total + count * amount[end], 0);
-    return { ...rest, many: range(sum("from"), sum("to")), what: namesOf(way), spots };
+    return { ...rest, many: range({ from: sum("from"), to: sum("to") }), what: namesOf(way), spots }; // prettier-ignore
   }
   const finds = [...Map.groupBy(way, (source) => JSON.stringify(eachValueOf(source))).values()].map(
     (same): Find => {
@@ -211,7 +209,7 @@ function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): 
   const prices = way.flatMap(({ price }) => price ?? []);
   const value =
     prices.length > 0
-      ? { value: range(Math.min(...prices), Math.max(...prices)), unit: rows[0]!.unit! }
+      ? { value: range({ from: Math.min(...prices), to: Math.max(...prices) }), unit: rows[0]!.unit! } // prettier-ignore
       : isSteady(first)
         ? {}
         : values.size === 1
@@ -270,13 +268,13 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
   const isEven = new Set(wholes.map((source) => odds(shareOf(source)))).size === 1;
   const where =
     places === 1
-      ? what.charAt(0).toUpperCase() + what.slice(1)
+      ? capitalized(what)
       : isEven
         ? `The chance is the same in ${places} places, such as ${what}`
         : `It can be in ${places} places. Your best chance is ${what}`;
   return {
     id,
-    name: names.charAt(0).toUpperCase() + names.slice(1),
+    name: capitalized(names),
     value,
     unit: holders.length > 1 || best.count > 1 ? TOGETHER : "chance",
     lines: [

@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { onceEach } from "../src/lib/full/person.ts";
 
-const at = (who: string | undefined, x: number, y = 0) => ({ who, x, y });
+const at = (who: string | undefined, x: number) => ({ who, x, y: 0 });
 
 test("a person who stands at two spots of a place has one mark there, the first", () => {
   const [shop, bed] = [at("bo", 0), at("bo", 60)];

@@ -20,12 +20,12 @@ import { viewOf } from "./photos.ts";
 import { questLook, questPartsAt, rolesOf } from "./questlinks.server.ts";
 import { confirmed, isSteady, isUnconfirmed, levelsOf } from "./sources.ts";
 import { wayOf } from "./ways.server.ts";
-import { and, atPlace, isPlain, lower, one, several } from "./words.ts";
+import { and, atPlace, capitalized, isPlain, lower, one, several } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
 /** One thing that an item is for, as a row that the map beside it can show. */
-export type UseRow = WayRow;
-export interface ItemUses {
+type UseRow = WayRow;
+interface ItemUses {
   /** What a fold holds, because it would push the sources away. */
   rest: SourceGroup[];
   /** What a player has to know before anything else, such as that nobody needs it. */
@@ -97,7 +97,7 @@ function islandsOf(places: ReadonlySet<string>): string {
   const sides = [...places].map((name) => sideOf(name)!.split(" of "));
   const [[, around] = []] = sides;
   const where = `${and(sides.map(([side]) => side!))} of ${around}`;
-  return places.size < islands.size ? `${WORDS[places.size]} of the ${lower(WORDS[islands.size]!)}: ${where}.` : `${where.charAt(0).toUpperCase()}${where.slice(1)}.`; // prettier-ignore
+  return places.size < islands.size ? `${WORDS[places.size]} of the ${lower(WORDS[islands.size]!)}: ${where}.` : `${capitalized(where)}.`; // prettier-ignore
 }
 
 /** Where the item takes a player who can't walk there, and who has what else the way asks for. */

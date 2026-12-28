@@ -98,19 +98,6 @@ export function shared(castings: readonly (readonly string[])[]): string[] {
   });
 }
 
-/** What every strength says alike stands once at the top. The rest belongs to each of them. */
-export function split(castings: readonly (readonly string[])[]): {
-  common: string[];
-  own: string[][];
-} {
-  const [first = [], ...others] = castings;
-  const common = first.filter((text) => others.every((texts) => texts.includes(text)));
-  return {
-    common: common.map(said),
-    own: castings.map((texts) => texts.filter((text) => !common.includes(text)).map(said)),
-  };
-}
-
 /** One number that grows with the strength of a spell, such as `Agility` with `+1`. */
 export interface Measure {
   label: string;
@@ -143,6 +130,10 @@ function measureOf(before: string, number: string, after: string): Measure | nul
   const label = what[1]!.charAt(0) + what[1]!.slice(1).toLowerCase();
   return { label: isSpread ? `${label} over time` : label, value: number };
 }
+/** Whether each number of a row has a name of its own, as the columns of a table need. */
+const isWhole = (row: (Measure | null)[]): row is Measure[] =>
+  row.every((one) => one !== null) && new Set(row.map(({ label }) => label)).size === row.length;
+
 /**
  * The numbers in which the strengths of a spell differ, for each strength in the same order. Null when their words
  * differ too, or when a number has no short name.
@@ -160,8 +151,6 @@ export function measuresOf(castings: readonly (readonly string[])[]): Measure[][
       return measureOf(text.slice(0, index), number, text.slice(index + number.length));
     }),
   );
-  const isWhole = (row: (Measure | null)[]): row is Measure[] =>
-    row.every((one) => one !== null) && new Set(row.map((one) => one!.label)).size === row.length;
   return rows.every(isWhole) ? rows : null;
 }
 
@@ -189,8 +178,6 @@ export function numbersOf(
     return isMoving || (measure && !isLength) ? [at] : [];
   });
   const rows = found.map((row) => shown.map((at) => row[at]!.measure));
-  const isWhole = (row: (Measure | null)[]): row is Measure[] =>
-    row.every((one) => one !== null) && new Set(row.map((one) => one!.label)).size === row.length;
   return rows.every(isWhole) ? rows : null;
 }
 /** The text with every number that follows the character as a range, so that a sentence can leave it out. */

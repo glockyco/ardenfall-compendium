@@ -29,7 +29,7 @@ const GONE: Colour = [255, 232, 196, 110];
 /** A dash of a hidden wall and the gap behind it, in metres. */
 const [DASH, GAP] = [0.8, 0.6];
 
-export interface Cave {
+interface Cave {
   /** The layers of an interior, without as many of the highest ones as `lifted` says. */
   layers: (lifted: number) => Layer[];
   /** Whether the floors show different ground at a spot. */

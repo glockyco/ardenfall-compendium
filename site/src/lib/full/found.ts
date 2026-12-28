@@ -1,10 +1,8 @@
-import type { PlaceFind, Range } from "../../../../pipeline/src/publish/document.ts";
+import type { PlaceFind } from "../../../../pipeline/src/publish/document.ts";
 import { whoseBody } from "../../../../pipeline/src/publish/nameless.ts";
-import { isTaking, odds } from "./sources.ts";
-import { isPlain, lower, one, several } from "./words.ts";
+import { isTaking, odds, range } from "./sources.ts";
+import { capitalized, isPlain, lower, one, several } from "./words.ts";
 
-const range = ({ from, to }: Range) => (from === to ? `${from}` : `${from} to ${to}`);
-const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const many = (name: string, count: number) => `${count} ${several(name)}`;
 
 /** What both sentences about a find are made of. */
