@@ -195,7 +195,7 @@ export class FactReader {
     const { rows } = this.loaded;
     const taught = item.teachesRecipe === null ? null : rows.recipe.get(item.teachesRecipe.id);
     const written = this.#tooltip(item).effects;
-    const effects = written.map((line) => this.#grown(item, line));
+    const effects = written.map((line) => this.#grown(item, this.#factored(item, line)));
     // A recipe with several products has no tooltip. The game shows this line instead.
     const described = effectText(taught?.description ?? "");
     if (effects.length === 0 && described !== null)
@@ -397,6 +397,25 @@ export class FactReader {
     return low.flatMap(({ text }, at) =>
       high[at] === undefined ? [] : [{ low: text, high: high[at].text }],
     );
+  }
+
+  /**
+   * A drink of the Demo multiplies a stat, and its tooltip gives the factor as points. `CharStatValue.RecalculateValue`
+   * stops at 0, where every factor up to 0 leads.
+   */
+  #factored({ potion, consumeEffects }: Item, line: EffectText): EffectText {
+    const { rows } = this.loaded;
+    let { text } = line;
+    for (const { effect, level } of [...(potion?.effects ?? []), ...consumeEffects])
+      for (const { stat, isFactor, amount } of rows.effect.get(effect.id)?.statChanges ?? []) {
+        const name = shownText(rows.stat.get(stat.id)?.name ?? null);
+        if (!isFactor || name === null || !text.includes(name)) continue;
+        const told = text.replace(`Reduces ${name} and `, `Reduces ${name} to 0 and `);
+        if (told === text || amount.base + amount.perLevel * level > 0)
+          throw new Error(`"${text}" has to say what is left of ${name}, and no rule words it.`);
+        text = told;
+      }
+    return { ...line, text };
   }
 
   /** A line of the tooltip with what the character changes in it. */
