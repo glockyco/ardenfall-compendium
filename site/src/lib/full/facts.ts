@@ -86,9 +86,9 @@ function numbersOf(
     });
     if (heavy !== null) add("Heavy attack", own(heavy));
   }
-  if (facts.physicalArmor) add("Physical defense", own(facts.physicalArmor), armorNote ?? undefined); // prettier-ignore
+  if (facts.physicalArmor) add("Physical armor", own(facts.physicalArmor), armorNote ?? undefined); // prettier-ignore
   if (facts.magicArmor)
-    add("Magic defense", own(facts.magicArmor, magicScale), armorNote ?? undefined);
+    add("Magic armor", own(facts.magicArmor, magicScale), armorNote ?? undefined);
   if (facts.addedMana !== null) add("Maximum Mana", `+${facts.addedMana}`);
   if (facts.manaCost !== null) {
     const { spent, needs } = manaOf(facts);
@@ -302,7 +302,7 @@ export function skillTable(
       return [
         ...own(heavy === null ? "Damage" : "Attack", damageOf(facts)),
         ...own("Heavy attack", heavy),
-        ...own("Physical defense", physicalArmor),
+        ...own("Physical armor", physicalArmor),
         ...own("Magic defense", magicArmor, magicScale),
       ];
     });

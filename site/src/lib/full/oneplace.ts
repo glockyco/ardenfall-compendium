@@ -8,10 +8,13 @@ const isNear = (a: RowSpot, b: RowSpot) =>
   JSON.stringify(a.inside) === JSON.stringify(b.inside) && Math.hypot(a.x - b.x, a.z - b.z) < NEAR;
 
 /** What a row says of its place, as one or more finds. */
-function findsOf({ finds, what, many, value, unit, lines, isTheft }: SourceRow): Find[] {
+function findsOf(
+  { finds, what, many, value, unit, lines, isTheft }: SourceRow,
+  at: number,
+): Find[] {
   const takes = joined(lines);
   if (finds) return finds.map((find) => ({ ...find, takes: joined([find.takes, takes]), ...(isTheft ? { isTheft } : {}) })); // prettier-ignore
-  const own = what === undefined ? `You find ${many ?? "it"} there` : `${what}${many ? `, ${many} in all` : ""}`; // prettier-ignore
+  const own = what === undefined ? `You find ${many ?? "it"} there` : `${what}${many ? `, ${many} ${at === 0 ? "in all" : "more"}` : ""}`; // prettier-ignore
   return [
     {
       what: own,

@@ -15,10 +15,7 @@ import { figureOf, viewOf, type Look, type Photo } from "../photos.ts";
 /** Where the points of attributes or of skills come from. A game that raises both does it in turns. */
 export function riseOf({ isAttribute }: Pick<CharacterStat, "isAttribute">): string {
   const level = creation.levelPoints.find((each) => each.isAttribute === isAttribute);
-  if (!level)
-    return isAttribute
-      ? "You can't raise them when you level up."
-      : "You can't raise them when you level up.";
+  if (!level) return `You can't raise ${isAttribute ? "attributes" : "skills"} when you level up.`;
   const { points, most } = level;
   const brings = `${creation.levelPoints.length > 1 ? "Every second" : "Every"} level gives you ${points}`;
   return isAttribute || !most

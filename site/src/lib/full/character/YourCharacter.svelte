@@ -75,7 +75,7 @@
                 rows: table.rows.map(({ skill: step, cells }) => ({
                   id: `step-${step}`,
                   name: `${step}`,
-                  note: step === now ? (isOwn([by]) ? "you" : "new") : null,
+                  note: step === now ? (isOwn([by]) ? "you" : "start") : null,
                   cells,
                 })),
               },

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/items/[address]/$types.js";
-  import { FULL, skillForFull } from "../../../../pipeline/src/rules/scaling.ts";
+  import { FULL, type Scale, skillForFull } from "../../../../pipeline/src/rules/scaling.ts";
   import Head from "#lib/components/Head.svelte";
   import { character, described, titled } from "#lib/build.ts";
   import {
@@ -12,7 +12,7 @@
     valueOf,
   } from "./character/learned.svelte.ts";
   import { paidFor, tradeStats } from "./character/selling.ts";
-  import { fullStep, stepsOf } from "./character/steps.ts";
+  import { fullStep, reached, stepsOf } from "./character/steps.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import Banner from "./Banner.svelte";
   import Casters from "./Casters.svelte";
@@ -30,6 +30,7 @@
   import Pieces from "./Pieces.svelte";
   import Recipe from "./Recipe.svelte";
   import Rows from "./Rows.svelte";
+  import { damageOf } from "./shots.ts";
   import SourceList from "./SourceList.svelte";
   import Tag from "./Tag.svelte";
   import type { VersionGroup } from "./versiongroups.ts";
@@ -104,12 +105,23 @@
       const href = fact.label in RULES ? ruleUrl(RULES[fact.label]!) : undefined;
       return href ? { ...fact, href } : fact;
     });
+  /** What the first number becomes with the skill, such as `33 with skill 10`, or a reader takes a weak one for good. */
+  function laterOf(label: string, scale: Scale): string | null {
+    const { facts } = item.about[at]!;
+    const number = label === "Damage" ? damageOf(facts) : label === "Physical armor" ? facts.physicalArmor : null; // prettier-ignore
+    return number === null || facts.scale !== scale
+      ? null
+      : `${reached(number, scale, (one) => shareFor(one, scale.minimum))} with skill ${scale.minimum}`;
+  }
   /** What a low skill costs stands at what the item asks for. */
   const glance = $derived(
     explained(about.facts).map((fact): Fact => {
       const scale = scales.find(({ minimum }) => minimum > 1);
-      if (fact.label !== NEEDS || !scale) return fact;
-      return { ...fact, note: costOfLack(scale), isLack: lackOf(scale) !== null };
+      if (!scale || lackOf(scale) === null) return fact;
+      if (fact.label === NEEDS) return { ...fact, note: costOfLack(scale), isLack: true };
+      const later = laterOf(fact.label, scale);
+      const note = typeof fact.note === "string" ? [{ text: fact.note }] : fact.note;
+      return later ? { ...fact, note: [{ text: `${later}${note ? ", " : ""}` }, ...(note ?? [])] } : fact; // prettier-ignore
     }),
   );
 

@@ -55,7 +55,7 @@
     pointsOf(data, now, character.most.skill).map((points): TableRow => ({
       id: `points-${points}`,
       name: `${points}`,
-      note: points === now ? (isOwn([stat.id]) ? "you" : "new") : null,
+      note: points === now ? (isOwn([stat.id]) ? "you" : "start") : null,
       cells: changes.map((change) => change.at(points)),
     })),
   );

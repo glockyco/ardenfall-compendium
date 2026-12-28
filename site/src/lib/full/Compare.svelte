@@ -24,7 +24,7 @@
   const columns = $derived([
     ...rivals.columns.map((label) => ({ label })),
     ...(hasSpeed ? [{ label: "Attack speed" }] : []),
-    { label: shared ?? "Needs" },
+    { label: shared ? "Needs skill" : "Needs" },
     { label: "Where to get it", isText: true },
   ]);
   const neededOf = ({ skill, minimum }: Rival) =>

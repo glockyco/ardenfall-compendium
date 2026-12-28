@@ -230,7 +230,7 @@ function openingOf(stat: CharacterStat, followers: readonly Follower[]): string 
   ];
   if (easier.length > 0) says.push(`makes ${and(easier)} easier`);
   if (stat.id === pockets.attribute && !helps) says.push("makes pickpocketing harder");
-  if (stat.id === "stealth") says.push("makes you harder to see and hear");
+  if (stat.id === "stealth") says.push("makes your steps quieter");
   const lack = bows.length > 0 ? [`With ${and(bows)} you only need the level that they ask for, because more adds almost nothing.`] : []; // prettier-ignore
   if (says.length + lack.length === 0) return "";
   return [...(says.length > 0 ? [`${stat.name} ${and(says)}.`] : []), ...lack, ...(stat.isAttribute ? [] : alsoOf(followers))].join(" "); // prettier-ignore

@@ -3,6 +3,7 @@ import {
   type Scale,
   type Share,
   textAt,
+  written,
 } from "../../../../pipeline/src/rules/scaling.ts";
 import { scaleIn } from "./character/steps.ts";
 import { formOf } from "./character/learned.svelte.ts";
@@ -87,14 +88,13 @@ export function attackFact(
 }
 /** `+1 Agility`, `15% harder to see` or `for 60 s`. */
 function phraseOf({ label, value }: Measure): string {
-  if (label === "Duration") return value;
+  if (label === "Duration") return `for ${value}`;
   if (label === "Hardest hit") return `hits for up to ${value}`;
   if (label === SUMMONED) return `${value} at once`;
   return `${value} ${/^\p{Lu}\p{Ll}+$/u.test(label) && value.startsWith("+") && label !== "Relationship" ? label : label.toLowerCase()}`;
 }
 /**
- * What one casting does, in the few numbers by which a player chooses: `23 + 2.9 Frost damage` for a hit and what
- * follows it, or `53 health, for 7 s`. A stave with two attacks has both. `damage` sorts a list.
+ * What one casting does, in the few numbers by which a player chooses: `26 Frost damage, 2.9 of it over time`, or `53 health, for 7 s`. A stave with two attacks has both. `damage` sorts a list.
  */
 export function strengthOf(
   casts: Casts,
@@ -108,10 +108,14 @@ export function strengthOf(
   if (first && first.length > 0) {
     const numbers = hits.map((own) => own.map(({ value }) => value));
     const kind = first[0]!.label.replace(OVER, "");
+    const sums = numbers.map((own) => own.reduce((sum, value) => sum + Number(value), 0));
+    const [, later] = numbers[0]!;
+    // Two attacks of a stave differ in too much for a line. Their sums say which hits harder.
+    const slow = later !== undefined && sums.length === 1 ? `, ${later} of it over time` : "";
     return {
-      text: `${numbers.map((own) => own.join(" + ")).join(" or ")} ${kind === "Damage" ? "damage" : kind}`,
+      text: `${sums.map((sum) => written(sum)).join(" or ")} ${kind === "Damage" ? "damage" : kind}${slow}`,
       others: [],
-      damage: Math.max(...numbers.map((own) => own.reduce((sum, value) => sum + Number(value), 0))),
+      damage: Math.max(...sums),
     };
   }
   // The level of a creature says less than its health, and that of a target stands on the page of the spell.

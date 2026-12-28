@@ -166,10 +166,7 @@ function doorRows({ name: item, address, uses }: ItemDocument): UseRow[] {
         text: called,
         href: itemUrl({ name: called, address: to }),
       }));
-    const inside =
-      all.length <= NAMED
-        ? all
-        : [...all.slice(0, NAMED - 1), { text: `${all.length - NAMED + 1} more things` }];
+    const inside = all.length <= NAMED ? all : [...all.slice(0, NAMED - 1), { text: "more" }];
     const look = interior && viewOf(photosOf("place", interior.address).scene);
     return {
       ...ALONE,
