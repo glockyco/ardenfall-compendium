@@ -97,7 +97,36 @@ describe("a record that names the only way", () => {
   test("tells nothing where another way leads too", () => {
     const loaded = world({});
     const walked = played(loaded, "ground");
-    expect(wayTo("beside", [{ ...walked, way: flight }, walked])).toBeNull();
+    const climbed = { ...walked, way: flight };
+    for (const id of ["chest", "beside"]) {
+      expect(wayTo(id, [climbed, walked])).toBeNull();
+      expect(wayTo(id, [walked, climbed])).toBeNull();
+    }
+  });
+
+  test("tells it for a chest high on a wall, although a player walks on the ground below it", () => {
+    const high = world({ position: { ...at(5), y: 17 } });
+    const row = high.rows.container.get("chest");
+    if (row === undefined) throw new Error("There is no chest.");
+    const record = { ...played(high, "thing"), way: flight };
+    const evidence = new Evidence(high, fitPlays(high, [record]));
+    expect(evidence.at({ ...row.position, y: 0 }).kind).toBe("reachable");
+    expect(evidence.wayThereOf(row.position)).toEqual(flight);
+  });
+
+  test("tells it for a thing that also lies beside ground to which nobody gets", () => {
+    const split = world(
+      {},
+      {
+        grounds: [floors("outside", [-10, -10, 20, 10], [490, -10, 504, 10], [506, -10, 520, 10])],
+      },
+    );
+    const position = split.rows.container.get("beside")?.position;
+    if (position === undefined) throw new Error("There is nothing beside the chest.");
+    const record = { ...played(split, "ground"), way: flight };
+    const evidence = new Evidence(split, fitPlays(split, [record]));
+    expect(evidence.at(position).kind).toBe("reachable");
+    expect(evidence.wayThereOf(position)).toEqual(flight);
   });
 
   test("expires with an item that its way takes", () => {

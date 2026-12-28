@@ -244,7 +244,9 @@ export class PlayableArea {
   wayThereOf(position: Position, holds: Holds): WayThere | null {
     this.#waysThere ??= this.#findWaysThere(holds);
     const { level, parts } = this.#spot(position);
-    const ways = parts.map((part) => (level && this.#waysThere?.get(level)?.get(part)) ?? null);
+    // Ground beside it to which nobody gets says nothing about the way.
+    const proven = parts.filter((part) => level?.ways.get(part) === "proven");
+    const ways = proven.map((part) => (level && this.#waysThere?.get(level)?.get(part)) ?? null);
     return ways.includes(null) ? null : (ways[0] ?? null);
   }
 

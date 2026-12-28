@@ -43,6 +43,8 @@ export class Evidence {
   readonly chain: Chain;
   /** The locked door on the only way to a spot, from a record of a play. */
   readonly #played = new Map<Position, Door>();
+  /** The way that a record tells for its own spot. Null when a record says that a player just walks there. */
+  readonly #told = new Map<Position, WayThere | null>();
   readonly #solver = new Solver();
   /** What still holds without any move of a person, and without the moves to each spot. */
   readonly #whileKept = new Map<string, (need: Need) => boolean>();
@@ -124,7 +126,8 @@ export class Evidence {
           : [],
       ),
     });
-    for (const { kind, id, shows, row, door } of fitting) {
+    for (const { kind, id, shows, row, way, door } of fitting) {
+      if (way === null || !this.#told.has(row.position)) this.#told.set(row.position, way);
       if (door !== null) this.#played.set(row.position, door);
       solver.rule(spotKey(row.position), NOTHING);
       if (shows === "thing") solver.rule(rowKey(kind, id), NOTHING);
@@ -205,6 +208,9 @@ export class Evidence {
 
   /** What a page says about the only way to a spot, or null where a player walks, jumps or swims. */
   wayThereOf(position: Position): WayThere | null {
+    // Ground at the foot of a wall can count as that of a chest high on it. Whoever was there knows better.
+    const told = this.#told.get(position);
+    if (told !== undefined) return told;
     return this.area.wayThereOf(position, (need) => this.#solver.holds(need, "proven"));
   }
 
