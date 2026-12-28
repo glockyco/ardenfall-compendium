@@ -12,6 +12,11 @@
   ],
   "packageRules": [
     {
+      "description": "GitHub tests neither Firefox and WebKit nor the browser in Steam's overlay, and a merge during a release stops the deployment. So someone tests and merges each update.",
+      "matchPackageNames": ["*"],
+      "automerge": false
+    },
+    {
       "description": "typescript-eslint supports no later version yet",
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<6.1"
