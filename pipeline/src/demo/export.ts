@@ -8,7 +8,8 @@ import type {
   Shop,
   Snapshot,
 } from "../../../contract/generated/snapshot.ts";
-import { balanceNumber, type StatCheck } from "../rules/checks.ts";
+import { balanceNumber, type PassedCheck, type StatCheck } from "../rules/checks.ts";
+import { roundHalfToEven } from "../rules/rounding.ts";
 import { valueAt } from "../snapshot/facts.ts";
 import { DEMO_PRODUCT_NAME } from "../snapshot/identity.ts";
 import { indexSnapshot, type LoadedSnapshot, type RowIndex } from "../snapshot/load.ts";
@@ -53,6 +54,7 @@ export function withDemoRules({ snapshot, rows }: LoadedSnapshot): LoadedSnapsho
     rules: {
       ...loaded.rules,
       checkThreshold: (check) => threshold(check, levelCap),
+      checkExperience: (check) => experience(check, levelCap),
       manaInTooltip: (itemId) => {
         const spell = rows.item.get(itemId)?.spell;
         const shown = snapshot.gameAnswers
@@ -101,9 +103,23 @@ const UP_TO_LEVEL = /up to Level (\d+)/;
 const MANA = "Mana Usage: ";
 
 /** `StatCheck.CalculateStatCheck` of the Demo. */
-function threshold({ level, difficulty, isAttribute }: StatCheck, levelCap: number): number {
+const threshold = ({ level, difficulty, isAttribute }: StatCheck, levelCap: number): number =>
+  scaled({ low: 1, medium: 2, high: 3 }[difficulty] * (isAttribute ? 3 : 30), level, levelCap);
+
+/**
+ * `ChoiceCheck.TryGiveXP`: for a trait or a race `CalculateRaceCheckXP`, and for a stat `CalculateStatCheckXP` of what
+ * `CalculateStatCheck` makes of the difficulty. That counts a custom one as the fourth and leaves out its own number.
+ */
+function experience({ level, stat }: PassedCheck, levelCap: number): number {
+  const step =
+    stat === null
+      ? 30
+      : { low: 1, medium: 2, high: 3, custom: 4 }[stat.difficulty] * (stat.isAttribute ? 3 : 30);
+  return roundHalfToEven(scaled(step, level, levelCap) * 1.5);
+}
+
+function scaled(step: number, level: number, levelCap: number): number {
   const float = Math.fround;
-  const step = { low: 1, medium: 2, high: 3 }[difficulty] * (isAttribute ? 3 : 30);
   const share = Math.min(Math.max(float(level / float(levelCap * float(2 / 3))), float(0.05)), 1);
   return Math.ceil(float(float(step * share) / 5)) * 5;
 }

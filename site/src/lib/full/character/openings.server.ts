@@ -81,10 +81,11 @@ function stepIn(
   return null;
 }
 
-function thingOf({ kind, text, from, quest }: Reward): string {
+function thingOf({ kind, text, from, quest, page, places }: Reward): string {
   if (kind === "object" || kind === "lock") return text;
   if (kind === "shortcut") return from ?? text;
   if (kind === "way") return `Another way through ${quest}`;
+  if (kind === "reply" && page === null && places[0]) return `${text} ${atPlace(places[0].name)}`;
   return from === null ? text : `${text} from ${from}`;
 }
 
@@ -119,7 +120,11 @@ export function checksOf({ id, name }: CharacterStat): CheckRow[] {
         ? [{ name: thingOf(reward), href: step.quest.href }]
         : reward.places.map(({ name, address }) => ({ name, href: `/places/${address}` })),
       look: step?.look ?? row.look,
-      lines: isThing ? [...behind(reward), ...lines] : lines,
+      lines: [
+        ...(isThing ? behind(reward) : []),
+        ...lines,
+        ...(reward.experience === null ? [] : [[{ text: `+${reward.experience} XP` }]]),
+      ],
     };
   });
 }

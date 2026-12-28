@@ -17,8 +17,8 @@
   /** The traits with a reward first, and then those that only open replies. */
   const { traits, isPicked, isFull, onPick }: Props = $props();
   const FEW = 3;
-  const paid = $derived(traits.filter(({ rewards }) => rewards.length > 0));
-  const plain = $derived(traits.filter(({ rewards }) => rewards.length === 0));
+  const paid = $derived(traits.filter(({ isPaid }) => isPaid));
+  const plain = $derived(traits.filter(({ isPaid }) => !isPaid));
 </script>
 
 {#snippet head({ address, icon, name, needs }: TraitView, level: "h3" | "h4")}

@@ -8,6 +8,7 @@ import { expect, test } from "bun:test";
 import sharp from "sharp";
 import type {
   CharacterDocument,
+  CreationDocument,
   CreatureDocument,
   ItemDocument,
   PersonDocument,
@@ -432,6 +433,39 @@ test("a bow does the damage of a shot, with its arrow, wherever a page shows it"
     const own = saidIn(pages.get(`/items/${address}`)!);
     expect(own.split(`with a|${arrows[0]!.name}|`)).toHaveLength(2);
     expect(pages.get(`/items/${address}`)).toContain(`href="/items/${arrows[0]!.address}"`);
+  }
+});
+
+test("the page of every weapon names its kind and says as the rules do how fast it attacks", async () => {
+  const pages = await pagesOf(publicSite);
+  const files = await readdir(join(demo, "items"));
+  const all = (await Promise.all(files.map(async (file) => JSON.parse(await readFile(join(demo, "items", file), "utf8"))))) as ItemDocument[]; // prettier-ignore
+  const weapons = all.filter(({ versions: [first] }) => first!.facts.damage !== null && !first!.facts.addsToBow); // prettier-ignore
+  const rules = pages.get("/game-mechanics")!;
+  let fast = 0;
+  for (const { name, address, versions } of weapons) {
+    const page = pages.get(`/items/${address}`)!;
+    const [, part, kind] = /href="\/game-mechanics#([\w-]+)"[^>]*>(?:<!--.*?-->)*([^<]+)<\/a>(?:<!--.*?-->)*: /.exec(page) ?? []; // prettier-ignore
+    expect(part, name).toBeDefined();
+    expect(rules, name).toContain(`id="${part}"`);
+    const speed = /\|Attacks per second\|([\d.]+)\|/.exec(saidIn(page))?.[1];
+    // Only a weapon that a player can swing has a heavy attack, and a number for its speed.
+    expect(speed !== undefined, name).toBe(versions[0]!.facts.heavyAttackDamage !== null);
+    if (speed === undefined) continue;
+    fast++;
+    expect(saidIn(rules).split(`|${kind}|`).slice(1).some((rest) => /^(?:[^|\d]*\|)*([\d.]+)\|/.exec(rest)?.[1] === speed), name).toBe(true); // prettier-ignore
+  }
+  expect(fast).toBeGreaterThan(0);
+});
+
+test("the page of the character says the XP of every reply that a trait opens", async () => {
+  const { traits } = JSON.parse(await readFile(join(demo, "creation.json"), "utf8")) as CreationDocument; // prettier-ignore
+  const said = saidIn((await pagesOf(publicSite)).get("/character")!);
+  const given = traits.flatMap(({ name, rewards }) => rewards.map(({ experience }) => ({ name, experience }))); // prettier-ignore
+  expect(new Set(given.map(({ experience }) => experience)).size).toBeGreaterThan(1);
+  for (const { name, experience } of given) {
+    if (experience === null || !said.includes(`|${name}|`)) continue;
+    expect(said, name).toContain(`|+${experience}|XP|`);
   }
 });
 

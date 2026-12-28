@@ -102,5 +102,26 @@
       "endurance": 10,
       "weight": 107
     }
-  ]
+  ],
+  "moving": {
+    "runSpeed": 200,
+    "crouchSpeed": 71,
+    "heavyArmorSpeed": 90,
+    "jumpStamina": 0,
+    "dodgeStamina": 20,
+    "refill": {
+      "from": 2.4,
+      "to": 4.5
+    },
+    "fall": {
+      "free": 10,
+      "least": 5,
+      "eachMeter": 2
+    },
+    "breath": {
+      "seconds": 50,
+      "eachEndurance": 5,
+      "damage": 0.9
+    }
+  }
 }

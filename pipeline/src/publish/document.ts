@@ -1044,7 +1044,9 @@ export interface Reward {
     /** Something locked that a reply opens, by its name. */
     | "lock"
     | "reputation"
-    | "way";
+    | "way"
+    /** Nothing but the XP of its check. */
+    | "reply";
   /** Such as `200 Diyuul`. */
   readonly text: string;
   readonly item: Link | null;
@@ -1052,6 +1054,8 @@ export interface Reward {
   readonly from: string | null;
   /** The replies that lead to it, in the words of the game, such as `(Brute) "Hand it over."`. */
   readonly reply: string | null;
+  /** The XP that the check of the reply gives, once. Null when it has none or nobody knows. */
+  readonly experience: number | null;
   readonly page: CastLink | null;
   /** For a shortcut or an object, the places that have one. None leads from one place to another. */
   readonly places: readonly PlaceLink[];
@@ -1544,6 +1548,29 @@ export interface BasicsDocument {
   readonly levels: readonly { readonly level: number; readonly xp: number }[];
   /** At level 1. */
   readonly carries: readonly { readonly endurance: number; readonly weight: number }[];
+  /** What moving costs. The speeds are in percent of the one without a key. */
+  readonly moving: {
+    readonly runSpeed: number;
+    readonly crouchSpeed: number;
+    /** With a piece of heavy armor or several. */
+    readonly heavyArmorSpeed: number;
+    readonly jumpStamina: number;
+    readonly dodgeStamina: number;
+    /** The seconds until an empty bar is full, with the most and the least Agility. */
+    readonly refill: { readonly from: number; readonly to: number };
+    readonly fall: {
+      /** So many meters hurt nobody. */
+      readonly free: number;
+      readonly least: number;
+      readonly eachMeter: number;
+    };
+    readonly breath: {
+      readonly seconds: number;
+      readonly eachEndurance: number;
+      /** The health that a second without breath costs. */
+      readonly damage: number;
+    };
+  };
 }
 
 /** What holds for the standing with every faction. */

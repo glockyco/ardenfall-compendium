@@ -143,10 +143,10 @@ export function keepsMoney({ rows }: LoadedSnapshot, { nodes }: Graph): boolean 
   return ![...actions, ...later.flatMap((node) => node.actions)].some(takes);
 }
 
-/** What a step of a graph asks for. Every one of them has to hold. Null when no way leads to the step, for example because its reply needs a trait that nobody has. */
+/** What a step of a graph asks for, or a node when there is no action. Every one of them has to hold. Null when no way leads to the step, for example because its reply needs a trait that nobody has. */
 export function needsOf(
   loaded: LoadedSnapshot,
-  { story: { graph, speakers }, nodeId, action }: Pick<Step, "story" | "nodeId" | "action">,
+  { story: { graph, speakers }, nodeId, action }: Pick<Step, "story" | "nodeId"> & Partial<Pick<Step, "action">>, // prettier-ignore
 ): readonly Ask[] | null {
   const { rows } = loaded;
   const nodes = new Map(graph.nodes.map((node) => [node.id, node]));
@@ -187,7 +187,7 @@ export function needsOf(
     if (!require([node.condition, node.entry ? node.trigger : null])) return null;
     if (node.id === nodeId) {
       // A step can hang on one of the replies.
-      const reply = node.replies.find(({ actions }) => actions.includes(action));
+      const reply = action && node.replies.find(({ actions }) => actions.includes(action));
       if (!require([reply?.condition ?? null, reply?.check ?? null])) return null;
       continue;
     }

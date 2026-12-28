@@ -29,7 +29,8 @@
           "spot": null,
           "also": [],
           "instead": [],
-          "places": []
+          "places": [],
+          "experience": 9
         }
       ]
     },
@@ -39,7 +40,26 @@
       "description": "Snorfs like your smell.",
       "icon": null,
       "needs": null,
-      "rewards": []
+      "rewards": [
+        {
+          "kind": "reply",
+          "text": "9 XP",
+          "item": null,
+          "from": "Merla Thistlewick",
+          "reply": "(Snorf Friend) \"Your snorf looks well fed.\"",
+          "experience": 9,
+          "page": {
+            "kind": "person",
+            "name": "Merla Thistlewick",
+            "address": "merla-thistlewick"
+          },
+          "places": [],
+          "quest": null,
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
     },
     {
       "name": "Moss Whisperer",
@@ -122,8 +142,17 @@
           },
           "also": [],
           "instead": [
-            { "text": "Agility 6", "stats": [{ "words": "Agility 6", "stat": "agility" }] }
-          ]
+            {
+              "text": "Agility 6",
+              "stats": [
+                {
+                  "words": "Agility 6",
+                  "stat": "agility"
+                }
+              ]
+            }
+          ],
+          "experience": null
         }
       ]
     },
@@ -146,7 +175,8 @@
           "quest": "The Boat Pole",
           "spot": null,
           "also": [],
-          "instead": []
+          "instead": [],
+          "experience": null
         }
       ]
     }

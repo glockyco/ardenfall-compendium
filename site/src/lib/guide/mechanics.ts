@@ -28,6 +28,10 @@ export interface Numbers extends BasicsDocument {
   lock: { shown: number; real: number };
   /** By how much the Thieves Backpack muffles footsteps, in percent. */
   muffled: string;
+  /** How much faster a new character runs with the most Agility than with the least, in percent. */
+  agility: { points: number; faster: number };
+  /** The least and the most XP that a reply with a check gives. */
+  replies: { least: number; most: number };
 }
 
 /** The ids of the topics. Other pages, the search and old links lead to them, as to those of the notes. */
@@ -35,6 +39,8 @@ export type TopicId =
   | "controls"
   | "healing"
   | "fighting"
+  | "weapons"
+  | "moving"
   | "effects"
   | "armor"
   | "spells"
@@ -92,6 +98,13 @@ export const links: Record<string, string> = {
   "Isani Mushroom": "/items/isani-mushroom",
   "Isani Mushrooms": "/items/isani-mushroom",
   "Buni Roots": "/items/buni-root",
+  Agility: "/character/agility",
+  Athletics: "/character/athletics",
+  "Wounded Looter": "/people/wounded-looter",
+  Exhausted: "/game-mechanics#exhausted",
+  Overburdened: "/game-mechanics#overburdened",
+  "Potion of Lesser Slowfall": "/items/potion-of-lesser-slowfall",
+  Levitation: "/items/potion-of-levitation",
 };
 
 /** From how far a Hollow Horn hears someone who comes from behind, in meters. */
@@ -164,12 +177,12 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "blocking",
           title: "Blocking and parrying",
-          text: "Hold the right mouse button with a melee weapon to block half the damage of a hit. If you start less than 0.3 seconds before the hit, you parry it. You then take no damage and stun the attacker for 1.5 seconds.",
+          text: "Hold the right mouse button with a melee weapon to block half the damage of a hit. Each hit that you block costs 40 Stamina with a dagger or katana, and 10 with a greatsword or greataxe. If you start less than 0.3 seconds before the hit, you parry it. You then take no damage and stun the attacker for 1.5 seconds.",
         },
         {
           id: "dodging",
           title: "Dodging",
-          text: "Most shots and charges can't be blocked, so you have to dodge them. Every dodge costs Stamina.",
+          text: `Most shots and charges can't be blocked, so you have to dodge them. Every dodge costs ${n.moving.dodgeStamina} Stamina.`,
         },
         {
           id: "stamina",
@@ -179,7 +192,42 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "durability",
           title: "Durability",
-          text: `Weapons, armor and slates wear out after ${n.uses} hits, shots or casts. After that, they only have ${n.broken.item}% of their damage, armor or effect. You can't repair them in the Demo.`,
+          text: `Weapons, armor and slates wear out after ${n.uses} hits, shots or casts. After that, they only have ${n.broken.item}% of their damage, armor or effect. A loading screen mentions Repair Kits and blacksmiths, but the Demo has neither.`,
+        },
+      ],
+    },
+    {
+      id: "weapons",
+      title: "Weapon kinds",
+      advice: "Every kind of weapon has a different heavy attack.",
+      lead: "While you hold the button to charge it, you move more slowly. You can't attack with a melee weapon when you have no Stamina left.",
+      notes: [],
+    },
+    {
+      id: "moving",
+      title: "Moving",
+      advice: "Running, jumping and swimming cost no Stamina, but it doesn't refill while you run.",
+      lead: `Your Stamina starts to refill one second after you last used it. An empty bar is full again after ${n.moving.refill.from} to ${n.moving.refill.to} seconds, faster with more Agility.`,
+      notes: [
+        {
+          id: "falling",
+          title: "Falling",
+          text: `You can fall ${n.moving.fall.free} m without getting hurt. A deeper fall costs ${n.moving.fall.least} health and ${n.moving.fall.eachMeter} more for each further meter, for example ${n.moving.fall.least + 20 * n.moving.fall.eachMeter} for ${n.moving.fall.free + 20} m. You don't get hurt when you land in water, after you drink a Potion of Lesser Slowfall or when you fall down after flying with Levitation.`,
+        },
+        {
+          id: "breath",
+          title: "Breath",
+          text: `You can stay under water for ${n.moving.breath.seconds} seconds, and ${n.moving.breath.eachEndurance} seconds longer for each point of Endurance. After that, you lose about ${Math.round(n.moving.breath.damage)} health per second. Your breath is full again as soon as you come up. The game says that Athletics gives you more breath, but in the Demo it doesn't.`,
+        },
+        {
+          id: "whirlpools",
+          title: "Whirlpools",
+          text: "In some places of the sea, a whirlpool appears when you swim close to it. It takes 20 health about every 2 seconds until you get away from it.",
+        },
+        {
+          id: "speed",
+          title: "Speed",
+          text: `Athletics makes you run faster and jump higher. A loading screen says the same of Agility, but with Agility ${n.agility.points} you only run ${n.agility.faster}% faster than with Agility 1.`,
         },
       ],
     },
@@ -252,7 +300,7 @@ export function topicsOf(n: Numbers): Topic[] {
       title: "Crime and bounty",
       advice:
         "An action is a crime if its text is red. If someone sees you commit a crime, you get a bounty.",
-      lead: "It disappears if you kill everyone who saw it.",
+      lead: `It disappears if you kill everyone who saw it. A loading screen says that the guards come at a bounty of 100, but in the Demo they only come at ${n.guards.stopAt}.`,
       notes: [
         {
           id: "stolen",
@@ -330,13 +378,18 @@ export function topicsOf(n: Numbers): Topic[] {
       id: "levels",
       title: "Levels",
       advice:
-        "You get XP for killing enemies, for completing quests and for replies that need a certain skill, race or trait.",
+        "You get XP for killing enemies, for completing quests and for replies that need a certain trait, skill or attribute.",
       lead: `Every level gives you ${n.perLevel.points} skill points. You can put up to ${n.perLevel.skill} of them into one skill, or up to ${n.perLevel.major} into a major skill. You can't raise attributes after character creation.`,
       notes: [
         {
           id: "skills",
           title: "Items above your skill",
           text: `You can use weapons and armor even if your skill is too low for them, but they only have ${n.belowSkill.item}% of their damage or armor. Slates get weaker as well. While you wear or hold such an item, you see "SK" with a red arrow above your effects.`,
+        },
+        {
+          id: "replies",
+          title: "XP for replies",
+          text: `A reply that needs a trait, a skill or an attribute gives you between ${n.replies.least} and ${n.replies.most} XP when you choose it for the first time. The list of traits shows the replies of each trait.`,
         },
         {
           id: "plants",

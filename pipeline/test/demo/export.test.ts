@@ -282,6 +282,17 @@ describe("the rules of the Demo", () => {
     expect(ask(20, false)).toEqual([30, 60, 90]);
   });
 
+  test("a passed check gives XP by the level of who hears it, and a custom one as the fourth difficulty", () => {
+    const { checkExperience } = withDemoRules(demo()).rules;
+    const levels = [1, 3, 5, 10, 100];
+    const of = (stat: Parameters<typeof checkExperience>[0]["stat"]) =>
+      levels.map((level) => checkExperience({ level, stat }));
+    // A half goes to the even number: 7.5 to 8 and 22.5 to 22.
+    expect(of(null)).toEqual([8, 8, 15, 22, 45]);
+    expect(of({ difficulty: "medium", isAttribute: true })).toEqual([8, 8, 8, 8, 15]);
+    expect(of({ difficulty: "custom", isAttribute: false })).toEqual([15, 30, 45, 90, 180]);
+  });
+
   test("a page shows the limit that a spell has and not the one that the tooltip shows", () => {
     const maxTargetLevel = { slot: 1, base: 0, perLevel: 5, rounded: true };
     const spell = {

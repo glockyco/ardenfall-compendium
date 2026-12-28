@@ -283,7 +283,7 @@ export const cavern = {
       id: "opening",
       title: "The opening",
       name: "Narrow opening",
-      line: 'Look at it, press E and choose "[Squeeze through the tight space]". Every character can do that.',
+      line: 'Look at it, press E and choose "[Squeeze through the tight space]". Every character can do that. With Athletics 5 or the Survivalist trait, you can choose another reply that gives you 8 XP, but the one for Athletics makes you bleed for 10 seconds.',
       at: [-526.8, 2, -1209.7],
       picture: { name: "opening", alt: "A dark hole in the sea floor between large blue stones" },
     },

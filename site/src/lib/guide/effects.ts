@@ -28,7 +28,7 @@ export const effectGroups: readonly { id: string; title: string; effects: readon
       {
         id: "dirty",
         name: "Dirty",
-        text: "You have 1 less Charisma until you get wet. Every physical hit you take has a 10% chance to make you dirty. You only see this icon in your inventory.",
+        text: "You have 1 less Charisma until you get wet. Every physical hit you take has a 10% chance to make you dirty. A loading screen recommends soap, but there is none in the Demo. You only see this icon in your inventory.",
       },
       {
         id: "wet",
@@ -65,7 +65,7 @@ export const effectGroups: readonly { id: string; title: string; effects: readon
       {
         id: "well-rested",
         name: "Well Rested",
-        text: "You get it when you sleep in Chasa's house. For 36 minutes you only get 1% of the usual XP, for example 1 XP instead of 10 for a Hollow Horn.",
+        text: "You get it when you sleep in Chasa's house. The effect should give you more XP, but in the Demo it does the opposite. For 36 minutes you only get 1% of the usual XP, for example 1 XP instead of 10 for a Hollow Horn.",
       },
     ],
   },
@@ -101,7 +101,7 @@ export const effectGroups: readonly { id: string; title: string; effects: readon
       {
         id: "poison",
         name: "Poison",
-        text: "The enemy takes damage over time. You cause it with Throwing Potions of Poison.",
+        text: "The enemy takes damage over time. You cause it with Throwing Potions of Poison. If you're poisoned yourself, you can go to Zoa. A loading screen recommends a Poison Antidote, but there is none in the Demo.",
       },
       {
         id: "blind",
@@ -117,6 +117,7 @@ export const effectLinks: Readonly<Record<string, string>> = {
   "Katsowa Coastal Cavern": "/places/katsowa-coastal-cavern",
   "Bubbledew Cavern": "/places/bubbledew-cavern",
   Chasa: "/people/chasa",
+  Zoa: "/people/zoa",
   "Hollow Horn": "/creatures/hollow-horn",
   "Red Ogobi": "/creatures/red-ogobi",
   "Treasured Ogobi": "/creatures/treasured-ogobi",

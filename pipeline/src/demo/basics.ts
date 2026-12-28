@@ -97,5 +97,44 @@ export function basicsOf(loaded: LoadedSnapshot): BasicsDocument {
       endurance: points,
       weight: derivedAt(carried, 1, () => points),
     })),
+    moving: movingOf(number, old),
+  };
+}
+
+function movingOf(
+  number: (name: string) => number,
+  old: (name: string) => number,
+): BasicsDocument["moving"] {
+  // `PlayerCharacterInput` lets a player run who presses no key, and calls the faster way a sprint.
+  const ofUsual = (name: string) =>
+    whole(number(`${name}SpeedMultiplier`) / number("runSpeedMultiplier"));
+  /** `CalculateStaminaGrowth` at level 1: the share of the bar that comes back each second. */
+  const growth = (agility: number) => {
+    const level = number("staminaGrowthAddPerLvl");
+    const scaled = level + (level * (agility / FULL.attribute) - level) * number("staminaGrowthAttrScale"); // prettier-ignore
+    return number("staminaGrowthAdd") + scaled + number("staminaGrowthAttrMult") * agility;
+  };
+  const tenths = (value: number) => Math.round(value * 10) / 10;
+  return {
+    runSpeed: ofUsual("sprint"),
+    crouchSpeed: ofUsual("crouch"),
+    // `GetBaseSpeed` asks only whether there is a piece.
+    heavyArmorSpeed: whole(old("heavyArmorMovementSpeedModifier")),
+    jumpStamina: number("staminaJumpCostBase"),
+    // Each level adds a tenth of a point.
+    dodgeStamina: number("staminaDodgeCostBase"),
+    refill: { from: tenths(1 / growth(FULL.attribute)), to: tenths(1 / growth(1)) },
+    // `CharacterStatsController.FallDamage`
+    fall: {
+      free: number("fallDamageDistance"),
+      least: number("fallDamageAdder"),
+      eachMeter: number("fallDamageMultiplier"),
+    },
+    // `CalculateRangeStats` and `UpdateBreath`
+    breath: {
+      seconds: number("maxBreathAdd"),
+      eachEndurance: number("maxBreathAddPerAttr"),
+      damage: tenths(number("breathDamagePerSecond")),
+    },
   };
 }

@@ -3,6 +3,7 @@ import type { Check, Snapshot } from "../../../contract/generated/snapshot.ts";
 import { publishCreation } from "../../src/publish/creation.ts";
 import type { CharacterDocument } from "../../src/publish/document.ts";
 import { rulesRefusals } from "../../src/publish/refusals.ts";
+import type { GameRules } from "../../src/rules/game.ts";
 import { check, quest } from "../snapshot/support.ts";
 import { action, at, COIN, person, PLAYER, publishedSite, reply, talk } from "./support.ts";
 
@@ -232,6 +233,50 @@ describe("what the points of an attribute or a skill open", () => {
       };
       expect(refusalsWith(null)).toEqual([]);
       expect(refusalsWith("An Old Debt")[0]).toContain("An Old Debt");
+    });
+  });
+
+  describe("where a passed check gives XP", () => {
+    const checkExperience: GameRules["checkExperience"] = ({ level, stat }) => level * (stat === null ? 1 : 10); // prettier-ignore
+    const rewardsOf = (members: Partial<Snapshot>) =>
+      publishCreation(
+        publishedSite({ items: [COIN], ...members }, "protected", { checkExperience }),
+      ).openings.flatMap(({ rewards }) => rewards);
+    const asked = (text: string) => reply(text, { check: asks("marksman", 5), text });
+
+    test("a reply that brings nothing else still has a row, with the name of who hears it", () => {
+      const nodes = [{ replies: [asked("Hello, [npc]."), reply("no")] }, { lines: ["Oh."] }];
+      const talks = [talk("talk", nodes, [edge(1, 2, "Hello, [npc].")])];
+      expect(rewardsOf({ people: [bo()], dialogues: talks })).toMatchObject([
+        { kind: "reply", text: "10 XP", experience: 10, from: "Bo", reply: '"Hello, Bo."' },
+      ]);
+    });
+
+    test("a reply with a reward says both in one row", () => {
+      const talks = [talk("talk", [{ replies: [asked("Pay me."), reply("no")] }, pays], [edge(1, 2, "Pay me.")])]; // prettier-ignore
+      expect(rewardsOf({ people: [bo()], dialogues: talks })).toMatchObject([
+        { kind: "money", text: "30 Pennies", experience: 10 },
+      ]);
+    });
+
+    test("the same reply in two courses of a conversation counts once", () => {
+      const nodes = [
+        { replies: [asked("Hello."), reply("no")] },
+        { replies: [asked("Hello."), reply("bye")] },
+      ];
+      const talks = [talk("talk", nodes, [edge(1, 2, "no")])];
+      expect(rewardsOf({ people: [bo()], dialogues: talks })).toHaveLength(1);
+    });
+
+    test("what comes before the reply is asked as well", () => {
+      const nodes = [
+        { replies: [reply("in", { check: asks("intelligence", 7) }), reply("no")] },
+        { replies: [asked("Hello."), reply("bye")] },
+      ];
+      const talks = [talk("talk", nodes, [edge(1, 2, "in")])];
+      expect(rewardsOf({ people: [bo()], dialogues: talks })).toContainEqual(
+        expect.objectContaining({ reply: '"Hello."', also: [expect.objectContaining({ text: "Wits 7" })] }), // prettier-ignore
+      );
     });
   });
 });

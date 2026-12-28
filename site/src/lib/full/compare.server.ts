@@ -7,6 +7,7 @@ import type { Piece } from "./links.ts";
 import { wayToItem } from "./named.server.ts";
 import { confirmed, leftOut } from "./sources.ts";
 import { damageOf } from "./shots.ts";
+import { detailsOf, speedLabel } from "./weapons.server.ts";
 
 /** Something that a player could wear or wield instead. */
 export interface Rival {
@@ -21,7 +22,7 @@ export interface Rival {
   way: readonly Piece[];
   /** What that leaves out of its versions and of the ways to them. */
   more: string | null;
-  /** In percent of a normal one. */
+  /** As `speedLabel` says. */
   speed: string | null;
   /** Such as `Both hands`, for a weapon. */
   slot: string | null;
@@ -29,6 +30,7 @@ export interface Rival {
 export interface Rivals {
   title: string;
   columns: string[];
+  speedLabel: string;
   list: Rival[];
 }
 
@@ -55,7 +57,7 @@ const rivalOf = (item: ItemDocument, version: Version): Rival => {
     minimum: facts.skill?.minimum ?? 0,
     way: wayToItem(item) ?? [{ text: "Unconfirmed" }],
     more: leftOut(item.versions),
-    speed: facts.details.find(({ label }) => label === "Attack speed")?.value ?? null,
+    speed: detailsOf(item.address, facts).find(({ label }) => label === speedLabel)?.value ?? null,
     slot: damage === null ? null : facts.slot,
   };
 };
@@ -86,6 +88,7 @@ export function rivalsOf(item: ItemDocument): Rivals | null {
     columns: isWeapon
       ? ["Damage", ...(hasMagic ? ["Heavy attack"] : [])]
       : ["Physical armor", ...(hasMagic ? ["Magic armor"] : [])],
+    speedLabel,
     list,
   };
 }

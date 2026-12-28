@@ -2,6 +2,7 @@
   import type { Drawings, ShownTopic } from "../mechanics.server.ts";
   import Part from "../Part.svelte";
   import Pieces from "../Pieces.svelte";
+  import Table from "../Table.svelte";
   import Armor from "./Armor.svelte";
   import Bounty from "./Bounty.svelte";
   import Controls from "./Controls.svelte";
@@ -33,6 +34,8 @@
       {#if id === "controls"}<Controls />
       {:else if id === "healing"}<Healing data={drawings.healing} />
       {:else if id === "fighting"}<Hits data={drawings.hits} />
+      {:else if id === "weapons"}<Table {...drawings.weapons} />
+      {:else if id === "moving"}<Table {...drawings.moving} isShort />
       {:else if id === "effects"}<Effects groups={drawings.effects} />
       {:else if id === "armor"}<Armor data={drawings.armor} />
       {:else if id === "spells"}<Casting data={drawings.casting} />

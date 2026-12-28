@@ -1,7 +1,13 @@
 import { itemUrl } from "./itemlinks.server.ts";
 import { character } from "#lib/build.ts";
 import type { Facts } from "../../../../pipeline/src/publish/document.ts";
-import { links, type NotePicture, type TopicId, topicsOf } from "../guide/mechanics.ts";
+import {
+  links,
+  type NotePicture,
+  type Numbers,
+  type TopicId,
+  topicsOf,
+} from "../guide/mechanics.ts";
 import type { Icon } from "../../../../contract/generated/snapshot.ts";
 import { shotWith } from "./shots.ts";
 import type { CardItem } from "./cards.ts";
@@ -16,6 +22,7 @@ import { iconUrl } from "./pictures.ts";
 import { picture } from "../pictures.ts";
 import { rulesNumbers, sure } from "./rules.server.ts";
 import { levelsOf } from "./sources.ts";
+import { weaponNotes, weaponTable } from "./weapons.server.ts";
 
 const factsOf = (address: string): Facts => itemAt(address).versions[0]!.facts;
 const stealthOf = (address: string) =>
@@ -70,6 +77,8 @@ const EMBLEMS: Record<TopicId, () => Emblem> = {
   controls: () => symbol(character.stats.find(({ id }) => id === "athletics")?.icon, "Athletics"),
   healing: () => symbol(itemAt("potion-of-restore-health").icon, "healing"),
   fighting: () => thing("rusted-katana"),
+  weapons: () => thing("rusted-greataxe"),
+  moving: () => thing("pearl-lichen-shoes"),
   effects: () => symbol(states.get("Wet")?.icon, "Wet"),
   armor: () => thing("reinforced-cuirass"),
   spells: () => thing("stave-of-frost-shot"),
@@ -89,6 +98,42 @@ const NAMES = Object.entries({
 }).map(([name, href]) => ({ name, href }));
 /** A line of a drawing with its links. No drawing holds an address itself, because the full site loads its script too. */
 const named = (text: string) => linked(text, NAMES);
+
+/** What each way to move costs, and then what slows a player down. */
+function movingTable({ moving }: Numbers) {
+  const row = (name: string, cells: string[], line?: string) => ({
+    id: `move-${name.toLowerCase().replaceAll(" ", "-")}`,
+    name,
+    cells,
+    ...(line ? { line: named(line) } : {}),
+  });
+  return {
+    title: "Movement",
+    columns: [{ label: "Stamina" }, { label: "Speed" }],
+    groups: [
+      {
+        id: "ways-to-move",
+        rows: [
+          row("Walk", ["None", "100%"]),
+          row("Run", ["None", `${moving.runSpeed}%`]),
+          row("Crouch", ["None", `${moving.crouchSpeed}%`]),
+          row("Swim", ["None", "100%"], `${moving.runSpeed}% while you run`),
+          row("Jump", ["None", ""]),
+          row("Dodge", [`${moving.dodgeStamina}`, ""]),
+        ],
+      },
+      {
+        id: "slower",
+        title: "What slows you down",
+        rows: [
+          row("Heavy armor", ["", `${moving.heavyArmorSpeed}%`], "One piece or more"),
+          row("Overburdened", ["", "50%"], "When you carry more than your limit"),
+          row("Exhausted", ["", "50%"], "For 2 seconds when your Stamina runs out"),
+        ],
+      },
+    ],
+  };
+}
 
 /** Everything that the drawings show. The numbers that follow the character are worked out in the browser. */
 function drawings() {
@@ -133,6 +178,8 @@ function drawings() {
         head: n.headshot,
       },
     },
+    weapons: weaponTable(),
+    moving: movingTable(n),
     effects: shownEffects(),
     armor: {
       least: n.armor.least / 100,
@@ -199,23 +246,26 @@ export interface ShownTopic {
   art: MenuArt;
 }
 export function mechanics() {
-  const topics = topicsOf(rulesNumbers()).map(({ id, title, advice, lead, notes }): ShownTopic => {
-    const left = new Map(Object.entries(links));
-    const pieces = (text: string): Piece[] => {
-      const found = linked(text, [...left].map(([name, href]) => ({ name, href }))); // prettier-ignore
-      for (const { text: name, href } of found) if (href) left.delete(name);
-      return found;
-    };
-    return {
-      id,
-      title,
-      advice: pieces(advice),
-      lead: pieces(lead),
-      notes: notes.map(({ id: note, title: name, text, pictures = [] }) => ({ id: note, title: name, pieces: pieces(text), pictures })), // prettier-ignore
-      emblem: EMBLEMS[id](),
-      art: artOf(EMBLEMS[id]()),
-    };
-  });
+  const topics = topicsOf(rulesNumbers()).map(
+    ({ id, title, advice, lead, notes: own }): ShownTopic => {
+      const notes = id === "weapons" ? weaponNotes() : own;
+      const left = new Map(Object.entries(links));
+      const pieces = (text: string): Piece[] => {
+        const found = linked(text, [...left].map(([name, href]) => ({ name, href }))); // prettier-ignore
+        for (const { text: name, href } of found) if (href) left.delete(name);
+        return found;
+      };
+      return {
+        id,
+        title,
+        advice: pieces(advice),
+        lead: pieces(lead),
+        notes: (notes as typeof own).map(({ id: note, title: name, text, pictures = [] }) => ({ id: note, title: name, pieces: pieces(text), pictures })), // prettier-ignore
+        emblem: EMBLEMS[id](),
+        art: artOf(EMBLEMS[id]()),
+      };
+    },
+  );
   return {
     topics,
     drawings: drawings(),

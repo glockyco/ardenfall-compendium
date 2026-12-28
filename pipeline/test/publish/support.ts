@@ -1,3 +1,4 @@
+import type { GameRules } from "../../src/rules/game.ts";
 import type {
   Action,
   Cell,
@@ -191,9 +192,10 @@ export function publish(
 export function publishedSite(
   members: Partial<Snapshot>,
   audience: Audience = "protected",
+  rules: Partial<GameRules> = {},
 ): Published {
   const loaded = indexSnapshot(worldOf(members));
-  return publishSite(loaded, audience, NO_PLAYS);
+  return publishSite({ ...loaded, rules: { ...loaded.rules, ...rules } }, audience, NO_PLAYS);
 }
 
 export function publishedPlaces(
