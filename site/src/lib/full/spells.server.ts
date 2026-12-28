@@ -278,7 +278,7 @@ const easeOf = (casting: Casting) => rankOf(sourcesFor(casting)) + (casting.type
 const easiestOf = (spell: SpellDocument): Casting =>
   shownOf(spell).toSorted((a, b) => easeOf(a) - easeOf(b))[0]!;
 
-function rowOf(spell: SpellDocument): SpellRow {
+export function rowOf(spell: SpellDocument): SpellRow {
   const casting = easiestOf(spell);
   const { item, summons } = casting;
   // Both attacks of a stave can be the same spell.

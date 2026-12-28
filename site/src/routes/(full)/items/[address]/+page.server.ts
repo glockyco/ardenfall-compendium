@@ -1,17 +1,16 @@
 import { lookOf, pictureOf } from "#lib/full/cast.server.ts";
 import { itemAt, items, names, spells } from "#lib/full/documents.server.ts";
 import { rivalsOf } from "#lib/full/compare.server.ts";
-import type { AboutVersion } from "#lib/full/facts.ts";
+import { aboutVersions } from "#lib/full/itemabout.server.ts";
 import { recipesOf } from "#lib/full/itemsources.server.ts";
 import { sourcesOf } from "#lib/full/itemways.server.ts";
 import { peopleNamed, wayTo } from "#lib/full/named.server.ts";
 import type { Look } from "#lib/full/photos.ts";
 import { reachOf } from "#lib/full/reach.server.ts";
-import { offerOf } from "#lib/full/selling.server.ts";
 import { castersOf } from "#lib/full/spells.server.ts";
-import { easiestVersion, idOf } from "#lib/full/sources.ts";
+import { easiestVersion } from "#lib/full/sources.ts";
 import { usesOf } from "#lib/full/uses.server.ts";
-import { detailsOf, fightingWith } from "#lib/full/weapons.server.ts";
+import { fightingWith } from "#lib/full/weapons.server.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 
 export const entries = () => [...items.keys()].map((address) => ({ address }));
@@ -70,16 +69,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
       uses,
       ingredientOf: item.uses.ingredientOf,
       unconfirmed: item.unconfirmed,
-      about: item.versions.map((version): AboutVersion => {
-        const { book: _, teaches: __, ...facts } = version.facts;
-        return {
-          id: idOf(version),
-          name: version.name,
-          label: version.label,
-          facts: { ...facts, details: detailsOf(address, facts) },
-          offer: offerOf(item.type, version),
-        };
-      }),
+      about: aboutVersions(item),
       fighting: fightingWith(address),
       rivals: rivalsOf(item),
       reach: reachOf(

@@ -286,7 +286,7 @@ const FEELING: Record<string, string> = {
   Despised: "despise you",
 };
 /** The one thing that sets a faction apart: what somebody does for its friends, then its merchants. */
-function lineOf({ gains, losses, traders, raises }: FactionDocument): string {
+export function lineOf({ gains, losses, traders, raises }: FactionDocument): string {
   const gain = gains.findLast(({ brief }) => brief !== null);
   if (gain) return `${capitalized(gain.brief!)} once they ${FEELING[gain.step]}`;
   const loss = losses.find(({ page, brief }) => page !== null && brief !== null);

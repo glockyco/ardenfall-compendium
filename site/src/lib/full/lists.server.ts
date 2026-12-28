@@ -7,7 +7,7 @@ import { atPlace } from "../../../../pipeline/src/publish/at-place.ts";
 import { scaleIn } from "./character/steps.ts";
 import { lookOf } from "./cast.server.ts";
 import { items, spells } from "./documents.server.ts";
-import { shared } from "./effects.ts";
+import { isPlainWhen, shared } from "./effects.ts";
 import { manaOf } from "./facts.ts";
 import { kindOf, type Kind } from "./kinds.ts";
 import {
@@ -289,6 +289,10 @@ const plans: Record<string, Plan> = {
   other: { columns: [sells, weight, perWeight], sort: { by: "sells", down: true } },
 };
 
+/** What an item is in a few words, below its name. */
+export const noteOf = (item: ItemDocument, versions: readonly Version[]): string =>
+  plans[kindOf(item.type).id]!.line?.({ item, versions }) ?? "";
+
 /** The effects of every version, when they say the same around other numbers. */
 function effectsOf(versions: readonly Version[]): GrownText[][] {
   const all = versions.map(({ facts }) => facts.effects);
@@ -298,8 +302,8 @@ function effectsOf(versions: readonly Version[]): GrownText[][] {
   if (!isAlike) return [];
   return all.map((own) =>
     own.map(({ when, text, grows }, at) => {
-      // Everyone knows how to drink a potion. An effect that something else sets off says so once.
-      const isTold = when === null || /^(?:On (?:Drink|Consume|Equip)|Primary)$/.test(when) || own[at - 1]?.when === when; // prettier-ignore
+      // An effect that something else sets off says so once.
+      const isTold = isPlainWhen(when) || own[at - 1]?.when === when;
       return { text: isTold ? text : `${when}: ${text}`, grows };
     }),
   );

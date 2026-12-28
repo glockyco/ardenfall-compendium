@@ -139,8 +139,15 @@ test("the comparison finds what a reader would stumble over, and nothing in a go
     // An id that stands twice, and a page that doesn't name the quest which leads there.
     await change("people.html", inMain('<p id="twin"></p><p id="twin"></p>'));
     await change("people/old-wimble.html", (page) => page.replaceAll('"/quests/the-missing-teapot"', '"/quests"')); // prettier-ignore
+    // A thing whose card is gone, and a link to a page of a kind that nobody has thought of.
+    const [card] = await readdir(join(build, "tips/creatures"));
+    await writeFile(join(build, "tips/creatures", card!), "{}");
+    const creature = `/creatures/${card!.replace(".json", "")}`;
+    await change("spells.html", inMain(`<a href="${creature}">1</a><a href="${creature}" data-tip="none">2</a><a href="/tips/factions.json">3</a>`)); // prettier-ignore
     const found = (await compare(build, documents)).join("\n");
     for (const fault of [
+      `spells.html has no card for its link to ${creature}`,
+      "spells.html has no card for its link to /tips/factions.json",
       "places/quaggy-end.html wasn't built",
       "search.json leads to /places/quaggy-end",
       "map.html leads to /places/quaggy-end",

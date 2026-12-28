@@ -160,7 +160,7 @@
         {#each data.warnings as pieces (textOf(pieces))}<p><Pieces {pieces} /></p>{/each}
         {#if advice.length > 0}
           <ul>
-            {#each advice as line (line)}<li>{line}</li>{/each}
+            {#each advice as pieces, at (at)}<li><Pieces {pieces} /></li>{/each}
           </ul>
         {/if}
         {#if attacks.length > 0 || data.armor}

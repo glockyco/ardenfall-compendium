@@ -13,6 +13,9 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=86400
 /photos/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=86400
+# The card of a link must not differ for long from the page that it leads to.
+/tips/*
+  Cache-Control: public, max-age=600
 /previews/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=86400
 /tiles/*

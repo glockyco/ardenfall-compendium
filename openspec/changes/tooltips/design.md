@@ -1,0 +1,130 @@
+# Design
+
+## Which links have a card
+
+Every link in the text of a page to one of these kinds has a card, without a mark in the source: items, spells, creatures, people, places, quests, achievements, attributes and skills, factions, and the parts of Game Mechanics, which include the effects.
+
+| Link                                                     | Card | Reason                                                                                                       |
+| -------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------ |
+| In a sentence, a fact or a row of goods, loot or rewards | Yes  | The name stands alone, and the reader decides whether to follow it                                           |
+| The name of a row in a table (`Table`)                   | No   | The row holds the numbers and the way to get it. Links to other things in the row have a card                |
+| A picture card (`Cards`) or a medal with its text        | No   | It is a preview itself, and the whole area is the link, so cards would open wherever the mouse goes          |
+| To the page that is open, or a part of it                | No   | The reader is there                                                                                          |
+| Header, menu, search results, footer                     | No   | They lead somewhere, and a result says what it is                                                            |
+| To a list, the map, Home, About or the Demo guide        | No   | A list is no thing. [`tips.ts`](../../../site/src/lib/full/tips.ts) holds these addresses with their reasons |
+
+The build reads every page and stops at a link that has neither a card nor one of these reasons.
+
+## What each kind shows
+
+A card answers "what is this, and does it matter to me now?" in at most a picture, a name, the kind, two sentences and five numbers. The order is that of the game's item window: name, what it asks for, main numbers, what it does. The game puts weight and value small at the edge, and the card leaves them out.
+
+| Kind                   | Shows, in this order                                                                                                                                   | Leaves out                                                                | Example                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Item                   | Picture. Name, type and slot. What it does. Damage or armor, heavy attack, Mana, cooldown, the skill it needs and what a lack costs. Where to get it   | Weight, value, price, durability, critical hits, the other ways to get it | **Potion of Standard Levitation**: "Potion", for how long it lifts you, and where that version is                        |
+| Item with versions     | The same, with one line for each version and the number in which they differ                                                                           | The ways to each version                                                  | **Potion of Levitation**: Lesser, Standard and Supreme with their seconds                                                |
+| Item without an effect | What it is for: the door a key opens, what a recipe makes, who wants a quest item. Otherwise the game's description, and for a thing to sell its price |                                                                           | **Blossom of Serenity**: "Quest item", "You can give it to the Giant Creature.", and how to get onto its island          |
+| Spell                  | Symbol. School. What it does with its numbers. Mana, the skill it needs. What casts it that a player gets most easily, and where                       | The other things that cast it, all strengths                              | **Firebolt**                                                                                                             |
+| Creature               | Figure. Level, health, hardest hit, range, weaknesses and resistances. Where it lives                                                                  | Drops and XP, which don't say what it is                                  | **Treasured Ogobi**: how much it can take and how hard and from how far it hits                                          |
+| Person                 | Face. What they do for a player. Hours, prices, the most they pay                                                                                      | Their day, what they carry, how to rob them                               | **Zoa**: "Zoa heals you in Bisawa." and the price                                                                        |
+| Place                  | Picture across the card. Kind. The way in. Level of the creatures and the hardest hit, or the merchants and healers of a village                       | Loot, the list of everything in it                                        | **Bubbledew Cavern**: "The entrance is in Sinang Hollow." and how strong its creatures are                               |
+| Quest                  | Picture. Where it starts. What it is about, in the words of the game                                                                                   | Steps, endings, rewards                                                   | **A Lantern for the Sea**                                                                                                |
+| Achievement            | Icon. What to do                                                                                                                                       |                                                                           | **Thief**: "Steal something"                                                                                             |
+| Attribute, skill       | Icon. What it does. The value of the reader's character                                                                                                | Items that raise it                                                       | **Agility 5**: what Agility increases, and "Your character: 5"                                                           |
+| Effect                 | Icon. The row of Game Mechanics: what it does and how it ends                                                                                          |                                                                           | **Overburdened**: "You're carrying too much, so you move at half speed. Drop, sell or store something to get rid of it." |
+| Rule                   | Title and its first sentences                                                                                                                          | The drawing and its table                                                 | **Lockpicking**                                                                                                          |
+| Faction                | Emblem. What its reputation is good for                                                                                                                | Members, all steps                                                        | **Bisawa**                                                                                                               |
+
+Numbers follow the reader's character wherever those of the page do, and a line says for which values they are, such as "With Strength 5 and Heavy Weapon 1". The game's window shows the damage without the character, so a number without that line looks wrong to a player who compares the two.
+
+A mark of the map keeps its name on hover, because a press opens the panel with everything else, and a card at each mark would cover the marks beside it. The label takes the style of the card. Links in the panel and in the list beside a map have cards.
+
+Icon-only buttons keep the browser's own `title`, which names a control and explains nothing.
+
+## When it opens and goes
+
+| Case                                 | Behaviour                                                                                                                             | Reason                                                                                                                                                                                                                                                     |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mouse                                | Opens when it has rested on the link for 150 ms. Moving on the link starts the time anew. Its data loads as soon as the mouse arrives | Some people read with the mouse, and one that crosses a link asks for nothing. Nielsen Norman Group asks for a mouse at rest and 300 to 500 ms, Wikipedia waits 500 to 650 ms, and the compendiums 160 to 300 ms. Waiting for rest allows the shorter time |
+| The next link                        | Opens after 50 ms while a card is open or has just gone                                                                               | A reader who goes down a list of goods compares them                                                                                                                                                                                                       |
+| Leaving                              | Goes 120 ms after the mouse has left both the link and the card                                                                       | The way from the link to the card has to survive (WCAG 1.4.13, hoverable), and nothing may stay behind                                                                                                                                                     |
+| Escape                               | Closes it alone, and it stays closed until the mouse or the focus reaches a link again                                                | WCAG 1.4.13, dismissible                                                                                                                                                                                                                                   |
+| Press on the link                    | Closes it and follows the link                                                                                                        |                                                                                                                                                                                                                                                            |
+| Keyboard                             | Opens for a link with visible focus, and goes when the focus does                                                                     | WCAG 2.1.1. A click also focuses a link, and doesn't ask for a card                                                                                                                                                                                        |
+| Scrolling                            | The card moves with a link that has the focus, and goes when the link leaves the mouse                                                |                                                                                                                                                                                                                                                            |
+| Finger                               | Nothing opens, and a tap follows the link                                                                                             | A link that needs two taps looks broken, and nothing on the card is missing on the page                                                                                                                                                                    |
+| Screen reader                        | `role="tooltip"`, named by `aria-describedby` while it is open. The card holds no links                                               | [ARIA pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/)                                                                                                                                                                                          |
+| No scripts, or the data doesn't load | The link works, and nothing opens. No "Loading" and no error                                                                          | A card is an extra                                                                                                                                                                                                                                         |
+
+**Place.** In a running text the card stands above the line of its link, or below it near the header. In a list or a table it stands to the right of the link, or to the left where the right lacks room. A link that breaks into two lines counts by the line under the mouse. The card never covers its link and stays below the header.
+
+The rule comes from counting the words that a card of 320 x 210 px hides at 1280 px, as an average over all links of a page:
+
+| Page                                     | Card beside the link | Below                  | Above             |
+| ---------------------------------------- | -------------------- | ---------------------- | ----------------- |
+| Walkthrough, words on the same line      | 3.9                  | 0                      | 0                 |
+| Walkthrough, words of the same paragraph | 11.1                 | 15.6, still to be read | 9.5, read already |
+| Demo guide, words on the same line       | 5.1                  | 0                      | 0                 |
+| Gekki's goods, words of the list         | 25                   | 60                     | 50                |
+| Gekki's goods, other links               | 3.2                  | 4.7                    | 4.7               |
+
+On Afallon, cards above or below a link covered the next links of a table, so readers had to move away before each one. That is why lists keep the place beside it.
+
+**Time.** A mouse that crossed twelve links of the walkthrough at 900, 500, 250 and 120 px per second opened no card at 1280 and at 768 px, because each move starts the 150 ms anew.
+
+## How it is built
+
+**Data.** `/tips/<page>.json` holds the cards of one page by the part of the address: `""` for the page itself, `supreme` for a version, `overburdened` for an effect. The address of a link therefore names its card, and no link needs an attribute. A card holds raw values where the character matters and words otherwise.
+
+One file for each page was chosen over one for everything. The first hover then loads about a kilobyte instead of all cards, also in the full game with its many more items, and the file of a page can't grow with the game. Loading starts when the mouse arrives, so it takes part of the 150 ms. A browser keeps a file for ten minutes and a page keeps what it has loaded. Cards inside the pages would repeat the same item on hundreds of them.
+
+**One source.** `tips.server.ts` makes the cards and calculates nothing itself:
+
+| Part                                                 | Function                                                  | Also used by                 |
+| ---------------------------------------------------- | --------------------------------------------------------- | ---------------------------- |
+| Picture                                              | `lookOf`, `photosOf`, `questLook`                         | Lists, search, link pictures |
+| What an item does, its numbers and versions          | `aboutOf`                                                 | The page of the item         |
+| Type and slot, what a key opens, what a recipe makes | The plans in `lists.server.ts`                            | The lists of items           |
+| Where to get it                                      | `wayTo`, `wayToItem`                                      | Lists, tables, search        |
+| A spell                                              | `rowOf` in `spells.server.ts`, `sentenceFor`              | The list of spells           |
+| A creature                                           | `glanceOf`                                                | Its page                     |
+| A person                                             | `personAt`                                                | Their page                   |
+| A place                                              | `strengthFacts`, its document                             | Its page                     |
+| Effects, rules, attributes, achievements             | `shownEffects`, `mechanics`, `statViewOf`, `achievements` | Their pages                  |
+
+**Script.** `Tips.svelte` in the shell of the site listens once for the whole page and holds only the timing. The component of the card, the rules for numbers and the data load at the first hover, so a visit on a phone pays for the listener alone.
+
+**Browser features.** The card is a `popover="manual"`, which stands above the header and no part of the page can cut off. Its place is calculated by a small function with tests. The newer features fail in browsers that players use:
+
+| Feature                                     | Chromium | Firefox | Safari | Steam's overlay (126) |
+| ------------------------------------------- | -------- | ------- | ------ | --------------------- |
+| `popover="manual"`                          | 114      | 125     | 17     | Yes                   |
+| `popover="hint"`                            | 151      | 153     | 27.3   | No                    |
+| CSS anchor positioning with `position-area` | 129      | 147     | 26     | No                    |
+| `interestfor`                               | 149      | No      | No     | No                    |
+
+`interestfor` would replace most of the listener once Firefox and Safari have it.
+
+**Look.** The dark ground and thin line that the labels of the maps have, 20 rem wide, with the text sizes of a row. It fades in within 0.16 s and doesn't move. No header bar, no coloured frame and no second panel inside.
+
+## What was tried elsewhere
+
+- **Afallon:** cards above and below the link blocked the way through a list, cards stayed open after a click, an open card inside a sentence moved the text in Firefox, and a hover area wider than the text opened cards beside nothing. Cards for guides were empty, because a kind had been forgotten. The build check, the place at the end of the page and the anchor on the text itself answer these.
+- **The Bloodline:** loading after the delay instead of during it made cards feel slow. Drops in the card of a creature were removed, because they don't say what it is. Pictures of places were asked for.
+- **Erenshor's wiki:** showing all qualities of an item at once was wrong, so a link shows its own version. A card that opened over its link made the link useless.
+- **Ancient Kingdoms:** the lists loaded a whole database for their cards. Phones show no cards there, and their pages name everything instead.
+
+## Sources
+
+- [WCAG 2.2, 1.4.13 Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html)
+- [ARIA Authoring Practices, Tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/)
+- [Nielsen Norman Group, Timing Guidelines for Exposing Hidden Content](https://www.nngroup.com/articles/timing-exposing-content/)
+- Wikipedia: [why it waits](https://wikimediafoundation.org/news/2018/04/18/how-we-designed-page-previews-for-wikipedia/) and [what the tests showed](https://www.mediawiki.org/wiki/Page_Previews/2017-18_A/B_Tests). Readers with previews looked at 20 to 22% more pages, opened 3 to 5% fewer, and switched previews off in about 0.01% of sessions
+- Browser versions: [web-features](https://github.com/web-platform-dx/web-features), read on 28 December 2026
+- Players on cards that get in the way: [sticky cards in Path of Exile](https://www.reddit.com/r/pathofexile/comments/1ygnwkg/can_we_have_an_option_to_disable_sticky_tooltips/), [cards that don't close on a phone](https://www.icy-veins.com/forums/topic/23387-mobile-tooltips/)
+
+## Risks
+
+- Hoverable cards can cover what the reader wants to point at next. The place beside the link, the short time and Escape limit that.
+- The build makes one more file for each page. Cloudflare limits the number of files of a site, so the full game has to be counted.
+- A card repeats what a page says, so a change of a page can leave the card behind. Shared functions prevent that for numbers, and a test compares the two.

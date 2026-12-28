@@ -1,0 +1,281 @@
+// What the cards beside the links show. Everything comes from the functions that the pages and the lists use, so that
+// a card can't say anything else than they do.
+import type {
+  CreatureDocument,
+  ItemDocument,
+  PlaceDocument,
+} from "../../../../pipeline/src/publish/document.ts";
+import { character, rulesPath } from "#lib/build.ts";
+import { aboutIslands, cavern } from "../guide/places.ts";
+import { achievements } from "./achievementlinks.server.ts";
+import { lookOf } from "./cast.server.ts";
+import { glanceOf } from "./creatures.server.ts";
+import {
+  creatures,
+  factions,
+  isSettlement,
+  items,
+  itemAt,
+  people,
+  placeDocuments,
+  quests,
+  spells,
+  typeOf,
+} from "./documents.server.ts";
+import { shownEffects } from "./effects.server.ts";
+import type { Fact } from "./facts.ts";
+import { aboutVersions } from "./itemabout.server.ts";
+import { factionUrl } from "./factionlinks.server.ts";
+import { lineOf as lineOfFaction } from "./factions.server.ts";
+import { kindOf } from "./kinds.ts";
+import { type Piece, textOf } from "./links.ts";
+import { noteOf } from "./lists.server.ts";
+import { mechanics } from "./mechanics.server.ts";
+import { wayTo, wayToItem } from "./named.server.ts";
+import { personAt } from "./people.server.ts";
+import { figureOf, viewOf } from "./photos.ts";
+import { photosOf } from "./photos.server.ts";
+import { iconUrl } from "./pictures.ts";
+import { beastsIn, CAVERN, hasIslands, ISLANDS, placeCard, strengthFacts } from "./placeviews.server.ts"; // prettier-ignore
+import { sceneAt } from "./quests.server.ts";
+import { servicesOf } from "./services.server.ts";
+import { idOf } from "./sources.ts";
+import { rowOf as spellRow } from "./spells.server.ts";
+import { statViewOf } from "./character/stats.server.ts";
+import type { TipData, TipFact, Tips } from "./tips.ts";
+import { and, lower } from "./words.ts";
+
+const plain = (text: string | readonly Piece[]) => (typeof text === "string" ? text : textOf(text));
+const factsOf = (facts: readonly Fact[]): TipFact[] =>
+  facts.map(({ label, value, note, isNone }) => ({
+    label,
+    value: plain(value),
+    ...(note ? { note: plain(note) } : {}),
+    ...(isNone ? { isNone } : {}),
+  }));
+const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
+/** So many letters of a longer text stand on a card, always in whole sentences. The page has the rest. */
+const LONGEST = 200;
+function opened(text: string): string {
+  const [first = "", ...others] = text.split(/(?<=[.!?]) (?=\p{Lu})/u);
+  return others.reduce(
+    ({ all, isFull }, next) => (isFull || all.length + next.length >= LONGEST ? { all, isFull: true } : { all: `${all} ${next}`, isFull }), // prettier-ignore
+    { all: first, isFull: false },
+  ).all;
+}
+const lines = (...texts: (string | null | undefined)[]) =>
+  texts.flatMap((text) => (text ? [text] : []));
+
+function itemTips(item: ItemDocument): Tips {
+  const { address, addition, type, versions, uses, unconfirmed } = item;
+  const kind = kindOf(type).id;
+  /** The words below the name in the list of its kind. They say what a key opens, or how something is worn. */
+  const note = (of: ItemDocument["versions"]) => noteOf(item, of);
+  const isTelling = /^(?:recipes|books)$/.test(kind) || type === "Key";
+  const all = aboutVersions(item).map(({ facts, ...about }) => ({ ...about, facts: { ...facts, details: [] } })); // prettier-ignore
+  const tipOf = (name: string, at: readonly number[], way: readonly Piece[] | null): TipData => {
+    const own = at.map((index) => versions[index]!);
+    const said = note(own);
+    const worn = said && !isTelling && kind !== "keys" ? said : "";
+    return {
+      of: "item",
+      name: addition ? `${name} (${addition})` : name,
+      kind: worn.startsWith(type) ? worn : worn && !type.includes(worn) ? `${type}, ${lower(worn)}` : type, // prettier-ignore
+      look: lookOf(address),
+      type,
+      about: at.map((index) => all[index]!),
+      lines: [
+        ...lines(isTelling && said ? sentence(said) : ""),
+        // The type says already that a quest needs it.
+        ...(type === "Quest item" ? uses.quests.flatMap(({ text }) => (/^Quest item\b/.test(text) ? [] : [text])) : []), // prettier-ignore
+      ],
+      facts: type === "Quest item" ? [...new Set(uses.quests.flatMap(({ quest }) => quest ?? []))].map((value) => ({ label: "Quest", value })) : [], // prettier-ignore
+      way: way ? textOf(way) : unconfirmed ? "Unconfirmed" : undefined,
+    };
+  };
+  const whole = tipOf(item.name, [...versions.keys()], wayToItem(item));
+  if (versions.length === 1) return { "": whole };
+  return {
+    "": whole,
+    ...Object.fromEntries(
+      versions.map((version, at) => [idOf(version), tipOf(version.name, [at], wayTo(version))]),
+    ),
+  };
+}
+
+function creatureTip(creature: CreatureDocument): TipData {
+  const { address, name, opening } = creature;
+  return {
+    of: "words",
+    name,
+    kind: "Creature",
+    look: figureOf("creature", photosOf("creature", address).cutout),
+    lines: lines(opening),
+    // What a kill brings says nothing about the creature.
+    facts: factsOf(glanceOf(creature).filter(({ label }) => label !== "XP")),
+  };
+}
+
+function personTip(address: string): TipData {
+  const { name, kind, opening, glance, figure } = personAt(address);
+  return {
+    of: "words",
+    name,
+    kind: kind ?? "Person",
+    look: figureOf("person", figure),
+    lines: lines(
+      textOf(opening),
+      // The facts hold those that need no word besides their price.
+      ...servicesOf(people.get(address)!)
+        .filter(({ title }) => !glance.some(({ label }) => label === title))
+        .map(({ brief }) => sentence(brief)),
+    ),
+    facts: factsOf(glance.filter(({ label }) => label !== "Faction")),
+  };
+}
+
+function placeTip(place: PlaceDocument): TipData {
+  const { address, name, opening, access, shops } = place;
+  const traders = [...new Set(shops.flatMap(({ page }) => page?.name ?? []))];
+  // Nobody goes to a village for a fight, but to those who help there.
+  const isVillage = isSettlement(place);
+  const beasts = isVillage ? [] : beastsIn(place);
+  const helpers = isVillage ? place.people.flatMap(({ page }) => people.get(page?.address ?? "") ?? []) : []; // prettier-ignore
+  const healers = helpers.filter(({ services }) => services.some(({ kind }) => kind === "heal"));
+  return {
+    of: "words",
+    name,
+    kind: typeOf(place) ?? "Place",
+    scene: photosOf("place", address).scene,
+    lines: lines(opening ?? access),
+    facts: [
+      ...(beasts.length > 0 ? factsOf(strengthFacts(beasts)) : []),
+      ...(traders.length > 0 ? [{ label: traders.length > 1 ? "Merchants" : "Merchant", value: and(traders) }] : []), // prettier-ignore
+      ...(healers.length > 0 ? [{ label: "Healer", value: and(healers.map((one) => one.name)) }] : []), // prettier-ignore
+    ],
+  };
+}
+/** The two places that only the site tells apart. */
+function writtenTip(address: string): TipData {
+  const { name, picture, line } = placeCard(address);
+  return {
+    of: "words",
+    name,
+    kind: "Place",
+    scene: picture,
+    lines: [address === CAVERN ? cavern.intro : aboutIslands.intro],
+    facts: line ? [{ label: "Creatures", value: line }] : [],
+  };
+}
+
+const spellTip = (address: string): TipData => {
+  const { name, look, school, line, tool, way, casts, mana, skill } = spellRow(spells.get(address)!); // prettier-ignore
+  return {
+    of: "spell",
+    name,
+    kind: school ? `${school} spell` : "Spell",
+    look,
+    casts,
+    does: line,
+    skill: skill !== null && skill > 1 ? `${school} ${skill}` : null,
+    facts: [
+      ...(mana.spent > 0 ? [{ label: "Mana", value: `${mana.spent}` }] : []),
+      { label: "Cast with", value: tool.name },
+    ],
+    lines: [],
+    way: textOf(way),
+  };
+};
+
+const medalTip = ({ name, line, icon }: (typeof achievements)[number]): TipData => ({
+  of: "words",
+  name,
+  kind: "Achievement",
+  look: { src: icon, isMedal: true },
+  lines: [sentence(line)],
+  facts: [],
+});
+
+function questTips(address: string): Tips {
+  const quest = quests.get(address)!;
+  const url = `/quests/${address}`;
+  return {
+    "": {
+      of: "words",
+      name: quest.name,
+      kind: "Quest",
+      scene: sceneAt(quest),
+      lines: lines(quest.opening, quest.about && `"${opened(quest.about)}"`),
+      facts: [],
+    },
+    // Each ending is an achievement, which its part of the page explains.
+    ...Object.fromEntries(
+      achievements
+        .filter(({ href }) => href.startsWith(`${url}#`))
+        .map((one) => [one.href.slice(url.length + 1), medalTip(one)]),
+    ),
+  };
+}
+
+const factionTip = (address: string): TipData => {
+  const faction = factions.get(address)!;
+  return {
+    of: "words",
+    name: faction.name,
+    kind: "Faction",
+    look: faction.icon ? iconUrl(faction.icon) : undefined,
+    lines: lines(sentence(lineOfFaction(faction))),
+    facts: [],
+  };
+};
+
+/** The rules, their notes and the effects, all of them parts of one page. */
+function ruleTips(): Tips {
+  const kind = "Game Mechanics";
+  const word = (name: string, pieces: readonly Piece[], look?: TipData["look"]): TipData => ({ of: "words", name, kind, look, lines: [opened(textOf(pieces))], facts: [] }); // prettier-ignore
+  const { topics } = mechanics();
+  return Object.fromEntries([
+    ...topics.flatMap(({ id, title, advice, notes, emblem }) => [
+      [id, word(title, advice, emblem.picture ? viewOf(emblem.picture) : emblem.icon)] as const,
+      ...notes.map((note) => [note.id, word(note.title, note.pieces)] as const),
+    ]),
+    ...shownEffects().flatMap(
+      ({ title, effects }) =>
+      effects.map(({ id, name, look, pieces }) => [id, { ...word(name, pieces, look), kind: `Effect ${lower(title)}` }] as const), // prettier-ignore
+    ),
+  ]);
+}
+
+const statTip = (stat: (typeof character.stats)[number]): TipData => ({
+  of: "stat",
+  id: stat.id,
+  name: stat.name,
+  kind: stat.isAttribute ? "Attribute" : "Skill",
+  look: stat.icon ? iconUrl(stat.icon) : undefined,
+  lines: lines(statViewOf(stat).opening),
+});
+
+/** All cards, by the page that they are about. */
+const pages: ReadonlyMap<string, () => Tips> = new Map<string, () => Tips>([
+  ...[...items.keys()].map((address) => [`items/${address}`, () => itemTips(itemAt(address))] as const), // prettier-ignore
+  ...[...spells.keys()].map((address) => [`spells/${address}`, () => ({ "": spellTip(address) })] as const), // prettier-ignore
+  ...[...creatures.values()].map((one) => [`creatures/${one.address}`, () => ({ "": creatureTip(one) })] as const), // prettier-ignore
+  ...[...people.keys()].map((address) => [`people/${address}`, () => ({ "": personTip(address) })] as const), // prettier-ignore
+  ...[...placeDocuments.values()].map((one) => [`places/${one.address}`, () => ({ "": placeTip(one) })] as const), // prettier-ignore
+  ...(hasIslands ? [ISLANDS, CAVERN] : []).map((address) => [`places/${address}`, () => ({ "": writtenTip(address) })] as const), // prettier-ignore
+  ...[...quests.keys()].map((address) => [`quests/${address}`, () => questTips(address)] as const),
+  ...achievements.filter(({ href }) => !href.includes("#")).map((one) => [one.href.slice(1), () => ({ "": medalTip(one) })] as const), // prettier-ignore
+  ...character.stats.map(
+    (stat) => [`character/${stat.address}`, () => ({ "": statTip(stat) })] as const,
+  ),
+  // The page of all factions is in `partly`, so it always has a file.
+  ["factions", () => ({})],
+  ...[...factions.keys()].map((address) => [factionUrl(address).slice(1), () => ({ "": factionTip(address) })] as const), // prettier-ignore
+  ...(rulesPath ? [[rulesPath.slice(1), ruleTips] as const] : []),
+]);
+export const tipPages = [...pages.keys()];
+export function tipsOf(page: string): Tips {
+  const make = pages.get(page);
+  if (!make) throw new Error(`there is no card for ${page}`);
+  return make();
+}
