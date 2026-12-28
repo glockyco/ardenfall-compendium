@@ -1,11 +1,11 @@
 import { textAbout } from "./houses.server.ts";
 import { itemUrl } from "./itemlinks.server.ts";
-import type { PlaceDocument } from "../../../../pipeline/src/publish/document.ts";
+import type { PlaceDocument, Reward } from "../../../../pipeline/src/publish/document.ts";
 import { described, game, isDemo, titled } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
 import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
 import { aboutIslands, cavern, type PlaceText } from "../guide/places.ts";
-import { interiorMaps, names, placeDocuments } from "./documents.server.ts";
+import { creation, interiorMaps, names, placeDocuments } from "./documents.server.ts";
 import type { Fact } from "./facts.ts";
 import { insideOf } from "./insides.server.ts";
 import { linked, textOf, type Piece } from "./links.ts";
@@ -90,6 +90,24 @@ function doorShelf(place: PlaceDocument, door: NonNullable<PlaceText["door"]>): 
   };
 }
 
+/** A narrow gap with a picture of what is behind it. The documents say what its replies need and give. */
+function gapShelf(inside: string, gap: NonNullable<PlaceText["gap"]>): Shelf {
+  const { id, title, name, line, at, picture, alt } = gap;
+  const [x, y, z] = at;
+  const givenBy = (rewards: readonly Reward[]) => rewards.find(({ from }) => from === name)?.experience; // prettier-ignore
+  const opening = creation.openings.find(({ rewards }) => givenBy(rewards));
+  const trained = creation.traits.flatMap(({ rewards }) => givenBy(rewards) ?? [])[0];
+  if (!opening || !trained) throw new Error(`the documents give no XP for the ${name}`);
+  const told = { points: opening.points, fit: givenBy(opening.rewards)!, trained };
+  const said = Object.entries(told).reduce((text, [word, value]) => text.replace(`{${word}}`, `${value}`), line); // prettier-ignore
+  return {
+    id,
+    title,
+    rows: [{ id: `${id}-row`, kind: "places", name, lines: [written(said)], spots: [{ x, y, z, inside }] }], // prettier-ignore
+    picture: { ...namedPhoto(picture), alt },
+  };
+}
+
 function ground(place: PlaceDocument): GroundData {
   const { address, type } = place;
   const isInside = type === "Interior";
@@ -97,7 +115,7 @@ function ground(place: PlaceDocument): GroundData {
   const cards = beastCards(address, beasts);
   const [things, loot, help] = [errandsIn(place), lootOf(place), isInside ? [] : helpIn(place)];
   const shelf = (id: string, title: string, rows: PlaceRow[]): Shelf[] => rows.length > 0 ? [{ id, title, rows }] : []; // prettier-ignore
-  const { helps: told, loot: lootTitle = "Loot", door, before } = textAbout(address)!;
+  const { helps: told, loot: lootTitle = "Loot", door, gap, before } = textAbout(address)!;
   const helps = (told?.rows ?? []).map(({ id, name, line, at }): PlaceRow => ({ id, kind: "places", name, lines: [written(line)], spots: at.map(([x, y, z]) => ({ x, y, z, inside: address })) })); // prettier-ignore
   const beside = [
     ...(door ? [doorShelf(place, door)] : []),
@@ -106,6 +124,7 @@ function ground(place: PlaceDocument): GroundData {
     ...(before ? shelf("before", before.title, outsideOf(before)) : []),
     ...(isInside ? shelf("loot", lootTitle, loot) : []),
     ...shelf("helps", told?.title ?? "", helps),
+    ...(gap ? [gapShelf(address, gap)] : []),
   ];
   const across = isInside ? [] : shelf("loot", lootTitle, loot);
   const unlisted = entrancesOf(place);
