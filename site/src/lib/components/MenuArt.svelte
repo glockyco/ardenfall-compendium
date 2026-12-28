@@ -13,6 +13,8 @@
   <img
     class={name}
     class:wide={isWide}
+    class:across={photo.isAcross}
+    style:--lift={photo.lift}
     src={photo.src}
     srcset={photo.srcset}
     {sizes}
@@ -28,7 +30,12 @@
   {#if sun}<i class="disc"></i>{/if}
   {#if cutout}
     {@render img(cutout, art.isStanding ? "standing" : sun ? "floating" : "symbols")}
-  {:else if symbol}<i class="ring"></i><img class="mark" src={symbol} alt="" loading="lazy" />{/if}
+  {:else if symbol}{#if !sun}<i class="ring"></i>{/if}<img
+      class="mark"
+      src={symbol}
+      alt=""
+      loading="lazy"
+    />{/if}
 </span>
 
 <style>
@@ -106,6 +113,15 @@
     width: calc(var(--broad, 120) * var(--u));
     height: calc(var(--high, 74) * var(--u));
   }
+  /* As on a card, something slim lies across its sun. */
+  .floating.across {
+    bottom: calc(var(--sun-foot, 16cqh) + (var(--sun-width, 76) * var(--u)) / 2);
+    width: auto;
+    height: calc(1.3 * var(--sun-width, 76) * var(--u));
+    translate: -50% 50%;
+    rotate: 40deg;
+    filter: brightness(var(--lift, 1));
+  }
   .symbols {
     top: calc(var(--symbols-at, 37cqh) - 32 * var(--u));
     left: 50%;
@@ -119,6 +135,13 @@
     bottom: 21cqh;
     width: 50cqw;
     height: 50cqh;
+  }
+  /* In the middle of its sun. */
+  .disc ~ .mark {
+    bottom: calc(var(--sun-foot, 16cqh) + (var(--sun-width, 76) * var(--u)) / 2 - 27cqh);
+    left: 23cqw;
+    width: 54cqw;
+    height: 54cqh;
   }
   .art:is(:global(a:hover *)) :is(.disc, .scene) {
     filter: brightness(1.15);
