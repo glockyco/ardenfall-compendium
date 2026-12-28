@@ -99,15 +99,15 @@ const NAMES = Object.entries({
 /** A line of a drawing with its links. No drawing holds an address itself, because the full site loads its script too. */
 const named = (text: string) => linked(text, NAMES);
 
-/** What each way to move costs, and then what slows a player down. */
-function movingTable({ moving }: Numbers) {
+/** What each way to move costs, and what slows a player down. */
+function movingTables({ moving }: Numbers) {
   const row = (name: string, cells: string[], line?: string) => ({
     id: `move-${name.toLowerCase().replaceAll(" ", "-")}`,
     name,
     cells,
     ...(line ? { line: named(line) } : {}),
   });
-  return {
+  const ways = {
     title: "Movement",
     columns: [{ label: "Stamina" }, { label: "Speed" }],
     groups: [
@@ -122,17 +122,23 @@ function movingTable({ moving }: Numbers) {
           row("Dodge", [`${moving.dodgeStamina}`, ""]),
         ],
       },
+    ],
+  };
+  const slower = {
+    title: "What slows you down",
+    columns: [{ label: "Speed" }],
+    groups: [
       {
         id: "slower",
-        title: "What slows you down",
         rows: [
-          row("Heavy armor", ["", `${moving.heavyArmorSpeed}%`], "One piece or more"),
-          row("Overburdened", ["", "50%"], "When you carry more than your limit"),
-          row("Exhausted", ["", "50%"], "For 2 seconds when your Stamina runs out"),
+          row("Heavy armor", [`${moving.heavyArmorSpeed}%`], "One piece or more"),
+          row("Overburdened", ["50%"], "When you carry more than your limit"),
+          row("Exhausted", ["50%"], "For 2 seconds when your Stamina runs out"),
         ],
       },
     ],
   };
+  return [ways, slower];
 }
 
 /** Everything that the drawings show. The numbers that follow the character are worked out in the browser. */
@@ -179,7 +185,7 @@ function drawings() {
       },
     },
     weapons: weaponTable(),
-    moving: movingTable(n),
+    moving: movingTables(n),
     effects: shownEffects(),
     armor: {
       least: n.armor.least / 100,

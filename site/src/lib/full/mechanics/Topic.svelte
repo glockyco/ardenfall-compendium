@@ -34,8 +34,11 @@
       {#if id === "controls"}<Controls />
       {:else if id === "healing"}<Healing data={drawings.healing} />
       {:else if id === "fighting"}<Hits data={drawings.hits} />
-      {:else if id === "weapons"}<Table {...drawings.weapons} />
-      {:else if id === "moving"}<Table {...drawings.moving} isShort />
+      {:else if id === "weapons"}<div class="numbers"><Table {...drawings.weapons} /></div>
+      {:else if id === "moving"}
+        <div class="tables">
+          {#each drawings.moving as table (table.title)}<Table {...table} isShort />{/each}
+        </div>
       {:else if id === "effects"}<Effects groups={drawings.effects} />
       {:else if id === "armor"}<Armor data={drawings.armor} />
       {:else if id === "spells"}<Casting data={drawings.casting} />
@@ -81,6 +84,16 @@
   }
   .drawing {
     margin-top: var(--space-3);
+  }
+  /* Over the whole page, the numbers would stand far from their names. */
+  .numbers {
+    max-width: 49rem;
+  }
+  .tables {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    align-items: start;
+    gap: var(--space-4) var(--space-5);
   }
   /* The columns end at about the same height, so no note stands alone in a row of its own. */
   .notes {
