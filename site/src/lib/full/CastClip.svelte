@@ -95,7 +95,7 @@
   }
   .button {
     min-height: 2.75rem;
-    padding: 0.4rem 1rem 0.5rem;
+    padding: var(--space-1) var(--space-3) var(--space-2);
     border: 0;
     background: none;
     font: inherit;
@@ -106,7 +106,7 @@
   @media (max-width: 40rem) {
     .button {
       min-width: 2.75rem;
-      padding-inline: 0.5rem;
+      padding-inline: var(--space-2);
     }
     span {
       display: none;

@@ -273,7 +273,7 @@
     gap: var(--space-3);
     margin-bottom: var(--space-3);
     /* The rough edge of the header hangs over it. */
-    padding: 0.5rem var(--space-3) 0;
+    padding: var(--space-2) var(--space-3) 0;
     border-left: 0.375rem solid var(--tone);
     background: var(--lit);
   }

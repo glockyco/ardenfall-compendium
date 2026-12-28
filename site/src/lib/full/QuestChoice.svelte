@@ -178,7 +178,7 @@
     display: grid;
     gap: var(--space-1);
     margin: 0;
-    padding-left: 1.25rem;
+    padding-left: var(--space-3);
     list-style: disc;
   }
   ul:not(.replies) > li {
@@ -191,9 +191,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.6rem;
+    gap: var(--space-2);
     min-height: 2.75rem;
-    padding: 0.3rem 0;
+    padding: var(--space-0) 0;
     color: var(--link);
     font-weight: 800;
     line-height: 1.25;
@@ -213,7 +213,7 @@
     flex: none;
     width: 0.6rem;
     height: 0.6rem;
-    margin-right: 0.3rem;
+    margin-right: var(--space-0);
     border: solid currentColor;
     border-width: 0 2.5px 2.5px 0;
     rotate: 45deg;
@@ -226,7 +226,7 @@
   ol {
     display: grid;
     gap: var(--space-1);
-    padding-left: 1.25rem;
+    padding-left: var(--space-3);
     list-style: decimal;
   }
   .deed {

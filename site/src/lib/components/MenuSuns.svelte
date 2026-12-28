@@ -30,8 +30,8 @@
   a {
     display: grid;
     justify-items: center;
-    gap: 0.4rem;
-    padding: 0.25rem 0;
+    gap: var(--space-1);
+    padding: var(--space-0) 0;
     color: var(--ink);
     text-align: center;
     text-decoration: none;

@@ -160,7 +160,7 @@
   .brand {
     display: flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: var(--space-2);
   }
   .name {
     display: grid;
@@ -189,13 +189,13 @@
     display: flex;
     align-items: center;
     height: 100%;
-    margin-right: 0.625rem;
+    margin-right: var(--space-2);
     font: 700 1.3125rem/1 var(--display);
   }
   .page:not(summary) + .page,
   details + .page,
   details {
-    margin-left: 1rem;
+    margin-left: var(--space-3);
   }
   .page::after {
     content: "";
@@ -254,7 +254,7 @@
     transition: none;
   }
   summary {
-    gap: 0.45rem;
+    gap: var(--space-1);
     list-style: none;
     cursor: pointer;
   }
@@ -289,7 +289,7 @@
   }
   .slats {
     display: flex;
-    gap: 0.375rem;
+    gap: var(--space-1);
     --tile-name: 2.25rem;
   }
   .slats li {
@@ -319,7 +319,7 @@
     .page:not(summary) + .page,
     details + .page,
     details {
-      margin-left: 0.5rem;
+      margin-left: var(--space-2);
     }
   }
   @media (max-width: 77rem) {
@@ -339,7 +339,7 @@
       display: block;
     }
     .narrow .drawer {
-      padding: 0.25rem 0.5rem var(--space-2);
+      padding: var(--space-0) var(--space-2) var(--space-2);
       --suns: 4;
       --sun-size: 4.5rem;
       --sun-name: 800 1rem / 1.15 "Alegreya Sans", sans-serif;
@@ -350,11 +350,11 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    padding: var(--space-3) 0.5rem var(--space-1);
+    padding: var(--space-3) var(--space-2) var(--space-1);
     font-size: 1.75rem;
   }
   h2 a {
-    padding-block: 0.6rem;
+    padding-block: var(--space-2);
     font:
       700 1.1875rem/1.2 "Alegreya Sans",
       sans-serif;
@@ -369,8 +369,8 @@
     grid-auto-columns: 1fr;
     grid-auto-flow: column;
     grid-auto-rows: 7rem;
-    gap: 0.25rem;
-    margin-bottom: 0.25rem;
+    gap: var(--space-0);
+    margin-bottom: var(--space-0);
     --tile-name: 1.25rem;
   }
   @media (max-width: 40rem) {
@@ -385,7 +385,7 @@
   .bands {
     display: grid;
     grid-auto-rows: 5.5rem;
-    gap: 0.25rem;
+    gap: var(--space-0);
     --symbols-at: 50cqh;
   }
   .bands :global(.tile) {
@@ -410,7 +410,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--space-4);
-    padding: var(--space-1) 0.5rem 0;
+    padding: var(--space-1) var(--space-2) 0;
   }
   .rest a {
     display: inline-flex;
@@ -435,10 +435,10 @@
   }
   @media (max-width: 22rem) {
     header {
-      gap: 0.5rem;
+      gap: var(--space-2);
     }
     .brand {
-      gap: 0.375rem;
+      gap: var(--space-1);
     }
   }
 </style>

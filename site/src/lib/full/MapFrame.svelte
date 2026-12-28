@@ -176,7 +176,7 @@
     background: var(--ground-deep);
   }
   figcaption {
-    padding-top: 0.5rem;
+    padding-top: var(--space-2);
     color: var(--ink-soft);
     font-size: 1rem;
     line-height: 1.35;

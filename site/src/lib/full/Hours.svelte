@@ -48,7 +48,7 @@
     position: relative;
     display: grid;
     gap: 2px;
-    padding-top: 0.5rem;
+    padding-top: var(--space-2);
   }
   /* The light over the hours: morning, day, evening and night. */
   div::before {
@@ -75,7 +75,7 @@
     justify-items: start;
     gap: 0.125rem;
     min-height: 3.5rem;
-    padding: 0.5rem 0 0.25rem 0.5rem;
+    padding: var(--space-2) 0 var(--space-0) var(--space-2);
     border: 0;
     background: var(--panel);
     color: var(--ink-soft);

@@ -1061,7 +1061,7 @@
     z-index: 4;
     display: flex;
     align-items: start;
-    gap: 0.625rem;
+    gap: var(--space-2);
     max-width: calc(100% - var(--start) - 4.375rem);
     pointer-events: none;
   }
@@ -1083,7 +1083,7 @@
     position: absolute;
     z-index: 2;
     margin: 0;
-    padding: 0.125rem 0.625rem 0.25rem;
+    padding: 0.125rem var(--space-2) var(--space-0);
     background: var(--ground-deep);
     translate: -50% calc(-100% - 1.5rem);
     white-space: nowrap;
@@ -1140,7 +1140,7 @@
     bottom: 0;
     z-index: 1;
     margin: 0;
-    padding: 0.125rem 0.625rem 0.25rem;
+    padding: 0.125rem var(--space-2) var(--space-0);
     background: var(--ground-deep);
     color: var(--ink-soft);
     font-size: var(--text-small);
@@ -1167,7 +1167,7 @@
       left: 0;
       flex-direction: column;
       align-items: stretch;
-      gap: 0.5rem;
+      gap: var(--space-2);
       max-width: none;
     }
     .lead {

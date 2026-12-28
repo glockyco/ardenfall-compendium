@@ -33,7 +33,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-auto-rows: 1fr;
-    gap: 0.5rem;
+    gap: var(--space-2);
     height: 100%;
   }
   /* Nothing stays empty beside the last one. */

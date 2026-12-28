@@ -275,7 +275,7 @@
     max-height: calc(100% - var(--panel-top) - var(--edge));
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: var(--space-3) var(--space-3) var(--space-4) 1.25rem;
+    padding: var(--space-3) var(--space-3) var(--space-4) var(--space-3);
     background: var(--panel);
     opacity: 0;
     visibility: hidden;
@@ -290,7 +290,7 @@
     transition: opacity var(--quick);
   }
   .panel p {
-    margin: 0 0 0.375rem;
+    margin: 0 0 var(--space-1);
   }
   /* Keeps the margin of a photo from falling together with that of the button above it. */
   .about {
@@ -306,7 +306,7 @@
     margin: 0;
   }
   .lead:not(.wide) > div:last-child {
-    padding-right: 1.75rem;
+    padding-right: var(--space-4);
   }
   .lead > div:last-child {
     min-width: 0;
@@ -336,7 +336,7 @@
   .view {
     position: relative;
     height: 11rem;
-    margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0 -1.25rem;
+    margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0;
     overflow: hidden;
     background: var(--panel-raised);
   }
@@ -362,7 +362,7 @@
     font-size: var(--text-small);
   }
   .panel h2 {
-    margin: 0 0 0.25rem;
+    margin: 0 0 var(--space-0);
     font: 700 var(--title-3) / 1.1 var(--display);
     overflow-wrap: anywhere;
   }
@@ -373,11 +373,11 @@
   .panel .kind {
     display: flex;
     align-items: center;
-    gap: 0.375rem;
+    gap: var(--space-1);
     color: var(--ink-soft);
   }
   .panel .where {
-    margin-bottom: 0.625rem;
+    margin-bottom: var(--space-2);
     color: var(--ink-soft);
   }
   .panel .elsewhere {
@@ -387,7 +387,7 @@
     color: var(--ink-soft);
   }
   .panel .doubt {
-    margin-top: 0.625rem;
+    margin-top: var(--space-2);
     color: var(--ink-soft);
   }
   .doubt b {
@@ -396,16 +396,16 @@
   .ways {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.375rem;
-    margin: 0.625rem 0 0;
+    gap: var(--space-1);
+    margin: var(--space-2) 0 0;
   }
   .ways button {
     display: flex;
     flex: none;
     align-items: center;
-    gap: 0.375rem;
+    gap: var(--space-1);
     height: 2.75rem;
-    padding: 0 0.875rem 0 0.5rem;
+    padding: 0 var(--space-3) 0 var(--space-2);
     border: 0;
     background: var(--ground-deep);
     clip-path: var(--chipped);
@@ -457,8 +457,8 @@
   }
   .go {
     min-height: 2.75rem;
-    margin: 0.375rem 0 0;
-    padding: 0 1.125rem;
+    margin: var(--space-1) 0 0;
+    padding: 0 var(--space-3);
     border: 0;
     background: var(--beam);
     clip-path: var(--chipped);
@@ -497,8 +497,8 @@
     }
     .ways {
       flex-wrap: nowrap;
-      margin-inline: -1.25rem calc(-1 * var(--space-3));
-      padding-inline: 1.25rem var(--space-3);
+      margin-inline: calc(-1 * var(--space-3));
+      padding-inline: var(--space-3) var(--space-3);
       overflow-x: auto;
       scrollbar-width: none;
     }

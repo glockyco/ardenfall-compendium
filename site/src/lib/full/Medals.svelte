@@ -42,7 +42,7 @@
     text-decoration: none;
   }
   .name {
-    margin-top: 0.5rem;
+    margin-top: var(--space-2);
     font: 700 var(--title-4) / 1.1 var(--display);
     text-wrap: balance;
     transition: color var(--quick);
@@ -64,7 +64,7 @@
     gap: var(--space-3) var(--space-2);
   }
   .small .name {
-    margin-top: 0.3rem;
+    margin-top: var(--space-0);
     font-size: 1.1875rem;
   }
   a[aria-current] {
@@ -95,7 +95,7 @@
           0,
           1fr
         );
-      column-gap: 0.875rem;
+      column-gap: var(--space-3);
       text-align: left;
     }
     ul:not(.small) a > :global(:first-child) {

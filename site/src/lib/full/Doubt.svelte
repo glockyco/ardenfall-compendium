@@ -17,7 +17,7 @@
     place-items: center;
     width: 1.25rem;
     height: 1.25rem;
-    margin-right: 0.4rem;
+    margin-right: var(--space-1);
     border: 1px dashed currentColor;
     border-radius: 50%;
     font-size: 0.875rem;

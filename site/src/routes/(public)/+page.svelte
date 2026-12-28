@@ -41,8 +41,8 @@
 <style>
   .doors {
     display: grid;
-    gap: 0.5rem;
-    padding: 0 var(--sides) 0.5rem;
+    gap: var(--space-2);
+    padding: 0 var(--sides) var(--space-2);
   }
   @media (min-width: 62.01rem) {
     .doors {

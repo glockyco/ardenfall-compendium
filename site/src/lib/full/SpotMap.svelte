@@ -238,7 +238,7 @@
     place-items: center;
     min-width: 1.75rem;
     height: 1.75rem;
-    padding: 0 0.35rem;
+    padding: 0 var(--space-1);
     border: 2px solid var(--ground-deep);
     border-radius: 1rem;
     white-space: nowrap;
@@ -263,7 +263,7 @@
     bottom: 0;
     left: 0;
     z-index: 2;
-    padding: 0.125rem 0.625rem 0.25rem;
+    padding: 0.125rem var(--space-2) var(--space-0);
     background: var(--ground-deep);
   }
 </style>

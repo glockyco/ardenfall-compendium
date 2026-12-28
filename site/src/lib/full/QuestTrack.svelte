@@ -365,7 +365,7 @@
   }
   /* What doesn't lead to the chosen ending is one line. */
   .folded {
-    padding: 0.35rem 0;
+    padding: var(--space-1) 0;
     color: var(--ink-soft);
     font-weight: 800;
     line-height: 1.3;
@@ -376,7 +376,7 @@
     color: inherit;
   }
   .branch > .body > .folded {
-    padding: 0.8rem 0 0.35rem var(--space-3);
+    padding: var(--space-3) 0 var(--space-1) var(--space-3);
   }
   .row {
     display: grid;
@@ -463,8 +463,8 @@
   }
   .flag {
     width: fit-content;
-    margin-bottom: 0.45rem;
-    padding: 0.05rem 0.7rem 0.1rem;
+    margin-bottom: var(--space-1);
+    padding: 0.05rem var(--space-2) 0.1rem;
     background: var(--panel-raised);
     clip-path: var(--chipped);
     font-size: var(--text-small);
@@ -476,8 +476,8 @@
   }
   .mark b {
     display: inline-block;
-    margin-right: 0.3rem;
-    padding: 0 0.6rem;
+    margin-right: var(--space-0);
+    padding: 0 var(--space-2);
     background: var(--crimson);
     clip-path: var(--chipped);
     font-weight: 800;
@@ -485,12 +485,12 @@
   .only {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 0.7rem;
+    gap: 0 var(--space-2);
     color: var(--ink-soft);
     font-size: var(--text-small);
   }
   .body > .only {
-    margin-bottom: 0.3rem;
+    margin-bottom: var(--space-0);
   }
   /* The names wrap one by one behind the words in front of them. */
   .chips {
@@ -499,7 +499,7 @@
   .chips > span {
     display: inline-flex;
     align-items: baseline;
-    gap: 0.4rem;
+    gap: var(--space-1);
     color: var(--ink);
   }
   .chips > span::before {
@@ -517,7 +517,7 @@
     display: grid;
     grid-template-columns: 9.5rem minmax(0, 1fr);
     gap: 0 var(--space-3);
-    padding: 0.35rem 0;
+    padding: var(--space-1) 0;
     border-top: 1px solid var(--line);
     transition: opacity var(--calm);
   }
@@ -527,7 +527,7 @@
   dd {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 0.7rem;
+    gap: 0 var(--space-2);
     margin: 0;
   }
   .ways {
@@ -543,13 +543,13 @@
     width: 100%;
     height: auto;
     aspect-ratio: 3 / 2;
-    margin: 0.3rem 0;
+    margin: var(--space-0) 0;
     object-fit: cover;
     clip-path: var(--chipped);
   }
   .points {
     margin-top: var(--space-1);
-    padding-left: 1.4rem;
+    padding-left: var(--space-4);
     list-style: disc;
   }
   ol.points {

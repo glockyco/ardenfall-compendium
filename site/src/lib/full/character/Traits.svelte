@@ -78,7 +78,7 @@
   .head {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: var(--space-2);
     min-height: 3rem;
   }
   .paid .head {

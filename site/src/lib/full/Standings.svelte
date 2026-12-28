@@ -37,7 +37,7 @@
   }
   li {
     position: relative;
-    padding: 1.625rem var(--space-3) 0 0;
+    padding: var(--space-4) var(--space-3) 0 0;
   }
   /* The line runs through all of the steps. */
   li::before {
@@ -87,7 +87,7 @@
       display: grid;
       grid-template: auto 1fr / 6.75rem minmax(0, 1fr);
       column-gap: var(--space-2);
-      padding: 0.375rem 0 0.375rem 2rem;
+      padding: var(--space-1) 0 var(--space-1) var(--space-4);
     }
     span {
       grid-column: 1;

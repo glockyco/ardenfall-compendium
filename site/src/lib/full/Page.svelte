@@ -346,7 +346,7 @@
     margin-top: var(--space-3);
   }
   .over :global(figcaption) {
-    padding: 0.5rem var(--gutter) 0.75rem;
+    padding: var(--space-2) var(--gutter) var(--space-2);
   }
   .bar {
     display: flex;
@@ -354,7 +354,7 @@
     justify-content: space-between;
     gap: var(--space-3);
     min-height: var(--header);
-    padding: 0 calc(var(--gutter) - 0.75rem) 0 var(--gutter);
+    padding: 0 calc(var(--gutter) - var(--space-2)) 0 var(--gutter);
     background: var(--ground-deep);
   }
   strong {

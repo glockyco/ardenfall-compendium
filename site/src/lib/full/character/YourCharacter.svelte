@@ -99,7 +99,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0 0.75rem;
+    gap: 0 var(--space-2);
     min-height: 2.75rem;
   }
   .line p {

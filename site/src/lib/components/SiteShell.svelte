@@ -34,7 +34,7 @@
     position: absolute;
     left: -100vw;
     z-index: 20;
-    padding: 0.75rem 1rem;
+    padding: var(--space-2) var(--space-3);
     background: var(--ink);
     color: var(--ink-dark);
   }

@@ -32,7 +32,7 @@
     display: inline-flex;
     flex: none;
     align-items: center;
-    gap: 0.4rem;
+    gap: var(--space-1);
     min-height: 2.75rem;
     padding: 0;
     border: 0;

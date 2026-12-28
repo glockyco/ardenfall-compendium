@@ -87,7 +87,7 @@
     width: fit-content;
     max-width: calc(100% - 2rem);
     margin: auto;
-    padding: 0.45rem 1.1rem 0.5rem;
+    padding: var(--space-1) var(--space-3) var(--space-2);
     background: var(--ground-deep);
     clip-path: var(--chipped);
     pointer-events: none;

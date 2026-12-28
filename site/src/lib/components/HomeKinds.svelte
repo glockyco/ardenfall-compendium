@@ -41,7 +41,7 @@
 <style>
   .kinds {
     display: grid;
-    gap: 0.5rem;
+    gap: var(--space-2);
     padding: 0 var(--sides) calc(var(--space-5) + var(--brush));
   }
   section {
@@ -76,7 +76,7 @@
     display: grid;
     flex: 1;
     grid-template: 1fr 1fr / 3fr 2fr;
-    gap: 0.375rem;
+    gap: var(--space-1);
     min-height: 15rem;
   }
   li:first-child {
@@ -133,7 +133,7 @@
   }
   @media (max-width: 40rem) {
     section {
-      padding: var(--space-3) 0.75rem;
+      padding: var(--space-3) var(--space-2);
     }
     /* Three to a line leave little room for a long name. */
     .cards {

@@ -102,7 +102,7 @@
       display: grid;
       grid-template-columns: 8rem minmax(0, 1fr);
       align-items: baseline;
-      padding: 0.5rem 0;
+      padding: var(--space-2) 0;
     }
     dl:not(.column) > div + div {
       border-top: 1px solid var(--line);

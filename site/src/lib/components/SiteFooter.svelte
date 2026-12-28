@@ -63,7 +63,7 @@
   a {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: var(--space-2);
     min-height: 2.75rem;
     color: var(--ink);
     text-decoration-color: var(--line-control);

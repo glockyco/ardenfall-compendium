@@ -224,7 +224,7 @@
   input {
     width: 100%;
     height: 2.75rem;
-    padding: 0 0.75rem 0 2.75rem;
+    padding: 0 var(--space-2) 0 var(--space-5);
     border: 1px solid var(--line-control);
     border-radius: 0;
     background: var(--ground-deep);
@@ -244,23 +244,23 @@
     width: 100%;
     max-height: min(27rem, 60svh);
     margin: 0;
-    padding: 0.25rem;
+    padding: var(--space-0);
     overflow-y: auto;
     background: var(--panel);
     list-style: none;
   }
   p {
-    padding: 0.75rem 1rem;
+    padding: var(--space-2) var(--space-3);
   }
   li {
     display: grid;
     /* A picture of an item is 48 px wide. */
     grid-template-columns: 3rem 1fr;
     align-items: center;
-    gap: 0.625rem;
+    gap: var(--space-2);
     min-height: 3.25rem;
     margin-block: 1px;
-    padding: 0.5rem 0.75rem;
+    padding: var(--space-2) var(--space-2);
     clip-path: var(--chipped);
     line-height: 1.2;
     cursor: pointer;

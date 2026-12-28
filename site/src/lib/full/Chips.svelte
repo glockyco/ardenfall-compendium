@@ -54,14 +54,14 @@
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.375rem;
+    gap: var(--space-1);
   }
   a {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: var(--space-1);
     min-height: 2.75rem;
-    padding: 0 0.875rem;
+    padding: 0 var(--space-3);
     background: var(--panel);
     clip-path: var(--chipped);
     color: var(--ink);

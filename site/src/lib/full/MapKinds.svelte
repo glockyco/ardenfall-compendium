@@ -59,7 +59,7 @@
   .kinds {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.375rem;
+    gap: var(--space-1);
     min-width: 0;
   }
   .kinds:not(.ready) {
@@ -69,9 +69,9 @@
     display: flex;
     flex: none;
     align-items: center;
-    gap: 0.375rem;
+    gap: var(--space-1);
     height: 2.75rem;
-    padding: 0 0.875rem 0 0.5rem;
+    padding: 0 var(--space-3) 0 var(--space-2);
     border: 0;
     background: var(--ground-deep);
     clip-path: var(--chipped);
@@ -101,8 +101,8 @@
   /* The colour, weight and arrow of the other folds. */
   .rest {
     display: none;
-    gap: 0.6rem;
-    padding-left: 0.875rem;
+    gap: var(--space-2);
+    padding-left: var(--space-3);
     color: var(--link);
     font-weight: 800;
   }

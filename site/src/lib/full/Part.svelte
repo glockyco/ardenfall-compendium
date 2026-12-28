@@ -105,12 +105,12 @@
     z-index: 3;
     display: flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: var(--space-2);
     height: var(--held);
     /* It reaches a little beyond the text, so that nothing looks out beside it. */
-    margin: 0 -1rem 0.25rem;
+    margin: 0 -1rem var(--space-0);
     /* The rough edge of the header hangs over it. */
-    padding: 1rem 1rem 0.375rem;
+    padding: var(--space-3) var(--space-3) var(--space-1);
     background: var(--ground);
   }
   .past {

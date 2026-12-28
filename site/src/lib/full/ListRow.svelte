@@ -136,16 +136,16 @@
     align-content: start;
     /* Two areas next to each other never touch. */
     margin-block: 1px;
-    padding: 0.5rem 0;
+    padding: var(--space-2) 0;
     line-height: 1.3;
   }
   .led {
     /* Every picture, face and mark has the same room, so that all names of a page stand in one line. */
     grid-template-columns: 2.75rem minmax(0, 1fr);
-    column-gap: 0.75rem;
+    column-gap: var(--space-2);
   }
   .lead :global(button) {
-    margin: -0.5rem 0;
+    margin: calc(-1 * var(--space-2)) 0;
   }
   /*
    * The mark lies in the corner of its picture and ends with it, so it can't reach the text beside it. Its button
@@ -175,7 +175,7 @@
   }
   /* A row with facts of its own keeps apart from the next one. */
   .rich {
-    padding: 0.75rem 0;
+    padding: var(--space-2) 0;
   }
   /* The area of a chosen row reaches beyond what it holds by the same measure on every row. */
   li::before {
@@ -288,7 +288,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    column-gap: 0.375rem;
+    column-gap: var(--space-1);
   }
   .name .tags {
     margin: 0;

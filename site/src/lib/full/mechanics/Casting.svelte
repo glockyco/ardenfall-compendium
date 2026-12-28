@@ -62,7 +62,7 @@
     display: grid;
     grid-template-columns: 8rem minmax(0, 1fr);
     align-items: baseline;
-    padding-block: 0.5rem;
+    padding-block: var(--space-2);
     border-top: 1px solid var(--line);
   }
   dt {

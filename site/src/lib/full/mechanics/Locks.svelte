@@ -43,7 +43,7 @@
     grid-template: "name tries value" auto / 10rem minmax(0, 1fr) 11rem;
     align-items: center;
     gap: var(--space-1) var(--space-4);
-    padding-block: 0.625rem;
+    padding-block: var(--space-2);
     border-top: 1px solid var(--line);
   }
   .name {

@@ -58,9 +58,9 @@
     display: flex;
     flex: none;
     align-items: center;
-    gap: 0.375rem;
+    gap: var(--space-1);
     min-height: 2.75rem;
-    padding: 0 0.875rem;
+    padding: 0 var(--space-3);
     border: 0;
     background: var(--panel);
     color: var(--ink-soft);
@@ -92,14 +92,14 @@
     display: none;
     align-items: center;
     gap: var(--space-3);
-    margin-bottom: 0.375rem;
+    margin-bottom: var(--space-1);
     color: var(--ink-soft);
   }
   select {
     flex: 1;
     min-width: 0;
     min-height: 2.75rem;
-    padding: 0.3rem 0.7rem;
+    padding: var(--space-0) var(--space-2);
     border: 1px solid var(--line-control);
     border-radius: 2px;
     background: var(--ground-deep);

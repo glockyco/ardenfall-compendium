@@ -43,13 +43,13 @@
     margin-top: var(--space-2);
   }
   .xp {
-    padding: 0 0 var(--space-1) 0.875rem;
+    padding: 0 0 var(--space-1) var(--space-3);
     color: var(--link);
     font-weight: 800;
   }
   .step {
     min-height: calc(8rem + var(--step) * 2rem);
-    padding: 0.75rem 0.875rem;
+    padding: var(--space-2) var(--space-3);
     background: color-mix(in oklab, var(--bar) calc(var(--step) * 16%), var(--panel-raised));
     line-height: 1.4;
   }

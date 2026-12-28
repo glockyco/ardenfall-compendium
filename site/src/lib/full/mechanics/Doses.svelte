@@ -88,7 +88,7 @@
   }
   i {
     min-height: 2.25rem;
-    padding: 0.4rem 0.75rem;
+    padding: var(--space-1) var(--space-2);
     background: var(--bar);
     clip-path: var(--chipped);
     color: var(--ink-dark);

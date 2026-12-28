@@ -48,7 +48,7 @@
   }
   @media (max-width: 62rem) {
     .groups {
-      column-gap: 1.25rem;
+      column-gap: var(--space-3);
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
     .groups > div {

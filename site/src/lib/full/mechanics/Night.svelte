@@ -38,7 +38,7 @@
     clip-path: var(--chipped);
   }
   figcaption {
-    margin-top: 0.375rem;
+    margin-top: var(--space-1);
     color: var(--ink-soft);
     font-size: var(--text-small);
   }

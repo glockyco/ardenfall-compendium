@@ -13,7 +13,7 @@
 <style>
   .tag {
     display: inline-block;
-    padding: 0.05rem 0.5rem 0.15rem;
+    padding: 0.05rem var(--space-2) 0.15rem;
     background: var(--panel-raised);
     color: var(--ink);
     font-size: var(--text-small);

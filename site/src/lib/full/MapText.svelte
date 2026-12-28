@@ -143,7 +143,7 @@
 
 <style>
   h2 {
-    margin: var(--space-part) 0 1.25rem;
+    margin: var(--space-part) 0 var(--space-3);
     font-size: var(--title-part);
     line-height: 1;
   }

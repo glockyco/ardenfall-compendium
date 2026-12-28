@@ -21,7 +21,7 @@
     display: flex;
     align-items: center;
     min-height: 2.75rem;
-    margin-top: 0.5rem;
+    margin-top: var(--space-2);
     background: var(--panel);
   }
   button {
@@ -29,8 +29,8 @@
     flex: none;
     align-items: center;
     align-self: stretch;
-    gap: 0.25rem;
-    padding: 0 0.75rem 0 0.375rem;
+    gap: var(--space-0);
+    padding: 0 var(--space-2) 0 var(--space-1);
     border: 0;
     background: var(--panel-raised);
     color: var(--ink);
@@ -47,7 +47,7 @@
   }
   h2 {
     margin: 0;
-    padding: 0.125rem 0.75rem 0.25rem;
+    padding: 0.125rem var(--space-2) var(--space-0);
     font: 700 1.25rem/1.1 var(--display);
   }
   svg {

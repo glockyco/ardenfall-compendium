@@ -192,7 +192,7 @@
   }
   th,
   td {
-    padding: 0.625rem 0 0.625rem var(--space-3);
+    padding: var(--space-2) 0 var(--space-2) var(--space-3);
     vertical-align: baseline;
   }
   th:first-child,
@@ -249,7 +249,7 @@
   th > div {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: var(--space-2);
   }
   .look {
     flex: none;
@@ -259,7 +259,7 @@
     margin-block: -0.375rem;
   }
   small {
-    margin-left: 0.25rem;
+    margin-left: var(--space-0);
     color: var(--ink-soft);
     font:
       400 var(--text-small) / 1.3 "Alegreya Sans",
@@ -292,7 +292,7 @@
     top: var(--header);
     z-index: 1;
     /* The torn edge of the menu bar reaches that far over it. */
-    padding-block: 0.5rem 0;
+    padding-block: var(--space-2) 0;
     background: var(--ground);
     vertical-align: middle;
   }
@@ -309,7 +309,7 @@
   }
   /* The arrow of the next column has its room here. */
   .list .number {
-    padding-left: 1.75rem;
+    padding-left: var(--space-4);
   }
   thead button:hover {
     color: var(--beam);
@@ -322,7 +322,7 @@
   svg {
     width: 0.625rem;
     height: 0.75rem;
-    margin-left: 0.3rem;
+    margin-left: var(--space-0);
     fill: currentColor;
     opacity: 0;
   }
@@ -334,7 +334,7 @@
     position: absolute;
     top: calc(50% - 0.375rem);
     right: 100%;
-    margin: 0 0.3rem 0 0;
+    margin: 0 var(--space-0) 0 0;
   }
   button:hover svg {
     opacity: 0.6;
@@ -346,7 +346,7 @@
     border-top: 0;
   }
   .heading th {
-    padding: var(--space-4) 0 0.375rem;
+    padding: var(--space-4) 0 var(--space-1);
     font: 700 var(--title-4) / 1.1 var(--display);
   }
   thead + .heading th {
@@ -370,7 +370,7 @@
     background: var(--tone);
   }
   .toned th {
-    padding-left: 1.125rem;
+    padding-left: var(--space-3);
   }
   /* The area of the chosen one reaches beyond what it holds, as that of a row does. */
   .chosen > tr > * {
@@ -408,7 +408,7 @@
   }
   @container (max-width: 24rem) {
     .short .number {
-      padding-left: 0.25rem;
+      padding-left: var(--space-0);
     }
   }
   @container (max-width: 20rem) {
@@ -440,8 +440,8 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
       align-items: start;
-      gap: 0 0.5rem;
-      padding: 0.75rem 0;
+      gap: 0 var(--space-2);
+      padding: var(--space-2) 0;
     }
     tbody:not(.heading) > tr:not(.below) > * {
       width: auto;
@@ -449,7 +449,7 @@
       text-align: left;
     }
     tbody.toned:not(.heading) > tr:not(.below) {
-      padding-left: 1.125rem;
+      padding-left: var(--space-3);
     }
     .words.empty {
       display: none;
@@ -469,16 +469,16 @@
       grid-template-rows: subgrid;
       justify-items: start;
       max-width: 100%;
-      padding-top: 0.25rem;
+      padding-top: var(--space-0);
     }
     .words {
-      margin-top: 0.25rem;
+      margin-top: var(--space-0);
     }
     tbody:not(.heading) > tr:has(+ .below) {
       padding-bottom: 0;
     }
     .below td {
-      padding: 0.25rem 0 0.75rem;
+      padding: var(--space-0) 0 var(--space-2);
     }
     /* A skill with its level can be longer than a column. */
     td.number:not(.long) > span {
@@ -491,7 +491,7 @@
     }
     .words > i {
       display: inline;
-      margin-right: 0.25rem;
+      margin-right: var(--space-0);
     }
     /* A single column of words says itself what it is, and every row would repeat it. */
     table:not(.named) .words > i {

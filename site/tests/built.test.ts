@@ -506,7 +506,7 @@ test("what a key opens or a quest takes stands before where to get it, and names
     for (const { address, uses } of all) {
       if (uses.opens.length + uses.quests.length === 0) continue;
       const html = await readFile(join(site, `items/${address}.html`), "utf8");
-      const [use, source] = [/<h2 id="uses">/, /<h2 id="(?:sources|versions)">/].map((heading) => html.search(heading)); // prettier-ignore
+      const [use, source] = [/<h2 id="uses"/, /<h2 id="(?:sources|versions)"/].map((heading) => html.search(heading)); // prettier-ignore
       expect(use!, address).toBeGreaterThan(-1);
       if (source! > -1) expect(use!, address).toBeLessThan(source!);
       for (const { address: other, type, versions } of all) {

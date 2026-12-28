@@ -113,7 +113,7 @@
         1fr
       )
     );
-    gap: 1.75rem var(--gap, var(--between, var(--space-5)));
+    gap: var(--space-4) var(--gap, var(--between, var(--space-5)));
   }
   @media (max-width: 62rem) {
     ul {
@@ -210,7 +210,7 @@
     display: flex;
   }
   .text {
-    padding: 0.575rem 0.25rem 0;
+    padding: var(--space-2) var(--space-0) 0;
   }
   .name {
     font-size: var(--title-4);
@@ -259,7 +259,7 @@
   /* A place has a photo, which holds the name as on the first page of the site. */
   ul:has(.scene) {
     grid-template-columns: repeat(auto-fill, minmax(min(15rem, 48%), 1fr));
-    gap: 0.375rem;
+    gap: var(--space-1);
   }
   .scene {
     display: grid;
@@ -371,7 +371,7 @@
   @media (max-width: 40rem) {
     /* Two photos stand side by side with the names below them, because a long name would cover the place. */
     ul:not(.large):has(.scene) {
-      gap: 1rem 0.75rem;
+      gap: var(--space-3) var(--space-2);
     }
     ul:not(.large) > .scene,
     ul:not(.large):has(.scene) .drawn {
@@ -397,7 +397,7 @@
     }
     ul:not(.large) > .scene .text,
     ul:not(.large):has(.scene) .drawn .text {
-      padding: 0.375rem 0 0;
+      padding: var(--space-1) 0 0;
     }
     ul:not(.large) > .scene p:not(.name) {
       color: var(--ink-soft);
@@ -411,7 +411,7 @@
     }
     .slim {
       grid-template-columns: minmax(0, 1fr);
-      gap: 0.75rem;
+      gap: var(--space-2);
     }
     .slim .card {
       display: grid;

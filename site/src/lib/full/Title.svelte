@@ -37,14 +37,14 @@
   }
   small {
     display: block;
-    margin-top: 0.3rem;
+    margin-top: var(--space-0);
     font-size: var(--title-3);
   }
   .kind {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.375rem 0.75rem;
+    gap: var(--space-1) var(--space-2);
     margin-top: var(--space-1);
     color: var(--ink-soft);
   }

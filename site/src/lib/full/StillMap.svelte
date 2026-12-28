@@ -155,7 +155,7 @@
     place-items: center;
     min-width: 1.75rem;
     height: 1.75rem;
-    padding: 0 0.35rem;
+    padding: 0 var(--space-1);
     border-radius: 1rem;
     white-space: nowrap;
     background: var(--tone, var(--ink));

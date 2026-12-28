@@ -199,7 +199,7 @@
     color: var(--ink-soft);
   }
   .count .link {
-    margin-left: 0.75rem;
+    margin-left: var(--space-2);
   }
   .rows {
     margin-top: var(--space-2);

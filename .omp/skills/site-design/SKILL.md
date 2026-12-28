@@ -36,7 +36,7 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 ## Style
 
 - Take colours, sizes, spaces and times from the custom properties in [`app.css`](../../../site/src/app.css). `--beam` marks the next thing to click, the place being read about and focus. `--lit` marks what the reader chose, and `--panel` what is under the pointer.
-- Choose a space by what it separates: `--space-1` between the facts of a row, `--space-3` below every heading, whatever its size, `--space-4` above a part inside another one, `--space-5` between blocks that each have a heading and rows, and `--space-part` between the parts of a page. A list starts at least as far below its heading or introduction as its rows stand from each other. The space inside a group is always smaller than the one around it.
+- Choose a space by what it separates: `--space-0` between a sign and its word, `--space-1` between the facts of a row, `--space-2` between a picture and its text, `--space-3` below every heading, whatever its size, `--space-4` above a part inside another one, `--space-5` between blocks that each have a heading and rows, and `--space-part` between the parts of a page. A list starts at least as far below its heading or introduction as its rows stand from each other. The space inside a group is always smaller than the one around it.
 - Leave the look of links to `app.css`. The header keeps its size and position on every page.
 - Meet WCAG 2.2 AA from 320 to 1920 px, also for text over a picture.
 - Icons that stand together share one style. Compare a new one with its neighbours enlarged.

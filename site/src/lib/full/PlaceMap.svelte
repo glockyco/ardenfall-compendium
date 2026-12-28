@@ -343,7 +343,7 @@
     top: 0.625rem;
     left: 0.625rem;
     min-height: 2.75rem;
-    padding: 0 0.875rem;
+    padding: 0 var(--space-3);
     border: 0;
     background: var(--panel-raised);
     clip-path: var(--chipped);
@@ -369,7 +369,7 @@
   .unloaded {
     position: absolute;
     z-index: 2;
-    padding: 0.125rem 0.625rem 0.25rem;
+    padding: 0.125rem var(--space-2) var(--space-0);
     background: var(--ground-deep);
   }
   .tip {

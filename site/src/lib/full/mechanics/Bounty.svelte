@@ -78,7 +78,7 @@
   .scale span {
     position: absolute;
     top: 50%;
-    padding-inline: 0.875rem;
+    padding-inline: var(--space-3);
     translate: 0 -50%;
   }
   .guard {
@@ -108,7 +108,7 @@
   dl > div {
     display: grid;
     grid-template-columns: 7.5rem minmax(0, 1fr);
-    padding-block: 0.375rem;
+    padding-block: var(--space-1);
   }
   dt {
     font-weight: 800;

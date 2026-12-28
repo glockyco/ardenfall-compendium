@@ -36,7 +36,7 @@
   summary {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: var(--space-2);
     width: fit-content;
     min-height: 2.75rem;
     color: var(--link);
@@ -52,7 +52,7 @@
   .line > summary {
     color: var(--ink-soft);
     min-height: 0;
-    padding-block: 0.625rem;
+    padding-block: var(--space-2);
     font-size: var(--text-small);
     font-weight: 400;
     line-height: 1.3;

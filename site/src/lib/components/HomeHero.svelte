@@ -66,7 +66,7 @@
     color: #ffc9a0;
   }
   p {
-    margin-top: 0.5rem;
+    margin-top: var(--space-2);
     text-wrap: balance;
     font-size: var(--text-lead);
     line-height: 1.4;
@@ -74,9 +74,9 @@
   .search {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: var(--space-2);
     min-height: 3.5rem;
-    padding: 0 1.25rem;
+    padding: 0 var(--space-3);
     border: 0;
     background: var(--panel-raised);
     clip-path: var(--chipped);

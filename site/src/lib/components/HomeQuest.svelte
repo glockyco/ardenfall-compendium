@@ -98,7 +98,7 @@
     pointer-events: auto;
   }
   strong {
-    margin-top: 0.5rem;
+    margin-top: var(--space-2);
     font: 700 clamp(1.1875rem, 1.5vw, 1.4375rem) / 1.02 var(--display);
     text-wrap: balance;
     transition: color var(--quick);

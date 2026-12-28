@@ -69,7 +69,7 @@
     grid-area: value;
     width: 100%;
     height: 2.75rem;
-    padding: 0 0.25rem 0 0.75rem;
+    padding: 0 var(--space-0) 0 var(--space-2);
     border: 1px solid var(--line-control);
     border-radius: 0;
     background: var(--ground);

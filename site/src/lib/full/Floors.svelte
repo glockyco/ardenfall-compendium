@@ -40,7 +40,7 @@
   }
   button {
     min-height: 2.75rem;
-    padding: 0 0.75rem;
+    padding: 0 var(--space-2);
     border: 0;
     background: var(--ground-deep);
     color: var(--ink-soft);

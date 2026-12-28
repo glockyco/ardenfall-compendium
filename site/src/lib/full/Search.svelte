@@ -251,10 +251,10 @@
   .open {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: var(--space-2);
     height: 2.75rem;
-    margin: 0 0.25rem 0 1rem;
-    padding: 0 0.8rem;
+    margin: 0 var(--space-0) 0 var(--space-3);
+    padding: 0 var(--space-3);
     background: var(--panel-raised);
     clip-path: var(--chipped);
   }
@@ -275,8 +275,8 @@
     outline-offset: -4px;
   }
   kbd {
-    margin-left: 0.75rem;
-    padding: 0 0.45rem;
+    margin-left: var(--space-2);
+    padding: 0 var(--space-1);
     border: 1px solid currentColor;
     border-radius: 3px;
     font:
@@ -300,17 +300,17 @@
     display: flex;
     flex-direction: column;
     max-height: 84svh;
-    padding: 1rem;
+    padding: var(--space-3);
   }
   .field {
     display: flex;
-    gap: 0.75rem;
+    gap: var(--space-2);
   }
   input {
     flex: 1;
     min-width: 0;
     min-height: 3.25rem;
-    padding: 0.3rem 0.9rem;
+    padding: var(--space-0) var(--space-3);
     border: 1px solid var(--line-control);
     border-radius: 2px;
     background: var(--ground-deep);
@@ -332,7 +332,7 @@
   }
   ul {
     min-height: 0;
-    margin-top: 0.75rem;
+    margin-top: var(--space-2);
     overflow-y: auto;
   }
   ul[hidden] {
@@ -341,10 +341,10 @@
   .result {
     display: flex;
     align-items: center;
-    gap: 0.8rem;
+    gap: var(--space-3);
     min-height: 3.5rem;
     margin-block: 1px;
-    padding: 0.5rem 0.75rem;
+    padding: var(--space-2) var(--space-2);
     clip-path: var(--chipped);
     color: var(--ink);
     line-height: 1.25;
@@ -379,8 +379,8 @@
   nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 1.25rem;
-    margin-top: 0.75rem;
+    gap: 0 var(--space-3);
+    margin-top: var(--space-2);
   }
   nav a {
     display: inline-flex;
@@ -390,7 +390,7 @@
   @media (max-width: 48rem) {
     .open {
       width: 2.75rem;
-      margin: 0 0 0 0.75rem;
+      margin: 0 0 0 var(--space-2);
       padding: 0;
       justify-content: center;
     }

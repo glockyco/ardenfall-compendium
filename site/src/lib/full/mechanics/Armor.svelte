@@ -48,7 +48,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.375rem;
+    gap: var(--space-1);
     margin: 0;
     padding: 0;
     border: 0;
@@ -64,7 +64,7 @@
     display: grid;
     place-items: center;
     min-height: 2.75rem;
-    padding: 0 0.875rem;
+    padding: 0 var(--space-3);
     background: var(--panel);
     clip-path: var(--chipped);
     font-weight: 800;
