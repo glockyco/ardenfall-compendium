@@ -40,7 +40,6 @@
   ul {
     display: grid;
     gap: var(--space-3);
-    margin-top: var(--space-2);
   }
   li {
     position: relative;

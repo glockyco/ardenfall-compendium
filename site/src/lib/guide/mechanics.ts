@@ -178,8 +178,9 @@ export function topicsOf(n: Numbers): Topic[] {
     {
       id: "effects",
       title: "Status effects",
-      advice: "If you're suddenly slow, you either carry too much or your Stamina ran out.",
-      lead: "Effects on you show as icons on the screen, and your inventory names them.",
+      advice:
+        "The icons on your screen are the effects you have right now. To see an icon's name and how long the effect lasts, open your inventory and hover over it.",
+      lead: "The effects on an enemy appear next to its health bar.",
       notes: [],
     },
     {
