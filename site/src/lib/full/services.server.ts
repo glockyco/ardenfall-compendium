@@ -1,4 +1,5 @@
 import type { PersonDocument, QuestNote } from "../../../../pipeline/src/publish/document.ts";
+import { isDemo } from "#lib/build.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { ruleLink } from "./statlinks.ts";
 import { castUrl, isGuard, isSure } from "./cast.server.ts";
@@ -25,6 +26,13 @@ export interface Service {
 /** A sentence with links to the quests that it names. */
 export const withQuests = (text: string, names: readonly string[]): Piece[] =>
   linked(text, names.flatMap(questNamed));
+
+/** What a night in a rented bed does. The XP are known for the Demo alone, where sources.md names the evidence. */
+const bedLine: Piece[] = [
+  {
+    text: `Sleeping here restores all of your health.${isDemo ? " You are then Well Rested for 36 minutes. During that time you only get 1% of the usual XP, for example 1 XP instead of 10 for a Hollow Horn." : ""}`,
+  },
+];
 
 /** Whether someone does it only after a quest, and then for free. */
 const isAfterQuest = ({ price, free }: PersonDocument["services"][number]) =>
@@ -80,10 +88,7 @@ export function servicesOf(person: PersonDocument): Service[] {
           title: { heal: "Heals you for free", bed: "Lets you sleep for free", repair: "Repairs your things for free" }[kind], // prettier-ignore
           brief: `${{ heal: "Heals for free", bed: "Free bed", repair: "Repairs for free" }[kind]} after a quest`,
           price: null,
-          lines: [
-            ...(kind === "bed" ? [[{ text: "Sleeping here restores all of your health." }]] : []),
-            when,
-          ],
+          lines: [...(kind === "bed" ? [bedLine] : []), when],
           terms: [when],
         };
       }
@@ -96,7 +101,7 @@ export function servicesOf(person: PersonDocument): Service[] {
         ...(free ? [withQuests(`Free ${free.text}.`, quests)] : []),
       ];
       const lines = [
-        ...(kind === "bed" ? [[{ text: "Sleeping here restores all of your health." }]] : []),
+        ...(kind === "bed" ? [bedLine] : []),
         ...terms,
         ...(kind === "repair" ? [[{ text: `${price} ${money} for each missing point of durability.` }]] : []), // prettier-ignore
       ];
