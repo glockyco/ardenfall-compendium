@@ -310,7 +310,7 @@
     color: var(--ink);
     font-weight: 800;
   }
-  /* It hangs beside a number, so that the head ends where the numbers do. */
+  /* It hangs before the name of a number, so that the head ends where the numbers do. */
   svg {
     width: 0.625rem;
     height: 0.75rem;
@@ -318,8 +318,15 @@
     fill: currentColor;
     opacity: 0;
   }
+  /* The next heading would cover it on the other side. */
+  .number button {
+    position: relative;
+  }
   .number svg {
     position: absolute;
+    top: calc(50% - 0.375rem);
+    right: 100%;
+    margin: 0 0.3rem 0 0;
   }
   button:hover svg {
     opacity: 0.6;
@@ -448,6 +455,8 @@
     /* Labels, numbers and notes have a row each, so that the numbers stay level when a label takes two lines. */
     tbody:not(.heading) > tr:not(.below) > .number {
       display: grid;
+      /* A long note must not widen the label. */
+      grid-template-columns: minmax(0, 1fr);
       grid-row: span 3;
       grid-template-rows: subgrid;
       justify-items: start;
@@ -472,6 +481,20 @@
       align-self: end;
       line-height: 1.1;
     }
+    .words > i {
+      display: inline;
+      margin-right: 0.25rem;
+    }
+    /* A single column of words says itself what it is, and every row would repeat it. */
+    table:not(.named) .words > i {
+      display: none;
+    }
+    .chosen {
+      background: var(--lit);
+    }
+  }
+  /* A phone has no room for the further numbers, but a tablet has. */
+  @container table (max-width: 30rem) {
     /* A single number stands beside the name. */
     tbody.single:not(.heading) > tr:not(.below) {
       grid-template-columns: minmax(0, 1fr) fit-content(50%);
@@ -492,17 +515,8 @@
       padding-top: 0;
       text-align: right;
     }
-    .words > i {
-      display: inline;
-      margin-right: 0.25rem;
-    }
-    /* A single column of words says itself what it is, and every row would repeat it. */
-    table:not(.named) .words > i,
     tbody:not(.heading) > tr:not(.below) > .extra {
       display: none;
-    }
-    .chosen {
-      background: var(--lit);
     }
   }
 </style>

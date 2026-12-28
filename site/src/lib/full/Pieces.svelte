@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from "$app/state";
   import type { Piece } from "./links.ts";
+  import { kept } from "./words.ts";
   import { firstInPart, withStats } from "./statlinks.ts";
 
   interface Props {
@@ -12,7 +13,9 @@
   const { pieces, isRow = false }: Props = $props();
   const isFirst = firstInPart();
   const shown = $derived(
-    withStats(pieces, (href) => href !== page.url.pathname && (isRow || isFirst(href))),
+    withStats(pieces, (href) => href !== page.url.pathname && (isRow || isFirst(href))).map(
+      (piece) => ({ ...piece, text: kept(piece.text) }),
+    ),
   );
 </script>
 

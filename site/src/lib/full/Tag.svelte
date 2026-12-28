@@ -1,12 +1,17 @@
 <script lang="ts">
-  /** A word or two that set something apart. Red is only for a crime. */
+  import { ruleUrl } from "./statlinks.ts";
+
+  /** A word or two that set something apart. Red is only for a crime, and leads to what one costs. */
   const { text, isCrime = false }: { text: string; isCrime?: boolean | undefined } = $props();
+  const href = $derived(isCrime ? ruleUrl("bounty") : undefined);
 </script>
 
-<span class="tag" class:crime={isCrime}>{text}</span>
+<svelte:element this={href ? "a" : "span"} {href} class="tag" class:crime={isCrime}>
+  {text}
+</svelte:element>
 
 <style>
-  span {
+  .tag {
     display: inline-block;
     padding: 0.05rem 0.5rem 0.15rem;
     background: var(--panel-raised);
@@ -14,8 +19,12 @@
     font-size: var(--text-small);
     font-weight: 800;
     line-height: 1.3;
+    text-decoration: none;
   }
   .crime {
     background: var(--crimson);
+  }
+  a:hover {
+    color: var(--beam);
   }
 </style>

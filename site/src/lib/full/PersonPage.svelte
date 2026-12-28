@@ -99,7 +99,7 @@
         {href}
         look={look ?? ""}
         value={price ?? (pocket ? pocketOdds(pocket) : null)}
-        unit={price === null ? undefined : money}
+        unit={price === null ? (pocket ? "chance" : undefined) : money}
         lines={use ? [use] : note && note !== said && !versions ? [linked(note, named ?? [])] : []}
         tags={isOnly ? [{ text: "Only here" }] : []}
       >

@@ -24,7 +24,8 @@
 
 <style>
   main {
-    min-height: 60vh;
+    flex: 1;
+    min-width: 0;
   }
   main:focus {
     outline: none;
