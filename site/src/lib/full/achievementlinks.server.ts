@@ -40,13 +40,6 @@ export const medals = () =>
 export const achievementUrl = (address: string): string | undefined =>
   achievements.find((one) => one.address === address)?.href;
 
-/** The achievement that the game gives under this key. A quest names it by that. */
-export function achievementAt(key: string) {
-  const found = achievements.find((one) => one.key === key);
-  if (!found) throw new Error(`nobody has written about the achievement ${key}`);
-  return found;
-}
-
 /** Those with a page of their own. */
 export const withGuides = (told?.all ?? []).flatMap(({ guide, address }) => (guide ? [address] : [])); // prettier-ignore
 

@@ -302,11 +302,6 @@ export class QuestWays {
     return [...this.#cuts, ...this.scene.rules.leftOut];
   }
 
-  /** How many states were looked at and how many are kept, to set the bounds by. */
-  get size(): { readonly looked: number; readonly kept: number } {
-    return { looked: this.#moves.size, kept: this.#runs.size };
-  }
-
   /** The start of the game, before anyone has done anything. */
   begin(): QuestRun {
     return new QuestRun(this.scene.rules).loads();
@@ -799,7 +794,7 @@ export class QuestWays {
           if (result !== null) step(after, result.port, null);
         continue;
       }
-      const useful = node.replies.filter((option) => map.isUseful(node.id, option));
+      const useful = node.replies.filter((option) => map.isUseful(option));
       // Whoever has something else to say can also leave it at that.
       if (useful.length < node.replies.length) go(next.cost, next.value, undefined);
       for (const option of useful) {
@@ -855,7 +850,7 @@ class TalkMap {
     return this.#nodes.has(nodeId);
   }
 
-  isUseful(_: number, reply: Reply): boolean {
+  isUseful(reply: Reply): boolean {
     return this.#useful.has(reply);
   }
 

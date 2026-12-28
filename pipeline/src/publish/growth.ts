@@ -3,9 +3,7 @@ import {
   type Growth,
   growthBy,
   type GrownText,
-  grownTo,
   isDuration,
-  isTooLow,
   type Learned,
   type Scale,
   type Share,
@@ -42,22 +40,6 @@ export function grownText(
   const grows = { scale, numbers };
   return { text: textAt({ text, grows }, (asked) => startShare(loaded, asked)), grows };
 }
-
-/** Whether the character can change a number of a text at all, from the weakest to the strongest one. */
-export function isGrowing(loaded: LoadedSnapshot, { grows }: GrownText): boolean {
-  if (grows === null) return false;
-  const { scale, numbers } = grows;
-  const ends = [
-    { attribute: 1, skill: 1 },
-    { attribute: 10, skill: 100 },
-  ].map((learned) => shareFor(loaded.rules, scale, learned));
-  return numbers.some(
-    (growth) => growth !== null && new Set(ends.map((share) => grownTo(growth, share))).size > 1,
-  );
-}
-/** Whether the item asks for a skill that a new character lacks. */
-export const isBeyondStart = ({ snapshot }: LoadedSnapshot, scale: Scale) =>
-  isTooLow(scale, { attribute: 0, skill: newCharacter(snapshot.balance).speech });
 
 /** What the game wrote about one effect or enchantment for its levels 1 and 10. */
 export interface Written {

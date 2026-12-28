@@ -63,8 +63,6 @@ export const viewOf = (scene: Photo | undefined): Thumb | undefined =>
 /** Someone in a row. Without a figure cut out of its background, they keep their mark. */
 export const figureOf = (kind: "person" | "creature", cutout: Photo | undefined) =>
   cutout && { src: cutout.srcset.split(" ")[0]!, figure: kind };
-export const isView = (look: Look | undefined): boolean =>
-  typeof look === "object" && look.isScene === true;
 /** Something that fills its frame or its sun. In a row beside a map, the mark takes its corner. */
 export const isFilling = (look: Look | undefined): boolean =>
   typeof look === "object" && (look.isScene === true || look.figure !== undefined);

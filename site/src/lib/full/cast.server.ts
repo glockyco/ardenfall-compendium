@@ -5,7 +5,6 @@ import type {
   CreatureDocument,
   Habitat,
   PersonDocument,
-  Version,
 } from "../../../../pipeline/src/publish/document.ts";
 import { isDemo } from "#lib/build.ts";
 import { guards } from "#lib/guide/mechanics.ts";
@@ -76,17 +75,6 @@ export function castUrl(page: CastLink | null): string | undefined {
 export function whoOf(page: CastLink | null | undefined): { who?: string } {
   const person = page?.kind === "person" ? people.get(page.address) : undefined;
   return person && countOf(person) === 1 ? { who: person.address } : {};
-}
-
-/** The pages of everyone who has one of these things, by `kind/address`. */
-export function castUrlsOf(versions: readonly Pick<Version, "sources">[]): Record<string, string> {
-  const pages = versions.flatMap(({ sources }) => sources.flatMap(({ page }) => page ?? []));
-  return Object.fromEntries(
-    pages.flatMap((page) => {
-      const url = castUrl(page);
-      return url ? [[`${page.kind}/${page.address}`, url]] : [];
-    }),
-  );
 }
 
 /**

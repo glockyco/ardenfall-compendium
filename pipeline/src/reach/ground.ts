@@ -589,10 +589,7 @@ class Tiles {
   readonly #starts: Uint32Array;
   readonly #pieces: Uint32Array;
 
-  constructor(
-    corners: Float64Array,
-    private readonly pieceStarts: Uint32Array,
-  ) {
+  constructor(corners: Float64Array, pieceStarts: Uint32Array) {
     let [west, east, south, north] = [Infinity, -Infinity, Infinity, -Infinity];
     for (let at = 0; at < corners.length; at += 3) {
       const [x, z] = [corners[at] ?? 0, corners[at + 2] ?? 0];
