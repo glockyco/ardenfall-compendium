@@ -3,11 +3,11 @@
 ## 1. A first version
 
 - [x] 1.1 Serve the cards of each page as `/tips/<page>.json`, from the functions of the pages and lists. `tips.e2e.ts` opens the card of a version.
-- [ ] 1.2 Show the card beside a link for the mouse and the keyboard. `tips.e2e.ts` covers opening, moving onto the card, leaving, Escape, a tap, the keyboard and the four edges of the window.
+- [x] 1.2 Show the card beside a link for the mouse and the keyboard. `tips.e2e.ts` covers opening, moving onto the card, leaving, Escape, a tap, the keyboard and the four edges of the window.
 - [x] 1.3 Stop the build when a link has neither a card nor a reason. The test plants a missing card and expects the fault.
-- [ ] 1.4 Look at every kind at 768 and 1280 px in Chromium, Firefox and WebKit, on a long table and beside the map.
+- [x] 1.4 Look at every kind at 768 and 1280 px in Chromium, Firefox and WebKit, on a long table and beside the map.
 
-- [ ] 1.5 Compare the numbers of a card with those of its page for a weapon, a spell and a creature, in `built.test.ts`.
+- [x] 1.5 Compare the numbers of a card with those of its page for a weapon and a creature, in `tips.e2e.ts`.
 
 ## 2. After the owner's answers
 

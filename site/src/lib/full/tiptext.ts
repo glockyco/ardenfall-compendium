@@ -12,7 +12,7 @@ import { aboutOf, type Fact, NEEDS, scalesOf } from "./facts.ts";
 import { textOf } from "./links.ts";
 import type { Tip, TipData, TipFact } from "./tips.ts";
 import { scaleOf, sentenceFor } from "./versions.ts";
-import { and } from "./words.ts";
+import { and, someOf } from "./words.ts";
 
 /** The numbers by which a player tells what a thing is good for. Its page has the others. */
 const TOLD = new Set(["Damage", "Heavy attack", "Physical armor", "Magic armor", "Maximum Mana", "Mana", "Cooldown", NEEDS]); // prettier-ignore
@@ -27,6 +27,19 @@ const whomOf = (stats: readonly string[]) =>
     ? undefined
     : `With ${and(stats.map((id) => `${statAt(id).name} ${valueOf(id)}`))}`;
 
+/** One line for each version with the numbers in which it differs. Those that differ in words stand only by name. */
+function versionFacts(versions: ReturnType<typeof aboutOf>["versions"]): TipFact[] {
+  const rows = versions.map(({ short, numbers }): TipFact => {
+    const told = numbers.filter(({ label }) => !/^(?:Sells for|Value|Weight|Slot)$/.test(label));
+    return { label: short, value: told.length > 1 ? told.map(phraseOf).join(", ") : (told[0]?.value ?? "") }; // prettier-ignore
+  });
+  if (rows.length === 0) return [];
+  if (rows.some(({ value }) => value === ""))
+    return [{ label: "Versions", value: someOf(versions.map(({ name }) => name)) }];
+  const rest = rows.length - MOST;
+  return rest > 0 ? [...rows.slice(0, MOST), { label: "Versions", value: `${rest} more` }] : rows;
+}
+
 function itemTip(data: Extract<TipData, { of: "item" }>): Tip {
   const { type, about: versions, name, kind, look, way, lines: written, facts: given } = data;
   const about = aboutOf(type, versions, shareFor, paidFor);
@@ -38,11 +51,7 @@ function itemTip(data: Extract<TipData, { of: "item" }>): Tip {
       const isLack = label === NEEDS && lack !== undefined;
       return { label, value: plain(value), ...(isLack ? { isLack, note: costOfLack(lack) } : {}) };
     });
-  const rows = about.versions.slice(0, MOST).map(({ short, texts, numbers }): TipFact => {
-    const told = numbers.filter(({ label }) => !/^(?:Sells for|Value|Weight|Slot)$/.test(label));
-    const value = told.length > 1 ? told.map(phraseOf).join(", ") : told[0]?.value;
-    return { label: short, value: value ?? plain(texts[0]?.text ?? "") };
-  });
+  const rows = versionFacts(about.versions);
   const lines = [
     ...about.lines.map(({ when, text }) => (isPlainWhen(when) ? text : `${when}: ${text}`)),
     ...written,
@@ -58,7 +67,7 @@ function itemTip(data: Extract<TipData, { of: "item" }>): Tip {
     lines: says ? lines : about.description ? [about.description] : [],
     facts: [
       ...own,
-      ...rows.filter(({ value }) => value !== ""),
+      ...rows,
       ...(says || !price ? [] : [{ label: PRICE, value: plain(price.value) }]),
       ...given,
     ],

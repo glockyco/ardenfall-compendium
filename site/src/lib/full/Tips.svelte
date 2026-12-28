@@ -182,6 +182,9 @@
     document.addEventListener("keydown", key, true);
     window.addEventListener("scroll", scroll, { capture: true, passive: true });
     window.addEventListener("pagehide", press);
+    // Someone with a keyboard can be on a link before the page listens. A mouse that lies on one by chance stays without.
+    const first = linkAt(document.activeElement);
+    if (first?.matches(":focus-visible")) rest(first);
     return () => {
       press();
       document.removeEventListener("pointermove", move);

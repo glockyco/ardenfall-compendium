@@ -6,10 +6,15 @@ const card = (page: Page) => page.getByRole("tooltip");
 /** The links of a page that have a card and stand open. */
 const links = (page: Page) =>
   page.locator('main :is(p, dd) a:is([href^="/items/"], [href^="/people/"], [href^="/places/"]):not([data-tip], [href*="/kinds/"])').filter({ visible: true }); // prettier-ignore
-/** Puts the mouse on a link and leaves it there. */
+/** Puts the mouse on a link and leaves it there until its card is open. A page doesn't listen from its first moment on. */
 async function rest(link: Locator) {
+  const page = link.page();
   await link.scrollIntoViewIfNeeded();
-  await link.hover();
+  await expect(async () => {
+    await page.mouse.move(2, 300);
+    await link.hover();
+    await expect(card(page)).toBeVisible({ timeout: 2000 });
+  }).toPass();
 }
 const boxOf = async (part: Locator) => (await part.boundingBox())!;
 
@@ -36,7 +41,12 @@ test(
 test("a mouse that only crosses a link opens nothing", async ({ page }) => {
   await page.goto(guidePath);
   const link = links(page).first();
-  await link.scrollIntoViewIfNeeded();
+  // The page listens once a card has opened, so a crossing that opens none means something.
+  await rest(link);
+  await page.mouse.move(2, 300);
+  await expect(card(page)).toBeHidden();
+  // The next card would come sooner right after another one.
+  await page.waitForTimeout(400);
   const { x, y, width, height } = await boxOf(link);
   await page.evaluate(() => {
     const tip = document.querySelector("#tip")!;
@@ -103,6 +113,34 @@ test("a link to a version shows that version for the reader's character", async 
   await rest(page.locator(`main a[href="${found!.url}"]`));
   await expect(card(page)).toContainText(found!.name);
   await expect(card(page)).toContainText(`${found!.seconds} seconds`);
+});
+
+test("a card has the numbers of the page that it is about", async ({ page }) => {
+  const { entries } = await (await page.request.get("/search.json")).json();
+  const pages = (entries as [string | null][]).flatMap(([url]) => url ?? []);
+  const isArmed = async (url: string) =>
+    JSON.stringify(await (await page.request.get(`/tips${url}.json`)).json()).includes('"curve":"melee"'); // prettier-ignore
+  let weapon = "";
+  for (const url of pages.filter((each) => /^\/items\/[^/]+$/.test(each)))
+    if (await isArmed(url)) {
+      weapon = url;
+      break;
+    }
+  for (const [url, label] of [
+    [weapon, "Damage"],
+    [pages.find((each) => each.startsWith("/creatures/"))!, "Health"],
+  ] as const) {
+    await page.goto(url);
+    const own = page.locator("main dl > div").filter({ has: page.getByText(label, { exact: true }) }).locator("dd"); // prettier-ignore
+    const number = /\d+/.exec(await own.first().innerText())![0];
+    await page.goto("/about");
+    await page.evaluate((href) => {
+      const link = Object.assign(document.createElement("a"), { href, textContent: "Thing" });
+      document.querySelector("main p")!.append(link);
+    }, url);
+    await rest(page.locator(`main a[href="${url}"]`));
+    await expect(card(page).locator(`dt:text-is("${label}") + dd`)).toContainText(number);
+  }
 });
 
 test("a card stays in the window and off its link at every edge", async ({ page }) => {
