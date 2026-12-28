@@ -19,6 +19,7 @@
   class:wide={isWide}
   class:few={isWide && facts.length < 4}
   class:many={facts.length > 3}
+  class:pair={facts.length === 2}
   class:lone={facts.length === 1}
 >
   {#each facts as { label, href, value, isList, note, isNone, isLack } (label)}
@@ -59,8 +60,14 @@
   .few {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .lone {
+  .lone,
+  .lone.wide {
     grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 40.01rem) {
+    .pair.wide {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .column {
     grid-template-columns: minmax(0, 1fr);
@@ -75,6 +82,7 @@
     margin: 0;
     font-weight: 800;
     line-height: 1.25;
+    text-wrap: balance;
   }
   dd + dd {
     margin-top: var(--space-1);
