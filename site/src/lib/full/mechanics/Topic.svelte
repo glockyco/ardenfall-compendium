@@ -7,6 +7,7 @@
   import Controls from "./Controls.svelte";
   import Casting from "./Casting.svelte";
   import Doses from "./Doses.svelte";
+  import Effects from "./Effects.svelte";
   import Healing from "./Healing.svelte";
   import Hits from "./Hits.svelte";
   import Levels from "./Levels.svelte";
@@ -31,6 +32,7 @@
       {#if id === "controls"}<Controls />
       {:else if id === "healing"}<Healing data={drawings.healing} />
       {:else if id === "fighting"}<Hits data={drawings.hits} />
+      {:else if id === "effects"}<Effects groups={drawings.effects} />
       {:else if id === "armor"}<Armor data={drawings.armor} />
       {:else if id === "spells"}<Casting data={drawings.casting} />
       {:else if id === "potions"}<Doses data={drawings.doses} />
