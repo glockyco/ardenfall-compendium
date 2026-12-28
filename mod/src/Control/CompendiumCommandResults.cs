@@ -18,19 +18,6 @@ public static class CompendiumCommandResults
         object? details = null
     ) => context.PreconditionFailed(code, message, details);
 
-    public static ControlCommandResult<TOutput>? RequiredString<TOutput>(
-        ControlCommandContext<TOutput> context,
-        string? value,
-        string propertyName
-    ) =>
-        string.IsNullOrWhiteSpace(value)
-            ? Validation(
-                context,
-                propertyName + "Required",
-                propertyName + " must be a non-empty string."
-            )
-            : null;
-
     public static ControlCommandResult<TOutput>? RequiredValue<TOutput, TValue>(
         ControlCommandContext<TOutput> context,
         TValue? value,
