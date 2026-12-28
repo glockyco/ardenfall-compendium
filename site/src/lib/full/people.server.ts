@@ -142,8 +142,9 @@ function stockOfAll({ address, sells }: PersonDocument): Shelf[] {
       .toSorted((a, b) => b.own.length - a.own.length)
       .map(({ title, own }) => shelf(title, own)),
     ...added.map(([text, rows]) => {
-      const { short = "" } = laterOf(rows[0]!) ?? {};
-      return shelf(short.replace(/^Quest: (.+)$/, 'After the quest "$1"'), rows, text);
+      const { short, quests } = laterOf(rows[0]!)!;
+      const title = quests.length === 0 ? short : `After the quest "${quests.join(", ")}"`;
+      return shelf(title, rows, text);
     }),
   ];
 }
