@@ -54,7 +54,7 @@ export interface Growing {
   growth: Growth;
   /** Such as `%` or ` s`. */
   unit: string;
-  kind: "damage" | "duration" | "strength";
+  kind: "damage" | "duration" | "knockback" | "strength";
   /** For a potion that gives something back, such as health. */
   isRestored: boolean;
 }
@@ -137,11 +137,11 @@ function growingOf({ facts: { effects } }: Version): Growing | null {
     if (at < 0) continue;
     const after = text.slice(numbers[at]!.index + numbers[at]![0].length);
     const isTime = /^ seconds?\b/.test(after);
-    const isPush = /^ knockback\b/i.test(after);
+    const [, own] = /^ (?:\w+ )?(damage|knockback)\b/i.exec(after) ?? [];
     return {
       growth: grows!.numbers[at]!,
-      unit: isTime ? " s" : isPush ? " knockback" : after.startsWith("%") ? "%" : "",
-      kind: isTime ? "duration" : /^ (?:\w+ )?damage\b/i.test(after) ? "damage" : "strength",
+      unit: isTime ? " s" : after.startsWith("%") ? "%" : "",
+      kind: isTime ? "duration" : ((own?.toLowerCase() as "damage" | "knockback") ?? "strength"),
       isRestored: text.startsWith("Restores"),
     };
   }

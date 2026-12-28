@@ -59,7 +59,7 @@ export function examplesOf(stat: CharacterStat, followers: readonly Follower[]):
 /** More columns don't fit on a phone. */
 const MOST = 3;
 
-const ORDER = ["damage", "duration", "strength"] as const;
+const ORDER = ["damage", "duration", "knockback", "strength"] as const;
 /** The slates or potions that stand for the others, all with the same kind of number. */
 export function grownOf(stat: CharacterStat, followers: readonly Follower[]): Follower[] {
   const own = followers.filter(({ scale: { curve }, growing }) => growing && (curve === "slate" || curve === "potion")); // prettier-ignore
@@ -125,8 +125,8 @@ export function changesOf(
           name: short,
           href: `/items/${address}`,
           isGear: true,
-          // A number without a unit says nothing outside its table.
-          tells: kind === "strength" && !isRestored && unit === "" ? null : instead(short, kind === "damage" ? " damage" : ""), // prettier-ignore
+          // A strength has no unit that a player knows.
+          tells: kind === "strength" && !isRestored ? null : instead(short, kind === "damage" || kind === "knockback" ? ` ${kind}` : ""), // prettier-ignore
           at: (points: number) =>
             `${written(grownTo(growth, shareAt(scale, points)), kind === "duration")}${unit}`,
         };
