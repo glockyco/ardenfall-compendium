@@ -1,7 +1,7 @@
 // Ground that someone keeps to or sees, from above.
 import type { Reach } from "../../../../pipeline/src/publish/document.ts";
 
-export type Ring = readonly (readonly [x: number, y: number])[];
+type Ring = readonly (readonly [x: number, y: number])[];
 
 /** Whether a spot lies on this ground. An outline goes around it in one direction. */
 export function isOn(

@@ -24,8 +24,8 @@ import { and, atPlace, capitalized, isPlain, lower, one, several } from "./words
 import { placePath } from "./placelinks.ts";
 
 /** One thing that an item is for, as a row that the map beside it can show. */
-export type UseRow = WayRow;
-export interface ItemUses {
+type UseRow = WayRow;
+interface ItemUses {
   /** What a fold holds, because it would push the sources away. */
   rest: SourceGroup[];
   /** What a player has to know before anything else, such as that nobody needs it. */

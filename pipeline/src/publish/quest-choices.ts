@@ -26,7 +26,7 @@ import { listed, said, unique } from "./text.ts";
 import { type TradeChange, tradeText } from "./trade.ts";
 import { plainNeed } from "./asks.ts";
 
-export type Talk = Extract<Move["act"], { readonly kind: "talk" }>;
+type Talk = Extract<Move["act"], { readonly kind: "talk" }>;
 
 export interface Alternative {
   readonly move: Move;

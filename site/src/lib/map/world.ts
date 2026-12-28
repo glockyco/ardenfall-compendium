@@ -50,7 +50,7 @@ export interface Scene {
   names: string[];
 }
 
-export interface Ground extends Drawn {
+interface Ground extends Drawn {
   /** The rectangle around the ground and everything that is there, some of it beyond the known ground. */
   whole: Area;
 }

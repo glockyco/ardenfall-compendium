@@ -250,7 +250,7 @@ function withCreature(loaded: LoadedSnapshot, { casts }: Spell, text: string): s
 }
 
 /** The game multiplies the slots that scale, so a value counts that reads one of them. */
-export function growsWithSkill({
+function growsWithSkill({
   slots,
   casts,
 }: Pick<Spell, "slots"> & { readonly casts: readonly unknown[] }): boolean {

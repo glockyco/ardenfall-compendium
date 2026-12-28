@@ -29,7 +29,7 @@ import { sha256, writeRecord } from "./record";
 import { drawSheets } from "./sheet";
 
 /** The picture of one subject, or the reason why there is none. */
-export type ModelEntry = { subject: Subject } & (ModelPicture | { failure: string });
+type ModelEntry = { subject: Subject } & (ModelPicture | { failure: string });
 
 export interface ModelPicture extends Rendered {
   /** Below the folder of the run. Subjects that consist of the same model share one file. */
@@ -42,14 +42,14 @@ export interface ModelPicture extends Rendered {
 }
 
 /** Which build the models come from and how they were drawn. It lies beside the pictures. */
-export interface ModelRecord {
+interface ModelRecord {
   game: Game;
   build: BuildIdentity;
   setup: Setup;
   models: ModelEntry[];
 }
 
-export const MODELS = "models.json";
+const MODELS = "models.json";
 
 export interface RenderOptions extends SessionOptions {
   /** The game that the list is for. */

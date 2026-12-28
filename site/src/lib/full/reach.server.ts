@@ -25,7 +25,7 @@ const listed = (names: readonly Piece[]): Piece[] =>
   ]);
 
 /** One strength of a spell or an item, with what it says of its effect. */
-export interface Reaching {
+interface Reaching {
   readonly name: string;
   readonly texts: readonly string[];
 }

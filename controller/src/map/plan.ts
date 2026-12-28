@@ -2,7 +2,7 @@ import type { Game } from "../../../pipeline/src/snapshot/identity";
 import { onlyKeys, requireList, requireNumber, requireRecord, requireString } from "../values";
 
 /** Something above the ground that the map has to show, such as an arch or the roof of a cave. */
-export interface HiddenObject {
+interface HiddenObject {
   /** A part of the object's name. */
   name: string;
   /** West, east, south and north of the area that holds its middle. Null for everywhere. */

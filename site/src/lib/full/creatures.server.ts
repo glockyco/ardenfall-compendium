@@ -42,7 +42,7 @@ const formsOf = ({ forms }: CreatureDocument): readonly Form[] => {
   return sturdy.length > 0 ? sturdy : forms;
 };
 const hitOf = ({ damage }: AttackRow) => damage ?? 0;
-export const hardestHit = (creature: CreatureDocument) =>
+const hardestHit = (creature: CreatureDocument) =>
   most([0, ...formsOf(creature).flatMap(({ attacks }) => attacks.map(hitOf))]);
 export const levelsOf = ({ places, forms }: CreatureDocument) => {
   const levels = [...places.flatMap(({ level }) => [level.from, level.to]), ...forms.map(({ level }) => level)]; // prettier-ignore
@@ -52,7 +52,7 @@ export const levelText = (creature: CreatureDocument) => {
   const { from, to } = levelsOf(creature);
   return from === to ? `${from}` : `${from} to ${to}`;
 };
-export const healthText = (creature: CreatureDocument) =>
+const healthText = (creature: CreatureDocument) =>
   range(formsOf(creature).map(({ health }) => health));
 
 /** The resistances of all its forms, in shares from 0 to 1. A negative one is a weakness. */
@@ -66,7 +66,7 @@ function resistancesOf(creature: CreatureDocument) {
 }
 const percent = (share: number) => `${Math.round(Math.abs(share) * 100)}%`;
 
-export interface Glance {
+interface Glance {
   label: string;
   value: string;
   note?: string;
@@ -239,7 +239,7 @@ const STOPPED: Record<AttackRow["kind"], string> = {
   Waking: "the blow when it wakes",
 };
 
-export interface Attack {
+interface Attack {
   name: string;
   damage: string | null;
   notes: string;
@@ -292,7 +292,7 @@ const NAMES: Record<AttackRow["kind"], string> = {
   Waking: "Waking up",
 };
 
-export interface Drop {
+interface Drop {
   name: string;
   href: string;
   look?: Look;
@@ -335,7 +335,7 @@ export function dropsAt({ drops, dropsAt: all }: CreatureDocument, place: PlaceL
   return own ? listed(own.drops, own.count) : listed(drops, null);
 }
 /** The same drops of several places once, with the places. */
-export interface DropGroup {
+interface DropGroup {
   places: Piece[];
   drops: Drop[];
 }

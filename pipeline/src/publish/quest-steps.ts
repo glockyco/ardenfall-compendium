@@ -28,7 +28,7 @@ export interface Task {
 }
 
 /** A task of the journal. */
-export interface Titled {
+interface Titled {
   readonly key: string;
   readonly title: string;
   readonly optional: boolean;

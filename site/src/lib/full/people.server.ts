@@ -159,7 +159,7 @@ function wareOf(row: CastItem): Ware {
   };
 }
 
-export interface QuestRole {
+interface QuestRole {
   name: string;
   href?: string;
   look?: Look;

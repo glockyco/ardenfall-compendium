@@ -267,7 +267,7 @@ export interface DayPart {
   rows: PlaceRow[];
 }
 /** Where someone is by day, for a mark that a player can walk to. */
-export function bySpot(address: string): RowSpot[] {
+function bySpot(address: string): RowSpot[] {
   const person = people.get(address);
   const part = person?.day?.parts.find(({ from, to }) => from <= 9 && to > 9);
   const spots = part?.spot ? [part.spot] : (person?.places.filter(isSure).flatMap((home) => home.spots) ?? []); // prettier-ignore

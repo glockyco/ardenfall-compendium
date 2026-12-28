@@ -80,7 +80,7 @@ export interface Filter {
   label: string;
   options: string[];
 }
-export interface Sort {
+interface Sort {
   /** A column, `name` or `source`. */
   by: string;
   down: boolean;
@@ -102,7 +102,7 @@ function onceLearned({ cells }: Row, asks: Scale, shareFor: ShareFor): string | 
   return grows.length === 0 || at() === at(asks.minimum) ? null : `${at(asks.minimum)} with skill ${asks.minimum}`; // prettier-ignore
 }
 /** The part of a number that a character reaches, or that they would reach with a skill at another level. */
-export type ShareFor = (scale: Scale, skill?: number) => Share;
+type ShareFor = (scale: Scale, skill?: number) => Share;
 
 /** `isLow` tells whether the character lacks what a scale asks for. */
 export function countedFor(

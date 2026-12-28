@@ -1,7 +1,7 @@
 import { copyFile, mkdir, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
-export interface DeployOptions {
+interface DeployOptions {
   hotReplOutDir: string;
   ardenfallModOutDir: string;
   pluginsDir: string;
@@ -10,7 +10,7 @@ export interface DeployOptions {
   port: number;
 }
 
-export interface DeployResult {
+interface DeployResult {
   copied: string[];
 }
 

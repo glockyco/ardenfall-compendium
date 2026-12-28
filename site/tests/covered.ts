@@ -4,7 +4,7 @@ import type { Page } from "@playwright/test";
  * Lists the texts in the window that something else is painted over, such as a brush edge, the footer or a
  * picture. It runs in the page. Paint order decides, so a text that lies on a brush stroke is fine.
  */
-export function coveredTexts(): string[] {
+function coveredTexts(): string[] {
   const style = document.createElement("style");
   // Decoration lets clicks through. For this check it has to answer like everything else.
   style.textContent = "*, *::before, *::after { pointer-events: auto !important }";

@@ -5,7 +5,7 @@ import { pairsWithin } from "./spread.ts";
 const SIDE_BY_SIDE = 3;
 
 /** Several marks of one kind that stand for each other. */
-export interface Heap<M> {
+interface Heap<M> {
   /** The one whose spot the heap keeps, so that it stands where something is. */
   readonly at: M;
   readonly all: readonly M[];

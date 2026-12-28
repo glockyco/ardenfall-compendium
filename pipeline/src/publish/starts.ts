@@ -6,7 +6,7 @@ import { together } from "./gate.ts";
 import { needsOf, type Speaker, type Step, type Story, stepsOf } from "./stories.ts";
 
 /** A conversation that starts a quest. */
-export interface Start {
+interface Start {
   readonly speaker: Speaker;
   readonly needs: readonly Ask[];
   /** Set when we don't know whether it ever happens. */

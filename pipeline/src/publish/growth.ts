@@ -15,15 +15,11 @@ import type { LoadedSnapshot } from "../snapshot/load.ts";
 export const NUMBER = /\d+(?:\.\d+)?/g;
 
 /** What a new character makes of a number. All attributes and all skills of one are alike. */
-export function startShare({ snapshot: { balance }, rules }: LoadedSnapshot, scale: Scale): Share {
+function startShare({ snapshot: { balance }, rules }: LoadedSnapshot, scale: Scale): Share {
   const { charisma, speech } = newCharacter(balance);
   return shareFor(rules, scale, { attribute: charisma, skill: speech });
 }
-export function shareFor(
-  { strength }: LoadedSnapshot["rules"],
-  scale: Scale,
-  learned: Learned,
-): Share {
+function shareFor({ strength }: LoadedSnapshot["rules"], scale: Scale, learned: Learned): Share {
   const curve = strength.curve(scale.curve);
   if (curve === null) throw new Error(`This game has no rule for ${scale.curve}.`);
   return shareOf(curve, scale, learned);
@@ -42,7 +38,7 @@ export function grownText(
 }
 
 /** What the game wrote about one effect or enchantment for its levels 1 and 10. */
-export interface Written {
+interface Written {
   readonly low: string;
   readonly high: string;
   /** The strengths that can stand behind a number, by the slots of the item. */
@@ -50,7 +46,7 @@ export interface Written {
   /** Whether the character weakens it by the share that strengthens other things. */
   readonly isInverse?: boolean;
 }
-export interface Strength {
+interface Strength {
   readonly level: number;
   /** Whether it follows the character. */
   readonly isScaled: boolean;

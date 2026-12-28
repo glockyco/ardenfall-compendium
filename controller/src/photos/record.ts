@@ -5,7 +5,7 @@ import type { Light, Taken } from "./judge";
 import type { Shot } from "./shot-list";
 
 /** One entry of a run: a picture, or the reason why there is none. */
-export type Entry = { shot: Shot } & (Picture | { failure: string });
+type Entry = { shot: Shot } & (Picture | { failure: string });
 
 export interface Picture {
   file: string;

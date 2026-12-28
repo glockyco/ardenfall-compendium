@@ -34,7 +34,7 @@ export interface PhotoOptions extends SessionOptions {
   measure?: () => Promise<Footprint>;
 }
 
-export interface PhotoRun {
+interface PhotoRun {
   folder: string;
   good: number;
   withProblems: number;

@@ -8,12 +8,12 @@ import {
   requireStrings,
 } from "../values";
 
-export type Point = readonly [number, number, number];
+type Point = readonly [number, number, number];
 
 /** The two games. Their pictures never share a folder. */
 
 /** What the picture has to show. Without a character it is the place around the point. */
-export interface Subject {
+interface Subject {
   character: string | null;
   /** Someone placed in the world, by the id in the snapshot. Null for the nearest one of the name. */
   id: string | null;
@@ -23,7 +23,7 @@ export interface Subject {
   head: boolean;
 }
 
-export interface Around {
+interface Around {
   /** The game takes the best of several. */
   angles: readonly number[];
   /** Null for the distance from which the subject fills the picture. */
@@ -63,7 +63,7 @@ export interface Shot {
 }
 
 /** Many small pictures of one subject, from each angle at each distance and height, with each turn. */
-export interface Scout {
+interface Scout {
   shot: Omit<Shot, "position" | "look" | "around">;
   angles: readonly number[];
   distances: readonly (number | null)[];
@@ -73,7 +73,7 @@ export interface Scout {
   aboveGround: number | null;
 }
 
-export interface ShotList {
+interface ShotList {
   game: Game;
   shots: Shot[];
   scouts: Scout[];

@@ -15,7 +15,7 @@ const pronoun = ({ gender }: Pick<PersonDocument, "gender">) =>
   gender === "Male" ? "He" : gender === "Female" ? "She" : null;
 
 /** When something is there, if it isn't always. */
-export function whenHere(conditions: readonly Condition[], page: CastLink | null): string | null {
+function whenHere(conditions: readonly Condition[], page: CastLink | null): string | null {
   const appears = conditions.find((one) => one.kind === "appears");
   if (appears) {
     const { hours, share, text } = appears;

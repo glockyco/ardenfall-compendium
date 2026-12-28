@@ -51,8 +51,7 @@ export function placeAt(address: string): PlaceDocument {
   if (!document) throw new Error(`there is no place "${address}"`);
   return document;
 }
-export const titleOf = ({ name, addition }: PlaceDocument) =>
-  addition ? `${name} ${addition}` : name;
+const titleOf = ({ name, addition }: PlaceDocument) => (addition ? `${name} ${addition}` : name);
 /** The name of a place as a link says it, with what sets it apart from its namesakes. */
 const nameOf = ({ name, address }: PlaceLink) => {
   const place = placeAt(address);
@@ -544,7 +543,7 @@ function placeRows({ places: within }: PlaceDocument): Draft[] {
 }
 
 /** Everything on the page of a place, the most useful first. */
-export function partsOf(place: PlaceDocument): Part[] {
+function partsOf(place: PlaceDocument): Part[] {
   const isInside = place.type === "Interior";
   const part = (id: string, title: string, kind: string, rows: Draft[]): Part => ({
     id,

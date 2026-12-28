@@ -53,7 +53,7 @@ export interface Setup {
 }
 
 /** Turns the picture of a model clockwise. The same mesh can stand right in another view. */
-export interface Turn {
+interface Turn {
   /** How the name of its mesh begins. */
   mesh: string;
   view: keyof Setup["views"];

@@ -25,18 +25,18 @@ import { reachOf } from "./reach.server.ts";
 import { placeNamed, wayBy, wayTo } from "./named.server.ts";
 
 /** The things that cast spells, in the order in which a page shows them, with what sets each apart. */
-export const tools = [
+const tools = [
   { id: "slates", word: "Slate", title: "Slates" },
   { id: "scrolls", word: "Scroll", title: "Scrolls" },
   { id: "staves", word: "Stave", title: "Staves" },
   { id: "others", word: "", title: "Other things" },
 ] as const;
-export type ToolId = (typeof tools)[number]["id"];
+type ToolId = (typeof tools)[number]["id"];
 const toolOf = ({ type }: Casting) => tools.find(({ word }) => type.endsWith(word))!;
 
-export const titleOf = ({ name, addition }: Pick<SpellDocument, "name" | "addition">) =>
+const titleOf = ({ name, addition }: Pick<SpellDocument, "name" | "addition">) =>
   addition ? `${name} (${addition})` : name;
-export const schoolId = (skill: string | null) => (skill ?? "other").toLowerCase().replaceAll(/[^a-z]+/g, "-"); // prettier-ignore
+const schoolId = (skill: string | null) => (skill ?? "other").toLowerCase().replaceAll(/[^a-z]+/g, "-"); // prettier-ignore
 
 /** Those that a player can get. A spell without any shows what is known of the others. */
 const shownOf = ({ castings }: SpellDocument) => {
@@ -71,7 +71,7 @@ const symbolOf = (casting: Casting | undefined) => {
   const icon = items.get(casting?.item.address ?? "")?.icon;
   return icon ? iconUrl(icon) : undefined;
 };
-export const iconOfSpell = ({ icon, castings }: SpellDocument) =>
+const iconOfSpell = ({ icon, castings }: SpellDocument) =>
   icon ? iconUrl(icon) : symbolOf(castings[0]);
 
 const STRENGTHS = ["Lesser", "Standard", "Greater", "Supreme"];
@@ -97,7 +97,7 @@ export interface Strength {
   way: readonly Piece[];
   sources: VersionSources;
 }
-export interface ToolPart {
+interface ToolPart {
   id: ToolId;
   title: string;
   sure: Strength[];

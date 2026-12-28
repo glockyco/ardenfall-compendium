@@ -20,7 +20,7 @@ export interface Check {
   thing: string;
 }
 /** What the browser needs to say what points bring. */
-export type Row = Pick<StatView, "stat" | "followers" | "locks"> & { checks: readonly Check[] };
+type Row = Pick<StatView, "stat" | "followers" | "locks"> & { checks: readonly Check[] };
 type Rules = Pick<CharacterDocument, "most" | "curves">;
 type ShareAt = (scale: Scale, points: number) => Share;
 

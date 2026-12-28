@@ -14,7 +14,7 @@ const KEY = "character";
 const own = $state<Record<string, number>>({});
 
 /** A race with the points that it brings, by the id of the skill. */
-export interface Race {
+interface Race {
   address: string;
   skills: Record<string, number>;
 }

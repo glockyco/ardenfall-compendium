@@ -29,7 +29,7 @@ export const sameWords: ReadonlyMap<string, string> = new Map([
 export const compounds: ReadonlySet<string> = new Set(["bow", "sword", "axe"]);
 
 /** What the search leads to besides the pages of the documents. */
-export interface Listed {
+interface Listed {
   name: string;
   href: string;
   /** What the result says below its name. */

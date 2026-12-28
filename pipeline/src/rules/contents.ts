@@ -15,7 +15,7 @@ export type Carried =
   | { readonly lists: readonly CountedRef[]; readonly always: readonly CountedRef[] };
 
 export type Amount = Pick<Odds, "chance" | "min" | "least" | "max">;
-export type Amounts = ReadonlyMap<string, Amount>;
+type Amounts = ReadonlyMap<string, Amount>;
 
 /** What containers, people and shops can hold. */
 export class Contents {

@@ -47,14 +47,14 @@ export interface Finds {
 }
 
 /** A place in an interior. */
-export interface Inside {
+interface Inside {
   inside: string;
   x: number;
   y: number;
   height: number;
 }
 /** A part inside a part. */
-export interface Section {
+interface Section {
   title: string;
   /** A stop on the way through a cave. It gets the number of its part and a letter. */
   spot?: Inside;

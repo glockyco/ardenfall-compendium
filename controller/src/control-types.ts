@@ -1,4 +1,4 @@
-export interface ControlError {
+interface ControlError {
   kind: string;
   code: string;
   message: string;
@@ -31,7 +31,7 @@ export interface CommandAccepted {
   state: string;
 }
 
-export interface JobStatus {
+interface JobStatus {
   jobId: string;
   state: string;
   progress?: unknown;

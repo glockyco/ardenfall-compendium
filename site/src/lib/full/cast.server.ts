@@ -113,7 +113,7 @@ export function lookOf(address: string | null): Look | undefined {
 
 const placeCalled = new Map([...placeDocuments].map(([address, { name }]) => [name, address]));
 /** The names of the places where someone is, for a text that names them, and of those that they are near or north of. */
-export const placeNames = (places: readonly Habitat[]) =>
+const placeNames = (places: readonly Habitat[]) =>
   [
     ...new Set(
       places.flatMap(({ place: { name, address } }) => [

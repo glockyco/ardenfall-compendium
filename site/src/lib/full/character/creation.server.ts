@@ -99,7 +99,7 @@ export function rowOf(reward: Reward): RewardRow {
 }
 
 /** The points for the attributes of a new character, and the most that anything asks of one of them. */
-export function pointsView() {
+function pointsView() {
   const { attributeBase: base, attributePoints: count, openings } = creation;
   const isAttribute = (id: string) => character.stats.some((stat) => stat.id === id && stat.isAttribute); // prettier-ignore
   const asked = openings.filter(({ stat }) => isAttribute(stat)).map(({ points }) => points);

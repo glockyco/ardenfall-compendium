@@ -63,7 +63,7 @@ const rewardOf = ({ text, item, standing }: QuestReward): Reward => {
 };
 
 /** Something to say or do, with what it needs. */
-export interface QuestDeed {
+interface QuestDeed {
   label: string;
   isKill: boolean;
   /** What to say before it. */
@@ -249,7 +249,7 @@ const optionOf = (option: Option): QuestOption => ({
 });
 
 /** What someone gives only after the end. */
-export interface QuestPayment {
+interface QuestPayment {
   /** Who gives it, where they are, and after which replies. */
   lines: Piece[][];
   /** What to ask for it. Empty when nobody has to ask. */

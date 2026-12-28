@@ -25,10 +25,10 @@ export interface SessionOptions extends WaitOptions {
 }
 
 /** What to do with an export that a crash left unfinished. Without either, a new one refuses to start. */
-export type Unfinished = "resume" | "discard";
+type Unfinished = "resume" | "discard";
 
 /** One cell to test the crossings in before the walk through all cells. */
-export interface Trial {
+interface Trial {
   /** The name of its scene. */
   cell: string;
   /** X, Y and Z of a point. The log lists the tested spots around it. */
@@ -41,7 +41,7 @@ export interface ExportOptions extends SessionOptions {
   validate?: (folder: string) => Promise<void>;
 }
 
-export type Kind = ControlCommandDescriptor["kind"];
+type Kind = ControlCommandDescriptor["kind"];
 
 export const SHARED_COMMANDS: readonly (readonly [string, Kind])[] = [
   ["compendium.preflight", "sync"],

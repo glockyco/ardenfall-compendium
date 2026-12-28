@@ -43,7 +43,7 @@ export type TopicId =
   | "levels"
   | "night"
   | "sneaking";
-export interface Topic {
+interface Topic {
   id: TopicId;
   title: string;
   /** What a player should do or know first. */

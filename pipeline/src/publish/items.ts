@@ -45,7 +45,7 @@ export interface PublishedItems {
   readonly missing: readonly Missing[];
 }
 
-export interface Missing {
+interface Missing {
   readonly name: string;
   readonly where: string;
   readonly reason: string;

@@ -4,7 +4,7 @@ import { pairsWithin, spread } from "./spread.ts";
 /** So many marks take too long to part in every frame of a zoom. */
 const MANY = 600;
 
-export interface Parting {
+interface Parting {
   /** How far each mark stands from its spot, in pixels to the right and down. */
   readonly shifts: readonly (readonly [right: number, down: number])[];
   /** The size of the marks compared with a single one. */

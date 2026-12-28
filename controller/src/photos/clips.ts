@@ -4,13 +4,13 @@ import type { BuildIdentity } from "../../../pipeline/src/snapshot/identity";
 import { isRecord, requireString } from "../values";
 
 /** What was filmed of spells, from which build. It lies beside the stills and clips. */
-export const CLIPS = "clips.json";
+const CLIPS = "clips.json";
 
-export interface FilmedFile {
+interface FilmedFile {
   file: string;
   sha256: string;
 }
-export interface FilmedSpell {
+interface FilmedSpell {
   /** The address of the spell's page. */
   address: string;
   still: FilmedFile;

@@ -31,7 +31,7 @@ export interface Clip {
 export const isLong = ({ width, height }: Photo): boolean =>
   Math.min(width, height) / Math.max(width, height) < 0.3;
 /** A picture as a row shows it: the smallest file, and whether the thing has to lie across. */
-export interface Thumb {
+interface Thumb {
   src: string;
   /** It lies across its sun, this much brighter. */
   across?: number;

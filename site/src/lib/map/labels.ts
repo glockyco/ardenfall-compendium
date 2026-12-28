@@ -27,7 +27,7 @@ export function visibilityAt(
   return Math.max(0, Math.min(1, room / 20));
 }
 
-export interface Label {
+interface Label {
   id: string;
   /** The middle of the mark. */
   x: number;
@@ -40,7 +40,7 @@ export interface Label {
 }
 
 /** The room between a mark and its name. */
-export const gap = 4;
+const gap = 4;
 /** Names and marks keep this distance from each other. */
 const clear = 3;
 

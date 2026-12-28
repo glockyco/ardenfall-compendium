@@ -38,7 +38,7 @@ function kindOf({ gameClass }: Attack): AttackRow["kind"] | null {
   return kind;
 }
 
-export interface FightContext {
+interface FightContext {
   readonly loaded: LoadedSnapshot;
   readonly link: (itemId: string) => Link | null;
 }
@@ -109,7 +109,7 @@ function toldApart(form: Form, same: readonly Form[]): string {
 }
 
 /** What a character is like at one level, whoever brings it into the world. */
-export function formAt(
+function formAt(
   { loaded, link }: FightContext,
   characterId: string,
   facts: CharacterFacts,

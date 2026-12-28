@@ -9,7 +9,7 @@ export interface Drawn {
 }
 
 /** A chance to find something in one spot. */
-export interface Odd {
+interface Odd {
   readonly chance: number;
   /** Null when no draw decides whether the spot is there. */
   readonly drawn: Drawn | null;

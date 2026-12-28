@@ -71,7 +71,7 @@ const promisesTooMuch = (row: string) => {
 };
 
 type Check = (page: Page, path: string) => string[];
-export const checks: Record<string, Check> = {
+const checks: Record<string, Check> = {
   /** The rows of a list have their ids as keys, and in the browser two equal keys take the whole page away. */
   "has an id twice": ({ ids }) => ids.filter((id, at) => ids.indexOf(id) !== at),
 

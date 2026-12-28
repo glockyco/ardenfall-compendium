@@ -2,7 +2,7 @@
 // the quest is `pipeline/guides/between-a-rock-and-a-hard-place.md`, whose anchors the ids are.
 import type { Pin, Tone } from "../map/pins.ts";
 
-export const pins: Pin[] = [
+const pins: Pin[] = [
   {
     id: "iago",
     label: "1",
@@ -92,7 +92,7 @@ export function toneOf(id: string): Tone {
   return pin.tone;
 }
 
-export interface Ending {
+interface Ending {
   id: string;
   /** The place to go for it. */
   pin: string;

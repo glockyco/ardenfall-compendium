@@ -26,7 +26,7 @@ import { withQuests } from "./services.server.ts";
 import { and, atPlace, capitalized } from "./words.ts";
 
 /** Someone in a row of small faces. */
-export interface Face {
+interface Face {
   name: string;
   href: string;
   picture?: Photo;
