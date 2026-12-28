@@ -20,6 +20,14 @@ This repository builds a map and reference for players of Ardenfall. [`ROADMAP.m
 - Export from the accepted build of the main game or from the released Demo. The controller and `bun run snapshot:check` refuse everything else. The roadmap says what the public site may show from the Demo [before the game's release](ROADMAP.md#before-the-release-on-25-january-2027).
 - The repository is private until the release of the game and becomes public then, with its history. Until then, keep everything learned from the closed beta or Alpha builds out of tracked files, commit messages and pull requests. Players report mistakes in `glockyco/ardenfall-compendium-feedback`, which is public. Facts from the released Demo are fine. Put the rest in `spikes/`, which Git ignores.
 
+## Tests
+
+- Before you add a test, name the fault that a reader would meet and see the test fail with it. Leave the test out when another one or the type check already fails.
+- Test at the lowest level that shows the fault: a rule with invented rows, a text in the built file, and in a browser only what needs scripts, layout or a map.
+- Take the expected value from the document, never from today's sentence. Take examples from invented documents, and use the Demo only for what holds on every page.
+- Test a shared part once, not on each page or at each width that uses it.
+- When a test fails, find out why before you change it. A time limit can hide a fault. When the test was wrong, repair its cause or delete it instead of adding an exception.
+
 ## Records
 
 - Larger work gets a proposal and a task list in `openspec/changes/`, without specifications (`skill://openspec`). Test the behavior that has to stay, and explain a trap in the game's data in a comment beside the code that handles it.
