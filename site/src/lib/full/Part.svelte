@@ -35,7 +35,12 @@
 {#if held && own}
   <!-- The address leads to the part. A browser would look for a held heading where it is held. -->
   <section class="h2 held" id={name} aria-labelledby="{name}-heading">
-    <div class="heading" class:now={held.current === id} class:long={title.length > 24}>
+    <div
+      class="heading"
+      class:now={held.current === id}
+      class:past={held.past === id}
+      class:long={title.length > 24}
+    >
       {#if own.art}<span class="art"><MenuArt art={own.art} sizes="2.5rem" /></span>{/if}
       {@render heading(`${name}-heading`)}
       {@render mark?.()}
@@ -107,6 +112,9 @@
     /* The rough edge of the header hangs over it. */
     padding: 1rem 1rem 0.375rem;
     background: var(--ground);
+  }
+  .past {
+    position: static;
   }
   .heading > :global(h2) {
     font-size: var(--title-part);

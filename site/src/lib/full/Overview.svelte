@@ -13,11 +13,24 @@
 
   function follow() {
     const edge = document.querySelector("header")!.getBoundingClientRect().bottom + 2;
-    held.current = parts.findLast(({ id }) => {
+    const reached = parts.findLast(({ id }) => {
       const box = document.getElementById(id)?.getBoundingClientRect();
       return box && box.top <= edge && box.bottom > edge;
     })?.id;
-    held.read = endOf(parts.map(({ id }) => id)) ?? held.current;
+    const last = endOf(parts.map(({ id }) => id));
+    held.past = last !== reached && last && reached && leftOf(reached) < 64 ? reached : undefined;
+    held.current = held.past ? last : reached;
+    held.read = last ?? reached;
+  }
+  /** How much of a part still stands below its heading. */
+  function leftOf(id: string) {
+    const part = document.getElementById(id)!;
+    const heading = part.querySelector<HTMLElement>(":scope > .heading")!;
+    return (
+      part.getBoundingClientRect().bottom -
+      document.querySelector("header")!.getBoundingClientRect().bottom -
+      heading.offsetHeight
+    );
   }
   onMount(follow);
   function opening(event: ToggleEvent) {

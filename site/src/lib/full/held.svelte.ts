@@ -18,6 +18,8 @@ class Held {
   current = $state<string>();
   /** The part that the overview marks. A short last part never reaches the header. */
   read = $state<string>();
+  /** The part that the reader has all but left at the end of the page. Its heading stays no longer. */
+  past = $state<string>();
   readonly parts: () => readonly HeldPart[];
   /** What a screen reader hears at the button of a heading. */
   readonly label: string;
