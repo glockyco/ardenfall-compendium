@@ -678,7 +678,7 @@ function thingsAt(home: NonNullable<PersonDocument["home"]>): Piece[] {
       : [],
   );
 }
-/** Such as `Opens his house, where the Food Store Key lies.` */
+/** Such as `Opens his house, where you can find the Food Store Key.` */
 function usesOf({ home, gender }: PersonDocument, { item }: CastItem): Piece[] {
   const opens = items.get(item.address ?? "")?.uses.opens ?? [];
   if (opens.length === 0) return [];
@@ -686,9 +686,9 @@ function usesOf({ home, gender }: PersonDocument, { item }: CastItem): Piece[] {
     const whose = gender === "Male" ? "his" : gender === "Female" ? "her" : "their";
     const things = thingsAt(home);
     return [
-      { text: `Opens ${whose} house${things.length > 0 ? ", where the " : "."}` },
+      { text: `Opens ${whose} house${things.length > 0 ? ", where you can find the " : "."}` },
       ...things.flatMap((thing, at) => [...(at > 0 ? [{ text: at === things.length - 1 ? " and the " : ", the " }] : []), thing]), // prettier-ignore
-      ...(things.length > 0 ? [{ text: things.length > 1 ? " lie." : " lies." }] : []),
+      ...(things.length > 0 ? [{ text: "." }] : []),
     ];
   }
   const doors = [...new Set(opens.map(({ name, place }) => `${name === "Door" ? "a door" : name} ${atPlace(place.name)}`))]; // prettier-ignore
