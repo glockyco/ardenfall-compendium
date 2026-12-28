@@ -1,7 +1,8 @@
 import { expect, test } from "bun:test";
 import { growthBy } from "../../pipeline/src/rules/scaling.ts";
 import { scaleIn } from "../src/lib/full/character/steps.ts";
-import { fixedText, spellText } from "../src/lib/full/spelltext.ts";
+import { numbersOf, withNumbers } from "../src/lib/full/effects.ts";
+import { countedText, fixedText, spellText } from "../src/lib/full/spelltext.ts";
 
 test("a hit and what follows it stand in one sentence about what flies", () => {
   expect(
@@ -58,4 +59,31 @@ test("a number that rounding keeps the same for everyone follows nothing, and it
   expect(scaleIn(effect(1, null))).toEqual(scale);
   expect(fixedText([effect(1, "up").text])).toBe("Raises your Luck by 1 for 60 seconds.");
   expect(fixedText(["Casts a ball of glue."])).toBeNull();
+});
+
+test("a list says a number once, in the sentence that it belongs to", () => {
+  expect(countedText(["Casts Glue on you.", "Makes you 3.9% less detectable for 4 seconds."])).toBe(
+    "Makes you 3.9% harder to see for 4 s.",
+  );
+  const cloak = "Increases Stealth by 5 and Muffles Footsteps by 30% during Rainy weather.";
+  expect(countedText(["Glue drips from the sky.", cloak])).toBe(
+    "In rainy weather, +5 Stealth and 30% quieter footsteps.",
+  );
+  expect(countedText(["Forces the target to leave combat for 3 seconds."])).toBeNull();
+});
+
+test("the numbers of a spell stand behind what it does, and its seconds end the line", () => {
+  const lineFor = (does: string, effects: string[]) => withNumbers(does, numbersOf([effects], [effects])![0]!); // prettier-ignore
+  const wind = ["Summons winds to blow targets away.", "Applies 1336 Knockback on Touch."];
+  expect(lineFor("Summons winds that blow targets away.", wind)).toBe(
+    "Summons winds that blow targets away, 1,336 knockback",
+  );
+  const calm = ["Forces the target to leave combat for 3 seconds."];
+  expect(lineFor("Makes a target stop fighting.", calm)).toBe(
+    "Makes a target stop fighting for 3 s",
+  );
+  const both = ["Raises the relationship of the target by 39 for 19 seconds."];
+  expect(lineFor("A target likes you more.", both)).toBe(
+    "A target likes you more, +39 relationship, for 19 s",
+  );
 });

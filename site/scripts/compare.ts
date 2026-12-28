@@ -34,7 +34,7 @@ async function pagesFor(documents: string): Promise<string[]> {
 }
 
 /** What a page brings along in the script that starts it. */
-export function dataOf(html: string): unknown[] {
+function dataOf(html: string): unknown[] {
   const [, data = "[]"] = /^\s*data: (\[.*\]),$/m.exec(html) ?? [];
   // SvelteKit writes it as a program, because JSON can't hold everything.
   const nodes = new Function(`return ${data}`)() as ({ data: unknown } | null)[];

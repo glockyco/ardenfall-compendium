@@ -23,6 +23,9 @@
         "from": 1,
         "to": 1
       },
+      "forms": [
+        "Level 1"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -32,6 +35,7 @@
   "forms": [
     {
       "label": "Level 1",
+      "name": "Mirk",
       "level": 1,
       "health": 242,
       "physicalArmor": null,

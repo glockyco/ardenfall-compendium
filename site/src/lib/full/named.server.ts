@@ -58,7 +58,9 @@ export function wayBy(sources: readonly Source[], version: string | null = null)
   return linked(text, [
     ...(source.from ? (source.kind === "reward" ? questNamed(source.from) : to(source.from, castUrl(source.page))) : []), // prettier-ignore
     ...(source.place ? placeNamed(source.place) : []),
-    ...source.conditions.flatMap((one) => (one.kind === "locked" ? namedIn(one) : [])),
+    ...source.conditions.flatMap((one) =>
+      one.kind === "locked" ? namedIn(one) : one.kind === "way" ? linksOf(one.items) : [],
+    ),
   ]);
 }
 /** The way to a version. */

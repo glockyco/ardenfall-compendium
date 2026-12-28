@@ -159,7 +159,7 @@ export function personOpening(
     return {
       ...facts(limiting, first),
       first: isRole(name)
-        ? `The ${many} people${where} who are called ${name} have no name of their own`
+        ? `${many === "two" ? "Two" : many} people${where} are just called ${name}`
         : `There are ${many} people called ${name}${where}`,
       others: [
         ...(housemates.length > 0 && housemates.length <= MANY ? [homesOf(housemates, count)] : []),

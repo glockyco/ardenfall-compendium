@@ -3,13 +3,20 @@ import { balanceNumber } from "./checks.ts";
 import { roundHalfToEven } from "./rounding.ts";
 import { type Mixed, mixedAt } from "./scaling.ts";
 
-export interface Buyer {
+interface Buyer {
   readonly speech: number;
   readonly charisma: number;
 }
 
-/** With this Charisma `CharacterRelationshipController.GetCharismaModifier` changes no opinion. */
+/** With this Charisma `likedFor` changes no opinion. */
 const NEUTRAL_CHARISMA = 5;
+/** What the Charisma of a player adds to every opinion, as `CharacterRelationshipController.GetCharismaModifier`. */
+export const likedFor = (balance: Balance, charisma: number): number =>
+  Math.round(
+    (balanceNumber(balance, "RPGBalanceLegacy.charismaRelationshipModifier") *
+      (charisma - NEUTRAL_CHARISMA)) /
+      NEUTRAL_CHARISMA,
+  );
 
 const float = Math.fround;
 
@@ -38,7 +45,7 @@ export function buyingPrice(balance: Balance, buyer: Buyer, value: number): numb
 }
 
 /** What a merchant pays, before the value of a thing counts. */
-export interface Paying extends Omit<Mixed, "skill" | "attribute"> {
+interface Paying extends Omit<Mixed, "skill" | "attribute"> {
   /** For each coin of the value, times the result of the rule. */
   readonly pays: number;
   /** The part of that for things that they don't deal in. */

@@ -46,6 +46,7 @@
     line,
     tool,
     way,
+    more,
     casts,
     mana,
     skill,
@@ -60,7 +61,7 @@
         { text: linked(effectOf(casts, line, shareFor).text, summonedBy(casts)) },
         `${mana.spent}`,
         { text: skill === null ? "None" : `${skill}`, isLack: isLacking(school, skill) },
-        { text: [{ text: tool.name, href: tool.href }, { text: ": " }, ...way] },
+        { text: [{ text: tool.name, href: tool.href }, { text: ": " }, ...way], note: more },
       ],
     };
   }

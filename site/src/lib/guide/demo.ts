@@ -16,8 +16,6 @@ export interface Finds {
   /** The potions behind the entrance of the cave, and those in the barrel at its exit. */
   potions: string;
   barrelPotions: string;
-  /** The health of the Treasured Ogobi. */
-  ogobiHealth: string;
   scrolls: string;
   lockpicks: string;
   /** The skill that the Old Shortbow needs for its full damage. */
@@ -40,21 +38,19 @@ export interface Finds {
   /** Where the most money lies: on the skeleton on one island and in the monster on another. */
   skeletonMoney: string;
   ogobiMoney: string;
-  lockpick: string;
-  /** The backpack that Hiamo sells, and how much more one can carry with the one that lies in a cave. */
-  backpack: string;
+  /** How much more one can carry with the backpack that a player finds in a cave. */
   backpackWeight: string;
 }
 
 /** A place in an interior. */
-export interface Inside {
+interface Inside {
   inside: string;
   x: number;
   y: number;
   height: number;
 }
 /** A part inside a part. */
-export interface Section {
+interface Section {
   title: string;
   /** A stop on the way through a cave. It gets the number of its part and a letter. */
   spot?: Inside;
@@ -89,6 +85,7 @@ export const links: Record<string, string> = {
   "stolen things": "/game-mechanics#stolen",
   "Rusted Katana": "/items/rusted-katana",
   "Potion of Lesser Restore Health": "/items/potion-of-restore-health",
+  "Scroll of Charming": "/items/scroll-of-charming",
   "Potions of Lesser Restore Health": "/items/potion-of-restore-health",
   "Katsowa Coastal Cavern": "/places/katsowa-coastal-cavern",
   "Wounded Looter": "/people/wounded-looter",
@@ -133,7 +130,7 @@ export function partsOf(n: Finds): Part[] {
       portrait: { name: "demo-gekki", alt: "Gekki, a man with horns and a green shirt" },
       text: [
         "You wake up on a beach after a shipwreck. Talk to Gekki at the campfire before you leave, because he only opens his shop in Sinang Hollow after that. He sells lockpicks there and is the only merchant who buys stolen things.",
-        `Gekki's Cache, a little north of the fire, contains a Potion of Lesser Restore Health and ${n.cacheMoney} Diyuul.`,
+        `Gekki's Cache, a little north of the fire, contains a Potion of Lesser Restore Health, a Scroll of Charming and ${n.cacheMoney} Diyuul.`,
         "Just east of the camp, vines block the entrance to a cave. Pick up the Rusted Katana in front of them and cut the vines with it.",
       ],
     },
@@ -148,7 +145,7 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       text: [
-        "The Katsowa Coastal Cavern connects the beach with Bisawa. Nothing in it belongs to anyone, so you can take whatever you find. If you get hurt, step into the glowing red sparks near the Wounded Looter to heal. If a creature is too strong for you, run. Most of them stop chasing you once you are more than 20 m away.",
+        "The Katsowa Coastal Cavern connects the beach with Bisawa. Nothing in it belongs to anyone, so you can take whatever you find. If you get hurt, step into the glowing red sparks near the Wounded Looter to heal. Most creatures stop chasing you once you are more than 20 m away.",
       ],
       sections: [
         {
@@ -159,7 +156,7 @@ export function partsOf(n: Finds): Part[] {
             alt: "A stave sticks in a flat rock, with burning torches on both sides",
           },
           text: [
-            `Behind the entrance you find ${n.potions} Potions of Lesser Restore Health and the Stave of Lesser Frost Shot, which is stuck in a rock between burning torches. Once you equip the stave, the left mouse button casts Frost Shot and the right one Ice Spike. It works for every character, whatever your skills are. You can also take four torches there, which light up dark caves and the night.`,
+            `Behind the entrance you find ${n.potions} Potions of Lesser Restore Health and the Stave of Lesser Frost Shot, which is stuck in a rock between burning torches. When you hold the stave, you cast Frost Shot with the left mouse button and Ice Spike with the right one. Every character can use it. You can also take four torches there for dark caves and for the night.`,
           ],
         },
         {
@@ -191,28 +188,29 @@ export function partsOf(n: Finds): Part[] {
             alt: "Glowing blue vines close a tunnel, and a scroll hangs on the wall beside them",
           },
           text: [
-            `The blue vines in the side tunnel can only be broken with ice. Use the stave from the entrance or one of the ${n.scrolls} Scrolls of Standard Ice Spike on the wall next to them.`,
+            `You can only break the blue vines in the side tunnel with ice. Use the stave from the entrance or one of the ${n.scrolls} Scrolls of Standard Ice Spike on the wall next to them.`,
           ],
         },
         {
           title: "Dead looter",
           spot: { inside: CAVE, x: 2646, y: -878, height: 30 },
           text: [
-            `This body has the hood and greaves that match the Reinforced Cuirass, and ${n.looterPotions} more health potions.`,
+            `You find the hood and greaves of the Reinforced set and ${n.looterPotions} health potions on this body.`,
           ],
         },
         {
           title: "Treasured Ogobi",
           spot: { inside: CAVE, x: 2672, y: -893, height: 34 },
           text: [
-            `The chest on the way to the exit is really a Treasured Ogobi. With ${n.ogobiHealth} health it is by far the toughest enemy in this cave, but it drops the potions that you need for the floating islands. You can leave it alone for now and come back when you are stronger.`,
+            "The chest on the way to the exit is really a Treasured Ogobi. It drops the potions that you need for the floating islands.",
           ],
         },
         {
           title: "The exit",
           spot: { inside: CAVE, x: 2706, y: -893, height: 43 },
           text: [
-            `The Rusted Greataxe at the exit is the strongest weapon you can use this early. It deals ${n.greataxe} damage, compared to ${n.katana} for the katana. There are also ${n.barrelPotions} health potions in the barrel here.`,
+            `The Rusted Greataxe at the exit needs no skill and deals ${n.greataxe} damage, compared to ${n.katana} for the katana. There are also ${n.barrelPotions} health potions in the barrel here.`,
+            "You get the achievement Civilization At Last when you arrive in Bisawa.",
           ],
         },
       ],
@@ -228,17 +226,16 @@ export function partsOf(n: Finds): Part[] {
       pictures: [{ person: "hiamo", alt: "Hiamo's stall under an awning on the deck of Bisawa" }],
       text: [
         `Hiamo runs a stall on the deck from ${n.hours.stall}. She always has Potions of Lesser Restore Health for ${n.potion} Diyuul, while most of her other goods change from day to day.`,
-        `Zoa heals you completely for ${n.heal} Diyuul. If you make a wish at the end of Chasa's quest, you can also sleep in her house for free, which restores your health as well.`,
-        "If you carry too much, you can store things in the Public Storage Chest on the deck.",
+        `Zoa heals you completely for ${n.heal} Diyuul.`,
+        `If you carry too much, you can store things in the Public Storage Chest on the deck. You can carry ${n.backpackWeight} more with the Scrap Leather Backpack from the Bubbledew Cavern.`,
       ],
       sections: [
         {
           title: "Money",
           text: [
-            `The floating islands have the most money in the Demo: ${n.skeletonMoney} Diyuul on a skeleton on the southwest island, and ${n.ogobiMoney} from the Overburdened Treasured Ogobi on the southeast island.`,
-            "Until you can get there, you can sell your loot to Hiamo and Gekki. Gekki pays twice as much for light and heavy armor, scrolls, slates, staves and backpacks, and he is the only one who buys stolen things. For most other items both pay the same, but Hiamo has more money.",
-            `Gekki sells lockpicks for ${n.lockpick} Diyuul each. If you need to carry more, you can find a Scrap Leather Backpack in the Bubbledew Cavern, which raises your carry weight by ${n.backpackWeight}. The backpack in Hiamo's shop costs ${n.backpack} Diyuul.`,
-            `After three of the five endings, Iago the Old pays you ${n.iago} if you ask for a reward. This takes Speech 5 or the Capitalist trait.`,
+            `You find the most money on the floating islands. A skeleton on the southwest island has ${n.skeletonMoney} Diyuul, and the Overburdened Treasured Ogobi on the southeast island drops ${n.ogobiMoney}.`,
+            "You can sell your loot to Hiamo and Gekki. Gekki pays twice as much for light and heavy armor, scrolls, slates, staves and backpacks, and he is the only one who buys stolen things. They pay the same for most other items, but Hiamo has more money.",
+            `After three of the five endings, Iago the Old pays you ${n.iago} if you ask for a reward. You need Speech 5 or the Capitalist trait for this.`,
           ],
           more: [
             { name: "Iago's reward", href: "/quests/between-a-rock-and-a-hard-place#gold" },
@@ -285,11 +282,11 @@ export function partsOf(n: Finds): Part[] {
         },
       ],
       text: [
-        "Four islands float around Bisawa. There is an amulet on three of them, and two have more money than you find anywhere else. With potions from the first cave you can fly to all four. The northeast island can also be reached with a bubble from the vent in Bisawa.",
+        "Four islands float around Bisawa. You find an amulet on three of them and a lot of money on two. You can fly to all four with potions from the first cave. A bubble from the vent in Bisawa also takes you up to the northeast island.",
       ],
       more: [
         { name: "Island Hopper", href: "/achievements/island-hopper" },
-        { name: "Loot, enemies and the way down", href: islandsPath },
+        { name: "Floating islands", href: islandsPath },
       ],
     },
     {
@@ -307,7 +304,7 @@ export function partsOf(n: Finds): Part[] {
       title: "The end of the Demo",
       pictures: [],
       text: [
-        'Once the road is clear, walking toward Akaga brings up the end screen. Choose "Keep playing" to return to the pass.',
+        'When the road is clear, walk toward Akaga to see the end screen. Choose "Keep playing" to return to the pass.',
       ],
     },
   ];

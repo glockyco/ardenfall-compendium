@@ -574,6 +574,8 @@ export interface Resident extends PlaceRow {
   readonly level: Range;
   /** That at least one of them is there. */
   readonly chance: Chance;
+  /** The labels of the forms on their page that they have here. Empty without a page. */
+  readonly forms: readonly string[];
 }
 
 export interface QuestStart {
@@ -628,10 +630,11 @@ export interface FindReason {
 export interface Habitat {
   readonly place: PlaceLink;
   readonly spots: readonly Spot[];
-  /** `count` and `most` as in `Resident`. */
+  /** `count`, `most` and `forms` as in `Resident`. */
   readonly count: number;
   readonly most: number;
   readonly level: Range;
+  readonly forms: readonly string[];
   readonly chance: Chance;
   readonly conditions: readonly Condition[];
 }
@@ -640,6 +643,8 @@ export interface Habitat {
 export interface Form {
   /** Such as `Level 3`, and more where two forms have one level. */
   readonly label: string;
+  /** What stands above its health, such as `Burning Wolf` for a wolf with that effect. */
+  readonly name: string;
   readonly level: number;
   readonly health: number;
   /** Null when it is nothing. */
@@ -656,11 +661,8 @@ export interface Form {
 
 /** What an attack leaves on whom it reaches. */
 export interface AttackEffect extends Applied {
-  /**
-   * It raises attributes or skills, so it is for the side of the creature and not for the player. Null when an
-   * export doesn't tell whether it raises or lowers them.
-   */
-  readonly helps: boolean | null;
+  /** It raises attributes or skills, so it is for the side of the creature and not for the player. */
+  readonly helps: boolean;
 }
 
 /** What one attack shoots. The shots of a volley leave at once, side by side. */
@@ -806,7 +808,7 @@ export interface PersonService {
   readonly kind: "heal" | "bed" | "repair";
   /** For a repair, the price of one point of durability. Null when the game doesn't name one price. */
   readonly price: number | null;
-  /** When it costs nothing, such as `once you complete "Light the Lamp"`. */
+  /** When it costs nothing, such as `once you complete "Light the Lamp"`. With the price 0 they never do it before that. */
   readonly free: {
     readonly text: string;
     /** The quests that the text names, and whether every end of one counts or only some choices in it. */
@@ -973,6 +975,14 @@ export interface Casting {
   /** What it calls to the side of the player. Null for a spell that calls nobody. */
   readonly summons: Summoned | null;
   readonly unconfirmed: string | null;
+}
+
+/** An effect that someone can have without choosing it, such as `Wet`. */
+export interface StateDocument {
+  readonly name: string;
+  readonly icon: Icon;
+  /** The names of the others here that it ends and keeps away. */
+  readonly ends: readonly string[];
 }
 
 /** What a player chooses for a new character. */
@@ -1301,7 +1311,9 @@ export type NoteFact =
   /** They attack a player who talks to them. */
   | { readonly kind: "fight"; readonly who: string }
   /** They don't talk to a player any more. */
-  | { readonly kind: "silence"; readonly who: string };
+  | { readonly kind: "silence"; readonly who: string }
+  /** These people die. */
+  | { readonly kind: "death"; readonly whose: readonly string[] };
 
 export interface QuestStep {
   /** The task in the words of the journal. */

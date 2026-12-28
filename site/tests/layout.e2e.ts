@@ -5,7 +5,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import { guidePath, rulesRoute } from "../src/lib/site.ts";
 import { islandsPath } from "../src/lib/guide/islands.ts";
-import { coveredAlong, deadOnes, marksOnTexts } from "./covered.ts";
+import { coveredAlong, crampedLists, deadOnes, marksOnTexts } from "./covered.ts";
 import { everywhere, unfold } from "./support.ts";
 
 const missing = "/no-such-page";
@@ -91,6 +91,7 @@ for (const address of pages)
       expect(await coveredAlong(page), `covered at ${width} px`).toEqual([]);
       await unfold(page);
       expect(await page.evaluate(marksOnTexts), `marks at ${width} px`).toEqual([]);
+      expect(await page.evaluate(crampedLists), `cramped at ${width} px`).toEqual([]);
       if (width !== 900) expect(await page.evaluate(deadOnes), `takes no click at ${width} px`).toEqual([]); // prettier-ignore
       const over = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

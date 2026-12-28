@@ -1,6 +1,6 @@
 // The ground of a map that stands still, for browsers without scripts or WebGL.
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
-import { around, height, width, type Area } from "./area.ts";
+import { aroundSpots, height, width, type Area } from "./area.ts";
 import type { Point } from "./camera.ts";
 
 export interface StillGround {
@@ -21,7 +21,7 @@ const BEYOND = 0.3;
 /** The ground around these points, in the shape of a square, which fits beside a text and on a phone. */
 export function stillOf(map: WorldMap, points: readonly Point[]): StillGround | undefined {
   if (points.length === 0) return undefined;
-  const own = around(points.map(({ x, y }) => ({ west: x, east: x, south: y, north: y })));
+  const own = aroundSpots(points);
   const side = Math.max(LEAST, Math.max(width(own), height(own)) * (1 + 2 * MARGIN));
   const [x, y] = [(own.west + own.east) / 2, (own.south + own.north) / 2];
   const area = { west: x - side / 2, east: x + side / 2, south: y - side / 2, north: y + side / 2 };

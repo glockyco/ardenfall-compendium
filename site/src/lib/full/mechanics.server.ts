@@ -13,14 +13,10 @@ import { photosOf } from "./photos.server.ts";
 import { figureOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { picture } from "../pictures.ts";
-import { rulesNumbers } from "./rules.server.ts";
+import { rulesNumbers, sure } from "./rules.server.ts";
 import { levelsOf } from "./sources.ts";
 
 const factsOf = (address: string): Facts => itemAt(address).versions[0]!.facts;
-function sure<T>(value: T | null | undefined, what: string): T {
-  if (value === null || value === undefined) throw new Error(`the documents don't say ${what}`);
-  return value;
-}
 const stealthOf = (address: string) =>
   Number(sure(/^[\d.]+/.exec(factsOf(address).details.find(({ label }) => label === "Stealth attack")?.value ?? "")?.[0], `what a stealth attack with ${address} does`)); // prettier-ignore
 const itemLook = (address: string) => sure(lookOf(address), `how ${address} looks`);
@@ -104,24 +100,18 @@ function drawings() {
         name: "Potion of Lesser Restore Health",
         effect: factsOf("potion-of-restore-health").effects[0]!,
         line: named(
-          `In ${n.potion.seconds} seconds. ${n.potion.found} lie in the first cave. ${n.potion.price} Diyuul from Hiamo or Yogek`,
+          `In ${n.potion.seconds} seconds. You can find ${n.potion.found} in the first cave. ${n.potion.price} Diyuul from Hiamo or Yogek`,
         ),
       },
       meat: { ...wayTo("meat"), name: "Common Meat", health: Number(n.food.meat) },
       anduli: { ...wayTo("anduli"), health: Number(n.food.anduli) },
       seconds: n.food.seconds,
-      sparks: { name: "Glowing red sparks", look: { src: picture("red-sparks").src, isScene: true as const }, line: named("Each time you step into it, in the first cave") }, // prettier-ignore
+      sparks: { name: "Glowing red sparks", look: { src: picture("red-sparks").src, isScene: true as const }, line: named("Each time you step into them, in the first cave") }, // prettier-ignore
       zoa: {
         name: "Zoa",
         href: "/people/zoa",
         look: faceOf("person", "zoa"),
         line: named(`${n.heal} Diyuul. Free after Between a rock and a hard place`),
-      },
-      chasa: {
-        name: "Chasa's bed",
-        href: "/people/chasa",
-        look: faceOf("person", "chasa"),
-        line: named(`${n.bed} Diyuul once your reputation is Accepted. Free after either quest`),
       },
     },
     hits: {

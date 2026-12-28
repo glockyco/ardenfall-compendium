@@ -20,7 +20,7 @@ import { title as rulesTitle } from "#lib/guide/mechanics.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 import { demoGuide } from "./demoguide.server.ts";
 import { type Piece, textOf } from "./links.ts";
-import { lower } from "./words.ts";
+import { capitalized, lower } from "./words.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo, viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
@@ -160,7 +160,7 @@ export function searchIndex(): SearchIndex {
     const { address, name, addition, type, region, ways, unconfirmed } = place;
     const [way] = type === "Interior" ? ways.filter(({ to }) => to.address !== address) : [];
     const around = addition
-      ? addition.charAt(0).toUpperCase() + addition.slice(1)
+      ? capitalized(addition)
       : way
         ? `Entrance: ${way.to.name}`
         : (region?.name ?? "");
@@ -186,13 +186,22 @@ export function searchIndex(): SearchIndex {
     const url = castUrl({ kind, address, name })!;
     const where = places.length > 2 ? `${places.length} places` : places.map(({ place }) => place.name).join(" and "); // prettier-ignore
     const figure = figureOf(kind, photosOf(kind, address).cutout);
+    // The game puts some effects in front of the name, such as "Burning Wolf".
+    const called = new Set(
+      someone.kind === "creature" ? someone.forms.map((form) => form.name) : [],
+    );
+    called.delete(name);
     entries.push([
       url,
       name,
       at(kinds, kind === "person" ? "Person" : "Creature"),
       figure ? at(icons, figure) : -1,
       unconfirmed ? "Unconfirmed" : where,
-      [],
+      [...called].map((other): [string, string, string] => [
+        other,
+        "",
+        someone.places.find(({ forms }) => forms.some((label) => someone.forms.some((form) => form.label === label && form.name === other)))?.place.name ?? where, // prettier-ignore
+      ]),
       "",
       someone.kind === "creature" ? attacksIn(someone) : "",
     ]);
@@ -233,7 +242,7 @@ export function searchIndex(): SearchIndex {
       "",
       [],
       "",
-      toldIn(description ?? "", ...rewards.flatMap(({ text, reply }) => [text, reply ?? ""])),
+      toldIn(description, ...rewards.flatMap(({ text, reply }) => [text, reply ?? ""])),
     ]);
   for (const { address, name } of creation.races)
     entries.push([`/character#${address}`, name, at(kinds, "Race"), -1, "", []]);

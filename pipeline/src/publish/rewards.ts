@@ -13,7 +13,7 @@ export const ORDER: readonly Reward["kind"][] = ["money", "item", "shortcut", "o
 const MOVES = /^(?:setObjective|setQuestState|setQuestPhase|triggerQuestEvent|enableRewards)$/;
 
 /** What replies bring that only some characters have. */
-export interface Rewards {
+interface Rewards {
   /** For a trait or a race under any of its names, the most useful first. */
   of(names: readonly string[]): readonly Reward[];
   /** For the points of an attribute or a skill, in the order of the game and then from the lowest. */

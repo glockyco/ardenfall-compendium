@@ -9,6 +9,14 @@ export const fullBuild = ".svelte-kit/test-full";
 /** The same documents as if the full game were public. */
 export const releasedBuild = ".svelte-kit/test-released";
 
+/**
+ * GitHub's computers have two processors and no graphics card. There the processor draws every map, so opening a page
+ * with one takes 2 to 5 seconds alone and more beside the second worker. With a graphics card and a processor six times
+ * slower than normal it takes 1.5 to 3.5 seconds. Runs outside of GitHub keep the short limits, so a page that really
+ * gets slower fails there.
+ */
+const drawsInSoftware = Boolean(process.env.CI);
+
 export default defineConfig({
   testDir: "tests",
   // `bun test` at the root doesn't pick these names up.
@@ -18,8 +26,9 @@ export default defineConfig({
   // Each worker is a browser of its own, and other work may need the memory.
   workers: Number(process.env.SITE_TEST_WORKERS ?? 3),
   reporter: "list",
+  timeout: drawsInSoftware ? 90_000 : 30_000,
   // Other programs can keep the graphics card busy while a map starts.
-  expect: { timeout: 10_000 },
+  expect: { timeout: drawsInSoftware ? 30_000 : 10_000 },
   use: { baseURL: `http://127.0.0.1:${port}`, trace: "retain-on-failure" },
   // Chromium runs everything. The others run the tests that `everywhere` of support.ts marks.
   projects: [

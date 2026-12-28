@@ -10,7 +10,7 @@ import { ruleNamed } from "./statlinks.ts";
 import { questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { namedIn } from "./named.server.ts";
-import { linksOf, wayOf } from "./ways.server.ts";
+import { isFlight, linksOf, toFly, wayOf } from "./ways.server.ts";
 import { insideOf } from "./houses.server.ts";
 import { castUrl, faceOf, whoOf } from "./cast.server.ts";
 import { spotsAt } from "./insides.server.ts";
@@ -22,12 +22,13 @@ import {
   conditionsOf,
   giver,
   eachValueOf,
+  isSomeone,
   markOf,
   told,
   togetherOf,
   worth,
 } from "./sources.ts";
-import { isPlaceName, splitPlace, spotName } from "./words.ts";
+import { capitalized, isPlaceName, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
 /** Without what the map doesn't need, because an item can have hundreds of spots. */
@@ -38,23 +39,27 @@ const plainSpot = ({ x, y, z, inside, who }: RowSpot): RowSpot => ({
   ...(inside ? { inside } : {}),
   ...(who ? { who } : {}),
 });
-const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 
-/** Where the page about the rules explains what a kill costs. */
 const NONE: { name: string; href: string }[] = [];
+/** Where the page about the rules explains what a kill costs. */
 const BOUNTY = ruleNamed("bounty", "bounty");
 
 /** A sentence with links to what it names, and to the keys and items that it is about without naming them. */
-function piecesOf(text: string, items: Condition["items"], named = NONE, others = NONE): Piece[] {
+function piecesOf(
+  text: string,
+  items: Condition["items"],
+  named: { name: string; href: string }[],
+  others = NONE,
+): Piece[] {
   const things = [...linksOf(items), ...others];
   const pieces = linked(sentence(text), [...things, ...named]);
   const unsaid = things.filter(({ href }) => !pieces.some((piece) => piece.href === href));
   return [...pieces, ...unsaid.flatMap(({ name, href }) => [{ text: " " }, { text: name, href }])];
 }
-/** What a player needs or risks. */
+/** What a player needs or risks. The page says once how to fly to the islands. */
 export const toldOf = (condition: Condition, isFolded: boolean) =>
-  wayOf([condition]) ??
+  (isFlight(condition) ? toFly : wayOf([condition])) ??
   piecesOf(
     condition.kind === "unconfirmed"
       ? `${isFolded ? "" : "Unconfirmed. "}${condition.text}`
@@ -66,7 +71,7 @@ export const toldOf = (condition: Condition, isFolded: boolean) =>
 /** How to read the value of a row, as a sentence. */
 export function noteOf(source: Source): string | null {
   const { note } = worth(source);
-  return note && sentence(note.charAt(0).toUpperCase() + note.slice(1));
+  return note && sentence(capitalized(note));
 }
 /** What a row has to say itself, one sentence at a time. A theft has a tag. */
 const sayable = (source: Source): Condition[] =>
@@ -88,14 +93,13 @@ function sentencesOf(condition: Condition, source: Source): string[] {
 export function commonOf(sources: readonly Source[]): Condition[] {
   const [first, ...others] = sources;
   if (first === undefined || others.length === 0) return [];
-  return sayable(first).filter(({ text }) =>
-    others.every((other) => sayable(other).some((each) => each.text === text)),
+  // Above a list, nobody would know where to fly.
+  return sayable(first).filter(
+    (condition) =>
+      !isFlight(condition) &&
+      others.every((other) => sayable(other).some((each) => each.text === condition.text)),
   );
 }
-
-/** Whoever has a name stands first. A chest is only known by its place. */
-export const isSomeone = ({ kind, from }: Source) =>
-  from !== null && /^(?:shop|person|minko|creature|gift|reward)$/.test(kind);
 
 /** Nobody knows the name of a stranger, but whom they belong to. */
 const strangerUrl = (from: string) => factionNamed(factionOfStranger(from) ?? "")?.href;

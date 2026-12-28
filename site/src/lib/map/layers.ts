@@ -38,12 +38,8 @@ const edges = ({ west, south, east, north }: Area): [number, number, number, num
   north,
 ];
 
-export const picture = (
-  id: string,
-  image: ImageBitmap | HTMLCanvasElement,
-  area: Area,
-  opacity = 1,
-) => new BitmapLayer({ id, image: image as ImageBitmap, bounds: edges(area), opacity });
+export const picture = (id: string, image: ImageBitmap | HTMLCanvasElement, area: Area) =>
+  new BitmapLayer({ id, image: image as ImageBitmap, bounds: edges(area) });
 
 export const paths = (
   id: string,

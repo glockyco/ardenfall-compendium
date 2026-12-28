@@ -33,8 +33,8 @@ import { countedName, inOrder, isDull, isOwned, listed, type Stash, stashesIn, w
 import { servicesOf, withQuests } from "./services.server.ts";
 import { questLook } from "./questlinks.server.ts";
 import { fineFor, pocketOf } from "./thefts.server.ts";
-import { money, wares } from "./sources.ts";
-import { isPlaceName, isPlain, lower } from "./words.ts";
+import { money, range, wares } from "./sources.ts";
+import { isPlaceName, isPlain, lower, several } from "./words.ts";
 
 /** The names that a written text can hold. */
 const namesHere = [
@@ -81,9 +81,8 @@ export function beastsIn(
   return [...Map.groupBy(rows, ({ page }) => page!.address)]
     .map(([address, same]) => {
       const [from, to] = [Math.min(...same.map(({ level }) => level.from)), Math.max(...same.map(({ level }) => level.to))]; // prettier-ignore
-      const all = creatures.get(address)!.forms;
-      const here = all.filter(({ level }) => level >= from && level <= to);
-      const forms = here.length > 0 ? here : all;
+      const labels = new Set(same.flatMap((row) => row.forms));
+      const forms = creatures.get(address)!.forms.filter(({ label }) => labels.has(label));
       const hits = forms.flatMap(({ attacks }) => attacks.map(({ damage }) => damage ?? 0));
       return {
         address,
@@ -98,7 +97,11 @@ export function beastsIn(
     })
     .toSorted((a, b) => b.health - a.health);
 }
-const span = (from: number, to: number) => (from === to ? `${from}` : `${from} to ${to}`);
+/** The lowest and the highest level of several kinds. */
+const levelsAmong = (beasts: readonly { from: number; to: number }[]) => ({
+  from: Math.min(...beasts.map(({ from }) => from)),
+  to: Math.max(...beasts.map(({ to }) => to)),
+});
 /** `Level 1 to 3`, the one thing by which a player compares places. Nothing where no creature is. */
 function levelIn(
   place: PlaceDocument,
@@ -107,7 +110,7 @@ function levelIn(
   const beasts = beastsIn(place, isHere);
   if (beasts.length === 0) return {};
   return {
-    line: `Level ${span(Math.min(...beasts.map(({ from }) => from)), Math.max(...beasts.map(({ to }) => to)))}`,
+    line: `Level ${range(levelsAmong(beasts))}`,
   };
 }
 const toBeast = ({ name, address }: Beast): Piece[] => [
@@ -118,7 +121,7 @@ export function strengthFacts(beasts: readonly Beast[]): Fact[] {
   if (beasts.length === 0) return [{ label: "Creatures", value: "None", isNone: true }];
   const count = beasts.reduce((sum, beast) => sum + beast.count, 0);
   const hardest = beasts.toSorted((a, b) => b.hit - a.hit)[0]!;
-  const levels = span(Math.min(...beasts.map(({ from }) => from)), Math.max(...beasts.map(({ to }) => to))); // prettier-ignore
+  const levels = range(levelsAmong(beasts));
   return [
     { label: "Creatures", value: `${count}, level ${levels}` },
     { label: "Hardest hit", value: toBeast(hardest), note: `${hardest.hit} damage` },
@@ -137,7 +140,7 @@ const beastCard = (address: string, beast: Beast, id: string, isMixed: boolean):
     kind: "creatures",
     name: beast.count > 1 ? `${beast.name} (${beast.count})` : beast.name,
     href: `/creatures/${beast.address}`,
-    line: `${isMixed ? `Level ${span(beast.from, beast.to)}, ` : ""}${grouped(beast.health)} health`,
+    line: `${isMixed ? `Level ${range(beast)}, ` : ""}${grouped(beast.health)} health`,
     ...(picture ? { picture, isCutout: isCutout("creature", beast.address) } : {}),
     spots: spotsOn(address, beast.spots),
   };
@@ -162,7 +165,7 @@ function tagsOf(stash: Stash): NonNullable<PlaceRow["tags"]> {
 const an = (name: string) => `${/^[aeiou]/i.test(name) ? "an" : "a"} ${name}`;
 /** Where something lies, when no text says it better. */
 function whereIn({ kind, from }: Stash): string {
-  if (from === null) return "Lies there";
+  if (from === null) return "On the ground";
   if (kind === "creature") return `Dropped by the ${from}`;
   return `${kind === "container" ? "In" : "On"} ${isPlain(from) ? an(lower(from)) : an(from)}`;
 }
@@ -213,8 +216,10 @@ function joined([first, ...others]: readonly Stash[]): Stash {
     conditions: [first!, ...others].flatMap(({ conditions }) => conditions),
   };
 }
+/** So many finds stand on the page of a place whose text names none. */
+const MOST_LOOT = 12;
 /** What lies in a place for the taking: in the order of its text, or the most valuable first. */
-export function lootOf(place: PlaceDocument, most = 12): PlaceRow[] {
+export function lootOf(place: PlaceDocument): PlaceRow[] {
   const { address } = place;
   const all = stashesIn(address).filter(
     (stash) => stash.kind !== "person" && !isOwned(stash) && isPlaceName(stash.where),
@@ -239,7 +244,7 @@ export function lootOf(place: PlaceDocument, most = 12): PlaceRow[] {
     .filter(({ kind }) => kind !== "creature")
     .filter((stash) => worthOfAll(stash) >= 20)
     .toSorted((a, b) => worthOfAll(b) - worthOfAll(a))
-    .slice(0, most)
+    .slice(0, MOST_LOOT)
     .map((stash, at) => stashRow(address, joined([stash]), `loot-${at}`));
 }
 
@@ -261,7 +266,7 @@ export interface DayPart {
   rows: PlaceRow[];
 }
 /** Where someone is by day, for a mark that a player can walk to. */
-export function bySpot(address: string): RowSpot[] {
+function bySpot(address: string): RowSpot[] {
   const person = people.get(address);
   const part = person?.day?.parts.find(({ from, to }) => from <= 9 && to > 9);
   const spots = part?.spot ? [part.spot] : (person?.places.filter(isSure).flatMap((home) => home.spots) ?? []); // prettier-ignore
@@ -302,6 +307,9 @@ function offersIn(place: PlaceDocument): Offer[] {
     const own = page && personOf(page.address);
     const hours = page && hoursAt(page.address);
     const pays = own?.person.buys;
+    const special = page && textAbout(place.address)?.goods?.[page.address];
+    if (special && !own!.person.sells.some(({ item }) => item.address === special)) throw new Error(`${merchant} doesn't sell ${special}`); // prettier-ignore
+    const goods = [...(special ? [several(items.get(special)!.name)] : []), lower(wares(sells))].join(", "); // prettier-ignore
     return {
       who: page?.address ?? null,
       id: `shop-${merchant}`,
@@ -311,7 +319,7 @@ function offersIn(place: PlaceDocument): Offer[] {
       ...(own?.look ? { look: own.look } : {}),
       ...(hours ? { value: hours } : {}),
       lines: [
-        [{ text: `Sells ${lower(wares(sells))}.` }],
+        [{ text: `Sells ${goods}.` }],
         ...conditions.filter(({ kind }) => kind === "later" || kind === "quest").map((each) => conditionText(each)), // prettier-ignore
         ...(pays?.takesStolen ? [[{ text: "Buys stolen things too." }]] : []),
       ],
@@ -571,7 +579,7 @@ export function islandsView(): IslandView[] {
           lines: [
             [
               {
-                text: `Level ${span(beast.from, beast.to)}, ${beast.hit > 0 ? `hits for up to ${beast.hit}` : "harmless"}`,
+                text: `Level ${range(beast)}, ${beast.hit > 0 ? `hits for up to ${beast.hit}` : "harmless"}`,
               },
             ],
           ],

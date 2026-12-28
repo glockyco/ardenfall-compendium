@@ -52,6 +52,7 @@ export const BALANCE = balance([
   // A new character barters with exactly 1, so a price is 2.5 times the value.
   { name: "RPGBalanceLegacy.autoSkillBase", values: [0] },
   { name: "RPGBalanceLegacy.autoSkillMult", values: [0] },
+  { name: "RPGBalanceLegacy.charismaRelationshipModifier", values: [20] },
   { name: "RPGBalance.merchantSellValueMult", values: [2.5] },
   { name: "RPGBalance.merchantBuyValueMult", values: [0.25] },
   { name: "RPGBalance.merchantUnsupportedBuyMult", values: [0.5] },
@@ -297,7 +298,7 @@ export function startedQuest(id: string, members: Partial<Quest> = {}): Quest {
   return quest(id, { graph: talk("rules", [{ actions: [starting] }]).graph, ...members });
 }
 
-export function sceneSwitch(id: string, members: Partial<Switch> = {}): Switch {
+export function sceneSwitch(id: string, members: Partial<Switch>): Switch {
   return {
     id,
     hasSavedId: true,
@@ -374,7 +375,7 @@ export function person(id: string, name: string, members: Partial<Person["facts"
   };
 }
 
-export function spawner(id: string, members: Partial<Spawner> = {}): Spawner {
+export function spawner(id: string, members: Partial<Spawner>): Spawner {
   return {
     id,
     hasSavedId: true,

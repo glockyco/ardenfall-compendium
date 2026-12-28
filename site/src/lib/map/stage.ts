@@ -386,5 +386,3 @@ export function mountStage(options: Options) {
     if (jumps) flight.land();
   }
 }
-
-export type Stage = ReturnType<typeof mountStage>;

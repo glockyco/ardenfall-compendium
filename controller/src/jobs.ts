@@ -10,6 +10,7 @@ import { hasCode } from "./game-session";
 import { OperationTimeoutError } from "./sdk-control-client";
 
 const POLL_INTERVAL_MS = 250;
+const BUSY_ATTEMPTS = 40;
 
 /** Runs jobs one after another and can cancel the one that still runs. */
 export class JobRunner {
@@ -72,12 +73,12 @@ export class JobRunner {
 }
 
 /** Repeats a call while a cancelled step still writes its last rows. */
-export async function onceIdle<T>(call: () => Promise<T>, attempts = 40): Promise<T> {
+export async function onceIdle<T>(call: () => Promise<T>): Promise<T> {
   for (let attempt = 1; ; attempt++) {
     try {
       return await call();
     } catch (error) {
-      if (!hasCode(error, "exportBusy") || attempt >= attempts) throw error;
+      if (!hasCode(error, "exportBusy") || attempt >= BUSY_ATTEMPTS) throw error;
       await Bun.sleep(POLL_INTERVAL_MS);
     }
   }

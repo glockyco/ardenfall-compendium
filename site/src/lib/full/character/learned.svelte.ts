@@ -14,7 +14,7 @@ const KEY = "character";
 const own = $state<Record<string, number>>({});
 
 /** A race with the points that it brings, by the id of the skill. */
-export interface Race {
+interface Race {
   address: string;
   skills: Record<string, number>;
 }
@@ -162,7 +162,7 @@ export function costOfLack({ curve }: Scale): string {
 /** The creature that the reader's spell calls. The strongest one within reach comes. */
 export function formOf(
   { scale, forms }: Summoned,
-  shareAt: (scale: Scale) => Share = shareFor,
+  shareAt: (scale: Scale) => Share,
 ): Summoned["forms"][number] {
   const { times } = shareAt(scale);
   return forms.findLast(({ from }) => from <= times) ?? forms[0]!;

@@ -1,7 +1,7 @@
 import type { Quest, Ref, RewardSet } from "../../../contract/generated/snapshot.ts";
 
 /** What one reward of a quest gives a player. */
-export type PaidReward =
+type PaidReward =
   | { readonly kind: "money"; readonly amount: number }
   | { readonly kind: "experience"; readonly amount: number }
   | { readonly kind: "items"; readonly items: RewardSet["rewards"][number]["items"] }

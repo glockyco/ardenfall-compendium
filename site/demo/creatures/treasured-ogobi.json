@@ -23,6 +23,9 @@
         "from": 3,
         "to": 3
       },
+      "forms": [
+        "Level 3"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -48,6 +51,9 @@
         "from": 4,
         "to": 4
       },
+      "forms": [
+        "Level 4"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -57,6 +63,7 @@
   "forms": [
     {
       "label": "Level 3",
+      "name": "Enforced Treasured Ogobi",
       "level": 3,
       "health": 402,
       "physicalArmor": null,
@@ -65,8 +72,8 @@
       "attacks": [
         {
           "kind": "Ranged",
-          "damage": 52,
-          "headDamage": 104,
+          "damage": 34.58,
+          "headDamage": 69.16,
           "damageType": null,
           "isMagic": true,
           "hits": {
@@ -97,7 +104,7 @@
         },
         {
           "kind": "Waking",
-          "damage": 39,
+          "damage": 25.93,
           "headDamage": null,
           "damageType": null,
           "isMagic": false,
@@ -115,8 +122,8 @@
         },
         {
           "kind": "Ranged",
-          "damage": 26,
-          "headDamage": 52,
+          "damage": 17.29,
+          "headDamage": 34.58,
           "damageType": null,
           "isMagic": true,
           "hits": {
@@ -147,7 +154,7 @@
         },
         {
           "kind": "Melee",
-          "damage": 23.4,
+          "damage": 15.56,
           "headDamage": null,
           "damageType": null,
           "isMagic": false,
@@ -180,10 +187,14 @@
         }
       ],
       "resistances": [],
-      "effects": []
+      "effects": [
+        "Enforced",
+        "Weakened"
+      ]
     },
     {
       "label": "Level 4",
+      "name": "Treasured Ogobi",
       "level": 4,
       "health": 471,
       "physicalArmor": null,

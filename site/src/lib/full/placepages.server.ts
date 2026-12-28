@@ -8,7 +8,7 @@ import { aboutIslands, type PlaceText } from "../guide/places.ts";
 import { interiorMaps, names, placeDocuments } from "./documents.server.ts";
 import type { Fact } from "./facts.ts";
 import { insideOf } from "./insides.server.ts";
-import { textOf, type Piece } from "./links.ts";
+import { linked, textOf, type Piece } from "./links.ts";
 import { namedPhoto, photosOf } from "./photos.server.ts";
 import { entrancesOf, onWorldMap } from "./places.server.ts";
 import {
@@ -160,12 +160,11 @@ function islandsPage(): IslandsData {
     insides: [],
     near: [],
     facts: [
-      { label: "Northeast island", value: to("A bubble from the vent in Bisawa, after you unblock it", [["unblock it", `${guidePath}#vent`]]) }, // prettier-ignore
-      { label: "The other three", value: to("1 Potion of Supreme Speed and 3 of Standard Levitation", [["Potion of Supreme Speed", "/items/potion-of-speed"], ["Standard Levitation", "/items/potion-of-levitation"]]) }, // prettier-ignore
+      { label: "Potions", value: to("1 Potion of Supreme Speed and 4 of Standard Levitation, or 3 if you take the bubble", [["Potion of Supreme Speed", "/items/potion-of-speed#supreme"], ["Standard Levitation", "/items/potion-of-levitation#standard"]]) }, // prettier-ignore
       { label: "Who drops the potions", value: to("The Treasured Ogobi in the first cave", [["Treasured Ogobi", "/creatures/treasured-ogobi"], ["first cave", "/places/katsowa-coastal-cavern"]]) }, // prettier-ignore
       { label: "The flight step by step", value: to("Island Hopper", [["Island Hopper", "/achievements/island-hopper"]]) }, // prettier-ignore
     ],
-    marks: all.map(({ id, name, up, centre }): PlaceRow => ({ id: `to-${id}`, kind: "places", name, href: `#${id}`, lines: [[{ text: up }]], spots: [centre] })), // prettier-ignore
+    marks: all.map(({ id, name, up, centre }): PlaceRow => ({ id: `to-${id}`, kind: "places", name, href: `#${id}`, lines: [linked(up, [{ name: "vent", href: `${guidePath}#vent` }])], spots: [centre] })), // prettier-ignore
     down: [
       to("From the northeast island, drink a Potion of Lesser Slowfall and jump. The chest on its west side holds four.", [["Potion of Lesser Slowfall", "/items/potion-of-lesser-slowfall"]]), // prettier-ignore
       [

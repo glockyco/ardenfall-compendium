@@ -7,7 +7,7 @@ const WIDTH = 480;
 const HEIGHT = 270;
 const CAPTION = 34;
 
-export interface SheetEntry {
+interface SheetEntry {
   name: string;
   /** Below the folder. */
   file: string;

@@ -89,7 +89,10 @@
         "kind": "person",
         "name": "Gekki",
         "address": "gekki"
-      }
+      },
+      "forms": [
+        "Level 1"
+      ]
     },
     {
       "name": "Hermit Yogek",
@@ -116,7 +119,10 @@
         "kind": "person",
         "name": "Hermit Yogek",
         "address": "hermit-yogek"
-      }
+      },
+      "forms": [
+        "Level 1"
+      ]
     }
   ],
   "creatures": [
@@ -145,7 +151,10 @@
         "kind": "creature",
         "name": "Coratiba",
         "address": "coratiba"
-      }
+      },
+      "forms": [
+        "Level 3"
+      ]
     },
     {
       "name": "Dunokuno",
@@ -172,7 +181,10 @@
         "kind": "creature",
         "name": "Dunokuno",
         "address": "dunokuno"
-      }
+      },
+      "forms": [
+        "Level 3"
+      ]
     },
     {
       "name": "Hollow Horn",
@@ -199,7 +211,10 @@
         "kind": "creature",
         "name": "Hollow Horn",
         "address": "hollow-horn"
-      }
+      },
+      "forms": [
+        "Level 3"
+      ]
     },
     {
       "name": "Kimashi",
@@ -226,7 +241,10 @@
         "kind": "creature",
         "name": "Kimashi",
         "address": "kimashi"
-      }
+      },
+      "forms": [
+        "Level 4"
+      ]
     },
     {
       "name": "Lyken",
@@ -253,7 +271,10 @@
         "kind": "creature",
         "name": "Lyken",
         "address": "lyken"
-      }
+      },
+      "forms": [
+        "Level 3"
+      ]
     },
     {
       "name": "Red Ogobi",
@@ -280,7 +301,10 @@
         "kind": "creature",
         "name": "Red Ogobi",
         "address": "red-ogobi"
-      }
+      },
+      "forms": [
+        "Level 3"
+      ]
     }
   ],
   "quests": [],

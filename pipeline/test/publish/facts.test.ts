@@ -53,6 +53,26 @@ describe("the tooltip", () => {
   });
 });
 
+describe("a drink that multiplies a stat", () => {
+  const drinkOf = (text: string, perLevel: number) => {
+    const row = item("a", { name: "Bog Ale", consumeEffects: [applied("daze", 1)] as unknown as Item["consumeEffects"] }); // prettier-ignore
+    const change = { stat: { kind: "stat" as const, id: STATS[1]!.id }, isFactor: true, amount: { slot: 0, base: 0, perLevel, rounded: false } }; // prettier-ignore
+    const daze = { ...effect("daze"), statChanges: [change] };
+    return factsOf(row, [`<b>On Consume:</b> ${text}`], { effects: [daze] }).effects[0]?.text;
+  };
+
+  test("says what is left of it, where the game speaks of points", () => {
+    expect(drinkOf("Reduces Wits and increases Nerve by 1", -1)).toBe(
+      "Reduces Wits to 0 and increases Nerve by 1",
+    );
+  });
+
+  test("stops the publication when no rule words it", () => {
+    expect(() => drinkOf("Reduces Wits and increases Nerve by 1", 0.5)).toThrow("Wits");
+    expect(() => drinkOf("Wits fall by 1", -1)).toThrow("Wits");
+  });
+});
+
 describe("what the character changes", () => {
   const growthOf = (facts: Facts) => facts.effects[0]?.grows;
 

@@ -106,7 +106,7 @@ const allowed = (length: number) => (length < 4 ? 0 : length < 8 ? 1 : 2);
  * neighbour. With `open` the second word may go on, because the reader is still typing. Returns
  * `limit + 1` as soon as there are more than `limit`.
  */
-export function typos(a: string, b: string, limit: number, open = false): number {
+function typos(a: string, b: string, limit: number, open = false): number {
   if (!open && Math.abs(a.length - b.length) > limit) return limit + 1;
   if (a.length - b.length > limit) return limit + 1;
   const end = Math.min(b.length, a.length + limit);

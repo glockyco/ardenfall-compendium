@@ -15,7 +15,7 @@
     <DefaultItemExcludes>$(DefaultItemExcludes);generate/**;tests/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../src/**/*.cs" Exclude="../src/Main/**;../src/Polyfill/**" LinkBase="Shared" />
+    <Compile Include="../src/**/*.cs" Exclude="../src/Main/**" LinkBase="Shared" />
     <Compile Include="../../contract/src/Polyfill.cs" LinkBase="Shared" />
     <ProjectReference Include="../../contract/src/ArdenfallCompendium.Contract.csproj" />
   </ItemGroup>

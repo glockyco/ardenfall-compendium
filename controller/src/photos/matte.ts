@@ -2,7 +2,7 @@ import sharp from "sharp";
 import type { Light } from "./judge";
 
 /** A model cut out of its pictures on black and on white. */
-export interface Cutout {
+interface Cutout {
   /** Red, green, blue and alpha of each pixel, from the top left. */
   pixels: Buffer;
   width: number;
@@ -127,7 +127,7 @@ function brightened(pixels: Buffer, lift: number): Buffer {
 /** From here on, what is bright comes closer to white without reaching it. */
 const SHOULDER = 0.8;
 
-export function glowing(pixels: Buffer, { gain, saturation }: Glow): Buffer {
+function glowing(pixels: Buffer, { gain, saturation }: Glow): Buffer {
   const lit = Buffer.from(pixels);
   const factors = Float32Array.from({ length: 256 }, (_, value) => {
     const share = (value / 255) * gain;

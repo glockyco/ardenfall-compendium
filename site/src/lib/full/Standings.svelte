@@ -89,6 +89,9 @@
       column-gap: var(--space-2);
       padding: 0.375rem 0 0.375rem 2rem;
     }
+    span {
+      grid-column: 1;
+    }
     div {
       grid-area: 1 / 2 / 3;
       margin-top: 0;

@@ -10,7 +10,7 @@ import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { said, shownText } from "./text.ts";
 
 /** What a player has to have done before something in the world changes. */
-export type Deed =
+type Deed =
   | { readonly kind: "start" | "end" | "failure"; readonly quest: Quest }
   | {
       /** A task of the journal. */

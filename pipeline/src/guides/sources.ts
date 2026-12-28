@@ -345,8 +345,8 @@ export class GuideSources {
     return this.site.cast.creatures.reduce(
       (sum, { places, forms }) =>
         places.reduce((own, { place, count, level: at, chance }) => {
-          if (place?.address !== rest || chance.kind !== "certain") return own;
-          const form = forms.find((one) => one.level === at?.from);
+          if (place.address !== rest || chance.kind !== "certain") return own;
+          const form = forms.find((one) => one.level === at.from);
           return own + count * (form?.experience ?? 0);
         }, sum),
       0,

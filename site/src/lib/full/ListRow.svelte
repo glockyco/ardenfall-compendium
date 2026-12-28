@@ -229,6 +229,13 @@
     color: var(--ink-soft);
     font-size: var(--text-small);
   }
+  /* The first line belongs to the name. Each fact after it stands apart, so that it can't pass for the next line of
+     the one above. */
+  .text > :global(p + p),
+  .text > .find,
+  .text > .find + :global(p) {
+    margin-top: var(--space-1);
+  }
   /* The price stands beside the name, and what follows has the whole width. */
   .head {
     display: flex;
@@ -243,14 +250,10 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--space-3);
-    margin-top: 0.25rem;
     font-size: var(--text-small);
   }
   .find > p:first-child {
     color: var(--ink-soft);
-  }
-  .find + p {
-    margin-top: 0.25rem;
   }
   .name {
     color: var(--ink);
@@ -277,8 +280,8 @@
   .tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 0.375rem;
-    margin-top: 0.25rem;
+    gap: var(--space-1);
+    margin-top: var(--space-1);
   }
   /* What a row says in several lines belongs to its name, and so does what sets it apart. */
   .name:has(.tags) {

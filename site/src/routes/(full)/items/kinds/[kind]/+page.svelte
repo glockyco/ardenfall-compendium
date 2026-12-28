@@ -7,13 +7,15 @@
   import Pieces from "#lib/full/Pieces.svelte";
   import Title from "#lib/full/Title.svelte";
   import { listUrl } from "#lib/full/kinds.ts";
+  import { someOf } from "#lib/full/words.ts";
 
   const { data } = $props();
+  const sure = $derived(data.listing.rows.flatMap(({ name, source }) => (source ? [name] : [])));
 </script>
 
 <Head
   title={titled(data.title)}
-  description="{data.title} in {game}, with all numbers and sources."
+  description="{data.title} in {game}: {someOf(sure)}."
   path="/items/kinds/{data.id}"
 />
 

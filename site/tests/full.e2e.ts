@@ -50,7 +50,7 @@ test("a source says who has it, where, for how much and what it takes", async ({
   await expect(source(page, "Merla Thistlewick")).toContainText("42 Diyuul");
   await expect(source(page, "Merla Thistlewick")).toContainText("Always in stock");
   // All chests are one row, which names the one that has it most often.
-  await expect(source(page, "Invented Hollow 0")).toContainText("up to 60% chance");
+  await expect(source(page, "Invented Hollow 0")).toContainText("60% chance");
   await page.getByText(/^\d+ more$/).click();
   await expect(source(page, "Quaggy End").first()).toContainText("Theft");
   await expect(source(page, "Odo Pennywhistle")).toContainText("In stock on 44% of days");

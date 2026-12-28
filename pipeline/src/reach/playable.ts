@@ -8,7 +8,7 @@ import type { WayThere } from "./plays.ts";
 import { type Block, isBetween, isUnder, type Point } from "./shapes.ts";
 
 /** A way that something other than walking opens: a door, a ride or a step of a quest. */
-export interface Passage {
+interface Passage {
   /** Null for one that brings a player from wherever they are. */
   readonly from: Position | null;
   readonly to: Position;
@@ -33,13 +33,13 @@ export interface Zone {
   readonly door: Door | null;
 }
 
-export interface Wall {
+interface Wall {
   readonly id: string;
   readonly mapId: string;
   readonly block: Block;
 }
 
-export interface AreaOptions {
+interface AreaOptions {
   readonly passages: readonly Passage[];
   /** By the map. */
   readonly zones: ReadonlyMap<string, readonly Zone[]>;

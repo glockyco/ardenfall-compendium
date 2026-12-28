@@ -19,3 +19,6 @@ export const around = (areas: readonly Area[]): Area => ({
   south: Math.min(...areas.map(({ south }) => south)),
   north: Math.max(...areas.map(({ north }) => north)),
 });
+/** The rectangle around some spots. */
+export const aroundSpots = (spots: readonly { x: number; y: number }[]): Area =>
+  around(spots.map(({ x, y }) => ({ west: x, east: x, south: y, north: y })));

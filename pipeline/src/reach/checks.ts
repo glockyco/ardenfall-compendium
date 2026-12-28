@@ -11,7 +11,7 @@ export interface Outlook {
   readonly canFail: Answer;
 }
 
-export const ALWAYS: Outlook = { atStart: true, canHold: "yes", canFail: "no" };
+const ALWAYS: Outlook = { atStart: true, canHold: "yes", canFail: "no" };
 const NEVER: Outlook = { atStart: false, canHold: "no", canFail: "yes" };
 /** It depends on what happens in the game. */
 export const OPEN: Outlook = { atStart: null, canHold: "yes", canFail: "yes" };
@@ -133,7 +133,7 @@ export function every(parts: readonly Outlook[]): Outlook {
 }
 
 /** One of several is enough. */
-export function some(parts: readonly Outlook[]): Outlook {
+function some(parts: readonly Outlook[]): Outlook {
   return not(every(parts.map(not)));
 }
 

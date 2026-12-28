@@ -98,9 +98,9 @@
   {/if}
 {/snippet}
 
-{#snippet inside(part: WayPart, isStep: boolean)}
+{#snippet inside(part: WayPart)}
   {@render words(part)}
-  {@render below(part, isStep)}
+  {@render below(part, false)}
 {/snippet}
 
 {#snippet words(part: WayPart)}
@@ -128,7 +128,7 @@
         <li id={one.id}>
           <strong>{@render mark(one)}<Pieces pieces={one.title} /></strong>
           {@render picture(one)}
-          {@render inside(one, false)}
+          {@render inside(one)}
         </li>
       {/each}
     </ul>
@@ -140,7 +140,7 @@
     >
       {#each part.parts as one, at (at)}<li id={one.id}>
           {@render mark(one)}
-          <div>{@render inside(one, false)}</div>
+          <div>{@render inside(one)}</div>
         </li>{/each}
     </svelte:element>
   {:else if part.below === "steps" || (part.below === "decision" && !isStep)}
@@ -160,7 +160,7 @@
     <div class="fold" id={one.id}>
       <More title={one.name}>
         {@render picture(one)}
-        {@render inside(one, false)}
+        {@render inside(one)}
       </More>
     </div>
   {/each}
@@ -169,12 +169,7 @@
 <ol class="track" style:--n={lines} class:inner={isInner} class:dotted={within}>
   {#each rows as { kind, part, number, endings: own, lanes, span, isNamed }, at (at)}
     {@const step = isInner ? null : number}
-    <li
-      class={kind}
-      class:other={isOther(own)}
-      id={step ? `step-${step}` : undefined}
-      style:--branches={own.length}
-    >
+    <li class={kind} class:other={isOther(own)} id={step ? `step-${step}` : undefined}>
       <div class="lanes" aria-hidden={step ? undefined : true}>
         {#each lanes as { ending: id, above, below, turn }, index (id)}
           {#if above || below}

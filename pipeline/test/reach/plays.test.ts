@@ -81,7 +81,8 @@ describe("a record that fits", () => {
 
 describe("a record that names the only way", () => {
   const flight = { text: "Climb the ladder.", items: [] };
-  const wayTo = (id: string, records: PlayRecord[], loaded = world({})) => {
+  const wayTo = (id: string, records: PlayRecord[]) => {
+    const loaded = world({});
     const row = loaded.rows.container.get(id);
     if (row === undefined) throw new Error(`There is no ${id}.`);
     return new Evidence(loaded, fitPlays(loaded, records)).wayThereOf(row.position);

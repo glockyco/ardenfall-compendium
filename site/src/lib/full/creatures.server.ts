@@ -20,8 +20,8 @@ import { fightsAt, questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
 import { stillOf } from "#lib/map/still.ts";
 import { ringOf } from "#lib/map/reach.ts";
-import { odds, thereOf, told } from "./sources.ts";
-import { and, splitPlace } from "./words.ts";
+import { odds, shareOf, thereOf, told } from "./sources.ts";
+import { and, capitalized, splitPlace } from "./words.ts";
 import { conditionText } from "./named.server.ts";
 import { wayOf } from "./ways.server.ts";
 import { placePath } from "./placelinks.ts";
@@ -42,7 +42,7 @@ const formsOf = ({ forms }: CreatureDocument): readonly Form[] => {
   return sturdy.length > 0 ? sturdy : forms;
 };
 const hitOf = ({ damage }: AttackRow) => damage ?? 0;
-export const hardestHit = (creature: CreatureDocument) =>
+const hardestHit = (creature: CreatureDocument) =>
   most([0, ...formsOf(creature).flatMap(({ attacks }) => attacks.map(hitOf))]);
 export const levelsOf = ({ places, forms }: CreatureDocument) => {
   const levels = [...places.flatMap(({ level }) => [level.from, level.to]), ...forms.map(({ level }) => level)]; // prettier-ignore
@@ -52,7 +52,7 @@ export const levelText = (creature: CreatureDocument) => {
   const { from, to } = levelsOf(creature);
   return from === to ? `${from}` : `${from} to ${to}`;
 };
-export const healthText = (creature: CreatureDocument) =>
+const healthText = (creature: CreatureDocument) =>
   range(formsOf(creature).map(({ health }) => health));
 
 /** The resistances of all its forms, in shares from 0 to 1. A negative one is a weakness. */
@@ -66,7 +66,7 @@ function resistancesOf(creature: CreatureDocument) {
 }
 const percent = (share: number) => `${Math.round(Math.abs(share) * 100)}%`;
 
-export interface Glance {
+interface Glance {
   label: string;
   value: string;
   note?: string;
@@ -133,9 +133,17 @@ function glanceOf(creature: CreatureDocument): Glance[] {
     { label: "XP", value: range(forms.map(({ experience }) => experience)) },
   ].flat();
 }
+const SHOCK = "Shock";
+/** Whether a creature deals Shock damage to a player. In the Demo, none does. */
+const hasShock = [...creatures.values()].some(({ forms }) =>
+  forms.some(
+    ({ attacks }) =>
+    attacks.some(({ damageType, applies }) => damageType === SHOCK || applies.some(({ effect }) => effect === SHOCK)), // prettier-ignore
+  ),
+);
 /** What an effect of the game does to a player, where its name doesn't say it. */
 const EFFECTS: Readonly<Record<string, string>> = {
-  Wet: "Its attacks make you Wet, which puts out fire on you but increases the Shock Damage you take.",
+  Wet: `Its attacks make you Wet, which puts out fire on you${hasShock ? " but increases the Shock Damage you take" : ""}.`,
 };
 /**
  * What to know for a fight against it. How it behaves comes from the game's code: `IdleStackAIState` lets a creature
@@ -156,7 +164,7 @@ function adviceOf(creature: CreatureDocument): string[] {
   if (!creature.isPlaced && sees !== null)
     lines.push(
       does === "stands"
-        ? `It can see you from up to ${sees} m away, and it stops chasing you once you are farther away than that.`
+        ? `It sees you from up to ${sees} m away and stops chasing you when you are farther away.`
         : `It stops chasing you once you are more than ${sees} m away.`,
     );
   const stuns = attacks.filter(({ applies }) => applies.some(({ effect }) => effect === "Stunned"));
@@ -239,12 +247,11 @@ const STOPPED: Record<AttackRow["kind"], string> = {
   Waking: "the blow when it wakes",
 };
 
-export interface Attack {
+interface Attack {
   name: string;
   damage: string | null;
   notes: string;
 }
-const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 /** Its attacks over all levels. Those that a player meets in the same way are one row. */
 function attacksOf(creature: CreatureDocument): Attack[] {
   const all = formsOf(creature).flatMap(({ attacks }) => attacks);
@@ -293,16 +300,15 @@ const NAMES: Record<AttackRow["kind"], string> = {
   Waking: "Waking up",
 };
 
-export interface Drop {
+interface Drop {
   name: string;
   href: string;
   look?: Look;
   value: number;
   amount: string | null;
-  /** Such as `Always` or `12%`, also when only some of them carry it. */
+  /** Such as `Always`, `12%` or `2 of 3` when only some of those in a place carry it. */
   chance: string;
 }
-const shareOf = ({ chance }: DropRow) => (chance.kind === "certain" ? 1 : chance.any);
 /** The most likely first. `count` is how many of them there are, when the rows are about those in one place. */
 function listed(drops: readonly DropRow[], count: number | null): Drop[] {
   return [...Map.groupBy(drops, ({ item }) => item.name).values()]
@@ -324,7 +330,7 @@ function listed(drops: readonly DropRow[], count: number | null): Drop[] {
               ? "Always"
               : count === null
                 ? "Not always"
-                : odds(carriers / count),
+                : `${carriers} of ${count}`,
         share: shareOf(best) * (isSure || count === null ? 1 : carriers / count),
       };
     })
@@ -337,8 +343,10 @@ export function dropsAt({ drops, dropsAt: all }: CreatureDocument, place: PlaceL
   return own ? listed(own.drops, own.count) : listed(drops, null);
 }
 /** The same drops of several places once, with the places. */
-export interface DropGroup {
+interface DropGroup {
   places: Piece[];
+  /** Whether only a single one lives there. */
+  isSingle: boolean;
   drops: Drop[];
 }
 
@@ -368,17 +376,18 @@ export function worldMapOf(
 export function homesOf(
   habitats: readonly Habitat[],
   kind: string,
-  page: CastLink | null = null,
+  page: CastLink | null,
   /** What the page of a creature says of those in one place, and how far around them they notice someone. */
   about?: { of: (home: Habitat) => Pick<Row, "view" | "lines">; notices: number | null },
 ): Row[] {
   const shown = (conditions: Habitat["conditions"]) =>
     conditions.filter((each) => /^(?:later|appears|quest|needs)$/.test(each.kind));
   // What sets two rows apart may be nothing that this list tells, such as after how many days they come back.
-  const same = Map.groupBy(habitats, ({ place, level, chance, conditions }) =>
+  const same = Map.groupBy(habitats, ({ place, level, forms, chance, conditions }) =>
     JSON.stringify([
       place,
       level,
+      forms,
       chance,
       shown(conditions).map(told),
       wayOf(conditions),
@@ -442,14 +451,13 @@ export interface Saying {
   href: string;
 }
 /** What books and items of the game say about someone, in the game's own words. */
-export function sayingsOf(name: string, exclude: string | null = null): Saying[] {
+export function sayingsOf(name: string): Saying[] {
   // A name inside a longer one, such as "Golden" before it or "Watch" after it, is about something else.
   const before =
     "(?<!\\p{L})(?<!\\b(?!(?:The|A|An|Some|Many|Most|All|These|If|When) )\\p{Lu}\\p{L}+ )";
   const word = new RegExp(`${before}${name.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&")}s?(?!\\p{L}|(?:'s)? \\p{Lu})`, "u"); // prettier-ignore
   const found: Saying[] = [];
   for (const { address, name: title, versions } of items.values()) {
-    if (address === exclude) continue;
     const [first] = versions;
     const { description, book } = first!.facts;
     const texts = [description ?? "", ...(book?.pages ?? [])];
@@ -486,10 +494,16 @@ interface View {
   advice: string[];
   attacks: Attack[];
 }
-/** The creature as it is in one place: with the level that it has there. */
-function formIn(creature: CreatureDocument, { level }: Habitat): CreatureDocument {
-  const forms = creature.forms.filter((form) => form.level >= level.from && form.level <= level.to);
-  return { ...creature, places: [], forms: forms.length > 0 ? forms : creature.forms };
+/** The creature as it is in one place: with the forms that it has there. */
+const formIn = (creature: CreatureDocument, { forms }: Habitat): CreatureDocument => ({
+  ...creature,
+  places: [],
+  forms: creature.forms.filter(({ label }) => forms.includes(label)),
+});
+/** What the game calls those of these forms, such as `Burning Wolf`. Null when that is the name of the page or not one name. */
+function calledIn({ name, forms }: CreatureDocument): string | null {
+  const [first, ...others] = new Set(forms.map((form) => form.name));
+  return first === undefined || others.length > 0 || first === name ? null : first;
 }
 const viewOf = (creature: CreatureDocument): View => ({
   glance: glanceOf(creature),
@@ -502,22 +516,24 @@ export function creatureAt(address: string) {
   if (!creature) throw new Error(`there is no creature "${address}"`);
   const { does, sees } = creature.rest;
   const views: View[] = [];
+  const keyOf = ({ place, forms }: Habitat) => JSON.stringify([place, forms]);
   const told = new Map(
     creature.places.map((home) => {
       const own = formIn(creature, home);
+      const called = calledIn(own);
       const view = viewOf(own);
       const known = views.findIndex((each) => JSON.stringify(each) === JSON.stringify(view));
       const hit = hardestHit(own);
       const line = `Level ${levelText(own)}, ${healthText(own)} health${hit > 0 ? `, hits for up to ${whole(hit)}` : ""}`; // prettier-ignore
-      return [JSON.stringify([home.place, home.level]), { view: known >= 0 ? known : views.push(view) - 1, line }] as const; // prettier-ignore
+      return [keyOf(home), { called, view: known >= 0 ? known : views.push(view) - 1, line }] as const; // prettier-ignore
     }),
   );
   const isAlike = views.length === 1;
   const homes = homesOf(creature.places, "creatures", null, {
     // One that is the same everywhere has its numbers at the top.
-    of: ({ place, level }) => {
-      const { view, line } = told.get(JSON.stringify([place, level]))!;
-      return { view, lines: isAlike ? [] : [[{ text: line }]] };
+    of: (home) => {
+      const { called, view, line } = told.get(keyOf(home))!;
+      return { view, lines: [...(called ? [[{ text: called }]] : []), ...(isAlike ? [] : [[{ text: line }]])] }; // prettier-ignore
     },
     // Only one that stands looks around.
     notices: does === "stands" ? sees : null,
@@ -526,6 +542,7 @@ export function creatureAt(address: string) {
   const groups = Map.groupBy(sure.length > 0 ? sure : creature.places, ({ place }) => JSON.stringify(dropsAt(creature, place))); // prettier-ignore
   const drops = [...groups].map(([own, here]): DropGroup => ({
     places: linksTo(here),
+    isSingle: here.length === 1 && here[0]!.most === 1,
     drops: JSON.parse(own) as Drop[],
   }));
   const { cutout: figure, ...others } = photosOf("creature", address);

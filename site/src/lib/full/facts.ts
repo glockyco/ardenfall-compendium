@@ -32,7 +32,7 @@ interface Numbered extends Fact {
 }
 
 /** What the character makes of the numbers that follow a scale. */
-export type ShareFor = (scale: Scale) => Share;
+type ShareFor = (scale: Scale) => Share;
 /** A version of an item with what its page needs in the browser. */
 export interface AboutVersion {
   id: string;
@@ -124,7 +124,7 @@ function numbersOf(
 }
 
 /** One version in the table of a page. */
-export interface VersionRow {
+interface VersionRow {
   id: string;
   name: string;
   /** The word for its strength, such as `Lesser`, or its whole name. */
@@ -137,7 +137,7 @@ interface Text {
   text: string | readonly Piece[];
 }
 /** What an item is. Several versions share most of it, and the rest is a table. */
-export interface About {
+interface About {
   lines: EffectLine[];
   isIllegal: boolean;
   isQuestItem: boolean;
@@ -162,7 +162,7 @@ function withoutNumbers(text: string): string | null {
 }
 
 /** What an item does, for a character. */
-export const effectsAt = ({ effects }: Pick<Facts, "effects">, shareFor: ShareFor): EffectLine[] =>
+const effectsAt = ({ effects }: Pick<Facts, "effects">, shareFor: ShareFor): EffectLine[] =>
   linesOf(effects.map((effect) => ({ when: effect.when, text: textAt(effect, shareFor) })));
 
 /** The effects that all versions share, and what each of them adds in words or in numbers. */

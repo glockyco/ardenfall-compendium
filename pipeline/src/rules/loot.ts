@@ -47,9 +47,9 @@ type Amounts = ReadonlyMap<string, Amount>;
 
 const NOTHING: Amount = { none: 1, mean: 0, square: 0, min: 0, least: Infinity, max: 0 };
 
-export class LootError extends Error {}
+class LootError extends Error {}
 
-export interface LootOptions {
+interface LootOptions {
   /**
    * The id under which an item counts. Rows that a player can't tell apart have to count as one item before
    * the draw, because one draw gives only one of them.

@@ -7,6 +7,7 @@
   import Quote from "./Quote.svelte";
   import type { QuestOption, Reward } from "./quests.server.ts";
   import Rows from "./Rows.svelte";
+  import { lower } from "./words.ts";
 
   interface Props {
     options: readonly QuestOption[];
@@ -99,7 +100,7 @@
                     {before.length > 0
                       ? `Before ${label} say ${inTurn(before)}`
                       : isKill
-                        ? `After you ${label.charAt(0).toLowerCase()}${label.slice(1)}, say ${inTurn(then)}`
+                        ? `After you ${lower(label)}, say ${inTurn(then)}`
                         : `After ${label} say ${inTurn(then)}`}
                   </p>
                 {:else}

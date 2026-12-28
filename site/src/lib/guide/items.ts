@@ -7,9 +7,9 @@ export const demoUses: Readonly<Record<string, string>> = {
   "alchemical-bottle": `${noBrewing}, and merchants pay nothing for it.`,
   "alchemical-retort": `${noBrewing}, and merchants pay nothing for it.`,
   torch:
-    "It lights the 10 m around you as long as you hold it, and it never burns out. You can't hold a weapon at the same time.",
-  "yanaki-hair-rope": "There is nothing in the Demo to tie the rope to, so you can only sell it.",
+    "It lights up about 10 m around you while you hold it and doesn't burn out. You can't hold a weapon at the same time.",
+  "yanaki-hair-rope": "You can't tie the rope to anything in the Demo, so you can only sell it.",
 };
 /** What takes a player from the northeast island, which the bubbles reach, to all others. */
 export const islandFlight =
-  "The flight from the northeast island to the other three takes a Potion of Supreme Speed and 3 Potions of Standard Levitation.";
+  "You need a Potion of Supreme Speed and 3 Potions of Standard Levitation to fly from the northeast island to all other floating islands.";

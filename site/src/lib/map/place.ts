@@ -1,7 +1,7 @@
 // The map beside a page: marks as on the world map, and the names of places nearby. The same stage shows the world
 // and the interiors in which something of the page lies.
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
-import type { Area } from "./area.ts";
+import { aroundSpots, type Area } from "./area.ts";
 import { parting } from "./apart.ts";
 import {
   countPart,
@@ -102,13 +102,6 @@ const SHORE = 45;
 /** So much closer than at first, in steps of the zoom, the other names come. */
 const CLOSER = 0.5;
 
-const around = (spots: readonly Point[]): Area => ({
-  west: Math.min(...spots.map(({ x }) => x)),
-  east: Math.max(...spots.map(({ x }) => x)),
-  south: Math.min(...spots.map(({ y }) => y)),
-  north: Math.max(...spots.map(({ y }) => y)),
-});
-
 const corners = ({ west, east, south, north }: Area): Point[] => [
   { x: west, y: south },
   { x: east, y: north },
@@ -152,7 +145,7 @@ export async function mountPlace(options: Options) {
   const icons = drawMarks(options.looks, dark);
   const reach = (): Area => {
     const [area, margin] = inside
-      ? [around([...corners(ground.area), ...held]), 4]
+      ? [aroundSpots([...corners(ground.area), ...held]), 4]
       : [ground.area, 100];
     return {
       west: area.west - margin,
@@ -172,7 +165,7 @@ export async function mountPlace(options: Options) {
     if (spots.length === 0) return { ...middle(map), zoom: fitting(reach(), size) };
     const near = inside ? [] : names.filter(({ x, y, isMain }) => isMain && spots.some((spot) => Math.hypot(spot.x - x, spot.y - y) < NEAR)); // prettier-ignore
     // With the village nearby in view, a reader sees where the spots are.
-    const area = around([...spots, ...near]);
+    const area = aroundSpots([...spots, ...near]);
     const zoom = Math.min(
       // Ground around a few spots tells something only from close by. An interior shows a part with its next turns.
       inside ? 2.5 : spots.length > 5 || traces.length > 0 ? CLOSEST : CLOSE,
@@ -198,7 +191,7 @@ export async function mountPlace(options: Options) {
     for (let x = view.x - w; x <= view.x + w; x += 12)
       for (let y = view.y - h; y <= view.y + h; y += 12) if (isLand({ x, y })) coast.push({ x, y });
     if (coast.length === 0) return view;
-    const [shore, marked] = [around(coast), around(held)];
+    const [shore, marked] = [aroundSpots(coast), aroundSpots(held)];
     // The buttons lie at the right side.
     // What the page is about stays in the middle half.
     const [room, aside] = [Math.max(48 / scale, w / 2), Math.max(100 / scale, w / 2)];
@@ -486,7 +479,7 @@ export async function mountPlace(options: Options) {
   function open(heap: readonly PlaceMark[]) {
     const least = stage.view().zoom + 1;
     stage.aimAt((size) => {
-      const area = around(heap);
+      const area = aroundSpots(heap);
       const zoom = Math.min(closest(), Math.max(least, fitting(area, size, { width: EDGE + BUTTONS, height: 2 * EDGE }))); // prettier-ignore
       const { x, y } = middle(area);
       return { x: x + (BUTTONS - EDGE) / 2 / scaleOf(zoom), y, zoom };

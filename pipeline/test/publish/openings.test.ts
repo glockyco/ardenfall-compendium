@@ -27,7 +27,7 @@ describe("the first sentence of a person", () => {
     quests: [],
     rides: [],
   };
-  const starts = (quest: string, where = "Westford") => ({ quest, where });
+  const starts = (quest: string) => ({ quest, where: "Westford" });
   const to = (name: string) => ({ to: { name } }) as unknown as Services["rides"][number];
   const says = (services: Partial<Services>, places = ann.places) =>
     textOfOpening(personOpening({ ...ann, places }, NOBODY, { ...nothing, ...services }));
@@ -82,14 +82,12 @@ describe("the first sentence of a person", () => {
       );
     expect(guards(1)).toBe("The Dock Guard is a Hill Elf in Westford.");
     expect(guards(2, [["Ann"], ["Ben", "Cleo"]])).toBe(
-      "The two people in Westford who are called Dock Guard have no name of their own. One lives with Ann and the other with Ben and Cleo.",
+      "Two people in Westford are just called Dock Guard. One lives with Ann and the other with Ben and Cleo.",
     );
     expect(guards(3, [["Ann"], ["Ben"]])).toBe(
-      "The 3 people in Westford who are called Dock Guard have no name of their own. One lives with Ann and one with Ben.",
+      "3 people in Westford are just called Dock Guard. One lives with Ann and one with Ben.",
     );
-    expect(guards(9)).toBe(
-      "The 9 people in Westford who are called Dock Guard have no name of their own.",
-    );
+    expect(guards(9)).toBe("9 people in Westford are just called Dock Guard.");
   });
 });
 

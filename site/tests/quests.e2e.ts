@@ -99,20 +99,24 @@ test("what comes of a choice stays closed until a reader opens it", async ({ pag
   }
 });
 
-test("an ending on home leads to the quest with that ending chosen", async ({ page }) => {
+const endingsOnHome = (page: Page) => page.getByRole("article").locator('a[href*="#"]');
+const { guide } = written.find((quest) => quest.guide !== null)!;
+test("home leads to every ending of the quest once", async ({ page }) => {
   await page.goto("/");
-  const endings = page.getByRole("article").locator('a[href*="#"]');
-  const targets = await endings.evaluateAll((links) => links.map((link) => link.getAttribute("href")!)); // prettier-ignore
-  expect(new Set(targets).size).toBe(targets.length);
-  for (const [index, target] of targets.entries()) {
+  const targets = await endingsOnHome(page).evaluateAll((links) => links.map((link) => new URL((link as HTMLAnchorElement).href).hash)); // prettier-ignore
+  expect(targets.toSorted()).toEqual(guide!.endings.map(({ id }) => `#${id}`).toSorted());
+});
+for (const { id, name } of guide!.endings)
+  test(`"${name}" on home leads to the quest with that ending chosen`, async ({ page }) => {
     await page.goto("/");
-    await endings.nth(index).click();
-    await expect(page).toHaveURL(`${fullUrl}${target}`);
-    const row = page.locator(new URL(target, fullUrl).hash);
+    await endingsOnHome(page)
+      .and(page.locator(`[href$="#${id}"]`))
+      .click();
+    await expect(page).toHaveURL(new RegExp(`/quests/[a-z-]+#${id}$`));
+    const row = page.locator(`[id="${id}"]`);
     await expect(row.getByRole("link").first()).toHaveAttribute("aria-current", "true");
     await expect(row).toBeInViewport();
-  }
-});
+  });
 
 test("a talk that counts replies tells one way and which replies count", async ({ page }) => {
   const { quest, step } = having("talk that counts replies", ({ choice }) =>

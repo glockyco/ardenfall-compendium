@@ -70,7 +70,7 @@ function holds(text: string, name: string): boolean {
  * Names of the beta that our own text uses as ordinary words. The documents of the Demo don't hold them. A person has
  * to read each place where one stands before it comes into this list.
  */
-export const ordinary = [
+const ordinary = [
   "Healing", // The title of a topic of the rules.
   "Trapdoor", // What the way down in the Underground Preservium is.
 ];

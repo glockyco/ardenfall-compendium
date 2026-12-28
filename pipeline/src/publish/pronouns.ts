@@ -1,5 +1,5 @@
 /** How a sentence goes on about someone whom it has named. */
-export interface Pronouns {
+interface Pronouns {
   readonly subject: string;
   readonly object: string;
   readonly possessive: string;

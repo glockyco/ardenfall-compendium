@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { Snippet } from "svelte";
   import type { Fact } from "./facts.ts";
   import Facts from "./Facts.svelte";
   import type { Piece } from "./links.ts";
@@ -16,10 +15,8 @@
     /** Where it lives, across the whole width. Without one, only the sun stands behind the figure. */
     scene: Photo | undefined;
     glance: readonly Fact[];
-    /** What stands right below the name. */
-    kind?: Snippet;
   }
-  const { name, opening, unconfirmed, figure, scene, glance, kind }: Props = $props();
+  const { name, opening, unconfirmed, figure, scene, glance }: Props = $props();
   /** The facts stand on both sides of the figure. */
   const middle = $derived(Math.ceil(glance.length / 2));
   const sides = $derived([glance.slice(0, middle), glance.slice(middle)]);
@@ -30,7 +27,7 @@
     {#if scene}<img src={scene.src} srcset={scene.srcset} sizes="100vw" alt="" />{/if}
   </div>
   <div class="title">
-    <Title {name} {kind} />
+    <Title {name} />
     <Opening pieces={opening} {unconfirmed} />
   </div>
   <div class="figure sun">

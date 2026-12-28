@@ -1,4 +1,5 @@
 import type {
+  AppliedEffect,
   Attack,
   CharacterFacts,
   Effect,
@@ -6,10 +7,13 @@ import type {
   Shots,
   WakingBlow,
 } from "../../../contract/generated/snapshot.ts";
+import type { Fighter } from "../rules/game.ts";
+import { dealtWith, nameWith, strengthens } from "../rules/starting-effects.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
-import type { Appearance } from "./cast.ts";
+import type { Appearance, Cast } from "./cast.ts";
 import type { AttackEffect, AttackRow, Form, Link, Shooting, SummonedForm } from "./document.ts";
 import { listed, percent, rounded, shownText } from "./text.ts";
+import type { World } from "./world.ts";
 
 /** Null for what uses an item, calls others or only shows something. */
 const KINDS: Record<string, AttackRow["kind"] | null> = {
@@ -38,24 +42,45 @@ function kindOf({ gameClass }: Attack): AttackRow["kind"] | null {
   return kind;
 }
 
-export interface FightContext {
+interface FightContext {
   readonly loaded: LoadedSnapshot;
   readonly link: (itemId: string) => Link | null;
+  readonly cast: Pick<Cast, "appearances">;
+  readonly world: Pick<World, "link">;
+}
+
+const known = new WeakMap<readonly Appearance[], ReadonlyMap<Appearance, Form>>();
+/** What each of those who share a page is like where a player meets it. Equal ones have one form. */
+export function formsByAppearance(
+  context: FightContext,
+  appearances: readonly Appearance[],
+): ReadonlyMap<Appearance, Form> {
+  const found = known.get(appearances);
+  if (found !== undefined) return found;
+  const keys = new Map<Appearance, string>();
+  const forms = new Map<string, Form>();
+  for (const appearance of appearances) {
+    const form = formOf(context, appearance);
+    const key = JSON.stringify(form);
+    keys.set(appearance, key);
+    forms.set(key, form);
+  }
+  const all = [...forms.values()];
+  for (const [key, form] of forms) {
+    const same = all.filter(({ level }) => level === form.level);
+    if (same.length > 1)
+      forms.set(key, { ...form, label: `${form.label}, ${toldApart(form, same)}` });
+  }
+  const told = new Map([...keys].map(([appearance, key]) => [appearance, forms.get(key)!]));
+  known.set(appearances, told);
+  return told;
 }
 
 /** What someone is like at each level at which a player meets them. */
 export function formsOf(context: FightContext, appearances: readonly Appearance[]): Form[] {
-  const forms = new Map<string, Form>();
-  for (const appearance of appearances) {
-    const { figure, facts, level } = appearance;
-    const form = formAt(context, figure.characterId, facts, level);
-    forms.set(JSON.stringify(form), form);
-  }
-  const all = [...forms.values()].sort((a, b) => a.level - b.level || a.health - b.health);
-  return all.map((form) => {
-    const same = all.filter(({ level }) => level === form.level);
-    return same.length === 1 ? form : { ...form, label: `${form.label}, ${toldApart(form, same)}` };
-  });
+  return [...new Set(formsByAppearance(context, appearances).values())].sort(
+    (a, b) => a.level - b.level || a.health - b.health,
+  );
 }
 
 /** What a player can tell a form apart by, the easiest to notice first. */
@@ -108,30 +133,29 @@ function toldApart(form: Form, same: readonly Form[]): string {
   return telling.map((read) => read(form)).join(", ");
 }
 
-/** What a character is like at one level, whoever brings it into the world. */
-export function formAt(
-  { loaded, link }: FightContext,
-  characterId: string,
-  facts: CharacterFacts,
-  level: number,
-): Form {
+function formOf(context: FightContext, appearance: Appearance): Form {
+  const { loaded, link } = context;
+  const { name, facts, level, figure } = appearance;
+  const { characterId, effects } = figure;
   const { rows, rules } = loaded;
-  const { health, physicalArmor, magicArmor, damage, wakingDamage } = rules.fighter(
-    characterId,
-    facts,
-    level,
+  const { health, physicalArmor, magicArmor, damage, wakingDamage } = hitting(
+    loaded,
+    rules.fighter(characterId, facts, level),
+    effects,
   );
+  const attacks = facts.attacks.filter((attack) => isUsed(context, appearance, attack));
   // A tenth of a point is nothing to a player.
   const armor = (value: number) => (Math.round(value) === 0 ? null : rounded(value));
   return {
     label: `Level ${level}`,
+    name: nameWith(name, effects),
     level,
     health: Math.max(1, Math.round(health)),
     physicalArmor: armor(physicalArmor),
     magicArmor: armor(magicArmor),
     experience: facts.experienceOnKill,
     attacks: [
-      ...attackRows(loaded, facts, damage, level),
+      ...attackRows(loaded, attacks, facts.humanoid, damage, level),
       ...wakingRow(loaded, facts.wakingBlow, wakingDamage, level),
     ].sort((a, b) => (b.damage ?? 0) - (a.damage ?? 0)),
     resistances: facts.resistances.flatMap((resistance) => {
@@ -139,20 +163,59 @@ export function formAt(
       const share = rounded(resistance.amount);
       return against === null || share === 0 ? [] : [{ against, share }];
     }),
-    effects: facts.effects.flatMap(
+    effects: effects.flatMap(
       ({ effect }) => shownText(rows.effect.get(effect.id)?.name ?? null) ?? [],
     ),
   };
 }
 
+/** Someone with the effects that they have from the start. */
+function hitting(
+  loaded: LoadedSnapshot,
+  fighter: Fighter,
+  effects: readonly AppliedEffect[],
+): Fighter {
+  const left = dealtWith(loaded, effects);
+  const { damage, wakingDamage } = fighter;
+  return {
+    ...fighter,
+    damage: (attack) => {
+      const whole = damage(attack);
+      return whole === null ? null : whole * left(attack);
+    },
+    wakingDamage: wakingDamage === null ? null : wakingDamage * left({ damageType: null }),
+  };
+}
+
+/** An attack that strengthens others needs someone near for whom it is. */
+function isUsed(
+  { loaded: { rows }, cast, world }: FightContext,
+  { figure, position }: Appearance,
+  { assetName, effects }: Attack,
+): boolean {
+  const isHelp = effects.some(({ effect }) => raisesStats(rows.effect.get(effect.id)));
+  if (!isHelp || strengthens(rows, assetName, figure.characterId)) return true;
+  const { address } = world.link(position);
+  return cast.appearances.some(
+    (other) =>
+      strengthens(rows, assetName, other.figure.characterId) &&
+      world.link(other.position).address === address,
+  );
+}
+
 /** What a character is like when a spell calls it to fight for the player. */
 export function summonedAt(
-  { rules }: LoadedSnapshot,
+  loaded: LoadedSnapshot,
   characterId: string,
   facts: CharacterFacts,
   level: number,
 ): SummonedForm {
-  const { health, damage } = rules.fighter(characterId, facts, level);
+  const { rules } = loaded;
+  const { health, damage } = hitting(
+    loaded,
+    rules.fighter(characterId, facts, level),
+    facts.effects,
+  );
   const { summonedHealth, summonedDamage } = rules.strength;
   const hits = facts.attacks.flatMap((attack) => {
     const kind = kindOf(attack);
@@ -215,7 +278,8 @@ export function armorOf({ rules }: LoadedSnapshot, forms: readonly Form[]): stri
 
 function attackRows(
   loaded: LoadedSnapshot,
-  { attacks, humanoid: isPerson }: CharacterFacts,
+  attacks: readonly Attack[],
+  isPerson: boolean,
   damageOf: (attack: Attack) => number | null,
   level: number,
 ): AttackRow[] {
@@ -327,23 +391,20 @@ function appliedBy(
         effect: name,
         level: rounded(at(applied.level)),
         seconds: seconds < 0 ? null : rounded(seconds),
-        helps: raisesStats(row, at(applied.level)),
+        helps: raisesStats(row),
       },
     ];
   });
 }
 
-/** By the numbers of the effect, because the game doesn't export whom an attack is for. */
-function raisesStats({ actionClasses, tooltip }: Effect, level: number): boolean | null {
-  if (actionClasses.length === 0 || actionClasses.some((action) => action !== "ModStatEffect"))
-    return false;
-  const numbers = (tooltip.values ?? []).flatMap(({ member, value }) =>
-    member === "ModStatEffect.modification" && value !== null
-      ? value.base + value.perLevel * level
-      : [],
+/** An effect that only raises attributes and skills is for the side of the attacker. */
+const raisesStats = (effect: Effect | undefined): boolean =>
+  effect !== undefined &&
+  effect.actionClasses.length > 0 &&
+  effect.actionClasses.every((action) => action === "ModStatEffect") &&
+  effect.statChanges.every(
+    ({ isFactor, amount: { base, perLevel } }) => !isFactor && base >= 0 && perLevel >= 0,
   );
-  return numbers.length === 0 ? null : numbers.every((number) => number > 0);
-}
 
 /** Degrees by which the rounded angles of a full circle can miss it. */
 const NEARLY = 1;

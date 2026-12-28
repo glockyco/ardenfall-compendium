@@ -21,12 +21,20 @@ import {
   type Row,
   type Sale,
 } from "./listing.ts";
-import { confirmed, easiestVersion, idOf, rankOf, ways, waysOf as waysTo } from "./sources.ts";
+import {
+  confirmed,
+  easiestVersion,
+  idOf,
+  leftOut,
+  rankOf,
+  ways,
+  waysOf as waysTo,
+} from "./sources.ts";
 import { placeNamed, questNamed, wayBy, wayToItem } from "./named.server.ts";
 import { isSameForAll } from "./needs.ts";
 import { offerOf } from "./selling.server.ts";
 import { castsOf, lineOf } from "./spells.server.ts";
-import { interiorAt } from "./uses.server.ts";
+import { interiorAt, openedBy } from "./uses.server.ts";
 import { linksOf } from "./ways.server.ts";
 import { and } from "./words.ts";
 import type { Named } from "./links.ts";
@@ -266,10 +274,10 @@ const plans: Record<string, Plan> = {
     sort: { by: "name", down: false },
   },
   keys: {
-    line: ({ item: { uses } }) =>
+    line: ({ item: { uses, ...item } }) =>
       unique([
         ...uses.opens.map(
-          ({ name, place }) => `Opens ${name === "Door" ? "a door" : name} ${atPlace(place.name)}`,
+          (door) => `Opens ${openedBy(item.name, door)} ${atPlace(door.place.name)}`,
         ),
         ...uses.quests.map(({ quest, text }) => (quest ? `Quest: ${quest}` : text)),
       ]).join(". "),
@@ -323,6 +331,7 @@ function rowOf(entry: Entry, plan: Plan): Row {
     effects: plan.hasEffects === false ? [] : effectsOf(versions),
     cells: plan.columns.map((column) => column.cell(entry)),
     source: single && many ? (first ? wayBy(confirmed(first.sources)) : null) : wayToItem(item),
+    more: leftOut(versions),
     rank: rankOf(first ? confirmed(first.sources) : []),
     unconfirmed: first ? null : (versions.find((each) => each.unconfirmed)?.unconfirmed ?? null),
     picks: {

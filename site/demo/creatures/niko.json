@@ -35,6 +35,9 @@
         "from": 4,
         "to": 4
       },
+      "forms": [
+        "Level 4"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -44,6 +47,7 @@
   "forms": [
     {
       "label": "Level 4",
+      "name": "Niko",
       "level": 4,
       "health": 358,
       "physicalArmor": null,

@@ -115,8 +115,9 @@ export class Solver {
   }
 
   /** The class of anything that can be said with facts, once both readings are done. */
-  reach(need: Need, proof = "A chain of facts leads to it from a new character."): Reach {
-    if (this.holds(need, "proven")) return reachable(proof);
+  reach(need: Need): Reach {
+    if (this.holds(need, "proven"))
+      return reachable("A chain of facts leads to it from a new character.");
     if (this.holds(need, "possible")) return unconfirmed(this.#gapIn(need, Infinity) ?? NO_GAP);
     // What only needs itself has no cut of its own, and there could be a way that we don't know.
     const cut = this.#cutIn(need, new Set());

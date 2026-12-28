@@ -74,7 +74,7 @@ test("each chest of a place has its own chance and what it takes, and the senten
   const [cellar, ...others] = together(
     [chest("1", "Available from 20:00 to 4:00."), chest("2", "Lockpick: Easy.")],
     isSomeone,
-    (rows) => (rows.length === 2 ? "Together they have a 2% chance." : null),
+    (rows) => (rows.length === 2 ? { text: "Together they have a 2% chance." } : null),
   );
   expect(others).toEqual([]);
   expect(cellar!.value).toBeUndefined();
@@ -84,6 +84,19 @@ test("each chest of a place has its own chance and what it takes, and the senten
     "Chest | under 1% chance | Lockpick: Easy.",
   ]);
   expect(texts(cellar!)).toEqual(["Together they have a 2% chance. The entrance is in Westford."]);
+});
+
+test("finds with one chance leave it to the place", () => {
+  const cellar = { name: "Old Cellar", href: "/places/old-cellar", value: "1%", unit: "chance" };
+  const rows = ["1", "2"].map((id) => row(id, { ...cellar, what: "Chest", lines: [[{ text: `Lock ${id}.` }]] })); // prettier-ignore
+  const joint = { value: "2%", unit: "chance together" };
+  const [both] = together(rows, isSomeone, () => joint);
+  expect(both).toMatchObject(joint);
+  expect(findsOf(both!)).toEqual(["Chest | Lock 1.", "Chest | Lock 2."]);
+  // The same for several under one condition, which are a single row before.
+  const [barrels] = together([row("1", { ...cellar, what: "Barrel (4)", together: "Together they have a 2% chance." })], isSomeone, () => joint); // prettier-ignore
+  expect(barrels).toMatchObject({ what: "Barrel (4)", ...joint });
+  expect(texts(barrels!)).toEqual(["Barrel (4)"]);
 });
 
 test("what always lies in a place stands beside a chest with a chance", () => {

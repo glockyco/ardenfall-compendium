@@ -358,7 +358,7 @@
         "page": "creatures/alpha-lyken",
         "text": {
           "mark": null,
-          "text": "One of them guards the way to the jellyfish, together with two Lykens.",
+          "text": "It guards the way to the jellyfish, together with two Lykens.",
           "links": [
             {
               "text": "Lykens",
@@ -560,7 +560,7 @@
             "label": "Afterwards",
             "value": {
               "mark": null,
-              "text": "20 XP, and no bed at Chasa's place anymore",
+              "text": "20 XP, but no free bed at Chasa's place",
               "links": [
                 {
                   "text": "Chasa",
@@ -716,11 +716,6 @@
                 "version": null
               }
             ]
-          },
-          {
-            "mark": null,
-            "text": "The creatures inside are level 4, so save before you go in.",
-            "links": []
           }
         ],
         "picture": "none",
@@ -994,65 +989,7 @@
             "below": "points",
             "isNumbered": false,
             "parts": [],
-            "folds": [
-              {
-                "id": null,
-                "alt": null,
-                "path": [],
-                "title": {
-                  "mark": null,
-                  "text": "Outcome",
-                  "links": []
-                },
-                "isOptional": false,
-                "endings": [
-                  "a-gift-to-the-sea"
-                ],
-                "texts": [
-                  {
-                    "mark": null,
-                    "text": "You get 50 XP and +30 reputation with Bisawa and with Chasa, and you can sleep in Chasa's house for free.",
-                    "links": [
-                      {
-                        "text": "Bisawa",
-                        "item": null,
-                        "place": {
-                          "kind": "place",
-                          "name": "Bisawa",
-                          "address": "bisawa"
-                        },
-                        "cast": null,
-                        "spell": null,
-                        "quest": null,
-                        "achievement": null,
-                        "version": null
-                      },
-                      {
-                        "text": "Chasa",
-                        "item": null,
-                        "place": null,
-                        "cast": {
-                          "kind": "person",
-                          "name": "Chasa",
-                          "address": "chasa"
-                        },
-                        "spell": null,
-                        "quest": null,
-                        "achievement": null,
-                        "version": null
-                      }
-                    ]
-                  }
-                ],
-                "picture": null,
-                "at": null,
-                "spots": [],
-                "below": "points",
-                "isNumbered": false,
-                "parts": [],
-                "folds": []
-              }
-            ]
+            "folds": []
           },
           {
             "id": null,
@@ -1097,7 +1034,7 @@
                 "texts": [
                   {
                     "mark": null,
-                    "text": "The quest fails, but you get 20 XP and the achievement. Chasa no longer lets you sleep in her house.",
+                    "text": "The quest fails, but you get 20 XP and the achievement.",
                     "links": []
                   }
                 ],
@@ -1177,23 +1114,8 @@
         "texts": [
           {
             "mark": null,
-            "text": "The quest fails, and you can't start it again. Chasa won't let you sleep in her house either.",
-            "links": [
-              {
-                "text": "Chasa",
-                "item": null,
-                "place": null,
-                "cast": {
-                  "kind": "person",
-                  "name": "Chasa",
-                  "address": "chasa"
-                },
-                "spell": null,
-                "quest": null,
-                "achievement": null,
-                "version": null
-              }
-            ]
+            "text": "The quest fails, and you can't start it again.",
+            "links": []
           }
         ],
         "picture": null,

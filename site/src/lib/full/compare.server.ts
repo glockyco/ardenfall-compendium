@@ -5,7 +5,7 @@ import { items } from "./documents.server.ts";
 import type { Look } from "./photos.ts";
 import type { Piece } from "./links.ts";
 import { wayToItem } from "./named.server.ts";
-import { confirmed } from "./sources.ts";
+import { confirmed, leftOut } from "./sources.ts";
 import { damageOf } from "./shots.ts";
 
 /** Something that a player could wear or wield instead. */
@@ -19,6 +19,8 @@ export interface Rival {
   minimum: number;
   /** The surest way to any of its versions, as in the lists. */
   way: readonly Piece[];
+  /** What that leaves out of its versions and of the ways to them. */
+  more: string | null;
   /** In percent of a normal one. */
   speed: string | null;
   /** Such as `Both hands`, for a weapon. */
@@ -52,6 +54,7 @@ const rivalOf = (item: ItemDocument, version: Version): Rival => {
     skill: facts.skill?.name ?? null,
     minimum: facts.skill?.minimum ?? 0,
     way: wayToItem(item) ?? [{ text: "Unconfirmed" }],
+    more: leftOut(item.versions),
     speed: facts.details.find(({ label }) => label === "Attack speed")?.value ?? null,
     slot: damage === null ? null : facts.slot,
   };

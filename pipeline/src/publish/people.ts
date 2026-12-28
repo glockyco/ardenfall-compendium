@@ -120,7 +120,10 @@ class CastPublisher {
           wares: this.#wares(page),
           limit: limitOf(sells),
           skills: teaches.map(({ skill }) => skill),
-          services: services.map(({ kind, from }) => ({ kind, isEarned: from !== null })),
+          // What comes only with a quest stands on the page of the quest and in the part about services.
+          services: services
+            .filter(({ price, free }) => price !== 0 || free === null)
+            .map(({ kind, from }) => ({ kind, isEarned: from !== null })),
           quests: this.#starts(page),
           rides,
         },
@@ -226,12 +229,13 @@ class CastPublisher {
     const found = this.places.documents.flatMap((place) =>
       [...place.people, ...place.creatures]
         .filter(({ page }) => page !== null && keyOf(page) === keyOf(link))
-        .map(({ where, spots, count, most, level, chance, conditions }): Habitat => ({
+        .map(({ where, spots, count, most, level, forms, chance, conditions }): Habitat => ({
           place: { kind: "place", name: where ?? place.name, address: place.address },
           spots,
           count,
           most,
           level,
+          forms,
           chance,
           conditions,
         })),

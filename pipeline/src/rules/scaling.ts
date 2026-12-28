@@ -3,7 +3,7 @@
  * this file. It names no number of a game: `strength.ts` reads those from the balance, and `character.json` takes them
  * to the browser.
  */
-export type Range = readonly [low: number, high: number];
+type Range = readonly [low: number, high: number];
 
 /** How a game turns an attribute and a skill into a share of a number. */
 export interface Curve {

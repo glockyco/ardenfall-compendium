@@ -23,6 +23,9 @@
         "from": 10,
         "to": 10
       },
+      "forms": [
+        "Level 10"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -32,6 +35,7 @@
   "forms": [
     {
       "label": "Level 10",
+      "name": "Giant Creature",
       "level": 10,
       "health": 852,
       "physicalArmor": null,

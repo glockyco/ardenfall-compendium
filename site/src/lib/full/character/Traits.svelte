@@ -23,7 +23,7 @@
 
 {#snippet head({ address, icon, name, needs }: TraitView, level: "h3" | "h4")}
   <div class="head">
-    {#if icon}<img src={iconUrl(icon)} alt="" width="48" height="48" />{/if}
+    {#if icon}<img src={iconUrl(icon)} alt="" width="44" height="44" />{/if}
     <svelte:element this={level} class="name">{name}</svelte:element>
     <Pick {name} isPicked={isPicked(address)} {isFull} onPick={() => onPick(address)} />
   </div>
@@ -50,9 +50,7 @@
 </ul>
 {#if plain.length > 0}
   <Part level="h3" title="Only replies">
-    <p class="note">
-      These traits only add replies in conversations, and none of those replies leads to a reward.
-    </p>
+    <p class="note">The replies of these traits give you a little XP, but no items or Diyuul.</p>
     <ul class="plain">
       {#each plain as trait (trait.address)}
         <li id={trait.address}>{@render head(trait, "h4")}</li>
@@ -67,7 +65,7 @@
     --columns: 1;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-    gap: var(--space-4) var(--space-5);
+    gap: var(--space-5);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -76,11 +74,15 @@
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
     gap: var(--space-1) var(--space-5);
   }
+  /* The name stands in one line with those of the rows below. */
   .head {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: 0.75rem;
     min-height: 3rem;
+  }
+  .paid .head {
+    margin-bottom: var(--space-3);
   }
   .name {
     flex: 1;

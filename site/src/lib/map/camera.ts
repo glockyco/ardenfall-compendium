@@ -47,7 +47,7 @@ export const holding = (spot: Point, at: Point, size: Size, zoom: number): View 
   zoom,
 });
 
-export interface Limits {
+interface Limits {
   /** The pane never shows more than this area, unless it is larger than the area. */
   within: Area;
   /**

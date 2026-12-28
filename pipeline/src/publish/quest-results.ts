@@ -321,12 +321,11 @@ export class ResultReader {
         }
       }
     }
-    if (killed.size > 0)
-      add(
-        note(`${listed([...killed.keys()], "and")} ${killed.size > 1 ? "die" : "dies"}.`, [
-          ...killed.values(),
-        ]),
-      );
+    if (killed.size > 0) {
+      const whose = [...killed.keys()];
+      const text = `${listed(whose, "and")} ${killed.size > 1 ? "die" : "dies"}.`;
+      add(note(text, [...killed.values()], { kind: "death", whose }));
+    }
     return [...lines.values()];
   }
 }

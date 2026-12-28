@@ -8,6 +8,7 @@ import { expect, test } from "bun:test";
 import sharp from "sharp";
 import type {
   CharacterDocument,
+  CreatureDocument,
   ItemDocument,
   PersonDocument,
   PlaceDocument,
@@ -23,6 +24,7 @@ import type { SearchIndex } from "../src/lib/full/search.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
 import { origin } from "../src/lib/site.ts";
 import { islandsPath } from "../src/lib/guide/islands.ts";
+import { islandFlight } from "../src/lib/guide/items.ts";
 
 const site = join(import.meta.dirname, "..");
 const documents = join(site, "tests/full/documents");
@@ -238,6 +240,50 @@ test("what is only reachable by air stands apart from the ground of its place", 
   expect(count).toBeGreaterThan(0);
 });
 
+test("the hardest hit of a place is one of the creatures as they are there", async () => {
+  const pages = await pagesOf(publicSite);
+  const read = async <T>(file: string) => JSON.parse(await readFile(join(demo, file), "utf8")) as T;
+  let count = 0;
+  let weaker = 0;
+  for (const file of await readdir(join(demo, "places"))) {
+    const place = await read<PlaceDocument>(`places/${file}`);
+    const rows = place.creatures.filter(({ where, conditions }) => where === null && conditions.length === 0); // prettier-ignore
+    const said = /\|Hardest hit\|[^|]+\|(\d+) damage\|/.exec(saidIn(pages.get(`/places/${place.address}`) ?? "")); // prettier-ignore
+    if (said === null || rows.length < place.creatures.length) continue;
+    const own: number[] = [];
+    const all: number[] = [];
+    for (const { page, forms: here } of rows) {
+      const { forms } = await read<CreatureDocument>(`creatures/${page!.address}.json`);
+      for (const { label, attacks } of forms)
+        for (const { damage } of attacks) {
+          all.push(damage ?? 0);
+          if (here.includes(label)) own.push(damage ?? 0);
+        }
+    }
+    expect(Number(said[1]), place.name).toBe(Math.round(Math.max(...own)));
+    if (Math.max(...own) < Math.max(...all)) weaker++;
+    count++;
+  }
+  expect(count).toBeGreaterThan(0);
+  // Otherwise the numbers of all places together would do as well.
+  expect(weaker).toBeGreaterThan(0);
+});
+
+test("a creature that the game calls by another name is found by it", async () => {
+  const folder = join(documents, "creatures");
+  const pages = await pagesOf(fullSite);
+  let count = 0;
+  for (const file of await readdir(folder)) {
+    const { address, name, forms } = JSON.parse(await readFile(join(folder, file), "utf8")) as CreatureDocument; // prettier-ignore
+    for (const { name: called } of forms) {
+      if (called === name) continue;
+      expect(saidIn(pages.get(`/creatures/${address}`) ?? "")).toContain(`|${called}|`);
+      count++;
+    }
+  }
+  expect(count).toBeGreaterThan(0);
+});
+
 test("what lies on a floating island leads to the part of the page about that island", async () => {
   const pages = await pagesOf(publicSite);
   const islands = pages.get(islandsPath) ?? "";
@@ -256,6 +302,23 @@ test("what lies on a floating island leads to the part of the page about that is
   }
   expect(parts.size).toBeGreaterThan(1);
   for (const part of parts) expect(islands).toContain(`id="${part}"`);
+});
+
+test("a list whose rows ask a player to fly says once how", async () => {
+  // A link in a sentence would take the spaces around it.
+  const lettersOf = (text: string) => saidIn(text).replace(/[|\s]/g, "");
+  let told = 0;
+  for (const [path, html] of await pagesOf(publicSite)) {
+    if (!/^\/(?:items|spells)\/./.test(path)) continue;
+    if (!html.includes(`href="${islandsPath}#up"`)) continue;
+    told++;
+    // Each version has a list of its own, and a reader sees that of one.
+    const lists = Math.max(1, [...html.matchAll(/class="ways[ "]/g)].length);
+    const flights = lettersOf(html).split(lettersOf(islandFlight)).length - 1;
+    expect(flights, path).toBeGreaterThan(0);
+    expect(flights, path).toBeLessThanOrEqual(lists);
+  }
+  expect(told).toBeGreaterThan(1);
 });
 
 test("a place that has a picture shows it wherever a list or the search leads there", async () => {
@@ -418,11 +481,11 @@ test("a list and the page of an item give one chance for a place", async () => {
       if (!path.startsWith("/items/kinds/")) continue;
       for (const [row] of html.matchAll(/<tr[\s>].*?<\/tr>/gs)) {
         const [, item = ""] = /href="(\/items\/[^"#]+)/.exec(row) ?? [];
-        const [, share] = /((?:under )?\d+%) chance together/.exec(text(row)) ?? [];
+        const [, share] = /, ((?:under )?\d+%) chance/.exec(text(row)) ?? [];
         if (share === undefined) continue;
         told++;
         expect(`${item}: ${text(pages.get(item)!)}`).toMatch(
-          new RegExp(`Together they have (?:an? ${share} chance|a chance of ${share})`),
+          new RegExp(`(?<!\\d)${share} chance|a chance of ${share}`),
         );
       }
     }

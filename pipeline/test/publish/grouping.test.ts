@@ -13,6 +13,7 @@ import {
 } from "../snapshot/support.ts";
 import {
   action,
+  at,
   container,
   count,
   equipment,
@@ -77,15 +78,15 @@ describe("versions", () => {
       "public",
     );
     const { name, alsoCalled, easiest } = page(published, "potion-of-luck");
-    expect([name, alsoCalled, easiest?.text]).toEqual(["Potion of Lesser Luck", [], "It lies in Westford."]); // prettier-ignore
+    expect([name, alsoCalled, easiest?.text]).toEqual(["Potion of Lesser Luck", [], "You can find it in Westford."]); // prettier-ignore
   });
 
   test("versions that differ in their seconds are told apart by them alone", () => {
-    const both = [30, 15].map((seconds) =>
-      potion(`p${seconds}`, "Potion of Slowfall", `Fall slowly for ${seconds} seconds.`, [
-        applied("fall", 1, seconds),
-      ]),
-    );
+    const both = [30, 15].map((seconds) => {
+      const made = potion(`p${seconds}`, "Potion of Slowfall", `Fall slowly for ${seconds} seconds.`, [applied("fall", 1, seconds)]); // prettier-ignore
+      // What they cost says less than what they do.
+      return { ...made, row: { ...made.row, value: seconds / 3 } };
+    });
     const published = publish({
       items: both.map(({ row }) => row),
       effects: [effect("fall")],
@@ -135,13 +136,20 @@ describe("versions", () => {
     ]);
     expect(sword.versions.map(({ label }) => label)).toEqual(["Plain", "Glowing Iron Sword"]);
     expect(page(published, "glowing-old-iron-sword").versions).toHaveLength(1);
-    // Whoever looks for a sword wants the plain one, even where the other one is easier to get.
+    // Whoever looks for a sword wants the plain one, as long as a player is as sure to get it.
     const wayTo = (members: Partial<Snapshot>) =>
       page(publish({ items, enchantments, ...members }), "iron-sword").easiest?.version;
     const glowing = placed("sword_iron_glowing");
     const lists = [list("rare", [group([entry({ item: itemRef("sword_iron") }), entry({ weight: 9 })])])]; // prettier-ignore
     const containers = [container("c", { lootLists: [count(listRef("rare"))] })];
-    expect(wayTo({ placedItems: [glowing], lootLists: lists, containers })).toBeNull();
+    // One in ten chests never hides the other one, which always lies there.
+    expect(wayTo({ placedItems: [glowing], lootLists: lists, containers })).toBe(
+      "Glowing Iron Sword",
+    );
+    const far = placed("sword_iron", { position: at(600) });
+    expect(wayTo({ placedItems: [glowing, far] })).toBeNull();
+    const found = page(publish({ items, enchantments, placedItems: [glowing] }), "iron-sword");
+    expect(found.easiest?.text).toBe("You can find a Glowing Iron Sword in Westford.");
     const owners = [{ kind: "person" as const, id: "bo" }];
     const stolen = placed("sword_iron", { owners });
     expect(wayTo({ placedItems: [glowing, stolen], people: [person("bo", "Bo")] })).toBe(

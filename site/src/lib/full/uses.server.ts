@@ -20,12 +20,12 @@ import { viewOf } from "./photos.ts";
 import { questLook, questPartsAt, rolesOf } from "./questlinks.server.ts";
 import { confirmed, isSteady, isUnconfirmed, levelsOf } from "./sources.ts";
 import { wayOf } from "./ways.server.ts";
-import { and, atPlace, isPlain, lower, one, several } from "./words.ts";
+import { and, atPlace, capitalized, isPlain, lower, one, several } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
 /** One thing that an item is for, as a row that the map beside it can show. */
-export type UseRow = WayRow;
-export interface ItemUses {
+type UseRow = WayRow;
+interface ItemUses {
   /** What a fold holds, because it would push the sources away. */
   rest: SourceGroup[];
   /** What a player has to know before anything else, such as that nobody needs it. */
@@ -97,7 +97,7 @@ function islandsOf(places: ReadonlySet<string>): string {
   const sides = [...places].map((name) => sideOf(name)!.split(" of "));
   const [[, around] = []] = sides;
   const where = `${and(sides.map(([side]) => side!))} of ${around}`;
-  return places.size < islands.size ? `${WORDS[places.size]} of the ${lower(WORDS[islands.size]!)}: ${where}.` : `${where.charAt(0).toUpperCase()}${where.slice(1)}.`; // prettier-ignore
+  return places.size < islands.size ? `${WORDS[places.size]} of the ${lower(WORDS[islands.size]!)}: ${where}.` : `${capitalized(where)}.`; // prettier-ignore
 }
 
 /** Where the item takes a player who can't walk there, and who has what else the way asks for. */
@@ -135,31 +135,32 @@ function flightRows(address: string): UseRow[] {
 export const interiorAt = (name: string): PlaceDocument | undefined =>
   [...placeDocuments.values()].find((place) => place.type === "Interior" && place.name === name);
 
-/** `Tin Cup and Brass Key lie there`, with a link to each. */
-function sentenceOf(names: readonly Piece[], [one, many]: readonly [string, string]): Piece[] {
+/** `Tin Cup and Brass Key.`, with a link to each. */
+function sentenceOf(names: readonly Piece[]): Piece[] {
   return [
     ...names.flatMap((piece, at): Piece[] => [
       ...(at > 0 ? [{ text: at === names.length - 1 ? " and " : ", " }] : []),
       piece,
     ]),
-    { text: names.length > 1 ? many : one },
+    { text: "." },
   ];
+}
+
+/** What a key opens: `the house of Ann`, `Old Cellar` or `the Iron Gate`. The game calls the door of a house only a door. */
+export function openedBy(
+  key: string,
+  { name, owners }: Pick<ItemDocument["uses"]["opens"][number], "name" | "owners">,
+): string {
+  if (isHouseKey(key)) return "your house";
+  if (name !== "Door") return interiorAt(name) ? name : `the ${name}`;
+  // Whoever it belongs to lives there.
+  return owners.length > 0 ? `the house of ${and(owners.map((owner) => owner.name))}` : "a door";
 }
 
 function doorRows({ name: item, address, uses }: ItemDocument): UseRow[] {
   return uses.opens.map(({ name, owners, place, spot, unconfirmed }, at) => {
     const interior = interiorAt(name);
-    // The game calls the door of a house only a door. Whoever it belongs to lives there.
-    const isHouse = name === "Door" && owners.length > 0;
-    const what = isHouseKey(item)
-      ? "your house"
-      : isHouse
-        ? `the house of ${and(owners.map((owner) => owner.name))}`
-        : name === "Door"
-          ? "a door"
-          : interior
-            ? name
-            : `the ${name}`;
+    const what = openedBy(item, { name, owners });
     const all = [...(behind.get(address) ?? [])]
       .toSorted(([, a], [, b]) => (a.worth === b.worth ? 0 : b.worth - a.worth))
       .map(([to, { name: called }]): Piece => ({
@@ -178,9 +179,7 @@ function doorRows({ name: item, address, uses }: ItemDocument): UseRow[] {
       ...(look ? { look } : {}),
       lines: [
         [{ text: place.name, href: placePath(place) }],
-        ...(inside.length > 0
-          ? [[{ text: "The " }, ...sentenceOf(inside, [" lies inside.", " lie inside."])]]
-          : []),
+        ...(inside.length > 0 ? [[{ text: "Inside you find the " }, ...sentenceOf(inside)]] : []),
         ...(unconfirmed ? [[{ text: `Unconfirmed. ${unconfirmed}` }]] : []),
       ],
       ...(unconfirmed ? { unconfirmed } : {}),

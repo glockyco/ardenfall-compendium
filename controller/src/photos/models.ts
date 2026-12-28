@@ -1,3 +1,4 @@
+import { percent } from "./judge";
 import type { Glow, Lift, Measured } from "./matte";
 
 /** Something to draw alone, by its kind and id in the snapshot. */
@@ -52,7 +53,7 @@ export interface Setup {
 }
 
 /** Turns the picture of a model clockwise. The same mesh can stand right in another view. */
-export interface Turn {
+interface Turn {
   /** How the name of its mesh begins. */
   mesh: string;
   view: keyof Setup["views"];
@@ -150,8 +151,4 @@ export function modelProblems(
       `Its outline hardly stands out from the page. The contrast is ${outline.toFixed(2)}.`,
     );
   return found;
-}
-
-function percent(share: number): string {
-  return `${Math.round(100 * share)} percent`;
 }

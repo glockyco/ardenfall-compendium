@@ -11,6 +11,4 @@ contract/generated/
 mod/demo/generated/
 snapshots/
 *.lock
-bun.lockb
-
 site/demo/

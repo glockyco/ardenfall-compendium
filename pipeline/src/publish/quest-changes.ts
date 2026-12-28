@@ -151,6 +151,7 @@ export class ChangeReader {
         case "fight":
           return [`${about.who} doesn't attack you`];
         case "prices":
+        case "death":
           return [];
       }
     });
@@ -782,7 +783,7 @@ export class ChangeReader {
 const asksForMoney = (check: Check | null): boolean =>
   check !== null && ((check.kind === "money" && !check.negated) || check.checks.some(asksForMoney));
 
-export const asksFor = ({ questPart, checks }: Check, questId: string): boolean =>
+const asksFor = ({ questPart, checks }: Check, questId: string): boolean =>
   questPart?.quest.id === questId || checks.some((part) => asksFor(part, questId));
 
 const isSameVariable = (one: Check, other: Check | null): boolean =>

@@ -3,11 +3,9 @@ import {
   HotReplError,
   type ConnectOptions,
   type JobHandle,
-  type Result,
   type Session,
 } from "@hotrepl/sdk";
 import type {
-  ArtifactMap,
   CommandAccepted,
   CommandResult,
   ControlCommandDescriptor,
@@ -61,7 +59,6 @@ export class SdkControllerClient implements ControllerClient {
         name: command.name,
         version: command.majorVersion,
         kind: command.kind,
-        mutatesState: command.mutatesState,
       }));
     } catch (error) {
       throw wrapError(error);
@@ -80,7 +77,7 @@ export class SdkControllerClient implements ControllerClient {
         timeoutMs,
         `HotRepl command '${name}'`,
       );
-      return toCommandResult(result);
+      return { output: result.output };
     } catch (error) {
       throw wrapError(error);
     }
@@ -120,7 +117,7 @@ export class SdkControllerClient implements ControllerClient {
       if (status.state === "running") return status;
       const result = await withTimeout(handle.result<Record<string, unknown>>(), timeoutMs, label);
       this.jobs.delete(jobId);
-      return toCommandResult(result);
+      return { output: result.output };
     } catch (error) {
       if (!(error instanceof OperationTimeoutError)) this.jobs.delete(jobId);
       throw wrapError(error);
@@ -183,27 +180,6 @@ export class OperationTimeoutError extends Error {
     super(`${label} timed out after ${timeoutMs} ms.`);
     this.name = "OperationTimeoutError";
   }
-}
-
-function toCommandResult(result: Result<Record<string, unknown>>): CommandResult {
-  return { status: "ok", output: result.output, artifacts: toArtifactMap(result.artifacts) };
-}
-
-function toArtifactMap(artifacts: Result["artifacts"]): ArtifactMap {
-  const mapped: ArtifactMap = {};
-  for (const [logicalName, artifact] of Object.entries(artifacts)) {
-    const ref = artifact.ref;
-    mapped[logicalName] = {
-      logicalName,
-      uri: ref.uri,
-      contentType: ref.contentType,
-      byteSize: ref.byteSize,
-      sha256: ref.sha256,
-      finalized: ref.finalized,
-      ...(ref.path === undefined ? {} : { path: ref.path }),
-    };
-  }
-  return mapped;
 }
 
 function wrapError(error: unknown): unknown {

@@ -16,7 +16,7 @@ import { JobRunner } from "../jobs";
 import { requireNumber, requireString } from "../values";
 import { measureLight, problems, type Taken } from "./judge";
 import { gameFootprint, type Footprint } from "./memory";
-import { readRecord, sha256, writeRecord, type PhotoRecord, type Picture } from "./record";
+import { readRecord, RECORD, sha256, writeRecord, type PhotoRecord, type Picture } from "./record";
 import { drawSheets } from "./sheet";
 import type { Shot } from "./shot-list";
 
@@ -34,7 +34,7 @@ export interface PhotoOptions extends SessionOptions {
   measure?: () => Promise<Footprint>;
 }
 
-export interface PhotoRun {
+interface PhotoRun {
   folder: string;
   good: number;
   withProblems: number;
@@ -102,7 +102,7 @@ export async function takePhotos(options: PhotoOptions): Promise<PhotoRun> {
       const footprint = await measure(shot.name);
       const entry = "failure" in taken ? taken : { ...taken, footprint };
       record.pictures = [...record.pictures.filter((old) => old.shot.name !== shot.name), entry];
-      await writeRecord(folder, record);
+      await writeRecord(folder, RECORD, record);
       log({
         phase: "photos.take",
         name: shot.name,

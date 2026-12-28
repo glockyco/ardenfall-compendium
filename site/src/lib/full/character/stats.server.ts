@@ -20,7 +20,7 @@ import type { Look } from "../photos.ts";
 import { iconUrl } from "../pictures.ts";
 import { confirmed, easiestVersion, isCrime, isKilling, type Source } from "../sources.ts";
 import type { Piece } from "../links.ts";
-import { bowNote, wayBy } from "../named.server.ts";
+import { bowNote, wayBy, wayToItem } from "../named.server.ts";
 import { pocketOf } from "../thefts.server.ts";
 import { and } from "../words.ts";
 import { movementOf } from "./changes.ts";
@@ -50,16 +50,16 @@ export interface Follower {
   /** With what chance a player gets it without theft or killing. 1 for sure. */
   share: number;
 }
-export interface Growing {
+interface Growing {
   growth: Growth;
   /** Such as `%` or ` s`. */
   unit: string;
-  kind: "damage" | "duration" | "strength";
+  kind: "damage" | "duration" | "knockback" | "strength";
   /** For a potion that gives something back, such as health. */
   isRestored: boolean;
 }
 /** Something that raises it. */
-export interface Raising {
+interface Raising {
   href: string;
   name: string;
   look: Look | undefined;
@@ -71,14 +71,14 @@ export interface Raising {
   way: Piece[];
 }
 /** A skill that starts with points from an attribute. */
-export interface Begun {
+interface Begun {
   id: string;
   href: string;
   name: string;
   look: Look;
 }
 /** Something that a player buys or steals, which stands for the others in a table. */
-export interface Example {
+interface Example {
   name: string;
   value: number;
   /** Its page. Undefined for something without one. */
@@ -137,10 +137,11 @@ function growingOf({ facts: { effects } }: Version): Growing | null {
     if (at < 0) continue;
     const after = text.slice(numbers[at]!.index + numbers[at]![0].length);
     const isTime = /^ seconds?\b/.test(after);
+    const [, own] = /^ (?:\w+ )?(damage|knockback)\b/i.exec(after) ?? [];
     return {
       growth: grows!.numbers[at]!,
       unit: isTime ? " s" : after.startsWith("%") ? "%" : "",
-      kind: isTime ? "duration" : /^ (?:\w+ )?damage\b/i.test(after) ? "damage" : "strength",
+      kind: isTime ? "duration" : ((own?.toLowerCase() as "damage" | "knockback") ?? "strength"),
       isRestored: text.startsWith("Restores"),
     };
   }
@@ -181,7 +182,7 @@ function followerOf(item: ItemDocument, stat: CharacterStat): Follower | null {
     isWeapon: damage !== null,
     growing: growingOf(version),
     scale,
-    way: wayBy(confirmed(version.sources)),
+    way: wayToItem(item)!,
     share: shareIn(confirmed(version.sources)),
   };
 }
@@ -214,7 +215,7 @@ function openingOf(stat: CharacterStat, followers: readonly Follower[]): string 
   ];
   const says = [
     ...(increases.length > 0 ? [`increases ${and(increases)}`] : []),
-    ...(armor.length > 0 ? [`makes ${and(armor)} protect you better`] : []),
+    ...(armor.length > 0 ? [`increases the protection of ${and(armor)}`] : []),
     ...(kindsOf("potion").length > 0 ? ["makes potions stronger"] : []),
     ...(hasMagic
       ? [`makes ${stat.isAttribute ? "" : `${stat.name.toLowerCase().replace(/ magic$/, "")} `}spells stronger`] // prettier-ignore
@@ -222,7 +223,7 @@ function openingOf(stat: CharacterStat, followers: readonly Follower[]): string 
   ];
   const moves = movementOf(stat, character).map(({ name }) => MOVES[name]);
   if (moves.length > 0) says.push(`lets you ${and(moves)}`);
-  if (has(stat, character.trade)) says.push("gets you better prices");
+  if (has(stat, character.trade)) says.push("gives you better prices");
   const { helps, ...pockets } = character.pockets;
   const easier = [
     ...(has(stat, character.locks) ? ["lockpicking"] : []),
@@ -231,7 +232,7 @@ function openingOf(stat: CharacterStat, followers: readonly Follower[]): string 
   if (easier.length > 0) says.push(`makes ${and(easier)} easier`);
   if (stat.id === pockets.attribute && !helps) says.push("makes pickpocketing harder");
   if (stat.id === "stealth") says.push("makes your steps quieter");
-  const lack = bows.length > 0 ? [`With ${and(bows)} you only need the level that they ask for, because more adds almost nothing.`] : []; // prettier-ignore
+  const lack = bows.length > 0 ? [`For ${and(bows)}, you only need the level listed on the bow. More than that adds almost nothing.`] : []; // prettier-ignore
   if (says.length + lack.length === 0) return "";
   return [...(says.length > 0 ? [`${stat.name} ${and(says)}.`] : []), ...lack, ...(stat.isAttribute ? [] : alsoOf(followers))].join(" "); // prettier-ignore
 }

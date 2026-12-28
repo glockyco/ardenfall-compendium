@@ -12,7 +12,7 @@ public sealed class OperatorSessionLedgerTests
 
         ledger.NoteFlagChange(OperatorSessionKeys.DebugTools, before: false, after: true);
 
-        Assert.True(ledger.HasChanged(OperatorSessionKeys.DebugTools));
+        Assert.Equal(new[] { OperatorSessionKeys.DebugTools }, ledger.ChangedKeys);
         Assert.True(ledger.TryTakeFlag(OperatorSessionKeys.DebugTools, out var original));
         Assert.False(original);
     }
@@ -37,7 +37,7 @@ public sealed class OperatorSessionLedgerTests
         ledger.NoteFlagChange(OperatorSessionKeys.Invulnerable, before: false, after: true);
         ledger.NoteFlagChange(OperatorSessionKeys.Invulnerable, before: true, after: false);
 
-        Assert.False(ledger.HasChanged(OperatorSessionKeys.Invulnerable));
+        Assert.Empty(ledger.ChangedKeys);
         Assert.False(ledger.TryTakeFlag(OperatorSessionKeys.Invulnerable, out _));
     }
 
@@ -48,7 +48,6 @@ public sealed class OperatorSessionLedgerTests
 
         ledger.NoteFlagChange(OperatorSessionKeys.Invulnerable, before: true, after: true);
 
-        Assert.False(ledger.HasChanged(OperatorSessionKeys.Invulnerable));
         Assert.Empty(ledger.ChangedKeys);
     }
 
@@ -61,7 +60,7 @@ public sealed class OperatorSessionLedgerTests
         Assert.True(ledger.TryTakeFlag(OperatorSessionKeys.DebugTools, out var original));
 
         Assert.True(original);
-        Assert.False(ledger.HasChanged(OperatorSessionKeys.DebugTools));
+        Assert.Empty(ledger.ChangedKeys);
         Assert.False(ledger.TryTakeFlag(OperatorSessionKeys.DebugTools, out _));
     }
 
@@ -72,11 +71,11 @@ public sealed class OperatorSessionLedgerTests
 
         ledger.NoteNumberChange(OperatorSessionKeys.Timescale, before: 1f, after: 0f);
 
-        Assert.True(ledger.HasChanged(OperatorSessionKeys.Timescale));
+        Assert.Equal(new[] { OperatorSessionKeys.Timescale }, ledger.ChangedKeys);
 
         ledger.NoteNumberChange(OperatorSessionKeys.Timescale, before: 0f, after: 1f);
 
-        Assert.False(ledger.HasChanged(OperatorSessionKeys.Timescale));
+        Assert.Empty(ledger.ChangedKeys);
     }
 
     [Fact]

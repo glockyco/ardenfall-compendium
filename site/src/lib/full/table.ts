@@ -17,7 +17,7 @@ export interface Sorting {
   order: "ascending" | "descending" | undefined;
   onSort: () => void;
 }
-export interface Cell {
+interface Cell {
   text: string | readonly Piece[];
   /** The reader's character lacks what it asks for. */
   isLack?: boolean;

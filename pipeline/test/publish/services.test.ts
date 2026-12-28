@@ -1,8 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import type { Check, Node } from "../../../contract/generated/snapshot.ts";
-import { check, facts } from "../snapshot/support.ts";
+import type { Check, Node, Snapshot } from "../../../contract/generated/snapshot.ts";
+import { check, faction, facts } from "../snapshot/support.ts";
 import {
   action,
+  COIN,
   part,
   person,
   PLAYER,
@@ -28,17 +29,26 @@ const branch = (condition: Check): Partial<Node> => ({
     { port: "no", condition: null },
   ],
 });
-/** What Bo does for a player in one conversation. */
-function served(nodes: readonly Partial<Node>[], edges: ReturnType<typeof edge>[]) {
+const SNORFS = { kind: "faction" as const, id: "Snorfs" };
+/** What Bo of the Snorfs does for a player in one conversation. */
+function servicesOf(
+  nodes: readonly Partial<Node>[],
+  edges: ReturnType<typeof edge>[],
+  members: Partial<Snapshot> = {},
+) {
   const dialogues = [{ kind: "dialogue" as const, id: "talk" }];
-  const bo = { ...person("bo", "Bo"), facts: facts({ name: "Bo", humanoid: true, dialogues }) };
-  const found = publishedSite({
+  const bo = { ...person("bo", "Bo"), facts: facts({ name: "Bo", humanoid: true, dialogues, factions: [SNORFS] }) }; // prettier-ignore
+  const [found] = publishedSite({
     people: [bo],
-    dialogues: [talk("talk", nodes, edges)],
-    quests: [startedQuest("q", { name: "The Long Night" })],
+    factions: [faction("Snorfs")],
+    items: [COIN],
+    ...members,
+    dialogues: [talk("talk", nodes, edges), ...(members.dialogues ?? [])],
+    quests: [startedQuest("q", { name: "The Long Night" }), ...(members.quests ?? [])],
   }).cast.people;
-  return found[0]?.services;
+  return found!;
 }
+const served = (...args: Parameters<typeof servicesOf>) => servicesOf(...args).services;
 
 describe("what someone does for a player in a conversation", () => {
   const variable = check({ kind: "questVariable", comparison: "EqualTo", name: "saved", value: "True", questPart: part("q") }); // prettier-ignore
@@ -89,6 +99,82 @@ describe("what someone does for a player in a conversation", () => {
     const nodes = [branch(is("Accepted")), pays(10), heals];
     const edges = [edge(1, 2, "yes"), edge(2, 3, "pay")];
     expect(served(nodes, edges)).toMatchObject([{ from: "Accepted", upTo: "Accepted" }]);
+  });
+
+  describe("a price for friends that a quest takes away", () => {
+    const isFriend = check({ kind: "relationship", who: speaker, towards: PLAYER, comparison: "GreaterOrEqualTo", value: "Accepted" }); // prettier-ignore
+    const bed = (members: Partial<Snapshot> = {}) => {
+      const nodes = [branch(over), heals, asleep, branch(isFriend), pays(10), heals, asleep];
+      const edges = [
+        edge(1, 2, "yes"),
+        edge(2, 3),
+        edge(1, 4, "no"),
+        edge(4, 5, "yes"),
+        edge(5, 6, "pay"),
+        edge(6, 7),
+      ];
+      return servicesOf(nodes, edges, members);
+    };
+    /** A quest that makes the Snorfs like a player. */
+    const liked = (id: string, name: string, amount: number) =>
+      startedQuest(id, {
+        name,
+        rewardSets: [
+          {
+            number: 0,
+            name: null,
+            given: "OnSuccess",
+            enabledAtStart: true,
+            rewards: [
+              {
+                gameClass: "FactionRepQuestReward",
+                amount,
+                amountName: null,
+                faction: SNORFS,
+                questObject: null,
+                items: [],
+              },
+            ],
+          },
+        ],
+      });
+
+    test("is no price when nothing else makes friends", () => {
+      const { services, opening } = bed();
+      expect(services).toEqual([
+        {
+          kind: "bed",
+          price: 0,
+          free: {
+            text: 'once you complete "The Long Night"',
+            quests: [{ name: "The Long Night", isAnyEnd: true }],
+          },
+          from: null,
+          upTo: null,
+        },
+      ]);
+      expect(opening.first).not.toContain("bed");
+    });
+
+    test("stays when Charisma and another quest are enough", () => {
+      const paid = [{ price: 10, from: "Accepted" }];
+      expect(bed({ quests: [liked("fish", "The Big Fish", 5)] }).services).toMatchObject(paid);
+      expect(bed({ quests: [liked("fish", "The Big Fish", 4)] }).services).toMatchObject([{ price: 0 }]); // prettier-ignore
+    });
+
+    test("stays when a reply makes friends, which a player may say again", () => {
+      const kind = action("changeRelationship", { who: speaker, amount: 1 });
+      const nodes = [branch(over), heals, branch(isFriend), pays(10), heals, { replies: [reply("a")] }, { actions: [kind] }]; // prettier-ignore
+      const edges = [
+        edge(1, 2, "yes"),
+        edge(1, 3, "no"),
+        edge(3, 4, "yes"),
+        edge(4, 5, "pay"),
+        edge(3, 6, "no"),
+        edge(6, 7, "a"),
+      ];
+      expect(served(nodes, edges)).toMatchObject([{ price: 10, from: "Accepted" }]);
+    });
   });
 
   test("someone with a cup of tea and nothing else does nothing", () => {

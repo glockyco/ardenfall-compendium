@@ -73,7 +73,10 @@
     font-size: var(--text-small);
   }
   .ways {
-    padding-top: var(--space-1);
+    padding-top: var(--space-2);
+  }
+  .ways > p:not(:last-child) {
+    margin-bottom: var(--space-3);
   }
   .way:not(.other) {
     display: block;

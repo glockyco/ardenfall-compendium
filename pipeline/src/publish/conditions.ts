@@ -163,7 +163,7 @@ export function notUntil(words: Until | null): Condition {
 }
 
 /** What has to have happened, such as `you've done "Find the lamp" in the quest "The Long Night"`. */
-export interface Until {
+interface Until {
   readonly text: string;
   readonly short: string;
   /** The quests and the people that the text names. */
@@ -260,7 +260,7 @@ export function duringQuest(name: string): MomentCondition {
 }
 
 /** Of someone who trades only as long as a quest hasn't succeeded. */
-export function sellsUntil(name: string): NeedCondition {
+function sellsUntil(name: string): NeedCondition {
   return {
     ...UNNAMED,
     kind: "needs",
@@ -382,7 +382,7 @@ export function containerName(rows: RowIndex, { name, body, gameClass }: Contain
   return /skeleton|corpse|body/i.test(whose) ? whose : bodyOf(whose);
 }
 
-export interface LockContext {
+interface LockContext {
   readonly loaded: LoadedSnapshot;
   readonly stories: readonly Story[];
   readonly link: (itemId: string) => Link | null;
@@ -435,7 +435,7 @@ export const isCrimeToOpen = ({ owners, lock }: Door): boolean =>
   owners.length > 0 && (lock.canBePicked || lock.keys.length > 0);
 
 /** Such as `22:00 to 6:30`. */
-export const hoursOf = ({ from, to }: TimeRange): string => `${clock(from)} to ${clock(to)}`;
+const hoursOf = ({ from, to }: TimeRange): string => `${clock(from)} to ${clock(to)}`;
 
 /** What opens a lock. */
 interface WaysToOpen {

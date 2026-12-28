@@ -13,7 +13,7 @@ import type { Look } from "./photos.ts";
 import { isSteady, isUnconfirmed } from "./sources.ts";
 
 /** One kind of thing that a player finds in a stash each time. */
-export interface Thing {
+interface Thing {
   name: string;
   href: string;
   type: string;
@@ -130,7 +130,7 @@ export const worthOfAll = ({ things }: Stash) =>
 const countOf = ({ from, to }: Thing) =>
   to === 1 ? "" : `${from === to ? grouped(to) : `${grouped(from)} to ${grouped(to)}`} `;
 /** `4 Potions of Lesser Slowfall`. */
-export const nameOf = (thing: Thing) =>
+const nameOf = (thing: Thing) =>
   thing.to === 1 || thing.name === "Diyuul"
     ? thing.name
     : /^(?:Potion|Scroll|Slate|Stave|Throwing Potion)\b/.test(thing.name)

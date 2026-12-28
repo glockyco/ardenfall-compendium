@@ -44,6 +44,7 @@ import type {
   Spot,
   StandingEffect,
   StandingsDocument,
+  StateDocument,
   WornStanding,
 } from "./document.ts";
 
@@ -287,6 +288,7 @@ const resident = fields({
   most: value,
   level: range,
   chance,
+  forms: list(ours),
 });
 const passage = fields({ door: ours, conditions: list(condition) });
 const find = fields({
@@ -499,11 +501,13 @@ const habitat: ShapeOf<Habitat> = fields({
   count: value,
   most: value,
   level: range,
+  forms: list(ours),
   chance,
   conditions: list(condition),
 } as const);
 const form: ShapeOf<Form> = fields({
   label: ours,
+  name: ours,
   level: value,
   health: value,
   physicalArmor: value,
@@ -679,6 +683,7 @@ const questNote: ShapeOf<QuestNote> = fields({
       prices: { kind: code, whose: list(ours), way: code },
       fight: { kind: code, who: ours },
       silence: { kind: code, who: ours },
+      death: { kind: code, whose: list(ours) },
     },
   } satisfies ShapeOf<NoteFact>,
 } as const);
@@ -930,6 +935,12 @@ const reward: ShapeOf<Reward> = fields({
   instead: list(rewardNeed),
 } as const);
 const rewards = list(reward);
+
+export const STATE_FIELDS: FieldsOf<StateDocument> = {
+  name: term,
+  icon,
+  ends: list(term),
+};
 
 export const CREATION_FIELDS: FieldsOf<CreationDocument> = {
   picks: value,

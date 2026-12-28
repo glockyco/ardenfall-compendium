@@ -29,6 +29,9 @@
         "from": 1,
         "to": 1
       },
+      "forms": [
+        "Level 1"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -38,6 +41,7 @@
   "forms": [
     {
       "label": "Level 1",
+      "name": "Bisawa Villager",
       "level": 1,
       "health": 242,
       "physicalArmor": null,
@@ -57,7 +61,7 @@
     },
     "quests": [],
     "tells": [],
-    "first": "The two people in Bisawa who are called Bisawa Villager have no name of their own",
+    "first": "Two people in Bisawa are just called Bisawa Villager",
     "others": [
       "One lives with Hiamo and the other with Zoa."
     ],

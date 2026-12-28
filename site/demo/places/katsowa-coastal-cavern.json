@@ -119,7 +119,10 @@
         "kind": "person",
         "name": "Wounded Looter",
         "address": "wounded-looter"
-      }
+      },
+      "forms": [
+        "Level 1"
+      ]
     }
   ],
   "creatures": [
@@ -148,7 +151,10 @@
         "kind": "creature",
         "name": "Dunokuno",
         "address": "dunokuno"
-      }
+      },
+      "forms": [
+        "Level 1"
+      ]
     },
     {
       "name": "Hollow Horn",
@@ -187,7 +193,10 @@
         "kind": "creature",
         "name": "Hollow Horn",
         "address": "hollow-horn"
-      }
+      },
+      "forms": [
+        "Level 1"
+      ]
     },
     {
       "name": "Javak",
@@ -214,7 +223,10 @@
         "kind": "creature",
         "name": "Javak",
         "address": "javak"
-      }
+      },
+      "forms": [
+        "Level 1"
+      ]
     },
     {
       "name": "Lyken",
@@ -241,7 +253,10 @@
         "kind": "creature",
         "name": "Lyken",
         "address": "lyken"
-      }
+      },
+      "forms": [
+        "Level 1"
+      ]
     },
     {
       "name": "Red Ogobi",
@@ -268,7 +283,10 @@
         "kind": "creature",
         "name": "Red Ogobi",
         "address": "red-ogobi"
-      }
+      },
+      "forms": [
+        "Level 1, Weakened"
+      ]
     },
     {
       "name": "Treasured Ogobi",
@@ -295,7 +313,10 @@
         "kind": "creature",
         "name": "Treasured Ogobi",
         "address": "treasured-ogobi"
-      }
+      },
+      "forms": [
+        "Level 3"
+      ]
     }
   ],
   "quests": [],
@@ -380,7 +401,7 @@
           "isInPockets": true,
           "isWorn": false,
           "kind": "take",
-          "text": "Pickpocket it or take it from the body.",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
           "short": "Pickpocket or kill"
         }
       ],

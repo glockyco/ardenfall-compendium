@@ -68,7 +68,7 @@
 
 <style>
   h3 {
-    margin: var(--space-3) 0 0.125rem;
+    margin: var(--space-4) 0 var(--space-3);
     font: 700 var(--title-4) / 1.1 var(--display);
   }
   .more {

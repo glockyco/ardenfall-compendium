@@ -13,7 +13,7 @@ export interface Taking {
 }
 
 /** Someone who stands alone in a source, so that the text can speak of them. */
-export interface Owner {
+interface Owner {
   /** With an article when several people share it. */
   readonly name: string;
   readonly gender: string | null;
@@ -45,7 +45,7 @@ export function takeCondition(
     return {
       ...facts,
       kind: "take",
-      text: "Pickpocket it or take it from the body.",
+      text: `You can pickpocket it from ${object}, or take it from ${body} if you kill ${object}.`,
       short: "Pickpocket or kill",
     };
   return {

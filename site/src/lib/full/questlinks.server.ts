@@ -40,7 +40,7 @@ interface Named {
   href: string;
 }
 /** A quest whose page leads to another page, with the part that one has in it. */
-export interface QuestPart {
+interface QuestPart {
   name: string;
   href: string;
   /** Such as `Step 3: Find the well`, or what the written text says of its role. An ending stays untold. */

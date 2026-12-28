@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { fingerprint, PUBLIC_BUILDS, type Game } from "../../pipeline/src/snapshot/identity.ts";
 
 /** What `pipeline/src/publish.ts` records about a folder of documents. */
-export interface Release {
+interface Release {
   audience: "public" | "protected";
   game: Game;
   /** The game build behind it, as `fingerprint` names it. */

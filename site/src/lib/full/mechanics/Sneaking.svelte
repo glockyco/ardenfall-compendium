@@ -5,7 +5,7 @@
   const most = Math.max(...heard.map(({ from }) => from));
 </script>
 
-<p>How close a Hollow Horn lets you come from behind before it hears you:</p>
+<p>How close you can get to a Hollow Horn from behind before it hears you:</p>
 <Bars
   bars={heard.map(({ how, from }) => ({
     name: how,

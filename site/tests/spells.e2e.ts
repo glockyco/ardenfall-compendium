@@ -52,9 +52,7 @@ test("each strength says what it does, what it costs and where it is", async ({ 
   await expect(page.getByRole("rowheader", { name: /, unconfirmed$/ }).first()).toBeVisible();
 });
 
-test("a summoning spell says what comes at each strength, and the creature leads back", async ({
-  page,
-}) => {
+test("a summoning spell says what comes at each strength, and leads there", async ({ page }) => {
   await page.goto(`/spells/${summoning.address}`);
   for (const { item, summons } of summoning.castings)
     for (const number of [summons!.forms[0]!.health, summons!.forms[0]!.hardestHit])
@@ -67,6 +65,10 @@ test("a summoning spell says what comes at each strength, and the creature leads
     .first()
     .click();
   await expect(title(page)).toHaveText(summoning.castings[0]!.summons!.page!.name);
+});
+
+test("a summoned creature leads back to its spell", async ({ page }) => {
+  await page.goto(`/creatures/${summoning.castings[0]!.summons!.page!.address}`);
   await page
     .getByRole("region", { name: "Summoned by" })
     .getByRole("link", { name: summoning.name })

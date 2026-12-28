@@ -35,7 +35,7 @@ export interface PlayRecord {
   readonly fingerprint: string;
 }
 
-export interface FittingPlay extends PlayRecord {
+interface FittingPlay extends PlayRecord {
   readonly row: RowOf<PlayableKind>;
   readonly door: Door | null;
 }

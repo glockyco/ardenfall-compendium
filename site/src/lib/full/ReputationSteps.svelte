@@ -46,7 +46,7 @@
       0 0 / 100% 0.625rem no-repeat;
   }
   h3 {
-    margin-bottom: var(--space-1);
+    margin-bottom: var(--space-3);
     font-size: var(--title-3);
   }
   small {

@@ -109,7 +109,7 @@ export const CHANGING = new Set<Action["kind"]>([
   "takeItem",
   "addJournalEntry",
 ]);
-const isOver = (state: string) => state === "succeeded" || state === "failed";
+export const isOver = (state: string) => state === "succeeded" || state === "failed";
 /** Deeper than any rules of the game go. */
 const DEEPEST = 200;
 /** Counters go on at least this far, also when nothing asks for so much, because they can count down again. */
@@ -174,7 +174,7 @@ export class QuestRun {
    * Equal for two runs that differ at most in what they assume about the player, such as a trait. With `names`,
    * only these values count.
    */
-  keyWithoutAssumptions(names: ReadonlySet<string> | null = null): string {
+  keyWithoutAssumptions(names: ReadonlySet<string> | null): string {
     return this.#sum((name) => !isAssumed(name) && (names?.has(name) ?? this.rules.matters(name)));
   }
 
@@ -182,7 +182,7 @@ export class QuestRun {
    * What the run assumes about the player. A run that assumes less can do all that this one can, because an
    * assumption can wait until something asks for it.
    */
-  assumed(names: ReadonlySet<string> | null = null): readonly string[] {
+  assumed(names: ReadonlySet<string> | null): readonly string[] {
     const found: string[] = [];
     for (const [name, value] of this.#values)
       if (isAssumed(name) && (names === null || names.has(name))) found.push(`${name}=${value}`);

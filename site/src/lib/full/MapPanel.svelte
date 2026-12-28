@@ -267,8 +267,6 @@
 
 <style>
   .panel {
-    /* The names of all rows stand in one line, with and without a picture before them. */
-    --lead: 3.5rem;
     position: absolute;
     top: var(--panel-top);
     left: var(--start);
@@ -369,7 +367,7 @@
     overflow-wrap: anywhere;
   }
   .panel h3 {
-    margin: var(--space-3) 0 0.25rem;
+    margin: var(--space-4) 0 var(--space-3);
     font: 700 var(--title-4) / 1.1 var(--display);
   }
   .panel .kind {

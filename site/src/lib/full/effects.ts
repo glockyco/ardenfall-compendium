@@ -1,3 +1,4 @@
+import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import type { GrownText } from "../../../../pipeline/src/rules/scaling.ts";
 
 /** What an item does, and what sets it off. */
@@ -98,19 +99,6 @@ export function shared(castings: readonly (readonly string[])[]): string[] {
   });
 }
 
-/** What every strength says alike stands once at the top. The rest belongs to each of them. */
-export function split(castings: readonly (readonly string[])[]): {
-  common: string[];
-  own: string[][];
-} {
-  const [first = [], ...others] = castings;
-  const common = first.filter((text) => others.every((texts) => texts.includes(text)));
-  return {
-    common: common.map(said),
-    own: castings.map((texts) => texts.filter((text) => !common.includes(text)).map(said)),
-  };
-}
-
 /** One number that grows with the strength of a spell, such as `Agility` with `+1`. */
 export interface Measure {
   label: string;
@@ -119,8 +107,23 @@ export interface Measure {
 /** How many creatures one cast brings. */
 export const SUMMONED = "Number summoned";
 const sentenceCase = (words: string) => words.charAt(0) + words.slice(1).toLowerCase();
+/** `+1 Agility`, `15% harder to see` or `for 60 s`. */
+export function phraseOf({ label, value }: Measure): string {
+  if (label === "Duration") return `for ${value}`;
+  if (label === "Hardest hit") return `hits for up to ${value}`;
+  if (label === SUMMONED) return `${value} at once`;
+  return `${value} ${/^\p{Lu}\p{Ll}+$/u.test(label) && value.startsWith("+") && label !== "Relationship" ? label : label.toLowerCase()}`;
+}
+/** What a spell does with its numbers: `Makes a target run away for 8 s`, or `Summons a Snorf, 53 health, for 7 s`. */
+export function withNumbers(does: string, measures: readonly Measure[]): string {
+  const isTime = ({ label }: Measure) => label === "Duration";
+  const told = [does.replace(/\.$/, ""), ...measures.filter((each) => !isTime(each)).map(phraseOf)].filter(Boolean); // prettier-ignore
+  const times = measures.filter(isTime).map(phraseOf);
+  return [told.join(", "), ...times].join(told.length > 1 ? ", " : " ");
+}
 /** What a number means, by the words before and after it. */
-function measureOf(before: string, number: string, after: string): Measure | null {
+function measureOf(before: string, given: string, after: string): Measure | null {
+  const number = given.replace(/\d{4,}/g, (digits) => grouped(Number(digits)));
   const digits = number.replace(/^[+-]/, "");
   const points = /(?:the (\p{L}+(?: \p{L}+)*)|every) (?:attribute|skill)(?: of the target)? by $/u.exec(before); // prettier-ignore
   if (points) return { label: points[1] ?? "Every attribute", value: `+${digits}` };
@@ -143,6 +146,10 @@ function measureOf(before: string, number: string, after: string): Measure | nul
   const label = what[1]!.charAt(0) + what[1]!.slice(1).toLowerCase();
   return { label: isSpread ? `${label} over time` : label, value: number };
 }
+/** Whether each number of a row has a name of its own, as the columns of a table need. */
+const isWhole = (row: (Measure | null)[]): row is Measure[] =>
+  row.every((one) => one !== null) && new Set(row.map(({ label }) => label)).size === row.length;
+
 /**
  * The numbers in which the strengths of a spell differ, for each strength in the same order. Null when their words
  * differ too, or when a number has no short name.
@@ -160,8 +167,6 @@ export function measuresOf(castings: readonly (readonly string[])[]): Measure[][
       return measureOf(text.slice(0, index), number, text.slice(index + number.length));
     }),
   );
-  const isWhole = (row: (Measure | null)[]): row is Measure[] =>
-    row.every((one) => one !== null) && new Set(row.map((one) => one!.label)).size === row.length;
   return rows.every(isWhole) ? rows : null;
 }
 
@@ -189,8 +194,6 @@ export function numbersOf(
     return isMoving || (measure && !isLength) ? [at] : [];
   });
   const rows = found.map((row) => shown.map((at) => row[at]!.measure));
-  const isWhole = (row: (Measure | null)[]): row is Measure[] =>
-    row.every((one) => one !== null) && new Set(row.map((one) => one!.label)).size === row.length;
   return rows.every(isWhole) ? rows : null;
 }
 /** The text with every number that follows the character as a range, so that a sentence can leave it out. */

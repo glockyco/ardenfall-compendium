@@ -11,9 +11,8 @@ export interface Numbers extends BasicsDocument {
   /** What a Potion of Lesser Restore Health costs, and how long it takes. */
   potion: { seconds: string; found: string; price: string };
   food: { meat: string; anduli: string; seconds: string };
-  /** What people ask for a healing and for a bed. */
+  /** What Zoa asks for a healing. */
   heal: string;
-  bed: string;
   /** Whoever has the most money first. */
   merchants: { name: string; money: string }[];
   javak: { start: string; seconds: string; skill: string };
@@ -23,7 +22,7 @@ export interface Numbers extends BasicsDocument {
   /** How many hits, shots or casts an item lasts. */
   uses: string;
   torches: string;
-  /** The lockpicks that lie in the first cave. */
+  /** The lockpicks that a player finds in the first cave. */
   firstPicks: string;
   /** By how much the Thieves Backpack muffles footsteps, in percent. */
   muffled: string;
@@ -43,7 +42,7 @@ export type TopicId =
   | "levels"
   | "night"
   | "sneaking";
-export interface Topic {
+interface Topic {
   id: TopicId;
   title: string;
   /** What a player should do or know first. */
@@ -60,7 +59,6 @@ export const links: Record<string, string> = {
   "Hermit Yogek": "/people/hermit-yogek",
   Gekki: "/people/gekki",
   Zoa: "/people/zoa",
-  Chasa: "/people/chasa",
   "Iago the Old": "/people/iago-the-old",
   "Delver Nisa": "/people/delver-nisa",
   Bisawa: "/places/bisawa",
@@ -72,7 +70,7 @@ export const links: Record<string, string> = {
   Charisma: "/character/charisma",
   Endurance: "/character/endurance",
   Intelligence: "/character/intelligence",
-  "attributes and skills": "/character",
+  "skill points": "/character",
   traits: "/character#traits",
   torches: "/items/torch",
   "Amulet of The Delver": "/items/amulet-of-the-delver",
@@ -83,6 +81,8 @@ export const links: Record<string, string> = {
   reputation: "/factions",
   "Pearl Lichen": "/items/pearl-lichen",
   "Isani Mushroom": "/items/isani-mushroom",
+  "Isani Mushrooms": "/items/isani-mushroom",
+  "Buni Roots": "/items/buni-root",
 };
 
 /** From how far a Hollow Horn hears someone who comes from behind, in meters. */
@@ -141,21 +141,21 @@ export function topicsOf(n: Numbers): Topic[] {
     {
       id: "healing",
       title: "Healing",
-      advice: "Health doesn't regenerate on its own, not even if you rest with T.",
-      lead: "In the Demo you can restore it with potions, food and a few other things.",
+      advice: "You don't get health back over time, and resting with T doesn't help either.",
+      lead: "These are the ways to heal in the Demo.",
       notes: [],
     },
     {
       id: "fighting",
       title: "Fighting",
       advice:
-        "Heavy attacks deal more damage than normal ones, and so do attacks on enemies who haven't noticed you.",
-      lead: "Hold the attack button for a heavy attack, and crouch to get close to an enemy without being seen.",
+        "Hold the attack button for a heavy attack, which deals more damage than a normal one.",
+      lead: "You also deal more damage to enemies who haven't noticed you. Crouch and come up from behind to get close to them.",
       notes: [
         {
           id: "blocking",
           title: "Blocking and parrying",
-          text: "Hold the right mouse button with a melee weapon to block, which halves the damage of a hit. If you start to block within 0.3 seconds before the hit lands, you parry it instead: you take no damage, and the attacker is briefly stunned.",
+          text: "Hold the right mouse button with a melee weapon to block. You then take half the damage. If you start to block less than 0.3 seconds before the hit, you parry it. You take no damage, and the attacker is stunned for a moment.",
         },
         {
           id: "dodging",
@@ -170,12 +170,12 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "stamina",
           title: "Stamina",
-          text: "Your melee attacks get weaker when your Stamina is almost empty, down to half of their normal damage.",
+          text: "When your Stamina is almost empty, your melee attacks deal less damage, down to half.",
         },
         {
           id: "durability",
           title: "Durability",
-          text: `Weapons, armor and slates in the Demo break after ${n.uses} hits, shots or casts. You can still use them, but their damage, armor or spell effect drops to ${n.broken.item}%, and the effect of their enchantments to ${n.broken.enchantments}%. Nobody in the Demo repairs them.`,
+          text: `Weapons, armor and slates wear out after ${n.uses} hits, shots or casts. After that, they only have ${n.broken.item}% of their damage, armor or effect. You can't repair them in the Demo.`,
         },
       ],
     },
@@ -183,18 +183,18 @@ export function topicsOf(n: Numbers): Topic[] {
       id: "sneaking",
       title: "Sneaking",
       advice:
-        "Crouch and come from behind, where enemies can't see you but can still hear your steps.",
-      lead: "From the front, neither crouching nor Stealth helps much. Most enemies can see 20 m, but they only notice you from about 16 m by day and 12 m at night.",
+        "Crouch and come up from behind. Enemies can't see you there, but they can still hear your steps.",
+      lead: "When you're in front of them, crouching and Stealth don't help much. Most enemies notice you from about 16 m away by day and 12 m at night.",
       notes: [
         {
           id: "unnoticed",
           title: "Attacks from hiding",
-          text: "If you're crouched and the enemy hasn't noticed you, your hit deals 1.5 times the damage. An arrow deals twice the damage.",
+          text: "If you attack while crouched and the enemy hasn't noticed you, you deal 1.5 times the damage, or twice the damage with an arrow.",
         },
         {
           id: "noise",
           title: "Noise",
-          text: `Running is louder than walking, and standing still makes no sound. Walls and rocks between you and the enemy also help a lot. The Thieves Backpack muffles your footsteps by ${n.muffled}%.`,
+          text: `Running is louder than walking, and you make no sound while you stand still. Enemies also hear you much less through walls and rocks. Your footsteps are ${n.muffled}% quieter while you wear the Thieves Backpack.`,
         },
       ],
     },
@@ -202,20 +202,20 @@ export function topicsOf(n: Numbers): Topic[] {
       id: "armor",
       title: "Armor",
       advice:
-        "Armor reduces the damage of every hit by the same amount, so it helps most against enemies that hit often but not hard.",
-      lead: `However much you wear, at least ${n.armor.least}% of the damage always gets through.`,
+        "Armor takes the same amount of damage off every hit, so it helps most against many weak hits.",
+      lead: `You always take at least ${n.armor.least}% of the damage, no matter how much armor you wear.`,
       notes: [],
     },
     {
       id: "spells",
       title: "Spells",
-      advice: "Spells are cast from staves, scrolls and slates, and all of them use Mana.",
-      lead: "Staves and scrolls work for every character. Most slates need a certain skill level for their full effect.",
+      advice: "You cast spells with staves, scrolls and slates. All of them cost Mana.",
+      lead: "Every character can use staves and scrolls. Most slates need a certain skill level for their full effect.",
       notes: [
         {
           id: "mana",
           title: "Mana",
-          text: "Your Mana comes back by itself, but not while you attack or aim. You get more of it with Intelligence.",
+          text: "Your Mana refills by itself, except while you attack or aim. Intelligence gives you more Mana.",
         },
       ],
     },
@@ -223,16 +223,16 @@ export function topicsOf(n: Numbers): Topic[] {
       id: "potions",
       title: "Potions",
       advice:
-        "If you drink a second health potion while the first one is still working, their durations add up and you get the full effect of both. With potions such as Speed, the second one only restarts the timer.",
-      lead: `Potions get stronger with your Alchemy skill and reach the values in their description at Alchemy ${n.fullAlchemy}. Food always has its full effect.`,
+        "If you drink a second health potion while the first one is still working, their durations add up and you get the full effect of both. If you drink a second Potion of Speed or a similar potion, only the timer starts again.",
+      lead: `The higher your Alchemy, the stronger your potions. Below Alchemy ${n.fullAlchemy}, they do less than their description says. Food always has its full effect.`,
       notes: [],
     },
     {
       id: "lockpicking",
       title: "Lockpicking",
       advice:
-        "With a lockpick in your inventory, use the locked door or chest to try the lock. Every failed attempt breaks a lockpick, so it's worth carrying several.",
-      lead: `You find ${n.firstPicks} in the first cave, and Gekki sells them for ${n.lockpick} Diyuul each. All locks in the Demo are Very Easy or Easy. If a lock belongs to someone, picking it is a crime, and every attempt that is seen adds ${n.bounties.lock} to your bounty.`,
+        "You need a lockpick in your inventory to try a locked door or chest. Every failed attempt breaks one.",
+      lead: `You find ${n.firstPicks} in the first cave, and Gekki sells them for ${n.lockpick} Diyuul each. All locks in the Demo are Very Easy or Easy. If a lock belongs to someone, picking it is a crime, and your bounty goes up by ${n.bounties.lock} for every attempt that someone sees.`,
       notes: [],
     },
     {
@@ -249,7 +249,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "pickpocketing",
           title: "Pickpocketing",
-          text: "Crouch behind someone to pickpocket them. Your chance rises with Thievery. It is lower for heavy or valuable items and against people of a high level. In the Demo, a higher Agility also lowers it.",
+          text: "Crouch behind someone to pickpocket them. Thievery raises your chance. It is lower if the item is heavy or valuable or if the person has a high level. In the Demo, it also gets lower with more Agility.",
         },
       ],
     },
@@ -258,36 +258,35 @@ export function topicsOf(n: Numbers): Topic[] {
       title: "Trading",
       advice:
         "Merchants charge about three times the value of an item, and they pay you less than a third of it.",
-      lead: "Both prices get better with Speech and Charisma, and with a good reputation with the faction of the merchant.",
+      lead: "You get better prices with more Speech and Charisma, and with a better reputation with the merchant's faction.",
       notes: [
         {
           id: "selling",
           title: "Hiamo or Gekki",
-          text: `Gekki pays twice as much as Hiamo for light and heavy armor, scrolls, slates, staves and backpacks. For expensive items you may still need Hiamo, because a merchant can't pay more than the money they have. She has the most with ${n.merchants[0]!.money} Diyuul, which is replenished after ${n.merchantDays} days.`,
+          text: `Gekki pays twice as much as Hiamo for light and heavy armor, scrolls, slates, staves and backpacks. A merchant can't pay more Diyuul than they have, so you may need Hiamo for expensive items. She has ${n.merchants[0]!.money} Diyuul, the most of all merchants, and gets new money after ${n.merchantDays} days.`,
         },
       ],
     },
     {
       id: "night",
       title: "Day and night",
-      advice:
-        "It's dark outside from about 19:00 to 5:00, and caves are dark all day. You can press T to wait until morning.",
-      lead: `In a cave you need light. There are ${n.torches} torches right behind the entrance of the Katsowa Coastal Cavern.`,
+      advice: "It's dark outside from about 19:00 to 5:00. You can press T to wait until morning.",
+      lead: `Caves are dark all day. There are ${n.torches} torches right behind the entrance of the Katsowa Coastal Cavern.`,
       notes: [
         {
           id: "torches",
           title: "Torches",
-          text: "Put a torch on a quickslot and press its number to hold it. It lights the 10 m around you and never burns out. You can't hold a weapon at the same time, but you can still cast slates.",
+          text: "Put a torch on a quickslot and press its number to hold it. It lights up about 10 m around you and doesn't burn out. You can't hold a weapon at the same time, but you can still cast slates.",
         },
         {
           id: "night-eye",
           title: "Amulet of The Delver",
-          text: "While you wear the Amulet of The Delver, dark places look brighter to you, and you can still hold a weapon. It's in a chest under water in the Bubbledew Cavern, right below the Glowing Cave Jellyfish. By day it does nothing.",
+          text: "Dark places look brighter while you wear the Amulet of The Delver, and you can hold a weapon at the same time. By day it has no effect. You find it in a chest under water in the Bubbledew Cavern, right below the Glowing Cave Jellyfish.",
         },
         {
           id: "brightness",
           title: "Brightness",
-          text: "There is a brightness slider on the Game page of the options.",
+          text: "You can change the brightness on the Game page of the options.",
         },
         {
           id: "moon",
@@ -297,12 +296,12 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "resting",
           title: "Resting",
-          text: "With T you can wait for 1 to 23 hours, also in caves. You can't do it in the air, while swimming or when an enemy is within 15 m. It doesn't restore Health, Mana or Stamina, and your potions keep their remaining time.",
+          text: "Press T to wait for 1 to 23 hours. This also works in caves, but not in the air, while you swim or when an enemy is within 15 m. It doesn't restore Health, Mana or Stamina, and your potions keep their remaining time.",
         },
         {
           id: "respawning",
           title: "Respawning",
-          text: "Creatures don't respawn, and their bodies stay where they are. A container stays empty after you take something from it. If you leave everything in it, it can have different contents when you come back. About half of the plants grow back, most of them after 1 or 4 days. Merchants have new goods after a day or two.",
+          text: "Creatures don't respawn, and their bodies stay where they are. A container doesn't refill after you take something from it. If you take nothing, you can find different things in it when you come back. Some plants grow back, such as Isani Mushrooms after a day and Buni Roots after 4 days. Merchants have new goods one or two nights after you buy something from them.",
         },
       ],
     },
@@ -311,22 +310,17 @@ export function topicsOf(n: Numbers): Topic[] {
       title: "Levels",
       advice:
         "You gain XP by killing enemies and completing quests. Replies that need a certain skill, race or trait give some as well.",
-      lead: `Every level gives you ${n.perLevel.points} skill points. You can put up to ${n.perLevel.skill} of them into one skill, or up to ${n.perLevel.major} into a major skill. Attributes can't be raised after character creation.`,
+      lead: `Every level gives you ${n.perLevel.points} skill points. You can put up to ${n.perLevel.skill} of them into one skill, or up to ${n.perLevel.major} into a major skill. You can't raise attributes after character creation.`,
       notes: [
         {
           id: "skills",
           title: "Items above your skill",
-          text: `If your skill is too low for a weapon or a piece of armor, you can still use it, but it only has ${n.belowSkill.item}% of its damage or armor. Slates get weaker as well.`,
+          text: `You can use weapons and armor even if your skill is too low for them, but they only have ${n.belowSkill.item}% of their damage or armor. Slates get weaker as well.`,
         },
         {
           id: "plants",
           title: "XP for plants",
           text: "You get 10 XP for picking Pearl Lichen and 5 XP for an Isani Mushroom. The mushrooms grow back after a day, and Pearl Lichen after 14 days.",
-        },
-        {
-          id: "raising",
-          title: "Attributes and skills",
-          text: "On the character page you can see what each point in an attribute or skill does.",
         },
       ],
     },
@@ -334,7 +328,7 @@ export function topicsOf(n: Numbers): Topic[] {
       id: "controls",
       title: "Controls",
       advice: "F5 saves the game, and F9 loads that save.",
-      lead: "The game also saves automatically every 5 minutes and after every loading screen. If you die, you can load your last save or any other one. You can't load a save from the Demo in Early Access.",
+      lead: "The game also saves automatically every 5 minutes and after every loading screen. You can't load a save from the Demo in Early Access.",
       notes: [
         {
           id: "third-person",

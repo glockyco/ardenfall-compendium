@@ -71,7 +71,7 @@ const promisesTooMuch = (row: string) => {
 };
 
 type Check = (page: Page, path: string) => string[];
-export const checks: Record<string, Check> = {
+const checks: Record<string, Check> = {
   /** The rows of a list have their ids as keys, and in the browser two equal keys take the whole page away. */
   "has an id twice": ({ ids }) => ids.filter((id, at) => ids.indexOf(id) !== at),
 
@@ -102,7 +102,7 @@ export const checks: Record<string, Check> = {
             : first
                 .split(/(?<=\.) | \| /)
                 // How many are there, how likely one is and where a cave opens belongs to each row.
-                .filter((text) => !/^(?:You find|The entrances?|It can be in|The chance is|You need at least|Together they have) |\(\d+\)\.$/.test(text) && /^\p{Lu}.* .*\.$/u.test(text) && others.every((row) => row.includes(text))), // prettier-ignore
+                .filter((text) => !/^(?:You find|The entrances?|You can only fly|You need at least|Together they have) |\(\d+\)\.$/.test(text) && /^\p{Lu}.* .*\.$/u.test(text) && others.every((row) => row.includes(text))), // prettier-ignore
         )
       : [],
 

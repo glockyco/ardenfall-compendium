@@ -96,7 +96,7 @@ export class HiddenNames {
    * The first name in a text that belongs to nothing on the site. A longer one covers those within it. A text
    * that someone wrote can call people by a part of their name.
    */
-  in(text: string, isWritten = false): string | null {
+  in(text: string, isWritten: boolean): string | null {
     const words = wordsOf(text);
     for (let at = 0; at < words.length; at++) {
       const found = this.#names

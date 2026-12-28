@@ -5,11 +5,10 @@
 # `nix`, so a job calling `nix develop` directly exits 127 and the push fails
 # with `sh: nix: command not found`.
 #
-# The fix is to ask the user's own shell where nix is, rather than to list
-# install locations here: the nix installer registers itself in the login
-# profile, so a login shell resolves it on a single-user install, a multi-user
-# install, NixOS and nix-darwin alike. Naming those paths in the repository would
-# be the machine-specific hardcoding this repo already removed once.
+# Ask the user's own shell where nix is instead of listing install locations here:
+# the nix installer registers itself in the login profile, so a login shell
+# resolves it on a single-user install, a multi-user install, NixOS and nix-darwin
+# alike.
 #
 # A missing nix is a hard failure. Skipping would report a passing hook for a
 # check that never ran.

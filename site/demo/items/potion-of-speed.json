@@ -14,7 +14,7 @@
     "tint": "#ffe064ff"
   },
   "easiest": {
-    "text": "Potion of Standard Speed is in a barrel in Katsowa Coastal Cavern.",
+    "text": "A Potion of Standard Speed is in a barrel in Katsowa Coastal Cavern.",
     "version": "Potion of Standard Speed",
     "kind": "container",
     "page": null,
@@ -168,7 +168,7 @@
               "isInPockets": true,
               "isWorn": false,
               "kind": "take",
-              "text": "Pickpocket it or take it from the body.",
+              "text": "You can pickpocket it from him, or take it from his body if you kill him.",
               "short": "Pickpocket or kill"
             }
           ],
@@ -1238,8 +1238,17 @@
               "isInPockets": true,
               "isWorn": false,
               "kind": "take",
-              "text": "Pickpocket it or take it from the body.",
+              "text": "You can pickpocket it from her, or take it from her body if you kill her.",
               "short": "Pickpocket or kill"
+            },
+            {
+              "kind": "bounty",
+              "text": "A kill costs 1,000 bounty if someone sees it.",
+              "short": "1,000 bounty",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

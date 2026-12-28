@@ -23,10 +23,10 @@ import { photosOf } from "./photos.server.ts";
 import type { Look, Photo } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { withQuests } from "./services.server.ts";
-import { and, atPlace } from "./words.ts";
+import { and, atPlace, capitalized } from "./words.ts";
 
 /** Someone in a row of small faces. */
-export interface Face {
+interface Face {
   name: string;
   href: string;
   picture?: Photo;
@@ -66,7 +66,6 @@ const facesOf = (all: readonly CastLink[]): Face[] =>
 
 const number = (amount: number) => Math.abs(amount).toLocaleString("en-US");
 const signed = (amount: number) => `${amount > 0 ? "+" : "-"}${number(amount)}`;
-const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 const rangeOf = (at: number) => {
   const { from, edge } = standings.steps[at]!;
@@ -106,7 +105,7 @@ function stepsOf(effects: readonly StandingEffect[], isGain: boolean): StepView[
       if (page === null) continue;
       const own = castUrl(page);
       const picture = faceOf(page.kind, page.address);
-      const text = capital(says.replace(`${page.name} `, ""));
+      const text = capitalized(says.replace(`${page.name} `, ""));
       view.people.push({
         name: page.name,
         ...(own ? { href: own } : {}),
@@ -289,7 +288,7 @@ const FEELING: Record<string, string> = {
 /** The one thing that sets a faction apart: what somebody does for its friends, then its merchants. */
 function lineOf({ gains, losses, traders, raises }: FactionDocument): string {
   const gain = gains.findLast(({ brief }) => brief !== null);
-  if (gain) return `${capital(gain.brief!)} once they ${FEELING[gain.step]}`;
+  if (gain) return `${capitalized(gain.brief!)} once they ${FEELING[gain.step]}`;
   const loss = losses.find(({ page, brief }) => page !== null && brief !== null);
   if (loss) return `${loss.text.replace(/\.$/, "")} unless they ${FEELING[loss.step]}`;
   if (traders.length > 0)

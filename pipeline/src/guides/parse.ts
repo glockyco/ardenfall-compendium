@@ -1,5 +1,5 @@
 /** What a sentence rests on, as the comment behind it says. */
-export interface Fact {
+interface Fact {
   /** The line of the file, from 1. */
   readonly line: number;
   /** Where to look, such as `talk 7755 #1`. Null when the build can't look it up. */

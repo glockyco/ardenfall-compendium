@@ -23,6 +23,9 @@
         "from": 1,
         "to": 1
       },
+      "forms": [
+        "Level 1"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -32,6 +35,7 @@
   "forms": [
     {
       "label": "Level 1",
+      "name": "Chasa",
       "level": 1,
       "health": 242,
       "physicalArmor": null,
@@ -53,7 +57,7 @@
       "A Lantern for the Sea"
     ],
     "tells": [],
-    "first": "Chasa starts the quest \"A Lantern for the Sea\" in Bisawa and rents you a bed once she trusts you",
+    "first": "Chasa starts the quest \"A Lantern for the Sea\" in Bisawa",
     "others": [],
     "tellsRace": false
   },
@@ -81,7 +85,7 @@
   "services": [
     {
       "kind": "bed",
-      "price": 10,
+      "price": 0,
       "free": {
         "text": "once you complete \"A Lantern for the Sea\" or \"Between a rock and a hard place\"",
         "quests": [
@@ -95,8 +99,8 @@
           }
         ]
       },
-      "from": "Accepted",
-      "upTo": "Accepted"
+      "from": null,
+      "upTo": null
     }
   ],
   "rides": [],

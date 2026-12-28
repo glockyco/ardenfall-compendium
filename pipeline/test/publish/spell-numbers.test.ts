@@ -53,7 +53,7 @@ function shown(written: string, action: Partial<SpellAction>, levels = [10, 4]) 
       balance: BALANCE,
       spells: [spell],
       effects: [
-        { id: "might", tooltip: null, actionClasses: [] },
+        { id: "might", tooltip: { text: null, values: null }, actionClasses: [] },
         { id: "cloak", tooltip: { text: "Hides you by 50% while it rains." }, actionClasses: [] },
       ] as unknown as Snapshot["effects"],
       characters: [character("a", { facts: facts({ name: "Old Heron" }) })],

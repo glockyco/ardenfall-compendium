@@ -23,6 +23,9 @@
         "from": 4,
         "to": 4
       },
+      "forms": [
+        "Level 4"
+      ],
       "chance": {
         "kind": "certain"
       },
@@ -32,6 +35,7 @@
   "forms": [
     {
       "label": "Level 4",
+      "name": "Alpha Lyken",
       "level": 4,
       "health": 634,
       "physicalArmor": null,
@@ -70,28 +74,6 @@
           "pierceChance": null,
           "stunChance": null,
           "applies": []
-        },
-        {
-          "kind": "Area",
-          "damage": null,
-          "headDamage": null,
-          "damageType": null,
-          "isMagic": false,
-          "hits": null,
-          "shots": [],
-          "range": 5,
-          "block": "nobody",
-          "canParry": false,
-          "pierceChance": null,
-          "stunChance": null,
-          "applies": [
-            {
-              "effect": "Embolden",
-              "level": 1,
-              "seconds": 10,
-              "helps": null
-            }
-          ]
         }
       ],
       "resistances": [],

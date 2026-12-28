@@ -25,8 +25,17 @@ function findsOf(
     },
   ];
 }
+/** What all finds of a place give together: a sentence after the chance of each, or one chance in place of them. */
+export type Joint = { text: string } | { value: string; unit: string };
+/** The one number of a place whose finds all have the same chance. */
+function evened<T extends SourceRow>(row: T, joint: Joint | null): T {
+  if (joint === null || !("value" in joint)) return row;
+  const { value: _, unit: __, together: ___, finds, ...rest } = row;
+  const bare = finds?.map(({ value: _, unit: __, ...find }) => find);
+  return { ...rest, ...joint, ...(bare ? { finds: bare } : {}) } as unknown as T;
+}
 /** Several finds in one place, each with its own chance. */
-function placeOf<T extends SourceRow>(rows: readonly T[], sentence: string | null): T {
+function placeOf<T extends SourceRow>(rows: readonly T[], joint: Joint | null): T {
   const { many: _, value: __, unit: ___, what: ____, together: _____, isTheft: ______, ...rest } = rows[0]!; // prettier-ignore
   const own = rows.flatMap(findsOf);
   // Beside a chance, what is there for sure says so, unless it asks for something first.
@@ -38,7 +47,7 @@ function placeOf<T extends SourceRow>(rows: readonly T[], sentence: string | nul
     ...rest,
     ...(isAll ? { isTheft: true } : {}),
     finds: isAll ? finds.map(({ isTheft: _, ...find }) => find) : finds,
-    ...(sentence ? { together: sentence } : {}),
+    ...(joint && "text" in joint ? { together: joint.text } : {}),
     lines: [],
     spots: rows.flatMap(({ spots }) => spots),
   } as unknown as T;
@@ -48,7 +57,7 @@ function placeOf<T extends SourceRow>(rows: readonly T[], sentence: string | nul
 const also = (text: string) =>
   text
     .replace(/^(?:.+ wears? it, and you|You) can take it from /, "You can also take it from ")
-    .replace(/^Pickpocket it/, "You can also pickpocket it")
+    .replace(/^You can pickpocket it/, "You can also pickpocket it")
     .replace(/^Gift$/, "Also a gift");
 
 /** Several ways to get it from one person, in one row and with one mark for each spot. */
@@ -85,13 +94,15 @@ function personOf<T extends SourceRow>(rows: readonly T[]): T {
 export function together<T extends SourceRow>(
   rows: readonly T[],
   isSomeone: (row: T) => boolean,
-  togetherIn: (rows: readonly T[]) => string | null,
+  togetherIn: (rows: readonly T[]) => Joint | null,
   isByPlace = false,
 ): T[] {
   const keyOf = (row: T) =>
     row.href === undefined ? row : `${row.href} ${row.name} ${row.unconfirmed === undefined} ${isByPlace ? (row.label ?? "") : ""}`; // prettier-ignore
   return [...Map.groupBy(rows, keyOf).values()].map((own) => {
-    if (own.length === 1) return own[0]!;
-    return isSomeone(own[0]!) ? personOf(own) : placeOf(own, togetherIn(own));
+    const [first] = own as [T];
+    if (isSomeone(first)) return own.length === 1 ? first : personOf(own);
+    const joint = togetherIn(own);
+    return evened(own.length === 1 ? first : placeOf(own, joint), joint);
   });
 }

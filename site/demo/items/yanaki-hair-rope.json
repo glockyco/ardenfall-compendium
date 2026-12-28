@@ -10,7 +10,7 @@
     "tint": "#ddd976ff"
   },
   "easiest": {
-    "text": "It lies in 2 spots in Bisawa.",
+    "text": "You can find it in 2 spots in Bisawa.",
     "version": null,
     "kind": "lying",
     "page": null,
@@ -251,8 +251,17 @@
               "isInPockets": true,
               "isWorn": false,
               "kind": "take",
-              "text": "Pickpocket it or take it from the body.",
+              "text": "You can pickpocket it from him, or take it from his body if you kill him.",
               "short": "Pickpocket or kill"
+            },
+            {
+              "kind": "bounty",
+              "text": "A kill costs 1,000 bounty if someone sees it.",
+              "short": "1,000 bounty",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
             }
           ],
           "recipe": null

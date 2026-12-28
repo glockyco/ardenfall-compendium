@@ -143,7 +143,7 @@ export function drawCounts({
   return { image, sharpness, parts };
 }
 
-export interface NameLook {
+interface NameLook {
   /** Of the letters, in pixels. */
   size: number;
   colour: string;

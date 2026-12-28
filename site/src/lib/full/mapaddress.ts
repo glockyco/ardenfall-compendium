@@ -8,7 +8,7 @@ export type Wish =
   | { marks: string; within?: string };
 
 /** What the address of the map asks for, so that a copied one shows the same. */
-export interface Asked {
+interface Asked {
   /** The address of an interior. */
   within: string | undefined;
   /** Without one, the map chooses it. */

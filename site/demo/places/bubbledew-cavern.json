@@ -96,7 +96,10 @@
         "kind": "creature",
         "name": "Alpha Lyken",
         "address": "alpha-lyken"
-      }
+      },
+      "forms": [
+        "Level 4"
+      ]
     },
     {
       "name": "Dunokuno",
@@ -129,7 +132,10 @@
         "kind": "creature",
         "name": "Dunokuno",
         "address": "dunokuno"
-      }
+      },
+      "forms": [
+        "Level 4"
+      ]
     },
     {
       "name": "Hollow Horn",
@@ -174,7 +180,10 @@
         "kind": "creature",
         "name": "Hollow Horn",
         "address": "hollow-horn"
-      }
+      },
+      "forms": [
+        "Level 4"
+      ]
     },
     {
       "name": "Javak",
@@ -213,7 +222,10 @@
         "kind": "creature",
         "name": "Javak",
         "address": "javak"
-      }
+      },
+      "forms": [
+        "Level 4"
+      ]
     },
     {
       "name": "Lyken",
@@ -246,7 +258,10 @@
         "kind": "creature",
         "name": "Lyken",
         "address": "lyken"
-      }
+      },
+      "forms": [
+        "Level 4"
+      ]
     },
     {
       "name": "Niko",
@@ -285,7 +300,10 @@
         "kind": "creature",
         "name": "Niko",
         "address": "niko"
-      }
+      },
+      "forms": [
+        "Level 4"
+      ]
     },
     {
       "name": "Red Ogobi",
@@ -312,7 +330,10 @@
         "kind": "creature",
         "name": "Red Ogobi",
         "address": "red-ogobi"
-      }
+      },
+      "forms": [
+        "Level 4"
+      ]
     },
     {
       "name": "Treasured Ogobi",
@@ -339,7 +360,10 @@
         "kind": "creature",
         "name": "Treasured Ogobi",
         "address": "treasured-ogobi"
-      }
+      },
+      "forms": [
+        "Level 4"
+      ]
     }
   ],
   "quests": [],

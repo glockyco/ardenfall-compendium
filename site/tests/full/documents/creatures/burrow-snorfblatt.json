@@ -23,6 +23,7 @@
         "from": 14,
         "to": 14
       },
+      "forms": ["Level 14"],
       "chance": {
         "kind": "certain"
       },
@@ -42,6 +43,7 @@
   "forms": [
     {
       "label": "Level 14",
+      "name": "Burrow Snorfblatt",
       "level": 14,
       "health": 640,
       "physicalArmor": null,
