@@ -44,7 +44,6 @@
             "short": "Key or lockpick: Easy",
             "items": [
               {
-                "kind": "item",
                 "name": "Gloamgate Key",
                 "address": "gloamgate-key"
               }
@@ -144,7 +143,6 @@
           "short": "Key or lockpick: Easy",
           "items": [
             {
-              "kind": "item",
               "name": "Gloamgate Key",
               "address": "gloamgate-key"
             }
@@ -297,7 +295,6 @@
   "finds": [
     {
       "item": {
-        "kind": "item",
         "name": "Barge Mail",
         "address": "barge-mail"
       },
@@ -335,7 +332,6 @@
     },
     {
       "item": {
-        "kind": "item",
         "name": "Gander Axe",
         "address": "gander-axe"
       },
@@ -373,7 +369,6 @@
     },
     {
       "item": {
-        "kind": "item",
         "name": "Thimble Knife",
         "address": "thimble-knife"
       },
@@ -411,7 +406,6 @@
     },
     {
       "item": {
-        "kind": "item",
         "name": "Heron Lance",
         "address": "heron-lance"
       },
@@ -461,7 +455,6 @@
   "plants": [
     {
       "item": {
-        "kind": "item",
         "name": "Quibblewort",
         "address": "quibblewort"
       },

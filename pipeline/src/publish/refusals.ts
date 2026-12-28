@@ -37,6 +37,7 @@ import {
   type TextRule,
 } from "./fields.ts";
 import { HiddenNames } from "./hidden-names.ts";
+import { walk, walkValue } from "./shape.ts";
 import type { Published } from "./site.ts";
 
 const isAddress = (value: unknown): boolean =>
@@ -204,51 +205,24 @@ class Reader {
   }
 
   read(value: object, fields: Fields, path: string): void {
-    for (const [member, entry] of Object.entries(value)) {
-      const shape = Object.hasOwn(fields, member) ? fields[member] : undefined;
-      if (shape === undefined) this.problems.add(`${path}.${member}: no field is declared for it`);
-      else this.#visit(entry, shape, `${path}.${member}`);
-    }
-    for (const member of Object.keys(fields))
-      if (!Object.hasOwn(value, member)) this.problems.add(`${path}.${member}: it is missing`);
+    walk(value, fields, path, this.#listener);
   }
 
   readEach(values: readonly object[], shape: Shape, path: string): void {
-    this.#visit(values, { list: shape }, path);
+    walkValue(values, { list: shape }, path, this.#listener);
   }
 
-  #visit(value: unknown, shape: Shape, path: string): void {
-    if (value === null) return;
-    const isFitting =
-      "text" in shape
-        ? typeof value === "string"
-        : "value" in shape
-          ? typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value))
-          : "list" in shape
-            ? Array.isArray(value)
-            : typeof value === "object" && !Array.isArray(value);
-    if (!isFitting) {
-      this.problems.add(`${path}: ${JSON.stringify(value) ?? "nothing"} doesn't fit its field`);
-    } else if ("text" in shape) {
-      this.#text(value as string, shape.text, path);
-    } else if ("list" in shape) {
-      for (const entry of value as readonly unknown[]) this.#visit(entry, shape.list, path);
-    } else if ("each" in shape) {
-      for (const [member, entry] of Object.entries(value as object)) this.#visit(entry, shape.each, `${path}.${member}`); // prettier-ignore
-    } else if ("kinds" in shape) {
-      const members = value as { readonly kind?: unknown };
-      const own = shape.kinds[String(members.kind)];
-      if (own === undefined)
-        this.problems.add(`${path}: no fields are declared for its kind "${String(members.kind)}"`); // prettier-ignore
-      else this.read(members, own, path);
-    } else if ("fields" in shape) {
+  readonly #listener = {
+    misfit: (problem: string) => void this.problems.add(problem),
+    visit: (value: unknown, shape: Shape, path: string) => {
+      if ("text" in shape) this.#text(value as string, shape.text, path);
+      if (!("fields" in shape)) return;
       const members = value as Readonly<Record<string, unknown>>;
-      this.read(members, shape.fields, path);
       if ("link" in shape) this.#link(members, shape.to, shape.link, path);
       if ("anchor" in shape && !isAddress(members.address))
         this.problems.add(`${path}: "${members.address}" is no readable address`);
-    }
-  }
+    },
+  };
 
   #link(
     { address, kind }: Readonly<Record<string, unknown>>,

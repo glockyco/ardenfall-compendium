@@ -45,7 +45,6 @@
             "short": "Key or lockpick: Easy",
             "items": [
               {
-                "kind": "item",
                 "name": "Gloamgate Key",
                 "address": "gloamgate-key"
               }
