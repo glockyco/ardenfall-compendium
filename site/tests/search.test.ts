@@ -150,6 +150,25 @@ const searches: [query: string, address: string][] = [
   ["serenity flower", "/items/blossom-of-serenity"],
   ["pet the creature", "/character#apothecary"],
   ["restock", `${rulesRoute}#selling`],
+  // Questions from the forum, Reddit and YouTube, as players wrote them.
+  ["the hermit is dead", `${guidePath}#hermit-dead`],
+  ["does demo progression carry over", `${rulesRoute}#saves`],
+  ["minimum stat checks", "/character#attributes"],
+  ["start as a mage", "/spells"],
+  ["how long do summons last", "/spells/summon-javak"],
+  ["necromancy", "/spells/raise-dead"],
+  ["chest above cave entrance", "/places/katsowa-coastal-cavern#before-2"],
+  ["is it playable on steam deck", `${rulesRoute}#controller`],
+  ["does this have spears", `${rulesRoute}#weapons`],
+  ["what is in the new demo", "/about#game"],
+  ["how long is the demo", "/about#game"],
+  ["play as a human", "/character#race"],
+  ["learn spells", `${rulesRoute}#spells`],
+  ["do enemies level with me", `${rulesRoute}#levels`],
+  ["does skill affect hit chance", `${rulesRoute}#fighting`],
+  ["followers", "/spells/summon-javak"],
+  ["dead body blocks the way", `${rulesRoute}#respawning`],
+  ["sell one item", `${rulesRoute}#stacks`],
 ];
 test.each(searches)("%s leads to %s", (query, address) => {
   expect(find(query, 3).map(({ url }) => url)).toContain(address);
@@ -170,9 +189,16 @@ test.each(names)("%s names %s", (query, first) => {
 });
 
 /** What nothing on the site answers. The window then offers other ways, so no result may pretend to. */
-const unanswered = ["difficulty", "crash", "undead", "necromancy", "lighthouse", "steam deck"]; // prettier-ignore
+const unanswered = ["difficulty", "crash", "undead", "lighthouse"]; // prettier-ignore
 test.each(unanswered)("%s has no result", (query) => {
   expect(find(query)).toEqual([]);
+});
+
+test("an item stands before its versions, each with the place where a player gets it", () => {
+  const [item, ...versions] = find("levitation potion");
+  expect(item!.url).toBe("/items/potion-of-levitation");
+  const standard = versions.find(({ url }) => url === "/items/potion-of-levitation#standard");
+  expect(standard!.place).toContain("Treasured Ogobi");
 });
 
 test("every address of the search is a page, and every part of one stands on it", async () => {

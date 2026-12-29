@@ -39,6 +39,8 @@ export interface PlaceText {
     where: string;
     people: [address: string, line: string][];
     spots: Record<SpotKey, string>;
+    /** What players call the thing at one of these spots, and more words for it, both for the search. */
+    called?: Record<SpotKey, [name: string, words: string]>;
   };
   /** What a quest needs from here, by the address of the item. */
   things?: Record<string, string>;
@@ -248,6 +250,9 @@ export const places: Record<string, PlaceText> = {
         "-372,-1099": "In front of the cave. Use it to cut the vines that block the entrance",
         "-373,-1095":
           "In a chest on the ledge above the entrance. Stand below it and drink a Potion of Standard Levitation to fly up",
+      },
+      called: {
+        "-373,-1095": ["Chest above the cave entrance", "first start starting area beach ledge"],
       },
     },
     vines: [

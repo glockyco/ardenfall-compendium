@@ -398,6 +398,8 @@ export function dayIn(place: PlaceDocument): DayPart[] {
   }));
 }
 
+/** The id of a row about something in front of a cave, by its place among the spots. */
+export const beforeId = (at: number) => `before-${at}`;
 /** What lies in front of a cave, on the ground of another place. */
 export function outsideOf({
   from,
@@ -419,7 +421,7 @@ export function outsideOf({
     ...Object.entries(spots).map(([key, line], at) => {
       const own = found.get(key);
       if (!own) throw new Error(`nothing lies at ${key} before the cave`);
-      return stashRow(from, joined(own), `before-${at}`, line);
+      return stashRow(from, joined(own), beforeId(at), line);
     }),
   ];
 }
