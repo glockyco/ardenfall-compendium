@@ -86,6 +86,24 @@
     font-size: var(--text-small);
     font-weight: 400;
   }
+  /* Lines of about the same length, so that no chip stands alone in the last one. */
+  @media (min-width: 40.01rem) {
+    ul {
+      display: block;
+      margin-bottom: calc(-1 * var(--space-1));
+      line-height: 0;
+      text-wrap: balance;
+    }
+    /* Firefox balances nothing with list items that are blocks. */
+    li {
+      display: inline;
+    }
+    a {
+      display: inline-flex;
+      margin: 0 var(--space-1) var(--space-1) 0;
+      vertical-align: top;
+    }
+  }
   /* Many of them would fill half of a phone, so they lie in one line that a finger moves. */
   @media (max-width: 40rem) {
     ul {
