@@ -46,6 +46,7 @@
   const drawn = (cards: readonly Card[]) => cards.map((card) => ({ kind: noun[1], ...card }));
   const isFiltered = $derived(Boolean(typed || place));
   const count = $derived(shown.flatMap((shelf) => shelf.cards).length);
+  /** The number helps to choose what the list shows. A link to a shelf further down needs none. */
   const chips = $derived([
     ...(isPicked
       ? [{ href: "?", title: "All", count: everyone.length, isCurrent: picked === "" }]
@@ -57,7 +58,7 @@
             {
               href: isPicked ? `?show=${id}` : `#${id}`,
               title: name,
-              count: length,
+              ...(isPicked ? { count: length } : {}),
               isCurrent: id === picked,
             },
           ],

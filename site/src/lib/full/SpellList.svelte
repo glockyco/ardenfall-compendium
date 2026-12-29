@@ -78,10 +78,7 @@
 
 <Page>
   <Title name="Spells" />
-  <Chips
-    label="On this page"
-    chips={schools.map(({ id, title, sure }) => ({ href: `#${id}`, title, count: sure.length }))}
-  />
+  <Chips label="On this page" chips={schools.map(({ id, title }) => ({ href: `#${id}`, title }))} />
   {#if things.length > 0}
     <Part id="first" title="Your first spell">
       <Rows>
