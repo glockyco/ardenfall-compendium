@@ -324,7 +324,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "selling",
           title: "Hiamo or Gekki",
-          text: `Gekki pays twice as much as Hiamo for light and heavy armor, scrolls, slates, staves and backpacks. A merchant can't pay more Diyuul than they have, so you may need Hiamo for expensive items. She has ${n.merchants[0]!.money} Diyuul, the most of all merchants, and gets new money after ${n.merchantDays} days.`,
+          text: `Gekki pays twice as much as Hiamo for light and heavy armor, scrolls, slates, staves and backpacks. A merchant can't pay more Diyuul than they have, so you may need Hiamo for expensive items. She has ${n.merchants[0]!.money} Diyuul and gets new money after ${n.merchantDays} days.`,
         },
       ],
     },

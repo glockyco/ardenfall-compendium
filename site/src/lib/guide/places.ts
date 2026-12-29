@@ -441,7 +441,7 @@ export const islands: Island[] = [
     name: "South island",
     picture: "places/floating-islands/south",
     alt: "A floating island with a fallen wooden bridge and pink coral",
-    up: "Fly here from the southwest island. This is the highest of the four.",
+    up: "Fly here from the southwest island. Hold the jump key longer, because this island is much higher.",
   },
   {
     id: "southeast",
