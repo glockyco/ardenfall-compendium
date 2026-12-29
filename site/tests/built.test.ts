@@ -213,6 +213,19 @@ test.each([
   }
 });
 
+test("the page of each interior with a map shows that map", async () => {
+  for (const [folder, site] of [
+    [demo, publicSite],
+    [documents, fullSite],
+  ] as const) {
+    const pages = await pagesOf(site);
+    const interiors = await readdir(join(folder, "interiors"));
+    expect(interiors.length).toBeGreaterThan(1);
+    for (const address of interiors)
+      expect(pages.get(`/places/${address}`), address).toContain(`href="/map?inside=${address}`);
+  }
+});
+
 test("what lives on a floating island stands apart from the ground below it", async () => {
   const pages = await pagesOf(publicSite);
   const folder = join(demo, "places");

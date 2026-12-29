@@ -68,3 +68,15 @@ export async function expectOnCrossing(pane: Locator, colour: string, expected: 
   expect(Math.abs(line(columns) - x), "the ground, to the side").toBeLessThan(2.5);
   expect(Math.abs(line(rows) - y), "the ground, up or down").toBeLessThan(2.5);
 }
+
+/** How many pixels lie between two lines of the invented ground, which tells how close the map is. */
+export async function lineDistance(pane: Locator): Promise<number> {
+  const { at, width, height } = await pixelsOf(await pane.screenshot({ scale: "css" }));
+  const share = (x: number) => {
+    let count = 0;
+    for (let y = 0; y < height; y++) count += Number(away(at(x, y), GRID) < 60);
+    return count / height;
+  };
+  const lines = Array.from({ length: width }, (_, x) => x).filter((x) => share(x) > 0.3 && share(x - 1 < 0 ? 0 : x - 1) <= 0.3); // prettier-ignore
+  return lines.length < 2 ? 0 : (lines.at(-1)! - lines[0]!) / (lines.length - 1);
+}

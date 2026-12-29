@@ -1,6 +1,7 @@
 // The maps beside the pages show the interiors in which something of the page lies.
 import { expect, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
+import { lineDistance } from "./drawn.ts";
 import { mapTest } from "./support.ts";
 
 mapTest.use({ baseURL: fullUrl });
@@ -87,3 +88,17 @@ mapTest(
     await expect(outside).toBeHidden();
   },
 );
+
+mapTest("the button for the whole map also shows the marks of a chosen row", async ({ page }) => {
+  await page.goto("/items/draught-of-gloamlight");
+  const pane = page.getByRole("region", { name: "Map" }).locator(".live");
+  const whole = page.getByRole("button", { name: "Show every source" });
+  await expect(whole).toBeVisible();
+  let first = 0;
+  await expect.poll(async () => (first = await lineDistance(pane))).toBeGreaterThan(0);
+  // The chests lie much farther apart than what the first view holds.
+  await page.getByRole("button", { name: "Show Chests on the map" }).click();
+  await page.getByRole("button", { name: "Zoom in" }).click();
+  await whole.click();
+  await expect.poll(() => lineDistance(pane)).toBeLessThan(first * 0.8);
+});
