@@ -45,8 +45,6 @@ const formsOf = ({ forms }: CreatureDocument): readonly Form[] => {
   return sturdy.length > 0 ? sturdy : forms;
 };
 const hitOf = ({ damage }: AttackRow) => damage ?? 0;
-const hardestHit = (creature: CreatureDocument) =>
-  most([0, ...formsOf(creature).flatMap(({ attacks }) => attacks.map(hitOf))]);
 export const levelsOf = ({ places, forms }: CreatureDocument) => {
   const levels = [...places.flatMap(({ level }) => [level.from, level.to]), ...forms.map(({ level }) => level)]; // prettier-ignore
   return { from: least(levels), to: most(levels) };
@@ -530,11 +528,9 @@ export function homeScene({ address, places }: CreatureDocument): Photo | undefi
   return photosOf("creature", address).scene ?? home();
 }
 
-/** `Level 3, 180 health, hits for up to 40` */
-function numbersOf(creature: CreatureDocument): string {
-  const hit = hardestHit(creature);
-  return `Level ${levelText(creature)}, ${healthText(creature)} health${hit > 0 ? `, hits for up to ${whole(hit)}` : ""}`; // prettier-ignore
-}
+/** `Level 3, 180 health` */
+const numbersOf = (creature: CreatureDocument) =>
+  `Level ${levelText(creature)}, ${healthText(creature)} health`;
 
 export function creatureAt(address: string) {
   const creature = creatures.get(address);

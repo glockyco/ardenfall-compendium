@@ -70,7 +70,7 @@ interface Beast {
   from: number;
   to: number;
   health: number;
-  hit: number;
+  isHarmless: boolean;
   spots: Spot[];
   /** How to get to those that nobody reaches by walking, and how many of them there are. */
   ways: { text: string; count: number }[];
@@ -86,7 +86,7 @@ export function beastsIn(
       const [from, to] = [Math.min(...same.map(({ level }) => level.from)), Math.max(...same.map(({ level }) => level.to))]; // prettier-ignore
       const labels = new Set(same.flatMap((row) => row.forms));
       const forms = creatures.get(address)!.forms.filter(({ label }) => labels.has(label));
-      const hits = forms.flatMap(({ attacks }) => attacks.map(({ damage }) => damage ?? 0));
+      const isHarmless = forms.every(({ attacks }) => attacks.every(({ damage }) => !damage));
       return {
         address,
         name: same[0]!.name,
@@ -94,7 +94,7 @@ export function beastsIn(
         from,
         to,
         health: Math.max(...forms.map(({ health }) => health)),
-        hit: Math.round(Math.max(0, ...hits)),
+        isHarmless,
         spots: same.flatMap(({ spots }) => spots),
         ways: same.flatMap(({ conditions, most }) => conditions.flatMap(({ kind, text }) => (kind === "way" ? [{ text, count: most }] : []))), // prettier-ignore
       };
@@ -590,13 +590,7 @@ export function islandsView(): IslandView[] {
           href: `/creatures/${beast.address}`,
           ...(beast.count > 1 ? { many: `${beast.count}` } : {}),
           ...(face ? { look: face } : {}),
-          lines: [
-            [
-              {
-                text: `Level ${range(beast)}, ${beast.hit > 0 ? `hits for up to ${beast.hit}` : "harmless"}`,
-              },
-            ],
-          ],
+          lines: [[{ text: `Level ${range(beast)}${beast.isHarmless ? ", harmless" : ""}` }]],
           value: grouped(beast.health),
           unit: "health",
           spots: beast.spots.map((spot) => ({ ...spot })),
