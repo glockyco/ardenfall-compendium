@@ -9,6 +9,7 @@
 import { readdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { origin } from "../src/lib/site.ts";
+import { releaseOf } from "./release.ts";
 
 const flags = Bun.argv.slice(2);
 const [beta, ...unknown] = flags.filter((flag) => flag !== "--dry-run");
@@ -70,6 +71,9 @@ async function differences(): Promise<string[]> {
 
 /** Why a commit may not go live, or an empty text. */
 async function problemOf(commit: string): Promise<string> {
+  // The branch `demo` corrects the Demo's site. From here, an old state of it would replace those corrections.
+  if (releaseOf(join(site, "demo")).game === "demo")
+    return "The Demo's site goes live from the branch demo. This branch publishes only the full game.";
   // The site also uses code of the pipeline, so a change anywhere counts.
   const changed = await Bun.$`git status --porcelain`.cwd(site).text();
   if (changed)

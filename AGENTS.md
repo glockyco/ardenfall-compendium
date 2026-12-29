@@ -13,6 +13,12 @@ This repository builds a map and reference for players of Ardenfall. [`ROADMAP.m
 - Keep TypeScript below 6.1, because `typescript-eslint` doesn't support later versions.
 - Run a package script that needs `.env` through `scripts/with-env.sh`. `bun run` doesn't pass `.env` to the commands in a script.
 
+## Branches
+
+- `main` holds the full game. It takes the Demo's place at ardenfall.compendiums.org with the release.
+- `demo` holds the Demo's site that is live until then, first released as the tag `demo-release-2026-12-29`. It takes only corrections: a wrong fact, something broken, or new documents after a patch of the Demo. Only this branch may deploy the Demo's site.
+- Make a correction that both need on `demo` first, then take it over with `git cherry-pick`. Never merge the branches, because `main` loses everything that is for the Demo alone.
+
 ## The game and the live site
 
 - Run checks, builds and local previews without asking. Ask before anything that touches the game installation, a save or a live site: installing BepInEx, deploying the mod, starting the game, a probe that changes state, a push or a deployment.
