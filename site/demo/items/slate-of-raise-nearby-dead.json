@@ -10,7 +10,7 @@
     "tint": "#9f62c5ff"
   },
   "easiest": {
-    "text": "There is a 27% chance to find it in the 3 chests in Sinang Hollow.",
+    "text": "There is a 43% chance to find it in the 4 chests in Sinang Hollow.",
     "version": null,
     "kind": "container",
     "page": null,
@@ -26,7 +26,7 @@
         "from": 0.01587,
         "to": 0.2222
       },
-      "any": 0.2704
+      "any": 0.4325
     },
     "condition": null
   },
@@ -328,6 +328,67 @@
               "text": "Unblock the vent in Bisawa and ride a bubble up.",
               "short": "Unblock the vent in Bisawa and ride a bubble up",
               "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Sinang Hollow",
+            "address": "sinang-hollow",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -289.1,
+              "y": 54.4,
+              "z": -1003.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.2222,
+              "to": 0.2222
+            },
+            "any": 0.2222
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "appears",
+              "text": "Available from 20:00 to 4:00.",
+              "short": "20:00 to 4:00",
+              "hours": "20:00 to 4:00",
+              "share": null
+            },
+            {
+              "kind": "way",
+              "text": "Stand below it and drink a Potion of Standard Levitation to fly up.",
+              "short": "Stand below it and drink a Potion of Standard Levitation to fly up",
+              "items": [
+                {
+                  "name": "Potion of Standard Levitation",
+                  "address": "potion-of-levitation"
+                }
+              ],
               "factions": [],
               "quests": [],
               "people": []

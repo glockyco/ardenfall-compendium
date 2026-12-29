@@ -216,7 +216,7 @@
         "recipe": null
       },
       "way": {
-        "text": "There is a 27% chance to find it in the 3 chests in Sinang Hollow.",
+        "text": "There is a 43% chance to find it in the 4 chests in Sinang Hollow.",
         "version": null,
         "kind": "container",
         "page": null,
@@ -232,7 +232,7 @@
             "from": 0.01587,
             "to": 0.2222
           },
-          "any": 0.2704
+          "any": 0.4325
         },
         "condition": null
       },

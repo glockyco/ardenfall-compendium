@@ -22,6 +22,8 @@ const ARM = LOOK + HALF_THING;
 const MESH_ENDS = 0.3;
 /** A smaller piece of ground is the top of a table or a crate, and nobody lives on one. In square metres. */
 const FLOOR = 4;
+/** A larger one is no shelf or roof but open country or the bottom of the sea. In square metres. */
+const COUNTRY = 400;
 /**
  * The limits of a jump, in metres and seconds. They were measured in the Demo with a new character on boxes
  * in the air: 1.9 up, 2.8 across from a stand and 5.2 with a sprint of 5.5 m/s, while the feet rise 1.63. A
@@ -400,7 +402,8 @@ export class Ground {
 
   /**
    * The parts from which someone reaches a spot, the closest first. What stands on a floor of its own is
-   * out of reach from any other floor, because a wall or a ceiling can lie between.
+   * out of reach from any other floor, because a wall or a ceiling can lie between. What has open country above it and
+   * no ground below lies buried, such as a pearl under the bottom of the sea.
    */
   around(spot: Point): Part[] {
     return this.#within(spot, ARM, 0);
@@ -409,10 +412,13 @@ export class Ground {
   #within(spot: Point, arm: number, closer: number): Part[] {
     const found = new Map<Part, { readonly far: number; readonly y: number }>();
     let floor: { readonly part: Part; readonly y: number } | null = null;
+    let isUnder = false;
     this.#tiles.around(spot.x, spot.z, arm + closer, (piece) => {
       const part = this.#parts[piece] ?? -1;
       const { x, y, z } = this.#nearest(piece, spot.x, spot.z);
       const far = Math.hypot(x - spot.x, z - spot.z);
+      if (far === 0 && y > spot.y + 1 && y <= spot.y + arm && (this.#sizes[part] ?? 0) >= COUNTRY)
+        isUnder = true;
       if (
         far === 0 &&
         y <= spot.y + 0.5 &&
@@ -427,6 +433,7 @@ export class Ground {
     });
     const own = floor as { readonly part: Part; readonly y: number } | null;
     if (own !== null && spot.y - own.y <= arm + EYE) return [own.part];
+    if (own === null && isUnder && closer === 0) return [];
     return [...found].sort(([, a], [, b]) => a.far - b.far).map(([part]) => part);
   }
 

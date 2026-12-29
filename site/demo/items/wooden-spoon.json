@@ -440,6 +440,59 @@
           "from": "Crate",
           "page": null,
           "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -195,
+              "y": 29.5,
+              "z": -1147.2
+            },
+            {
+              "map": "world",
+              "x": -261.3,
+              "y": 29.4,
+              "z": -1135.1
+            },
+            {
+              "map": "world",
+              "x": -252.3,
+              "y": 29.6,
+              "z": -1134.9
+            },
+            {
+              "map": "world",
+              "x": -254.1,
+              "y": 29.6,
+              "z": -1165.1
+            }
+          ],
+          "count": 4,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.04348,
+              "to": 0.04348
+            },
+            "any": 0.1629
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Crate",
+          "page": null,
+          "place": {
             "name": "Sinang Hollow",
             "address": "sinang-hollow",
             "region": null,
@@ -678,47 +731,6 @@
               "x": 2582.6,
               "y": 36.2,
               "z": -790.6
-            }
-          ],
-          "count": 2,
-          "amount": {
-            "from": 1,
-            "to": 1
-          },
-          "chance": {
-            "kind": "chance",
-            "each": {
-              "from": 0.04348,
-              "to": 0.04348
-            },
-            "any": 0.08507
-          },
-          "price": null,
-          "conditions": [],
-          "recipe": null
-        },
-        {
-          "kind": "container",
-          "from": "Crate",
-          "page": null,
-          "place": {
-            "name": "Bisawa",
-            "address": "bisawa",
-            "region": null,
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -261.3,
-              "y": 29.4,
-              "z": -1135.1
-            },
-            {
-              "map": "world",
-              "x": -252.3,
-              "y": 29.6,
-              "z": -1134.9
             }
           ],
           "count": 2,

@@ -66,7 +66,7 @@ export interface PlaceText {
    */
   gap?: { id: string; title: string; name: string; line: string; at: [x: number, y: number, z: number]; picture: string; alt: string }; // prettier-ignore
   /** A room behind a door inside the cave, with the one thing worth going there for. */
-  room?: { id: string; title: string; spot: SpotKey; line: string };
+  room?: { id: string; title: string; spot: SpotKey; line: string; picture: string; alt: string };
   /** The places around it, by address. */
   near?: string[];
 }
@@ -83,7 +83,7 @@ export const order = [
 ];
 
 const quest = "quests/between-a-rock-and-a-hard-place";
-const cutVines = "They block the way. Cut them with a weapon.";
+const cutVines = "They block the way. Cut them with a weapon for 20 XP.";
 export const places: Record<string, PlaceText> = {
   bisawa: {
     intro: [
@@ -153,6 +153,8 @@ export const places: Record<string, PlaceText> = {
     goods: { gekki: "lockpick" },
     spots: {
       "-243,-1029": "In a chest at Yogek's camp",
+      "-289,-1004":
+        "In a chest on top of a ruin, about 35 m south of the entrance to the Bubbledew Cavern. Stand below it and drink a Potion of Standard Levitation to fly up",
       "-212,-973": "In a chest in the flooded cave below the pond",
       "-248,-940": "In a chest beside the Kimashi, at the north end",
       "-279,-978":
@@ -193,6 +195,8 @@ export const places: Record<string, PlaceText> = {
       title: "Moon Kissed Entryway",
       spot: "-3150,3996",
       line: "In a Grave marker in the dark room behind the Moon Kissed Entryway, next to the Moon Kissed Chest at the east end. The entryway is only there from 20:00 to 4:00. The door in the room takes you back",
+      picture: "places/bubbledew-cavern/moon-room",
+      alt: "A stone with a pointed top and the trunk of a tree glow blue in complete darkness",
     },
     helps: {
       title: "Glowing sparks",
@@ -221,6 +225,7 @@ export const places: Record<string, PlaceText> = {
       "-3094,3846": "In a chest at the east end, high up",
       "-3098,3835": "In a chest at the east end, high up",
       "-3201,3732": "In a chest near the Alpha Lyken",
+      "-3207,3732": "On the ground near the Alpha Lyken",
       "-3161,3791":
         "In a chest high above the glowing sparks. Stand below it and fly up with two Potions of Standard Levitation",
       "-3244,3789": "In the chest behind the Small Gap",

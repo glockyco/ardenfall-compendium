@@ -126,7 +126,7 @@ function ground(place: PlaceDocument): GroundData {
     ...(before ? shelf("before", before.title, outsideOf(before)) : []),
     ...(isInside ? shelf("loot", lootTitle, loot) : []),
     ...(gap ? [gapShelf(address, gap)] : []),
-    ...shelf(room?.id ?? "", room?.title ?? "", behind),
+    ...(room ? [{ id: room.id, title: room.title, rows: behind, picture: { ...namedPhoto(room.picture), alt: room.alt } }] : []), // prettier-ignore
     ...shelf("helps", told?.title ?? "", helps),
   ];
   const across = isInside ? [] : shelf("loot", lootTitle, loot);
