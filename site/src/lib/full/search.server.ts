@@ -85,7 +85,7 @@ function questParts(quest: Quest): Other[] {
   ): string => {
     const below = isTable(part) ? [] : part.parts;
     const inner = [...below, ...part.folds].map((one) =>
-      walk(one, one.id, place, part.name || above, isChoice || part.below === "decision"),
+      walk(one, one.id, place, part.name || above, part.below === "decision"),
     );
     const text = [saidIn(part.texts), ...inner].join(" ");
     // Nobody looks for a reply by its words.

@@ -14,18 +14,16 @@ import type {
   QuestStep as Step,
 } from "../../../../pipeline/src/publish/document.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
-import type { CardItem } from "./cards.ts";
 import type { Look, Photo } from "./photos.ts";
 import { castUrl, faceOf, lookOf, isCutout } from "./cast.server.ts";
 import { worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
-import { placeDocuments, quests, questUrl } from "./documents.server.ts";
+import { quests, questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece, textOf } from "./links.ts";
 import { slug } from "./marks.ts";
 import { photosOf, questScene } from "./photos.server.ts";
 import { guideOf } from "./questguides.server.ts";
-import { guidePath } from "#lib/site.ts";
 import { conditionText } from "./named.server.ts";
 import type { Group, PlaceCard, Row } from "./rows.ts";
 import { atPlace } from "./words.ts";
@@ -415,71 +413,9 @@ export function questAt(address: string) {
     unconfirmed,
   };
 }
-/** Where the page of the quest tells about an ending that home shows. */
-export function endingUrl(ending: string): string {
-  const { address = "", guide } = quests.get(guidePath.split("/").at(-1)!) ?? {};
-  if (!guide?.endings.some(({ id }) => id === ending))
-    throw new Error(`the written text of the quest on home has no ending "${ending}"`);
-  return `/quests/${address}#${ending}`;
-}
-
 /** The opening says `north of Westford` with a small letter. */
 const placeNameIn = (place: PlaceLink) => whereOf(place).replace(/^in /, "");
-
-/** The region of the place in which a quest starts, or the place itself when no region holds it. */
-function regionOf({ starts }: QuestDocument): string {
-  const place = placeDocuments.get(starts[0]?.place.address ?? "");
-  return place?.region?.name ?? place?.name ?? "";
-}
 
 /** What stands at the top of a quest: a picture of its own, or that of the place where it starts. */
 export const sceneAt = ({ address, starts: [giver] }: QuestDocument): Photo | undefined =>
   questScene(address) ?? photosOf("place", giver?.place.address ?? "").scene;
-
-/** So few quests have room for a scene each. */
-const FEW = 6;
-
-/** The quests in one list with their scenes, when they are too few for regions. */
-export const fewQuests = () =>
-  quests.size > FEW
-    ? undefined
-    : [...quests.values()]
-        .toSorted((a, b) => a.name.localeCompare(b.name, "en"))
-        .map((quest): CardItem => {
-          const scene = sceneAt(quest);
-          const [first] = quest.starts;
-          return {
-            name: quest.name,
-            href: `/quests/${quest.address}`,
-            kind: "quests",
-            ...(first ? { line: `Starts with ${first.name} ${atPlace(first.place.name)}` } : {}),
-            ...(scene ? { picture: scene } : {}),
-          };
-        });
-
-/** All quests by the region in which they start, each with the face of its giver and the place. */
-export function questShelves(): Group[] {
-  const groups = Map.groupBy(quests.values(), regionOf);
-  return [...groups]
-    .toSorted(([a], [b]) => a.localeCompare(b, "en"))
-    .map(([title, own]) => ({
-      id: slug(title),
-      title,
-      cards: own
-        .toSorted((a, b) => a.name.localeCompare(b.name, "en"))
-        .map(({ name, address, starts }) => {
-          const [giver] = starts;
-          const page = giver?.page ?? null;
-          const picture = page === null ? undefined : faceOf(page.kind, page.address);
-          return {
-            id: address,
-            spots: [],
-            name,
-            href: `/quests/${address}`,
-            kind: "quests",
-            line: starts[0]?.place.name ?? "",
-            ...(page && picture ? { picture, isCutout: isCutout(page.kind, page.address) } : {}),
-          };
-        }),
-    }));
-}

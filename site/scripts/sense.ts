@@ -136,7 +136,8 @@ const checks: Record<string, Check> = {
    */
   "has a clause for a heading": ({ parts }, path) =>
     (/^quests[./]/.test(path) && path !== `${guidePath.slice(1)}.html` ? [] : parts)
-      .filter(({ level }) => level === 2 || level === 3)
+      // The rows of quests on the page of a region have the names of the quests.
+      .filter(({ level }) => level === 2 || (level === 3 && !path.startsWith("places/")))
       .map(({ heading }) => heading)
       .filter((text) => /^(?:What|How|Why|Where|When|Which)\b(?!.*\?$)/.test(text))
       .filter((text) => !/^Where to get (?:it|the \p{Lu}.+)$/u.test(text)),

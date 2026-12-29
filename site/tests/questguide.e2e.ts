@@ -22,8 +22,23 @@ const row = (page: Page, name: string) =>
 const pinOf = (map: Locator, label: string) =>
   map.getByRole("link", { name: new RegExp(`(?:^|, )${label}(?:,|:)`) });
 
-test("an ending can be chosen, stays in the address and can be taken back", async ({ page }) => {
+/** Opens the page with everything on it. It keeps the endings to itself at first. */
+async function openTold(page: Page, address: string) {
+  await page.goto(address);
+  await page.getByRole("button", { name: "Show the endings" }).click();
+}
+
+test("the page tells no ending until a reader asks for it", async ({ page }) => {
   await page.goto(path);
+  await expect(page.getByRole("heading", { name: "Walkthrough" })).toBeVisible();
+  for (const { name } of guide.endings)
+    await expect(page.getByText(name).filter({ visible: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Show the choices and endings" }).first().click();
+  for (const { name } of guide.endings) await expect(row(page, name)).toBeVisible();
+});
+
+test("an ending can be chosen, stays in the address and can be taken back", async ({ page }) => {
+  await openTold(page, path);
   const all = page.getByRole("button", { name: "All endings" });
   await expect(page.getByText("Choose an ending")).toBeVisible();
   await expect(all).toHaveCount(0);
@@ -69,7 +84,7 @@ test.describe("without scripts", () => {
 });
 
 test("the lines meet the numbers and the branches at every width", async ({ page }) => {
-  await page.goto(path);
+  await openTold(page, path);
   for (const width of [320, 390, 768, 1000, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     const faults = await page.locator(".track").evaluateAll((tracks) => {
@@ -168,7 +183,7 @@ test.describe("the page at the address of the old guide", () => {
   });
 
   test("tells no outcome until a reader opens it", async ({ page }) => {
-    await page.goto(guidePath);
+    await openTold(page, guidePath);
     const outcomes = page.locator("details").filter({ hasText: "Outcome" });
     await expect(outcomes).toHaveCount(5);
     for (const outcome of await outcomes.all()) {
@@ -197,7 +212,7 @@ test.describe("the page at the address of the old guide", () => {
 
   test("keeps a still map without WebGL", async ({ page }) => {
     await withoutWebGL(page);
-    await page.goto(guidePath);
+    await openTold(page, guidePath);
     await expectStill(page);
   });
 

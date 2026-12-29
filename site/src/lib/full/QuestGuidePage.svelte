@@ -58,10 +58,12 @@
   let isLost = $state(false);
   onMount(() => (ready = true));
 
-  /** With an ending, the map shows only the spots on the way to it. */
+  /** With an ending, the map shows only the spots on the way to it. Without scripts it holds everything, as the text does. */
   const plain = (part: WayPart): WayPart => part.below === "decision" ? { ...part, endings: [], parts: [], label: null } : { ...part, endings: [], parts: part.parts.map(plain) }; // prettier-ignore
   const marks = $derived(
-    isTold ? marksOf(guide.steps, ids, ending) : marksOf(guide.steps.map(plain), [], undefined),
+    isTold || !ready
+      ? marksOf(guide.steps, ids, ending)
+      : marksOf(guide.steps.map(plain), [], undefined),
   );
   const shown = $derived(
     chosen === undefined
@@ -77,13 +79,15 @@
   /** Chooses the ending that an address names, or opens what is folded there. */
   async function follow(id: string) {
     const isFolded = ending !== undefined;
+    const isHidden = document.getElementById(id)?.checkVisibility() === false;
     ending = ids.find((each) => each === id);
     // What another ending needs only stands on the page once no ending is chosen.
     // An address can lead to a branch, which shows only with the endings.
-    if (id && document.getElementById(id)?.closest(".branch, .splits, #changes")) isAsked = true;
+    if (isHidden) isAsked = true;
     await tick();
     openFold(id);
-    if (isFolded && ending === undefined && id) document.getElementById(id)?.scrollIntoView();
+    if ((isFolded && ending === undefined && id) || isHidden)
+      document.getElementById(id)?.scrollIntoView();
   }
   afterNavigate(({ to, shallow }) => {
     if (!shallow) follow(to?.url.hash.slice(1) ?? "");
@@ -221,7 +225,7 @@
 {/snippet}
 {#snippet many()}<Groups groups={data.groups} />{/snippet}
 
-<div class="quest" class:untold={!isTold}>
+<div class="quest" class:untold={!isTold} class:waiting={!ready}>
   <Scene picture={data.scene} position="50% {50 + 100 * (data.scene?.sky ?? 0)}%">
     <div class="named">
       <div><Title name={data.name} {kind} /></div>
@@ -300,6 +304,11 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2) var(--space-3);
+  }
+  /* A press before the scripts run would be lost. */
+  .waiting .closed button,
+  .waiting :global(.tell) {
+    visibility: hidden;
   }
   .quest:not(.untold) .closed {
     display: none;

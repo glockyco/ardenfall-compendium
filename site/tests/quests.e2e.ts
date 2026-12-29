@@ -39,9 +39,9 @@ test("the list leads to every quest", async ({ page }) => {
     .click();
   await expect(title(page)).toHaveText("Quests");
   for (const { name } of written)
-    await expect(page.locator("main .card").filter({ hasText: name })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 3, name })).toBeVisible();
   const own = quests.find(({ steps }) => steps.length > 0)!;
-  await page.getByRole("link", { name: own.name }).click();
+  await page.getByRole("heading", { name: own.name }).getByRole("link").click();
   await expect(title(page)).toHaveText(own.name);
   await expect(page.getByRole("heading", { level: 3 })).toContainText([own.steps[0]!.title]);
   // The same without a script, as a search engine or a reload gets it.
@@ -66,23 +66,17 @@ test("what comes of a choice stays closed until a reader opens it", async ({ pag
   }
 });
 
-const endingsOnHome = (page: Page) => page.getByRole("article").locator('a[href*="#"]');
-const { guide } = written.find((quest) => quest.guide !== null)!;
-test("home leads to every ending of the quest once", async ({ page }) => {
-  await page.goto("/");
-  const targets = await endingsOnHome(page).evaluateAll((links) => links.map((link) => new URL((link as HTMLAnchorElement).href).hash)); // prettier-ignore
-  expect(targets.toSorted()).toEqual(guide!.endings.map(({ id }) => `#${id}`).toSorted());
-});
-test("an ending on home leads to the quest with that ending chosen", async ({ page }) => {
-  const { id } = guide!.endings.at(-1)!;
-  await page.goto("/");
-  await endingsOnHome(page)
-    .and(page.locator(`[href$="#${id}"]`))
-    .click();
-  await expect(page).toHaveURL(new RegExp(`/quests/[a-z-]+#${id}$`));
-  const row = page.locator(`[id="${id}"]`);
-  await expect(row.getByRole("link").first()).toHaveAttribute("aria-current", "true");
-  await expect(row).toBeInViewport();
+test("a quest that a reader ticks stays ticked and leaves the list of what is left", async ({
+  page,
+}) => {
+  const { name, address } = written.find(({ guide }) => guide !== null)!;
+  await page.goto(`/quests/${address}`);
+  await page.getByRole("checkbox", { name: `${name}: done` }).check();
+  await page.goto("/quests");
+  await expect(page.getByRole("checkbox", { name: `${name}: done` })).toBeChecked();
+  await page.getByRole("button", { name: "Hide them" }).click();
+  await expect(page.getByRole("heading", { level: 3, name })).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 3 })).toHaveCount(written.length - 1);
 });
 
 mapTest(

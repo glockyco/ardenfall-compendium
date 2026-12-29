@@ -27,9 +27,9 @@ export const strayOf = (page: Page) =>
       .filter((part) => seen(part) && !isInner(part))
       .flatMap((part) => {
         const { right: to } = part.getBoundingClientRect();
-        // A heading that stays in view starts with the picture of its topic.
+        // A heading that stays in view starts with the picture of its topic, and one of a region stands on its picture.
         const first =
-          (part.tagName === "H2" && part.closest(".heading")?.firstElementChild) || part;
+          (part.tagName === "H2" && part.closest(".heading, header")?.firstElementChild) || part;
         const { left: from } = first.getBoundingClientRect();
         // Cards take two columns each, and short groups of them share a line.
         const isCard = isWide && part.closest(".groups") !== null;

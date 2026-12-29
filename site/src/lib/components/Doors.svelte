@@ -2,18 +2,17 @@
   import type { Door } from "#lib/full/home.server.ts";
   import MedalCase from "./MedalCase.svelte";
 
-  /** What home leads to besides the quest: a picture and a name each. */
+  /** What home leads to besides the quests and the map: a picture and a name each. */
   const { doors }: { doors: readonly Door[] } = $props();
 </script>
 
 <ul>
-  {#each doors as { name, href, picture, isMap, isDrawn, medals } (href)}
+  {#each doors as { name, href, picture, isDrawn, medals } (href)}
     <li>
       <a {href} class:drawn={isDrawn}>
         {#if medals}<MedalCase icons={medals} />{/if}
         {#if picture}
           <img
-            class:map={isMap}
             src={picture.src}
             srcset={picture.srcset}
             sizes="(max-width: 40rem) 50vw, 24rem"
@@ -70,12 +69,6 @@
     height: 100%;
     object-fit: cover;
     transition: filter var(--calm);
-  }
-  /* The edges of the map fade, so only its middle shows. */
-  .map {
-    background: var(--shallows);
-    object-position: 42% 50%;
-    scale: 1.5;
   }
   /* The symbols of the skills and the spells, on the ground that things have. */
   .drawn {

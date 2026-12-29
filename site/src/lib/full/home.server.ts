@@ -2,7 +2,6 @@ import { itemUrl } from "./itemlinks.server.ts";
 import type { PlaceDocument } from "../../../../pipeline/src/publish/document.ts";
 import { demoPath, isDemo, rulesPath } from "../build.ts";
 import { picture } from "../pictures.ts";
-import { guidePath } from "../site.ts";
 import { listPath, shownMedals } from "./achievementlinks.server.ts";
 import type { CardItem } from "./cards.ts";
 import { faceOf, isCutout, pictureOf } from "./cast.server.ts";
@@ -15,7 +14,7 @@ import {
   isSettlement,
 } from "./documents.server.ts";
 import { kinds } from "./kinds.ts";
-import { photosOf, questScene } from "./photos.server.ts";
+import { photosOf } from "./photos.server.ts";
 import type { Photo } from "./photos.ts";
 import { questRegions } from "./questlist.server.ts";
 import { sampleOf } from "./samples.server.ts";
@@ -133,7 +132,6 @@ export interface Door {
   name: string;
   href: string;
   picture?: Photo;
-  isMap?: true;
   /** Whether the picture holds symbols of the game, which stand on a painted ground. */
   isDrawn?: true;
   /** The icons that stand for the achievements. */
@@ -143,10 +141,6 @@ export interface Door {
 export function homeDoors(): Door[] {
   const seen = (name: string, href: string, photo: Photo | undefined): Door => ({ name, href, picture: sure(photo, name) }); // prettier-ignore
   const drawn = (name: string, href: string, id: string): Door => ({ ...seen(name, href, photosOf("menu", id).cutout), isDrawn: true }); // prettier-ignore
-  // The first quest with a picture of its own, besides the one that stands beside the doors.
-  const others = [...written.keys()].filter((address) => address !== guidePath.split("/").at(-1));
-  const quests = seen("Quests", "/quests", others.map(questScene).find(Boolean));
-  const map: Door = { ...seen("Map", "/map", { ...picture("map"), width: 3120, height: 3120 }), isMap: true }; // prettier-ignore
   const character = drawn("Character", "/character", "character");
   if (!demoPath || !rulesPath)
     return [
@@ -156,8 +150,6 @@ export function homeDoors(): Door[] {
     ];
   return [
     seen("Demo guide", demoPath, { ...picture("demo-beach"), width: 2560, height: 1280 }),
-    quests,
-    map,
     character,
     { name: "Achievements", href: listPath, medals: shownMedals() },
     seen("Game Mechanics", rulesPath, { ...picture("rules"), width: 1920, height: 1080 }),
