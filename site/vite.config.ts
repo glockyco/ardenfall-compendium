@@ -1,6 +1,7 @@
 import adapter from "@sveltejs/adapter-static";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { readdirSync, readFileSync, rmdirSync, rmSync } from "node:fs";
+import { availableParallelism } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { defineConfig } from "vite";
 import { publicProblem, releaseOf } from "./scripts/release.ts";
@@ -69,7 +70,8 @@ export default defineConfig({
       adapter: pagesOnly({ ...(output ? { pages: output } : {}), strict: false }),
       // The 404 page answers at any depth, so its files need addresses from the root.
       paths: { relative: false },
-      prerender: { entries: ["*"] },
+      // Most of the time goes into pictures, which are drawn outside of the thread of the pages.
+      prerender: { entries: ["*"], concurrency: availableParallelism() },
       // On a slow phone, a page with its styles inside shows text more than a second earlier than one that waits for a
       // style sheet. The page after it is only about 50 ms slower.
       inlineStyleThreshold: 20_000,
