@@ -7,8 +7,6 @@ import { spotName } from "./words.ts";
 export interface Scene {
   address?: string;
   name: string;
-  /** How many marks of the page lie there. */
-  count: number;
 }
 
 /** Something in the interior with this address, or in the world. */
@@ -29,12 +27,12 @@ export function scenesOf(
   spots: readonly Placed[],
   now?: string,
 ): Scene[] {
-  const countOf = (address?: string) => spots.filter(({ inside }) => inside === address).length;
+  const shown = new Set([now, ...spots.map(({ inside }) => inside)]);
   return [
-    { name: "World map", count: countOf() },
+    { name: "World map" },
     ...insides
-      .map(({ address, name }) => ({ address, name, count: countOf(address) }))
-      .filter(({ address, count }) => count > 0 || address === now),
+      .filter(({ address }) => shown.has(address))
+      .map(({ address, name }) => ({ address, name })),
   ];
 }
 

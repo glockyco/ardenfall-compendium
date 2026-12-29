@@ -14,7 +14,6 @@ const largeMap = (page: Page) => page.getByRole("link", { name: "Large map" });
 mapTest("an item that lies only in a cave shows that cave first", async ({ page }) => {
   await page.goto("/items/tinpot-cleaver");
   await expect(choice(page, cellar)).toHaveAttribute("aria-pressed", "true");
-  await expect(choice(page, cellar)).toHaveText(/\(2\)/);
   await expect(largeMap(page)).toHaveAttribute("href", /inside=zorbleton-cellar/);
   await expect(choice(page, "World map")).toBeEnabled();
   await choice(page, "World map").focus();
@@ -58,19 +57,6 @@ mapTest("the choice of maps stays in one line on a phone", async ({ page }) => {
   expect(beyond).toBeLessThanOrEqual(0);
 });
 
-mapTest("a fold that opens shows its rows on the map, until it closes", async ({ page }) => {
-  await page.goto("/items/draught-of-gloamlight");
-  const world = choice(page, "World map");
-  const marks = async () => Number(/\((\d+)\)/.exec(await world.innerText())?.[1]);
-  await expect(world).toBeEnabled();
-  const before = await marks();
-  const fold = page.getByText(/^\d+ more$/).filter({ visible: true });
-  await fold.click();
-  await expect.poll(marks).toBeGreaterThan(before);
-  await fold.click();
-  await expect.poll(marks).toBe(before);
-});
-
 mapTest(
   "a map that the reader has moved stays, and says how much lies outside",
   async ({ page }) => {
@@ -79,10 +65,16 @@ mapTest(
     const outside = page.getByRole("button", { name: /^\d+ more outside$/ });
     await closer.click();
     await expect(outside).toBeHidden();
-    await page
-      .getByText(/^\d+ more$/)
-      .filter({ visible: true })
-      .click();
+    // The map shows the rows of a fold only while it is open.
+    const fold = page.getByText(/^\d+ more$/).filter({ visible: true });
+    await fold.click();
+    const all = await outside.innerText();
+    await fold.click();
+    await expect
+      .poll(async () => Number.parseInt((await outside.allInnerTexts())[0] ?? "0", 10))
+      .toBeLessThan(Number.parseInt(all, 10));
+    await fold.click();
+    await expect(outside).toHaveText(all);
     // The map would show them all, if it had not stayed.
     await outside.click();
     await expect(outside).toBeHidden();

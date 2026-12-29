@@ -24,14 +24,14 @@
       disabled={!isReady}
       bind:value={() => now ?? "", (address) => onChoose(address || undefined)}
     >
-      {#each scenes as { address, name, count } (address)}
-        <option value={address ?? ""}>{name}{count > 0 ? ` (${count})` : ""}</option>
+      {#each scenes as { address, name } (address)}
+        <option value={address ?? ""}>{name}</option>
       {/each}
     </select>
   </label>
 {/if}
 <div class="scenes" class:many={scenes.length > 2} role="group" aria-label="Maps">
-  {#each scenes as { address, name, count } (address)}
+  {#each scenes as { address, name } (address)}
     <button
       type="button"
       disabled={!isReady}
@@ -40,7 +40,6 @@
     >
       {#if address}<KindIcon id="interiors" />{/if}
       {name}
-      {#if count > 0}<small>({count})</small>{/if}
     </button>
   {/each}
 </div>
@@ -81,10 +80,6 @@
   }
   button:focus-visible {
     outline-offset: -4px;
-  }
-  small {
-    font-size: inherit;
-    font-weight: 400;
   }
   button :global(svg) {
     width: 1.25rem;
