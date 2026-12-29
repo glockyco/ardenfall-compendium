@@ -82,11 +82,37 @@ jobs:
       - run: bun run --cwd site build
       - run: bun run --cwd site build:test
       - run: bun run --cwd site test:built
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: |
+            site/build
+            site/.svelte-kit/test-full
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  # The tests in a browser take most of the time, so several computers share them. Each takes the site as `site` built it.
+  site-browser:
+    runs-on: ubuntu-latest
+    needs: [changes, site]
+    if: github.event_name == 'push' || needs.changes.outputs.site == 'true'
+    strategy:
+      # Every failure shows at once, also when two computers have one.
+      fail-fast: false
+      matrix:
+        run: [visit, test --shard=1/4, test --shard=2/4, test --shard=3/4, test --shard=4/4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with: { bun-version: 1.4.5 }
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: site, path: site }
       - run: bunx playwright install --with-deps chromium
         working-directory: site
-      - run: bun run --cwd site visit
       # `deploy` runs the few tests in Firefox and WebKit, because Firefox shows no map without a display.
-      - run: bun run --cwd site test
+      - run: bun run --cwd site ${{ matrix.run }}
         env:
           # The computer has two cores.
           SITE_TEST_WORKERS: 2
@@ -119,7 +145,7 @@ jobs:
     name: CI Success
     runs-on: ubuntu-latest
     if: always()
-    needs: [changes, lint, renovate-policy, pipeline, site, csharp]
+    needs: [changes, lint, renovate-policy, pipeline, site, site-browser, csharp]
     steps:
       - name: Require every applicable CI job
         run: |
@@ -129,6 +155,7 @@ jobs:
           for result in \
             "${{ needs.pipeline.result }}" \
             "${{ needs.site.result }}" \
+            "${{ needs.site-browser.result }}" \
             "${{ needs.csharp.result }}"; do
             case "$result" in
               success | skipped) ;;
