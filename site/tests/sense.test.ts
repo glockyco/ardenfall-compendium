@@ -12,6 +12,12 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
     '<ul><li id="cup-tin">Tin Cup</li><li id="cup-tin">Old Tin Cup</li></ul>',
     '<ul><li id="cup-tin">Tin Cup</li><li id="cup-old">Old Tin Cup</li></ul>',
   ],
+  [
+    "has a number that is none",
+    "spells/call-wolf.html",
+    "<table><tr><th>Slate</th><td>NaN Damage per hit</td></tr></table>",
+    "<table><tr><th>Slate</th><td>106 health, up to 15 damage per hit</td></tr></table>",
+  ],
   ["holds nothing", "quests.html", "<div></div>", rows("A Lamp for Bo")],
   [
     "says always beside a condition",

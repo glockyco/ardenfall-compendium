@@ -96,7 +96,9 @@ export function strengthOf(
   const all = casts.attacks.map(
     (attack) => columnsOf([{ ...casts, attacks: [attack] }], shareFor)?.[0] ?? [],
   );
-  const hits = all.map((own) => own.filter(({ label }) => /damage/i.test(label)));
+  const hits = all.map((own) =>
+    own.filter(({ label }) => label !== PER_HIT && /damage/i.test(label)),
+  );
   const [first] = hits;
   if (first && first.length > 0) {
     const numbers = hits.map((own) => own.map(({ value }) => value));
