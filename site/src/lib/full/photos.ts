@@ -41,7 +41,7 @@ interface Thumb {
   sky?: number;
   /** Whom it shows before a round sun of their colour. */
   figure?: "person" | "creature";
-  /** The round icon of an achievement. */
+  /** A round picture, such as the icon of an achievement. */
   isMedal?: true;
 }
 /** How a row shows something: as it looks in the game, or by the address of the game's symbol when it has no picture. */

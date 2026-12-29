@@ -161,7 +161,7 @@ function drawings() {
       meat: { ...wayTo("meat"), name: "Common Meat", health: Number(n.food.meat) },
       anduli: { ...wayTo("anduli"), health: Number(n.food.anduli) },
       seconds: n.food.seconds,
-      sparks: { name: "Glowing red sparks", look: { src: picture("red-sparks").src, isScene: true as const }, line: named("Each time you step into them, in the first cave") }, // prettier-ignore
+      sparks: { name: "Glowing red sparks", look: { src: picture("red-sparks").src, isMedal: true as const }, line: named("Each time you step into them, in the first cave") }, // prettier-ignore
       zoa: {
         name: "Zoa",
         href: "/people/zoa",
