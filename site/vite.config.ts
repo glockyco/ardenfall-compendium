@@ -61,6 +61,8 @@ export default defineConfig({
     __DEMO__: JSON.stringify(release.game === "demo"),
     __CHARACTER__: readFileSync(join(documents, "character.json"), "utf8"),
   },
+  // The guide shows icons from here. The dev server gives out no file of a folder that it doesn't know.
+  server: { fs: { allow: [join(import.meta.dirname, "demo")] } },
   plugins: [
     sveltekit({
       // Every page is a file. An address without one gets the prerendered 404.html, which
