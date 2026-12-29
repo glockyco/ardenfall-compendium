@@ -55,6 +55,8 @@
     display: grid;
     grid-template: "icon name slider value" auto / 2rem 8.5rem minmax(0, 1fr) 4rem;
     align-items: center;
+    /* Beside a longer one it keeps its lines together. */
+    align-content: start;
     gap: 0 var(--space-2);
   }
   img {
