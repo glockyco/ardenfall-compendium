@@ -54,14 +54,14 @@
     display: grid;
     gap: var(--space-3);
   }
-  /* The one with text gets the room to be read. */
+  /* The one with text gets the whole width, and the icons on the other two stay large enough to be told apart. */
   @media (min-width: 40.01rem) {
     .shots {
-      grid-template-columns: 5fr 2fr;
+      grid-template-columns: 1fr 1fr;
       align-items: start;
     }
     .shots > :global(:nth-child(2)) {
-      grid-area: 1 / 1 / 3 / 2;
+      grid-area: 2 / 1 / 3 / 3;
     }
   }
   @media (min-width: 62.01rem) {
