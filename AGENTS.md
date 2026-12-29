@@ -1,5 +1,7 @@
 # Agent instructions
 
+This branch, `demo`, holds the site of the Demo that is live at ardenfall.compendiums.org until the full game is released. It takes only corrections: a wrong fact, something broken, or new documents after a patch of the Demo. Everything else happens on `main`, which holds the full game. Take a correction that the full game needs too over with `git cherry-pick`, and never merge the branches.
+
 This repository builds a map and reference for players of Ardenfall. [`ROADMAP.md`](ROADMAP.md) sets the order of the work and decides [what gets a page](ROADMAP.md#what-gets-a-page). [`contract/`](contract/) describes the data that the mod exports and the pipeline reads. Read the guide of the part you change: [mod](mod/AGENTS.md), [pipeline](pipeline/AGENTS.md) or [site](site/AGENTS.md).
 
 ## Toolchain and commands

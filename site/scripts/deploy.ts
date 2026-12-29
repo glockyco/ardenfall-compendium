@@ -74,9 +74,9 @@ async function problemOf(commit: string): Promise<string> {
   const changed = await Bun.$`git status --porcelain`.cwd(site).text();
   if (changed)
     return `The live site has to come from a commit. Commit these changes, or deploy from a clean clone:\n${changed}`;
-  const pushed = (await Bun.$`git ls-remote origin main`.cwd(site).text()).split("\t")[0];
+  const pushed = (await Bun.$`git ls-remote origin demo`.cwd(site).text()).split("\t")[0];
   if (commit !== pushed)
-    return "This commit isn't the newest one of main on GitHub. Push it first.";
+    return "This commit isn't the newest one of the branch demo on GitHub. Push it first.";
   const address = `repos/{owner}/{repo}/commits/${commit}/check-runs?check_name=${encodeURIComponent(required)}`;
   const { check_runs: checks } = (await Bun.$`gh api ${address}`.cwd(site).json()) as {
     check_runs: { status: string; conclusion: string | null; html_url: string }[];

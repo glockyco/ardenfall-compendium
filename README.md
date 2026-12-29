@@ -68,7 +68,7 @@ Keep game assemblies, snapshots and extracted images out of Git.
 
 ## Publish the website
 
-`bun run --cwd site deploy <documents of the beta>` replaces the public website. The documents show that nothing from the closed beta is on it. It takes only the newest commit of `main` on GitHub, after its checks have passed. Add `--dry-run` to see what it would do. It needs the GitHub CLI and Wrangler with a login, `gh auth login` and `bunx wrangler login` in `site/`. The [procedure for a release](.omp/skills/site-release/SKILL.md) has the steps.
+`bun run --cwd site deploy <documents of the beta>` replaces the public website. The documents show that nothing from the closed beta is on it. It takes only the newest commit of `demo` on GitHub, after its checks have passed. Add `--dry-run` to see what it would do. It needs the GitHub CLI and Wrangler with a login, `gh auth login` and `bunx wrangler login` in `site/`. The [procedure for a release](.omp/skills/site-release/SKILL.md) has the steps.
 
 ## Change the project
 

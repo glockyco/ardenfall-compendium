@@ -20,7 +20,7 @@ The pictures in `demo/photos/quests` come from `bun run --cwd site pictures <cap
 ## Deploy
 
 1. Publish the newest snapshot of the beta as `protected`. The check for traces can only find names that these documents hold, so they need every kind of page.
-2. Wait until `CI Success` has passed for the newest commit of `main` on GitHub.
+2. Wait until `CI Success` has passed for the newest commit of `demo` on GitHub.
 3. Run `bun run --cwd site deploy <documents of the beta> --dry-run`, which does everything except publishing.
 4. Ask, then run it without `--dry-run`.
 
