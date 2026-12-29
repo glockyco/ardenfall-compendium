@@ -11,7 +11,7 @@
 
 <Head
   title={titled("Quests")}
-  description="All quests in {game}, with their quest givers and where they start."
+  description="All quests in {game}: where they start, how to solve them and how they can end."
   path="/quests"
 />
 <Page>

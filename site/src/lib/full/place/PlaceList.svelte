@@ -5,7 +5,6 @@
   import type { CardItem } from "../cards.ts";
   import Page from "../Page.svelte";
   import Title from "../Title.svelte";
-  import { someOf } from "../words.ts";
 
   /** A few places in the order in which a player gets there. */
   const { items }: { items: readonly CardItem[] } = $props();
@@ -13,7 +12,7 @@
 
 <Head
   title={titled("Places")}
-  description="Places in {game}: {someOf(items.map(({ name }) => name))}."
+  description="The places of {game}, with maps and what you can find there."
   path="/places"
 />
 <Page>

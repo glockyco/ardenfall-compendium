@@ -10,7 +10,7 @@
 
 <Head
   title={titled("Items")}
-  description="Weapons, armor, potions, books and all other items of {game} by kind."
+  description="Look up any item in {game}: weapons, armor, potions, books and more, and where to get them."
   path="/items"
 />
 

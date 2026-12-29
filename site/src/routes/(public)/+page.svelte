@@ -4,7 +4,7 @@
   import HomeHero from "#lib/components/HomeHero.svelte";
   import HomeKinds from "#lib/components/HomeKinds.svelte";
   import HomeQuest from "#lib/components/HomeQuest.svelte";
-  import { isDemo } from "#lib/build.ts";
+  import { game, isDemo } from "#lib/build.ts";
   import { origin, siteName } from "#lib/site.ts";
 
   const { data } = $props();
@@ -24,10 +24,10 @@
 </svelte:head>
 
 <Head
-  title="{siteName}: fan-made wiki, guides, and map"
-  description={isDemo
-    ? "Fan-made Ardenfall wiki: a map of the Demo, its people, creatures and items, and guides to the Demo, Between a rock and a hard place and A Lantern for the Sea."
-    : "Fan-made Ardenfall wiki: a map of the world, its people, creatures and items, and all quests."}
+  title="{siteName} - Wiki & Interactive Map"
+  description="A fan-made wiki and interactive map for {isDemo
+    ? game
+    : 'Ardenfall'}. Look up items, creatures and quests, or plan your character."
   path="/"
 />
 

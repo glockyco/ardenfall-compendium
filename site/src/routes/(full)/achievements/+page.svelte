@@ -1,7 +1,7 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { described, titled } from "#lib/build.ts";
-  import { inOne, textOf } from "#lib/full/links.ts";
+  import { game, titled } from "#lib/build.ts";
+  import { inOne } from "#lib/full/links.ts";
   import Medals from "#lib/full/Medals.svelte";
   import Opening from "#lib/full/Opening.svelte";
   import Title from "#lib/full/Title.svelte";
@@ -13,7 +13,7 @@
 
 <Head
   title={titled("Achievements")}
-  description={described(textOf(opening))}
+  description="How to get every achievement in {game}."
   path={data.listPath}
 />
 

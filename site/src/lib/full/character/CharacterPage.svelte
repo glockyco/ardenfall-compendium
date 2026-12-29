@@ -2,7 +2,7 @@
   import { onMount } from "svelte";
   import type { PageData } from "../../../routes/(full)/character/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { character, described, game, titled } from "#lib/build.ts";
+  import { character, game, titled } from "#lib/build.ts";
   import { derivedAt } from "../../../../../pipeline/src/rules/scaling.ts";
   import Opening from "../Opening.svelte";
   import Page from "../Page.svelte";
@@ -90,9 +90,7 @@
 
 <Head
   title={titled("Character creation, attributes and skills")}
-  description={described(
-    `At character creation you have ${data.points.count} points to spend on attributes. ${data.rises.skills}`,
-  )}
+  description="Plan your character for {game}. Choose a race, attributes, skills and traits, and see what each point changes."
   path="/character"
 />
 

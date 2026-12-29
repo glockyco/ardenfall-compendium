@@ -8,7 +8,7 @@
 
 <Head
   title={titled("Interactive map")}
-  description="Places, quests, shops, creatures and items of {game} on one map."
+  description="An interactive map of {game} with quests, shops, creatures, items and places."
   path="/map"
 />
 <h1>Map</h1>

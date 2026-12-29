@@ -30,16 +30,6 @@ export interface Shelf {
   cards: Card[];
 }
 
-/** Everyone in the lists once, for the description of the page. */
-export const namesOn = (shelves: readonly Shelf[]): string[] => [
-  ...new Set(
-    shelves
-      .flatMap(({ cards }) => cards)
-      .toSorted(byName)
-      .map(({ name }) => name),
-  ),
-];
-
 export interface Filter {
   /** A part of the name, the line or the words. */
   typed: string;
