@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { linesOf } from "#lib/lines.ts";
   import type { Fact } from "./facts.ts";
   import { listed } from "./links.ts";
   import Pieces from "./Pieces.svelte";
@@ -10,17 +11,21 @@
     /** Across the page between two lines, where no figure stands beside them. */
     isWide?: boolean;
   }
-  /** Short facts: a soft label above a bold value, in columns of one width. On a phone each has a line, or two share one when there are many. */
+  /**
+   * Short facts: a soft label above a bold value. The columns share the whole width, so that no value breaks beside an
+   * empty place. On a phone each fact has a line, or two share one when there are many.
+   */
   const { facts, isColumn = false, isWide = false }: Props = $props();
+  const desk = $derived(linesOf(facts.length, isWide ? 6 : 4).across);
+  const tablet = $derived(linesOf(facts.length, isWide ? 3 : 4).across);
 </script>
 
 <dl
   class:column={isColumn}
   class:wide={isWide}
-  class:few={isWide && facts.length < 4}
   class:many={facts.length > 3}
-  class:pair={facts.length === 2}
-  class:lone={facts.length === 1}
+  style:--desk={desk}
+  style:--tablet={tablet}
 >
   {#each facts as { label, href, value, isList, note, isNone, isLack } (label)}
     <div class:none={isNone} class:lack={isLack}>
@@ -43,31 +48,19 @@
 
 <style>
   dl {
+    --across: var(--desk);
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--across), minmax(0, 1fr));
     gap: var(--space-3) var(--space-5);
     margin: var(--space-3) 0 0;
   }
   .wide {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
     margin: 0;
     padding: var(--space-3) 0;
     border-block: 1px solid var(--line);
   }
   :global(.opening) + .wide {
     margin-top: var(--space-4);
-  }
-  .few {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .lone,
-  .lone.wide {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  @media (min-width: 40.01rem) {
-    .pair.wide {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
   .column {
     grid-template-columns: minmax(0, 1fr);
@@ -107,8 +100,8 @@
     font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
   }
   @media (max-width: 62rem) {
-    .wide {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    dl {
+      --across: var(--tablet);
     }
   }
   @media (max-width: 40rem) {

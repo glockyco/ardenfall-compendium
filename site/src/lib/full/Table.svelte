@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { linesOf } from "#lib/lines.ts";
   import { type Piece, textOf } from "./links.ts";
   import Icon from "./Icon.svelte";
   import Pieces from "./Pieces.svelte";
@@ -95,6 +96,8 @@
   class:worded={words > 0 && columns.length > 3}
   style:--words={words}
   style:--numbers={numbers}
+  style:--tablet={linesOf(Math.max(1, numbers), 5).across}
+  style:--phone={linesOf(Math.max(1, count), 3).across}
   style:--room="{74 - 9.3 * numbers}%"
 >
   <!-- The roles keep it a table for screen readers when a narrow column shows its rows as blocks. -->
@@ -427,6 +430,9 @@
     tbody {
       display: block;
     }
+    table {
+      --across: var(--tablet);
+    }
     thead {
       display: none;
     }
@@ -436,10 +442,10 @@
     .below td {
       display: block;
     }
-    /* The numbers of all rows stand in the same columns. Those that find no room go on below. */
+    /* The numbers of all rows stand in the same columns, which share the whole width. */
     tbody:not(.heading) > tr:not(.below) {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+      grid-template-columns: repeat(var(--across), minmax(0, 1fr));
       align-items: start;
       gap: 0 var(--space-2);
       padding: var(--space-2) 0;
@@ -562,6 +568,9 @@
   }
   /* A phone has no room for the further numbers, but a tablet has. */
   @container table (max-width: 30rem) {
+    table {
+      --across: var(--phone);
+    }
     /* A single number stands beside the name. */
     tbody.single:not(.heading) > tr:not(.below) {
       grid-template-columns: minmax(0, 1fr) fit-content(50%);

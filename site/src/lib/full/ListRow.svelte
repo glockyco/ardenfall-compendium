@@ -256,6 +256,7 @@
     color: var(--ink-soft);
   }
   .name {
+    text-wrap: balance;
     color: var(--ink);
     font:
       800 var(--text) / 1.3 "Alegreya Sans",
