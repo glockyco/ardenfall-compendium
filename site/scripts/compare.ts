@@ -8,6 +8,7 @@ import { join } from "node:path";
 import type { ItemDocument, QuestDocument } from "../../pipeline/src/publish/document.ts";
 import { type Inside, type MarkRow, slug } from "../src/lib/full/marks.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
+import { isWithout, tipAt, tipIn, type Tips } from "../src/lib/full/tips.ts";
 import { disagreements, dropsOf, senseless } from "./sense.ts";
 
 const site = join(import.meta.dirname, "..");
@@ -94,6 +95,23 @@ async function oneWay(
   return found;
 }
 
+/** Every link of a page for which `Tips.svelte` finds no card, although nothing says that it needs none. */
+function withoutTip(path: string, html: string, data: ReadonlyMap<string, unknown>): string[] {
+  const own = `/${path.replace(/(?:^index)?\.html$/, "")}`;
+  const main = html.split("<main")[1]?.split("</main>")[0] ?? "";
+  return [...main.matchAll(/<a\b[^>]*>/g)].flatMap(([tag]) => {
+    const [, href] = /\shref="(\/[^"]*)"/.exec(tag) ?? [];
+    if (href === undefined || tag.includes('data-tip="none"')) return [];
+    const url = new URL(href.replaceAll("&amp;", "&"), "https://example.org");
+    if (url.pathname === own) return [];
+    const at = tipAt(url);
+    const tips = at && (data.get(at.file.slice(1)) as Tips | undefined);
+    return (tips && tipIn(tips, at.part)) || isWithout(url.pathname)
+      ? []
+      : [`${path} has no card for its link to ${href}`];
+  });
+}
+
 /** Everything in a build that a reader would stumble over. */
 export async function compare(build: string, documents: string): Promise<string[]> {
   const files = new Set(await under(build));
@@ -149,6 +167,7 @@ export async function compare(build: string, documents: string): Promise<string[
   }
 
   for (const [path, html] of pages) for (const fault of senseless(path, html)) found.push(`${path} ${fault}`); // prettier-ignore
+  for (const [path, html] of pages) found.push(...withoutTip(path, html, data));
   found.push(...disagreements([...pages].flatMap(([path, html]) => dropsOf(path, html))));
   found.push(...(await oneWay(files, async (path) => pages.get(path)!, documents)));
   return [...new Set(found)];

@@ -13,7 +13,9 @@ import { awayLine, doubtOf, lookOf, isSure, openingOf, reasonOf, whoOf } from ".
 import { creatures, interiorMaps, items, placeDocuments, worldMap } from "./documents.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
 import { slug } from "./marks.ts";
-import type { Piece } from "./links.ts";
+import { linked, type Piece } from "./links.ts";
+import { effectGroups } from "../guide/effects.ts";
+import { ruleNamed } from "./statlinks.ts";
 import type { Look, Photo } from "./photos.ts";
 import { photosOf, veiled } from "./photos.server.ts";
 import { fightsAt, questPartsAt } from "./questlinks.server.ts";
@@ -85,7 +87,7 @@ const HOWS: Record<AttackRow["kind"], string> = {
 };
 
 /** The same answers in the same order for every creature. A weakness or resistance that it lacks is left out. */
-function glanceOf(creature: CreatureDocument): Glance[] {
+export function glanceOf(creature: CreatureDocument): Glance[] {
   const forms = formsOf(creature);
   const attacks = forms.flatMap((form) => form.attacks);
   const hardest = attacks.toSorted((a, b) => hitOf(b) - hitOf(a))[0];
@@ -141,6 +143,8 @@ const hasShock = [...creatures.values()].some(({ forms }) =>
     attacks.some(({ damageType, applies }) => damageType === SHOCK || applies.some(({ effect }) => effect === SHOCK)), // prettier-ignore
   ),
 );
+/** The effects that a player can have, with their rows on the page about the rules. */
+const onYou = effectGroups.filter(({ id }) => id === "on-you").flatMap(({ effects }) => effects.flatMap(({ id, name }) => ruleNamed(name, id))); // prettier-ignore
 /** What an effect of the game does to a player, where its name doesn't say it. */
 const EFFECTS: Readonly<Record<string, string>> = {
   Wet: `Its attacks make you Wet, which puts out fire on you${hasShock ? " but increases the Shock Damage you take" : ""}.`,
@@ -497,7 +501,7 @@ export const pointsOf = (rows: readonly Row[]) =>
 /** Everything that differs between those in two places. */
 interface View {
   glance: Glance[];
-  advice: string[];
+  advice: Piece[][];
   attacks: Attack[];
 }
 /** The creature as it is in one place: with the forms that it has there. */
@@ -513,7 +517,7 @@ function calledIn({ name, forms }: CreatureDocument): string | null {
 }
 const viewOf = (creature: CreatureDocument): View => ({
   glance: glanceOf(creature),
-  advice: adviceOf(creature),
+  advice: adviceOf(creature).map((line) => linked(line, onYou)),
   attacks: attacksOf(creature),
 });
 

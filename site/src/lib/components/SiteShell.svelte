@@ -5,6 +5,7 @@
   import regular from "#lib/fonts/alegreya-sans-regular.woff2";
   import SiteFooter from "./SiteFooter.svelte";
   import SiteHeader from "./SiteHeader.svelte";
+  import Tips from "#lib/full/Tips.svelte";
 
   /** What every page has around it: the styles, the header and the footer. */
   const { children } = $props();
@@ -21,6 +22,7 @@
 <main id="main" tabindex="-1">{@render children()}</main>
 <!-- A page that fills the window has no end to scroll to. -->
 {#if !page.data.whole}<SiteFooter />{/if}
+<Tips />
 
 <style>
   main {

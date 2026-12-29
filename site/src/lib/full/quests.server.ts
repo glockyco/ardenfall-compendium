@@ -433,7 +433,7 @@ function regionOf({ starts }: QuestDocument): string {
 }
 
 /** What stands at the top of a quest: a picture of its own, or that of the place where it starts. */
-const sceneAt = ({ address, starts: [giver] }: QuestDocument): Photo | undefined =>
+export const sceneAt = ({ address, starts: [giver] }: QuestDocument): Photo | undefined =>
   questScene(address) ?? photosOf("place", giver?.place.address ?? "").scene;
 
 /** So few quests have room for a scene each. */

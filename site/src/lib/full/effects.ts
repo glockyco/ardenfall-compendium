@@ -7,6 +7,10 @@ export interface EffectLine {
   text: string;
 }
 
+/** Whether a short text can leave out what sets an effect off, because everyone knows how to drink a potion. */
+export const isPlainWhen = (when: string | null) =>
+  when === null || /^(?:On (?:Drink|Consume|Equip)|Primary)$/.test(when);
+
 /** A number or a range with its sign and its percent, such as `+20%` or `26 to 35`. */
 const NUMBER = /[+-]?\d+(?:\.\d+)?(?: to \d+(?:\.\d+)?)?%?/g;
 /** Both ends of a number. A single one ends where it starts. */
