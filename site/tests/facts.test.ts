@@ -168,6 +168,20 @@ test("a creature drops each thing with the chance that it has in the place", () 
   expect(Math.min(...Object.values(seen))).toBeGreaterThan(0);
 });
 
+test("a creature shoots no farther than it sees", () => {
+  const isBeyond = ({ forms, rest: { sees } }: CreatureDocument) =>
+    forms.some(({ attacks }) => attacks.some(({ kind, range }) => kind === "Ranged" && sees !== null && range! > sees)); // prettier-ignore
+  for (const { address, rest } of some(
+    "creature that shoots farther than it sees",
+    creatures.filter(isBeyond),
+  )) {
+    // prettier-ignore
+    const text = page(`/creatures/${address}`);
+    expect(text).toMatch(new RegExp(`\\|Range\\|${rest.sees}\\sm\\|`));
+    expect(between(text, "|Shot|", "|Places|")).toMatch(new RegExp(`up to ${rest.sees}\\sm\\b`));
+  }
+});
+
 test("a person's page has the prices of goods, rides and healing", () => {
   const seen = { sells: 0, rides: 0, services: 0 };
   for (const { address, sells, rides, services } of people) {
