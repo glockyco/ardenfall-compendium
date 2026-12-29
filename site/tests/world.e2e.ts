@@ -253,7 +253,8 @@ mapTest(
   async ({ page }) => {
     await open(page, `show=interiors&${closer}&mark=interiors/zorbleton-cellar`);
     await expect(caption(page)).toHaveText(cellar);
-    await expect(page).toHaveURL(/at=/);
+    // The map writes the address in its own form once it stands still.
+    await expect(page).toHaveURL(new RegExp(`${closer}\\.00&`));
     const before = new URL(page.url()).search;
     await way(page, `Map of ${cellar}`).click();
     await expect(page.getByRole("application", { name: `Map of ${cellar}` })).toBeVisible();

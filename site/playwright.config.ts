@@ -17,6 +17,13 @@ export const releasedBuild = ".svelte-kit/test-released";
  */
 const drawsInSoftware = Boolean(process.env.CI);
 
+/**
+ * Without a window, Chromium lets the processor draw every map, even on a Mac with a graphics card. This makes it use
+ * the card, and the tests of the maps take a fraction of the time.
+ */
+export const chromiumArgs = process.platform === "darwin" ? ["--use-angle=metal"] : [];
+const launchOptions = { args: chromiumArgs };
+
 export default defineConfig({
   testDir: "tests",
   // `bun test` at the root doesn't pick these names up.
@@ -32,10 +39,18 @@ export default defineConfig({
   use: { baseURL: `http://127.0.0.1:${port}`, trace: "retain-on-failure" },
   // Chromium runs everything. The others run the tests that `everywhere` of support.ts marks.
   projects: [
-    { name: "chromium", use: devices["Desktop Chrome"], testIgnore: "**/phone.e2e.ts" },
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"], launchOptions },
+      testIgnore: "**/phone.e2e.ts",
+    },
     { name: "firefox", use: devices["Desktop Firefox"], grep: /@everywhere/ },
     { name: "webkit", use: devices["Desktop Safari"], grep: /@everywhere/ },
-    { name: "phone", use: devices["Pixel 7"], testMatch: "**/phone.e2e.ts" },
+    {
+      name: "phone",
+      use: { ...devices["Pixel 7"], launchOptions },
+      testMatch: "**/phone.e2e.ts",
+    },
   ],
   webServer: [
     {
