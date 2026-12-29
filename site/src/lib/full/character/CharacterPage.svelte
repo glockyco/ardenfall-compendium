@@ -311,12 +311,12 @@
   }
   @media (max-width: 62rem) {
     :global(html:has(.bar)) {
-      scroll-padding-top: calc(var(--header) + 8rem);
+      scroll-padding-top: calc(var(--header) + 8.625rem);
     }
     .bar {
       display: grid;
       grid-template-columns: repeat(4, auto);
-      gap: 0 var(--space-3);
+      gap: var(--space-2) var(--space-3);
     }
     dd {
       font-size: var(--text);
