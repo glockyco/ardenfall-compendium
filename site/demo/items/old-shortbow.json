@@ -73,22 +73,26 @@
           {
             "label": "Critical hit",
             "value": "50%",
-            "note": "1.5 times the damage"
+            "note": "1.5x damage",
+            "remark": null
           },
           {
             "label": "Bleed chance",
             "value": "30%",
-            "note": "3.75 damage over 1 s"
+            "note": "3.75 damage over 1 s",
+            "remark": null
           },
           {
             "label": "Stealth attack",
-            "value": "2 times the damage",
-            "note": null
+            "value": "2x damage",
+            "note": null,
+            "remark": null
           },
           {
             "label": "Durability",
             "value": "1,000 shots",
-            "note": "once it breaks, it keeps 50% of its damage"
+            "note": "until it breaks, then it does 50% of its damage",
+            "remark": "Once it breaks, it does 50% of its damage."
           }
         ],
         "effects": [],

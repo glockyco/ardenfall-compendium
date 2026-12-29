@@ -85,17 +85,20 @@
           {
             "label": "Bleed chance",
             "value": "100%",
-            "note": "2.5 damage over 1.5 s"
+            "note": "2.5 damage over 1.5 s",
+            "remark": null
           },
           {
             "label": "Stealth attack",
-            "value": "1.5 times the damage",
-            "note": null
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
           },
           {
             "label": "Chance to pick it up again",
             "value": "100%",
-            "note": null
+            "note": null,
+            "remark": null
           }
         ],
         "effects": [],
@@ -148,7 +151,7 @@
               "quests": [],
               "people": [],
               "kind": "appears",
-              "text": "Available from 8:00 to 16:00.",
+              "text": "Only there from 8:00 to 16:00.",
               "short": "8:00 to 16:00",
               "hours": "8:00 to 16:00",
               "share": null

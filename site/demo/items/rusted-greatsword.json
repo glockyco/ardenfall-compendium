@@ -71,22 +71,26 @@
           {
             "label": "Critical hit",
             "value": "10%",
-            "note": "1.7 times the damage"
+            "note": "1.7x damage",
+            "remark": null
           },
           {
             "label": "Stealth attack",
-            "value": "1.5 times the damage",
-            "note": null
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
           },
           {
             "label": "Attack speed",
             "value": "130%",
-            "note": null
+            "note": null,
+            "remark": null
           },
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "once it breaks, it keeps 50% of its damage"
+            "note": "until it breaks, then it does 50% of its damage",
+            "remark": "Once it breaks, it does 50% of its damage."
           }
         ],
         "effects": [],
@@ -159,10 +163,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": true,
+              "who": "the Wounded Looter",
               "kind": "take",
               "text": "The Wounded Looter wears it, and you can take it from his body.",
-              "short": "When killed"
+              "also": "You can also take it from his body.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null

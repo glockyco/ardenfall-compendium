@@ -195,7 +195,7 @@
 
 {#snippet brewed()}
   {#if item.ingredientOf.length > 0}
-    <Part id="recipes" title="Recipes with it">
+    <Part id="recipes" title="Recipes that use it">
       <Rows>
         {#each item.ingredientOf as { recipe, count, as }, at (at)}
           <ListRow
@@ -223,7 +223,7 @@
 {/snippet}
 {#snippet after()}
   {#if about.more.length > 0}
-    <More title="{about.more.length} more numbers"><Facts facts={explained(about.more)} /></More>
+    <More title="More stats"><Facts facts={explained(about.more)} /></More>
   {/if}
   {#if stats.length > 0}<YourCharacter {stats} {steps} />{/if}
 {/snippet}

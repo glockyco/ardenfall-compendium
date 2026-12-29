@@ -42,7 +42,7 @@ import {
   travelList,
 } from "./searchlists.ts";
 import { servicesOf } from "./services.server.ts";
-import { confirmed, easiest, easiestOf, idOf, inside, rankOf, type Source } from "./sources.ts";
+import { confirmed, easiest, easiestOf, idOf, rankOf, type Source } from "./sources.ts";
 import { isTable } from "./track.ts";
 
 /** Words that stand in every text. Nobody looks for what a page says by one of them. */
@@ -149,8 +149,8 @@ export function searchIndex(): SearchIndex {
     const { address, name, addition, type, versions, alsoCalled } = item;
     const look = lookOf(address);
     const placeOf = (sources: readonly Source[]) =>
-      confirmed(sources).length > 0 ? inside(easiest(confirmed(sources))) : "Unconfirmed";
-    const way = inside(easiestOf(item) ?? "Unconfirmed");
+      confirmed(sources).length > 0 ? easiest(confirmed(sources), null, true) : "Unconfirmed";
+    const way = easiestOf(item, true) ?? "Unconfirmed";
     const others = versions
       .filter((version) => versions.length > 1 && version.name !== name)
       .map((version): [string, string, string] => [

@@ -19,6 +19,6 @@ export function placeShelves(): Shelf[] {
     });
   const elsewhere = sorted(all.filter(({ type, region }) => type !== "Region" && !region));
   return elsewhere.length > 0
-    ? [...regions, { id: "elsewhere", title: "Elsewhere", cards: elsewhere.map(cardOf) }]
+    ? [...regions, { id: "elsewhere", title: "Other places", cards: elsewhere.map(cardOf) }]
     : regions;
 }

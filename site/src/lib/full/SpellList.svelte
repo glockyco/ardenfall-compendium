@@ -15,6 +15,7 @@
   import Table from "./Table.svelte";
   import type { TableRow } from "./table.ts";
   import Title from "./Title.svelte";
+  import { UNCONFIRMED_HINT } from "./words.ts";
   import { effectOf, scaleOf, sentenceFor, summonedBy } from "./versions.ts";
 
   const { schools, first }: { schools: readonly School[]; first: readonly SpellRow[] } = $props();
@@ -25,7 +26,7 @@
   const columns = [
     { label: "Effect", isText: true },
     { label: "Mana" },
-    { label: "Needs skill" },
+    { label: "Needs" },
     { label: "Where to get it", isText: true },
   ];
   const needsOf = ({ skill, school, casts }: SpellRow) => {
@@ -60,7 +61,7 @@
       cells: [
         { text: linked(effectOf(casts, line, shareFor).text, summonedBy(casts)) },
         `${mana.spent}`,
-        { text: skill === null ? "None" : `${skill}`, isLack: isLacking(school, skill) },
+        { text: skill === null ? "No skill" : `${skill}`, isLack: isLacking(school, skill) },
         { text: [{ text: tool.name, href: tool.href }, { text: ": " }, ...way], note: more },
       ],
     };
@@ -122,7 +123,7 @@
     <Part {id} {title}>
       {@render table(sure, title)}
       {#if unsure.length > 0}
-        <More title="{unsure.length} unconfirmed">
+        <More title="{unsure.length} unconfirmed" hint={UNCONFIRMED_HINT}>
           {@render table(unsure, `${title}, unconfirmed`)}
         </More>
       {/if}

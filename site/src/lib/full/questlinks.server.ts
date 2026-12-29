@@ -53,7 +53,7 @@ interface QuestPart {
 }
 
 /** What is said of a part when no single step says more. */
-export const PART = "Part of the quest";
+export const PART = "Appears in the quest";
 /** So many numbers still say something. */
 const MOST_STEPS = 4;
 

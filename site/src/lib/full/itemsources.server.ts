@@ -23,6 +23,7 @@ import {
   giver,
   eachValueOf,
   isSomeone,
+  isTaking,
   markOf,
   odds,
   told,
@@ -69,6 +70,9 @@ export const toldOf = (condition: Condition, isFolded: boolean) =>
     namedIn(condition),
     condition.kind === "bounty" ? BOUNTY : NONE,
   );
+/** The same way below another one of the same person. */
+export const alsoOf = (condition: Condition): Condition =>
+  isTaking(condition) ? { ...condition, text: condition.also } : condition;
 /** How to read the value of a row, as a sentence. */
 export function noteOf(source: Source): string | null {
   const { note } = worth(source);
@@ -140,12 +144,14 @@ export function rowOf(
   const thing = kind === "gift" ? (from === null ? "" : "Gift") : kind === "reward" ? "Reward" : someone || /^(?:lying|plant)$/.test(kind) ? "" : giver(source); // prettier-ignore
   const house = someone ? null : insideOf(source);
   const what = house ? capitalized(`${thing} ${house}`.trim()) : thing;
-  const details = joined([
-    ...(note && !said.has(note) ? [[{ text: note }]] : []),
-    ...sayable(source)
-      .filter(({ text }) => !said.has(text))
-      .map((condition) => toldOf(condition, isFolded)),
-  ]);
+  const own = sayable(source).filter(({ text }) => !said.has(text));
+  const linesFor = (conditions: readonly Condition[]) => {
+    const line = joined([
+      ...(note && !said.has(note) ? [[{ text: note }]] : []),
+      ...conditions.map((condition) => toldOf(condition, isFolded)),
+    ]);
+    return line.length > 0 ? [line] : [];
+  };
   const { value, unit, many } = eachValueOf(source);
   const doubt = source.conditions.find(({ kind: about }) => about === "unconfirmed");
   return {
@@ -172,7 +178,10 @@ export function rowOf(
       ? { together: togetherOf(chance.any) }
       : {}),
     ways,
-    lines: details.length > 0 ? [details] : [],
+    lines: linesFor(own),
+    ...(thing === "Gift" || own.some(isTaking)
+      ? { also: { ...(what ? { what: thing === "Gift" && !house ? "Also a gift" : what } : {}), lines: linesFor(own.map(alsoOf)) } }
+      : {}), // prettier-ignore
     ...(source.conditions.some(({ kind: about }) => about === "theft") ? { isTheft: true } : {}),
     kind: markOf[kind],
     ...(face ? { face } : {}),

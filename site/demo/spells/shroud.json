@@ -113,7 +113,7 @@
             "quests": [],
             "people": [],
             "kind": "appears",
-            "text": "Available from 20:00 to 4:00.",
+            "text": "Only there from 20:00 to 4:00.",
             "short": "20:00 to 4:00",
             "hours": "20:00 to 4:00",
             "share": null
@@ -248,7 +248,7 @@
         "recipe": null
       },
       "way": {
-        "text": "Hiamo sells it for 31 Diyuul in Bisawa, but only has it about 52% of the time.",
+        "text": "Hiamo sells it for 31 Diyuul in Bisawa, with a 52% chance to be in stock.",
         "version": null,
         "kind": "shop",
         "page": {

@@ -446,7 +446,7 @@
     ],
     "glance": [
       {
-        "label": "Starts with",
+        "label": "Quest giver",
         "value": {
           "mark": null,
           "text": "Chasa in Bisawa, 6:00 to midnight",
@@ -547,6 +547,14 @@
               ]
             }
           }
+        ],
+        "services": [
+          {
+            "kind": "service",
+            "who": "Chasa",
+            "service": "bed",
+            "isLost": false
+          }
         ]
       },
       {
@@ -596,6 +604,14 @@
                 }
               ]
             }
+          }
+        ],
+        "services": [
+          {
+            "kind": "service",
+            "who": "Chasa",
+            "service": "bed",
+            "isLost": true
           }
         ]
       }

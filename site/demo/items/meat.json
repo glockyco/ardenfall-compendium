@@ -145,10 +145,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Dunokuno",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null
@@ -212,10 +215,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Javak",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null
@@ -279,10 +285,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Lyken",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null
@@ -346,10 +355,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Treasured Ogobi",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null
@@ -392,10 +404,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Lyken",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null
@@ -438,10 +453,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Dunokuno",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null
@@ -501,10 +519,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Dunokuno",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null
@@ -564,10 +585,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Javak",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null
@@ -621,10 +645,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Lyken",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null
@@ -667,10 +694,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Red Ogobi",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null
@@ -713,10 +743,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "an Overburdened Treasured Ogobi",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             },
             {
               "kind": "way",
@@ -777,10 +810,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Red Ogobi",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             },
             {
               "kind": "way",
@@ -994,10 +1030,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Niko",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null
@@ -1119,10 +1158,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "an Alpha Lyken",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null

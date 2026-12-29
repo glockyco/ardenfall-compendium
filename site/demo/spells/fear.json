@@ -99,7 +99,7 @@
         "recipe": null
       },
       "way": {
-        "text": "Hiamo sells it for 62 Diyuul in Bisawa, but only has it about 52% of the time.",
+        "text": "Hiamo sells it for 62 Diyuul in Bisawa, with a 52% chance to be in stock.",
         "version": null,
         "kind": "shop",
         "page": {
@@ -218,7 +218,7 @@
         "recipe": null
       },
       "way": {
-        "text": "Hiamo sells it for 31 Diyuul in Bisawa, but only has it about 52% of the time.",
+        "text": "Hiamo sells it for 31 Diyuul in Bisawa, with a 52% chance to be in stock.",
         "version": null,
         "kind": "shop",
         "page": {
@@ -326,11 +326,11 @@
             "quests": [],
             "people": [],
             "kind": "locked",
-            "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+            "text": "Behind a locked door. You need Hiamo's Key or a lockpick (Easy), and opening it is a crime.",
             "short": "Behind a locked door (Easy)",
             "of": "door",
             "where": "Behind a locked door",
-            "opens": "You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+            "opens": "You need Hiamo's Key or a lockpick (Easy), and opening it is a crime.",
             "isOpenable": true,
             "level": "Easy",
             "isByHours": false,
@@ -349,7 +349,7 @@
         "recipe": null
       },
       "way": {
-        "text": "You can find it in Bisawa behind a locked door, but taking it is theft. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+        "text": "You can find it in Bisawa behind a locked door, but taking it is theft. You need Hiamo's Key or a lockpick (Easy), and opening it is a crime.",
         "version": null,
         "kind": "lying",
         "page": null,
@@ -373,11 +373,11 @@
           "quests": [],
           "people": [],
           "kind": "locked",
-          "text": "Behind a locked door. You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+          "text": "Behind a locked door. You need Hiamo's Key or a lockpick (Easy), and opening it is a crime.",
           "short": "Behind a locked door (Easy)",
           "of": "door",
           "where": "Behind a locked door",
-          "opens": "You can open the door with Hiamo's Key or a lockpick (Easy), but that is a crime.",
+          "opens": "You need Hiamo's Key or a lockpick (Easy), and opening it is a crime.",
           "isOpenable": true,
           "level": "Easy",
           "isByHours": false,

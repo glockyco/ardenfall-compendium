@@ -87,7 +87,7 @@ export function lineFor(href: string, place?: PlaceDocument): string | undefined
   const { purpose, line } = firstFor(href, place) ?? {};
   // In a list of quest givers the name of the quest is enough.
   if (purpose === "quests") return `Starts "${line}"`;
-  return purpose === "part" ? `Part of "${line}"` : line;
+  return purpose === "part" ? `Appears in "${line}"` : line;
 }
 function firstFor(href: string, place?: PlaceDocument) {
   const person = people.get(href.replace("/people/", ""));
@@ -126,7 +126,7 @@ export function sentenceFor(href: string, place: PlaceDocument): string | undefi
   if (first === undefined) return undefined;
   const { person, purpose, line } = first;
   if (purpose === "quests") return `Starts the quest "${line}".`;
-  if (purpose === "part") return `Has a part in the quest "${line}".`;
+  if (purpose === "part") return `Appears in the quest "${line}".`;
   const rides = person.rides.filter(({ unconfirmed }) => !unconfirmed);
   if (purpose === "service" && rides.length > 0)
     return `Takes you to ${and([...new Set(rides.map(({ to }) => to.name))])}.`;

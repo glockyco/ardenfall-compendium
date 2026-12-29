@@ -17,7 +17,7 @@ import { viewOf } from "../photos.ts";
 import { photosOf, questPhoto } from "../photos.server.ts";
 import { quests, questUrlAt } from "../documents.server.ts";
 import { confirmed, getting, isSteady, isUnconfirmed, levelsOf, type Source } from "../sources.ts";
-import { and, atPlace } from "../words.ts";
+import { and, atPlace, span } from "../words.ts";
 import { houseAt } from "../houses.server.ts";
 import type { Check } from "./next.ts";
 import { rowOf, type RewardRow } from "./creation.server.ts";
@@ -84,7 +84,7 @@ function stepIn(
 function thingOf({ kind, text, from, quest, page, places }: Reward): string {
   if (kind === "object" || kind === "lock") return text;
   if (kind === "shortcut") return from ?? text;
-  if (kind === "way") return `Another way through ${quest}`;
+  if (kind === "way") return `Another option in ${quest}`;
   if (kind === "reply" && page === null && places[0]) return `${text} ${atPlace(places[0].name)}`;
   return from === null ? text : `${text} from ${from}`;
 }
@@ -185,7 +185,7 @@ function listOf(finds: readonly Find[]): Piece[] {
   return sure.flatMap(({ name, href, source: { amount } }, at) => [
     ...(at === 0 ? [] : [{ text: at === sure.length - 1 ? " and " : ", " }]),
     { text: name, href },
-    ...(amount.to > 1 ? [{ text: ` (${amount.from === amount.to ? amount.to : `${amount.from} to ${amount.to}`})` }] : []), // prettier-ignore
+    ...(amount.to > 1 ? [{ text: ` (${span(amount.from, amount.to)})` }] : []), // prettier-ignore
   ]);
 }
 const contentsOf = (address: string, spots: readonly Spot[]): Piece[] => {

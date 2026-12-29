@@ -22,7 +22,7 @@
       cells: [
         ...(hasEffect ? [strengthOf(casts, shareFor).text] : []),
         `${mana.spent}`,
-        { text: skill === null ? "None" : `${skill}`, isLack: Boolean(scale && lackOf(scale)) },
+        { text: skill === null ? "No skill" : `${skill}`, isLack: Boolean(scale && lackOf(scale)) },
         { text: way, note: more },
       ],
     };
@@ -34,7 +34,7 @@
   columns={[
     ...(hasEffect ? [{ label: "Effect", isText: true }] : []),
     { label: "Mana" },
-    { label: "Skill" },
+    { label: "Needs" },
     { label: "Where to get it", isText: true },
   ]}
   groups={[{ id: "casters", rows: list.map(rowOf) }]}

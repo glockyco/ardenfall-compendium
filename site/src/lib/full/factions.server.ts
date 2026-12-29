@@ -276,21 +276,14 @@ function sceneOf({
   return undefined;
 }
 
-/** What the people of a faction do from a step on. */
-const FEELING: Record<string, string> = {
-  Accepted: "accept you",
-  Loved: "love you",
-  Honored: "honor you",
-  Disliked: "dislike you",
-  Hated: "hate you",
-  Despised: "despise you",
-};
+/** The steps at which something that ends at a step is still there, such as `Neutral or better`. */
+const above = (step: string) => `${standings.steps[placeOfStep(step) + 1]!.name} or better`;
 /** The one thing that sets a faction apart: what somebody does for its friends, then its merchants. */
 export function lineOf({ gains, losses, traders, raises }: FactionDocument): string {
   const gain = gains.findLast(({ brief }) => brief !== null);
-  if (gain) return `${capitalized(gain.brief!)} once they ${FEELING[gain.step]}`;
+  if (gain) return `${capitalized(gain.brief!)} at ${gain.step}`;
   const loss = losses.find(({ page, brief }) => page !== null && brief !== null);
-  if (loss) return `${loss.text.replace(/\.$/, "")} unless they ${FEELING[loss.step]}`;
+  if (loss) return `${loss.only} at ${above(loss.step)}`;
   if (traders.length > 0)
     return `Lower prices from ${traders.length === 1 ? traders[0]!.name : `${traders.length} merchants`} with a good reputation`;
   const own = raises.filter(({ quest }) => quest !== null).length;
@@ -303,8 +296,8 @@ export function effectsOf(faction: FactionDocument): string[] {
   const names = traders.map(({ name }) => name);
   const all = [
     ...(names.length > 0 ? [`A good reputation lowers the prices of ${someOf(names)}, and a bad one raises them.`] : []), // prettier-ignore
-    ...gains.flatMap(({ brief, step }) => (brief === null ? [] : [`${capitalized(brief)} once they ${FEELING[step]}.`])), // prettier-ignore
-    ...losses.map(({ text, step }) => `${text.replace(/\.$/, "")} unless they ${FEELING[step]}.`),
+    ...gains.flatMap(({ brief, step }) => (brief === null ? [] : [`${capitalized(brief)} at ${step}.`])), // prettier-ignore
+    ...losses.map(({ only, step }) => `${only} at ${above(step)}.`),
   ];
   const line = lineOf(faction);
   return all.length > 0 || line === "" ? all : [`${line}.`];

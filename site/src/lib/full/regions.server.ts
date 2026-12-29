@@ -13,6 +13,7 @@ import { figureOf } from "./photos.ts";
 import { placePath } from "./placelinks.ts";
 import { questRegions } from "./questlist.server.ts";
 import type { PlaceRow } from "./rows.ts";
+import { span } from "./words.ts";
 
 /** Everything that lies at the places of a region, which the documents tell place by place. */
 export function regionOf(address: string) {
@@ -58,7 +59,7 @@ export function regionOf(address: string) {
         href: `/creatures/${creature.address}`,
         ...(look ? { look } : {}),
         lines: [],
-        value: `Level ${from === to ? from : `${from} to ${to}`}`,
+        value: `Level ${span(from, to)}`,
         spots: spotsOf(homes),
         from,
       },

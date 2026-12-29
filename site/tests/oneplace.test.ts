@@ -23,7 +23,7 @@ test("a gift and a kill are one row with one mark, and the gift leads", () => {
   const [bo, ...others] = together(
     [
       row("1", { what: "Gift", at: [place], lines: [[{ text: "Needs the Vagabond trait." }]] }), // prettier-ignore
-      row("2", { at: [place], lines: [[{ text: "Bo wears it, and you can take it from his body if you kill him." }]], spots: [{ x: 8, y: 0, z: 3 }] }), // prettier-ignore
+      row("2", { at: [place], lines: [[{ text: "Bo wears it. Kill him and take it from his body." }]], also: { lines: [[{ text: "You can also kill him and take it from his body." }]] }, spots: [{ x: 8, y: 0, z: 3 }] }), // prettier-ignore
     ],
     isSomeone,
     () => null,
@@ -34,7 +34,7 @@ test("a gift and a kill are one row with one mark, and the gift leads", () => {
   expect(texts(bo!)).toEqual([
     "Gift. Westford",
     "Needs the Vagabond trait.",
-    "You can also take it from his body if you kill him.",
+    "You can also kill him and take it from his body.",
   ]);
 });
 
@@ -89,7 +89,7 @@ test("each chest of a place has its own chance and what it takes, and the senten
 test("finds with one chance leave it to the place", () => {
   const cellar = { name: "Old Cellar", href: "/places/old-cellar", value: "1%", unit: "chance" };
   const rows = ["1", "2"].map((id) => row(id, { ...cellar, what: "Chest", lines: [[{ text: `Lock ${id}.` }]] })); // prettier-ignore
-  const joint = { value: "2%", unit: "chance together" };
+  const joint = { value: "2%", unit: "chance in all of them together" };
   const [both] = together(rows, isSomeone, () => joint);
   expect(both).toMatchObject(joint);
   expect(findsOf(both!)).toEqual(["Chest | Lock 1.", "Chest | Lock 2."]);

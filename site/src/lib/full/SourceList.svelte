@@ -10,6 +10,7 @@
   import Rows from "./Rows.svelte";
   import Show from "./Show.svelte";
   import { linkOnce } from "./statlinks.ts";
+  import { UNCONFIRMED_HINT } from "./words.ts";
 
   interface Props {
     sources: VersionSources;
@@ -101,7 +102,7 @@
   </More>
 {/if}
 {#if sources.unsure.rows.length > 0}
-  <More title="{sources.unsure.rows.length} unconfirmed">
+  <More title="{sources.unsure.rows.length} unconfirmed" hint={UNCONFIRMED_HINT}>
     {@render above(sources.unsure.notes)}
     {@render list(sources.unsure.rows)}
   </More>

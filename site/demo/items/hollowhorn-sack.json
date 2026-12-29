@@ -141,10 +141,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Hollow Horn",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null
@@ -216,10 +219,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Hollow Horn",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null
@@ -262,10 +268,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Hollow Horn",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null
@@ -337,10 +346,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Hollow Horn",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             },
             {
               "kind": "way",
@@ -392,10 +404,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Hollow Horn",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             },
             {
               "kind": "way",
@@ -1043,11 +1058,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You can open the door with the Food Store Key or a lockpick (Very Easy).",
+              "text": "Behind a locked door. You need the Food Store Key or a lockpick (Very Easy).",
               "short": "Behind a locked door (Very Easy)",
               "of": "door",
               "where": "Behind a locked door",
-              "opens": "You can open the door with the Food Store Key or a lockpick (Very Easy).",
+              "opens": "You need the Food Store Key or a lockpick (Very Easy).",
               "isOpenable": true,
               "level": "Very Easy",
               "isByHours": false,
@@ -1100,11 +1115,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "text": "Behind a locked door. You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
               "short": "Behind a locked door (Easy)",
               "of": "door",
               "where": "Behind a locked door",
-              "opens": "You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "opens": "You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -1167,11 +1182,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
+              "text": "Behind a locked door. You need a lockpick (Very Easy), and opening it is a crime.",
               "short": "Behind a locked door (Very Easy)",
               "of": "door",
               "where": "Behind a locked door",
-              "opens": "You can open the door with a lockpick (Very Easy), but that is a crime.",
+              "opens": "You need a lockpick (Very Easy), and opening it is a crime.",
               "isOpenable": true,
               "level": "Very Easy",
               "isByHours": false,
@@ -1228,11 +1243,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You can open the door with a lockpick (Very Easy), but that is a crime.",
+              "text": "Behind a locked door. You need a lockpick (Very Easy), and opening it is a crime.",
               "short": "Behind a locked door (Very Easy)",
               "of": "door",
               "where": "Behind a locked door",
-              "opens": "You can open the door with a lockpick (Very Easy), but that is a crime.",
+              "opens": "You need a lockpick (Very Easy), and opening it is a crime.",
               "isOpenable": true,
               "level": "Very Easy",
               "isByHours": false,

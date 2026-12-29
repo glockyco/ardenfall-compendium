@@ -4,16 +4,18 @@
   interface Props {
     /** Such as `16 more` or `3 unconfirmed`. */
     title: string;
+    /** What a word of the title means, for whoever points at it. */
+    hint?: string | undefined;
     open?: boolean;
     /** As a line of a row, which has its own name. */
     isLine?: boolean;
     children: Snippet;
   }
-  const { title, open = false, isLine = false, children }: Props = $props();
+  const { title, hint, open = false, isLine = false, children }: Props = $props();
 </script>
 
 {#snippet inside()}
-  <summary>{title}</summary>
+  <summary title={hint}>{title}</summary>
   <div>{@render children()}</div>
 {/snippet}
 

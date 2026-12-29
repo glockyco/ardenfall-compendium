@@ -117,8 +117,14 @@ function numbersOf(
       ...(paid === 0 ? {} : { remark: offer.best }),
     });
   }
-  for (const { label, value, note } of facts.details)
-    list.push({ label, value, note: note ?? undefined, isMinor: true });
+  for (const { label, value, note, remark } of facts.details)
+    list.push({
+      label,
+      value,
+      note: note ?? undefined,
+      isMinor: true,
+      ...(remark === null ? {} : { remark: [[{ text: remark }]] }),
+    });
   // What a theft costs and how hard it is to pickpocket follow the value.
   if (facts.value > 0 && type !== "Money") list.push({ label: "Value", value: `${facts.value} ${money}`, isMinor: true }); // prettier-ignore
   if (facts.weight > 0) list.push({ label: "Weight", value: `${facts.weight}`, isMinor: true });
@@ -213,10 +219,11 @@ export function aboutOf(
   const isLevel = isSame(all.map(({ skill }) => skill?.name));
   const cellOf = (own: readonly Numbered[], label: string): Measure => {
     const fact = at(own, label);
+    const none = label === NEEDS ? "No skill" : "None";
     const cells = numbers.flatMap((each) => at(each, label)?.cell ?? []);
     if (cells.length > 0 && (label !== NEEDS || isLevel))
-      return fact?.cell ?? { label: cells[0]!.label, value: "None" };
-    if (!fact) return { label, value: "None" };
+      return fact?.cell ?? { label: cells[0]!.label, value: none };
+    if (!fact) return { label, value: none };
     const { value } = fact;
     return { label, value: typeof value === "string" ? value : value.map((piece) => piece.text).join("") }; // prettier-ignore
   };

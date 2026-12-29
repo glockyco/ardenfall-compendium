@@ -111,7 +111,7 @@ test("a row of an item page says who has it, for how much, how often and what it
     // prettier-ignore
     has(address, from!, `${grouped(price!)}\\|Diyuul`);
   for (const { address, from, chance } of some("ware that isn't always there", all.filter((one) => one.kind === "shop" && one.chance.kind === "chance"))) // prettier-ignore
-    has(address, from!, `[^]*?In stock on ${odds(chance.kind === "chance" ? chance.any : 1)} of days`); // prettier-ignore
+    has(address, from!, `[^]*?${odds(chance.kind === "chance" ? chance.any : 1)} chance to be in stock`); // prettier-ignore
   const stolen = all.filter((one) => one.conditions.some(({ kind }) => kind === "theft") && one.kind === "lying"); // prettier-ignore
   for (const { address, place } of some("theft", stolen)) has(address, place!.name, "Theft");
 });
@@ -144,7 +144,7 @@ test("a row of a list has the number, the skill and the place of one version", (
     items.filter(isApart),
   )) {
     const row = page("/items/kinds/armor").split(`|${name}|`)[1]!.split("|Sells for|");
-    const [, skill] = /\|Needs skill\|(\d+)\|/.exec(row[0]!)!;
+    const [, skill] = /\|Needs\|(\d+)\|/.exec(row[0]!)!;
     const own = versions.find(({ facts }) => facts.skill!.minimum === Number(skill))!;
     const { physicalArmor, scale } = own.facts;
     expect(row[0]).toContain(`|Physical armor|${reached(physicalArmor!, scale, newcomer)}|`);
@@ -197,7 +197,7 @@ test("a creature shoots no farther than it sees", () => {
     // prettier-ignore
     const text = page(`/creatures/${address}`);
     expect(text).toMatch(new RegExp(`\\|Range\\|${rest.sees}\\sm\\|`));
-    expect(between(text, "|Shot|", "|Places|")).toMatch(new RegExp(`up to ${rest.sees}\\sm\\b`));
+    expect(between(text, "|Shot|", "|Places|")).toMatch(new RegExp(`Range\\s${rest.sees}\\sm\\b`));
   }
 });
 

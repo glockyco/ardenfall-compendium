@@ -30,13 +30,17 @@
   ],
   "needs": [
     {
-      "text": "You need to have completed \"The Missing Teapot\".",
+      "text": "Complete the quest \"The Missing Teapot\" first.",
       "quest": {
         "name": "The Missing Teapot",
         "address": "the-missing-teapot"
       },
       "pages": [],
-      "about": null
+      "about": {
+        "kind": "first",
+        "does": "complete",
+        "isForSome": false
+      }
     }
   ],
   "closes": [],

@@ -152,7 +152,7 @@
       "conditions": [
         {
           "kind": "later",
-          "text": "Not there until the quest \"The Missing Teapot\" is over.",
+          "text": "Appears after the quest \"The Missing Teapot\" is over.",
           "short": "Quest: The Missing Teapot",
           "items": [],
           "factions": [],
@@ -369,7 +369,7 @@
       "conditions": [
         {
           "kind": "later",
-          "text": "Not there until the quest \"The Missing Teapot\" is over.",
+          "text": "Appears after the quest \"The Missing Teapot\" is over.",
           "short": "Quest: The Missing Teapot",
           "items": [],
           "factions": [],

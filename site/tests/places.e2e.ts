@@ -26,7 +26,7 @@ test("another hour tells where people are then", async ({ page }) => {
     .getByRole("listitem")
     .filter({ has: page.getByRole("link", { name: merchant.name, exact: true }) });
   const morning = await row.innerText();
-  await page.getByRole("button", { name: /^0:00/ }).click();
+  await page.getByRole("button", { name: /^Midnight/ }).click();
   await expect(row).toContainText("In bed");
   expect(morning).not.toContain("In bed");
 });

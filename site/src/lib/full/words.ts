@@ -18,6 +18,16 @@ export const splitPlace = (name: string): readonly [before: string, name: string
 ];
 export { atPlace, isPlaceName, spotName };
 
+/** `2`, `2 or 3` or `2 to 4`, because nothing lies between two neighbors. */
+export const span = (from: number, to: number) =>
+  from === to
+    ? `${from}`
+    : `${from} ${Number.isInteger(from) && to - from === 1 ? "or" : "to"} ${to}`;
+/** `midnight` or `6:00`. */
+export const clock = (hour: number) => (hour % 24 === 0 ? "midnight" : `${hour % 24}:00`);
+/** What "unconfirmed" means, for whoever points at the word. */
+export const UNCONFIRMED_HINT = "We don't know for certain that you can get there.";
+
 /** A plain word such as `Grave marker` gets an article, and a name of its own keeps its capitals. */
 export const isPlain = (name: string) => !/\s\p{Lu}/u.test(name);
 export const one = (name: string) =>

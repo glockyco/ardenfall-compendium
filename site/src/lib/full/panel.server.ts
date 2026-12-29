@@ -7,8 +7,18 @@ import type {
   Source,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
+import { chanceEachDay } from "../../../../pipeline/src/publish/daily.ts";
 import { people } from "./documents.server.ts";
-import { amountHere, clauseOf, isTaking, isTimed, money, range, valueOf } from "./sources.ts";
+import {
+  amountHere,
+  chanceOf,
+  clauseOf,
+  isTaking,
+  isTimed,
+  money,
+  range,
+  valueOf,
+} from "./sources.ts";
 import { and, atPlace, capitalized, lower } from "./words.ts";
 
 const pronoun = ({ gender }: Pick<PersonDocument, "gender">) =>
@@ -19,8 +29,11 @@ function whenHere(conditions: readonly Condition[], page: CastLink | null): stri
   const appears = conditions.find((one) => one.kind === "appears");
   if (appears) {
     const { hours, share, text } = appears;
-    if (share !== null)
-      return `Here on ${share} of days. Otherwise leave and come back a day later.`;
+    if (share !== null) {
+      const person = page?.kind === "person" ? people.get(page.address) : undefined;
+      const they = person && pronoun(person);
+      return `${chanceEachDay(share)} If ${they ? `${lower(they)} isn't` : person ? "nobody is" : "it isn't"} here, come back the next day.`; // prettier-ignore
+    }
     return hours === null ? text : `Here from ${hours}.`;
   }
   const asked = conditions.find(isTimed);
@@ -38,7 +51,7 @@ function whenHere(conditions: readonly Condition[], page: CastLink | null): stri
     case "until":
       return moment.clause === null
         ? "Not here at the start of the game."
-        : `Not here until ${moment.clause}.`;
+        : `Only here after ${moment.clause}.`;
     case "sale":
       return text;
   }
@@ -68,7 +81,7 @@ export const needs = (conditions: readonly Condition[], page: CastLink | null): 
  */
 export function getHere(source: Source, isEntrance = false): string[] {
   const { kind, from, count, chance, conditions, page } = source;
-  const { value } = valueOf(source);
+  const { value = "" } = valueOf(source);
   const isSure = chance.kind === "certain";
   const manyOf = (amount: Source["amount"]) => (amount.to > 1 ? range(amount) : undefined);
   const all = manyOf(source.amount) ?? "it";
@@ -81,18 +94,18 @@ export function getHere(source: Source, isEntrance = false): string[] {
         ? `Each of the ${count} always ${does} ${all}.`
         : `Always ${does} ${all}.`
       : count > 1
-        ? `There's a ${value} chance that at least one of the ${count} ${does} it.`
-        : `${capitalized(does)} ${all} with a ${value} chance.`;
+        ? `There's ${chanceOf(value)} that at least one of the ${count} ${does} it.`
+        : `${capitalized(does)} ${all} with ${chanceOf(value)}.`;
   const lies = (does: string) =>
     isSure
       ? many
         ? `${many} ${does.toLowerCase()} here.`
         : `${does}s here.`
-      : `${does}s here with a ${value} chance.`;
+      : `${does}s here with ${chanceOf(value)}.`;
   const how = {
     lying: lies("Lie"),
     plant: lies("Grow"),
-    container: by("holds"),
+    container: by("contains"),
     body: by("has"),
     creature: by("drops"),
     minko: by("drops"),
@@ -107,9 +120,6 @@ export function getHere(source: Source, isEntrance = false): string[] {
   const isPlain = (kind === "lying" || kind === "plant") && isSure && many === undefined;
   return [...(isPlain ? [] : [how]), ...needs(conditions, page)];
 }
-
-/** An hour as a player reads it. */
-export const clock = (hour: number) => (hour % 24 === 0 ? "midnight" : `${hour}:00`);
 
 /** Everyone who sleeps at home, with the spot of their bed and the place of it. */
 const homes = [...people.values()].flatMap(({ name, day }) =>

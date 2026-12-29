@@ -226,7 +226,7 @@ function drawings() {
       // A slate looks the same whatever it casts, so its picture belongs to the kind.
       const own = name === "Slate" ? thumbOf(photosOf("kind", "magic").cutout) : null;
       const example = wayTo(address);
-      return { name, example, look: own ?? example.look, cast, uses, skill: isAsked ? `${skill.name} ${skill.minimum}` : "None" }; // prettier-ignore
+      return { name, example, look: own ?? example.look, cast, uses, skill: isAsked ? `${skill.name} ${skill.minimum}` : "No skill" }; // prettier-ignore
     }),
     doses: {
       health: { ...wayTo("potion-of-restore-health"), seconds: Number(n.potion.seconds) },

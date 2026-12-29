@@ -452,7 +452,7 @@ export const fewQuests = () =>
             name: quest.name,
             href: `/quests/${quest.address}`,
             kind: "quests",
-            ...(first ? { line: `Starts with ${first.name} ${atPlace(first.place.name)}` } : {}),
+            ...(first ? { line: `Given by ${first.name} ${atPlace(first.place.name)}` } : {}),
             ...(scene ? { picture: scene } : {}),
           };
         });

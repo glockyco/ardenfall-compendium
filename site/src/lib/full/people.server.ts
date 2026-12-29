@@ -29,8 +29,8 @@ import type { Hour, Row } from "./rows.ts";
 import type { Fact } from "./facts.ts";
 import type { Pocket } from "./character/pockets.ts";
 import { fineFor, pocketOf } from "./thefts.server.ts";
-import { ALWAYS, clauseOf, isTaking, isTimed, money, odds, shareOf, stockOf, told } from "./sources.ts"; // prettier-ignore
-import { and, atPlace, capitalized, lower, splitPlace, spotName } from "./words.ts";
+import { ALWAYS, chanceOf, clauseOf, isTaking, isTimed, money, odds, shareOf, stockOf, told } from "./sources.ts"; // prettier-ignore
+import { and, atPlace, capitalized, clock, lower, span, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
 /** `rings` or `food`, as a player says it. */
@@ -82,9 +82,8 @@ function wareOfAll(rows: readonly CastItem[], isOnly: (row: CastItem) => boolean
   const shares = rows.map(shareOf);
   const [least, most] = [Math.min(...shares), Math.max(...shares)].map(odds);
   // On each day it is as likely as the next one, but not that one of all versions is there.
-  const often = rows.every(isAlways)
-    ? ""
-    : `, each in stock on ${least === most ? least : `${least} to ${most}`} of days`;
+  const share = least === most ? least! : `${least} to ${most}`;
+  const often = rows.every(isAlways) ? "" : `, each with ${chanceOf(share)} to be in stock`;
   return {
     name,
     href: itemUrl({ name, address }),
@@ -125,11 +124,8 @@ function stockOfAll({ address, sells }: PersonDocument): Shelf[] {
   const steady = usual.filter(isAlways);
   // Of a shop whose goods never change, the kinds say more.
   const isMixed = steady.length > 0 && steady.length < usual.length;
-  // A shop can itself be closed until something happens, which stands above its goods.
-  const isBound = usual.every(({ conditions }) => conditions.some(({ kind }) => /^(?:later|quest|needs|appears)$/.test(kind))); // prettier-ignore
-  const title = !isBound && steady.every((row) => stockOf(row)) ? ALWAYS : "Whenever the shop is open"; // prettier-ignore
   return [
-    ...(isMixed ? [shelf(title, steady)] : []),
+    ...(isMixed ? [shelf(ALWAYS, steady)] : []),
     // The first sentence of the page begins with the largest choice, too.
     ...kinds
       .map((kind) => ({
@@ -149,7 +145,7 @@ function stockOfAll({ address, sells }: PersonDocument): Shelf[] {
 function wareOf(row: CastItem): Ware {
   const look = lookOf(row.item.address);
   const { from, to } = row.amount;
-  const many = to > 1 ? ` (${from === to ? to : `${from} to ${to}`})` : "";
+  const many = to > 1 ? ` (${span(from, to)})` : "";
   return {
     name: row.item.name + (row.price === null ? many : ""),
     href: itemUrl(row.item)!,
@@ -198,7 +194,7 @@ function openingFor(person: PersonDocument): { text: string; quests: ReadonlySet
   const { first, others, quests } = person.opening;
   const names = [...questsWith(person)];
   if (countOf(person) > 1 || !/^(?:part|gift|treasure|other)$/.test(purposesOf(person)[0]!) || names.length === 0) return { text: textOfOpening(person.opening), quests: new Set(quests) }; // prettier-ignore
-  const said = ` and has a part in the quest${names.length > 1 ? "s" : ""} ${and(names.map((name) => `"${name}"`))}`; // prettier-ignore
+  const said = ` and appears in the quest${names.length > 1 ? "s" : ""} ${and(names.map((name) => `"${name}"`))}`; // prettier-ignore
   return {
     text: textOfOpening({ first: `${first}${said}`, others }),
     quests: new Set([...quests, ...names]),
@@ -292,8 +288,6 @@ const linkTo = ({ name, address }: Pick<PersonDocument, "name" | "address">): Ca
   name,
   address,
 });
-
-const clock = (hour: number) => (hour % 24 === 0 ? "midnight" : `${hour % 24}:00`);
 
 /** What a thief wants to know about the hours in which someone is in bed. */
 function asleepOf(person: PersonDocument): Piece[][] {
@@ -406,7 +400,7 @@ function closedOf({ closed }: PersonDocument): string | null {
   const [first, last] = [closed[0], closed.at(-1)];
   const isOver = first && last && first !== last && first.from === 0 && last.to === 24;
   const joined = isOver ? [{ from: last.from, to: first.to }, ...closed.slice(1, -1)] : closed;
-  const said = joined.map(({ from, to }) => `from ${from}:00 to ${to % 24}:00`);
+  const said = joined.map(({ from, to }) => `from ${clock(from)} to ${clock(to)}`);
   return said.length > 0 ? `The shop is closed ${and(said)}.` : null;
 }
 
@@ -498,7 +492,7 @@ function glanceOf(person: PersonDocument): Fact[] {
   return [
     ...(open && isShop ? [{ label: "Open", value: `${clock(open.from)} to ${clock(open.to)}` }] : []), // prettier-ignore
     ...servicesOf(person).filter(isBrief).map(({ title, price }) => ({ label: title, value: `${price} ${money}` })), // prettier-ignore
-    ...(buys ? [{ label: "Buys for up to", value: `${grouped(buys.money)} ${money}` }] : []),
+    ...(buys ? [{ label: "Money to buy with", value: `${grouped(buys.money)} ${money}` }] : []),
     ...person.groups.flatMap((group) => factionNamed(group) ?? []).slice(0, 1).map(({ name, href }) => ({ label: "Faction", value: [{ text: name, href }] })), // prettier-ignore
   ];
 }

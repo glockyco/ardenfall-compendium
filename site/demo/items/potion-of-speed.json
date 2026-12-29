@@ -166,10 +166,13 @@
               "quests": [],
               "people": [],
               "isInPockets": true,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "the Wounded Looter",
               "kind": "take",
               "text": "You can pickpocket it from him, or take it from his body if you kill him.",
-              "short": "Pickpocket or kill"
+              "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+              "short": "Pickpocket or kill them"
             }
           ],
           "recipe": null
@@ -421,7 +424,7 @@
               "quests": [],
               "people": [],
               "kind": "appears",
-              "text": "Available from 20:00 to 4:00.",
+              "text": "Only there from 20:00 to 4:00.",
               "short": "20:00 to 4:00",
               "hours": "20:00 to 4:00",
               "share": null
@@ -536,11 +539,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "text": "Behind a locked door. You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
               "short": "Behind a locked door (Easy)",
               "of": "door",
               "where": "Behind a locked door",
-              "opens": "You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "opens": "You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -1033,11 +1036,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You can open the door with the Food Store Key or a lockpick (Very Easy).",
+              "text": "Behind a locked door. You need the Food Store Key or a lockpick (Very Easy).",
               "short": "Behind a locked door (Very Easy)",
               "of": "door",
               "where": "Behind a locked door",
-              "opens": "You can open the door with the Food Store Key or a lockpick (Very Easy).",
+              "opens": "You need the Food Store Key or a lockpick (Very Easy).",
               "isOpenable": true,
               "level": "Very Easy",
               "isByHours": false,
@@ -1413,10 +1416,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Treasured Ogobi",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             }
           ],
           "recipe": null
@@ -1459,15 +1465,18 @@
               "quests": [],
               "people": [],
               "isInPockets": true,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "Delver Nisa",
               "kind": "take",
               "text": "You can pickpocket it from her, or take it from her body if you kill her.",
-              "short": "Pickpocket or kill"
+              "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+              "short": "Pickpocket or kill them"
             },
             {
               "kind": "bounty",
-              "text": "A kill costs 1,000 bounty if someone sees it.",
-              "short": "1,000 bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
               "items": [],
               "factions": [],
               "quests": [],

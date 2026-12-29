@@ -61,7 +61,7 @@ export const drawnOf = ({ area, shapes, ways }: InsideMap): Inside => ({
 export const legendOf = (floors: number, hasUnsure: boolean): string =>
   [
     ...(floors > 1 ? ["Lighter ground is higher."] : []),
-    ...(hasUnsure ? ["Nobody knows a way to the striped ground."] : []),
+    ...(hasUnsure ? ["The striped ground is unconfirmed."] : []),
   ].join(" ");
 
 /** What the floors of an interior are called, from the highest. */

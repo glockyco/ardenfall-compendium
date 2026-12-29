@@ -82,7 +82,7 @@ test("a creature says how to fight it, and its item leads back to it", async ({ 
   const { place } = common.dropsAt.find(({ drops }) => drops.some(({ item }) => item.name === drop!.item.name))!; // prettier-ignore
   const drops = page.getByRole("region", { name: "Drops" });
   // Only the first place stands open.
-  await drops.getByText(`The one in ${place.name}`, { exact: true }).click();
+  await drops.getByText(`In ${place.name}`, { exact: true }).click();
   await drops.getByRole("link", { name: drop!.item.name }).click();
   await expect(title(page)).toHaveText(drop!.item.name);
   await page.getByRole("link", { name: common.name }).first().click();

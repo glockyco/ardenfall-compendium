@@ -39,15 +39,15 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
     "says always beside a condition",
     "items/cup.html",
     rows(
-      "Westford <p>Chest. Not there until you've met Ann.</p> <b>Always</b> <p>Crate</p> <b>5%</b>",
+      "Westford <p>Chest. Appears after you talk to Ann.</p> <b>Always</b> <p>Crate</p> <b>5%</b>",
     ),
-    rows("Westford <p>Chest</p> <b>Always</b> <p>Crate. Not there until you've met Ann.</p>"),
+    rows("Westford <p>Chest</p> <b>Always</b> <p>Crate. Appears after you talk to Ann.</p>"),
   ],
   [
     "makes someone the condition of their own page",
     "people/bo.html",
-    rows('Westford <p>Not there until you\'ve talked to Bo in the quest "Light the Lamp".</p>'),
-    rows('Westford <p>Not there until you\'ve talked to Ann in the quest "Light the Lamp".</p>'),
+    rows('Westford <p>Appears after you talk to Bo in the quest "Light the Lamp".</p>'),
+    rows('Westford <p>Appears after you talk to Ann in the quest "Light the Lamp".</p>'),
   ],
   [
     "repeats a sentence on every row",
@@ -137,7 +137,7 @@ test("the build stops when the pages of an item and a creature disagree about a 
   expect(disagreements([...wolf("Always"), ...fang(every)])).toEqual([]);
   const named = "Wolves in Westford drop 2";
   const byPlace = (first: string, other: string) =>
-    dropsOf("creatures/wolf.html", page(`<h2>Drops</h2><p>The one in Westford:</p>${rows(first)}<details><summary>The one in Eastford</summary>${rows(other)}</details>`, "Wolf")); // prettier-ignore
+    dropsOf("creatures/wolf.html", page(`<h2 id="drops">Drops</h2><p>In Westford:</p>${rows(first)}<details><summary>In Eastford</summary>${rows(other)}</details>`, "Wolf")); // prettier-ignore
   const [always, other] = ["Wolf Fang <p>Always</p>", "Wolf Fur <p>Always</p>"];
   expect(disagreements([...byPlace(always, other), ...fang(some)])).toEqual([]);
   expect(disagreements([...byPlace(always, always), ...fang(every)])).toEqual([]);

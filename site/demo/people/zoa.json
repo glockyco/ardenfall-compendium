@@ -76,7 +76,6 @@
       "kind": "heal",
       "price": 10,
       "free": {
-        "text": "once you complete \"Between a rock and a hard place\"",
         "quests": [
           {
             "name": "Between a rock and a hard place",
@@ -115,15 +114,18 @@
           "quests": [],
           "people": [],
           "isInPockets": false,
+          "isInPocketsUnworn": false,
           "isWorn": true,
+          "who": "Zoa",
           "kind": "kill",
-          "text": "Zoa wears it, and you can take it from his body if you kill him.",
-          "short": "Only by killing"
+          "text": "Zoa wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
         },
         {
           "kind": "bounty",
-          "text": "A kill costs 1,000 bounty if someone sees it.",
-          "short": "1,000 bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
           "items": [],
           "factions": [],
           "quests": [],
@@ -154,15 +156,18 @@
           "quests": [],
           "people": [],
           "isInPockets": true,
+          "isInPocketsUnworn": false,
           "isWorn": false,
+          "who": "Zoa",
           "kind": "take",
           "text": "You can pickpocket it from him, or take it from his body if you kill him.",
-          "short": "Pickpocket or kill"
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
         },
         {
           "kind": "bounty",
-          "text": "A kill costs 1,000 bounty if someone sees it.",
-          "short": "1,000 bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
           "items": [],
           "factions": [],
           "quests": [],
@@ -193,15 +198,18 @@
           "quests": [],
           "people": [],
           "isInPockets": false,
+          "isInPocketsUnworn": false,
           "isWorn": true,
+          "who": "Zoa",
           "kind": "kill",
-          "text": "Zoa wears it, and you can take it from his body if you kill him.",
-          "short": "Only by killing"
+          "text": "Zoa wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
         },
         {
           "kind": "bounty",
-          "text": "A kill costs 1,000 bounty if someone sees it.",
-          "short": "1,000 bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
           "items": [],
           "factions": [],
           "quests": [],
@@ -232,15 +240,18 @@
           "quests": [],
           "people": [],
           "isInPockets": true,
+          "isInPocketsUnworn": false,
           "isWorn": false,
+          "who": "Zoa",
           "kind": "take",
           "text": "You can pickpocket it from him, or take it from his body if you kill him.",
-          "short": "Pickpocket or kill"
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
         },
         {
           "kind": "bounty",
-          "text": "A kill costs 1,000 bounty if someone sees it.",
-          "short": "1,000 bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
           "items": [],
           "factions": [],
           "quests": [],
@@ -271,15 +282,18 @@
           "quests": [],
           "people": [],
           "isInPockets": false,
+          "isInPocketsUnworn": false,
           "isWorn": true,
+          "who": "Zoa",
           "kind": "kill",
-          "text": "Zoa wears it, and you can take it from his body if you kill him.",
-          "short": "Only by killing"
+          "text": "Zoa wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
         },
         {
           "kind": "bounty",
-          "text": "A kill costs 1,000 bounty if someone sees it.",
-          "short": "1,000 bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
           "items": [],
           "factions": [],
           "quests": [],

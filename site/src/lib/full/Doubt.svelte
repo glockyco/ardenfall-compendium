@@ -1,9 +1,11 @@
 <script lang="ts">
+  import { UNCONFIRMED_HINT } from "./words.ts";
+
   /** Why something is unconfirmed. */
   const { text }: { text: string } = $props();
 </script>
 
-<em>{text}</em>
+<em title={UNCONFIRMED_HINT}>{text}</em>
 
 <style>
   em {

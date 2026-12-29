@@ -124,15 +124,18 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": true,
+              "who": "Iago the Old",
               "kind": "kill",
-              "text": "Iago the Old wears it, and you can take it from his body if you kill him.",
-              "short": "Only by killing"
+              "text": "Iago the Old wears it. Kill him and take it from his body.",
+              "also": "You can also kill him and take it from his body.",
+              "short": "Kill them"
             },
             {
               "kind": "bounty",
-              "text": "A kill costs 1,000 bounty if someone sees it.",
-              "short": "1,000 bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
               "items": [],
               "factions": [],
               "quests": [],

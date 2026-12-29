@@ -84,8 +84,9 @@
         "details": [
           {
             "label": "Durability",
-            "value": "1,000 hits taken",
-            "note": "once it breaks, it keeps 50% of its defense"
+            "value": "1,000 hits",
+            "note": "until it breaks, then it gives 50% of its armor",
+            "remark": "Once it breaks, it gives 50% of its armor."
           }
         ],
         "effects": [],
@@ -138,7 +139,7 @@
               "quests": [],
               "people": [],
               "kind": "appears",
-              "text": "Available from 8:00 to 16:00.",
+              "text": "Only there from 8:00 to 16:00.",
               "short": "8:00 to 16:00",
               "hours": "8:00 to 16:00",
               "share": null

@@ -58,7 +58,7 @@
   const prices = $derived<Piece[][]>([
     [
       {
-        text: `These are the prices for a new character with 5 Charisma. They get better with more Speech and Charisma and when ${data.isMany ? "they like" : `${data.name} likes`} you, and a little worse in raggy clothes.`,
+        text: `These prices are for a new character with Charisma 5. Speech and Charisma lower them. They also depend on how much ${data.isMany ? "they like" : `${data.name} likes`} you, and raggy clothes make that worse.`,
       },
     ],
     ...data.priceChanges,
@@ -69,7 +69,7 @@
   const isStanding = $derived(
     data.homes.length === 1 && data.homes[0]!.spots.length > 0 && data.homes[0]!.lines.length === 0,
   );
-  /** Someone who does nothing for a player. Their day then takes the wide column, or their clothes stand open in it. */
+  /** Someone who does nothing for a player. Their day then takes the wide column, or their equipment stands open in it. */
   const isPlain = $derived(
     !sells &&
       data.quests.length +
@@ -230,13 +230,13 @@
       <p class="before">
         Crouch behind {them} to pickpocket {them}.
         {#if data.fine}
-          A failed attempt gives you
-          {data.fine.least === data.fine.most
+          If you fail, you get a
+          <Pieces pieces={[ruleLink("bounty", "bounty")]} />
+          of {data.fine.least === data.fine.most
             ? data.fine.least
-            : `${data.fine.least} to ${data.fine.most}`}
-          <Pieces pieces={[ruleLink("bounty", "bounty")]} />.
+            : `${data.fine.least} to ${data.fine.most}`}.
         {:else if !data.isLawful}
-          Crimes against {them} don't give you a bounty.
+          You don't get a bounty for crimes against {them}.
         {/if}
       </p>
       {@render wares(data.pockets)}
@@ -244,10 +244,10 @@
     </Part>
   {/if}
   {#if data.worn.length > 0}
-    <Part id="carries" title={data.wearsAll ? "Clothes" : "Belongings"}>
+    <Part id="carries" title={data.wearsAll ? "Equipment" : "Belongings"}>
       <p class="before">
-        You have to kill {them} to take these.
-        {#if data.kill}That gives you {data.kill} if anyone sees it.{/if}
+        You only get these by killing {them}.
+        {#if data.kill}If anyone sees you, you get a {data.kill}.{/if}
       </p>
       {#if isBare}{@render wares(data.worn)}
       {:else}<More title="Show all {data.worn.length}">{@render wares(data.worn)}</More>{/if}

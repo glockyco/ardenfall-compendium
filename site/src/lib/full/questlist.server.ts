@@ -53,16 +53,14 @@ const about = (text: string, all: readonly { name: string; address: string }[]) 
 const quoted = ({ name }: { name: string }) => `"${name}"`;
 
 /** The quest that has to come first for every character. */
-const isForSome = ({ text }: QuestNote) => text.startsWith("As a ");
 const before = ({ needs }: QuestDocument) =>
-  needs.find((need) => need.quest !== null && !isForSome(need))?.quest?.address;
+  needs.find(({ quest, about: what }) => quest !== null && what?.kind === "first" && !what.isForSome)?.quest?.address; // prettier-ignore
 
-function needOf(need: QuestNote): Piece[] {
-  const { quest, text } = need;
+function needOf({ quest, text, about: what }: QuestNote): Piece[] {
   if (quest === null) return [{ text }];
-  if (isForSome(need)) return about(text, [quest]);
-  if (text.startsWith("Complete ")) return about(`After ${quoted(quest)}`, [quest]);
-  if (text.startsWith("Start ")) return about(`Once you have started ${quoted(quest)}`, [quest]);
+  if (what?.kind !== "first" || what.isForSome) return about(text, [quest]);
+  if (what.does === "complete") return about(`After ${quoted(quest)}`, [quest]);
+  if (what.does === "start") return about(`Once you have started ${quoted(quest)}`, [quest]);
   return about(`During ${quoted(quest)}`, [quest]);
 }
 /** What it needs, and which quests a player can't have beside it. Both sides say so. */
@@ -86,7 +84,7 @@ function notesOf(quest: QuestDocument): Piece[][] {
       .filter(({ address }) => !said.has(address))
       .map((other) => about(`You can only complete this quest or ${quoted(other)}`, [other])),
     ...lost.map((other) => about(`You can't start it after ${quoted(other)}`, [other])),
-    ...(ends.length > 0 ? [about(`You can't start ${and(ends.map(quoted), "or")} afterwards`, ends)] : []), // prettier-ignore
+    ...(ends.length > 0 ? [about(`You can't start ${and(ends.map(quoted), "or")} after it`, ends)] : []), // prettier-ignore
   ];
 }
 

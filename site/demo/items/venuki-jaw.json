@@ -132,10 +132,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Coratiba",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             },
             {
               "kind": "way",
@@ -192,10 +195,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "a Coratiba",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             },
             {
               "kind": "way",

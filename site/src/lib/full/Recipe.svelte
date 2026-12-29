@@ -39,7 +39,7 @@
   {/if}
   {#each choices as { count, name, items } (name)}
     <div>
-      <p>{count === 1 ? "One" : `${count} of one`} {name} ingredient</p>
+      <p>{count === 1 ? "One" : `${count} of the same`} {name} ingredient</p>
       <Rows>
         {#each items as item (item.name)}{@render link(item)}{/each}
       </Rows>

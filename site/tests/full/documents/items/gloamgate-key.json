@@ -110,14 +110,17 @@
           "conditions": [
             {
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed",
+              "text": "Take it from their bodies.",
+              "short": "Dropped when killed",
               "items": [],
               "factions": [],
               "quests": [],
               "people": [],
               "isInPockets": false,
-              "isWorn": false
+              "isWorn": false,
+              "isInPocketsUnworn": false,
+              "who": "a Snorfblatt",
+              "also": "You can also take it from their bodies."
             }
           ],
           "recipe": null,

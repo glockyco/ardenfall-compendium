@@ -102,12 +102,12 @@ const slotFilter = { id: "slot", label: "Slot", of: ({ version }: Entry) => (ver
 /** The level that it asks for. The line below the name says of which skill. */
 const skill: ColumnOf = {
   id: "skill",
-  label: "Needs skill",
+  label: "Needs",
   cell: ({ version: { facts } }) => {
     const { skill: asked, effects } = facts;
     if (!asked) return { text: "" };
     const minimum = facts.scale === null && isSameForAll(effects) ? 0 : asked.minimum;
-    if (minimum <= 1) return { text: "None", number: 0 };
+    if (minimum <= 1) return { text: "No skill", number: 0 };
     const scale = facts.scale ?? effects.flatMap((effect) => scaleIn(effect) ?? [])[0];
     // Some slates work the same at every skill, but still ask for one.
     const id = character.stats.find(({ name }) => name === asked.name)!.id;

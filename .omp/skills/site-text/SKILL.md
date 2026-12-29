@@ -28,6 +28,11 @@ Say each sentence aloud as if to someone who plays beside you. If you wouldn't s
 | A neat contrast                        | It helps most against enemies that hit often but not hard.                  | It helps most against many weak hits.                                          |
 | A word explains itself                 | Heavy Armor makes heavy armor protect you better.                           | Heavy Armor increases the protection of heavy armor.                           |
 | A grand frame                          | However much you wear, at least 25% of the damage always gets through.      | You always take at least 25% of the damage, no matter how much armor you wear. |
+| A label says the logic                 | Rules out, Comes after, Starts with                                         | What a player can do or get: Locks you out of, Unlocked by, Quest giver.       |
+| A statistic                            | In stock on 12% of days                                                     | 12% chance to be in stock                                                      |
+| What isn't comes first                 | Not there until you've done "Light the Lamp".                               | Appears after you complete "Light the Lamp".                                   |
+| Half a sentence as a fact              | half armor below that                                                       | with less, it gives half the armor                                             |
+| Several words for one thing            | Needs skill, Skill, No requirement, No skill needed                         | One label and one value everywhere: Needs, No skill.                           |
 | A vague rest                           | You can restore it with potions, food and a few other things.               | Nothing, when the ways to heal stand right below.                              |
 
 An introduction earns its place with something a player can use and doesn't find below it. Otherwise leave it out.

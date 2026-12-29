@@ -34,7 +34,7 @@
       "quests": [],
       "people": [],
       "kind": "appears",
-      "text": "Available from 20:00 to 4:00.",
+      "text": "Only there from 20:00 to 4:00.",
       "short": "20:00 to 4:00",
       "hours": "20:00 to 4:00",
       "share": null
@@ -167,7 +167,7 @@
               "quests": [],
               "people": [],
               "kind": "appears",
-              "text": "Available from 20:00 to 4:00.",
+              "text": "Only there from 20:00 to 4:00.",
               "short": "20:00 to 4:00",
               "hours": "20:00 to 4:00",
               "share": null
@@ -396,7 +396,7 @@
               "quests": [],
               "people": [],
               "kind": "appears",
-              "text": "Available from 20:00 to 4:00.",
+              "text": "Only there from 20:00 to 4:00.",
               "short": "20:00 to 4:00",
               "hours": "20:00 to 4:00",
               "share": null

@@ -75,22 +75,26 @@
           {
             "label": "Critical hit",
             "value": "50%",
-            "note": "3 times the damage"
+            "note": "3x damage",
+            "remark": null
           },
           {
             "label": "Stealth attack",
-            "value": "1.5 times the damage",
-            "note": null
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
           },
           {
             "label": "Range",
-            "value": "10 m",
-            "note": "less damage beyond, none from 12 m"
+            "value": "12 m",
+            "note": "full damage up to 10 m",
+            "remark": null
           },
           {
             "label": "Chance to pick it up again",
             "value": "20%",
-            "note": "not from a dead enemy"
+            "note": "not from a dead enemy",
+            "remark": null
           }
         ],
         "effects": [],

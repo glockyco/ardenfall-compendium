@@ -3,7 +3,7 @@ import type { Pocket } from "./character/pockets.ts";
 import { bounties, items } from "./documents.server.ts";
 
 const isLoose = ({ conditions }: CastItem) =>
-  conditions.some(({ short }) => short === "Pickpocket or kill");
+  conditions.some((one) => one.kind === "take" && one.isInPockets);
 /** What the chance to take a thing depends on. Undefined for what a thief can't take. */
 export function pocketOf({ forms }: PersonDocument, row: CastItem): Pocket | undefined {
   const { name, address } = row.item;
