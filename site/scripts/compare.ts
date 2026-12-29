@@ -6,10 +6,13 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ItemDocument, QuestDocument } from "../../pipeline/src/publish/document.ts";
+import type { Thing } from "../../pipeline/src/publish/things.ts";
 import { type Inside, type MarkRow, slug } from "../src/lib/full/marks.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { isWithout, tipAt, tipIn, type Tips } from "../src/lib/full/tips.ts";
+import { releaseOf } from "./release.ts";
 import { disagreements, dropsOf, senseless } from "./sense.ts";
+import { untold } from "./things.ts";
 
 const site = join(import.meta.dirname, "..");
 
@@ -134,10 +137,9 @@ export async function compare(build: string, documents: string): Promise<string[
   ]);
 
   const [first] = (data.get("map.html") as { rows?: MarkRow[] }[]).flatMap((node) => node?.rows ? [node.rows] : []); // prettier-ignore
-  const marks = markNames(
-    [...first!, ...(data.get("map/marks.json") as MarkRow[])],
-    data.get("map/interiors.json") as Inside[],
-  );
+  const world = [...first!, ...(data.get("map/marks.json") as MarkRow[])];
+  const insides = data.get("map/interiors.json") as Inside[];
+  const marks = markNames(world, insides);
   const idsOf = new Map(
     [...pages].map(([path, html]) => [path, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id!))]), // prettier-ignore
   );
@@ -170,6 +172,11 @@ export async function compare(build: string, documents: string): Promise<string[
   for (const [path, html] of pages) found.push(...withoutTip(path, html, data));
   found.push(...disagreements([...pages].flatMap(([path, html]) => dropsOf(path, html))));
   found.push(...(await oneWay(files, async (path) => pages.get(path)!, documents)));
+  // The full game gets this list with its next export.
+  if (releaseOf(documents).game === "demo") {
+    const things = JSON.parse(await readFile(join(documents, "things.json"), "utf8")) as Thing[];
+    found.push(...untold(things, world, insides, pages));
+  }
   return [...new Set(found)];
 }
 

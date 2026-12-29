@@ -14,6 +14,7 @@ const OWN: ReadonlySet<string> = new Set([
     "map",
     "places",
     "standings",
+    "things",
   ].map((name) => `${name}.json`),
 ]);
 /** Tells the site whom the folder is for and which game it shows. The site refuses a folder without it. */
