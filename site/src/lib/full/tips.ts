@@ -47,14 +47,14 @@ export type TipData =
 /** The cards of one page, by the part of its address. That of the page itself is "". */
 export type Tips = Record<string, TipData>;
 
-const kinds = /^\/(?:items(?:\/kinds)?|spells|creatures|people|places|quests|achievements|character|factions)\/[^/]+$/; // prettier-ignore
+const kinds = /^\/(?:items|spells|creatures|people|places|quests|achievements|character|factions)\/[^/]+$/; // prettier-ignore
 /** Pages whose parts have cards: rules and effects, traits and races, and the only faction of a game. */
 export const partly: readonly string[] = [rulesRoute, "/character", "/factions"];
 /** Where a link has no card, with the reason. Every other link needs one, or `compare.ts` stops the build. */
 const without: readonly [path: RegExp, reason: string][] = [
   [/^\/$/, "Home is no thing"],
   [/^\/(?:about|demo-guide|map)$/, "It is a page to read or to use, and its name says which"],
-  [/^\/(?:items|spells|creatures|people|places|quests|achievements)$/, "It is the list of everything of its kind, and its name says so"], // prettier-ignore
+  [/^\/(?:items(?:\/kinds\/[^/]+)?|spells|creatures|people|places|quests|achievements)$/, "It is a list, and its name says of what"], // prettier-ignore
   [/^\/photos\//, "It is a film to play"],
   [/^\/(?:character|factions|game-mechanics)$/, "Only its parts are things"],
 ];

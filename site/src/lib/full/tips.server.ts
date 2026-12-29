@@ -6,8 +6,7 @@ import type {
   PersonDocument,
   PlaceDocument,
 } from "../../../../pipeline/src/publish/document.ts";
-import { character, isDemo, rulesPath } from "#lib/build.ts";
-import { noBrewing } from "../guide/items.ts";
+import { character, rulesPath } from "#lib/build.ts";
 import { aboutIslands, cavern } from "../guide/places.ts";
 import { achievements } from "./achievementlinks.server.ts";
 import { isSure, lookOf } from "./cast.server.ts";
@@ -30,7 +29,7 @@ import type { Fact } from "./facts.ts";
 import { aboutVersions } from "./itemabout.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { effectsOf } from "./factions.server.ts";
-import { type Kind, kindOf, kindsWith, listUrl } from "./kinds.ts";
+import { kindOf } from "./kinds.ts";
 import { type Piece, textOf } from "./links.ts";
 import { noteOf } from "./lists.server.ts";
 import { mechanics } from "./mechanics.server.ts";
@@ -311,25 +310,6 @@ function creationTips(): Tips {
   ]);
 }
 
-/** A list of one kind of item: what it holds, because the name of the list is wider or narrower than that. */
-function kindTip(kind: Kind): TipData {
-  const own = [...items.values()].filter(({ type }) => kindOf(type) === kind);
-  // A slate of each kind of magic is a slate.
-  const types = [...new Set(own.map(({ type }) => type.replace(/^\w+ Magic /, "")))];
-  const order = kind.types.map((type) => type.replace(/^\w+ Magic /, ""));
-  const sorted = types.toSorted((a, b) => order.indexOf(a) - order.indexOf(b));
-  return {
-    of: "words",
-    name: kind.title,
-    kind: "List of items",
-    lines: lines(kind.id === "ingredients" && isDemo && `${noBrewing}, so you can only sell them.`),
-    facts: [
-      { label: "Items", value: `${own.length}` },
-      ...(sorted.length > 1 ? [{ label: "Kinds", value: sorted.join(", ") }] : []),
-    ],
-  };
-}
-
 /** The rules, their notes and the effects, all of them parts of one page. */
 function ruleTips(): Tips {
   const kind = "Game Mechanics";
@@ -369,7 +349,6 @@ const pages: ReadonlyMap<string, () => Tips> = new Map<string, () => Tips>([
   ...character.stats.map(
     (stat) => [`character/${stat.address}`, () => ({ "": statTip(stat) })] as const,
   ),
-  ...kindsWith([...items.values()].map(({ type }) => type)).map((kind) => [listUrl(kind).slice(1), () => ({ "": kindTip(kind) })] as const), // prettier-ignore
   ["character", creationTips],
   // The page of all factions is in `partly`, so it always has a file.
   ["factions", () => ({})],

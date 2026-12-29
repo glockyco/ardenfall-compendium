@@ -6,7 +6,7 @@ A player reads "The chest holds a Potion of Standard Levitation" or "You need Ag
 
 ## What changes
 
-- A link to an item, a kind of items, a spell, creature, person, place, quest, achievement, attribute, skill, trait, race, faction, effect or rule shows a small card beside it when the mouse rests on it or the keyboard reaches it. The card says what the thing is, in the order of the game's own item window, with the same picture and the same numbers as its page.
+- A link to an item, a spell, creature, person, place, quest, achievement, attribute, skill, trait, race, faction, effect or rule shows a small card beside it when the mouse rests on it or the keyboard reaches it. The card says what the thing is, in the order of the game's own item window, with the same picture and the same numbers as its page.
 - A link to one version of an item shows that version. A link to an item with several versions shows what sets them apart.
 - Numbers that depend on the character follow the reader's character.
 - The build stops when a link that should have a card has none.

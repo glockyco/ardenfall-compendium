@@ -201,20 +201,6 @@ test("the card of a name in a table leaves the numbers of its row in view", asyn
   expect(isApart(await boxOf(row), await boxOf(card(page)))).toBe(true);
 });
 
-test("a kind of items in the menu has a card, and none stays when the menu closes", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto("/about");
-  const menu = page.locator('header details:has(a[href^="/items/kinds/"])').filter({ visible: true }).first(); // prettier-ignore
-  await menu.locator("summary").click();
-  const kind = menu.locator('a[href^="/items/kinds/"]').first();
-  await rest(kind);
-  await expect(card(page)).toContainText("Items");
-  await page.mouse.click(4, 700);
-  await expect(card(page)).toBeHidden();
-});
-
 test("the arrow keys show the card of a result, and typing takes it away", async ({ page }) => {
   await page.goto("/about");
   const { entries } = await (await page.request.get("/search.json")).json();
