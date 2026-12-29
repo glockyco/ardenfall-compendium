@@ -7,10 +7,10 @@
 
 ## 2. Site
 
-- [ ] 2.1 List every page, text and test that exists for the Demo alone or asks which game it describes, and decide for each whether it goes or gets a text for the full game.
+- [x] 2.1 List what exists for the Demo alone and decide what happens to it (`design.md`).
 - [ ] 2.2 Build the site from the documents of the full game, and look at each kind of page at 390, 768 and 1280 px.
 - [ ] 2.3 Remove the Demo guide, the texts for the Demo and `isDemo`.
-- [ ] 2.4 Write Game Mechanics for the full game, each rule checked there.
+- [ ] 2.4 Write Game Mechanics, the achievements and the first hour for the full game, each rule checked there.
 - [ ] 2.5 Move the tests to the full site or to invented documents. Checks on GitHub pass.
 
 ## 3. Pipeline and controller
