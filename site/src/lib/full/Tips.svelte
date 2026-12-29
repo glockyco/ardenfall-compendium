@@ -49,11 +49,12 @@
       leaving = undefined;
     }
 
-    /** The link with a card at an element. Those to the page itself have none. */
+    /** The link with a card at an element. Those to the page itself have none, nor those that already show it all. */
     function linkAt(target: EventTarget | null): HTMLAnchorElement | undefined {
       const link = target instanceof Element ? target.closest<HTMLAnchorElement>("a[href]") : null;
       if (!link || link.origin !== location.origin || link.pathname === location.pathname)
         return undefined;
+      if (link.hasAttribute("data-no-card")) return undefined;
       return tipAt(new URL(link.href)) ? link : undefined;
     }
 

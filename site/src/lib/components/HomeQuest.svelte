@@ -12,7 +12,8 @@
 </script>
 
 <article>
-  <h2><a href={guidePath}>Between a rock and a hard place</a></h2>
+  <!-- The tile has the name and the picture that the card would repeat. -->
+  <h2><a href={guidePath} data-no-card>Between a rock and a hard place</a></h2>
   <img
     src={creature.src}
     srcset={creature.srcset}
