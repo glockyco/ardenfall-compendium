@@ -12,7 +12,7 @@ import { dealtWith, nameWith, strengthens } from "../rules/starting-effects.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Appearance, Cast } from "./cast.ts";
 import type { AttackEffect, AttackRow, Form, Link, Shooting, SummonedForm } from "./document.ts";
-import { listed, percent, rounded, shownText } from "./text.ts";
+import { capitalized, listed, percent, rounded, shownText } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** Null for what uses an item, calls others or only shows something. */
@@ -134,7 +134,7 @@ function toldApart(form: Form, same: readonly Form[]): string {
 }
 
 function formOf(context: FightContext, appearance: Appearance): Form {
-  const { loaded, link } = context;
+  const { loaded } = context;
   const { name, facts, level, figure } = appearance;
   const { characterId, effects } = figure;
   const { rows, rules } = loaded;
@@ -159,7 +159,7 @@ function formOf(context: FightContext, appearance: Appearance): Form {
       ...wakingRow(loaded, facts.wakingBlow, wakingDamage, level),
     ].sort((a, b) => (b.damage ?? 0) - (a.damage ?? 0)),
     resistances: facts.resistances.flatMap((resistance) => {
-      const against = againstWhat(resistance, link);
+      const against = againstWhat(resistance, context);
       const share = rounded(resistance.amount);
       return against === null || share === 0 ? [] : [{ against, share }];
     }),
@@ -429,13 +429,32 @@ function merged(a: AttackRow, b: AttackRow): AttackRow {
 /** Null when it only concerns items that the site doesn't have. */
 function againstWhat(
   { damageType, damageForm, origin, onlyAgainst }: Resistance,
-  link: FightContext["link"],
+  { loaded, link }: Pick<FightContext, "loaded" | "link">,
 ): string | null {
   const only = onlyAgainst?.only ?? null;
   if (only !== null) {
-    const names = only.flatMap(({ id }) => link(id)?.name ?? []);
-    return names.length === 0 ? null : listed([...new Set(names)], "and");
+    // `ItemFilter.PassesItemCheck` also takes what derives from an item, and so an entry can stand for a kind of weapon.
+    const names = only.flatMap(({ id }) => link(id)?.name ?? kindsBelow(loaded, link, id));
+    return names.length === 0 ? null : capitalized(listed([...new Set(names)], "and"));
   }
   const word = shownText(damageType ?? damageForm ?? origin);
-  return word === null ? "All damage" : word.charAt(0).toUpperCase() + word.slice(1);
+  return word === null ? "All damage" : capitalized(word);
+}
+
+/**
+ * The kinds of items that derive from one without a page, such as `daggers`. The game has no name for a kind that a
+ * player reads, so the names of its items have to say it: most of them end in the same words. Empty when none has a page.
+ */
+function kindsBelow(loaded: LoadedSnapshot, link: FightContext["link"], id: string): string[] {
+  const { snapshot, rows } = loaded;
+  const below = snapshot.items.filter(({ parent }) => parent?.id === id);
+  const names = below.flatMap((one) => link(one.id)?.name ?? []);
+  if (names.length === 0) return below.flatMap((one) => kindsBelow(loaded, link, one.id));
+  // `Throwing Blade` says more than `Blade`.
+  for (const words of [2, 1]) {
+    const endings = Map.groupBy(names, (name) => name.split(" ").slice(-words).join(" "));
+    for (const [ending, same] of endings)
+      if (same.length * 2 > names.length) return [`${ending.toLowerCase()}s`];
+  }
+  throw new Error(`The names of the items below ${rows.item.get(id)?.assetName} don't say what kind they are, and someone is weak or resistant against it.`); // prettier-ignore
 }

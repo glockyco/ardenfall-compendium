@@ -364,6 +364,8 @@ export class CheckWording {
           ? SILENT
           : says(`${grouped(check.amount)} ${this.currency()}`, { kind: "money" });
       case "item": {
+        // What someone else has says nothing about the player. The keeper of a cellar gives its key while he has it.
+        if (check.who !== null && check.who.role !== "player") return SILENT;
         const names = check.subjects.flatMap(
           ({ id }) => shownText(this.#rows.item.get(id)?.name ?? null) ?? [],
         );

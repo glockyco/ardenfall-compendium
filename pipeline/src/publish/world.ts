@@ -1,4 +1,5 @@
 import type {
+  AreaShape,
   Door,
   Box,
   Cell,
@@ -165,7 +166,7 @@ export class World {
     this.#makePages();
     this.#byDay = new Map(
       loaded.snapshot.people.flatMap(({ position, routines }) => {
-        const place = byDay(routines);
+        const place = byDay(routines, (area) => this.canWalkTo(position, area) !== false);
         return place === null ? [] : [[position, place] as const];
       }),
     );
@@ -189,6 +190,11 @@ export class World {
   /** What a page says about a spot, or null when it must not show it. */
   marksAt(position: Position): readonly Condition[] | null {
     return marksFor(this.evidence.at(position), this.audience);
+  }
+
+  /** Whether someone who starts at a spot can walk into the area of one of their routines. Null when nothing tells. */
+  canWalkTo(from: Position, area: AreaShape): boolean | null {
+    return this.evidence.area.canWalkTo(from, area);
   }
 
   /** What a page says about anything that a need can say, or null when it must not show it. */

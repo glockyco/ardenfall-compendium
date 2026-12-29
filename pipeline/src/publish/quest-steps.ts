@@ -12,7 +12,7 @@ import type {
   Spot,
 } from "./document.ts";
 import { lockConditions } from "./conditions.ts";
-import { doubtIn, isDistance } from "./gate.ts";
+import { doubtIn, isAboutSpot } from "./gate.ts";
 import type { QuestFacts } from "./quest-facts.ts";
 import { type Move, type QuestScene, QuestWays } from "./quest-ways.ts";
 import type { Step, Story } from "./stories.ts";
@@ -199,22 +199,24 @@ export class StepReader {
       const [speaker] = alive.toSorted(
         (a, b) => (marked.length === 0 ? 0 : away(a) - away(b)) || a.marks.length - b.marks.length,
       );
-      // How high something lies that the talk needs is said where a player gets it.
-      const needed = (step?.marks ?? []).filter((mark) => !isDistance(mark));
+      // Where something lies that the talk needs is said where a player gets it.
+      const needed = (step?.marks ?? []).filter((mark) => !isAboutSpot(mark));
       marks = [...needed, ...(speaker?.marks ?? [])];
       if (speaker?.isPerson === true && speaker.name !== null)
         people = [{ name: speaker.name, page: this.#cast(speaker.name), count: 1, part: "talk" }];
       if (speaker !== undefined) positions = [speaker.position];
-      // Nobody knows where the conversation is held.
-      if (story === undefined)
-        marks = [
-          {
-            kind: "unconfirmed",
-            text: "Exact spot unknown.",
-            short: "Unconfirmed",
-            ...UNNAMED,
-          },
-        ];
+      // Nobody knows where the conversation is held, unless the game marks it on its own map.
+      if (story === undefined) {
+        const shown = marked.flatMap((mark) => world.marksAt(mark) ?? []);
+        const isSure = marked.some((mark) => world.marksAt(mark)?.length === 0);
+        const unknown: Condition = {
+          kind: "unconfirmed",
+          text: "Exact spot unknown.",
+          short: "Unconfirmed",
+          ...UNNAMED,
+        };
+        marks = isSure ? [] : [shown[0] ?? unknown];
+      }
     } else if (act.kind === "death") {
       const dead = this.dead(act.people);
       people = dead.map(({ name, page, count }) => ({
@@ -233,6 +235,11 @@ export class StepReader {
         const object = this.scene.rules.object(part ?? null);
         locks = (object?.places ?? []).flatMap(({ objectId }) => this.#lockOf(objectId));
         positions = (object?.places ?? []).flatMap(({ position }) => position ?? []);
+        if (
+          trigger.kind === "item" &&
+          positions.every((position) => world.marksAt(position)?.length !== 0)
+        )
+          marks = positions.flatMap((position) => world.marksAt(position) ?? []);
         if (trigger.kind === "damaged") {
           const hit = this.dead(this.scene.rules.peopleIn(trigger.who, act.scope.quest));
           people = hit.map(({ name, page }) => ({

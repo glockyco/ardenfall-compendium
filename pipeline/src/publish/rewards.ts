@@ -168,7 +168,7 @@ export function rewardsOf(site: Published): Rewards {
         (id === nodeId || leads(graph, id, reply.port, nodeId)),
     );
     const first = all.find(isStraight) ?? all[0];
-    const text = first === undefined ? null : spoken(first.reply.text, whom);
+    const text = first === undefined ? null : spoken(first.reply.text, whom, graph);
     if (first === undefined || text === null) return { said: null, asking: first?.reply ?? null };
     const asking = first.reply;
     const marked = markedFor(way, text);
@@ -177,7 +177,8 @@ export function rewardsOf(site: Published): Rewards {
       (each) =>
         each.id !== nodeId && isStraight(each) && leads(graph, first.id, first.reply.port, each.id),
     );
-    const then = last === undefined || other !== undefined ? null : spoken(last.reply.text, whom);
+    const then =
+      last === undefined || other !== undefined ? null : spoken(last.reply.text, whom, graph);
     return { said: then === null ? marked : `${marked}, then ${then}`, asking };
   };
   const collect = (
@@ -354,7 +355,7 @@ export function rewardsOf(site: Published): Rewards {
         const amounts = unique(heard.flatMap(({ level }) => experienceOf(check, level) ?? []), String); // prettier-ignore
         const [experience, other] = amounts;
         if (experience === undefined) continue;
-        const text = spoken(reply.text, speaker.name);
+        const text = spoken(reply.text, speaker.name, graph);
         const wording = new CheckWording(loaded, speaker.level);
         const asked = wording.ask(check);
         const before = needsOf(loaded, { story, nodeId });
@@ -453,9 +454,37 @@ function markedFor(way: DemandSet, text: string): string {
   return of?.kind === "trait" || of?.kind === "race" ? `(${listed(of.names, "or")}) ${text}` : text;
 }
 /** What a player says in quotes, and what they do as the game writes it, such as `[Pet the creature]`. */
-function spoken(text: string, to: string | null): string | null {
-  const own = said(to === null ? text : text.replaceAll("[npc]", to));
+function spoken(text: string, to: string | null, graph: Graph): string | null {
+  const whole = filled(text, graph);
+  if (whole === null) return null;
+  const own = said(to === null ? whole : whole.replaceAll("[npc]", to));
   return own === null || own.startsWith("[") ? own : `"${own}"`;
+}
+
+/**
+ * A reply with the texts that its conversation puts into its places (`SetDialogArgumentNode`), such as `[0]`. Of several,
+ * the one without a condition counts, because it is what most players read. Null when the game calculates one.
+ */
+function filled(text: string, { nodes, edges }: Graph): string | null {
+  let isKnown = true;
+  const whole = text.replaceAll(/\[\d+\]/g, (place) => {
+    const stored = nodes.flatMap(
+      ({ id, actions }) =>
+      actions.flatMap(({ kind, name, value }) => kind === "storeValue" && name === place ? [{ id, value }] : []), // prettier-ignore
+    );
+    const isOrdinary = ({ id }: { readonly id: number }) =>
+      edges
+        .filter(({ to }) => to === id)
+        .every(({ from, port }) => {
+          const branch = nodes.find((node) => node.id === from)?.branches.find((one) => one.port === port); // prettier-ignore
+          return branch === undefined || branch.condition === null;
+        });
+    const values = new Set((stored.length > 1 ? stored.filter(isOrdinary) : stored).map(({ value }) => value)); // prettier-ignore
+    const [value = null] = values.size === 1 ? values : [];
+    isKnown &&= value !== null;
+    return value ?? "";
+  });
+  return isKnown ? whole : null;
 }
 
 /** No name of a trait or a race holds a tab. */

@@ -13,6 +13,7 @@ import {
 import {
   action,
   at,
+  COIN,
   container,
   count,
   door,
@@ -93,6 +94,48 @@ describe("ways", () => {
       doors: ["down", "up"].map((id) => door(id, through(id))),
     };
     expect(westford(members).ways).toHaveLength(1);
+  });
+});
+
+describe("a ride", () => {
+  const edge = (from: number, to: number, port: string | null = null) => ({ from, to, port });
+  const strong = check({
+    kind: "stat",
+    comparison: "GreaterOrEqualTo",
+    amount: 8,
+    subjects: [{ kind: "stat", id: "stat marksman" }],
+  });
+  const rideWith = (nodes: Parameters<typeof talk>[1], edges: Parameters<typeof talk>[2]) => {
+    const driver = person("ann", "Ann", {
+      dialogues: [{ kind: "dialogue", id: "drive" }],
+      travelRoutes: [{ place: { kind: "place", id: "Eastford" }, cost: 30 }],
+    });
+    const members: Partial<Snapshot> = {
+      items: [COIN],
+      quests: [quest("lost")],
+      places: [village("Westford"), village("Eastford", 1000)],
+      people: [driver],
+      dialogues: [talk("drive", nodes, edges)],
+    };
+    return westford(members).rides[0];
+  };
+  const drives = { actions: [action("openTravel")] };
+
+  test("says each thing of which one persuades the driver", () => {
+    const rich = check({ kind: "money", comparison: "GreaterOrEqualTo", amount: 500 });
+    const branch = { branches: [{ port: "rich", condition: rich }, { port: "else", condition: null }] }; // prettier-ignore
+    const ride = rideWith(
+      [branch, { entry: false, replies: [reply("ask", { check: strong })] }, { entry: false, ...drives }], // prettier-ignore
+      [edge(1, 3, "rich"), edge(1, 2, "else"), edge(2, 3, "ask")],
+    );
+    expect(ride?.unconfirmed).toBeNull();
+    expect(ride?.conditions).toMatchObject([{ text: "Needs 500 Pennies that you keep or Aim 8." }]);
+  });
+
+  test("that nobody can get says so", () => {
+    const never = check({ kind: "questState", value: "succeeded", questPart: part("lost") });
+    const ride = rideWith([{ condition: never, ...drives }], []);
+    expect(ride?.unconfirmed).not.toBeNull();
   });
 });
 

@@ -71,15 +71,22 @@ const momentIn = (
 export const textOfOpening = ({ first, others }: Pick<PersonOpening, "first" | "others">): string =>
   [`${first}.`, ...others].join(" ");
 
-/** `One lives with Ann and the other with Ben.` */
+/** `One lives with Ann and the other with Ben.` Those with the same housemates stand together. */
 function homesOf(housemates: readonly (readonly string[])[], count: number): string {
-  const isAll = housemates.length === count;
-  const homes = housemates.map((names, at) => {
-    const whose = at === 0 ? "one lives" : isAll && at === count - 1 ? "the other" : "one";
-    return `${whose} with ${listed(names, "and")}`;
+  const all = Map.groupBy(housemates, (names) => listed(names.toSorted(), "and"));
+  let told = 0;
+  const homes = [...all.values()].map((same, at) => {
+    told += same.length;
+    const isRest = at > 0 && told === count;
+    const some = NUMBERS[same.length] ?? `${same.length}`;
+    const whose = same.length === count ? (count === 2 ? "both" : `all ${some}`) : isRest ? `the other${same.length > 1 ? ` ${some}` : ""}` : some; // prettier-ignore
+    const verb = at > 0 ? "" : same.length > 1 ? " live" : " lives";
+    return `${whose}${verb} with ${listed(same[0]!, "and")}`;
   });
   return `${capitalized(listed(homes, "and"))}.`;
 }
+
+const NUMBERS = ["", "one", "two", "three"];
 
 /** What someone does for a player and where, or who they are when they do nothing. */
 export function personOpening(
@@ -111,7 +118,10 @@ export function personOpening(
   const count = first.reduce((sum, { most }) => sum + most, 0);
 
   const goods = goodsOf(wares);
-  const goals = [...new Set(rides.map(({ to }) => to.name))];
+  // Someone whom nobody ever got to take them along carries no travelers.
+  const sure = rides.filter(({ unconfirmed }) => unconfirmed === null);
+  const goals = [...new Set(sure.map(({ to }) => to.name))];
+  const isRefused = sure.length > 0 && sure.every(({ conditions }) => conditions.length > 0);
   const tasks = [...new Set(quests.map(({ quest }) => `"${quest}"`))];
   const s = count > 1 ? "" : "s";
   // "To Farwatch in Westford" would read as if the one lay in the other.
@@ -204,9 +214,12 @@ export function personOpening(
       shop === undefined ? first : [shop],
     ),
     first: `${known} ${listed([`${main}${there}`, ...others], "and")}${trust}${later && `, but not${later}`}`,
-    others: isLimited
-      ? [`${capitalized(they)} also ${isPlural ? "sell" : "sells"} ${goods}${only}.`]
-      : [],
+    others: [
+      ...(isRefused ? [`At first ${they} ${isPlural ? "refuse" : "refuses"}.`] : []),
+      ...(isLimited
+        ? [`${capitalized(they)} also ${isPlural ? "sell" : "sells"} ${goods}${only}.`]
+        : []),
+    ],
     tellsRace: false,
   };
 }

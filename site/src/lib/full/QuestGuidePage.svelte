@@ -135,7 +135,7 @@
 
 {#snippet kind()}{data.where ? `Quest ${data.where}` : "Quest"}{/snippet}
 {#snippet above()}
-  <Opening pieces={inOne(guide.intro)} />
+  <Opening pieces={inOne(guide.intro)} unconfirmed={data.unconfirmed} />
   <Facts
     facts={guide.glance.map(({ label, pieces }) => ({ label: label ?? "", value: pieces }))}
     isWide

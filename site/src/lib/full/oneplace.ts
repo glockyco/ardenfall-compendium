@@ -25,6 +25,13 @@ function findsOf(
     },
   ];
 }
+const PLAIN = "You find it there";
+/** Several single things that lie in one place. The second one reads like a slip without a word that it is another. */
+function apart(finds: readonly Find[]): Find[] {
+  const [first, ...others] = finds.filter(({ what }) => what === PLAIN);
+  if (others.length === 0) return [...finds];
+  return finds.map((find) => find.what !== PLAIN ? find : { ...find, what: find === first ? "You find one there" : "You find another one there" }); // prettier-ignore
+}
 /** What all finds of a place give together: a sentence after the chance of each, or one chance in place of them. */
 export type Joint = { text: string } | { value: string; unit: string };
 /** The one number of a place whose finds all have the same chance. */
@@ -37,7 +44,7 @@ function evened<T extends SourceRow>(row: T, joint: Joint | null): T {
 /** Several finds in one place, each with its own chance. */
 function placeOf<T extends SourceRow>(rows: readonly T[], joint: Joint | null): T {
   const { many: _, value: __, unit: ___, what: ____, together: _____, isTheft: ______, ...rest } = rows[0]!; // prettier-ignore
-  const own = rows.flatMap(findsOf);
+  const own = apart(rows.flatMap(findsOf));
   // Beside a chance, what is there for sure says so, unless it asks for something first.
   const isMixed = own.some(({ value }) => value);
   const finds = own.map((find) => (isMixed && find.takes.length === 0 ? { value: "Always", ...find } : find)); // prettier-ignore
@@ -67,11 +74,14 @@ function personOf<T extends SourceRow>(rows: readonly T[]): T {
   const isNew = ({ href }: Piece) => href !== undefined && !seen.has(href);
   const lines = others.map(({ what, at = [], ways = [], lines: own, value, unit }) => {
     const price = value ? [{ text: value.endsWith("%") ? `${value} ${unit}` : `Also for ${value} ${unit}` }] : []; // prettier-ignore
-    const parts = [what ? [{ text: what }] : [], at, ...own].map((line) =>
-      // The place stands above already.
-      line
-        .filter((piece) => piece.href === undefined || isNew(piece))
-        .map((piece, index) => (index === 0 ? { ...piece, text: also(piece.text) } : piece)),
+    // The place stands above already. In a sentence, a second link to the same page is only a name.
+    const place = at.filter((piece) => piece.href === undefined || isNew(piece));
+    const said = own.map(
+      (line) =>
+      line.map((piece) => (piece.href === undefined || isNew(piece) ? piece : { text: piece.text })), // prettier-ignore
+    );
+    const parts = [what ? [{ text: what }] : [], place, ...said].map((line) =>
+      line.map((piece, index) => (index === 0 ? { ...piece, text: also(piece.text) } : piece)),
     );
     return joined(
       [price, ...parts, ways.some(isNew) ? ways : []].filter((part) =>

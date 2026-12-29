@@ -422,7 +422,8 @@ export const purposes = [
 ] as const;
 export type Purpose = (typeof purposes)[number];
 export function purposesOf(person: PersonDocument): Purpose[] {
-  const { sells, quests, rides, teaches, services, gives } = person;
+  const { sells, quests, teaches, services, gives } = person;
+  const rides = person.rides.filter(({ unconfirmed }) => !unconfirmed);
   const found: Purpose[] = [
     ...(rides.length + teaches.length > 0 ? (["service"] as const) : []),
     ...(sells.length > 0 ? (["trade"] as const) : []),
@@ -586,14 +587,19 @@ export function personAt(address: string) {
     /** What a quest takes away again, unless it stands above their shop. */
     losses: lossesOf(person),
     rides: rides
-      .filter(({ unconfirmed }) => !unconfirmed)
-      .map(({ to, price }) => ({
+      .map(({ to, price, unconfirmed }) => ({
         name: to.name,
         href: `/places/${to.address}`,
         price,
         look: viewOf(photosOf("place", to.address).scene),
+        unconfirmed: rides.every((ride) => ride.unconfirmed === unconfirmed) ? null : unconfirmed,
       }))
       .toSorted((a, b) => a.price - b.price),
+    /** What holds for every ride: what a player needs first, or why nobody knows whether they are taken along. */
+    rideNotes: (rides[0]?.conditions ?? []).map((condition) => conditionText(condition)),
+    rideDoubt: rides.every((ride) => ride.unconfirmed === rides[0]!.unconfirmed)
+      ? (rides[0]?.unconfirmed ?? null)
+      : null,
     quests: questsOf(person),
     /** What they give away outside of a quest. */
     gifts: [

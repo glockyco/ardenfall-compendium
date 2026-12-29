@@ -210,6 +210,18 @@ interface Beside {
   readonly step: QuestStep;
 }
 
+/** Which steps of a quest are unconfirmed, in the words of the journal. Null when none is. */
+function doubtOf(steps: readonly QuestStep[]): string | null {
+  const doubted = steps.filter(({ unconfirmed }) => unconfirmed !== null);
+  if (doubted.length === 0) return null;
+  const titles = listed(doubted.map(({ title }) => `"${title}"`), "and"); // prettier-ignore
+  const reasons = [...new Set(doubted.map(({ unconfirmed }) => unconfirmed))];
+  const [reason = "", other] = reasons;
+  // Such as how high something lies. A reason that only says so again adds nothing.
+  const more = other === undefined && !/unconfirmed/.test(reason ?? "") ? ` ${reason}` : "";
+  return `The step${doubted.length > 1 ? "s" : ""} ${titles} ${doubted.length > 1 ? "are" : "is"} unconfirmed.${more}`;
+}
+
 class QuestPublisher {
   readonly cut = new Map<string, readonly string[]>();
   /** How the starts of the quests hang on each other, by the address of the quest that starts. */
@@ -261,8 +273,7 @@ class QuestPublisher {
     // Only now has every search of the page run.
     if (ways.cuts.length > 0) return this.#stop(name, ways);
     // The step itself names the reason, such as how high something lies.
-    const isDoubted = steps.some((step) => step.unconfirmed !== null);
-    const doubt = isDoubted ? "One of its steps is unconfirmed." : doubtIn(marks);
+    const doubt = doubtOf(steps) ?? doubtIn(marks);
     const isOpen = steps.some(({ choice }) =>
       choice?.options.some((option) => option.ways.some((way) => way.unconfirmed !== null)),
     );

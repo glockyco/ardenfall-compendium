@@ -81,10 +81,9 @@ export function checkTexts(
     const told = factsOf(guide).flatMap(({ where, value }) =>
       where === "page" ? [plain(value)] : [],
     );
-    for (const result of resultsOf(quest)
-      .map(plain)
-      .filter((one) => !ELSEWHERE.test(one)))
-      if (!told.some((value) => holds(result, value)))
+    const results = [...new Set(resultsOf(quest).map(plain))].filter((one) => !ELSEWHERE.test(one));
+    for (const result of results)
+      if (!told.some((value) => tells(value, result, results)))
         problems.push(
           `${file}: the export says "${result}", and no \`page:\` of the text rests on it`,
         );
@@ -98,6 +97,15 @@ export function checkTexts(
 
 /** The endings of a text say how the quest itself ends, and the site names the achievement. */
 const ELSEWHERE = /^(?:The quest (?:fails|goes on|ends)|You get a Steam achievement)\.$/;
+
+/**
+ * Whether a value stands for this result and no other one. The name of whoever likes a player better for it stands in
+ * many sentences, and "+30 reputation" doesn't say with whom when a quest gives as much with two.
+ */
+const tells = (value: string, result: string, results: readonly string[]): boolean =>
+  holds(result, value) &&
+  (/\d/.test(value) || !/^[+-]?\d/.test(result)) &&
+  (value === result || !/\breputation\b/.test(value) || results.filter((one) => holds(one, value)).length === 1); // prettier-ignore
 
 /** What a player gets, loses or changes in a quest. A text that leaves one out hides what an ending costs. */
 function resultsOf({ rewards, changes, steps, early, afterwards }: QuestDocument): string[] {

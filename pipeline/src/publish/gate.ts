@@ -1,4 +1,4 @@
-import { awayInShort, WAY_THERE } from "../reach/away.ts";
+import { awayInShort, LAST_STEP, WAY_THERE } from "../reach/away.ts";
 import { type Audience, byClass, type Reach } from "../reach/reach.ts";
 import type { Condition } from "./document.ts";
 import { UNNAMED } from "./unnamed.ts";
@@ -41,6 +41,10 @@ export function doubtIn(conditions: readonly Condition[]): string | null {
 /** Whether a doubt is the height or the distance of a spot. */
 export const isDistance = ({ kind, short }: Condition): boolean =>
   kind === "unconfirmed" && short !== PLAIN;
+
+/** Whether a doubt is only about the last metres to a spot, such as how high it lies. */
+export const isAboutSpot = (doubt: Condition): boolean =>
+  isDistance(doubt) || (doubt.kind === "unconfirmed" && doubt.text === LAST_STEP);
 
 /** The same for a whole page. How high one of its spots lies says nothing about the thing itself. */
 export function doubtAbout(conditions: readonly Condition[]): string | null {

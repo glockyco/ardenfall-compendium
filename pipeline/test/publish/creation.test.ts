@@ -4,8 +4,8 @@ import { publishCreation } from "../../src/publish/creation.ts";
 import type { CharacterDocument } from "../../src/publish/document.ts";
 import { rulesRefusals } from "../../src/publish/refusals.ts";
 import type { GameRules } from "../../src/rules/game.ts";
-import { check, quest } from "../snapshot/support.ts";
-import { action, at, COIN, person, PLAYER, publishedSite, reply, talk } from "./support.ts";
+import { check, item, itemRef, quest } from "../snapshot/support.ts";
+import { action, at, COIN, person, placed, PLAYER, publishedSite, reply, talk } from "./support.ts";
 
 const edge = (from: number, to: number, port: string | null = null) => ({ from, to, port });
 const asks = (gameId: string, amount: number): Check =>
@@ -46,6 +46,35 @@ describe("what the points of an attribute or a skill open", () => {
       { stat: "intelligence", points: 7, rewards: [{ ...given, instead: [{ text: "Aim 5" }] }] },
       { stat: "marksman", points: 5, rewards: [{ ...given, instead: [{ text: "Wits 7" }] }] },
     ]);
+  });
+
+  test("a reply has the words that the game puts into it, and asks nothing for what someone else has", () => {
+    const has = check({
+      kind: "item",
+      who: { ...PLAYER!, role: "speaker" },
+      subjects: [itemRef("key")],
+      amount: 1,
+    });
+    const openings = openingsOf({
+      items: [COIN, item("key", { name: "Brass Key" })],
+      placedItems: [placed("key")],
+      people: [bo()],
+      dialogues: [
+        talk(
+          "talk",
+          [
+            {
+              condition: has,
+              replies: [reply("ask", { check: asks("marksman", 5), text: "[0]" })],
+            },
+            { ...pays, entry: false },
+            { actions: [action("storeValue", { name: "[0]", value: "Let me in." })] },
+          ],
+          [edge(1, 2, "ask")],
+        ),
+      ],
+    });
+    expect(openings).toMatchObject([{ rewards: [{ reply: '"Let me in."', also: [] }] }]);
   });
 
   test("a thing that opens has its own name and its place", () => {

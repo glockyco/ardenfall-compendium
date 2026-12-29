@@ -380,7 +380,10 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
       kind: "travel",
       name: first!.who,
       where: first!.from.name,
-      lines: [`Takes you to ${and(rides.map(({ to }) => to.name))}.`],
+      lines: [
+        `Takes you to ${and(rides.map(({ to }) => to.name))}.`,
+        ...first!.conditions.map(({ text }) => text),
+      ],
       at: [first!.spot],
       ...about(first!.page),
       ...(doubts.every(Boolean) ? { unconfirmed: doubts[0]! } : {}),

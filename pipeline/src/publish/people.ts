@@ -376,7 +376,7 @@ class CastPublisher {
     const rides = this.places.documents
       .flatMap((place) => place.rides)
       .filter(({ page }) => page !== null && keyOf(page) === keyOf(link))
-      .map(({ to, price, unconfirmed }) => ({ to, price, unconfirmed }));
+      .map(({ to, price, conditions, unconfirmed }) => ({ to, price, conditions, unconfirmed }));
     return [...new Map(rides.map((ride) => [JSON.stringify(ride), ride])).values()];
   }
 

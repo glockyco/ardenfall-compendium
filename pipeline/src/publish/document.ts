@@ -554,6 +554,8 @@ export interface Ride {
   readonly page: CastLink | null;
   readonly spot: Spot;
   readonly price: number;
+  /** What a player needs before they are taken along. */
+  readonly conditions: readonly Condition[];
   /** Why we don't know whether a player can take it. Null when they can. */
   readonly unconfirmed: string | null;
 }
@@ -778,6 +780,7 @@ export interface PersonDocument extends CastDocument {
   readonly rides: readonly {
     readonly to: PlaceLink;
     readonly price: number;
+    readonly conditions: readonly Condition[];
     readonly unconfirmed: string | null;
   }[];
   /** The quests that start with them. */

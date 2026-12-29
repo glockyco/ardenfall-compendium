@@ -20,6 +20,13 @@ type Deed =
       readonly title: string;
     }
   | {
+      /** So many of some people or creatures. */
+      readonly kind: "kill";
+      readonly quest: null;
+      readonly who: readonly string[];
+      readonly count: number;
+    }
+  | {
       readonly kind: "talk";
       readonly quest: Quest | null;
       /** Null for an object without a name. */
@@ -53,7 +60,8 @@ const MANY = 12;
 /** Of two things that both have to be done, the later one says more. */
 const rankOf = (deed: Deed): number => {
   if (deed.kind === "talk") return deed.reply === null ? 2 : 3;
-  return { start: 1, step: 4, end: 5, failure: 5 }[deed.kind];
+  // Whoever has to be killed is worth a word only where nothing else tells what to do.
+  return { kill: 0, start: 1, step: 4, end: 5, failure: 5 }[deed.kind];
 };
 
 /**
@@ -151,9 +159,24 @@ export class Moments {
       case "questEvent":
       case "questPhase":
         return this.#ofSetters(check, seen);
+      case "dead":
+        return this.#ofKill(check);
       default:
         return NOTHING;
     }
+  }
+
+  /** The people of an object of a quest, which a check counts when it asks for fewer than all of them. */
+  #ofKill({ who, amount, comparison }: Check): Ways {
+    if (who?.role !== "questObject" || amount === null || comparison !== "GreaterOrEqualTo") return NOTHING; // prettier-ignore
+    const object = this.quest(who.quest?.id)[0]?.objects.find(({ number }) => number === who.questObject); // prettier-ignore
+    const names = (object?.people ?? []).map(({ id }) => {
+      const facts = this.loaded.rows.person.get(id)?.facts;
+      return facts === undefined || facts.randomName ? null : shownText(facts.name);
+    });
+    const known = names.filter((name) => name !== null);
+    if (known.length === 0 || known.length < names.length) return NOTHING;
+    return [[{ kind: "kill", quest: null, who: [...new Set(known)].sort(), count: amount }]];
   }
 
   #ofSetters(check: Check, seen: ReadonlySet<string>): Ways | null {
@@ -293,7 +316,13 @@ const keyOfDeed = (one: Deed): string =>
   JSON.stringify([
     one.kind,
     one.quest?.id,
-    one.kind === "step" ? one.title : one.kind === "talk" ? [one.who, one.reply] : null,
+    one.kind === "step"
+      ? one.title
+      : one.kind === "talk"
+        ? [one.who, one.reply]
+        : one.kind === "kill"
+          ? [one.who, one.count]
+          : null,
   ]);
 
 /** Several ways of which one is enough. */

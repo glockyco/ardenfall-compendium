@@ -28,7 +28,8 @@ describe("the first sentence of a person", () => {
     rides: [],
   };
   const starts = (quest: string) => ({ quest, where: "Westford" });
-  const to = (name: string) => ({ to: { name } }) as unknown as Services["rides"][number];
+  const to = (name: string) =>
+    ({ to: { name }, conditions: [], unconfirmed: null }) as unknown as Services["rides"][number];
   const says = (services: Partial<Services>, places = ann.places) =>
     textOfOpening(personOpening({ ...ann, places }, NOBODY, { ...nothing, ...services }));
 
@@ -86,6 +87,9 @@ describe("the first sentence of a person", () => {
     );
     expect(guards(3, [["Ann"], ["Ben"]])).toBe(
       "3 people in Westford are just called Dock Guard. One lives with Ann and one with Ben.",
+    );
+    expect(guards(2, [["Ann"], ["Ann"]])).toBe(
+      "Two people in Westford are just called Dock Guard. Both live with Ann.",
     );
     expect(guards(9)).toBe("9 people in Westford are just called Dock Guard.");
   });

@@ -5,7 +5,7 @@ import { BODY, Ground, type Part } from "./ground.ts";
 import { type Cut, type Reach, reachable, unavailable, unconfirmed } from "./reach.ts";
 import { all, cut, type Need, NOTHING, type Reading } from "./solver.ts";
 import type { WayThere } from "./plays.ts";
-import { type Block, isBetween, isUnder, type Point } from "./shapes.ts";
+import { type Block, isBetween, isUnder, type Point, uprightBlock } from "./shapes.ts";
 
 /** A way that something other than walking opens: a door, a ride or a step of a quest. */
 interface Passage {
@@ -122,6 +122,8 @@ interface Spot {
  */
 /** This far from any ground, a thing belongs to nothing that a player could get to. In metres. */
 const NOWHERE = 30;
+/** So far around a point of an area, `ObjectInteractionPackage.GoToRandomPointInLocation` looks for ground. In metres. */
+const SAMPLED = 5;
 
 export class PlayableArea {
   readonly #levels = new Map<string, Level>();
@@ -543,6 +545,12 @@ export class PlayableArea {
     return level.ground.shapeOf(parts);
   }
 
+  /** All ground of a map around some spots, whether or not a player gets there. */
+  *groundNear(mapId: string, spots: Iterable<Point>, far: number): Iterable<readonly Point[]> {
+    const level = this.#levels.get(mapId);
+    if (level !== undefined) for (const spot of spots) yield* level.ground.piecesNear(spot, far);
+  }
+
   /** The ground below some spots to which no certain way leads, each connected part with its pieces. */
   groundUnder(mapId: string, spots: readonly Point[]): (readonly Point[])[][] {
     const level = this.#levels.get(mapId);
@@ -551,6 +559,23 @@ export class PlayableArea {
     return [...parts]
       .filter((part) => level.ways.get(part) !== "proven")
       .map((part) => [...level.ground.shapeOf([part])]);
+  }
+
+  /**
+   * Whether someone of the game can walk from a spot into an area of the same map. They only use the mesh, so they
+   * neither jump nor swim. Null when one of the two has no ground that tells.
+   */
+  canWalkTo(from: Position, { position, radius, width, depth }: AreaShape): boolean | null {
+    const level = this.#levels.get(from.map.id);
+    const start = level?.ground.under(from) ?? null;
+    if (level === undefined || start === null || position.map.id !== from.map.id) return null;
+    const half =
+      radius ?? Math.hypot(width?.x ?? 0, width?.z ?? 0, depth?.x ?? 0, depth?.z ?? 0) / 2;
+    const size = 2 * (half + SAMPLED);
+    const parts = level.ground.within(uprightBlock(position, size, size));
+    if (parts.size === 0) return null;
+    const walked = level.ground.walkedFrom(start);
+    return [...parts].some((part) => walked.has(part));
   }
 
   /** Whether a player walks at a point for certain, or it only has ground, or not even that. */

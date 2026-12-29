@@ -442,6 +442,7 @@ export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
       page: castLink("from"),
       spot,
       price: value,
+      conditions: list(condition),
       unconfirmed: doubt,
     } as const),
   ),
@@ -587,7 +588,14 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
       upTo: term,
     } as const),
   ),
-  rides: list(fields({ to: placeLink("leadsTo"), price: value, unconfirmed: doubt } as const)),
+  rides: list(
+    fields({
+      to: placeLink("leadsTo"),
+      price: value,
+      conditions: list(condition),
+      unconfirmed: doubt,
+    } as const),
+  ),
   quests: list(fields({ quest: text("quest"), conditions: list(condition) } as const)),
   canBePickpocketed: value,
   carries: castItems,

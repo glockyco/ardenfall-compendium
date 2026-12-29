@@ -23,8 +23,8 @@ import { bodyOf } from "./nameless.ts";
 import type { Moments, Way } from "./moments.ts";
 import type { World } from "./world.ts";
 import { needsOf, type Step, type Story, stepsOf } from "./stories.ts";
-import { headOf, listed, shownText } from "./text.ts";
-import { type Ask, needCondition, textOf } from "./asks.ts";
+import { headOf, listed, shownText, withArticle } from "./text.ts";
+import { type Ask, eitherOf, needCondition, textOf } from "./asks.ts";
 import { UNNAMED } from "./unnamed.ts";
 
 export const THEFT: Condition = {
@@ -189,7 +189,11 @@ export function until(ways: readonly Way[], nameOf: QuestNames): Until | null {
     clauses.push(listed(parts.flatMap((part) => part?.text ?? []), "and")); // prettier-ignore
     names.push(...way.flatMap(({ quest }) => nameOf(quest) ?? []));
   }
-  const plain = told.filter((way) => !isMixed(way));
+  const kills = told
+    .filter((way) => !isMixed(way))
+    .flatMap((way) => way.flatMap((deed) => (deed.kind === "kill" ? [deed] : [])));
+  for (const { who, count } of kills) clauses.push(`you've killed ${killedOf(who, count)}`);
+  const plain = told.filter((way) => !isMixed(way) && way.every(({ kind }) => kind !== "kill"));
   for (const [quest, own] of Map.groupBy(plain, (way) => way.at(-1)?.quest ?? null)) {
     const name = nameOf(quest);
     if (name !== null) names.push(name);
@@ -203,8 +207,13 @@ export function until(ways: readonly Way[], nameOf: QuestNames): Until | null {
     }
   }
   if (clauses.length === 0) return null;
+  const [kill] = kills;
   const short =
-    names.length === 0 ? "After a conversation" : `Quest: ${[...new Set(names)].join(", ")}`;
+    names.length > 0
+      ? `Quest: ${[...new Set(names)].join(", ")}`
+      : kill === undefined
+        ? "After a conversation"
+        : `After you kill ${killedOf(kill.who, kill.count)}`;
   const text = listed(clauses, "or");
   const talks = told.flat().flatMap((deed) => (deed.kind === "talk" ? (deed.who ?? []) : []));
   return {
@@ -215,6 +224,14 @@ export function until(ways: readonly Way[], nameOf: QuestNames): Until | null {
     people: [...new Set(talks)].filter((name) => text.includes(name)),
   };
 }
+
+/** Such as `5 Marsh Rats` or `any 5 of the Bandits and their Dogs`. */
+const killedOf = (who: readonly string[], count: number): string =>
+  who.length === 1
+    ? count === 1
+      ? withArticle(who[0]!)
+      : `${count} ${who[0]}s`
+    : `${count} of the ${listed(who.map((name) => `${name}s`), "and")}`; // prettier-ignore
 
 const STATES = { start: "has started", end: "is over", failure: "has failed" } as const;
 const VERBS = { start: "started it", end: "completed it", failure: "failed it" } as const;
@@ -342,6 +359,69 @@ export function offerConditions(
     ],
     when,
   };
+}
+
+/**
+ * The same for a step to which a conversation gets by several branches, such as a merchant whom a player persuades or
+ * helps first. `offerConditions` only sees what every way asks for.
+ */
+export function offerWays(
+  loaded: LoadedSnapshot,
+  link: (itemId: string) => Link | null,
+  world: World,
+  step: Pick<Step, "story" | "nodeId" | "action">,
+): Condition[] | null {
+  const { story, nodeId } = step;
+  const ways = routesTo(withoutNever(story.graph), nodeId).flatMap((graph) => {
+    const offer = offerConditions(loaded, link, world, { ...step, story: { ...story, graph } });
+    return offer === null ? [] : [[...offer.asks, ...offer.when]];
+  });
+  // What a player may have already comes before what they have to do.
+  const isDone = (way: readonly Condition[]) => Number(way.some(({ kind }) => kind !== "needs"));
+  ways.sort((a, b) => isDone(a) - isDone(b));
+  const [first] = ways;
+  if (first === undefined) return null;
+  if (ways.some(({ length }) => length === 0)) return [];
+  const own = [...new Map(ways.map((way) => [JSON.stringify(way), way])).values()];
+  return own.length === 1 ? first : [eitherOf(own)];
+}
+
+/** A conversation without the replies that nobody ever gets to say. */
+function withoutNever(graph: Graph): Graph {
+  const isNever = (check: Check | null) => check?.kind === "never" && !check.negated;
+  const shut = new Set(
+    graph.nodes.flatMap(({ id, condition, replies }) => {
+      const closed = replies.filter((reply) => isNever(reply.condition));
+      const isOpen = (port: string) => replies.some((reply) => reply.port === port && !closed.includes(reply)); // prettier-ignore
+      const ports = isNever(condition) ? null : closed.flatMap(({ port }) => (port === null || isOpen(port) ? [] : [port])); // prettier-ignore
+      return graph.edges.filter(({ from, port }) => from === id && (ports === null || (port !== null && ports.includes(port)))); // prettier-ignore
+    }),
+  );
+  return { ...graph, edges: graph.edges.filter((edge) => !shut.has(edge)) };
+}
+
+/** One conversation for each choice of branches by which it gets to a node. */
+function routesTo(graph: Graph, nodeId: number): Graph[] {
+  const leads = (from: number, port: string | null): boolean => {
+    const seen = new Set([from]);
+    const open = graph.edges.filter((edge) => edge.from === from && edge.port === port);
+    for (const { to } of open) {
+      if (to === nodeId) return true;
+      if (seen.has(to)) continue;
+      seen.add(to);
+      open.push(...graph.edges.filter((edge) => edge.from === to));
+    }
+    return false;
+  };
+  for (const { id, branches } of graph.nodes) {
+    const ports = [...new Set(branches.map(({ port }) => port))].filter((port) => leads(id, port));
+    if (id === nodeId || ports.length < 2) continue;
+    return ports.flatMap(
+      (port) =>
+      routesTo({ ...graph, edges: graph.edges.filter((edge) => edge.from !== id || edge.port === port) }, nodeId), // prettier-ignore
+    );
+  }
+  return [graph];
 }
 
 /** A clause for a sentence that has named the quest already. */

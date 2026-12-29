@@ -21,7 +21,7 @@ Someone is stealing the offerings from Shrine Maiden Noriko's shrine in Akaga. F
 - **Guro dies**
   - Needs: you have to kill him <!-- talk 6385 #34: Guro was the one taking the offerings. -->
 
-You always get 50 Diyuul, 100 XP and +30 reputation with Akaga. <!-- page: 50 Diyuul --> <!-- page: 100 XP --> <!-- page: +30 reputation -->
+You always get 50 Diyuul, 100 XP and +30 reputation with Akaga and with Shrine Maiden Noriko. <!-- page: 50 Diyuul --> <!-- page: 100 XP --> <!-- page: +30 reputation with Akaga --> <!-- page: +30 reputation with Shrine Maiden Noriko -->
 
 ## Way
 

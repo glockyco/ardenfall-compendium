@@ -2,6 +2,7 @@ import type {
   CharacterFacts,
   Check,
   Faction,
+  Graph,
   Position,
   Quest,
   Ref,
@@ -27,7 +28,7 @@ import { counted, percent, shownText, slug, withArticle } from "./text.ts";
 import { chanceEachDay, TRY_AGAIN } from "./daily.ts";
 import { strangerOf } from "./nameless.ts";
 import { isRole } from "./roles.ts";
-import { pronounsOf } from "./pronouns.ts";
+import { pronounsOf, toldGender } from "./pronouns.ts";
 import type { World } from "./world.ts";
 import { UNNAMED } from "./unnamed.ts";
 
@@ -65,6 +66,8 @@ export class Cast {
   readonly people = new Map<string, Appearance>();
   readonly appearances: readonly Appearance[];
   readonly #enemies: ReadonlySet<string>;
+  /** By the id of a person, the conversations that nobody else has. */
+  readonly #talks = new Map<string, Graph[]>();
   readonly #pages: Readonly<Record<CastLink["kind"], ReadonlyMap<string, CastPage>>>;
 
   constructor(
@@ -72,6 +75,13 @@ export class Cast {
     private readonly world: World,
   ) {
     this.#enemies = enemiesOf(loaded.snapshot.factions);
+    for (const [id, holders] of world.chain.holders) {
+      const people = new Set(holders.map(({ figure }) => figure?.origin.kind === "person" ? figure.origin.id : null)); // prettier-ignore
+      const [person] = people;
+      const graph = loaded.rows.dialogue.get(id)?.graph;
+      if (people.size === 1 && person != null && graph !== undefined)
+        this.#talks.set(person, [...(this.#talks.get(person) ?? []), graph]);
+    }
     const others: Appearance[] = [];
     const moved: Appearance[] = [];
     for (const figure of world.chain.figures) {
@@ -174,7 +184,9 @@ export class Cast {
     );
     if (!isSaid) return null;
     const { name } = this.world.place(person.position);
-    const them = pronounsOf(person.facts.gender).object;
+    const them = pronounsOf(
+      toldGender(person.facts.gender, this.#talks.get(personId) ?? []),
+    ).object;
     const moment = { relation: "after", clause: `you talk to ${them} ${atPlace(name)}` } as const;
     return momentCondition("later", moment, null, {
       ...UNNAMED,
@@ -182,8 +194,14 @@ export class Cast {
     });
   }
 
+  #genderOf({ origin, facts }: Figure): string | null {
+    const own = origin.kind === "person" ? (this.#talks.get(origin.id) ?? []) : [];
+    return toldGender(facts.gender, own);
+  }
+
   #appearance(figure: Figure, conditions: readonly Condition[]): Appearance {
-    const { facts, position, level, carries, presence, shop } = figure;
+    const { position, level, carries, presence, shop } = figure;
+    const facts = { ...figure.facts, gender: this.#genderOf(figure) };
     return {
       figure,
       name: nameOfCharacter(this.loaded.rows, facts),

@@ -9,7 +9,7 @@ Chasa from Bisawa needs a glowing jellyfish as an offering to the sea spirits. <
 ## Endings
 
 - **A Gift to the Sea** <!-- id: a-gift-to-the-sea -->
-  - You get: 100 XP and +30 reputation with Bisawa and with Chasa <!-- page: +30 reputation with Chasa --> <!-- page: 100 XP --> <!-- page: +30 reputation -->
+  - You get: 100 XP and +30 reputation with Bisawa and with Chasa <!-- page: +30 reputation with Chasa --> <!-- page: 100 XP --> <!-- page: +30 reputation with Bisawa -->
   - Chasa: lets you sleep in her house for free <!-- page: Chasa lets you sleep for free. -->
 - **A Salty Snack** <!-- id: a-salty-snack -->
   - You get: 50 XP, and the quest fails <!-- talk 7294 #4: setQuestState A Lantern for the Sea failed --> <!-- page: 50 XP -->

@@ -89,6 +89,7 @@
         "z": -1080
       },
       "price": 12,
+      "conditions": [],
       "unconfirmed": null,
       "page": {
         "kind": "person",

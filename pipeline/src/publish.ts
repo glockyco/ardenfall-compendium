@@ -13,6 +13,9 @@ import { publishCreation } from "./publish/creation.ts";
 import { mapRefusals, refusals, type RuleDocuments, rulesRefusals } from "./publish/refusals.ts";
 import { replaceDocuments } from "./publish/replace.ts";
 import { staleMeetings } from "./publish/days.ts";
+import type { Spot } from "./publish/document.ts";
+import { marksIn } from "./publish/gate.ts";
+import type { PublishedPlaces } from "./publish/places.ts";
 import { publishStates } from "./publish/states.ts";
 import { publishSite } from "./publish/site.ts";
 import { type Thing, thingsOf } from "./publish/things.ts";
@@ -91,7 +94,7 @@ async function main(): Promise<number> {
     for (const [name, document] of Object.entries(single))
       if (document !== null) await writeJson(join(into, `${name}.json`), document);
     if (things !== null) await writeFile(join(into, "things.json"), linesOf(things));
-    const map = await publishMap(loaded, items.evidence, capture, into);
+    const map = await publishMap(loaded, items.evidence, doubtedSpots(places), capture, into);
     const interiors = await publishInteriors(
       loaded,
       items.evidence,
@@ -135,6 +138,14 @@ async function main(): Promise<number> {
   process.stdout.write(`${lines.join("\n")}\n`);
   return 0;
 }
+
+/** Where a page marks something as unconfirmed. */
+const doubtedSpots = ({ documents }: PublishedPlaces): Spot[] =>
+  documents.flatMap(({ people, creatures, quests, shops, finds, plants, containers }) =>
+    [people, creatures, quests, shops, finds, plants, containers].flatMap((rows) =>
+      rows.flatMap(({ conditions, spots }) => (marksIn(conditions).length > 0 ? spots : [])),
+    ),
+  );
 
 /** One line for each, so that a comparison of two versions names the things. */
 const linesOf = (things: readonly Thing[]): string =>

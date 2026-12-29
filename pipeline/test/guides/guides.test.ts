@@ -167,6 +167,15 @@ describe("what a quest gives and changes", () => {
     ]);
   });
 
+  test("isn't told by the name of whoever it is about", () => {
+    const whose = site.quests.documents.map((one) => ({
+      ...one,
+      changes: [{ text: "+50 reputation with Old Ada", quest: null, pages: [], about: null }],
+    }));
+    const kind = { ...site, quests: { ...site.quests, documents: whose } };
+    expect(problemsWith("<!-- page: Old Ada -->", kind)).toHaveLength(1);
+  });
+
   test("is told when a sentence rests on it", () => {
     expect(problemsWith(`<!-- page: ${text} -->`, costly)).toEqual([]);
   });

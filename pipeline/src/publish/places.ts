@@ -9,6 +9,7 @@ import {
   isBehindDoor,
   isCrimeToOpen,
   lockConditions,
+  offerWays,
   theftOf,
 } from "./conditions.ts";
 import type {
@@ -42,7 +43,8 @@ import type { SourceContext } from "./sources.ts";
 import { startsOf } from "./starts.ts";
 import { stepsOf } from "./stories.ts";
 import { atPlace } from "./at-place.ts";
-import { counted, listed, shownText, uncapitalized } from "./text.ts";
+import { pronounsOf } from "./pronouns.ts";
+import { capitalized, counted, listed, shownText, uncapitalized } from "./text.ts";
 import { versionName } from "./version-name.ts";
 import type { PlacePage, ShownCrossing, World } from "./world.ts";
 import { reasonsFor } from "./worthwhile.ts";
@@ -505,29 +507,36 @@ class PlacePublisher {
   }
 
   #rides(): void {
-    const { loaded, stories, cast, world } = this.context;
-    const talking = stepsOf(stories)
-      .filter(({ action }) => action.kind === "openTravel")
-      .flatMap(({ speakers }) => speakers ?? []);
+    const { loaded, stories, cast, world, link } = this.context;
+    const steps = stepsOf(stories).filter(({ action }) => action.kind === "openTravel");
     for (const appearance of cast.appearances) {
-      const { name, position, facts, conditions } = appearance;
-      if (!talking.some((speaker) => speaker.position === position && speaker.name === name))
-        continue;
+      const { name, position, facts, conditions, figure } = appearance;
+      if (facts.travelRoutes.length === 0) continue;
+      const offers = steps
+        .filter(({ speakers }) => speakers?.some((speaker) => speaker.figure === figure))
+        .flatMap((step) => {
+          const needed = offerWays(loaded, link, world, step);
+          return needed === null ? [] : [{ needed, isDoubted: step.marks.length > 0 }];
+        })
+        .sort((a, b) => Number(a.isDoubted) - Number(b.isDoubted) || a.needed.length - b.needed.length); // prettier-ignore
+      const [offer] = offers;
+      if (offer === undefined) continue;
       const from = this.#link(position);
-      const who = facts.randomName ? strangerOf(null) : name;
+      const { subject, isPlural } = pronounsOf(facts.gender);
+      const refusal = `${capitalized(subject)} ${isPlural ? "turn" : "turns"} every traveler away, and no way to change that is known.`; // prettier-ignore
       for (const { place: ref, cost } of facts.travelRoutes) {
         const place = loaded.rows.place.get(ref.id);
         const to = place === undefined ? null : world.linkOf(place);
         if (to === null) continue;
-        const unconfirmed = doubtIn(conditions) ?? to.unconfirmed;
         const ride: Ride = {
           from,
           to: to.link,
-          who,
+          who: facts.randomName ? strangerOf(null) : name,
           page: pageOf(this.context, appearance),
           spot: world.spot(position),
           price: cost,
-          unconfirmed,
+          conditions: offer.isDoubted ? [] : offer.needed,
+          unconfirmed: doubtIn(conditions) ?? (offer.isDoubted ? refusal : to.unconfirmed),
         };
         for (const address of new Set([from.address, to.link.address]))
           this.#of(address).rides.push(ride);

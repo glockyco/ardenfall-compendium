@@ -134,7 +134,11 @@ export function dayOf(
  * their routines take them there. Work counts first, because that is when they trade, and then the morning. Null for
  * someone without a routine that names a place by day, and for someone whom a quest keeps where they are.
  */
-export function byDay(routines: readonly Routine[]): Position | null {
+export function byDay(
+  routines: readonly Routine[],
+  /** Whether they can walk into the area of a routine. Whoever can't stays where they start. */
+  isReached: (area: AreaShape) => boolean,
+): Position | null {
   if (routines.some(({ onAtStart, name, during }) => onAtStart && name !== null && during === null))
     return null;
   const own = routines.filter(canRun);
@@ -142,7 +146,8 @@ export function byDay(routines: readonly Routine[]): Position | null {
     .filter(({ from, to }) => to > MORNING && from < EVENING)
     .flatMap(({ from }) => own.find(({ during }) => during === null || covers(during, from)) ?? []);
   const part = parts.find(({ activity }) => activity === "Working") ?? parts[0];
-  return part === undefined ? null : placeOf(part);
+  const area = part?.place?.shape;
+  return part === undefined || (area && !isReached(area)) ? null : placeOf(part);
 }
 
 /** The middle of the area of a routine, or the first of its waypoints. */
@@ -179,6 +184,21 @@ function partOf(
   shown: ReadonlySet<string>,
   objects: readonly UsableObject[],
 ): Omit<DayPart, "from" | "to"> {
+  const area = routine.place?.shape;
+  // `ObjectInteractionPackage.GoToRandomPointInLocation` lets someone stand still whom no way leads into the area.
+  if (area && world.canWalkTo(start, area) === false) {
+    const isShown = isOnGround(world, start, 0) && shown.has(world.link(start).address);
+    const [act, doing] = WITH.tag_idle!;
+    return {
+      act,
+      doing,
+      isAtHome: false,
+      place: isShown ? world.link(start) : null,
+      spot: isShown ? world.ground(start) : null,
+      ground: null,
+      round: [],
+    };
+  }
   const at = placeOf(routine) ?? start;
   const seats = seatsOf(routine, objects);
   // Of several, someone takes any that is free.

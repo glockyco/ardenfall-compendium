@@ -15,7 +15,7 @@ export const WAY_IN = "The way in is unconfirmed.";
 export const WAY_THERE = "The way there is unconfirmed.";
 const THIS_PART = "The way to this part is unconfirmed.";
 /** Even a step or a small jump keeps its mark, because in the running game some of them led nowhere. */
-const LAST_STEP = "The last few steps to it are unconfirmed.";
+export const LAST_STEP = "The last few steps to it are unconfirmed.";
 
 /** Why it isn't certain that a player gets to a spot, in words that help to find it. */
 export function awayGap(away: Away | null): string {

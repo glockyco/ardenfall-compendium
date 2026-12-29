@@ -76,6 +76,7 @@
         "address": "quaggy-end"
       },
       "price": 12,
+      "conditions": [],
       "unconfirmed": null
     }
   ],

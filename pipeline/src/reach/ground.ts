@@ -278,6 +278,14 @@ export class Ground {
     return this.#borders.get(part) ?? [];
   }
 
+  /** The part with everything that anyone walks to from it, through any area and any door. */
+  walkedFrom(part: Part): ReadonlySet<Part> {
+    // A set also visits what is added while it is walked.
+    const seen = new Set([part]);
+    for (const at of seen) for (const to of this.bordersOf(at)) seen.add(to);
+    return seen;
+  }
+
   /** The ways over a gap or an edge from here that the export found clear. */
   testedFrom(part: Part): Iterable<Tested> {
     return this.#tested.get(part) ?? [];
@@ -444,6 +452,16 @@ export class Ground {
         shapes.flatMap(surfaceOf).flatMap((point) => this.#within(point, LOOK, MESH_ENDS)),
       ),
     ];
+  }
+
+  /** Every piece that comes this close to a spot, seen from above, for the map. */
+  piecesNear({ x, z }: Point, far: number): (readonly Point[])[] {
+    const found = new Set<number>();
+    this.#tiles.around(x, z, far, (piece) => {
+      const point = this.#nearest(piece, x, z);
+      if (Math.hypot(point.x - x, point.z - z) <= far) found.add(piece);
+    });
+    return [...found].map((piece) => this.#points(piece));
   }
 
   /** The parts with ground under the outline of a block, whatever its height. */

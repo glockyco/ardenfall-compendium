@@ -45,7 +45,7 @@ const isAddress = (value: unknown): boolean =>
 
 const INTERNAL: readonly (readonly [RegExp, string])[] = [
   [/_/, "an underscore"],
-  [/\{[^}]*\}/, "a place that nothing filled"],
+  [/\{[^}]*\}|\[\d+\]/, "a place that nothing filled"],
   [/<\/?[a-z]/i, "markup"],
   [/[0-9a-f]{12,}|\.11400000/i, "an id"],
   [/\b(?:undefined|null|NaN)\b/, "a missing value"],

@@ -25,6 +25,7 @@ import {
   check,
   entry,
   facts,
+  floors,
   group,
   item,
   itemRef,
@@ -160,6 +161,35 @@ describe("creatures", () => {
     expect(page(12, 5, 20)).toBe(
       "Weapon hits of 12 to 20 damage and spells of 5 damage lose half to its defense, depending on its level. Stronger ones lose less.",
     );
+  });
+
+  test("a weakness against a kind of weapon goes by the names of its weapons", () => {
+    const blade = (id: string, name: string, parent: string) =>
+      item(id, { name, parent: itemRef(parent) });
+    const { forms } = creature({
+      items: [
+        item("base", { name: "Base", hidden: true }),
+        blade("a", "Iron Dagger", "base"),
+        blade("b", "Bone Dagger", "base"),
+        blade("c", "Old Friend", "base"),
+      ],
+      placedItems: ["a", "b", "c"].map((id) => placed(id)),
+      characters: [
+        wolf("young", {
+          resistances: [
+            {
+              damageType: null,
+              damageForm: null,
+              origin: null,
+              onlyAgainst: { only: [itemRef("base")] },
+              amount: -0.25,
+            },
+          ],
+        }),
+      ],
+      spawners: [bringing("a", "young", 1)],
+    });
+    expect(forms[0]?.resistances).toEqual([{ against: "Daggers", share: -0.25 }]);
   });
 
   test("two forms at one level are told apart", () => {
@@ -1185,6 +1215,15 @@ describe("the day of a person", () => {
       expect(spotWith(shift, rest(3, 6, 12), bed, wander)).toEqual([4]);
       const nights = away(4, { activity: "Working", during: { from: 20, to: 4 } });
       expect(spotWith(nights, rest(3, 6, 20), wander)).toEqual([3]);
+    });
+
+    test("stays the first one when no ground leads to where they would work", () => {
+      const far = away(400, { activity: "Working", during: null });
+      const grounds = [floors("outside", [-50, -50, 50, 50], [390, -10, 410, 10])];
+      const ann = { ...person("ann", "Ann Example"), routines: [far, wander] };
+      const { places, day } = personPage({ people: [ann], grounds }, "ann-example")!;
+      expect(places.flatMap(({ spots }) => spots.map(({ x }) => x))).toEqual([0]);
+      expect(day?.parts).toMatchObject([{ from: 0, to: 24, spot: { x: 0 }, ground: null }]);
     });
 
     test("stays the first one while a quest keeps them there", () => {

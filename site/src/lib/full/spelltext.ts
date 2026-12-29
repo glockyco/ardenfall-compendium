@@ -41,6 +41,10 @@ const wholes: [RegExp, (near: string, ...found: string[]) => string][] = [
     pattern("Raises the relationship of the target by # for # seconds?"),
     (near) => `${capitalized(near)} likes you more`,
   ],
+  [
+    pattern("Destroys targeted dead body to add # seconds? to necromanced companion lifetime"),
+    () => "Destroys a dead body, and the one that you raised stays longer",
+  ],
   [pattern("Makes the target run away for # seconds?"), (near) => `Makes ${near} run away`],
   [pattern("Flings you in targeted direction"), () => "Flings you where you aim"],
   [
@@ -161,7 +165,8 @@ export function spellText(effects: readonly string[], creature?: string): string
     )
     .filter((part) => !(isKnown || lead) || (harm !== null && !lead) || /\d/.test(part))
     .filter((part) => !(isKnown && /^Creates an? /.test(part)))
-    .map(plain);
+    // A number that follows the character comes as a range, whose ends are the same for a single version.
+    .map((part) => plain(part.replace(/([\d.]+) to \1(?![\d.]*\d)/g, "$1")));
   if (lead) sentences.unshift(lead);
   if (harm) {
     const before = sentences.shift() ?? says.shift();
