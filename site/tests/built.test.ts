@@ -53,9 +53,9 @@ test("the public site shows nothing of other documents, and the check would noti
     await rm(join(beta, "quests"), { recursive: true, force: true });
     const check = (site: string, words: string[] = []) => leaks(site, beta, demo, words);
     const release = JSON.parse(await readFile(join(beta, "release.json"), "utf8"));
-    expect(check(publicSite)).rejects.toThrow("comes from another build");
+    await expect(check(publicSite)).rejects.toThrow("comes from another build");
     await writeFile(join(beta, "release.json"), JSON.stringify({ ...release, build: ACCEPTED_BUILD })); // prettier-ignore
-    expect(check(publicSite)).rejects.toThrow("has no quests");
+    await expect(check(publicSite)).rejects.toThrow("has no quests");
     // A faction and a quest that no other document names.
     await mkdir(join(beta, "quests"));
     await writeFile(join(beta, "factions/wibble-guild.json"), '{ "name": "Wibble Guild" }');

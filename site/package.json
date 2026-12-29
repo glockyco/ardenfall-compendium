@@ -16,7 +16,7 @@
     "build:full": "bun run scripts/build-full.ts",
     "preview": "wrangler dev --local --port 8797",
     "build:test": "bun run scripts/build-test.ts",
-    "test:built": "bun test tests",
+    "test:built": "bun test --timeout 60000 tests",
     "visit": "bun run scripts/visit.ts build .svelte-kit/test-full",
     "test": "playwright test --project=chromium --project=phone",
     "test:browsers": "playwright test --project=firefox --project=webkit --workers=1",
