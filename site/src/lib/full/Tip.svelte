@@ -42,7 +42,6 @@
     </dl>
   {/if}
   {#if tip.whom}<p class="soft">{tip.whom}</p>{/if}
-  {#if tip.way}<p class="way"><span class="soft">Where to get it:</span> {kept(tip.way)}</p>{/if}
 </div>
 
 <style>
@@ -94,9 +93,5 @@
   }
   .none {
     font-weight: 400;
-  }
-  .way {
-    padding-top: var(--space-2);
-    border-top: 1px solid var(--line);
   }
 </style>

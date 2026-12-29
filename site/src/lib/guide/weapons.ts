@@ -85,7 +85,7 @@ export const weaponTexts = (n: WeaponNumbers) => [
   {
     id: "daggers",
     title: "Daggers",
-    text: `You dash up to 2 m forward with a heavy attack, and the enemy bleeds with a chance of ${n.daggerBleeds}. The game says that daggers are best for attacks from hiding and stun the enemy. In the Demo, they never stun, and like every melee weapon they deal ${n.stealth} times the damage from hiding.`,
+    text: `You dash up to 2 m forward with a heavy attack, and the enemy bleeds with a chance of ${n.daggerBleeds}. In the Demo, they never stun, and from hiding they deal ${n.stealth} times the damage, like every melee weapon. The game says otherwise.`,
   },
   {
     id: "katanas",

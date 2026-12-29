@@ -18,6 +18,7 @@ import type {
 } from "../../pipeline/src/publish/document.ts";
 import { fullBuild } from "../playwright.config.ts";
 import { confirmed, odds } from "../src/lib/full/sources.ts";
+import type { TipData } from "../src/lib/full/tips.ts";
 import { forNewcomer } from "./newcomer.ts";
 import { documentsIn, pagesOf, saidIn } from "./pages.ts";
 
@@ -180,6 +181,30 @@ test("a creature shoots no farther than it sees", () => {
     expect(text).toMatch(new RegExp(`\\|Range\\|${rest.sees}\\sm\\|`));
     expect(between(text, "|Shot|", "|Places|")).toMatch(new RegExp(`up to ${rest.sees}\\sm\\b`));
   }
+});
+
+/** The card of a page, as the build made it. */
+const cardOf = async (path: string) =>
+  (await Bun.file(join(import.meta.dirname, "..", fullBuild, "tips", `${path}.json`)).json())[
+    ""
+  ] as TipData;
+
+test("the card of a spell has everything that casts it", async () => {
+  for (const { address, castings } of spells) {
+    const sure = castings.filter(({ unconfirmed }) => unconfirmed === null);
+    const card = await cardOf(`spells/${address}`);
+    if (card.of !== "spell") throw new Error(`${address} has the card of something else`);
+    const named = card.tools.flatMap((tool) => tool.castings.map(({ name }) => name));
+    const those = (sure.length > 0 ? sure : castings).map(({ item }) => item.name);
+    expect(new Set(named)).toEqual(new Set(those));
+  }
+});
+
+test("the card of a healer says that a quest changes the price", async () => {
+  const isChanging = ({ services }: PersonDocument) =>
+    services.some(({ price, free }) => price !== 0 && free);
+  for (const { address } of some("healer whose price changes", people.filter(isChanging)))
+    expect((await cardOf(`people/${address}`)).lines.join(" ")).toContain("free after a quest");
 });
 
 test("a person's page has the prices of goods, rides and healing", () => {

@@ -150,7 +150,7 @@ const EFFECTS: Readonly<Record<string, string>> = {
  * without a routine stand, `NPCSensors.IsInViewAngle` leaves out what is behind it, and `AITargetter.RecalculateTarget`
  * drops a target that is farther away than it sees.
  */
-function adviceOf(creature: CreatureDocument): string[] {
+export function adviceOf(creature: CreatureDocument): string[] {
   const attacks = formsOf(creature).flatMap((form) => form.attacks);
   if (attacks.length === 0) return ["It doesn't attack you."];
   const lines: string[] = [];

@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { growthBy } from "../../pipeline/src/rules/scaling.ts";
 import { scaleIn } from "../src/lib/full/character/steps.ts";
-import { numbersOf, withNumbers } from "../src/lib/full/effects.ts";
+import { numbersOf, withNumbers, overAll } from "../src/lib/full/effects.ts";
 import { countedText, fixedText, spellText } from "../src/lib/full/spelltext.ts";
 
 test("a hit and what follows it stand in one sentence about what flies", () => {
@@ -86,4 +86,10 @@ test("the numbers of a spell stand behind what it does, and its seconds end the 
   expect(lineFor("A target likes you more.", both)).toBe(
     "A target likes you more, +39 relationship, for 19 s",
   );
+});
+
+test("several strengths of a spell share a phrase with the range of each number", () => {
+  const winds = ["1,336 knockback, for 9 s", "255 knockback, for 9 s", "3,190 knockback, for 9 s"];
+  expect(overAll(winds)).toBe("255 to 3,190 knockback, for 9 s");
+  expect(overAll(["For 3 s", "26 Frost damage"])).toBeNull();
 });

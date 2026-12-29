@@ -16,6 +16,7 @@ import { fixedText, spellText } from "./spelltext.ts";
 import { whereFirst } from "./ways.server.ts";
 import { clipOf, photosOf } from "./photos.server.ts";
 import { iconUrl } from "./pictures.ts";
+import type { TipTool } from "./tips.ts";
 import type { Casts } from "./versions.ts";
 import { lookOf } from "./cast.server.ts";
 import type { Look } from "./photos.ts";
@@ -295,6 +296,35 @@ export function rowOf(spell: SpellDocument): SpellRow {
     mana: manaOf(casting),
     skill: skillOf(casting),
     school: spell.skill,
+  };
+}
+
+/** What the card of a spell shows: everything that casts it, by kind, and not only what is easiest to get. */
+export function spellTipOf(spell: SpellDocument) {
+  const { skill: school } = spell;
+  const own = [...Map.groupBy(shownOf(spell), ({ item }) => item.name).values()];
+  return {
+    name: titleOf(spell),
+    look: iconOfSpell(spell),
+    school,
+    line: lineOf(spell),
+    tools: tools.flatMap(({ id, word }): TipTool[] => {
+      const same = own.filter(([first]) => toolOf(first!).id === id);
+      const castings = same.map((attacks) => {
+        const casting = attacks[0]!;
+        const skill = skillOf(casting);
+        return {
+          name: casting.item.name,
+          casts: { attacks: attacks.map(({ effects }) => ({ effects })), summons: casting.summons },
+          mana: manaOf(casting).spent,
+          skill: skill !== null && skill > 1 ? `${school} ${skill}` : null,
+        };
+      });
+      const [first] = castings;
+      if (!first) return [];
+      const name = word || (castings.length > 1 ? "Other things" : first.name);
+      return [{ name, isUsedUp: id === "scrolls", castings }];
+    }),
   };
 }
 
