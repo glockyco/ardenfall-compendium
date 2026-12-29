@@ -12,7 +12,7 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { isDemo } from "#lib/build.ts";
 import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
-import { cavern } from "#lib/guide/places.ts";
+import { cavern, whirlpools } from "#lib/guide/places.ts";
 import { castUrl, lookOf, whoOf } from "./cast.server.ts";
 import { sentenceFor } from "./castlists.server.ts";
 import { dropsAt } from "./creatures.server.ts";
@@ -41,6 +41,7 @@ import {
   type Region,
 } from "./marks.ts";
 import { foundHere } from "./found.ts";
+import { textAbout } from "./houses.server.ts";
 import { isDrawn, onDrawing } from "./insides.server.ts";
 import { beforeMove, getHere, homeBehind, needs } from "./panel.server.ts";
 import { photosOf } from "./photos.server.ts";
@@ -48,6 +49,7 @@ import { figureOf, type Photo } from "./photos.ts";
 import { placePath } from "./placelinks.ts";
 import { CAVERN, hasIslands, islandsView, spotAt } from "./placeviews.server.ts";
 import { servicesIn } from "./services.server.ts";
+import { ruleUrl } from "./statlinks.ts";
 import {
   markOf,
   crimeOf,
@@ -314,7 +316,10 @@ export function markRows(): MarkRow[] {
         ...viewIn(picture),
         spots: outdoors([centre]),
       });
-  if (isDemo)
+  if (isDemo) {
+    const { name, where, line, at } = whirlpools;
+    const href = ruleUrl("whirlpools");
+    add({ kind: "whirlpools", name, where, lines: [line], ...(href ? { href } : {}), spots: outdoors(at.map(spotAt)) }); // prettier-ignore
     add({
       kind: "interiors",
       name: cavern.name,
@@ -324,6 +329,7 @@ export function markRows(): MarkRow[] {
       ...viewOver(CAVERN),
       spots: outdoors([spotAt(cavern.steps[0].at)]),
     });
+  }
   for (const place of placeDocuments.values())
     rows.push(...rowsOf(place, (spots) => ({ spots: outdoors(spots) })));
   return rows;
@@ -464,6 +470,13 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
         ...doubt,
       });
     }
+  const { vines = [], helps } = textAbout(place.address) ?? {};
+  const map = place.type === "Interior" ? "interior" : "world";
+  const spotsOf = (all: readonly [x: number, y: number, z: number][]) => all.map(([x, y, z]): Spot => ({ map, x, y, z })); // prettier-ignore
+  for (const { name, line, at: own } of vines)
+    add({ kind: "doors", name, where: place.name, lines: [line], type: "Blocked way", at: spotsOf(own) }); // prettier-ignore
+  for (const { name, line, at: own, isSpark } of helps?.rows ?? [])
+    if (isSpark) add({ kind: "sparks", name, where: place.name, lines: [line], at: spotsOf(own) });
   return rows;
 }
 

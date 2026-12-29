@@ -50,7 +50,11 @@ export interface PlaceText {
     name: string;
     line: string;
     at: [x: number, y: number, z: number][];
+    /** Glowing sparks, which the large map shows too. */
+    isSpark?: true;
   }>;
+  /** What closes a way until a player breaks it. Only the large map shows it. */
+  vines?: { name: string; line: string; at: [x: number, y: number, z: number][] }[];
   houses?: House[];
   /** What a thief has to know here. */
   theft?: string;
@@ -79,6 +83,7 @@ export const order = [
 ];
 
 const quest = "quests/between-a-rock-and-a-hard-place";
+const cutVines = "They block the way. Cut them with a weapon.";
 export const places: Record<string, PlaceText> = {
   bisawa: {
     intro: [
@@ -90,6 +95,7 @@ export const places: Record<string, PlaceText> = {
       "A Lantern for the Sea":
         "Talk to Chasa, who is on the beach until midnight. From {hours} she sits by the campfire.",
     },
+    vines: [{ name: "Vines", line: cutVines, at: [[-372.4, 40.8, -1097.1]] }],
     houses: [
       {
         id: "stall",
@@ -188,6 +194,27 @@ export const places: Record<string, PlaceText> = {
       spot: "-3150,3996",
       line: "In a Grave marker in the dark room behind the Moon Kissed Entryway, next to the Moon Kissed Chest at the east end. The entryway is only there from 20:00 to 4:00. The door in the room takes you back",
     },
+    helps: {
+      title: "Glowing sparks",
+      rows: [
+        {
+          id: "jump-sparks",
+          name: "Jump sparks",
+          line: "Step into them to jump higher for 10 seconds.",
+          isSpark: true,
+          at: [
+            [-3161.2, 19.1, 3793.9],
+            [-3143, 39.8, 3827],
+            [-3155.6, 45, 3809.8],
+            [-3154.2, 54.8, 3802.9],
+            [-3144.8, 40, 3814.2],
+            [-3147.9, 51.3, 3806.6],
+            [-3164.9, 33.2, 3816.7],
+          ],
+        },
+      ],
+    },
+    vines: [{ name: "Vines", line: cutVines, at: [[-3211.1, 24.7, 3748.1]] }],
     spots: {
       "-3235,3747": "In a chest under water, right below the Glowing Cave Jellyfish",
       "-3234,3755": "Next to the pool with the jellyfish",
@@ -218,17 +245,40 @@ export const places: Record<string, PlaceText> = {
           "In a chest on the ledge above the entrance. Stand below it and drink a Potion of Standard Levitation to fly up",
       },
     },
+    vines: [
+      {
+        name: "Vines",
+        line: cutVines,
+        at: [
+          [2613.3, 40.8, -762.6],
+          [2580.6, 38.2, -860.4],
+        ],
+      },
+      {
+        name: "Blue vines",
+        line: "They block the way. Only ice breaks them.",
+        at: [[2580.5, 41, -885.6]],
+      },
+    ],
     helps: {
-      title: "Healing",
+      title: "Glowing sparks",
       rows: [
         {
           id: "mist",
           name: "Glowing red sparks",
           line: "Restore about 50 health each time you step into them.",
+          isSpark: true,
           at: [
             [2601.9, 33.9, -782],
             [2606.3, 35.6, -884.1],
           ],
+        },
+        {
+          id: "speed-sparks",
+          name: "Speed sparks",
+          line: "Next to the Ogobi statue. Step into them to move faster for 12 seconds.",
+          isSpark: true,
+          at: [[2612.6, 32, -875.5]],
         },
       ],
     },
@@ -328,6 +378,29 @@ export const cavern = {
     line: "Jump back into the pool where you came in, look down at the opening and press E. You come out in the trench.",
   },
 } as const;
+
+/** The whirlpools of the sea that a player can swim to. Each stays out of sight until someone comes close. */
+export const whirlpools = {
+  name: "Whirlpool",
+  where: "In the sea",
+  line: "It appears when you swim close to it and takes 20 health about every 2 seconds until you get away.",
+  at: [
+    [-18.3, 30, -1166.9],
+    [-62.9, 30, -1149.1],
+    [-66.3, 30, -1186.8],
+    [-18.4, 30, -1221.6],
+    [-33.5, 30, -1200.6],
+    [-74.7, 30, -1285.5],
+    [-181.2, 30, -1266],
+    [-298.7, 30, -1263.5],
+    [-300.6, 30, -1321.2],
+    [-301.8, 30, -1221.2],
+    [-335.8, 30, -1279],
+    [-353.3, 30, -1244.1],
+    [-381.5, 30, -1217.5],
+    [-410.5, 30, -1230],
+  ],
+} satisfies { name: string; where: string; line: string; at: [x: number, y: number, z: number][] };
 
 /** The islands above Bisawa, by the direction in the name of each. */
 interface Island {

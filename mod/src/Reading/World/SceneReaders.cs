@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Ardenfall;
+using Ardenfall.Avatar;
 using Ardenfall.Creature;
 using Ardenfall.Item;
 using Ardenfall.RecordSystem;
@@ -85,7 +86,7 @@ public sealed class DuplicateCheck : ISceneReader
     }
 }
 
-/// <summary>Reports components that can place something and that no reader reads.</summary>
+/// <summary>Reports components that can place something, or that a player can use or hit, and that no reader reads.</summary>
 public sealed class UnreadComponentCheck : ISceneReader
 {
     private readonly Dictionary<Type, bool> _unread = new();
@@ -107,9 +108,8 @@ public sealed class UnreadComponentCheck : ISceneReader
     private bool IsUnread(Type type)
     {
         if (_unread.TryGetValue(type, out var unread)) return unread;
-        unread = !PlacingComponents.Read.Contains(type)
-            && !PlacingComponents.LeftOut.ContainsKey(type)
-            && PlacingComponents.Places(type);
+        // A mannequin or the stock of a shop is a container that a player opens, and the first lists know it already.
+        unread = PlacingComponents.IsUnread(type) || (!PlacingComponents.Knows(type) && UsableComponents.IsUnread(type));
         _unread[type] = unread;
         return unread;
     }
@@ -187,4 +187,59 @@ public static partial class PlacingComponents
     /// </summary>
     public static bool Places(Type component) =>
         typeof(IInstanceRecordSceneObject).IsAssignableFrom(component) || SavedFields.CanHold(component, Content);
+
+    /// <summary>Whether one of the two lists names a type.</summary>
+    public static bool Knows(Type component) => Read.Contains(component) || LeftOut.ContainsKey(component);
+
+    /// <summary>Whether a type can place something and neither list names it.</summary>
+    public static bool IsUnread(Type component) => !Knows(component) && Places(component);
+}
+
+/// <summary>
+/// Which component types a player can look at and use, or hit. Many of them place nothing, so that the check of
+/// `PlacingComponents` never sees them. A type that no scene has held yet, such as a bed for the player, stands in
+/// neither list. Then the export reports the first one.
+/// </summary>
+public static partial class UsableComponents
+{
+    /// <summary>The exact types that a scene reader reads. A new subclass can do something else.</summary>
+    public static readonly HashSet<Type> Read = new()
+    {
+        typeof(Ardenfall.Door),
+        typeof(StaticContainer),
+        typeof(PickablePlant),
+        typeof(InteractableItemSpawner),
+        typeof(AlchemyInteractive),
+        typeof(SimpleUtilityInteractable),
+        typeof(SimpleDialogInteractable),
+        typeof(SimpleDestructable),
+        typeof(Minko),
+    };
+
+    private const string Moves = "Only moves when a player uses or hits it.";
+    private const string MadeInPlay = "The game creates it while someone plays. No scene holds one.";
+
+    /// <summary>The types that do nothing a player looks for, with the reason.</summary>
+    public static readonly Dictionary<Type, string> LeftOut = new()
+    {
+        [typeof(AnimatedOpen)] = Moves,
+        [typeof(AnimateOnDamage)] = Moves,
+        [typeof(CharacterBodyPart)] = "Passes a hit on to the character it belongs to.",
+        [typeof(CreatureBodyPart)] = "Passes a hit on to the creature it belongs to.",
+        [typeof(ItemPickup)] = MadeInPlay,
+        [typeof(Projectile)] = MadeInPlay,
+        [typeof(WazumoBomb)] = MadeInPlay,
+    };
+
+    /// <summary>Adds the types of the game at hand to the lists above.</summary>
+    static partial void AddOwn();
+
+    static UsableComponents() => AddOwn();
+
+    public static bool IsUsable(Type component) =>
+        typeof(IInteractable).IsAssignableFrom(component) || typeof(IDamagable).IsAssignableFrom(component);
+
+    /// <summary>Whether a player can use or hit a type and neither list names it.</summary>
+    public static bool IsUnread(Type component) =>
+        !Read.Contains(component) && !LeftOut.ContainsKey(component) && IsUsable(component);
 }

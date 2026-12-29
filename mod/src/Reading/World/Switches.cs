@@ -10,7 +10,7 @@ using Object = UnityEngine.Object;
 
 namespace ArdenfallCompendium.Reading;
 
-/// <summary>Reads what turns the rows of a scene on and off. A switch without a row under it has none itself.</summary>
+/// <summary>Reads what turns the rows of a scene on and off. A switch that changes no row has none itself.</summary>
 public sealed partial class SwitchReader : ISceneReader
 {
     private static readonly HiddenField<QuestSceneObjectSwapper, Transform?> QuestOn = new("enabledTransform");
@@ -175,8 +175,8 @@ public sealed partial class SwitchReader : ISceneReader
     {
         var roots = targets.Where(target => target != null).Select(target => target!.transform).ToList();
         return (
-            roots.SelectMany(cell.RowsUnder).Distinct().ToList(),
-            roots.SelectMany(cell.SpeakersUnder).Distinct().ToList());
+            roots.SelectMany(root => cell.RowsUnder(root).Concat(cell.RowsTouchedBy(root))).Distinct().ToList(),
+            roots.SelectMany(root => cell.SpeakersUnder(root).Concat(cell.SpeakersTouchedBy(root))).Distinct().ToList());
     }
 
     /// <summary>What an event switches on.</summary>

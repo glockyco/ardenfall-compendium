@@ -24,3 +24,8 @@ public static partial class PlacingComponents
         Content.Add(typeof(ShopDataAsset));
     }
 }
+
+public static partial class UsableComponents
+{
+    static partial void AddOwn() => Read.Add(typeof(DestructableVines));
+}

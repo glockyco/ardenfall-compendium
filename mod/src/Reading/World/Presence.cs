@@ -22,4 +22,25 @@ public static class Presence
 
         return true;
     }
+
+    /// <summary>
+    /// Whether a part holds every body of the thing above it. Nobody can touch such a thing while the part is off, so
+    /// a switch that takes the part away takes the thing away too.
+    /// </summary>
+    /// <param name="bodies">What a player can touch of the thing, such as its colliders.</param>
+    /// <param name="above">The object that holds this one. Null at the top.</param>
+    public static bool HoldsAll<T>(T part, IEnumerable<T> bodies, Func<T, T?> above)
+        where T : class
+    {
+        var any = false;
+        foreach (var body in bodies)
+        {
+            any = true;
+            var at = body;
+            while (at != null && !at.Equals(part)) at = above(at);
+            if (at == null) return false;
+        }
+
+        return any;
+    }
 }

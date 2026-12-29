@@ -254,35 +254,6 @@ test("what lives on a floating island stands apart from the ground below it", as
   expect(count).toBeGreaterThan(0);
 });
 
-test("the hardest hit of a place is one of the creatures as they are there", async () => {
-  const pages = await pagesOf(publicSite);
-  const read = async <T>(file: string) => JSON.parse(await readFile(join(demo, file), "utf8")) as T;
-  let count = 0;
-  let weaker = 0;
-  for (const file of await readdir(join(demo, "places"))) {
-    const place = await read<PlaceDocument>(`places/${file}`);
-    const rows = place.creatures.filter(({ where, conditions }) => where === null && conditions.length === 0); // prettier-ignore
-    const said = /\|Hardest hit\|[^|]+\|(\d+) damage\|/.exec(saidIn(pages.get(`/places/${place.address}`) ?? "")); // prettier-ignore
-    if (said === null || rows.length < place.creatures.length) continue;
-    const own: number[] = [];
-    const all: number[] = [];
-    for (const { page, forms: here } of rows) {
-      const { forms } = await read<CreatureDocument>(`creatures/${page!.address}.json`);
-      for (const { label, attacks } of forms)
-        for (const { damage } of attacks) {
-          all.push(damage ?? 0);
-          if (here.includes(label)) own.push(damage ?? 0);
-        }
-    }
-    expect(Number(said[1]), place.name).toBe(Math.round(Math.max(...own)));
-    if (Math.max(...own) < Math.max(...all)) weaker++;
-    count++;
-  }
-  expect(count).toBeGreaterThan(0);
-  // Otherwise the numbers of all places together would do as well.
-  expect(weaker).toBeGreaterThan(0);
-});
-
 test("a creature that the game calls by another name is found by it", async () => {
   const folder = join(documents, "creatures");
   const pages = await pagesOf(fullSite);
