@@ -21,7 +21,7 @@ import { colourOf, dots, paths, signs, type Colour, type Sign } from "./layers.t
 import { markAt } from "./marks.ts";
 import { mountStage, type Moment } from "./stage.ts";
 import { closestOf } from "./tiles.ts";
-import { layersOf, type Trace } from "./traces.ts";
+import { isWide, layersOf, type Trace } from "./traces.ts";
 
 export interface PlaceMark extends Point {
   /** The row that it belongs to. */
@@ -67,6 +67,8 @@ interface Options extends Shown {
   onPoint: (name: string | undefined, at: Point) => void;
   /** How many marks of a list that has changed lie out of sight, because the map stays where the reader moved it. */
   onOutside: (count: number) => void;
+  /** Whether the map draws any ground that someone keeps to or sees. */
+  onTrace: (isDrawn: boolean) => void;
   onVain: () => void;
   onZoom: Parameters<typeof mountStage>[0]["onZoom"];
   onLost: () => void;
@@ -344,7 +346,10 @@ export async function mountPlace(options: Options) {
   /** The list has changed while the reader had moved the map. */
   let isBehind = false;
   let outside = 0;
+  let hasGround = false;
   function draw(moment: Moment) {
+    const reaches = traces.some((trace) => trace.isGround && isWide(trace, moment));
+    if (reaches !== hasGround) options.onTrace((hasGround = reaches));
     const { all, scale, shiftOf } = standing(moment);
     const seen = all.filter((mark) => isWhole(mark, moment));
     if (moment.still) {

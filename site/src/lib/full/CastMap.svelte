@@ -13,6 +13,8 @@
     insides: readonly InsideMap[];
     worldMap: string;
     legend?: string | undefined;
+    /** What the circles around the marks mean. */
+    circles?: string | undefined;
     still?: StillGround | undefined;
     chosen: Row | undefined;
     /** Undefined for a press beside the marks. */
@@ -29,6 +31,7 @@
     insides,
     worldMap,
     legend,
+    circles,
     still,
     chosen,
     onPick,
@@ -56,6 +59,7 @@
   {insides}
   {worldMap}
   {legend}
+  {circles}
   {still}
   {onPick}
   bind:isLost

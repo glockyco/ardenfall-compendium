@@ -23,6 +23,8 @@
     start?: string | null | undefined;
     /** What the ground at the marks means. */
     legend?: string | undefined;
+    /** What the circles around the marks mean. */
+    circles?: string | undefined;
     /** The same map without movement. */
     still?: StillGround | undefined;
     /** What moves the map and stays with it, also while it covers a phone. */
@@ -44,6 +46,7 @@
     insides,
     worldMap,
     legend,
+    circles,
     still,
     top,
     start,
@@ -89,6 +92,7 @@
     {insides}
     {worldMap}
     {legend}
+    {circles}
     {still}
     {chosen}
     onPick={pick}
