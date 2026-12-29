@@ -100,7 +100,7 @@ export const weaponTexts = (n: WeaponNumbers) => [
   {
     id: "greataxes",
     title: "Greataxes",
-    text: `A heavy attack also hits everyone within 2 m of the spot where the axe lands, even if the swing missed them. They take the full damage, and each of them is stunned with a chance of ${n.greataxeStuns}.`,
+    text: `A heavy attack stuns with a chance of ${n.greataxeStuns} and also hits the enemies around the spot where the axe lands.`,
   },
   {
     id: "bows",
