@@ -14,11 +14,11 @@ Read the skill for your task first:
 - `bun run --cwd site dev` serves the Demo's site and shows a change of a component, a style or a text at once. Reload the page after a change in a `.server.ts` file, and restart the command after new documents. Use it to work on the look, and `build` for the tests.
 - `bun run --cwd site build` makes the public site from `demo`, and `build:test` the full one from the invented documents in [`tests/full`](tests/full). The tests read these finished files, so run both after a change.
 - `bun run --cwd site test:built` checks the files in seconds. `visit` opens every page in Chromium and finds script errors, missing files and pages that are too wide. `test` uses the pages in Chromium, and `test:browsers` in Firefox and WebKit. Append a file name to run one test. Install the browsers with `bunx playwright install`.
-- `bun run --cwd site build:full snapshots/published snapshots/snapshots/<snapshot>/images` makes the site of the full game in `snapshots/site`. Its documents come from a closed beta, so never publish that folder without a password in front of it.
+- `bun run --cwd site build:full snapshots/published snapshots/snapshots/<snapshot>/images` makes the site of the full game in `snapshots/site`. Its documents come from the unreleased game, so never publish that folder without a password in front of it.
 
 ## Facts and documents
 
-- Publish facts from the released Demo only, until the game is released. Keep names, numbers and pictures of the beta out of tracked files. Tests use invented documents.
+- Publish facts from the released Demo only, until the game is released. Keep names, numbers and pictures of the full game out of `demo` and the texts of the Demo's site. Tests use invented documents.
 - Never edit `demo` by hand. It comes from a publication, as `site-release` describes.
 - Fix the wording of a document in `pipeline/src/publish`. The site shows it as it is. To decide something, read the facts beside a text and never search the text with a pattern.
 - A number that depends on an attribute or a skill has its formula in the documents. Calculate it with [`scaling.ts`](../pipeline/src/rules/scaling.ts), for the reader's character, on every page and in every list.

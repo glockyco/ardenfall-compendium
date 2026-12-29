@@ -18,7 +18,7 @@ Facts are generated from the game. Quest steps, decisions and short guides are w
 
 ## Before the release on 25 January 2027
 
-Nothing from the closed beta is public before the game is released. Until then the site at ardenfall.compendiums.org covers the Demo, built only from the released Demo.
+Until the game is released, the site at ardenfall.compendiums.org covers the Demo and is built only from the released Demo, because the studio asks testers to avoid spoilers. Once the full site is right, ask Josh Stein whether some of it may be public earlier.
 
 1. **Finish the Demo.** A play has to show whether the slam of a greataxe hits someone whom the swing missed, how far a dagger reaches, and what the other two replies at the opening of the Strange Cavern do. Missing on the site:
    - A sentence for each thing that players see and can't reach, such as the high chest in the Bubbledew Cavern. `site/scripts/things.ts` leaves them out without a word.

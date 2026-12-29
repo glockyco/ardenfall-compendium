@@ -5,7 +5,7 @@ description: This skill guides live Ardenfall extraction with HotRepl. Use it fo
 
 # Live extraction
 
-Ask before you install, deploy, start the game or run a probe that changes its state. Keep what you learn from a closed beta or Alpha build in `spikes/`, which Git ignores.
+Ask before you install, deploy, start the game or run a probe that changes its state.
 
 ## Export a snapshot
 

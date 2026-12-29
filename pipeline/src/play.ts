@@ -1,7 +1,6 @@
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { PLAYABLE_KINDS, type PlayableKind } from "./reach/fingerprint.ts";
 import { playFingerprint, type PlayRecord, readPlays, type WayThere } from "./reach/plays.ts";
-import { publicRefusal } from "./snapshot/identity.ts";
 import { loadSnapshot, SnapshotError } from "./snapshot/load.ts";
 
 const USAGE = `usage: bun run pipeline/src/play.ts <snapshot folder> <plays folder> <kind> <id> <ground | thing> <person | script> <door id | open> <way | -> <what was done>
@@ -37,9 +36,6 @@ async function main(): Promise<number> {
   if (row === undefined) throw new Error(`The snapshot has no ${kind} with the id ${id}.`);
   const door = behind === "open" ? null : loaded.rows.door.get(behind);
   if (door === undefined) throw new Error(`The snapshot has no door with the id ${behind}.`);
-  const refusal = publicRefusal(loaded.snapshot.build);
-  if (refusal !== null && isTracked(playsFolder))
-    throw new Error(`${refusal} Git would track this folder, and only public builds may be there.`);
 
   const { productName, gameVersion, gameAssemblySha256 } = loaded.snapshot.build;
   const on = new Date().toISOString().slice(0, 10);
@@ -56,7 +52,13 @@ async function main(): Promise<number> {
     fingerprint: playFingerprint(loaded, kind, row, door),
   };
   // The whole folder is read first, so that a broken file is noticed before one is added.
-  await readPlays(playsFolder);
+  const other = (await readPlays(playsFolder)).find(
+    ({ build }) => build.productName !== productName,
+  );
+  if (other !== undefined)
+    throw new Error(
+      `${playsFolder} holds the plays of "${other.build.productName}", not of "${productName}".`,
+    );
   const file = Bun.file(join(playsFolder, `${on}.json`));
   const known = (await file.exists()) ? ((await file.json()) as PlayRecord[]) : [];
   await file.write(`${JSON.stringify([...known, record], null, 2)}\n`);
@@ -70,14 +72,6 @@ function wayOf(words: string): WayThere {
 
 function isPlayable(kind: string | undefined): kind is PlayableKind {
   return PLAYABLE_KINDS.some((known) => known === kind);
-}
-
-/** Whether a new file in the folder would be tracked, because the repository becomes public one day. */
-function isTracked(folder: string): boolean {
-  const git = (...args: string[]) =>
-    Bun.spawnSync(["git", "-C", folder, ...args], { stdout: "ignore", stderr: "ignore" }).exitCode;
-  if (git("rev-parse", "--is-inside-work-tree") !== 0) return false;
-  return git("check-ignore", "-q", join(resolve(folder), "new.json")) !== 0;
 }
 
 try {

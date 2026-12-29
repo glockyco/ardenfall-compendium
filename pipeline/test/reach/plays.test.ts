@@ -227,12 +227,12 @@ describe("the files", () => {
     const record = played(world({ position: island }), "ground");
     const own = await written([record]);
     expect(await playsOf(record.build.productName, own)).toEqual([record]);
-    await expect(playsOf("Another Game", own)).rejects.toThrow("snapshots/plays-main");
+    await expect(playsOf("Another Game", own)).rejects.toThrow("pipeline/plays-full");
     await expect(playsOf(DEMO_PRODUCT_NAME, own)).rejects.toThrow("pipeline/plays");
     await expect(playsOf("Another Game", join(own, "missing"))).rejects.toThrow("missing");
   });
 
-  test("the repository holds only records of public builds", async () => {
+  test("the folder of the Demo holds only records of public builds", async () => {
     const folder = join(import.meta.dir, "../../plays");
     const records = existsSync(folder) ? await readPlays(folder) : [];
     for (const { build } of records) expect(PUBLIC_BUILDS).toContainEqual(build);

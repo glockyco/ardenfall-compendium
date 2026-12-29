@@ -71,7 +71,7 @@ bun run controller/src/cli.ts models --url <ws-url> --output snapshots --plugins
   --snapshot <snapshot folder> --plays pipeline/plays --public
 ```
 
-- Everyone and everything with a page comes from the snapshot. `--protected` is for a snapshot of the closed beta. The pictures go to `snapshots/models/<demo|main>/<run>/<person|character|item|race>/<id>.png`, with the ids of the snapshot, and `models.json` beside them names the build, the model, the clothes and the pages of each.
+- Everyone and everything with a page comes from the snapshot. `--protected` is for a snapshot of the full game. The pictures go to `snapshots/models/<demo|main>/<run>/<person|character|item|race>/<id>.png`, with the ids of the snapshot, and `models.json` beside them names the build, the model, the clothes and the pages of each.
 - The mod builds the avatar as the game's character screen does (`Studio.cs`), with the face and the clothes that the game gives this person, and holds the first idle movement of the animator.
 - `--kind race` draws the playable races: six women and six men of each, adults in the clothes of the start. The creation screen's own dice pick the face, and the number at the end of the id fixes the throw. They have no page of their own, so choose one by hand. `--only "Gnome woman 2"` draws one of them again.
 - `--angle` and `--above` move the camera for the whole run, in degrees as in `SETUP`. Use them with `--only` for something that its usual side hides, such as a creature below its load.

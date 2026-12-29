@@ -1,4 +1,4 @@
-// Looks in the public site for whatever only the closed beta has: names, pages and pictures that its
+// Looks in the public site for whatever only the unreleased game has: names, pages and pictures that its
 // documents hold and the documents of the public site don't.
 //
 //   bun run --cwd site leaks <documents of the beta> [build]

@@ -5,7 +5,7 @@ The pipeline reads the snapshot that the mod exports and writes the documents th
 Read the skill for your task first:
 
 - A new snapshot, an update of the game or a record of something tried in it: [`snapshot-update`](../.omp/skills/snapshot-update/SKILL.md)
-- A walkthrough in `pipeline/guides`: [`guide-text`](../.omp/skills/guide-text/SKILL.md)
+- A walkthrough in `pipeline/guides` or `pipeline/guides-full`: [`guide-text`](../.omp/skills/guide-text/SKILL.md)
 - Any sentence that a page shows: [`site-text`](../.omp/skills/site-text/SKILL.md)
 
 ## Change the pipeline
@@ -18,7 +18,7 @@ Read the skill for your task first:
 
 ## Publish the pages
 
-`bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <guides folder | none> <capture of the map> <output folder>` writes the documents of an accepted snapshot. `public` takes only a released build and writes only what is proven to be reachable. `protected` also writes what is unconfirmed, with a mark and the reason. Documents from a build that isn't public must stay out of Git.
+`bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <guides folder | none> <capture of the map> <output folder>` writes the documents of an accepted snapshot. `public` takes only a released build and writes only what is proven to be reachable. `protected` also writes what is unconfirmed, with a mark and the reason. Its output for the full game goes to `snapshots/`, never to `site/demo`.
 
 For the Demo it also writes `things.json`, which lists everything in the world that a player can take, open, use or walk into (`publish/things.ts`). No page shows this file. The build of the site stops at a thing that is `open` there and that neither a map nor a page tells of. Show it, or decide about it in `site/scripts/things.ts`.
 

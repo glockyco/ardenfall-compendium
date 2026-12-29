@@ -1,0 +1,44 @@
+# Dying Light
+
+Blow up the Beacon of Akaga for Metalsmith Sagyo. Its keeper Khosh dies in the explosion unless you warn him. You can complete either this quest or "Beneath the Beacon's Glow", but not both. <!-- quest: He has a plan to destroy the Beacon. --> <!-- talk 7629 #51: You are sure? --> <!-- rule #55: not (questObjective Dying Light phase 2 objective 2 is succeeded --> <!-- rule #57: kill Khosh qul Zesh --> <!-- page: You can only complete this quest or "Beneath the Beacon's Glow", not both. -->
+
+## At a glance
+
+- Starts with: Metalsmith Sagyo in Akaga, during "Beneath the Beacon's Glow" <!-- page: Only during the quest "Beneath the Beacon's Glow", from the step "Go to the general store and inquire about the Beacon parts" on. -->
+- Needs: a lockpick, or a talk with Khosh <!-- near 103, 41, -1114: Cellar Door, FullyLocked Very Easy --> <!-- talk 8955 #56: Lighthouse Cellar Key -->
+- Rules out: "Beneath the Beacon's Glow", from step 5 on <!-- talk 2183 #21: setQuestState Beneath the Beacon's Glow failed -->
+
+## Endings
+
+- **Khosh lives**
+  - Khosh: leaves, and later he blames you for the loss of the Beacon <!-- talk 8955 #47: Then I'll go --> <!-- talk 8955 #68: that Beacon was everything to me... -->
+- **Khosh dies**
+  - Khosh: dies in the explosion <!-- rule #57: kill Khosh qul Zesh -->
+
+You get 250 Diyuul, 250 XP, +100 reputation with Arakasha Otsoboro and -30 with the Empire. <!-- page: -30 reputation with Sazziad Empire --> <!-- rule #19: changeFactionStanding player Arakasha Otsoboro Custom 100 --> <!-- page: 250 Diyuul --> <!-- page: 250 XP --> <!-- page: +100 reputation -->
+
+**Permanent changes**
+
+- The prices of Sadegh, the Bookseller and the Sazziad Merchant rise by about 6%, and those of Fujimaru by about 10%. <!-- page: The prices of Sadegh qul Abaza, the Bookseller and the Sazziad Merchant rise by about 6%. --> <!-- page: The prices of Yoichi Shuncho and Fujimaru Moramoa rise by about 10%. -->
+- You can't enter the Beacon Room anymore. <!-- page: You can't get into the Beacon Room in Sazziad Lighthouse anymore. -->
+- Sagyo now also sells weapons with Gunozabyu's Blessings, and his prices fall by 20% once you have talked to him again after the quest. <!-- page: Metalsmith Sagyo's prices fall by 20% once you've talked to him again. --> <!-- page: From then on Metalsmith Sagyo also sells Dagger of Gunozabyu's Blessings -->
+- Yoichi's prices rise by about 10%, and by another 20% once you've talked to him. <!-- page: The prices of Yoichi Shuncho and Fujimaru Moramoa rise by about 10%. --> <!-- page: Yoichi Shuncho's prices rise by another 20% once you've talked to him. -->
+- You can start "Between The Lines", and as a Sand Elf also "Plates Left Bare". <!-- page: Between The Lines --> <!-- page: After this quest, if you are a Sand Elf -->
+
+## Way
+
+1. **Tell Sagyo that you'll hear his plan.** You first have to start "Beneath the Beacon's Glow" with Khosh. <!-- talk 7629 #115: What other way is there? --> <!-- page: Only during the quest "Beneath the Beacon's Glow", from the step "Go to the general store and inquire about the Beacon parts" on. --> Sagyo then stops you on your way down to the general store. <!-- rule #39: triggerQuestEvent Dying Light event 4 --> <!-- rule #37: questObjective Beneath the Beacon's Glow phase 1 objective 3 --> If you ask him for time to think, you can find him in the Akagashi Workshop from 6:00 to midnight. <!-- talk 7629 #189: seek me out at my forge --> <!-- person Metalsmith Sagyo: Working 6:00 to 0:00 -->
+2. **Meet him at Sari Outlook.** The outlook is across the bay from the Beacon. <!-- talk 7629 #124: Meet me up on Sari Outlook, just across the bay --> **Last chance to refuse:** if you say no here, he attacks you and the quest fails. <!-- page: Metalsmith Sagyo attacks you. --> <!-- talk 7629 #56: startFight speaker player --> <!-- rule #102: setQuestState Dying Light failed -->
+3. **Get the Raw Moon Crystal.** It is in the Asagyashu Arohari Ruins, far north of Akaga and almost at Ishgana. <!-- near -17, 93, -578: Raw Moon Crystal, owned by nobody --> <!-- talk 7629 #60: You'll want to head far north, almost to Ishgana. --> The door of the tower is sealed and can't be picked, so you need the key, which is upstairs in the building east of the tower. <!-- near -17, 67, -568: can't be picked --> <!-- near 32, 63, -549: Sanai Arohari Tower Key, owned by nobody --> The crystal is at the top of the tower, and in two places on the way up you get Levitation. <!-- near -17, 93, -578: Raw Moon Crystal --> <!-- D: two areas at y 72 and 89 that give Levitation --> <!-- G: tried, but the script failed at the door, so it is open whether this is enough to get up -->
+4. **Show the crystal to Sagyo.** He is still at Sari Outlook. <!-- talk 7629 #151: I found the Moon Crystal. What now? --> <!-- picture: none --> <!-- at: places/sari-outlook -->
+5. **Put the crystal into the fuel pump by day.** The pump is in the cellar of the Beacon. <!-- talk 2183 #7: [Overload fuel pump] --> <!-- quest: I have to find a way into the Beacon's cellar during the day so I can place the Moon Crystal in its fuel pump. --> The lock of the cellar door is Very Easy to pick. <!-- near 103, 41, -1114: Cellar Door, FullyLocked Very Easy, Lighthouse Cellar Key --> You can also get the key from Khosh if you tell him that something down there will help you repair the Beacon. <!-- talk 8955 #52: [Lie] Is there a key to the cellar? --> <!-- talk 8955 #56: Lighthouse Cellar Key --> **Only from 6:00 to 20:00:** at night the crystal explodes at once and kills you. <!-- talk 2183 #9: time 20:00 to 6:00 --> <!-- rule #196: kill player --> <!-- G: at 22:00 it exploded at once and killed the player --> **No way back:** from here on you can't complete "Beneath the Beacon's Glow" anymore. <!-- talk 2183 #21: setQuestState Beneath the Beacon's Glow failed -->
+6. **Decide whether Khosh lives.** He works in the Beacon from 6:00 to midnight. <!-- person Khosh qul Zesh: 6:00 to 0:00 -->
+   - **Khosh lives:** tell him that the Beacon is going to explode, and insist until he leaves. <!-- talk 8955 #26: This thing is going to explode! --> <!-- talk 8955 #43: I'm serious! --> <!-- talk 8955 #47: Then I'll go -->
+   - **Khosh dies:** if you don't warn him, he dies in the explosion. <!-- rule #55: not (questObjective Dying Light phase 2 objective 2 is succeeded --> <!-- rule #57: kill Khosh qul Zesh -->
+7. **Go back to Sagyo at night.** Talk to him at Sari Outlook between 20:00 and 6:00, and the Beacon explodes. <!-- talk 7629 #9: time 20:00 to 6:00 --> <!-- talk 7629 #13: triggerQuestEvent Dying Light event 9 --> Talk to him once more for your reward. <!-- talk 7629 #25: giveRewards Dying Light --> <!-- picture: none --> <!-- at: places/sari-outlook -->
+
+## If something goes wrong
+
+- **You already have the crystal:** show it to Sagyo when he tells you the plan, and skip steps 3 and 4. <!-- talk 7629 #37: This simplifies things greatly -->
+- **You already repaired the Beacon for Khosh:** you can't start this quest anymore. <!-- talk 7629 #0: not questState Beneath the Beacon's Glow is succeeded -->
+- **Sagyo is dead:** you can't start or complete the quest anymore. <!-- quest: needs Metalsmith Sagyo BeforeQuest, DuringQuest -->

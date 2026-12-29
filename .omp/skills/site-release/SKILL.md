@@ -1,6 +1,6 @@
 ---
 name: site-release
-description: Take new documents of the Demo into the Ardenfall website, check it for traces of the closed beta, deploy it or roll a bad version back.
+description: Take new documents of the Demo into the Ardenfall website, check it for traces of the full game, deploy it or roll a bad version back.
 ---
 
 # Release the website

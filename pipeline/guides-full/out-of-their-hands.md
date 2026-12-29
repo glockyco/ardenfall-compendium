@@ -1,0 +1,20 @@
+# Out of their Hands
+
+Get back a spy glass that a thief stole from the merchant Tai Abaza. <!-- talk d98e.4427 #10: suddenly an outlaw stole an old, ornate Sazziad spy glass from me -->
+
+## At a glance
+
+- Starts with: Tai Abaza in the Merchant Camp <!-- page: Tai Abaza --> <!-- page: Merchant Camp -->
+
+**You get:** 100 Diyuul, 50 XP and +10 reputation with Tsubaki Otsoboro. <!-- page: 100 Diyuul --> <!-- page: 50 XP --> <!-- page: +10 reputation -->
+
+## Way
+
+1. **Talk to Tai Abaza in the Merchant Camp.** Ask about the camp, then offer to get the stolen spy glass back. <!-- talk d98e.4427 #9: This is a comfortable camp --> <!-- talk d98e.4427 #11: I can track down the thief and retrieve your item. --> <!-- page: Merchant Camp -->
+2. **Take the Relic Sazziad Spy Glass from the thief's body.** The body is in the thief's camp south of the Wisp Field. <!-- near -343, 43, -12: Dead Theif, no lock, Relic Sazziad Spy Glass (1) --> An Arakasha guard watches the camp. The first time he sees you there, he sends you away. If he sees you there again, he attacks. <!-- talk 4975 #17: You foolish criminals are all the same --> <!-- D: rules #21 and #22 let him attack -->
+3. **Bring it back to Tai Abaza.** Tell him that you recovered the heirloom. <!-- talk d98e.4427 #0: I recovered your heirloom. --> <!-- page: Tai Abaza -->
+
+## If something goes wrong
+
+- **The spy glass is no longer on the body:** the guard took it because you told him what you are looking for. <!-- talk 4975 #33: I'll just hold onto this while I finish up my investigation. --> You can pickpocket it from him. <!-- D: the item is on Arakasha Guard Kata -->
+- **Tai Abaza is dead:** you can't start or complete the quest anymore. <!-- quest: needs Tai Abaza BeforeQuest, DuringQuest -->

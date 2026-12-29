@@ -105,7 +105,7 @@ export async function readPlays(folder: string): Promise<PlayRecord[]> {
 export async function playsOf(productName: string, folder: string): Promise<PlayRecord[]> {
   const records = existsSync(folder) ? await readPlays(folder) : [];
   if (records.some(({ build }) => build.productName === productName)) return records;
-  const right = productName === DEMO_PRODUCT_NAME ? "pipeline/plays" : "snapshots/plays-main";
+  const right = productName === DEMO_PRODUCT_NAME ? "pipeline/plays" : "pipeline/plays-full";
   throw new Error(`${folder} has no play of "${productName}". Its records are in ${right}.`);
 }
 

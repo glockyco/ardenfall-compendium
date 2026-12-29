@@ -1,0 +1,34 @@
+[
+  {
+    "kind": "container",
+    "id": "f66088dd-8415-4e49-b709-f4c77b26d294",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": null,
+    "did": "Walked in through the entrance and over the ledge behind it to the container.",
+    "on": "2026-12-25",
+    "build": {
+      "productName": "Ardenfall Alpha",
+      "gameVersion": "0.8.3.21",
+      "gameAssemblySha256": "30d41c0f0de15406d7b07f626e6e304d78054744bdd5f342c35f35c22f7e18c9"
+    },
+    "fingerprint": "4c807f4ea60bb831"
+  },
+  {
+    "kind": "container",
+    "id": "65b38709-9228-480e-a660-8aca1794f36c",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": null,
+    "did": "Walked in through the entrance and over the ledge behind it to the container.",
+    "on": "2026-12-25",
+    "build": {
+      "productName": "Ardenfall Alpha",
+      "gameVersion": "0.8.3.21",
+      "gameAssemblySha256": "30d41c0f0de15406d7b07f626e6e304d78054744bdd5f342c35f35c22f7e18c9"
+    },
+    "fingerprint": "d3e14fb8dbad15e1"
+  }
+]

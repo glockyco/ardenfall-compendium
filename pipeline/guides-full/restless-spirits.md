@@ -1,0 +1,31 @@
+# Restless Spirits
+
+Bone Charmers are carving the bones in the graveyard of the Yan herders. Drive them out or let them stay. <!-- talk 1412 #0: Something is amiss at the great yanaki graveyard --> <!-- talk 1497 #2: We work with the bones to craft charms --> <!-- talk 1497 #3: Your reasoning makes sense. Why should their tradition weigh heavier than yours? -->
+
+## At a glance
+
+- Starts with: Master of the Herd, north of Adventurer's Camp from 6:00 to midnight <!-- person Master of the Herd: 6:00 to 0:00 --> <!-- D: the spot of the routine -->
+- Helps: Strength 7 or Speech 20 <!-- talk 1497 #3: Strength 7 --> <!-- talk 1412 #27: Speech 20 -->
+
+## Endings
+
+- **The Bone Charmers go**
+  - You get: 300 Diyuul and 100 XP <!-- page: 300 Diyuul --> <!-- page: 100 XP -->
+- **The Bone Charmers stay**
+  - You get: 250 Diyuul, 100 XP and Potion of Standard Levitation (3) <!-- page: 250 Diyuul --> <!-- page: 100 XP --> <!-- page: Potion of Standard Levitation (3) -->
+  - The Master of the Herd: no longer talks to you once he knows about it <!-- page: Master of the Herd no longer talks to you. --> <!-- talk 1412 #28: Flee from these lands and never return. You are no longer welcome among my people. -->
+
+## Way
+
+1. **Talk to the Master of the Herd.** Ask about the graveyard and offer to look into it. <!-- talk 1412 #11: You mentioned a yanaki graveyard. --> <!-- talk 1412 #13: Perhaps I could look into it, if you wish. --> From 6:00 to midnight he is north of Adventurer's Camp, and at night he sleeps in Shuko-Yan. <!-- person Master of the Herd: Working 6:00 to 0:00 --> <!-- person Master of the Herd: 0:00 to 6:00 --> <!-- D: both spots of the routine -->
+2. **Go to the Yanaki Graveyard.** Talk to the Bone Charmer there. <!-- talk 1497 #0: Careful around the bones. We have carved our charms into them. -->
+   - **The Bone Charmers go:** drive them out, then tell the Master of the Herd. <!-- talk 1412 #21: They are gone now. I made sure of it. -->
+     - **Scare them away:** you need Strength 7. <!-- talk 1497 #3: Strength 7 -->
+     - **Kill all three:** they fight back together. <!-- page: 3 Bone Charmers --> <!-- talk 1497 #12: Friends, brothers! -->
+   - **The Bone Charmers stay:** you complete the quest at the graveyard. <!-- talk 1497 #22: Your tolerance will not be forgotten by our kind. -->
+     - **Let them stay:** ask them why they don't live somewhere else, then allow it. <!-- talk 1497 #3: Why do you have to disturb the remains of the dead? --> <!-- talk 1497 #3: It's not for me to decide. I'll let you stay. --> When the Master of the Herd asks you about it, you can lie to him with Speech 20. Otherwise he no longer talks to you. <!-- talk 1412 #27: Speech 20 --> <!-- talk 1412 #28: You are no longer welcome among my people. -->
+     - **Kill the herders:** kill the Master of the Herd, Katsura Shuko-Yan and the 2 Yan Herders, then tell the Bone Charmers. <!-- page: Master of the Herd, Katsura Shuko-Yan and 2 Yan Herders --> <!-- page: I took care of the herders who want you gone. -->
+
+## If something goes wrong
+
+- **You killed the Bone Charmers before you met the herders:** tell the Master of the Herd, and he pays you the same. <!-- talk 1412 #4: A group of bone charmers were defiling the graveyard. I slew them. -->

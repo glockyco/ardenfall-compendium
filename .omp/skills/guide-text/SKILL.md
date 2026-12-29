@@ -1,6 +1,6 @@
 ---
 name: guide-text
-description: Write or correct a walkthrough of a quest or an achievement for the Ardenfall website, in `pipeline/guides` or `snapshots/guides-main`. Covers the form of the files, their settings and the source behind each sentence.
+description: Write or correct a walkthrough of a quest or an achievement for the Ardenfall website, in `pipeline/guides` or `pipeline/guides-full`. Covers the form of the files, their settings and the source behind each sentence.
 ---
 
 # Walkthroughs
@@ -9,7 +9,7 @@ Read [`site-text`](../site-text/SKILL.md) for how the sentences have to read.
 
 ## Write about a quest
 
-A written text about a quest is a Markdown file with the address of the quest as its name. Those about the Demo belong in `pipeline/guides`, and those about the full game in `snapshots/guides-main`, which Git ignores until the game is released. `pipeline/src/guides/parse.ts` knows the headings and lists that a text may have, and stops at everything else.
+A written text about a quest is a Markdown file with the address of the quest as its name. Those about the Demo belong in `pipeline/guides`, and those about the full game in `pipeline/guides-full`. `pipeline/src/guides/parse.ts` knows the headings and lists that a text may have, and stops at everything else.
 
 Points below a step are ways of which one is enough, or branches of a decision when they lead to endings. Comments also set what the text doesn't say:
 
