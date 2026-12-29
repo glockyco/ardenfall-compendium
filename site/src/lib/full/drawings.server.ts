@@ -30,7 +30,8 @@ export async function drawn(url: string): Promise<Sharp> {
       await picture
         .resize(192, 192, { fit: "contain", background: "#0000" })
         .linear(colour, [0, 0, 0, 0])
-        .png()
+        // It goes straight into the next picture, so it needn't be small.
+        .png({ compressionLevel: 0 })
         .toBuffer(),
     ),
   );
