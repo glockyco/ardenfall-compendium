@@ -93,6 +93,22 @@ export function merged(texts: readonly string[]): string {
   return said(text.replace(/\b(to \d+(?:\.\d+)?) second\b/g, "$1 seconds"));
 }
 
+const PLAIN = /\d[\d,]*(?:\.\d+)?/g;
+/** The same for our own phrases, such as `26 Frost damage, 2.9 of it over time`, with the lowest and the highest of each number. Null when their words differ. */
+export function overAll(texts: readonly string[]): string | null {
+  const [first = ""] = texts;
+  if (new Set(texts.map((text) => text.replace(PLAIN, "#"))).size > 1) return null;
+  const numbers = texts.map((text) => text.match(PLAIN) ?? []);
+  const worth = (number: string) => Number(number.replaceAll(",", ""));
+  let at = 0;
+  return first.replace(PLAIN, () => {
+    const all = numbers.map((row) => row[at]!).toSorted((a, b) => worth(a) - worth(b));
+    at++;
+    const [least, most] = [all[0]!, all.at(-1)!];
+    return least === most ? least : `${least} to ${most}`;
+  });
+}
+
 /** What the strengths have in common, each text once with the range of its numbers. */
 export function shared(castings: readonly (readonly string[])[]): string[] {
   const [first = []] = castings;

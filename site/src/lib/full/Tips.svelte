@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { type Box, placeCard } from "./tipplace.ts";
+  import { anchorOf } from "./tipanchor.ts";
+  import { placeCard } from "./tipplace.ts";
   import { loadTips, tipAt, tipIn, type TipData } from "./tips.ts";
 
   /**
@@ -15,7 +16,7 @@
   /** So far the mouse may move and still counts as resting, in pixels. */
   const STILL = 3;
   /** How long the way from the link to the card may take. */
-  const AWAY = 120;
+  const AWAY = 200;
   /** How long after a card the next one comes sooner. */
   const WARM = 300;
 
@@ -35,47 +36,47 @@
     let closed = -WARM;
     /** The link whose card the reader has closed. It opens again once the mouse comes back. */
     let refused: HTMLAnchorElement | undefined;
+    /** The result of the search that the arrow keys have reached. The field keeps the focus. */
+    let led: HTMLAnchorElement | undefined;
+
+    /** Whether the keyboard is on a link. Its card then doesn't depend on the mouse. */
+    const isHeld = (link: HTMLAnchorElement) => link === led || link.matches(":focus-visible");
 
     function stay() {
       clearTimeout(leaving);
       leaving = undefined;
     }
 
-    /** The link with a card at an element. Those to the page itself, and those whose place says it all, have none. */
+    /** The link with a card at an element. Those to the page itself have none. */
     function linkAt(target: EventTarget | null): HTMLAnchorElement | undefined {
-      const link = target instanceof Element ? target.closest<HTMLAnchorElement>("main a[href]") : null; // prettier-ignore
-      if (!link || link.closest("[data-tip=none]")) return undefined;
-      if (link.origin !== location.origin || link.pathname === location.pathname) return undefined;
+      const link = target instanceof Element ? target.closest<HTMLAnchorElement>("a[href]") : null;
+      if (!link || link.origin !== location.origin || link.pathname === location.pathname)
+        return undefined;
       return tipAt(new URL(link.href)) ? link : undefined;
     }
 
-    /** What the card must not cover: the line of the link that is pointed at. A card in a list is a link as a whole. */
-    function boxOf(link: HTMLAnchorElement): Box {
-      const lines = [...link.getClientRects()];
-      const line = lines.find(({ top, bottom }) => at.y >= top - 2 && at.y <= bottom + 2);
-      if (link !== under) return lines[0] ?? link.getBoundingClientRect();
-      return line ?? (link.closest("li") ?? link).getBoundingClientRect();
-    }
-    /**
-     * Whether the link stands in a text. A card above it hides only what the reader has read already, and one beside it
-     * the rest of the sentence. In a list or a table it would hide the names around the link.
-     */
-    function isInText(link: HTMLAnchorElement): boolean {
-      const block = link.closest("p, h1, h2, h3, h4, li, dd, td, th, blockquote");
-      return block !== null && !block.matches("td, th") && block.textContent.length - link.textContent.length > 40; // prettier-ignore
-    }
     function place() {
       if (!open || !panel) return;
-      const { bottom } = document.querySelector("header")?.getBoundingClientRect() ?? { bottom: 0 };
-      const free = { left: 0, top: Math.max(0, bottom), right: document.documentElement.clientWidth, bottom: innerHeight }; // prettier-ignore
-      const { left, top } = placeCard(
-        boxOf(open),
-        { width: panel.offsetWidth, height: panel.offsetHeight },
+      // The header stays in view, and in the window of the search the field in which the reader types.
+      const field = open.closest("dialog")?.querySelector("input");
+      const kept = field ?? document.querySelector("header");
+      const top = Math.max(0, kept?.getBoundingClientRect().bottom ?? 0);
+      const free = {
+        left: 0,
+        top,
+        right: document.documentElement.clientWidth,
+        bottom: innerHeight,
+      };
+      // Not the rounded size, with which a card above a row would lie on its edge.
+      const size = panel.getBoundingClientRect();
+      const spot = placeCard(
+        anchorOf(open, open === under ? at : undefined),
+        size,
         free,
-        isInText(open) ? ["above", "below", "right", "left"] : ["right", "left", "below", "above"],
+        field ? free : { ...free, top: 0 },
       );
-      panel.style.left = `${left}px`;
-      panel.style.top = `${top}px`;
+      panel.style.left = `${spot.left}px`;
+      panel.style.top = `${spot.top}px`;
     }
 
     async function show(link: HTMLAnchorElement) {
@@ -87,7 +88,7 @@
       ]);
       const data = tips && tipIn(tips, part);
       // The reader can be elsewhere by now.
-      const isWanted = link.isConnected && (link === under || link.matches(":focus-visible"));
+      const isWanted = link.isConnected && (link === under || isHeld(link));
       if (!isWanted || !panel || !data || !card) return;
       hide();
       open = link;
@@ -122,6 +123,7 @@
       if (link !== under) {
         under = link;
         refused = undefined;
+        if (link) led = undefined;
         clearTimeout(resting);
         if (link) void loadTips(tipAt(new URL(link.href))!.file);
         if (link && link !== open) rest(link);
@@ -135,7 +137,7 @@
         at = { x, y };
         rest(link);
       }
-      if (!open || open.matches(":focus-visible")) return;
+      if (!open || isHeld(open)) return;
       if (link === open || isOnCard) stay();
       else leaving ??= setTimeout(hide, AWAY);
     }
@@ -144,13 +146,13 @@
       if (relatedTarget !== null) return;
       under = undefined;
       clearTimeout(resting);
-      if (!open?.matches(":focus-visible")) hide();
+      if (!open || !isHeld(open)) hide();
     }
     /** A page that moves under a resting mouse sends no event of the mouse. */
     function scroll({ target }: Event) {
       if (target instanceof Node && panel?.contains(target)) return;
       clearTimeout(resting);
-      if (open?.matches(":focus-visible")) place();
+      if (open && isHeld(open)) place();
       else hide();
     }
     function focus({ target }: FocusEvent) {
@@ -159,13 +161,32 @@
     }
     function blur() {
       clearTimeout(resting);
+      led = undefined;
       if (open !== under) hide();
     }
     function press() {
       clearTimeout(resting);
+      led = undefined;
       hide();
     }
+    /** Typing changes the results, and nobody who types asks for a card. */
+    function type() {
+      under = undefined;
+      press();
+    }
+    /** The arrow keys go through the results of the search. */
+    function lead() {
+      const id = document.activeElement?.getAttribute("aria-activedescendant");
+      const link = id ? linkAt(document.getElementById(id)) : undefined;
+      if (!link) return;
+      if (link !== open) hide();
+      led = link;
+      rest(link);
+    }
     function key(event: KeyboardEvent) {
+      // The list marks its result in the same moment, and scrolls to it.
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") requestAnimationFrame(lead);
+      if (event.key === "Enter") press();
       if (event.key !== "Escape" || !open) return;
       // One press closes the card alone, and not a window or the panel of the map as well.
       event.preventDefault();
@@ -180,6 +201,7 @@
     document.addEventListener("focusin", focus);
     document.addEventListener("focusout", blur);
     document.addEventListener("keydown", key, true);
+    document.addEventListener("input", type);
     window.addEventListener("scroll", scroll, { capture: true, passive: true });
     window.addEventListener("pagehide", press);
     // Someone with a keyboard can be on a link before the page listens. A mouse that lies on one by chance stays without.
@@ -193,6 +215,7 @@
       document.removeEventListener("focusin", focus);
       document.removeEventListener("focusout", blur);
       document.removeEventListener("keydown", key, true);
+      document.removeEventListener("input", type);
       window.removeEventListener("scroll", scroll, true);
       window.removeEventListener("pagehide", press);
     };

@@ -7,12 +7,12 @@ import {
   valueOf,
 } from "./character/learned.svelte.ts";
 import { paidFor } from "./character/selling.ts";
-import { isPlainWhen, phraseOf } from "./effects.ts";
+import { isPlainWhen, overAll, phraseOf } from "./effects.ts";
 import { aboutOf, type Fact, NEEDS, scalesOf } from "./facts.ts";
 import { textOf } from "./links.ts";
-import type { Tip, TipData, TipFact } from "./tips.ts";
-import { scaleOf, sentenceFor } from "./versions.ts";
-import { and, someOf } from "./words.ts";
+import type { Tip, TipData, TipFact, TipTool } from "./tips.ts";
+import { scaleOf, sentenceFor, strengthOf } from "./versions.ts";
+import { and, capitalized, someOf } from "./words.ts";
 
 /** The numbers by which a player tells what a thing is good for. Its page has the others. */
 const TOLD = new Set(["Damage", "Heavy attack", "Physical armor", "Magic armor", "Maximum Mana", "Mana", "Cooldown", NEEDS]); // prettier-ignore
@@ -41,7 +41,7 @@ function versionFacts(versions: ReturnType<typeof aboutOf>["versions"]): TipFact
 }
 
 function itemTip(data: Extract<TipData, { of: "item" }>): Tip {
-  const { type, about: versions, name, kind, look, way, lines: written, facts: given } = data;
+  const { type, about: versions, name, kind, look, lines: written, facts: given, note } = data;
   const about = aboutOf(type, versions, shareFor, paidFor);
   const scales = scalesOf(versions);
   const lack = scales.find((scale) => scale.minimum > 1 && lackOf(scale) !== null);
@@ -63,8 +63,7 @@ function itemTip(data: Extract<TipData, { of: "item" }>): Tip {
     name,
     kind,
     look,
-    way,
-    lines: says ? lines : about.description ? [about.description] : [],
+    lines: [...lines, ...(note ? [note] : says || !about.description ? [] : [about.description])],
     facts: [
       ...own,
       ...rows,
@@ -75,19 +74,41 @@ function itemTip(data: Extract<TipData, { of: "item" }>): Tip {
   };
 }
 
+/** What the spell does with one kind of tool. Several strengths of it share the text, with the range of their numbers. */
+function toolFact({ name, isUsedUp, castings }: TipTool): TipFact {
+  const texts = castings.map(({ casts }) => strengthOf(casts, shareFor).text);
+  const mana = overAll(castings.map((casting) => `${casting.mana} Mana`))!;
+  const [skill, ...others] = new Set(castings.map((casting) => casting.skill));
+  const words = [
+    overAll(texts) ?? `${castings.length} strengths`,
+    ...(mana === "0 Mana" ? [] : [mana]),
+    ...(skill && others.length === 0 ? [`needs ${skill}`] : []),
+    ...(isUsedUp ? ["can only be used once"] : []),
+  ];
+  return { label: name, value: capitalized(words.filter(Boolean).join(", ")) };
+}
+
 function spellTip(data: Extract<TipData, { of: "spell" }>): Tip {
-  const { casts, does, skill, facts, lines: _, ...head } = data;
-  const scale = scaleOf(casts);
-  const isLack = scale !== null && lackOf(scale) !== null;
+  const { does, tools, lines: _, ...head } = data;
+  const castings = tools.flatMap((tool) => tool.castings);
+  const scales = castings.flatMap(({ casts }) => scaleOf(casts) ?? []);
+  const whom = whomOf(statsOf(scales));
+  const [only, ...others] = castings;
+  // The numbers of one of several would pass for those of the spell.
+  if (others.length > 0)
+    return { ...head, lines: [`${does.replace(/\.$/, "")}.`], facts: tools.map(toolFact), whom };
+  const { name, casts, mana, skill } = only!;
+  const [scale] = scales;
+  const isLack = scale !== undefined && lackOf(scale) !== null;
   return {
     ...head,
     lines: [sentenceFor(casts, does, shareFor)],
     facts: [
-      ...facts.slice(0, 1),
+      { label: "Cast with", value: name },
+      ...(mana > 0 ? [{ label: "Mana", value: `${mana}` }] : []),
       ...(skill === null ? [] : [{ label: NEEDS, value: skill, ...(isLack ? { isLack, note: costOfLack(scale) } : {}) }]), // prettier-ignore
-      ...facts.slice(1),
     ],
-    whom: whomOf(scale ? statsOf([scale]) : []),
+    whom,
   };
 }
 

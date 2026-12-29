@@ -3,9 +3,9 @@ import { guidePath } from "../src/lib/site.ts";
 import { everywhere } from "./support.ts";
 
 const card = (page: Page) => page.getByRole("tooltip");
-/** The links of a page that have a card and stand open. */
+/** The links in the texts of a page that lead to a thing and stand open. */
 const links = (page: Page) =>
-  page.locator('main :is(p, dd) a:is([href^="/items/"], [href^="/people/"], [href^="/places/"]):not([data-tip], [href*="/kinds/"])').filter({ visible: true }); // prettier-ignore
+  page.locator('main :is(p, dd) a:is([href^="/items/"], [href^="/people/"], [href^="/places/"]):not([href*="/kinds/"])').filter({ visible: true }); // prettier-ignore
 /** Puts the mouse on a link and leaves it there until its card is open. A page doesn't listen from its first moment on. */
 async function rest(link: Locator) {
   const page = link.page();
@@ -16,6 +16,14 @@ async function rest(link: Locator) {
     await expect(card(page)).toBeVisible({ timeout: 2000 });
   }).toPass();
 }
+interface Rect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+/** Browsers round where something lies, so two edges at the same place can differ a little. */
+const isApart = (a: Rect, b: Rect) => a.x > b.x + b.width - 0.5 || a.x + a.width < b.x + 0.5 || a.y > b.y + b.height - 0.5 || a.y + a.height < b.y + 0.5; // prettier-ignore
 const boxOf = async (part: Locator) => (await part.boundingBox())!;
 
 test(
@@ -170,7 +178,61 @@ test("a card stays in the window and off its link at every edge", async ({ page 
     expect(tip.y).toBeGreaterThanOrEqual(0);
     expect(tip.x + tip.width).toBeLessThanOrEqual(768);
     expect(tip.y + tip.height).toBeLessThanOrEqual(700);
-    const isApart = tip.x >= link.x + link.width || tip.x + tip.width <= link.x || tip.y >= link.y + link.height || tip.y + tip.height <= link.y; // prettier-ignore
-    expect(isApart).toBe(true);
+    expect(isApart(tip, link)).toBe(true);
   }
+});
+
+test("a picture on home has a card that leaves all of it in view", async ({ page }) => {
+  await page.goto("/");
+  const picture = page.locator('main li:has(a[href^="/creatures/"])').first();
+  await rest(picture);
+  const name = await picture.getByRole("link").innerText();
+  await expect(card(page)).toContainText(name);
+  await expect(card(page)).toContainText("Health");
+  const [tile, tip] = [await boxOf(picture), await boxOf(card(page))];
+  expect(isApart(tile, tip)).toBe(true);
+});
+
+test("the card of a name in a table leaves the numbers of its row in view", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/items/kinds/weapons");
+  const row = page.locator("main tbody tr:has(th a):has(td.number)").nth(2);
+  await rest(row.locator("th a").first());
+  expect(isApart(await boxOf(row), await boxOf(card(page)))).toBe(true);
+});
+
+test("a kind of items in the menu has a card, and none stays when the menu closes", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/about");
+  const menu = page.locator('header details:has(a[href^="/items/kinds/"])').filter({ visible: true }).first(); // prettier-ignore
+  await menu.locator("summary").click();
+  const kind = menu.locator('a[href^="/items/kinds/"]').first();
+  await rest(kind);
+  await expect(card(page)).toContainText("Items");
+  await page.mouse.click(4, 700);
+  await expect(card(page)).toBeHidden();
+});
+
+test("the arrow keys show the card of a result, and typing takes it away", async ({ page }) => {
+  await page.goto("/about");
+  const { entries } = await (await page.request.get("/search.json")).json();
+  const [, name] = (entries as [string | null, string][]).find(([url]) => url?.startsWith("/creatures/"))!; // prettier-ignore
+  await page.keyboard.press("/");
+  const field = page.getByRole("dialog", { name: "Search" }).getByRole("combobox");
+  await field.fill(name.slice(0, -1));
+  const results = page.getByRole("dialog", { name: "Search" }).getByRole("option");
+  await expect(results.first()).toBeVisible();
+  await page.waitForTimeout(400);
+  await expect(card(page)).toBeHidden();
+  // Down and back up again, because the first result is chosen from the start.
+  if ((await results.count()) > 1) await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowUp");
+  await expect(card(page)).toContainText(name);
+  await expect(field).toBeFocused();
+  expect(isApart(await boxOf(field), await boxOf(card(page)))).toBe(true);
+  await page.keyboard.type(name.slice(-1));
+  await expect(card(page)).toBeHidden();
+  await expect(field).toHaveValue(name);
 });

@@ -1,4 +1,5 @@
 import { itemUrl } from "./itemlinks.server.ts";
+import { rangeOf } from "./attackrange.ts";
 import { PER_HIT } from "./effects.ts";
 import type {
   CastLink,
@@ -97,7 +98,7 @@ export function glanceOf(creature: CreatureDocument): Glance[] {
   const immune = strong.filter(({ share }) => share >= 1);
   const partly = strong.filter(({ share }) => share < 1);
   const far = attacks.filter(({ kind, damage }) => kind === "Ranged" && damage !== null);
-  const reach = most([0, ...far.map(({ range: metres }) => metres ?? 0)]);
+  const reach = most([0, ...far.map((attack) => rangeOf(attack, creature.rest) ?? 0)]);
   const against = (rows: typeof all) =>
     rows.map(({ against: what, share }) => `${what} ${percent(share)}`).join(", ");
   return [
@@ -149,7 +150,7 @@ const EFFECTS: Readonly<Record<string, string>> = {
  * without a routine stand, `NPCSensors.IsInViewAngle` leaves out what is behind it, and `AITargetter.RecalculateTarget`
  * drops a target that is farther away than it sees.
  */
-function adviceOf(creature: CreatureDocument): string[] {
+export function adviceOf(creature: CreatureDocument): string[] {
   const attacks = formsOf(creature).flatMap((form) => form.attacks);
   if (attacks.length === 0) return ["It doesn't attack you."];
   const lines: string[] = [];
@@ -269,7 +270,7 @@ function attacksOf(creature: CreatureDocument): Attack[] {
       const damages = same.flatMap(({ damage }) => damage ?? []);
       const heads = same.flatMap(({ headDamage }) => headDamage ?? []);
       const hits = most([1, ...same.map((row) => row.hits?.to ?? 1)]);
-      const reach = most([0, ...same.map((row) => row.range ?? 0)]);
+      const reach = most([0, ...same.map((row) => rangeOf(row, creature.rest) ?? 0)]);
       const stops = [
         ...(same.every(({ block }) => block === "everybody") ? ["block"] : []),
         ...(same.every(({ canParry }) => canParry) ? ["parry"] : []),

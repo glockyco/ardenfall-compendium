@@ -31,6 +31,7 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 - A row has its value at the right edge, without dots leading there. The number beside a chest is the chance of that one chest.
 - An item shows its picture or else the symbol of the game, as `lookOf` decides. A quest shows who starts it, as `questLook` decides. Figures stand free before their sun, without a box.
 - Only `ListRow` and `Cards` put a mark on a picture. Marks covered texts wherever a page did it itself.
+- Every link to a thing shows a card on hover, made by [`tips.server.ts`](../../../site/src/lib/full/tips.server.ts). A card answers what the thing is and whether it matters now, with the values of its page. It names all of something, says that there is more or leaves it out, because a reader takes a card for the whole answer.
 - Home and the menu name pages without saying what they contain. A page that few visitors look for belongs in the menu only.
 
 ## Style

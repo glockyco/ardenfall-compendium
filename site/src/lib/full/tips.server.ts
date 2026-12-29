@@ -3,14 +3,17 @@
 import type {
   CreatureDocument,
   ItemDocument,
+  PersonDocument,
   PlaceDocument,
 } from "../../../../pipeline/src/publish/document.ts";
-import { character, rulesPath } from "#lib/build.ts";
+import { character, isDemo, rulesPath } from "#lib/build.ts";
+import { noBrewing } from "../guide/items.ts";
 import { aboutIslands, cavern } from "../guide/places.ts";
 import { achievements } from "./achievementlinks.server.ts";
-import { lookOf } from "./cast.server.ts";
-import { glanceOf } from "./creatures.server.ts";
+import { isSure, lookOf } from "./cast.server.ts";
+import { adviceOf, glanceOf } from "./creatures.server.ts";
 import {
+  creation,
   creatures,
   factions,
   isSettlement,
@@ -26,24 +29,25 @@ import { shownEffects } from "./effects.server.ts";
 import type { Fact } from "./facts.ts";
 import { aboutVersions } from "./itemabout.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
-import { lineOf as lineOfFaction } from "./factions.server.ts";
-import { kindOf } from "./kinds.ts";
+import { effectsOf } from "./factions.server.ts";
+import { type Kind, kindOf, kindsWith, listUrl } from "./kinds.ts";
 import { type Piece, textOf } from "./links.ts";
 import { noteOf } from "./lists.server.ts";
 import { mechanics } from "./mechanics.server.ts";
-import { wayTo, wayToItem } from "./named.server.ts";
 import { personAt } from "./people.server.ts";
 import { figureOf, viewOf } from "./photos.ts";
 import { photosOf } from "./photos.server.ts";
 import { iconUrl } from "./pictures.ts";
 import { beastsIn, CAVERN, hasIslands, ISLANDS, placeCard, creatureFacts } from "./placeviews.server.ts"; // prettier-ignore
 import { sceneAt } from "./quests.server.ts";
-import { servicesOf } from "./services.server.ts";
-import { idOf } from "./sources.ts";
-import { rowOf as spellRow } from "./spells.server.ts";
+import { isAfterQuest, servicesOf } from "./services.server.ts";
+import { confirmed, idOf, isTimed } from "./sources.ts";
+import { spellTipOf } from "./spells.server.ts";
+import { rowOf as rewardRow } from "./character/creation.server.ts";
 import { statViewOf } from "./character/stats.server.ts";
 import type { TipData, TipFact, Tips } from "./tips.ts";
-import { and, lower } from "./words.ts";
+import { usesOf } from "./uses.server.ts";
+import { and, capitalized, lower, someOf } from "./words.ts";
 
 const plain = (text: string | readonly Piece[]) => (typeof text === "string" ? text : textOf(text));
 const factsOf = (facts: readonly Fact[]): TipFact[] =>
@@ -63,24 +67,29 @@ function opened(text: string): string {
     { all: first, isFull: false },
   ).all;
 }
-const lines = (...texts: (string | null | undefined)[]) =>
+const lines = (...texts: (string | false | null | undefined)[]) =>
   texts.flatMap((text) => (text ? [text] : []));
 
 function itemTips(item: ItemDocument): Tips {
-  const { address, addition, type, versions, uses, unconfirmed } = item;
+  const { address, addition, type, versions, uses } = item;
   const kind = kindOf(type).id;
   /** The words below the name in the list of its kind. They say what a key opens, or how something is worn. */
   const note = (of: ItemDocument["versions"]) => noteOf(item, of);
   const isTelling = /^(?:recipes|books)$/.test(kind) || type === "Key";
   const all = aboutVersions(item).map(({ facts, ...about }) => ({ ...about, facts: { ...facts, details: [] } })); // prettier-ignore
-  const tipOf = (name: string, at: readonly number[], way: readonly Piece[] | null): TipData => {
+  const tipOf = (name: string, at: readonly number[]): TipData => {
     const own = at.map((index) => versions[index]!);
     const said = note(own);
     const worn = said && !isTelling && kind !== "keys" ? said : "";
+    const what = worn.startsWith(type) ? worn : worn && !type.includes(worn) ? `${type}, ${lower(worn)}` : type; // prettier-ignore
+    const unsure = own.every(
+      ({ sources }) => sources.length > 0 && confirmed(sources).length === 0,
+    );
     return {
       of: "item",
+      note: usesOf(item).note,
       name: addition ? `${name} (${addition})` : name,
-      kind: worn.startsWith(type) ? worn : worn && !type.includes(worn) ? `${type}, ${lower(worn)}` : type, // prettier-ignore
+      kind: unsure ? `${what}, unconfirmed` : what,
       look: lookOf(address),
       type,
       about: at.map((index) => all[index]!),
@@ -90,15 +99,14 @@ function itemTips(item: ItemDocument): Tips {
         ...(type === "Quest item" ? uses.quests.flatMap(({ text }) => (/^Quest item\b/.test(text) ? [] : [text])) : []), // prettier-ignore
       ],
       facts: type === "Quest item" ? [...new Set(uses.quests.flatMap(({ quest }) => quest ?? []))].map((value) => ({ label: "Quest", value })) : [], // prettier-ignore
-      way: way ? textOf(way) : unconfirmed ? "Unconfirmed" : undefined,
     };
   };
-  const whole = tipOf(item.name, [...versions.keys()], wayToItem(item));
+  const whole = tipOf(item.name, [...versions.keys()]);
   if (versions.length === 1) return { "": whole };
   return {
     "": whole,
     ...Object.fromEntries(
-      versions.map((version, at) => [idOf(version), tipOf(version.name, [at], wayTo(version))]),
+      versions.map((version, at) => [idOf(version), tipOf(version.name, [at])]),
     ),
   };
 }
@@ -110,7 +118,11 @@ function creatureTip(creature: CreatureDocument): TipData {
     name,
     kind: "Creature",
     look: figureOf("creature", photosOf("creature", address).cutout),
-    lines: lines(opening),
+    // For a harmless one the first advice is that it is harmless, and the facts leave that open.
+    lines: lines(
+      opening,
+      creature.forms.every(({ attacks }) => attacks.length === 0) && adviceOf(creature)[0],
+    ),
     // What a kill brings says nothing about the creature.
     facts: factsOf(glanceOf(creature).filter(({ label }) => label !== "XP")),
   };
@@ -134,14 +146,50 @@ function personTip(address: string): TipData {
   };
 }
 
+/** Who does something for a player in a village, so that nobody goes there in vain or takes it for all there is. */
+function helpFacts(helpers: readonly PersonDocument[]): TipFact[] {
+  const kinds = [["heal", "Healer"], ["bed", "Bed"], ["repair", "Repairs"]] as const; // prettier-ignore
+  const row = (label: string, names: readonly string[]) =>
+    names.length > 0 ? [{ label, value: someOf([...new Set(names)]) }] : [];
+  return [
+    ...kinds.flatMap(([kind, label]) =>
+      row(
+        label,
+        helpers.flatMap(({ name, services }) => {
+          const own = services.filter((one) => one.kind === kind);
+          if (own.length === 0) return [];
+          if (own.every(isAfterQuest)) return [`${name} (after a quest)`];
+          return [own.every(({ from }) => from !== null) ? `${name} (once they trust you)` : name];
+        }),
+      ),
+    ),
+    ...row("Trains skills", helpers.flatMap(({ name, teaches }) => (teaches.length > 0 ? [name] : []))), // prettier-ignore
+    ...row(
+      "Travel",
+      helpers.flatMap(({ name, rides }) => (rides.length > 0 ? [name] : [])),
+    ),
+  ];
+}
+
 function placeTip(place: PlaceDocument): TipData {
   const { address, name, type, opening, access, shops } = place;
-  const traders = [...new Set(shops.flatMap(({ page }) => page?.name ?? []))];
+  /** Someone who isn't there from the start would otherwise be missed there. */
+  const traders = [
+    ...Map.groupBy(
+      shops.filter((shop) => shop.page && isSure(shop)),
+      ({ merchant }) => merchant,
+    ),
+  ].map(
+    // prettier-ignore
+    ([name, same]) => {
+      const waits = same.map(({ conditions }) => conditions.find(isTimed)?.short);
+      return waits.every(Boolean) ? `${name} (${lower(waits[0]!)})` : name;
+    },
+  );
   // Nobody goes to a village for a fight, but to those who help there.
   const isVillage = isSettlement(place);
   const beasts = isVillage ? [] : beastsIn(place);
   const helpers = isVillage ? place.people.flatMap(({ page }) => people.get(page?.address ?? "") ?? []) : []; // prettier-ignore
-  const healers = helpers.filter(({ services }) => services.some(({ kind }) => kind === "heal"));
   return {
     of: "words",
     name,
@@ -152,7 +200,7 @@ function placeTip(place: PlaceDocument): TipData {
     facts: [
       ...(beasts.length > 0 ? factsOf(creatureFacts(beasts)) : []),
       ...(traders.length > 0 ? [{ label: traders.length > 1 ? "Merchants" : "Merchant", value: and(traders) }] : []), // prettier-ignore
-      ...(healers.length > 0 ? [{ label: "Healer", value: and(healers.map((one) => one.name)) }] : []), // prettier-ignore
+      ...helpFacts(helpers),
     ],
   };
 }
@@ -170,21 +218,15 @@ function writtenTip(address: string): TipData {
 }
 
 const spellTip = (address: string): TipData => {
-  const { name, look, school, line, tool, way, casts, mana, skill } = spellRow(spells.get(address)!); // prettier-ignore
+  const { name, look, school, line, tools } = spellTipOf(spells.get(address)!);
   return {
     of: "spell",
     name,
     kind: school ? `${school} spell` : "Spell",
     look,
-    casts,
     does: line,
-    skill: skill !== null && skill > 1 ? `${school} ${skill}` : null,
-    facts: [
-      ...(mana.spent > 0 ? [{ label: "Mana", value: `${mana.spent}` }] : []),
-      { label: "Cast with", value: tool.name },
-    ],
+    tools,
     lines: [],
-    way: textOf(way),
   };
 };
 
@@ -220,15 +262,73 @@ function questTips(address: string): Tips {
 
 const factionTip = (address: string): TipData => {
   const faction = factions.get(address)!;
+  const all = effectsOf(faction);
+  const rest = all.length - 3;
+  const shown = rest > 0 ? [...all.slice(0, 3), `It changes ${rest} more thing${rest > 1 ? "s" : ""}.`] : all; // prettier-ignore
   return {
     of: "words",
     name: faction.name,
     kind: "Faction",
     look: faction.icon ? iconUrl(faction.icon) : undefined,
-    lines: lines(sentence(lineOfFaction(faction))),
+    lines: shown,
     facts: [],
   };
 };
+
+/** The traits and the races of a new character, all of them parts of one page. */
+function creationTips(): Tips {
+  const { races, traits } = creation;
+  const skillAt = (id: string) => character.stats.find((stat) => stat.id === id)!.name;
+  return Object.fromEntries([
+    ...traits.map(({ address, name, icon, needs, description, rewards }): [string, TipData] => {
+      // The page names a shortcut by the way that it opens, which says nothing here.
+      const paid = rewards.flatMap((reward) => (reward.kind === "reply" ? [] : reward.kind === "shortcut" ? ["a shortcut"] : [rewardRow(reward).name])); // prettier-ignore
+      return [
+        address,
+        {
+          of: "words",
+          name,
+          kind: "Trait",
+          look: icon ? iconUrl(icon) : undefined,
+          lines: lines(description, paid.length === 0 && "Its replies only give you a little XP."),
+          facts: [
+            ...(needs ? [{ label: "Needs", value: `${skillAt(needs.stat)} ${needs.points}` }] : []),
+            ...(paid.length > 0 ? [{ label: "Brings", value: capitalized(someOf(paid)) }] : []),
+          ],
+        },
+      ];
+    }),
+    ...races.map(({ address, name, description, skills }): [string, TipData] => [
+      address,
+      {
+        of: "words",
+        name,
+        kind: "Race",
+        lines: lines(description),
+        facts: skills.map(({ stat, points }) => ({ label: skillAt(stat), value: `+${points}` })),
+      },
+    ]),
+  ]);
+}
+
+/** A list of one kind of item: what it holds, because the name of the list is wider or narrower than that. */
+function kindTip(kind: Kind): TipData {
+  const own = [...items.values()].filter(({ type }) => kindOf(type) === kind);
+  // A slate of each kind of magic is a slate.
+  const types = [...new Set(own.map(({ type }) => type.replace(/^\w+ Magic /, "")))];
+  const order = kind.types.map((type) => type.replace(/^\w+ Magic /, ""));
+  const sorted = types.toSorted((a, b) => order.indexOf(a) - order.indexOf(b));
+  return {
+    of: "words",
+    name: kind.title,
+    kind: "List of items",
+    lines: lines(kind.id === "ingredients" && isDemo && `${noBrewing}, so you can only sell them.`),
+    facts: [
+      { label: "Items", value: `${own.length}` },
+      ...(sorted.length > 1 ? [{ label: "Kinds", value: sorted.join(", ") }] : []),
+    ],
+  };
+}
 
 /** The rules, their notes and the effects, all of them parts of one page. */
 function ruleTips(): Tips {
@@ -269,6 +369,8 @@ const pages: ReadonlyMap<string, () => Tips> = new Map<string, () => Tips>([
   ...character.stats.map(
     (stat) => [`character/${stat.address}`, () => ({ "": statTip(stat) })] as const,
   ),
+  ...kindsWith([...items.values()].map(({ type }) => type)).map((kind) => [listUrl(kind).slice(1), () => ({ "": kindTip(kind) })] as const), // prettier-ignore
+  ["character", creationTips],
   // The page of all factions is in `partly`, so it always has a file.
   ["factions", () => ({})],
   ...[...factions.keys()].map((address) => [factionUrl(address).slice(1), () => ({ "": factionTip(address) })] as const), // prettier-ignore

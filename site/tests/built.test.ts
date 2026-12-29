@@ -124,7 +124,7 @@ test("the comparison finds what a reader would stumble over, and nothing in a go
     const [card] = await readdir(join(build, "tips/creatures"));
     await writeFile(join(build, "tips/creatures", card!), "{}");
     const creature = `/creatures/${card!.replace(".json", "")}`;
-    await change("spells.html", inMain(`<a href="${creature}">1</a><a href="${creature}" data-tip="none">2</a><a href="/tips/factions.json">3</a>`)); // prettier-ignore
+    await change("spells.html", inMain(`<a href="${creature}">1</a><a href="/tips/factions.json">2</a>`)); // prettier-ignore
     const found = (await compare(build, documents)).join("\n");
     for (const fault of [
       `spells.html has no card for its link to ${creature}`,

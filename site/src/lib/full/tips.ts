@@ -16,8 +16,6 @@ interface Head {
   scene?: Photo | undefined;
   /** What it does, in at most a few sentences. */
   lines: string[];
-  /** Where a player gets it. */
-  way?: string | undefined;
 }
 export type TipFact = Pick<Fact, "label" | "isLack" | "isNone"> & { value: string; note?: string };
 /** A card in words. */
@@ -26,23 +24,37 @@ export interface Tip extends Head {
   /** For which character the numbers are. */
   whom?: string | undefined;
 }
+/** Slates, scrolls or staves that cast a spell, with each of them that a player can get. */
+export interface TipTool {
+  name: string;
+  /** Whether it is gone after one cast. */
+  isUsedUp: boolean;
+  castings: { name: string; casts: Casts; mana: number; skill: string | null }[];
+}
 /** What the build knows of a card. The reader's character makes the numbers of the last three. */
 export type TipData =
   | ({ of: "words"; facts: TipFact[] } & Head)
-  | ({ of: "item"; type: string; about: AboutVersion[]; facts: TipFact[] } & Head)
-  | ({ of: "spell"; casts: Casts; does: string; facts: TipFact[]; skill: string | null } & Head)
+  | ({
+      of: "item";
+      type: string;
+      about: AboutVersion[];
+      facts: TipFact[];
+      /** What a player has to know before anything else, which the words of the game leave out or get wrong. */
+      note: string | null;
+    } & Head)
+  | ({ of: "spell"; does: string; tools: TipTool[] } & Head)
   | ({ of: "stat"; id: string } & Head);
 /** The cards of one page, by the part of its address. That of the page itself is "". */
 export type Tips = Record<string, TipData>;
 
-const kinds = /^\/(?:items|spells|creatures|people|places|quests|achievements|character|factions)\/[^/]+$/; // prettier-ignore
-/** Pages whose parts have cards. The only faction of a game stands on the page of all. */
-export const partly: readonly string[] = [rulesRoute, "/factions"];
+const kinds = /^\/(?:items(?:\/kinds)?|spells|creatures|people|places|quests|achievements|character|factions)\/[^/]+$/; // prettier-ignore
+/** Pages whose parts have cards: rules and effects, traits and races, and the only faction of a game. */
+export const partly: readonly string[] = [rulesRoute, "/character", "/factions"];
 /** Where a link has no card, with the reason. Every other link needs one, or `compare.ts` stops the build. */
 const without: readonly [path: RegExp, reason: string][] = [
   [/^\/$/, "Home is no thing"],
   [/^\/(?:about|demo-guide|map)$/, "It is a page to read or to use, and its name says which"],
-  [/^\/(?:items(?:\/kinds\/[^/]+)?|spells|creatures|people|places|quests|achievements)$/, "It is a list"], // prettier-ignore
+  [/^\/(?:items|spells|creatures|people|places|quests|achievements)$/, "It is the list of everything of its kind, and its name says so"], // prettier-ignore
   [/^\/photos\//, "It is a film to play"],
   [/^\/(?:character|factions|game-mechanics)$/, "Only its parts are things"],
 ];

@@ -16,11 +16,7 @@
 <ul class:small={isSmall}>
   {#each medals as { address, name, line, href, icon, tone } (address)}
     <li id={isSmall ? undefined : address}>
-      <a
-        {href}
-        data-tip={isSmall ? undefined : "none"}
-        aria-current={address === current ? "page" : undefined}
-      >
+      <a {href} aria-current={address === current ? "page" : undefined}>
         <Medallion {icon} tone={tone ?? "step"} isPlain={!tone} />
         <strong class="name">{name}</strong>
         {#if !isSmall}<span class="line">{line}</span>{/if}

@@ -101,10 +101,9 @@ async function oneWay(
 /** Every link of a page for which `Tips.svelte` finds no card, although nothing says that it needs none. */
 function withoutTip(path: string, html: string, data: ReadonlyMap<string, unknown>): string[] {
   const own = `/${path.replace(/(?:^index)?\.html$/, "")}`;
-  const main = html.split("<main")[1]?.split("</main>")[0] ?? "";
-  return [...main.matchAll(/<a\b[^>]*>/g)].flatMap(([tag]) => {
+  return [...html.matchAll(/<a\b[^>]*>/g)].flatMap(([tag]) => {
     const [, href] = /\shref="(\/[^"]*)"/.exec(tag) ?? [];
-    if (href === undefined || tag.includes('data-tip="none"')) return [];
+    if (href === undefined) return [];
     const url = new URL(href.replaceAll("&amp;", "&"), "https://example.org");
     if (url.pathname === own) return [];
     const at = tipAt(url);

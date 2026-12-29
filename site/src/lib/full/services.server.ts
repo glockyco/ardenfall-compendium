@@ -35,7 +35,7 @@ const bedLine: Piece[] = [
 ];
 
 /** Whether someone does it only after a quest, and then for free. */
-const isAfterQuest = ({ price, free }: PersonDocument["services"][number]) =>
+export const isAfterQuest = ({ price, free }: PersonDocument["services"][number]) =>
   price === 0 && free !== null;
 
 /** What someone no longer does after a quest, once for each thing with all the quests that end it. */
@@ -111,7 +111,7 @@ export function servicesOf(person: PersonDocument): Service[] {
       return {
         title: { heal: "Heals you completely", bed: "Rents you a bed", repair: "Repairs your things" }[kind], // prettier-ignore
         // Whoever turns a new character away has no price to name.
-        brief: `${{ heal: "Heals", bed: "Rents a bed", repair: "Repairs" }[kind]}${from ? ` once ${trusts} you` : kind === "repair" || price === null ? "" : price === 0 ? " for free" : ` for ${grouped(price)} ${money}`}`, // prettier-ignore
+        brief: `${{ heal: "Heals", bed: "Rents a bed", repair: "Repairs" }[kind]}${from ? ` once ${trusts} you` : kind === "repair" || price === null ? "" : price === 0 ? " for free" : ` for ${grouped(price)} ${money}`}${free ? ", free after a quest" : ""}`, // prettier-ignore
         price: isPlain ? grouped(price) : null,
         lines,
         terms,

@@ -8,6 +8,8 @@ interface Page {
   readonly name: string;
   /** Nothing stands on it besides its name. */
   readonly isBare: boolean;
+  /** Everything on it, with a bar between two elements. */
+  readonly text: string;
   /** The ids of its elements, in their order. */
   readonly ids: readonly string[];
   readonly parts: readonly {
@@ -54,6 +56,7 @@ function read(html: string): Page {
   return {
     name: wordsOf(/<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(main)?.[1] ?? ""),
     isBare: /<h1\b/.test(main) && wordsOf(below) === "" && !/<(?:img|canvas|input)\b/.test(below),
+    text: wordsOf(main),
     ids: [...main.matchAll(/<[a-z][^>]*?\sid="([^"]+)"/g)].map(([, id]) => id!),
     parts,
   };
@@ -74,6 +77,9 @@ type Check = (page: Page, path: string) => string[];
 const checks: Record<string, Check> = {
   /** The rows of a list have their ids as keys, and in the browser two equal keys take the whole page away. */
   "has an id twice": ({ ids }) => ids.filter((id, at) => ids.indexOf(id) !== at),
+
+  /** "NaN Damage per hit", where a script counted with words. */
+  "has a number that is none": ({ text }) => text.match(/[^|]*\b(?:NaN|undefined)\b[^|]*/g) ?? [],
 
   /** "Always in stock" in a shop that opens during a quest, or "Always" on a thing that only some leave. */
   "says always beside a condition": ({ parts }) =>

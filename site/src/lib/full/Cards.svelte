@@ -82,9 +82,8 @@
       {/if}
       {#if emblem}<img class="emblem" src={emblem} alt="" loading="lazy" />{/if}
       <div class="text">
-        <!-- A card shows its thing already. Only that of a person leaves open what they do and when. -->
         <svelte:element this={heading} class="name">
-          <a {href} data-tip={href.startsWith("/people/") ? undefined : "none"}>{name}</a>
+          <a {href}>{name}</a>
         </svelte:element>
         <!-- The whole card is the link, so its line holds none. -->
         {#if line}<p>{line}</p>{/if}

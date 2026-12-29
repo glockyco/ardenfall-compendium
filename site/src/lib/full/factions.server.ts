@@ -23,7 +23,7 @@ import { photosOf } from "./photos.server.ts";
 import type { Look, Photo } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { withQuests } from "./services.server.ts";
-import { and, atPlace, capitalized } from "./words.ts";
+import { and, atPlace, capitalized, someOf } from "./words.ts";
 
 /** Someone in a row of small faces. */
 interface Face {
@@ -295,6 +295,19 @@ export function lineOf({ gains, losses, traders, raises }: FactionDocument): str
     return `Lower prices from ${traders.length === 1 ? traders[0]!.name : `${traders.length} merchants`} with a good reputation`;
   const own = raises.filter(({ quest }) => quest !== null).length;
   return own === 0 ? "" : `${own} quest${own === 1 ? "" : "s"} for a better reputation`;
+}
+
+/** Everything that a reputation changes, for the card of a faction. One of it alone would pass for all. */
+export function effectsOf(faction: FactionDocument): string[] {
+  const { gains, losses, traders } = faction;
+  const names = traders.map(({ name }) => name);
+  const all = [
+    ...(names.length > 0 ? [`A good reputation lowers the prices of ${someOf(names)}, and a bad one raises them.`] : []), // prettier-ignore
+    ...gains.flatMap(({ brief, step }) => (brief === null ? [] : [`${capitalized(brief)} once they ${FEELING[step]}.`])), // prettier-ignore
+    ...losses.map(({ text, step }) => `${text.replace(/\.$/, "")} unless they ${FEELING[step]}.`),
+  ];
+  const line = lineOf(faction);
+  return all.length > 0 || line === "" ? all : [`${line}.`];
 }
 
 const WORDS: Record<number, string> = { 3: "three", 4: "four", 5: "five", 6: "six" };
