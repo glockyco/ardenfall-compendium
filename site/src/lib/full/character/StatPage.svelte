@@ -39,7 +39,7 @@
   import { higherStart, together } from "./starts.ts";
   import type { Follower } from "./stats.server.ts";
   import { lockChance } from "../../../../../pipeline/src/rules/scaling.ts";
-  import { and } from "../words.ts";
+  import { and, kept } from "../words.ts";
   import { grownTo } from "../../../../../pipeline/src/rules/scaling.ts";
   import YourCharacter from "./YourCharacter.svelte";
 
@@ -301,7 +301,7 @@
   {#if stat.id === "stealth" && ruleUrl("sneaking")}
     <Part id="sneaking" title="Sneaking">
       <Sneaking />
-      <p class="note">{inFront}</p>
+      <p class="note">{kept(inFront)}</p>
       <p class="note">
         <a href={ruleUrl("sneaking")}>How sneaking works</a>
       </p>
