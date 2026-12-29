@@ -135,7 +135,7 @@ function personTip(address: string): TipData {
 }
 
 function placeTip(place: PlaceDocument): TipData {
-  const { address, name, opening, access, shops } = place;
+  const { address, name, type, opening, access, shops } = place;
   const traders = [...new Set(shops.flatMap(({ page }) => page?.name ?? []))];
   // Nobody goes to a village for a fight, but to those who help there.
   const isVillage = isSettlement(place);
@@ -145,7 +145,8 @@ function placeTip(place: PlaceDocument): TipData {
   return {
     of: "words",
     name,
-    kind: typeOf(place) ?? "Place",
+    // The first sentence about a settlement or a region says what it is.
+    kind: opening !== null && (isVillage || type === "Region") ? "Place" : (typeOf(place) ?? "Place"), // prettier-ignore
     scene: photosOf("place", address).scene,
     lines: lines(opening ?? access),
     facts: [
