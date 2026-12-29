@@ -6,9 +6,9 @@
 </script>
 
 <ul>
-  {#each data as { name, example, cast, uses, skill } (name)}
+  {#each data as { name, look, example, cast, uses, skill } (name)}
     <li>
-      <div class="look"><Icon look={example.look} size={104} /></div>
+      <div class="look"><Icon {look} size={104} /></div>
       <h3>{name}</h3>
       <p>{cast}</p>
       <dl>
@@ -32,8 +32,20 @@
 <style>
   ul {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-5);
+  }
+  /* Beside each other, their lines stand at one height, however long the text above them is. */
+  @media (min-width: 40.01rem) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(4, auto);
+      gap: 0 var(--space-5);
+    }
+    li {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+    }
   }
   .look {
     display: grid;
@@ -77,8 +89,12 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }
-  @media (max-width: 62rem) {
+  /* On a tablet each value stands below its label. */
+  @media (min-width: 40.01rem) and (max-width: 62rem) {
     ul {
+      column-gap: var(--space-4);
+    }
+    dl > div {
       grid-template-columns: minmax(0, 1fr);
     }
   }
