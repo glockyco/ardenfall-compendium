@@ -103,7 +103,7 @@ const dropOf = (way: Way, item: string) =>
 function toldThere({ kind, place }: Source, item: string): string | null {
   if (!place || !/^(?:gift|lying|plant)$/.test(kind)) return null;
   const own = Object.entries(textAbout(place.address)?.things ?? {}).find(([address]) => items.get(address)?.name === item); // prettier-ignore
-  return own ? own[1].replace(/\.$/, "") : null;
+  return own?.[1] ?? null;
 }
 /** How it is there, for a row that has no heading to say it. */
 function howOf(way: Way, item: string): string | null {
