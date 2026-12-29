@@ -315,11 +315,11 @@ export class World {
     const near =
       town === undefined && passage === null ? this.#nearestPlace(page, centre) : undefined;
     if (near !== undefined)
-      return `${name} lies ${direction(near.centre, centre).toLowerCase()} of ${near.name}.`;
+      return `${name} is ${direction(near.centre, centre).toLowerCase()} of ${near.name}.`;
     const spot = [beside, region === null ? null : `in ${region}`].filter((part) => part !== null);
     if (spot.length === 0 && passage !== null)
       return `You first get to ${name} through ${passage}.`;
-    return spot.length === 0 ? null : `${name} lies ${spot.join(" ")}.${through}`;
+    return spot.length === 0 ? null : `${name} is ${spot.join(" ")}.${through}`;
   }
 
   #nearestPlace({ address }: PlacePage, centre: Point): NamedPlace | undefined {

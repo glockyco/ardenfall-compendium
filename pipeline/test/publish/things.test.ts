@@ -69,6 +69,6 @@ describe("the list of things", () => {
     expect(found["SpawningWhirlpool 25"]).toBe("open");
     expect(found["NeverSeenBefore 3"]).toBe("open");
     expect(found["WaterVolume 4"]).toStartWith("leftOut");
-    expect(found["DamageTrigger 5"]).toStartWith("leftOut. Not there at the start");
+    expect(found["DamageTrigger 5"]).toStartWith("leftOut. It isn't there at the start");
   });
 });

@@ -4,8 +4,8 @@ Three would-be adventurers have locked up a Black Moth agent because he won't te
 
 ## At a glance
 
-- Starts with: Marihisha in Adventurer's Camp <!-- page: Marihisha --> <!-- page: Adventurer's Camp -->
-- Helps: Charisma 10, Thievery 20 or Strength 10 <!-- talk 9009 #32: Charisma 10 --> <!-- talk 8721 #50: Thievery 20 --> <!-- talk 9009 #32: Strength 10 -->
+- Quest giver: Marihisha in Adventurer's Camp <!-- page: Marihisha --> <!-- page: Adventurer's Camp -->
+- Good to have: Charisma 10, Thievery 20 or Strength 10 <!-- talk 9009 #32: Charisma 10 --> <!-- talk 8721 #50: Thievery 20 --> <!-- talk 9009 #32: Strength 10 -->
 
 ## Endings
 
@@ -20,7 +20,7 @@ Three would-be adventurers have locked up a Black Moth agent because he won't te
 - **You kill him**
   - You get: nothing, and the quest fails <!-- talk 9009 #45: kill Cowled Elf player --> <!-- page: Cowled Elf dies. --> <!-- page: The quest fails. -->
 
-However it ends, the agent is gone for good afterwards. <!-- page: Cowled Elf is gone for good. -->
+After the quest, the agent is gone for good, no matter how it ends. <!-- page: Cowled Elf is gone for good. -->
 
 ## Way
 
@@ -31,7 +31,7 @@ However it ends, the agent is gone for good afterwards. <!-- page: Cowled Elf is
         - **The adventurers learn to pick locks:** persuade him to teach the adventurers, which takes Charisma 10, then tell Marihisha. <!-- talk 9009 #32: Charisma 10 --> <!-- talk 8721 #54: you did it! -->
         - **You break the agent out:** force the bars open with Strength 10. <!-- talk 9009 #32: Strength 10 -->
         - **You let him out in secret:** pick the lock of the cage and talk to him. <!-- D: talk 9009 #62 to #65, the way with the picked lock -->
-        - **You kill him:** choose to deal him a killing blow. <!-- talk 9009 #32: [Deliver a killing blow to the Black Moth agent.] -->
+        - **You kill him:** choose the killing blow in the conversation. <!-- talk 9009 #32: [Deliver a killing blow to the Black Moth agent.] -->
 2. **Talk to Marihisha once more.** He only pays you the last 250 Diyuul when you talk to him again. <!-- talk 8721 #46: Take this payment with my heartfelt thanks! --> <!-- page: 250 Diyuul --> <!-- for: The adventurers learn to pick locks --> <!-- picture: none -->
 
 ## If something goes wrong

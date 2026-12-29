@@ -7,7 +7,7 @@ import type {
   Quest,
 } from "../../../contract/generated/snapshot.ts";
 import { levelAt } from "../rules/levels.ts";
-import type { StandingName, Standings } from "../rules/standings.ts";
+import type { Standings } from "../rules/standings.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 import type { Figure } from "../reach/figures.ts";
 import type { Cast } from "./cast.ts";
@@ -172,8 +172,8 @@ export function needsOf(
       if (check === null) continue;
       const words = wording.of(check);
       if (words.isImpossible) return false;
-      if (words.unless !== undefined)
-        asks.push({ ...askOf(words.ways, words.unless, []), form: "unless", ways: [] });
+      if (words.keeps !== undefined)
+        asks.push({ ...askOf(words.ways, words.keeps, []), form: "if", ways: [] });
       else if (words.text !== null) asks.push(askOf(words.ways, words.text, words.itemIds));
     }
     return true;
@@ -246,7 +246,7 @@ export function needsOf(
   const isMoney = ({ ways }: Ask) =>
     ways.length === 1 && ways[0]!.length === 1 && ways[0]![0]!.of.kind === "money";
   const said = asks.map((ask) =>
-    keeps && isMoney(ask) ? { ...ask, words: `${ask.words} that you keep` } : ask,
+    keeps && isMoney(ask) ? { ...ask, words: `${ask.words} with you`, isKept: true } : ask,
   );
   return unique(said, textOf);
 }
@@ -255,8 +255,8 @@ interface Words {
   readonly text: string | null;
   /** What the text stands for. Each way is enough. */
   readonly ways: readonly DemandSet[];
-  /** For what a new character passes: what closes it, such as `Westford dislikes you`. */
-  readonly unless?: string | undefined;
+  /** For what a new character passes and can lose, such as `your reputation with Westford is Neutral or better`. */
+  readonly keeps?: string | undefined;
   readonly itemIds: readonly string[];
   readonly isImpossible: boolean;
 }
@@ -285,13 +285,6 @@ export function standingOf(
     ? `${first.name} or better`
     : `${passing.at(-1)!.name} or worse`;
 }
-
-/** What someone thinks of a player at the steps that are worse than the one of a new character. */
-const BAD: Partial<Record<StandingName, string>> = {
-  Disliked: "dislikes you",
-  Hated: "hates you",
-  Despised: "despises you",
-};
 
 /** What a check asks for, in words. */
 export class CheckWording {
@@ -380,31 +373,27 @@ export class CheckWording {
         const name = shownText(
           faction === undefined ? null : (this.#rows.faction.get(faction.id)?.name ?? null),
         );
-        return name === null
-          ? SILENT
-          : this.#standing(check, "reputation", `with ${name}`, name, name);
+        return name === null ? SILENT : this.#standing(check, "reputation", `with ${name}`, name);
       }
       case "relationship":
-        return this.#standing(check, "relationship", "with this person", "this person", null);
+        return this.#standing(check, "relationship", "with this person", null);
       default:
         // What has to have happened before is a question for `Moments`.
         return SILENT;
     }
   }
 
-  #standing(check: Check, what: string, whose: string, who: string, faction: string | null): Words {
+  #standing(check: Check, what: string, whose: string, faction: string | null): Words {
     const { standings } = this.loaded.rules;
     const { steps, neutral, passesAt } = standings;
     if (steps.every((_, step) => passesAt(check, step) === false))
       return { ...SILENT, isImpossible: true };
     const standing = standingOf(standings, check);
     if (standing === null) return SILENT;
-    const first = steps.findIndex((_, step) => passesAt(check, step) === true);
     const isOpen = passesAt(check, neutral) === true && passesAt(check, steps.length - 1) === true;
-    const below = isOpen ? steps[first - 1] : undefined;
     return {
       ...says(`a ${what} of ${standing} ${whose}`, { kind: "standing", faction }),
-      unless: below && `${who} ${BAD[below.name]}`,
+      ...(isOpen ? { keeps: `your ${what} ${whose} is ${standing}` } : {}),
     };
   }
 

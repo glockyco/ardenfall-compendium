@@ -180,6 +180,7 @@ export function tellGuide(
       id: idOf(title!),
       name: title!,
       facts: items.flatMap((item) => factOf(item, names.linker(guide))),
+      services: [],
     })),
     shared: shared.map(names.linker(guide)),
     changes: block(guide.changes)

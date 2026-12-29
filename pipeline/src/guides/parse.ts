@@ -80,7 +80,7 @@ const WAY = "Way";
 const PROBLEMS = "If something goes wrong";
 const ROLES = "Roles";
 const REWARDS = "You get";
-const CHANGES = "Permanent changes";
+const CHANGES = "After the quest";
 /**
  * Sources that only a person can look up: the export where it can't be named (D), the code of the game (C), a test
  * in the Demo (T) or in the full game (G), and what is only inferred (I).

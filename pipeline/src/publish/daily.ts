@@ -3,4 +3,4 @@
 /** On how many days something is there, such as `14% chance each day.` */
 export const chanceEachDay = (share: string): string => `${share} chance each day.`;
 /** What a player does on the other days. */
-export const TRY_AGAIN = "Leave and come back a day later to try again.";
+export const TRY_AGAIN = "If nobody is there, come back the next day.";

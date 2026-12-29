@@ -4,7 +4,7 @@ Chasa from Bisawa needs a glowing jellyfish as an offering to the sea spirits. <
 
 ## At a glance
 
-- Starts with: Chasa in Bisawa, 6:00 to midnight <!-- person Chasa: 6:00 to 0:00 -->
+- Quest giver: Chasa in Bisawa, 6:00 to midnight <!-- person Chasa: 6:00 to midnight -->
 
 ## Endings
 
@@ -17,7 +17,7 @@ Chasa from Bisawa needs a glowing jellyfish as an offering to the sea spirits. <
 
 ## Way
 
-1. **Talk to Chasa in Bisawa.** She is looking for a glowing jellyfish, and you can offer to bring her one. <!-- talk 4876 #4: If I find one, I'll make sure to bring it back to you. --> You can talk to her from 6:00 to midnight. <!-- person Chasa: 6:00 to 0:00 --> If you already have the jellyfish, you can hand it over right away. <!-- talk 4876 #4: What a coincidence - I found exactly the kind you describe in a nearby cave! -->
+1. **Talk to Chasa in Bisawa.** She is looking for a glowing jellyfish, and you can offer to bring her one. <!-- talk 4876 #4: If I find one, I'll make sure to bring it back to you. --> You can talk to her from 6:00 to midnight. <!-- person Chasa: 6:00 to midnight --> If you already have the jellyfish, you can hand it over right away. <!-- talk 4876 #4: What a coincidence - I found exactly the kind you describe in a nearby cave! -->
 2. **Go to the Bubbledew Cavern.** <!-- at: -274.4,42.3,-974.2 --> <!-- picture: none --> The entrance is at the western edge of Sinang Hollow, the forest north of Bisawa. <!-- quest: This cavern is within the northern coral forest at the western edge. --> <!-- page: Bubbledew Cavern -->
 3. **Grab a jellyfish.** <!-- at: step Find the Glowing Jellyfish in the coral forest cavern --> <!-- picture: quests/a-lantern-for-the-sea/stop-jellyfish = A blue jellyfish with bright white arms floats at the surface of the water in the cave --> The jellyfish floats on the water in the southwest, at the lowest point of the cave. To get there from the entrance, go west, follow the tunnel down to the south and turn west again at its end. <!-- D: the walkable ground of the cavern --> You will run into Nikos along the tunnel, and into an Alpha Lyken with two Lykens shortly before the water. <!-- D: their spots on the page of the cavern --> Swim to the jellyfish and choose "Grab a jellyfish". <!-- talk 2060 #6: [Grab a jellyfish] -->
 4. **Bring it to Chasa.** When you give her the jellyfish, she takes you to the beach. <!-- talk 4876 #17: Come with me to the shore. --> She sends her own boat out to sea there and leaves the second one to you. <!-- talk 4876 #43: The second boat is yours. -->

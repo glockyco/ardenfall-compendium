@@ -4,7 +4,7 @@ Get back a spy glass that a thief stole from the merchant Tai Abaza. <!-- talk d
 
 ## At a glance
 
-- Starts with: Tai Abaza in the Merchant Camp <!-- page: Tai Abaza --> <!-- page: Merchant Camp -->
+- Quest giver: Tai Abaza in the Merchant Camp <!-- page: Tai Abaza --> <!-- page: Merchant Camp -->
 
 **You get:** 100 Diyuul, 50 XP, +10 reputation with Tsubaki Otsoboro and +50 reputation with Tai Abaza. <!-- page: 100 Diyuul --> <!-- page: 50 XP --> <!-- page: +10 reputation with Tsubaki Otsoboro --> <!-- page: +50 reputation with Tai Abaza -->
 

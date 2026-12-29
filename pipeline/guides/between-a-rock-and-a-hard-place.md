@@ -8,8 +8,8 @@ A giant creature is stuck in the pass between Bisawa and Akaga and blocks the ro
 
 ## At a glance
 
-- Starts with: Iago the Old in Bisawa, 6:00 to midnight <!-- T: played, he starts the quest at 14:00 and at 20:00 too, and only sleeps from midnight on --> <!-- person Iago the Old: 18:00 to 0:00 -->
-- Helps: Speech 5 or the Capitalist trait, for Iago's 200 Diyuul <!-- talk 2309 #96: Speech 5 --> <!-- talk 2309 #97: the Capitalist trait -->
+- Quest giver: Iago the Old in Bisawa, 6:00 to midnight <!-- T: played, he starts the quest at 14:00 and at 20:00 too, and only sleeps from midnight on --> <!-- person Iago the Old: 18:00 to midnight -->
+- Good to have: Speech 5 or the Capitalist trait, for Iago's 200 Diyuul <!-- talk 2309 #96: Speech 5 --> <!-- talk 2309 #97: the Capitalist trait -->
 
 ## Endings
 
@@ -39,10 +39,10 @@ After every ending but A Violent End, Zoa heals you for free and Chasa lets you 
 
 1. **Talk to Iago the Old in Bisawa.** <!-- id: iago --> <!-- picture: quests/between-a-rock-and-a-hard-place/scene-iago = Iago, an old man with a white beard, kneels in front of his house beside a large yellow coral --> <!-- at: -216.7,49,-1084.9 --> When you ask him about the creature, he sends you to Yogek, a hermit who brews potions in Sinang Hollow. <!-- talk 2309 #0: Seek out Yogek, the hermit of the Sinang Hallow. --> You can talk to Iago from 6:00 to midnight. <!-- T: played at 14:00 and at 20:00 too --> He is in front of his house from 6:00 to 12:00. <!-- person Iago the Old: 6:00 to 12:00 --> <!-- T: played -->
    - **Iago's schedule** <!-- folded --> <!-- T: played -->
-     - 0:00 to 6:00: in bed in his house <!-- person Iago the Old: 0:00 to 6:00 -->
+     - 0:00 to 6:00: in bed in his house <!-- person Iago the Old: midnight to 6:00 -->
      - 6:00 to 12:00: in front of his house <!-- person Iago the Old: 6:00 to 12:00 -->
      - 12:00 to 18:00: walking through Bisawa <!-- T: played -->
-     - 18:00 to 24:00: at the campfire on the beach with the other villagers <!-- person Iago the Old: 18:00 to 0:00 -->
+     - 18:00 to 24:00: at the campfire on the beach with the other villagers <!-- person Iago the Old: 18:00 to midnight -->
    - **A Crushing End:** the creature is stuck right above the village's food store, called Underground Preservium on the map. You can make the store collapse. You don't need Yogek or a plant for this ending. <!-- near -96, 43, -1065: Underground Preservium --> <!-- picture: none -->
      1. **Open the trapdoor.** <!-- id: store --> <!-- picture: quests/between-a-rock-and-a-hard-place/stop-trapdoor-and-creature = A wooden roof over a trapdoor, with the Giant Creature right behind it --> The trapdoor is under the wooden roof next to the creature. You can open it with the Food Store Key or pick the lock, which isn't a crime here. <!-- near -96, 43, -1065: FullyLocked Very Easy, Food Store Key --> <!-- T: played --> Bring several lockpicks, because every failed attempt breaks one. You can find four in the Katsowa Coastal Cavern, the first cave, and buy more from Gekki. <!-- D: the lockpicks beside the slate in the first cave, as in site/src/lib/guide/demo.ts --> He opens his shop just east of the pond in Sinang Hollow after you have talked to him on the beach where the game starts. <!-- T: played -->
      2. **Break the beam.** <!-- picture: quests/between-a-rock-and-a-hard-place/stop-store-from-ladder = The food store: a leaning wooden beam with a bright lantern, and barrels behind it --> Climb down and walk straight ahead to the leaning beam with the shell lantern. <!-- T: played --> Choose "Lean Against Support Beam", then "Break the Beam". <!-- talk 2606 #3: [Lean Against Support Beam] --> <!-- talk 2606 #6: [Break the Beam] -->

@@ -107,7 +107,7 @@ describe("the easiest way", () => {
         containers: [container("c", { lootLists: rolls(50) })],
       },
       "shop",
-      "Trader Bo sells it for 25 Pennies in Westford, but only has it about 50% of the time.",
+      "Trader Bo sells it for 25 Pennies in Westford, with a 50% chance to be in stock.",
     ],
     [
       "a small chance in a shop before less than one in a hundred for free",
@@ -117,7 +117,7 @@ describe("the easiest way", () => {
         containers: [container("c", { lootLists: rolls(200) })],
       },
       "shop",
-      "Trader Bo sells it for 25 Pennies in Westford, but only has it about 3% of the time.",
+      "Trader Bo sells it for 25 Pennies in Westford, with a 3% chance to be in stock.",
     ],
     [
       "a stolen thing on the ground before a free one on an island in the sky",
@@ -302,7 +302,7 @@ describe("the first sentence of an item", () => {
     };
     const published = publishItems(loaded, "protected", fitPlays(loaded, [record]));
     expect(page(published, "tin-cup").easiest?.text).toBe(
-      "You can find it in Westford behind a locked door, but taking it is theft. You can open the door with the Brass Key or a lockpick (Hard).",
+      "You can find it in Westford behind a locked door, but taking it is theft. You need the Brass Key or a lockpick (Hard).",
     );
   });
 

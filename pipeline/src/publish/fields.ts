@@ -229,6 +229,13 @@ const moment = {
   moment: fields({ relation: code, clause: ours } as const),
   during: text("quest"),
 } as const;
+const taking = {
+  isInPockets: value,
+  isInPocketsUnworn: value,
+  isWorn: value,
+  who: ours,
+  also: ours,
+} as const;
 const condition: ShapeOf<Condition> = {
   kinds: {
     locked: {
@@ -244,8 +251,8 @@ const condition: ShapeOf<Condition> = {
     way: told,
     itself: told,
     theft: told,
-    take: { ...told, isInPockets: value, isWorn: value },
-    kill: { ...told, isInPockets: value, isWorn: value },
+    take: { ...told, ...taking },
+    kill: { ...told, ...taking },
     given: told,
     bounty: told,
     quest: moment,
@@ -263,7 +270,7 @@ const condition: ShapeOf<Condition> = {
     display: told,
     skill: { ...told, isMet: value },
     learn: { ...told, how: ours },
-    unconfirmed: told,
+    unconfirmed: { ...told, about: code },
   },
 };
 const recipe: ShapeOf<RecipeFacts> = fields({
@@ -370,7 +377,7 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
         cooldown: value,
         attribute: term,
         skill: fields({ name: term, minimum: value, isRequired: value } as const),
-        details: list(fields({ label: term, value: ours, note: ours } as const)),
+        details: list(fields({ label: term, value: ours, note: ours, remark: ours } as const)),
         effects: list(fields({ when: game, text: game, grows } as const)),
         bonuses: list(fields({ stat: code, points: growth, scale, seconds: value } as const)),
         applies: applied,
@@ -581,7 +588,6 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
       kind: code,
       price: value,
       free: fields({
-        text: ours,
         quests: list(fields({ name: text("quest"), isAnyEnd: value } as const)),
       } as const),
       from: term,
@@ -677,6 +683,7 @@ export const SPELL_FIELDS: FieldsOf<SpellDocument> = {
   unconfirmed: doubt,
 };
 
+const serviceFact = { kind: code, who: ours, service: code, isLost: value } as const;
 const questNote: ShapeOf<QuestNote> = fields({
   text: ours,
   quest: {
@@ -687,11 +694,12 @@ const questNote: ShapeOf<QuestNote> = fields({
   pages: list(castLink("involves")),
   about: {
     kinds: {
-      service: { kind: code, who: ours, service: code, isLost: value },
+      service: serviceFact,
       prices: { kind: code, whose: list(ours), way: code },
       fight: { kind: code, who: ours },
       silence: { kind: code, who: ours },
       death: { kind: code, whose: list(ours) },
+      first: { kind: code, does: code, isForSome: value },
     },
   } satisfies ShapeOf<NoteFact>,
 } as const);
@@ -823,7 +831,7 @@ const guide = fields({
   roles: list(fields({ page: code, text: guideText, fight: guideText } as const)),
   intro: list(guideText),
   glance: list(guideFact),
-  endings: list(fields({ id: code, name: written, facts: list(guideFact) } as const)),
+  endings: list(fields({ id: code, name: written, facts: list(guideFact), services: list(fields(serviceFact)) } as const)), // prettier-ignore
   shared: list(guideText),
   changes: list(guideText),
   steps: list(guidePart),
@@ -887,6 +895,7 @@ const effect: ShapeOf<StandingEffect> = fields({
   isPersonal: value,
   text: ours,
   without: ours,
+  only: ours,
   brief: ours,
   page: castLink("concerns"),
   item: itemLink("gives"),

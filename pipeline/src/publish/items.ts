@@ -344,15 +344,12 @@ function apart(text: string, all: readonly string[]): string {
 function traits(facts: Facts): Map<string, string> {
   const { skill, addedMana, damage, physicalArmor, magicArmor, value, weight } = facts;
   const found = new Map([
-    [
-      "skill",
-      skill === null || skill.minimum <= 0 ? "no skill needed" : `${skill.name} ${skill.minimum}`,
-    ],
+    ["skill", skill === null || skill.minimum <= 0 ? "no skill" : `${skill.name} ${skill.minimum}`],
     ["mana", addedMana === null ? "no added mana" : `+${addedMana} Maximum Mana`],
   ]);
   if (damage !== null) found.set("damage", `${damage} damage`);
-  if (physicalArmor !== null) found.set("physical", `physical defense ${physicalArmor}`);
-  if (magicArmor !== null) found.set("magic", `magic defense ${magicArmor}`);
+  if (physicalArmor !== null) found.set("physical", `physical armor ${physicalArmor}`);
+  if (magicArmor !== null) found.set("magic", `magic armor ${magicArmor}`);
   const effects = facts.effects.map(({ text }) => text.replace(/\.$/, ""));
   found.set("effects", effects.length === 0 ? "without an effect" : effects.join(", "));
   found.set("value", `worth ${value}`).set("weight", `weighs ${weight}`);

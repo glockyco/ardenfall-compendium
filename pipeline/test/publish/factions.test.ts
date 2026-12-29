@@ -234,7 +234,7 @@ describe("money that a conversation only asks to see", () => {
       }).cast;
       return people[0]?.gives.flatMap(({ conditions }) => conditions.map(({ text }) => text));
     };
-    expect(needs()).toEqual(["Needs 9,000 Groats that you keep."]);
+    expect(needs()).toEqual(["You need 9,000 Groats with you, but you keep them."]);
     const pays = action("changeMoney", { who: PLAYER, amount: -9000 });
     expect(needs(pays)).toEqual(["Needs 9,000 Groats."]);
   });

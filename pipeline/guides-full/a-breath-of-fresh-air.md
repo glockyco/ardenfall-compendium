@@ -6,8 +6,8 @@ Chief Renhai is preparing a festival in Ishgana and needs you to get holy water,
 
 ## At a glance
 
-- Starts with: Chief Renhai in Ishgana, noon to midnight <!-- person Chief Renhai: 12:00 to 0:00 -->
-- Comes after: "Where the Wind Blows" <!-- page: Complete the quest "Where the Wind Blows" first. -->
+- Quest giver: Chief Renhai in Ishgana, 12:00 to midnight <!-- person Chief Renhai: 12:00 to midnight -->
+- Unlocked by: "Where the Wind Blows" <!-- page: Complete the quest "Where the Wind Blows" first. -->
 
 **You get:** 250 XP. <!-- page: 250 XP -->
 
@@ -23,6 +23,6 @@ Chief Renhai is preparing a festival in Ishgana and needs you to get holy water,
 
 ## If something goes wrong
 
-- **Narihari won't make the flutes:** this happens if you blackmailed the man in his tent in "Snooping Around" or told Narihari about him in a cruel way. <!-- talk b35a.8771 #2: questVariable Snooping Around Choice_Blackmailed is True or questVariable Snooping Around ToldWorkerBad is True --> <!-- talk b35a.8771 #9: Begone. --> The flutes are optional, so you can still complete the quest. <!-- quest: objective 1.0 Acquire flutes from Narihari (optional) -->
+- **Narihari won't make the flutes:** this happens if you blackmailed the man in the tent in "Snooping Around" or were cruel when you told Narihari about him. <!-- talk b35a.8771 #2: questVariable Snooping Around Choice_Blackmailed is True or questVariable Snooping Around ToldWorkerBad is True --> <!-- talk b35a.8771 #9: Begone. --> The flutes are optional, so you can still complete the quest. <!-- quest: objective 1.0 Acquire flutes from Narihari (optional) -->
 - **Narihari, Ume or Shunisa is dead:** you can't start or complete the quest anymore. <!-- quest: needs Treefeller Narihari BeforeQuest, DuringQuest --> <!-- quest: needs Weaver Ume BeforeQuest, DuringQuest --> <!-- quest: needs Mechanist Shunisa BeforeQuest, DuringQuest -->
 - **Renhai, Tama, Hidari or Ninsei is dead:** you can't complete the quest anymore. <!-- quest: needs Chief Renhai DuringQuest --> <!-- quest: needs Shrinemaiden Tama DuringQuest --> <!-- quest: needs Flamemaker Hidari DuringQuest --> <!-- quest: needs Hunter Ninsei DuringQuest -->

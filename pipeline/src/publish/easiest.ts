@@ -273,7 +273,7 @@ function sentence(
     ? `, but taking ${item.again} is theft`
     : odds === null
       ? ""
-      : `, but only has ${item.again} ${odds < 0.005 ? "less than 1%" : `about ${percentOf(odds)}`} of the time`;
+      : `, with ${chanceOf(odds)} to be in stock`;
   const isSaid = ending !== "" && main?.kind !== "locked";
   // Every door and the chest itself can have a lock.
   const untold = locks.length > 0 ? locks : main === null || isSaid ? [] : [main];

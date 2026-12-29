@@ -74,29 +74,36 @@ const FAMILIES: Record<string, string> = {
 };
 
 /** What wears an item down, and what is left of it when it is broken. It stays usable. */
-const WEAR: Record<string, { perUse: string; unit: string; rest: string; what: string }> = {
+const WEAR: Record<
+  string,
+  { perUse: string; unit: string; rest: string; does: string; what: string }
+> = {
   MeleeItemData: {
     perUse: "meleeDurabilityRemoveVal",
     unit: "hits",
     rest: "meleeDamageNoDurabilityMultiplier",
+    does: "does",
     what: "damage",
   },
   BowItemData: {
     perUse: "bowDurabilityRemoveVal",
     unit: "shots",
     rest: "bowDamageNoDurabilityMultiplier",
+    does: "does",
     what: "damage",
   },
   ArmorItemData: {
     perUse: "armorDurabilityRemoveVal",
-    unit: "hits taken",
+    unit: "hits",
     rest: "armorRatingNoDurabilityMultiplier",
-    what: "defense",
+    does: "gives",
+    what: "armor",
   },
   StaveSpellItemData: {
     perUse: "spellDurabilityRemoveVal",
     unit: "casts",
     rest: "spellLevelNoDurabilityMultiplier",
+    does: "keeps",
     what: "strength",
   },
 };
@@ -523,15 +530,20 @@ export class FactReader {
   #details(item: Item): Facts["details"] {
     const { balance } = this.loaded.snapshot;
     const { equipment, weapon, potion, repairKit, gameClass } = item;
-    const details: { label: string; value: string; note: string | null }[] = [];
-    const add = (label: string, value: string | null, note: string | null = null): void => {
-      if (value !== null) details.push({ label, value, note });
+    const details: { label: string; value: string; note: string | null; remark: string | null }[] = []; // prettier-ignore
+    const add = (
+      label: string,
+      value: string | null,
+      note: string | null = null,
+      remark: string | null = null,
+    ): void => {
+      if (value !== null) details.push({ label, value, note, remark });
     };
     const share = (value: number | null | undefined) =>
       value == null || value <= 0 ? null : percent(value);
     if (weapon !== null) {
       const { criticalChance, criticalMultiplier, speedMultiplier, falloffDistance } = weapon;
-      const critical = `${rounded(criticalMultiplier ?? 1)} times the damage`;
+      const critical = `${rounded(criticalMultiplier ?? 1)}x damage`;
       add("Critical hit", share(criticalChance), critical);
       // `MeleeItem.DamageCharacter` rolls for both only after a heavy attack, and the others after each hit.
       const heavy = weapon.kind === "melee" ? "heavy attacks only" : null;
@@ -544,7 +556,7 @@ export class FactReader {
         // Bows and a few broken rows hold 0 where a number would stand.
         !weapon.stealthMultiplier || weapon.stealthMultiplier === 1
           ? null
-          : `${rounded(weapon.stealthMultiplier)} times the damage`,
+          : `${rounded(weapon.stealthMultiplier)}x damage`,
       );
       add(
         "Attack speed",
@@ -555,8 +567,8 @@ export class FactReader {
       const end = rounded((falloffDistance ?? 0) + falloff);
       add(
         "Range",
-        !falloffDistance || falloff < 0 ? null : `${rounded(falloffDistance)} m`,
-        falloff > 0 ? `less damage beyond, none from ${end} m` : "no damage beyond",
+        !falloffDistance || falloff < 0 ? null : `${end} m`,
+        falloff > 0 ? `full damage up to ${rounded(falloffDistance ?? 0)} m` : null,
       );
       const ground = share(weapon.recoverChance);
       const body = share(weapon.staysInTargetChance);
@@ -580,7 +592,8 @@ export class FactReader {
         add(
           "Durability",
           `${grouped(Math.round(equipment.durability / perUse))} ${wear.unit}`,
-          `once it breaks, it keeps ${rest} of its ${wear.what}`,
+          `until it breaks, then it ${wear.does} ${rest} of its ${wear.what}`,
+          `Once it breaks, it ${wear.does} ${rest} of its ${wear.what}.`,
         );
     }
     if (potion !== null && !potion.drinkable && potion.radius > 0) {

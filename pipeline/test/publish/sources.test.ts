@@ -174,7 +174,7 @@ describe("places", () => {
         { place: "Westford", address: "westford", spot: { map: "world", x: 10, y: 0, z: 0 } },
       ],
     });
-    expect(texts(lost ?? never())).toEqual(["The way in is unconfirmed."]);
+    expect(texts(lost ?? never())).toEqual(["You may not be able to get in."]);
     expect(row?.spots).toEqual([{ map: "interior", x: 3, y: 0, z: 4 }]);
   });
 
@@ -187,7 +187,7 @@ describe("places", () => {
     });
     expect(near?.place?.name).toBe("North of Westford");
     expect(texts(hidden ?? never())).toEqual([
-      "Not there at the start. It isn't known what makes it appear.",
+      "It isn't there at the start of the game, and we don't know when it appears.",
     ]);
   });
 });
@@ -276,7 +276,7 @@ describe("people and creatures", () => {
       chance: { kind: "certain" },
     });
     expect(texts(row ?? never())).toEqual([
-      "Dropped when killed.",
+      "Take it from their bodies.",
       "Comes back 3 days after you kill all of them here, once you've left the area.",
     ]);
   });
@@ -377,7 +377,7 @@ describe("people and creatures", () => {
         ],
       })[0]?.conditions.at(-1);
     expect(laterOf(false)).toMatchObject({
-      text: 'Not there until the quest "Light the Lamp" has started.',
+      text: 'Appears after the quest "Light the Lamp" has started.',
       short: "Quest: Light the Lamp",
     });
     expect(laterOf(true)?.short).toBe("Not at the start");
@@ -394,8 +394,8 @@ describe("what people wear", () => {
     return items.map(({ id }) => texts(sourcesOf(published, id.toLowerCase())[0]!)[0]);
   };
   const POCKET = "You can pickpocket it from them, or take it from their body if you kill them.";
-  const WORN = "Ann wears it, and you can take it from their body if you kill them.";
-  const MAYBE = "You can take it from their body if you kill them, or pickpocket it while they don't wear it."; // prettier-ignore
+  const WORN = "Ann wears it. Kill them and take it from their body.";
+  const MAYBE = "Kill them and take it from their body, or pickpocket it while they don't wear it."; // prettier-ignore
 
   test("can't be pickpocketed", () => {
     expect(ways(item("key", { name: "Key" }), wears("Hat", ["Head"]))).toEqual([POCKET, WORN]);
@@ -410,9 +410,7 @@ describe("what people wear", () => {
     }));
     const rows = sourcesOf(publish({ items: [hat], people }), "hat");
     expect(rows.map(({ count }) => count)).toEqual([2]);
-    expect(texts(rows[0]!)[0]).toBe(
-      "They wear it, and you can take it from their bodies if you kill them.",
-    );
+    expect(texts(rows[0]!)[0]).toBe("They wear it. Kill them and take it from their bodies.");
   });
 
   test("is only one of several things for the same place", () => {
@@ -444,9 +442,9 @@ test("a kill names its bounty only where one counts", () => {
     const crimeRegions = [{ id: "west", name: "Westlands", subtext: null, prisons: [] }];
     return texts(sourcesOf(publish({ ...members, crimeRegions }), "hat")[0]!);
   };
-  const kill = "Ann wears it, and you can take it from their body if you kill them.";
+  const kill = "Ann wears it. Kill them and take it from their body.";
   expect(wayIn(null)).toEqual([kill]);
-  const bounty = "A kill costs 1,200 bounty if someone sees it.";
+  const bounty = "If anyone sees the kill, you get a bounty of 1,200.";
   expect(wayIn("west")).toEqual([kill, bounty]);
   // Whoever can't pickpocket it has to kill for it too.
   expect(wayIn("west", false)[1]).toBe(bounty);
@@ -627,7 +625,7 @@ describe("shops", () => {
     });
     const published = publish({ ...members, containers: [display] });
     expect(texts(sourcesOf(published, "bread")[0] ?? never())[1]).toBe(
-      "A few of the goods lie in Shelf (locked, Easy) and can be stolen. New stock changes them and closes the lock again.",
+      "You can steal a few of the goods from Shelf (locked, Easy). Every new stock changes them, and then it is locked again.",
     );
     expect(texts(sourcesOf(published, "cheese")[0] ?? never())).toHaveLength(1);
   });
@@ -801,7 +799,7 @@ describe("what an item is for in stories", () => {
       "You can use 2 of them at the old altar.",
     ]);
     expect(usesIn([{ replies: [reply("a", { condition: notices })] }])).toEqual([
-      "Changes the conversation with Granny.",
+      "If you have it with you, you can say something else to Granny.",
     ]);
   });
 });
@@ -868,7 +866,7 @@ describe("recipes", () => {
     });
     const [row] = sourcesOf(published, "soup");
     expect(row).toMatchObject({ kind: "recipe", from: "Leek Soup", place: null, spots: [] });
-    expect(texts(row ?? never())).toEqual(["Recipe learned from Leek Soup Recipe."]);
+    expect(texts(row ?? never())).toEqual(["You learn it from Leek Soup Recipe."]);
     expect(page(published, "leek").uses.ingredientOf).toEqual([
       { recipe: { name: "Leek Soup", address: "leek-soup-recipe" }, count: 2, as: null },
     ]);
@@ -925,11 +923,11 @@ describe("what each audience gets", () => {
   test("the protected pages mark the rest, and nothing that is cut off is on any page", () => {
     expect(names("protected")).toEqual([
       ["Gem", null],
-      ["Pearl", "The way to this part is unconfirmed."],
+      ["Pearl", "You may not be able to get here."],
       ["Rumour", "No known source."],
     ]);
     const [, far] = page(publish(members), "gem").versions[0]?.sources ?? [];
-    expect(far?.conditions).toMatchObject([{ kind: "unconfirmed", short: "Unconfirmed" }]);
+    expect(far?.conditions).toMatchObject([{ kind: "unconfirmed", about: "way" }]);
     expect([...publish(members).leftOut]).toEqual([
       ["cut off. It lies behind an invisible wall.", ["relic"]],
     ]);

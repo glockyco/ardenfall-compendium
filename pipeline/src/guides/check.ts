@@ -7,6 +7,7 @@ import type {
   QuestGuide,
   QuestOption,
   QuestStep,
+  ServiceFact,
 } from "../publish/document.ts";
 import { checkAchievements, linksOf } from "./achievements.ts";
 import type { Published } from "../publish/site.ts";
@@ -72,7 +73,17 @@ export function checkTexts(
       continue;
     }
     try {
-      guides.set(address, tellGuide(file, guide, names, sources, quest.steps));
+      const told = tellGuide(file, guide, names, sources, quest.steps);
+      const services = servicesAfter(quest);
+      const endings = told.endings.map((ending) => {
+        const item = guide.endings?.items.find(({ title }) => title === ending.name);
+        const facts = (item?.items ?? []).flatMap(({ passages }) => passages.flatMap((one) => one.facts)); // prettier-ignore
+        return {
+          ...ending,
+          services: facts.flatMap(({ where, value }) => (where === "page" ? (services.get(value) ?? []) : [])), // prettier-ignore
+        };
+      });
+      guides.set(address, { ...told, endings });
     } catch (error) {
       const text = error instanceof Error ? error.message : String(error);
       problems.push(error instanceof GuideError ? text : `${file}: ${text}`);
@@ -107,26 +118,39 @@ const tells = (value: string, result: string, results: readonly string[]): boole
   (/\d/.test(value) || !/^[+-]?\d/.test(result)) &&
   (value === result || !/\breputation\b/.test(value) || results.filter((one) => holds(one, value)).length === 1); // prettier-ignore
 
-/** What a player gets, loses or changes in a quest. A text that leaves one out hides what an ending costs. */
-function resultsOf({ rewards, changes, steps, early, afterwards }: QuestDocument): string[] {
-  const ofOption = (option: QuestOption): string[] => [
-    ...option.rewards.map(({ text }) => text),
-    ...[...option.outcome, ...option.changes].map(({ text }) => text),
+/** Every option of a quest, with those within others. */
+function optionsOf({ steps, early }: QuestDocument): QuestOption[] {
+  const ofOption = (option: QuestOption): QuestOption[] => [
+    option,
     ...option.steps.flatMap(ofStep),
   ];
-  const ofStep = (step: QuestStep): string[] => [
+  const ofStep = (step: QuestStep): QuestOption[] => [
     ...(step.choice?.options ?? []).flatMap(ofOption),
     ...step.anyOf.flatMap(ofStep),
   ];
+  return [...steps.flatMap(ofStep), ...early.flatMap(ofOption)];
+}
+
+/** What a player gets, loses or changes in a quest. A text that leaves one out hides what an ending costs. */
+function resultsOf(quest: QuestDocument): string[] {
+  const { rewards, changes, afterwards } = quest;
+  const texts = (all: readonly { readonly text: string }[]) => all.map(({ text }) => text);
   return [
     ...new Set([
-      ...rewards.map(({ text }) => text),
-      ...changes.map(({ text }) => text),
-      ...steps.flatMap(ofStep),
-      ...early.flatMap(ofOption),
-      ...afterwards.flatMap((one) => one.rewards.map(({ text }) => text)),
+      ...texts(rewards),
+      ...texts(changes),
+      ...optionsOf(quest).flatMap((one) => [...texts(one.rewards), ...texts(one.outcome), ...texts(one.changes)]), // prettier-ignore
+      ...afterwards.flatMap((one) => texts(one.rewards)),
     ]),
   ];
+}
+
+/** What people do for a player after a quest or no longer do, by the sentence on which a written text rests. */
+function servicesAfter(quest: QuestDocument): Map<string, ServiceFact> {
+  const notes = [...quest.changes, ...optionsOf(quest).flatMap(({ outcome, changes }) => [...outcome, ...changes])]; // prettier-ignore
+  return new Map(
+    notes.flatMap(({ text, about }) => (about?.kind === "service" ? [[text, about] as const] : [])),
+  );
 }
 
 /** The documents with the written texts in them. */

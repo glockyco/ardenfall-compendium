@@ -374,8 +374,14 @@ export class QuestFacts {
   ): { readonly notes: QuestNote[]; readonly ties: QuestTie[] } {
     const notes = new Map<string, QuestNote>();
     const ties = new Map<string, QuestTie>();
-    const add = (text: string, link: QuestLink | null): void => {
-      notes.set(link?.address ?? text, { text, quest: link, pages: [], about: null });
+    const add = (
+      text: string,
+      link: QuestLink | null,
+      does: "complete" | "start" | "continue" = "continue",
+      isForSome = false,
+    ): void => {
+      const about = link === null ? null : ({ kind: "first", does, isForSome } as const);
+      notes.set(link?.address ?? text, { text, quest: link, pages: [], about });
     };
     const tie = (tied: QuestTie): void => {
       ties.set(`${tied.quest.address} ${tied.opens}`, tied);
@@ -386,7 +392,7 @@ export class QuestFacts {
         if (check.kind === "race" && !holds) {
           const barred = this.#barred(quest, check, run, ways, stepWith);
           if (barred !== null) {
-            add(barred.text, barred.tie?.quest ?? null);
+            add(barred.text, barred.tie?.quest ?? null, "continue", true);
             if (barred.tie !== null) tie(barred.tie);
           }
           continue;
@@ -398,10 +404,10 @@ export class QuestFacts {
         if (check.kind === "questState") {
           const isDone = check.value === "succeeded" || check.value === "completed";
           if (holds && isDone) {
-            add(`Complete the quest ${said} first.`, link);
+            add(`Complete the quest ${said} first.`, link, "complete");
             tie({ quest: link, opens: true, from: END, who: null });
           } else if (holds ? check.value === "started" : check.value === "unstarted") {
-            add(`Start the quest ${said} first.`, link);
+            add(`Start the quest ${said} first.`, link, "start");
             tie({ quest: link, opens: true, from: null, who: null });
           }
         } else if (check.kind === "questVariable") {

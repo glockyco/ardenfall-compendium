@@ -123,7 +123,8 @@ class CastPublisher {
           // What comes only with a quest stands on the page of the quest and in the part about services.
           services: services
             .filter(({ price, free }) => price !== 0 || free === null)
-            .map(({ kind, from }) => ({ kind, isEarned: from !== null })),
+            .map(({ kind, from }) => ({ kind, from })),
+          faction: groups[0] ?? null,
           quests: this.#starts(page),
           rides,
         },
@@ -491,7 +492,7 @@ function inOwnWords(person: PersonDocument): PersonDocument {
   const them = pronounsOf(gender).object;
   const say = (text: string) =>
     text
-      .replaceAll(`talked to ${name}`, `${isBrought ? "found" : "talked to"} ${them}`)
+      .replaceAll(`talk to ${name}`, `${isBrought ? "find" : "talk to"} ${them}`)
       .replaceAll(`when talking to ${name}`, `when talking to ${them}`)
       .replaceAll(` or ${name}`, ` or ${them}`);
   const told = <T extends { readonly conditions: readonly Condition[] }>(row: T): T => ({
@@ -517,7 +518,7 @@ const sameOf = (row: CastItem): string =>
   JSON.stringify({
     ...row,
     conditions: row.conditions.map((one) =>
-      one.kind === "take" || one.kind === "kill" ? { ...one, text: "" } : one,
+      one.kind === "take" || one.kind === "kill" ? { ...one, text: "", also: "", who: null } : one,
     ),
   });
 
