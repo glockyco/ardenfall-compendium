@@ -1,14 +1,23 @@
 import type { Page } from "@playwright/test";
 
 /**
- * Lists the texts in the window that something else is painted over, such as a brush edge, the footer or a
- * picture. It runs in the page. Paint order decides, so a text that lies on a brush stroke is fine.
+ * Lists the texts in the window that something is painted over, such as a brush edge, the footer or a picture. It runs
+ * in the page. It asks for the middle of a line, because at its ends the next part can begin on the same pixel. What
+ * paints nothing, such as the link that makes a whole card answer, covers nothing.
  */
 function coveredTexts(): string[] {
   const style = document.createElement("style");
   // Decoration lets clicks through. For this check it has to answer like everything else.
   style.textContent = "*, *::before, *::after { pointer-events: auto !important }";
   document.head.append(style);
+  const paints = (part: Element) => {
+    if (part.matches("img, video, canvas, svg, svg *")) return true;
+    return [null, "::before", "::after"].some((pseudo) => {
+      const { backgroundColor, backgroundImage, content } = getComputedStyle(part, pseudo);
+      if (pseudo && content === "none") return false;
+      return backgroundImage !== "none" || !/^(?:transparent|rgba\(.*, 0\)|.* \/ 0\))$/.test(backgroundColor); // prettier-ignore
+    });
+  };
   const clipped = (part: Element, x: number, y: number) => {
     for (let box = part.parentElement; box && box !== document.body; box = box.parentElement) {
       if (getComputedStyle(box).overflow === "visible") continue;
@@ -32,30 +41,21 @@ function coveredTexts(): string[] {
     if (!owner || !node.textContent?.trim() || owner.closest("script, style, noscript")) continue;
     if (!owner.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
     // Text for screen readers is cut to a single pixel or clipped away.
-    if (owner.closest(".skip") || owner.getBoundingClientRect().width < 2) continue;
-    if (hidden(owner)) continue;
+    if (owner.closest(".skip") || owner.getBoundingClientRect().width < 2 || hidden(owner))
+      continue;
     const range = document.createRange();
     range.selectNodeContents(node);
-    for (const line of range.getClientRects()) {
-      for (const across of [0.02, 0.25, 0.5, 0.75, 0.98])
-        for (const down of [0.25, 0.5, 0.75]) {
-          const [x, y] = [line.left + line.width * across, line.top + line.height * down];
-          if (x < 0 || x >= innerWidth || y < 0 || y >= innerHeight) continue;
-          if (clipped(owner, x, y)) continue;
-          const top: Element | undefined = document
-            .elementsFromPoint(x, y)
-            .find((part) => part === owner || part.checkVisibility({ opacityProperty: true }));
-          // A text that scrolls below what stays comes out again on the other side.
-          const over: Element | null = top ? staying(top) : null;
-          if (over && !over.contains(owner)) continue;
-          // The button of a heading that stays in view answers along the whole line and paints nothing over it.
-          if (top?.matches("button[popovertarget]") && top.parentElement!.contains(owner)) continue;
-          if (top && !owner.contains(top) && !top.contains(owner))
-            found.add(
-              `"${node.textContent.trim().slice(0, 50)}" lies under ${top.tagName.toLowerCase()}.${top.classList[0] ?? ""}`,
-            );
-        }
-    }
+    for (const line of range.getClientRects())
+      for (const across of [0.15, 0.5, 0.85]) {
+        const [x, y] = [line.left + line.width * across, line.top + line.height / 2];
+        if (x < 0 || x >= innerWidth || y < 0 || y >= innerHeight || clipped(owner, x, y)) continue;
+        const parts = document.elementsFromPoint(x, y);
+        const above = parts.slice(0, Math.max(0, parts.indexOf(owner)));
+        const over: Element | undefined = above.find((part) => !owner.contains(part) && !part.contains(owner) && part.checkVisibility({ opacityProperty: true }) && paints(part)); // prettier-ignore
+        // A text that scrolls below what stays comes out again on the other side.
+        if (!over || staying(over)?.contains(owner) === false) continue;
+        found.add(`"${node.textContent.trim().slice(0, 50)}" lies under ${over.tagName.toLowerCase()}.${over.classList[0] ?? ""}`); // prettier-ignore
+      }
   }
   style.remove();
   return [...found];
