@@ -522,11 +522,13 @@ async function drawMark() {
     [192, "icon-192"],
     [512, "icon-512"],
   ] as const) {
-    const book = await sharp(drawing(512))
-      .resize(Math.round(size * 0.74))
-      .toBuffer();
+    const width = Math.round(size * 0.74);
+    const book = await sharp(drawing(512)).resize(width).toBuffer();
+    // The thin bookmark counts for the middle of the drawing but not for the eye, so the book moves to where it looks centred.
+    const left = Math.round((size - width) / 2 + size * 0.01);
+    const top = Math.round((size - width) / 2 + size * 0.016);
     await sharp({ create: { width: size, height: size, channels: 3, background: "#7a221f" } })
-      .composite([{ input: book }])
+      .composite([{ input: book, left, top }])
       .png({ compressionLevel: 9, palette: size > 200 })
       .toFile(join(fixed, `${name}.png`));
   }
