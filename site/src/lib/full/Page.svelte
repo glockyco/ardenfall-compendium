@@ -345,6 +345,10 @@
   .under {
     margin-top: var(--space-3);
   }
+  /* Nothing around the map touches the edge of the screen but the map and its tabs. */
+  .over :global(label.menu) {
+    padding-inline: var(--gutter);
+  }
   .over :global(figcaption) {
     padding: var(--space-2) var(--gutter) var(--space-2);
   }

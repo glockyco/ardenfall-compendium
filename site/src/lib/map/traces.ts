@@ -12,13 +12,16 @@ export interface Trace {
   isPicked: boolean;
 }
 
+/** Whether it reaches out from under its own mark. Otherwise it would say nothing. */
+export const isWide = ({ points }: Trace, { scale }: Pick<Moment, "scale">): boolean => {
+  const xs = points.map(([x]) => x);
+  return (Math.max(...xs) - Math.min(...xs)) * scale > 1.6 * markSize;
+};
+
 /** The layers of these, which belong right above the ground. The last one lies on top. */
-export function layersOf(container: HTMLElement, traces: readonly Trace[], { scale }: Moment) {
-  // Ground that its own mark covers says nothing.
-  const shown = traces.filter(({ points }) => {
-    const xs = points.map(([x]) => x);
-    return (Math.max(...xs) - Math.min(...xs)) * scale > 1.6 * markSize;
-  });
+export function layersOf(container: HTMLElement, traces: readonly Trace[], moment: Moment) {
+  const { scale } = moment;
+  const shown = traces.filter((trace) => isWide(trace, moment));
   const lines = shown.map(({ points }) => points.map(([x, y]): [number, number] => [x, y]));
   const tones = shown.map(({ tone, isPicked }) => colourOf(container, isPicked ? "--beam" : tone));
   const edge: Colour = colourOf(container, "--ground-deep");

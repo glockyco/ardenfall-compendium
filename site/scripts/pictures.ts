@@ -408,9 +408,11 @@ const drawDemoGuide = () =>
     {
       name: "red-sparks",
       from: capture("red-sparks"),
-      part: { left: 640, top: 360, width: 1500, height: 1000 },
+      // Round in the list of what heals, so it holds only the brightest of them.
+      part: { left: 1290, top: 510, width: 360, height: 360 },
       widths: [160],
-      light: 1.3,
+      light: 2,
+      dark: -20,
     },
     {
       name: "demo-red-sparks",

@@ -144,7 +144,7 @@
   worldMap={data.worldMap}
   {top}
   still={data.still}
-  legend={data.legend}
+  circles={data.circles}
   rest={data.drops.some(({ drops }) => drops.length > 0) ||
   data.quests.length + data.callers.length > 0
     ? spoils

@@ -56,6 +56,8 @@
     insides?: readonly InsideMap[];
     /** What the ground at the marks means, where the page doesn't say it beside the map. */
     legend?: string | undefined;
+    /** What the circles around the marks mean. It shows only while the map draws one. */
+    circles?: string | undefined;
     /** The ground of the same map without movement. */
     still?: StillGround | undefined;
     onPick: (row: string | undefined) => void;
@@ -73,6 +75,7 @@
     worldMap,
     insides = [],
     legend,
+    circles,
     still,
     onPick,
     isLost = $bindable(false),
@@ -83,6 +86,8 @@
   let isUnloaded = $state(false);
   /** How many marks of a list that has changed lie outside the part of the map that the reader has moved to. */
   let outside = $state(0);
+  /** Whether the map draws a circle around a mark. */
+  let hasCircle = $state(false);
 
   // The reader decides which map shows from here on.
   // svelte-ignore state_referenced_locally
@@ -228,6 +233,7 @@
       onPick: press,
       onStack: () => (lifted = nextFloor(lifted, floors)),
       onOutside: (count) => (outside = count),
+      onTrace: (isDrawn) => (hasCircle = isDrawn),
       onPoint: (name, at) => (pointed = name ? { name, at } : undefined),
     });
   }
@@ -333,11 +339,16 @@
       {#if depth}<p>{depth}</p>{/if}
       <a href="/map?inside={inside.address}{item ? `&${item}` : ''}">Large map</a>
     {:else if worldMap}<a href={worldMap}>Large map</a>{/if}
+    <!-- It keeps its room, or the map would change its size, and with that its circles. -->
+    {#if circles}<span class="circles" class:unseen={!hasCircle && !isLost}>{circles}</span>{/if}
     {#if inside && inside.name !== name}<a href="/places/{inside.address}">{inside.name}</a>{/if}
   {/snippet}
 </MapFrame>
 
 <style>
+  .unseen {
+    visibility: hidden;
+  }
   .outside {
     position: absolute;
     top: 0.625rem;
@@ -362,7 +373,8 @@
   p {
     margin: 0;
   }
-  a + a {
+  a + a,
+  a + .circles {
     margin-left: var(--space-3);
   }
   .tip,

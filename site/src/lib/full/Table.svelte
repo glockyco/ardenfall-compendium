@@ -94,6 +94,7 @@
   class:many={count > MANY}
   class:worded={words > 0 && columns.length > 3}
   style:--words={words}
+  style:--numbers={numbers}
   style:--room="{74 - 9.3 * numbers}%"
 >
   <!-- The roles keep it a table for screen readers when a narrow column shows its rows as blocks. -->
@@ -503,6 +504,60 @@
     /* A single column of words says itself what it is, and every row would repeat it. */
     table:not(.named) .words > i {
       display: none;
+    }
+  }
+  /* A tablet has room for the numbers beside the names, but not for the words. They stand below, across the row. */
+  @container table (min-width: 30.01rem) and (max-width: 48.75rem) {
+    .worded > table {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) repeat(var(--numbers), fit-content(5.5rem));
+      column-gap: var(--space-3);
+    }
+    .worded > table :is(thead, tbody),
+    .worded > table :is(thead, tbody) > tr:not(.below) {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+    }
+    .worded > table thead tr > :is(th, .number) {
+      width: auto;
+      padding: 0 0 var(--space-1);
+      align-self: end;
+    }
+    /* All of them stay in view with the first. */
+    .worded > .list thead {
+      position: sticky;
+      top: var(--header);
+      z-index: 1;
+      padding-top: var(--space-2);
+      background: var(--ground);
+    }
+    .worded > .list thead th {
+      position: static;
+    }
+    .worded > table thead .words {
+      display: none;
+    }
+    .worded > table tbody:not(.heading) > tr:not(.below) {
+      gap: 0 var(--space-3);
+      align-items: center;
+    }
+    .worded > table tbody:not(.heading) > tr:not(.below) > th {
+      grid-column: 1;
+    }
+    .worded > table tbody:not(.heading) > tr:not(.below) > .number {
+      width: auto;
+      display: block;
+      grid-row: auto;
+      padding: 0;
+      text-align: right;
+    }
+    .worded > table .number > i {
+      display: none;
+    }
+    /* Also those that stand before the numbers on a wider page. */
+    .worded > table .words {
+      order: 1;
     }
   }
   /* A phone has no room for the further numbers, but a tablet has. */

@@ -17,7 +17,7 @@ import { creatures, itemAt, items, states } from "./documents.server.ts";
 import { shownEffects } from "./effects.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
-import { figureOf, type Look } from "./photos.ts";
+import { figureOf, type Look, thumbOf } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import keys from "../assets/keys.svg?no-inline";
 import { picture } from "../pictures.ts";
@@ -161,7 +161,7 @@ function drawings() {
       meat: { ...wayTo("meat"), name: "Common Meat", health: Number(n.food.meat) },
       anduli: { ...wayTo("anduli"), health: Number(n.food.anduli) },
       seconds: n.food.seconds,
-      sparks: { name: "Glowing red sparks", look: { src: picture("red-sparks").src, isScene: true as const }, line: named("Each time you step into them, in the first cave") }, // prettier-ignore
+      sparks: { name: "Glowing red sparks", look: { src: picture("red-sparks").src, isMedal: true as const }, line: named("Each time you step into them, in the first cave") }, // prettier-ignore
       zoa: {
         name: "Zoa",
         href: "/people/zoa",
@@ -223,7 +223,10 @@ function drawings() {
     ).map(([address, name, cast, uses]) => {
       const { skill } = factsOf(address);
       const isAsked = skill !== null && skill.minimum > 0;
-      return { name, example: wayTo(address), cast, uses, skill: isAsked ? `${skill.name} ${skill.minimum}` : "None" }; // prettier-ignore
+      // A slate looks the same whatever it casts, so its picture belongs to the kind.
+      const own = name === "Slate" ? thumbOf(photosOf("kind", "magic").cutout) : null;
+      const example = wayTo(address);
+      return { name, example, look: own ?? example.look, cast, uses, skill: isAsked ? `${skill.name} ${skill.minimum}` : "None" }; // prettier-ignore
     }),
     doses: {
       health: { ...wayTo("potion-of-restore-health"), seconds: Number(n.potion.seconds) },

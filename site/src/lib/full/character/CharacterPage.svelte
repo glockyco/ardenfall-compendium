@@ -249,7 +249,7 @@
   .stats {
     container-type: inline-size;
     display: grid;
-    gap: var(--space-2) var(--space-5);
+    gap: var(--space-4) var(--space-5);
   }
   .title {
     display: flex;

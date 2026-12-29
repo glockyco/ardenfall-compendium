@@ -10,7 +10,7 @@
   bars={heard.map(({ how, from }) => ({
     name: how,
     share: from / most,
-    value: from === 0 ? "Never hears you" : `${from} m`,
+    value: from === 0 ? "Never" : `${from} m`,
   }))}
 />
 

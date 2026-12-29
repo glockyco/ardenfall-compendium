@@ -586,7 +586,7 @@ export function creatureAt(address: string) {
     drops,
     quests: questPartsAt(`/creatures/${address}`, new Set()),
     homes,
-    legend: does === "stands" && sees !== null ? "The circle is how far it sees." : undefined,
+    circles: does === "stands" && sees !== null ? "The circle is how far it sees." : undefined,
     still: stillOf(worldMap, pointsOf(homes)),
     insides: insidesOf(homes),
     worldMap: worldMapOf("creatures", creature.name, creature.places),
