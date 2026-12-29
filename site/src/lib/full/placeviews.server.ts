@@ -101,28 +101,26 @@ export function beastsIn(
     })
     .toSorted((a, b) => b.health - a.health);
 }
-/** The lowest and the highest level of several kinds. */
-const levelsAmong = (beasts: readonly { from: number; to: number }[]) => ({
-  from: Math.min(...beasts.map(({ from }) => from)),
-  to: Math.max(...beasts.map(({ to }) => to)),
-});
-/** `Level 1 to 3`, the one thing by which a player compares places. Nothing where no creature is. */
+/** `Level 1 to 3`, the one thing by which a player compares places. */
+const levelsAmong = (beasts: readonly Beast[]) =>
+  `Level ${range({
+    from: Math.min(...beasts.map(({ from }) => from)),
+    to: Math.max(...beasts.map(({ to }) => to)),
+  })}`;
+/** The level for a card. Nothing where no creature is. */
 function levelIn(
   place: PlaceDocument,
   isHere: (where: string | null) => boolean,
 ): { line?: string } {
   const beasts = beastsIn(place, isHere);
-  if (beasts.length === 0) return {};
-  return {
-    line: `Level ${range(levelsAmong(beasts))}`,
-  };
+  return beasts.length === 0 ? {} : { line: levelsAmong(beasts) };
 }
-/** How many creatures a player meets, and their levels. */
-export function creatureFacts(beasts: readonly Beast[]): Fact[] {
-  if (beasts.length === 0) return [{ label: "Creatures", value: "None", isNone: true }];
-  const count = beasts.reduce((sum, beast) => sum + beast.count, 0);
-  return [{ label: "Creatures", value: `${count}, level ${range(levelsAmong(beasts))}` }];
-}
+/** Whether creatures are there, and their levels. The page lists how many there are of each. */
+export const creatureFacts = (beasts: readonly Beast[]): Fact[] => [
+  beasts.length === 0
+    ? { label: "Creatures", value: "None", isNone: true }
+    : { label: "Creatures", value: levelsAmong(beasts) },
+];
 
 const spotsOn = (address: string, spots: readonly Spot[]): RowSpot[] =>
   interiorMaps.has(address)
