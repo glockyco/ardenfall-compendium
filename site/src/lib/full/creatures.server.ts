@@ -85,7 +85,7 @@ const HOWS: Record<AttackRow["kind"], string> = {
   Waking: "when it wakes",
 };
 
-/** The same answers in the same order for every creature. A weakness or resistance that it lacks is left out. */
+/** The same answers in the same order for every creature. A range, weakness or resistance that it lacks is left out. */
 export function glanceOf(creature: CreatureDocument): Glance[] {
   const forms = formsOf(creature);
   const attacks = forms.flatMap((form) => form.attacks);
@@ -112,11 +112,7 @@ export function glanceOf(creature: CreatureDocument): Glance[] {
       : attacks.length > 0
         ? { label: PER_HIT, value: "None", isNone: true }
         : [],
-    reach > 0
-      ? { label: "Range", value: `${whole(reach)} m` }
-      : attacks.length === 0
-        ? []
-        : { label: "Range", value: "Melee only", isNone: true },
+    ...(reach > 0 ? [{ label: "Range", value: `${whole(reach)} m` }] : []),
     ...(weak.length > 0
       ? [
           {
