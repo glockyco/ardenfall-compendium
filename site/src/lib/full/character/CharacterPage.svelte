@@ -146,6 +146,7 @@
     </div>
   </dl>
   <Part id="race" title="Race">
+    <p class="lead">You can play every race as a woman or a man.</p>
     <Races
       races={data.races}
       {gains}
