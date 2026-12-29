@@ -6,12 +6,14 @@ import type {
   PersonDocument,
   PlaceDocument,
 } from "../../../../pipeline/src/publish/document.ts";
-import { character, rulesPath } from "#lib/build.ts";
+import { character, isDemo, rulesPath } from "#lib/build.ts";
+import { noBrewing } from "../guide/items.ts";
 import { aboutIslands, cavern } from "../guide/places.ts";
 import { achievements } from "./achievementlinks.server.ts";
 import { isSure, lookOf } from "./cast.server.ts";
 import { adviceOf, glanceOf } from "./creatures.server.ts";
 import {
+  creation,
   creatures,
   factions,
   isSettlement,
@@ -28,7 +30,7 @@ import type { Fact } from "./facts.ts";
 import { aboutVersions } from "./itemabout.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { effectsOf } from "./factions.server.ts";
-import { kindOf } from "./kinds.ts";
+import { type Kind, kindOf, kindsWith, listUrl } from "./kinds.ts";
 import { type Piece, textOf } from "./links.ts";
 import { noteOf } from "./lists.server.ts";
 import { mechanics } from "./mechanics.server.ts";
@@ -41,10 +43,11 @@ import { sceneAt } from "./quests.server.ts";
 import { isAfterQuest, servicesOf } from "./services.server.ts";
 import { confirmed, idOf, isTimed } from "./sources.ts";
 import { spellTipOf } from "./spells.server.ts";
+import { rowOf as rewardRow } from "./character/creation.server.ts";
 import { statViewOf } from "./character/stats.server.ts";
 import type { TipData, TipFact, Tips } from "./tips.ts";
 import { usesOf } from "./uses.server.ts";
-import { and, lower, someOf } from "./words.ts";
+import { and, capitalized, lower, someOf } from "./words.ts";
 
 const plain = (text: string | readonly Piece[]) => (typeof text === "string" ? text : textOf(text));
 const factsOf = (facts: readonly Fact[]): TipFact[] =>
@@ -272,6 +275,61 @@ const factionTip = (address: string): TipData => {
   };
 };
 
+/** The traits and the races of a new character, all of them parts of one page. */
+function creationTips(): Tips {
+  const { races, traits } = creation;
+  const skillAt = (id: string) => character.stats.find((stat) => stat.id === id)!.name;
+  return Object.fromEntries([
+    ...traits.map(({ address, name, icon, needs, description, rewards }): [string, TipData] => {
+      // The page names a shortcut by the way that it opens, which says nothing here.
+      const paid = rewards.flatMap((reward) => (reward.kind === "reply" ? [] : reward.kind === "shortcut" ? ["a shortcut"] : [rewardRow(reward).name])); // prettier-ignore
+      return [
+        address,
+        {
+          of: "words",
+          name,
+          kind: "Trait",
+          look: icon ? iconUrl(icon) : undefined,
+          lines: lines(description, paid.length === 0 && "Its replies only give you a little XP."),
+          facts: [
+            ...(needs ? [{ label: "Needs", value: `${skillAt(needs.stat)} ${needs.points}` }] : []),
+            ...(paid.length > 0 ? [{ label: "Brings", value: capitalized(someOf(paid)) }] : []),
+          ],
+        },
+      ];
+    }),
+    ...races.map(({ address, name, description, skills }): [string, TipData] => [
+      address,
+      {
+        of: "words",
+        name,
+        kind: "Race",
+        lines: lines(description),
+        facts: skills.map(({ stat, points }) => ({ label: skillAt(stat), value: `+${points}` })),
+      },
+    ]),
+  ]);
+}
+
+/** A list of one kind of item: what it holds, because the name of the list is wider or narrower than that. */
+function kindTip(kind: Kind): TipData {
+  const own = [...items.values()].filter(({ type }) => kindOf(type) === kind);
+  // A slate of each kind of magic is a slate.
+  const types = [...new Set(own.map(({ type }) => type.replace(/^\w+ Magic /, "")))];
+  const order = kind.types.map((type) => type.replace(/^\w+ Magic /, ""));
+  const sorted = types.toSorted((a, b) => order.indexOf(a) - order.indexOf(b));
+  return {
+    of: "words",
+    name: kind.title,
+    kind: "List of items",
+    lines: lines(kind.id === "ingredients" && isDemo && `${noBrewing}, so you can only sell them.`),
+    facts: [
+      { label: "Items", value: `${own.length}` },
+      ...(sorted.length > 1 ? [{ label: "Kinds", value: sorted.join(", ") }] : []),
+    ],
+  };
+}
+
 /** The rules, their notes and the effects, all of them parts of one page. */
 function ruleTips(): Tips {
   const kind = "Game Mechanics";
@@ -311,6 +369,8 @@ const pages: ReadonlyMap<string, () => Tips> = new Map<string, () => Tips>([
   ...character.stats.map(
     (stat) => [`character/${stat.address}`, () => ({ "": statTip(stat) })] as const,
   ),
+  ...kindsWith([...items.values()].map(({ type }) => type)).map((kind) => [listUrl(kind).slice(1), () => ({ "": kindTip(kind) })] as const), // prettier-ignore
+  ["character", creationTips],
   // The page of all factions is in `partly`, so it always has a file.
   ["factions", () => ({})],
   ...[...factions.keys()].map((address) => [factionUrl(address).slice(1), () => ({ "": factionTip(address) })] as const), // prettier-ignore

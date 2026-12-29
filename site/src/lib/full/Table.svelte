@@ -57,10 +57,8 @@
 
 {#snippet name({ id, name: whole, short = whole, href }: TableRow)}
   {#if href}
-    <!-- The row has the numbers already, so the name needs no card. -->
     <a
       {href}
-      data-tip="none"
       aria-label={calledFor(short, whole)}
       aria-current={onPick && id === chosen ? "true" : undefined}
       onclick={onPick &&
