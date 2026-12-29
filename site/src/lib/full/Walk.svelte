@@ -2,6 +2,7 @@
   import { onMount, type Snippet } from "svelte";
   import { labelsOf } from "#lib/map/numbers.ts";
   import type { GroundName } from "#lib/map/place.ts";
+  import type { Sign } from "#lib/map/spots.ts";
   import type { StillGround } from "#lib/map/still.ts";
   import { inOne, type Piece } from "./links.ts";
   import { toMap } from "./mapover.ts";
@@ -19,6 +20,7 @@
     way: {
       steps: readonly WayPart[];
       ground: StillGround | undefined;
+      signs: readonly Sign[];
       problems: readonly { name: string; texts: readonly { pieces: Piece[] }[] }[];
     };
     names: GroundName[];
@@ -58,6 +60,7 @@
     pins={marks.pins}
     dots={marks.dots}
     ways={marks.ways}
+    signs={way.signs}
     {names}
     ground={way.ground}
     onPick={toStep}

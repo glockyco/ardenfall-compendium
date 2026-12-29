@@ -17,9 +17,10 @@
 <script lang="ts">
   import type { GroundName } from "#lib/map/place.ts";
   import { joined, labelsOf } from "#lib/map/numbers.ts";
-  import type { Dot, Numbered, Path, ShownSpots, SpotMap } from "#lib/map/spots.ts";
+  import type { Dot, Numbered, Path, ShownSpots, Sign, SpotMap } from "#lib/map/spots.ts";
   import type { StillGround } from "#lib/map/still.ts";
   import Floors from "./Floors.svelte";
+  import KindIcon from "./KindIcon.svelte";
   import MapFrame, { type Ground } from "./MapFrame.svelte";
   import { kinds } from "./marks.ts";
   import type { InsideMap } from "./rows.ts";
@@ -43,6 +44,8 @@
     dots: (Dot & Place)[];
     /** The ways that are hard to find. */
     ways?: Path[];
+    /** What the text names besides, such as whirlpools. One in an interior shows only there. */
+    signs?: readonly (Sign & { inside?: string })[];
     /** The interiors in which some of the pins lie. */
     insides?: readonly InsideMap[];
     names: GroundName[];
@@ -61,6 +64,7 @@
     pins,
     dots,
     ways = [],
+    signs = [],
     insides = [],
     names,
     isShared = false,
@@ -94,11 +98,15 @@
     const own = [...Map.groupBy(marks, ({ label }) => label).values()].map(([first]) => first!);
     return isShared ? joined(own) : own;
   };
+  const signsHere = $derived(signs.filter(({ inside }) => inside === now));
+  /** The kinds of signs on a map, for the line below it. */
+  const kindsOf = (all: readonly Sign[]) => kinds.filter(({ id }) => all.some(({ kind }) => kind === id)); // prettier-ignore
   const shown = $derived<ShownSpots>({
     inside: inside && drawnOf(inside),
     pins: once(here(pins)),
     dots: here(dots),
     ways: inside ? [] : ways,
+    signs: signsHere,
     lifted,
   });
   const scenes = $derived(scenesOf(insides, pins));
@@ -136,15 +144,20 @@
 
   async function mount(ground: Ground) {
     const { mountSpots } = await import("#lib/map/spots.ts");
-    const { id, title, tone, drawing } = kinds.find((kind) => kind.id === "ways")!;
-    const colour = getComputedStyle(ground.container).getPropertyValue(tone).trim();
+    const style = getComputedStyle(ground.container);
+    const doors = kinds.filter(({ id }) => id === "ways");
     return mountSpots({
       ...ground,
       ...shown,
       names,
       onPick,
       onStack: () => (lifted = nextFloor(lifted, floors)),
-      door: { id, title, drawing, colour },
+      looks: [...doors, ...kindsOf(signs)].map(({ id, title, tone, drawing }) => ({
+        id,
+        title,
+        drawing,
+        colour: style.getPropertyValue(tone).trim(),
+      })),
     });
   }
   /** What the map showed last, for when the next one doesn't load. */
@@ -179,6 +192,7 @@
       pins={once(outside(pins))}
       dots={outside(dots)}
       {ways}
+      signs={signs.filter(({ inside }) => !inside)}
       {hrefOf}
     />{/if}
 {/snippet}
@@ -203,6 +217,9 @@
     {/if}
     {#if isUnloaded}<p class="unloaded" role="status">This map didn't load.</p>{/if}
     {#snippet links()}
+      {#each kindsOf(signsHere) as { id, title } (id)}
+        <span class="key"><KindIcon {id} />{title}</span>
+      {/each}
       {#if inside}
         {@const legend = legendOf(inside.floors.length, inside.shapes.endsWith("/all.json"))}
         {#if legend}<p>{legend}</p>{/if}
@@ -251,6 +268,14 @@
   }
   .spots :global(.map-number:is(:hover, .picked)) {
     background: var(--beam);
+  }
+  .key {
+    margin-right: var(--space-3);
+    white-space: nowrap;
+  }
+  .key > :global(svg) {
+    margin-right: var(--space-1);
+    vertical-align: -0.45rem;
   }
   a {
     display: inline-block;

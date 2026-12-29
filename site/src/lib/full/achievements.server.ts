@@ -1,7 +1,9 @@
 import type { GuidePart, QuestGuide } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
 import { isDemo } from "#lib/build.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
-import { ruleNamed } from "./statlinks.ts";
+import { whirlpools } from "#lib/guide/places.ts";
+import type { Sign } from "#lib/map/spots.ts";
+import { ruleNamed, ruleUrl } from "./statlinks.ts";
 import { guidePath } from "#lib/site.ts";
 import { achievements, listPath, medals, told } from "./achievementlinks.server.ts";
 import type { CardItem } from "./cards.ts";
@@ -12,10 +14,12 @@ import { achievementPhoto, photosOf } from "./photos.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
 import { guideOf, type WayPart } from "./questguides.server.ts";
 
+const WHIRLPOOLS = "whirlpools";
 /** What the pipeline can't link, because it is a part of a page and no page. */
 const parts = [
   { name: "Unblock the vent", href: `${guidePath}#vent` },
   ...ruleNamed("bounty", "bounty"),
+  ...(isDemo ? ruleNamed("whirlpool", WHIRLPOOLS) : []),
   ...(isDemo
     ? [
         { name: "island northeast of Bisawa", href: `${islandsPath}#northeast` },
@@ -41,12 +45,22 @@ const linkedIn = (part: WayPart): WayPart => ({
 });
 
 const NOTHING: Omit<QuestGuide, "steps"> = { roles: [], intro: [], glance: [], endings: [], shared: [], changes: [], problems: [] }; // prettier-ignore
+/** The whirlpools, when a step warns of them. A text that names one links to what it does. */
+function signsIn(parts: readonly WayPart[]): Sign[] {
+  const href = ruleUrl(WHIRLPOOLS);
+  const isTold = (part: WayPart): boolean =>
+    part.texts.some(({ pieces }) => pieces.some((piece) => piece.href !== undefined && piece.href === href)) ||
+    [...part.parts, ...part.folds].some(isTold); // prettier-ignore
+  return parts.some(isTold) ? whirlpools.at.map(([x, , y]) => ({ kind: WHIRLPOOLS, x, y })) : [];
+}
 function wayOf(address: string, guide: QuestGuide) {
   const way = guideOf({ address, leadsTo: [], steps: [], guide }, undefined)!;
+  const steps = way.steps.map(linkedIn);
   return {
     ground: way.ground,
     glance: way.glance.map(({ label, pieces }) => ({ label: label ?? "", value: withParts(pieces), isList: true })), // prettier-ignore
-    steps: way.steps.map(linkedIn),
+    steps,
+    signs: signsIn(steps),
     problems: way.problems,
   };
 }
