@@ -24,7 +24,9 @@ import { leaks } from "../scripts/leaks.ts";
 import type { MarkRow } from "../src/lib/full/marks.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
-import { origin } from "../src/lib/site.ts";
+import { guards } from "../src/lib/guide/mechanics.ts";
+import { origin, rulesRoute } from "../src/lib/site.ts";
+import { pagesOf, saidIn } from "./pages.ts";
 import { islandsPath } from "../src/lib/guide/islands.ts";
 import { islandFlight } from "../src/lib/guide/items.ts";
 
@@ -33,27 +35,6 @@ const documents = join(site, "tests/full/documents");
 const demo = join(site, "demo");
 const publicSite = join(site, "build");
 const fullSite = join(site, fullBuild);
-
-/** The text of each page of a finished site by its address. */
-async function pagesOf(build: string): Promise<Map<string, string>> {
-  const files = (await readdir(build, { recursive: true })).filter((file) =>
-    file.endsWith(".html"),
-  );
-  const read = async (file: string) =>
-    [
-      `/${file.replace(/(^|\/)index\.html$/, "").replace(/\.html$/, "")}`,
-      await readFile(join(build, file), "utf8"),
-    ] as const;
-  return new Map(await Promise.all(files.map(read)));
-}
-
-/** What a page says, with a bar between its parts. */
-const saidIn = (html: string) =>
-  html
-    .replace(/<(script|style)[\s>].*?<\/\1>|<!--.*?-->/gs, "")
-    .replace(/<[^>]*>/g, "|")
-    .replace(/&#39;/g, "'")
-    .replace(/\s*(?:\|\s*)+/g, "|");
 
 /** Calls `use` with a folder that is gone afterwards. */
 async function withFolder(use: (folder: string) => Promise<void>) {
@@ -237,6 +218,40 @@ test.each([
     const pixels = await sharp(join(folder, file)).ensureAlpha().raw().toBuffer();
     // A picture that was packed again is off by a hair.
     expect(contrast(meanOf(pixels), ground), file).toBeGreaterThan(2.9);
+  }
+});
+
+test("every page of a kind stands in the list of its kind", async () => {
+  for (const site of [publicSite, fullSite]) {
+    const pages = await pagesOf(site);
+    const lists = [...pages].filter(([path]) => path.startsWith("/items/kinds/"));
+    const goods = lists.map(([, html]) => html).join("");
+    const missing = [...pages.keys()].filter((path) => {
+      const [, kind, address, more] = path.split("/");
+      if (!address || more || address === "kinds" || !pages.has(`/${kind}`)) return false;
+      const list = kind === "items" ? goods : pages.get(`/${kind}`)!;
+      return !new RegExp(`href="${path}[#"]`).test(list);
+    });
+    expect(missing).toEqual([]);
+  }
+});
+
+test("the page of each guard says that they take bounties, and leads to the rules", async () => {
+  const pages = [...(await pagesOf(publicSite)).values()];
+  for (const name of guards)
+    expect(pages.find((html) => new RegExp(`<h1[^>]*>(?:<[^>]*>|\\s)*${name}<`).test(html)), name).toContain(`href="${rulesRoute}#bounty"`); // prettier-ignore
+});
+
+test("the page of each interior with a map shows that map", async () => {
+  for (const [folder, site] of [
+    [demo, publicSite],
+    [documents, fullSite],
+  ] as const) {
+    const pages = await pagesOf(site);
+    const interiors = await readdir(join(folder, "interiors"));
+    expect(interiors.length).toBeGreaterThan(1);
+    for (const address of interiors)
+      expect(pages.get(`/places/${address}`), address).toContain(`href="/map?inside=${address}`);
   }
 });
 

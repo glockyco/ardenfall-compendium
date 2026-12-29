@@ -17,7 +17,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit -p . && tsc --noEmit -p pipeline && tsc --noEmit -p controller",
-    "test": "bun test tooling.test.ts pipeline/test controller/test",
+    "test": "bun test pipeline/test controller/test",
     "check:guide-links": "git ls-files -z -- '*.md' ':(exclude)openspec/changes/**' | xargs -0 remark --frail --quiet --no-stdout --use remark-validate-links --",
     "snapshot:check": "bun run pipeline/src/check.ts",
     "bepinex:install": "scripts/with-env.sh bash -c ': \"${ARDENFALL_GAME_DIR:?set ARDENFALL_GAME_DIR}\"; bun run scripts/install-bepinex.ts --game \"$ARDENFALL_GAME_DIR\"'",

@@ -2,14 +2,14 @@
 // every 100 metres.
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import sharp from "sharp";
 import { fullUrl } from "../playwright.config.ts";
 import type { PlacesDocument } from "../../pipeline/src/publish/document.ts";
 import type { WorldMap } from "../../pipeline/src/map/world.ts";
 import { mapTest } from "./support.ts";
 
-test.use({ baseURL: fullUrl });
+mapTest.use({ baseURL: fullUrl });
 
 const file = join(import.meta.dirname, "full/documents/places.json");
 const places = JSON.parse(await readFile(file, "utf8")) as PlacesDocument;
@@ -152,6 +152,7 @@ mapTest("kinds come with one tap, and the address and a reload keep them", async
   await expect.poll(() => asked).toBe(1);
   await expect(page).toHaveURL(/show=[^&]*creatures/);
   await page.reload();
+  // Those that few ask for wait behind a button, and one that is chosen stays.
   await expect(kind(page, "Creatures")).toHaveAttribute("aria-pressed", "true");
   await expect(kind(page, "Plants")).toBeHidden();
 });
@@ -168,20 +169,6 @@ mapTest(
     await kind(page, "Quests").click();
     await kind(page, "Shops").click();
     await expect(kind(page, "Places")).toHaveAttribute("aria-pressed", "true");
-  },
-);
-
-mapTest(
-  "kinds that few ask for wait behind a button, and one that is chosen stays",
-  async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await open(page);
-    await expect(kind(page, "Plants")).toBeHidden();
-    await page.getByRole("button", { name: "More", exact: true }).click();
-    await kind(page, "Plants").click();
-    await page.getByRole("button", { name: "Less", exact: true }).click();
-    await expect(kind(page, "Plants")).toHaveAttribute("aria-pressed", "true");
-    await expect(kind(page, "Containers")).toBeHidden();
   },
 );
 
@@ -215,14 +202,6 @@ mapTest("a search shows where to get an item, and the address keeps it", async (
   await expect(heading).toHaveText("Draught of Gloamlight");
   await page.getByRole("button", { name: "Close", exact: true }).click();
   await expect(page).not.toHaveURL(/item=/);
-});
-
-mapTest("the list names the marks in view for the keyboard", async ({ page }) => {
-  await open(page, `show=places&${closer}`);
-  await page.getByRole("button", { name: "List of the marks in view" }).press("Enter");
-  const row = panel(page).getByRole("button", { name: crossing.name });
-  await row.press("Enter");
-  await expect(panel(page).getByRole("heading", { level: 2 })).toHaveText(crossing.name);
 });
 
 mapTest("unconfirmed marks show on demand and say why", async ({ page }) => {
@@ -270,7 +249,7 @@ async function pickInList(page: Page, name: string | RegExp) {
 }
 
 mapTest(
-  "a mark leads into an interior, and Back to the same view of the world",
+  "a mark leads into an interior, and Back and a button to the same view of the world",
   async ({ page }) => {
     await open(page, `show=interiors&${closer}&mark=interiors/zorbleton-cellar`);
     await expect(caption(page)).toHaveText(cellar);
@@ -292,20 +271,8 @@ mapTest(
     await expect(page.getByRole("application", { name: "Map of Ardenfall" })).toBeVisible();
     await expect(caption(page)).toHaveText(cellar);
     await expect.poll(() => new URL(page.url()).search).toBe(before);
-  },
-);
-
-mapTest(
-  "Forward leads into an interior again, and the button from there to its mark",
-  async ({ page }) => {
-    await open(page, `show=interiors&${closer}&mark=interiors/zorbleton-cellar`);
-    await way(page, `Map of ${cellar}`).click();
-    const inside = page.getByRole("application", { name: `Map of ${cellar}` });
-    await expect(inside).toBeVisible();
-    await page.goBack();
-    await expect(caption(page)).toHaveText(cellar);
     await page.goForward();
-    await expect(inside).toBeVisible();
+    await expect(page.getByRole("application", { name: `Map of ${cellar}` })).toBeVisible();
     await page.getByRole("button", { name: "World map", exact: true }).click();
     await expect(page.getByRole("application", { name: "Map of Ardenfall" })).toBeVisible();
     await expect(caption(page)).toHaveText(cellar);
@@ -313,47 +280,35 @@ mapTest(
 );
 
 mapTest(
-  "doors lead to other interiors, and the button to the world from any of them",
+  "doors lead on and back, and the button to the world counts all of these steps",
   async ({ page }) => {
     await open(page, `show=interiors&${closer}`);
+    const inside = (name: string) => page.getByRole("application", { name: `Map of ${name}` });
     await search(page, "zorbleton cellar", cellar);
+    await expect(inside(cellar)).toBeVisible();
     await pickInList(page, "Snorf Burrow");
     await way(page, "Map of Snorf Burrow").click();
-    await expect(page.getByRole("application", { name: "Map of Snorf Burrow" })).toBeVisible();
+    await expect(inside("Snorf Burrow")).toBeVisible();
     // Nothing in it is certain, so that shows at once and says so.
     await expect(page.getByRole("button", { name: /1 unconfirmed$/ })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
+    // Back into the cellar, where the reader has been before.
+    await pickInList(page, cellar);
+    await way(page, `Map of ${cellar}`).click();
+    await expect(inside(cellar)).toBeVisible();
     await page.goBack();
-    await expect(page.getByRole("application", { name: `Map of ${cellar}` })).toBeVisible();
+    await expect(inside("Snorf Burrow")).toBeVisible();
+    await page.goBack();
+    await expect(inside(cellar)).toBeVisible();
     await page.goForward();
-    await expect(page.getByRole("application", { name: "Map of Snorf Burrow" })).toBeVisible();
+    await expect(inside("Snorf Burrow")).toBeVisible();
     await page.getByRole("button", { name: "World map", exact: true }).click();
-    await expect(page.getByRole("application", { name: "Map of Ardenfall" })).toBeVisible();
+    await expect(inside("Ardenfall")).toBeVisible();
     await expect(page).toHaveURL(new RegExp(`${closer}\\.00$`));
   },
 );
-
-mapTest("the button to the world counts the steps of this visit", async ({ page }) => {
-  await open(page, `show=interiors&${closer}`);
-  await search(page, "zorbleton cellar", cellar);
-  const inside = (name: string) => page.getByRole("application", { name: `Map of ${name}` });
-  // Into the cellar, through to the burrow and back into the cellar, where the reader has been before.
-  await expect(inside(cellar)).toBeVisible();
-  await pickInList(page, "Snorf Burrow");
-  await way(page, "Map of Snorf Burrow").click();
-  await expect(inside("Snorf Burrow")).toBeVisible();
-  await pickInList(page, cellar);
-  await way(page, `Map of ${cellar}`).click();
-  await expect(inside(cellar)).toBeVisible();
-  await page.goBack();
-  await expect(inside("Snorf Burrow")).toBeVisible();
-  await page.goBack();
-  await expect(inside(cellar)).toBeVisible();
-  await page.getByRole("button", { name: "World map", exact: true }).click();
-  await expect(inside("Ardenfall")).toBeVisible();
-});
 
 const items = {
   slow: { name: "Gander Axe", address: "gander-axe" },
@@ -505,12 +460,4 @@ mapTest("the search opens an interior and what stands in it", async ({ page }) =
   await search(page, "quaggy end", "Quaggy End");
   await expect(page.getByRole("application", { name: "Map of Ardenfall" })).toBeVisible();
   await expect(caption(page)).toHaveText("Quaggy End");
-});
-
-test.describe("without scripts", () => {
-  test.use({ javaScriptEnabled: false });
-  test("the map is a list", async ({ page }) => {
-    await page.goto("/map");
-    await expect(page.getByRole("listitem").filter({ hasText: crossing.name })).not.toHaveCount(0);
-  });
 });

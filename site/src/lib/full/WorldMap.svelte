@@ -675,6 +675,15 @@
     });
     return (arrival = own);
   }
+  /** The reader has gone back or forward, and SvelteKit doesn't know the entry of the history yet. */
+  let hasStepped = false;
+  // Before `page.state` is that of the new entry, writing the address would give this one the state of the old one.
+  $effect(() => {
+    void page.state;
+    if (!world || !hasStepped) return;
+    hasStepped = false;
+    untrack(() => world && void open(world));
+  });
   async function arrive(stage: World, signal: AbortSignal) {
     const { within, shown: chosen, view, ...asked } = read();
     if (within) await loadInsides();
@@ -852,8 +861,11 @@
   onkeydown={(event) => {
     if (event.key === "Escape" && isOpen) void back();
   }}
-  onpopstate={() => {
-    if (world && location.pathname === "/map") void open(world);
+  onpopstate={({ state }) => {
+    // A link to a part of the page has no state of its own, and the map stays as it is.
+    if (!state || location.pathname !== "/map") return;
+    clearTimeout(writing);
+    isPast = hasStepped = true;
   }}
 />
 

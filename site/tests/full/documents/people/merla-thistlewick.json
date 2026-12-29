@@ -316,8 +316,8 @@
       {
         "from": 20,
         "to": 24,
-        "act": "music",
-        "doing": "Plays music",
+        "act": "rest",
+        "doing": "Rests",
         "place": {
           "kind": "place",
           "name": "Quaggy End",

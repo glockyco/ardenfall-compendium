@@ -44,7 +44,6 @@
             "short": "Key or lockpick: Easy",
             "items": [
               {
-                "kind": "item",
                 "name": "Gloamgate Key",
                 "address": "gloamgate-key"
               }
@@ -61,6 +60,35 @@
             "isCrime": false
           }
         ]
+      },
+      "oneWay": null
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "Invented Fens",
+        "address": "invented-fens"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": 14,
+        "y": 20,
+        "z": 0
+      },
+      "there": {
+        "map": "world",
+        "x": -450,
+        "y": 20,
+        "z": -900
+      },
+      "out": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "in": {
+        "door": "Zorbleton Cellar",
+        "conditions": []
       },
       "oneWay": null
     },
@@ -144,7 +172,6 @@
           "short": "Key or lockpick: Easy",
           "items": [
             {
-              "kind": "item",
               "name": "Gloamgate Key",
               "address": "gloamgate-key"
             }
@@ -297,7 +324,6 @@
   "finds": [
     {
       "item": {
-        "kind": "item",
         "name": "Barge Mail",
         "address": "barge-mail"
       },
@@ -335,7 +361,6 @@
     },
     {
       "item": {
-        "kind": "item",
         "name": "Gander Axe",
         "address": "gander-axe"
       },
@@ -373,7 +398,6 @@
     },
     {
       "item": {
-        "kind": "item",
         "name": "Thimble Knife",
         "address": "thimble-knife"
       },
@@ -411,7 +435,6 @@
     },
     {
       "item": {
-        "kind": "item",
         "name": "Heron Lance",
         "address": "heron-lance"
       },
@@ -461,7 +484,6 @@
   "plants": [
     {
       "item": {
-        "kind": "item",
         "name": "Quibblewort",
         "address": "quibblewort"
       },

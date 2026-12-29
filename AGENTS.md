@@ -6,8 +6,8 @@ This repository builds a map and reference for players of Ardenfall. [`ROADMAP.m
 
 - Run commands inside `nix develop`, or let direnv enter it. `flake.nix` and `.github/workflows/ci.yml` pin tool versions separately, so check both when one moves.
 - Install with `bun install --frozen-lockfile`. [`package.json`](package.json) and [`site/package.json`](site/package.json) define the scripts, and [CI](.github/workflows/ci.yml) shows which ones have to pass.
-- `bun run test` tests the pipeline, the controller and the agent rules. The tests of the site read two finished builds, so run `bun run --cwd site build` and `build:test` before them, or they test an old one. `test:built` checks the files in seconds, and `test` opens them in Chromium.
-- The hook before a push runs everything but the tests in a browser. GitHub runs those in Chromium, and `deploy` runs the ones for Firefox and WebKit.
+- `bun run test` tests the pipeline and the controller. The tests of the site read two finished builds, so run `bun run --cwd site build` and `build:test` before them, or they test an old one. `test:built` checks the files in seconds, `visit` opens every page, and `test` uses the pages in Chromium.
+- The hook before a push runs everything but `test`. GitHub runs that too, and `deploy` runs the ones for Firefox and WebKit.
 - After a change in `contract/src`, run `dotnet run --project contract/generate -- contract/generated` and commit the result. CI fails when the generated files differ.
 - Test both mods with [`scripts/test-mod.sh`](scripts/test-mod.sh). The hook before a push does it when a C# file has changed. CI can't, because the mods compile against the files of the games.
 - Keep TypeScript below 6.1, because `typescript-eslint` doesn't support later versions.
@@ -19,6 +19,14 @@ This repository builds a map and reference for players of Ardenfall. [`ROADMAP.m
 - Base a claim about the game on the running game or a recording of the same build. Decompiled code shows how something works, not which values the game holds. `skill://live-extraction` covers exports and probes.
 - Export from the accepted build of the main game or from the released Demo. The controller and `bun run snapshot:check` refuse everything else. The roadmap says what the public site may show from the Demo [before the game's release](ROADMAP.md#before-the-release-on-25-january-2027).
 - The repository is private until the release of the game and becomes public then, with its history. Until then, keep everything learned from the closed beta or Alpha builds out of tracked files, commit messages and pull requests. Players report mistakes in `glockyco/ardenfall-compendium-feedback`, which is public. Facts from the released Demo are fine. Put the rest in `spikes/`, which Git ignores.
+
+## Tests
+
+- Before you add a test, name the fault that a reader would meet and see the test fail with it. Leave the test out when another one or the type check already fails.
+- Test at the lowest level that shows the fault: a rule with invented rows, a text in the built file, and in a browser only what needs scripts, layout or a map.
+- Take the expected value from the document, never from today's sentence. Take examples from invented documents, and use the Demo only for what holds on every page.
+- Test a shared part once, not on each page or at each width that uses it.
+- When a test fails, find out why before you change it. A time limit can hide a fault. When the test was wrong, repair its cause or delete it instead of adding an exception.
 
 ## Records
 

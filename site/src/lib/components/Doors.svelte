@@ -35,6 +35,7 @@
     grid-auto-rows: 1fr;
     gap: var(--space-2);
     height: 100%;
+    container-type: inline-size;
   }
   /* Nothing stays empty beside the last one. */
   li:first-child:nth-last-child(odd) {
@@ -97,7 +98,8 @@
     bottom: var(--space-3);
     left: var(--space-3);
     z-index: 1;
-    font: 700 var(--title-3) / 1 var(--display);
+    /* The longest name fits in one line of a narrow card, and all names have the same size. */
+    font: 700 min(var(--title-3), 5.4cqi) / 1 var(--display);
   }
   a:hover > :global(:first-child) {
     filter: brightness(1.15);
@@ -110,7 +112,6 @@
       right: 0.25rem;
       bottom: var(--space-2);
       left: 0.625rem;
-      font-size: min(1.3125rem, 5.4vw);
     }
   }
 </style>

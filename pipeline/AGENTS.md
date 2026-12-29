@@ -22,6 +22,8 @@ Read the skill for your task first:
 
 When the search through a quest stops at one of its `LIMITS`, find out why the quest has so many states before you raise the limit.
 
+[`compare-demo.sh`](../scripts/compare-demo.sh) publishes the Demo again and names each document that differs from `site/demo`. Run it with `scripts/with-env.sh` after a change of a rule. A difference that nobody meant is a fault, and one that is meant belongs into the same commit.
+
 ## Add a fact to a page
 
 1. Find it in the contract. When the export lacks it, extend the contract and the mod first. Don't derive it from an asset name.

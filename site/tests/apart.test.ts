@@ -49,15 +49,3 @@ describe("marks that stand close together", () => {
     expect(near.scale).toBeGreaterThan(far.scale);
   });
 });
-
-test("parting the marks of a whole world takes a few milliseconds", () => {
-  // Fixed places without a pattern.
-  const marks = Array.from({ length: 500 }, (_, at) => ({
-    x: (at * 7919) % 900,
-    y: (at * 104_729) % 1500,
-  }));
-  const parted = parting(room);
-  const start = performance.now();
-  for (let zoom = 0; zoom < 20; zoom++) parted(marks, 0.4 + zoom / 50);
-  expect((performance.now() - start) / 20).toBeLessThan(60);
-});

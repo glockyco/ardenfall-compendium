@@ -109,7 +109,6 @@
         }
       ],
       "item": {
-        "kind": "item",
         "name": "The Ledger of Snorfblatts",
         "address": "the-ledger-of-snorfblatts"
       },
@@ -151,7 +150,6 @@
       "more": 0,
       "reasons": [],
       "item": {
-        "kind": "item",
         "name": "Heron Lance",
         "address": "heron-lance"
       },
@@ -185,7 +183,6 @@
       "more": 0,
       "reasons": [],
       "item": {
-        "kind": "item",
         "name": "Quibblewort",
         "address": "quibblewort"
       },

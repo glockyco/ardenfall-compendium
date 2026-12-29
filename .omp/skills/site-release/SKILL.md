@@ -12,7 +12,8 @@ Ask before a deployment or a rollback, because both replace the live site.
 1. Publish them with [`publish.ts`](../../../pipeline/src/publish.ts) as `public`, as the [pipeline guide](../../../pipeline/AGENTS.md#publish-the-pages) describes.
 2. Make the pictures of the menu: `bun run --cwd site menu-pictures scripts/menu-demo.json <photos> <documents> <images> <captures>`. The recipe of the full game stays out of Git, because it names what only that has.
 3. Put both into `site/demo`: `bun run --cwd site take-demo <documents> <images> <photos>`.
-4. Read the sentences of all spells once. A line of the game that [`spelltext.ts`](../../../site/src/lib/full/spelltext.ts) doesn't know stays as the game has it.
+4. Name the export and the capture in `.env`, as `.env.example` describes, so that the hook before a push compares with the right ones.
+5. Read the sentences of all spells once. A line of the game that [`spelltext.ts`](../../../site/src/lib/full/spelltext.ts) doesn't know stays as the game has it.
 
 The pictures in `demo/photos/quests` come from `bun run --cwd site pictures <captures-dir> <studio-dir> quests`. The script says what the two folders must hold.
 

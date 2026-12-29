@@ -49,6 +49,9 @@
   /** Several columns of words share the room beside the name, and so does one beside many numbers. */
   const words = $derived(columns.filter(({ isText }) => isText).length);
   const numbers = $derived(columns.length - words);
+  /** Whoever speaks to their computer says what they see, so the whole name has to hold the short one. */
+  const calledFor = (short: string, whole: string) =>
+    short === whole ? undefined : whole.includes(short) ? whole : `${short}, ${whole}`;
   const phoneWords = $derived(columns.filter(({ isText, isExtra }) => isText && !isExtra).length);
 </script>
 
@@ -58,7 +61,7 @@
     <a
       {href}
       data-tip="none"
-      aria-label={short === whole ? undefined : whole}
+      aria-label={calledFor(short, whole)}
       aria-current={onPick && id === chosen ? "true" : undefined}
       onclick={onPick &&
         ((event) => {

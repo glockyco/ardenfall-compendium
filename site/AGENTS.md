@@ -12,7 +12,7 @@ Read the skill for your task first:
 
 - `bun run --cwd site check` checks the types.
 - `bun run --cwd site build` makes the public site from `demo`, and `build:test` the full one from the invented documents in [`tests/full`](tests/full). The tests read these finished files, so run both after a change.
-- `bun run --cwd site test:built` checks the files in seconds. `test` opens them in Chromium, and `test:browsers` in Firefox and WebKit. Append a file name to run one test. Install the browsers with `bunx playwright install`.
+- `bun run --cwd site test:built` checks the files in seconds. `visit` opens every page in Chromium and finds script errors, missing files and pages that are too wide. `test` uses the pages in Chromium, and `test:browsers` in Firefox and WebKit. Append a file name to run one test. Install the browsers with `bunx playwright install`.
 - `bun run --cwd site build:full snapshots/published snapshots/snapshots/<snapshot>/images` makes the site of the full game in `snapshots/site`. Its documents come from a closed beta, so never publish that folder without a password in front of it.
 
 ## Facts and documents
@@ -30,12 +30,12 @@ Read the skill for your task first:
 - Keep the id of a part when its title changes, because links from outside lead there.
 - One code base makes the site of the Demo and that of the full game. Ask [`build.ts`](src/lib/build.ts) for what you mean: `isDemo` for the game in the texts, `isIndexed` for who may see it.
 - Every page works without scripts. Style a part that needs them for both `scripting: none` and `.scriptless`.
-- A new kind of page needs an entry in [`indexed.server.ts`](src/lib/full/indexed.server.ts), [`search.server.ts`](src/lib/full/search.server.ts), [`layout.e2e.ts`](tests/layout.e2e.ts) and `edges.e2e.ts`, and its picture for links in [`previews.server.ts`](src/lib/full/previews.server.ts). A page without documents goes into [`pages`](src/lib/site.ts). One that search engines should skip must not pass `path` to `Head`.
+- A new kind of page needs an entry in [`indexed.server.ts`](src/lib/full/indexed.server.ts), [`search.server.ts`](src/lib/full/search.server.ts) and [`look.e2e.ts`](tests/look.e2e.ts), and its picture for links in [`previews.server.ts`](src/lib/full/previews.server.ts). A page without documents goes into [`pages`](src/lib/site.ts). One that search engines should skip must not pass `path` to `Head`.
 - In the Demo, what comes of an ending stays inside the folded parts. Keep it out of tiles, map labels, picture texts and descriptions.
 
 ## Tests
 
-- Put a check into [`built.test.ts`](tests/built.test.ts) when it needs no browser, and into [`sense.ts`](scripts/sense.ts) when the text of one page shows the fault.
+- A check that needs no browser goes into [`built.test.ts`](tests/built.test.ts), or into [`sense.ts`](scripts/sense.ts) when the text of one page shows the fault.
 - Wait in a browser test for a state, not for a time or a quiet network. A test that moves a map takes `mapTest`.
 - Mark a test `everywhere` only for a fault that would break the site in Firefox or WebKit. Run those while the display is awake, because macOS misplaces WebKit's clicks when it sleeps.
 - [`drawn.ts`](tests/drawn.ts) judges the pixels of a map, because Firefox has painted right positions in the wrong place.

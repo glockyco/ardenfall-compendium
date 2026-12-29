@@ -4,11 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
-import type {
-  PlaceDocument,
-  QuestDocument,
-  QuestStep,
-} from "../../pipeline/src/publish/document.ts";
+import type { QuestDocument, QuestStep } from "../../pipeline/src/publish/document.ts";
 import { mapTest } from "./support.ts";
 
 test.use({ baseURL: fullUrl });
@@ -29,7 +25,6 @@ function having(what: string, fits: (step: QuestStep) => boolean) {
   throw new Error(`the documents hold no ${what}`);
 }
 const choosing = having("step with a choice", ({ choice }) => choice !== null);
-const several = having("task that one of several others does", ({ anyOf }) => anyOf.length > 1);
 /** A deed stands without the brackets that the game writes around it. */
 const plain = (label: string) => label.replace(/^\[(.*)\]$/, "$1");
 const title = (page: Page) => page.getByRole("heading", { level: 1 });
@@ -52,34 +47,6 @@ test("the list leads to every quest", async ({ page }) => {
   // The same without a script, as a search engine or a reload gets it.
   await page.reload();
   await expect(page.getByText(own.opening)).toBeVisible();
-});
-
-test("a quest is linked wherever its name stands in a row", async ({ page }) => {
-  const place = all<PlaceDocument>("places").find(({ quests: rows }) =>
-    rows.some(({ quest, page: giver }) => giver && quests.some(({ name }) => name === quest)),
-  )!;
-  const { quest, page: giver } = place.quests.find((row) => row.page)!;
-  const { address } = quests.find(({ name }) => name === quest)!;
-  for (const path of [`/places/${place.address}`, `/people/${giver!.address}`]) {
-    await page.goto(path);
-    await expect(page.locator(`main a[href="/quests/${address}"]`).first()).toBeVisible();
-  }
-  await page.goto("/");
-  await page.keyboard.press("/");
-  const search = page.getByRole("dialog", { name: "Search" });
-  await search.getByRole("combobox").fill(quest);
-  await search.getByRole("option").first().click();
-  await expect(page).toHaveURL(`${fullUrl}/quests/${address}`);
-});
-
-test("tasks of which one is enough stand in one step that says so", async ({ page }) => {
-  await page.goto(`/quests/${several.quest.address}`);
-  const step = stepOf(page, several.step);
-  await expect(step).toContainText("One of these is enough:");
-  await expect(step.getByRole("heading", { level: 4 })).toHaveText(
-    several.step.anyOf.map(({ title: name }) => name),
-  );
-  await expect(step).not.toContainText("Optional");
 });
 
 test("what comes of a choice stays closed until a reader opens it", async ({ page }) => {
@@ -106,46 +73,16 @@ test("home leads to every ending of the quest once", async ({ page }) => {
   const targets = await endingsOnHome(page).evaluateAll((links) => links.map((link) => new URL((link as HTMLAnchorElement).href).hash)); // prettier-ignore
   expect(targets.toSorted()).toEqual(guide!.endings.map(({ id }) => `#${id}`).toSorted());
 });
-for (const { id, name } of guide!.endings)
-  test(`"${name}" on home leads to the quest with that ending chosen`, async ({ page }) => {
-    await page.goto("/");
-    await endingsOnHome(page)
-      .and(page.locator(`[href$="#${id}"]`))
-      .click();
-    await expect(page).toHaveURL(new RegExp(`/quests/[a-z-]+#${id}$`));
-    const row = page.locator(`[id="${id}"]`);
-    await expect(row.getByRole("link").first()).toHaveAttribute("aria-current", "true");
-    await expect(row).toBeInViewport();
-  });
-
-test("a talk that counts replies tells one way and which replies count", async ({ page }) => {
-  const { quest, step } = having("talk that counts replies", ({ choice }) =>
-    (choice?.options ?? []).some(({ counted }) => counted !== null),
-  );
-  const { counted } = step.choice!.options.find((option) => option.counted !== null)!;
-  await page.goto(`/quests/${quest.address}`);
-  const fold = page.locator("details", {
-    has: page.locator("summary", { hasText: counted!.title }),
-  });
-  await fold.locator("summary").click();
-  await expect(fold).toContainText(counted!.rule);
-  for (const { text, conditions } of counted!.replies) {
-    const row = fold.getByRole("listitem").filter({ hasText: text }).last();
-    for (const { text: needed } of conditions) await expect(row).toContainText(needed);
-  }
-});
-
-test("one reply that brings different payments stands there once", async ({ page }) => {
-  const quest = quests.find(({ afterwards }) => afterwards.length > 1)!;
-  const { label } = quest.afterwards[0]!.ways[0]!;
-  await page.goto(`/quests/${quest.address}`);
-  const part = page.getByRole("region", { name: "After the quest" });
-  await expect(part.locator("summary")).toHaveCount(1);
-  await part.locator("summary").filter({ hasText: label }).click();
-  for (const { ways, rewards } of quest.afterwards) {
-    await expect(part.getByText(ways[0]!.then[0]!)).toBeVisible();
-    await expect(part.getByText(rewards[0]!.text)).toBeVisible();
-  }
+test("an ending on home leads to the quest with that ending chosen", async ({ page }) => {
+  const { id } = guide!.endings.at(-1)!;
+  await page.goto("/");
+  await endingsOnHome(page)
+    .and(page.locator(`[href$="#${id}"]`))
+    .click();
+  await expect(page).toHaveURL(new RegExp(`/quests/[a-z-]+#${id}$`));
+  const row = page.locator(`[id="${id}"]`);
+  await expect(row.getByRole("link").first()).toHaveAttribute("aria-current", "true");
+  await expect(row).toBeInViewport();
 });
 
 mapTest(

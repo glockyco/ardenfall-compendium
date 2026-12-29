@@ -39,12 +39,16 @@ pre-push:
       run: scripts/hook.sh bun run typecheck
     - name: tests
       run: scripts/hook.sh bun run test
+    # GitHub has no export of the Demo.
+    - name: compare-demo
+      glob: "{pipeline,contract/generated,site/demo}/**/*"
+      run: scripts/hook.sh scripts/with-env.sh scripts/compare-demo.sh
     - name: guide-links
       run: scripts/hook.sh bun run check:guide-links
-    # The checks of the finished files need both builds. GitHub runs the tests in a browser, because they
-    # depend on how busy the computer is, and `deploy` waits for them.
+    # The checks of the finished files need both builds, and the visit opens each page once. GitHub runs the other
+    # tests in a browser, because they depend on how busy the computer is, and `deploy` waits for them.
     - name: site
-      run: scripts/hook.sh bash -c 'bun run --cwd site check && bun run --cwd site build && bun run --cwd site build:test && bun run --cwd site test:built'
+      run: scripts/hook.sh bash -c 'bun run --cwd site check && bun run --cwd site build && bun run --cwd site build:test && bun run --cwd site test:built && bun run --cwd site visit'
     - name: contract
       glob: "{mod/demo,contract}/**/*.cs"
       run: scripts/hook.sh scripts/check-contract.sh
