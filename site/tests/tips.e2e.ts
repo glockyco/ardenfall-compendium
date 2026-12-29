@@ -162,6 +162,8 @@ test("a card stays in the window and off its link at every edge", async ({ page 
     [640, 670],
   ] as const) {
     await page.mouse.move(400, 350);
+    // Else the card of the last edge would count, which leaves a moment later.
+    await expect(card(page)).toBeHidden();
     await page.evaluate(
       ({ href, left, top }) => {
         document.querySelector("#edge")?.remove();
