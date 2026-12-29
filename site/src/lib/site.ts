@@ -22,6 +22,8 @@ export const supportUrl = "https://ko-fi.com/wowmuch";
 export const contactUrl = "https://ancient-kingdoms.compendiums.org/contact";
 export const demoUrl = "https://store.steampowered.com/app/1837770/Ardenfall_Demo/";
 export const gameUrl = "https://store.steampowered.com/app/1154960/Ardenfall/";
+/** Our guide in the hub of the game. A comment on it reaches wow_much too. */
+export const guideUrl = "https://steamcommunity.com/sharedfiles/filedetails/?id=3865831848";
 export const discordUrl = "https://discord.com/invite/cWHusrm";
 
 /** The other compendiums, as compendiums.org lists them. */

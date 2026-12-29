@@ -14,6 +14,7 @@
     demoUrl,
     discordUrl,
     gameUrl,
+    guideUrl,
     reportUrl,
     supportUrl,
   } from "#lib/site.ts";
@@ -122,9 +123,9 @@
       <li id="mistakes">
         <h3>Questions and mistakes</h3>
         <p>
-          Message <a href={contactUrl}>wow_much on Discord</a> or
-          <a href={reportUrl}>report it on GitHub</a>. If it's a mistake, please tell me the page
-          and what you saw in the&nbsp;game.
+          Message <a href={contactUrl}>wow_much on Discord</a>, comment on the
+          <a href={guideUrl}>Steam guide</a> or <a href={reportUrl}>report a mistake on GitHub</a>.
+          Please tell me the page and what you&nbsp;saw.
         </p>
       </li>
       <li id="rights">

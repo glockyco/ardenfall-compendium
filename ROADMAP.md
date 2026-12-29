@@ -21,7 +21,7 @@ Facts are generated from the game. Quest steps, decisions and short guides are w
 Nothing from the closed beta is public before the game is released. Until then the site at ardenfall.compendiums.org covers the Demo, built only from the released Demo.
 
 1. **Finish the Demo.** A play has to show whether the slam of a greataxe hits someone whom the swing missed, how far a dagger reaches, and what the other two replies at the opening of the Strange Cavern do.
-2. **Be found.** Link the site from the other compendiums, name the content in titles and descriptions, give links a picture of their page, register the sitemap with the search engines, and publish a Steam guide. Once it is out, link it in the footer and name a comment on it on About, as one more way to ask a question or report a mistake.
+2. **Be found.** Link the site from the other compendiums, name the content in titles and descriptions, give links a picture of their page, and register the sitemap with the search engines.
 3. **Show the developers the full site** at a preview address that only they can open. It has to answer what a beginner asks: healing, locks, crime, light, levels, controls and the first hour, checked in the full game. The Demo's text can't be copied, because some rules differ.
 4. **Rehearse an update** from one build of the game to the next. A patch must not make pictures outdated whose subject hasn't changed.
 5. **Rehearse the release day** with the full documents, built the way they go public.

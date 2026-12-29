@@ -1,12 +1,13 @@
 <script lang="ts">
   import { compendiumMark } from "#lib/pictures.ts";
   import Mark from "./Mark.svelte";
-  import { aboutPath, compendiums, demoUrl, discordUrl, reportUrl, siteName, supportUrl } from "#lib/site.ts"; // prettier-ignore
+  import { aboutPath, compendiums, demoUrl, discordUrl, guideUrl, reportUrl, siteName, supportUrl } from "#lib/site.ts"; // prettier-ignore
 
   const links = [
     { name: "About", href: aboutPath },
-    { name: "Report a mistake on GitHub", href: reportUrl },
+    { name: "Report a mistake", href: reportUrl },
     { name: "Ko-fi", href: supportUrl },
+    { name: "Steam guide", href: guideUrl },
     { name: "Demo on Steam", href: demoUrl },
     { name: "Ardenfall Discord", href: discordUrl },
   ];

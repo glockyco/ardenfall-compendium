@@ -2,7 +2,7 @@
 
 Ardenfall Compendium is a map and reference for players of Ardenfall by Spellcast Studios, with facts taken from the game's own data. [`ROADMAP.md`](ROADMAP.md) says what is public now and what comes next. This is a fan project that Spellcast Studios does not make or endorse.
 
-[Open the compendium](https://ardenfall.compendiums.org/)
+[Open the compendium](https://ardenfall.compendiums.org/) · [Steam guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3865831848)
 
 ## Setup
 
