@@ -172,6 +172,8 @@ body {
     sans-serif;
   font-variant-numeric: lining-nums;
   overflow-wrap: break-word;
+  /* Every text, whether a paragraph, a cell or a line of a list, keeps a single word out of its last line. */
+  text-wrap: pretty;
 }
 
 h1,
@@ -216,10 +218,6 @@ h2 {
 h3 {
   font-size: var(--title-3);
   line-height: 1.1;
-}
-
-p {
-  text-wrap: pretty;
 }
 
 img {
