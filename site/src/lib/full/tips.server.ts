@@ -36,7 +36,7 @@ import { personAt } from "./people.server.ts";
 import { figureOf, viewOf } from "./photos.ts";
 import { photosOf } from "./photos.server.ts";
 import { iconUrl } from "./pictures.ts";
-import { beastsIn, CAVERN, hasIslands, ISLANDS, placeCard, strengthFacts } from "./placeviews.server.ts"; // prettier-ignore
+import { beastsIn, CAVERN, hasIslands, ISLANDS, placeCard, creatureFacts } from "./placeviews.server.ts"; // prettier-ignore
 import { sceneAt } from "./quests.server.ts";
 import { servicesOf } from "./services.server.ts";
 import { idOf } from "./sources.ts";
@@ -149,7 +149,7 @@ function placeTip(place: PlaceDocument): TipData {
     scene: photosOf("place", address).scene,
     lines: lines(opening ?? access),
     facts: [
-      ...(beasts.length > 0 ? factsOf(strengthFacts(beasts)) : []),
+      ...(beasts.length > 0 ? factsOf(creatureFacts(beasts)) : []),
       ...(traders.length > 0 ? [{ label: traders.length > 1 ? "Merchants" : "Merchant", value: and(traders) }] : []), // prettier-ignore
       ...(healers.length > 0 ? [{ label: "Healer", value: and(healers.map((one) => one.name)) }] : []), // prettier-ignore
     ],

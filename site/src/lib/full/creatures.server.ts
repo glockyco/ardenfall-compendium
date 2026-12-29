@@ -1,4 +1,5 @@
 import { itemUrl } from "./itemlinks.server.ts";
+import { PER_HIT } from "./effects.ts";
 import type {
   CastLink,
   AttackRow,
@@ -106,12 +107,12 @@ export function glanceOf(creature: CreatureDocument): Glance[] {
     { label: "Health", value: healthText(creature) },
     hit > 0 && hardest
       ? {
-          label: "Hardest hit",
-          value: whole(hit),
+          label: PER_HIT,
+          value: `up to ${whole(hit)}`,
           note: HOWS[hardest.kind],
         }
       : attacks.length > 0
-        ? { label: "Hardest hit", value: "None", isNone: true }
+        ? { label: PER_HIT, value: "None", isNone: true }
         : [],
     reach > 0
       ? { label: "Range", value: `${whole(reach)} m` }

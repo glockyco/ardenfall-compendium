@@ -7,7 +7,7 @@ import {
 } from "../../../../pipeline/src/rules/scaling.ts";
 import { scaleIn } from "./character/steps.ts";
 import { formOf } from "./character/learned.svelte.ts";
-import { marked, type Measure, numbersOf, phraseOf, withNumbers } from "./effects.ts";
+import { PER_HIT, marked, type Measure, numbersOf, phraseOf, withNumbers } from "./effects.ts";
 import type { Named } from "./links.ts";
 import type { Strength } from "./spells.server.ts";
 import { countedText, fixedText } from "./spelltext.ts";
@@ -51,7 +51,7 @@ export function columnsOf(
     return [
       { label: "Level", value: `${level}` },
       { label: "Health", value: `${health}` },
-      ...(isKnown ? [{ label: "Hardest hit", value: `${hardestHit}` }] : []),
+      ...(isKnown ? [{ label: PER_HIT, value: `up to ${hardestHit}` }] : []),
       ...measures,
     ];
   });

@@ -110,11 +110,13 @@ export interface Measure {
 }
 /** How many creatures one cast brings. */
 export const SUMMONED = "Number summoned";
+/** The most that one hit of a creature takes. */
+export const PER_HIT = "Damage per hit";
 const sentenceCase = (words: string) => words.charAt(0) + words.slice(1).toLowerCase();
 /** `+1 Agility`, `15% harder to see` or `for 60 s`. */
 export function phraseOf({ label, value }: Measure): string {
   if (label === "Duration") return `for ${value}`;
-  if (label === "Hardest hit") return `hits for up to ${value}`;
+  if (label === PER_HIT) return `hits for ${value}`;
   if (label === SUMMONED) return `${value} at once`;
   return `${value} ${/^\p{Lu}\p{Ll}+$/u.test(label) && value.startsWith("+") && label !== "Relationship" ? label : label.toLowerCase()}`;
 }
