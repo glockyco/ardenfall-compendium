@@ -244,6 +244,19 @@ a:hover {
   color: var(--beam);
 }
 
+/* What works only with scripts keeps its room until they run. Without any it isn't there. */
+.for-scripts {
+  visibility: hidden;
+}
+.scriptless .for-scripts {
+  display: none !important;
+}
+@media (scripting: none) {
+  .for-scripts {
+    display: none !important;
+  }
+}
+
 /* A button that stands in a text looks like a link. */
 .link {
   min-height: 2.75rem;

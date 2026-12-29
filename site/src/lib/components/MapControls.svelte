@@ -29,9 +29,9 @@
   >
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" /></svg>
   </button>
-  <button type="button" aria-label={whole} onclick={() => map.reset()}>
+  <button type="button" aria-label={whole} title={whole} onclick={() => map.reset()}>
     <svg viewBox="0 0 20 20" aria-hidden="true">
-      <path d="M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4" />
+      <path d="M2.500 10.500 10 3.500l7.500 7M5 9v7.500h10V9" />
     </svg>
   </button>
 </div>

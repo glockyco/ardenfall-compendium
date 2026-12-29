@@ -93,15 +93,15 @@
   {#if isFew && !isMixed}
     <div class="everyone"><Cards items={drawn(everyone)} heading="h2" isSlim={isPicked} /></div>
   {:else}
-    {#if ready || !isPicked}
+    <div class:for-scripts={isPicked && !ready}>
       <Chips
         label={isPicked ? `Kinds of ${noun[1]}` : "On this page"}
         {chips}
         onPick={isPicked ? pick : undefined}
       />
-    {/if}
-    {#if ready && !isFew}
-      <Filters label="Filter {title}">
+    </div>
+    {#if !isFew}
+      <Filters label="Filter {title}" isReady={ready}>
         <label class="typed">
           <span>Name</span>
           <input type="search" bind:value={typed} autocomplete="off" spellcheck="false" />

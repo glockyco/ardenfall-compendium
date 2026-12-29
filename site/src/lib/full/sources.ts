@@ -321,21 +321,21 @@ export const isSomeone = ({ kind, from }: Pick<Source, "kind" | "from">) =>
 const goalOf = (source: Source) =>
   isSomeone(source) ? source.from! : (placeKey(source) ?? giver(source));
 /**
- * What a row with a single way leaves out, such as `3 more versions, 4 more ways`. Null when it names the only one.
- * `versions` are all that the row stands for, and `called` is the word for one of them.
+ * What a row with a single way to one version leaves out, such as `3 more versions, 4 more ways`. The ways are those to
+ * the same version. Null when nothing is left out. `called` is the word for one of the others, and `names` are what
+ * they are called where a line has room for that.
  */
 export function leftOut(
-  versions: readonly Pick<Version, "sources">[],
-  called = "version",
-  /** The names of the versions besides the first, for a line that has room for them. */
-  names: readonly string[] = [],
+  version: Pick<Version, "sources">,
+  others: readonly Pick<Version, "sources">[] = [],
+  { called = "version", names = [] }: { called?: string; names?: readonly string[] } = {},
 ): string | null {
-  const found = versions.map(({ sources }) => confirmed(sources)).filter((own) => own.length > 0);
+  const found = others.filter(({ sources }) => confirmed(sources).length > 0).length;
   const more = (count: number, word: string) =>
     count > 0 ? [`${count} more ${word}${count === 1 ? "" : "s"}`] : [];
-  const ways = new Set(found.flat().map(goalOf)).size;
-  const others = names.length > 0 ? [`Also ${and(names)}`] : more(found.length - 1, called);
-  return [...others, ...more(ways - 1, "way")].join(", ") || null;
+  const ways = new Set(confirmed(version.sources).map(goalOf)).size;
+  const besides = names.length > 0 ? [`Also ${and(names)}`] : more(found, called);
+  return [...besides, ...more(ways - 1, "way")].join(", ") || null;
 }
 
 /** The part of an address that opens a version, such as `greater`. */

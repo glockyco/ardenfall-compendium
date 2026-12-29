@@ -7,6 +7,8 @@
     /** The kinds that have a mark here. */
     kinds: readonly Kind[];
     shown: readonly string[];
+    /** Whether the reader has chosen them. Else the map shows them by itself, and a press chooses the first one. */
+    isChosen: boolean;
     /** How many unconfirmed marks the shown kinds have. */
     doubts: number;
     /** Whether they show. */
@@ -16,7 +18,7 @@
     /** The reader has opened or closed the second row, which the map has to leave free. */
     onWhole: () => void;
   }
-  const { kinds, shown, doubts, unsure, onToggle, onDoubt, onWhole }: Props = $props();
+  const { kinds, shown, isChosen, doubts, unsure, onToggle, onDoubt, onWhole }: Props = $props();
 
   /** Whether a screen with too little room shows the kinds that few readers ask for. */
   let isWhole = $state(false);
@@ -37,7 +39,8 @@
     <button
       type="button"
       class:rare={isRare(kind)}
-      aria-pressed={shown.includes(kind.id)}
+      class:off={!shown.includes(kind.id)}
+      aria-pressed={isChosen && shown.includes(kind.id)}
       onclick={() => onToggle(kind.id)}
     >
       <KindIcon id={kind.id} />{kind.title}
@@ -89,7 +92,7 @@
     color: var(--ink);
     font-weight: 800;
   }
-  [aria-pressed="false"] :global(svg) {
+  .off :global(svg) {
     opacity: 0.45;
   }
   button:hover {

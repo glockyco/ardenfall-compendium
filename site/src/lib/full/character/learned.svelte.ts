@@ -37,21 +37,16 @@ export const hasTrait = (address: string) => created.traits.includes(address);
 export const traitCount = () => created.traits.length;
 export const isCreated = () => created.race !== null || created.majors.length > 0 || created.traits.length > 0; // prettier-ignore
 
-/** A choice sets its skills anew, because a number from before belongs to another character. */
-function changed(skills: readonly string[]) {
-  for (const id of skills) delete own[id];
-  keep();
-}
+/** The choices change what a skill starts with. A number that the reader has set stays, because it is the one in their game. */
 export function chooseRace(race: Race | null) {
-  const before = Object.keys(created.race?.skills ?? {});
   created.race = race;
-  changed([...before, ...Object.keys(race?.skills ?? {})]);
+  keep();
 }
 const toggled = (list: readonly string[], one: string) =>
   list.includes(one) ? list.filter((each) => each !== one) : [...list, one];
 export function toggleMajor(id: string) {
   created.majors = toggled(created.majors, id);
-  changed([id]);
+  keep();
 }
 export function toggleTrait(address: string) {
   created.traits = toggled(created.traits, address);
@@ -61,7 +56,8 @@ export function startAnew() {
   created.race = null;
   created.majors = [];
   created.traits = [];
-  changed(Object.keys(own));
+  for (const id of Object.keys(own)) delete own[id];
+  keep();
 }
 
 const stats = new Map(character.stats.map((stat) => [stat.id, stat]));

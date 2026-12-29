@@ -84,22 +84,19 @@ function questParts(quest: Quest): Other[] {
     const text = [saidIn(part.texts), ...inner].join(" ");
     // Nobody looks for a reply by its words.
     if (id === null || part.name === "" || part.name.startsWith('"')) return text;
+    const told = toldIn(text);
     // "Outcome" alone doesn't say of what.
-    parts.push([
-      part.name === "Outcome" ? `Outcome of "${above}"` : part.name,
-      id,
-      place,
-      "",
-      toldIn(text),
-    ]);
+    if (part.name === "Outcome")
+      parts.push([`Outcome of "${above}"`, id, place, "", told, "outcome"]);
+    else parts.push([part.name, id, place, "", told]);
     return "";
   };
   for (const [at, step] of guide.steps.entries())
     walk(step, step.id ?? `step-${at + 1}`, placeOf(at));
   for (const { id, name: title, texts } of guide.problems)
-    parts.push([title, id ?? "problems", name, pageWords[`${questUrl(name)}#${id}`] ?? "", toldIn(saidIn(texts))]); // prettier-ignore
-  for (const { id, name: title, cells } of guide.endings.rows)
-    parts.push([title, id, name, "", toldIn(id, inAll(cells.map((cell) => cell ?? [])))]);
+    parts.push([title, id ?? "problems", name, pageWords[`${questUrl(name)}#${id}`] ?? "", toldIn(saidIn(texts)), "problem"]); // prettier-ignore
+  for (const { id, name: title } of guide.endings.rows)
+    parts.push([title, id, name, "", "", "outcome"]);
   return parts;
 }
 
@@ -201,7 +198,8 @@ export function searchIndex(): SearchIndex {
   for (const someone of [...people.values(), ...creatures.values()]) {
     const { kind, address, name, places, unconfirmed } = someone;
     const url = castUrl({ kind, address, name })!;
-    const where = places.length > 2 ? `${places.length} places` : places.map(({ place }) => place.name).join(" and "); // prettier-ignore
+    const all = [...new Set(places.map(({ place }) => place.name))];
+    const where = all.length > 2 ? `${all.length} places` : all.join(" and ");
     const figure = figureOf(kind, photosOf(kind, address).cutout);
     // The game puts some effects in front of the name, such as "Burning Wolf".
     const called = new Set(
@@ -231,7 +229,8 @@ export function searchIndex(): SearchIndex {
       name,
       at(kinds, "Quest"),
       look ? at(icons, look) : -1,
-      unconfirmed ? "Unconfirmed" : (starts[0]?.place.name ?? ""),
+      // One unconfirmed step doesn't change where it starts.
+      starts[0]?.place.name ?? (unconfirmed ? "Unconfirmed" : ""),
       questParts(quest),
       "",
       toldIn(about ?? "", ...(quest.guide?.intro.map(({ text }) => text) ?? [])),

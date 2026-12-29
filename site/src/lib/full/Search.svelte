@@ -3,7 +3,7 @@
   import Icon from "./Icon.svelte";
   import { kindsWith, listUrl, type Kind } from "./kinds.ts";
   import KindIcon from "./KindIcon.svelte";
-  import { searcher, type Result, type SearchIndex } from "./search.ts";
+  import { FEW, searcher, type Result, type SearchIndex } from "./search.ts";
   import { questList } from "./searchlists.ts";
   import { demoPath } from "#lib/build.ts";
   import { demoPages } from "#lib/site.ts";
@@ -34,7 +34,10 @@
           "List of quests": "quests",
           Quest: "quests",
         }[kind] ?? "places");
-  const results = $derived(find?.(query) ?? []);
+  const found = $derived(find?.(query, Infinity) ?? []);
+  /** Whether the reader wants to see everything that fits, and not only the best. */
+  let isWhole = $state(false);
+  const results = $derived(isWhole ? found : found.slice(0, FEW));
   const typed = $derived(query.trim() !== "");
 
   onMount(() => {
@@ -63,6 +66,7 @@
       // Not when it closes: that event comes late, and would empty what the reader has typed since.
       query = words;
       at = 0;
+      isWhole = false;
       dialog.showModal();
     }
     if (find || progress === "loading") return;
@@ -163,7 +167,7 @@
         enterkeyhint="go"
         autofocus
         bind:value={query}
-        oninput={() => (at = 0)}
+        oninput={() => ((at = 0), (isWhole = false))}
         onkeydown={keys}
       />
       <button
@@ -205,6 +209,11 @@
       {/each}
     </ul>
 
+    {#if found.length > results.length}
+      <button type="button" class="again" onclick={() => (isWhole = true)}>
+        Show all {found.length} results
+      </button>
+    {/if}
     <p role="status">
       {#if progress === "failed"}The search didn't load. <button
           type="button"
@@ -324,6 +333,10 @@
   }
   input::-webkit-search-cancel-button {
     display: none;
+  }
+  .box > .again {
+    min-height: 2.75rem;
+    margin-top: var(--space-1);
   }
   .close,
   .again {

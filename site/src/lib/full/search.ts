@@ -13,7 +13,14 @@ export type Other = [
   /** The same as those of an `Entry`, for this part. */
   words?: string | undefined,
   text?: string | undefined,
+  /** What gives a quest away and waits for a reader who asks for just that. */
+  secret?: Secret | undefined,
 ];
+/**
+ * An `outcome` of a quest is a result only for its exact name. What went wrong in a quest, such as "Bo is dead", takes a
+ * second word, because whoever types "Bo" or "dead" alone doesn't ask for it.
+ */
+type Secret = "outcome" | "problem";
 /** One page: its address or null while it has none, name, kind, icon, place and further names. */
 export type Entry = [
   url: string | null,
@@ -57,6 +64,7 @@ interface Name {
   joined: string;
   meant: number[];
   told: number[];
+  secret: Secret | undefined;
 }
 
 /** Small letters without accents and apostrophes, split into words. */
@@ -98,6 +106,8 @@ function readings(word: string): [reading: string, worth: number][] {
   ];
 }
 
+/** So many results show at first. */
+export const FEW = 8;
 /** So many versions of an item stand as results of their own below it. Arms and rings can have many more. */
 const VERSIONS = 3;
 
@@ -217,7 +227,10 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
       vocabulary.set(word, vocabulary.size);
       return vocabulary.size - 1;
     });
-  const named = (entry: Entry, [text, part, place, words = "", told = ""]: Other): Name => ({
+  const named = (
+    entry: Entry,
+    [text, part, place, words = "", told = "", secret]: Other,
+  ): Name => ({
     entry,
     text,
     part,
@@ -226,11 +239,15 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
     joined: wordsOf(text).join(""),
     meant: numbersOf(words),
     told: numbersOf(told),
+    secret,
   });
   const names = entries.flatMap((entry) => [
     named(entry, [entry[1], "", entry[4], entry[6], entry[7]]),
     ...entry[5].map((other) => named(entry, other)),
   ]);
+  /** Those that a part of a query may find. */
+  const open = names.filter(({ secret }) => secret === undefined);
+  const outcomes = names.filter(({ secret }) => secret === "outcome");
   const words = [...vocabulary.keys()];
   const smallOnes = new Set([...small].flatMap((word) => vocabulary.get(word) ?? []));
   const isSmall = (word: number) => smallOnes.has(word);
@@ -254,7 +271,7 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
     return best >= 0.99 || (best > FITS && word.length > 3) ? best : 0;
   };
 
-  return (query: string, most = 8): Result[] => {
+  return (query: string, most = FEW): Result[] => {
     const all = wordsOf(query);
     if (all.length === 0) return [];
     const strict = all.map((word) => compare(word, fit));
@@ -273,6 +290,8 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
       const joined = all.join("");
       const limit = isLoose ? allowed(joined.length) : 0;
       for (const name of names) {
+        if (name.secret === "outcome" || (name.secret === "problem" && counted.length < 2))
+          continue;
         if (!withText) {
           const own = score(typed, name, isSmall);
           add(name, own < 0.8 ? Math.max(own, together(joined, name.joined, limit)) : own);
@@ -299,7 +318,7 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
     };
     /** The pages whose whole name the reader has typed, whatever the other words are. */
     const held = () => {
-      for (const name of names) {
+      for (const name of open) {
         if (name.part !== "" || name.joined.length < 3) continue;
         const own = name.words.filter((word) => !isSmall(word));
         if (own.length > 0 && own.every((word) => strict.some(({ fits }) => fits[word] === 1)))
@@ -317,7 +336,7 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
       });
       if (counted.length < 2) return;
       const values = counted.map((one) =>
-        names.map((name) => {
+        open.map((name) => {
           const { isLoose } = one;
           // A short word that nothing on the site has is no typo here, such as "beat" for "meat".
           if (isLoose && one.word.length < 5) return 0;
@@ -330,16 +349,18 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
         counted.some(
           (one) => bestOf(one.fits, name.words) >= FITS || meantBy(one, name, false) > 0,
         ) || values.filter((own) => own[at]! > 0).length > 1;
-      const weights = values.map((own) => Math.log(1 + names.length / own.filter(Boolean).length));
-      const sums = names.map((name, at) =>
+      const weights = values.map((own) => Math.log(1 + open.length / own.filter(Boolean).length));
+      const sums = open.map((name, at) =>
         isEnough(name, at)
           ? values.reduce((sum, own, word) => sum + (own[at] ? own[at] * weights[word]! : 0), 0)
           : 0,
       );
       const top = Math.max(...sums);
-      for (const [at, name] of names.entries()) if (sums[at]! > 0.6 * top) add(name, sums[at]!);
+      for (const [at, name] of open.entries()) if (sums[at]! > 0.6 * top) add(name, sums[at]!);
     };
 
+    // Whoever knows the name of an outcome knows the outcome.
+    for (const name of outcomes) if (wordsOf(name.text).join(" ") === all.join(" ")) add(name, 1);
     whole(strict, false, false);
     if (found.size === 0) {
       whole(strict, false, true);

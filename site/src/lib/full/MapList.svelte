@@ -51,9 +51,7 @@
       <MapRow
         {mark}
         count={isByPlace ? 1 : own.length}
-        about={isByPlace
-          ? { name: placeOf(mark), href: mark.row.whereHref, line: waysIn(own) }
-          : undefined}
+        about={isByPlace ? { name: placeOf(mark), line: waysIn(own) } : undefined}
         onSelect={() => onselect(mark)}
         onPoint={(isPointed) => onpoint(isPointed ? mark : undefined)}
       />

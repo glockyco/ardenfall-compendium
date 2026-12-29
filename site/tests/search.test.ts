@@ -276,3 +276,21 @@ test("a similar spelling is no result beside a word that fits", () => {
   // Food that restores health may follow, but no head and no heart.
   expect(healing.filter((name) => /\b(?:Head|Heart|Helmet)\b/.test(name))).toEqual([]);
 });
+
+test("the search gives away no outcome of a quest that the reader hasn't named", () => {
+  const quest: SearchIndex["entries"][number] = ["/quests/a-lamp", "A Lamp", 0, -1, "Westford", [
+    ["Light the lamp", "step-1", "A Lamp, step 1", "", ""],
+    ["Bo dies", "bo-dies", "A Lamp", "", "", "outcome"],
+    ["Bo is dead", "bo-is-dead", "A Lamp", "", "", "problem"],
+  ]]; // prettier-ignore
+  const look = searcher({ kinds: ["Quest", "Person"], icons: [], entries: [quest, ["/people/bo", "Bo", 1, -1, "Westford", []]] }); // prettier-ignore
+  const names = (query: string) => look(query).map(({ name }) => name);
+  for (const query of ["die", "dies", "dead", "will bo dies"]) {
+    expect(names(query), query).not.toContain("Bo dies");
+    expect(names(query), query).not.toContain("Bo is dead");
+  }
+  expect(names("bo")).toEqual(["Bo"]);
+  expect(names("Bo dies")[0]).toBe("Bo dies");
+  expect(names("bo dead")).toContain("Bo is dead");
+  expect(names("light lamp")).toContain("Light the lamp");
+});

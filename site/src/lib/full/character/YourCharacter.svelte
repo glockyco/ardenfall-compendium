@@ -6,6 +6,7 @@
   import StatSlider from "./StatSlider.svelte";
   import Table from "../Table.svelte";
   import { and } from "../words.ts";
+  import { askedNote, tradeStats } from "./selling.ts";
   import { isMoved, isOwn, recall, reset, startOf, statAt, valueOf } from "./learned.svelte.ts";
 
   interface Props {
@@ -28,6 +29,7 @@
     isReady = true;
   });
   const whom = $derived([{ text: and(stats.map((id) => `${statAt(id).name} ${valueOf(id)}`)) }]);
+  const asked = $derived(stats.some((id) => tradeStats.includes(id)) ? askedNote() : null);
   const skill = $derived(stats.map(statAt).find(({ startAsMajor }) => startAsMajor !== null));
 </script>
 
@@ -46,6 +48,7 @@
       Change
     </button>
   </div>
+  {#if asked}<p class="asked">{asked}</p>{/if}
   {#if isOpen}
     <div id={uid} class="panel" class:both={steps}>
       <div class="stats">
@@ -102,7 +105,8 @@
     gap: 0 var(--space-2);
     min-height: 2.75rem;
   }
-  .line p {
+  .line p,
+  .asked {
     color: var(--ink-soft);
   }
   b {

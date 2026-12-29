@@ -284,6 +284,9 @@ export function rowOf(spell: SpellDocument): SpellRow {
   const { item, summons } = casting;
   // Both attacks of a stave can be the same spell.
   const own = spell.castings.filter((other) => other.item.name === item.name);
+  const others = [...Map.groupBy(shownOf(spell), (one) => one.item.name)].flatMap(
+    ([name, [one]]) => (name === item.name ? [] : (versionOf(one!) ?? [])),
+  );
   return {
     href: `/spells/${spell.address}`,
     name: titleOf(spell),
@@ -291,7 +294,7 @@ export function rowOf(spell: SpellDocument): SpellRow {
     line: lineOf(spell),
     tool: { name: item.name, href: itemUrl(item)!, look: lookOf(item.address ?? "") },
     way: wayBy(sourcesFor(casting)),
-    more: leftOut([...Map.groupBy(shownOf(spell), (one) => one.item.name).values()].flatMap(([one]) => versionOf(one!) ?? []), "item"), // prettier-ignore
+    more: leftOut(versionOf(casting)!, others, { called: "item" }),
     casts: { attacks: own.map(({ effects }) => ({ effects })), summons },
     mana: manaOf(casting),
     skill: skillOf(casting),
@@ -416,7 +419,7 @@ export function castersOf({ address }: ItemDocument): { spell: string; list: Cas
         mana: manaOf(own[0]!),
         skill: skillOf(own[0]!),
         way: wayBy(sourcesFor(own[0]!)),
-        more: leftOut([versionOf(own[0]!)!]),
+        more: leftOut(versionOf(own[0]!)!),
       };
     });
     return [{ spell: titleOf(spell), list }];

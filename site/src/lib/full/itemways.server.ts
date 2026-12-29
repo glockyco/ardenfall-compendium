@@ -331,7 +331,13 @@ const isAbout = ({ href }: SourceRow) => !href?.startsWith("/places/");
 
 /** What stands once above a list, and what its rows leave out for it. */
 function commonTo(sources: readonly Source[], isFolded: boolean) {
-  const common = commonOf(sources);
+  const plants = sources.filter(({ kind }) => kind === "plant");
+  const isMixed = plants.length < sources.length;
+  // How plants grow back names them, so it can stand above other things too.
+  const common = [
+    ...commonOf(sources),
+    ...(isMixed ? commonOf(plants).filter(({ kind }) => kind === "regrows") : []),
+  ];
   const notes = new Set(sources.map(noteOf));
   const [note = null] = sources.length > 1 && notes.size === 1 ? notes : [];
   return {

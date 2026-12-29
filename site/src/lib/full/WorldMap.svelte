@@ -57,6 +57,20 @@
       }),
   );
 
+  /**
+   * The spots by which the map finds each region: those of its places. Two regions have no centre, and one without
+   * places has only that.
+   */
+  const spotsOf = $derived(
+    new Map<string, readonly Point[]>([
+      ...regions.map(({ name, x, y }) => [name, [{ x, y }]] as const),
+      // A floating island says there what it is above, and has no page of its own.
+      ...Map.groupBy(rows.filter(({ kind, id, where, unconfirmed }) => kind === "places" && id && where && !unconfirmed), ({ where }) => where)
+        .entries()
+        .map(([name, own]) => [name, own.flatMap(({ spots }) => spots.map(([x, y]) => ({ x, y })))] as const), // prettier-ignore
+    ]),
+  );
+
   /** The kinds that the page can show without `marks.json`. */
   const ready = kinds.filter(({ first }) => first).map(({ id }) => id);
 
@@ -503,6 +517,14 @@
 
   async function look(wish: Wish, signal: AbortSignal, moves = true, jumps = false) {
     let next: typeof found;
+    if ("region" in wish) {
+      if (inside) await go("");
+      close();
+      await tick();
+      const spots = spotsOf.get(wish.region)!;
+      if (moment) world?.frame(spots, clearing(moment.size), jumps);
+      return write();
+    }
     if ("item" in wish) {
       let spots: ItemSpots;
       try {
@@ -521,6 +543,8 @@
       if (only) return go(`inside=${only}&item=${wish.item}`);
       const all = marksOf(own).map((mark) => ({ ...mark, id: `${wish.item}/${mark.id}` }));
       const { name, look } = spots;
+      // The page of the item shows them too, and "No known place." would contradict it.
+      if (all.length > 0 && all.every((mark) => !isSure(mark))) unsure = true;
       next = { wish, name, href: `/items/${wish.item}`, ...(look ? { look } : {}), marks: all };
     } else if ("inside" in wish) {
       if (wish.inside !== inside?.address) return go(`inside=${wish.inside}`);
@@ -585,8 +609,8 @@
       .map(({ id }) => id);
   }
   /**
-   * The first press shows that kind alone, because whoever presses "Shops" looks for shops. Further ones add or take
-   * away, and without any left the map shows what it began with.
+   * Before the first press no kind is chosen and the map shows a few by itself. A press then always chooses a kind or
+   * takes back the choice, and without any choice the map shows what it began with.
    */
   function toggle(id: string) {
     const next = !touched ? [id] : shown.includes(id) ? shown.filter((other) => other !== id) : [...shown, id]; // prettier-ignore
@@ -631,7 +655,7 @@
   const isOpen = $derived(selected !== undefined || found !== undefined || listing);
 
   /** Whether the reader has chosen kinds, so that the address has to name them. */
-  let touched = false;
+  let touched = $state(false);
   /** Whether the reader has moved the map. */
   let moved = false;
   let writing = 0;
@@ -902,6 +926,7 @@
       <div class="lead">
         <MapSearch
           marks={worldMarks}
+          regions={[...spotsOf.keys()]}
           {insides}
           load={async () => void (await Promise.all([load(), loadInsides()]))}
           onpick={(wish) => void search(wish)}
@@ -913,6 +938,7 @@
       <MapKinds
         kinds={kinds.filter(({ id }) => countOf(id).sure + countOf(id).unsure > 0)}
         {shown}
+        isChosen={touched}
         doubts={unsureCount}
         {unsure}
         onToggle={toggle}

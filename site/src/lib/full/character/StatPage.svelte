@@ -91,7 +91,14 @@
     stat.isAttribute
       ? followers
           .filter(({ scale: { curve } }) => curve !== "slate" && curve !== "spell")
-          .toSorted((a, b) => Number(isSure(b)) - Number(isSure(a)) || Number(numberOf(b)) - Number(numberOf(a))) // prettier-ignore
+          .toSorted(
+            (a, b) =>
+              Number(isSure(b)) - Number(isSure(a)) || Number(numberOf(b)) - Number(numberOf(a)),
+          ) // prettier-ignore
+          // The attribute raises all versions of an item alike.
+          .filter(
+            ({ address }, at, all) => all.findIndex((each) => each.address === address) === at,
+          )
       : followers,
   );
   const levels = $derived([
@@ -141,7 +148,7 @@
     hasMain &&
       !isTableBeside &&
       hasGear &&
-      (!hasBonuses || raises.length + trainers.length + sorted.length + begun.length <= SHORT),
+      raises.length + trainers.length + sorted.length + begun.length <= SHORT,
   );
 
   /** Why a weapon does so little for this reader. On the page of its skill, the groups say it. */
@@ -218,10 +225,10 @@
 {/snippet}
 {#snippet list(own: readonly Follower[])}
   <Rows>
-    {#each own as each (each.address)}
+    {#each own as each (each.href)}
       <ListRow
         name={each.name}
-        href="/items/{each.address}"
+        href={each.href}
         look={each.look ?? ""}
         value={numberOf(each)}
         unit={each.isWeapon ? "damage" : "armor"}

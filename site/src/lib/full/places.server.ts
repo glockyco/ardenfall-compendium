@@ -20,7 +20,7 @@ import {
   reasonOf,
   whoOf,
 } from "./cast.server.ts";
-import { isHelpful, isTrader, lineFor, namesFor } from "./castlists.server.ts";
+import { isHelpful, isTrader, lineFor, namesFor, titleOf } from "./castlists.server.ts";
 import {
   interiorMaps,
   isSettlement,
@@ -51,7 +51,6 @@ export function placeAt(address: string): PlaceDocument {
   if (!document) throw new Error(`there is no place "${address}"`);
   return document;
 }
-const titleOf = ({ name, addition }: PlaceDocument) => (addition ? `${name} ${addition}` : name);
 /** The name of a place as a link says it, with what sets it apart from its namesakes. */
 const nameOf = ({ name, address }: PlaceLink) => {
   const place = placeAt(address);
@@ -393,14 +392,18 @@ function rideRows({ address, rides }: PlaceDocument): Draft[] {
         ]),
         spots: [{ ...spot, ...whoOf(same[0]!.page) }],
         ...(doubt ? { unconfirmed: doubt } : {}),
-        lines: same.map(({ to, price }) => {
-          const other = isAway ? from : to;
-          return [
-            { text: isAway ? "From " : "To " },
-            { text: nameOf(other), href: placeUrl(other.address) },
-            { text: ` for ${price} ${money}` },
-          ];
-        }),
+        lines: [
+          ...same.map(({ to, price }) => {
+            const other = isAway ? from : to;
+            return [
+              { text: isAway ? "From " : "To " },
+              { text: nameOf(other), href: placeUrl(other.address) },
+              { text: ` for ${price} ${money}` },
+            ];
+          }),
+          // Whoever takes a player to one place asks the same for every other one.
+          ...same[0]!.conditions.map((condition) => conditionText(condition)),
+        ],
       };
     });
 }
@@ -853,7 +856,9 @@ function workersOf({ address }: PlaceDocument): { row: Row; line: string }[] {
       lines: [],
       spots: work.spot ? [{ ...work.spot, ...whoOf(link) }] : [],
     };
-    return [{ row, line: `${work.doing} here from ${clock(work.from)} to ${clock(work.to)}` }];
+    const isAlways = work.from === 0 && work.to === 24;
+    const when = isAlways ? "day and night" : `from ${clock(work.from)} to ${clock(work.to)}`;
+    return [{ row, line: `${work.doing} here ${when}` }];
   });
 }
 

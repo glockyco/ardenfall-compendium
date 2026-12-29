@@ -19,9 +19,12 @@ export interface Offer {
 /** So many merchants stand by name. */
 const MOST = 2;
 type Merchant = PersonDocument & { buys: NonNullable<PersonDocument["buys"]> };
-const merchants = [...people.values()]
-  .filter((person): person is Merchant => person.buys !== null && person.unconfirmed === null)
+const everyone = [...people.values()]
+  .filter((person): person is Merchant => person.buys !== null)
   .toSorted((a, b) => b.buys.money - a.buys.money || a.name.localeCompare(b.name, "en"));
+const merchants = everyone.filter(({ unconfirmed }) => unconfirmed === null);
+/** Everyone who takes stolen things, those whom a player surely gets to first. The word "only" has to hold for all. */
+const fences = [...merchants, ...everyone.filter((one) => !merchants.includes(one))].filter(({ buys }) => buys.takesStolen); // prettier-ignore
 
 function named(list: readonly Merchant[], last = "or"): Piece[] {
   const shown = list.slice(0, list.length === MOST + 1 ? MOST + 1 : MOST);
@@ -48,11 +51,10 @@ export function offerOf(type: string, { facts, dealers, sources }: Version): Off
   const buyers = own.length > 0 ? own : all;
   if (buyers.length === 0) return null;
   const isStolen = confirmed(sources).some(isTheft);
-  const takers = all.filter(({ buys }) => buys.takesStolen);
   // Of a stolen thing, the best price is no use when only someone else takes it.
   const stolen: Piece[] =
-    isStolen && takers.length > 0 && buyers.some(({ buys }) => !buys.takesStolen)
-      ? [{ text: "If you stole it, only " }, ...named(takers, "and"), { text: ` buy${takers.length === 1 ? "s" : ""} it` }] // prettier-ignore
+    isStolen && fences.length > 0 && buyers.some(({ buys }) => !buys.takesStolen)
+      ? [{ text: "If you stole it, only " }, ...named(fences, "and"), { text: ` buy${fences.length === 1 ? "s" : ""} it` }] // prettier-ignore
       : [];
   const stop = { text: "." };
   return {

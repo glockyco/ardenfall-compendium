@@ -1,4 +1,4 @@
-import { itemUrl, versionUrl } from "../itemlinks.server.ts";
+import { itemUrl, rowUrl, versionUrl } from "../itemlinks.server.ts";
 import type {
   CharacterStat,
   ItemDocument,
@@ -21,7 +21,7 @@ import { rulesNumbers } from "../rules.server.ts";
 import { rowOf } from "../spells.server.ts";
 import type { Look } from "../photos.ts";
 import { iconUrl } from "../pictures.ts";
-import { confirmed, easiestVersion, isCrime, isKilling, type Source } from "../sources.ts";
+import { confirmed, isCrime, isKilling, rankOf, type Source } from "../sources.ts";
 import type { Piece } from "../links.ts";
 import { bowNote, wayBy, wayToItem } from "../named.server.ts";
 import { pocketOf } from "../thefts.server.ts";
@@ -32,9 +32,10 @@ import { startingWith } from "./starts.ts";
 import { type CheckRow, checksOf, lockLevels, type LockRow, locks } from "./openings.server.ts";
 import { damageOf } from "../shots.ts";
 
-/** An item that follows an attribute or a skill, in the version that is the easiest to get. */
+/** A version of an item that follows an attribute or a skill. Everything in it is about this version. */
 export interface Follower {
   address: string;
+  href: string;
   name: string;
   look: Look | undefined;
   /** What a heading calls it and its like, such as `light weapons`. */
@@ -174,9 +175,18 @@ const byUse = (a: Follower, b: Follower) =>
   b.share - a.share ||
   a.name.localeCompare(b.name, "en");
 
-function followerOf(item: ItemDocument, stat: CharacterStat): Follower | null {
-  const version = item.unconfirmed ? undefined : easiestVersion(item);
-  if (!version || version.facts.addsToBow) return null;
+/** An item once for each level that its versions ask for, in the best one that a player can get at that level. */
+function followersOf(item: ItemDocument, stat: CharacterStat): Follower[] {
+  const own = item.versions
+    .filter(({ sources }) => confirmed(sources).length > 0)
+    .toSorted((a, b) => rankOf(confirmed(a.sources)) - rankOf(confirmed(b.sources)))
+    .flatMap((version) => followerOf(item, version, stat) ?? []);
+  return [...Map.groupBy(own, ({ minimum }) => minimum).values()].map((same) =>
+    same.reduce((best, each) => ((each.number ?? 0) > (best.number ?? 0) ? each : best)),
+  );
+}
+function followerOf(item: ItemDocument, version: Version, stat: CharacterStat): Follower | null {
+  if (version.facts.addsToBow) return null;
   // An enchantment on something else is one of many things that it does.
   const scale = scalesOf(version).find((one) => one.curve !== "enchantment" && isBy(one, stat));
   if (!scale) return null;
@@ -184,7 +194,8 @@ function followerOf(item: ItemDocument, stat: CharacterStat): Follower | null {
   const damage = damageOf(version.facts);
   return {
     address: item.address,
-    name: item.name,
+    href: rowUrl(item, version),
+    name: version.name,
     look: lookOf(item.address),
     kind: kindOf(item, scale),
     minimum: scale.minimum,
@@ -193,7 +204,7 @@ function followerOf(item: ItemDocument, stat: CharacterStat): Follower | null {
     isWeapon: damage !== null,
     growing: growingOf(version),
     scale,
-    way: wayToItem(item)!,
+    way: wayBy(confirmed(version.sources)),
     share: shareIn(confirmed(version.sources)),
   };
 }
@@ -356,7 +367,7 @@ const [ware, pocket] = [wareFor(), pocketFor()];
 
 export function statViewOf(stat: CharacterStat): StatView {
   const followers = [...items.values()]
-    .flatMap((item) => followerOf(item, stat) ?? [])
+    .flatMap((item) => followersOf(item, stat))
     .toSorted((a, b) => a.minimum - b.minimum || byUse(a, b));
   const hasLocks = [character.locks.skill, character.locks.attribute].includes(stat.id);
   return {

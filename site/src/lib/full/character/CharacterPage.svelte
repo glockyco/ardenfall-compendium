@@ -112,7 +112,7 @@
       <Opening
         pieces={[
           {
-            text: "Choose your race, attributes, skills and traits here. The pages of items and spells then show the damage and prices for your character.",
+            text: "Choose your race, attributes, skills and traits here. The pages of items and spells then show the damage for your character, what merchants pay you and how much less you pay them.",
           },
         ]}
       />
@@ -185,7 +185,8 @@
   <Part id="skills" title="Skills">
     <p class="lead">
       Each skill starts at half the value of its attributes, rounded up, and you get {character
-        .beginning.major} more if you choose it as a major skill.
+        .beginning.major} more if you choose it as a major skill. A skill that you set here keeps its
+      value when you choose a race or a major skill.
       {data.rises.skills}
     </p>
     {#each groups as { title, views } (title)}

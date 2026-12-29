@@ -24,6 +24,7 @@ import {
   eachValueOf,
   isSomeone,
   markOf,
+  odds,
   told,
   togetherOf,
   worth,
@@ -163,7 +164,11 @@ export function rowOf(
     // A row that is named after what holds it doesn't repeat it.
     ...(what && (someone || place) ? { what } : {}),
     ...(someone && first ? { at: [first] } : {}),
-    ...(count > 1 && chance.kind === "chance" && kind !== "shop"
+    // Two guards who come and go together bring no better chance than one of them.
+    ...(count > 1 &&
+    chance.kind === "chance" &&
+    kind !== "shop" &&
+    odds(chance.any) !== odds(chance.each.to)
       ? { together: togetherOf(chance.any) }
       : {}),
     ways,

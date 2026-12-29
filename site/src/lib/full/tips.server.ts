@@ -72,13 +72,12 @@ const lines = (...texts: (string | false | null | undefined)[]) =>
 function itemTips(item: ItemDocument): Tips {
   const { address, addition, type, versions, uses } = item;
   const kind = kindOf(type).id;
-  /** The words below the name in the list of its kind. They say what a key opens, or how something is worn. */
-  const note = (of: ItemDocument["versions"]) => noteOf(item, of);
   const isTelling = /^(?:recipes|books)$/.test(kind) || type === "Key";
   const all = aboutVersions(item).map(({ facts, ...about }) => ({ ...about, facts: { ...facts, details: [] } })); // prettier-ignore
   const tipOf = (name: string, at: readonly number[]): TipData => {
     const own = at.map((index) => versions[index]!);
-    const said = note(own);
+    // The words below the name in the list of its kind. They say what a key opens, or how something is worn.
+    const said = noteOf(item, own[0]!);
     const worn = said && !isTelling && kind !== "keys" ? said : "";
     const what = worn.startsWith(type) ? worn : worn && !type.includes(worn) ? `${type}, ${lower(worn)}` : type; // prettier-ignore
     const unsure = own.every(

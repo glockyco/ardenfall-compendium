@@ -45,7 +45,7 @@
       name,
       short,
       href: `#${id}`,
-      cells: numbers.map(({ value, isLack = false }) => ({ text: value, isLack })),
+      cells: numbers.map(({ value, isLack = false, note }) => ({ text: value, isLack, note })),
     })),
   }))}
   chosen={isReady ? now : undefined}

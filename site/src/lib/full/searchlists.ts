@@ -26,6 +26,10 @@ export const sameWords: ReadonlyMap<string, string> = new Map([
   ["summoning", "summon"],
   ["enemies", "enemy"],
   ["monsters", "monster"],
+  ["fly", "levitation"],
+  ["flying", "levitation"],
+  ["flight", "levitation"],
+  ["enchantments", "enchantment"],
 ]);
 
 /** Words with which the game ends others, such as "Shortbow", "Greatsword" and "Greataxe". */
@@ -82,10 +86,11 @@ export const early: Listed = { name: "Demo and full game", href: `${aboutPath}#g
 
 /** By the id of the list in `kinds.ts`. */
 export const itemWords: Readonly<Record<string, string>> = {
-  weapons: "weapon knife dagger sword axe blade bow critical crit strongest best",
-  armor: "armour defense helmet shield",
+  weapons:
+    "weapon knife dagger sword axe blade bow critical crit strongest best enchantment enchanted effect",
+  armor: "armour defense helmet shield enchantment enchanted effect",
   clothes: "bag clothes cloth outfit mask pouch",
-  jewelry: "jewel ring amulet necklace earring",
+  jewelry: "jewel ring amulet necklace earring enchantment enchanted effect",
   potions: "potion poison perfume",
   food: "drink eat eating hungry hunger meal tea alcohol cook cooking",
   magic: "slate scroll stave staff wand tablet",

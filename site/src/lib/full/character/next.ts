@@ -12,8 +12,8 @@ export const gearIn = ({
   checks,
 }: Pick<StatView, "followers" | "pocket"> & { checks: readonly Check[] }): Named[] => [
   ...checks.flatMap(({ links }) => links),
-  ...followers.flatMap(({ name, address }) =>
-    [name, shortOf(name)].map((said) => ({ name: said, href: `/items/${address}` })),
+  ...followers.flatMap(({ name, href }) =>
+    [name, shortOf(name)].map((said) => ({ name: said, href })),
   ),
   ...(pocket?.href ? [{ name: pocket.name, href: pocket.href }] : []),
 ];
@@ -86,7 +86,7 @@ function strongestOf(
   // Pieces of armor are worn together, so none replaces another.
   const old = best.isWeapon ? bestBy("before")! : best;
   if (!isFelt(old.before, best.after)) return null;
-  const than = `instead of ${old.before}${old === best ? "" : ` with the ${old.name}`}`;
+  const than = `instead of ${old.before}${old.name === best.name ? "" : ` with the ${old.name}`}`;
   return `${best.name} ${best.after} ${best.isWeapon ? "damage" : "armor"} ${than}`;
 }
 /** For spells without a number that grows. Below their skill they keep only a part of the effect. */

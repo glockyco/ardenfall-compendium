@@ -86,16 +86,23 @@ const rows = (page: Page) =>
   page.getByRole("table").getByRole("rowheader").locator('a[href^="/items/"]');
 
 const folder = join(import.meta.dirname, "full/documents/items");
-/** The weapons that a player can get, from the one that does the most damage for a new character. */
-const weapons = readdirSync(folder)
+/** Every version of the weapons that a player can get, from the one that does the most damage for a new character. */
+const versions = readdirSync(folder)
   .map((file) => JSON.parse(readFileSync(join(folder, file), "utf8")) as ItemDocument)
-  .flatMap(({ name, address, unconfirmed, versions: [first] }) => {
-    const damage = damageOf(first!.facts);
-    const { scale, addsToBow, weight } = first!.facts;
-    if (damage === null || unconfirmed) return [];
-    return [{ name, address, weight, damage: Number(reached(damage, scale, newcomer, addsToBow)) }];
-  })
+  .flatMap(({ address, unconfirmed, versions }) =>
+    versions.flatMap(({ name, facts }) => {
+      const damage = damageOf(facts);
+      const { scale, addsToBow, weight } = facts;
+      if (damage === null || unconfirmed) return [];
+      return [{ name, address, weight, damage: Number(reached(damage, scale, newcomer, addsToBow)) }]; // prettier-ignore
+    }),
+  )
   .toSorted((a, b) => b.damage - a.damage);
+const onceEach = (all: typeof versions) =>
+  all.filter(({ address }, at) => all.findIndex((other) => other.address === address) === at);
+/** Each weapon in its strongest version, and in its weakest one from the lowest damage on. */
+const weapons = onceEach(versions);
+const weakest = onceEach(versions.toSorted((a, b) => a.damage - b.damage));
 
 test("a list has the numbers of the item's page, and both follow the reader's character", async ({
   page,
@@ -133,9 +140,11 @@ test("a list opens with the strongest things that a player can get", async ({ pa
 
 test("the keyboard sorts and filters a list, and the address keeps both", async ({ page }) => {
   await page.goto("/items/kinds/weapons");
+  // A press by key doesn't wait until the script runs, as a click does.
+  await expect(page.getByRole("button", { name: "Damage" })).toBeEnabled();
   await page.getByRole("button", { name: "Damage" }).press("Enter");
-  await expect(rows(page).first()).toHaveText(weapons.at(-1)!.name);
-  await expect(rows(page).last()).toHaveText(weapons[0]!.name);
+  await expect(rows(page).first()).toHaveText(weakest[0]!.name);
+  await expect(rows(page).last()).toHaveText(weakest.at(-1)!.name);
   await page.getByRole("combobox", { name: "Kind" }).selectOption("Shortbow");
   await expect(rows(page)).toHaveText(["Willow Shortbow", "Teasel Shortbow"]);
   await page.getByLabel("Name or effect").fill("teas");
@@ -146,9 +155,13 @@ test("the keyboard sorts and filters a list, and the address keeps both", async 
   await page.getByRole("button", { name: "Clear filters" }).press("Enter");
   await expect(rows(page)).toHaveCount(weapons.length);
   await expect(page).toHaveURL(/weapons\?sort=damage$/);
-  // The name of a version finds its item too.
+  // The name of a version finds that version.
   await page.getByLabel("Name or effect").fill("hurried");
-  await expect(rows(page)).toHaveText(["Moorhen Sabre"]);
+  await expect(rows(page)).toHaveText(["Hurried Moorhen Sabre"]);
+  // What only nobody has confirmed shows at once, or the list would say that it doesn't exist.
+  await page.getByLabel("Name or effect").fill("dream glaive");
+  await expect(rows(page)).toHaveText(["Dream Glaive"]);
+  await expect(page.getByRole("main").getByRole("status")).toContainText("1 unconfirmed item");
 });
 
 test("a phone unfolds the filters and shows the number that the list is sorted by", async ({

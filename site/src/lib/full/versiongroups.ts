@@ -15,7 +15,7 @@ export interface VersionView {
   /** What sets it apart in words. */
   texts: readonly VersionText[];
   /** What sets it apart in numbers, in columns that all versions share. */
-  numbers: readonly (Measure & { isLack?: boolean })[];
+  numbers: readonly (Measure & { isLack?: boolean; note?: string })[];
   /** Where to get it in a few words. */
   way: readonly Piece[];
   sources: VersionSources;

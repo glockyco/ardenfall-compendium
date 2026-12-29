@@ -5,6 +5,7 @@
   import { ruleLink, ruleUrl } from "./statlinks.ts";
   import Banner from "./Banner.svelte";
   import CastPage from "./CastPage.svelte";
+  import Doubt from "./Doubt.svelte";
   import Homes from "./Homes.svelte";
   import Hours from "./Hours.svelte";
   import { linked, type Piece, textOf } from "./links.ts";
@@ -166,9 +167,18 @@
 {#snippet services()}
   {#if data.rides.length > 0}
     <Part id="travel" title="Travel">
+      {#each data.rideNotes as pieces, at (at)}<p class="before"><Pieces {pieces} /></p>{/each}
+      {#if data.rideDoubt}<p class="before"><Doubt text={data.rideDoubt} /></p>{/if}
       <Rows>
-        {#each data.rides as { name, href, price, look } (name)}
-          <ListRow {name} {href} {look} value={`${price}`} unit={money} />
+        {#each data.rides as { name, href, price, look, unconfirmed } (name)}
+          <ListRow
+            {name}
+            {href}
+            {look}
+            value={`${price}`}
+            unit={money}
+            lines={unconfirmed ? [[{ text: `Unconfirmed. ${unconfirmed}` }]] : []}
+          />
         {/each}
       </Rows>
     </Part>

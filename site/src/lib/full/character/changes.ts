@@ -51,7 +51,12 @@ export function examplesOf(stat: CharacterStat, followers: readonly Follower[]):
       .toSorted((one, other) => other.number! - one.number!)
       .slice(0, 2);
   }
-  const best = [...Map.groupBy(own, ({ minimum }) => minimum).values()].map(strongest);
+  // An item with a version for several levels stands for one of them, or two columns would have the same name.
+  const best: Follower[] = [];
+  for (const same of Map.groupBy(own, ({ minimum }) => minimum).values()) {
+    const others = same.filter(({ name }) => !best.some((each) => each.name === name));
+    if (others.length > 0) best.push(strongest(others));
+  }
   if (best.length <= MOST) return best;
   // Evenly from the first to the last level, so that a table with few columns still reaches the end.
   return Array.from({ length: MOST }, (_, at) => best[Math.round((at * (best.length - 1)) / (MOST - 1))]!); // prettier-ignore
@@ -67,13 +72,18 @@ export function grownOf(stat: CharacterStat, followers: readonly Follower[]): Fo
     ? "strength"
     : ORDER.find((each) => own.some(({ growing }) => growing!.kind === each));
   const size = ({ growing }: Follower) => growing!.growth.by.reduce((sum, each) => sum + each, 0);
-  return own
-    .filter(({ growing }) => growing!.kind === kind && growing!.unit !== "%")
-    .filter(
-      ({ growing }, _, all) => growing!.isRestored || !all.some((each) => each.growing!.isRestored),
-    ) // prettier-ignore
-    .toSorted((a, b) => size(b) - size(a) || a.name.localeCompare(b.name, "en"))
-    .slice(0, stat.isAttribute ? 2 : MOST);
+  return (
+    own
+      .filter(({ growing }) => growing!.kind === kind && growing!.unit !== "%")
+      .filter(
+        ({ growing }, _, all) =>
+          growing!.isRestored || !all.some((each) => each.growing!.isRestored),
+      ) // prettier-ignore
+      .toSorted((a, b) => size(b) - size(a) || a.name.localeCompare(b.name, "en"))
+      // One strength of each stands for the others.
+      .filter(({ address }, at, all) => all.findIndex((each) => each.address === address) === at)
+      .slice(0, stat.isAttribute ? 2 : MOST)
+  );
 }
 
 export const derivedOf = ({ id }: CharacterStat, { derived }: CharacterDocument) =>
@@ -110,20 +120,20 @@ export function changesOf(
   const at = (id: string | null, points: number) => id === null ? 0 : id === stat.id ? points : valueOf(id); // prettier-ignore
   const examples = examplesOf(stat, followers);
   const all = [
-    ...examples.map(({ name, address, number, scale, isWeapon }) => ({
+    ...examples.map(({ name, href, number, scale, isWeapon }) => ({
       name,
-      href: `/items/${address}`,
+      href,
       isGear: true,
       tells: instead(name, isWeapon ? " damage" : " armor"),
       at: (points: number) => reached(number!, scale, (one) => shareAt(one, points)),
     })),
     ...(examples.length > 0 ? [] : grownOf(stat, followers)).map(
-      ({ name, address, scale, growing }) => {
+      ({ name, href, scale, growing }) => {
         const { growth, unit, kind, isRestored } = growing!;
         const short = shortOf(name);
         return {
           name: short,
-          href: `/items/${address}`,
+          href,
           isGear: true,
           // A strength has no unit that a player knows.
           tells: kind === "strength" && !isRestored ? null : instead(short, kind === "damage" || kind === "knockback" ? ` ${kind}` : ""), // prettier-ignore

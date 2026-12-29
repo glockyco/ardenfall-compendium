@@ -29,6 +29,8 @@
     isChosen?: boolean;
     /** What stands before the name: the mark on the map. On the picture of a place or of someone it takes a corner. */
     mark?: Snippet | undefined;
+    /** For a name that shows something here instead of leading to a page. */
+    onPick?: (() => void) | undefined;
     /** Tells that the row has the mouse or the focus, or that it lost it. */
     onPoint?: ((isPointed: boolean) => void) | undefined;
     children?: Snippet | undefined;
@@ -47,6 +49,7 @@
     heading,
     isChosen = false,
     mark,
+    onPick,
     onPoint,
     children,
   }: Props = $props();
@@ -91,7 +94,13 @@
     <div class="head" class:chance={isChance}>
       <svelte:element this={heading ?? "p"} class="name">
         <span class="words">
-          {#if href}<a {href}>{name}</a>{:else}{name}{/if}
+          {#if href}<a {href}>{name}</a>{:else if onPick}<button
+              type="button"
+              class="link"
+              onclick={onPick}
+            >
+              {name}
+            </button>{:else}{name}{/if}
           {#if many}<small>({many})</small>{/if}
         </span>
         {#if children}{@render marks()}{/if}
@@ -138,6 +147,11 @@
     margin-block: 1px;
     padding: var(--space-2) 0;
     line-height: 1.3;
+  }
+  .name .link {
+    min-height: 0;
+    font-weight: inherit;
+    text-align: left;
   }
   .led {
     /* Every picture, face and mark has the same room, so that all names of a page stand in one line. */

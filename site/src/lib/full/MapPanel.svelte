@@ -170,7 +170,9 @@
             {#if row.href}<a href={row.href}>{row.name}</a>{:else}{row.name}{/if}
           </h2>
           {#if row.where && row.where !== row.name && row.where !== inside?.name}
-            <p class="where">{row.where}</p>
+            <p class="where">
+              {#if row.whereHref}<a href={row.whereHref}>{row.where}</a>{:else}{row.where}{/if}
+            </p>
           {/if}
         </div>
       </div>

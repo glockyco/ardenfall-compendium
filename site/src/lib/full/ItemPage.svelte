@@ -63,6 +63,15 @@
   const at = $derived(ids.includes(now) ? ids.indexOf(now) : data.first);
   const version = $derived(item.versions[at]!);
 
+  /** What a missing skill does to a number of a version, which stands at what the version needs and at its number. */
+  function lackIn(index: number, label: string): { isLack?: boolean; note?: string } {
+    const { facts } = item.about[index]!;
+    const scale = scalesOf([item.about[index]!]).find((one) => one.minimum > 1 && lackOf(one));
+    if (!scale) return {};
+    if (label === NEEDS || label === facts.skill?.name) return { isLack: true };
+    const later = laterOf(label, scale, index);
+    return later ? { note: later } : {};
+  }
   const groups = $derived<VersionGroup[]>([
     {
       id: "all",
@@ -74,7 +83,7 @@
           name,
           short: row?.short ?? name,
           texts: (row?.texts ?? []).map(({ label, text }) => ({ when: label, text })),
-          numbers: row?.numbers ?? [],
+          numbers: (row?.numbers ?? []).map((one) => ({ ...one, ...lackIn(index, one.label) })),
           way: item.ways[index]!,
           sources,
           withoutSource,
@@ -117,8 +126,8 @@
       return href ? { ...fact, href } : fact;
     });
   /** What the first number becomes with the skill, such as `33 with skill 10`, or a reader takes a weak one for good. */
-  function laterOf(label: string, scale: Scale): string | null {
-    const { facts } = item.about[at]!;
+  function laterOf(label: string, scale: Scale, index = at): string | null {
+    const { facts } = item.about[index]!;
     const number = label === "Damage" ? damageOf(facts) : label === "Physical armor" ? facts.physicalArmor : null; // prettier-ignore
     // Each version has a scale of its own, and only the numbers in it say whether it is the same one.
     const isSame = facts.scale?.skill === scale.skill && facts.scale.minimum === scale.minimum;

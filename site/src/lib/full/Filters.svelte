@@ -8,11 +8,14 @@
     children: Snippet;
     /** Whether a phone shows all fields. Undefined for so few that it always does. */
     unfolded?: boolean | undefined;
+    /** Whether the page's script runs. Until then the fields only keep their room, so that the list below doesn't move. */
+    isReady: boolean;
   }
-  const { label, unfolded, children }: Props = $props();
+  const { label, unfolded, isReady, children }: Props = $props();
 </script>
 
 <form
+  class:for-scripts={!isReady}
   class:folded={unfolded === false}
   role="search"
   aria-label={label}

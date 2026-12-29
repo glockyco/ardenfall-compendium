@@ -78,7 +78,7 @@
 
 {#snippet head(text: string, by: Sorting | undefined, href?: string)}
   {#if by}
-    <button type="button" onclick={by.onSort}>
+    <button type="button" disabled={!by.onSort} onclick={by.onSort}>
       {text}<svg viewBox="0 0 10 12" aria-hidden="true">
         <path d={by.order === "ascending" ? "M5 2 9 9H1z" : "M5 10 1 3h8z"} />
       </svg>
@@ -318,7 +318,10 @@
   .list .number {
     padding-left: var(--space-4);
   }
-  thead button:hover {
+  thead button:disabled {
+    cursor: default;
+  }
+  thead button:hover:not(:disabled) {
     color: var(--beam);
   }
   [aria-sort] {
@@ -343,7 +346,7 @@
     right: 100%;
     margin: 0 var(--space-0) 0 0;
   }
-  button:hover svg {
+  button:hover:not(:disabled) svg {
     opacity: 0.6;
   }
   [aria-sort] svg {

@@ -30,8 +30,11 @@
     rows.map((row) => countedFor(row, shareFor, (scale) => lackOf(scale) !== null, paidFor)),
   );
   const found = $derived(sorted(filtered(counted, picked, typed), columns, sort));
-  const shown = $derived(ready && !unsure ? found.filter(({ source }) => source) : found);
-  const unconfirmed = $derived(found.filter(({ source }) => !source).length);
+  const sure = $derived(found.filter(({ source }) => source));
+  const unconfirmed = $derived(found.length - sure.length);
+  /** Without them the list would say that something doesn't exist which only nobody has confirmed. */
+  const isOnlyUnsure = $derived(sure.length === 0);
+  const shown = $derived(unsure || isOnlyUnsure || !ready ? found : sure);
   const changed = $derived(typed !== "" || Object.values(picked).some(Boolean));
   const heads = $derived([
     { id: "name", label: "Name" },
@@ -42,9 +45,9 @@
   const main = $derived(/^(?:name|source)$/.test(sort.by) ? listing.main : sort.by);
   /** What the numbers in view follow. A list of one kind of weapon needs only one skill. */
   const stats = $derived.by(() => {
-    const hrefs = new Set(shown.map(({ href }) => href));
+    const items = new Set((unsure || isOnlyUnsure ? found : sure).map(({ item }) => item));
     const isSold = columns.some(({ id }) => id === "sells");
-    return [...new Set([...statsOf(rows.filter(({ href }) => hrefs.has(href)).flatMap(scalesIn)), ...(isSold ? tradeStats : [])])]; // prettier-ignore
+    return [...new Set([...statsOf(rows.filter(({ item }) => items.has(item)).flatMap(scalesIn)), ...(isSold ? tradeStats : [])])]; // prettier-ignore
   });
   const code = $derived((sort.down ? "-" : "") + sort.by);
 
@@ -74,7 +77,7 @@
   }
   const sortingBy = (id: string): Sorting => ({
     order: sort.by === id ? (sort.down ? "descending" : "ascending") : undefined,
-    onSort: () => sortBy(id),
+    onSort: ready ? () => sortBy(id) : undefined,
   });
   const rowOf = ({
     href,
@@ -108,8 +111,8 @@
   }
 </script>
 
-{#if ready && rows.length > 12}
-  <Filters label="Filter {label}" {unfolded}>
+{#if rows.length > 12}
+  <Filters label="Filter {label}" {unfolded} isReady={ready}>
     <label class="typed">
       <span>Name or effect</span>
       <input type="search" bind:value={typed} autocomplete="off" spellcheck="false" />
@@ -157,11 +160,16 @@
 
 <p class="count" role="status">
   {#if found.length === 0}No matches
-  {:else}{found.length - unconfirmed}
-    {found.length - unconfirmed === 1 ? "item" : "items"}
+  {:else if isOnlyUnsure}{unconfirmed} unconfirmed {unconfirmed === 1 ? "item" : "items"}
+  {:else}{sure.length} {sure.length === 1 ? "item" : "items"}
   {/if}
-  {#if unconfirmed > 0 && ready}
-    <button type="button" class="link" onclick={() => (unsure = !unsure)}>
+  {#if unconfirmed > 0 && !isOnlyUnsure}
+    <button
+      type="button"
+      class="link"
+      class:for-scripts={!ready}
+      onclick={() => (unsure = !unsure)}
+    >
       {unsure ? "Hide" : "Show"}
       {unconfirmed} unconfirmed
     </button>
@@ -175,15 +183,15 @@
     <Table
       title="Name"
       {label}
-      sort={ready ? sortingBy("name") : undefined}
+      sort={sortingBy("name")}
       columns={[
         ...columns.map(({ id, label: name, isText }) => ({
           label: name,
           isText,
           isExtra: id !== main,
-          ...(ready ? { sort: sortingBy(id) } : {}),
+          sort: sortingBy(id),
         })),
-        { label: "Where to get it", isText: true, sort: ready ? sortingBy("source") : undefined },
+        { label: "Where to get it", isText: true, sort: sortingBy("source") },
       ]}
       groups={[{ id: "list", rows: shown.map(rowOf) }]}
     />

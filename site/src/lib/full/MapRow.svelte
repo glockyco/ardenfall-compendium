@@ -8,12 +8,15 @@
     /** How many marks the row stands for. */
     count?: number;
     /** For a row about a place in which there is something, with what is there. */
-    about?: { name: string; href?: string | undefined; line: string } | undefined;
+    about?: { name: string; line: string } | undefined;
     onSelect: () => void;
     /** The row has the mouse or the focus, or lost it. */
     onPoint?: ((isPointed: boolean) => void) | undefined;
   }
-  /** A mark in a list of the map. The name leads to its page and the mark to its spot, as in the lists beside a map. */
+  /**
+   * A mark in a list of the map. The name leads to its page and the mark to its spot, as in the lists beside a map. The
+   * name of a place in which there is something moves the map there, because that is what the reader looks for.
+   */
   const { mark, count = 1, about, onSelect, onPoint }: Props = $props();
   const { row } = $derived(mark);
   const name = $derived(about?.name ?? row.name);
@@ -26,7 +29,8 @@
 
 <ListRow
   {name}
-  href={about ? about.href : row.href}
+  href={about ? undefined : row.href}
+  onPick={about ? onSelect : undefined}
   tags={!about && row.crime ? [{ text: row.crime, isCrime: true }] : []}
   many={count > 1 ? `${count}` : null}
   lines={line ? [[{ text: line }]] : []}

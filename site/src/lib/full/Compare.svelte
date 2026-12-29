@@ -11,31 +11,36 @@
     /** The item of the page, which stands among the others. */
     address: string;
   }
-  /** What else a player could take, with the best for the reader's character first. */
+  /** What else a player could take, each in its best version for the reader's character, and the best of them first. */
   const { rivals, address }: Props = $props();
   const FEW = 6;
+  type Shown = Rival["versions"][number] & Pick<Rival, "address" | "look">;
+  const exact = ({ numbers }: Rival["versions"][number]) =>
+    numbers.reduce((sum, { number, scale }) => {
+      const { times, plus } = scale ? shareFor(scale) : { times: 1, plus: 0 };
+      return sum + number * times + plus;
+    }, 0);
+  const shown = $derived(
+    rivals.list.map(({ versions, ...rival }): Shown => ({
+      ...rival,
+      ...versions.reduce((best, each) => (exact(each) > exact(best) ? each : best)),
+    })),
+  );
   /** The skill that all of them ask for. */
   const shared = $derived(
-    rivals.list.every(({ skill }) => skill === rivals.list[0]!.skill)
-      ? rivals.list[0]!.skill
-      : null,
+    shown.every(({ skill }) => skill === shown[0]!.skill) ? shown[0]!.skill : null,
   );
-  const hasSpeed = $derived(new Set(rivals.list.map(({ speed }) => speed)).size > 1);
+  const hasSpeed = $derived(new Set(shown.map(({ speed }) => speed)).size > 1);
   const columns = $derived([
     ...rivals.columns.map((label) => ({ label })),
     ...(hasSpeed ? [{ label: rivals.speedLabel }] : []),
     { label: shared ? "Needs skill" : "Needs" },
     { label: "Where to get it", isText: true },
   ]);
-  const neededOf = ({ skill, minimum }: Rival) =>
+  const neededOf = ({ skill, minimum }: Shown) =>
     minimum <= 1 ? (shared ? "None" : (skill ?? "None")) : shared ? `${minimum}` : `${skill} ${minimum}`; // prettier-ignore
-  const exact = ({ numbers }: Rival) =>
-    numbers.reduce((sum, { number, scale }) => {
-      const { times, plus } = scale ? shareFor(scale) : { times: 1, plus: 0 };
-      return sum + number * times + plus;
-    }, 0);
-  const rowOf = (rival: Rival): TableRow => {
-    const { address: at, name, look, slot, numbers, speed, way, more } = rival;
+  const rowOf = (rival: Shown): TableRow => {
+    const { address: at, name, href, look, slot, numbers, speed, way, more } = rival;
     const [first] = numbers;
     const isLack = Boolean(first?.scale && lackOf(first.scale));
     // What the skill is worth stands beside it, or a reader takes a weak number for the last word.
@@ -45,7 +50,7 @@
       name,
       note: slot,
       look: look ?? "",
-      href: at === address ? undefined : `/items/${at}`,
+      href: at === address ? undefined : href,
       cells: [
         ...rivals.columns.map((_, index) => ({
           text: numbers[index] ? reached(numbers[index].number, numbers[index].scale, shareFor) : "0", // prettier-ignore
@@ -61,13 +66,13 @@
     };
   };
   const sorted = $derived(
-    rivals.list.toSorted((a, b) => exact(b) - exact(a) || a.name.localeCompare(b.name, "en")),
+    shown.toSorted((a, b) => exact(b) - exact(a) || a.name.localeCompare(b.name, "en")),
   );
   const first = $derived(sorted.filter((each, at) => each.address === address || at < FEW));
   const rest = $derived(sorted.filter((each) => !first.includes(each)));
 </script>
 
-{#snippet table(list: readonly Rival[])}
+{#snippet table(list: readonly Shown[])}
   <Table
     title="Name"
     {columns}

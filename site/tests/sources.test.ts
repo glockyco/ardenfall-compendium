@@ -158,16 +158,17 @@ test("a row says how many versions and ways it leaves out", () => {
   const cellar = { ...place, name: "Old Cellar", address: "old-cellar" };
   const chest = source({ place });
   const version = (...sources: Source[]) => ({ sources });
-  expect(leftOut([version(chest)])).toBeNull();
+  expect(leftOut(version(chest))).toBeNull();
   // Two chests of a place are one row of the page, and so are the pockets and the shop of one person.
-  expect(leftOut([version(chest, { ...chest, from: "Barrel" })])).toBeNull();
+  expect(leftOut(version(chest, { ...chest, from: "Barrel" }))).toBeNull();
   const ann = source({ kind: "shop", from: "Ann", place, price: 3 });
-  expect(leftOut([version(chest, ann, { ...ann, kind: "person" })])).toBe("1 more way");
-  const others = [version(chest, ann), version(source({ place: cellar })), version()];
-  expect(leftOut(others)).toBe("1 more version, 2 more ways");
-  expect(leftOut(others, "item")).toBe("1 more item, 2 more ways");
+  expect(leftOut(version(chest, ann, { ...ann, kind: "person" }))).toBe("1 more way");
+  // The ways are those to the version of the row, or a reader looks for it where only another one is.
+  const others = [version(source({ place: cellar })), version()];
+  expect(leftOut(version(chest, ann), others)).toBe("1 more version, 1 more way");
+  expect(leftOut(version(chest), others, { called: "item" })).toBe("1 more item");
   const doubted = { ...ann, conditions: [condition("unconfirmed", "Unconfirmed")] };
-  expect(leftOut([version(chest, doubted)])).toBeNull();
+  expect(leftOut(version(chest, doubted))).toBeNull();
 });
 
 test("what the law forbids names the act and the price of it", () => {

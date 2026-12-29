@@ -1,17 +1,17 @@
 import type { GrownText, Scale, Share } from "../../../../pipeline/src/rules/scaling.ts";
 import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
 import { reached, scaleIn } from "./character/steps.ts";
-import { merged } from "./effects.ts";
+import { said } from "./effects.ts";
 import type { Named, Piece } from "./links.ts";
 import type { PaidFor } from "./facts.ts";
 import type { Look } from "./photos.ts";
 import { type Casts, effectOf, scaleOf, summonedBy } from "./versions.ts";
 
-/** A value in a list. A number has the lowest and the highest of all versions for sorting. */
+/** A value in a list. */
 export interface Cell {
   text: string;
-  low?: number;
-  high?: number;
+  /** What a list sorts by. */
+  number?: number;
   /** What it asks of a skill, so that the list can say who lacks it. */
   asks?: Scale;
   /** The pages of what the text names. */
@@ -19,9 +19,9 @@ export interface Cell {
   /** What the number becomes for who has the skill that the row asks for, such as `72 with skill 10`. */
   note?: string | null;
 }
-/** Numbers of the tooltip that follow the reader's character, one for each version. */
+/** A number of the tooltip that follows the reader's character. Null where the item has none. */
 export interface Growing {
-  grows: { number: number; scale: Scale | null; isAdded: boolean }[];
+  grows: { number: number; scale: Scale | null; isAdded: boolean } | null;
 }
 /** What the reader's character does with a slate, a scroll or a stave. */
 export interface Casting {
@@ -29,18 +29,15 @@ export interface Casting {
   /** What the spell does, for one without damage. */
   does: string;
 }
-/** What a merchant pays for each version. */
+/** What a merchant pays. Null for what nobody takes. */
 export interface Sale {
-  offers: { value: number; isOwn: boolean }[];
+  offer: { value: number; isOwn: boolean } | null;
   /** For a list of what is worth its room in a bag, the weight that shares the price. */
   weight?: number;
 }
-/** The range over all versions, such as "80 to 200 s". */
-export function rangeOf(values: readonly number[], unit = ""): Cell {
-  if (values.length === 0) return { text: "" };
-  const [low, high] = [Math.min(...values), Math.max(...values)];
-  return { text: `${low === high ? low : `${low} to ${high}`}${unit}`, low, high };
-}
+/** Such as "80 s". Empty for what an item doesn't have. */
+export const cellOf = (number: number | null | undefined, unit = ""): Cell =>
+  number == null ? { text: "" } : { text: `${number}${unit}`, number };
 export interface Column {
   id: string;
   label: string;
@@ -49,7 +46,13 @@ export interface Column {
   /** The game says nothing of it for some things, so an empty cell stays empty. */
   isPartial?: boolean;
 }
+/**
+ * One version of an item. Its numbers, its effects and the way to get it belong together, so a list never shows the
+ * number of one version beside the place of another.
+ */
 export interface Row {
+  /** What a list shows once, in the version that fits best. */
+  item: string;
   href: string;
   name: string;
   look: Look | undefined;
@@ -57,12 +60,12 @@ export interface Row {
   note: string;
   /** The pages of what the note names. */
   names: Named[];
-  /** What it does, for each version in the same words. */
-  effects: GrownText[][];
+  /** What it does. */
+  effects: GrownText[];
   cells: (Cell | Growing | Casting | Sale)[];
   /** The first source in a few words. Null when no source is confirmed. */
   source: Piece[] | null;
-  /** What that leaves out of its versions and of the ways to them. */
+  /** The other versions of the item and the other ways to this one, such as `3 more versions, 1 more way`. */
   more: string | null;
   /** How surely a player gets it that way, from 0 for the surest. */
   rank: number;
@@ -98,10 +101,11 @@ export interface Listing {
 
 /** What the first number of a row becomes, as `72 with skill 10`. Null for who has the skill, and without a number. */
 function onceLearned({ cells }: Row, asks: Scale, shareFor: ShareFor): string | null {
-  const grows = cells.flatMap((cell) => ("grows" in cell ? [cell.grows] : []))[0] ?? [];
-  const at = (skill?: number) =>
-    rangeOf(grows.map(({ number, scale, isAdded }) => Number(reached(number, scale, (one) => shareFor(one, skill), isAdded)))).text; // prettier-ignore
-  return grows.length === 0 || at() === at(asks.minimum) ? null : `${at(asks.minimum)} with skill ${asks.minimum}`; // prettier-ignore
+  const grows = cells.find((cell) => "grows" in cell)?.grows;
+  if (!grows) return null;
+  const { number, scale, isAdded } = grows;
+  const at = (skill?: number) => reached(number, scale, (one) => shareFor(one, skill), isAdded);
+  return at() === at(asks.minimum) ? null : `${at(asks.minimum)} with skill ${asks.minimum}`;
 }
 /** The part of a number that a character reaches, or that they would reach with a skill at another level. */
 type ShareFor = (scale: Scale, skill?: number) => Share;
@@ -117,8 +121,7 @@ export function countedFor(
   const lacking = cells.flatMap((cell) => ("asks" in cell && isLow(cell.asks) ? [cell.asks] : []))[0]; // prettier-ignore
   const main = cells.findIndex((cell) => "grows" in cell);
   const cast = cells.flatMap((cell) => ("casts" in cell ? [castOf(cell, shareFor).text] : []));
-  const [first = []] = effects;
-  const does = first.map((_, at) => merged(effects.map((own) => textAt(own[at]!, shareFor))));
+  const does = effects.map((effect) => said(textAt(effect, shareFor)));
   return {
     ...rest,
     // The filter by name or effect finds a spell by what it does.
@@ -126,11 +129,17 @@ export function countedFor(
     note: [note && does.length > 0 ? `${note}.` : note, ...does].filter(Boolean).join(" "),
     cells: cells.map((cell, at) =>
       "grows" in cell
-        ? { ...rangeOf(cell.grows.map(({ number, scale, isAdded }) => Number(reached(number, scale, shareFor, isAdded)))), note: lacking && at === main ? onceLearned(row, lacking, shareFor) : null } // prettier-ignore
+        ? {
+            ...cellOf(
+              cell.grows &&
+                Number(reached(cell.grows.number, cell.grows.scale, shareFor, cell.grows.isAdded)),
+            ),
+            note: lacking && at === main ? onceLearned(row, lacking, shareFor) : null,
+          }
         : "casts" in cell
           ? castOf(cell, shareFor)
-          : "offers" in cell
-            ? rangeOf(cell.offers.map(({ value, isOwn }) => Number((paidFor(value, isOwn) / (cell.weight ?? 1)).toFixed(cell.weight ? 1 : 0)))) // prettier-ignore
+          : "offer" in cell
+            ? cellOf(cell.offer && Number((paidFor(cell.offer.value, cell.offer.isOwn) / (cell.weight ?? 1)).toFixed(cell.weight ? 1 : 0))) // prettier-ignore
             : cell,
     ),
   };
@@ -140,14 +149,14 @@ function castOf(
   shareFor: (scale: Scale) => Share,
 ): Cell {
   const { text, damage } = effectOf(casts, does, shareFor);
-  return { text, names: summonedBy(casts), low: damage, high: damage };
+  return { text, names: summonedBy(casts), number: damage };
 }
 /** Every rule that a number of the row follows. */
 export const scalesIn = ({ effects, cells }: Row): Scale[] => [
-  ...effects.flat().flatMap((effect) => scaleIn(effect) ?? []),
+  ...effects.flatMap((effect) => scaleIn(effect) ?? []),
   ...cells.flatMap((cell) =>
     "grows" in cell
-      ? cell.grows.flatMap(({ scale }) => scale ?? [])
+      ? (cell.grows?.scale ?? [])
       : "casts" in cell
         ? (scaleOf(cell.casts) ?? [])
         : [],
@@ -156,18 +165,27 @@ export const scalesIn = ({ effects, cells }: Row): Scale[] => [
 
 const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "en");
 
-/** Sorts a copy. What nobody can get comes last, and so does a row without the value. */
+/**
+ * Each item once, in the version that comes first in this order: the strongest one where the highest damage leads, and
+ * otherwise the one that is the surest to get. What nobody can get comes last, and so does a row without the value.
+ */
 export function sorted(rows: readonly Counted[], columns: readonly Column[], { by, down }: Sort) {
   const at = columns.findIndex(({ id }) => id === by);
   const compare = (a: Counted, b: Counted): number => {
-    if (by === "source") return (a.rank - b.rank) * (down ? -1 : 1) || byName(a, b);
-    if (at < 0) return byName(a, b) * (down ? -1 : 1);
+    const doubt = Number(!a.source) - Number(!b.source);
+    if (doubt !== 0) return doubt;
+    if (by === "source") return (a.rank - b.rank) * (down ? -1 : 1);
+    if (at < 0) return 0;
     const [x, y] = [a.cells[at]!, b.cells[at]!];
-    if (!x.text || !y.text) return Number(!x.text) - Number(!y.text) || byName(a, b);
-    const order = down ? y.high! - x.high! : x.low! - y.low!;
-    return order || byName(a, b);
+    if (!x.text || !y.text) return Number(!x.text) - Number(!y.text);
+    return (x.number! - y.number!) * (down ? -1 : 1);
   };
-  return rows.toSorted((a, b) => Number(!a.source) - Number(!b.source) || compare(a, b));
+  const first = (best: Counted, each: Counted) =>
+    (compare(each, best) || each.rank - best.rank) < 0 ? each : best;
+  const names = by === "name" && down ? -1 : 1;
+  return [...Map.groupBy(rows, ({ item }) => item).values()]
+    .map((own) => own.reduce(first))
+    .toSorted((a, b) => compare(a, b) || byName(a, b) * names);
 }
 
 /** The rows that match every filter and hold every typed word. */

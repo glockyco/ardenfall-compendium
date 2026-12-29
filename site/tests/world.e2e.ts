@@ -7,6 +7,7 @@ import sharp from "sharp";
 import { fullUrl } from "../playwright.config.ts";
 import type { PlacesDocument } from "../../pipeline/src/publish/document.ts";
 import type { WorldMap } from "../../pipeline/src/map/world.ts";
+import type { ItemSpots } from "../src/lib/full/marks.ts";
 import { mapTest } from "./support.ts";
 
 mapTest.use({ baseURL: fullUrl });
@@ -111,16 +112,21 @@ mapTest("a panel says what a chest can hold, the likeliest first", async ({ page
   await expect(panel(page)).toContainText(/Also [a-z]/);
 });
 
-mapTest("a search has one row for each place, which leads to its page", async ({ page }) => {
+mapTest("a search has one row for each place, which moves the map there", async ({ page }) => {
   await open(page, "item=draught-of-gloamlight");
   await way(page, "Containers").click();
   // Some places have a chest on each side of the edge.
   await expect(panel(page).getByText("Out of view")).toBeVisible();
-  const names = await panel(page).getByRole("listitem").getByRole("link").allTextContents();
+  const places = panel(page)
+    .getByRole("listitem")
+    .getByRole("button", { name: /^(?!Show )/ });
+  const names = await places.allTextContents();
   expect(names.length).toBeGreaterThan(1);
   expect(new Set(names).size).toBe(names.length);
-  const place = panel(page).getByRole("listitem").getByRole("link").first();
-  await expect(place).toHaveAttribute("href", /^\/places\//);
+  await places.first().click();
+  await expect(page).toHaveURL(/\/map\?/);
+  await expect(page.getByRole("button", { name: "Back to the list" })).toBeVisible();
+  await expect(panel(page).getByRole("link", { name: names[0]!.trim() })).toHaveAttribute("href", /^\/places\//); // prettier-ignore
 });
 
 mapTest("an arrow leads to a selected mark that is out of sight", async ({ page }) => {
@@ -146,7 +152,7 @@ mapTest("kinds come with one tap, and the address and a reload keep them", async
   await open(page);
   expect(asked).toBe(0);
   for (const name of ["Quests", "Shops", "Travel", "Caves and dungeons", "Places"])
-    await expect(kind(page, name)).toHaveAttribute("aria-pressed", "true");
+    await expect(kind(page, name)).toHaveAttribute("aria-pressed", "false");
   await page.getByRole("button", { name: "More", exact: true }).click();
   await kind(page, "Creatures").click();
   await expect.poll(() => asked).toBe(1);
@@ -168,16 +174,17 @@ mapTest(
     await expect(kind(page, "Shops")).toHaveAttribute("aria-pressed", "true");
     await kind(page, "Quests").click();
     await kind(page, "Shops").click();
-    await expect(kind(page, "Places")).toHaveAttribute("aria-pressed", "true");
+    // Without a choice the map shows what it began with.
+    await expect(kind(page, "Shops")).toHaveAttribute("aria-pressed", "false");
+    await expect(page).not.toHaveURL(/show=/);
   },
 );
 
 mapTest("a phone starts with the shops too", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page);
-  await expect(kind(page, "Quests")).toHaveAttribute("aria-pressed", "true");
-  await expect(kind(page, "Shops")).toHaveAttribute("aria-pressed", "true");
-  await expect(kind(page, "Creatures")).toHaveAttribute("aria-pressed", "false");
+  await page.getByRole("button", { name: "List of the marks in view" }).click();
+  await expect(panel(page).getByRole("listitem").filter({ hasText: /^\s*\S.*Sells /s })).not.toHaveCount(0); // prettier-ignore
 });
 
 mapTest("a search shows where to get an item, and the address keeps it", async ({ page }) => {
@@ -202,6 +209,25 @@ mapTest("a search shows where to get an item, and the address keeps it", async (
   await expect(heading).toHaveText("Draught of Gloamlight");
   await page.getByRole("button", { name: "Close", exact: true }).click();
   await expect(page).not.toHaveURL(/item=/);
+});
+
+mapTest("the search moves the map to a region, also out of an interior", async ({ page }) => {
+  const region = places.outdoors.find(({ isRegion, unconfirmed }) => isRegion && !unconfirmed)!;
+  await open(page, "inside=zorbleton-cellar");
+  await search(page, region.name, region.name);
+  await expect(page.getByRole("application", { name: "Map of Ardenfall" })).toBeVisible();
+  await expect(page).toHaveURL(/at=/);
+});
+
+mapTest("a thing with nothing but unconfirmed places shows them at once", async ({ page }) => {
+  await page.route("**/map/items/gander-axe.json", async (route) => {
+    const spots = (await (await route.fetch()).json()) as ItemSpots;
+    const rows = spots.rows.map((row) => ({ ...row, unconfirmed: "Nobody has been there." }));
+    await route.fulfill({ json: { ...spots, rows } });
+  });
+  await open(page, "item=gander-axe");
+  await expect(panel(page).getByRole("listitem")).not.toHaveCount(0);
+  await expect(panel(page)).not.toContainText("No known place.");
 });
 
 mapTest("unconfirmed marks show on demand and say why", async ({ page }) => {

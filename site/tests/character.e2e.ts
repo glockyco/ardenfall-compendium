@@ -164,6 +164,19 @@ test("a race and a major skill raise what a skill starts with, and the choice st
   await expect(field).toHaveValue(`${skill.start}`);
 });
 
+test("a skill that the reader has set stays when they choose a race", async ({ page }) => {
+  const race = creation.races.find(({ skills }) => skills.length > 0)!;
+  const skill = stats.find(({ id }) => id === race.skills[0]!.stat)!;
+  await page.goto("/character");
+  const field = page.getByRole("spinbutton", { name: skill.name, exact: true });
+  await field.fill("14");
+  await field.press("Enter");
+  await page.getByRole("button", { name: `Choose: ${race.name}` }).click();
+  await page.getByRole("button", { name: `Major: ${skill.name}` }).click();
+  await expect(page.getByText("1/1", { exact: true })).toBeVisible();
+  await expect(field).toHaveValue("14");
+});
+
 test("no more traits can be chosen than the game allows", async ({ page }) => {
   await page.goto("/character");
   const traits = page.getByRole("region").filter({ has: page.locator("#traits") });

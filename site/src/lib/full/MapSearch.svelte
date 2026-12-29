@@ -6,17 +6,19 @@
   import { kinds, marksOf, slug, type Inside, type Mark } from "./marks.ts";
   import { spotName } from "./words.ts";
   import { markWords } from "./searchlists.ts";
-  import { searcher, type Entry, type SearchIndex } from "./search.ts";
+  import { FEW, searcher, type Entry, type SearchIndex } from "./search.ts";
 
   interface Props {
     /** All marks of the world, once they are there. */
     marks: Mark[];
+    /** The regions of the world, which have a name on the ground and no mark. */
+    regions: readonly string[];
     insides: Inside[] | undefined;
     /** Asks for the marks that the page doesn't hold yet. */
     load: () => Promise<void>;
     onpick: (wish: Wish) => void;
   }
-  const { marks, insides, load, onpick }: Props = $props();
+  const { marks, regions, insides, load, onpick }: Props = $props();
 
   let field: HTMLInputElement;
   let list = $state<HTMLElement>();
@@ -48,10 +50,11 @@
     loading = false;
   }
 
+  const REGION = "Region";
   /** The items of the site's search, and every name on each map once for each kind. */
   const find = $derived.by(() => {
     if (!index) return undefined;
-    const types = [...index.kinds, ...kinds.map(({ one }) => one)];
+    const types = [...index.kinds, ...kinds.map(({ one }) => one), REGION];
     // A list of items has no marks of its own.
     const items = index.entries.filter(([url]) => /^\/items\/[^/]+$/.test(url ?? ""));
     const pages = new Map(index.entries.map((entry) => [entry[0], entry]));
@@ -97,6 +100,7 @@
     const typeOf = (kind: string) => types.indexOf(kinds.find(({ id }) => id === kind)!.one);
     const open = new Set(insides?.map(({ address }) => address));
     const names = [
+      ...regions.map((name): Entry => [`#region/${name}#`, name, types.indexOf(REGION), -1, "", [], "region"]), // prettier-ignore
       ...entriesOf(marks.filter(({ row }) => row.kind !== "interiors" || !open.has(row.id!))),
       ...(insides ?? []).map((inside): Entry => [
         `#interiors/${inside.address}#${inside.address}`,
@@ -111,7 +115,10 @@
     ];
     return searcher({ ...index, kinds: types, entries: [...items, ...names] });
   });
-  const results = $derived(isOpen ? (find?.(query, 8) ?? []) : []);
+  const found = $derived(isOpen ? (find?.(query, Infinity) ?? []) : []);
+  /** Whether the reader wants to see everything that fits, and not only the best. */
+  let isWhole = $state(false);
+  const results = $derived(isWhole ? found : found.slice(0, FEW));
 
   function pick(url: string | null) {
     if (!url) return;
@@ -120,6 +127,7 @@
     field.blur();
     const [, marks, within] = url.split("#");
     if (!url.startsWith("#")) onpick({ item: url.replace(/^\/items\//, "").replace(/#.*$/, "") });
+    else if (marks!.startsWith("region/")) onpick({ region: marks!.slice("region/".length) });
     else if (within && marks === `interiors/${within}`) onpick({ inside: within });
     else onpick({ marks: marks!, ...(within ? { within } : {}) });
   }
@@ -168,37 +176,47 @@
     bind:this={field}
     bind:value={query}
     onfocus={prepare}
-    oninput={() => ((at = 0), (isOpen = true))}
+    oninput={() => ((at = 0), (isOpen = true), (isWhole = false))}
     onkeydown={keys}
   />
-  <ul
-    id="map-results"
-    role="listbox"
-    aria-label="Results"
-    bind:this={list}
-    hidden={results.length === 0}
-  >
-    {#each results as { url, name, kind, icon, place }, number (number)}
-      {@const mark = url?.startsWith("#") ? url.slice(1).split("/")[0] : undefined}
+  <div class="results" hidden={results.length === 0}>
+    <ul id="map-results" role="listbox" aria-label="Results" bind:this={list}>
+      {#each results as { url, name, kind, icon, place }, number (number)}
+        {@const mark = url?.startsWith("#") ? url.slice(1).split("/")[0] : undefined}
+        <!-- The field keeps the focus and has the keys. -->
+        <!-- svelte-ignore a11y_click_events_have_key_events -->
+        <li
+          id="map-result-{number}"
+          role="option"
+          aria-selected={number === at}
+          onpointerdown={(event) => event.preventDefault()}
+          onpointermove={() => (at = number)}
+          onclick={() => pick(url)}
+        >
+          <span class="icon">
+            {#if mark}<KindIcon id={mark === "region" ? "places" : mark} />{:else}<Icon
+                look={icon ?? undefined}
+                size={32}
+              />{/if}
+          </span>
+          <span>
+            <strong>{name}</strong><small>{[kind, place].filter(Boolean).join(", ")}</small>
+          </span>
+        </li>
+      {/each}
+    </ul>
+    {#if found.length > results.length}
       <!-- The field keeps the focus and has the keys. -->
-      <!-- svelte-ignore a11y_click_events_have_key_events -->
-      <li
-        id="map-result-{number}"
-        role="option"
-        aria-selected={number === at}
+      <button
+        type="button"
+        class="link"
         onpointerdown={(event) => event.preventDefault()}
-        onpointermove={() => (at = number)}
-        onclick={() => pick(url)}
+        onclick={() => (isWhole = true)}
       >
-        <span class="icon">
-          {#if mark}<KindIcon id={mark} />{:else}<Icon look={icon ?? undefined} size={32} />{/if}
-        </span>
-        <span>
-          <strong>{name}</strong><small>{[kind, place].filter(Boolean).join(", ")}</small>
-        </span>
-      </li>
-    {/each}
-  </ul>
+        Show all {found.length} results
+      </button>
+    {/if}
+  </div>
   {#if isOpen && query.trim() && (failed || (find && results.length === 0))}
     <p role="status">{failed ? "The search didn't load." : "No results."}</p>
   {/if}
@@ -236,7 +254,7 @@
     color: var(--ink-soft);
     opacity: 1;
   }
-  ul,
+  .results,
   p {
     position: absolute;
     inset: calc(100% + 0.25rem) auto auto 0;
@@ -247,7 +265,14 @@
     padding: var(--space-0);
     overflow-y: auto;
     background: var(--panel);
+  }
+  ul {
+    margin: 0;
+    padding: 0;
     list-style: none;
+  }
+  .link {
+    margin-left: var(--space-2);
   }
   p {
     padding: var(--space-2) var(--space-3);

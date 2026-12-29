@@ -8,13 +8,18 @@ import { creatures, items, people, placeDocuments } from "./documents.server.ts"
 import type { Named } from "./links.ts";
 import { placeNamed, questNamed } from "./named.server.ts";
 import { and } from "./words.ts";
+import { questPartsAt } from "./questlinks.server.ts";
 import { many, personAt, purposes, purposesOf, type Purpose } from "./people.server.ts";
+
+/** The name of a place with what sets it apart from its namesakes. */
+export const titleOf = ({ name, addition }: PlaceDocument) =>
+  addition ? `${name} ${addition}` : name;
 
 /** Where they are for certain, or where they may be when nobody knows. */
 function placesOf(habitats: readonly Habitat[]): string[] {
   const sure = habitats.filter(isSure);
   const shown = sure.length > 0 ? sure : habitats;
-  return [...new Set(shown.map(({ place }) => placeDocuments.get(place.address)!.name))];
+  return [...new Set(shown.map(({ place }) => titleOf(placeDocuments.get(place.address)!)))];
 }
 
 /** What players look for. Who is there for another reason stands only in the whole list. */
@@ -42,7 +47,8 @@ const firstOf = ([first = "", ...others]: readonly string[]) =>
 
 /** The one thing that a player gets from someone. Their page says when, where and for how much. */
 function lineOf(person: PersonDocument, purpose: Purpose): string {
-  const { quests, rides, teaches, services, address } = person;
+  const { quests, teaches, services, address } = person;
+  const rides = person.rides.filter(({ unconfirmed }) => !unconfirmed);
   const page = personAt(address);
   switch (purpose) {
     case "quests":
@@ -53,8 +59,12 @@ function lineOf(person: PersonDocument, purpose: Purpose): string {
       if (rides.length > 0) return `Travel to ${firstOf([...new Set(rides.map(({ to }) => to.name))])}`; // prettier-ignore
       if (teaches.length > 0) return `Trains ${firstOf(teaches.map(({ skill }) => skill))}`;
       return isGuard(person) ? "Lets you pay off a bounty" : SERVICES[services[0]!.kind];
-    case "part":
-      return page.quests[0]?.name ?? "";
+    case "part": {
+      // The page leaves out a quest that its first sentence names already.
+      const quest = page.quests[0] ?? questPartsAt(`/people/${address}`, new Set())[0];
+      if (!quest) throw new Error(`${person.name} has a part in a quest that nobody can name`);
+      return quest.name;
+    }
     case "gift": {
       const [gift] = page.gifts.flatMap(({ wares }) => wares);
       const key = person.gives.find(({ item }) => item.name === gift?.name)?.item.address;
@@ -117,8 +127,9 @@ export function sentenceFor(href: string, place: PlaceDocument): string | undefi
   const { person, purpose, line } = first;
   if (purpose === "quests") return `Starts the quest "${line}".`;
   if (purpose === "part") return `Has a part in the quest "${line}".`;
-  if (purpose === "service" && person.rides.length > 0)
-    return `Takes you to ${and([...new Set(person.rides.map(({ to }) => to.name))])}.`;
+  const rides = person.rides.filter(({ unconfirmed }) => !unconfirmed);
+  if (purpose === "service" && rides.length > 0)
+    return `Takes you to ${and([...new Set(rides.map(({ to }) => to.name))])}.`;
   return `${line}.`;
 }
 

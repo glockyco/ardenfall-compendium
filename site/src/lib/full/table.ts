@@ -15,7 +15,8 @@ export interface Column {
 export interface Sorting {
   /** The order that the rows have by this column. */
   order: "ascending" | "descending" | undefined;
-  onSort: () => void;
+  /** Undefined until the page's script runs. The head keeps its height, so the list below it doesn't move. */
+  onSort: (() => void) | undefined;
 }
 interface Cell {
   text: string | readonly Piece[];

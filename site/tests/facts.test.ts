@@ -19,7 +19,8 @@ import type {
 import { fullBuild } from "../playwright.config.ts";
 import { confirmed, odds } from "../src/lib/full/sources.ts";
 import type { TipData } from "../src/lib/full/tips.ts";
-import { forNewcomer } from "./newcomer.ts";
+import { reached } from "../src/lib/full/character/steps.ts";
+import { forNewcomer, newcomer } from "./newcomer.ts";
 import { documentsIn, pagesOf, saidIn } from "./pages.ts";
 
 const documents = join(import.meta.dirname, "full/documents");
@@ -132,6 +133,23 @@ test("an item page begins with the source that its list names", () => {
     }
   }
   expect(compared).toBeGreaterThan(2);
+});
+
+test("a row of a list has the number, the skill and the place of one version", () => {
+  const isApart = ({ versions }: ItemDocument) =>
+    versions.every(({ facts, sources }) => facts.physicalArmor && sources[0]?.place) &&
+    new Set(versions.map(({ sources }) => sources[0]!.place!.name)).size > 1;
+  for (const { name, versions } of some(
+    "armor with versions in two places",
+    items.filter(isApart),
+  )) {
+    const row = page("/items/kinds/armor").split(`|${name}|`)[1]!.split("|Sells for|");
+    const [, skill] = /\|Needs skill\|(\d+)\|/.exec(row[0]!)!;
+    const own = versions.find(({ facts }) => facts.skill!.minimum === Number(skill))!;
+    const { physicalArmor, scale } = own.facts;
+    expect(row[0]).toContain(`|Physical armor|${reached(physicalArmor!, scale, newcomer)}|`);
+    expect(row[1]).toContain(`|${own.sources[0]!.place!.name}|`);
+  }
 });
 
 test("something without a source says so, and something unconfirmed says why", () => {

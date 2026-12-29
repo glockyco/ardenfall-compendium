@@ -8,6 +8,10 @@ export const versionUrl = (
   version: Pick<Version, "label" | "name">,
 ) => `/items/${address}${versions.length > 1 ? `#${idOf(version)}` : ""}`;
 
+/** The same for a row about one version. The page begins with the easiest one by itself, so it opens at its top for that. */
+export const rowUrl = (item: ItemDocument, version: Version) =>
+  version === easiestVersion(item) ? `/items/${item.address}` : versionUrl(item, version);
+
 /** The page of a named item. The name of one version opens the page at it. */
 export function itemUrl({ name, address }: { name: string; address: string }): string;
 export function itemUrl(link: Link): string | undefined;

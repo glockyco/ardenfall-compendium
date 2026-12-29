@@ -4,6 +4,8 @@ import type { View } from "#lib/map/camera.ts";
 export type Wish =
   | { item: string }
   | { inside: string }
+  /** The name of a region, which the map moves to. */
+  | { region: string }
   /** On the world map, or in an interior. */
   | { marks: string; within?: string };
 
