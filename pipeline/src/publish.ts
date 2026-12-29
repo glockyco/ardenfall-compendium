@@ -15,6 +15,7 @@ import { replaceDocuments } from "./publish/replace.ts";
 import { staleMeetings } from "./publish/days.ts";
 import { publishStates } from "./publish/states.ts";
 import { publishSite } from "./publish/site.ts";
+import { type Thing, thingsOf } from "./publish/things.ts";
 import { rulesRefusal } from "./rules/strength.ts";
 import { fingerprint, gameOf, publicRefusal } from "./snapshot/identity.ts";
 import { SnapshotError } from "./snapshot/load.ts";
@@ -69,6 +70,8 @@ async function main(): Promise<number> {
   ];
   if (problems.length > 0) return refuse(problems);
 
+  // The full game gets the list with its next export, because some of its zones need a decision first.
+  const things = gameOf(build) === "demo" ? thingsOf(items, places) : null;
   const drawn: string[] = [];
   const record = { audience, game: gameOf(build), build: fingerprint(build) };
   const refused = await replaceDocuments(output, record, async (into) => {
@@ -87,6 +90,7 @@ async function main(): Promise<number> {
     };
     for (const [name, document] of Object.entries(single))
       if (document !== null) await writeJson(join(into, `${name}.json`), document);
+    if (things !== null) await writeFile(join(into, "things.json"), linesOf(things));
     const map = await publishMap(loaded, items.evidence, capture, into);
     const interiors = await publishInteriors(
       loaded,
@@ -125,10 +129,23 @@ async function main(): Promise<number> {
       `${shown} of ${total} ${kind} on them`,
       ...[...left].map(([reason, ids]) => `  ${ids.length} left out: ${reason}`),
     ]),
+    ...(things === null ? [] : countsOf(things)),
     ...drawn,
   ];
   process.stdout.write(`${lines.join("\n")}\n`);
   return 0;
+}
+
+/** One line for each, so that a comparison of two versions names the things. */
+const linesOf = (things: readonly Thing[]): string =>
+  `[\n${things.map((thing) => `  ${JSON.stringify(thing)}`).join(",\n")}\n]\n`;
+
+function countsOf(things: readonly Thing[]): string[] {
+  const kinds = Map.groupBy(things, ({ kind, is, why }) => `${kind} ${is}${why ? `: ${why}` : ""}`);
+  return [
+    `${things.length} things in the world`,
+    ...[...kinds].map(([kind, same]) => `  ${same.length} ${kind}`),
+  ];
 }
 
 function refuse(problems: readonly string[]): number {

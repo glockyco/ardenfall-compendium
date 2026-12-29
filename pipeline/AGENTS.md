@@ -20,6 +20,8 @@ Read the skill for your task first:
 
 `bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <guides folder | none> <capture of the map> <output folder>` writes the documents of an accepted snapshot. `public` takes only a released build and writes only what is proven to be reachable. `protected` also writes what is unconfirmed, with a mark and the reason. Documents from a build that isn't public must stay out of Git.
 
+For the Demo it also writes `things.json`, which lists everything in the world that a player can take, open, use or walk into (`publish/things.ts`). No page shows this file. The build of the site stops at a thing that is `open` there and that neither a map nor a page tells of. Show it, or decide about it in `site/scripts/things.ts`.
+
 When the search through a quest stops at one of its `LIMITS`, find out why the quest has so many states before you raise the limit.
 
 [`compare-demo.sh`](../scripts/compare-demo.sh) publishes the Demo again and names each document that differs from `site/demo`. Run it with `scripts/with-env.sh` after a change of a rule. A difference that nobody meant is a fault, and one that is meant belongs into the same commit.
