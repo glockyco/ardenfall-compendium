@@ -1,8 +1,8 @@
-# Search engines may show the picture of a page in full size.
+# Search engines may show the picture of a page in full size. The project page on glockyco.com shows the site in a frame.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: frame-ancestors 'none'; base-uri 'none'; object-src 'none'
+  Content-Security-Policy: frame-ancestors 'self' https://glockyco.com https://*.glockyco.com http://127.0.0.1:*; base-uri 'none'; object-src 'none'
   X-Robots-Tag: max-image-preview:large
 
 /_app/immutable/*
