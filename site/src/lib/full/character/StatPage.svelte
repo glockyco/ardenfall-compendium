@@ -32,7 +32,8 @@
     valueOf,
   } from "./learned.svelte.ts";
   import { gearIn, isSure, nextOf } from "./next.ts";
-  import { ruleUrl } from "../statlinks.ts";
+  import { inFront } from "#lib/guide/mechanics.ts";
+  import { ruleUrl, skillRules } from "../statlinks.ts";
   import { linked } from "../links.ts";
   import Pieces from "../Pieces.svelte";
   import { higherStart, together } from "./starts.ts";
@@ -46,6 +47,7 @@
   const { stat, followers, raises, trainers, locks, checks, locked, begun } = $derived(data);
   const now = $derived(valueOf(stat.id));
   const FEW = 9;
+  const rule = $derived(skillRules[stat.id]);
 
   const at = $derived(shareAt(stat, character, learnedFor));
   const changes = $derived(changesOf(data, character, at, valueOf));
@@ -243,6 +245,9 @@
         isShort
       />
       {#if data.note}<p class="note"><Pieces pieces={data.note} /></p>{/if}
+      {#if rule && ruleUrl(rule[0])}<p class="note">
+          <a href={ruleUrl(rule[0])}>{rule[1]}</a>
+        </p>{/if}
     </Part>
   {/if}
 {/snippet}
@@ -296,10 +301,24 @@
   {#if stat.id === "stealth" && ruleUrl("sneaking")}
     <Part id="sneaking" title="Sneaking">
       <Sneaking />
-      <p class="note"><a href={ruleUrl("sneaking")}>How sneaking works</a></p>
+      <p class="note">{inFront}</p>
+      <p class="note">
+        <a href={ruleUrl("sneaking")}>How sneaking works</a>
+      </p>
+      <p class="note"><a href={ruleUrl("unnoticed")}>Attacks from hiding</a></p>
+    </Part>
+    <Part id="quiet" title="Items and spells">
+      <Rows>
+        {#each data.quiet as { href, name, look, lines } (href)}
+          <ListRow {name} {href} look={look ?? ""} {lines} />
+        {/each}
+      </Rows>
     </Part>
   {/if}
-  {#if !hasMain}{@render bonuses()}{/if}
+  {#if !hasMain}
+    {@render bonuses()}
+    <Part id="points" title="Skill points"><p class="rise">{data.rises.join(" ")}</p></Part>
+  {/if}
   {#if checks.length > 0}
     <Part id="checks" title="{stat.name} checks">
       {@render checking(checks.slice(0, FEW))}
