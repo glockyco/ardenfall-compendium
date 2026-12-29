@@ -20,11 +20,21 @@ Facts are generated from the game. Quest steps, decisions and short guides are w
 
 Nothing from the closed beta is public before the game is released. Until then the site at ardenfall.compendiums.org covers the Demo, built only from the released Demo.
 
-1. **Finish the Demo.** A play has to show whether the slam of a greataxe hits someone whom the swing missed, how far a dagger reaches, and what the other two replies at the opening of the Strange Cavern do.
-2. **Be found.** Link the site from the other compendiums, name the content in titles and descriptions, give links a picture of their page, and register the sitemap with the search engines.
-3. **Show the developers the full site** at a preview address that only they can open. It has to answer what a beginner asks: healing, locks, crime, light, levels, controls and the first hour, checked in the full game. The Demo's text can't be copied, because some rules differ.
-4. **Rehearse an update** from one build of the game to the next. A patch must not make pictures outdated whose subject hasn't changed.
-5. **Rehearse the release day** with the full documents, built the way they go public.
+1. **Finish the Demo.** A play has to show whether the slam of a greataxe hits someone whom the swing missed, how far a dagger reaches, and what the other two replies at the opening of the Strange Cavern do. Missing on the site:
+   - A sentence for each thing that players see and can't reach, such as the high chest in the Bubbledew Cavern. `site/scripts/things.ts` leaves them out without a word.
+   - Links from the reputation that a quest gives to the page of factions, plants on the pages of places, the field of view and the player's own map marks under Controls, and what an enchantment is.
+   - A map that glides on after a drag, for the mouse and for touch.
+   - Pictures of the steps of "A Lantern for the Sea" that have none.
+   - A search in the text of books, and filters for long lists of items, or a reason against them.
+2. **Show the developers the full site** at a preview address that only they can open. It has to answer what a beginner asks: healing, locks, crime, light, levels, controls and the first hour, checked in the full game. The Demo's text can't be copied, because some rules differ. Mistakes reported from the preview must not go to the public list, as the link in the footer does now.
+3. **Rehearse an update** from one build of the game to the next. A patch must not make pictures outdated whose subject hasn't changed. The studio has announced one more large update before the release, so the full game has to be exported again after it. Missing for that:
+   - Something that notices a new build of the Demo or the game on Steam.
+   - A copy of the accepted build, because Steam replaces the installed one.
+   - A report when the mod meets a kind of spell or enchantment effect that it doesn't know. It passes over them silently, and `pipeline/src/update/kinds.ts` leaves spells, enchantments and effects out of the comparison.
+   - A list of the values that changed, for the page that says what a patch did.
+   - The comparison that finds spells whose look has changed, which exists only as scripts outside of the repository.
+   - An export that refuses to run with other mods, closes the game when it is interrupted and stops when it needs too much memory, and a run for pictures that stops when it loses the game.
+4. **Rehearse the release day** with the full documents, built the way they go public. Decide where the full game's pictures and clips are stored, and try the way back to the version before.
 
 ## On the release day
 
