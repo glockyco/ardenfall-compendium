@@ -12,7 +12,7 @@ Read the skill for your task first:
 
 - `bun run --cwd site check` checks the types.
 - `bun run --cwd site build` makes the public site from `demo`, and `build:test` the full one from the invented documents in [`tests/full`](tests/full). The tests read these finished files, so run both after a change.
-- `bun run --cwd site test:built` checks the files in seconds. `test` opens them in Chromium, and `test:browsers` in Firefox and WebKit. Append a file name to run one test. Install the browsers with `bunx playwright install`.
+- `bun run --cwd site test:built` checks the files in seconds. `visit` opens every page in Chromium and finds script errors, missing files and pages that are too wide. `test` uses the pages in Chromium, and `test:browsers` in Firefox and WebKit. Append a file name to run one test. Install the browsers with `bunx playwright install`.
 - `bun run --cwd site build:full snapshots/published snapshots/snapshots/<snapshot>/images` makes the site of the full game in `snapshots/site`. Its documents come from a closed beta, so never publish that folder without a password in front of it.
 
 ## Facts and documents
