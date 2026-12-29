@@ -18,13 +18,14 @@ import { character, demoPath, isDemo, rulesPath } from "#lib/build.ts";
 import { title as demoTitle } from "#lib/guide/demo.ts";
 import { title as rulesTitle } from "#lib/guide/mechanics.ts";
 import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
+import { places } from "#lib/guide/places.ts";
 import { demoGuide } from "./demoguide.server.ts";
 import { type Piece, textOf } from "./links.ts";
 import { capitalized, lower } from "./words.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo, viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
-import { CAVERN, hasIslands, ISLANDS, placeCard } from "./placeviews.server.ts";
+import { beforeId, CAVERN, hasIslands, ISLANDS, placeCard } from "./placeviews.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
 import { questLook } from "./questlinks.server.ts";
 import { guideOf, type WayPart, type WayText } from "./questguides.server.ts";
@@ -55,6 +56,16 @@ const toldIn = (...texts: string[]) =>
 const inAll = (all: readonly (readonly Piece[])[]) => all.map(textOf).join(" ");
 
 type Quest = Parameters<typeof guideOf>[0] & { name: string; steps: readonly { title: string }[] };
+/** What players look for in front of a cave by a name of their own, with the row that tells of it. */
+const spotsBefore = (address: string, name: string): Other[] => {
+  const { spots = {}, called = {} } = (isDemo && places[address]?.before) || {};
+  return Object.entries(called).map(([key, [title, words]]): Other => {
+    const at = Object.keys(spots).indexOf(key);
+    if (at < 0) throw new Error(`no row of ${name} tells of the spot ${key}`);
+    return [title, beforeId(at), name, words];
+  });
+};
+
 /** The steps of a quest with their folds, what can go wrong and the endings, each with the address that opens it. */
 function questParts(quest: Quest): Other[] {
   const guide = guideOf(quest, undefined);
@@ -86,7 +97,7 @@ function questParts(quest: Quest): Other[] {
   for (const [at, step] of guide.steps.entries())
     walk(step, step.id ?? `step-${at + 1}`, placeOf(at));
   for (const { id, name: title, texts } of guide.problems)
-    parts.push([title, id ?? "problems", name, "", toldIn(saidIn(texts))]);
+    parts.push([title, id ?? "problems", name, pageWords[`${questUrl(name)}#${id}`] ?? "", toldIn(saidIn(texts))]); // prettier-ignore
   for (const { id, name: title, cells } of guide.endings.rows)
     parts.push([title, id, name, "", toldIn(id, inAll(cells.map((cell) => cell ?? [])))]);
   return parts;
@@ -171,7 +182,7 @@ export function searchIndex(): SearchIndex {
       at(kinds, typeOf(place) ?? "Place"),
       view ? at(icons, view) : -1,
       unconfirmed ? "Unconfirmed" : around,
-      [],
+      spotsBefore(address, name),
       "",
       checkedIn(({ place: where }) => where === address),
     ]);

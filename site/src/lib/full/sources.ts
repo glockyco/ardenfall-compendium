@@ -327,12 +327,15 @@ const goalOf = (source: Source) =>
 export function leftOut(
   versions: readonly Pick<Version, "sources">[],
   called = "version",
+  /** The names of the versions besides the first, for a line that has room for them. */
+  names: readonly string[] = [],
 ): string | null {
   const found = versions.map(({ sources }) => confirmed(sources)).filter((own) => own.length > 0);
   const more = (count: number, word: string) =>
     count > 0 ? [`${count} more ${word}${count === 1 ? "" : "s"}`] : [];
   const ways = new Set(found.flat().map(goalOf)).size;
-  return [...more(found.length - 1, called), ...more(ways - 1, "way")].join(", ") || null;
+  const others = names.length > 0 ? [`Also ${and(names)}`] : more(found.length - 1, called);
+  return [...others, ...more(ways - 1, "way")].join(", ") || null;
 }
 
 /** The part of an address that opens a version, such as `greater`. */

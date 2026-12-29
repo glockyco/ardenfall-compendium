@@ -114,8 +114,10 @@
         <h3>{isDemo ? "Demo and full game" : "The game"}</h3>
         <p>
           {#if isDemo}
-            All pages are about the <a href={demoUrl}>Ardenfall Demo</a>, which is free on Steam.
-            The full game follows once Early Access starts, planned for 25&nbsp;January 2027.
+            All pages are about the <a href={demoUrl}>Ardenfall Demo</a>, which is free on Steam. It
+            came out in December&nbsp;2025, takes about two hours and is set in a different region
+            than the demo from&nbsp;2023. The full game follows once Early Access starts, planned
+            for 25&nbsp;January 2027.
           {:else}All pages are about the full game.{/if}
         </p>
       </li>

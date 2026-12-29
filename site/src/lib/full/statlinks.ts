@@ -20,6 +20,24 @@ export function ruleNamed(name: string, id: string): Named[] {
   return href ? [{ name, href }] : [];
 }
 
+/** The topic of the rules behind a skill, by its id, with the words that lead there. */
+export const skillRules: Readonly<Record<string, readonly [topic: string, text: string]>> = {
+  alchemy: ["potions", "How potions work"],
+  alteration_magic: ["spells", "How spells work"],
+  athletics: ["moving", "How moving works"],
+  conjuring_magic: ["spells", "How spells work"],
+  elemental_magic: ["spells", "How spells work"],
+  heavy_armor: ["armor", "How armor works"],
+  heavy_weapon: ["weapons", "Weapon kinds"],
+  light_armor: ["armor", "How armor works"],
+  light_weapon: ["weapons", "Weapon kinds"],
+  mage_armor: ["armor", "How armor works"],
+  marksman: ["bows", "How bows work"],
+  psychic_magic: ["spells", "How spells work"],
+  speech: ["money", "How trading works"],
+  thievery: ["lockpicking", "How lockpicking works"],
+};
+
 /** Where a player reads how to open a lock. */
 export const locksPath = ruleUrl("lockpicking") ?? `/character/${character.stats.find(({ id }) => id === character.locks.skill)!.address}#locks`; // prettier-ignore
 /** The words for a lock that a text can hold, with the page that explains them. */

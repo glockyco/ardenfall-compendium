@@ -314,6 +314,13 @@ function waysOf(versions: readonly Version[]): string[] {
   return unique(versions.flatMap(({ sources }) => waysTo(sources).map(({ title }) => title)));
 }
 
+/** Such as `Lesser` and `Supreme`, because a guide asks for one of them by name. Nothing where the others have names of their own. */
+function strengthsBeside(first: Version | undefined, versions: readonly Version[]): string[] {
+  const others = versions.filter((each) => each !== first && confirmed(each.sources).length > 0);
+  const isStrength = ({ label, name }: Version) => label !== null && label !== name && name.includes(label); // prettier-ignore
+  return first && others.every(isStrength) ? others.map(({ label }) => label!) : [];
+}
+
 function rowOf(entry: Entry, plan: Plan): Row {
   const { item, versions } = entry;
   const single = plan.byVersion ? versions[0]! : null;
@@ -330,7 +337,7 @@ function rowOf(entry: Entry, plan: Plan): Row {
     effects: plan.hasEffects === false ? [] : effectsOf(versions),
     cells: plan.columns.map((column) => column.cell(entry)),
     source: single && many ? (first ? wayBy(confirmed(first.sources)) : null) : wayToItem(item),
-    more: leftOut(versions),
+    more: leftOut(versions, "version", strengthsBeside(first, versions)),
     rank: rankOf(first ? confirmed(first.sources) : []),
     unconfirmed: first ? null : (versions.find((each) => each.unconfirmed)?.unconfirmed ?? null),
     picks: {

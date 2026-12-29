@@ -69,7 +69,7 @@ export const wordsOf = (text: string) =>
     .filter(Boolean);
 
 /** Words that a reader leaves out or mixes up without meaning anything by it. */
-export const small: ReadonlySet<string> = new Set(["of", "the", "a", "an", "to", "in", "on", "and", "for"]); // prettier-ignore
+export const small: ReadonlySet<string> = new Set(["of", "the", "a", "an", "to", "in", "on", "and", "for", "as", "with"]); // prettier-ignore
 /** What a reader writes around the word that counts, as in "how do I heal". A name can hold them too. */
 export const asking: ReadonlySet<string> = new Set(["how", "where", "what", "which", "who", "when", "why", "is", "are", "do", "does", "can", "i", "my", "me", "find", "get", "near", "there", "any", "some", "all", "best", "better", "good", "fast", "list"]); // prettier-ignore
 /** A word with the same meaning is worth less than a whole name, and more than a part of one. */
@@ -97,6 +97,9 @@ function readings(word: string): [reading: string, worth: number][] {
     }),
   ];
 }
+
+/** So many versions of an item stand as results of their own below it. Arms and rings can have many more. */
+const VERSIONS = 3;
 
 /** How many typos a word of this length may have. */
 const allowed = (length: number) => (length < 4 ? 0 : length < 8 ? 1 : 2);
@@ -354,9 +357,7 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
     }
     if (found.size === 0) partly(typed);
     if (found.size === 0) whole(all.map((word) => compare(word, fitInside)), false, false); // prettier-ignore
-    /** An ending of a quest can be an achievement with an entry of its own. */
-    const seen = new Set<string>();
-    return [...found.values()]
+    const best = [...found.values()]
       .sort(
         (a, b) =>
           b.value - a.value ||
@@ -366,7 +367,20 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
           a.name.text.length - b.name.text.length ||
           a.name.text.localeCompare(b.name.text, "en"),
       )
-      .map(({ name: { entry, text, part, place } }) => ({
+      .map(({ name }) => name);
+    // A guide can ask for one version of a potion, and the place of the item itself is that of another.
+    const [first] = best;
+    const versions = first?.part === "" && first.entry[0]?.startsWith("/items/") ? first.entry[5].filter(([, part]) => part !== "") : []; // prettier-ignore
+    if (versions.length > 0 && versions.length <= VERSIONS)
+      best.splice(
+        1,
+        0,
+        ...names.filter(({ entry, part }) => entry === first!.entry && part !== ""),
+      );
+    /** An ending of a quest can be an achievement with an entry of its own. */
+    const seen = new Set<string>();
+    return best
+      .map(({ entry, text, part, place }) => ({
         url: entry[0] && part ? `${entry[0].replace(/#.*$/, "")}#${part}` : entry[0],
         name: text,
         kind: kinds[entry[2]] ?? "",

@@ -107,6 +107,9 @@ export const links: Record<string, string> = {
   Levitation: "/items/potion-of-levitation",
 };
 
+/** What Stealth does for someone whom an enemy looks at. */
+export const inFront =
+  "When you're in front of an enemy, crouching and Stealth don't help much. Most enemies notice you from about 16 m away by day and 12 m at night.";
 /** From how far a Hollow Horn hears someone who comes from behind, in meters. */
 export const heard: readonly { how: string; from: number }[] = [
   { how: "Walking upright, Stealth 3", from: 20 },
@@ -140,7 +143,8 @@ export const keys: {
       ["Block", "Hold the right mouse button", "Hold LT"],
       ["Draw or put away a weapon", "R", null],
       ["Cancel a drawn arrow", "R", null],
-      ["Use a quickslot", "1 to 9 and 0", "Hold Y"],
+      ["Use a quickslot", "1 to 9 and 0", null],
+      ["Quickslot wheel", "Hold G", "Hold Y"],
       ["Favorites", "F", null],
     ],
   },
@@ -172,7 +176,7 @@ export function topicsOf(n: Numbers): Topic[] {
       title: "Fighting",
       advice:
         "Hold the attack button for a heavy attack, which deals more damage than a normal one.",
-      lead: "You also deal more damage if you're crouched and the enemy hasn't noticed you. Come up from behind to get close.",
+      lead: "You also deal more damage if you're crouched and the enemy hasn't noticed you. Come up from behind to get close. Your skills change how much damage you deal, but not whether you hit.",
       notes: [
         {
           id: "blocking",
@@ -244,7 +248,7 @@ export function topicsOf(n: Numbers): Topic[] {
       title: "Sneaking",
       advice:
         "Crouch and come up from behind. Enemies can't see you there, but they can still hear your steps.",
-      lead: "When you're in front of them, crouching and Stealth don't help much. Most enemies notice you from about 16 m away by day and 12 m at night.",
+      lead: inFront,
       notes: [
         {
           id: "unnoticed",
@@ -269,7 +273,8 @@ export function topicsOf(n: Numbers): Topic[] {
     {
       id: "spells",
       title: "Spells",
-      advice: "You cast spells with staves, scrolls and slates. All of them cost Mana.",
+      advice:
+        "You don't learn spells. You cast them with staves, scrolls and slates, and all of them cost Mana.",
       lead: "Every character can use staves and scrolls. Most slates need a certain skill level for their full effect.",
       notes: [
         {
@@ -326,6 +331,11 @@ export function topicsOf(n: Numbers): Topic[] {
           title: "Hiamo or Gekki",
           text: `Gekki pays twice as much as Hiamo for light and heavy armor, scrolls, slates, staves and backpacks. A merchant can't pay more Diyuul than they have, so you may need Hiamo for expensive items. She has ${n.merchants[0]!.money} Diyuul and gets new money after ${n.merchantDays} days.`,
         },
+        {
+          id: "stacks",
+          title: "Part of a stack",
+          text: "If you click a stack of items while you trade, a window with a slider opens. Choose how many you want to move, then click Transfer. The same window opens at a chest and when you drop items.",
+        },
       ],
     },
     {
@@ -370,7 +380,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "respawning",
           title: "Respawning",
-          text: "Creatures don't respawn, and their bodies stay where they are. A container doesn't refill after you take something from it. If you take nothing, you can find different things in it when you come back. Some plants grow back, such as Isani Mushrooms after a day and Buni Roots after 4 days. Merchants have new goods one or two nights after you buy something from them.",
+          text: "Creatures don't respawn, and their bodies stay where they are. You can walk over a body that blocks your way. A container doesn't refill after you take something from it. If you take nothing, you can find different things in it when you come back. Some plants grow back, such as Isani Mushrooms after a day and Buni Roots after 4 days. Merchants have new goods one or two nights after you buy something from them.",
         },
       ],
     },
@@ -379,7 +389,7 @@ export function topicsOf(n: Numbers): Topic[] {
       title: "Levels",
       advice:
         "You get XP for killing enemies, for completing quests and for replies that need a certain trait, skill or attribute.",
-      lead: `Every level gives you ${n.perLevel.points} skill points. You can put up to ${n.perLevel.skill} of them into one skill, or up to ${n.perLevel.major} into a major skill. You can't raise attributes after character creation.`,
+      lead: `Every level gives you ${n.perLevel.points} skill points. You can put up to ${n.perLevel.skill} of them into one skill, or up to ${n.perLevel.major} into a major skill. You can't raise attributes after character creation. Enemies keep their level when you level up.`,
       notes: [
         {
           id: "skills",
@@ -402,7 +412,7 @@ export function topicsOf(n: Numbers): Topic[] {
       id: "controls",
       title: "Controls",
       advice: "Press F5 to save the game and F9 to load that save.",
-      lead: "The game also saves automatically every 5 minutes and after every loading screen. You can't load a save from the Demo in Early Access.",
+      lead: "The game also saves automatically every 5 minutes and after every loading screen.",
       notes: [
         {
           id: "third-person",
@@ -412,7 +422,12 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "saves",
           title: "Demo saves",
-          text: "Don't delete your saves when you move on to Early Access. Players of the Demo get a small reward there, and the game looks for a file in the folder of your saves to give it to you. On Windows, the folder is %USERPROFILE%\\AppData\\LocalLow\\Spellcast Studios\\Ardenfall Demo 2025\\Saves.",
+          text: "You can't load a save from the Demo in Early Access, but don't delete it when you move on. Players of the Demo get a small reward there, and the game looks for a file in the folder of your saves to give it to you. On Windows, the folder is %USERPROFILE%\\AppData\\LocalLow\\Spellcast Studios\\Ardenfall Demo 2025\\Saves.",
+        },
+        {
+          id: "controller",
+          title: "Controller and Steam Deck",
+          text: "To put an item on the quickslot wheel with a controller, select it in your inventory and hold Y. The Demo also supports the Steam Deck, but some of its text is small there.",
         },
         {
           id: "fast-travel",

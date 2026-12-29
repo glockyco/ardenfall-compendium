@@ -31,3 +31,33 @@ export const days: Record<string, Record<number, string>> = {
   "hermit-yogek": { 0: "At his camp on the west side" },
   gekki: { 0: "At his camp just east of the pond" },
 };
+
+/**
+ * The same for people who share a name and so have no day in the documents. `at` is the spot where a player finds each
+ * by day, as `x, z` in whole metres.
+ */
+export const daysOfMany: Record<
+  string,
+  { name: string; at: `${number},${number}`; parts: [hours: string, does: string][] }[]
+> = {
+  "bisawa-villager": [
+    {
+      name: "The man",
+      at: "-159,-1101",
+      parts: [
+        ["6:00 to 18:00", "Works on the beach, east of the campfire"],
+        ["18:00 to midnight", "At the campfire"],
+        ["Midnight to 6:00", "In bed in Hiamo's house"],
+      ],
+    },
+    {
+      name: "The woman",
+      at: "-198,-1140",
+      parts: [
+        ["6:00 to 18:00", "Fishes on the pier, south of Hiamo's house"],
+        ["18:00 to midnight", "At the campfire"],
+        ["Midnight to 6:00", "In bed in Zoa's house"],
+      ],
+    },
+  ],
+};
