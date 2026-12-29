@@ -26,7 +26,7 @@ Until the game is released, the site at ardenfall.compendiums.org covers the Dem
    - Links from the reputation that a quest gives to the page of factions, plants on the pages of places, the field of view and the player's own map marks under Controls, and what an enchantment is.
    - A map that glides on after a drag, for the mouse and for touch.
    - Pictures for the steps of quests that have none.
-   - A search in the text of books, and filters for long lists of items, or a reason against them.
+   - A search in the text of books, or a reason against it.
    - Plays that show whether the slam of a greataxe hits someone whom the swing missed, and how far a dagger reaches.
 3. **Show the developers the full site** at a preview address that only they can open. It has to answer what a beginner asks: healing, locks, crime, light, levels, controls and the first hour, checked in the full game. The Demo's text can't be copied, because some rules differ. Mistakes reported from the preview must not go to the public list, as the link in the footer does now.
 4. **Rehearse an update** from one build of the game to the next. A patch must not make pictures outdated whose subject hasn't changed. The studio has announced one more large update before the release, so the full game has to be exported again after it. Missing for that:
