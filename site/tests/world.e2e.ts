@@ -313,47 +313,35 @@ mapTest(
 );
 
 mapTest(
-  "doors lead to other interiors, and the button to the world from any of them",
+  "doors lead on and back, and the button to the world counts all of these steps",
   async ({ page }) => {
     await open(page, `show=interiors&${closer}`);
+    const inside = (name: string) => page.getByRole("application", { name: `Map of ${name}` });
     await search(page, "zorbleton cellar", cellar);
+    await expect(inside(cellar)).toBeVisible();
     await pickInList(page, "Snorf Burrow");
     await way(page, "Map of Snorf Burrow").click();
-    await expect(page.getByRole("application", { name: "Map of Snorf Burrow" })).toBeVisible();
+    await expect(inside("Snorf Burrow")).toBeVisible();
     // Nothing in it is certain, so that shows at once and says so.
     await expect(page.getByRole("button", { name: /1 unconfirmed$/ })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
+    // Back into the cellar, where the reader has been before.
+    await pickInList(page, cellar);
+    await way(page, `Map of ${cellar}`).click();
+    await expect(inside(cellar)).toBeVisible();
     await page.goBack();
-    await expect(page.getByRole("application", { name: `Map of ${cellar}` })).toBeVisible();
+    await expect(inside("Snorf Burrow")).toBeVisible();
+    await page.goBack();
+    await expect(inside(cellar)).toBeVisible();
     await page.goForward();
-    await expect(page.getByRole("application", { name: "Map of Snorf Burrow" })).toBeVisible();
+    await expect(inside("Snorf Burrow")).toBeVisible();
     await page.getByRole("button", { name: "World map", exact: true }).click();
-    await expect(page.getByRole("application", { name: "Map of Ardenfall" })).toBeVisible();
+    await expect(inside("Ardenfall")).toBeVisible();
     await expect(page).toHaveURL(new RegExp(`${closer}\\.00$`));
   },
 );
-
-mapTest("the button to the world counts the steps of this visit", async ({ page }) => {
-  await open(page, `show=interiors&${closer}`);
-  await search(page, "zorbleton cellar", cellar);
-  const inside = (name: string) => page.getByRole("application", { name: `Map of ${name}` });
-  // Into the cellar, through to the burrow and back into the cellar, where the reader has been before.
-  await expect(inside(cellar)).toBeVisible();
-  await pickInList(page, "Snorf Burrow");
-  await way(page, "Map of Snorf Burrow").click();
-  await expect(inside("Snorf Burrow")).toBeVisible();
-  await pickInList(page, cellar);
-  await way(page, `Map of ${cellar}`).click();
-  await expect(inside(cellar)).toBeVisible();
-  await page.goBack();
-  await expect(inside("Snorf Burrow")).toBeVisible();
-  await page.goBack();
-  await expect(inside(cellar)).toBeVisible();
-  await page.getByRole("button", { name: "World map", exact: true }).click();
-  await expect(inside("Ardenfall")).toBeVisible();
-});
 
 const items = {
   slow: { name: "Gander Axe", address: "gander-axe" },
