@@ -1,7 +1,8 @@
-import type { DayPart } from "../../../../pipeline/src/publish/document.ts";
+import type { DayPart, PersonDocument } from "../../../../pipeline/src/publish/document.ts";
 import { isDemo } from "#lib/build.ts";
-import { days } from "#lib/guide/days.ts";
+import { days, daysOfMany } from "#lib/guide/days.ts";
 import { people } from "./documents.server.ts";
+import type { Row } from "./rows.ts";
 
 const seen = isDemo ? days : {};
 for (const [address, parts] of Object.entries(seen))
@@ -20,3 +21,17 @@ export function hoursAt(address: string, hour = 9): string | null {
   const part = people.get(address)?.day?.parts.find(({ from, to }) => from <= hour && to > hour);
   return part && part.to - part.from < 24 ? `${part.from}:00 to ${part.to % 24}:00` : null;
 }
+
+/** Where each of several people of one name is through the day. Empty for a single person. */
+export const dayOfEach = ({ address, places }: PersonDocument): Row[] =>
+  ((isDemo && daysOfMany[address]) || []).map(({ name, at, parts }, index) => {
+    const spots = places.flatMap((place) => place.spots).filter(({ x, z }) => `${Math.round(x)},${Math.round(z)}` === at); // prettier-ignore
+    if (spots.length !== 1) throw new Error(`nobody of "${address}" is at ${at}`);
+    return {
+      id: `one-${index}`,
+      kind: "people",
+      name,
+      lines: parts.map(([hours, does]) => [{ text: `${hours}: ${does}` }]),
+      spots,
+    };
+  });

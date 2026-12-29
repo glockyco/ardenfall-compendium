@@ -12,7 +12,7 @@ import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { castUrl, countOf, neededFor, doubtOf, lookOf, isGuard, isSure, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
 import { homesOf, pointsOf, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
-import { seenDoing } from "./days.server.ts";
+import { dayOfEach, seenDoing } from "./days.server.ts";
 import { items, people, placeDocuments, worldMap, questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { kindOf, kinds } from "./kinds.ts";
@@ -517,7 +517,8 @@ export function personAt(address: string) {
   const day = hoursOf(person);
   /** The first sentence says since when they are there. */
   const isSaid = (text: string) => person.opening.tells.includes(text);
-  const moves = movesOf(person);
+  const each = dayOfEach(person);
+  const moves = each.length > 0 ? each : movesOf(person);
   const [only, ...others] = moves;
   // Beside other places, the row has to keep what tells it apart.
   /** What is true of all their places. It stands once above them, unless the first sentence says it. */
@@ -603,6 +604,8 @@ export function personAt(address: string) {
     ].map(([needed, rows]) => ({ needed, wares: rows.map(wareOf) })),
     day,
     isMany: countOf(person) > 1,
+    /** Whether the rows of the places tell what each of several people does through the day. */
+    isDayOfEach: each.length > 0,
     gender: person.gender,
     canBePickpocketed,
     ...carriedBy(person, treasures),

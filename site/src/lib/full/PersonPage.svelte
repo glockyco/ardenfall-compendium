@@ -208,7 +208,7 @@
     </Part>
   {/if}
   {#if !isStanding && homes.length > 0}
-    <Part id="homes" title="Places">
+    <Part id="homes" title={data.isDayOfEach ? "Schedule" : "Places"}>
       {#each data.homeNotes as pieces, at (at)}<p class="before"><Pieces {pieces} /></p>{/each}
       <Homes {homes} most={6} {chosen} onShow={show} said={data.unconfirmed} />
     </Part>
