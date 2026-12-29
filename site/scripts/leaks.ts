@@ -72,6 +72,7 @@ function holds(text: string, name: string): boolean {
  */
 const ordinary = [
   "Healing", // The title of a topic of the rules.
+  "Merchant", // What the card of a village calls somebody who sells.
   "Trapdoor", // What the way down in the Underground Preservium is.
 ];
 
