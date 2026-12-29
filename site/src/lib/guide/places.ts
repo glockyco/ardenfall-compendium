@@ -261,7 +261,7 @@ export const places: Record<string, PlaceText> = {
       },
       {
         name: "Blue vines",
-        line: "They block the way. Only ice breaks them.",
+        line: "They block the way. You can only break them with ice.",
         at: [[2580.5, 41, -885.6]],
       },
     ],
