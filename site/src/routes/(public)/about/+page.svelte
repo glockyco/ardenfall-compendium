@@ -135,10 +135,6 @@
         </p>
       </li>
     </ul>
-    {#if isDemo}<p class="credit">
-        The Demo came out in December&nbsp;2025, takes about two hours and is set in a different
-        region than the demo from&nbsp;2023.
-      </p>{/if}
   </Part>
 </Page>
 

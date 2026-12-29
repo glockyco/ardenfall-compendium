@@ -303,6 +303,6 @@ The play started 2.5 heavy attacks per second with a katana. No page names a rat
 
 The content of the Demo, the numbers about the full game and the release date are from the studio's press kit and Steam page.
 
-## About
+## Character
 
-When the Demo came out, its length, its region and the demo of 2023 are from the studio's news on Steam of 2 and 5 December 2025 and 19 August 2026. The two sexes of each race are choices of the character creation, code `BodyCharacterCreationUI`, and our pictures show both.
+The two sexes of each race are choices of the character creation, code `BodyCharacterCreationUI`, and our pictures show both.
