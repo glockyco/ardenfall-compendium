@@ -28,5 +28,8 @@ export const several = (name: string) =>
     ? `${lower(name).slice(0, -1)}ves`
     : `${isPlain(name) ? lower(name) : name}${/goods$/i.test(name) ? "" : /(?:s|x|ch|sh)$/.test(name) ? "es" : "s"}`;
 
-/** A text in which no line breaks between a number and its unit. */
-export const kept = (text: string) => text.replace(/(\d) (m|s|XP)\b/g, "$1\u00a0$2");
+/** A text in which no line breaks between a number and its unit, or a name and its number such as `Agility 5`. */
+export const kept = (text: string) =>
+  text
+    .replace(/(\d) (m|s|XP)\b/g, "$1\u00a0$2")
+    .replace(/(\p{Lu}\p{Ll}+) (?=\d+(?!\d*:))/gu, "$1\u00a0");
