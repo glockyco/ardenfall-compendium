@@ -102,6 +102,10 @@ const SHORE = 45;
 /** So much closer than at first, in steps of the zoom, the other names come. */
 const CLOSER = 0.5;
 
+/** The one farthest north, above which no other mark lies. */
+const topOf = <T extends Point>(marks: readonly T[]): T =>
+  marks.reduce((top, mark) => (mark.y > top.y ? mark : top));
+
 const corners = ({ west, east, south, north }: Area): Point[] => [
   { x: west, y: south },
   { x: east, y: north },
@@ -422,7 +426,7 @@ export async function mountPlace(options: Options) {
         ? [
             signs(
               "label",
-              picked.map((mark) => {
+              [topOf(picked)].map((mark) => {
                 const [right, down] = shiftOf(mark);
                 return { x: mark.x, y: mark.y, part: mark.name, shift: [right, down - ring - 13] };
               }),
@@ -487,12 +491,12 @@ export async function mountPlace(options: Options) {
   }
   /** Where the reader has moved each ground, so that the way back leads there. */
   const views = new Map<Ground, { view: View; spots: string }>();
-  /** Writes the name of the chosen marks when they share one. The names of several places would cover each other. */
+  /** Writes the name of the chosen marks once, when they share one. The names of several places would cover each other. */
   async function write() {
     label = undefined;
     const [first] = picked;
     if (!first || picked.some(({ name }) => name !== first.name)) return;
-    // In an interior its marks stand too close together for a name at each.
+    // In an interior the name would cover the ways between its marks.
     if (inside && picked.length > 1) return;
     const own = picked;
     const letters = await drawNames([first.name], { dark, colour: css("--ink"), font: css("--display"), size: 18 }); // prettier-ignore
