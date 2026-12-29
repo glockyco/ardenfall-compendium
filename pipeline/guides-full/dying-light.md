@@ -1,12 +1,12 @@
 # Dying Light
 
-Blow up the Beacon of Akaga for Metalsmith Sagyo. Its keeper Khosh dies in the explosion unless you warn him. You can complete either this quest or "Beneath the Beacon's Glow", but not both. <!-- quest: He has a plan to destroy the Beacon. --> <!-- talk 7629 #51: You are sure? --> <!-- rule #55: not (questObjective Dying Light phase 2 objective 2 is succeeded --> <!-- rule #57: kill Khosh qul Zesh --> <!-- page: You can only complete this quest or "Beneath the Beacon's Glow", not both. -->
+Metalsmith Sagyo wants to blow up the Beacon of Akaga and needs your help. <!-- quest: He has a plan to destroy the Beacon. -->
 
 ## At a glance
 
 - Starts with: Metalsmith Sagyo in Akaga, during "Beneath the Beacon's Glow" <!-- page: Only during the quest "Beneath the Beacon's Glow", from the step "Go to the general store and inquire about the Beacon parts" on. -->
 - Needs: a lockpick, or a talk with Khosh <!-- near 103, 41, -1114: Cellar Door, FullyLocked Very Easy --> <!-- talk 8955 #56: Lighthouse Cellar Key -->
-- Rules out: "Beneath the Beacon's Glow", from step 5 on <!-- talk 2183 #21: setQuestState Beneath the Beacon's Glow failed -->
+- Locks you out of: "Beneath the Beacon's Glow", from step 5 on <!-- talk 2183 #21: setQuestState Beneath the Beacon's Glow failed -->
 
 ## Endings
 
@@ -32,7 +32,7 @@ You get 250 Diyuul, 250 XP, +100 reputation with Arakasha Otsoboro and -30 with 
 3. **Get the Raw Moon Crystal.** It is in the Asagyashu Arohari Ruins, far north of Akaga and almost at Ishgana. <!-- near -17, 93, -578: Raw Moon Crystal, owned by nobody --> <!-- talk 7629 #60: You'll want to head far north, almost to Ishgana. --> The door of the tower is sealed and can't be picked, so you need the key, which is upstairs in the building east of the tower. <!-- near -17, 67, -568: can't be picked --> <!-- near 32, 63, -549: Sanai Arohari Tower Key, owned by nobody --> The crystal is at the top of the tower. In two places on the way up you get Levitation, but it is unconfirmed whether that is enough to get to the top. <!-- near -17, 93, -578: Raw Moon Crystal --> <!-- D: two areas at y 72 and 89 that give Levitation --> <!-- G: tried, but the script failed at the door, so it is open whether this is enough to get up -->
 4. **Show the crystal to Sagyo.** He is still at Sari Outlook. <!-- talk 7629 #151: I found the Moon Crystal. What now? --> <!-- picture: none --> <!-- at: places/sari-outlook -->
 5. **Put the crystal into the fuel pump by day.** The pump is in the cellar of the Beacon. <!-- talk 2183 #7: [Overload fuel pump] --> <!-- quest: I have to find a way into the Beacon's cellar during the day so I can place the Moon Crystal in its fuel pump. --> The lock of the cellar door is Very Easy to pick. <!-- near 103, 41, -1114: Cellar Door, FullyLocked Very Easy, Lighthouse Cellar Key --> You can also get the key from Khosh if you tell him that something down there will help you repair the Beacon. <!-- talk 8955 #52: [Lie] Is there a key to the cellar? --> <!-- talk 8955 #56: Lighthouse Cellar Key --> **Only from 6:00 to 20:00:** at night the crystal explodes at once and kills you. <!-- talk 2183 #9: time 20:00 to 6:00 --> <!-- rule #196: kill player --> <!-- G: at 22:00 it exploded at once and killed the player --> **No way back:** from here on you can't complete "Beneath the Beacon's Glow" anymore. <!-- talk 2183 #21: setQuestState Beneath the Beacon's Glow failed -->
-6. **Decide whether Khosh lives.** He works in the Beacon from 6:00 to midnight. <!-- person Khosh qul Zesh: 6:00 to 0:00 -->
+6. **Decide about Khosh.** He works in the Beacon from 6:00 to midnight. <!-- person Khosh qul Zesh: 6:00 to 0:00 -->
    - **Khosh lives:** tell him that the Beacon is going to explode, and insist until he leaves. <!-- talk 8955 #26: This thing is going to explode! --> <!-- talk 8955 #43: I'm serious! --> <!-- talk 8955 #47: Then I'll go -->
    - **Khosh dies:** if you don't warn him, he dies in the explosion. <!-- rule #55: not (questObjective Dying Light phase 2 objective 2 is succeeded --> <!-- rule #57: kill Khosh qul Zesh -->
 7. **Go back to Sagyo at night.** Talk to him at Sari Outlook between 20:00 and 6:00, and the Beacon explodes. <!-- talk 7629 #9: time 20:00 to 6:00 --> <!-- talk 7629 #13: triggerQuestEvent Dying Light event 9 --> Talk to him once more for your reward. <!-- talk 7629 #25: giveRewards Dying Light --> <!-- picture: none --> <!-- at: places/sari-outlook -->

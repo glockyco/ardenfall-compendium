@@ -1,6 +1,6 @@
 # Restless Spirits
 
-Bone Charmers are carving the bones in the graveyard of the Yan herders. Drive them out or let them stay. <!-- talk 1412 #0: Something is amiss at the great yanaki graveyard --> <!-- talk 1497 #2: We work with the bones to craft charms --> <!-- talk 1497 #3: Your reasoning makes sense. Why should their tradition weigh heavier than yours? -->
+Something is wrong at the graveyard of the Yan herders. Find out what it is for the Master of the Herd. <!-- talk 1412 #0: Something is amiss at the great yanaki graveyard -->
 
 ## At a glance
 

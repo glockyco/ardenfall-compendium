@@ -1,6 +1,6 @@
 # Plates Left Bare
 
-Someone is stealing the offerings from Shrine Maiden Noriko's shrine in Akaga. Find the thief and tell her what should happen to him. <!-- talk 6385 #39: However, as of late, the offerings at our shrine have been going missing overnight. --> <!-- talk 6385 #21: He committed a crime. The reasons do not matter. -->
+Someone is stealing the offerings from Shrine Maiden Noriko's shrine in Akaga. Find out who it is. <!-- talk 6385 #39: However, as of late, the offerings at our shrine have been going missing overnight. -->
 
 ## At a glance
 

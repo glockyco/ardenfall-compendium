@@ -40,7 +40,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14M15 15l6 6" />
       </svg>
-      Search for an item, a person or a place
+      Search for a quest, an item or a place
     </button>
   </div>
 </section>

@@ -76,10 +76,16 @@ function questParts(quest: Quest): Other[] {
   const saidIn = (texts: readonly WayText[]) => inAll(texts.map(({ pieces }) => pieces));
   const parts: Other[] = [];
   /** What the part and the parts without a name of their own say. The others become names. */
-  const walk = (part: WayPart, id: string | null, place: string, above = ""): string => {
+  const walk = (
+    part: WayPart,
+    id: string | null,
+    place: string,
+    above = "",
+    isChoice = false,
+  ): string => {
     const below = isTable(part) ? [] : part.parts;
     const inner = [...below, ...part.folds].map((one) =>
-      walk(one, one.id, place, part.name || above),
+      walk(one, one.id, place, part.name || above, isChoice || part.below === "decision"),
     );
     const text = [saidIn(part.texts), ...inner].join(" ");
     // Nobody looks for a reply by its words.
@@ -88,6 +94,8 @@ function questParts(quest: Quest): Other[] {
     // "Outcome" alone doesn't say of what.
     if (part.name === "Outcome")
       parts.push([`Outcome of "${above}"`, id, place, "", told, "outcome"]);
+    // What a player can choose gives away what comes, too.
+    else if (isChoice) parts.push([part.name, id, place, "", told, "problem"]);
     else parts.push([part.name, id, place, "", told]);
     return "";
   };

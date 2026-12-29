@@ -1,6 +1,6 @@
 # Cart before the Yanaki
 
-Measure the wheels of a merchant's wagon for the clerk Aratsa. The wheels turn out to be too narrow, and you decide whether to fine the merchant or let him go. <!-- talk 3297 #2: I need you to find him, measure the wheels of his wagon, and put the numbers into this document. --> <!-- talk 4457 #2: You carefully measure the wheel's width -->
+Find a merchant for the clerk Aratsa and measure the wheels of his wagon. <!-- talk 3297 #2: I need you to find him, measure the wheels of his wagon, and put the numbers into this document. --> <!-- talk 4457 #2: You carefully measure the wheel's width -->
 
 ## At a glance
 

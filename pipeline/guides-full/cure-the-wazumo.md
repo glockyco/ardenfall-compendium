@@ -4,7 +4,7 @@
 
 <!-- name: Hakiya = people/worm-warden-hakiya -->
 
-One of Warden Hakiya's giant worms is sick. The worshippers in the hills know the cure, and Hakiya pays more if you kill them. <!-- talk 4127 #6: The only ones who might know are the Wazumo worshippers up the hill --> <!-- talk 4127 #17: I'll pay extra if you solve both of my problems -->
+One of Warden Hakiya's giant worms is sick. Find a cure for it. <!-- quest: The owner of the Wazumo Plantation has a sick Wazumo -->
 
 ## At a glance
 

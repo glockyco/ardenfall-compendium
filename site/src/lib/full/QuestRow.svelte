@@ -1,0 +1,206 @@
+<script lang="ts">
+  import { useDone } from "./done.svelte.ts";
+  import Icon from "./Icon.svelte";
+  import Pieces from "./Pieces.svelte";
+  import type { QuestEntry } from "./questlist.server.ts";
+  import Show from "./Show.svelte";
+  import Tick from "./Tick.svelte";
+
+  interface Props {
+    quest: QuestEntry;
+    isChosen?: boolean;
+    /** Shows where it starts on the map beside the list. */
+    onShow?: (() => void) | undefined;
+  }
+  /** One quest with whoever starts it, what it asks for, what it brings and how it goes together with others. */
+  const { quest, isChosen = false, onShow }: Props = $props();
+  const { id, name, href, giver, where, ask, notes, follows, pay, things } = $derived(quest);
+  const done = useDone();
+</script>
+
+<li {id} class:follows class:chosen={isChosen} class:done={done.has(id)}>
+  <a class="face" {href} tabindex="-1" aria-hidden="true" data-no-card>
+    {#if giver?.picture}
+      <img
+        src={giver.picture.src}
+        srcset={giver.picture.srcset}
+        sizes="6rem"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    {/if}
+  </a>
+  <div class="text">
+    <h3><a {href} data-no-card>{name}</a></h3>
+    <p class="who">
+      {#if onShow}<Show kind="quests" {name} {isChosen} {onShow} />{/if}
+      <span>
+        {#if giver}{#if giver.href}<a href={giver.href}>
+              {giver.name}
+            </a>{:else}{giver.name}{/if}{/if}
+        <Pieces pieces={where} />
+      </span>
+    </p>
+    <p class="ask">{ask}</p>
+    {#each notes as pieces, at (at)}<p class="note"><Pieces {pieces} /></p>{/each}
+  </div>
+  <div class="gain">
+    {#each pay as text (text)}<strong>{text}</strong>{/each}
+    {#each things as { name: thing, href: page, look } (thing)}
+      <a class="thing" href={page}>
+        {#if look}<Icon {look} size={28} />{/if}{thing}
+      </a>
+    {/each}
+  </div>
+  <div class="tick"><Tick quest={id} {name} /></div>
+</li>
+
+<style>
+  li {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto 2.75rem;
+    gap: var(--space-1) var(--space-3);
+    align-items: start;
+    padding: var(--space-3) 0;
+  }
+  li + :global(li) {
+    border-top: 1px solid var(--line);
+  }
+  li::before {
+    content: "";
+    position: absolute;
+    inset: 0 -0.75rem;
+    z-index: -1;
+    clip-path: var(--chipped);
+  }
+  .chosen::before {
+    background: var(--lit);
+  }
+  /* What follows a quest hangs from it by a line. */
+  .follows {
+    margin-left: var(--space-5);
+    grid-template-columns: 4.25rem minmax(0, 1fr) auto 2.75rem;
+  }
+  .follows::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -1.375rem;
+    width: 0.875rem;
+    height: 3rem;
+    border: solid var(--line-control);
+    border-width: 0 0 2px 2px;
+  }
+  .face {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--sun-person);
+    transition: scale var(--calm) var(--ease);
+  }
+  .face img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    scale: 1.3;
+    transform-origin: 50% 10%;
+  }
+  h3 {
+    font: 700 var(--title-3) / 1.05 var(--display);
+    text-wrap: balance;
+  }
+  h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  li:has(h3 a:hover, .face:hover) h3 a {
+    color: var(--beam);
+  }
+  .who {
+    display: flex;
+    align-items: center;
+    margin-top: var(--space-1);
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+  .who :global(button) {
+    flex: none;
+    margin-right: var(--space-0);
+  }
+  .ask {
+    margin-top: var(--space-1);
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  .note {
+    margin-top: var(--space-1);
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+  .gain {
+    display: grid;
+    justify-items: end;
+    gap: var(--space-0);
+    padding-top: var(--space-1);
+    text-align: right;
+  }
+  strong {
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .thing {
+    display: grid;
+    justify-items: end;
+    max-width: 8rem;
+    font-size: var(--text-small);
+  }
+  .tick {
+    justify-self: end;
+    margin-top: -0.5rem;
+  }
+  .done .face,
+  .done .text,
+  .done .gain {
+    opacity: 0.62;
+  }
+  .done .face {
+    filter: grayscale(0.7);
+  }
+  @media (max-width: 48rem) {
+    li,
+    .follows {
+      grid-template-columns: 4rem minmax(0, 1fr) 2.75rem;
+      column-gap: var(--space-2);
+    }
+    .follows {
+      margin-left: var(--space-4);
+      grid-template-columns: 3.25rem minmax(0, 1fr) 2.75rem;
+    }
+    .follows::after {
+      left: -0.875rem;
+      width: 0.5rem;
+      height: 2.5rem;
+    }
+    .tick {
+      grid-area: 1 / 3;
+    }
+    .gain {
+      grid-column: 2 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--space-3);
+      padding: 0;
+    }
+    .thing {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      max-width: none;
+    }
+  }
+</style>

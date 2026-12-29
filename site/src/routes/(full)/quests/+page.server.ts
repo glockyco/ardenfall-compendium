@@ -1,6 +1,4 @@
-import { fewQuests, questShelves } from "#lib/full/quests.server.ts";
+import { names } from "#lib/full/documents.server.ts";
+import { questRegions } from "#lib/full/questlist.server.ts";
 
-export const load = () => ({
-  few: fewQuests(),
-  shelves: questShelves(),
-});
+export const load = () => ({ regions: questRegions(), names });

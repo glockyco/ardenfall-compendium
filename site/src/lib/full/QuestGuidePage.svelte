@@ -3,6 +3,7 @@
   import { onMount, tick } from "svelte";
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
+  import { useDone } from "./done.svelte.ts";
   import Facts from "./Facts.svelte";
   import { openFold } from "./folds.ts";
   import Groups from "./Groups.svelte";
@@ -16,13 +17,14 @@
   import Part from "./Part.svelte";
   import { figureOf, viewOf } from "./photos.ts";
   import Pieces from "./Pieces.svelte";
-  import type { WayGuide } from "./questguides.server.ts";
+  import type { WayGuide, WayPart } from "./questguides.server.ts";
   import type { questAt } from "./quests.server.ts";
   import QuestTrack from "./QuestTrack.svelte";
   import Rows from "./Rows.svelte";
   import Scene from "./Scene.svelte";
   import SpotMap from "./SpotMap.svelte";
   import Table from "./Table.svelte";
+  import Tick from "./Tick.svelte";
   import Title from "./Title.svelte";
   import { labelsOf } from "#lib/map/numbers.ts";
   import { marksOf } from "./track.ts";
@@ -41,6 +43,13 @@
   const picked = $derived(endings.find(({ id }) => id === ending));
   const ids = $derived(endings.map(({ id }) => id));
 
+  const done = useDone();
+  let isAsked = $state(false);
+  /** Whether the page tells how the quest can end. Until a reader asks for it, only the way is there. */
+  const isTold = $derived(isAsked || ending !== undefined || endings.length === 0 || done.has(data.address)); // prettier-ignore
+  /** The endings begin where the reader stands, so the page must not move under them. */
+  const tell = () => (isAsked = true);
+
   let map = $state<SpotMap>();
   /** The label that the map shows, such as `3` or `3a`. */
   let chosen = $state<string>();
@@ -50,7 +59,10 @@
   onMount(() => (ready = true));
 
   /** With an ending, the map shows only the spots on the way to it. */
-  const marks = $derived(marksOf(guide.steps, ids, ending));
+  const plain = (part: WayPart): WayPart => part.below === "decision" ? { ...part, endings: [], parts: [], label: null } : { ...part, endings: [], parts: part.parts.map(plain) }; // prettier-ignore
+  const marks = $derived(
+    isTold ? marksOf(guide.steps, ids, ending) : marksOf(guide.steps.map(plain), [], undefined),
+  );
   const shown = $derived(
     chosen === undefined
       ? undefined
@@ -67,6 +79,8 @@
     const isFolded = ending !== undefined;
     ending = ids.find((each) => each === id);
     // What another ending needs only stands on the page once no ending is chosen.
+    // An address can lead to a branch, which shows only with the endings.
+    if (id && document.getElementById(id)?.closest(".branch, .splits, #changes")) isAsked = true;
     await tick();
     openFold(id);
     if (isFolded && ending === undefined && id) document.getElementById(id)?.scrollIntoView();
@@ -142,25 +156,31 @@
   />
   {#if endings.length > 0}
     <Part id="endings" title="Endings">
-      <Table
-        title="Ending"
-        columns={guide.endings.columns.map((column) => ({ ...column, isText: true }))}
-        groups={[
-          {
-            id: "all-endings",
-            rows: endings.map(({ id, name, icon, cells }) => ({
-              id,
-              name,
-              href: `#${id}`,
-              tone: toneOf(id),
-              ...(icon ? { look: { src: icon, isMedal: true as const } } : {}),
-              cells: cells.map((cell) => ({ text: cell ?? "" })),
-            })),
-          },
-        ]}
-        chosen={ending}
-        onPick={pick}
-      />
+      <p class="closed">
+        This quest can end in {endings.length} ways.
+        <button type="button" class="button quiet" onclick={tell}>Show the endings</button>
+      </p>
+      <div class="secret">
+        <Table
+          title="Ending"
+          columns={guide.endings.columns.map((column) => ({ ...column, isText: true }))}
+          groups={[
+            {
+              id: "all-endings",
+              rows: endings.map(({ id, name, icon, cells }) => ({
+                id,
+                name,
+                href: `#${id}`,
+                tone: toneOf(id),
+                ...(icon ? { look: { src: icon, isMedal: true as const } } : {}),
+                cells: cells.map((cell) => ({ text: cell ?? "" })),
+              })),
+            },
+          ]}
+          chosen={ending}
+          onPick={pick}
+        />
+      </div>
       {@render notes()}
     </Part>
   {:else}
@@ -172,7 +192,7 @@
   {#if guide.when.length > 0}
     <p class="note soft">
       {guide.when.join(" ")}
-      {#if ready}Choose an ending to see only its steps.{/if}
+      {#if ready && isTold}Choose an ending to see only its steps.{/if}
     </p>
   {/if}
   {#if data.achievements}
@@ -201,9 +221,12 @@
 {/snippet}
 {#snippet many()}<Groups groups={data.groups} />{/snippet}
 
-<div class="quest">
+<div class="quest" class:untold={!isTold}>
   <Scene picture={data.scene} position="50% {50 + 100 * (data.scene?.sky ?? 0)}%">
-    <Title name={data.name} {kind} />
+    <div class="named">
+      <div><Title name={data.name} {kind} /></div>
+      <div class="done"><Tick quest={data.address} name={data.name} isNamed /></div>
+    </div>
   </Scene>
   <Page
     {above}
@@ -229,6 +252,7 @@
         {chosen}
         shown={labels}
         onShow={ready && !isLost ? show : undefined}
+        onTell={isTold ? undefined : tell}
       />
     </Part>
     {#if guide.problems.length > 0}
@@ -241,8 +265,12 @@
       </Part>
     {/if}
     {#if guide.changes.length > 0}
-      <Part id="changes" title="Permanent changes">
-        {#each guide.changes as pieces, at (at)}<p class="note"><Pieces {pieces} /></p>{/each}
+      <Part id="changes" title="After the quest">
+        <div class="fold">
+          <More title="What changes for good">
+            {#each guide.changes as pieces, at (at)}<p class="note"><Pieces {pieces} /></p>{/each}
+          </More>
+        </div>
       </Part>
     {/if}
   </Page>
@@ -257,6 +285,57 @@
     --ending-4: var(--tone-door);
     --ending-5: var(--tone-creature);
     --ending-6: var(--tone-plant);
+  }
+  .named {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .done {
+    flex: none;
+  }
+  .closed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+  .quest:not(.untold) .closed {
+    display: none;
+  }
+  /*
+   * How the quest ends is on the page but not in sight. Without scripts nothing could show it, so it is in sight there.
+   */
+  @media (scripting: enabled) {
+    :global(html:not(.scriptless)) .untold {
+      & .secret,
+      & :global(.branch),
+      & :global(.join),
+      & :global(.splits),
+      & :global(.track .only) {
+        display: none;
+      }
+      /* One line for every way, which says nothing about how many there are. */
+      & :global(.track) {
+        --n: 1 !important;
+      }
+      & :global(.track i) {
+        --tone: var(--line-control) !important;
+      }
+      & :global(.track i:nth-child(n + 2)) {
+        display: none;
+      }
+      & :global(.track .number) {
+        --from: 0 !important;
+        --to: 0 !important;
+      }
+    }
+  }
+  @media (scripting: none) {
+    .closed {
+      display: none;
+    }
   }
   .note:not(:first-child) {
     margin-top: var(--space-2);

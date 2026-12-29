@@ -17,6 +17,7 @@ import {
 import { kinds } from "./kinds.ts";
 import { photosOf, questScene } from "./photos.server.ts";
 import type { Photo } from "./photos.ts";
+import { questRegions } from "./questlist.server.ts";
 import { sampleOf } from "./samples.server.ts";
 
 /** What home shows always has a picture. A missing one stops the build. */
@@ -114,7 +115,20 @@ export function homeParts() {
   ].filter(({ items }) => items.length > 0);
 }
 
-/** What home leads to besides the quest: a picture and a name. */
+/** One quest of each region, the one with the most to decide and to follow. */
+export function homeQuests() {
+  const weight = ({ address }: { address: string }) => {
+    const { guide, leadsTo } = written.get(address)!;
+    return (guide?.endings.length ?? 0) + leadsTo.length;
+  };
+  return questRegions()
+    .map(({ quests }) => quests.map((quest) => ({ ...quest, address: quest.id })))
+    .map((own) => own.toSorted((a, b) => weight(b) - weight(a))[0]!)
+    .slice(0, 5)
+    .map(({ name, href, giver }) => ({ name, href, face: giver?.picture }));
+}
+
+/** What home leads to besides the quests and the map: a picture and a name. */
 export interface Door {
   name: string;
   href: string;
@@ -136,8 +150,6 @@ export function homeDoors(): Door[] {
   const character = drawn("Character", "/character", "character");
   if (!demoPath || !rulesPath)
     return [
-      quests,
-      map,
       character,
       drawn("Spells", "/spells", "spells"),
       seen("Factions", "/factions", photosOf("menu", "factions").scene),

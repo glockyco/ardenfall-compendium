@@ -46,7 +46,7 @@ const firstOf = ([first = "", ...others]: readonly string[]) =>
   others.length > 0 ? `${first} and ${NUMBERS[others.length] ?? others.length} more` : first;
 
 /** The one thing that a player gets from someone. Their page says when, where and for how much. */
-function lineOf(person: PersonDocument, purpose: Purpose): string {
+export function lineOf(person: PersonDocument, purpose: Purpose): string {
   const { quests, teaches, services, address } = person;
   const rides = person.rides.filter(({ unconfirmed }) => !unconfirmed);
   const page = personAt(address);

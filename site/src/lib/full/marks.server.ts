@@ -618,7 +618,13 @@ export function itemSpots({ address, name: item, versions }: ItemDocument): Item
   return { name: item, ...looking(address), rows, inside };
 }
 
-export const regions = (): Region[] =>
-  places.outdoors
-    .filter(({ isRegion, unconfirmed }) => isRegion && !unconfirmed)
-    .map(({ name, centre }) => ({ name, x: centre.x, y: centre.z }));
+/** The regions with the middle of each. One without a spot of its own has its name amid its places. */
+export const regions = (): (Region & { address: string })[] =>
+  [...placeDocuments.values()]
+    .filter(({ type, unconfirmed }) => type === "Region" && !unconfirmed)
+    .flatMap(({ name, address, centre, places: own }) => {
+      const spots = centre ? [centre] : own.flatMap((place) => placeDocuments.get(place.address)?.centre ?? []); // prettier-ignore
+      if (spots.length === 0) return [];
+      const mean = (value: "x" | "z") => spots.reduce((sum, spot) => sum + spot[value], 0) / spots.length; // prettier-ignore
+      return { name, address, x: mean("x"), y: mean("z") };
+    });

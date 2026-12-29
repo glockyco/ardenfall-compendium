@@ -1,6 +1,6 @@
 # An Unlikely Unlocking
 
-Three would-be adventurers have locked up a Black Moth agent to force him to teach them how to pick locks. You can persuade him to do it, free him or kill him. <!-- talk 8721 #3: Captured a Black Moth agent and locked him up to force him to teach us how to pick locks! --> <!-- talk 9009 #32: [Persuade the Black Moth agent to teach the adventurers how to lock pick.] -->
+Three would-be adventurers have locked up a Black Moth agent because he won't teach them how to pick locks. They ask you to settle it. <!-- talk 8721 #3: Captured a Black Moth agent and locked him up to force him to teach us how to pick locks! -->
 
 ## At a glance
 

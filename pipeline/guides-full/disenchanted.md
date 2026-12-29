@@ -1,6 +1,6 @@
 # Disenchanted
 
-Eman, an agent of the Empire, is looking for a hidden shop that sells illegal magic. You can report the shop, protect it or send him into an ambush. <!-- quest: Eman qul Rasharut, an agent of the Sazziad Empire, is hunting a dealer of illegal magic near Akaga. --> <!-- talk 1772 #22: They're on one of the floating isles - across a bridge that only appears at night. --> <!-- talk 1772 #22: [Lie] There's no shop. Whoever wrote that password was leading you on. -->
+Eman, an agent of the Empire, wants you to find a hidden shop that sells illegal magic. <!-- quest: Eman qul Rasharut, an agent of the Sazziad Empire, is hunting a dealer of illegal magic near Akaga. -->
 
 ## At a glance
 

@@ -1,5 +1,6 @@
 import { interiorMaps, names, placeDocuments, typeOf } from "#lib/full/documents.server.ts";
 import { insideOf } from "#lib/full/insides.server.ts";
+import { regionOf } from "#lib/full/regions.server.ts";
 import { factionNamed } from "#lib/full/factionlinks.server.ts";
 import { photosOf } from "#lib/full/photos.server.ts";
 import {
@@ -21,7 +22,9 @@ export const entries = () =>
 
 export function load({ params: { address } }: { params: { address: string } }) {
   const written = viewFor(address);
-  return written ? { address, written } : { address, listed: listed(address) };
+  if (written) return { address, written };
+  const isRegion = placeDocuments.get(address)?.type === "Region";
+  return { address, listed: listed(address), ...(isRegion ? { around: regionOf(address) } : {}) };
 }
 
 /** The page of a place that nobody has written about. */

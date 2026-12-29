@@ -2,12 +2,12 @@
 
 <!-- name: Ogobi = creatures/red-ogobi -->
 
-Khosh, the keeper of the Beacon in Akaga, needs you to find two parts and repair it. Metalsmith Sagyo wants you to destroy the Beacon instead, and you can only do one of the two. <!-- quest: objective 1.2 Find replacement Lantern Mechanism --> <!-- quest: objective 1.8 Find replacement Lens --> <!-- page: You can start "Dying Light" during this quest, but you can only complete one of the two. -->
+The Beacon of Akaga is broken. Find two parts for its keeper Khosh and repair it. <!-- quest: objective 1.2 Find replacement Lantern Mechanism --> <!-- quest: objective 1.8 Find replacement Lens -->
 
 ## At a glance
 
 - Starts with: Khosh qul Zesh at the Beacon in Akaga, 6:00 to midnight <!-- person Khosh qul Zesh: 6:00 to 0:00 -->
-- Rules out: "Dying Light", "Between The Lines" and "Plates Left Bare" <!-- rule #92: setQuestState Dying Light failed --> <!-- page: After this you can't start "Between The Lines" anymore. --> <!-- page: After this you can't start "Plates Left Bare" anymore. -->
+- Locks you out of: "Dying Light", "Between The Lines" and "Plates Left Bare" <!-- rule #92: setQuestState Dying Light failed --> <!-- page: After this you can't start "Between The Lines" anymore. --> <!-- page: After this you can't start "Plates Left Bare" anymore. -->
 
 **You get:** 400 Diyuul, 250 XP, +30 reputation with the Empire and +50 reputation with Khosh qul Zesh. <!-- page: 400 Diyuul --> <!-- page: 250 XP --> <!-- page: +30 reputation --> <!-- page: +50 reputation with Khosh qul Zesh -->
 

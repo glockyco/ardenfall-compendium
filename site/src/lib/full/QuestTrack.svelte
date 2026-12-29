@@ -25,8 +25,10 @@
     /** The labels that the map has. */
     shown?: ReadonlySet<string>;
     onShow?: ((label: string) => void) | undefined;
+    /** Shows the endings, which the page keeps to itself until then. */
+    onTell?: (() => void) | undefined;
   }
-  const { parts, endings, all, isDecision = false, isInner = false, within = null, ending, chosen, shown = new Set(), onShow }: Props = $props(); // prettier-ignore
+  const { parts, endings, all, isDecision = false, isInner = false, within = null, ending, chosen, shown = new Set(), onShow, onTell }: Props = $props(); // prettier-ignore
 
   const rows = $derived(rowsOf(parts, endings, isDecision));
   const lines = $derived(Math.max(1, endings.length));
@@ -213,7 +215,9 @@
         {:else if part}
           {#if isNamed}<p class="only">Only for {@render chips(own)}</p>{/if}
           {#if kind === "step" && part.below === "decision"}
-            <p class="flag decide">{isTable(part) ? "Affects the ending" : "Endings split here"}</p>
+            <p class="flag decide">
+              {isTable(part) ? "This affects the ending" : "Your choice here decides the ending"}
+            </p>
           {/if}
           <div class="row">
             <div>
@@ -227,7 +231,14 @@
               {@render words(part)}
             </div>
             {@render picture(part)}
-            <div class="wide">{@render below(part, kind === "step")}</div>
+            <div class="wide" class:splits={kind === "step" && part.below === "decision"}>
+              {@render below(part, kind === "step")}
+            </div>
+            {#if onTell && kind === "step" && part.below === "decision"}
+              <button type="button" class="button quiet tell" onclick={onTell}>
+                Show the choices and endings
+              </button>
+            {/if}
           </div>
         {/if}
       </div>
@@ -469,6 +480,11 @@
     clip-path: var(--chipped);
     font-size: var(--text-small);
     font-weight: 800;
+  }
+  .tell {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: var(--space-2);
   }
   .decide {
     background: var(--beam);

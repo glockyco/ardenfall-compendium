@@ -37,15 +37,15 @@
     height: 100%;
     container-type: inline-size;
   }
-  /* Nothing stays empty beside the last one. */
-  li:first-child:nth-last-child(odd) {
-    grid-column: 1 / -1;
+  /* Three stand in one row. */
+  ul:has(li:nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   a {
     position: relative;
     display: block;
     height: 100%;
-    min-height: 9.5rem;
+    min-height: 10rem;
     overflow: hidden;
     clip-path: var(--chipped);
     color: var(--ink);

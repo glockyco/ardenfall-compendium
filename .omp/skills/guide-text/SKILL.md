@@ -11,6 +11,8 @@ Read [`site-text`](../site-text/SKILL.md) for how the sentences have to read.
 
 A written text about a quest is a Markdown file with the address of the quest as its name. Those about the Demo belong in `pipeline/guides`, and those about the full game in `pipeline/guides-full`. `pipeline/src/guides/parse.ts` knows the headings and lists that a text may have, and stops at everything else.
 
+The introduction says who asks for what, and stops there. The list of quests shows it to readers who haven't started the quest, so it gives away no turn, choice or outcome. Those stand in the steps and endings. What a quest locks a player out of stands below "At a glance", because they need it before they decide.
+
 Points below a step are ways of which one is enough, or branches of a decision when they lead to endings. Comments also set what the text doesn't say:
 
 - `<!-- for: Ending | Ending -->` names the endings of a step or a branch. The steps after it belong to the same ones. A branch with the name of an ending needs none.

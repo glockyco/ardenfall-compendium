@@ -2,7 +2,7 @@
 
 <!-- name: Ogobi = creatures/red-ogobi -->
 
-Yugen the Silk, a merchant in Akaga, wants a cloth that only the Nasuke family weaves. You can make a deal with them or steal it. <!-- talk 2857 #27: to produce a special type of cotton that only she spins on her property --> <!-- talk 2857 #3: Here's the Akagian Cotton and a signed contract. --> <!-- talk 2857 #40: Here's the Akagian Cotton. -->
+Yugen the Silk, a merchant in Akaga, wants a cloth that only the Nasuke family weaves. <!-- quest: a rare weave grown and spun only by the Nasuke family -->
 
 ## At a glance
 

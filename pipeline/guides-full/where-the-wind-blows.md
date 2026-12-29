@@ -1,6 +1,6 @@
 # Where the Wind Blows
 
-Free two wizards from Ishgana who are held captive by a cult. Then tell Chief Renhai what her people should do. <!-- quest: bringing home the missing Wind Wizards of Ishgana --> <!-- page: Rescue the hostage Wind Wizards from the Blood Mages --> <!-- talk 8906 #144: What do you wish to do? -->
+Free two wizards from Ishgana who are held captive by a cult. <!-- quest: bringing home the missing Wind Wizards of Ishgana --> <!-- page: Rescue the hostage Wind Wizards from the Blood Mages -->
 
 ## At a glance
 

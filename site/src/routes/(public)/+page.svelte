@@ -3,7 +3,8 @@
   import Head from "#lib/components/Head.svelte";
   import HomeHero from "#lib/components/HomeHero.svelte";
   import HomeKinds from "#lib/components/HomeKinds.svelte";
-  import HomeQuest from "#lib/components/HomeQuest.svelte";
+  import HomeQuests from "#lib/components/HomeQuests.svelte";
+  import HomeWorld from "#lib/components/HomeWorld.svelte";
   import { game, isDemo } from "#lib/build.ts";
   import { origin, siteName } from "#lib/site.ts";
 
@@ -33,21 +34,39 @@
 
 <HomeHero />
 <div class="doors">
-  <HomeQuest hrefs={data.endings} />
-  <Doors doors={data.doors} />
+  <div class="left">
+    <HomeQuests quests={data.quests} />
+    <Doors doors={data.doors} />
+  </div>
+  <HomeWorld world={data.world} />
 </div>
 <HomeKinds parts={data.parts} />
 
 <style>
-  .doors {
+  .doors,
+  .left {
     display: grid;
     gap: var(--space-2);
+  }
+  .doors {
     padding: 0 var(--sides) var(--space-2);
+  }
+  /* On a phone the map comes before what fewer readers look for. */
+  @media (max-width: 62rem) {
+    .left {
+      display: contents;
+    }
+    .left > :global(ul) {
+      order: 1;
+    }
   }
   @media (min-width: 62.01rem) {
     .doors {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      min-height: 36rem;
+    }
+    /* The map is as high as the world is long, and the rest shares that height. */
+    .left {
+      grid-template-rows: minmax(0, 1fr) auto;
     }
   }
 </style>

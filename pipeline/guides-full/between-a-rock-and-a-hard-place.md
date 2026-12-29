@@ -1,6 +1,6 @@
 # Between a rock and a hard place
 
-A giant creature is stuck in the pass and blocks the only road out of Bisawa. Each of the five endings unlocks an achievement. <!-- T: the achievements on Steam --> <!-- quest: A bizarre and massive creature blocks my path out of this coastal valley. --> <!-- talk 2309 #28: a cave that blocks our trade road --> <!-- rule #110: changeFactionStanding player Bisawa Custom -10000 --> <!-- rule #114: changeFactionStanding player Bisawa Custom 100 -->
+A giant creature is stuck in the pass and blocks the only road out of Bisawa. <!-- quest: A bizarre and massive creature blocks my path out of this coastal valley. --> <!-- talk 2309 #28: a cave that blocks our trade road -->
 
 ## At a glance
 

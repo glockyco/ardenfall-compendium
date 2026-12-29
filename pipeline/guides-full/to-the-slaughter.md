@@ -1,6 +1,6 @@
 # To The Slaughter
 
-Gorash, the yanaki of Tillmaster Motoshi, has gone mad and broken out of his pen. Kill him, or bring him home alive if you have the Survivalist trait. <!-- quest: his yanaki, Gorash, has broken loose and fallen into a terrible rage --> <!-- talk 3770 #6: *Lower your voice and hum a soft tune. -->
+Gorash, the yanaki of Tillmaster Motoshi, has gone mad and broken out of his pen. Motoshi asks you to kill him. <!-- quest: his yanaki, Gorash, has broken loose and fallen into a terrible rage -->
 
 ## At a glance
 
