@@ -7,6 +7,7 @@ import { statSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { chromium, type Page } from "@playwright/test";
+import { chromiumArgs } from "../playwright.config.ts";
 
 const WIDTHS = [390, 320];
 /** Text of other systems is a little wider than here. GitHub's Linux found a row that only just fitted on a Mac. */
@@ -32,7 +33,7 @@ export async function faultsOf(folder: string): Promise<string[]> {
     },
   });
   const found = new Set<string>();
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: chromiumArgs });
   try {
     // Without scripts the versions and ways of a page all stand open, so this sees more than a reader does.
     for (const javaScriptEnabled of [false, true]) {
@@ -40,19 +41,20 @@ export async function faultsOf(folder: string): Promise<string[]> {
       const left = pages.values();
       await Promise.all(
         Array.from({ length: TABS }, async () => {
-          const page = await context.newPage();
-          let file = "";
-          const add = (fault: string) => void found.add(`${file} ${fault}`);
-          page.on("pageerror", ({ message }) => add(`throws: ${message.split("\n")[0]}`));
-          page.on("response", (answer) => {
-            if (answer.status() >= 400) add(`misses ${new URL(answer.url()).pathname}`);
-          });
-          for (file of left) {
+          for (const file of left) {
+            // A tab keeps the memory of every map that it has shown, so each page gets its own.
+            const page = await context.newPage();
+            const add = (fault: string) => void found.add(`${file} ${fault}`);
+            page.on("pageerror", ({ message }) => add(`throws: ${message.split("\n")[0]}`));
+            page.on("response", (answer) => {
+              if (answer.status() >= 400) add(`misses ${new URL(answer.url()).pathname}`);
+            });
             await page.setViewportSize({ width: WIDTHS[0]!, height: 800 });
             await page.goto(new URL(file === MISSING ? file : file.replace(/(?:^|\/)?(?:index)?\.html$/, ""), server.url).href); // prettier-ignore
             // The search opens by its key only when the scripts of the page have run to their end.
             if (javaScriptEnabled && !(await opensSearch(page))) add("doesn't open the search");
             for (const fault of await widthsOf(page)) add(fault);
+            await page.close();
           }
         }),
       );

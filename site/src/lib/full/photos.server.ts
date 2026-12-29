@@ -32,6 +32,8 @@ const veils = new Map<Photo, number>();
 const ofQuests = new Map<string, Photo>();
 /** Views of single spots in a place, by `places/<address>/<name>`. */
 const views = new Map<string, Photo>();
+/** What the pixels of a picture tell is added to it while the next one is read. */
+const measured: Promise<void>[] = [];
 /** The icon of each achievement and the pictures of its guide, in the same way. */
 const ofAchievements = new Map<string, Photo>();
 for (const [folder, own] of [
@@ -69,21 +71,21 @@ for (const folder of Object.values(folders))
       }
       if (!slots.includes(slot) || !/^(?:png|jpg|webp)$/.test(ending))
         throw new Error(`${source} fits no slot for a picture`);
-      own[slot] = await read(source, `/photos/${folder}/${address}/${slot}`);
-      if (slot === "scene" && folder === folders.place) {
-        const sky = await skyOf(source);
-        if (sky > 0) own[slot].sky = sky;
-      }
+      const photo = await read(source, `/photos/${folder}/${address}/${slot}`);
+      own[slot] = photo;
+      if (slot === "scene" && folder === folders.place)
+        measured.push(skyOf(source).then((sky) => void (sky > 0 && (photo.sky = sky))));
       if (slot === "scene" && (folder === folders.creature || folder === folders.place))
-        veils.set(own[slot], await veilOf(source));
+        measured.push(veilOf(source).then((veil) => void veils.set(photo, veil)));
       if (slot === "cutout" && folder === folders.creature)
-        own[slot].lift = await liftOf(source, 115, 1.5);
+        measured.push(liftOf(source, 115, 1.5).then((lift) => void (photo.lift = lift)));
       // The sun of a thing is lighter than the page, and a blade is only a few points wide there.
       if (slot === "cutout" && folder === folders.item)
-        own[slot].lift = await liftOf(source, 200, 2);
+        measured.push(liftOf(source, 200, 2).then((lift) => void (photo.lift = lift)));
     }
     found.set(`${folder}/${address}`, own);
   }
+await Promise.all(measured);
 
 async function read(source: string, path: string): Promise<Photo> {
   const { width, height } = await sharp(source).metadata();
@@ -97,10 +99,24 @@ async function read(source: string, path: string): Promise<Photo> {
   return { src, srcset: urls.map(([url, each]) => `${url} ${each}w`).join(", "), width, height };
 }
 
+/** The mean of each channel, the last one of which is alpha. */
+function meansOf(pixels: Uint8Array): [number, number, number, number] {
+  let [red, green, blue, alpha] = [0, 0, 0, 0];
+  for (let at = 0; at < pixels.length; at += 4) {
+    red += pixels[at]!;
+    green += pixels[at + 1]!;
+    blue += pixels[at + 2]!;
+    alpha += pixels[at + 3]!;
+  }
+  const count = pixels.length / 4;
+  return [red / count, green / count, blue / count, alpha / count];
+}
+
 /** Brings the mean light of what isn't transparent up to `target`, as far as its colors allow. */
 async function liftOf(source: string, target: number, most: number): Promise<number> {
-  const { channels } = await sharp(source).ensureAlpha().stats();
-  const [red, green, blue, alpha] = channels.map(({ mean }) => mean) as [number, number, number, number]; // prettier-ignore
+  // `stats` of sharp calculates much more than this and takes seven times as long.
+  const pixels = await sharp(source).ensureAlpha().raw().toBuffer();
+  const [red, green, blue, alpha] = meansOf(pixels);
   const light = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / (alpha / 255);
   return Math.round(Math.min(most, Math.max(1, target / light)) * 100) / 100;
 }

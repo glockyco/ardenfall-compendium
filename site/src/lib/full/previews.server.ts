@@ -1,6 +1,6 @@
 // The picture that chat apps and search engines show beside a link: what stands at the head of the page, in the format
 // that all of them can read. A page without a picture gets the one of the whole site.
-import sharp, { type OverlayOptions } from "sharp";
+import sharp, { type OverlayOptions, type Sharp } from "sharp";
 import { character, isIndexed } from "#lib/build.ts";
 import type { MenuArt, MenuEntry } from "#lib/menu.ts";
 import { achievementPage } from "./achievements.server.ts";
@@ -151,6 +151,9 @@ function sourceOf({ src }: Photo): string {
   return file.source;
 }
 
+/** A layer goes straight into the next picture, so making its file small would be work for nothing. */
+const layer = (picture: Sharp): Promise<Buffer> => picture.png({ compressionLevel: 0 }).toBuffer();
+
 /** The part of a scene that has the format of a preview, without the empty sky above it. */
 function sceneLayer(photo: Photo): Promise<Buffer> {
   const top = Math.round(photo.height * (photo.sky ?? 0));
@@ -159,16 +162,16 @@ function sceneLayer(photo: Photo): Promise<Buffer> {
   const height = Math.min(free, Math.round((photo.width * HEIGHT) / WIDTH));
   // The focus of someone with a sky above them already leaves it out.
   const focus = photo.sky ? 50 : (photo.focus ?? 50);
-  return sharp(sourceOf(photo))
-    .extract({
-      left: Math.round((photo.width - width) / 2),
-      top: top + Math.round(((free - height) * focus) / 100),
-      width,
-      height,
-    })
-    .resize(WIDTH, HEIGHT)
-    .png()
-    .toBuffer();
+  return layer(
+    sharp(sourceOf(photo))
+      .extract({
+        left: Math.round((photo.width - width) / 2),
+        top: top + Math.round(((free - height) * focus) / 100),
+        width,
+        height,
+      })
+      .resize(WIDTH, HEIGHT),
+  );
 }
 
 function backLayer(tone = panel): Buffer {
@@ -213,12 +216,12 @@ async function cutoutLayer(photo: Photo, { sun, isStanding }: Art): Promise<Over
   const picture = sharp(sourceOf(photo)).ensureAlpha().resize(Math.round(width), Math.round(height), { fit: "inside" }); // prettier-ignore
   const lift = photo.isAcross || sun === "creature" ? (photo.lift ?? 1) : 1;
   if (lift > 1) picture.linear([lift, lift, lift, 1], [0, 0, 0, 0]);
-  const drawnUp = await picture.png().toBuffer();
+  const drawnUp = await layer(picture);
   if (!photo.isAcross) return placed(drawnUp, isStanding);
   // Its corners are empty, and a picture has to fit into the preview.
-  const turned = await sharp(drawnUp).rotate(40, { background: "#0000" }).png().toBuffer();
+  const turned = await layer(sharp(drawnUp).rotate(40, { background: "#0000" }));
   return placed(
-    await sharp(turned).trim().resize(WIDTH, Math.round(96 * UNIT), { fit: "inside", withoutEnlargement: true }).png().toBuffer(), // prettier-ignore
+    await layer(sharp(turned).trim().resize(WIDTH, Math.round(96 * UNIT), { fit: "inside", withoutEnlargement: true })), // prettier-ignore
   );
 }
 
@@ -230,7 +233,7 @@ async function medalLayers(medals: readonly string[]): Promise<OverlayOptions[]>
       const round = svg(size, size, `<circle cx="50%" cy="50%" r="50%"/>`);
       const file = photoFiles.get(src);
       if (!file) throw new Error(`there is no picture ${src}`);
-      const input = await sharp(file.source).resize(size, size).composite([{ input: round, blend: "dest-in" }]).png().toBuffer(); // prettier-ignore
+      const input = await layer(sharp(file.source).resize(size, size).composite([{ input: round, blend: "dest-in" }])); // prettier-ignore
       return { input, left: Math.round(WIDTH / 2 + (at - 1) * 310 - size / 2), top: Math.round((HEIGHT - size) / 2) }; // prettier-ignore
     }),
   );
@@ -252,7 +255,7 @@ async function mapLayers(): Promise<OverlayOptions[]> {
   });
   return Promise.all(
     spots.map(async ({ tile, left, top }) => ({
-      input: await sharp(tilePath(tile)).resize(Math.ceil(side), Math.ceil(side)).png().toBuffer(),
+      input: await layer(sharp(tilePath(tile)).resize(Math.ceil(side), Math.ceil(side))),
       left,
       top,
     })),
@@ -272,7 +275,7 @@ export async function drawPreview(path: string): Promise<Buffer> {
   if (cutout) layers.push(await cutoutLayer(cutout, art));
   else if (symbol) {
     const drawing = await drawn(symbol);
-    layers.push(await placed(await drawing.resize(300, 300, { fit: "inside" }).png().toBuffer())); // prettier-ignore
+    layers.push(await placed(await layer(drawing.resize(300, 300, { fit: "inside" })))); // prettier-ignore
   }
   if (medals) layers.push(...(await medalLayers(medals)));
   return jpeg(scene ? await sceneLayer(scene) : backLayer(tone), layers);
