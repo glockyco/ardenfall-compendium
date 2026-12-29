@@ -11,11 +11,15 @@
   }
   /** The day as a line below a map: each part is as long as its hours and shows its place on the map. */
   const { hours, chosen, onShow }: Props = $props();
+  const clock = (hour: number) => `${hour % 24}:00`;
+  /** Whoever speaks to their computer says the hour that they see, also when the time begins with "Midnight". */
+  const timeOf = ({ value, from }: Hour) =>
+    value.startsWith(clock(from)) ? value : `${clock(from)}, ${value}`;
 </script>
 
 {#snippet part({ kind, from }: Hour)}
   <KindIcon id={kind} />
-  <span class="from">{from % 24}:00</span>
+  <span class="from">{clock(from)}</span>
 {/snippet}
 
 <div
@@ -27,13 +31,13 @@
   style:--start={(hours[0]!.from - 6) / 24}
 >
   {#each hours as hour (hour.id)}
-    {@const { id, name, value, spots, from } = hour}
+    {@const { id, name, spots, from } = hour}
     {#if onShow && spots.length > 0}
       <button
         type="button"
         class:night={from >= 24}
         aria-pressed={id === chosen}
-        aria-label="{value}: {name}. Show on the map"
+        aria-label="{timeOf(hour)}: {name}. Show on the map"
         title={name}
         onclick={() => onShow(id)}
       >

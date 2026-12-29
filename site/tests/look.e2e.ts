@@ -34,6 +34,7 @@ const framed = [
     "/spells",
     "/places",
     "/factions",
+    "/items/moorhen-sabre",
     "/items/kinds/weapons",
     "/items/draught-of-gloamlight",
     "/items/coot-rapier",
