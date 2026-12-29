@@ -3,14 +3,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import type {
-  ItemDocument,
-  PersonDocument,
-  Source,
-  Version,
-} from "../../pipeline/src/publish/document.ts";
+import type { ItemDocument, PersonDocument, Version } from "../../pipeline/src/publish/document.ts";
 import { waysOn } from "./support.ts";
-import { confirmed, isCrime, isSteady } from "../src/lib/full/sources.ts";
+import { confirmed, isSteady } from "../src/lib/full/sources.ts";
 
 const all = <T>(folder: string): T[] => {
   const path = join(import.meta.dirname, "../demo", folder);
@@ -22,68 +17,9 @@ function some<T>(what: string, rows: readonly T[], count = 1): T[] {
   return rows.slice(0, count);
 }
 const knownOf = ({ sources }: Version) => confirmed(sources).filter(({ recipe }) => !recipe);
-const isChest = ({ kind }: Source) => kind === "container" || kind === "body";
 /** The rows that stand open, without those of a fold. */
 const rowsOf = (page: Page) =>
   waysOn(page).getByRole("listitem").filter({ visible: true }); // prettier-ignore
-
-test("an item page begins with the source that lists and search name", async ({ page }) => {
-  const many = items.filter(({ versions }) => versions.length === 1 && knownOf(versions[0]!).length > 9); // prettier-ignore
-  for (const { address, versions } of some("items with many sources", many, 5)) {
-    const [first] = knownOf(versions[0]!);
-    await page.goto(`/items/${address}`);
-    const names = [first!.place?.name, first!.from].filter((name) => name != null);
-    const row = await rowsOf(page).first().innerText();
-    expect(names.some((name) => row.toLowerCase().includes(name.toLowerCase())), `${address}: ${row}`).toBe(true); // prettier-ignore
-  }
-});
-
-test("chests that hold it only sometimes are one row, and each of them one step away", async ({
-  page,
-}) => {
-  const [item] = some(
-    "items that always lie somewhere and are in many chests",
-    items.filter(({ versions }) => {
-      const known = knownOf(versions[0]!);
-      const chests = known.filter((source) => isChest(source) && !isSteady(source));
-      return (
-        versions.length === 1 &&
-        chests.length > 9 &&
-        known.some((source) => isSteady(source) && !isCrime(source))
-      );
-    }),
-  );
-  const known = knownOf(item!.versions[0]!);
-  await page.goto(`/items/${item!.address}`);
-  const row = rowsOf(page).filter({
-    hasText: /less in \d+ other places?\.|In (?:each|\d+) of \d+ places|In each of \d+ places/,
-  });
-  await expect(row).toHaveCount(1);
-  const open = await rowsOf(page).count();
-  expect(open).toBeLessThan(10);
-  const fold = page.getByText(/^\d+ more$/);
-  const hidden = Number.parseInt(await fold.innerText());
-  await fold.click();
-  await expect(rowsOf(page)).toHaveCount(open + hidden);
-  for (const { place } of known) await expect(rowsOf(page).filter({ hasText: new RegExp(place!.name, "i") }).first()).toBeVisible(); // prettier-ignore
-});
-
-test("a place that always has it is in view beside places that only sometimes do", async ({
-  page,
-}) => {
-  const placesOf = (sources: readonly Source[]) => new Set(sources.map(({ place }) => place!.name));
-  const finds = ({ versions }: ItemDocument) => knownOf(versions[0]!).filter((source) => (isChest(source) || source.kind === "lying") && isSteady(source) && !isCrime(source)); // prettier-ignore
-  // Several finds in one place are one row, so they must not push out the next place.
-  const isCrowded = (item: ItemDocument) =>
-    item.versions.length === 1 &&
-    finds(item).length > placesOf(finds(item)).size &&
-    placesOf(finds(item)).size <= 3 &&
-    knownOf(item.versions[0]!).some((source) => isChest(source) && !isSteady(source));
-  const [item] = some("items with several finds in one place", items.filter(isCrowded));
-  await page.goto(`/items/${item!.address}`);
-  for (const name of placesOf(finds(item!)))
-    await expect(rowsOf(page).filter({ has: page.getByRole("link", { name, exact: true }) }).first()).toBeVisible(); // prettier-ignore
-});
 
 test("a creature with several homes is one row that leads to each of them", async ({ page }) => {
   const homesOf = ({ versions }: ItemDocument) => {

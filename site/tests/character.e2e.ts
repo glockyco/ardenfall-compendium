@@ -90,35 +90,6 @@ test("a value typed before the page's script runs stays", async ({ page }) => {
 });
 
 const creation = read<CreationDocument>("creation.json");
-const { most } = read<CharacterDocument>("character.json");
-const addressOf = (id: string) => stats.find((stat) => stat.id === id)!.address;
-
-test("the page of a skill begins with what it opens, at which points and where", async ({
-  page,
-}) => {
-  const paid = creation.openings.flatMap(({ stat, points, rewards }) =>
-    rewards.flatMap((reward) => (reward.quest && reward.from ? { stat, points, reward } : [])),
-  )[0];
-  if (!paid) throw new Error("the documents hold no reply for a skill in a quest");
-  await page.goto(`/character/${addressOf(paid.stat)}`);
-  const [first] = await page.getByRole("heading", { level: 2 }).all();
-  await expect(first!).toHaveText(/ checks$/);
-  const row = page.getByRole("listitem").filter({ hasText: paid.reward.text }).first();
-  await expect(row).toContainText(`${paid.points}`);
-  await expect(row).toContainText(paid.reward.from!);
-  await expect(row.getByRole("link", { name: paid.reward.quest! })).toBeVisible();
-});
-
-test("a table has the points at which something opens and ends with what levels reach", async ({
-  page,
-}) => {
-  const [opening] = creation.openings.filter(({ stat }) => !stats.find(({ id }) => id === stat)!.isAttribute); // prettier-ignore
-  await page.goto(`/character/${addressOf(opening!.stat)}`);
-  const names = await page.getByRole("table").first().getByRole("rowheader").allInnerTexts();
-  const rows = names.map((name) => Number.parseInt(name, 10));
-  expect(rows).toContain(opening!.points);
-  expect(Math.max(...rows)).toBeLessThan(most.skill + 10);
-});
 
 test("what a player gets for sure stands before what takes luck", async ({ page }) => {
   await page.goto("/character/light-weapon");

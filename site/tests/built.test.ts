@@ -24,7 +24,8 @@ import { leaks } from "../scripts/leaks.ts";
 import type { MarkRow } from "../src/lib/full/marks.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
-import { origin } from "../src/lib/site.ts";
+import { guards } from "../src/lib/guide/mechanics.ts";
+import { origin, rulesRoute } from "../src/lib/site.ts";
 import { pagesOf, saidIn } from "./pages.ts";
 import { islandsPath } from "../src/lib/guide/islands.ts";
 import { islandFlight } from "../src/lib/guide/items.ts";
@@ -211,6 +212,27 @@ test.each([
     // A picture that was packed again is off by a hair.
     expect(contrast(meanOf(pixels), ground), file).toBeGreaterThan(2.9);
   }
+});
+
+test("every page of a kind stands in the list of its kind", async () => {
+  for (const site of [publicSite, fullSite]) {
+    const pages = await pagesOf(site);
+    const lists = [...pages].filter(([path]) => path.startsWith("/items/kinds/"));
+    const goods = lists.map(([, html]) => html).join("");
+    const missing = [...pages.keys()].filter((path) => {
+      const [, kind, address, more] = path.split("/");
+      if (!address || more || address === "kinds" || !pages.has(`/${kind}`)) return false;
+      const list = kind === "items" ? goods : pages.get(`/${kind}`)!;
+      return !new RegExp(`href="${path}[#"]`).test(list);
+    });
+    expect(missing).toEqual([]);
+  }
+});
+
+test("the page of each guard says that they take bounties, and leads to the rules", async () => {
+  const pages = [...(await pagesOf(publicSite)).values()];
+  for (const name of guards)
+    expect(pages.find((html) => new RegExp(`<h1[^>]*>(?:<[^>]*>|\\s)*${name}<`).test(html)), name).toContain(`href="${rulesRoute}#bounty"`); // prettier-ignore
 });
 
 test("the page of each interior with a map shows that map", async () => {

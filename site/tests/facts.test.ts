@@ -1,5 +1,6 @@
 // Whether the pages of the full site say what the invented documents hold. A swapped or a missing number looks like any
 // other on a page, and the type check can't tell two of them apart.
+import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
 import type {
@@ -16,7 +17,7 @@ import type {
   SpellDocument,
 } from "../../pipeline/src/publish/document.ts";
 import { fullBuild } from "../playwright.config.ts";
-import { odds } from "../src/lib/full/sources.ts";
+import { confirmed, odds } from "../src/lib/full/sources.ts";
 import { forNewcomer } from "./newcomer.ts";
 import { documentsIn, pagesOf, saidIn } from "./pages.ts";
 
@@ -32,11 +33,9 @@ const places = of<PlaceDocument>("places");
 const single = async <T>(name: string) =>
   (await Bun.file(join(documents, `${name}.json`)).json()) as T;
 
+const built = await pagesOf(join(import.meta.dirname, "..", fullBuild));
 const said = new Map(
-  [...(await pagesOf(join(import.meta.dirname, "..", fullBuild)))].map(([path, html]) => [
-    path,
-    saidIn(/<main.*<\/main>/s.exec(html)?.[0] ?? ""),
-  ]),
+  [...built].map(([path, html]) => [path, saidIn(/<main.*<\/main>/s.exec(html)?.[0] ?? "")]),
 );
 const page = (path: string) => said.get(path) ?? `there is no page ${path}`;
 /** What stands on a page after one text and before the next one. */
@@ -113,6 +112,25 @@ test("a row of an item page says who has it, for how much, how often and what it
     has(address, from!, `[^]*?In stock on ${odds(chance.kind === "chance" ? chance.any : 1)} of days`); // prettier-ignore
   const stolen = all.filter((one) => one.conditions.some(({ kind }) => kind === "theft") && one.kind === "lying"); // prettier-ignore
   for (const { address, place } of some("theft", stolen)) has(address, place!.name, "Theft");
+});
+
+test("an item page begins with the source that its list names", () => {
+  let compared = 0;
+  for (const [path, html] of built) {
+    if (!path.startsWith("/items/kinds/")) continue;
+    for (const row of html.split("<tr").slice(1)) {
+      const address = /href="\/items\/([^"#/]+)/.exec(row)?.[1];
+      const item = items.find((one) => one.address === address);
+      const [first] = confirmed(item?.versions[0]!.sources ?? []).filter(({ recipe }) => !recipe);
+      if (item?.versions.length !== 1 || !first?.place) continue;
+      const named = new RegExp(`${first.place.name}|${first.from ?? first.place.name}`, "i");
+      expect(between(saidIn(row), "|Where to get it|"), `${address} in ${path}`).toMatch(named);
+      const own = part(`/items/${address}`, "Where to get it").slice(0, 80);
+      expect(own, address).toMatch(named);
+      compared++;
+    }
+  }
+  expect(compared).toBeGreaterThan(2);
 });
 
 test("something without a source says so, and something unconfirmed says why", () => {
@@ -357,4 +375,42 @@ test("a place leads to its quests, its people and what lies only there", () => {
     }
   }
   expect(Math.min(...Object.values(seen))).toBeGreaterThan(0);
+});
+
+test("someone with a picture has their own on their page, and nobody has another one's", async () => {
+  const seen = { own: 0, none: 0 };
+  for (const [kind, rows] of Object.entries({ people, creatures })) {
+    const photos = await readdir(join(documents, "photos", kind));
+    for (const { address } of rows) {
+      const top = /<main.*?<h2/s.exec(built.get(`/${kind}/${address}`)!)?.[0] ?? "";
+      const shown = [...top.matchAll(/\/photos\/(?:people|creatures)\/([^/"]+)\//g)].map(([, one]) => one!); // prettier-ignore
+      expect([...new Set(shown)], address).toEqual(photos.includes(address) ? [address] : []);
+      seen[shown.length > 0 ? "own" : "none"]++;
+    }
+  }
+  expect(Math.min(...Object.values(seen))).toBeGreaterThan(0);
+});
+
+test("what belongs together leads to each other", () => {
+  const leads = (from: string, to: string) =>
+    expect(built.get(from), `${from} leads to ${to}`).toMatch(new RegExp(`href="${to}[#"]`));
+  let summoned = 0;
+  for (const { address, name, castings } of spells) {
+    const isCompared = new Set(castings.map(({ item }) => item.address)).size > 1;
+    for (const { item, slot, summons } of castings) {
+      if (isCompared) expect(page(`/items/${item.address}`)).toContain(`|${name} compared|`);
+      leads(`/items/${item.address}`, `/spells/${address}`);
+      if (slot) expect(page(`/spells/${address}`)).toContain(`${slot} (${slot === "Primary" ? "left" : "right"} mouse button)`); // prettier-ignore
+      if (!summons?.page) continue;
+      leads(`/creatures/${summons.page.address}`, `/spells/${address}`);
+      summoned++;
+    }
+  }
+  expect(summoned).toBeGreaterThan(0);
+  for (const { address, creatures: animals, doors } of places) {
+    for (const { page: own } of animals) if (own) leads(`/places/${address}`, `/creatures/${own.address}`); // prettier-ignore
+    for (const { name, conditions } of doors)
+      if (conditions.some(({ kind }) => kind === "locked"))
+        expect(page(`/places/${address}`)).toContain(`|${name}|`);
+  }
 });

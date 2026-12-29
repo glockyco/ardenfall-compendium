@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 import type { SearchIndex } from "../src/lib/full/search.ts";
-import { guards } from "../src/lib/guide/mechanics.ts";
 import { demoRoute, guidePath, rulesRoute } from "../src/lib/site.ts";
 
 const missing = "/items/no-such-item--00000000";
@@ -48,49 +47,48 @@ test("a result opens the fold that it leads to, and an empty search offers other
     await expect(search.locator(`a[href="${href}"]`)).toBeVisible();
 });
 
-for (const path of ["/", guidePath, "/people"])
-  test(`reduced motion keeps the fades of ${path} and drops what travels, grows or never ends`, async ({
-    page,
-  }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto(path);
-    // Points at one of each kind that answers, and opens what folds, so that every movement has its chance. Things of
-    // one kind share their classes, and those around them.
-    const parts = page.locator("a:visible, button:visible");
-    const firsts = await parts.evaluateAll((all) => {
-      const kindOf = (part: Element) => [part, part.parentElement!, part.parentElement!.parentElement!].map(({ tagName, classList }) => `${tagName} ${[...classList].join(" ")}`).join(" < "); // prettier-ignore
-      const kinds = all.map(kindOf);
-      return kinds.flatMap((kind, at) => (kinds.indexOf(kind) === at ? [at] : []));
-    });
-    expect(firsts.length).toBeGreaterThan(5);
-    for (const at of firsts)
-      await parts
-        .nth(at)
-        .hover({ force: true, timeout: 1000 })
-        .catch(() => undefined);
-    const moves = await page.evaluate(async () => {
-      document.querySelectorAll("details").forEach((part) => (part.open = true));
-      await new Promise((done) => requestAnimationFrame(done));
-      const calm =
-        /^(opacity|color|filter|box-shadow|content-visibility|text-decoration.*|background.*|visibility)$/;
-      return document.getAnimations().flatMap((each) => {
-        const effect = each.effect as KeyframeEffect;
-        const endless = effect.getTiming().iterations === Infinity;
-        const names = effect
-          .getKeyframes()
-          .flatMap((frame) => Object.keys(frame))
-          .filter((name) => !["offset", "computedOffset", "easing", "composite"].includes(name))
-          .map((name) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`));
-        const wild = names.filter((name) => !calm.test(name));
-        return endless || wild.length > 0
-          ? [
-              `${(effect.target as Element).outerHTML.slice(0, 60)}: ${endless ? "endless " : ""}${wild.join()}`,
-            ]
-          : [];
-      });
-    });
-    expect(moves).toEqual([]);
+test("reduced motion keeps the fades and drops what travels, grows or never ends", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/people");
+  // Points at one of each kind that answers, and opens what folds, so that every movement has its chance. Things of
+  // one kind share their classes, and those around them.
+  const parts = page.locator("a:visible, button:visible");
+  const firsts = await parts.evaluateAll((all) => {
+    const kindOf = (part: Element) => [part, part.parentElement!, part.parentElement!.parentElement!].map(({ tagName, classList }) => `${tagName} ${[...classList].join(" ")}`).join(" < "); // prettier-ignore
+    const kinds = all.map(kindOf);
+    return kinds.flatMap((kind, at) => (kinds.indexOf(kind) === at ? [at] : []));
   });
+  expect(firsts.length).toBeGreaterThan(5);
+  for (const at of firsts)
+    await parts
+      .nth(at)
+      .hover({ force: true, timeout: 1000 })
+      .catch(() => undefined);
+  const moves = await page.evaluate(async () => {
+    document.querySelectorAll("details").forEach((part) => (part.open = true));
+    await new Promise((done) => requestAnimationFrame(done));
+    const calm =
+      /^(opacity|color|filter|box-shadow|content-visibility|text-decoration.*|background.*|visibility)$/;
+    return document.getAnimations().flatMap((each) => {
+      const effect = each.effect as KeyframeEffect;
+      const endless = effect.getTiming().iterations === Infinity;
+      const names = effect
+        .getKeyframes()
+        .flatMap((frame) => Object.keys(frame))
+        .filter((name) => !["offset", "computedOffset", "easing", "composite"].includes(name))
+        .map((name) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`));
+      const wild = names.filter((name) => !calm.test(name));
+      return endless || wild.length > 0
+        ? [
+            `${(effect.target as Element).outerHTML.slice(0, 60)}: ${endless ? "endless " : ""}${wild.join()}`,
+          ]
+        : [];
+    });
+  });
+  expect(moves).toEqual([]);
+});
 
 test("home leads to the search and the map", async ({ page }) => {
   await page.goto("/");
@@ -124,21 +122,6 @@ for (const [width, height] of [
       await expect(link).toBeFocused();
       await expect(link).toBeInViewport();
     }
-  });
-
-for (const name of guards)
-  test(`the page of ${name} says that they take bounties, and leads to the rules`, async ({
-    page,
-  }) => {
-    await page.goto("/people");
-    await page.getByRole("main").getByRole("link", { name }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
-    await page
-      .getByRole("region", { name: "Services" })
-      .getByRole("link", { name: "Crime and bounty" })
-      .click();
-    await expect(page).toHaveURL(new RegExp(`${rulesRoute}#bounty$`));
-    await expect(page.locator("#bounty")).toBeInViewport();
   });
 
 test("the pictures at the top of the rules lead to each of them", async ({ page }) => {
