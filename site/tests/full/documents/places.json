@@ -72,6 +72,16 @@
             "z": -1080
           },
           "address": "zorbleton"
+        },
+        {
+          "place": "Invented Fens",
+          "spot": {
+            "map": "world",
+            "x": -450,
+            "y": 20,
+            "z": -900
+          },
+          "address": "invented-fens"
         }
       ],
       "address": "zorbleton-cellar",
