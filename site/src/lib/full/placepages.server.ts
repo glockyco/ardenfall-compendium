@@ -116,7 +116,7 @@ function ground(place: PlaceDocument): GroundData {
   const cards = beastCards(address, beasts);
   const [things, loot, help] = [errandsIn(place), lootOf(place), isInside ? [] : helpIn(place)];
   const shelf = (id: string, title: string, rows: PlaceRow[]): Shelf[] => rows.length > 0 ? [{ id, title, rows }] : []; // prettier-ignore
-  const { helps: told, loot: lootTitle = "Loot", door, gap, room, before } = textAbout(address)!;
+  const { intro, helps: told, loot: lootTitle = "Loot", door, gap, room, before } = textAbout(address)!; // prettier-ignore
   const helps = (told?.rows ?? []).map(({ id, name, line, at, isSpark }): PlaceRow => ({ id, kind: isSpark ? "sparks" : "places", name, lines: [written(line)], spots: at.map(([x, y, z]) => ({ x, y, z, inside: address })) })); // prettier-ignore
   const behind = room ? [roomRow(place, room)] : [];
   const beside = [
@@ -131,9 +131,16 @@ function ground(place: PlaceDocument): GroundData {
   ];
   const across = isInside ? [] : shelf("loot", lootTitle, loot);
   const unlisted = entrancesOf(place);
-  const ways: Fact[] = isInside
-    ? [{ label: unlisted.length > 1 ? "Exits" : "Entrance and exit", value: unlisted.flatMap(({ name, href }, at) => [...(at > 0 ? [{ text: " and " }] : []), { text: name.replace("On the beach where you start", "the beach where you start"), ...(href ? { href } : {}) }]) }] // prettier-ignore
-    : place.ways.map(({ to }) => ({ label: "Cave", value: [{ text: to.name, href: `/places/${to.address}` }] })); // prettier-ignore
+  const doors = isInside
+    ? unlisted.map(({ name, href }) => ({ name: name.replace("On the beach where you start", "the beach where you start"), href })) // prettier-ignore
+    : place.ways.map(({ to }) => ({ name: to.name, href: `/places/${to.address}` }));
+  /** The introduction right above the facts often names the ways already. */
+  const isSaid = doors.every(({ name }) => intro.some((text) => text.includes(name)));
+  const ways: Fact[] = isSaid
+    ? []
+    : isInside
+      ? [{ label: doors.length > 1 ? "Exits" : "Entrance and exit", value: doors.flatMap(({ name, href }, at) => [...(at > 0 ? [{ text: " and " }] : []), { text: name, ...(href ? { href } : {}) }]) }] // prettier-ignore
+      : doors.map((door) => ({ label: "Cave", value: [{ text: door.name, href: door.href! }] }));
   const locks = isInside ? place.ways.flatMap(({ in: into }) => into?.conditions ?? []).filter((condition) => condition.kind === "locked") : []; // prettier-ignore
   const lock = locks.map(({ items: [key], level }): Fact => ({ label: "Locked", value: key?.address ? [{ text: key.name, href: itemUrl(key)! }, { text: " or a lockpick" }] : "Lockpick", ...(level === null ? {} : { note: [{ text: `${level} lock`, href: locksPath }] }) })); // prettier-ignore
   const facts = [...creatureFacts(beasts), ...lock, ...ways];
