@@ -4,8 +4,8 @@ Find three wind spirits that left Ishgana and send them home for Shrinemaiden Ta
 
 ## At a glance
 
-- Starts with: Shrinemaiden Tama in Ishgana, 6:00 to 18:00 <!-- person Shrinemaiden Tama: 6:00 to 18:00 -->
-- Comes after: "Where the Wind Blows" <!-- page: Complete the quest "Where the Wind Blows" first. -->
+- Quest giver: Shrinemaiden Tama in Ishgana, 6:00 to 18:00 <!-- person Shrinemaiden Tama: 6:00 to 18:00 -->
+- Unlocked by: "Where the Wind Blows" <!-- page: Complete the quest "Where the Wind Blows" first. -->
 
 **You get:** 300 Diyuul, 100 XP, Slate of Windstrider and +30 reputation with the Ishgana Wind Wizards. <!-- page: 300 Diyuul --> <!-- page: 100 XP --> <!-- page: Slate of Windstrider --> <!-- page: +30 reputation with Ishgana Wind Wizards -->
 

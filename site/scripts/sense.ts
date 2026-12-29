@@ -62,8 +62,10 @@ function read(html: string): Page {
   };
 }
 
+// A new character has the reputation that a merchant asks for until they lose it, and who buys a stolen thing says
+// nothing about where a player gets it.
 const CONDITION =
-  /(?:^|[|.] )(?:Only (?!here)|Not there |Once |During |After |There on |From some |For sale (?:once|after) )/;
+  /(?:^|[|.] )(?:Only (?!here|sells to you if your reputation |[^.|]* buys? it if )|Appears? after |Once |During |After |There on |From some |For sale (?:once|after) )/;
 const isAlways = (text: string) => /\bAlways\b(?! have\b)/.test(text);
 /** An "Always" at the edge is about the thing before it, and any other about the whole row. */
 const promisesTooMuch = (row: string) => {
@@ -93,7 +95,7 @@ const checks: Record<string, Check> = {
     path.startsWith("people/")
       ? parts
           .flatMap(({ sentences, rows }) => [...sentences, ...rows])
-          .filter((text) => /\bnot (?:there )?until\b/i.test(text) && text.includes(`talked to ${name}`)) // prettier-ignore
+          .filter((text) => /\b(?:appears?|there) after\b/i.test(text) && text.includes(`talk to ${name}`)) // prettier-ignore
       : [],
 
   /**
@@ -107,8 +109,8 @@ const checks: Record<string, Check> = {
             ? []
             : first
                 .split(/(?<=\.) | \| /)
-                // How many are there, how likely one is and where a cave opens belongs to each row.
-                .filter((text) => !/^(?:You find|The entrances?|You can only fly|You need at least|Together they have) |\(\d+\)\.$/.test(text) && /^\p{Lu}.* .*\.$/u.test(text) && others.every((row) => row.includes(text))), // prettier-ignore
+                // How many are there, how likely one is, whom to kill and where a cave opens belongs to each row.
+                .filter((text) => !/^(?:You find|The entrances?|You can only fly|You need at least|Kill (?:him|her|them)|Together they have) |\(\d+\)\.$/.test(text) && /^\p{Lu}.* .*\.$/u.test(text) && others.every((row) => row.includes(text))), // prettier-ignore
         )
       : [],
 
@@ -191,7 +193,9 @@ export function dropsOf(path: string, html: string): Drop[] {
   if (path.startsWith("creatures/")) {
     const rows = parts.flatMap((part) => (part.heading === "Drops" ? part.rows : []));
     // Where the places differ, each has a list of its own, and all but the first are closed.
-    const lists = 1 + (html.match(/<summary\b[^>]*>\s*(?:The one|Those) /g)?.length ?? 0);
+    // The next heading ends the part.
+    const [drops = ""] = html.split(/\sid="drops"/)[1]?.split(/<h2\b/) ?? [];
+    const lists = 1 + (drops.match(/<summary\b/g)?.length ?? 0);
     const told = rows.map((row) => ({
       item: row.split(/ \(| \| /)[0]!,
       isAlways: isAlways(row),

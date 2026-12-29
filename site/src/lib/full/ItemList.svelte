@@ -8,6 +8,7 @@
   import { linked } from "./links.ts";
   import Table from "./Table.svelte";
   import type { Sorting, TableRow } from "./table.ts";
+  import { UNCONFIRMED_HINT } from "./words.ts";
 
   const { listing, label }: { listing: Listing; label: string } = $props();
   const { columns, filters, rows } = $derived(listing);
@@ -168,6 +169,7 @@
       type="button"
       class="link"
       class:for-scripts={!ready}
+      title={UNCONFIRMED_HINT}
       onclick={() => (unsure = !unsure)}
     >
       {unsure ? "Hide" : "Show"}

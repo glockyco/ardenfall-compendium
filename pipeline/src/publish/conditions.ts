@@ -23,7 +23,7 @@ import { bodyOf } from "./nameless.ts";
 import type { Moments, Way } from "./moments.ts";
 import type { World } from "./world.ts";
 import { needsOf, type Step, type Story, stepsOf } from "./stories.ts";
-import { headOf, listed, shownText, withArticle } from "./text.ts";
+import { headOf, listed, shownText, unique, withArticle } from "./text.ts";
 import { type Ask, eitherOf, needCondition, textOf } from "./asks.ts";
 import { UNNAMED } from "./unnamed.ts";
 
@@ -88,7 +88,7 @@ export function phraseOf({ moment, during }: Pick<MomentCondition, "moment" | "d
   if (clause === null) return "Not there at the start of the game";
   switch (relation) {
     case "until":
-      return `Not there until ${clause}`;
+      return `Appears after ${clause}`;
     case "after":
       return `Moves here after ${clause}`;
     case "once":
@@ -104,8 +104,9 @@ const LATER = momentCondition("later", { relation: "until", clause: null }, null
   short: "Not at the start",
 });
 
-/** The hour of a day, such as `6:00`. */
+/** The hour of a day, such as `6:00` or `midnight`. */
 export function clock(hours: number): string {
+  if (hours % 24 === 0) return "midnight";
   const minutes = Math.round((hours % 1) * 60);
   return `${Math.floor(hours)}:${String(minutes).padStart(2, "0")}`;
 }
@@ -114,11 +115,11 @@ export function clock(hours: number): string {
 function atHours({ kind, during, negated }: Check): Condition | null {
   if (kind !== "time" || during === null) return null;
   const [from, to] = negated ? [during.to, during.from] : [during.from, during.to];
-  return appearsAt({ from, to }, "Available");
+  return appearsAt({ from, to }, "Only there");
 }
 
 /** For something that a player gets only at some hours. The first word fits the sentences around it. */
-export function appearsAt(during: TimeRange, start: "Available" | "Only"): AppearCondition {
+export function appearsAt(during: TimeRange, start: "Only there" | "Only"): AppearCondition {
   const hours = hoursOf(during);
   return {
     ...UNNAMED,
@@ -162,7 +163,7 @@ export function notUntil(words: Until | null): Condition {
   return momentCondition("later", { relation: "until", clause: words.text }, null, words);
 }
 
-/** What has to have happened, such as `you've done "Find the lamp" in the quest "The Long Night"`. */
+/** What has to have happened, such as `you complete "Find the lamp" in the quest "The Long Night"`. */
 interface Until {
   readonly text: string;
   readonly short: string;
@@ -192,7 +193,7 @@ export function until(ways: readonly Way[], nameOf: QuestNames): Until | null {
   const kills = told
     .filter((way) => !isMixed(way))
     .flatMap((way) => way.flatMap((deed) => (deed.kind === "kill" ? [deed] : [])));
-  for (const { who, count } of kills) clauses.push(`you've killed ${killedOf(who, count)}`);
+  for (const { who, count } of kills) clauses.push(`you kill ${killedOf(who, count)}`);
   const plain = told.filter((way) => !isMixed(way) && way.every(({ kind }) => kind !== "kill"));
   for (const [quest, own] of Map.groupBy(plain, (way) => way.at(-1)?.quest ?? null)) {
     const name = nameOf(quest);
@@ -203,7 +204,7 @@ export function until(ways: readonly Way[], nameOf: QuestNames): Until | null {
     else {
       const deeds = verbsOf(own, name);
       if (deeds === null) return null;
-      clauses.push(`you've ${deeds}`);
+      clauses.push(`you ${deeds}`);
     }
   }
   if (clauses.length === 0) return null;
@@ -234,9 +235,9 @@ const killedOf = (who: readonly string[], count: number): string =>
     : `${count} of the ${listed(who.map((name) => `${name}s`), "and")}`; // prettier-ignore
 
 const STATES = { start: "has started", end: "is over", failure: "has failed" } as const;
-const VERBS = { start: "started it", end: "completed it", failure: "failed it" } as const;
+const VERBS = { start: "start it", end: "complete it", failure: "fail it" } as const;
 
-/** What a player can do in one quest, such as `done "Find the lamp" or talked to Ann in the quest "Light"`. */
+/** What a player can do in one quest, such as `complete "Find the lamp" or talk to Ann in the quest "Light"`. */
 function verbsOf(ways: readonly Way[], quest: string | null): string | null {
   const tasks = ways.filter((way) => way.every(({ kind }) => kind === "step"));
   const titles = tasks.map(
@@ -249,7 +250,7 @@ function verbsOf(ways: readonly Way[], quest: string | null): string | null {
     talkOf(reply, [...new Set(same.map(({ who }) => who))]),
   );
   if (said.includes(null) || (quest === null && talks.length < ways.length)) return null;
-  const within = [...(titles.length > 0 ? [`done ${listed(titles, "or")}`] : []), ...said];
+  const within = [...(titles.length > 0 ? [`complete ${listed(titles, "or")}`] : []), ...said];
   const states = ways.flat().flatMap(({ kind }) => (kind in VERBS ? VERBS[kind as keyof typeof VERBS] : [])); // prettier-ignore
   if (within.length === 0)
     return `${listed(states, "or").replaceAll(" it", "")} the quest "${quest}"`;
@@ -263,9 +264,9 @@ function talkOf(reply: string | null, people: readonly (string | null)[]): strin
   // What a player does stands in brackets before what they say.
   const deed = /^\[([^\]]+)\]/.exec(reply ?? "")?.[1];
   if (deed !== undefined)
-    return `chosen "${deed}"${names.length === 0 ? "" : ` when talking to ${who}`}`;
+    return `choose "${deed}"${names.length === 0 ? "" : ` when talking to ${who}`}`;
   if (names.length < people.length) return null;
-  return reply === null ? `talked to ${who}` : `told ${who} "${reply.replaceAll('"', "'")}"`;
+  return reply === null ? `talk to ${who}` : `tell ${who} "${reply.replaceAll('"', "'")}"`;
 }
 
 export function duringQuest(name: string): MomentCondition {
@@ -470,37 +471,79 @@ interface LockContext {
 
 /** What the closed doors ask for that someone has to pass to get to a thing. */
 export function behindDoors(context: LockContext, doors: readonly Door[]): Condition[] {
-  let locked = 0;
-  return doors.flatMap((door) =>
-    behindDoor(context, door, door.lockedDuring === null ? (ORDINALS[locked++] ?? "further ") : ""),
-  );
+  const closed = doors.flatMap((door): ClosedDoor[] => {
+    const ways = waysToOpen(context, door.lock);
+    // The crime belongs to the door. Whether taking the thing is one too depends on who owns the thing.
+    return ways === null ? [] : [{ ways, hours: door.lockedDuring, isCrime: isCrimeToOpen(door) }];
+  });
+  const locked = closed.filter(({ hours }) => hours === null);
+  return [
+    ...closed.flatMap(({ ways, hours: during }): LockCondition[] => {
+      if (during === null) return [];
+      const hours = hoursOf(during);
+      const where = `Behind a door that is locked from ${hours}`;
+      return [{ ...lockOf(where, null, ways), of: "door", isByHours: true, short: `Locked ${hours}`, items: [] }]; // prettier-ignore
+    }),
+    ...(locked.length > 1 ? [behindSeveral(locked)] : locked.map(behindOne)),
+  ];
 }
 
-/** Two locked doors in a row can ask for different things. */
-const ORDINALS = ["", "second ", "third "];
+interface ClosedDoor {
+  readonly ways: WaysToOpen;
+  readonly hours: TimeRange | null;
+  readonly isCrime: boolean;
+}
+const keyNames = ({ keys }: WaysToOpen) =>
+  keys.map(({ name }) => (/'s |^The /.test(name) ? name : `the ${name}`));
 
-function behindDoor(context: LockContext, door: Door, which: string): LockCondition[] {
-  const { lock, lockedDuring } = door;
-  const ways = waysToOpen(context, lock);
-  if (ways === null) return [];
-  if (lockedDuring !== null) {
-    const hours = hoursOf(lockedDuring);
-    const where = `Behind a door that is locked from ${hours}`;
-    return [
-      { ...lockOf(where, null, ways), of: "door", isByHours: true, short: `Locked ${hours}`, items: [] }, // prettier-ignore
-    ];
-  }
-  // The crime belongs to the door. Whether taking the thing is one too depends on who owns the thing.
-  const isCrime = isCrimeToOpen(door);
-  const where = `Behind a ${which}locked door`;
-  const names = ways.keys.map(({ name }) => (/'s |^The /.test(name) ? name : `the ${name}`));
-  const all = [...names, ...ways.others];
+function behindOne({ ways, isCrime }: ClosedDoor): LockCondition {
+  const where = "Behind a locked door";
+  const all = [...keyNames(ways), ...ways.others];
   const opens =
     all.length === 0
       ? NOTHING_OPENS
-      : `You can open the ${which}door with ${listed(all, "or")}${isCrime ? ", but that is a crime" : ""}.`;
+      : `You need ${listed(all, "or")}${isCrime ? ", and opening it is a crime" : ""}.`;
   const level = ways.level === null ? "" : ` (${ways.level})`;
-  return [{ ...lockOf(where, opens, ways), of: "door", isCrime, short: `${where}${level}` }];
+  return { ...lockOf(where, opens, ways), of: "door", isCrime, short: `${where}${level}` };
+}
+
+/** In the order of the game, which counts them from 0. */
+export const LOCK_LEVELS = ["Very Easy", "Easy", "Medium", "Hard", "Very Hard"] as const;
+
+const NUMBERS = ["", "one", "two", "three", "four"];
+const ORDINALS = ["first", "second", "third", "fourth"];
+
+/** Several locked doors in a row as one condition, such as `Behind two locked doors (Easy, then Hard).` */
+function behindSeveral(doors: readonly ClosedDoor[]): LockCondition {
+  const asked = doors.map(({ ways }) => {
+    const all = [...(ways.level === null ? [] : [ways.level]), ...keyNames(ways), ...ways.asked];
+    return all.length === 0 ? "nothing opens it" : listed(all, "or");
+  });
+  const where = `Behind ${NUMBERS[doors.length] ?? doors.length} locked doors (${asked.join(", then ")})`;
+  const crimes = doors.flatMap(({ isCrime }, at) =>
+    isCrime ? [ORDINALS[at] ?? `${at + 1}th`] : [],
+  );
+  const opens =
+    crimes.length === 0
+      ? null
+      : crimes.length === doors.length
+        ? "Opening them is a crime."
+        : `Opening the ${listed(crimes, "and")} one is a crime.`;
+  const all = doors.map(({ ways }) => ways);
+  const hardest = LOCK_LEVELS.findLast((level) => all.some((ways) => ways.level === level)) ?? null;
+  const joint: WaysToOpen = {
+    keys: unique(all.flatMap(({ keys }) => keys), ({ name }) => name), // prettier-ignore
+    level: hardest,
+    others: all.flatMap(({ others }) => others),
+    asked: all.flatMap(({ asked: own }) => own),
+    short: where,
+  };
+  return {
+    ...lockOf(where, opens, joint),
+    of: "door",
+    isCrime: crimes.length > 0,
+    isOpenable: all.every(({ keys, others }) => keys.length + others.length > 0),
+  };
 }
 
 export const isBehindDoor = (condition: Condition): condition is LockCondition =>
@@ -524,6 +567,8 @@ interface WaysToOpen {
   readonly level: string | null;
   /** Such as `a lockpick (Hard)` and what a conversation asks for. */
   readonly others: readonly string[];
+  /** What a conversation asks for alone. */
+  readonly asked: readonly string[];
   /** All of it in a few words. */
   readonly short: string;
 }
@@ -535,6 +580,7 @@ function waysToOpen({ loaded, stories, link }: LockContext, lock: Lock): WaysToO
   const keys = lock.keys.flatMap(({ id }) => link(id) ?? []);
   const others: string[] = [];
   const short: string[] = [];
+  let asked: string[] = [];
   if (lock.canBePicked) {
     others.push(`a lockpick (${lock.levelName})`);
     short.push(`${keys.length > 0 ? "Key or lockpick" : "Lockpick"}: ${lock.levelName}`);
@@ -549,7 +595,7 @@ function waysToOpen({ loaded, stories, link }: LockContext, lock: Lock): WaysToO
         : stepsOf([story])
             .filter(({ action }) => action.kind === "changeLock" && action.value === "Unlock")
             .flatMap((step) => (needsOf(loaded, step) ?? []).map(textOf));
-    const asked = [...new Set(skills)];
+    asked = [...new Set(skills)];
     others.push(...asked);
     short.push(...asked);
   }
@@ -557,6 +603,7 @@ function waysToOpen({ loaded, stories, link }: LockContext, lock: Lock): WaysToO
     keys,
     level: lock.canBePicked ? lock.levelName : null,
     others,
+    asked,
     short: short.length === 0 ? "Locked" : listed(short, "or"),
   };
 }
@@ -591,8 +638,11 @@ export function lockConditions(
   const ways = waysToOpen(context, lock);
   if (ways === null) return [];
   const all = [...ways.keys.map(({ name }) => name), ...ways.others];
-  const how = all.length === 0 ? NOTHING_OPENS : `Opens with ${listed(all, "or")}.`;
-  const opens = `${how}${door?.opensFromInside ? " Opens from the inside." : ""}`;
+  const isOpenInside = door?.opensFromInside === true;
+  const opens =
+    all.length === 0
+      ? `${NOTHING_OPENS}${isOpenInside ? " It only opens from the inside." : ""}`
+      : `Opens with ${listed(all, "or")}${isOpenInside ? ", or from the inside" : ""}.`;
   if (!door?.lockedDuring) return [lockOf("Locked", opens, ways)];
   const hours = hoursOf(door.lockedDuring);
   const own = lockOf(`Locked from ${hours}`, opens, ways);

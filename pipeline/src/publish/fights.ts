@@ -259,21 +259,21 @@ export function armorOf({ rules }: LoadedSnapshot, forms: readonly Form[]): stri
             ],
             "and",
           );
-    return `Its defense takes ${taken}, but never more than ${most} of one.`;
+    return `Its armor takes ${taken}, but never more than ${most} of one.`;
   }
   // The share that a hit loses depends on its strength alone, and a hit as strong as the rating loses half.
   const varies = [weapons, spells].some((rating) => rating.includes(" to "));
   const halved =
     weapons === spells
-      ? `Hits of ${weapons} damage lose half to its defense`
-      : `${listed(
+      ? `Its armor halves hits of ${weapons} damage`
+      : `Its armor halves ${listed(
           [
             ...(has(weapons) ? [`weapon hits of ${weapons} damage`] : []),
             ...(has(spells) ? [`spells of ${spells} damage`] : []),
           ],
           "and",
-        )} lose half to its defense`;
-  return `${halved.charAt(0).toUpperCase()}${halved.slice(1)}${varies ? ", depending on its level" : ""}. Stronger ones lose less.`;
+        )}`;
+  return `${halved}${varies ? ", depending on its level" : ""}. Stronger hits lose less.`;
 }
 
 function attackRows(

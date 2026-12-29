@@ -230,7 +230,7 @@ export function guideOf(
         ? []
         : [
             {
-              label: "Leads to",
+              label: "Unlocks",
               pieces: leadsTo.flatMap(({ quest }, index): Piece[] => [
                 ...(index === 0 ? [] : [{ text: index === leadsTo.length - 1 ? " and " : ", " }]),
                 { text: quest.name, href: questUrlAt(quest.address)! },

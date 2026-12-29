@@ -199,12 +199,12 @@ function lootOf(spots: readonly Spot[]): Pick<MarkRow, "holds" | "holdsAt"> {
   const at = spots.map((spot) => {
     const all = (loot.get(spotKey(spot)) ?? []).toSorted((a, b) => b.share - a.share || b.worth - a.worth); // prettier-ignore
     const [own] = holding(
-      "Can hold",
+      "May contain",
       all.map(({ share: _, worth: __, list: ___, ...held }) => held),
       `Also ${kindsOf(all.slice(MOST).map(({ list }) => list))}`,
     );
     if (!own) return -1;
-    if (all.every(({ share }) => share === 1)) own.title = "Holds";
+    if (all.every(({ share }) => share === 1)) own.title = "Contains";
     const known = holds.findIndex((each) => JSON.stringify(each) === JSON.stringify(own));
     return known >= 0 ? known : holds.push(own) - 1;
   });
@@ -351,7 +351,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
       kind: "quests",
       name: quest,
       where: at(where),
-      lines: [...(from ? [page?.kind === "person" ? `Talk to ${from} to start it.` : `Starts with ${from}.`] : []), ...lines], // prettier-ignore
+      lines: [...(from ? [`Given by ${from}.`] : []), ...lines], // prettier-ignore
       at: spots,
       ...about(page),
       ...(questUrl(quest) ? { href: questUrl(quest)! } : {}),
@@ -394,7 +394,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
     for (const { name, page, where, spots, conditions, level, chance } of place[kind]) {
       const { lines, ...doubt } = split(conditions, page);
       const does = kind === "people" ? serving.get(castUrl(page) ?? "") : undefined;
-      const there = thereOf([{ chance, conditions }]);
+      const there = thereOf([{ chance, conditions }], "here");
       const beast = kind === "creatures" && page ? restOf(page.address) : null;
       add({
         kind,
@@ -407,7 +407,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
             ? [beforeMove(page, { kind: "place", name: at(where), address: place.address }) ?? sentenceFor(castUrl(page) ?? "", place) ?? []].flat().filter((line) => !does?.some((service) => service.split(" ")[0] === line.split(" ")[0])) // prettier-ignore
             : [`Level ${range(level)}`]),
           ...(beast?.lines ?? []),
-          ...(there ? [there.replace(/^There/, "Here")] : []),
+          ...(there ? [there] : []),
           ...lines,
         ],
         at: spots,
@@ -495,8 +495,11 @@ function restOf(address: string): Pick<MarkRow, "radius"> & { lines: string[] } 
   if (does === "mixed") return { lines: [] };
   if (does === "stands")
     return sees === null
-      ? { lines: ["Stands still until it notices you."] }
-      : { lines: [`Stands still until it notices you. It sees ${sees} m ahead.`], radius: sees };
+      ? { lines: ["Stands still until it sees you."] }
+      : {
+          lines: [`Stands still until it sees you, from up to ${sees} m in front of it.`],
+          radius: sees,
+        };
   return wakes === null
     ? { lines: ["Sleeps until you come close."] }
     : { lines: [`Sleeps until you come within ${wakes} m.`], radius: wakes };

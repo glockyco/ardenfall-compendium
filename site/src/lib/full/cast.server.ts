@@ -21,11 +21,11 @@ import { iconUrl } from "./pictures.ts";
 export const doubtOf = (conditions: readonly Condition[]) =>
   conditions.find(({ kind }) => kind === "unconfirmed")?.text;
 /**
- * Where something out of reach lies, such as "About 9 m below." Only such a doubt has a short form of its own,
- * and it belongs on the row that it is about.
+ * Where something out of reach lies, such as "About 9 m above the ground." Such a doubt
+ * belongs on the row that it is about.
  */
 const awayOf = (conditions: readonly Condition[]) =>
-  conditions.find(({ kind, short }) => kind === "unconfirmed" && short !== "Unconfirmed")?.text;
+  conditions.find((one) => one.kind === "unconfirmed" && one.about === "distance")?.text;
 /** Why rows are uncertain, in the words that several of them share. It stands once above them. */
 export const reasonOf = (conditions: readonly Condition[]) =>
   awayOf(conditions) ? WAY_THERE : doubtOf(conditions);

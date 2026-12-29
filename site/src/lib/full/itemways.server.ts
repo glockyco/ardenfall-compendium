@@ -1,12 +1,17 @@
 import { whoseBody } from "../../../../pipeline/src/publish/nameless.ts";
 import { chanceIn, holdersAt, wholeOf } from "../../../../pipeline/src/publish/chances.ts";
-import type { Range, Source, Version } from "../../../../pipeline/src/publish/document.ts";
+import type {
+  Condition,
+  Range,
+  Source,
+  Version,
+} from "../../../../pipeline/src/publish/document.ts";
 import { amountIn, dropHere, dropLine, isDroppedByAll } from "./drops.server.ts";
 import { insideOf, textAbout } from "./houses.server.ts";
 import { insidesOf } from "./insides.server.ts";
 import { flightFor } from "./ways.server.ts";
 import { onlyFirst } from "./named.server.ts";
-import { commonOf, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
+import { alsoOf, commonOf, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
 import type { Find, SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
 import { joined, type Piece } from "./links.ts";
 import { type Joint, together } from "./oneplace.ts";
@@ -233,11 +238,12 @@ function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): 
   /** What a player has to know of each place, after its name. */
   const details = rows.map(({ lines }) => lines);
   const isPlain = values.size === 1 && details.every(({ length }) => length === 0);
-  const lines = joined([
-    ...(how ? [[{ text: `${how}.` }]] : []),
-    ...(note && !how && !said.has(note) ? [[{ text: note }]] : []),
-    ...common.map((each) => toldOf(each, false)),
-  ]);
+  const linesFor = (conditions: readonly Condition[]) =>
+    joined([
+      ...(how ? [[{ text: `${how}.` }]] : []),
+      ...(note && !how && !said.has(note) ? [[{ text: note }]] : []),
+      ...conditions.map((each) => toldOf(each, false)),
+    ]);
   const prices = way.flatMap(({ price }) => price ?? []);
   const value =
     prices.length > 0
@@ -262,12 +268,15 @@ function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): 
           lineOf(rows[0]!, 0),
           ...(away.length > 0 ? [[{ text: "Also " }, ...placesOf(away, false)]] : []),
         ];
-  const { label: _, many: __, what: ___, at: ____, ways: _____, together: ______, unconfirmed, ...row } = rows[0]!; // prettier-ignore
+  const { label: _, many: __, what: ___, at: ____, ways: _____, together: ______, also: _______, unconfirmed, ...row } = rows[0]!; // prettier-ignore
+  const linesWith = (conditions: readonly Condition[]) =>
+    [linesFor(conditions), ...places].filter(({ length }) => length > 0);
   return {
     ...row,
     ...value,
     ...(unconfirmed ? { unconfirmed } : {}),
-    lines: [lines, ...places].filter(({ length }) => length > 0),
+    lines: linesWith(common),
+    ...(asksToKill ? { also: { lines: linesWith(common.map(alsoOf)) } } : {}),
     spots: rows.flatMap(spotsOf),
     isSummed: !isWhole,
     isBulk: false,
@@ -298,12 +307,22 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
   const { place } = best;
   const doubt = best.conditions.find(({ kind }) => kind === "unconfirmed");
   const what = holdersOf(holdersAt(open.find((source) => placeKey(source) === placeKey(best))!, sources)); // prettier-ignore
-  const alike = places.filter((source) => told(source) === value).length;
-  const less = places.length - alike;
-  // One place stands for all with its chance. The others have less.
+  const alike = places.filter((source) => told(source) === value).length - 1;
+  const less = places.length - 1 - alike;
+  // One place stands for all with its chance.
   const where =
-    alike === 1 ? capitalized(what) : `The same chance in ${alike} places, for example ${what}`;
-  const after = `${isBetterStolen ? " without stealing" : ""}${less > 0 ? `, less in ${less} other place${less === 1 ? "" : "s"}` : ""}.`; // prettier-ignore
+    places.length === 1
+      ? capitalized(what)
+      : `Best place${isBetterStolen ? " without stealing" : ""}: ${what}`;
+  const counted = (count: number) => `${count} other place${count === 1 ? " is" : "s are"}`;
+  const after = [
+    ".",
+    ...(alike > 0
+      ? [` ${counted(alike)} just as good${less > 0 ? `, and ${less} ${less === 1 ? "is" : "are"} worse` : ""}.`]
+      : less > 0
+        ? [` ${counted(less)} worse.`]
+        : []),
+  ].join(""); // prettier-ignore
   return {
     id,
     name: capitalized(names),
@@ -353,7 +372,7 @@ function once<T extends SourceRow>({ notes, rows }: { notes: Piece[][]; rows: T[
   const first = (pieces: Piece[]) => pieces.flatMap((piece) => (isAsked(piece) ? onlyFirst([piece], seen) : [piece])); // prettier-ignore
   return {
     notes: notes.map(first),
-    rows: rows.map((row) => ({
+    rows: rows.map(({ also: _, ...row }) => ({
       ...row,
       ...(row.at ? { at: first(row.at) } : {}),
       ...(row.finds ? { finds: row.finds.map((find) => ({ ...find, takes: first(find.takes) })) } : {}), // prettier-ignore

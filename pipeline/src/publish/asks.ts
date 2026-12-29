@@ -1,5 +1,5 @@
 import type { Condition, Link, NeedCondition } from "./document.ts";
-import { capitalized, listed, unique } from "./text.ts";
+import { capitalized, listed, uncapitalized, unique } from "./text.ts";
 import { UNNAMED } from "./unnamed.ts";
 
 /** One thing that a player has or is, in words such as `Speech 40`, with what it stands for. */
@@ -19,8 +19,8 @@ export type DemandSet = readonly Demand[];
 
 /** What someone asks for at one point of a conversation. */
 export interface Ask {
-  /** `gives` for what a player hands over, and `unless` for what closes the way to a new character. */
-  readonly form: "has" | "gives" | "unless";
+  /** `gives` for what a player hands over, and `if` for what a new character has and can lose. */
+  readonly form: "has" | "gives" | "if";
   /** Without the words of its form, such as `Speech 40 or Strength 12`. */
   readonly words: string;
   /** Each one is enough. Empty for what isn't a matter of having something. */
@@ -28,11 +28,13 @@ export interface Ask {
   readonly itemIds: readonly string[];
   /** The factions that the words name. */
   readonly factions: readonly string[];
+  /** Whether it is money that a player only has to show. */
+  readonly isKept?: boolean;
 }
 
 /** An ask in the middle of a sentence. */
 export const textOf = ({ form, words }: Ask): string =>
-  form === "has" ? words : form === "gives" ? `you hand over ${words}` : `unless ${words}`;
+  form === "has" ? words : form === "gives" ? `you hand over ${words}` : `if ${words}`;
 
 export const wordsOf = (set: DemandSet): string => set.map(({ words }) => words).join(" and ");
 
@@ -68,12 +70,15 @@ export function needCondition(
   does: string,
   link: (itemId: string) => Link | null,
 ): NeedCondition {
-  const { form, words, itemIds, factions, ways } = ask;
+  const { form, words, itemIds, factions, ways, isKept } = ask;
   const isRace = ways.at(-1)?.at(-1)?.of.kind === "race";
   const told = {
-    has: { text: `Needs ${words}.`, short: capitalized(words.replace(/^the /, "")) },
+    has: {
+      text: isKept ? `You need ${words}, but you keep them.` : `Needs ${words}.`,
+      short: capitalized(words.replace(/^the /, "")),
+    },
     gives: { text: `You hand over ${words}.`, short: `Hand over ${words}` },
-    unless: { text: `${does} unless ${words}.`, short: `Unless ${words}` },
+    if: { text: `Only ${uncapitalized(does)} if ${words}.`, short: `If ${words}` },
   }[form];
   return {
     ...UNNAMED,

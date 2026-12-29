@@ -10,7 +10,7 @@
     "tint": "#77cbe0ff"
   },
   "easiest": {
-    "text": "Hiamo sells it for 94 Diyuul in Bisawa, but only has it about 55% of the time.",
+    "text": "Hiamo sells it for 94 Diyuul in Bisawa, with a 55% chance to be in stock.",
     "version": null,
     "kind": "shop",
     "page": {

@@ -60,19 +60,14 @@ function placeOf<T extends SourceRow>(rows: readonly T[], joint: Joint | null): 
   } as unknown as T;
 }
 
-/** What a second way to get it from the same person reads like after the first one. */
-const also = (text: string) =>
-  text
-    .replace(/^(?:.+ wears? it, and you|You) can take it from /, "You can also take it from ")
-    .replace(/^You can pickpocket it/, "You can also pickpocket it")
-    .replace(/^Gift$/, "Also a gift");
-
 /** Several ways to get it from one person, in one row and with one mark for each spot. */
 function personOf<T extends SourceRow>(rows: readonly T[]): T {
   const [first, ...others] = rows as [T, ...T[]];
   const seen = new Set([first.at, first.ways, ...first.lines].flatMap((line = []) => line.flatMap(({ href }) => href ?? []))); // prettier-ignore
   const isNew = ({ href }: Piece) => href !== undefined && !seen.has(href);
-  const lines = others.map(({ what, at = [], ways = [], lines: own, value, unit }) => {
+  const lines = others.map((row) => {
+    const { at = [], ways = [], value, unit } = row;
+    const { what, lines: own } = row.also ?? row;
     const price = value ? [{ text: value.endsWith("%") ? `${value} ${unit}` : `Also for ${value} ${unit}` }] : []; // prettier-ignore
     // The place stands above already. In a sentence, a second link to the same page is only a name.
     const place = at.filter((piece) => piece.href === undefined || isNew(piece));
@@ -80,12 +75,9 @@ function personOf<T extends SourceRow>(rows: readonly T[]): T {
       (line) =>
       line.map((piece) => (piece.href === undefined || isNew(piece) ? piece : { text: piece.text })), // prettier-ignore
     );
-    const parts = [what ? [{ text: what }] : [], place, ...said].map((line) =>
-      line.map((piece, index) => (index === 0 ? { ...piece, text: also(piece.text) } : piece)),
-    );
     return joined(
-      [price, ...parts, ways.some(isNew) ? ways : []].filter((part) =>
-        part.some(({ text }) => /\p{L}/u.test(text)),
+      [price, what ? [{ text: what }] : [], place, ...said, ways.some(isNew) ? ways : []].filter(
+        (part) => part.some(({ text }) => /\p{L}/u.test(text)),
       ),
     );
   });

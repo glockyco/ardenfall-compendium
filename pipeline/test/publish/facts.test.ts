@@ -339,7 +339,7 @@ describe("a weapon", () => {
       recoverChance: 0.6,
       staysInTargetChance: 0,
     });
-    expect(details.get("Range")).toEqual(["8 m", "less damage beyond, none from 11 m"]);
+    expect(details.get("Range")).toEqual(["11 m", "full damage up to 8 m"]);
     expect(details.get("Chance to pick it up again")).toEqual(["60%", "not from a dead enemy"]);
     const both = shown({ kind: "arrow", recoverChance: 1, staysInTargetChance: 1 });
     expect(both.details.get("Chance to pick it up again")).toEqual(["100%", null]);
@@ -357,7 +357,7 @@ describe("a weapon", () => {
       },
     );
     // It loses half a point with every hit. A player counts the hits and never sees the points.
-    expect(maul.details.get("Durability")).toEqual(["1,200 hits", "once it breaks, it keeps 40% of its damage"]); // prettier-ignore
+    expect(maul.details.get("Durability")).toEqual(["1,200 hits", "until it breaks, then it does 40% of its damage"]); // prettier-ignore
     expect(maul.skill).toEqual({ name: "Mauls", minimum: 15, isRequired: false });
   });
 });

@@ -33,7 +33,6 @@ import {
 } from "./documents.server.ts";
 import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
-import { clock } from "./panel.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { isFilling, viewOf } from "./photos.ts";
 import { questLook, questPartsAt } from "./questlinks.server.ts";
@@ -41,8 +40,18 @@ import { servicesIn } from "./services.server.ts";
 import { conditionText, namedIn, peopleNamed } from "./named.server.ts";
 import { linksOf, wayOf } from "./ways.server.ts";
 import type { Group, List, Part, PlaceCard, Row, RowSpot } from "./rows.ts";
-import { confirmed, isSteady, isTimed, keyFor, money, thereOf, told, wares } from "./sources.ts";
-import { atPlace, lower, spotName } from "./words.ts";
+import {
+  clauseOf,
+  confirmed,
+  isSteady,
+  isTimed,
+  keyFor,
+  money,
+  thereOf,
+  told,
+  wares,
+} from "./sources.ts";
+import { atPlace, capitalized, clock, lower, span, splitPlace, spotName } from "./words.ts";
 
 export const placeUrl = (address: string) => `/places/${address}`;
 
@@ -128,6 +137,10 @@ function whereOf(rows: readonly Lying[]): string | undefined {
   const [first, second] = names;
   if (names.includes(null) || !first) return undefined;
   if (!second) return first;
+  const [[side, place], [other, same]] = [splitPlace(first), splitPlace(second)];
+  // Two sides of one place name it once.
+  if (names.length === 2 && place === same && side.endsWith(" of ") && other.endsWith(" of "))
+    return `${capitalized(side.slice(0, -" of ".length))} and ${other}${same}`;
   return names.length === 2
     ? `${first} and ${spotName(second)}`
     : `${first} and ${names.length - 1} more places`;
@@ -144,7 +157,7 @@ function manyOf(rows: readonly Counted[]): string | undefined {
   const pick = always.length > 0 ? sum : (all: number[]) => Math.max(...all);
   const [least, most] = [pick(counts.map(([low]) => low)), pick(counts.map(([, high]) => high))];
   if (most <= 1) return undefined;
-  return least === most ? `${least}` : `${least} to ${most}`;
+  return span(least, most);
 }
 
 /** The others say nothing that a player would look for at a place. */
@@ -260,7 +273,7 @@ function questRows({ address, quests }: PlaceDocument): Draft[] {
     const look = questLook(quest, placeUrl(address));
     return row("quests", quest, same, {
       brief: linked(
-        starters[0] ? `Starts with ${starters[0]}` : "",
+        starters[0] ? `Given by ${starters[0]}` : "",
         giver && giverUrl && giver.name === starters[0]
           ? [{ name: giver.name, href: giverUrl }]
           : [],
@@ -272,7 +285,7 @@ function questRows({ address, quests }: PlaceDocument): Draft[] {
         ...(starters.length > 0
           ? [
               linked(
-                `Starts with ${or(starters)}.`,
+                `Given by ${or(starters)}.`,
                 same.flatMap(({ from, page }) => {
                   const href = castUrl(page);
                   return from && href ? [{ name: from, href }] : [];
@@ -474,16 +487,23 @@ const levels = (same: Resident[]): Piece[][] => {
   const from = Math.min(...same.map(({ level }) => level.from));
   const to = Math.max(...same.map(({ level }) => level.to));
   const there = thereOf(same);
-  return [
-    textOf(`Level ${from === to ? from : `${from} to ${to}`}`),
-    ...(there ? [textOf(there)] : []),
-  ];
+  return [textOf(`Level ${span(from, to)}`), ...(there ? [textOf(there)] : [])];
 };
 
 const isLocked = ({ conditions }: Pick<Lying, "conditions">) =>
   conditions.some(({ kind }) => kind === "locked");
 const lockOf = ({ conditions }: Lying) =>
   conditions.flatMap(({ kind, text }) => (kind === "locked" ? [text] : [])).join(" ");
+/** When something is there that isn't always, after how many of it there are. */
+function whenThere({ conditions }: PlaceRow, isOne: boolean): string {
+  const bound = conditions.filter(({ kind }) => /^(?:later|appears|quest)$/.test(kind));
+  const [only, ...others] = bound;
+  const hours = only?.kind === "appears" ? only.hours : null;
+  const clause = only && clauseOf(only, "until");
+  if (others.length === 0 && hours) return ` ${isOne ? "is" : "are"} only there from ${hours}.`;
+  if (others.length === 0 && clause) return ` appear${isOne ? "s" : ""} after ${clause}.`;
+  return `: ${lower(bound.map(told).join(" "))}`;
+}
 /** What is true of some of them only, with how many that are. */
 function partly(rows: readonly PlaceRow[]): Piece[][] {
   const sum = (some: readonly PlaceRow[]) => some.reduce((total, { count }) => total + count, 0);
@@ -498,9 +518,11 @@ function partly(rows: readonly PlaceRow[]): Piece[][] {
   const names = rows.flatMap(({ conditions }) => conditions.flatMap(namedIn));
   return [
     ...(owned.length > 0 && !all.some(({ kind }) => kind === "theft" || kind === "display")
-      ? [`Taking from ${owned.length < own.length ? `${sum(owned)} of them` : "them"} is theft.`]
+      ? [owned.length === own.length ? "Taking from them is theft." : sum(owned) === 1 ? "1 of them belongs to someone, so taking from it is theft." : `${sum(owned)} of them belong to someone, so taking from those is theft.`] // prettier-ignore
       : []),
-    ...[...others].map(([when, some]) => `${sum(some)} more: ${lower(when)}`),
+    ...[...others.values()].map(
+      (some) => `${sum(some)} more${whenThere(some[0]!, sum(some) === 1)}`,
+    ),
   ].map((text) => linked(text, names));
 }
 const objects = (kind: string, rows: readonly PlaceRow[]) =>
@@ -562,7 +584,7 @@ function partsOf(place: PlaceDocument): Part[] {
   const travel = part("travel", "Travel", "travel", rideRows(place));
   const [gear, only, others] = findParts(place);
   const finds = [
-    part("gear", "Gear to take", "finds", gear),
+    part("gear", "Loot", "finds", gear),
     part("only", "Found only here", "finds", only),
     part("finds", gear.length + only.length > 0 ? "Other items" : "Items", "finds", others),
   ];
@@ -775,7 +797,7 @@ export function contentOf(place: PlaceDocument): {
   const cardsOf = (some: typeof residents) => some.flatMap(({ row, line, when }) => card(row, line, when).map((each) => ({ ...each, names: namesFor(each.href).filter(({ name }) => line.includes(name)) }))); // prettier-ignore
   const [serving = [], others = []] = [true, false].map((serves) => residents.filter((one) => one.serves === serves)); // prettier-ignore
   const isSplit = isTown && serving.length > 0;
-  const arms = group("gear", "Gear to take", rowsOf("gear").filter(isLow).slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
+  const arms = group("gear", "Loot", rowsOf("gear").filter(isLow).slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
   const things = group("only", "Found only here", finds.filter(isLow).slice(0, SOME).flatMap((each) => card(each, `${plain(each)}${each.unconfirmed ? ", unconfirmed" : ""}`))); // prettier-ignore
   const animals = group("creatures", "Creatures", creatures.filter(isLow).slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
   const aloft = [
@@ -919,7 +941,7 @@ function briefly(condition: Condition): string {
     if (during !== null) return "Only during a quest";
     if (moment?.relation === "sale") return text.replace(/\.$/, "");
     if (moment?.clause === null) return "Not at the start of the game";
-    return quests.length > 0 ? "Needs a quest" : "Not at the start";
+    return quests.length > 0 ? "Only after a quest" : "Not at the start";
   }
   if (condition.kind === "appears" && condition.share !== null) return "Only on some days";
   return told(condition).replace(/\.$/, "");

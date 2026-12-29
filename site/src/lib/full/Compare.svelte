@@ -34,11 +34,11 @@
   const columns = $derived([
     ...rivals.columns.map((label) => ({ label })),
     ...(hasSpeed ? [{ label: rivals.speedLabel }] : []),
-    { label: shared ? "Needs skill" : "Needs" },
+    { label: "Needs" },
     { label: "Where to get it", isText: true },
   ]);
   const neededOf = ({ skill, minimum }: Shown) =>
-    minimum <= 1 ? (shared ? "None" : (skill ?? "None")) : shared ? `${minimum}` : `${skill} ${minimum}`; // prettier-ignore
+    minimum <= 1 ? (shared ? "No skill" : (skill ?? "No skill")) : shared ? `${minimum}` : `${skill} ${minimum}`; // prettier-ignore
   const rowOf = (rival: Shown): TableRow => {
     const { address: at, name, href, look, slot, numbers, speed, way, more } = rival;
     const [first] = numbers;

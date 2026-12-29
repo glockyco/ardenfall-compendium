@@ -174,10 +174,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "an Overburdened Treasured Ogobi",
               "kind": "take",
-              "text": "Dropped when killed.",
-              "short": "When killed"
+              "text": "Take it from their bodies.",
+              "also": "You can also take it from their bodies.",
+              "short": "Dropped when killed"
             },
             {
               "kind": "way",
@@ -390,7 +393,7 @@
               "quests": [],
               "people": [],
               "kind": "appears",
-              "text": "Available from 8:00 to 16:00.",
+              "text": "Only there from 8:00 to 16:00.",
               "short": "8:00 to 16:00",
               "hours": "8:00 to 16:00",
               "share": null
@@ -580,7 +583,7 @@
               "quests": [],
               "people": [],
               "kind": "appears",
-              "text": "Available from 20:00 to 4:00.",
+              "text": "Only there from 20:00 to 4:00.",
               "short": "20:00 to 4:00",
               "hours": "20:00 to 4:00",
               "share": null
@@ -690,7 +693,7 @@
               "quests": [],
               "people": [],
               "kind": "appears",
-              "text": "Available from 20:00 to 4:00.",
+              "text": "Only there from 20:00 to 4:00.",
               "short": "20:00 to 4:00",
               "hours": "20:00 to 4:00",
               "share": null
@@ -742,11 +745,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "text": "Behind a locked door. You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
               "short": "Behind a locked door (Easy)",
               "of": "door",
               "where": "Behind a locked door",
-              "opens": "You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "opens": "You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -1130,7 +1133,7 @@
               "quests": [],
               "people": [],
               "kind": "appears",
-              "text": "Available from 20:00 to 4:00.",
+              "text": "Only there from 20:00 to 4:00.",
               "short": "20:00 to 4:00",
               "hours": "20:00 to 4:00",
               "share": null

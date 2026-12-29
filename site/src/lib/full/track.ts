@@ -87,7 +87,7 @@ export function rowsOf(
   });
 }
 
-/** Such as `The endings split at step 5.` Where a choice only rules some out, the steps before it are named instead. */
+/** Such as `You choose your ending in step 5.` Where a choice only locks some out, the steps before it are named instead. */
 export function whenOf(steps: readonly WayPart[]): string[] {
   const deciding = steps.flatMap((step, index) => (step.below === "decision" ? [index + 1] : []));
   const [first] = deciding;
@@ -104,14 +104,8 @@ export function whenOf(steps: readonly WayPart[]): string[] {
     ...(tables.length > 0 && first > 3
       ? [`Steps 1 to ${first - 1} are the same for every ending.`]
       : []),
-    ...(tables.length > 0
-      ? [
-          tables.length === 1
-            ? `Your choice in ${name(tables)} rules out some endings.`
-            : `Your choices in ${name(tables)} rule out some endings.`,
-        ]
-      : []),
-    ...(choosing.length > 0 ? [`The endings split at ${name(choosing)}.`] : []),
+    ...(tables.length > 0 ? [`Which endings you can choose depends on ${name(tables)}.`] : []),
+    ...(choosing.length > 0 ? [`You choose your ending in ${name(choosing)}.`] : []),
   ];
 }
 

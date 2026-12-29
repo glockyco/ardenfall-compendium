@@ -5,7 +5,7 @@
   "addition": null,
   "type": null,
   "isDungeon": false,
-  "opening": "Sinang Hollow lies north of Bisawa.",
+  "opening": "Sinang Hollow is north of Bisawa.",
   "region": null,
   "centre": {
     "map": "world",
@@ -526,7 +526,7 @@
           "quests": [],
           "people": [],
           "kind": "appears",
-          "text": "Available from 8:00 to 16:00.",
+          "text": "Only there from 8:00 to 16:00.",
           "short": "8:00 to 16:00",
           "hours": "8:00 to 16:00",
           "share": null
@@ -594,7 +594,7 @@
           "quests": [],
           "people": [],
           "kind": "appears",
-          "text": "Available from 8:00 to 16:00.",
+          "text": "Only there from 8:00 to 16:00.",
           "short": "8:00 to 16:00",
           "hours": "8:00 to 16:00",
           "share": null
@@ -1206,7 +1206,7 @@
           "quests": [],
           "people": [],
           "kind": "appears",
-          "text": "Available from 20:00 to 4:00.",
+          "text": "Only there from 20:00 to 4:00.",
           "short": "20:00 to 4:00",
           "hours": "20:00 to 4:00",
           "share": null
@@ -1232,7 +1232,7 @@
           "quests": [],
           "people": [],
           "kind": "appears",
-          "text": "Available from 20:00 to 4:00.",
+          "text": "Only there from 20:00 to 4:00.",
           "short": "20:00 to 4:00",
           "hours": "20:00 to 4:00",
           "share": null
@@ -1388,7 +1388,7 @@
           "quests": [],
           "people": [],
           "kind": "appears",
-          "text": "Available from 8:00 to 16:00.",
+          "text": "Only there from 8:00 to 16:00.",
           "short": "8:00 to 16:00",
           "hours": "8:00 to 16:00",
           "share": null

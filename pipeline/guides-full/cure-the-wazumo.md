@@ -8,8 +8,8 @@ One of Warden Hakiya's giant worms is sick. Find a cure for it. <!-- quest: The 
 
 ## At a glance
 
-- Starts with: Worm Warden Hakiya at the Hakiya Wazumo Plantation, 6:00 to midnight <!-- person Worm Warden Hakiya: 0:00 to 6:00 -->
-- Helps: the Apothecary trait, with which you already know the cure <!-- talk 4127 #10: Apothecary trait -->
+- Quest giver: Worm Warden Hakiya at the Hakiya Wazumo Plantation, 6:00 to midnight <!-- person Worm Warden Hakiya: midnight to 6:00 -->
+- Good to have: the Apothecary trait, because you then know the cure from the start <!-- talk 4127 #10: Apothecary trait -->
 
 ## Endings
 

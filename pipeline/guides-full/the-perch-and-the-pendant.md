@@ -6,8 +6,8 @@ An Itsaru stole a necklace from Teika, a girl in the coral forest. <!-- talk 255
 
 ## At a glance
 
-- Starts with: Teika, northwest of Nasuke Homestead <!-- page: Northwest of Nasuke Homestead -->
-- Helps: the Capitalist trait, for 300 Diyuul <!-- page: 300 Diyuul --> <!-- page: Capitalist trait -->
+- Quest giver: Teika, northwest of Nasuke Homestead <!-- page: Northwest of Nasuke Homestead -->
+- Good to have: the Capitalist trait, for 300 Diyuul <!-- page: 300 Diyuul --> <!-- page: Capitalist trait -->
 
 **You get:** 100 Diyuul and 50 XP. <!-- page: 100 Diyuul --> <!-- page: 50 XP -->
 

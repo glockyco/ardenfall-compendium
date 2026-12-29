@@ -177,5 +177,5 @@ const reasonOf = (reach: Reach): string =>
   byClass(reach, {
     reachable: (proof) => proof,
     unavailable: ({ reason }) => reason,
-    unconfirmed: (gap) => gap,
+    unconfirmed: ({ text }) => text,
   });

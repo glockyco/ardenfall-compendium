@@ -7,7 +7,6 @@ import type { OfferContext } from "./merchants.ts";
 import { mostLiked } from "./most-liked.ts";
 import type { SourceContext } from "./sources.ts";
 import type { Step } from "./stories.ts";
-import { listed } from "./text.ts";
 
 /** `RepairUILayer.CalculateNPCRepairCost`: so much for each missing point of durability. */
 const REPAIR_COST = 1;
@@ -102,10 +101,7 @@ function before(graph: Graph, nodeId: number): { ids: Set<number>; checks: Check
 const isPaid = (graph: Graph, nodeId: number) =>
   before(graph, nodeId).checks.some((check) => [...moneyIn(check)].length > 0);
 
-/**
- * The quests after which something is free, such as `once you complete "Light" or after some choices in "Dark"`. A
- * variable of a quest holds only for some of its ends.
- */
+/** The quests after which something is free. A variable of a quest holds only for some of its ends. */
 function questsBefore(
   { loaded, world }: Pick<OfferContext, "loaded" | "world">,
   { story, nodeId }: Step,
@@ -119,14 +115,7 @@ function questsBefore(
     const isAny = checks.some(({ isEnd }) => isEnd);
     return [{ name, isAnyEnd: isAny }];
   });
-  if (quests.length === 0) return null;
-  const words = quests.map(({ name, isAnyEnd }, at) => {
-    const isSaid = at > 0 && quests[at - 1]!.isAnyEnd;
-    return isAnyEnd
-      ? `${isSaid ? "" : "once you complete "}"${name}"`
-      : `after some choices in "${name}"`;
-  });
-  return { text: listed(words, "or"), quests };
+  return quests.length === 0 ? null : { quests };
 }
 function* questsIn(check: Check): Iterable<{ quest: string; isEnd: boolean }> {
   if (check.negated) return;

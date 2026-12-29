@@ -40,11 +40,8 @@
     ...data.rest.flatMap(({ rows }) => rows).filter(isOpened),
   ]);
 
-  const isRegion = $derived(data.type === "Region");
   /** Most of it lies around an outdoor place and not in it. A region leaves what lies at its places to their pages. */
-  const everything = $derived(
-    `${isRegion ? "Elsewhere in" : /^(?:Dungeon|Interior)$/.test(data.type ?? "") ? "Also in" : "Also around"} ${data.name}`,
-  );
+  const everything = $derived(`More in ${data.name}`);
   /** A few people beside the map are rows, because cards need the width of the page. */
   const rowOfCard = ({ line, names = [], ...card }: PlaceCard): Row => {
     const { kind, picture, icon } = card;

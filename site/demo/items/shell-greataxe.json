@@ -75,27 +75,32 @@
           {
             "label": "Critical hit",
             "value": "10%",
-            "note": "2 times the damage"
+            "note": "2x damage",
+            "remark": null
           },
           {
             "label": "Stun chance",
             "value": "30%",
-            "note": "heavy attacks only"
+            "note": "heavy attacks only",
+            "remark": null
           },
           {
             "label": "Stealth attack",
-            "value": "1.5 times the damage",
-            "note": null
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
           },
           {
             "label": "Attack speed",
             "value": "130%",
-            "note": null
+            "note": null,
+            "remark": null
           },
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "once it breaks, it keeps 50% of its damage"
+            "note": "until it breaks, then it does 50% of its damage",
+            "remark": "Once it breaks, it does 50% of its damage."
           }
         ],
         "effects": [],
@@ -210,27 +215,32 @@
           {
             "label": "Critical hit",
             "value": "10%",
-            "note": "2 times the damage"
+            "note": "2x damage",
+            "remark": null
           },
           {
             "label": "Stun chance",
             "value": "30%",
-            "note": "heavy attacks only"
+            "note": "heavy attacks only",
+            "remark": null
           },
           {
             "label": "Stealth attack",
-            "value": "1.5 times the damage",
-            "note": null
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
           },
           {
             "label": "Attack speed",
             "value": "130%",
-            "note": null
+            "note": null,
+            "remark": null
           },
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "once it breaks, it keeps 50% of its damage"
+            "note": "until it breaks, then it does 50% of its damage",
+            "remark": "Once it breaks, it does 50% of its damage."
           }
         ],
         "effects": [
@@ -605,7 +615,7 @@
               "quests": [],
               "people": [],
               "kind": "appears",
-              "text": "Available from 20:00 to 4:00.",
+              "text": "Only there from 20:00 to 4:00.",
               "short": "20:00 to 4:00",
               "hours": "20:00 to 4:00",
               "share": null
@@ -720,11 +730,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "text": "Behind a locked door. You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
               "short": "Behind a locked door (Easy)",
               "of": "door",
               "where": "Behind a locked door",
-              "opens": "You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "opens": "You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -961,27 +971,32 @@
           {
             "label": "Critical hit",
             "value": "10%",
-            "note": "2 times the damage"
+            "note": "2x damage",
+            "remark": null
           },
           {
             "label": "Stun chance",
             "value": "30%",
-            "note": "heavy attacks only"
+            "note": "heavy attacks only",
+            "remark": null
           },
           {
             "label": "Stealth attack",
-            "value": "1.5 times the damage",
-            "note": null
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
           },
           {
             "label": "Attack speed",
             "value": "130%",
-            "note": null
+            "note": null,
+            "remark": null
           },
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "once it breaks, it keeps 50% of its damage"
+            "note": "until it breaks, then it does 50% of its damage",
+            "remark": "Once it breaks, it does 50% of its damage."
           }
         ],
         "effects": [
@@ -1356,7 +1371,7 @@
               "quests": [],
               "people": [],
               "kind": "appears",
-              "text": "Available from 20:00 to 4:00.",
+              "text": "Only there from 20:00 to 4:00.",
               "short": "20:00 to 4:00",
               "hours": "20:00 to 4:00",
               "share": null
@@ -1471,11 +1486,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "text": "Behind a locked door. You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
               "short": "Behind a locked door (Easy)",
               "of": "door",
               "where": "Behind a locked door",
-              "opens": "You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "opens": "You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -1712,27 +1727,32 @@
           {
             "label": "Critical hit",
             "value": "10%",
-            "note": "2 times the damage"
+            "note": "2x damage",
+            "remark": null
           },
           {
             "label": "Stun chance",
             "value": "30%",
-            "note": "heavy attacks only"
+            "note": "heavy attacks only",
+            "remark": null
           },
           {
             "label": "Stealth attack",
-            "value": "1.5 times the damage",
-            "note": null
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
           },
           {
             "label": "Attack speed",
             "value": "130%",
-            "note": null
+            "note": null,
+            "remark": null
           },
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "once it breaks, it keeps 50% of its damage"
+            "note": "until it breaks, then it does 50% of its damage",
+            "remark": "Once it breaks, it does 50% of its damage."
           }
         ],
         "effects": [
@@ -2107,7 +2127,7 @@
               "quests": [],
               "people": [],
               "kind": "appears",
-              "text": "Available from 20:00 to 4:00.",
+              "text": "Only there from 20:00 to 4:00.",
               "short": "20:00 to 4:00",
               "hours": "20:00 to 4:00",
               "share": null
@@ -2222,11 +2242,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "text": "Behind a locked door. You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
               "short": "Behind a locked door (Easy)",
               "of": "door",
               "where": "Behind a locked door",
-              "opens": "You can open the door with Iago's Key or a lockpick (Easy), but that is a crime.",
+              "opens": "You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,

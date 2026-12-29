@@ -30,13 +30,17 @@
   ],
   "needs": [
     {
-      "text": "You need to have completed \"The Missing Teapot\".",
+      "text": "Complete the quest \"The Missing Teapot\" first.",
       "quest": {
         "name": "The Missing Teapot",
         "address": "the-missing-teapot"
       },
       "pages": [],
-      "about": null
+      "about": {
+        "kind": "first",
+        "does": "complete",
+        "isForSome": false
+      }
     }
   ],
   "closes": [],
@@ -319,7 +323,7 @@
     ],
     "glance": [
       {
-        "label": "Starts with",
+        "label": "Quest giver",
         "value": {
           "mark": null,
           "text": "Ferrywoman Plim in Zorbleton",
@@ -356,7 +360,7 @@
         }
       },
       {
-        "label": "Comes after",
+        "label": "Unlocked by",
         "value": {
           "mark": null,
           "text": "\"The Missing Teapot\"",
@@ -399,7 +403,8 @@
               "links": []
             }
           }
-        ]
+        ],
+        "services": []
       },
       {
         "id": "mysterious-end",
@@ -413,7 +418,8 @@
               "links": []
             }
           }
-        ]
+        ],
+        "services": []
       },
       {
         "id": "chaotic-end",
@@ -435,7 +441,8 @@
               "links": []
             }
           }
-        ]
+        ],
+        "services": []
       },
       {
         "id": "crushing-end",
@@ -457,7 +464,8 @@
               "links": []
             }
           }
-        ]
+        ],
+        "services": []
       },
       {
         "id": "violent-end",
@@ -471,7 +479,8 @@
               "links": []
             }
           }
-        ]
+        ],
+        "services": []
       }
     ],
     "shared": [

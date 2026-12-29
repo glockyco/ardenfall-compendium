@@ -13,7 +13,7 @@
   import Pieces from "./Pieces.svelte";
   import Rows from "./Rows.svelte";
   import Sayings from "./Sayings.svelte";
-  import { splitPlace } from "./words.ts";
+  import { capitalized, splitPlace } from "./words.ts";
 
   const { data }: { data: PageData } = $props();
   const MOST = 5;
@@ -31,18 +31,16 @@
     const place = placeAt(chosen);
     return isOne || !place
       ? glance
-      : glance.map((fact) => fact.label === "Level" ? { ...fact, note: splitPlace(place.name).join("") } : fact); // prettier-ignore
+      : glance.map((fact) => fact.label === "Level" ? { ...fact, value: `${typeof fact.value === "string" ? fact.value : textOf(fact.value)} (${splitPlace(place.name).join("")})` } : fact); // prettier-ignore
   };
   /** Each place has two pieces: the word before it and its name. */
   const FEW = 2;
-  /** Which of them a group is about: `The one in Westford`, `Those in Westford and in Eastford` or a number of places. */
-  const whichOf = (
-    { places, isSingle }: (typeof data.drops)[number],
-    isOther: boolean,
-  ): Piece[] => {
+  /** Where a group lives: `In Westford and in Eastford` or a number of places. */
+  const whichOf = ({ places }: (typeof data.drops)[number], isOther: boolean): Piece[] => {
     const count = places.length / 2;
-    if (count <= FEW) return [{ text: isSingle ? "The one " : "Those " }, ...places];
-    return [{ text: `Those in ${count} ${isOther ? "other " : ""}places` }];
+    if (count > FEW) return [{ text: `In ${count} ${isOther ? "other " : ""}places` }];
+    const [before, ...names] = places;
+    return [{ ...before!, text: capitalized(before!.text) }, ...names];
   };
   /** What is dropped at the place that the page shows stands open. */
   const dropsAt = (chosen: string | undefined) => {
@@ -164,7 +162,7 @@
           </ul>
         {/if}
         {#if attacks.length > 0 || data.armor}
-          <More title="All numbers">
+          <More title="Full stats">
             {#if data.armor}<p>{data.armor}</p>{/if}
             <Rows>
               {#each attacks as { name, damage, notes }, at (at)}

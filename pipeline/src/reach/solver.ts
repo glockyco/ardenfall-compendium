@@ -1,3 +1,4 @@
+import type { Gap } from "./away.ts";
 import { type Cut, type Reach, reachable, unavailable, unconfirmed } from "./reach.ts";
 
 /** What has to hold. A fact goes by a key, such as `item brass-key`. */
@@ -27,7 +28,7 @@ export type Reading = "proven" | "possible";
 interface Given {
   readonly holds: (reading: Reading) => boolean;
   /** Why it isn't proven. */
-  readonly gap: () => string;
+  readonly gap: () => Gap | string;
   /** What stands in its way, or null when nothing known does. */
   readonly blockOf: () => Need | null;
 }
@@ -55,7 +56,7 @@ export class Solver {
   readonly #dependents = new Map<string, Rule[]>();
   readonly #given = new Map<string, Given>();
   readonly #known = new Map<string, Known>();
-  readonly #gaps = new Map<string, string | null>();
+  readonly #gaps = new Map<string, Gap | string | null>();
   #open: string[] = [];
   /** Null while facts are still being added. */
   #openings: Set<string> | null = null;
@@ -183,7 +184,7 @@ export class Solver {
   }
 
   /** The first thing on the way that isn't proven. It only looks at facts that came before. */
-  #gapIn(need: Need, before: number): string | null {
+  #gapIn(need: Need, before: number): Gap | string | null {
     switch (need.kind) {
       case "unread":
         return need.gap;

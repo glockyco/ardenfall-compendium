@@ -120,7 +120,11 @@ function questsWith(
     const people = namesIn(story, true);
     const objects = namesIn(story, false);
     if (people.length > 0) {
-      add(quest, `Changes the conversation with ${listed(people.map(called), "or")}.`, people);
+      add(
+        quest,
+        `If you have it with you, you can say something else to ${listed(people.map(called), "or")}.`,
+        people,
+      );
     } else if (objects.length > 0)
       add(quest, `You can use it at ${listed(objects.map(placed), "or")}.`);
   }

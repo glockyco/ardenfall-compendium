@@ -54,7 +54,7 @@ export function offerOf(type: string, { facts, dealers, sources }: Version): Off
   // Of a stolen thing, the best price is no use when only someone else takes it.
   const stolen: Piece[] =
     isStolen && fences.length > 0 && buyers.some(({ buys }) => !buys.takesStolen)
-      ? [{ text: "If you stole it, only " }, ...named(fences, "and"), { text: ` buy${fences.length === 1 ? "s" : ""} it` }] // prettier-ignore
+      ? [{ text: "Only " }, ...named(fences, "and"), { text: ` buy${fences.length === 1 ? "s" : ""} it if it's stolen` }] // prettier-ignore
       : [];
   const stop = { text: "." };
   return {

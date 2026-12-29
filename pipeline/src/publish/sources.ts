@@ -15,6 +15,7 @@ import { CERTAIN, chanceOf, type Drawn } from "./chances.ts";
 import {
   behindDoors,
   containerName,
+  LOCK_LEVELS,
   lockConditions,
   momentCondition,
   offerConditions,
@@ -76,8 +77,6 @@ const exactly = (count: number): Amount => ({
   max: count,
 });
 
-/** In the order of the game, which counts them from 0. */
-export const LOCK_LEVELS = ["Very Easy", "Easy", "Medium", "Hard", "Very Hard"] as const;
 export interface SourceContext {
   readonly loaded: LoadedSnapshot;
   readonly world: World;
@@ -253,8 +252,8 @@ class Finder {
     return [
       {
         kind: "bounty",
-        text: `A kill costs ${cost} bounty if someone sees it.`,
-        short: `${cost} bounty`,
+        text: `If anyone sees the kill, you get a bounty of ${cost}.`,
+        short: `bounty of ${cost}`,
         ...UNNAMED,
       },
     ];
@@ -512,7 +511,7 @@ class Finder {
         conditions.push({
           kind: "learn",
           how: recipe.knownAtStart ? null : how,
-          text: recipe.knownAtStart ? "Recipe known from the start." : `Recipe learned ${how}.`,
+          text: recipe.knownAtStart ? "Recipe known from the start." : `You learn it ${how}.`,
           short: recipe.knownAtStart
             ? "Known from the start"
             : items.length === 0
@@ -621,8 +620,8 @@ class Finder {
     // `ShopContainer` draws them from the stock, and with a new stock it draws again and closes its lock.
     const isLocked = displays.some(({ lock }) => lock !== null && lock.state !== "Unlocked");
     const text =
-      `A few of the goods lie in ${listed(names, "or")} and can be stolen. ` +
-      `New stock changes them${isLocked ? " and closes the lock again" : ""}.`;
+      `You can steal a few of the goods from ${listed(names, "or")}. ` +
+      `Every new stock changes them${isLocked ? ", and then it is locked again" : ""}.`;
     return [{ kind: "display", text, short: "Some on display", ...UNNAMED }];
   }
 
@@ -716,7 +715,7 @@ function row(place: Place | null, finds: readonly Found[], world: World, cast: C
     price: first.price ?? null,
     conditions: [
       ...first.doors,
-      ...(taking ? [takeCondition(taking, owner)] : []),
+      ...(taking ? [takeCondition(taking, owner, from && cast.called(from, page))] : []),
       ...first.conditions,
     ],
     recipe: first.recipe ?? null,

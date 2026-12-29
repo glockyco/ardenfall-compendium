@@ -3,6 +3,7 @@
   import More from "./More.svelte";
   import RowList from "./RowList.svelte";
   import type { Row } from "./rows.ts";
+  import { UNCONFIRMED_HINT } from "./words.ts";
 
   interface Props {
     homes: readonly Row[];
@@ -34,7 +35,9 @@
   </More>
 {/if}
 {#if unsure.length > 0}
-  {#if sure.length > 0}<More title="{unsure.length} unconfirmed">{@render unproven()}</More>
+  {#if sure.length > 0}<More title="{unsure.length} unconfirmed" hint={UNCONFIRMED_HINT}>
+      {@render unproven()}
+    </More>
   {:else}{@render unproven()}{/if}
 {/if}
 

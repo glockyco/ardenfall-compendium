@@ -1,4 +1,9 @@
-import type { PersonDocument, QuestNote } from "../../../../pipeline/src/publish/document.ts";
+import type {
+  PersonDocument,
+  QuestDocument,
+  QuestNote,
+  ServiceFact,
+} from "../../../../pipeline/src/publish/document.ts";
 import { isDemo } from "#lib/build.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { ruleLink } from "./statlinks.ts";
@@ -38,6 +43,23 @@ const bedLine: Piece[] = [
 export const isAfterQuest = ({ price, free }: PersonDocument["services"][number]) =>
   price === 0 && free !== null;
 
+/**
+ * After which endings of a quest someone does something, or no longer does it, such as
+ * `after A Serene End or A Mysterious End in "The Beast"`. A quest without a guide names none.
+ */
+function afterEndings(
+  { name, guide }: Pick<QuestDocument, "name" | "guide">,
+  who: string,
+  service: ServiceFact["service"],
+  isLost: boolean,
+): string {
+  const isIts = (one: ServiceFact) =>
+    one.who === who && one.service === service && one.isLost === isLost;
+  const names = (guide?.endings ?? []).flatMap((one) => (one.services.some(isIts) ? one.name : []));
+  return `after ${names.length > 0 ? and(names, "or") : "some choices"} in "${name}"`;
+}
+const questCalled = (name: string) => [...quests.values()].find((quest) => quest.name === name);
+
 /** What someone no longer does after a quest, once for each thing with all the quests that end it. */
 export function lossesOf({ name, services, sells }: PersonDocument): Piece[][] {
   // The shop itself names the quest after which it closes.
@@ -51,19 +73,18 @@ export function lossesOf({ name, services, sells }: PersonDocument): Piece[][] {
     !services.some((one) => one.kind === about.service && isAfterQuest(one));
   const found = [...quests.values()].flatMap((quest) => {
     const options = quest.steps.flatMap(({ choice }) => choice?.options ?? []);
-    const some = `after some choices in "${quest.name}"`;
-    // The same quest can also bring something good.
-    const other = services.some(({ free }) => free?.quests.some((one) => one.name === quest.name && !one.isAnyEnd)) ? some.replace("some", "other") : some; // prettier-ignore
-    const say = (when: string, notes: readonly QuestNote[]) =>
-      [...new Set(notes.filter(isAbout).map(({ text }) => text))].map((text) => ({
-        when,
-        text,
-        quest: quest.name,
-      }));
+    const say = (when: string | null, notes: readonly QuestNote[]) =>
+      [...new Map(notes.filter(isAbout).map((note) => [note.text, note])).values()].map(
+        ({ text, about }) => ({
+          when: when ?? afterEndings(quest, name, (about as ServiceFact).service, true),
+          text,
+          quest: quest.name,
+        }),
+      );
     return [
       ...say(`once you complete "${quest.name}"`, quest.changes),
       ...say(`if "${quest.name}" fails`, options.flatMap(({ fails, changes }) => (fails ? changes : []))), // prettier-ignore
-      ...say(other, options.flatMap(({ fails, changes }) => (fails ? [] : changes))), // prettier-ignore
+      ...say(null, options.flatMap(({ fails, changes }) => (fails ? [] : changes))), // prettier-ignore
     ];
   });
   return [...Map.groupBy(found, ({ text }) => text)].map(
@@ -75,17 +96,18 @@ export function lossesOf({ name, services, sells }: PersonDocument): Piece[][] {
 export function servicesOf(person: PersonDocument): Service[] {
   const { services, teaches, gender } = person;
   const [faction] = person.groups.flatMap((group) => factionNamed(group) ?? []);
-  const [them, are, trusts] = gender === "Male" ? ["him", "he is", "he trusts"] : gender === "Female" ? ["her", "she is", "she trusts"] : ["them", "they are", "they trust"]; // prettier-ignore
+  const them = gender === "Male" ? "him" : gender === "Female" ? "her" : "them";
   const [They, their, heal, repair] = gender === "Male" ? ["He", "his", "heals", "repairs"] : gender === "Female" ? ["She", "her", "heals", "repairs"] : ["They", "their", "heal", "repair"]; // prettier-ignore
   /** A standing belongs to the faction, and to the person only when they have none. */
   const group = faction?.name ?? them;
   return [
     ...services.map((service): Service => {
       const { kind, price, free, from, upTo } = service;
-      const quests = free?.quests.map(({ name }) => name) ?? [];
+      const names = free?.quests.map((quest) => quest.name) ?? [];
+      const whenFree = and((free?.quests ?? []).map(({ name, isAnyEnd }) => isAnyEnd ? `after you complete "${name}"` : afterEndings(questCalled(name) ?? { name, guide: null }, person.name, kind, false)), "or"); // prettier-ignore
       if (isAfterQuest(service)) {
         const offer = { heal: `${They} ${heal} you`, bed: `You can sleep at ${their} place`, repair: `${They} ${repair} your things` }[kind]; // prettier-ignore
-        const when = withQuests(`${offer} ${free!.text.replace(/^once /, "after ")}.`, quests);
+        const when = withQuests(`${offer} ${whenFree}.`, names);
         return {
           title: { heal: "Free healing", bed: "Free bed", repair: "Free repairs" }[kind],
           brief: `${{ heal: "Heals for free", bed: "Free bed", repair: "Repairs for free" }[kind]} after a quest`,
@@ -97,10 +119,11 @@ export function servicesOf(person: PersonDocument): Service[] {
       /** The page of the faction tells what raises it. */
       const byStanding = (text: string) =>
         linked(text, faction ? [{ name: "reputation", href: faction.href }] : []);
+      const standing = `${from}${upTo === null ? " or better" : upTo === from ? "" : ` to ${upTo}`}`;
       const terms = [
-        ...(from ? [byStanding(`Only if your reputation with ${group} is ${from}${upTo === null ? " or better" : upTo === from ? "" : ` to ${upTo}`}.`)] : []), // prettier-ignore
+        ...(from ? [byStanding(`Only if your reputation with ${group} is ${standing}.`)] : []),
         ...(!from && upTo ? [byStanding(`Not if your reputation with ${group} is better than ${upTo}.`)] : []), // prettier-ignore
-        ...(free ? [withQuests(`Free ${free.text}.`, quests)] : []),
+        ...(free ? [withQuests(`Free ${whenFree}.`, names)] : []),
       ];
       const lines = [
         ...(kind === "bed" ? [bedLine] : []),
@@ -111,21 +134,21 @@ export function servicesOf(person: PersonDocument): Service[] {
       return {
         title: { heal: "Heals you completely", bed: "Rents you a bed", repair: "Repairs your things" }[kind], // prettier-ignore
         // Whoever turns a new character away has no price to name.
-        brief: `${{ heal: "Heals", bed: "Rents a bed", repair: "Repairs" }[kind]}${from ? ` once ${trusts} you` : kind === "repair" || price === null ? "" : price === 0 ? " for free" : ` for ${grouped(price)} ${money}`}${free ? ", free after a quest" : ""}`, // prettier-ignore
+        brief: `${{ heal: "Heals", bed: "Rents a bed", repair: "Repairs" }[kind]}${from ? ` if your reputation is ${standing}` : kind === "repair" || price === null ? "" : price === 0 ? " for free" : ` for ${grouped(price)} ${money}`}${free ? ", free after a quest" : ""}`, // prettier-ignore
         price: isPlain ? grouped(price) : null,
         lines,
         terms,
       };
     }),
     ...teaches.map(({ skill, price, conditions }): Service => {
-      const cost = price === null ? null : `up to ${price} ${money} for each point`;
-      const until = `until you are as good at it as ${are}`;
+      const cost = price === null ? [] : [`Up to ${price} ${money} per point.`];
+      const limit = `${They} can't train you past ${their} own skill.`;
       return {
         title: `Trains ${skill}`,
         brief: `Trains ${skill}`,
         price: null,
         lines: [
-          [{ text: `${capitalized([cost, until].filter(Boolean).join(", "))}.` }],
+          [{ text: [...cost, limit].join(" ") }],
           ...conditions
             .filter(({ kind }) => kind !== "unconfirmed")
             .map((each) => conditionText(each, each.text)),

@@ -53,7 +53,7 @@ describe("what a player does before something changes", () => {
       [{ from: 1, to: 2, port: null }],
     );
     expect(momentOf(isLit, { quests: [rules] })).toBe(
-      'you\'ve done "Fill the lamp with oil" in the quest "Light the Lamp"',
+      'you complete "Fill the lamp with oil" in the quest "Light the Lamp"',
     );
   });
 
@@ -63,7 +63,7 @@ describe("what a player does before something changes", () => {
       momentOf(isLit, {
         quests: [lamp([first, { actions: [light] }], [{ from: 1, to: 2, port }])],
       });
-    const step = 'you\'ve done "Fill the lamp with oil" in the quest "Light the Lamp"';
+    const step = 'you complete "Fill the lamp with oil" in the quest "Light the Lamp"';
     expect(after({ actions: [begins] }, "objective_0")).toBe(step);
     expect(after({ actions: [begins] }, "output")).toBe(step);
     const watches = { trigger: check({ kind: "questState", questPart: part("lamp") }) };
@@ -84,11 +84,11 @@ describe("what a player does before something changes", () => {
         { quest: { kind: "quest", id: "lamp" } },
       );
     expect(momentOf(isLit, { quests: [rules], dialogues: [chat(false)] })).toBe(
-      'you\'ve told Old Wick "Here is a match." in the quest "Light the Lamp"',
+      'you tell Old Wick "Here is a match." in the quest "Light the Lamp"',
     );
     // When every reply leads there, the reply doesn't matter.
     expect(momentOf(isLit, { quests: [rules], dialogues: [chat(true)] })).toBe(
-      'you\'ve talked to Old Wick in the quest "Light the Lamp"',
+      'you talk to Old Wick in the quest "Light the Lamp"',
     );
   });
 
@@ -100,7 +100,7 @@ describe("what a player does before something changes", () => {
       { entry: true, trigger: isLit, actions: [light] },
     ]);
     expect(momentOf(isLit, { quests: [rules] })).toBe(
-      'you\'ve completed or failed the quest "Light the Lamp"',
+      'you complete or fail the quest "Light the Lamp"',
     );
   });
 
@@ -132,7 +132,7 @@ describe("what a player does before something changes", () => {
     );
     const rules = lamp([{ trigger: check(happens), actions: [light] }]);
     expect(momentOf(isLit, { quests: [rules], dialogues: [chat] })).toBe(
-      'you\'ve chosen "Untie" when talking to Old Wick in the quest "Light the Lamp"',
+      'you choose "Untie" when talking to Old Wick in the quest "Light the Lamp"',
     );
   });
 

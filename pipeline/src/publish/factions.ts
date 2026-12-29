@@ -206,6 +206,7 @@ class FactionPublisher {
         quests: [],
         brief: null,
         text: "Its people tell you rumors.",
+        only: "Its people only tell you rumors",
         without: "Its people no longer tell you rumors.",
       };
     const page = this.#pageOf(speakers);
@@ -218,6 +219,7 @@ class FactionPublisher {
           ...none,
           brief: "a shop",
           text: `${name} sells to you.`,
+          only: `${name} only sells to you`,
           without: `${name} no longer sells to you.`,
         };
       case "repair":
@@ -225,6 +227,7 @@ class FactionPublisher {
           ...none,
           brief: "repairs",
           text: `${name} repairs your things.`,
+          only: `${name} only repairs your things`,
           without: `${name} no longer repairs your things.`,
         };
       case "passTime": {
@@ -233,12 +236,12 @@ class FactionPublisher {
         // It comes with a quest and with no standing.
         if (price === 0 && free) return null;
         const cost = price ? ` for ${grouped(price)} ${this.#wording.currency()}` : "";
-        const isFree = free ? ` It's free ${free.text}.` : "";
+        const isFree = free ? ", and for free after some quests" : "";
         return {
           ...none,
-          quests: free?.quests.map((quest) => quest.name) ?? [],
           brief: "a bed for the night",
-          text: `${name} rents you a bed for the night${cost}.${isFree}`,
+          text: `${name} rents you a bed for the night${cost}${isFree}.`,
+          only: `${name} only rents you a bed`,
           without: `${name} no longer rents you a bed.`,
         };
       }
@@ -260,6 +263,7 @@ class FactionPublisher {
           item: { name: version.name, address: document.address },
           brief,
           text: `${name} ${verb} you ${what}${cost}`,
+          only: `${name} only ${verb} you ${what}`,
           without: `${name} keeps the ${version.name}.`,
         };
       }
@@ -273,8 +277,9 @@ class FactionPublisher {
     const named = isQuest ? this.items.context.world.questName(quest) : null;
     if (page === null || lineOf(reply.text) === null || named === null) return null;
     // What to say would give the quest away, and the game marks the reply when the time comes.
-    const words = `${page.name} lets your reputation count in the quest "${named}".`;
-    return { page, item: null, quests: [named], brief: null, text: words, without: words };
+    const words = `${page.name} gives you another option in the quest "${named}".`;
+    const only = `${page.name} only gives you another option in the quest "${named}"`;
+    return { page, item: null, quests: [named], brief: null, text: words, without: words, only };
   }
 
   #told({ speakers }: Story, question: string): What | null {
@@ -286,6 +291,7 @@ class FactionPublisher {
       quests: [],
       brief: null,
       text: `${page.name} answers your question "${question}"`,
+      only: `${page.name} only answers your question "${question}"`,
       without: `${page.name} doesn't answer your question "${question}"`,
     };
   }

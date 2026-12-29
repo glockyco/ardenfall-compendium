@@ -7,7 +7,8 @@ const place: Place = { name: "Old Well", address: "old-well", region: null, entr
 const doubt: Condition = {
   kind: "unconfirmed",
   text: "It lies under water.",
-  short: "Unconfirmed",
+  short: "Under water",
+  about: "way",
   ...UNNAMED,
 };
 const source = (kind: Source["kind"]): Source => ({

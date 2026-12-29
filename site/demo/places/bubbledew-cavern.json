@@ -566,7 +566,7 @@
           "quests": [],
           "people": [],
           "kind": "appears",
-          "text": "Available from 20:00 to 4:00.",
+          "text": "Only there from 20:00 to 4:00.",
           "short": "20:00 to 4:00",
           "hours": "20:00 to 4:00",
           "share": null
@@ -736,10 +736,13 @@
           "quests": [],
           "people": [],
           "isInPockets": false,
+          "isInPocketsUnworn": false,
           "isWorn": false,
+          "who": "an Alpha Lyken",
           "kind": "take",
-          "text": "Dropped when killed.",
-          "short": "When killed"
+          "text": "Take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
         }
       ],
       "more": 0,
@@ -1082,7 +1085,7 @@
           "quests": [],
           "people": [],
           "kind": "appears",
-          "text": "Available from 20:00 to 4:00.",
+          "text": "Only there from 20:00 to 4:00.",
           "short": "20:00 to 4:00",
           "hours": "20:00 to 4:00",
           "share": null

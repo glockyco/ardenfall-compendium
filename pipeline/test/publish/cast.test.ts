@@ -155,11 +155,9 @@ describe("creatures", () => {
         spawners: [bringing("a", "young", 1), bringing("b", "old", 4)],
       }).armor;
     expect(page(0, 0)).toBeNull();
-    expect(page(12, 0)).toBe(
-      "Weapon hits of 12 damage lose half to its defense. Stronger ones lose less.",
-    );
+    expect(page(12, 0)).toBe("Its armor halves weapon hits of 12 damage. Stronger hits lose less.");
     expect(page(12, 5, 20)).toBe(
-      "Weapon hits of 12 to 20 damage and spells of 5 damage lose half to its defense, depending on its level. Stronger ones lose less.",
+      "Its armor halves weapon hits of 12 to 20 damage and spells of 5 damage, depending on its level. Stronger hits lose less.",
     );
   });
 
@@ -797,7 +795,7 @@ describe("someone whom a quest moves", () => {
 
   test("sells at the first spot when the trade doesn't wait for it", () => {
     expect(shopsIn(null)).toEqual([["Westford", []]]);
-    expect(shopsIn(hasTalked)).toEqual([["Westford", ["Once you've talked to Trader Bo."]]]);
+    expect(shopsIn(hasTalked)).toEqual([["Westford", ["Once you talk to Trader Bo."]]]);
   });
 });
 
@@ -1032,7 +1030,7 @@ describe("someone whom a quest puts somewhere when the game creates it", () => {
       }),
     ],
   });
-  const LATER = 'Not there until the quest "The Long Night" is over.';
+  const LATER = 'Appears after the quest "The Long Night" is over.';
   const shops = (site: ReturnType<typeof publishedSite>) =>
     site.places.documents.flatMap(({ name, shops: own }) =>
       own.map(({ conditions }) => [name, ...conditions.map(({ text }) => text)]),
@@ -1045,7 +1043,7 @@ describe("someone whom a quest puts somewhere when the game creates it", () => {
       page?.places.map(({ place, conditions }) => [place.name, conditions.map(({ text }) => text)]),
     ).toEqual([["Westford", [LATER]]]);
     expect(textOfOpening(page!.opening)).toBe(
-      'Trader Bo sells miscellaneous items in Westford, but not until the quest "The Long Night" is over.',
+      'Trader Bo sells miscellaneous items in Westford, but only after the quest "The Long Night" is over.',
     );
     expect(shops(site)).toEqual([["Westford", LATER]]);
     const sources = site.items.documents.flatMap(({ versions }) => versions[0]?.sources ?? []);

@@ -108,10 +108,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
+              "isInPocketsUnworn": false,
               "isWorn": true,
+              "who": "Hermit Yogek",
               "kind": "kill",
-              "text": "Hermit Yogek wears it, and you can take it from his body if you kill him.",
-              "short": "Only by killing"
+              "text": "Hermit Yogek wears it. Kill him and take it from his body.",
+              "also": "You can also kill him and take it from his body.",
+              "short": "Kill them"
             }
           ],
           "recipe": null

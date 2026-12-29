@@ -314,7 +314,8 @@
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "about": "distance"
         }
       ]
     }
@@ -463,12 +464,13 @@
       "conditions": [
         {
           "kind": "unconfirmed",
-          "text": "The way to this part is unconfirmed.",
+          "text": "You may not be able to get here.",
           "short": "Unconfirmed",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "about": "way"
         }
       ],
       "more": 0,
@@ -524,12 +526,13 @@
       "conditions": [
         {
           "kind": "unconfirmed",
-          "text": "The way to this part is unconfirmed.",
+          "text": "You may not be able to get here.",
           "short": "Unconfirmed",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "about": "way"
         }
       ],
       "more": 0,
@@ -558,12 +561,13 @@
       "conditions": [
         {
           "kind": "unconfirmed",
-          "text": "The way to this part is unconfirmed.",
+          "text": "You may not be able to get here.",
           "short": "Unconfirmed",
           "items": [],
           "factions": [],
           "quests": [],
-          "people": []
+          "people": [],
+          "about": "way"
         }
       ]
     },

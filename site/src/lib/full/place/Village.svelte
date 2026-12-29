@@ -69,9 +69,8 @@
           <Part level="h3" title="Pickpocketing">
             {#if data.fine}
               <p>
-                Crouch behind someone to pickpocket them. A failed attempt gives you {data.fine
-                  .least} to
-                {data.fine.most} bounty, depending on the value of the thing.
+                Crouch behind someone to pickpocket them. If you fail, you get a bounty of
+                {data.fine.least} to {data.fine.most}, depending on the value of the thing.
               </p>
             {/if}
             <SpotRows rows={pockets} {shows} />
@@ -79,8 +78,8 @@
           </Part>
           <Part level="h3" title="Clothes and weapons">
             <p>
-              You have to kill someone to take these. That gives you {data.killing} bounty if anyone sees
-              it.
+              You only get these by killing someone. If anyone sees you, you get a bounty of
+              {data.killing}.
             </p>
             <SpotRows rows={data.worn} {shows} />
           </Part>

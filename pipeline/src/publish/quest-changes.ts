@@ -152,6 +152,7 @@ export class ChangeReader {
           return [`${about.who} doesn't attack you`];
         case "prices":
         case "death":
+        case "first":
           return [];
       }
     });

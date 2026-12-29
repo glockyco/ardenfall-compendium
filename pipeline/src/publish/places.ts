@@ -368,7 +368,7 @@ class PlacePublisher {
       conditions.push({
         kind: "theft",
         text: `Opening this lock is a crime${hasKey ? ", even with the key" : ""}.`,
-        short: "Opening is a crime",
+        short: "Crime",
         ...UNNAMED,
       });
     }
@@ -700,7 +700,7 @@ function reasonOf(reach: Reach): string {
       throw new Error(`No page shows something that a player can reach. ${proof}`);
     },
     unavailable: (cut) => `cut off. ${cut.reason}`,
-    unconfirmed: (gap) => `unconfirmed. ${gap}`,
+    unconfirmed: ({ text }) => `unconfirmed. ${text}`,
   });
 }
 

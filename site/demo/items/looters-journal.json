@@ -136,10 +136,13 @@
               "quests": [],
               "people": [],
               "isInPockets": true,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "the Wounded Looter",
               "kind": "take",
               "text": "You can pickpocket it from him, or take it from his body if you kill him.",
-              "short": "Pickpocket or kill"
+              "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+              "short": "Pickpocket or kill them"
             }
           ],
           "recipe": null

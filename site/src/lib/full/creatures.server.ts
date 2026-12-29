@@ -25,7 +25,7 @@ import type { Row } from "./rows.ts";
 import { stillOf } from "#lib/map/still.ts";
 import { ringOf } from "#lib/map/reach.ts";
 import { odds, shareOf, thereOf, told } from "./sources.ts";
-import { and, capitalized, splitPlace } from "./words.ts";
+import { and, capitalized, span, splitPlace } from "./words.ts";
 import { conditionText } from "./named.server.ts";
 import { wayOf } from "./ways.server.ts";
 import { placePath } from "./placelinks.ts";
@@ -52,7 +52,7 @@ export const levelsOf = ({ places, forms }: CreatureDocument) => {
 };
 export const levelText = (creature: CreatureDocument) => {
   const { from, to } = levelsOf(creature);
-  return from === to ? `${from}` : `${from} to ${to}`;
+  return span(from, to);
 };
 const healthText = (creature: CreatureDocument) =>
   range(formsOf(creature).map(({ health }) => health));
@@ -275,27 +275,42 @@ function attacksOf(creature: CreatureDocument): Attack[] {
         ...(same.every(({ block }) => block === "everybody") ? ["block"] : []),
         ...(same.every(({ canParry }) => canParry) ? ["parry"] : []),
       ];
+      const does = first.applies.map(({ effect, seconds }) => {
+        const all = same.flatMap(({ applies }) => applies.filter((each) => each.effect === effect).map((each) => each.seconds ?? 0)); // prettier-ignore
+        return `${DOES[effect] ?? `gives you ${effect}`}${seconds ? ` for ${range(all)} s` : ""}`;
+      });
       const notes = [
         ...(heads.length > 0 ? [`${range(heads)} if it hits your head`] : []),
-        ...(volleyOf(same) ? [volleyOf(same)!.text] : []),
-        ...(hits > 1 ? [`up to ${hits} hits in a row`] : []),
-        ...(reach > 0 ? [`${first.kind === "Waking" || first.kind === "Area" ? "within" : "up to"} ${whole(reach)} m`] : []),
-        ...first.applies.map(({ effect, seconds }) => `${effect}${seconds ? ` for ${range(same.flatMap(({ applies }) => applies.filter((each) => each.effect === effect).map((each) => each.seconds ?? 0)))} s` : ""}`),
+        ...(volleyOf(same) ? [capitalized(volleyOf(same)!.text)] : []),
+        ...(hits > 1 ? [`Up to ${hits} hits in a row`] : []),
+        ...(reach > 0 ? [first.kind === "Waking" || first.kind === "Area" ? `Hits everyone within ${whole(reach)} m` : `Range ${whole(reach)} m`] : []),
+        ...(does.length > 0 ? [capitalized(and(does))] : []),
         ...(damages.length === 0
-          ? ["no damage"]
+          ? ["No damage"]
           : first.kind === "Waking"
           ? []
           : stops.length > 0
-            ? [`you can ${and(stops, "or")} it`]
-            : ["you can't block it"]),
+            ? [`You can ${and(stops, "or")} it`]
+            : ["Can't be blocked"]),
       ]; // prettier-ignore
       return {
         name: NAMES[first.kind],
         damage: damages.length > 0 ? `${range(damages)}${first.damageType ? ` ${first.damageType}` : ""}` : null, // prettier-ignore
-        notes: capitalized(notes.join(", ")),
+        notes: `${notes.join(". ")}.`,
       };
     });
 }
+/** What an effect of the game does to a player, where its name isn't something that one gets. */
+const DOES: Partial<Record<string, string>> = {
+  Blind: "blinds you",
+  "Collapse Levitation": "ends your Levitation",
+  Fire: "burns you",
+  "Mana Drain": "drains your Mana",
+  Pull: "pulls you",
+  Shock: "shocks you",
+  Stunned: "stuns you",
+  Wet: "makes you wet",
+};
 const NAMES: Record<AttackRow["kind"], string> = {
   Melee: "Strike",
   Ranged: "Shot",
@@ -352,7 +367,6 @@ export function dropsAt({ drops, dropsAt: all }: CreatureDocument, place: PlaceL
 interface DropGroup {
   places: Piece[];
   /** Whether only a single one lives there. */
-  isSingle: boolean;
   drops: Drop[];
 }
 
@@ -425,14 +439,14 @@ export function homesOf(
       const isHere = spots[0]?.map === "world" || own.some(({ inside }) => inside);
       const doubt = reasonOf(conditions);
       const way = wayOf(conditions);
-      const levels = level.from === level.to ? `${level.from}` : `${level.from} to ${level.to}`;
+      const levels = span(level.from, level.to);
       const there = thereOf([{ chance, conditions }]);
       return {
         id: `home-${at}`,
         kind,
         name: place.name,
         href: placePath(place),
-        ...(top > 1 ? { many: count === top ? `${top}` : `${count} to ${top}` } : {}),
+        ...(top > 1 ? { many: span(count, top) } : {}),
         lines: [
           ...(kind === "creatures" && said.length === 0 ? [[{ text: `Level ${levels}` }]] : []),
           ...said,
@@ -559,7 +573,6 @@ export function creatureAt(address: string) {
   const groups = Map.groupBy(sure.length > 0 ? sure : creature.places, ({ place }) => JSON.stringify(dropsAt(creature, place))); // prettier-ignore
   const drops = [...groups].map(([own, here]): DropGroup => ({
     places: linksTo(here),
-    isSingle: here.length === 1 && here[0]!.most === 1,
     drops: JSON.parse(own) as Drop[],
   }));
   const { cutout: figure, ...others } = photosOf("creature", address);
@@ -584,7 +597,8 @@ export function creatureAt(address: string) {
     drops,
     quests: questPartsAt(`/creatures/${address}`, new Set()),
     homes,
-    circles: does === "stands" && sees !== null ? "The circle is how far it sees." : undefined,
+    circles:
+      does === "stands" && sees !== null ? "The circle shows how far it can see." : undefined,
     still: stillOf(worldMap, pointsOf(homes)),
     insides: insidesOf(homes),
     worldMap: worldMapOf("creatures", creature.name, creature.places),

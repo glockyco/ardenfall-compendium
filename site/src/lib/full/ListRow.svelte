@@ -258,7 +258,8 @@
   }
   .chance {
     display: grid;
-    grid-template-columns: minmax(min-content, 1fr) auto;
+    /* A long unit wraps before the name does. */
+    grid-template-columns: minmax(min-content, 1fr) fit-content(50%);
   }
   .find {
     display: grid;

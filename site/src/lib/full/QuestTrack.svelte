@@ -42,7 +42,8 @@
   const isOther = (own: readonly string[]) =>
     ending !== undefined && own.length > 0 && !own.includes(ending);
   const heading = $derived(isInner ? "h4" : "h3");
-  const COUNTS = ["", "", "both", "all three", "all four", "all five", "all six"];
+  const NUMBERS = ["", "", "two", "three", "four", "five", "six"];
+  const COUNTS = NUMBERS.map((count) => (count === "two" ? "Both" : `All ${count}`));
   /** A branch to one ending has its color. The others get one as soon as the reader has chosen. */
   const edgeOf = (own: readonly string[]) =>
     toneOf(
@@ -211,7 +212,10 @@
         {#if isOther(own)}
           {#if part}<p class="folded">{@render mark(part)}{part.name}</p>{/if}
         {:else if kind === "join"}
-          <p class="flag">Same for {COUNTS[own.length]} again</p>
+          <p class="flag">
+            {own.length < endings.length ? `These ${NUMBERS[own.length]}` : COUNTS[own.length]} endings
+            continue here
+          </p>
         {:else if part}
           {#if isNamed}<p class="only">Only for {@render chips(own)}</p>{/if}
           {#if kind === "step" && part.below === "decision"}

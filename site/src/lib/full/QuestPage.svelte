@@ -121,7 +121,7 @@
     </More>
   {/if}
   {#if data.leadsTo.length > 0}
-    <Part id="leads-to" title="Leads to">
+    <Part id="leads-to" title="Unlocks">
       <Rows>
         {#each data.leadsTo as { name, href, lines } (href)}<ListRow {name} {href} {lines} />{/each}
       </Rows>

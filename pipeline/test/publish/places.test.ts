@@ -129,7 +129,7 @@ describe("a ride", () => {
       [edge(1, 3, "rich"), edge(1, 2, "else"), edge(2, 3, "ask")],
     );
     expect(ride?.unconfirmed).toBeNull();
-    expect(ride?.conditions).toMatchObject([{ text: "Needs 500 Pennies that you keep or Aim 8." }]);
+    expect(ride?.conditions).toMatchObject([{ text: "Needs 500 Pennies with you or Aim 8." }]);
   });
 
   test("that nobody can get says so", () => {
@@ -158,7 +158,7 @@ describe("doors", () => {
       [
         1,
         [
-          "Locked. Opens with Brass Key or a lockpick (Hard). Opens from the inside.",
+          "Locked. Opens with Brass Key or a lockpick (Hard), or from the inside.",
           "Opening this lock is a crime, even with the key.",
         ],
       ],
@@ -280,7 +280,7 @@ describe("who is here", () => {
       { name: "Imp", count: 2, most: 3, chance: { kind: "certain" }, level: { from: 1, to: 1 } },
     ]);
     expect(texts(creatures[0] ?? { conditions: [] })[0]).toBe(
-      'Not there until the quest "War" has started.',
+      'Appears after the quest "War" has started.',
     );
   });
 
@@ -454,7 +454,7 @@ test("every row is on a page or has a reason", () => {
     expect(shown + [...leftOut.values()].flat().length).toBe(total);
   }
   expect([...(coverage.get("containers")?.leftOut ?? [])]).toEqual([
-    ["unconfirmed. The way in is unconfirmed.", ["b"]],
+    ["unconfirmed. You may not be able to get in.", ["b"]],
   ]);
   expect(coverage.get("shops")?.shown).toBe(0);
   expect([...(coverage.get("quests")?.leftOut.values() ?? [])]).toEqual([["q"], ["off"]]);
@@ -508,9 +508,9 @@ describe("things that come and go with the hours", () => {
   const chest = [{ kind: "container" as const, id: "chest" }];
 
   test("a page names the hours and doesn't call it later", () => {
-    expect(chestWith({ turnsOn: chest })).toEqual(["Available from 6:00 to 18:30."]);
-    expect(chestWith({ turnsOn: chest }, true)).toEqual(["Available from 18:30 to 6:00."]);
-    expect(chestWith({ turnsOff: chest })).toEqual(["Available from 18:30 to 6:00."]);
+    expect(chestWith({ turnsOn: chest })).toEqual(["Only there from 6:00 to 18:30."]);
+    expect(chestWith({ turnsOn: chest }, true)).toEqual(["Only there from 18:30 to 6:00."]);
+    expect(chestWith({ turnsOff: chest })).toEqual(["Only there from 18:30 to 6:00."]);
   });
 });
 

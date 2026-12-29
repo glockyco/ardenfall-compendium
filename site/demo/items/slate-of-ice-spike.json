@@ -10,7 +10,7 @@
     "tint": "#72cfffff"
   },
   "easiest": {
-    "text": "Hiamo sells it for 62 Diyuul in Bisawa, but only has it about 53% of the time.",
+    "text": "Hiamo sells it for 62 Diyuul in Bisawa, with a 53% chance to be in stock.",
     "version": null,
     "kind": "shop",
     "page": {
@@ -215,7 +215,7 @@
               "quests": [],
               "people": [],
               "kind": "appears",
-              "text": "Available from 20:00 to 4:00.",
+              "text": "Only there from 20:00 to 4:00.",
               "short": "20:00 to 4:00",
               "hours": "20:00 to 4:00",
               "share": null
@@ -444,7 +444,7 @@
               "quests": [],
               "people": [],
               "kind": "appears",
-              "text": "Available from 20:00 to 4:00.",
+              "text": "Only there from 20:00 to 4:00.",
               "short": "20:00 to 4:00",
               "hours": "20:00 to 4:00",
               "share": null

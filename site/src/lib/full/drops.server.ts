@@ -1,7 +1,7 @@
 import type { Range, Source } from "../../../../pipeline/src/publish/document.ts";
 import { creatures, items } from "./documents.server.ts";
 import { confirmed, isSteady, isUnconfirmed } from "./sources.ts";
-import { and, atPlace, several, splitPlace } from "./words.ts";
+import { and, atPlace, several, span, splitPlace } from "./words.ts";
 
 /** Whether a creature leaves an item: every one of them, those in some places, or some without a pattern. */
 type Dropped = "every" | "some" | { places: string[]; of: number };
@@ -26,8 +26,7 @@ function droppedBy(address: string, name: string): Dropped | null {
   return homes.size > 0 && isEvery ? "every" : "some";
 }
 
-export const amountIn = ({ from, to }: Range) =>
-  to > 1 ? (from === to ? `${from}` : `${from} to ${to}`) : "it";
+export const amountIn = ({ from, to }: Range) => (to > 1 ? span(from, to) : "it");
 /**
  * The same for a creature that leaves it only in some places, and for one of these: how the sentence starts and ends
  * around the name of the place. Null for one that leaves it everywhere or by chance.

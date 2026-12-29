@@ -731,10 +731,13 @@
           "quests": [],
           "people": [],
           "isInPockets": false,
+          "isInPocketsUnworn": false,
           "isWorn": true,
+          "who": "Gekki",
           "kind": "kill",
-          "text": "Gekki wears it, and you can take it from his body if you kill him.",
-          "short": "Only by killing"
+          "text": "Gekki wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
         }
       ]
     },
@@ -761,10 +764,13 @@
           "quests": [],
           "people": [],
           "isInPockets": true,
+          "isInPocketsUnworn": false,
           "isWorn": false,
+          "who": "Gekki",
           "kind": "take",
           "text": "You can pickpocket it from him, or take it from his body if you kill him.",
-          "short": "Pickpocket or kill"
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
         }
       ]
     },
@@ -791,10 +797,13 @@
           "quests": [],
           "people": [],
           "isInPockets": false,
+          "isInPocketsUnworn": false,
           "isWorn": true,
+          "who": "Gekki",
           "kind": "kill",
-          "text": "Gekki wears it, and you can take it from his body if you kill him.",
-          "short": "Only by killing"
+          "text": "Gekki wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
         }
       ]
     },
@@ -821,10 +830,13 @@
           "quests": [],
           "people": [],
           "isInPockets": false,
+          "isInPocketsUnworn": false,
           "isWorn": true,
+          "who": "Gekki",
           "kind": "kill",
-          "text": "Gekki wears it, and you can take it from his body if you kill him.",
-          "short": "Only by killing"
+          "text": "Gekki wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
         }
       ]
     }

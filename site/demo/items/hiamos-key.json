@@ -108,15 +108,18 @@
               "quests": [],
               "people": [],
               "isInPockets": true,
+              "isInPocketsUnworn": false,
               "isWorn": false,
+              "who": "Hiamo",
               "kind": "take",
               "text": "You can pickpocket it from her, or take it from her body if you kill her.",
-              "short": "Pickpocket or kill"
+              "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+              "short": "Pickpocket or kill them"
             },
             {
               "kind": "bounty",
-              "text": "A kill costs 1,000 bounty if someone sees it.",
-              "short": "1,000 bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
               "items": [],
               "factions": [],
               "quests": [],

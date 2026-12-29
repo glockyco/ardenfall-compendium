@@ -79,12 +79,12 @@ describe("what someone does for a player in a conversation", () => {
   });
 
   test.each([
-    ["any end", over, 'once you complete "The Long Night"'],
-    ["what a player chose", variable, 'after some choices in "The Long Night"'],
-  ])("it is free after %s", (_, condition, free) => {
+    ["any end", over, true],
+    ["what a player chose", variable, false],
+  ])("it is free after %s", (_, condition, isAnyEnd) => {
     const nodes = [branch(condition), heals, pays(10), heals];
     const edges = [edge(1, 2, "yes"), edge(1, 3, "no"), edge(3, 4, "pay")];
-    expect(served(nodes, edges)).toMatchObject([{ kind: "heal", price: 10, free: { text: free } }]);
+    expect(served(nodes, edges)).toMatchObject([{ kind: "heal", price: 10, free: { quests: [{ name: "The Long Night", isAnyEnd }] } }]); // prettier-ignore
   });
 
   test("only for friends", () => {
@@ -146,7 +146,6 @@ describe("what someone does for a player in a conversation", () => {
           kind: "bed",
           price: 0,
           free: {
-            text: 'once you complete "The Long Night"',
             quests: [{ name: "The Long Night", isAnyEnd: true }],
           },
           from: null,

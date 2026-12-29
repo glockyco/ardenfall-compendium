@@ -15,7 +15,7 @@ import { whoseBody } from "../../../../pipeline/src/publish/nameless.ts";
 import { needWords } from "../../../../pipeline/src/publish/need-words.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { withArticle } from "../../../../pipeline/src/publish/text.ts";
-import { and, atPlace, capitalized, isPlain, lower, one, several } from "./words.ts";
+import { and, atPlace, capitalized, isPlain, lower, one, several, span } from "./words.ts";
 
 export type { Source, Version } from "../../../../pipeline/src/publish/document.ts";
 
@@ -125,16 +125,17 @@ export function waysOf(sources: readonly Source[]): WayGroup[] {
     .toSorted((a, b) => Number(b.rows.includes(first!)) - Number(a.rows.includes(first!)));
 }
 
+/** What is rarer than that would round to nothing. */
+const LEAST = 0.005;
 /** A share as a player reads it. The site never says "1 in 33". */
 export function odds(share: number): string {
   // Only what would round to all or nothing gets words, so that two chances of 1% add up to 2% for a reader too.
   if (share >= 0.995) return "over 99%";
-  if (share < 0.005) return "under 1%";
+  if (share < LEAST) return "under 1%";
   return `${Math.round(share * 100)}%`;
 }
 
-/** `2 to 3`, or one number when both are the same. */
-export const range = ({ from, to }: Range) => (from === to ? `${from}` : `${from} to ${to}`);
+export const range = ({ from, to }: Range) => span(from, to);
 /** How often it gives the item, from 0 to 1. */
 export const shareOf = ({ chance }: Pick<Source, "chance">) =>
   chance.kind === "certain" ? 1 : chance.any;
@@ -145,11 +146,17 @@ function each({ from, to }: Range): string {
   return worst === best ? best : `${worst} to ${best}`;
 }
 
-/** How often something is there. Null for what always is, and where a condition says on how many days. */
-export function thereOf(rows: readonly Pick<Source, "chance" | "conditions">[]): string | null {
+/**
+ * How often something is there. Null for what always is, and where a condition says on how many days. The map says it
+ * at the spot, so there it is `here`.
+ */
+export function thereOf(
+  rows: readonly Pick<Source, "chance" | "conditions">[],
+  where: "there" | "here" = "there",
+): string | null {
   if (rows.some((row) => row.chance.kind === "certain" || drawn(row))) return null;
   const none = rows.reduce((left, { chance }) => left * (chance.kind === "certain" ? 0 : 1 - chance.any), 1); // prettier-ignore
-  return `There ${odds(1 - none)} of the time.`;
+  return `${capitalized(odds(1 - none))} chance to be ${where}.`;
 }
 
 /** What a merchant has every day, over the goods and in a row. */
@@ -162,22 +169,22 @@ type Stock = Pick<Source, "chance" | "conditions">;
 const drawn = ({ conditions }: Pick<Source, "conditions">) =>
   conditions.find(({ kind }) => kind === "appears");
 /**
- * On how many days a player finds it on sale, with the days on which a merchant isn't there. Nothing when it is there
+ * How likely a player finds it on sale, with the days on which a merchant isn't there. Nothing when it is there
  * as long as its shop is, which isn't always.
  */
 export function stockOf({ chance, conditions }: Stock): string | null {
-  if (chance.kind !== "certain") return `In stock on ${odds(chance.any)} of days`;
+  if (chance.kind !== "certain") return `${capitalized(odds(chance.any))} chance to be in stock`;
   return conditions.some(({ kind }) => kind === "stock") ? ALWAYS : null;
 }
 
-/** `a 4% chance`, `an 8% chance` or `a chance of under 1%`. */
-const chanceOf = (share: string) =>
-  /^\d/.test(share)
-    ? `${/^(?:8|11%|18%)/.test(share) ? "an" : "a"} ${share} chance`
-    : `a chance of ${share}`;
+/** `a 4% chance`, `an 8% chance` or `less than a 1% chance`, for a share as `odds` tells it. */
+export const chanceOf = (share: string) =>
+  share.startsWith("under")
+    ? "less than a 1% chance"
+    : `${/^(?:8|11%|18%|over)/.test(share) ? "an" : "a"} ${share} chance`;
 /** What all of them give together, for a row that has the chance of one. `where` can leave out some, such as a theft. */
 export const togetherOf = (share: number, where = "") =>
-  `You have ${chanceOf(odds(share))} if you search all of them${where}.`;
+  `${share < LEAST ? "Less than a 1%" : capitalized(odds(share))} ${TOGETHER}${where}.`;
 
 /** The value of a row and what the reader has to know to read it right. */
 export function worth(source: Source): { value: string; note: string | null } {
@@ -205,7 +212,7 @@ export const amountHere = ({
     : amount;
 
 /** The chance that at least one of several has it. */
-export const TOGETHER = "chance together";
+export const TOGETHER = "chance in all of them together";
 /** What stands beside the place in a row: how many there are, the price or the chance. */
 export function valueOf(source: Source): { many?: string; value?: string; unit?: string } {
   const { chance, kind, price, count, amount } = source;
@@ -321,8 +328,8 @@ export const isSomeone = ({ kind, from }: Pick<Source, "kind" | "from">) =>
 const goalOf = (source: Source) =>
   isSomeone(source) ? source.from! : (placeKey(source) ?? giver(source));
 /**
- * What a row with a single way to one version leaves out, such as `3 more versions, 4 more ways`. The ways are those to
- * the same version. Null when nothing is left out. `called` is the word for one of the others, and `names` are what
+ * What a row with a single way to one version leaves out, such as `3 more versions, 4 more places to get it`. The places are those
+ * of the same version. Null when nothing is left out. `called` is the word for one of the others, and `names` are what
  * they are called where a line has room for that.
  */
 export function leftOut(
@@ -331,11 +338,11 @@ export function leftOut(
   { called = "version", names = [] }: { called?: string; names?: readonly string[] } = {},
 ): string | null {
   const found = others.filter(({ sources }) => confirmed(sources).length > 0).length;
-  const more = (count: number, word: string) =>
-    count > 0 ? [`${count} more ${word}${count === 1 ? "" : "s"}`] : [];
+  const more = (count: number, word: string, after = "") =>
+    count > 0 ? [`${count} more ${word}${count === 1 ? "" : "s"}${after}`] : [];
   const ways = new Set(confirmed(version.sources).map(goalOf)).size;
   const besides = names.length > 0 ? [`Also ${and(names)}`] : more(found, called);
-  return [...besides, ...more(ways - 1, "way")].join(", ") || null;
+  return [...besides, ...more(ways - 1, "place", " to get it")].join(", ") || null;
 }
 
 /** The part of an address that opens a version, such as `greater`. */
@@ -365,19 +372,23 @@ export function easiestVersion({
 
 /**
  * The first source in a few words: who has it, where, and what it takes. `version` stands behind it where a list or the
- * search shows it for an item with several.
+ * search shows it for an item with several. `isInside` is for a line in which something stands before it.
  */
-export function easiest(sources: readonly Source[], version: string | null = null): string {
+export function easiest(
+  sources: readonly Source[],
+  version: string | null = null,
+  isInside = false,
+): string {
   const [source] = sources;
   if (!source) return "No known source";
-  const way = source.recipe ? `${source.recipe.craft} recipe` : wayOf(source, sources);
+  const way = source.recipe
+    ? `${source.recipe.craft} recipe`
+    : wayOf(source, sources, isInside ? lower : (verb) => verb);
   return version === null ? way : `${way} (${version})`;
 }
-/** A way where something stands before it. Names keep their capitals. */
-export const inside = (way: string) => way.replace(/^Only by/, "only by");
 /** Of the containers of a place the most common kinds stand by name. */
 const KINDS = 2;
-/** What a player searches, such as `in 6 crates and 2 barrels` or `on the Elf Skeleton`. The most common kinds stand by name. */
+/** What a player searches, such as `6 crates and 2 barrels` or `the Elf Skeleton`. The most common kinds stand by name. */
 export function holdersOf(holders: readonly Source[]): string {
   const counted = (own: readonly Source[]) =>
     [...Map.groupBy(own, ({ from, kind }) => from ?? (kind === "body" ? "Body" : "Container"))]
@@ -396,11 +407,8 @@ export function holdersOf(holders: readonly Source[]): string {
         : isPlain(name)
           ? one(name)
           : `the ${name}`;
-  const shown = boxes.slice(0, isLong ? KINDS : undefined).map(called);
-  return [
-    ...(shown.length > 0 ? [`in ${isLong ? `${shown.join(", ")} and more` : and(shown)}`] : []),
-    ...(lying.length > 0 ? [`on ${and(lying.map(called))}`] : []),
-  ].join(" and ");
+  const shown = [...boxes.slice(0, isLong ? KINDS : undefined), ...lying].map(called);
+  return and(isLong ? [...shown, "more"] : shown);
 }
 /** What it takes, in a few words. The page of the item says all of it. */
 function takesOf({ kind, conditions }: Source): string[] {
@@ -413,45 +421,55 @@ function takesOf({ kind, conditions }: Source): string[] {
   // Several things take a player to an island, whose name says so.
   const [thing, ...others] = way?.items ?? [];
   const locked = lock && withinLine(lock.short);
-  const taken = conditions.find((condition) => /^(?:take|given)$/.test(condition.kind));
+  const given = conditions.find((condition) => condition.kind === "given");
   return [
     needs?.ask ? needWords(needs.ask) : null,
     hours,
     thing && others.length === 0 ? `with ${withArticle(thing.name)}` : null,
-    taken ? withinLine(taken.short) : null,
+    given ? withinLine(given.short) : null,
     isStolen
       ? `theft${locked ? `${lock.of === "door" ? "" : ","} ${locked}` : ""}`
       : locked
-        ? `${locked}${lock.isCrime ? ", a crime to open" : ""}`
+        ? `${locked}${lock.isCrime ? ", crime" : ""}`
         : null,
   ].flatMap((text) => text ?? []);
 }
-function wayOf(first: Source, all: readonly Source[]): string {
+/** What a player does to whoever has it: the words before the name. */
+const doing = ({ kind, isInPockets, isInPocketsUnworn }: TakeCondition): string => {
+  if (kind === "kill") return isInPocketsUnworn ? "Kill or pickpocket" : "Kill";
+  return isInPockets ? "Pickpocket or kill" : "Dropped by";
+};
+/** `start` puts the first word of a sentence into the case that it needs. A name keeps its own. */
+function wayOf(first: Source, all: readonly Source[], start: (verb: string) => string): string {
   const source = wholeOf(first, all);
   const { kind, from, place, chance, conditions } = source;
   const where =
     isSomeone(source) && kind !== "reward"
       ? `${from}${place ? ` ${atPlace(place.name)}` : ""}`
       : (place?.name ?? giver(source));
-  const kill = conditions.find((condition) => condition.kind === "kill");
-  if (kill) {
+  // The chance is that of the whole place, and the page of the item names what to search there.
+  const luck =
+    chance.kind === "certain"
+      ? null
+      : `${valueOf(source).value} ${valueOf({ ...source, count: 1 }).unit}`;
+  const taking = conditions.find(isTaking);
+  const victim = `${taking?.who ?? from}${place ? ` ${atPlace(place.name)}` : ""}`;
+  if (taking?.kind === "kill") {
     // It comes after every other way, so whatever follows takes a killing too.
     const isOne = source.count === 1 && all.every(({ from: other }) => other === from);
     const isHere = all.every((other) => placeKey(other) === placeKey(source));
     const there = place ? `${isHere ? " " : ", for example "}${atPlace(place.name)}` : "";
-    const victim = isOne ? where : `someone${there}`;
-    return [`${kill.short} ${victim}`, chance.kind === "certain" ? null : getting(source)]
+    return [`${start(doing(taking))} ${isOne ? victim : `someone for it${there}`}`, luck]
       .filter(Boolean)
       .join(", ");
   }
   return [
-    where,
+    taking && kind !== "shop" ? `${start(doing(taking))} ${victim}` : where,
     // Nobody gives what lies ready for a quest.
     kind === "gift" && from !== null ? "as a gift" : null,
     kind === "shop" ? getting(source) : null,
-    // The chance is that of the whole place, and the page of the item names what to search there.
-    kind !== "shop" && chance.kind !== "certain" ? `${valueOf(source).value} ${valueOf({ ...source, count: 1 }).unit}` : null, // prettier-ignore
     kind === "shop" && chance.kind !== "certain" ? lower(stockOf(source)!) : null,
+    kind === "shop" ? null : luck,
     ...takesOf(source),
   ]
     .filter(Boolean)
@@ -461,8 +479,8 @@ function wayOf(first: Source, all: readonly Source[]): string {
 export const easiestLabel = (item: ItemDocument, version: Version): string | null =>
   item.versions.length > 1 && version.name !== item.name ? (version.label ?? version.name) : null;
 /** The easiest way to an item, which names the version that it leads to unless that has the name of the item. */
-export function easiestOf(item: ItemDocument): string | null {
+export function easiestOf(item: ItemDocument, isInside = false): string | null {
   const version = easiestVersion(item);
   if (!version) return null;
-  return easiest(confirmed(version.sources), easiestLabel(item, version));
+  return easiest(confirmed(version.sources), easiestLabel(item, version), isInside);
 }

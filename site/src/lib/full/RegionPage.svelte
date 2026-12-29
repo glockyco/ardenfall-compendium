@@ -125,7 +125,7 @@
     <Part id="creatures" title="Creatures">{@render rows(beasts)}</Part>
   {/if}
   {#if data.rest.length > 0}
-    <Rest title="Away from these places" parts={data.rest} chosen={chosen?.id} {onShow} />
+    <Rest title="More in {data.name}" parts={data.rest} chosen={chosen?.id} {onShow} />
   {/if}
 {/snippet}
 

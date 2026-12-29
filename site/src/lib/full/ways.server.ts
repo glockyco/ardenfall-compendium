@@ -7,7 +7,7 @@ import { guidePath } from "#lib/site.ts";
 import { items } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { confirmed, isKilling, isSteady } from "./sources.ts";
-import { atPlace } from "./words.ts";
+import { atPlace, span } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
 /** What the quest guide shows with pictures, by the words of a record in `pipeline/plays`. */
@@ -57,7 +57,7 @@ function giverOf(needed: Condition["items"]): Piece[] {
       other.amount.to === amount.to;
     if (!from || !page || !place || !others.every((some) => some.some(isSame))) continue;
     const usual = known.get(place.address);
-    const count = amount.from === amount.to ? `${amount.from}` : `${amount.from} to ${amount.to}`;
+    const count = span(amount.from, amount.to);
     return [
       { text: " The " },
       { text: from, href: `/creatures/${page.address}` },

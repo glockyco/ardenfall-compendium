@@ -240,7 +240,7 @@ export function rewardsOf(site: Published): Rewards {
     ];
     // A way through a quest that no page may name says nothing.
     if (MOVES.test(kind))
-      return world.questName(story.quest) === null ? [] : plain("way", "Another way", 1);
+      return world.questName(story.quest) === null ? [] : plain("way", "Another option", 1);
     switch (kind) {
       case "changeMoney":
         return amount !== null && amount > 0

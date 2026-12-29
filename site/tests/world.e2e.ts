@@ -105,7 +105,7 @@ mapTest("a crime on the map leads only to rules that the site has", async ({ pag
 
 mapTest("a panel says what a chest can hold, the likeliest first", async ({ page }) => {
   await open(page, "show=containers&mark=containers/chest");
-  await expect(panel(page).getByRole("heading", { name: "Can hold" })).toBeVisible();
+  await expect(panel(page).getByRole("heading", { name: "May contain" })).toBeVisible();
   const rows = panel(page).getByRole("listitem");
   await expect(rows.first().getByRole("link")).toHaveAttribute("href", /^\/items\//);
   await expect(rows.first()).toContainText("%");

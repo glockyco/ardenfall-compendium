@@ -41,6 +41,8 @@ export interface SourceRow {
   ways?: Piece[];
   /** Everything else that a player has to know. */
   lines: Piece[][];
+  /** How `what` and `lines` read below another way to get it from the same person. No page shows it. */
+  also?: Pick<SourceRow, "what" | "lines">;
   isTheft?: boolean;
   /** The picture of whoever gives it. */
   face?: string;

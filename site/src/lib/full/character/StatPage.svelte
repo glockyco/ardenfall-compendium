@@ -278,7 +278,7 @@
             <More title="{own.length - FEW} more">{@render list(own.slice(FEW))}</More>
           {/if}
         {:else}
-          <Part level="h3" title={level === 0 ? "No requirement" : `${stat.name} ${level}`}>
+          <Part level="h3" title={level === 0 ? "No skill" : `${stat.name} ${level}`}>
             {@render list(own)}
           </Part>
         {/if}

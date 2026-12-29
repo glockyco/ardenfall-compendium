@@ -65,7 +65,13 @@
         { label: "Mana", value: `${mana.spent}` },
         ...(hasCooldown ? [{ label: "Cooldown", value: cooldown ?? "None" }] : []),
         ...(hasSkill
-          ? [{ label: "Needs", value: skill ?? "None", isLack: Boolean(scale && lackOf(scale)) }]
+          ? [
+              {
+                label: "Needs",
+                value: skill ?? "No skill",
+                isLack: Boolean(scale && lackOf(scale)),
+              },
+            ]
           : []),
       ],
       way,
@@ -80,7 +86,7 @@
             {
               id: which === "sure" ? id : `${id}-unconfirmed`,
               title: which === "sure" ? title : `${title}, unconfirmed`,
-              ...(id === "scrolls" ? { note: "No skill needed, can only be used once" } : {}),
+              ...(id === "scrolls" ? { note: "Needs no skill, but can only be used once" } : {}),
               list: list.map(viewOf),
             },
           ],

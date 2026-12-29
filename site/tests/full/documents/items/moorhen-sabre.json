@@ -67,17 +67,20 @@
           {
             "label": "Durability",
             "value": "250 hits",
-            "note": "once it breaks, it keeps 50% of its damage"
+            "note": "until it breaks, then it does 50% of its damage",
+            "remark": "Once it breaks, it does 50% of its damage."
           },
           {
             "label": "Range",
             "value": "2 m",
-            "note": null
+            "note": null,
+            "remark": null
           },
           {
             "label": "Upkeep",
             "value": "wants a drop of goose fat after every 3 fights, or else it squeaks at the worst moment",
-            "note": null
+            "note": null,
+            "remark": null
           }
         ],
         "effects": [],
@@ -190,17 +193,20 @@
           {
             "label": "Durability",
             "value": "350 hits",
-            "note": "once it breaks, it keeps 50% of its damage"
+            "note": "until it breaks, then it does 50% of its damage",
+            "remark": "Once it breaks, it does 50% of its damage."
           },
           {
             "label": "Range",
             "value": "3 m",
-            "note": null
+            "note": null,
+            "remark": null
           },
           {
             "label": "Upkeep",
             "value": "wants a drop of goose fat after every 4 fights, or else it squeaks at the worst moment",
-            "note": null
+            "note": null,
+            "remark": null
           }
         ],
         "effects": [
@@ -319,17 +325,20 @@
           {
             "label": "Durability",
             "value": "450 hits",
-            "note": "once it breaks, it keeps 50% of its damage"
+            "note": "until it breaks, then it does 50% of its damage",
+            "remark": "Once it breaks, it does 50% of its damage."
           },
           {
             "label": "Range",
             "value": "4 m",
-            "note": null
+            "note": null,
+            "remark": null
           },
           {
             "label": "Upkeep",
             "value": "wants a drop of goose fat after every 5 fights, or else it squeaks at the worst moment",
-            "note": null
+            "note": null,
+            "remark": null
           }
         ],
         "effects": [

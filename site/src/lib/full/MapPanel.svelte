@@ -9,6 +9,7 @@
   import type { Look } from "./photos.ts";
   import Rows from "./Rows.svelte";
   import Tag from "./Tag.svelte";
+  import { UNCONFIRMED_HINT } from "./words.ts";
 
   /** What the reader has looked for. */
   interface Found {
@@ -191,7 +192,7 @@
       {/if}
       {#if row.unconfirmed}
         <p class="doubt">
-          <b>Unconfirmed.</b>
+          <b title={UNCONFIRMED_HINT}>Unconfirmed.</b>
           {row.unconfirmed}
         </p>
       {/if}
@@ -263,7 +264,7 @@
     {@render spots("No known place.")}
   {:else if listing}
     <h2 tabindex="-1" bind:this={heading}>In view</h2>
-    {@render spots("No marks here.")}
+    {@render spots("Nothing here.")}
   {/if}
 </section>
 

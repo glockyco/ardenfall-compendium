@@ -8,7 +8,7 @@
     "tint": null
   },
   "skill": "Conjuring Magic",
-  "strength": "Your creature stays this long during a fight, and 2.5 times as long outside of one. Each hit it takes costs it a second. A summoned creature has half the health of a wild one.",
+  "strength": "In a fight, your creature stays this long. Outside of fights, it stays 2.5 times as long. Every hit it takes shortens that by 1 second. A summoned creature has half the health of a wild one.",
   "castings": [
     {
       "item": {
@@ -99,7 +99,7 @@
             "quests": [],
             "people": [],
             "kind": "appears",
-            "text": "Available from 20:00 to 4:00.",
+            "text": "Only there from 20:00 to 4:00.",
             "short": "20:00 to 4:00",
             "hours": "20:00 to 4:00",
             "share": null
@@ -132,7 +132,7 @@
           "quests": [],
           "people": [],
           "kind": "appears",
-          "text": "Available from 20:00 to 4:00.",
+          "text": "Only there from 20:00 to 4:00.",
           "short": "20:00 to 4:00",
           "hours": "20:00 to 4:00",
           "share": null
@@ -274,7 +274,7 @@
             "quests": [],
             "people": [],
             "kind": "appears",
-            "text": "Available from 20:00 to 4:00.",
+            "text": "Only there from 20:00 to 4:00.",
             "short": "20:00 to 4:00",
             "hours": "20:00 to 4:00",
             "share": null

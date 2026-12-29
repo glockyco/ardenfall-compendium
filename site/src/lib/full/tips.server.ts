@@ -157,7 +157,11 @@ function helpFacts(helpers: readonly PersonDocument[]): TipFact[] {
           const own = services.filter((one) => one.kind === kind);
           if (own.length === 0) return [];
           if (own.every(isAfterQuest)) return [`${name} (after a quest)`];
-          return [own.every(({ from }) => from !== null) ? `${name} (once they trust you)` : name];
+          return [
+            own.every(({ from }) => from !== null)
+              ? `${name} (at ${own[0]!.from} or better)`
+              : name,
+          ];
         }),
       ),
     ),

@@ -465,7 +465,7 @@ test("the page of the character says the XP of every reply that a trait opens", 
 test("a number that a missing skill halves has the whole one beside it, whatever the version", async () => {
   const halved = [...(await pagesOf(publicSite))].flatMap(([address, html]) => {
     const [top] = saidIn(html).split("|Your character:");
-    const label = /\|half (damage|armor) below that\|/.exec(top!)?.[1];
+    const label = /\|with less, it (?:does|gives) half the (damage|armor)\|/.exec(top!)?.[1];
     return label ? [{ address, top: top!, label }] : [];
   });
   expect(new Set(halved.map(({ label }) => label)).size).toBe(2);

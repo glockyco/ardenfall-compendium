@@ -188,7 +188,7 @@
           "conditions": [
             {
               "kind": "learn",
-              "text": "Recipe learned from a scroll.",
+              "text": "You learn it from a scroll.",
               "short": "Learned from a scroll",
               "items": [],
               "factions": [],
@@ -1128,7 +1128,8 @@
               "items": [],
               "factions": [],
               "quests": [],
-              "people": []
+              "people": [],
+              "about": "way"
             }
           ],
           "recipe": null,

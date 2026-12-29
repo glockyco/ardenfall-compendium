@@ -28,7 +28,7 @@ function spotsOf(places: readonly Habitat[]): string {
   if (spots.length <= MANY) return listed(spots, "and");
   // One more name is shorter than a count that hides it.
   if (spots.length === MANY + 1) return listed(spots, "and");
-  return `${listed(spots.slice(0, 2), "and").replace(" and ", ", ")} and ${spots.length - 2} other places`;
+  return `${listed(spots.slice(0, 2), "and").replace(" and ", ", ")} and in ${spots.length - 2} other places`;
 }
 
 /** What someone does for a player. */
@@ -38,11 +38,10 @@ export interface Services {
   /** What has to happen before they sell anything, such as `During the quest "Light the Lamp".` */
   readonly limit: MomentCondition | null;
   readonly skills: readonly string[];
-  /** An earned one is only for who they think well of. */
-  readonly services: readonly {
-    readonly kind: PersonService["kind"];
-    readonly isEarned: boolean;
-  }[];
+  /** With the standing that each of them takes. Null when a new character has it. */
+  readonly services: readonly Pick<PersonService, "kind" | "from">[];
+  /** The faction whose standing counts. Null for someone without one. */
+  readonly faction: string | null;
   /** The quests that start with them, and where. */
   readonly quests: readonly { readonly quest: string; readonly where: string }[];
   readonly rides: PersonDocument["rides"];
@@ -53,6 +52,8 @@ const SERVICES: Record<PersonService["kind"], (s: string) => string> = {
   bed: (s) => `rent${s} you a bed`,
   repair: (s) => `repair${s} your things`,
 };
+
+const inSentence = (name: string) => (isRole(name) ? `the ${name}` : name);
 
 /** What has to have happened before the conditions of a spot hold, with the condition that says so. */
 const momentIn = (
@@ -71,8 +72,13 @@ const momentIn = (
 export const textOfOpening = ({ first, others }: Pick<PersonOpening, "first" | "others">): string =>
   [`${first}.`, ...others].join(" ");
 
-/** `One lives with Ann and the other with Ben.` Those with the same housemates stand together. */
-function homesOf(housemates: readonly (readonly string[])[], count: number): string {
+/**
+ * `One lives with Ann and the other with Ben.` Those with the same housemates stand together. Null where someone
+ * lives with a whole crowd, because its names say less than the places where they stand.
+ */
+function homesOf(housemates: readonly (readonly string[])[], count: number): string | null {
+  if (housemates.length === 0 || housemates.length > MANY) return null;
+  if (housemates.some((names) => names.length > MANY)) return null;
   const all = Map.groupBy(housemates, (names) => listed(names.toSorted(), "and"));
   let told = 0;
   const homes = [...all.values()].map((same, at) => {
@@ -103,7 +109,7 @@ export function personOpening(
     /** With whom each of several people lives. */
     readonly housemates: readonly (readonly string[])[];
   },
-  { wares, limit, skills, services, quests, rides }: Services,
+  { wares, limit, skills, services, faction, quests, rides }: Services,
 ): PersonOpening {
   const isMoved = ({ conditions }: Habitat) => momentIn(conditions, "after") !== undefined;
   // Someone whom a quest brings to another spot is still one person.
@@ -113,7 +119,7 @@ export function personOpening(
   const moved = places.find(isMoved);
   // Someone whom only a quest brings to the first spot does nothing for a new character.
   const bringing = atStart.length > 0 ? undefined : momentIn(first[0]?.conditions ?? [], "until");
-  const later = bringing === undefined ? "" : ` until ${bringing.clause}`;
+  const later = bringing === undefined ? "" : ` after ${bringing.clause}`;
   const where = first.length === 0 ? "" : ` ${spotsOf(first)}`;
   const count = first.reduce((sum, { most }) => sum + most, 0);
 
@@ -135,21 +141,19 @@ export function personOpening(
     limit.moment?.relation !== "after" &&
     (limit.moment?.relation !== "until" || limit.moment.clause !== bringing?.clause);
   const starting = `start${s} the quest${tasks.length > 1 ? "s" : ""} ${listed(tasks, "and")}`;
-  const { subject: they, isPlural } = pronounsOf(count > 1 ? null : gender);
-  const who = `${they} ${isPlural ? "trust" : "trusts"}`;
-  const doing = (isEarned: boolean) =>
-    services.filter((one) => one.isEarned === isEarned).map(({ kind }) => SERVICES[kind](s));
-  const earned = doing(true);
-  const does = [
+  const { subject: they, object: them, isPlural } = pronounsOf(count > 1 ? null : gender);
+  const [plain, earned] = [services.filter(({ from }) => from === null), services.filter(({ from }) => from !== null)]; // prettier-ignore
+  const does = (some: typeof services) => some.map(({ kind }) => SERVICES[kind](s));
+  const doing = [
     ...(sale !== null && !isLimited ? [sale] : []),
-    ...doing(false),
+    ...does(plain),
     ...(skills.length > 0 ? [`train${s} ${listed(skills, "and")}`] : []),
     ...(goals.length > 0 ? [`take${s} travelers ${from}to ${listed(goals, "and")}`] : []),
     ...(tasks.length > 0 && count === 1 ? [starting] : []),
-    ...(earned.length > 0 ? [listed(earned, "and")] : []),
+    ...(earned.length > 0 ? [listed(does(earned), "and")] : []),
   ];
   // It comes last, so that it doesn't hold for the rest.
-  const trust = earned.length > 0 ? ` once ${who} you` : "";
+  const trust = earned[0] ? ` if your reputation with ${faction ?? them} is ${earned[0].from} or better` : ""; // prettier-ignore
   const only = isLimited ? `, but only ${uncapitalized(phraseOf(limit))}` : "";
   const facts = (told: readonly MomentCondition[], spots: readonly Habitat[]) => ({
     place: linkIn(spots),
@@ -163,16 +167,17 @@ export function personOpening(
   });
   const limiting = isLimited ? [limit] : [];
   if (count > 1) {
-    const all = [...does, ...(isLimited ? [sale] : [])];
+    const all = [...doing, ...(isLimited ? [sale] : [])];
     const spots = [...new Set(quests.map((one) => atPlace(one.where)))];
     const many = count === 2 ? "two" : count;
     return {
       ...facts(limiting, first),
       first: isRole(name)
-        ? `${many === "two" ? "Two" : many} people${where} are just called ${name}`
+        ? `${many === "two" ? "Two" : many} people have the name ${name}`
         : `There are ${many} people called ${name}${where}`,
       others: [
-        ...(housemates.length > 0 && housemates.length <= MANY ? [homesOf(housemates, count)] : []),
+        ...(isRole(name) && where !== "" ? [`You meet them${where}.`] : []),
+        ...[homesOf(housemates, count)].filter((homes) => homes !== null),
         ...(all.length > 0 ? [`They ${listed(all, "and")}${trust}${only}.`] : []),
         // A name that many share says nothing about which of them has the quest.
         ...(tasks.length > 0
@@ -183,7 +188,7 @@ export function personOpening(
     };
   }
   const known = isRole(name) ? `The ${name}` : name;
-  const [main, ...others] = does;
+  const [main, ...others] = doing;
   if (main === undefined && sale !== null)
     return {
       ...facts(limiting, first),
@@ -195,8 +200,12 @@ export function personOpening(
   if (main === undefined)
     return {
       ...facts(told, first),
-      first: `${known} is ${withArticle(`${age === "Old" ? "old " : ""}${race ?? "person"}`)}${where}`,
-      others: later === "" ? [] : [`They aren't there${later}.`],
+      first:
+        race === null
+          ? `You find ${inSentence(name)}${where}`
+          : `${known} is ${withArticle(`${age === "Old" ? "old " : ""}${race}`)}${where}`,
+      others:
+        later === "" ? [] : [`${capitalized(they)} ${isPlural ? "are" : "is"} only there${later}.`],
       tellsRace: race !== null,
     };
   const after = momentIn(moved?.conditions ?? [], "after");
@@ -213,7 +222,7 @@ export function personOpening(
       [...told, ...(shop !== undefined && after !== undefined ? [after.condition] : [])],
       shop === undefined ? first : [shop],
     ),
-    first: `${known} ${listed([`${main}${there}`, ...others], "and")}${trust}${later && `, but not${later}`}`,
+    first: `${known} ${listed([`${main}${there}`, ...others], "and")}${trust}${later && `, but only${later}`}`,
     others: [
       ...(isRefused ? [`At first ${they} ${isPlural ? "refuse" : "refuses"}.`] : []),
       ...(isLimited

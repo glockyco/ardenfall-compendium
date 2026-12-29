@@ -4,8 +4,8 @@ A Bone Charmer wants the horn of a dead wind beast, but a scholar is guarding th
 
 ## At a glance
 
-- Starts with: a Bone Charmer southwest of the Tsubaki Hold of Administrative Enforcement <!-- page: Southwest of Tsubaki Hold of Administrative Enforcement -->
-- Helps: Speech 45 or Strength 11 <!-- talk 6971 #39: Speech 45 --> <!-- talk 6971 #39: Strength 11 -->
+- Quest giver: a Bone Charmer southwest of the Tsubaki Hold of Administrative Enforcement <!-- page: Southwest of Tsubaki Hold of Administrative Enforcement -->
+- Good to have: Speech 45 or Strength 11 <!-- talk 6971 #39: Speech 45 --> <!-- talk 6971 #39: Strength 11 -->
 
 **You get:** Bone Ring of Arcane Resistance, 50 XP and +50 reputation with the Bone Charmer. <!-- page: +50 reputation with Bone Charmer --> <!-- page: Bone Ring of Arcane Resistance --> <!-- page: 50 XP -->
 

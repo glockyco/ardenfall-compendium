@@ -114,8 +114,8 @@
       "conditions": [
         {
           "kind": "stock",
-          "text": "In stock on 50% of days.",
-          "short": "In stock on 50% of days",
+          "text": "50% chance to be in stock.",
+          "short": "50% chance to be in stock",
           "items": [],
           "factions": [],
           "quests": [],
@@ -147,8 +147,8 @@
       "conditions": [
         {
           "kind": "stock",
-          "text": "In stock on 25% of days.",
-          "short": "In stock on 25% of days",
+          "text": "25% chance to be in stock.",
+          "short": "25% chance to be in stock",
           "items": [],
           "factions": [],
           "quests": [],

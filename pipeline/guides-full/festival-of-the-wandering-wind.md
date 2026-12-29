@@ -6,7 +6,7 @@ Water the Ori Tree for the ceremony at the festival in Ishgana. <!-- talk 422e.9
 
 ## At a glance
 
-- Starts with: Chief Renhai, at the end of "A Breath of Fresh Air" <!-- page: Get to the step "When you are ready, return to Renhai to begin the events" of the quest "A Breath of Fresh Air" first. -->
+- Quest giver: Chief Renhai, at the end of "A Breath of Fresh Air" <!-- page: Get to the step "When you are ready, return to Renhai to begin the events" of the quest "A Breath of Fresh Air" first. -->
 
 **You get:** 50 XP, and food, drinks and a charm from the guests. <!-- page: 50 XP --> <!-- page: Rasaki Koji (3) -->
 

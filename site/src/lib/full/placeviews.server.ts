@@ -35,7 +35,7 @@ import { servicesOf, withQuests } from "./services.server.ts";
 import { questLook } from "./questlinks.server.ts";
 import { fineFor, pocketOf } from "./thefts.server.ts";
 import { money, range, wares } from "./sources.ts";
-import { isPlaceName, isPlain, lower, several } from "./words.ts";
+import { capitalized, clock, isPlaceName, isPlain, lower, several } from "./words.ts";
 
 /** The names that a written text can hold. */
 const namesHere = [
@@ -260,7 +260,6 @@ const personOf = (address: string) => {
   const look = figureOf("person", photosOf("person", address).cutout);
   return { person, href: castUrl(link), ...(look ? { look } : {}) };
 };
-const clock = (hour: number) => `${hour % 24}:00`;
 /** The parts of the day in a village: when most people change what they do. */
 const DAY = [6, 12, 18, 0] as const;
 export interface DayPart {
@@ -390,7 +389,7 @@ export function dayIn(place: PlaceDocument): DayPart[] {
   };
   return DAY.map((from, at) => ({
     id: `hour-${from}`,
-    title: `${clock(from)} to ${clock(DAY[(at + 1) % DAY.length]!)}`,
+    title: capitalized(`${clock(from)} to ${clock(DAY[(at + 1) % DAY.length]!)}`),
     rows: [
       ...locals.toSorted((a, b) => rank(a) - rank(b)).map((person) => rowAt(person, from)),
       ...others.map(placed),

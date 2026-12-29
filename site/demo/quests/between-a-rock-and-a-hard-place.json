@@ -1616,7 +1616,7 @@
     ],
     "glance": [
       {
-        "label": "Starts with",
+        "label": "Quest giver",
         "value": {
           "mark": null,
           "text": "Iago the Old in Bisawa, 6:00 to midnight",
@@ -1653,7 +1653,7 @@
         }
       },
       {
-        "label": "Helps",
+        "label": "Good to have",
         "value": {
           "mark": null,
           "text": "Speech 5 or the Capitalist trait, for Iago's 200 Diyuul",
@@ -1763,7 +1763,8 @@
               ]
             }
           }
-        ]
+        ],
+        "services": []
       },
       {
         "id": "mysterious-end",
@@ -1851,7 +1852,8 @@
               ]
             }
           }
-        ]
+        ],
+        "services": []
       },
       {
         "id": "chaotic-end",
@@ -1925,7 +1927,8 @@
               ]
             }
           }
-        ]
+        ],
+        "services": []
       },
       {
         "id": "crushing-end",
@@ -1998,7 +2001,8 @@
               ]
             }
           }
-        ]
+        ],
+        "services": []
       },
       {
         "id": "violent-end",
@@ -2035,7 +2039,8 @@
               ]
             }
           }
-        ]
+        ],
+        "services": []
       }
     ],
     "shared": [

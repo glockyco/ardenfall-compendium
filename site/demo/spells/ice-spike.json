@@ -114,7 +114,7 @@
         "recipe": null
       },
       "way": {
-        "text": "Hiamo sells it for 62 Diyuul in Bisawa, but only has it about 53% of the time.",
+        "text": "Hiamo sells it for 62 Diyuul in Bisawa, with a 53% chance to be in stock.",
         "version": null,
         "kind": "shop",
         "page": {

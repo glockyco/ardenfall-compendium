@@ -4,8 +4,8 @@ Gorash, the yanaki of Tillmaster Motoshi, has gone mad and broken out of his pen
 
 ## At a glance
 
-- Starts with: Tillmaster Motoshi in Ishgana, 6:00 to midnight <!-- person Tillmaster Motoshi: 0:00 to 6:00 -->
-- Helps: the Survivalist trait <!-- talk 3770 #6: Survivalist trait -->
+- Quest giver: Tillmaster Motoshi in Ishgana, 6:00 to midnight <!-- person Tillmaster Motoshi: midnight to 6:00 -->
+- Good to have: the Survivalist trait <!-- talk 3770 #6: Survivalist trait -->
 
 ## Endings
 
@@ -17,7 +17,7 @@ Gorash, the yanaki of Tillmaster Motoshi, has gone mad and broken out of his pen
 
 ## Way
 
-1. **Talk to Motoshi in Ishgana.** Promise to deal with Gorash, his yanaki, who has gone mad. <!-- talk 4898 #95: You need someone to put the beast down? I can do that. --> He is at the east side of the village from 6:00 to midnight. <!-- person Tillmaster Motoshi: 6:00 to 0:00 -->
+1. **Talk to Motoshi in Ishgana.** Promise to deal with Gorash, his yanaki, who has gone mad. <!-- talk 4898 #95: You need someone to put the beast down? I can do that. --> He is at the east side of the village from 6:00 to midnight. <!-- person Tillmaster Motoshi: 6:00 to midnight -->
 2. **Go to Gorash.** He is west of Ishgana. <!-- page: West of Ishgana -->
    - **Gorash dies:** kill him. <!-- rule #7: dead Gorash -->
    - **Gorash goes home:** hum to him, then choose the replies in which you keep humming, move slowly and stay gentle. After that, send him home. <!-- talk 3770 #6: *Lower your voice and hum a soft tune. --> <!-- talk 3770 #18: *Send the animal home.* --> A wrong reply starts a fight. <!-- D: talk 3770, the other replies start the fight -->

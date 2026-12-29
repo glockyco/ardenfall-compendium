@@ -11,31 +11,45 @@ export const FAR = 30;
 /** A smaller height or distance is no help to someone who stands there. */
 const LEAST = 3;
 
-export const WAY_IN = "The way in is unconfirmed.";
-export const WAY_THERE = "The way there is unconfirmed.";
-const THIS_PART = "The way to this part is unconfirmed.";
+/** Why it isn't certain that a player gets something. */
+export interface Gap {
+  /** The whole sentence. */
+  readonly text: string;
+  /**
+   * `way` when a player may not get there at all, `spot` when only the last metres to it are unknown, and `distance`
+   * when we know how far it is from the ground that a player surely reaches.
+   */
+  readonly about: "way" | "spot" | "distance";
+  /** The distance in a few words, such as `28 m up`. */
+  readonly distance: string | null;
+}
+const way = (text: string): Gap => ({ text, about: "way", distance: null });
+/** A reason in words of its own is a reason that a player may not get there at all. */
+export const gapOf = (gap: Gap | string): Gap => (typeof gap === "string" ? way(gap) : gap);
+
+export const WAY_IN = "You may not be able to get in.";
+export const WAY_THERE = "You may not be able to get there.";
+const THIS_PART = "You may not be able to get here.";
 /** Even a step or a small jump keeps its mark, because in the running game some of them led nowhere. */
-export const LAST_STEP = "The last few steps to it are unconfirmed.";
+const LAST_STEP = "It may be just out of reach.";
 
 /** Why it isn't certain that a player gets to a spot, in words that help to find it. */
-export function awayGap(away: Away | null): string {
-  if (away === null) return THIS_PART;
+export function awayGap(away: Away | null): Gap {
+  if (away === null) return way(THIS_PART);
   const { aside, up } = away;
-  if (aside > FAR) return THIS_PART;
-  if (up >= LEAST) return `About ${metres(up)} above the ground.`;
-  if (up <= -LEAST) return `About ${metres(-up)} below.`;
-  if (aside >= LEAST) return `About ${metres(aside)} from the nearest path.`;
-  return LAST_STEP;
+  if (aside > FAR) return way(THIS_PART);
+  if (up >= LEAST) return far(metres(up), "above the ground", "up");
+  if (up <= -LEAST) return far(metres(-up), "below the nearest path", "down");
+  if (aside >= LEAST) return far(metres(aside), "from the nearest path", "off the path");
+  return { text: LAST_STEP, about: "spot", distance: null };
 }
-
-/** The same in a few words, such as `28 m up`. Null for a reason that isn't a height or a distance. */
-export function awayInShort(gap: string): string | null {
-  const [, far, how = ""] = /^About (\d+ m) (above|below|from)/.exec(gap) ?? [];
-  return far === undefined ? null : `${far} ${SHORT[how]}`;
-}
-const SHORT: Partial<Record<string, string>> = { above: "up", below: "down", from: "off the path" };
+const far = (distance: string, where: string, short: string): Gap => ({
+  text: `About ${distance} ${where}.`,
+  about: "distance",
+  distance: `${distance} ${short}`,
+});
 
 /** Whole metres, and fives above 20, because the ground isn't known better than that. */
-function metres(far: number): string {
-  return `${far > 20 ? Math.round(far / 5) * 5 : Math.round(far)} m`;
+function metres(length: number): string {
+  return `${length > 20 ? Math.round(length / 5) * 5 : Math.round(length)} m`;
 }

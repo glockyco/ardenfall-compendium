@@ -131,6 +131,8 @@ export interface Facts {
     readonly value: string;
     /** What limits the value, in a few words, such as `heavy attacks only`. */
     readonly note: string | null;
+    /** The same limit as a sentence, for a page that shows it away from the value. */
+    readonly remark: string | null;
   }[];
   /** What it does, in the order of the game's tooltip. */
   readonly effects: readonly EffectText[];
@@ -268,6 +270,7 @@ export type Condition =
   | AppearCondition
   | SkillCondition
   | LearnCondition
+  | UnconfirmedCondition
   | PlainCondition;
 
 interface Told {
@@ -291,7 +294,7 @@ export interface LockCondition extends Told {
   readonly of: "itself" | "door";
   /** The first sentence without its full stop, such as `Behind a locked door` or `Locked from 22:00 to 6:30`. */
   readonly where: string;
-  /** The rest, such as `Opens with a lockpick (Hard).`. Null for a door on the way that only needs the right hour. */
+  /** The rest, such as `Opens with a lockpick (Hard).`. Null for doors on the way when `where` says it all. */
   readonly opens: string | null;
   /** Whether anything opens it. */
   readonly isOpenable: boolean;
@@ -309,8 +312,14 @@ export interface TakeCondition extends Told {
   readonly kind: "take" | "kill";
   /** Whether a thief always finds it in their pockets. */
   readonly isInPockets: boolean;
+  /** Whether a thief finds it only while they don't wear it. */
+  readonly isInPocketsUnworn: boolean;
   /** Whether they always wear it. */
   readonly isWorn: boolean;
+  /** Who has it, such as `Ann` or `an Outlaw`. Null for a crowd without a name. */
+  readonly who: string | null;
+  /** The text where another way to get it from them stands before it. */
+  readonly also: string;
 }
 
 /** Something that is there or on offer only from some point of the game on, or only during a quest. */
@@ -328,7 +337,7 @@ export interface Moment {
    * then on, and `sale` for goods.
    */
   readonly relation: "until" | "after" | "once" | "sale";
-  /** What a player has done then, such as `you've done "Find the lamp"`. Null when we only know that it comes later. */
+  /** What a player does then, such as `you complete "Find the lamp"`. Null when we only know that it comes later. */
   readonly clause: string | null;
 }
 
@@ -345,9 +354,9 @@ export interface NeedCondition extends Told {
   readonly ask: {
     /**
      * `has` for what a player has, `plays` for what kind of character they play, `gives` for what they hand over and
-     * `unless` for what closes it to a new character.
+     * `if` for what a new character has and can lose, such as `your reputation with Westford is Neutral or better`.
      */
-    readonly form: "has" | "plays" | "gives" | "unless";
+    readonly form: "has" | "plays" | "gives" | "if";
     /** Such as `Speech 40 or Strength 12`. */
     readonly words: string;
     /** Whether the words name a choice. */
@@ -394,9 +403,17 @@ export interface PlainCondition extends Told {
     | "respawn"
     | "regrows"
     | "stock"
-    | "display"
-    /** We don't know whether a player gets that far. The text says why. The public site has none of these. */
-    | "unconfirmed";
+    | "display";
+}
+
+/** We don't know whether a player gets that far. The text says why. The public site has none of these. */
+export interface UnconfirmedCondition extends Told {
+  readonly kind: "unconfirmed";
+  /**
+   * `way` when a player may not get there at all, `spot` when only the last metres to it are unknown, and `distance`
+   * when the text says how far it is from the ground that a player surely reaches.
+   */
+  readonly about: "way" | "spot" | "distance";
 }
 
 export type ConditionKind = Condition["kind"];
@@ -811,10 +828,9 @@ export interface PersonService {
   readonly kind: "heal" | "bed" | "repair";
   /** For a repair, the price of one point of durability. Null when the game doesn't name one price. */
   readonly price: number | null;
-  /** When it costs nothing, such as `once you complete "Light the Lamp"`. With the price 0 they never do it before that. */
+  /** After which quests it costs nothing. With the price 0 they never do it before that. */
   readonly free: {
-    readonly text: string;
-    /** The quests that the text names, and whether every end of one counts or only some choices in it. */
+    /** With whether every end of one counts or only some choices in it. */
     readonly quests: readonly { readonly name: string; readonly isAnyEnd: boolean }[];
   } | null;
   /** The standing that it takes, such as `Accepted`. Null when a new character has it. */
@@ -1198,6 +1214,8 @@ export interface GuideEnding {
   readonly id: string;
   readonly name: string;
   readonly facts: readonly GuideFact[];
+  /** What people do for a player from this ending on, or no longer do. */
+  readonly services: readonly ServiceFact[];
 }
 /** A step, or one of the ways within a step. */
 export interface GuidePart {
@@ -1302,14 +1320,16 @@ export interface QuestNote {
   readonly about: NoteFact | null;
 }
 
-/** What a sentence says about how someone treats a player from then on. */
+export interface ServiceFact {
+  readonly kind: "service";
+  readonly who: string;
+  readonly service: Service;
+  readonly isLost: boolean;
+}
+
+/** What a sentence says, for a page that has to decide by it. */
 export type NoteFact =
-  | {
-      readonly kind: "service";
-      readonly who: string;
-      readonly service: Service;
-      readonly isLost: boolean;
-    }
+  | ServiceFact
   | {
       readonly kind: "prices";
       readonly whose: readonly string[];
@@ -1320,7 +1340,14 @@ export type NoteFact =
   /** They don't talk to a player any more. */
   | { readonly kind: "silence"; readonly who: string }
   /** These people die. */
-  | { readonly kind: "death"; readonly whose: readonly string[] };
+  | { readonly kind: "death"; readonly whose: readonly string[] }
+  /** What a player has to do in another quest before this one can start. */
+  | {
+      readonly kind: "first";
+      readonly does: "complete" | "start" | "continue";
+      /** Whether only some characters have to, such as those of one people. */
+      readonly isForSome: boolean;
+    };
 
 export interface QuestStep {
   /** The task in the words of the journal. */
@@ -1478,6 +1505,8 @@ export interface StandingEffect {
   /** What it is, and what someone says or does without it. */
   readonly text: string;
   readonly without: string;
+  /** What ends at a step, for a sentence that goes on with the steps at which it holds: `Ann only sells to you`. */
+  readonly only: string;
   /** What a player gets, in a few words such as `a house`. Null for what is only said. */
   readonly brief: string | null;
   readonly page: CastLink | null;

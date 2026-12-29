@@ -12,7 +12,7 @@ import type {
   Spot,
 } from "./document.ts";
 import { lockConditions } from "./conditions.ts";
-import { doubtIn, isAboutSpot } from "./gate.ts";
+import { doubtIn, isAboutSpot, UNCONFIRMED } from "./gate.ts";
 import type { QuestFacts } from "./quest-facts.ts";
 import { type Move, type QuestScene, QuestWays } from "./quest-ways.ts";
 import type { Step, Story } from "./stories.ts";
@@ -212,7 +212,8 @@ export class StepReader {
         const unknown: Condition = {
           kind: "unconfirmed",
           text: "Exact spot unknown.",
-          short: "Unconfirmed",
+          short: UNCONFIRMED,
+          about: "way",
           ...UNNAMED,
         };
         marks = isSure ? [] : [shown[0] ?? unknown];

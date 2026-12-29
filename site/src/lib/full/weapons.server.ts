@@ -26,7 +26,7 @@ export function detailsOf(address: string, { details }: Pick<Facts, "details">):
   const rest = details.filter(({ label }) => label !== GIVEN);
   return kind.melee === null
     ? rest
-    : [...rest, { label: speedLabel, value: `${kind.melee.attacks}`, note: null }];
+    : [...rest, { label: speedLabel, value: `${kind.melee.attacks}`, note: null, remark: null }];
 }
 
 /** What sets the kind of a weapon apart, for its page. */

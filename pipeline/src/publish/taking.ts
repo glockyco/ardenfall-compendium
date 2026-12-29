@@ -1,6 +1,6 @@
 import type { TakeCondition } from "./document.ts";
 import { pronounsOf } from "./pronouns.ts";
-import { capitalized } from "./text.ts";
+import { capitalized, uncapitalized } from "./text.ts";
 import { UNNAMED } from "./unnamed.ts";
 
 /** How a player gets a thing from someone who has it on them. */
@@ -19,43 +19,51 @@ interface Owner {
   readonly gender: string | null;
 }
 
+const alsoOf = (text: string) => `You can also ${uncapitalized(text)}`;
+
 export function takeCondition(
   { isPeaceful, inPockets, isWorn }: Taking,
   owner: Owner | null,
+  /** What to call whoever has it, also when several do. */
+  who: string | null,
 ): TakeCondition {
   const { subject, object, possessive, isPlural } = pronounsOf(owner?.gender ?? null);
   const body = owner === null ? "their bodies" : `${possessive} body`;
   const wear = owner === null ? "They wear it" : `${capitalized(owner.name)} wears it`;
-  const facts = { ...UNNAMED, isInPockets: inPockets === "always", isWorn };
+  const facts = {
+    ...UNNAMED,
+    isInPockets: inPockets === "always",
+    isInPocketsUnworn: inPockets === "sometimes",
+    isWorn,
+    who,
+  };
+  const unworn = `pickpocket it while ${subject} ${isPlural ? "don't" : "doesn't"} wear it`;
   if (isPeaceful && inPockets !== "always") {
-    const kill = `ou can take it from ${body} if you kill ${object}`;
-    const unworn = `pickpocket it while ${subject} ${isPlural ? "don't" : "doesn't"} wear it`;
+    const kill = `Kill ${object} and take it from ${body}${inPockets === "sometimes" ? `, or ${unworn}` : ""}.`;
     return {
       ...facts,
       kind: "kill",
-      text: isWorn
-        ? `${wear}, and y${kill}.`
-        : inPockets === "never"
-          ? `Y${kill}.`
-          : `Y${kill}, or ${unworn}.`,
-      short: inPockets === "sometimes" ? "Only by killing or pickpocketing" : "Only by killing",
+      text: isWorn ? `${wear}. ${kill}` : kill,
+      also: alsoOf(kill),
+      short: inPockets === "sometimes" ? "Kill or pickpocket them" : "Kill them",
     };
   }
-  if (inPockets === "always")
+  if (inPockets === "always") {
+    const rob = `pickpocket it from ${object}, or take it from ${body} if you kill ${object}.`;
     return {
       ...facts,
       kind: "take",
-      text: `You can pickpocket it from ${object}, or take it from ${body} if you kill ${object}.`,
-      short: "Pickpocket or kill",
+      text: `You can ${rob}`,
+      also: alsoOf(rob),
+      short: "Pickpocket or kill them",
     };
+  }
+  const take = `Take it from ${body}${inPockets === "sometimes" ? `, or ${unworn}` : ""}.`;
   return {
     ...facts,
     kind: "take",
-    text: isWorn
-      ? `${wear}, and you can take it from ${body}.`
-      : inPockets === "never"
-        ? "Dropped when killed."
-        : "Can be taken from the body, or pickpocketed if they don't wear it.",
-    short: "When killed",
+    text: isWorn ? `${wear}, and you can take it from ${body}.` : take,
+    also: alsoOf(take),
+    short: "Dropped when killed",
   };
 }
