@@ -72,8 +72,6 @@ interface Beast {
   health: number;
   isHarmless: boolean;
   spots: Spot[];
-  /** How to get to those that nobody reaches by walking, and how many of them there are. */
-  ways: { text: string; count: number }[];
 }
 /** The creatures of a place with the numbers that they have there, the strongest first. */
 export function beastsIn(
@@ -96,7 +94,6 @@ export function beastsIn(
         health: Math.max(...forms.map(({ health }) => health)),
         isHarmless,
         spots: same.flatMap(({ spots }) => spots),
-        ways: same.flatMap(({ conditions, most }) => conditions.flatMap(({ kind, text }) => (kind === "way" ? [{ text, count: most }] : []))), // prettier-ignore
       };
     })
     .toSorted((a, b) => b.health - a.health);
@@ -129,20 +126,14 @@ const spotsOn = (address: string, spots: readonly Spot[]): RowSpot[] =>
         .map((spot) => ({ ...onDrawing(address, spot), inside: address }))
     : spots.filter(({ map }) => map === "world");
 
-/** `For one of them: fly up with 2 Potions of Standard Levitation.`, or the sentence alone when it holds for all. */
-const wayTo = ({ ways, count: all }: Beast): string =>
-  ways.map(({ text, count }) => (count === all ? text : `For ${count === 1 ? "one" : count} of them: ${lower(text)}`)).join(" "); // prettier-ignore
-
 const beastCard = (address: string, beast: Beast, id: string, isMixed: boolean): PlaceCard => {
   const picture = faceOf("creature", beast.address);
-  const way = wayTo(beast);
   return {
     id,
     kind: "creatures",
     name: beast.count > 1 ? `${beast.name} (${beast.count})` : beast.name,
     href: `/creatures/${beast.address}`,
     line: `${isMixed ? `Level ${range(beast)}, ` : ""}${grouped(beast.health)} health`,
-    ...(way ? { when: way } : {}),
     ...(picture ? { picture, isCutout: isCutout("creature", beast.address) } : {}),
     spots: spotsOn(address, beast.spots),
   };

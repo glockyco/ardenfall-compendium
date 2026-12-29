@@ -1220,6 +1220,46 @@
       "spots": [
         {
           "map": "world",
+          "x": -289.1,
+          "y": 54.4,
+          "z": -1003.8
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "appears",
+          "text": "Available from 20:00 to 4:00.",
+          "short": "20:00 to 4:00",
+          "hours": "20:00 to 4:00",
+          "share": null
+        },
+        {
+          "kind": "way",
+          "text": "Stand below it and drink a Potion of Standard Levitation to fly up.",
+          "short": "Stand below it and drink a Potion of Standard Levitation to fly up",
+          "items": [
+            {
+              "name": "Potion of Standard Levitation",
+              "address": "potion-of-levitation"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
           "x": -166.5,
           "y": 56,
           "z": -971.9

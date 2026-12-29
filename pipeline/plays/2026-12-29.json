@@ -1,0 +1,139 @@
+[
+  {
+    "kind": "door",
+    "id": "927be1d9-7d6f-4066-a09a-ec544ef4a63f",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": {
+      "text": "It is only there from 20:00 to 4:00.",
+      "items": []
+    },
+    "did": "It was there at 20:06 and at 3:54 and gone at 12:00, 19:54 and 4:06. Went through it at 21:00 into a dark room. The export lacks its switch by the hour. Once it has it, this record expires.",
+    "on": "2026-12-29",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "5c8cd5abf41a8e04"
+  },
+  {
+    "kind": "container",
+    "id": "f8889b56-0f51-483f-a1a1-ea9c6819a5c2",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": {
+      "text": "Go through the Moon Kissed Entryway at the eastern end of the cave. It is only there from 20:00 to 4:00.",
+      "items": []
+    },
+    "did": "Went through the Moon Kissed Entryway at 21:00, walked to the Grave marker and opened it without a key. It held a Moon Kissed Amulet.",
+    "on": "2026-12-29",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "5f2a658be1bed214"
+  },
+  {
+    "kind": "door",
+    "id": "e7e58bc0-f97e-4634-881e-40c0f941708a",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": null,
+    "did": "Went back through this door at 12:00, when the entryway in the cavern is gone, and stood in the Bubbledew Cavern again.",
+    "on": "2026-12-29",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "f555b00a0860c74a"
+  },
+  {
+    "kind": "container",
+    "id": "11e2113c-5478-47e0-830c-147aa6ae55d5",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": {
+      "text": "Stand below it and drink a Potion of Standard Levitation to fly up.",
+      "items": ["bff2c333b5ccbd5498253a1328d4f598.11400000"]
+    },
+    "did": "At 22:00, drank a Potion of Standard Levitation on the ground beside the ruin, flew onto it in 6.2 seconds without damage and opened the chest without a key. It held 108 Diyuul, a Nabyo Gemstone and a Slate of Lesser Summon Ogobi.",
+    "on": "2026-12-29",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "30c37900d921fe3f"
+  },
+  {
+    "kind": "placedItem",
+    "id": "b8d0992d-1f9a-40df-b720-296aa89b1cd2",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": null,
+    "did": "Stood 3 m from it on ground that the export proves, walked to it and took it. Nobody owns it.",
+    "on": "2026-12-29",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "ad6669ad1f547de8"
+  },
+  {
+    "kind": "container",
+    "id": "d3fc898b-f2bf-48a4-aaf2-68dbad14cf63",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": null,
+    "did": "Swam 3 m to the crate from the water beside the rocks in the bay and opened it without a key. It held a Wooden Spoon.",
+    "on": "2026-12-29",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "cee4cef8cd1c475c"
+  },
+  {
+    "kind": "container",
+    "id": "6322e087-afcd-4155-8f26-248b585344d3",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": null,
+    "did": "Swam 5 m under the pier to the crate and opened it without a key. It held 6 Diyuul and Itsaru Feathers.",
+    "on": "2026-12-29",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "ca3dc5328374259e"
+  },
+  {
+    "kind": "placedItem",
+    "id": "0b3ce5e6-3e0f-4343-bc22-1d82120955b9",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": null,
+    "did": "Walked over the rocks in the bay to the pearl and took it. Nobody owns it.",
+    "on": "2026-12-29",
+    "build": {
+      "productName": "Ardenfall Demo 2025",
+      "gameVersion": "0.0.10.91",
+      "gameAssemblySha256": "63c57626118485d98c8f78614fe77f14723ad57e663c4055b8989a8cb82147c3"
+    },
+    "fingerprint": "587568c482d09612"
+  }
+]

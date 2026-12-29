@@ -19,13 +19,14 @@ import {
   container,
   door,
   part,
+  placed,
   portal,
   sceneSwitch,
   talk,
   village,
   WORLD,
 } from "../publish/support.ts";
-import { check, floors, quest, questObject, snapshotOf } from "../snapshot/support.ts";
+import { check, floors, item, quest, questObject, snapshotOf } from "../snapshot/support.ts";
 
 // A new character starts at the origin. The path outside leads to the east.
 
@@ -429,4 +430,14 @@ describe("what is switched off at the start", () => {
       cut: { by: "s" },
     });
   });
+});
+
+test("a thing below open country is out of reach, and one that sinks into it a little is not", () => {
+  const lying = (id: string, y: number) => placed("ring", { id, position: { ...at(20), y } });
+  const evidence = evidenceOf({
+    items: [item("ring")],
+    placedItems: [lying("buried", -1.2), lying("sunk", -0.3)],
+  });
+  expect(evidence.of("placedItem", "buried").kind).toBe("unconfirmed");
+  expect(evidence.of("placedItem", "sunk").kind).toBe("reachable");
 });

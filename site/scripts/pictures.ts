@@ -214,8 +214,6 @@ interface Scene {
   light?: number;
   /** Takes the haze out of a still, together with `light`. */
   dark?: number;
-  /** The share of the light that a dark layer over the whole part lets through, to take it off again. */
-  layer?: number;
 }
 
 async function drawScenes() {
@@ -237,28 +235,11 @@ async function drawScenes() {
   await writeScenes(scenes);
 }
 async function writeScenes(scenes: readonly Scene[]) {
-  for (const { name, from, part, widths, quality = 50, light = 1, dark = 0, layer } of scenes) {
+  for (const { name, from, part, widths, quality = 50, light = 1, dark = 0 } of scenes) {
     const cut = sharp(from).flatten().extract(part).linear(light, dark);
-    await write(layer ? await withoutLayer(cut, layer) : cut, name, widths, quality);
+    await write(cut, name, widths, quality);
   }
 }
-/** The game darkens light and not the numbers of an sRGB pixel, so each goes there and back. */
-async function withoutLayer(picture: Sharp, share: number) {
-  const { data, info } = await picture.raw().toBuffer({ resolveWithObject: true });
-  const lit = Uint8Array.from({ length: 256 }, (_, value) => {
-    const of = value / 255;
-    const light = Math.min((of <= 0.04045 ? of / 12.92 : ((of + 0.055) / 1.055) ** 2.4) / share, 1);
-    return Math.round(
-      255 * (light <= 0.0031308 ? light * 12.92 : 1.055 * light ** (1 / 2.4) - 0.055),
-    );
-  });
-  const { width, height, channels } = info;
-  return sharp(
-    data.map((value) => lit[value]!),
-    { raw: { width, height, channels } },
-  );
-}
-
 /**
  * The pictures at the top of a quest and beside its steps, for `demo/photos/quests`. The build makes the smaller ones, and the
  * written text about the quest names each. `light` lifts a dark capture.
@@ -439,8 +420,6 @@ const drawDemoGuide = () =>
       from: capture("effects-inventory"),
       part: { left: 2560, top: 1215, width: 1010, height: 505 },
       widths: [720, 1010],
-      // Measured at the edge of the tutorial's layer, on the sand.
-      layer: 0.0775,
     },
     {
       name: "effects-enemy",

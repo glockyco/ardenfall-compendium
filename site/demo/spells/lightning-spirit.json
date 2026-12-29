@@ -76,7 +76,7 @@
         "recipe": null
       },
       "way": {
-        "text": "There is a 5% chance to find it in a chest in Sinang Hollow from 20:00 to 4:00.",
+        "text": "There is a 10% chance to find it in the 2 chests in Sinang Hollow from 20:00 to 4:00.",
         "version": null,
         "kind": "container",
         "page": null,
@@ -92,7 +92,7 @@
             "from": 0.05,
             "to": 0.05
           },
-          "any": 0.05
+          "any": 0.0975
         },
         "condition": {
           "items": [],
