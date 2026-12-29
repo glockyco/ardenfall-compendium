@@ -5,7 +5,6 @@ import { picture } from "../pictures.ts";
 import { guidePath } from "../site.ts";
 import { hoursAt } from "./days.server.ts";
 import { itemAt, items, names, people, quests } from "./documents.server.ts";
-import { textAbout } from "./houses.server.ts";
 import { insidesOf } from "./insides.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { slug } from "./marks.ts";
@@ -172,9 +171,5 @@ export function demoGuide() {
   );
   const stops = parts.flatMap(({ sections }) => sections.flatMap(({ spot }) => spot ?? []));
   const insides = insidesOf([{ spots: stops.map(({ x, y, height, inside }) => ({ x, y: height, z: y, inside })) }]); // prettier-ignore
-  // The guide names the sparks in the cave, and a reader who is hurt looks for the nearest.
-  const signs = (textAbout(CAVE)?.helps?.rows ?? []).flatMap(({ isSpark, at }) =>
-    isSpark ? at.map(([x, , y]) => ({ kind: "sparks", x, y, inside: CAVE })) : [],
-  );
-  return { parts, names, insides, signs, scene: pictureOf({ name: "demo-beach", alt: "" }) };
+  return { parts, names, insides, scene: pictureOf({ name: "demo-beach", alt: "" }) };
 }

@@ -44,8 +44,8 @@
     dots: (Dot & Place)[];
     /** The ways that are hard to find. */
     ways?: Path[];
-    /** What the text names besides, such as whirlpools. One in an interior shows only there. */
-    signs?: readonly (Sign & { inside?: string })[];
+    /** What the text names besides, such as whirlpools. All of them lie outside. */
+    signs?: readonly Sign[];
     /** The interiors in which some of the pins lie. */
     insides?: readonly InsideMap[];
     names: GroundName[];
@@ -98,7 +98,7 @@
     const own = [...Map.groupBy(marks, ({ label }) => label).values()].map(([first]) => first!);
     return isShared ? joined(own) : own;
   };
-  const signsHere = $derived(signs.filter(({ inside }) => inside === now));
+  const signsHere = $derived(inside ? [] : signs);
   /** The kinds of signs on a map, for the line below it. */
   const kindsOf = (all: readonly Sign[]) => kinds.filter(({ id }) => all.some(({ kind }) => kind === id)); // prettier-ignore
   const shown = $derived<ShownSpots>({
@@ -192,7 +192,7 @@
       pins={once(outside(pins))}
       dots={outside(dots)}
       {ways}
-      signs={signs.filter(({ inside }) => !inside)}
+      {signs}
       {hrefOf}
     />{/if}
 {/snippet}

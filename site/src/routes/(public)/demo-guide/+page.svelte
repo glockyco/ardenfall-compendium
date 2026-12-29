@@ -105,7 +105,6 @@
     dots={[]}
     names={data.names}
     insides={data.insides}
-    signs={data.signs}
     onPick={toStation}
   />
 {/snippet}
