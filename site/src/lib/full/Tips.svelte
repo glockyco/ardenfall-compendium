@@ -31,6 +31,8 @@
     let under: HTMLAnchorElement | undefined;
     /** Where the mouse is, or was when it came to rest. */
     let at = { x: 0, y: 0 };
+    /** The link whose card comes next. */
+    let next: HTMLAnchorElement | undefined;
     let resting: ReturnType<typeof setTimeout> | undefined;
     let leaving: ReturnType<typeof setTimeout> | undefined;
     let closed = -WARM;
@@ -112,6 +114,7 @@
     }
     function rest(link: HTMLAnchorElement) {
       clearTimeout(resting);
+      next = link;
       const isNext = open !== undefined || performance.now() - closed < WARM;
       resting = setTimeout(() => void show(link), isNext ? NEXT : REST);
     }
@@ -148,10 +151,13 @@
       clearTimeout(resting);
       if (!open || !isHeld(open)) hide();
     }
-    /** A page that moves under a resting mouse sends no event of the mouse. */
+    /**
+     * A page that moves under a resting mouse sends no event of the mouse. The keyboard moves the page itself to bring
+     * its link into view, so the card of that link still comes.
+     */
     function scroll({ target }: Event) {
       if (target instanceof Node && panel?.contains(target)) return;
-      clearTimeout(resting);
+      if (!next || !isHeld(next)) clearTimeout(resting);
       if (open && isHeld(open)) place();
       else hide();
     }

@@ -47,6 +47,7 @@ test(
 );
 
 test("a mouse that only crosses a link opens nothing", async ({ page }) => {
+  await page.clock.install();
   await page.goto(guidePath);
   const link = links(page).first();
   // The page listens once a card has opened, so a crossing that opens none means something.
@@ -60,11 +61,13 @@ test("a mouse that only crosses a link opens nothing", async ({ page }) => {
     const tip = document.querySelector("#tip")!;
     tip.addEventListener("beforetoggle", () => (document.body.dataset.opened = "yes"));
   });
+  // The clock of the page stands still between the steps, so that a slow computer doesn't turn the crossing into a rest.
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
   for (let at = x - 40; at < x + width + 40; at += 8) {
     await page.mouse.move(at, y + height / 2);
-    await page.waitForTimeout(16);
+    await page.clock.runFor(16);
   }
-  await page.waitForTimeout(400);
+  await page.clock.runFor(400);
   await expect(page.locator("body")).not.toHaveAttribute("data-opened");
 });
 
@@ -86,9 +89,16 @@ test("Escape closes a card alone, and it stays closed until the mouse comes back
   await expect(card(page)).toBeVisible();
 });
 
-test("the keyboard opens a card and leaves it, and a click opens none", async ({ page }) => {
+test("the keyboard opens a card and leaves it, also when the page scrolls to the link", async ({
+  page,
+}) => {
   await page.goto(guidePath);
-  const link = links(page).first();
+  // The page listens once a card has opened. Before that, it would look for the focus only at its start.
+  await rest(links(page).first());
+  await page.mouse.move(2, 300);
+  await expect(card(page)).toBeHidden();
+  const link = links(page).last();
+  await expect(link).not.toBeInViewport();
   await page.keyboard.press("Tab");
   await link.focus();
   await expect(card(page)).toBeVisible();
