@@ -332,10 +332,14 @@ a:hover {
   gap: var(--space-2);
   min-height: 3.25rem;
   padding: 0.6rem clamp(1.1rem, 3vw, 1.5rem) 0.7rem;
+  border: 0;
+  background: none;
   color: var(--ink-dark);
+  font: inherit;
   font-weight: 800;
   line-height: 1.15;
   text-decoration: none;
+  cursor: pointer;
 }
 
 /* The shape lies behind the text, so that it can't cut the focus ring. */

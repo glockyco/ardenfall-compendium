@@ -139,12 +139,11 @@ async function main(): Promise<number> {
   return 0;
 }
 
-/** Where a page marks something as unconfirmed. */
+/** Where people and quests are to which no certain way leads. Readers look for those first. */
 const doubtedSpots = ({ documents }: PublishedPlaces): Spot[] =>
-  documents.flatMap(({ people, creatures, quests, shops, finds, plants, containers }) =>
-    [people, creatures, quests, shops, finds, plants, containers].flatMap((rows) =>
-      rows.flatMap(({ conditions, spots }) => (marksIn(conditions).length > 0 ? spots : [])),
-    ),
+  documents.flatMap(
+    ({ people, quests, shops }) =>
+    [...people, ...quests, ...shops].flatMap(({ conditions, spots }) => marksIn(conditions).length > 0 ? spots : []), // prettier-ignore
   );
 
 /** One line for each, so that a comparison of two versions names the things. */

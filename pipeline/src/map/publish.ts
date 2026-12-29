@@ -15,7 +15,8 @@ const AROUND = 45;
 
 /**
  * Writes the map of the world, cut to the playable area, beside the documents. It shows a capture of the running game.
- * Around marks to which no certain way leads it shows their ground too, because it would otherwise put them into the sea.
+ * Beside it lie people and quests to which no certain way leads. The map shows their ground too, because it would
+ * otherwise put them into the sea.
  */
 export async function publishMap(
   loaded: LoadedSnapshot,
@@ -28,7 +29,7 @@ export async function publishMap(
   const work = await mkdtemp(join(tmpdir(), "map-"));
   try {
     const proven = playableShape(loaded, evidence, []);
-    const outside = doubted.filter((spot) => spot.map === "world" && !isOn(proven, spot));
+    const outside = doubted.filter((spot) => spot.map === "world" && !isOn(proven, spot) && isBeside(proven, spot)); // prettier-ignore
     const shape =
       outside.length === 0
         ? proven
@@ -45,9 +46,22 @@ export async function publishMap(
   }
 }
 
-const at = ({ west, south, width }: Shape, x: number, z: number) =>
-  (Math.floor(z) - south) * width + Math.floor(x) - west;
-const isOn = (shape: Shape, { x, z }: Spot): boolean => (shape.alpha[at(shape, x, z)] ?? 0) > 0;
+/** The cell of a spot, or -1 beside the shape. */
+function at({ west, south, width }: Shape, x: number, z: number): number {
+  const column = Math.floor(x) - west;
+  return column < 0 || column >= width ? -1 : (Math.floor(z) - south) * width + column;
+}
+const isOn = (shape: Shape, { x, z }: Pick<Spot, "x" | "z">): boolean =>
+  (shape.alpha[at(shape, x, z)] ?? 0) > 0;
+
+/** Whether the certain ground is close to a spot. Land of its own would promise a way there, so it stays off the map. */
+function isBeside(shape: Shape, { x, z }: Spot): boolean {
+  for (let east = -AROUND; east <= AROUND; east += 3)
+    for (let north = -AROUND; north <= AROUND; north += 3)
+      if (Math.hypot(east, north) <= AROUND && isOn(shape, { x: x + east, z: z + north }))
+        return true;
+  return false;
+}
 
 /** The picture fades out over the last metres before the end of a capture. */
 const SOFT = 12;
