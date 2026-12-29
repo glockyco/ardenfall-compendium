@@ -48,7 +48,7 @@ export const strayOf = (page: Page) =>
       for (const part of [banner, facts])
         if (part && !isOn(part.getBoundingClientRect().left, [lines.text]))
           stray.push(`${part.tagName} beside the figure starts at ${Math.round(part.getBoundingClientRect().left)}`); // prettier-ignore
-    // A long one gets smaller on a phone, so that it stays in one line.
-    const sizes = [...frame.querySelectorAll("h2")].filter((part) => seen(part) && !part.closest(".long")).map((part) => getComputedStyle(part).fontSize); // prettier-ignore
+    const headings = [...frame.querySelectorAll("h2")].filter(seen);
+    const sizes = headings.map((part) => getComputedStyle(part).fontSize);
     return { stray, sizes: [...new Set(sizes)] };
   });

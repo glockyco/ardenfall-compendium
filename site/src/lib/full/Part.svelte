@@ -34,16 +34,16 @@
 <!-- A part inside another one is no landmark. Several on a page can have the same heading. -->
 {#if held && own}
   <!-- The address leads to the part. A browser would look for a held heading where it is held. -->
-  <section class="h2 held" id={name} aria-labelledby="{name}-heading">
-    <div
-      class="heading"
-      class:now={held.current === id}
-      class:past={held.past === id}
-      class:long={title.length > 24}
-    >
+  <section
+    class="h2 held"
+    class:long={title.length > 24}
+    id={name}
+    aria-labelledby="{name}-heading"
+  >
+    <div class="heading" class:now={held.current === id} class:past={held.past === id}>
       {#if own.art}<span class="art"><MenuArt art={own.art} sizes="2.5rem" /></span>{/if}
-      {@render heading(`${name}-heading`)}
-      {@render mark?.()}
+      <!-- The number follows the last word, also in the second line of a long name. -->
+      <div class="named">{@render heading(`${name}-heading`)}{@render mark?.()}</div>
       <button type="button" popovertarget={OVERVIEW} aria-label={held.label}>
         <span></span>
       </button>
@@ -116,22 +116,25 @@
   .past {
     position: static;
   }
-  .heading > :global(h2) {
-    font-size: var(--title-part);
-    line-height: 1;
+  /* The number stands in the middle of these letters, not in that of the smaller ones of a text. */
+  .named {
+    font: 700 var(--title-part) / 1 var(--display);
+    text-wrap: balance;
   }
-  /* On a phone a long name still finds room in one line. */
+  .named > :global(h2) {
+    display: inline;
+    margin-right: var(--space-2);
+    font: inherit;
+  }
+  /* On a phone a long name takes two lines. */
   @media (max-width: 40rem) {
-    .long > :global(h2) {
-      font-size: 1.25rem;
+    .held.long {
+      --held: calc(2 * var(--title-part) + 1.875rem);
     }
   }
   @media (max-width: 23rem) {
-    .heading > :global(h2) {
+    .named {
       font-size: 1.5rem;
-    }
-    .long > :global(h2) {
-      font-size: 1.125rem;
     }
   }
   /* The text goes below a painted edge, as it does below the header. */
@@ -217,7 +220,7 @@
     color: var(--beam);
   }
   /* The number leads to the map, also while the line opens the overview. */
-  .heading > :global(button:not([popovertarget])) {
+  .named > :global(button) {
     position: relative;
     z-index: 1;
   }
