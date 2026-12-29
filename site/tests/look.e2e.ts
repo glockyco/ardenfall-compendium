@@ -107,7 +107,7 @@ for (const address of [...framed, ...others])
     const isFramed = framed.includes(address);
     for (const [first, height, ...widths] of [
       [320, 740, 390],
-      [1440, 900, 1280, 1920],
+      [1440, 900, 1024, 1280, 1920],
     ] as const) {
       await page.setViewportSize({ width: first, height });
       await page.goto(address);
