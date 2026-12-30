@@ -6,6 +6,8 @@ import { achievements, listPath, shownMedals } from "./achievementlinks.server.t
 import { items } from "./documents.server.ts";
 import { kindOf, kindsWith, listUrl } from "./kinds.ts";
 import { photosOf } from "./photos.server.ts";
+import { placePath } from "./placelinks.ts";
+import { regionsInOrder } from "./regionorder.server.ts";
 import { iconUrl } from "./pictures.ts";
 import { sampleOf } from "./samples.server.ts";
 
@@ -72,7 +74,12 @@ export function menuParts(): MenuParts {
       art: { scene: { ...picture("map"), width: 3120, height: 3120 }, isClose: true },
     },
   ];
+  const regions = regionsInOrder().map((region) => {
+    const { scene } = photosOf("place", region.address);
+    return { name: region.name, href: placePath(region), ...(scene ? { scene } : {}) };
+  });
   return {
+    regions,
     first: first.filter(hasPage),
     groups: [
       { id: "world", name: "World", entries: world },

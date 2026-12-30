@@ -33,15 +33,15 @@
     },
   ];
 
-  const { first, groups } = $derived(page.data.menu!);
-  const isAt = ({ href }: MenuEntry) => current === href || current.startsWith(`${href}/`);
+  const { first, groups, regions } = $derived(page.data.menu!);
+  const isAt = ({ href }: { href: string }) => current === href || current.startsWith(`${href}/`);
   /** The list of a kind is more exact than all items, which its address starts with too. */
   const here = $derived(
-    [...groups.flatMap(({ entries }) => entries), ...first]
+    [...groups.flatMap(({ entries }) => entries), ...first, ...regions]
       .filter(isAt)
       .toSorted((a, b) => b.href.length - a.href.length)[0]?.href,
   );
-  const holds = (entries: MenuEntry[]) => entries.some(({ href }) => href === here);
+  const holds = (entries: readonly { href: string }[]) => entries.some(({ href }) => href === here);
 
   let nav: HTMLElement;
   const open = () => nav.querySelectorAll<HTMLDetailsElement>("details[open]");
@@ -69,6 +69,29 @@
   <a class="page" {href} aria-current={href === here ? "page" : undefined}>{name}</a>
 {/snippet}
 
+{#snippet places(sizes: string)}
+  <ul class="regions">
+    {#each regions as { name, href, scene } (href)}
+      <li>
+        <a {href} aria-current={href === here ? "page" : undefined}>
+          {#if scene}
+            <img
+              src={scene.src}
+              srcset={scene.srcset}
+              {sizes}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              style:object-position="50% {50 + 50 * (scene.sky ?? 0)}%"
+            />
+          {/if}
+          <b>{name}</b>
+        </a>
+      </li>
+    {/each}
+  </ul>
+{/snippet}
+
 <header>
   <a class="brand" href="/" aria-label="{siteName}, home">
     <Mark />
@@ -88,11 +111,21 @@
           class="group"
           name="site"
         >
-          <summary class="page" class:here={holds(entries)}>{name}</summary>
+          <summary
+            class="page"
+            class:here={holds(id === "world" ? [...entries, ...regions] : entries)}
+          >
+            {name}
+          </summary>
           {#if id === "items"}
             {@const half = Math.ceil(entries.length / 2)}
             <div class="drawer items">
               <MenuSuns {entries} at={here} most={[half, half, half, half]} />
+            </div>
+          {:else if id === "world"}
+            <div class="drawer world">
+              <ul class="slats">{@render tiles(entries, "25rem")}</ul>
+              {@render places("20rem")}
             </div>
           {:else}
             <ul class="drawer slats {id}">{@render tiles(entries, "30rem")}</ul>
@@ -114,7 +147,8 @@
             />
           {:else}
             {#if id !== "world"}<h2>{name}</h2>{/if}
-            <ul class="bands">{@render tiles(entries, "60vw")}</ul>
+            <ul class="bands" class:pairs={id === "world"}>{@render tiles(entries, "60vw")}</ul>
+            {#if id === "world"}{@render places("45vw")}{/if}
           {/if}
         {/each}
         <ul class="rest">
@@ -302,6 +336,57 @@
     min-width: 0;
     height: clamp(18rem, 34vw, 27rem);
   }
+  .world {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(14rem, 22vw, 19rem);
+    gap: var(--space-3);
+  }
+  /* A strip of its landscape for each region, with the name before the darker side. */
+  .regions {
+    display: grid;
+    grid-auto-rows: minmax(2.75rem, 1fr);
+    gap: var(--space-0);
+  }
+  .regions a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 var(--space-3);
+    overflow: hidden;
+    clip-path: var(--chipped);
+    background: var(--panel);
+  }
+  .regions img {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 75%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter var(--quick);
+  }
+  .regions a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, var(--panel) 26%, rgb(51 21 26 / 62%) 62%, transparent);
+  }
+  .regions b {
+    position: relative;
+    z-index: 2;
+    font: 700 1.1875rem / 1.05 var(--display);
+    text-shadow: 0 0 0.4rem var(--ground-deep);
+  }
+  .regions a:is(:hover, [aria-current]) b {
+    color: var(--beam);
+  }
+  .regions a:hover img {
+    filter: brightness(1.15);
+  }
+  .regions a:focus-visible {
+    outline-offset: -4px;
+  }
   .character {
     --tile-name: 1.75rem;
   }
@@ -409,6 +494,31 @@
     inset: 0;
     z-index: 1;
     background: linear-gradient(90deg, #2b1116 38%, transparent 62%);
+  }
+  /* With the regions below them, the pages of the world take no more room than one below the other. */
+  .pairs {
+    grid-template-columns: 1fr 1fr;
+    --tile-name: 1.3125rem;
+  }
+  .pairs :global(.tile b) {
+    padding-right: 0;
+  }
+  .narrow .regions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: var(--space-0);
+  }
+  @media (max-width: 40rem) {
+    .narrow .regions {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .narrow .regions a {
+      padding: 0 var(--space-2);
+    }
+    .narrow .regions b {
+      font:
+        800 1rem / 1.05 "Alegreya Sans",
+        sans-serif;
+    }
   }
   .rest {
     display: flex;
