@@ -164,7 +164,7 @@ test("a talk that gives the end of a quest away stops the publication", () => {
     steps: [{ title: "Find the cup", anyOf: [], choice: { options: [chosen] } }],
   } as unknown as QuestDocument;
   const about = (quests: readonly QuestDocument[]) =>
-    refusals({ ...site, quests: { ...site.quests, documents: quests } }, "protected").filter((one) => one.startsWith("person ada")); // prettier-ignore
+    refusals({ ...site, quests: { ...site.quests, documents: quests } }).filter((one) => one.startsWith("person ada")); // prettier-ignore
   expect(about([])).toEqual([]);
   expect(about([lost]).join()).toContain("gives a quest away");
 });
