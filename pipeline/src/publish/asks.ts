@@ -124,7 +124,9 @@ export function eitherOf(ways: readonly (readonly Condition[])[]): NeedCondition
     ways.map((way) => way.map(({ text }) => text).join(" ")),
     (each) => each,
   );
-  const shorts = unique(ways.map((way) => way.map(({ short }) => short).join(", ")), (each) => each); // prettier-ignore
+  // A skill keeps its capital behind "or", and a sentence doesn't.
+  const shortOf = (way: readonly Condition[], at: number) => way.map((one, own) => at > 0 && own === 0 && askIn(one) === null ? lowered(one.short) : one.short).join(", "); // prettier-ignore
+  const shorts = unique(ways.map(shortOf), (each) => each);
   return {
     kind: "needs",
     text: isPlain

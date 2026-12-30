@@ -17,6 +17,7 @@ import type {
   Source,
   Version,
 } from "./document.ts";
+import { isPlaceName } from "./at-place.ts";
 import { closedHours } from "./closed.ts";
 import { canRun, dayOf, householdOf } from "./days.ts";
 import { armorOf, formsOf } from "./fights.ts";
@@ -62,8 +63,8 @@ class CastPublisher {
   readonly #steps: readonly Step[];
   readonly #contents: Contents;
   readonly #voices: Voices;
-  /** The addresses of the places with a page. */
-  readonly #places: ReadonlySet<string>;
+  /** What sets a place with a page apart from its namesakes, by its address. */
+  readonly #places: ReadonlyMap<string, string | null>;
 
   constructor(
     private readonly items: PublishedItems,
@@ -71,7 +72,7 @@ class CastPublisher {
   ) {
     const { loaded, stories, versionOf } = items.context;
     this.#steps = stepsOf(stories);
-    this.#places = new Set(places.documents.map(({ address }) => address));
+    this.#places = new Map(places.documents.map(({ address, addition }) => [address, addition]));
     this.#voices = new Voices(loaded.snapshot.dialogues);
     this.#contents = new Contents(loaded.rows, versionOf);
     for (const document of items.documents) {
@@ -114,7 +115,7 @@ class CastPublisher {
       kind: "person",
       ...someone,
       opening: personOpening(
-        someone,
+        this.#toldApart(someone),
         { ...facts, race, housemates: this.#housemates(page) },
         {
           wares: this.#wares(page),
@@ -155,7 +156,7 @@ class CastPublisher {
     return {
       kind: "creature",
       ...someone,
-      opening: creatureOpening(someone, isPlaced),
+      opening: creatureOpening(this.#toldApart(someone), isPlaced),
       isPlaced,
       boss: page.appearances.some(({ facts }) => facts.boss),
       armor: armorOf(this.items.context.loaded, someone.forms),
@@ -210,6 +211,17 @@ class CastPublisher {
       drops: this.#drops(here),
     }));
     return new Set(all.map(({ drops }) => JSON.stringify(drops.map(({ carriers: _, ...drop }) => drop)))).size > 1 ? all : []; // prettier-ignore
+  }
+
+  /** For the sentence about someone, in which `Traveling Caravan` alone could be any of several. */
+  #toldApart<T extends { readonly places: readonly Habitat[] }>(someone: T): T {
+    const named = ({ kind, name, address }: PlaceLink): PlaceLink => {
+      const addition = this.#places.get(address) ?? null;
+      const isWhole = addition !== null && isPlaceName(name);
+      return { kind, name: isWhole ? `${name} ${addition}` : name, address };
+    };
+    const places = someone.places.map((home) => ({ ...home, place: named(home.place) }));
+    return { ...someone, places };
   }
 
   #someone(page: CastPage) {
@@ -377,7 +389,7 @@ class CastPublisher {
     const rides = this.places.documents
       .flatMap((place) => place.rides)
       .filter(({ page }) => page !== null && keyOf(page) === keyOf(link))
-      .map(({ to, price, conditions, unconfirmed }) => ({ to, price, conditions, unconfirmed }));
+      .map(({ to, price, arrival, conditions, unconfirmed }) => ({ to, price, arrival, conditions, unconfirmed })); // prettier-ignore
     return [...new Map(rides.map((ride) => [JSON.stringify(ride), ride])).values()];
   }
 
@@ -410,7 +422,9 @@ class CastPublisher {
     const isAlike = new Set(closed.map((each) => JSON.stringify(each))).size === 1;
     return {
       voice: isOne ? this.#voices.of(person) : null,
-      day: isOne ? dayOf(world, person, this.#places, loaded.snapshot.usableObjects) : null,
+      day: isOne
+        ? dayOf(world, person, new Set(this.#places.keys()), loaded.snapshot.usableObjects)
+        : null,
       home: isOne ? this.#homeOf(person) : null,
       // All who sell on one page keep the same hours, or the page can't tell any.
       closed: isAlike && people.length === ids.size ? (closed[0] ?? []) : [],

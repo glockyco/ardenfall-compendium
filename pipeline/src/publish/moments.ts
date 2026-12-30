@@ -3,6 +3,7 @@ import type {
   Check,
   Graph,
   Node,
+  Position,
   Quest,
   Reply,
 } from "../../../contract/generated/snapshot.ts";
@@ -25,6 +26,10 @@ type Deed =
       readonly quest: null;
       readonly who: readonly string[];
       readonly count: number;
+      /** How many of them there are. */
+      readonly total: number;
+      /** The names of the spots where they are. Empty when a page can't tell all of them. */
+      readonly places: readonly string[];
     }
   | {
       readonly kind: "talk";
@@ -74,6 +79,8 @@ export class Moments {
   constructor(
     private readonly loaded: LoadedSnapshot,
     speakersOf: (dialogueId: string) => readonly string[] | null,
+    /** The name of a spot, or null when no page shows it. */
+    private readonly placeOf: (position: Position) => string | null,
   ) {
     const { snapshot, rows } = loaded;
     for (const quest of snapshot.quests)
@@ -170,13 +177,25 @@ export class Moments {
   #ofKill({ who, amount, comparison }: Check): Ways {
     if (who?.role !== "questObject" || amount === null || comparison !== "GreaterOrEqualTo") return NOTHING; // prettier-ignore
     const object = this.quest(who.quest?.id)[0]?.objects.find(({ number }) => number === who.questObject); // prettier-ignore
-    const names = (object?.people ?? []).map(({ id }) => {
-      const facts = this.loaded.rows.person.get(id)?.facts;
-      return facts === undefined || facts.randomName ? null : shownText(facts.name);
-    });
-    const known = names.filter((name) => name !== null);
-    if (known.length === 0 || known.length < names.length) return NOTHING;
-    return [[{ kind: "kill", quest: null, who: [...new Set(known)].sort(), count: amount }]];
+    const people = (object?.people ?? []).flatMap(
+      ({ id }) => this.loaded.rows.person.get(id) ?? [],
+    );
+    const known = people.flatMap(({ facts }) => (facts.randomName ? [] : (shownText(facts.name) ?? []))); // prettier-ignore
+    if (known.length === 0 || known.length < (object?.people.length ?? 0)) return NOTHING;
+    const places = people.map(({ position }) => this.placeOf(position));
+    const isShown = places.every((place) => place !== null);
+    return [
+      [
+        {
+          kind: "kill",
+          quest: null,
+          who: [...new Set(known)].sort(),
+          count: amount,
+          total: people.length,
+          places: isShown ? [...new Set(places)] : [],
+        },
+      ],
+    ];
   }
 
   #ofSetters(check: Check, seen: ReadonlySet<string>): Ways | null {
@@ -321,7 +340,7 @@ const keyOfDeed = (one: Deed): string =>
       : one.kind === "talk"
         ? [one.who, one.reply]
         : one.kind === "kill"
-          ? [one.who, one.count]
+          ? [one.who, one.count, one.places]
           : null,
   ]);
 

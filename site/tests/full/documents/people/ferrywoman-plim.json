@@ -76,6 +76,11 @@
         "address": "quaggy-end"
       },
       "price": 12,
+      "arrival": {
+        "kind": "place",
+        "name": "North of Quaggy End",
+        "address": "quaggy-end"
+      },
       "conditions": [],
       "unconfirmed": null
     }

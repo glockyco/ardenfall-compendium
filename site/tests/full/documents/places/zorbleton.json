@@ -89,6 +89,11 @@
         "z": -1080
       },
       "price": 12,
+      "arrival": {
+        "kind": "place",
+        "name": "North of Quaggy End",
+        "address": "quaggy-end"
+      },
       "conditions": [],
       "unconfirmed": null,
       "page": {

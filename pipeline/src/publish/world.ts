@@ -129,14 +129,17 @@ export class World {
     private readonly itemLink: (itemId: string) => Link | null,
     readonly audience: Audience,
   ) {
-    this.moments = new Moments(loaded, (id) => {
+    const speakersOf = (id: string) => {
       const holders = evidence.chain.holders.get(id);
       if (holders === undefined) return null;
       const names = holders.map(({ figure, name }) =>
         figure === null ? (shownText(name) ?? "") : nameOfCharacter(loaded.rows, figure.facts),
       );
       return [...new Set(names)];
-    });
+    };
+    this.moments = new Moments(loaded, speakersOf, (position) =>
+      this.marksAt(position) === null ? null : this.place(position).name,
+    );
     this.crossings = evidence.crossings.flatMap((crossing) => {
       const marks = marksFor(crossing.reach, audience);
       return marks === null ? [] : [{ ...crossing, marks }];
