@@ -3,11 +3,14 @@
   import { page } from "$app/state";
   import { toMap } from "./mapover.ts";
   import { toRow } from "./torow.ts";
+  import Jumps from "./Jumps.svelte";
   import ChosenRow, { type Chosen } from "./ChosenRow.svelte";
 
   interface Props {
     /** Across the page, before the two columns. */
     above?: Snippet | undefined;
+    /** The parts of the page in their order. With many of them, links to each stand before the columns. */
+    parts?: readonly { id: string; title: string }[];
     /** What a reader came for. Without a map or a side it has the whole width. */
     children?: Snippet | undefined;
     /** The map of what the text names. */
@@ -39,6 +42,7 @@
    */
   const {
     above,
+    parts = [],
     children,
     map,
     under,
@@ -139,7 +143,8 @@
 {#snippet text()}{#if children}<div class="text">{@render children()}</div>{/if}{/snippet}
 
 <div class="page" class:split={map || side} class:rested={rest} bind:this={root}>
-  {#if above}<div class="whole">{@render above()}</div>{/if}
+  <!-- Without anything in it, it takes no room. -->
+  <div class="whole top">{@render above?.()}<Jumps {parts} /></div>
   {#if map && isMapMain}
     <div class="main">{@render mapped()}</div>
     <div class="side">{@render text()}</div>
@@ -192,6 +197,13 @@
     margin-top: var(--space-part);
   }
   .whole > :global(.opening:first-child) {
+    margin-top: 0;
+  }
+  /* The links to the parts belong to the opening and not to a part of their own. */
+  .top > :global(nav:last-child) {
+    margin-top: var(--space-3);
+  }
+  .top > :global(nav:first-child) {
     margin-top: 0;
   }
   aside + .text {

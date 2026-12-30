@@ -19,6 +19,8 @@
     worldMap: string;
     /** A picture with the title, across the page. Without it, the text begins with the title. */
     top?: Snippet<[chosen: string | undefined]> | undefined;
+    /** Its parts in their order, for the links to them. */
+    parts?: readonly { id: string; title: string }[];
     /** The id of the row that the map points at until the reader chooses. */
     start?: string | null | undefined;
     /** What the ground at the marks means. */
@@ -49,6 +51,7 @@
     circles,
     still,
     top,
+    parts = [],
     start,
     under,
     side,
@@ -100,17 +103,18 @@
 {/snippet}
 
 {#snippet moving()}{@render under?.(chosen?.id, canShow)}{/snippet}
-{#snippet parts()}{@render side?.(chosen?.id, canShow)}{/snippet}
+{#snippet beside()}{@render side?.(chosen?.id, canShow)}{/snippet}
 {#snippet end()}{@render rest?.(chosen?.id, canShow)}{/snippet}
 {#snippet across()}{@render below?.(chosen?.id, canShow)}{/snippet}
 
 {@render top?.(chosen?.id)}
 <Page
+  {parts}
   map={hasMap ? castMap : undefined}
   under={under ? moving : undefined}
   label="Where to find {name}"
   {chosen}
-  side={side ? parts : undefined}
+  side={side ? beside : undefined}
   rest={rest ? end : undefined}
   below={below ? across : undefined}
 >

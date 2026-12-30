@@ -5,6 +5,7 @@
   import { character, game, titled } from "#lib/build.ts";
   import { derivedAt } from "../../../../../pipeline/src/rules/scaling.ts";
   import Opening from "../Opening.svelte";
+  import { slug } from "../marks.ts";
   import Page from "../Page.svelte";
   import Part from "../Part.svelte";
   import Title from "../Title.svelte";
@@ -60,6 +61,12 @@
       })) // prettier-ignore
       .filter(({ views }) => views.length > 0),
   );
+  const parts = $derived([
+    { id: "race", title: "Race" },
+    { id: "attributes", title: "Attributes" },
+    ...groups.map(({ title }) => ({ id: slug(title), title })),
+    { id: "traits", title: "Traits" },
+  ]);
   const values = $derived(
     character.derived.map((derived) => ({
       name: derived.name,
@@ -100,7 +107,7 @@
   <dt><a href="#{id}" aria-current={current === id ? "true" : undefined}>{name}</a></dt>
 {/snippet}
 
-<Page>
+<Page {parts}>
   {#snippet above()}
     <header>
       <div class="title">
@@ -190,7 +197,7 @@
       {data.rises.skills}
     </p>
     {#each groups as { title, views } (title)}
-      <Part level="h3" {title}>
+      <Part id={slug(title)} level="h3" {title}>
         <div class="stats">
           {#each views as view (view.stat.id)}
             <StatSlider id={view.stat.id}>
