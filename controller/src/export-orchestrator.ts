@@ -1,28 +1,19 @@
 import { mkdir, rename } from "node:fs/promises";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, join } from "node:path";
+import { CONTROLLER_TIMEOUTS, type ControllerClient, type PhaseEvent } from "./control-types";
+import { type JobRunner, onceIdle } from "./jobs";
+import { toHostPath } from "./paths";
 import {
-  CONTROLLER_TIMEOUTS,
-  type ControlCommandDescriptor,
-  type ControllerClient,
-  type PhaseEvent,
-} from "./control-types";
-import { waitForGame, type WaitOptions } from "./game-session";
-import { JobRunner, onceIdle } from "./jobs";
-import { isGamePath, toGamePath, toHostPath } from "./paths";
-import { requireSingleGame, type ListHotReplProcesses } from "./port-guard";
+  attempt,
+  type Command,
+  gameFolder,
+  type GameSession,
+  type SessionOptions,
+  withGame,
+} from "./session";
+import { SessionEnded } from "./session-end";
 import { validateSnapshot } from "./validate-snapshot";
 import { isRecord, requireNumber, requireString, requireStrings } from "./values";
-
-export interface SessionOptions extends WaitOptions {
-  client: ControllerClient;
-  /** The WebSocket URL of the HotRepl session. */
-  url: string;
-  outputBaseDir: string;
-  log?: (event: PhaseEvent) => void;
-  noQuit?: boolean;
-  jobStallMs?: number;
-  listHotReplProcesses?: ListHotReplProcesses;
-}
 
 /** What to do with an export that a crash left unfinished. Without either, a new one refuses to start. */
 type Unfinished = "resume" | "discard";
@@ -41,15 +32,7 @@ export interface ExportOptions extends SessionOptions {
   validate?: (folder: string) => Promise<void>;
 }
 
-type Kind = ControlCommandDescriptor["kind"];
-
-export const SHARED_COMMANDS: readonly (readonly [string, Kind])[] = [
-  ["compendium.preflight", "sync"],
-  ["game.quit", "sync"],
-];
-
-const EXPORT_COMMANDS: readonly (readonly [string, Kind])[] = [
-  ...SHARED_COMMANDS,
+const EXPORT_COMMANDS: readonly Command[] = [
   ["export.begin", "job"],
   ["export.plan", "sync"],
   ["export.read", "job"],
@@ -62,18 +45,22 @@ const EXPORT_COMMANDS: readonly (readonly [string, Kind])[] = [
 /**
  * Exports the running game from its main menu, without a save.
  *
- * A step that fails discards the run. A crash leaves it on disk, and the next export asks what to do. When
- * only the test of the crossings fails, all the rest is published and the run stays for the next export.
+ * A step that fails discards the run. A crash, a lost connection, a stop signal and too much memory leave it on disk,
+ * and the next export asks what to do. When only the test of the crossings fails, all the rest is published and the
+ * run stays for the next export.
  */
-export async function exportSnapshot(
+export function exportSnapshot(
   options: ExportOptions,
 ): Promise<{ runId: string; publishedDir: string }> {
-  const log = options.log ?? (() => undefined);
+  return withGame(options, EXPORT_COMMANDS, (session) => runExport(options, session));
+}
+
+async function runExport(
+  options: ExportOptions,
+  { jobs, log, takeOver }: GameSession,
+): Promise<{ runId: string; publishedDir: string }> {
   const { client } = options;
   const outputBaseDir = gameFolder(options.outputBaseDir);
-  await openSession(options, EXPORT_COMMANDS, log);
-  await waitForGame(client, options);
-  log({ phase: "menu", status: "ready" });
 
   const discard = () =>
     onceIdle(() =>
@@ -88,13 +75,13 @@ export async function exportSnapshot(
     log({ phase: "export.discard", status: "completed", runId: output.discardedRunId });
   }
 
-  const jobs = new JobRunner(client, log, options.jobStallMs);
   const begun = await jobs.run("export.begin", {
     outputBaseDir,
     resume: options.unfinished === "resume",
   });
   const runId = requireString(begun.output.runId, "export.begin runId");
   log({ phase: "export.begin", status: "completed", runId });
+  takeOver();
 
   try {
     const plan = await readPlan(client, runId);
@@ -115,6 +102,7 @@ export async function exportSnapshot(
     try {
       await repeat("export.crossings", jobs, runId, pendingCrossings, log);
     } catch (error) {
+      if (error instanceof SessionEnded) throw error;
       throw await withoutCrossings(jobs, runId, error, log);
     }
 
@@ -128,14 +116,15 @@ export async function exportSnapshot(
     return { runId, publishedDir };
   } catch (error) {
     if (error instanceof CrossingsFailed) throw error;
-    // A lost connection fails here as well. The run then stays on disk for the next export.
+    if (error instanceof SessionEnded)
+      throw error.advising(
+        "The steps that are done stay on disk. With the same mod, --resume goes on with the others.",
+      );
     await attempt("export.discard", log, async () => {
       await jobs.cancelActive();
       await discard();
     });
     throw error;
-  } finally {
-    if (options.noQuit !== true) await quit(client, log);
   }
 }
 
@@ -160,30 +149,6 @@ async function withoutCrossings(
     `The test of the crossings failed. ${rest} With the same mod, --resume repeats only the test. ${crossingsFailure}`,
     { cause },
   );
-}
-
-export async function openSession(
-  options: SessionOptions,
-  commands: readonly (readonly [string, Kind])[],
-  log: (event: PhaseEvent) => void,
-): Promise<void> {
-  const holder = await requireSingleGame(options.url, options.listHotReplProcesses);
-  log({ phase: "port", status: "completed", ...holder });
-  await options.client.connect({ timeoutMs: CONTROLLER_TIMEOUTS.connectMs });
-  const offered = new Map(
-    (
-      await options.client.describeCommands({ timeoutMs: CONTROLLER_TIMEOUTS.commandCatalogMs })
-    ).map((command) => [command.name, command]),
-  );
-  for (const [name, kind] of commands) {
-    const command = offered.get(name);
-    if (command === undefined) throw new Error(`The game offers no command '${name}'.`);
-    if (command.version !== 1 || command.kind !== kind)
-      throw new Error(
-        `'${name}' is a ${command.kind} of version ${command.version} instead of a ${kind} of version 1.`,
-      );
-  }
-  log({ phase: "connect", status: "completed" });
 }
 
 interface Plan {
@@ -286,31 +251,4 @@ async function validateOrReject(
       cause: error,
     });
   }
-}
-
-export async function quit(
-  client: ControllerClient,
-  log: (event: PhaseEvent) => void,
-): Promise<void> {
-  await attempt("game.quit", log, () =>
-    client.call("game.quit", {}, { timeoutMs: CONTROLLER_TIMEOUTS.commandMs }),
-  );
-}
-
-/** Cleans up without hiding the error that made it necessary. */
-export async function attempt(
-  phase: string,
-  log: (event: PhaseEvent) => void,
-  action: () => Promise<unknown>,
-): Promise<void> {
-  try {
-    await action();
-    log({ phase, status: "completed" });
-  } catch (error) {
-    log({ phase, status: "failed", error: error instanceof Error ? error.message : String(error) });
-  }
-}
-
-export function gameFolder(path: string): string {
-  return toGamePath(isGamePath(path) ? path : resolve(path));
 }

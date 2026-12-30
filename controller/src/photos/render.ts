@@ -3,19 +3,11 @@ import { dirname, join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { gameOf, type BuildIdentity, type Game } from "../../../pipeline/src/snapshot/identity";
 import { ControlCommandError } from "../control-types";
-import {
-  attempt,
-  gameFolder,
-  openSession,
-  quit,
-  SHARED_COMMANDS,
-  type SessionOptions,
-} from "../export-orchestrator";
-import { waitForGame } from "../game-session";
-import { JobRunner } from "../jobs";
+import type { JobRunner } from "../jobs";
+import { gameFolder, type GameSession, type SessionOptions, withGame } from "../session";
 import { requireString } from "../values";
 import { cutOut, turned, writeCutout, type Measured } from "./matte";
-import { gameFootprint, type Footprint } from "./memory";
+import { gameFootprint } from "./memory";
 import {
   fileOf,
   modelProblems,
@@ -60,72 +52,65 @@ export interface RenderOptions extends SessionOptions {
   setup?: Setup;
   /** Ends the run once the game needs more megabytes than this. The rest needs a new start of the game. */
   stopAbove?: number;
-  measure?: () => Promise<Footprint>;
 }
 
 /** Draws each subject alone in the main menu, cuts it out and judges it. */
-export async function renderModels(options: RenderOptions) {
-  const log = options.log ?? (() => undefined);
-  const { client, subjects } = options;
+export function renderModels(options: RenderOptions) {
+  return withGame(options, [["photos.render", "job"]], (session) => runModels(options, session));
+}
+
+async function runModels(options: RenderOptions, { build, jobs, log, takeOver }: GameSession) {
+  takeOver();
+  const { subjects } = options;
   const setup = options.setup ?? SETUP;
-  await openSession(options, [...SHARED_COMMANDS, ["photos.render", "job"]], log);
-  const jobs = new JobRunner(client, log, options.jobStallMs);
-  try {
-    const build = await waitForGame(client, options);
-    const game = gameOf(build);
-    if (game !== options.game)
-      throw new Error(`The list is for the game "${options.game}", but "${game}" runs.`);
-    const folder = join(resolve(options.outputBaseDir), "models", game, options.run);
-    await mkdir(folder, { recursive: true });
-    const record = await openRecord(folder, { game, build, setup, models: [] });
+  const game = gameOf(build);
+  if (game !== options.game)
+    throw new Error(`The list is for the game "${options.game}", but "${game}" runs.`);
+  const folder = join(resolve(options.outputBaseDir), "models", game, options.run);
+  await mkdir(folder, { recursive: true });
+  const record = await openRecord(folder, { game, build, setup, models: [] });
 
-    let peak = 0;
-    for (const subject of subjects) {
-      if (isDone(record, subject)) continue;
-      const entry = await render(jobs, folder, subject, setup, record);
-      // An entry keeps its place, because the first look of a page stands for the page.
-      const at = record.models.findIndex((old) => isSame(old.subject, subject));
-      if (at === -1) record.models.push(entry);
-      else record.models[at] = entry;
-      await writeRecord(folder, MODELS, record);
-      const footprint = await (options.measure ?? gameFootprint)();
-      peak = Math.max(peak, footprint.peak);
-      log({
-        phase: "photos.render",
-        name: subject.name,
-        id: subject.id,
-        footprint: footprint.total,
-        ...("failure" in entry
-          ? { status: "failed", error: entry.failure }
-          : { status: "completed", problems: entry.problems, clip: entry.clip }),
-      });
-      if (options.stopAbove !== undefined && footprint.total > options.stopAbove) break;
-    }
-
-    const entries = subjects.flatMap((subject) =>
-      record.models.filter((entry) => isSame(entry.subject, subject)),
-    );
-    const pictures = entries.flatMap((entry) => ("failure" in entry ? [] : [entry]));
-    const good = pictures.filter(({ problems }) => problems.length === 0).length;
-    return {
-      folder,
-      good,
-      withProblems: pictures.length - good,
-      failed: entries.length - pictures.length,
-      left: subjects.length - entries.length,
-      peak,
-      sheets: await drawSheets(
-        folder,
-        pictures.map(({ subject, file, problems }) => ({ name: subject.name, file, problems })),
-        MODEL_GROUND,
-      ),
-    };
-  } catch (error) {
-    await attempt("photos cancel", log, () => jobs.cancelActive());
-    throw error;
-  } finally {
-    if (options.noQuit !== true) await quit(client, log);
+  let peak = 0;
+  for (const subject of subjects) {
+    if (isDone(record, subject)) continue;
+    const entry = await render(jobs, folder, subject, setup, record);
+    // An entry keeps its place, because the first look of a page stands for the page.
+    const at = record.models.findIndex((old) => isSame(old.subject, subject));
+    if (at === -1) record.models.push(entry);
+    else record.models[at] = entry;
+    await writeRecord(folder, MODELS, record);
+    const footprint = await (options.measure ?? gameFootprint)();
+    peak = Math.max(peak, footprint.peak);
+    log({
+      phase: "photos.render",
+      name: subject.name,
+      id: subject.id,
+      footprint: footprint.total,
+      ...("failure" in entry
+        ? { status: "failed", error: entry.failure }
+        : { status: "completed", problems: entry.problems, clip: entry.clip }),
+    });
+    if (options.stopAbove !== undefined && footprint.total > options.stopAbove) break;
   }
+
+  const entries = subjects.flatMap((subject) =>
+    record.models.filter((entry) => isSame(entry.subject, subject)),
+  );
+  const pictures = entries.flatMap((entry) => ("failure" in entry ? [] : [entry]));
+  const good = pictures.filter(({ problems }) => problems.length === 0).length;
+  return {
+    folder,
+    good,
+    withProblems: pictures.length - good,
+    failed: entries.length - pictures.length,
+    left: subjects.length - entries.length,
+    peak,
+    sheets: await drawSheets(
+      folder,
+      pictures.map(({ subject, file, problems }) => ({ name: subject.name, file, problems })),
+      MODEL_GROUND,
+    ),
+  };
 }
 
 /** Neither dark nor light, so that both kinds of models stand out from it. */

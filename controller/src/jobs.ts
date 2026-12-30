@@ -8,6 +8,7 @@ import {
 } from "./control-types";
 import { hasCode } from "./game-session";
 import { OperationTimeoutError } from "./sdk-control-client";
+import type { SessionWatch } from "./session-end";
 
 const POLL_INTERVAL_MS = 250;
 const BUSY_ATTEMPTS = 40;
@@ -19,11 +20,18 @@ export class JobRunner {
   constructor(
     private readonly client: ControllerClient,
     private readonly log: (event: PhaseEvent) => void,
+    private readonly watch: Pick<SessionWatch, "check">,
     private readonly stallMs: number = CONTROLLER_TIMEOUTS.jobStallMs,
   ) {}
 
-  /** Waits as long as the job reports progress. */
+  /** Whether the game may still work on a job. */
+  get isActive(): boolean {
+    return this.active !== undefined;
+  }
+
+  /** Waits as long as the job reports progress and nothing ends the session. */
   async run(name: string, args: Record<string, unknown>): Promise<CommandResult> {
+    this.watch.check();
     const { jobId } = await this.client.startJob(name, args, {
       timeoutMs: CONTROLLER_TIMEOUTS.commandMs,
     });
@@ -47,6 +55,7 @@ export class JobRunner {
         throw new Error(
           `${name} has not moved for ${this.stallMs} ms. Last progress: ${progress}.`,
         );
+      this.watch.check();
       await Bun.sleep(Math.min(POLL_INTERVAL_MS, Math.max(0, deadline - Date.now())));
     }
   }

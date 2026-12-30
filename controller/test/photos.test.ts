@@ -12,7 +12,7 @@ import { pick } from "../src/photos/pick";
 import { readRecord } from "../src/photos/record";
 import { takePhotos, type PhotoOptions } from "../src/photos/run";
 import { candidates, chosen, parseShotList, type Shot } from "../src/photos/shot-list";
-import { deployedPlugin, FakeGame, refusal } from "./fake-game";
+import { deployedPlugin, FakeGame, FakeProcesses, refusal } from "./fake-game";
 
 const DEFAULTS = {
   map: "overworld",
@@ -223,6 +223,8 @@ describe("a run", () => {
     more: Partial<PhotoOptions> = {},
   ): PhotoOptions => ({
     client,
+    maxMemory: 16_000,
+    processes: new FakeProcesses(client),
     url: "ws://127.0.0.1:1",
     outputBaseDir: folder,
     pluginsDir: plugin.pluginsDir,
@@ -265,10 +267,13 @@ describe("a run", () => {
   });
 
   test("ends early when the game needs too much memory, and a new start takes the rest", async () => {
-    let total = 4000;
-    const measure = async () => ({ total: (total += 1000), peak: total, largest: {} });
-    // Menu, world and the first picture.
-    const first = await takePhotos(options(await game(), "full", { stopAbove: 6500, measure }));
+    const fake = await game();
+    // The world and each picture need another gigabyte.
+    const measure = async () => {
+      const total = 5000 + 1000 * fake.steps.length;
+      return { total, peak: total, largest: {} };
+    };
+    const first = await takePhotos(options(fake, "full", { stopAbove: 6500, measure }));
     expect(first).toMatchObject({ good: 1, left: 1, peak: 7000 });
 
     const rest = await takePhotos(options(await game(), "full", { stopAbove: 6500 }));
