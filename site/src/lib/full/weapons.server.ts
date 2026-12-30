@@ -57,7 +57,7 @@ const stealthOf = () => {
   const factors = new Set(melee.map((address) => detail(address, "Stealth attack")));
   const [factor, ...others] = factors;
   if (!factor || others.length > 0) throw new Error("the page has one factor for all attacks from hiding, and they differ"); // prettier-ignore
-  return factor.replace(/ .*/, "");
+  return factor.replace(/x .*/, "");
 };
 
 export function weaponNotes() {
