@@ -330,8 +330,7 @@
           "items": [],
           "factions": [],
           "quests": [],
-          "people": [],
-          "about": "distance"
+          "people": []
         }
       ]
     }
@@ -485,8 +484,7 @@
           "items": [],
           "factions": [],
           "quests": [],
-          "people": [],
-          "about": "way"
+          "people": []
         }
       ],
       "more": 0,
@@ -547,8 +545,7 @@
           "items": [],
           "factions": [],
           "quests": [],
-          "people": [],
-          "about": "way"
+          "people": []
         }
       ],
       "more": 0,
@@ -582,8 +579,7 @@
           "items": [],
           "factions": [],
           "quests": [],
-          "people": [],
-          "about": "way"
+          "people": []
         }
       ]
     },

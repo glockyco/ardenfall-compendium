@@ -125,15 +125,37 @@ describe("areas that act on whoever enters", () => {
 });
 
 describe("ground and classes", () => {
-  test("a bridge opens ground that was there, and what stands on it becomes reachable", () => {
+  test("a bridge opens ground that was there", () => {
     const bridge = world({ grounds: [floors("outside", [-50, -50, 300, 50]), hut] });
     const [ground, ...others] = messages(bridge, "update ground");
     expect(ground).toMatch(/^(19|20)\d{3} square metres of ground opened/);
     expect(ground).toContain("were there before, but nothing led to them");
     expect(others).toEqual([]);
-    const [chest] = messages(bridge, "update class container");
-    expect(chest).toStartWith("1 container. Unconfirmed before:");
-    expect(chest).toContain("Reachable now. Chest.");
+  });
+
+  test("an area whose walls come or go is named, and so is what stands in it", () => {
+    const wall = {
+      id: "wall",
+      hasSavedId: true,
+      position: at(150),
+      presentAtStart: true,
+      width: { x: 2, y: 0, z: 0 },
+      height: { x: 0, y: 100, z: 0 },
+      depth: { x: 0, y: 0, z: 400 },
+    };
+    const places = [village("Westford"), village("Eastford", 250)];
+    const [open, closed] = [world({ places }), world({ places, barriers: [wall] })];
+    const named = (after: LoadedSnapshot, before: LoadedSnapshot) =>
+      messages(after, "update class", before).map((message) => message.split(" The first is")[0]);
+    const why = "It lies behind an invisible wall.";
+    expect(named(closed, open)).toEqual([
+      `1 container. Reachable before. Unavailable now: ${why} Chest.`,
+      `1 place. Reachable before. Unavailable now: ${why} Eastford.`,
+    ]);
+    expect(named(open, closed)).toEqual([
+      `1 container. Unavailable before: ${why} Reachable now. Chest.`,
+      `1 place. Unavailable before: ${why} Reachable now. Eastford.`,
+    ]);
   });
 
   test("a mesh that was baked again a bit differently opens nothing", () => {
@@ -163,7 +185,7 @@ describe("ground and classes", () => {
     const items = [item("cup", { name: "Cup" }), item("crown", { name: "Crown" })];
     const added = world({
       items,
-      placedItems: [placed("cup"), placed("crown", { position: at(250) })],
+      placedItems: [placed("cup"), placed("crown", { presentAtStart: false })],
     });
     expect(messages(added, "update class item")).toEqual(["1 item. New and reachable. Cup."]);
   });
@@ -187,11 +209,11 @@ describe("play records", () => {
   };
 
   test("one that no longer fits, and with it the class that it gave", () => {
-    const before = world();
-    const moved = world({
-      containers: [container("near"), container("far", { position: at(260), name: "Chest" })],
-    });
-    const findings = compare(moved, [record(before, "far")]);
+    const hidden = { presentAtStart: false, name: "Chest" };
+    const chestAt = (x: number) =>
+      world({ containers: [container("near"), container("far", { position: at(x), ...hidden })] });
+    const before = chestAt(250);
+    const findings = compare(chestAt(260), [record(before, "far")], before);
     const expired = findings.find(({ rule }) => rule === "update play expired");
     expect(expired?.message).toContain("Its place, its lock or its conditions changed.");
     const [chest] = findings.filter(({ rule }) => rule.startsWith("update class container"));

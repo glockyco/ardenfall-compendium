@@ -2,7 +2,6 @@ import { copyFile, mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import sharp from "sharp";
-import type { Audience } from "../../../pipeline/src/reach/reach";
 import {
   fingerprint,
   publicRefusal,
@@ -41,7 +40,8 @@ export const CLIP_KILOBYTES = 650;
 const OWNER = ".build.json";
 
 export interface PlaceOptions {
-  audience: Audience;
+  /** Pictures for the public site come only from a public build. */
+  audience: "public" | "protected";
   /** Folders of runs with models, the newest first. A good picture there replaces the same one of an older run. */
   models: readonly string[];
   /** Folders of runs with pictures from the game. */

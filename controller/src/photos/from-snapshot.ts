@@ -3,14 +3,13 @@ import { openExport } from "../../../pipeline/src/open";
 import { publishSite } from "../../../pipeline/src/publish/site";
 import { fitPlays, readPlays } from "../../../pipeline/src/reach/plays";
 import type { BuildIdentity } from "../../../pipeline/src/snapshot/identity";
-import type { Audience } from "../../../pipeline/src/reach/reach";
 import type { PlayableRace } from "../../../contract/generated/snapshot";
 import type { Subject } from "./models";
 
 /** What the website would say about a snapshot. */
-export async function siteOf(snapshot: string, plays: string, audience: Audience) {
+export async function siteOf(snapshot: string, plays: string) {
   const { loaded } = await openExport(snapshot);
-  const site = publishSite(loaded, audience, fitPlays(loaded, await readPlays(plays)));
+  const site = publishSite(loaded, fitPlays(loaded, await readPlays(plays)));
   return { build: loaded.snapshot.build, races: loaded.snapshot.playableRaces, site };
 }
 
@@ -38,9 +37,8 @@ export function createdOf(races: readonly Pick<PlayableRace, "id" | "name">[]): 
 export async function subjectsOf(
   snapshot: string,
   plays: string,
-  audience: Audience,
 ): Promise<{ build: BuildIdentity; subjects: Subject[] }> {
-  const { build, races, site } = await siteOf(snapshot, plays, audience);
+  const { build, races, site } = await siteOf(snapshot, plays);
   const found = new Map<string, Subject>();
   for (const { link, appearances } of site.items.context.cast.pages) {
     for (const { figure, level } of appearances) {

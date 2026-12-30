@@ -10,26 +10,27 @@ import { type MapCapture, capturedPictures, readCapture } from "./capture.ts";
 import { shapeOf, type Shape } from "./playable.ts";
 import { type WorldMap, writeWorldMap } from "./world.ts";
 
-/** So far around a mark without a certain way, the map shows the ground that it stands on. In metres. */
+/** So far around a mark beyond the certain ground, the map shows the ground that it stands on. In metres. */
 const AROUND = 45;
 
 /**
  * Writes the map of the world, cut to the playable area, beside the documents. It shows a capture of the running game.
- * Beside it lie people and quests to which no certain way leads. The map shows their ground too, because it would
- * otherwise put them into the sea.
+ * A player gets to more than what is certain, so it also shows the ground around everything that the pages show.
  */
 export async function publishMap(
   loaded: LoadedSnapshot,
   evidence: Evidence,
-  /** The spots of the documents that are unconfirmed. */
-  doubted: readonly Spot[],
+  /** The spots of the documents. */
+  spots: readonly Spot[],
   capture: string,
   output: string,
 ): Promise<WorldMap> {
   const work = await mkdtemp(join(tmpdir(), "map-"));
   try {
     const proven = playableShape(loaded, evidence, []);
-    const outside = doubted.filter((spot) => spot.map === "world" && !isOn(proven, spot) && isBeside(proven, spot)); // prettier-ignore
+    const outside = loaded.rules.onlyProven
+      ? []
+      : spots.filter((spot) => spot.map === "world" && !isOn(proven, spot));
     const shape =
       outside.length === 0
         ? proven
@@ -53,15 +54,6 @@ function at({ west, south, width }: Shape, x: number, z: number): number {
 }
 const isOn = (shape: Shape, { x, z }: Pick<Spot, "x" | "z">): boolean =>
   (shape.alpha[at(shape, x, z)] ?? 0) > 0;
-
-/** Whether the certain ground is close to a spot. Land of its own would promise a way there, so it stays off the map. */
-function isBeside(shape: Shape, { x, z }: Spot): boolean {
-  for (let east = -AROUND; east <= AROUND; east += 3)
-    for (let north = -AROUND; north <= AROUND; north += 3)
-      if (Math.hypot(east, north) <= AROUND && isOn(shape, { x: x + east, z: z + north }))
-        return true;
-  return false;
-}
 
 /** The picture fades out over the last metres before the end of a capture. */
 const SOFT = 12;

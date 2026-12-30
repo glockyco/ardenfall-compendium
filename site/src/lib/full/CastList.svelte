@@ -23,6 +23,8 @@
     isRows?: boolean;
     /** What stands below the title. */
     children?: Snippet;
+    /** What stands below the list. */
+    after?: Snippet;
   }
   const {
     title,
@@ -32,6 +34,7 @@
     noun,
     isRows = false,
     children,
+    after,
   }: Props = $props();
 
   /** So few that a reader sees all of them at once, without filters. Several regions of places always tell something. */
@@ -154,6 +157,7 @@
       </Part>
     {/each}
   {/if}
+  {@render after?.()}
 </Page>
 
 <style>

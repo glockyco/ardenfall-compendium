@@ -6,9 +6,9 @@ import type {
   Habitat,
   PersonDocument,
 } from "../../../../pipeline/src/publish/document.ts";
+import { sharedConditions } from "../../../../pipeline/src/publish/hints.ts";
 import { isDemo } from "#lib/build.ts";
 import { guards } from "#lib/guide/mechanics.ts";
-import { WAY_THERE } from "../../../../pipeline/src/reach/away.ts";
 import { items, people, placeDocuments, titleOf } from "./documents.server.ts";
 import { kindOf } from "./kinds.ts";
 import { linked, type Piece } from "./links.ts";
@@ -20,19 +20,10 @@ import { iconUrl } from "./pictures.ts";
 
 export const doubtOf = (conditions: readonly Condition[]) =>
   conditions.find(({ kind }) => kind === "unconfirmed")?.text;
-/**
- * Where something out of reach lies, such as "About 9 m above the ground." Such a doubt
- * belongs on the row that it is about.
- */
-const awayOf = (conditions: readonly Condition[]) =>
-  conditions.find((one) => one.kind === "unconfirmed" && one.about === "distance")?.text;
-/** Why rows are uncertain, in the words that several of them share. It stands once above them. */
-export const reasonOf = (conditions: readonly Condition[]) =>
-  awayOf(conditions) ? WAY_THERE : doubtOf(conditions);
-/** The line of a row about where its things lie. None when they lie differently, because the map tells more. */
+/** How high or how far from the paths the things of a row lie, such as "About 9 m above the ground.". */
 export function awayLine(rows: readonly { readonly conditions: readonly Condition[] }[]) {
-  const [away, ...others] = new Set(rows.map(({ conditions }) => awayOf(conditions)));
-  return away && others.length === 0 ? [[{ text: away }]] : [];
+  const all = sharedConditions(rows.map(({ conditions }) => conditions));
+  return all.flatMap(({ kind, text }) => (kind === "away" ? [[{ text }]] : []));
 }
 export const isSure = ({ conditions }: { readonly conditions: readonly Condition[] }) =>
   doubtOf(conditions) === undefined;

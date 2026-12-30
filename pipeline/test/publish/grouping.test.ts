@@ -12,6 +12,7 @@ import {
   quest,
 } from "../snapshot/support.ts";
 import {
+  AS_IN_DEMO,
   action,
   at,
   container,
@@ -75,7 +76,7 @@ describe("versions", () => {
         gameAnswers: [great.tooltip, small.tooltip, ...LUCK.gameAnswers],
         placedItems: lying(small.row),
       },
-      "public",
+      AS_IN_DEMO,
     );
     const { name, alsoCalled, easiest } = page(published, "potion-of-luck");
     expect([name, alsoCalled, easiest?.text]).toEqual(["Potion of Lesser Luck", [], "You can find it in Westford."]); // prettier-ignore

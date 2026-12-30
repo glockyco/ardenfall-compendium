@@ -8,7 +8,9 @@ Unfinished parts stay out of the menu, and a change removes what it replaces. A 
 
 A page exists for something a player can meet, hold, learn, join, read or visit in normal play, under the name the game shows. A single barrel, plant or coin is a marker on the map and a row on the item it can hold.
 
-What the files hold but no player can reach stays out of pages, lists, search and map: land behind walls, content that the game has disabled and pieces of a future update. Reachability is [proven from the game](pipeline/AGENTS.md#decide-what-can-be-reached) and computed again for every build. Something that a player can see and that no proven way leads to gets a sentence, not silence.
+A player gets everywhere unless something in the game [closes the way](pipeline/AGENTS.md#decide-what-can-be-reached), because the calculation knows no jumps, drops, swimming or lifts and its doubts would tell nothing about the game. It is computed again for every build.
+
+What the developers have closed stays out of pages, lists, search and map: land behind a row of invisible walls, parts of the world that the build leaves out, content that the game has disabled and pieces of a future update. A trick that leads there changes nothing. A place that a player sees or hears of and can't get to gets one sentence where they would look for it, and the search finds it.
 
 A page is designed, not a dump of what the export knows. What people come for stands first and is easy to see, related facts stand together, long lists are grouped, and trivial things are one step away or left out. The page states facts and leaves the verdict to the player: no "worth buying", no best picks and no advice by level.
 

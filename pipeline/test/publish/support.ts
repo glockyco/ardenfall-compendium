@@ -31,8 +31,7 @@ import { publishPlaces, type PublishedPlaces } from "../../src/publish/places.ts
 import { publishSite, type Published } from "../../src/publish/site.ts";
 import { NO_PLAYS } from "../../src/reach/plays.ts";
 import { refusals } from "../../src/publish/refusals.ts";
-import type { Audience } from "../../src/reach/reach.ts";
-import { indexSnapshot } from "../../src/snapshot/load.ts";
+import { indexSnapshot, type LoadedSnapshot } from "../../src/snapshot/load.ts";
 import {
   answer,
   balance,
@@ -182,27 +181,34 @@ function worldOf(members: Partial<Snapshot>): Snapshot {
 
 export function publish(
   members: Partial<Snapshot>,
-  audience: Audience = "protected",
+  rules: Partial<GameRules> = {},
 ): PublishedItems {
-  const loaded = indexSnapshot(worldOf(members));
-  return publishItems(loaded, audience, NO_PLAYS);
+  return publishItems(loadedWorld(members, rules), NO_PLAYS);
 }
+
+/** What the pages of the Demo hold. */
+export const AS_IN_DEMO: Partial<GameRules> = { onlyProven: true };
+
+export const ruled = (loaded: LoadedSnapshot, rules: Partial<GameRules>): LoadedSnapshot => ({
+  ...loaded,
+  rules: { ...loaded.rules, ...rules },
+});
+const loadedWorld = (members: Partial<Snapshot>, rules: Partial<GameRules>) =>
+  ruled(indexSnapshot(worldOf(members)), rules);
 
 /** The documents of every kind. */
 export function publishedSite(
   members: Partial<Snapshot>,
-  audience: Audience = "protected",
   rules: Partial<GameRules> = {},
 ): Published {
-  const loaded = indexSnapshot(worldOf(members));
-  return publishSite({ ...loaded, rules: { ...loaded.rules, ...rules } }, audience, NO_PLAYS);
+  return publishSite(loadedWorld(members, rules), NO_PLAYS);
 }
 
 export function publishedPlaces(
   members: Partial<Snapshot>,
-  audience: Audience = "protected",
+  rules: Partial<GameRules> = {},
 ): PublishedPlaces {
-  return publishPlaces(publish(members, audience));
+  return publishPlaces(publish(members, rules));
 }
 
 export function placePage(members: Partial<Snapshot>, address: string): PlaceDocument {
@@ -219,11 +225,11 @@ export function placePage(members: Partial<Snapshot>, address: string): PlaceDoc
 export function problemsOf(
   members: Partial<Snapshot>,
   change: (documents: readonly ItemDocument[]) => readonly ItemDocument[] = (same) => same,
-  audience: Audience = "protected",
+  rules: Partial<GameRules> = {},
 ): string[] {
-  const site = publishedSite(members, audience);
+  const site = publishedSite(members, rules);
   const items = { ...site.items, documents: change(site.items.documents) };
-  return refusals({ ...site, items }, audience);
+  return refusals({ ...site, items });
 }
 
 export function page({ documents }: PublishedItems, address: string): ItemDocument {

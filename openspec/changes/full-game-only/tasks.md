@@ -7,7 +7,7 @@ Ardenfall is released on 25 January 2027. By then, the site of the full game sho
 - [x] Write home, quests, regions, achievements and Game Mechanics for the full game.
 - [x] Add a button that shows the place of a row on the map, and keep the heading of a long page in view.
 - [x] Show the right name on the quest map. When you point at one quest, the map showed the name of the quest you clicked before.
-- [ ] Treat places as reachable unless we can prove that they aren't. On 30 December, 514 of 1,188 pages called something unconfirmed. Count them again afterwards.
+- [x] Treat places as reachable unless we can prove that they aren't. The number of pages that call something unconfirmed went from 517 of 1,188 to 211 of 1,177. Most of these are about items without a known source.
 - [x] Rework the pages about factions, enchantments and the words of Ardenfall. They only listed data and didn't answer the questions that bring people there.
 - [ ] Read all new text, test everything together, show the pages and ask for permission to push `main`.
 
@@ -45,7 +45,7 @@ On 30 December, 7 people, 4 places and 63 items had fewer than 60 words on their
 - [ ] Find out where the items without a known source come from. They are about two thirds of the nearly empty item pages. The cause can be missing data in our export, a mistake in our rules, or an item that the game doesn't hand out yet.
 - [ ] Look at the four places in the game and describe what is there: Arakasha Stronghold, Sari Outlook, Utsu-Ara Smithy and the Small Cavern in the Plains of Gan.
 
-- [ ] Write a sentence about each thing that players can see but not reach. Otherwise they keep looking for a way.
+- [x] Write a sentence about each place that players can see or hear of but not reach. Otherwise they keep looking for a way.
 - [ ] Add pictures to the steps of quests that have none.
 
 ## 4. Export everything that a player can use
@@ -66,7 +66,7 @@ Ask for permission before starting the game, and tell the coordinator before and
 - [ ] Compare our pictures with what a player sees, before we take any others. On many daylight pictures of the full game, the sky is white and the sea is bright green, while the Demo has a blue sky at the same place and hour (`spikes/public-site/gallery/sky.jpg`). If our tool causes this, repair it and take the pictures of all places again.
 - [ ] Follow the walkthroughs of all 25 quests, including every ending. So far, nobody has checked them by playing the full game.
 - [ ] Answer the 22 open questions about the rules (`spikes/audit/ea-1229/RulesOpen.md`).
-- [ ] Go to the places that are still unconfirmed, and to those that we only tried in the Demo (`spikes/audit/ea-1230/PlaysToMake.md`).
+- [ ] Go to the things that are still unconfirmed, to those that we only tried in the Demo and to those that no path leads to (`spikes/audit/ea-1230/PlaysToMake.md`).
 - [ ] Check two claims about weapons: whether the slam of a greataxe hits enemies that the swing missed, and how far a dagger reaches.
 - [ ] Find out what works against a Kimashi, whether the game has a compass and quest markers, and how to assign items with a controller. Players asked about all three.
 - [ ] Check whether you can still get past the Giant Creature by sea. If so, show the whirlpools on the page of the achievement "Rule Breaker".

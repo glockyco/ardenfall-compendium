@@ -1,3 +1,4 @@
+import type { GameRules } from "../../src/rules/game.ts";
 import { describe, expect, test } from "bun:test";
 import type { Equipment, Snapshot } from "../../../contract/generated/snapshot.ts";
 import {
@@ -17,6 +18,7 @@ import {
   shop,
 } from "../snapshot/support.ts";
 import {
+  AS_IN_DEMO,
   action,
   at,
   BALANCE,
@@ -186,9 +188,7 @@ describe("places", () => {
       ],
     });
     expect(near?.place?.name).toBe("North of Westford");
-    expect(texts(hidden ?? never())).toEqual([
-      "It isn't there at the start of the game, and we don't know when it appears.",
-    ]);
+    expect(texts(hidden ?? never())).toEqual(["It may never appear in the game."]);
   });
 });
 
@@ -212,7 +212,7 @@ test("the map gets the places and interiors that a player can reach", () => {
       ],
     })),
   };
-  const { outdoors, interiors } = publishedPlaces(members, "public").index;
+  const { outdoors, interiors } = publishedPlaces(members, AS_IN_DEMO).index;
   expect(village).toEqual({
     name: "Westford",
     address: "westford",
@@ -912,22 +912,20 @@ describe("what each audience gets", () => {
       placed("relic", { position: at(0, 230) }),
     ],
   };
-  const names = (audience: "public" | "protected") =>
-    publish(members, audience).documents.map(({ name, unconfirmed }) => [name, unconfirmed]);
+  const names = (rules: Partial<GameRules>) =>
+    publish(members, rules).documents.map(({ name, unconfirmed }) => [name, unconfirmed]);
 
-  test("the public pages hold only what is proven", () => {
-    expect(names("public")).toEqual([["Gem", null]]);
-    expect(page(publish(members, "public"), "gem").versions[0]?.sources).toHaveLength(1);
+  test("the pages of the Demo hold only what is proven", () => {
+    expect(names(AS_IN_DEMO)).toEqual([["Gem", null]]);
+    expect(page(publish(members, AS_IN_DEMO), "gem").versions[0]?.sources).toHaveLength(1);
   });
 
-  test("the protected pages mark the rest, and nothing that is cut off is on any page", () => {
-    expect(names("protected")).toEqual([
+  test("a player gets to all open ground, and nothing that is cut off is on any page", () => {
+    expect(names({})).toEqual([
       ["Gem", null],
-      ["Pearl", "You may not be able to get here."],
+      ["Pearl", null],
       ["Rumour", "No known source."],
     ]);
-    const [, far] = page(publish(members), "gem").versions[0]?.sources ?? [];
-    expect(far?.conditions).toMatchObject([{ kind: "unconfirmed", about: "way" }]);
     expect([...publish(members).leftOut]).toEqual([
       ["cut off. It lies behind an invisible wall.", ["relic"]],
     ]);

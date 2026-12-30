@@ -22,7 +22,7 @@ import { LootOdds } from "../../src/rules/loot.ts";
 import { subjectHash } from "../../src/snapshot/findings.ts";
 import { DEMO_PRODUCT_NAME } from "../../src/snapshot/identity.ts";
 import { indexSnapshot, type LoadedSnapshot } from "../../src/snapshot/load.ts";
-import {
+import { AS_IN_DEMO, ruled,
   BALANCE,
   action, page, person, placed, potion, sourcesOf, talk, texts, WORLD, COIN } from "../publish/support.ts"; // prettier-ignore
 import {
@@ -140,12 +140,12 @@ const values: DemoValues = {
   companions: [],
   loadouts: [],
 };
-const published = () => publishItems(withDemoValues(demo(), values), "public", NO_PLAYS);
+const published = () => publishItems(ruled(withDemoValues(demo(), values), AS_IN_DEMO), NO_PLAYS);
 
 test("a snapshot of the Demo refuses to give what it can't until its own values are in", () => {
   const loaded = demo();
   expect(() => loaded.snapshot.shops).toThrow("no shops");
-  expect(() => publishItems(loaded, "public", NO_PLAYS)).toThrow("snapshot has no");
+  expect(() => publishItems(loaded, NO_PLAYS)).toThrow("snapshot has no");
   const unknown = [...GAPS, missing("tutorials", "worksDifferently")];
   expect(() => withDemoValues(demo(unknown), values)).toThrow("tutorials");
 });
@@ -198,8 +198,8 @@ describe("the pages", () => {
   });
 
   test("the documents may be written", () => {
-    const site = publishSite(withDemoValues(demo(), values), "public", NO_PLAYS);
-    expect(refusals(site, "public")).toEqual([]);
+    const site = publishSite(withDemoValues(demo(), values), NO_PLAYS);
+    expect(refusals(site)).toEqual([]);
     // The rows of the Demo have no health, so it comes from the values.
     expect(site.cast.people.map(({ forms }) => forms[0]?.health)).toEqual([242]);
   });

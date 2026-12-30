@@ -11,6 +11,7 @@ import {
   shop,
 } from "../snapshot/support.ts";
 import {
+  AS_IN_DEMO,
   action,
   at,
   COIN,
@@ -460,7 +461,7 @@ test("every row is on a page or has a reason", () => {
     shops: [shop("closed", {})],
     quests: [quest("q", { name: "Light the Lamp" }), quest("off", { disabled: true })],
   };
-  const { coverage } = publishedPlaces(members, "public");
+  const { coverage } = publishedPlaces(members, AS_IN_DEMO);
   for (const { total, shown, leftOut } of coverage.values()) {
     expect(shown + [...leftOut.values()].flat().length).toBe(total);
   }
@@ -474,7 +475,7 @@ test("every row is on a page or has a reason", () => {
 describe("what the public pages can't claim", () => {
   const hidden = { presentAtStart: false };
   const pageOf = (members: Partial<Snapshot>, address: string) =>
-    publishedPlaces(members, "public").documents.find((document) => document.address === address);
+    publishedPlaces(members, AS_IN_DEMO).documents.find((document) => document.address === address);
 
   test("that a find is nowhere else, when it may be in a place that we left out", () => {
     const items = [item("vase", { name: "Vase", value: 50 })];

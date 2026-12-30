@@ -1,3 +1,4 @@
+import { closedBeside } from "#lib/full/closedplaces.server.ts";
 import { interiorMaps, names, placeDocuments, typeOf } from "#lib/full/documents.server.ts";
 import { insideOf } from "#lib/full/insides.server.ts";
 import { regionOf } from "#lib/full/regions.server.ts";
@@ -58,6 +59,8 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     region: region && { name: region.name, href: placeUrl(region.address) },
     centre,
     opening: sentence,
+    /** The places behind invisible walls that a player sees from here. */
+    closed: closedBeside(address),
     faction: factionNamed(name),
     unconfirmed,
     picture: photosOf("place", address).scene,

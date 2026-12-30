@@ -64,6 +64,19 @@ interface Tested {
   readonly through: readonly number[];
 }
 
+/** A gap or an edge that nobody has tested. */
+interface Step {
+  readonly to: Part;
+  /** The number of the wall that stops everyone on the way. Null when none does. */
+  readonly wall: number | null;
+}
+
+/** The closest ground to a spot. */
+export interface Closest extends Away {
+  readonly part: Part;
+  readonly point: Point;
+}
+
 /** The walkable ground of one map, cut at the outlines of some areas. */
 export class Ground {
   /** Corners of all pieces in turn: x, y and z. */
@@ -79,6 +92,7 @@ export class Ground {
   /** Parts that touch at the outline of an area. */
   readonly #borders = new Map<Part, Set<Part>>();
   readonly #tested = new Map<Part, Tested[]>();
+  readonly #steps = new Map<Part, readonly Step[]>();
   readonly #pieces: Uint32Array;
   readonly #pieceStarts: Uint32Array;
   readonly #tiles: Tiles;
@@ -286,21 +300,27 @@ export class Ground {
     return seen;
   }
 
+  /** The parts to which someone gets from here in one go, through any area and any door. */
+  *walksFrom(part: Part): Iterable<Part> {
+    yield* this.bordersOf(part);
+    for (const { to } of this.testedFrom(part)) yield to;
+  }
+
   /** The ways over a gap or an edge from here that the export found clear. */
   testedFrom(part: Part): Iterable<Tested> {
     return this.#tested.get(part) ?? [];
   }
 
-  /**
-   * Visits the parts that a jump, a climb or a drop from here could lead to, whether or not it works, and
-   * tells which wall stops everyone on the way. A part can come first with a wall and then without one.
-   * Asks before each part, because most of them need no second look.
-   */
-  stepFrom(
-    part: Part,
-    isWanted: (to: Part) => boolean,
-    visit: (to: Part, wall: number | null) => void,
-  ): void {
+  /** The parts that a jump, a climb or a drop from here could lead to, whether or not it works. */
+  stepsFrom(part: Part): readonly Step[] {
+    const known = this.#steps.get(part);
+    if (known !== undefined) return known;
+    const found = new Map<Part, number | null>();
+    // One way without a wall is enough.
+    const isWanted = (to: Part) => to !== part && found.get(to) !== null;
+    const visit = (to: Part, wall: number | null): void => {
+      if (wall === null || !found.has(to)) found.set(to, wall);
+    };
     const tried = new Set<number>();
     for (let at = this.#pieceStarts[part] ?? 0; at < (this.#pieceStarts[part + 1] ?? 0); at++) {
       const piece = this.#pieces[at] ?? 0;
@@ -311,9 +331,12 @@ export class Ground {
           Math.round(from.y / GRAIN);
         if (tried.has(grain)) continue;
         tried.add(grain);
-        this.#stepAt(from, (to) => to !== part && isWanted(to), visit);
+        this.#stepAt(from, isWanted, visit);
       }
     }
+    const steps = [...found].map(([to, wall]) => ({ to, wall }));
+    this.#steps.set(part, steps);
+    return steps;
   }
 
   #stepAt(
@@ -356,18 +379,40 @@ export class Ground {
     return this.around(spot)[0] ?? null;
   }
 
-  /** How far a spot is from the closest ground of some parts. Null when none lies within a distance. */
-  awayFrom({ x, y, z }: Point, far: number, isMeant: (part: Part) => boolean): Away | null {
-    let best: Away | null = null;
+  /** The closest ground that is meant, and how far a spot is from it. Null when none lies within a distance. */
+  awayFrom(
+    { x, y, z }: Point,
+    far: number,
+    isMeant: (part: Part, point: Point) => boolean,
+  ): Closest | null {
+    let best: Closest | null = null;
     let closest = Infinity;
     this.#tiles.around(x, z, far, (piece) => {
-      if (!isMeant(this.#parts[piece] ?? -1)) return;
+      const part = this.#parts[piece] ?? -1;
       const point = this.#nearest(piece, x, z);
-      const away = { aside: Math.hypot(point.x - x, point.z - z), up: y - point.y };
+      const away = { aside: Math.hypot(point.x - x, point.z - z), up: y - point.y, part, point };
       const distance = Math.hypot(away.aside, away.up);
-      if (away.aside <= far && distance < closest) [best, closest] = [away, distance];
+      if (away.aside > far || distance >= closest || !isMeant(part, point)) return;
+      [best, closest] = [away, distance];
     });
     return best;
+  }
+
+  /** Whether a spot has country above it and no ground below, such as a thing under the bottom of the sea. */
+  isBuried({ x, y, z }: Point): boolean {
+    let [isBelow, isAbove] = [false, false];
+    this.#tiles.around(x, z, 0, (piece) => {
+      const point = this.#nearest(piece, x, z);
+      if (point.x !== x || point.z !== z) return;
+      if (point.y <= y + 1) isBelow = true;
+      else if ((this.#sizes[this.#parts[piece] ?? -1] ?? 0) >= COUNTRY) isAbove = true;
+    });
+    return isAbove && !isBelow;
+  }
+
+  /** Some point of a part. */
+  pointOf(part: Part): Point {
+    return this.#point(this.#starts[this.#pieces[this.#pieceStarts[part] ?? 0] ?? 0] ?? 0);
   }
 
   /** Which of some parts within an arm's reach comes closest to any of some points, in any direction. */
