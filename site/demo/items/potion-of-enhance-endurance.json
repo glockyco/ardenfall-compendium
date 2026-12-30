@@ -71,6 +71,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Enhances the Endurance attribute by 1 for 60 seconds.",
             "grows": {
               "scale": {

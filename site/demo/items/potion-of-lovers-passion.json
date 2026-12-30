@@ -67,6 +67,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Increases Stamina by 36 for 20 seconds. Restores 36 Stamina over 20 seconds.",
             "grows": {
               "scale": {

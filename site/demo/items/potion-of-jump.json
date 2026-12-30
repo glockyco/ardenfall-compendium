@@ -67,6 +67,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Increases Jump Speed by 1.4 for 10 seconds.",
             "grows": {
               "scale": {

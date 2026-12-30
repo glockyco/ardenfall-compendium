@@ -12,7 +12,7 @@ import { balanceNumber } from "../rules/checks.ts";
 import type { Scale } from "../rules/scaling.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { bonusesOf } from "./bonuses.ts";
-import { growthsOf, grownText } from "./growth.ts";
+import { growthsOf, grownText, isWritten, type Written } from "./growth.ts";
 import { grouped } from "./numbers.ts";
 import type {
   Applied,
@@ -206,7 +206,7 @@ export class FactReader {
     // A recipe with several products has no tooltip. The game shows this line instead.
     const described = effectText(taught?.description ?? "");
     if (effects.length === 0 && described !== null)
-      effects.push({ when: null, text: described, grows: null });
+      effects.push({ when: null, from: null, text: described, grows: null });
     const slots = equipment?.slots.join("+") ?? "";
     return {
       description: shownText(item.description),
@@ -390,7 +390,10 @@ export class FactReader {
   }
 
   /** What the game wrote about an effect or an enchantment for two of its levels. */
-  #written(kind: "effect" | "enchantment", id: string): { low: string; high: string }[] {
+  #written(
+    kind: "effect" | "enchantment",
+    id: string,
+  ): { when: string | null; low: string; high: string }[] {
     const [low = [], high = []] = [1, 10].map((asked) => {
       const answer = this.loaded.snapshot.gameAnswers.find(
         ({ about, question, inputs }) =>
@@ -401,8 +404,8 @@ export class FactReader {
       );
       return readTooltip(answer?.answer ?? [], null, false).effects;
     });
-    return low.flatMap(({ text }, at) =>
-      high[at] === undefined ? [] : [{ low: text, high: high[at].text }],
+    return low.flatMap(({ when, text }, at) =>
+      high[at] === undefined ? [] : [{ when, low: text, high: high[at].text }],
     );
   }
 
@@ -425,24 +428,44 @@ export class FactReader {
     return { ...line, text };
   }
 
+  /** What the enchantments of an item can write into its tooltip. */
+  #enchanted({ equipment }: Item): (Written & Pick<EffectText, "when" | "from">)[] {
+    const all = [...(equipment?.enchantments ?? []), ...(equipment?.builtInEnchantments ?? [])];
+    return all.flatMap(({ enchantment: { ref, levels } }) => {
+      const row = this.loaded.rows.enchantment.get(ref.id);
+      const times = new Set(
+        row?.actions.flatMap(({ lifetime, effects }) =>
+          [lifetime, ...effects.map((each) => each.lifetime)].flatMap((value) =>
+            value?.slot == null || value.perLevel === 0 ? [] : value.slot,
+          ),
+        ),
+      );
+      const strengths = (row?.slots ?? []).map(({ slot, scalesWithSkill }) => ({
+        level: levels[slot] ?? 0,
+        isScaled: scalesWithSkill,
+        isTime: times.has(slot),
+      }));
+      const from = shownText(row?.name ?? null);
+      return this.#written("enchantment", ref.id).map((one) => ({ ...one, from, strengths }));
+    });
+  }
+
   /** A line of the tooltip with what the character changes in it. */
   #grown(item: Item, line: EffectText): EffectText {
-    const { spell, potion, equipment } = item;
+    const { spell, potion } = item;
     const { when, text } = line;
     const name = shownText(item.name) ?? item.id;
     const cast = when === "Secondary" ? spell?.secondary : spell?.primary;
     if (cast != null)
       return {
         when,
+        from: null,
         ...castText(this.loaded, this.spellScale(item, cast), cast, text, (number) =>
           this.onUnknown(name, `${number} in "${text}"`),
         ),
       };
-    const enchantments = [
-      ...(equipment?.enchantments ?? []),
-      ...(equipment?.builtInEnchantments ?? []),
-    ];
-    if (potion === null && enchantments.length === 0) return line;
+    const enchanted = this.#enchanted(item);
+    if (potion === null && enchanted.length === 0) return line;
     const lines =
       potion !== null
         ? potion.effects.flatMap(({ effect, level }) => {
@@ -451,30 +474,20 @@ export class FactReader {
             const strengths = [{ level, isScaled: true, isTime: false }];
             return this.#written("effect", effect.id).map((one) => ({ ...one, strengths, isInverse })); // prettier-ignore
           })
-        : enchantments.flatMap(({ enchantment: { ref, levels } }) => {
-            const row = this.loaded.rows.enchantment.get(ref.id);
-            const times = new Set(
-              row?.actions.flatMap(({ lifetime, effects }) =>
-                [lifetime, ...effects.map((each) => each.lifetime)].flatMap((value) =>
-                  value?.slot == null || value.perLevel === 0 ? [] : value.slot,
-                ),
-              ),
-            );
-            const strengths = (row?.slots ?? []).map(({ slot, scalesWithSkill }) => ({
-              level: levels[slot] ?? 0,
-              isScaled: scalesWithSkill,
-              isTime: times.has(slot),
-            }));
-            return this.#written("enchantment", ref.id).map((one) => ({ ...one, strengths }));
-          });
+        : enchanted;
+    // The tooltip lists one enchantment below the other. One that always works has no heading, so the line alone
+    // would seem to belong to the heading above it.
+    const fitting = potion === null ? enchanted.filter((one) => isWritten(text, one)) : [];
+    const own = fitting.find((one) => one.when === when) ?? fitting[0];
+    const told = own === undefined ? line : { ...line, when: own.when, from: own.from };
     const scale: Scale = potion === null ? this.#enchantmentScale(item) : this.#potionScale(item);
     // An item that asks for neither an attribute nor a skill does what its text says for everyone.
-    if (potion === null && scale.minimum === 0 && (scale.attribute === null || scale.skill === null)) return line; // prettier-ignore
+    if (potion === null && scale.minimum === 0 && (scale.attribute === null || scale.skill === null)) return told; // prettier-ignore
     const { unscaled } = this.loaded.rules.strength;
     const numbers = growthsOf(text, lines, (sentence) => {
       if (!unscaled.some(({ about }) => about.test(sentence))) this.onUnknown(name, sentence);
     });
-    return { when, ...grownText(this.loaded, text, scale, numbers) };
+    return { ...told, ...grownText(this.loaded, text, scale, numbers) };
   }
 
   /** The first number in the game's own text about an effect, for each level. Null when it has none. */

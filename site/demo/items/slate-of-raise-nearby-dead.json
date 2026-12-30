@@ -67,6 +67,7 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Raises nearby dead bodies that lasts for 12 seconds",
             "grows": {
               "scale": {

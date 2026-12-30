@@ -76,7 +76,7 @@
           "chance": {
             "kind": "certain"
           },
-          "price": 2,
+          "price": 27,
           "conditions": [
             {
               "kind": "stock",

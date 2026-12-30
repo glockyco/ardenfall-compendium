@@ -66,6 +66,7 @@
         "effects": [
           {
             "when": "On Consume",
+            "from": null,
             "text": "Restores 180 Health over 30 seconds.",
             "grows": null
           }

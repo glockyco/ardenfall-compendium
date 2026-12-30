@@ -76,6 +76,7 @@
         "effects": [
           {
             "when": null,
+            "from": null,
             "text": "Everyone likes you more while you wear it (+10)",
             "grows": null
           }

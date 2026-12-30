@@ -43,6 +43,7 @@
         "effects": [
           {
             "when": "On Consume",
+            "from": null,
             "text": "Restores 33 Health over 20 seconds.",
             "grows": null
           }
@@ -82,7 +83,7 @@
           "chance": {
             "kind": "certain"
           },
-          "price": 9,
+          "price": 32,
           "conditions": [
             {
               "kind": "stock",

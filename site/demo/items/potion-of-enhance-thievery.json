@@ -84,6 +84,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Enhances the Thievery skill by 4 for 60 seconds.",
             "grows": {
               "scale": {

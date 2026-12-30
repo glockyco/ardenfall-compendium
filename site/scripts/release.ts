@@ -8,6 +8,9 @@ interface Release {
   game: Game;
   /** The game build behind it, as `fingerprint` names it. */
   build: string;
+  /** The version that the game shows, and the day on which its data was read, such as `2027-01-25`. */
+  version: string;
+  exported: string;
 }
 
 export function releaseOf(documents: string): Release {

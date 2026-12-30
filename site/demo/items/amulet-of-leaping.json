@@ -75,6 +75,7 @@
         "effects": [
           {
             "when": null,
+            "from": "Jump",
             "text": "Increases Jump Speed by 20.",
             "grows": null
           }

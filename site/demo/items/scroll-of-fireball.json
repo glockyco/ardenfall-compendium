@@ -67,11 +67,13 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Casts a slow moving ball of flame.",
             "grows": null
           },
           {
             "when": "Primary",
+            "from": null,
             "text": "Applies 27 Fire Damage on impact. Applies 15 Fire Damage over 3 seconds.",
             "grows": {
               "scale": {

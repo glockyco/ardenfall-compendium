@@ -193,6 +193,7 @@
         "effects": [
           {
             "when": null,
+            "from": "Enhance Stealth",
             "text": "Enhances the Stealth skill by 5.",
             "grows": null
           }
@@ -780,6 +781,7 @@
         "effects": [
           {
             "when": null,
+            "from": "Enhance Marksmen",
             "text": "Enhances the Marksman skill by 5.",
             "grows": null
           }

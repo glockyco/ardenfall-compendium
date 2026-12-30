@@ -534,6 +534,7 @@
         "effects": [
           {
             "when": null,
+            "from": "Fire Resistance",
             "text": "+10% Fire Damage Resistance.",
             "grows": null
           }
@@ -1446,6 +1447,7 @@
         "effects": [
           {
             "when": null,
+            "from": "Swift",
             "text": "Increases Speed by 10%.",
             "grows": null
           }

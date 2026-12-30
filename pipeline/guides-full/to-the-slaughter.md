@@ -26,5 +26,5 @@ Gorash, the yanaki of Tillmaster Motoshi, has gone mad and broken out of his pen
 ## If something goes wrong
 
 - **You met Gorash before Motoshi:** tell Motoshi what you did, and he pays you the same. <!-- talk 4898 #34: I calmed your yanaki down. -->
-- **You told Motoshi to let Gorash live in freedom:** he never gives you the quest again. <!-- page: You can't start it anymore after the reply "Perhaps the animal went mad -->
+- **You told Motoshi to let Gorash live in freedom:** <!-- lost --> he never gives you the quest again. <!-- page: You can't start it anymore after the reply "Perhaps the animal went mad -->
 - **Motoshi is dead:** you can't complete the quest anymore. <!-- quest: needs Tillmaster Motoshi DuringQuest -->

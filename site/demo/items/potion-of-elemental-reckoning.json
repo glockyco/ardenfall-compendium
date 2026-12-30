@@ -67,6 +67,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "+100% Incoming Elemental Damage over 30 seconds. Enhances the Elemental Magic skill by 18 for 60 seconds.",
             "grows": {
               "scale": {

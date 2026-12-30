@@ -87,6 +87,7 @@
         "effects": [
           {
             "when": "On Hit",
+            "from": null,
             "text": "Applies 0.7 Shock Damage over 4 seconds.",
             "grows": {
               "scale": {

@@ -87,6 +87,7 @@
         "effects": [
           {
             "when": "On Hit",
+            "from": null,
             "text": "Raises the relationship of the target by 140 for 20 seconds.",
             "grows": {
               "scale": {

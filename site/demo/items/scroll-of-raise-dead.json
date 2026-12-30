@@ -71,6 +71,7 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Raises targeted dead body that lasts for 72 seconds",
             "grows": {
               "scale": {

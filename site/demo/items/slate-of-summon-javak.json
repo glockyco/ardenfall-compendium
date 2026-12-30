@@ -62,6 +62,7 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Summons a Level 1 Javak for 7 seconds",
             "grows": {
               "scale": {

@@ -62,11 +62,13 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Casts Charm on the target up to Level 5 on Touch",
             "grows": null
           },
           {
             "when": "Primary",
+            "from": null,
             "text": "Raises the relationship of the target by 39 for 19 seconds.",
             "grows": {
               "scale": {

@@ -84,11 +84,13 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Casts Calm on the target up to Level 5 on Touch",
             "grows": null
           },
           {
             "when": "Primary",
+            "from": null,
             "text": "Forces the target to leave combat for 3 seconds.",
             "grows": {
               "scale": {

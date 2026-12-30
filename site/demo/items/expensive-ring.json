@@ -194,6 +194,7 @@
         "effects": [
           {
             "when": null,
+            "from": "Strength",
             "text": "Enhances the Strength attribute by 1.",
             "grows": null
           }
@@ -781,6 +782,7 @@
         "effects": [
           {
             "when": null,
+            "from": "Enhance Speech",
             "text": "Enhances the Speech skill by 3.",
             "grows": null
           }
@@ -1368,6 +1370,7 @@
         "effects": [
           {
             "when": null,
+            "from": "Attack Speed",
             "text": "Increases Attack Speed by 15%.",
             "grows": null
           }

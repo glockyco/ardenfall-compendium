@@ -62,6 +62,7 @@
         "effects": [
           {
             "when": null,
+            "from": null,
             "text": "Summons 3 Snorfblatts for 104 seconds",
             "grows": {
               "scale": {

@@ -67,6 +67,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Reduces Maximum Health by 70% for 20 seconds. Increases Mana by 36 for 20 seconds.",
             "grows": {
               "scale": {

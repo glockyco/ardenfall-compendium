@@ -18,5 +18,5 @@ Steal a document for Officer Ajashi of the Arakasha from the house of Shoksu Oso
 ## If something goes wrong
 
 - **You repaired the Beacon:** you can't start this quest anymore. <!-- page: You can't start it anymore once you complete the quest "Beneath the Beacon's Glow". -->
-- **You told Ajashi that you won't serve the Arakasha:** he never offers you the quest again. <!-- talk 1526 #21: setGraphVariable permanentRefusalQuest Set True -->
+- **You told Ajashi that you won't serve the Arakasha:** <!-- lost --> he never offers you the quest again. <!-- talk 1526 #21: setGraphVariable permanentRefusalQuest Set True -->
 - **Ajashi is dead:** you can't start or complete the quest anymore. <!-- quest: needs Officer Ajashi BeforeQuest, DuringQuest -->

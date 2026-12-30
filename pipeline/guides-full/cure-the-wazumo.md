@@ -31,5 +31,5 @@ One of Warden Hakiya's giant worms is sick. Find a cure for it. <!-- quest: The 
 ## If something goes wrong
 
 - **The worshippers sent you away:** you can still find the cure in the book in their camp. <!-- talk 6778 #5: setObjective Cure the Wazumo phase 0 objective 1 failed --> <!-- quest: objective 0.2 Find another way to find the cure (optional) -->
-- **You told Hakiya that the creature is better off dead:** he never gives you the quest again. <!-- talk 4127 #12: setQuestState Cure the Wazumo failed -->
+- **You told Hakiya that the creature is better off dead:** <!-- lost --> he never gives you the quest again. <!-- talk 4127 #12: setQuestState Cure the Wazumo failed -->
 - **Hakiya or the sick Wazumo is dead:** you can't start or complete the quest anymore. <!-- quest: needs Worm Warden Hakiya BeforeQuest, DuringQuest --> <!-- quest: needs Sick Wazumo BeforeQuest, DuringQuest -->

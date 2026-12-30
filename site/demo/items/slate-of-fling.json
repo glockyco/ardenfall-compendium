@@ -71,6 +71,7 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Flings you in targeted direction",
             "grows": null
           }

@@ -54,6 +54,7 @@
         "effects": [
           {
             "when": null,
+            "from": null,
             "text": "Everyone likes you less while you wear it (-10)",
             "grows": null
           }

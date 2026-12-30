@@ -79,6 +79,7 @@ class FactionPublisher {
       address: slug(name),
       name,
       icon: faction.icon,
+      about: [],
       home,
       gains: effects.filter(({ isGain }) => isGain).map(({ effect }) => effect),
       losses: effects.filter(({ isGain }) => !isGain).map(({ effect }) => effect),

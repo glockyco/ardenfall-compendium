@@ -66,6 +66,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Increases Speed by 14% for 10 seconds.",
             "grows": {
               "scale": {
@@ -1167,6 +1168,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Increases Speed by 21% for 30 seconds.",
             "grows": {
               "scale": {
@@ -1316,6 +1318,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Increases Speed by 715% for 60 seconds.",
             "grows": {
               "scale": {

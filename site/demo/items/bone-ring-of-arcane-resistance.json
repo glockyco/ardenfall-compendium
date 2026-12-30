@@ -75,6 +75,7 @@
         "effects": [
           {
             "when": null,
+            "from": "Magic Protection",
             "text": "+10 Magic Damage Protection.",
             "grows": null
           }

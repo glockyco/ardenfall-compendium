@@ -67,6 +67,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Stops all Incoming Fire Damage over 20 seconds. Removes any active Fire effects, but increases Shock Damage by 50%. Stops dirtiness for 20 seconds.",
             "grows": null
           }

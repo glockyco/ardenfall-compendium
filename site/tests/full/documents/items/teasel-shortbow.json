@@ -45,7 +45,7 @@
             "name": "Shell Arrow",
             "address": "shell-arrow"
           },
-          "damage": 21.0
+          "damage": 21
         },
         "heavyAttackDamage": 19.5,
         "scale": {

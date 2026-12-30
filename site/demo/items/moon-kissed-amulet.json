@@ -68,11 +68,13 @@
         "effects": [
           {
             "when": null,
+            "from": "Enhance Psychic",
             "text": "Enhances the Psychic Magic skill by 10.",
             "grows": null
           },
           {
             "when": null,
+            "from": "Enhance Stealth",
             "text": "Enhances the Stealth skill by 10.",
             "grows": null
           }

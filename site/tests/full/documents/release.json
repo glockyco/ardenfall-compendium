@@ -1,5 +1,7 @@
 {
   "audience": "protected",
   "game": "main",
-  "build": "an invented build"
+  "build": "an invented build",
+  "version": "0.1.2",
+  "exported": "2027-01-25"
 }

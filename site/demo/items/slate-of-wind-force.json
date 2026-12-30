@@ -70,11 +70,13 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Summons winds to blow targets away.",
             "grows": null
           },
           {
             "when": "Primary",
+            "from": null,
             "text": "Applies 255 Knockback on Touch.",
             "grows": {
               "scale": {

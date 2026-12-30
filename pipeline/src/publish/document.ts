@@ -158,6 +158,8 @@ export interface SpellLink {
 export interface EffectText extends GrownText {
   /** What sets it off, such as `On Hit`. Null when it always applies. */
   readonly when: string | null;
+  /** The name of the enchantment that does it. Null for everything else. */
+  readonly from: string | null;
 }
 
 export interface Bonus {
@@ -1137,6 +1139,18 @@ export interface Trade extends Mixed {
   readonly pays: number;
   /** The part of that for things that the merchant doesn't deal in. */
   readonly paysOther: number;
+  /** What a merchant asks less from who they like, and more from who they don't. */
+  readonly opinion: {
+    /** What each point of Charisma above or below `neutral` adds to what they think of a player. */
+    readonly perCharisma: number;
+    readonly neutral: number;
+    /** How much an opinion above and below 0 weighs. */
+    readonly better: number;
+    readonly worse: number;
+    /** Between these the result stays. */
+    readonly least: number;
+    readonly most: number;
+  };
 }
 export interface Movement extends Mixed {
   readonly name: "Running" | "Jumping" | "Dodging";
@@ -1248,6 +1262,8 @@ export interface GuidePart {
   readonly path: readonly { readonly x: number; readonly y: number }[];
   /** What only some readers need. It stays closed. */
   readonly folds: readonly GuidePart[];
+  /** Whether it is something to say or do that ends the quest for good. */
+  readonly losesQuest: boolean;
 }
 /** What someone or something has to do with a quest, for their own page. */
 export interface GuideRole {
@@ -1500,6 +1516,8 @@ export interface FactionDocument {
   readonly address: string;
   readonly name: string;
   readonly icon: Icon | null;
+  /** Who they are and what they want, from a written text. Empty without one. */
+  readonly about: readonly SaidFact[];
   /** The place where most of its members live. Null when they live in many. */
   readonly home: PlaceLink | null;
   /** What a player gets from a step on that a new character doesn't have, from low to high. */
@@ -1514,6 +1532,26 @@ export interface FactionDocument {
   readonly members: readonly CastLink[];
   /** The members whose prices follow the standing. */
   readonly traders: readonly CastLink[];
+}
+
+/** A sentence with who says it in the game. */
+export interface SaidFact {
+  readonly text: GuideText;
+  readonly people: readonly CastLink[];
+  readonly books: readonly Link[];
+  /** Whether the game explains the word itself, as it does with those that it colors in a conversation. */
+  readonly isWord: boolean;
+}
+
+/** A word of the world that the game explains itself when a player points at it. */
+export interface WordDocument {
+  readonly name: string;
+  /** Other ways to write it, such as `Otsoboros`. */
+  readonly others: readonly string[];
+  /** The game can explain one word twice. */
+  readonly meanings: readonly string[];
+  /** Such as `Karu Language`. Null when the game names none. */
+  readonly language: string | null;
 }
 
 export interface StandingEffect {

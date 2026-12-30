@@ -1,6 +1,7 @@
 import type { Balance, Build, Check } from "../../../contract/generated/snapshot.ts";
 import { DEMO_PRODUCT_NAME, PRODUCT_NAME } from "../snapshot/identity.ts";
 import { balanceNumber } from "./checks.ts";
+import { opinionFactor } from "./prices.ts";
 
 /** `RelationshipRange` of the full game from the worst to the best. The Demo has only some of them. */
 const NAMES = ["Despised", "Hated", "Disliked", "Neutral", "Accepted", "Loved", "Honored"] as const;
@@ -78,7 +79,8 @@ export function standingsOf({ productName }: Pick<Build, "productName">): Standi
  */
 export function tradeFactor(balance: Balance, standing: number): number {
   const number = (name: string) => balanceNumber(balance, `RPGBalance.merchantReputation${name}`);
-  const weight = standing > 0 ? number("ModifierPositive") : number("ModifierNegative");
-  const factor = standing === 0 ? 1 : ((standing + 400) / 400) * weight + (1 - weight);
-  return Math.min(Math.max(factor, number("Min")), number("Max"));
+  return opinionFactor(
+    { better: number("ModifierPositive"), worse: number("ModifierNegative"), least: number("Min"), most: number("Max") }, // prettier-ignore
+    standing,
+  );
 }

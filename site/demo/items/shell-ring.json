@@ -517,6 +517,7 @@
         "effects": [
           {
             "when": null,
+            "from": "Enhance Heavy Weapon",
             "text": "Enhances the Heavy Weapon skill by 2.",
             "grows": null
           }
@@ -1445,6 +1446,7 @@
         "effects": [
           {
             "when": null,
+            "from": "Enhance Elemental",
             "text": "Enhances the Elemental Magic skill by 2.",
             "grows": null
           }
@@ -2373,6 +2375,7 @@
         "effects": [
           {
             "when": null,
+            "from": "Enhance Light Weapon",
             "text": "Enhances the Light Weapon skill by 2.",
             "grows": null
           }

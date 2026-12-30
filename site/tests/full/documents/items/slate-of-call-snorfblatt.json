@@ -62,6 +62,7 @@
         "effects": [
           {
             "when": null,
+            "from": null,
             "text": "Summons 1 Snorfblatts for 43 seconds",
             "grows": {
               "scale": {
@@ -176,6 +177,7 @@
         "effects": [
           {
             "when": null,
+            "from": null,
             "text": "Summons 3 Snorfblatts for 104 seconds",
             "grows": {
               "scale": {

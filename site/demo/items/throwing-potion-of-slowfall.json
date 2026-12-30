@@ -87,6 +87,7 @@
         "effects": [
           {
             "when": "On Hit",
+            "from": null,
             "text": "Fall slowly for 8 seconds.",
             "grows": null
           }

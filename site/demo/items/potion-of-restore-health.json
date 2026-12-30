@@ -65,6 +65,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Restores 107 Health over 3 seconds.",
             "grows": {
               "scale": {
@@ -1477,6 +1478,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Restores 179 Health over 3 seconds.",
             "grows": {
               "scale": {
