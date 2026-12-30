@@ -70,7 +70,7 @@ export function thingsOf(
 
   /** Why no page may show something, or null when one may. */
   const missingIn = (reach: Reach): string | null =>
-    marksFor(reach, world.audience) === null ? reasonOf(reach) : null;
+    marksFor(reach, world.onlyProven) === null ? reasonOf(reach) : null;
   /** Something that stands there although no known way leads to it can still be in reach, so a person decides. */
   const judge = (
     reach: Reach,
@@ -177,5 +177,5 @@ const reasonOf = (reach: Reach): string =>
   byClass(reach, {
     reachable: (proof) => proof,
     unavailable: ({ reason }) => reason,
-    unconfirmed: ({ text }) => text,
+    unconfirmed: (gap) => gap,
   });

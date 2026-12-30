@@ -23,6 +23,8 @@
     isRows?: boolean;
     /** What stands below the title. */
     children?: Snippet;
+    /** A part below the list. */
+    last?: { id: string; title: string; content: Snippet } | undefined;
   }
   const {
     title,
@@ -32,6 +34,7 @@
     noun,
     isRows = false,
     children,
+    last,
   }: Props = $props();
 
   /** So few that a reader sees all of them at once, without filters. Several regions of places always tell something. */
@@ -66,7 +69,10 @@
             isCurrent: each.id === kind,
           })),
         ]
-      : shelves.map(({ id, title: name }) => ({ href: `#${id}`, title: name })),
+      : [...shelves, ...(last ? [last] : [])].map(({ id, title: name }) => ({
+          href: `#${id}`,
+          title: name,
+        })),
   );
   const pick = (href: string) => (kind = new URLSearchParams(href).get("show") ?? "");
 
@@ -102,7 +108,14 @@
   hasJumps={false}
   parts={isFew && !isRows
     ? []
-    : shown.map(({ id, title: name, picture }) => ({ id, title: name, look: viewOf(picture) }))}
+    : [
+        ...shown.map(({ id, title: name, picture }) => ({
+          id,
+          title: name,
+          look: viewOf(picture),
+        })),
+        ...(last ? [last] : []),
+      ]}
 >
   <Title name={title} />
   {@render children?.()}
@@ -154,6 +167,7 @@
       </Part>
     {/each}
   {/if}
+  {#if last}<Part id={last.id} title={last.title}>{@render last.content()}</Part>{/if}
 </Page>
 
 <style>

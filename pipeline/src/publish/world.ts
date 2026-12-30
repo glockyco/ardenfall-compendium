@@ -11,7 +11,7 @@ import type { Chain } from "../reach/chain.ts";
 import type { Crossing, Evidence } from "../reach/evidence.ts";
 import type { Figure } from "../reach/figures.ts";
 import type { SceneKind } from "../reach/keys.ts";
-import type { Audience, Reach } from "../reach/reach.ts";
+import type { Reach } from "../reach/reach.ts";
 import type { Need } from "../reach/solver.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { nameOfCharacter } from "./cast.ts";
@@ -19,6 +19,7 @@ import { laterBy, wayCondition } from "./conditions.ts";
 import { byDay } from "./days.ts";
 import { Moments } from "./moments.ts";
 import type {
+  ClosedPlaceDocument,
   Condition,
   Link,
   Place,
@@ -31,6 +32,7 @@ import { doubtIn, marksFor } from "./gate.ts";
 import { questName } from "./quests.ts";
 import { homeOf } from "./homes.ts";
 import { gameOf } from "../snapshot/identity.ts";
+import { awayCondition } from "./hints.ts";
 import { floatingIsland, START_SPOT } from "./at-place.ts";
 import { shownText, slug } from "./text.ts";
 import { type Island, islandAt, islandsOf } from "./islands.ts";
@@ -127,7 +129,8 @@ export class World {
     private readonly loaded: LoadedSnapshot,
     private readonly evidence: Evidence,
     private readonly itemLink: (itemId: string) => Link | null,
-    readonly audience: Audience,
+    /** Whether the pages leave out what is unconfirmed. */
+    readonly onlyProven: boolean,
   ) {
     const speakersOf = (id: string) => {
       const holders = evidence.chain.holders.get(id);
@@ -141,7 +144,7 @@ export class World {
       this.marksAt(position) === null ? null : this.place(position).name,
     );
     this.crossings = evidence.crossings.flatMap((crossing) => {
-      const marks = marksFor(crossing.reach, audience);
+      const marks = marksFor(crossing.reach, onlyProven);
       return marks === null ? [] : [{ ...crossing, marks }];
     });
     for (const { from, to } of this.crossings) {
@@ -163,7 +166,7 @@ export class World {
       .flatMap((row) => this.#named(row))
       .flatMap((place) => {
         const reach = evidence.place(place.row, place.centre, this.#cellOf(place), mapId);
-        const marks = marksFor(reach, audience);
+        const marks = marksFor(reach, onlyProven);
         return marks === null ? [] : [{ ...place, unconfirmed: doubtIn(marks) }];
       });
     this.#makePages();
@@ -181,7 +184,7 @@ export class World {
     return this.evidence.crossings.some(
       ({ from, to, reach }) =>
         reach.kind === "unconfirmed" &&
-        marksFor(reach, this.audience) === null &&
+        marksFor(reach, this.onlyProven) === null &&
         (from.cell?.id === cellId) !== (to.cell?.id === cellId),
     );
   }
@@ -192,7 +195,13 @@ export class World {
 
   /** What a page says about a spot, or null when it must not show it. */
   marksAt(position: Position): readonly Condition[] | null {
-    return marksFor(this.evidence.at(position), this.audience);
+    return marksFor(this.evidence.at(position), this.onlyProven);
+  }
+
+  /** How high or how far from the next path a spot lies, for whoever looks for it. Empty when that is no help. */
+  hintAt(position: Position): readonly Condition[] {
+    const hint = this.evidence.hintOf(position);
+    return hint === null ? [] : [awayCondition(hint.is, hint.metres)];
   }
 
   /** Whether someone who starts at a spot can walk into the area of one of their routines. Null when nothing tells. */
@@ -202,7 +211,7 @@ export class World {
 
   /** What a page says about anything that a need can say, or null when it must not show it. */
   marksOf(need: Need): readonly Condition[] | null {
-    return marksFor(this.evidence.reachOf(need), this.audience);
+    return marksFor(this.evidence.reachOf(need), this.onlyProven);
   }
 
   /** Whether someone does something at this spot. A quest can move a person before they do it. */
@@ -225,11 +234,15 @@ export class World {
 
   /** What has to happen before a row of a scene is there, or null when no page must show it. */
   conditionsOf(kind: SceneKind, row: SceneRow): readonly Condition[] | null {
-    const marks = marksFor(this.evidence.of(kind, row.id), this.audience);
+    const marks = marksFor(this.evidence.of(kind, row.id), this.onlyProven);
     if (marks === null) return null;
     const { need, broughtBy } = this.evidence.presenceOf(kind, row);
     const way = this.evidence.wayThereOf(row.position);
-    const told = way === null ? marks : [wayCondition(way, this.itemLink), ...marks];
+    const told = [
+      ...(way === null ? [] : [wayCondition(way, this.itemLink)]),
+      ...(kind === "door" ? [] : this.hintAt(row.position)),
+      ...marks,
+    ];
     return broughtBy === null || this.evidence.reachOf(need).kind !== "reachable"
       ? told
       : [laterBy(this.moments, broughtBy, (quest) => this.questName(quest)), ...told];
@@ -492,6 +505,30 @@ export class World {
     return inside.sort((x, y) => x.address.localeCompare(y.address, "en")).map(linkTo);
   }
 
+  /** The places that the game names and that a player can't get to. `isBuilt` tells whether their land is in the game. */
+  closedPlaces(): (ClosedPlaceDocument & { readonly isBuilt: boolean })[] {
+    const mapId = this.loaded.snapshot.maps.find(({ id }) => this.#isWorld(id))?.id ?? "";
+    return this.loaded.snapshot.places
+      .flatMap((row) => this.#named(row))
+      .flatMap((place) => {
+        const { row, name, type, centre: middle } = place;
+        const cell = this.#cellOf(place);
+        if (this.evidence.place(row, middle, cell, mapId).kind !== "unavailable") return [];
+        const isBuilt = cell?.inBuild !== false;
+        const address = slug(name);
+        const centre = worldSpot(middle);
+        const page = { address, name, addition: null, type, region: null, centre, unconfirmed: null }; // prettier-ignore
+        const town = isBuilt ? this.#nearestTown(page, middle) : undefined;
+        return {
+          name,
+          address,
+          opening: isBuilt ? this.openingOf(page) : null,
+          beside: town === undefined ? null : this.#pageOf(town).address,
+          isBuilt,
+        };
+      });
+  }
+
   /** Every place that the map can name. */
   places(): PlacesDocument {
     const outdoors = this.#places.map((place) => {
@@ -538,7 +575,7 @@ export class World {
     const { snapshot, rows } = this.loaded;
     for (const cell of snapshot.cells) {
       const { id, map, name, crimeRegion } = cell;
-      const marks = marksFor(this.evidence.cell(cell), this.audience);
+      const marks = marksFor(this.evidence.cell(cell), this.onlyProven);
       if (marks === null) continue;
       const unconfirmed = doubtIn(marks);
       const shown = shownText(name);

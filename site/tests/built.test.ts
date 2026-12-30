@@ -9,6 +9,7 @@ import sharp from "sharp";
 import type {
   AchievementsDocument,
   CharacterDocument,
+  ClosedPlaceDocument,
   CreationDocument,
   CreatureDocument,
   ItemDocument,
@@ -339,6 +340,21 @@ test("the search names no achievement that gives an ending away", async () => {
     expect(others.filter(([other]) => other === name).map((other) => other[5])).toEqual([
       "outcome",
     ]);
+  }
+});
+
+test("someone who looks for a place that nobody gets to learns that", async () => {
+  const closed = JSON.parse(await readFile(join(documents, "closed.json"), "utf8")) as ClosedPlaceDocument[]; // prettier-ignore
+  const { entries } = JSON.parse(await readFile(join(fullSite, "search.json"), "utf8")) as SearchIndex; // prettier-ignore
+  const pages = await pagesOf(fullSite);
+  expect(closed.length).toBeGreaterThan(0);
+  for (const { name, opening, beside } of closed) {
+    const [address, , , , line] = entries.find((entry) => entry[1] === name)!;
+    expect(line).toContain("can't get there");
+    const [path, part] = address!.split("#");
+    const [, after] = pages.get(path!)!.split(`id="${part}"`);
+    expect(saidIn(after!)).toContain(name);
+    if (beside !== null) expect(saidIn(pages.get(`/places/${beside}`)!)).toContain(opening!);
   }
 });
 

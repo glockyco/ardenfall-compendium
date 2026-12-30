@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Farther Fens",
+    "address": "farther-fens",
+    "opening": "Farther Fens is a region east of Zorbleton.",
+    "beside": "zorbleton"
+  },
+  {
+    "name": "Old Glimmer",
+    "address": "old-glimmer",
+    "opening": null,
+    "beside": null
+  }
+]

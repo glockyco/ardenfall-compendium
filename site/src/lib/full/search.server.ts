@@ -7,7 +7,9 @@ import type {
 import { lostOf } from "./questlist.server.ts";
 import { achievements, listPath } from "./achievementlinks.server.ts";
 import { castUrl, lookOf } from "./cast.server.ts";
+import { CLOSED, closedPath } from "./closedplaces.server.ts";
 import {
+  closedPlaces,
   creation,
   creatures,
   factions,
@@ -382,8 +384,10 @@ export function searchIndex(): SearchIndex {
   if (!isDemo)
     for (const { name, others, meanings } of words)
       // Whoever looks for a place or a faction wants its page.
-      if (pageNamed(name) === undefined)
+      if (pageNamed(name) === undefined && !closedPlaces.some((place) => place.name === name))
         entries.push([wordUrl(name), name, at(kinds, "Word"), -1, meanings[0]!, [], others.join(" ")]); // prettier-ignore
+  for (const { name } of closedPlaces)
+    entries.push([closedPath, name, at(kinds, "Place"), -1, CLOSED, []]);
   const lost = lostOf();
   const own = isDemo
     ? [early]

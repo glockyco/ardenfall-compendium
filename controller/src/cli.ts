@@ -24,9 +24,9 @@ const USAGE = `Usage:
   controller photos  --url <ws-url> --output <dir> --plugins <dir> --list <file> (--take | --scout)
                      [--only <name,name>] [--into <folder name>] [--stop-above <GB>] [--no-quit]
   controller models  --url <ws-url> --output <dir> --plugins <dir> --snapshot <dir> --plays <dir>
-                     (--public | --protected) [--only <name,name>] [--kind <person,character,item>]
+                     [--only <name,name>] [--kind <person,character,item>]
                      [--into <folder name>] [--stop-above <GB>] [--no-quit]
-  controller shots   --snapshot <dir> --plays <dir> (--public | --protected) --look <look.json> --to <list.json>
+  controller shots   --snapshot <dir> --plays <dir> --look <look.json> --to <list.json>
   controller place   (--public | --protected) [--models <run folder>]... [--photos <run folder>]...
                      [--chosen <chosen.json>] [--clips <folder>]... [--same <same.json>] --to <documents>/photos
   controller pick    --from <run folder> --to <dir> <name>...
@@ -236,22 +236,14 @@ const SESSION_FLAGS = {
 const SNAPSHOT_FLAGS = {
   snapshot: { type: "string" },
   plays: { type: "string" },
-  public: { type: "boolean", default: false },
-  protected: { type: "boolean", default: false },
 } as const;
 
-/** The snapshot, the plays and who may read the pages. */
+/** The snapshot and the plays. */
 function snapshotOf(values: {
   snapshot?: string | undefined;
   plays?: string | undefined;
-  public: boolean;
-  protected: boolean;
-}): [string, string, "public" | "protected"] {
-  return [
-    required(values.snapshot, "--snapshot"),
-    required(values.plays, "--plays"),
-    audienceOf(values),
-  ];
+}): [string, string] {
+  return [required(values.snapshot, "--snapshot"), required(values.plays, "--plays")];
 }
 
 function audienceOf(values: { public: boolean; protected: boolean }): "public" | "protected" {

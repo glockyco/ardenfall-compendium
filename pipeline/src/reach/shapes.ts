@@ -139,7 +139,7 @@ function across({ x, y, z }: Edge3): [Edge3, Edge3] {
   return [one, cross({ x, y, z }, one)];
 }
 
-function blockOver(points: readonly Point[], anyHeight: boolean): Block {
+export function blockOver(points: readonly Point[], anyHeight: boolean): Block {
   const heights = points.map(({ y }) => y);
   const [xs, zs] = [points.map(({ x }) => x), points.map(({ z }) => z)];
   return {

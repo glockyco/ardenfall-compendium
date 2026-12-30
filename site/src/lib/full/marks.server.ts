@@ -106,7 +106,11 @@ const leadInto = (address: string, spot?: [number, number]): { leads?: Lead } =>
 /** What a player has to know at the spot. The doubt stands apart. */
 function split(conditions: readonly Condition[], page: CastLink | null = null) {
   const doubt = conditions.find(({ kind }) => kind === "unconfirmed");
-  return { lines: needs(conditions, page), ...(doubt ? { unconfirmed: doubt.text } : {}) };
+  const away = conditions.flatMap(({ kind, text }) => (kind === "away" ? [text] : []));
+  return {
+    lines: [...needs(conditions, page), ...away],
+    ...(doubt ? { unconfirmed: doubt.text } : {}),
+  };
 }
 
 /** What the law forbids about it. */

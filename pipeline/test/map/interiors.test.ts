@@ -6,10 +6,18 @@ import type { Snapshot } from "../../../contract/generated/snapshot.ts";
 import { type Drawing, publishInteriors, type Shapes, writeInterior } from "../../src/map/interiors.ts"; // prettier-ignore
 import type { Polygon } from "../../src/map/outline.ts";
 import type { Spot } from "../../src/publish/document.ts";
-import type { Audience } from "../../src/reach/reach.ts";
-import { indexSnapshot } from "../../src/snapshot/load.ts";
-import { at, container, portal, publishedSite, WORLD } from "../publish/support.ts";
-import { floors, snapshotOf } from "../snapshot/support.ts";
+import type { GameRules } from "../../src/rules/game.ts";
+import {
+  AS_IN_DEMO,
+  at,
+  container,
+  door,
+  lock,
+  portal,
+  publishedSite,
+  WORLD,
+} from "../publish/support.ts";
+import { floors, item } from "../snapshot/support.ts";
 
 const roots: string[] = [];
 afterEach(async () => {
@@ -122,19 +130,39 @@ describe("the maps of the interiors", () => {
       container("far", { position: at(60, 20, "hut") }),
     ],
   };
-  async function mapsFor(audience: Audience, more: Partial<Snapshot> = {}) {
-    const loaded = indexSnapshot(snapshotOf({ ...members, ...more }));
-    const { places, items } = publishedSite({ ...members, ...more }, audience);
+  async function mapsFor(more: Partial<Snapshot> = {}, rules: Partial<GameRules> = {}) {
+    const { places, items } = publishedSite({ ...members, ...more }, rules);
+    const { loaded } = items.context;
     const output = join(await folder(), "interiors");
     const documents = { places: places.documents, items: items.documents };
-    const maps = await publishInteriors(loaded, items.evidence, documents, audience === "public", output); // prettier-ignore
+    const maps = await publishInteriors(loaded, items.evidence, documents, output);
     return { output, maps };
   }
 
   test("show ground without a known way only where something stands on it", async () => {
-    const { output, maps } = await mapsFor("protected");
+    const { maps } = await mapsFor();
     const hut = maps.find(({ address }) => address === "old-hut")!;
-    expect(hut).toMatchObject({ sure: { west: 9, east: 31 }, all: { west: 9, east: 71 } });
+    expect(hut).toMatchObject({ sure: { west: 9, east: 71 }, all: null });
+  });
+
+  test("show ground in stripes behind a door whose key nobody knows a source for", async () => {
+    const { output, maps } = await mapsFor({
+      items: [item("rusty-key")],
+      doors: [
+        ...WORLD.doors!,
+        door("vault", {
+          position: at(40, 20, "hut"),
+          portal: { kind: "portal", id: "vault-in" },
+          lock: lock({ canBePicked: false, keys: [{ kind: "item", id: "rusty-key" }] }),
+        }),
+      ],
+      portals: [
+        ...members.portals!,
+        portal("vault-in", at(25, 25, "hut"), "vault-out"),
+        portal("vault-out", at(55, 20, "hut"), null),
+      ],
+    });
+    const hut = maps.find(({ address }) => address === "old-hut")!;
     const shown = (x: number) => shownAt(join(output, "old-hut"), "all", hut.all!, 0, x, 20);
     expect(await shown(20)).toMatchObject({ isUnsure: false });
     expect(await shown(60)).toMatchObject({ isUnsure: true });
@@ -142,15 +170,15 @@ describe("the maps of the interiors", () => {
 
   test("leave out the plane that a scene stands on", async () => {
     const plane = floors("inside", [10, 10, 30, 30], [50, 10, 90, 50]);
-    const { maps } = await mapsFor("protected", {
+    const { maps } = await mapsFor({
       grounds: [...WORLD.grounds!.slice(0, 1), plane],
     });
     const hut = maps.find(({ address }) => address === "old-hut")!;
     expect(hut).toMatchObject({ sure: { west: 9, east: 31 }, all: null });
   });
 
-  test("leave that ground out of the public site", async () => {
-    const { maps } = await mapsFor("public");
+  test("leave that ground out of the pages of the Demo", async () => {
+    const { maps } = await mapsFor({}, AS_IN_DEMO);
     const hut = maps.find(({ address }) => address === "old-hut")!;
     expect(hut).toMatchObject({ sure: { west: 9, east: 31 }, all: null });
   });

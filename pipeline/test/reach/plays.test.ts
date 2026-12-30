@@ -14,7 +14,18 @@ import {
 } from "../../src/reach/plays.ts";
 import { DEMO_PRODUCT_NAME, PUBLIC_BUILDS } from "../../src/snapshot/identity.ts";
 import { indexSnapshot, type LoadedSnapshot } from "../../src/snapshot/load.ts";
-import { at, container, door, lock, part, placed, sceneSwitch, WORLD } from "../publish/support.ts";
+import {
+  AS_IN_DEMO,
+  ruled,
+  at,
+  container,
+  door,
+  lock,
+  part,
+  placed,
+  sceneSwitch,
+  WORLD,
+} from "../publish/support.ts";
 import { check, floors, item, quest, snapshotOf } from "../snapshot/support.ts";
 
 // A chest on an island, to which no ground leads from where a new character starts.
@@ -64,7 +75,7 @@ const classOf = (loaded: LoadedSnapshot, records: readonly PlayRecord[], id = "c
 
 describe("a record that fits", () => {
   test("proves its row and the ground around it", () => {
-    const loaded = world({});
+    const loaded = ruled(world({}), AS_IN_DEMO);
     const record = played(loaded, "ground");
     expect(classOf(loaded, [])).toBe("unconfirmed");
     expect(classOf(loaded, [record])).toBe("reachable");

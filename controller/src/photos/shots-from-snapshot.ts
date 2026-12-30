@@ -1,4 +1,3 @@
-import type { Audience } from "../../../pipeline/src/reach/reach";
 import type { PlaceDocument, Spot } from "../../../pipeline/src/publish/document";
 import { gameOf, type BuildIdentity } from "../../../pipeline/src/snapshot/identity";
 import { isRecord } from "../values";
@@ -23,10 +22,9 @@ const ALL_AROUND = [0, 45, 90, 135, 180, 225, 270, 315];
 export async function shotsOf(
   snapshot: string,
   plays: string,
-  audience: Audience,
   { defaults, scoutDefaults }: Look,
 ): Promise<{ build: BuildIdentity; list: unknown }> {
-  const { build, site } = await siteOf(snapshot, plays, audience);
+  const { build, site } = await siteOf(snapshot, plays);
   const { world, cast } = site.items.context;
   const hour = Number(defaults.hour);
   const scouts = site.places.documents.flatMap((place) => {

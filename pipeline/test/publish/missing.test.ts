@@ -8,7 +8,6 @@ const doubt: Condition = {
   kind: "unconfirmed",
   text: "It lies under water.",
   short: "Under water",
-  about: "way",
   ...UNNAMED,
 };
 const source = (kind: Source["kind"]): Source => ({

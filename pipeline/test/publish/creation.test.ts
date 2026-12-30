@@ -254,9 +254,9 @@ describe("what the points of an attribute or a skill open", () => {
           ...one,
           rewards: one.rewards.map((reward) => ({ ...reward, quest: name })),
         }));
-        const rest = { character: {} as CharacterDocument, basics: {} as BasicsDocument, effects: [], words: null, enchantments: null }; // prettier-ignore
+        const rest = { character: {} as CharacterDocument, basics: {} as BasicsDocument, effects: [], words: null, enchantments: null, closed: null }; // prettier-ignore
         const rules = { creation: { ...creation, openings: named }, ...rest };
-        return rulesRefusals(site, rules, "protected", new Set()).filter((problem) =>
+        return rulesRefusals(site, rules, new Set()).filter((problem) =>
           problem.startsWith("creation"),
         );
       };
@@ -269,7 +269,7 @@ describe("what the points of an attribute or a skill open", () => {
     const checkExperience: GameRules["checkExperience"] = ({ level, stat }) => level * (stat === null ? 1 : 10); // prettier-ignore
     const rewardsOf = (members: Partial<Snapshot>) =>
       publishCreation(
-        publishedSite({ items: [COIN], ...members }, "protected", { checkExperience }),
+        publishedSite({ items: [COIN], ...members }, { checkExperience }),
       ).openings.flatMap(({ rewards }) => rewards);
     const asked = (text: string) => reply(text, { check: asks("marksman", 5), text });
 

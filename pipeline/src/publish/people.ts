@@ -21,7 +21,7 @@ import { isPlaceName } from "./at-place.ts";
 import { closedHours } from "./closed.ts";
 import { canRun, dayOf, householdOf } from "./days.ts";
 import { armorOf, formsOf } from "./fights.ts";
-import { doubtAbout, doubtIn } from "./gate.ts";
+import { doubtIn } from "./gate.ts";
 import type { PublishedItems } from "./items.ts";
 import { offersOf } from "./merchants.ts";
 import type { PublishedPlaces } from "./places.ts";
@@ -234,7 +234,7 @@ class CastPublisher {
       name,
       places,
       forms: formsOf(this.items.context, page.appearances),
-      unconfirmed: isProven ? null : doubtAbout(places[0]?.conditions ?? []),
+      unconfirmed: isProven ? null : doubtIn(places[0]?.conditions ?? []),
     };
   }
 

@@ -1,5 +1,4 @@
 import { itemKey } from "../reach/keys.ts";
-import type { Audience } from "../reach/reach.ts";
 import { fact } from "../reach/solver.ts";
 import type { InteriorMap } from "../map/interiors.ts";
 import type { WorldMap } from "../map/world.ts";
@@ -13,6 +12,7 @@ import type {
   RulesDocument,
   Source,
   StateDocument,
+  ClosedPlaceDocument,
   WordDocument,
 } from "./document.ts";
 import {
@@ -40,6 +40,7 @@ import {
   STATE_FIELDS,
   type Target,
   type TextRule,
+  CLOSED_FIELDS,
   WORD_FIELDS,
 } from "./fields.ts";
 import { HiddenNames } from "./hidden-names.ts";
@@ -65,7 +66,6 @@ const INTERNAL: readonly (readonly [RegExp, string])[] = [
  */
 export function refusals(
   published: Published,
-  audience: Audience,
   /** Names without a page that a written text may say all the same. */
   spoken: ReadonlySet<string> = new Set(),
 ): string[] {
@@ -78,7 +78,7 @@ export function refusals(
       problems.add(`${rows.item.get(id)?.assetName}: its class keeps it off the site`);
   }
   const kinds = documentsOf(published);
-  const reader = new Reader(published, kinds, audience, problems, spoken);
+  const reader = new Reader(published, kinds, problems, spoken);
   for (const { kind, documents, fields } of kinds) {
     for (const document of documents)
       reader.read(
@@ -132,22 +132,27 @@ export interface RuleDocuments {
   /** Null for the Demo, whose site has no page for them. */
   readonly words: readonly WordDocument[] | null;
   readonly enchantments: readonly EnchantmentDocument[] | null;
+  /** The same. */
+  readonly closed: readonly ClosedPlaceDocument[] | null;
 }
 
 /** Why the documents about the rules must not be written. */
 export function rulesRefusals(
   published: Published,
-  { creation, character, effects, basics, words, enchantments }: RuleDocuments,
-  audience: Audience,
+  { creation, character, effects, basics, words, enchantments, closed }: RuleDocuments,
   spoken: ReadonlySet<string>,
 ): string[] {
   const problems = new Set<string>();
-  const reader = new Reader(published, documentsOf(published), audience, problems, spoken);
+  const reader = new Reader(published, documentsOf(published), problems, spoken);
   reader.read(creation, CREATION_FIELDS, "creation");
   reader.read(character, CHARACTER_FIELDS, "character");
   for (const effect of effects) reader.read(effect, STATE_FIELDS, `effects ${effect.name}`);
   for (const word of words ?? []) reader.read(word, WORD_FIELDS, `words ${word.name}`);
   for (const one of enchantments ?? []) reader.read(one, ENCHANTMENT_FIELDS, `enchantments ${one.name}`); // prettier-ignore
+  // Their sentences may say the names of places that have no page.
+  const names = new Set((closed ?? []).map(({ name }) => name));
+  const closedReader = new Reader(published, documentsOf(published), problems, names);
+  for (const place of closed ?? []) closedReader.read(place, CLOSED_FIELDS, `closed ${place.name}`);
   reader.read(basics, "growth" in basics ? RULES_FIELDS : BASICS_FIELDS, "basics");
   return [...problems];
 }
@@ -156,10 +161,9 @@ export function rulesRefusals(
 export function mapRefusals(
   published: Published,
   { map, interiors }: { readonly map: WorldMap; readonly interiors: readonly InteriorMap[] },
-  audience: Audience,
 ): string[] {
   const problems = new Set<string>();
-  const reader = new Reader(published, documentsOf(published), audience, problems, new Set());
+  const reader = new Reader(published, documentsOf(published), problems, new Set());
   reader.read(map, MAP_FIELDS, "map");
   reader.readEach(interiors, INTERIOR_FIELDS, "interiors");
   return [...problems];
@@ -220,6 +224,7 @@ function untoldIn({ quests }: Published): ReadonlySet<string> {
 /** Reads a document by its declared fields. */
 class Reader {
   readonly #untold: ReadonlySet<string>;
+  readonly #onlyProven: boolean;
   readonly #hidden: HiddenNames;
   readonly #assetNames: ReadonlySet<string>;
   readonly #addresses: ReadonlyMap<DocumentKind, ReadonlySet<string>>;
@@ -227,12 +232,12 @@ class Reader {
   constructor(
     published: Published,
     kinds: readonly Documents[],
-    private readonly audience: Audience,
     private readonly problems: Set<string>,
     spoken: ReadonlySet<string>,
   ) {
     const { items } = published;
     this.#untold = untoldIn(published);
+    this.#onlyProven = items.context.world.onlyProven;
     this.#hidden = new HiddenNames(items, spoken);
     const { snapshot } = items.context.loaded;
     // Assets with a plain word for a name, such as `lockpick`, prove nothing.
@@ -282,13 +287,12 @@ class Reader {
     if (rule === "code") return;
     if (text === "") problems.add(`${path}: an empty text`);
     if (rule === "condition") {
-      if (text === "unconfirmed" && this.audience === "public")
-        problems.add(`${path}: the public site has nothing unconfirmed`);
+      if (text === "unconfirmed" && this.#onlyProven)
+        problems.add(`${path}: the site of the Demo has nothing unconfirmed`);
       return;
     }
     if (rule === "doubt") {
-      if (this.audience === "public")
-        problems.add(`${path}: the public site has nothing unconfirmed`);
+      if (this.#onlyProven) problems.add(`${path}: the site of the Demo has nothing unconfirmed`);
       if (/\b(?:we|our|us)\b/i.test(text)) problems.add(`${path}: it speaks about us in "${text}"`);
     }
     // A player reads a book as it is.

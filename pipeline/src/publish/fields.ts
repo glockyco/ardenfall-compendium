@@ -3,6 +3,7 @@ import type { InteriorMap } from "../map/interiors.ts";
 import type { WorldMap } from "../map/world.ts";
 import type { Curve, Scale } from "../rules/scaling.ts";
 import type {
+  ClosedPlaceDocument,
   AchievementDocument,
   BasicsDocument,
   CastItem,
@@ -72,7 +73,7 @@ export type TextRule =
   | "written"
   /** The name of a quest and nothing else. */
   | "quest"
-  /** Why something is unconfirmed. The public site has none. */
+  /** Why something is unconfirmed. The site of the Demo has none. */
   | "doubt"
   /** The kind of a condition, of which one says that something is unconfirmed. */
   | "condition";
@@ -275,9 +276,10 @@ const condition: ShapeOf<Condition> = {
     regrows: told,
     stock: told,
     display: told,
+    away: { ...told, is: code, from: value, to: value },
     skill: { ...told, isMet: value },
     learn: { ...told, how: ours },
-    unconfirmed: { ...told, about: code },
+    unconfirmed: told,
   },
 };
 const recipe: ShapeOf<RecipeFacts> = fields({
@@ -489,6 +491,13 @@ export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
   containers: list(fields(placeRow)),
   nothing: ours,
   unconfirmed: doubt,
+};
+
+export const CLOSED_FIELDS: FieldsOf<ClosedPlaceDocument> = {
+  name: written,
+  address: code,
+  opening: written,
+  beside: code,
 };
 
 export const INDEX_FIELDS: FieldsOf<PlacesDocument> = {

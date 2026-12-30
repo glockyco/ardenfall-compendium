@@ -12,12 +12,12 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import {
   awayLine,
+  doubtOf,
   castUrl,
   faceOf,
   isCutout,
   lookOf,
   pictureOf as pictureOfItem,
-  reasonOf,
   whoOf,
 } from "./cast.server.ts";
 import { isHelpful, isTrader, lineFor, namesFor } from "./castlists.server.ts";
@@ -112,7 +112,7 @@ interface Lying {
 /** Rows that say the same. Those that are certain stand apart from the others. */
 function* merged<T extends Lying>(rows: readonly T[], keyOf: (row: T) => string) {
   for (const same of Map.groupBy(rows, keyOf).values())
-    for (const some of Map.groupBy(same, ({ conditions }) => reasonOf(conditions) ?? "").values())
+    for (const some of Map.groupBy(same, ({ conditions }) => doubtOf(conditions) ?? "").values())
       yield some as [T, ...T[]];
 }
 
@@ -198,7 +198,7 @@ function tellOf(
 function row(kind: string, name: string, rows: readonly Lying[], more: Partial<Draft>): Draft {
   const where = whereOf(rows);
   const stands = kind === "shops" || kind === "people";
-  const doubt = reasonOf(rows[0]!.conditions);
+  const doubt = doubtOf(rows[0]!.conditions);
   const all = shared(rows);
   const tell = tellOf(kind, all);
   const way = wayOf(all);
@@ -253,11 +253,9 @@ function errandRows({ address, quests }: PlaceDocument): Draft[] {
 }
 
 function questRows({ address, quests }: PlaceDocument): Draft[] {
-  const sure = new Set(
-    quests.filter(({ conditions }) => !reasonOf(conditions)).map((q) => q.quest),
-  );
+  const sure = new Set(quests.filter(({ conditions }) => !doubtOf(conditions)).map((q) => q.quest));
   // A second way into a quest that nobody has seen tells a player nothing.
-  const told = quests.filter(({ quest, conditions }) => !reasonOf(conditions) || !sure.has(quest));
+  const told = quests.filter(({ quest, conditions }) => !doubtOf(conditions) || !sure.has(quest));
   return [...merged(told, ({ quest }) => quest)].map((same) => {
     const { quest } = same[0];
     const starters = [...new Set(same.flatMap(({ from }) => from ?? []))];
@@ -976,7 +974,7 @@ function briefly(condition: Condition): string {
 /** In a few words, when a player doesn't meet someone here or can't trade with them. The shop counts first. */
 function absence({ shops, people }: PlaceDocument, href: string): string {
   const own = <T extends Lying & { page: CastLink | null }>(rows: readonly T[]) =>
-    rows.filter(({ page, conditions }) => castUrl(page) === href && !reasonOf(conditions));
+    rows.filter(({ page, conditions }) => castUrl(page) === href && !doubtOf(conditions));
   return sharedWords(own(shops)) || sharedWords(own(people));
 }
 /** What holds for all of the rows, in a few words. */
