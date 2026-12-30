@@ -30,7 +30,6 @@ We also have to be ready for updates, because the studio plans another large one
 
 - We don't notice when Steam has a new version of the game.
 - We have no list of the values that an update changed, such as prices and damage. The page about an update needs it.
-- When the comparison of two versions finds new spells, enchantments or effects, it doesn't report them (`pipeline/src/update/kinds.ts`).
 - The scripts that find spells with a new look are still in `spikes/`. They belong into the repository, so that we only film those spells again.
 
 ## On the release day

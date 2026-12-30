@@ -10,9 +10,18 @@ interface Members {
   readonly inner: readonly (readonly [member: string, record: string])[];
 }
 
-/** Texts that the contract doesn't limit, but that the calculation switches on. */
-const WORDS = new Set(["gameClass", "comparison", "operation", "given", "droppedBy", "placeType"]);
-/** What the mod did, and how magic and fights work, which decides nothing about where a player gets. */
+/** Texts that the contract doesn't limit, but that the calculation or the words of a page depend on. */
+const WORDS = new Set([
+  "gameClass",
+  "actionClasses",
+  "trigger",
+  "comparison",
+  "operation",
+  "given",
+  "droppedBy",
+  "placeType",
+]);
+/** What the mod did, and how fights work, which decides nothing about where a player gets. */
 const LEFT_OUT = new Set([
   "build",
   "problems",
@@ -21,11 +30,17 @@ const LEFT_OUT = new Set([
   "grounds",
   "crossings",
   "images",
-  "spells",
-  "enchantments",
-  "effects",
   "Attack",
 ]);
+
+/** What a person has to find out about a new kind, by the member that has it. */
+const QUESTIONS: Readonly<Record<string, string>> = {
+  spells: "Does the page of the spell say what it does?",
+  enchantments: "Does the page of the enchantment say what it does?",
+  effects: "Does the page of the effect say what it does?",
+  things: "Does the site tell of it, or does a player need nothing from it?",
+};
+const QUESTION = "Does the calculation read it rightly?";
 
 const RECORDS: ReadonlyMap<string, Members> = new Map(
   Object.entries(schema.$defs).map(([record, definition]) => {
@@ -46,42 +61,53 @@ const RECORDS: ReadonlyMap<string, Members> = new Map(
 
 interface Kind {
   readonly records: Set<string>;
+  readonly question: string;
   count: number;
 }
 
 /** Each kind of thing, such as `kind "item"`, with the records that have it. One class can be in several. */
-function kindsOf(snapshot: Snapshot): Map<string, Kind> {
+function kindsOf(snapshot: Snapshot, members: ReadonlySet<string>): Map<string, Kind> {
   const kinds = new Map<string, Kind>();
-  const visit = (value: unknown, record: string): void => {
-    if (Array.isArray(value)) for (const entry of value) visit(entry, record);
+  const visit = (value: unknown, record: string, question: string): void => {
+    if (Array.isArray(value)) for (const entry of value) visit(entry, record, question);
     if (!isRecord(value) || LEFT_OUT.has(record)) return;
     const { telling, inner } = RECORDS.get(record) ?? { telling: [], inner: [] };
     for (const member of telling) {
-      const word = value[member];
-      if (typeof word !== "string") continue;
-      const name =
-        member === "gameClass" ? `The class ${word}` : `The ${member} "${word}" of ${record}`;
-      const kind = kinds.get(name) ?? { records: new Set(), count: 0 };
-      kinds.set(name, kind);
-      kind.records.add(record);
-      kind.count++;
+      for (const word of [value[member]].flat()) {
+        if (typeof word !== "string") continue;
+        const isClass = member === "gameClass" || member === "actionClasses";
+        const name = isClass ? `The class ${word}` : `The ${member} "${word}" of ${record}`;
+        const kind = kinds.get(name) ?? { records: new Set(), question, count: 0 };
+        kinds.set(name, kind);
+        kind.records.add(record);
+        kind.count++;
+      }
     }
-    for (const [member, target] of inner) visit(value[member], target);
+    for (const [member, target] of inner) visit(value[member], target, question);
   };
   for (const [member, target] of RECORDS.get("Snapshot")?.inner ?? [])
-    if (!LEFT_OUT.has(member) && Object.hasOwn(snapshot, member))
-      visit((snapshot as unknown as Record<string, unknown>)[member], target);
+    if (!LEFT_OUT.has(member) && members.has(member))
+      visit(
+        (snapshot as unknown as Record<string, unknown>)[member],
+        target,
+        QUESTIONS[member] ?? QUESTION,
+      );
   return kinds;
 }
 
-/** Components, checks, steps and ways to travel that the last export didn't have. */
+/**
+ * Components, checks, steps, ways to travel and effects of magic that the last export didn't have. A member that only
+ * one of the exports has says nothing about what is new in the game.
+ */
 export function newKinds(before: Snapshot, after: Snapshot): Finding[] {
-  const known = kindsOf(before);
-  return [...kindsOf(after)].flatMap(([kind, { records, count }]) => {
+  const older = new Set(Object.keys(before));
+  const both = new Set(Object.keys(after).filter((member) => older.has(member)));
+  const known = kindsOf(before, both);
+  return [...kindsOf(after, both)].flatMap(([kind, { records, question, count }]) => {
     if (known.has(kind)) return [];
     const times = count === 1 ? "once" : `${count} times`;
     const where = `${[...records].join(", ")}, ${times}`;
-    const message = `${kind} is new (${where}). Does the calculation read it rightly?`;
+    const message = `${kind} is new (${where}). ${question}`;
     return [{ rule: "update newKind", subject: kind, message }];
   });
 }

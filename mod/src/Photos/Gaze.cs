@@ -1,4 +1,5 @@
 using Ardenfall.Avatar;
+using ArdenfallCompendium.Reading;
 using UnityEngine;
 
 namespace ArdenfallCompendium.Photos;
@@ -16,8 +17,7 @@ internal static class Gaze
         if (EyesOf(avatar) is not { } eyes) return;
         eyes.defaultEyeMovement = still;
         eyes.targetEyeMovement = still;
-        // The step of a frame ends at the whole way, so the eyes arrive with the first one.
-        eyes.responsiveness = float.MaxValue;
+        ThisGame.LetEyesArrive(eyes);
     }
 
     /// <summary>The game's own steps in their order, with the eyes at their focus afterwards.</summary>

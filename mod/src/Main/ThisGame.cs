@@ -9,6 +9,7 @@ using Ardenfall.Dialog.Nodes;
 using Ardenfall.Effects;
 using Ardenfall.FoliageV2;
 using Ardenfall.Nodes;
+using Ardenfall.Questing;
 using Ardenfall.Questing.Nodes;
 using Ardenfall.RecordSystem;
 using Ardenfall.Shop;
@@ -111,6 +112,25 @@ internal static class ThisGame
         yield return new BalanceValue { Name = "AIBalance.scheduleFuzzyRange", Values = new double[] { delay.x, delay.y } };
     }
 
+    /// <summary>Whether code decides what the quest does. The graph then tells only a part of it.</summary>
+    public static bool HasScript(QuestData quest) => QuestScript.GetScriptType(quest.questID) != null;
+
+    /// <summary>The mods that the game's own mod menu has switched on. The game loads them when the main menu opens.</summary>
+    public static IEnumerable<string> ActiveMods() =>
+        MonoBehaviourSingleton<ModManager>.Instance.Mods.Select(mod => mod.metadata.modId);
+
+    public static double? StaggerSeconds(CharacterRace race) => race.staggerTime.Get();
+
+    /// <summary>What each difficulty makes of the damage that a player does and takes and of the experience they get.</summary>
+    public static IEnumerable<BalanceValue> Difficulties(UnityEngine.GameObject player) =>
+        DifficultiesOf(player.GetComponent<PlayerDifficultyController>());
+
+    public static IReadOnlyList<BalanceValue> DifficultiesOf(PlayerDifficultyController controller) => BalanceNumbers.Of(
+        controller,
+        from difficulty in Enum.GetNames(typeof(GameDifficulty))
+        from what in new[] { "DamageOut", "DamageIn", "XP" }
+        select $"{difficulty.ToLowerInvariant()}{what}Multiplier");
+
     /// <summary>The parts of the window for a new level, and whether each is for attributes.</summary>
     public static IEnumerable<(bool IsAttribute, ModifyStatsUI Window)> LevelEditors(LevelUpUILayer layer)
     {
@@ -160,6 +180,9 @@ internal static class ThisGame
         graphics.FsrLevel = GraphicSettings.FSRLevel.Off;
         graphics.enableFoliageShadows = true;
     }
+
+    /// <summary>Lets the eyes reach their focus with the first frame. They turn by at most this many degrees in a second.</summary>
+    public static void LetEyesArrive(Ardenfall.Avatar.EyeMovement eyes) => eyes.saccadeSpeed = float.MaxValue;
 
     /// <summary>Takes away the clouds below a camera high above the world.</summary>
     public static void HideClouds()

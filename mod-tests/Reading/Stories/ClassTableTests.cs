@@ -63,7 +63,7 @@ public sealed partial class ClassTableTests
     public void EveryNodeClassOfTheGameHasAPlace()
     {
         var known = NodeTypes.Values.Keys.Concat(NodeTypes.Computed).Concat(NodeTypes.Steps.Keys).Concat(NodeTypes.Passes.Keys)
-            .Concat(NodeTypes.Wiring).Concat(NodeTypes.Ignored.Keys).ToHashSet();
+            .Concat(NodeTypes.Wiring).Concat(NodeTypes.Ignored.Keys).Concat(NodeTypes.NotYetUsed.Keys).ToHashSet();
         var nodes = Game.Where(type => typeof(Node).IsAssignableFrom(type) || typeof(SimplexNode).IsAssignableFrom(type)).ToList();
 
         Assert.NotEmpty(nodes);
@@ -88,7 +88,7 @@ public sealed partial class ClassTableTests
 
         Assert.NotEmpty(tasks);
         Assert.Empty(tasks.Where(name => !TaskTypes.Conditions.ContainsKey(name) && !TaskTypes.Actions.ContainsKey(name)
-            && !TaskTypes.Ignored.ContainsKey(name)).ToList());
+            && !TaskTypes.Ignored.ContainsKey(name) && !NodeTypes.NotYetUsed.ContainsKey(name)).ToList());
     }
 
     [Fact]

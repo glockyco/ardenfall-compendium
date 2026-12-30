@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Ardenfall;
+using Ardenfall.Animation;
 using Ardenfall.Item;
 using Ardenfall.UI;
 using ArdenfallCompendium.Contract;
@@ -130,6 +131,8 @@ internal sealed partial class ItemReading
         return rows;
     }
 
+    private static readonly HiddenField<MeleeHandStateHandler, float> ParryWindow = new("parryWindowTime");
+
     private Weapon? Weapon()
     {
         _run.LeftOut(_data is MeleeItemData { stealthStunChance: var stun } && stun.Get() > 0f, _self, "MeleeItemData.stealthStunChance");
@@ -160,6 +163,10 @@ internal sealed partial class ItemReading
             CanBlock = melee.canBlock.Get(),
             CanParry = melee.canParry.Get(),
             BlockStaminaMultiplier = melee.blockStaminaMultiplier.Get(),
+            QuickAttackStaminaMultiplier = melee.quickAttackStaminaMultiplier.Get(),
+            HeavyAttackStaminaMultiplier = melee.hardAttackStaminaMultiplier.Get(),
+            AimingSpeedMultiplier = melee.aimMoveSpeedMult.Get(),
+            ParrySeconds = melee.handStateHander.Get() is MeleeHandStateHandler hands && hands != null ? ParryWindow.Of(hands) : null,
             FalloffDistance = null,
             Falloff = null,
             RecoverChance = null,
@@ -187,6 +194,10 @@ internal sealed partial class ItemReading
             CanBlock = null,
             CanParry = null,
             BlockStaminaMultiplier = null,
+            QuickAttackStaminaMultiplier = null,
+            HeavyAttackStaminaMultiplier = null,
+            AimingSpeedMultiplier = bow.aimMoveSpeedMult.Get(),
+            ParrySeconds = null,
             FalloffDistance = bow.damageFalloffDistance.Get(),
             Falloff = bow.damageFalloff.Get(),
             RecoverChance = null,
@@ -214,6 +225,10 @@ internal sealed partial class ItemReading
             CanBlock = null,
             CanParry = null,
             BlockStaminaMultiplier = null,
+            QuickAttackStaminaMultiplier = null,
+            HeavyAttackStaminaMultiplier = null,
+            AimingSpeedMultiplier = null,
+            ParrySeconds = null,
             FalloffDistance = null,
             Falloff = null,
             RecoverChance = Recover(arrow.spawnVisualOnHitStatic, arrow.respawnItemPickupChance),
@@ -241,6 +256,10 @@ internal sealed partial class ItemReading
             CanBlock = null,
             CanParry = null,
             BlockStaminaMultiplier = null,
+            QuickAttackStaminaMultiplier = null,
+            HeavyAttackStaminaMultiplier = null,
+            AimingSpeedMultiplier = null,
+            ParrySeconds = null,
             FalloffDistance = thrown.damageFalloffDistance.Get(),
             Falloff = thrown.damageFalloff.Get(),
             RecoverChance = Recover(thrown.spawnVisualOnHitStatic, thrown.respawnItemPickupChance),

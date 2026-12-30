@@ -21,6 +21,7 @@ public static partial class EntryComponents
         LeftOut.Add(typeof(NPCRandomSpawner), OwnRow);
         LeftOut.Add(typeof(RandomEncounterPoint), OwnRow);
         LeftOut.Add(typeof(RegionVolume), OwnRow);
+        LeftOut.Add(typeof(InteriorVolume), "Tells the game that someone is in a building. In 0.8.3.22 only a developer's text asks for it.");
         LeftOut.Add(typeof(CrimeDetectionVolume), "Watches for stolen goods, not for the player.");
         LeftOut.Add(typeof(DialogLock), Interaction);
         LeftOut.Add(typeof(BalanceTestVolumeV2), "Asks a developer which enemies to create in a test area.");

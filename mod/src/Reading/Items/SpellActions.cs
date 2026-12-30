@@ -20,8 +20,68 @@ internal sealed partial class SpellActions
         _owner = owner;
     }
 
+    /// <summary>
+    /// The classes of which the contract holds nothing but the name, because the tooltip says what they do, or because
+    /// they only play a sound or draw something.
+    /// </summary>
+    private static readonly HashSet<Type> OnlyNamed = new()
+    {
+        typeof(SoundsSpellEffect),
+        typeof(RangedAttackSpellEffect),
+        typeof(TargetAIValueSpellEffect),
+        typeof(KatanaAttackEnchantmentEffect),
+        typeof(GreatswordAttackEnchantmentEffect),
+        typeof(WeaponDamageModifyEnchantmentEffect),
+        typeof(WeaponModificationEnchantmentEffect),
+        typeof(MeleeParticleEchantmentEffect),
+    };
+
+    /// <summary>Adds the classes that only the game at hand uses.</summary>
+    static partial void AddOwn();
+
+    static SpellActions() => AddOwn();
+
+    /// <summary>
+    /// Stops the export when a spell or an enchantment has an effect of an unknown class. A page would otherwise
+    /// show the spell as if that effect weren't there. Ask it after all rows, so that the message names every class.
+    /// </summary>
+    public static void RequireKnown(ReadingRun run)
+    {
+        if (run.UnknownEffects.Count > 0)
+            throw new Export.ExportRefusal(
+                "unknownEffects",
+                "Spells or enchantments have effects that the mod doesn't know: "
+                + $"{string.Join(", ", run.UnknownEffects)}. Read them in SpellActions, or list them there as only named.");
+    }
+
+    private SpellAction WithNameOnly(object effect, SpellAction action)
+    {
+        if (!OnlyNamed.Contains(effect.GetType())) _run.UnknownEffects.Add(effect.GetType().Name);
+        return action;
+    }
+
+    /// <summary>
+    /// Whether a class derives from another complete effect. It can do something else, but the cases below would read it
+    /// like its parent.
+    /// </summary>
+    public static bool IsVariant(Type effect)
+    {
+        for (var parent = effect.BaseType; parent != null && parent != typeof(object); parent = parent.BaseType)
+        {
+            if (!parent.IsAbstract) return true;
+        }
+
+        return false;
+    }
+
+    private void WatchVariant(Type effect)
+    {
+        if (IsVariant(effect)) _run.UnknownEffects.Add(effect.Name);
+    }
+
     public SpellAction Read(SpellEffect effect, SpellData spell)
     {
+        WatchVariant(effect.GetType());
         var action = Empty(effect);
         switch (effect)
         {
@@ -141,6 +201,7 @@ internal sealed partial class SpellActions
 
     public SpellAction Read(EnchantmentEffect effect, EnchantmentData enchantment)
     {
+        WatchVariant(effect.GetType());
         var action = Empty(effect);
         switch (effect)
         {

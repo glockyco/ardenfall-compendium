@@ -39,6 +39,9 @@ public sealed class ReadingRun
 
     public List<Problem> Problems { get; } = new();
 
+    /// <summary>The classes of effects that a spell or an enchantment has and that no reader knows.</summary>
+    public SortedSet<string> UnknownEffects { get; } = new(StringComparer.Ordinal);
+
     /// <summary>
     /// The identity of an asset. Tests replace it, because the game's lookup table needs the engine.
     /// </summary>

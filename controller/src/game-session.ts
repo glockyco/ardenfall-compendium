@@ -19,7 +19,12 @@ export interface WaitOptions {
   refusal?: typeof buildRefusal;
   timeoutMs?: number;
   pollIntervalMs?: number;
+  /** Ends the waiting, and the session after it, when it aborts. */
+  stop?: AbortSignal;
 }
+
+/** What only another start of the game repairs, so waiting for it would be in vain. */
+const NEEDS_RESTART = ["untouchedWorld", "otherMods"];
 
 /**
  * Waits until the game is in its main menu and proves on the way that the right game and mod answer. Gives the
@@ -32,14 +37,14 @@ export async function waitForGame(
   const pollIntervalMs = options.pollIntervalMs ?? CONTROLLER_TIMEOUTS.retryIntervalMs;
   const deadline = Date.now() + (options.timeoutMs ?? CONTROLLER_TIMEOUTS.waitForGameMs);
   for (;;) {
+    options.stop?.throwIfAborted();
     const { output } = await call(client, "compendium.preflight");
     const build = await assertIdentity(output, options);
     const failures = failedChecks(output.menu);
     if (failures.size === 0) return build;
 
-    // Only a restart brings back a world that no save has touched.
-    const touched = failures.get("untouchedWorld");
-    if (touched !== undefined) throw new Error(touched);
+    const lasting = NEEDS_RESTART.flatMap((name) => failures.get(name) ?? []);
+    if (lasting.length > 0) throw new Error(lasting.join(" "));
     const reason = [...failures].map(([name, why]) => `${name}: ${why}`).join("; ");
     if (Date.now() > deadline) throw new Error(`Timed out waiting for the menu: ${reason}`);
     if (pollIntervalMs > 0) await Bun.sleep(pollIntervalMs);

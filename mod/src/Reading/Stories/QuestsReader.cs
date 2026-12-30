@@ -21,6 +21,7 @@ public sealed class QuestsReader : IReader<Quest>
     {
         foreach (var (id, asset) in GameAssets.All<QuestData>())
         {
+            run.LeftOut(ThisGame.HasScript(asset), id, "QuestScript, the code of a quest beside its graph");
             if (run.Row(id, "QuestData", () => new QuestReader(run, id, asset).Read()) is { } quest) yield return quest;
         }
     }

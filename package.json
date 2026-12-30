@@ -33,6 +33,7 @@
     "controller:deploy": "bun run controller/src/deploy.ts",
     "controller:export": "bun run controller/src/cli.ts export",
     "controller:capture": "bun run controller/src/cli.ts capture",
+    "game:keep": "scripts/with-env.sh bash -c ': \"${ARDENFALL_GAME_DIR:?set ARDENFALL_GAME_DIR}\"; : \"${ARDENFALL_SNAPSHOT_OUT:=./snapshots}\"; bun run scripts/keep-game.ts --game \"$ARDENFALL_GAME_DIR\" --output \"$ARDENFALL_SNAPSHOT_OUT\" \"$@\"' game-keep",
     "decompile:game": "bun run scripts/decompile-ardenfall.ts"
   },
   "devDependencies": {

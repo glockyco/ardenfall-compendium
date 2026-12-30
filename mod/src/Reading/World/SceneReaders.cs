@@ -39,6 +39,7 @@ public static partial class SceneReaders
         new EntryAreaReader(),
         new SwitchReader(),
         new DuplicateCheck(),
+        new ThingReader(),
         new UnreadComponentCheck(),
     }).ToList();
 }
@@ -196,17 +197,27 @@ public static partial class PlacingComponents
 }
 
 /// <summary>
-/// Which component types a player can look at and use, or hit. Many of them place nothing, so that the check of
-/// `PlacingComponents` never sees them. A type that no scene has held yet, such as a bed for the player, stands in
-/// neither list. Then the export reports the first one.
+/// Which component types a player can look at and use, or hit with a weapon or with magic. Many of them place nothing,
+/// so that the check of `PlacingComponents` never sees them.
 /// </summary>
+/// <remarks>
+/// A type that no scene has held yet stands in neither list. Then the export reports the first one, and someone decides
+/// with an example at hand. In the build 0.8.3.22 these were the bed for the player, the bed that sets the time, the
+/// ladder, the anvil, the seat with several poses, the object that casts a spell, the switch of a puzzle, the end of the
+/// Demo and the part of a boss that takes the hits.
+/// </remarks>
 public static partial class UsableComponents
 {
-    /// <summary>The exact types that a scene reader reads. A new subclass can do something else.</summary>
+    /// <summary>
+    /// The exact types that a scene reader reads. A new subclass can do something else. A `SimpleDestructable` that
+    /// gives nothing has no row, but one is a pot and the next a pile of rocks in a passage, so no reason fits them all.
+    /// </summary>
     public static readonly HashSet<Type> Read = new()
     {
         typeof(Ardenfall.Door),
         typeof(StaticContainer),
+        // `ThingReader` reads what it gives, such as the effect of a washing basin.
+        typeof(EventInteractable),
         typeof(PickablePlant),
         typeof(InteractableItemSpawner),
         typeof(AlchemyInteractive),
@@ -224,6 +235,10 @@ public static partial class UsableComponents
     {
         [typeof(AnimatedOpen)] = Moves,
         [typeof(AnimateOnDamage)] = Moves,
+        [typeof(AnimatedInteractable)] = Moves,
+        [typeof(InteractableSign)] = "Shows a name when a player looks at it, such as the place on a signpost. Using it does nothing.",
+        [typeof(EffectableTrigger)] = "Tells a talking object that an effect has reached it. The conversation asks for that.",
+        [typeof(SimpleEffectableComponent)] = "Lets the attacks of a boss name their source. An effect on it does nothing.",
         [typeof(CharacterBodyPart)] = "Passes a hit on to the character it belongs to.",
         [typeof(CreatureBodyPart)] = "Passes a hit on to the creature it belongs to.",
         [typeof(ItemPickup)] = MadeInPlay,
@@ -237,7 +252,12 @@ public static partial class UsableComponents
     static UsableComponents() => AddOwn();
 
     public static bool IsUsable(Type component) =>
-        typeof(IInteractable).IsAssignableFrom(component) || typeof(IDamagable).IsAssignableFrom(component);
+        typeof(IInteractable).IsAssignableFrom(component) || typeof(IDamagable).IsAssignableFrom(component)
+        || typeof(IEffectable).IsAssignableFrom(component);
+
+    /// <summary>The names of the types among these that a player can use or hit and that have no reason to be left out.</summary>
+    public static IReadOnlyList<string> WithoutReason(IEnumerable<Type> components) =>
+        components.Where(type => IsUsable(type) && !LeftOut.ContainsKey(type)).Select(type => type.Name).Distinct().ToList();
 
     /// <summary>Whether a player can use or hit a type and neither list names it.</summary>
     public static bool IsUnread(Type component) =>

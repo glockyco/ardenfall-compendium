@@ -42,6 +42,9 @@ public sealed record Snapshot
     public required Balance Balance { get; init; }
     public required IReadOnlyList<LevelPoints> LevelPoints { get; init; }
 
+    /// <summary>The numbers that only the scene holds in which the game plays, such as the length of a day.</summary>
+    public required IReadOnlyList<BalanceValue> WorldNumbers { get; init; }
+
     public required IReadOnlyList<Map> Maps { get; init; }
     public required IReadOnlyList<Cell> Cells { get; init; }
     public required IReadOnlyList<RegionArea> RegionAreas { get; init; }
@@ -63,6 +66,7 @@ public sealed record Snapshot
     public required IReadOnlyList<Plant> Plants { get; init; }
     public required IReadOnlyList<CraftingStation> CraftingStations { get; init; }
     public required IReadOnlyList<UsableObject> UsableObjects { get; init; }
+    public required IReadOnlyList<Thing> Things { get; init; }
     public required IReadOnlyList<Spawner> Spawners { get; init; }
     public required IReadOnlyList<Encounter> Encounters { get; init; }
 

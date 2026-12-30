@@ -67,6 +67,34 @@ function area(members: Partial<EntryArea> = {}, radius = 10): EntryArea {
   };
 }
 
+const effect = (id: string, actionClasses: readonly string[]): Snapshot["effects"][number] => ({
+  id,
+  name: id,
+  icon: null,
+  hostile: true,
+  negative: true,
+  minLevel: 0,
+  tooltip: { text: null, values: null },
+  appliesTo: [],
+  actionClasses,
+  changes: [],
+  statChanges: [],
+  touches: [],
+});
+
+const thing = (gameClass: string): Snapshot["things"][number] => ({
+  id: gameClass,
+  hasSavedId: false,
+  gameClass,
+  objectName: "object",
+  name: null,
+  position: at(10),
+  presentAtStart: true,
+  rows: [],
+  effects: [],
+  leftOut: null,
+});
+
 test("an export that didn't change needs no decision", () => {
   expect(compare(world())).toEqual([]);
 });
@@ -79,6 +107,28 @@ test("a kind that the last export didn't have needs a look, a further one of a k
   expect(messages(odd, "update newKind")).toEqual([
     "The class Mailbox is new (Container, once). Does the calculation read it rightly?",
   ]);
+});
+
+test("a new effect of magic and a new thing to use need a look at their pages", () => {
+  const magic = (...actionClasses: string[]): Partial<Snapshot> => ({
+    effects: [effect("wound", actionClasses)],
+  });
+  const before = world(magic("ModStatEffect"));
+  expect(
+    messages(world(magic("ModStatEffect", "PetrifyEffect")), "update newKind", before),
+  ).toEqual([
+    "The class PetrifyEffect is new (Effect, once). Does the page of the effect say what it does?",
+  ]);
+  expect(messages(world({ things: [thing("Harp")] }), "update newKind")).toEqual([
+    "The class Harp is new (Thing, once). Does the site tell of it, or does a player need nothing from it?",
+  ]);
+});
+
+test("a member that the last export didn't have says nothing about what is new in the game", () => {
+  const { snapshot, ...rest } = world();
+  const { things: _, ...older } = snapshot;
+  const before = { ...rest, snapshot: older as Snapshot };
+  expect(messages(world({ things: [thing("Harp")] }), "update newKind", before)).toEqual([]);
 });
 
 describe("areas that act on whoever enters", () => {
