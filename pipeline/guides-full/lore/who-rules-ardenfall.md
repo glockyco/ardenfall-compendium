@@ -1,6 +1,7 @@
 # Who rules Ardenfall?
 
-<!-- picture: places/utsu-ara-watchtower -->
+<!-- picture: places/sari-outlook -->
+<!-- focus: 8 -->
 <!-- search: government lord king emperor clan otsoboro tsubaki arakasha shinwa kitaru karu empire aruden politics -->
 <!-- shown: places/utsu-ara-watchtower, places/akaga, factions/tsubaki-otsoboro, factions/arakasha-otsoboro, factions/sazziad-empire, words#word-otsoboro, words#word-aruden -->
 

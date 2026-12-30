@@ -10,7 +10,7 @@
     "tint": "#ddd976ff"
   },
   "easiest": {
-    "text": "You can find it in 2 spots in Bisawa.",
+    "text": "You can find it in 2 places in Bisawa.",
     "version": null,
     "kind": "lying",
     "page": null,
@@ -152,10 +152,10 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You need the Food Store Key or a lockpick (Very Easy).",
+              "text": "Behind a locked door (Very Easy). The Food Store Key opens it too.",
               "short": "Behind a locked door (Very Easy)",
               "of": "door",
-              "where": "Behind a locked door",
+              "where": "Behind a locked door (Very Easy)",
               "opens": "You need the Food Store Key or a lockpick (Very Easy).",
               "isOpenable": true,
               "level": "Very Easy",
@@ -201,7 +201,7 @@
           "conditions": [
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
+              "text": "Owned by someone, so taking it is stealing.",
               "short": "Theft",
               "items": [],
               "factions": [],
@@ -380,7 +380,7 @@
           "conditions": [
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
+              "text": "Owned by someone, so taking it is stealing.",
               "short": "Theft",
               "items": [],
               "factions": [],
@@ -425,7 +425,7 @@
           "conditions": [
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
+              "text": "Owned by someone, so taking it is stealing.",
               "short": "Theft",
               "items": [],
               "factions": [],
@@ -479,11 +479,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
+              "text": "Behind a locked door (Easy). Opening it is a crime. Iago's Key opens it too.",
               "short": "Behind a locked door (Easy)",
               "of": "door",
-              "where": "Behind a locked door",
-              "opens": "You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
+              "where": "Behind a locked door (Easy)",
+              "opens": "You need Iago's Key or a lockpick (Easy). Opening it is a crime.",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -491,7 +491,7 @@
             },
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
+              "text": "Owned by someone, so taking it is stealing.",
               "short": "Theft",
               "items": [],
               "factions": [],
@@ -546,11 +546,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You need a lockpick (Very Easy), and opening it is a crime.",
+              "text": "Behind a locked door (Very Easy). Opening it is a crime.",
               "short": "Behind a locked door (Very Easy)",
               "of": "door",
-              "where": "Behind a locked door",
-              "opens": "You need a lockpick (Very Easy), and opening it is a crime.",
+              "where": "Behind a locked door (Very Easy)",
+              "opens": "You need a lockpick (Very Easy). Opening it is a crime.",
               "isOpenable": true,
               "level": "Very Easy",
               "isByHours": false,
@@ -558,7 +558,7 @@
             },
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
+              "text": "Owned by someone, so taking it is stealing.",
               "short": "Theft",
               "items": [],
               "factions": [],

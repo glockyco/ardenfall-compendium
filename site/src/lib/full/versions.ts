@@ -117,7 +117,7 @@ export function strengthOf(
   }
   // The level of a creature says less than its health, and that of a target stands on the page of the spell.
   const others = (all[0] ?? []).filter(({ label }) => label !== "Level" && label !== "Up to level");
-  return { text: others.map(phraseOf).join(", "), damage: 0, others };
+  return { text: others.map(phraseOf).filter(Boolean).join(", "), damage: 0, others };
 }
 
 /** What a spell does, for a list: the numbers of a hit, and for all other spells the words that they belong to. */

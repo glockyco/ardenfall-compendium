@@ -63,9 +63,11 @@ const waysTo = (address: string, members: Partial<Snapshot>) =>
   sourcesOf(publish(members, AS_IN_DEMO), address).map(texts);
 
 const locked = { lock: lock({ keys: [itemRef("key")] }) };
-const byLock = "Behind a locked door. You need the Brass Key or a lockpick (Hard).";
-const byCrime = byLock.replace(/\.$/, ", and opening it is a crime.");
+const byLock = "Behind a locked door (Hard). The Brass Key opens it too.";
+const byCrime = byLock.replace("(Hard).", "(Hard). Opening it is a crime.");
 const byDay = "Behind a door that is locked from 22:00 to 6:30.";
+const byBoth =
+  "Behind two doors. One is only locked from 22:00 to 6:30. The other one is always locked (Easy).";
 const hours = { lock: lock({ state: null }), lockedDuring: { from: 22, to: 6.5 } };
 
 /** A second way from the start to what lies behind the door. */
@@ -92,13 +94,11 @@ describe("a thing behind a door", () => {
     expect(source?.conditions.map(({ kind, text, short }) => [kind, text, short])).toEqual([
       ["locked", byCrime, "Behind a locked door (Hard)"],
     ]);
-    expect(page(free, "crown").easiest?.text).toEndWith(
-      "behind a locked door. You need the Brass Key or a lockpick (Hard), and opening it is a crime.",
-    );
+    expect(page(free, "crown").easiest?.text).toEndWith(byCrime.replace("Behind", "behind"));
     const owned = corridor(own, { placedItems: [placed("key", { position: at(52), owners: [ANN] })] }); // prettier-ignore
     expect(waysTo("brass-key", owned)).toEqual([
       [],
-      [byCrime, "Owned by someone, so taking it is theft."],
+      [byCrime, "Owned by someone, so taking it is stealing."],
     ]);
   });
 
@@ -119,7 +119,7 @@ describe("a thing behind a door", () => {
       return waysTo("crown", { ...members, factions: [faction("guard")] });
     };
     const guard = { kind: "faction" as const, id: "guard" };
-    const theft = "Owned by someone, so taking it is theft.";
+    const theft = "Owned by someone, so taking it is stealing.";
     expect(conditions([ANN], [ANN])).toEqual([[byCrime, theft]]);
     expect(conditions([], [ANN])).toEqual([[]]);
     // A faction also owns what stands around its houses.
@@ -144,13 +144,13 @@ describe("a thing behind a door", () => {
       lock: lock({ levelName: "Easy" }),
     });
     const members = { ...corridor(locked), placedItems: [placed("pick"), placed("key")] };
-    const own = "Locked. Opens with a lockpick (Easy).";
-    expect(waysTo("crown", { ...members, containers: [chest] })).toEqual([[byLock, own]]);
+    const own = "Locked (Easy).";
+    expect(waysTo("crown", { ...members, containers: [chest] })).toEqual([[own, byLock]]);
     expect(page(publish({ ...members, containers: [chest] }), "crown").easiest?.text).toEndWith(
-      "behind a locked door. You need the Brass Key or a lockpick (Hard). The barrel opens with a lockpick (Easy).",
+      "behind a locked door (Hard). The Brass Key opens it too. For the barrel, you need a lockpick (Easy).",
     );
     const [row] = placePage({ ...members, containers: [chest] }, "westford").containers;
-    expect(row?.conditions.map(({ text }) => text)).toEqual([byLock, own]);
+    expect(row?.conditions.map(({ text }) => text)).toEqual([own, byLock]);
   });
 
   test("of two locked doors in a row names both, and an hour comes after a lock", () => {
@@ -171,8 +171,8 @@ describe("a thing behind a door", () => {
       "Behind two locked doors (Hard or the Brass Key, then Easy).",
     ]);
     const [conditions, sentence] = behind(hours);
-    expect(conditions).toEqual([byDay, "Behind a locked door. You need a lockpick (Easy)."]);
-    expect(sentence).toEndWith("behind a locked door. You need a lockpick (Easy).");
+    expect(conditions).toEqual([byBoth]);
+    expect(sentence).toEndWith(byBoth.replace("Behind", "behind"));
   });
 
   test("gear there isn't free", () => {
@@ -202,7 +202,7 @@ describe("of several ways", () => {
     expect(waysTo("crown", corridor(own, around(hours)))).toEqual([[byDay]]);
     const unowned = { lock: lock({ levelName: "Easy" }) };
     expect(waysTo("crown", corridor(own, around(unowned)))).toEqual([
-      ["Behind a locked door. You need a lockpick (Easy)."],
+      ["Behind a locked door (Easy)."],
     ]);
   });
 
@@ -230,7 +230,7 @@ describe("an interior behind a closed door", () => {
     expect(waysTo("crown", members)).toEqual([[byLock]]);
     const { ways, finds, containers } = placePage(members, "old-hut");
     expect(ways[0]?.in?.conditions.map(({ text }) => text)).toEqual([
-      "Locked. Opens with Brass Key or a lockpick (Hard).",
+      "Locked (Hard). The Brass Key opens it too.",
     ]);
     expect(finds.map(({ conditions }) => conditions)).toEqual([[]]);
     expect(containers.map(({ conditions }) => conditions)).toEqual([[]]);

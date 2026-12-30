@@ -112,10 +112,10 @@ function strengthOf(
 ): string | null {
   const sentences: string[] = [];
   if (casts.some(({ action: { gameClass } }) => RAISES.has(gameClass)))
-    sentences.push(summonTime(loaded));
+    sentences.push(summonTime(loaded, "the raised body"));
   if (castings.some(({ summons }) => summons !== null)) {
     const { summonedHealth } = loaded.rules.strength;
-    sentences.push(summonTime(loaded));
+    sentences.push(summonTime(loaded, "the creature"));
     if (summonedHealth !== 1)
       sentences.push(
         `A summoned creature has ${summonedHealth === 0.5 ? "half" : percent(summonedHealth)} the health of a wild one.`,

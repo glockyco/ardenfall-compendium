@@ -116,6 +116,13 @@
     font-size: var(--text-small);
     font-weight: 400;
   }
+  /* The arrow belongs to the title and not between it and the line below. */
+  summary:has(small) {
+    align-items: start;
+  }
+  summary:has(small)::after {
+    margin-top: var(--space-2);
+  }
   summary::-webkit-details-marker {
     display: none;
   }

@@ -2,7 +2,7 @@
   import type { PageData } from "../../routes/(full)/items/[address]/$types.js";
   import { FULL, type Scale, skillForFull } from "../../../../pipeline/src/rules/scaling.ts";
   import Head from "#lib/components/Head.svelte";
-  import { character, described, titled } from "#lib/build.ts";
+  import { character, game, titled } from "#lib/build.ts";
   import {
     costOfLack,
     lackOf,
@@ -231,6 +231,8 @@
   const isRead = $derived(
     item.versions.some(({ book }) => book && (book.pages.length > 0 || book.pictureSha256)),
   );
+  /** Whether its name says what it is, such as `Leather Backpack` or `Boots (clothing)`. */
+  const isNamed = $derived(/ \([^)]+\)$/.test(called) || called.toLowerCase().includes(item.type.toLowerCase())); // prettier-ignore
   const NONE = { notes: [], unsure: { notes: [], rows: [] }, insides: [] };
   /** The one property that all recipes use it for, so that no row has to say it. */
   const properties = $derived([...new Set(item.ingredientOf.flatMap(({ as }) => as ?? []))]);
@@ -238,9 +240,8 @@
 
 <Head
   title={titled(called)}
-  description={described(
-    `${called}${/ \([^)]+\)$/.test(called) ? "" : ` (${item.type})`}.${item.way ? ` ${item.way}` : ""}`,
-  )}
+  description="{called}{isNamed ? '' : ` (${item.type})`} in {game}. {item.way ??
+    (isRead ? 'You can read all of its text here.' : item.worth)}"
   path="/items/{item.address}"
 />
 
@@ -399,7 +400,7 @@
       {@const { pages } = book}
       {@const open = opened(pages)}
       <Part title="Text">
-        <div class="book">
+        <blockquote class="book">
           {#if book.pictureSha256}
             <img
               src={bookPictureUrl(book.pictureSha256)}
@@ -413,7 +414,7 @@
               {@render read(pages.slice(open), open, data.lore[at]!)}
             </More>
           {/if}
-        </div>
+        </blockquote>
       </Part>
     {/if}
   {/each}

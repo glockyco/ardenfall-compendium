@@ -1,11 +1,12 @@
 <script lang="ts">
+  import { typeset } from "./links.ts";
   import type { LorePost } from "../../../../pipeline/src/publish/document.ts";
 
   /** What the developers wrote about it outside the game. */
   const { quote, href, title, site, date }: LorePost = $props();
 </script>
 
-<p class="quote">"{quote}"</p>
+<p class="quote spoken">"{typeset([{ text: quote }])[0]!.text}"</p>
 <p class="from"><a {href}>{title}</a>, {site}, {date}</p>
 
 <style>

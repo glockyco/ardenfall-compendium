@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { openExport } from "../../../pipeline/src/open";
 import { publishSite } from "../../../pipeline/src/publish/site";
 import { fitPlays, readPlays } from "../../../pipeline/src/reach/plays";
+import { Wording } from "../../../pipeline/src/publish/wording";
 import type { BuildIdentity } from "../../../pipeline/src/snapshot/identity";
 import type { PlayableRace } from "../../../contract/generated/snapshot";
 import type { Subject } from "./models";
@@ -9,7 +10,11 @@ import type { Subject } from "./models";
 /** What the website would say about a snapshot. */
 export async function siteOf(snapshot: string, plays: string) {
   const { loaded } = await openExport(snapshot);
-  const site = publishSite(loaded, fitPlays(loaded, await readPlays(plays)));
+  const site = publishSite(
+    loaded,
+    fitPlays(loaded, await readPlays(plays)),
+    new Wording(new Map()),
+  );
   return { build: loaded.snapshot.build, races: loaded.snapshot.playableRaces, site };
 }
 

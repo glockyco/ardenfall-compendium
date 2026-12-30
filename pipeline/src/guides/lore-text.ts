@@ -54,7 +54,7 @@ export interface LoreQuestionText extends LoreAnswers {
 
 const COMMENT = /<!-- (.+?) -->/g;
 /** What a comment above the first heading of a voice can set. */
-const SETTINGS = ["picture", "search", "shown", "description"];
+const SETTINGS = ["picture", "focus", "search", "shown", "description"];
 /** The headings that a page has besides those of its spoilers. */
 const DEVELOPERS = "From the developers";
 const MORE = "More questions";

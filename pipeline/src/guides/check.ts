@@ -135,6 +135,7 @@ export function checkTexts(
           `${file}: the export says "${result}", and no \`page:\` of the text rests on it`,
         );
   }
+  problems.push(...site.items.context.world.moments.wording.problems());
   const { snapshot, rows } = site.items.context.loaded;
   const known = {
     people: site.cast.people,

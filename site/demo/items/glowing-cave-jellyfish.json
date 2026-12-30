@@ -10,7 +10,7 @@
     "tint": "#6fa4e9ff"
   },
   "easiest": {
-    "text": "You get it in Bubbledew Cavern during the quest \"A Lantern for the Sea\".",
+    "text": "You get it in the Bubbledew Cavern during the quest \"A Lantern for the Sea\".",
     "version": null,
     "kind": "gift",
     "page": null,
@@ -31,7 +31,7 @@
       ],
       "people": [],
       "kind": "quest",
-      "text": "During the quest \"A Lantern for the Sea\".",
+      "text": "Only during the quest \"A Lantern for the Sea\".",
       "short": "Quest: A Lantern for the Sea",
       "moment": null,
       "during": "A Lantern for the Sea"
@@ -125,7 +125,7 @@
               ],
               "people": [],
               "kind": "quest",
-              "text": "During the quest \"A Lantern for the Sea\".",
+              "text": "Only during the quest \"A Lantern for the Sea\".",
               "short": "Quest: A Lantern for the Sea",
               "moment": null,
               "during": "A Lantern for the Sea"

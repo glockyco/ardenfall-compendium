@@ -29,6 +29,8 @@ export interface LoreView extends LoreAnswersView {
   /** What search engines show. */
   description: string;
   picture: Photo;
+  /** The height of the part of the picture that stays in view, in percent. */
+  focus: number;
   spoilers: (LoreAnswersView & { title: string; quest: Named })[];
   next: CardItem[];
 }

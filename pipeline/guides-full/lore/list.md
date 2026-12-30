@@ -10,14 +10,14 @@
   - where-does-the-fog-come-from
   - what-was-the-battle-of-akaga-bay-about
   - has-the-port-been-good-for-akaga
-- Arawasi Crags and Plains of Gan
+- The Arawasi Crags and the Plains of Gan
   - is-the-watchful-eye-alive
   - who-was-lord-ishgana
   - should-the-village-of-ishgana-fight-back
   - why-are-bone-charms-forbidden
   - are-the-bondservants-slaves
   - do-the-wazumo-suffer
-- All of Ardenfall
+- Ardenfall
   - who-rules-ardenfall
   - is-arshakazi-above-all-other-spirits
   - do-the-spirits-hear-you

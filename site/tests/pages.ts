@@ -27,4 +27,5 @@ export const saidIn = (html: string) =>
     .replace(/<[^>]*>/g, "|")
     .replace(/&#39;/g, "'")
     .replace(/&quot;/g, '"')
+    .replace(/\u00a0/g, " ")
     .replace(/\s*(?:\|\s*)+/g, "|");

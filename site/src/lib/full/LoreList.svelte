@@ -2,15 +2,23 @@
   import Head from "#lib/components/Head.svelte";
   import { titled } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
-  import type { Greeting as Line } from "./glossary.server.ts";
+  import type { Greeting as Line, loreWords } from "./glossary.server.ts";
   import Greeting from "./Greeting.svelte";
+  import { typeset } from "./links.ts";
   import type { loreList } from "./lore.server.ts";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
   import Title from "./Title.svelte";
 
   /** The questions about the world, and the books that belong together. */
-  const { data }: { data: ReturnType<typeof loreList> & { greeting: Line | undefined } } = $props();
+  const {
+    data,
+  }: {
+    data: ReturnType<typeof loreList> & {
+      greeting: Line | undefined;
+      words: ReturnType<typeof loreWords>;
+    };
+  } = $props();
   const { post } = $derived(data);
 </script>
 
@@ -22,7 +30,7 @@
       <Title name="Lore" />
     </div>
     <div class="quote">
-      <p>"{post.quote}"</p>
+      <p class="spoken">"{typeset([{ text: post.quote }])[0]!.text}"</p>
       <p class="by">{post.title}, <a href={post.href}>{post.site}, {post.date}</a></p>
     </div>
   </div>
@@ -48,17 +56,38 @@
       {/each}
     </ul>
   </Part>
-  {#if data.greeting}
-    <Part id="words" title="Words and languages" href="/words">
-      <Greeting greeting={data.greeting} />
-      <p class="all"><a href="/words">All words and what they mean</a></p>
-    </Part>
-  {/if}
+  <Part id="words" title="Words and languages" href="/words">
+    <div class="words">
+      {#if data.greeting}<Greeting greeting={data.greeting} />{/if}
+      <dl>
+        {#each data.words as { name, href, meaning } (href)}
+          <div>
+            <dt><a {href}>{name}</a></dt>
+            <dd>{meaning}</dd>
+          </div>
+        {/each}
+      </dl>
+    </div>
+  </Part>
 </Page>
 
 <style>
-  .all {
-    margin-top: var(--space-4);
+  .words {
+    display: grid;
+    gap: var(--space-4) var(--space-5);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-3) var(--space-5);
+    margin: 0;
+  }
+  dt {
+    font: 700 var(--title-3) / 1.1 var(--display);
+  }
+  dd {
+    margin: 0;
+    line-height: 1.3;
   }
   .top {
     display: grid;
@@ -98,9 +127,13 @@
     object-fit: contain;
   }
   @media (min-width: 62.01rem) {
-    .top {
+    .top,
+    .words {
       grid-template-columns: 5fr 7fr;
       align-items: start;
+    }
+    .words {
+      align-items: center;
     }
     li {
       grid-template-columns: repeat(3, minmax(0, 1fr));

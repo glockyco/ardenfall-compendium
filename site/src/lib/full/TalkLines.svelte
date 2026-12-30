@@ -7,7 +7,7 @@
 </script>
 
 {#each lines as { speaker, parts }, at (at)}
-  <p>
+  <p class="spoken">
     {#if speaker}<b>{speaker}:</b>{/if}
     {#each parts as { pieces, isAct }, index (index)}{index > 0 ? " " : ""}{#if isAct}<em>
           {@render words(pieces)}

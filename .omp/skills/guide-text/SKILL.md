@@ -52,8 +52,13 @@ Each file in `lore` asks one question that several people or books of the game a
 - `<!-- during: quests/lost-goose -->` behind a quotation names the quest or the place where it is heard, when the page of the person doesn't hold it.
 - `## From the developers` quotes a public post of Spellcast Studios. The build can't compare it with its source. Never quote players.
 - Any other heading is a fold for what a quest reveals, with `<!-- after: The Lost Goose -->` below it. Word it as a question that gives no answer away.
+- `<!-- picture: places/westford -->` is the picture at the head, and `<!-- focus: 40 -->` the height of the part in view, from 0 to 100. The title covers the lower left, so choose a picture whose subject stands above or beside it, and look at it on a phone, a tablet and wide screens.
 - `<!-- shown: places/westford, words#word-honka -->` names the pages that lead to the question. Those of the people and books in it do so by themselves.
 - `list.md` sorts the questions and names books that belong together. The publication stops when it lacks a question.
+
+## Word the steps of quests elsewhere
+
+Merchants, people and things come once a player has done something in a quest. Pages say what has happened in the world, such as "once you have repaired the Beacon", because nobody remembers the names in the journal. `moments/list.md` has these words. A point's bold text is what a player says, in a form that fits behind "once", and each `<!-- moment: ... -->` is a clause of the journal for which it stands. The pages add the name of the quest. The publication stops for a clause without words and for one that no page needs anymore. Name no ending and nobody whom the quest hides.
 
 ## Write about an achievement
 

@@ -19,7 +19,7 @@
 <Head title={titled(data.title)} description={data.description} path="/lore/{data.address}" />
 
 {#snippet kind()}<span>Lore of <a href={about.href}>{about.name}</a></span>{/snippet}
-<Scene picture={data.picture} isLow position="50% {50 + 100 * (data.picture.sky ?? 0)}%" alt="">
+<Scene picture={data.picture} isLow position="50% {data.focus}%" alt="">
   <Title name={data.title} {kind} />
 </Scene>
 

@@ -162,6 +162,11 @@ function artsOf(groups: readonly (readonly WordView[])[]): (MenuArt | undefined)
     return { cutout, sun: "person", isStanding: true };
   });
 }
+/** The words that a question of the lore is about, for the page that lists the questions. */
+export const loreWords = () =>
+  words
+    .filter(({ name }) => loreOf(wordUrl(name)).length > 0)
+    .map(({ name, meanings }) => ({ name, href: wordUrl(name), meaning: meanings.join(" ") }));
 /** The groups in the order of the written list. Words without one stand together. */
 export function glossary() {
   const groups = [...Map.groupBy(words, ({ group }) => group?.id ?? "words")].map(([id, own]) => ({

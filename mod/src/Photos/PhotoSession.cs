@@ -52,6 +52,7 @@ public sealed partial class PhotoSession
     private Vector3 _stand;
     private bool _busy;
     private bool _left;
+    private bool? _bestQuality;
 
     public PhotoSession(Action<IEnumerator> startCoroutine) => _startCoroutine = startCoroutine;
 
@@ -75,9 +76,10 @@ public sealed partial class PhotoSession
             ArdenfallMaster.PlayGame((CharacterData)ParameterizedObject.CreateChildInstance(preset));
             foreach (var step in UntilInPlay(EnterSeconds, cancellation)) yield return step;
 
-            BestQuality();
+            SetQuality(best: true);
             _stand = PlayerCharacter.instance.Transform.position;
-            _camera = new PhotoCamera();
+            _camera = new PhotoCamera(PlayerCharacter.instance.cameraController);
+            _camera.Use();
             Haze.Take();
             HidePlayer();
             // The settings load other distances of ground and grass.
@@ -105,9 +107,10 @@ public sealed partial class PhotoSession
             var leftOut = new List<Renderer>();
             CharacterBase? who = null;
             Freeze(false);
+            camera.Use();
             try
             {
-                SetWeather(shot.Weather);
+                SetQuality(shot.BestQuality);
                 SetHour(shot.Hour);
                 Haze.Share = shot.Haze;
                 camera.Expose(shot.Exposure);
@@ -120,8 +123,6 @@ public sealed partial class PhotoSession
                 report("loading");
                 foreach (var step in OnMap(shot.Map, place, cancellation)) yield return step;
                 foreach (var step in Loaded(cancellation, report)) yield return step;
-                // The weather can depend on the region, which is known only now.
-                SetWeather(shot.Weather);
                 // The game unloads the scenes it leaves, but keeps their meshes and textures until a loading screen.
                 if (WorldStreamer.instance.centerCell != cell)
                     foreach (var step in Unload()) yield return step;
@@ -144,13 +145,14 @@ public sealed partial class PhotoSession
                 Aim(camera, shot, who, first);
                 foreach (var step in Loaded(cancellation, report)) yield return step;
                 SetHour(shot.Hour);
+                // The region and the areas around the camera, which decide, are known only now.
+                SetWeather(shot.Weather);
                 CloseMessages();
                 HideSigns();
                 leftOut.AddRange(Object.FindObjectsOfType<Renderer>().Where(renderer =>
                     !renderer.forceRenderingOff && shot.Hide.Any(name => renderer.gameObject.name.Contains(name, StringComparison.Ordinal))));
                 foreach (var renderer in leftOut) renderer.forceRenderingOff = true;
-                // The game takes a frame or two to put the haze and the light of the camera's place in order.
-                for (var frame = 0; frame < 3; frame++) yield return NextFrame;
+                foreach (var step in Blended(cancellation)) yield return step;
                 Freeze(true);
                 report("drawing");
                 var picture = camera.Open(shot.Width, shot.Height);
@@ -174,6 +176,7 @@ public sealed partial class PhotoSession
                         camera.Aim(view.Eye, view.Look, shot.Fov);
                     }
 
+                    foreach (var step in camera.Adapted(camera.Draw(3, NextFrame))) yield return step;
                     var stops = 0f;
                     if (who != null && shot.Brighten > 0)
                     {
@@ -188,7 +191,7 @@ public sealed partial class PhotoSession
 
                     if (stops > 0) camera.Expose(shot.Exposure + stops);
 
-                    foreach (var step in Steady(camera, picture, result, cancellation)) yield return step;
+                    foreach (var step in camera.Adapted(Steady(camera, picture, result, cancellation))) yield return step;
                     foreach (var step in Write(camera, picture, shot)) yield return step;
                     taken = Describe(camera.Camera, shot, who, view);
                     taken.Brightened = stops;
@@ -397,7 +400,8 @@ public sealed partial class PhotoSession
     private IEnumerable<object?> OnMap(string id, Vector3 position, CancellationToken cancellation)
     {
         if (WorldManager.instance.currentMap.id == id) yield break;
-        // After a visit to the caves everything outside was drawn far too bright, for a reason nobody has found.
+        // After a visit to the caves everything outside was drawn far too bright. That was before `PhotoCamera.Adapted`,
+        // and nobody has tried it since.
         if (_left)
             throw new ExportRefusal("mapLeft", "The game has left its first map. Another map needs a new start of the game.");
         var map = GameWorld.Data.maps.FirstOrDefault(found => found.id == id)
@@ -541,6 +545,7 @@ public sealed partial class PhotoSession
         foreach (var view in Views(shot, who, around).Take(most))
         {
             camera.Aim(view.Eye, view.Look, shot.Fov);
+            foreach (var step in camera.Adapted(camera.Draw(2, NextFrame))) yield return step;
             foreach (var step in Shown(camera, picture, who, result)) yield return step;
             // As much as the colliders weigh.
             var worth = view.Worth + (3 * result.Share);
@@ -674,6 +679,7 @@ public sealed partial class PhotoSession
                 .Select(person => person.GetVisualName()).OrderBy(name => name, StringComparer.Ordinal).ToList(),
             Region = WorldManager.instance.regionManager.currentRegion?.name,
             Weather = WeatherManager.instance.GetCurrentWeather()?.weatherData?.name,
+            Weathers = PossibleWeathers().Select(found => found.weather.name).ToList(),
         };
     }
 
@@ -831,27 +837,56 @@ public sealed partial class PhotoSession
         return new Vector3(eye.x, Mathf.Max(eye.y, ground.point.y + least), eye.z);
     }
 
-    /// <summary>In a shot, stands for the clear weather of the region.</summary>
+    /// <summary>In a shot, stands for the clear weather of the place.</summary>
     private const string Clear = "clear";
 
+    /// <summary>Sets a weather that a player can have where the camera is.</summary>
     private static void SetWeather(string name)
     {
-        var weather = (name == Clear ? ClearWeather() : Weathers().FirstOrDefault(found => found.name == name))
-            ?? throw new ExportRefusal(
-                "unknownWeather", $"There is no weather '{name}'. There are {string.Join(", ", Weathers().Select(found => found.name))}.");
+        var possible = PossibleWeathers();
+        var weather = name == Clear
+            ? possible.OrderByDescending(found => found.weather.name.EndsWith("_clear", StringComparison.Ordinal))
+                .ThenByDescending(found => found.weight).FirstOrDefault()?.weather
+            : possible.FirstOrDefault(found => found.weather.name == name)?.weather;
+        if (weather == null)
+            throw new ExportRefusal(
+                "impossibleWeather",
+                $"A player never has the weather '{name}' there, but {string.Join(", ", possible.Select(found => found.weather.name))}.");
+        StartWeather(weather);
+    }
+
+    /// <summary>The camera has the weather at once, as after a loading screen.</summary>
+    private static void StartWeather(Weather weather)
+    {
         var manager = WeatherManager.instance;
         manager.weatherBasedOnRegion = false;
         if (manager.GetCurrentWeather()?.weatherData != weather || manager.WeatherTransitionEnabled)
             manager.StartWeather(weather, 0, true);
     }
 
-    /// <summary>The clear weather among those of the region, and otherwise the one that comes most often.</summary>
-    private static Weather? ClearWeather() =>
-        WorldManager.instance.regionManager.currentRegion?.weathers.Get()?
-            .Where(found => found.weather != null)
-            .OrderByDescending(found => found.weather.name.EndsWith("_clear", StringComparison.Ordinal))
-            .ThenByDescending(found => found.weight)
-            .FirstOrDefault()?.weather;
+    /// <summary>
+    /// `WeatherManager.RandomWeather`: the weathers of the region at the camera, which an area inside of it can replace.
+    /// Some forests have a weather of their own and never a clear sky.
+    /// </summary>
+    private static IReadOnlyList<Region.WeatherContainer> PossibleWeathers()
+    {
+        var possible = WorldManager.instance.regionManager.currentRegion?.weathers.Get()?.ToList() ?? new List<Region.WeatherContainer>();
+        if (WeatherVolume.GetVolume(CameraManager.CurrentCameraPosition) is { } area && area != null)
+        {
+            if (area.EnableOverrideWeathers) possible = area.OverrideWeathers.ToList();
+            else area.ModifyWeatherList(possible);
+        }
+
+        return possible.Where(found => found.weather != null && found.weight > 0).ToList();
+    }
+
+    /// <summary>Waits until the haze and the light of the camera's place have replaced those of the last one.</summary>
+    /// <remarks>The slowest area fades within two seconds, and a region within the time that `WorldManager` names.</remarks>
+    private static IEnumerable<object?> Blended(CancellationToken cancellation)
+    {
+        const float areas = 2;
+        return Settled(Math.Max(areas, 1 / WorldManager.instance.postProcessTransitionSpeed) + 0.5f, cancellation);
+    }
 
     private static List<Weather> Weathers() =>
         BuiltLookupTable.GetAssetsOfType<Weather>().Where(weather => weather != null).ToList();
@@ -893,26 +928,33 @@ public sealed partial class PhotoSession
             PlayerCharacter.instance.Transform.position = _stand;
     }
 
-    /// <summary>The same for everyone, whatever the player has set.</summary>
-    private static void BestQuality()
+    /// <summary>The same for everyone, whatever the person at this computer has set.</summary>
+    private void SetQuality(bool best)
     {
+        if (_bestQuality == best) return;
+        _bestQuality = best;
         var defaults = DefaultGameSettingsAsset.Instance;
         var game = Object.Instantiate(defaults).defaultGameSettings;
-        game.gamma = 1;
-        game.retroEffect = GameSettings.PixelizeEffect.None;
+        // Neither changes what the game draws.
         game.enableAutoSave = false;
         game.enableVsync = false;
-        // The first level is the highest.
+        // What the game starts with is its highest level.
         var graphics = defaults.InstantiateGraphicsSettingsLevel(0);
-        graphics.shadowQuality = GraphicSettings.ShadowQuality.Ultra;
-        graphics.ambientOcclusion = GraphicSettings.AmbientOcclusion.Ultra;
-        graphics.shadowDistance = 160;
-        graphics.foliageDistanceMultiplier = 2;
-        graphics.terrainGrassDistanceMultiplier = 2;
-        graphics.terrainGrassShadows = true;
-        graphics.lodBias = 3;
-        graphics.lightDistance = 4;
-        ThisGame.PictureSettings(game, graphics);
+        if (best)
+        {
+            game.gamma = 1;
+            game.retroEffect = GameSettings.PixelizeEffect.None;
+            graphics.shadowQuality = GraphicSettings.ShadowQuality.Ultra;
+            graphics.ambientOcclusion = GraphicSettings.AmbientOcclusion.Ultra;
+            graphics.shadowDistance = 160;
+            graphics.foliageDistanceMultiplier = 2;
+            graphics.terrainGrassDistanceMultiplier = 2;
+            graphics.terrainGrassShadows = true;
+            graphics.lodBias = 3;
+            graphics.lightDistance = 4;
+            ThisGame.PictureSettings(game, graphics);
+        }
+
         ArdenfallSettings.UpdateSettings(game, graphics, 0);
         // In batch mode nothing else limits the frames, and the game sets this back to no limit.
         Application.targetFrameRate = FramesPerSecond;

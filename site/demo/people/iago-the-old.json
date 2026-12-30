@@ -58,8 +58,7 @@
     ],
     "tells": [],
     "first": "Iago the Old starts the quest \"Between a rock and a hard place\" in Bisawa",
-    "others": [],
-    "tellsRace": false
+    "others": []
   },
   "race": "Karu Elf",
   "gender": "Male",
@@ -108,10 +107,10 @@
           "people": [],
           "isInPockets": false,
           "isInPocketsUnworn": false,
-          "isWorn": true,
+          "isWorn": false,
           "who": "Iago the Old",
           "kind": "kill",
-          "text": "Iago the Old wears it. Kill him and take it from his body.",
+          "text": "Iago the Old carries it. Kill him and take it from his body.",
           "also": "You can also kill him and take it from his body.",
           "short": "Kill them"
         },
@@ -195,8 +194,8 @@
           "isWorn": true,
           "who": "Iago the Old",
           "kind": "kill",
-          "text": "Iago the Old wears it. Kill him and take it from his body.",
-          "also": "You can also kill him and take it from his body.",
+          "text": "Iago the Old wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
           "short": "Kill them"
         },
         {
@@ -237,8 +236,8 @@
           "isWorn": true,
           "who": "Iago the Old",
           "kind": "kill",
-          "text": "Iago the Old wears it. Kill him and take it from his body.",
-          "also": "You can also kill him and take it from his body.",
+          "text": "Iago the Old wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
           "short": "Kill them"
         },
         {
@@ -297,6 +296,106 @@
   ],
   "losses": [],
   "voice": "I serve the position of an elder, when its needed. But nothing so formal as to give me a title.",
+  "talks": [
+    {
+      "who": null,
+      "first": [],
+      "others": [
+        {
+          "when": "If your reputation with Bisawa is Accepted or better",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Ah, [your name]. Always a pleasant surprise.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "What is it this time?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Are you supposed to be the elder of this village?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I serve the position of an elder, when its needed. But nothing so formal as to give me a title.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "You craft your dwellings from brown wood, yet the green coral-wood you cast into the fire. What reason lies behind this choice?",
+              "needs": [
+                "Needs Intelligence 5."
+              ]
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The coral trees that grow so plentiful here are brittle, and porous. Dead coral wood cracks under its own weight, ill fit for homes. Its strength is instead in burning - one log of coral, after carefully being dried like a bone, will burn for many days.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The little brown wood we have is from the scavenging of ships that have crashed upon our shores. We have collected it over many generations.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
   "day": {
     "parts": [
       {

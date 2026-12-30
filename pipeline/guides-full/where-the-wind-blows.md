@@ -9,11 +9,10 @@ Free two wizards from Ishgana who are held captive by a cult. <!-- quest: bringi
 ## Endings
 
 - **The village makes peace**
-  - Needs: you killed no more than 2 cultists <!-- talk 8906 #67: questVariable Where the Wind Blows BloodCultistsKilled below 3 -->
+  - Needs: kill at most 2 cultists <!-- talk 8906 #67: questVariable Where the Wind Blows BloodCultistsKilled below 3 -->
 - **The village goes into hiding**
-  - Needs: nothing <!-- D: talk 8906 #67, the way for everything else -->
 - **The village uses forbidden magic**
-  - Needs: you killed 4 or more cultists <!-- talk 8906 #84: questVariable Where the Wind Blows BloodCultistsKilled above 3 -->
+  - Needs: kill 4 or more cultists <!-- talk 8906 #84: questVariable Where the Wind Blows BloodCultistsKilled above 3 -->
 
 Every ending gives 400 Diyuul and 250 XP. <!-- page: 400 Diyuul --> <!-- page: 250 XP --> You also get +30 reputation with the Ishgana Wind Wizards, or +50 if you killed at least one cultist. <!-- page: +50 reputation with Ishgana Wind Wizards --> <!-- rule #131: changeFactionStanding player Ishgana Wind Wizards High 50 --> <!-- page: +30 reputation with Ishgana Wind Wizards --> <!-- page: You get +50 reputation with Ishgana Wind Wizards instead of +30 if you've killed at least one Crimson Serpent. -->
 

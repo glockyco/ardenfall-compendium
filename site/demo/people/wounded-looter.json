@@ -57,9 +57,8 @@
     },
     "quests": [],
     "tells": [],
-    "first": "The Wounded Looter is a Karu Elf in Katsowa Coastal Cavern",
-    "others": [],
-    "tellsRace": true
+    "first": "You can find the Wounded Looter in the Katsowa Coastal Cavern",
+    "others": []
   },
   "race": "Karu Elf",
   "gender": "Male",
@@ -170,8 +169,8 @@
           "isWorn": true,
           "who": "the Wounded Looter",
           "kind": "take",
-          "text": "The Wounded Looter wears it, and you can take it from his body.",
-          "also": "You can also take it from his body.",
+          "text": "The Wounded Looter wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
           "short": "Dropped when killed"
         }
       ]
@@ -203,8 +202,8 @@
           "isWorn": true,
           "who": "the Wounded Looter",
           "kind": "take",
-          "text": "The Wounded Looter wears it, and you can take it from his body.",
-          "also": "You can also take it from his body.",
+          "text": "The Wounded Looter wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
           "short": "Dropped when killed"
         }
       ]
@@ -233,10 +232,10 @@
           "people": [],
           "isInPockets": false,
           "isInPocketsUnworn": false,
-          "isWorn": true,
+          "isWorn": false,
           "who": "the Wounded Looter",
           "kind": "take",
-          "text": "The Wounded Looter wears it, and you can take it from his body.",
+          "text": "The Wounded Looter carries it, and you can take it from his body.",
           "also": "You can also take it from his body.",
           "short": "Dropped when killed"
         }
@@ -311,6 +310,7 @@
   ],
   "losses": [],
   "voice": null,
+  "talks": [],
   "day": {
     "parts": [
       {

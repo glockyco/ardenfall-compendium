@@ -53,6 +53,21 @@ export function linked(text: string, links: readonly Named[]): Piece[] {
   return pieces;
 }
 
+const FIXED = "\u00a0";
+/** So many letters of the last two words stay together. A longer pair would leave a gap in the line before. */
+const PAIR = 18;
+/** What someone says, with each dash at the end of its line and no short word alone in the last one. */
+export const typeset = <T extends { readonly text: string }>(parts: readonly T[]): T[] =>
+  parts.map((part, at) => {
+    const text = part.text.replace(/ (?=- )/g, FIXED);
+    const [pair = ""] = at === parts.length - 1 ? (/\S+ \S+$/.exec(text) ?? []) : [];
+    const isKept = pair !== "" && pair.length <= PAIR;
+    return {
+      ...part,
+      text: isKept ? text.slice(0, -pair.length) + pair.replace(" ", FIXED) : text,
+    };
+  });
+
 /** Several sentences as one paragraph. */
 export const inOne = (sentences: readonly (readonly Piece[])[]): Piece[] =>
   sentences.flatMap((pieces, index) => [...(index > 0 ? [{ text: " " }] : []), ...pieces]);
@@ -65,6 +80,14 @@ export const joined = (sentences: readonly (readonly Piece[])[]): Piece[] =>
       const before = textOf(all[at - 1] ?? []);
       return at > 0 ? [{ text: /[.!?]$/.test(before) ? " " : ". " }, ...pieces] : pieces;
     });
+
+/** Several sentences in a row end with a full stop, also when a place or a price stands last. A phrase alone has none. */
+export function ended(pieces: readonly Piece[]): Piece[] {
+  const text = textOf(pieces);
+  return /[.!?] /.test(text) && !/[.!?]["”]?$/.test(text)
+    ? [...pieces, { text: "." }]
+    : [...pieces];
+}
 
 /** The things of a list such as `1 Potion of Speed, 4 Potions of Levitation`, each without its comma. */
 export function listed(pieces: readonly Piece[]): Piece[][] {

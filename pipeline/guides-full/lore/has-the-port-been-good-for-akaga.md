@@ -1,6 +1,7 @@
 # Has the port been good for Akaga?
 
 <!-- picture: places/sazziad-lighthouse -->
+<!-- focus: 82 -->
 <!-- search: lighthouse port ships trade fishermen repair destroy beacon khosh sagyo empire -->
 <!-- shown: places/akaga, places/sazziad-lighthouse, factions/akaga, factions/sazziad-empire -->
 

@@ -1,3 +1,5 @@
+import { since, sinceMoment } from "./since.ts";
+import type { Wording } from "./wording.ts";
 import type {
   Door,
   Check,
@@ -24,13 +26,22 @@ import { bodyOf } from "./nameless.ts";
 import type { Moments, Way } from "./moments.ts";
 import type { World } from "./world.ts";
 import { needsOf, type Step, type Story, stepsOf } from "./stories.ts";
-import { capitalized, headOf, listed, shownText, unique, withArticle } from "./text.ts";
+import {
+  capitalized,
+  headOf,
+  listed,
+  shownText,
+  uncapitalized,
+  unique,
+  withArticle,
+} from "./text.ts";
+import { theOwn } from "./roles.ts";
 import { type Ask, eitherOf, needCondition, textOf } from "./asks.ts";
 import { UNNAMED } from "./unnamed.ts";
 
 export const THEFT: Condition = {
   kind: "theft",
-  text: "Owned by someone, so taking it is theft.",
+  text: "Owned by someone, so taking it is stealing.",
   short: "Theft",
   ...UNNAMED,
 };
@@ -78,24 +89,25 @@ export function momentCondition(
   during: string | null,
   { short, quests, people }: Named,
 ): MomentCondition {
-  const text = `${phraseOf({ moment, during })}.`;
+  const phrase = phraseOf({ moment, during });
+  const isOffer = moment === null || moment.relation === "once";
+  const text = isOffer ? `${/^During /.test(phrase) ? "Only" : "Available"} ${uncapitalized(phrase)}.` : `${phrase}.`; // prettier-ignore
   return { ...UNNAMED, kind, text, short, quests, people, moment, during };
 }
 
 /** The sentence of a moment without its full stop, for one that goes on around it. */
 export function phraseOf({ moment, during }: Pick<MomentCondition, "moment" | "during">): string {
   if (moment === null) return `During the quest "${during}"`;
-  const { relation, clause, secret } = moment;
-  if (clause === null) return "Not there at the start of the game";
+  const { relation, clause } = moment;
+  const when = sinceMoment(moment);
+  if (when === null) return "Not there at the start of the game";
   switch (relation) {
     case "until":
-      return `Appears after ${clause}`;
+      return `Appears ${when}`;
     case "after":
-      return `Moves here after ${clause}`;
-    case "once": {
-      const once = since({ text: clause, secret });
-      return during === null ? capitalized(once) : `During the quest "${during}", ${once}`;
-    }
+      return `Moves here ${when}`;
+    case "once":
+      return during === null ? capitalized(when) : `During the quest "${during}", ${when}`;
     case "sale":
       return `For sale ${clause}`;
   }
@@ -140,7 +152,7 @@ export function laterBy(moments: Moments, checks: readonly Check[], nameOf: Ques
   const daily = only === undefined || others.length > 0 ? null : atHours(only);
   if (daily !== null) return daily;
   const known = checks
-    .map((check) => until(moments.before(check), nameOf))
+    .map((check) => until(moments.before(check), nameOf, moments.wording))
     .filter((words) => words !== null);
   const questsOf = ({ questPart, checks: parts }: Check): Quest[] => [
     ...moments.quest(questPart?.quest.id),
@@ -178,15 +190,11 @@ interface Until {
   readonly people: readonly string[];
 }
 
-/** `once you complete "Find the lamp"`, or `after one of the choices in the quest "The Lamp"`. */
-export const since = ({ text, secret }: Pick<Until, "text" | "secret">): string =>
-  `${secret === null ? "once" : "after"} ${text}`;
-
 /** The same when a player also has to talk to someone afterwards. */
 export const sinceTalk = (before: Pick<Until, "text" | "secret">, who: string): string =>
   before.secret === null
-    ? `${since(before)} and you've talked to ${who} again`
-    : `${since(before)} and another talk with ${who}`;
+    ? `${since(before.text, null)} and you've talked to ${who} again`
+    : `${since(before.text, before.secret)} and another talk with ${who}`;
 
 /**
  * Whether the ways name what the page of a quest keeps closed until a reader asks for it: something to choose in a
@@ -203,13 +211,22 @@ const tellsChoice = (ways: readonly Way[], nameOf: QuestNames): boolean =>
   );
 
 /** Null when we can't tell, or when the pages don't name the quest. What gives a quest away stays in `secret`. */
-export function until(ways: readonly Way[], nameOf: QuestNames): Until | null {
+export function until(ways: readonly Way[], nameOf: QuestNames, wording: Wording): Until | null {
   const words = wordsOf(ways, nameOf);
-  if (words === null || !tellsChoice(ways, nameOf)) return words;
+  if (words === null) return null;
+  if (!tellsChoice(ways, nameOf))
+    return {
+      ...words,
+      text: wording.of(
+        words.text,
+        words.quests,
+        ways.flat().some(({ kind }) => kind === "step"),
+      ),
+    };
   const names = listed(words.quests.map((name) => `"${name}"`), "and"); // prettier-ignore
   const quests = `the quest${words.quests.length > 1 ? "s" : ""} ${names}`;
   // Of several ways each leads there, so the quest brings it whatever a player chooses among them.
-  const text = ways.length === 1 ? `one of the choices in ${quests}` : `one of the steps of ${quests}`; // prettier-ignore
+  const text = ways.length === 1 ? `a choice in ${quests}` : `a step of ${quests}`;
   const [only, ...others] = words.quests;
   const secret = others.length > 0 || only === undefined ? words.text : inQuest(words.text, only);
   return { ...words, text, secret };
@@ -388,7 +405,7 @@ export function offerConditions(
   const isStart = ways.every((way) =>
     way.every((deed) => deed.kind === "start" && deed.quest === quest),
   );
-  const words = isStart ? null : until(ways, nameOf);
+  const words = isStart ? null : until(ways, nameOf, world.moments.wording);
   const isPassing = quest !== null && name !== null && endsInside(graph, step.nodeId, quest);
   const when: Condition[] =
     words !== null
@@ -536,13 +553,20 @@ export function behindDoors(context: LockContext, doors: readonly Door[]): Condi
     return ways === null ? [] : [{ ways, hours: door.lockedDuring, isCrime: isCrimeToOpen(door) }];
   });
   const locked = closed.filter(({ hours }) => hours === null);
+  const daily = closed.flatMap(({ ways, hours: during }) =>
+    during === null ? [] : [{ ways, hours: hoursOf(during) }],
+  );
+  const [only] = daily;
+  // Two sentences about locked doors would leave open whether they mean the same one.
+  if (only !== undefined && locked.length > 0) return [behindMixed(only.hours, daily.length, locked)]; // prettier-ignore
   return [
-    ...closed.flatMap(({ ways, hours: during }): LockCondition[] => {
-      if (during === null) return [];
-      const hours = hoursOf(during);
-      const where = `Behind a door that is locked from ${hours}`;
-      return [{ ...lockOf(where, null, ways), of: "door", isByHours: true, short: `Locked ${hours}`, items: [] }]; // prettier-ignore
-    }),
+    ...daily.map(({ ways, hours }): LockCondition => ({
+      ...lockOf(`Behind a door that is locked from ${hours}`, null, ways),
+      of: "door",
+      isByHours: true,
+      short: `Behind a door that is locked from ${hours}`,
+      items: [],
+    })),
     ...(locked.length > 1 ? [behindSeveral(locked)] : locked.map(behindOne)),
   ];
 }
@@ -552,18 +576,43 @@ interface ClosedDoor {
   readonly hours: TimeRange | null;
   readonly isCrime: boolean;
 }
-const keyNames = ({ keys }: WaysToOpen) =>
-  keys.map(({ name }) => (/'s |^The /.test(name) ? name : `the ${name}`));
+const keyNames = ({ keys }: WaysToOpen) => keys.map(({ name }) => theOwn(name));
+
+const levelIn = ({ level }: WaysToOpen) => (level === null ? "" : ` (${level})`);
+/** All that opens it, for a sentence that has said nothing yet: `You need the Mill Key or a lockpick (Hard).` */
+function neededFor(ways: WaysToOpen): string {
+  const all = [...keyNames(ways), ...ways.others];
+  return all.length === 0 ? NOTHING_OPENS : `You need ${listed(all, "or")}.`;
+}
+/** What else opens it, for a sentence that has said how hard it is to pick: `The Mill Key opens it too.` */
+function besides(ways: WaysToOpen): string[] {
+  if (ways.level === null) return [neededFor(ways)];
+  return [
+    ...(ways.keys.length > 0 ? [`${capitalized(listed(keyNames(ways), "or"))} opens it too.`] : []),
+    ...(ways.asked.length > 0 ? [`You can also open it with ${listed(ways.asked, "or")}.`] : []),
+  ];
+}
+const CRIME = "Opening it is a crime.";
 
 function behindOne({ ways, isCrime }: ClosedDoor): LockCondition {
-  const where = "Behind a locked door";
-  const all = [...keyNames(ways), ...ways.others];
-  const opens =
-    all.length === 0
-      ? NOTHING_OPENS
-      : `You need ${listed(all, "or")}${isCrime ? ", and opening it is a crime" : ""}.`;
-  const level = ways.level === null ? "" : ` (${ways.level})`;
-  return { ...lockOf(where, opens, ways), of: "door", isCrime, short: `${where}${level}` };
+  const where = `Behind a locked door${levelIn(ways)}`;
+  const opens = [neededFor(ways), ...(isCrime ? [CRIME] : [])].join(" ");
+  const text = [`${where}.`, ...(isCrime ? [CRIME] : []), ...besides(ways)].join(" ");
+  return { ...lockOf(where, opens, ways), text, of: "door", isCrime };
+}
+
+/** Doors of which one is open by day, such as that of a shop before the one of a back room. */
+function behindMixed(hours: string, daily: number, locked: readonly ClosedDoor[]): LockCondition {
+  const count = daily + locked.length;
+  const where = `Behind ${NUMBERS[count] ?? count} doors`;
+  const [only, ...others] = locked;
+  const rest = others.length > 0 ? behindSeveral(locked) : behindOne(only!);
+  const daytime = daily === 1 ? `One is only locked from ${hours}.` : `${capitalized(NUMBERS[daily] ?? `${daily}`)} are only locked from ${hours}.`; // prettier-ignore
+  const always =
+    others.length > 0
+      ? `The others are always locked.${rest.text.slice(rest.where.length + 1)}`
+      : `The other one is always locked${levelIn(only!.ways)}.${rest.text.slice(rest.where.length + 1)}`;
+  return { ...rest, where, short: where, opens: `${daytime} ${always}`, text: `${where}. ${daytime} ${always}` }; // prettier-ignore
 }
 
 /** In the order of the game, which counts them from 0. */
@@ -595,7 +644,6 @@ function behindSeveral(doors: readonly ClosedDoor[]): LockCondition {
     level: hardest,
     others: all.flatMap(({ others }) => others),
     asked: all.flatMap(({ asked: own }) => own),
-    short: where,
   };
   return {
     ...lockOf(where, opens, joint),
@@ -628,8 +676,6 @@ interface WaysToOpen {
   readonly others: readonly string[];
   /** What a conversation asks for alone. */
   readonly asked: readonly string[];
-  /** All of it in a few words. */
-  readonly short: string;
 }
 
 /** Null for a lock that is open. */
@@ -638,12 +684,8 @@ function waysToOpen({ loaded, stories, link }: LockContext, lock: Lock): WaysToO
   const { rows } = loaded;
   const keys = lock.keys.flatMap(({ id }) => link(id) ?? []);
   const others: string[] = [];
-  const short: string[] = [];
   let asked: string[] = [];
-  if (lock.canBePicked) {
-    others.push(`a lockpick (${lock.levelName})`);
-    short.push(`${keys.length > 0 ? "Key or lockpick" : "Lockpick"}: ${lock.levelName}`);
-  } else if (keys.length > 0) short.push("Key");
+  if (lock.canBePicked) others.push(`a lockpick (${lock.levelName})`);
   if (lock.dialogue !== null) {
     const story = stories.find(
       ({ graph }) => graph === rows.dialogue.get(lock.dialogue?.id ?? "")?.graph,
@@ -656,14 +698,12 @@ function waysToOpen({ loaded, stories, link }: LockContext, lock: Lock): WaysToO
             .flatMap((step) => (needsOf(loaded, step) ?? []).map(textOf));
     asked = [...new Set(skills)];
     others.push(...asked);
-    short.push(...asked);
   }
   return {
     keys,
     level: lock.canBePicked ? lock.levelName : null,
     others,
     asked,
-    short: short.length === 0 ? "Locked" : listed(short, "or"),
   };
 }
 
@@ -675,7 +715,7 @@ function lockOf(where: string, opens: string | null, ways: WaysToOpen): LockCond
     ...UNNAMED,
     kind: "locked",
     text: opens === null ? `${where}.` : `${where}. ${opens}`,
-    short: ways.short,
+    short: where,
     items: ways.keys,
     of: "itself",
     where,
@@ -696,14 +736,15 @@ export function lockConditions(
 ): LockCondition[] {
   const ways = waysToOpen(context, lock);
   if (ways === null) return [];
-  const all = [...ways.keys.map(({ name }) => name), ...ways.others];
-  const isOpenInside = door?.opensFromInside === true;
-  const opens =
-    all.length === 0
-      ? `${NOTHING_OPENS}${isOpenInside ? " It only opens from the inside." : ""}`
-      : `Opens with ${listed(all, "or")}${isOpenInside ? ", or from the inside" : ""}.`;
-  if (!door?.lockedDuring) return [lockOf("Locked", opens, ways)];
+  const isShut = ways.keys.length + ways.others.length === 0;
+  const inside = door?.opensFromInside !== true ? [] : [isShut ? "It only opens from the inside." : "From the inside, it opens without a key."]; // prettier-ignore
+  const opens = [neededFor(ways), ...inside].join(" ");
+  const textOfLock = (where: string) => [`${where}.`, ...besides(ways), ...inside].join(" ");
+  if (!door?.lockedDuring) {
+    const where = `Locked${levelIn(ways)}`;
+    return [{ ...lockOf(where, opens, ways), text: textOfLock(where) }];
+  }
   const hours = hoursOf(door.lockedDuring);
-  const own = lockOf(`Locked from ${hours}`, opens, ways);
-  return [{ ...own, isByHours: true, short: `Locked ${hours}` }];
+  const where = `Locked from ${hours}${levelIn(ways)}`;
+  return [{ ...lockOf(where, opens, ways), text: textOfLock(where), isByHours: true, short: `Locked ${hours}` }]; // prettier-ignore
 }

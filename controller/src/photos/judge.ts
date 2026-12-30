@@ -30,6 +30,8 @@ export interface Taken {
   people: readonly string[];
   region: string | null;
   weather: string | null;
+  /** The weathers that a player can have there. */
+  weathers: readonly string[];
   milliseconds: number;
 }
 

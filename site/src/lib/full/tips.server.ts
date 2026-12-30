@@ -272,15 +272,12 @@ function questTips(address: string): Tips {
 
 const factionTip = (address: string): TipData => {
   const faction = factions.get(address)!;
-  const all = effectsOf(faction);
-  const rest = all.length - 3;
-  const shown = rest > 0 ? [...all.slice(0, 3), `It changes ${rest} more thing${rest > 1 ? "s" : ""}.`] : all; // prettier-ignore
   return {
     of: "words",
     name: faction.name,
     kind: "Faction",
     look: faction.icon ? iconUrl(faction.icon) : undefined,
-    lines: shown,
+    lines: effectsOf(faction).slice(0, 3),
     facts: [],
   };
 };

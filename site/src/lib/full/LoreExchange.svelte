@@ -13,7 +13,7 @@
 <style>
   ul {
     display: grid;
-    gap: var(--space-4) var(--space-5);
+    gap: var(--space-5);
   }
   /* One voice stands in the middle of the row, so that nobody looks for an answer beside it. */
   .alone {

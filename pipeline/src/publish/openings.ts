@@ -1,3 +1,4 @@
+import { sinceMoment } from "./since.ts";
 import type {
   Condition,
   Habitat,
@@ -10,9 +11,17 @@ import type {
 } from "./document.ts";
 import { phraseOf } from "./conditions.ts";
 import { goodsOf } from "./goods.ts";
-import { atPlace, isFloating, isPlaceName } from "./at-place.ts";
-import { capitalized, listed, uncapitalized, withArticle } from "./text.ts";
+import {
+  atPlace,
+  isFloating,
+  isPlaceName,
+  beforePlace,
+  placeNamed,
+  placesInText,
+} from "./at-place.ts";
+import { capitalized, listed, uncapitalized } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
+import { pluralOf } from "./plural.ts";
 import { isRole } from "./roles.ts";
 
 interface Someone {
@@ -24,11 +33,14 @@ const MANY = 3;
 
 /** The spots by name, or how many there are when naming them all would fill the page. */
 function spotsOf(places: readonly Habitat[]): string {
-  const spots = [...new Set(places.map(({ place }) => atPlace(place.name)))];
-  if (spots.length <= MANY) return listed(spots, "and");
+  const unique = new Map(places.map(({ place }) => [place.name, place]));
+  const spots = placesInText([...unique.values()]);
   // One more name is shorter than a count that hides it.
-  if (spots.length === MANY + 1) return listed(spots, "and");
-  return `${listed(spots.slice(0, 2), "and").replace(" and ", ", ")} and in ${spots.length - 2} other places`;
+  const shown = spots.length <= MANY + 1 ? spots : spots.slice(0, 2);
+  const rest = unique.size - shown.reduce((sum, { count }) => sum + count, 0);
+  const names = shown.map(({ name }) => name);
+  const said = shown.map(({ before, name }, at) => `${beforePlace(names, at, rest === 0 && at === names.length - 1)}${before}${name}`); // prettier-ignore
+  return `${said.join("")}${rest > 0 ? ` and in ${rest} other place${rest === 1 ? "" : "s"}` : ""}`;
 }
 
 /** What someone does for a player. */
@@ -61,14 +73,13 @@ const inSentence = (name: string) => (isRole(name) ? `the ${name}` : name);
 const momentIn = (
   conditions: readonly Condition[],
   relation: Moment["relation"],
-): { readonly clause: string; readonly condition: MomentCondition } | undefined =>
-  conditions.flatMap((one) =>
-    (one.kind === "later" || one.kind === "quest") &&
-    one.moment?.relation === relation &&
-    one.moment.clause !== null
-      ? [{ clause: one.moment.clause, condition: one }]
-      : [],
-  )[0];
+): { readonly since: string; readonly condition: MomentCondition } | undefined =>
+  conditions.flatMap((one) => {
+    if ((one.kind !== "later" && one.kind !== "quest") || one.moment?.relation !== relation)
+      return [];
+    const since = sinceMoment(one.moment);
+    return since === null ? [] : [{ since, condition: one }];
+  })[0];
 
 /** The whole text of an opening. */
 export const textOfOpening = ({ first, others }: Pick<PersonOpening, "first" | "others">): string =>
@@ -100,14 +111,10 @@ const NUMBERS = ["", "one", "two", "three"];
 export function personOpening(
   { name, places }: Someone,
   {
-    race,
     gender,
-    age,
     housemates,
   }: {
-    readonly race: string | null;
     readonly gender: string | null;
-    readonly age: string | null;
     /** With whom each of several people lives. */
     readonly housemates: readonly (readonly string[])[];
   },
@@ -121,27 +128,28 @@ export function personOpening(
   const moved = places.find(isMoved);
   // Someone whom only a quest brings to the first spot does nothing for a new character.
   const bringing = atStart.length > 0 ? undefined : momentIn(first[0]?.conditions ?? [], "until");
-  const later = bringing === undefined ? "" : ` after ${bringing.clause}`;
+  const later = bringing === undefined ? "" : ` ${bringing.since}`;
   const where = first.length === 0 ? "" : ` ${spotsOf(first)}`;
   const count = first.reduce((sum, { most }) => sum + most, 0);
 
   const goods = goodsOf(wares);
   // Someone whom nobody ever got to take them along carries no travelers.
   const sure = rides.filter(({ unconfirmed }) => unconfirmed === null);
-  const goals = [...new Set(sure.map(({ to }) => to.name))];
+  const goals = [...new Set(sure.map(({ to }) => placeNamed(to.name)))];
   const isRefused = sure.length > 0 && sure.every(({ conditions }) => conditions.length > 0);
   const tasks = [...new Set(quests.map(({ quest }) => `"${quest}"`))];
   const s = count > 1 ? "" : "s";
   // "To Farwatch in Westford" would read as if the one lay in the other.
   const isDriver = goals.length > 0 && goods === "" && skills.length === 0;
-  const from = isDriver && where.startsWith(" in ") ? `from ${where.slice(4)} ` : "";
+  const from =
+    isDriver && /^ (?:in|at|on) /.test(where) ? `from ${where.replace(/^ \w+ /, "")} ` : "";
   const sale = goods === "" ? null : `sell${s} ${goods}`;
   /** The shop opens later than its merchant comes, so the sentence about them can't promise it. */
   const isLimited =
     sale !== null &&
     limit !== null &&
     limit.moment?.relation !== "after" &&
-    (limit.moment?.relation !== "until" || limit.moment.clause !== bringing?.clause);
+    (limit.moment?.relation !== "until" || limit.text !== bringing?.condition.text);
   const starting = `start${s} the quest${tasks.length > 1 ? "s" : ""} ${listed(tasks, "and")}`;
   const { subject: they, object: them, isPlural } = pronounsOf(count > 1 ? null : gender);
   const [plain, earned] = [services.filter(({ from }) => from === null), services.filter(({ from }) => from !== null)]; // prettier-ignore
@@ -149,7 +157,7 @@ export function personOpening(
   const doing = [
     ...(sale !== null && !isLimited ? [sale] : []),
     ...does(plain),
-    ...(skills.length > 0 ? [`train${s} ${listed(skills, "and")}`] : []),
+    ...(skills.length > 0 ? [`train${s} you in ${listed(skills, "and")}`] : []),
     ...(goals.length > 0 ? [`take${s} travelers ${from}to ${listed(goals, "and")}`] : []),
     ...(tasks.length > 0 && count === 1 ? [starting] : []),
     ...(earned.length > 0 ? [listed(does(earned), "and")] : []),
@@ -174,14 +182,13 @@ export function personOpening(
     const isPartly = sale !== null && selling.length > 0 && selling.length < first.length;
     const all = [...doing, ...(isLimited ? [sale] : [])].filter((each) => !isPartly || each !== sale); // prettier-ignore
     const spots = [...new Set(quests.map((one) => atPlace(one.where)))];
-    const many = count === 2 ? "two" : count;
     return {
       ...facts(limiting, first),
       first: isRole(name)
-        ? `${many === "two" ? "Two" : many} people have the name ${name}`
-        : `There are ${many} people called ${name}${where}`,
+        ? `There are ${count} ${pluralOf(name)}`
+        : `There are ${count} people called ${name}`,
       others: [
-        ...(isRole(name) && where !== "" ? [`You meet them${where}.`] : []),
+        ...(where !== "" ? [`You meet them${where}.`] : []),
         ...[homesOf(housemates, count)].filter((homes) => homes !== null),
         ...(isPartly ? [`Those ${spotsOf(selling)} ${sale}${only}.`] : []),
         ...(all.length > 0 ? [`They ${listed(all, "and")}${trust}${isPartly ? "" : only}.`] : []),
@@ -190,7 +197,6 @@ export function personOpening(
           ? [`One of them, ${listed(spots, "or")}, starts${starting.slice("start".length)}.`]
           : []),
       ],
-      tellsRace: false,
     };
   }
   const known = isRole(name) ? `The ${name}` : name;
@@ -200,26 +206,21 @@ export function personOpening(
       ...facts(limiting, first),
       first: `${known} ${sale}${where}${only}`,
       others: [],
-      tellsRace: false,
     };
   const told = [...(bringing === undefined ? [] : [bringing.condition]), ...limiting];
   if (main === undefined)
     return {
       ...facts(told, first),
-      first:
-        race === null
-          ? `You find ${inSentence(name)}${where}`
-          : `${known} is ${withArticle(`${age === "Old" ? "old " : ""}${race}`)}${where}`,
+      first: `You can find ${inSentence(name)}${where}`,
       others:
         later === "" ? [] : [`${capitalized(they)} ${isPlural ? "are" : "is"} only there${later}.`],
-      tellsRace: race !== null,
     };
   const after = momentIn(moved?.conditions ?? [], "after");
   // Whoever moves to a shop trades only there.
   const shop = goods === "" ? undefined : moved;
   const there =
     shop !== undefined && after !== undefined
-      ? ` ${atPlace(shop.place.name)} after ${after.clause}`
+      ? ` ${atPlace(shop.place.name)} ${after.since}`
       : from === ""
         ? where
         : "";
@@ -235,7 +236,6 @@ export function personOpening(
         ? [`${capitalized(they)} also ${isPlural ? "sell" : "sells"} ${goods}${only}.`]
         : []),
     ],
-    tellsRace: false,
   };
 }
 
@@ -251,5 +251,5 @@ export function creatureOpening({ name, places }: Someone, isPlaced: boolean): s
   const byHeight = places.toSorted(
     (a, b) => Number(isFloating(a.place.name)) - Number(isFloating(b.place.name)),
   );
-  return `The ${name} ${isPlaced ? "is" : "lives"} ${spotsOf(byHeight)}.`;
+  return `The ${name} ${isPlaced ? "is" : /Larvae$/.test(name) ? "live" : "lives"} ${spotsOf(byHeight)}.`;
 }

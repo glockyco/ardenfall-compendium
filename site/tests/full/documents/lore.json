@@ -113,7 +113,8 @@
           "post": null
         }
       ],
-      "next": ["who-drove-the-carts"]
+      "next": ["who-drove-the-carts"],
+      "focus": null
     },
     {
       "address": "who-drove-the-carts",
@@ -144,7 +145,8 @@
       ],
       "post": null,
       "spoilers": [],
-      "next": ["how-deep-is-the-marsh"]
+      "next": ["how-deep-is-the-marsh"],
+      "focus": null
     }
   ]
 }

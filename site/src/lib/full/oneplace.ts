@@ -1,5 +1,5 @@
 import type { Find, SourceRow } from "./itemsources.ts";
-import { joined, type Piece } from "./links.ts";
+import { joined, type Piece, textOf } from "./links.ts";
 import type { RowSpot } from "./rows.ts";
 
 /** Nearer than that, two marks for one person are the same spot. In meters. */
@@ -8,13 +8,10 @@ const isNear = (a: RowSpot, b: RowSpot) =>
   JSON.stringify(a.inside) === JSON.stringify(b.inside) && Math.hypot(a.x - b.x, a.z - b.z) < NEAR;
 
 /** What a row says of its place, as one or more finds. */
-function findsOf(
-  { finds, what, many, value, unit, lines, isTheft }: SourceRow,
-  at: number,
-): Find[] {
+function findsOf({ finds, what, many, value, unit, lines, isTheft }: SourceRow): Find[] {
   const takes = joined(lines);
   if (finds) return finds.map((find) => ({ ...find, takes: joined([find.takes, takes]), ...(isTheft ? { isTheft } : {}) })); // prettier-ignore
-  const own = what === undefined ? `You find ${many ?? "it"} there` : `${what}${many ? `, ${many} ${at === 0 ? "in all" : "more"}` : ""}`; // prettier-ignore
+  const own = what === undefined ? `You find ${many ?? "it"} there` : `${what}${many ? ` with ${many}` : ""}`; // prettier-ignore
   return [
     {
       what: own,
@@ -44,7 +41,7 @@ function evened<T extends SourceRow>(row: T, joint: Joint | null): T {
 /** Several finds in one place, each with its own chance. */
 function placeOf<T extends SourceRow>(rows: readonly T[], joint: Joint | null): T {
   const { many: _, value: __, unit: ___, what: ____, together: _____, isTheft: ______, ...rest } = rows[0]!; // prettier-ignore
-  const own = apart(rows.flatMap(findsOf));
+  const own = apart(rows.flatMap((row) => findsOf(row)));
   // Beside a chance, what is there for sure says so, unless it asks for something first.
   const isMixed = own.some(({ value }) => value);
   const finds = own.map((find) => (isMixed && find.takes.length === 0 ? { value: "Always", ...find } : find)); // prettier-ignore
@@ -65,21 +62,26 @@ function personOf<T extends SourceRow>(rows: readonly T[]): T {
   const [first, ...others] = rows as [T, ...T[]];
   const seen = new Set([first.at, first.ways, ...first.lines].flatMap((line = []) => line.flatMap(({ href }) => href ?? []))); // prettier-ignore
   const isNew = ({ href }: Piece) => href !== undefined && !seen.has(href);
-  const lines = others.map((row) => {
+  const where = textOf(first.at ?? []);
+  const lines = others.map((row): Piece[] => {
     const { at = [], ways = [], value, asks, unit } = row;
     const { what, lines: own } = row.also ?? row;
     const price = !value ? [] : value.endsWith("%") ? [{ text: `Also ${value} ${unit}` }] : [{ text: "Also for " }, { text: value, ...(asks ? { asks } : {}) }, { text: ` ${unit}` }]; // prettier-ignore
     // The place stands above already. In a sentence, a second link to the same page is only a name.
-    const place = at.filter((piece) => piece.href === undefined || isNew(piece));
+    const place = textOf(at) === where ? [] : at.filter((piece) => piece.href === undefined || isNew(piece)); // prettier-ignore
     const said = own.map(
       (line) =>
       line.map((piece) => (piece.href === undefined || isNew(piece) ? piece : { text: piece.text })), // prettier-ignore
     );
-    return joined(
+    const line = joined(
       [price, what ? [{ text: what }] : [], place, ...said, ways.some(isNew) ? ways : []].filter(
         (part) => part.some(({ text }) => /\p{L}/u.test(text)),
       ),
     );
+    if (row.kind !== "creatures" || price.length > 0 || line.length === 0) return line;
+    // Two of one kind in one place share the row, and one of them can come back in its own time.
+    const isSaid = first.lines.some((told) => textOf(told) === textOf(line));
+    return isSaid ? [] : [{ text: "There is another one. " }, ...line];
   });
   const spots = [...first.spots];
   for (const spot of others.flatMap((row) => row.spots))

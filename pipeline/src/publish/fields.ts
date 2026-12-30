@@ -644,7 +644,6 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
     place: placeLink("liesIn"),
     quests: list(text("quest")),
     tells: list(ours),
-    tellsRace: value,
   } as const),
   race: term,
   gender: term,
@@ -1098,6 +1097,7 @@ export const LORE_FIELDS: FieldsOf<LoreDocument> = {
       // Words such as "canon", which no reader sees.
       search: code,
       picture: code,
+      focus: value,
       pages: list(code),
       ...loreAnswers,
       spoilers: list(fields({ title: written, quest: text("quest"), ...loreAnswers } as const)),

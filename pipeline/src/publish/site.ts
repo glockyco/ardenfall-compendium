@@ -1,3 +1,4 @@
+import type { Wording } from "./wording.ts";
 import type { Plays } from "../reach/plays.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { gameOf } from "../snapshot/identity.ts";
@@ -34,8 +35,8 @@ export interface Published {
   readonly lore: LoreDocument | null;
 }
 
-export function publishSite(loaded: LoadedSnapshot, plays: Plays): Published {
-  const items = publishItems(loaded, plays);
+export function publishSite(loaded: LoadedSnapshot, plays: Plays, wording: Wording): Published {
+  const items = publishItems(loaded, plays, wording);
   const places = publishPlaces(items);
   const cast = publishCast(items, places);
   const factions = publishFactions(items, places, cast);

@@ -85,7 +85,7 @@ const parts: [RegExp, (...found: Found) => string][] = [
   [pattern(String.raw`Enhances the (.+?) (?:attribute|skill) by #@`), (what, by, time) => `${plus(by!)} ${what}${over(time)}`], // prettier-ignore
   [pattern("Restores? # breath@"), (by, time) => `Restores ${by} breath${over(time, "over")}`],
   [pattern(String.raw`Restores # (Health|Mana|Stamina)@`), (by, what, time) => `Restores ${by} ${what}${over(time, "over")}`], // prettier-ignore
-  [pattern(String.raw`(?:Absorbs|Transfers) # (\p{L}+) from the target to you@`), (by, what, time) => `You drain ${by} ${what}${over(time, "over")}`], // prettier-ignore
+  [pattern(String.raw`(?:Absorbs|Transfers) # (\p{L}+) from the target to you@`), (by, what, time) => `You take ${by} ${what} from the enemy${over(time, "over")}`], // prettier-ignore
   [pattern(String.raw`Drains # (\p{L}+) from the target@`), (by, what, time) => `They lose ${by} ${what}${over(time, "over")}`], // prettier-ignore
   [pattern(String.raw`Slows down and applies # (\p{L}+) Damage@`), (by, kind, time) => `Slows and deals ${by} ${kind} damage${over(time, "over")}`], // prettier-ignore
   [pattern(String.raw`Applies # (\p{L}+) Damage and reduces Stamina by #@`), (by, kind, less, time) => `Deals ${by} ${kind} damage and drains ${bare(less!)} Stamina${over(time, "over")}`], // prettier-ignore

@@ -8,7 +8,7 @@ import { plain } from "../../../../pipeline/src/guides/facts.ts";
 import type { CardItem } from "./cards.ts";
 import { faceOf, pictureOf } from "./cast.server.ts";
 import { items, lore, questUrl } from "./documents.server.ts";
-import type { Named, Piece } from "./links.ts";
+import { type Named, type Piece, typeset } from "./links.ts";
 import type { LoreAnswersView, LoreLink, LoreView, LoreVoiceView } from "./lore.ts";
 import { slug } from "./marks.ts";
 import { namedPhoto, photosOf } from "./photos.server.ts";
@@ -26,10 +26,11 @@ const questionAt = (address: string): LoreQuestionDocument => {
   return question;
 };
 
-/** The scene of a place or a person, or a view of its own such as `places/westford/fog`. */
+const KINDS = { places: "place", people: "person", factions: "faction" } as Record<string, "place" | "person" | "faction">; // prettier-ignore
+/** The scene of a place, a person or a faction, or a view of its own such as `places/westford/fog`. */
 export function pictureFor({ picture }: LoreQuestionDocument): Photo {
   const [kind, address = "", own] = picture.split("/");
-  const scene = own ? namedPhoto(picture) : photosOf(kind === "people" ? "person" : "place", address).scene; // prettier-ignore
+  const scene = own ? namedPhoto(picture) : photosOf(KINDS[kind!]!, address).scene; // prettier-ignore
   if (!scene) throw new Error(`there is no picture ${picture}`);
   return scene;
 }
@@ -67,7 +68,7 @@ function voiceOf(voice: LoreVoiceDocument): LoreVoiceView {
     ...(figure ? { figure } : {}),
     isBook: book !== null,
     who: piecesOf(who),
-    quote: quoteOf(quote),
+    quote: typeset(quoteOf(quote)),
     notes: [...(note ? [piecesOf(note)] : []), ...(isLost ? [[{ text: LOST }]] : [])],
   };
 }
@@ -87,8 +88,7 @@ function cardOf(address: string): CardItem {
 /** The part of the list that has a question. */
 function aboutOf(address: string): Named {
   const { title } = lore!.groups.find((one) => one.questions.includes(address))!;
-  // Such as `Lore of all of Ardenfall`.
-  return { name: title.replace(/^All\b/, "all"), href: `${lorePath}#${slug(title)}` };
+  return { name: title.replace(/^The\b/, "the"), href: `${lorePath}#${slug(title)}` };
 }
 
 export function loreAt(address: string): LoreView {
@@ -102,6 +102,7 @@ export function loreAt(address: string): LoreView {
     intro: intro ? piecesOf(intro) : [],
     description,
     picture: pictureFor(question),
+    focus: question.focus ?? 50 + 100 * (pictureFor(question).sky ?? 0),
     spoilers: spoilers.map((one) => ({
       ...answersOf(one),
       title: one.title,

@@ -1,5 +1,6 @@
 import { basicsOf } from "./demo/basics.ts";
 import { uncheckedRefusal } from "./check.ts";
+import { wordingOf } from "./guides/moments.ts";
 import { openExport } from "./open.ts";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -54,7 +55,7 @@ async function main(): Promise<number> {
     return 1;
   }
   const plays = fitPlays(loaded, await playsOf(build.productName, playsFolder));
-  const plain = publishSite(loaded, plays);
+  const plain = publishSite(loaded, plays, await wordingOf(guidesFolder));
   const guides = guidesFolder === "none" ? null : await checkGuides(guidesFolder, plain);
   const site = guides === null ? plain : withGuides(plain, guides);
   const { items, places, cast, spells, factions, quests } = site;

@@ -1,3 +1,4 @@
+import { sinceMoment } from "./since.ts";
 import { isNameless, whoseBody } from "./nameless.ts";
 import type { Cast } from "./cast.ts";
 import { isBehindDoor, isBreakIn } from "./conditions.ts";
@@ -15,10 +16,12 @@ import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { holdersAt, wholeOf } from "./chances.ts";
 import { marksIn } from "./gate.ts";
 import { needWords } from "./need-words.ts";
+import { isSeveralThings, pluralOf } from "./plural.ts";
 import { grouped } from "./numbers.ts";
 import { coinOf } from "./stories.ts";
-import { atPlace } from "./at-place.ts";
-import { capitalized, headOf, listed, uncapitalized, withArticle } from "./text.ts";
+import { atPlace, isFloating } from "./at-place.ts";
+import { theOwn } from "./roles.ts";
+import { capitalized, listed, uncapitalized, withArticle } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** Between two of these, one chance is as good as another. */
@@ -70,7 +73,7 @@ function effortOf(
     has("itself") ? 1 : 0,
     has("kill") ? 1 : 0,
     STEPS.filter((step) => share < step).length,
-    has("way") || has("away") ? 1 : 0,
+    has("way") || has("away") || isFloating(place?.name ?? "") ? 1 : 0,
     has("theft") || isRobbery || conditions.some(isBreakIn) ? 1 : 0,
     kind === "creature" || isRobbery ? 1 : 0,
     conditions.some((condition) => WAITING.has(condition.kind)) ? 1 : 0,
@@ -221,26 +224,21 @@ interface ItemWords {
   /** At the start of a sentence. */
   readonly subject: string;
   readonly object: string;
-  /** Once the sentence has named it. */
-  readonly again: string;
+  /** With everything that sets it apart, such as `Greater Potion of Glue`. */
+  readonly name: string;
   readonly isPlural: boolean;
 }
 
 function itemWords(name: string | null, itemName: string, type: string): ItemWords {
-  // Of a scroll of strong winds, the scroll counts.
-  const head = headOf(itemName);
   const isText = type === "Book" || type === "Note" || type === "Recipe";
-  const isPlural =
-    !isText &&
-    !/\blens$/i.test(head) &&
-    (/(?:[^su]|[aeiou]e)s$/i.test(head) || /(?:Teeth|Antennae)$/.test(head));
+  const isPlural = isSeveralThings(itemName, type);
   const again = isPlural ? "them" : "it";
   if (name !== null) {
     // Nobody finds "a Common Meat".
     const object = isPlural || isText || type === "Food" ? name : withArticle(name);
-    return { subject: capitalized(object), object, again, isPlural };
+    return { subject: capitalized(object), object, name, isPlural };
   }
-  return { subject: isPlural ? "They" : "It", object: again, again, isPlural };
+  return { subject: isPlural ? "They" : "It", object: again, name: itemName, isPlural };
 }
 
 /** Whoever has it, in the middle of a sentence. Null for an object. */
@@ -270,14 +268,21 @@ function sentence(
   const ending = main === null ? "" : inSentence(door ?? main);
   const odds = source.kind === "shop" ? oddsOf(source.chance) : null;
   const but = isStolen
-    ? `, but taking ${item.again} is theft`
+    ? `, but taking ${item.isPlural ? "them" : "it"} is stealing`
     : odds === null
       ? ""
       : `, with ${chanceOf(odds)} to be in stock`;
   const isSaid = ending !== "" && main?.kind !== "locked";
   // Every door and the chest itself can have a lock.
-  const untold = locks.length > 0 ? locks : main === null || isSaid ? [] : [main];
-  const after = untold.map((condition) => afterwards(condition, source)).join("");
+  const untold =
+    locks.length > 0
+      ? [...doors, ...locks.filter((one) => !isBehindDoor(one))]
+      : main === null || isSaid
+        ? []
+        : [main];
+  const told = untold.map((condition) => afterwards(condition, source, doors.length > 0)).join("");
+  // Whoever steals knows that already.
+  const after = isStolen ? told.replaceAll(/ Opening (?:it|them) is a crime\./g, "") : told;
   return `${said}${ending}${but}.${after}`;
 }
 
@@ -289,13 +294,13 @@ function inSentence(condition: Condition): string {
     case "locked":
       return isBehindDoor(condition) ? ` ${uncapitalized(condition.where)}` : "";
     case "quest":
-      return condition.during === null ? "" : ` ${uncapitalized(words)}`;
+      return /^Only (?:once|during|after) /.test(words) ? words.slice("Only".length) : "";
     case "appears":
       return condition.hours === null ? "" : ` from ${condition.hours}`;
     case "skill":
       return ` with ${condition.short}`;
     case "later":
-      return condition.moment?.relation === "after" ? ` after ${condition.moment.clause}` : "";
+      return condition.moment?.relation === "after" ? ` ${sinceMoment(condition.moment)}` : "";
     case "needs": {
       const { ask } = condition;
       return ask === null ? "" : ` ${needWords(ask)}`;
@@ -305,16 +310,17 @@ function inSentence(condition: Condition): string {
   }
 }
 
-function afterwards(condition: Condition, { from }: Source): string {
+function afterwards(condition: Condition, { from }: Source, isBehind: boolean): string {
   const { text } = condition;
   // A reward for a quest goes without saying to whoever completes it.
   if (condition.kind === "theft") return "";
   if (condition.kind === "reward" && condition.when === "success") return "";
   if (condition.kind === "locked") {
-    const { of, opens, isOpenable } = condition;
+    const { of, opens, where } = condition;
     if (opens === null) return "";
-    if (of === "door") return ` ${opens}`;
-    return isOpenable ? ` The ${noun(from).name} ${uncapitalized(opens)}` : ` ${text}`;
+    // The sentence has said where it is, and that a chest is locked.
+    if (of === "door") return text.slice(where.length + 1);
+    return isBehind ? ` For the ${noun(from).name}, ${uncapitalized(opens)}` : ` ${opens}`;
   }
   if (condition.kind === "learn") return ` You learn the recipe ${condition.how}.`;
   return ` ${text}`;
@@ -333,7 +339,7 @@ function holder({ from, count, conditions }: Source): string {
     (condition) => condition.kind === "locked" && !isBehindDoor(condition),
   );
   const words = `${isLocked ? "locked " : ""}${name}`;
-  if (/'s /.test(name) && !isLocked) return name;
+  if (/'s /.test(name) && !isLocked) return theOwn(name);
   return count === 1 && !isPlain ? `the ${words}` : withArticle(words);
 }
 
@@ -349,16 +355,16 @@ function oddsOf(chance: Chance): number | null {
   return chance.kind === "certain" ? null : chance.any;
 }
 
-const spotsOf = ({ count }: Source): string => (count > 1 ? ` in ${count} spots` : "");
+const spotsOf = ({ count }: Source): string => (count > 1 ? ` in ${count} places` : "");
 
 function contained(source: Source, { subject, object, isPlural }: ItemWords): string {
   const odds = oddsOf(source.chance);
   const { name } = noun(source.from);
   const where = (many: string) =>
-    source.count === 1 ? holder(source) : `${many} of the ${source.count} ${name}s`;
+    source.count === 1 ? holder(source) : `${many}the ${source.count} ${pluralOf(name)}`;
   return odds === null
-    ? `${subject} ${isPlural ? "are" : "is"} in ${where("each")}${at(source)}`
-    : `There is ${chanceOf(odds)} to find ${object} in ${where("one")}${at(source)}`;
+    ? `${subject} ${isPlural ? "are" : "is"} in ${where("each of ")}${at(source)}`
+    : `There is ${chanceOf(odds)} to find ${object} in ${where("")}${at(source)}`;
 }
 
 /** All that a player searches in a place, such as `the 6 crates and 2 barrels`. */
@@ -369,7 +375,7 @@ function amongAll(source: Source, holders: readonly Source[], { object }: ItemWo
     counts.set(name, (counts.get(name) ?? 0) + count);
   }
   const names = [...counts].map(([name, count], at) => {
-    const many = `${count} ${name === "body" ? "bodies" : `${name}s`}`;
+    const many = `${count} ${pluralOf(name)}`;
     return count === 1 ? `the ${name}` : at === 0 ? `the ${many}` : many;
   });
   return `There is ${chanceOf(oddsOf(source.chance) ?? 1)} to find ${object} in ${listed(names, "and")}${at(source)}`;
@@ -383,10 +389,11 @@ function onBody(
   const { count, from } = source;
   const odds = oddsOf(source.chance);
   const whose = from === null ? null : whoseBody(from);
-  const one = whose === null ? (from ?? "body") : `body of ${called ?? whose}`;
-  const many = whose === null ? `${count} ${one}s` : `bodies of ${count} ${whose}s`;
+  const one = whose === null ? noun(from ?? "body").name : `body of ${called ?? whose}`;
+  const many =
+    whose === null ? `${count} ${pluralOf(one)}` : `bodies of ${count} ${pluralOf(whose)}`;
   if (odds !== null) {
-    const where = count === 1 ? `the ${one}` : `one of the ${many}`;
+    const where = count === 1 ? `the ${one}` : `the ${many}`;
     return `There is ${chanceOf(odds)} to find ${object} on ${where}${at(source)}`;
   }
   return count === 1
@@ -420,7 +427,7 @@ const clauses: Record<
     if (source.conditions.some((condition) => condition.kind === "kill"))
       return `You get ${object} by killing ${name}`;
     return canBeRobbed
-      ? `${capitalized(name)} carries ${object} and can be pickpocketed`
+      ? `You can pickpocket ${object} from ${name}`
       : `${capitalized(name)} drops ${object} when killed`;
   },
   creature: (source, { object }) => {
@@ -437,10 +444,12 @@ const clauses: Record<
       : `${capitalized(who(source.from, called))} gives ${object} to you${at(source)}`,
   reward: (source, { subject, isPlural }) =>
     `${subject} ${isPlural ? "are" : "is"} a reward for the quest "${source.from}"`,
-  recipe: ({ recipe, from, conditions }, { object }) => {
+  recipe: ({ recipe, from, conditions }, { object, name }) => {
     const isKnown = conditions.some((one) => one.kind === "learn" && one.how === null);
     const verb = recipe?.craft === "Cooking" ? "cook" : "brew";
-    return `You can ${verb} ${object} from the recipe ${from}${isKnown ? ", which you know from the start" : ""}`;
+    // A recipe that bears the name of the item says nothing new.
+    const what = `You can ${verb} ${object}${from === name ? "" : ` from the recipe ${from}`}`;
+    return `${what}${isKnown ? `${from === name ? " with a recipe" : ","} ${from === name ? "that" : "which"} you know from the start` : ""}`;
   },
   start: (_, { object }) => `You start the game with ${object}`,
 };

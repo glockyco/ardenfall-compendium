@@ -18,9 +18,15 @@
 {/if}
 
 <style>
+  /* Below each other, all voices keep one distance. Side by side, the rows need more than the two in them. */
   .exchanges {
     display: grid;
-    gap: var(--space-part);
+    gap: var(--space-5);
+  }
+  @media (min-width: 62.01rem) {
+    .exchanges {
+      gap: var(--space-part);
+    }
   }
   .post {
     margin-top: var(--space-part);

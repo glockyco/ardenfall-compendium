@@ -1,6 +1,7 @@
 # Should the village of Ishgana fight back?
 
 <!-- picture: people/chief-renhai -->
+<!-- focus: 54 -->
 <!-- search: blood cult cultists wind wizards kidnapped missing renhai tetsuya chief peace law defend -->
 <!-- shown: places/ishgana, factions/ishgana-wind-wizards, words#word-blood-cultists -->
 

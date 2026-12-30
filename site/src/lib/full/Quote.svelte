@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { typeset } from "./links.ts";
 
   /** The game's own words, with where they stand below them. */
   interface Props {
@@ -12,7 +13,7 @@
 </script>
 
 <blockquote class:small={isSmall}>
-  <p>{text}</p>
+  <p class="spoken">{typeset([{ text }])[0]!.text}</p>
   {#if children}<footer>{@render children()}</footer>{/if}
 </blockquote>
 

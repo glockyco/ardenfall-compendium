@@ -1,6 +1,7 @@
 # Where does the fog come from?
 
 <!-- picture: places/akaga/fog -->
+<!-- focus: 40 -->
 <!-- description: A fog lies on the sea off Akaga. Some people blame the spirits, others the Sand Elves. -->
 <!-- search: mist curse akaga bisawa beacon nayyar tsubaki green -->
 <!-- shown: places/akaga, places/bisawa, places/sazziad-lighthouse, factions/bisawa -->

@@ -56,8 +56,7 @@
     "quests": [],
     "tells": [],
     "first": "Zoa heals you in Bisawa",
-    "others": [],
-    "tellsRace": false
+    "others": []
   },
   "race": "Karu Elf",
   "gender": "Male",
@@ -200,10 +199,10 @@
           "people": [],
           "isInPockets": false,
           "isInPocketsUnworn": false,
-          "isWorn": true,
+          "isWorn": false,
           "who": "Zoa",
           "kind": "kill",
-          "text": "Zoa wears it. Kill him and take it from his body.",
+          "text": "Zoa carries it. Kill him and take it from his body.",
           "also": "You can also kill him and take it from his body.",
           "short": "Kill them"
         },
@@ -287,8 +286,8 @@
           "isWorn": true,
           "who": "Zoa",
           "kind": "kill",
-          "text": "Zoa wears it. Kill him and take it from his body.",
-          "also": "You can also kill him and take it from his body.",
+          "text": "Zoa wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
           "short": "Kill them"
         },
         {
@@ -305,6 +304,505 @@
   ],
   "losses": [],
   "voice": "A village of silence and tradition, watched by the tide. We do not thrive, but survive with what the sea provides us.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Hm. A stranger... or a wretch birthed straight from the fog's own belly?",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Speak! The sea watches, and I must keep my words brief.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "replies",
+          "replies": [
+            {
+              "asks": [
+                {
+                  "text": "The fog didn't birth me. It only cast me onto these shores.",
+                  "needs": []
+                },
+                {
+                  "text": "If your spirits decide such things, then they have spared me. I rose from their depths alive.",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Perhaps. Yet I know this - the sea-spirits send salvation, and they send ruin. Storms, beasts, and now you. I've witnessed both their mercy and their wrath.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "We will see whether they've sent you as a blessing... or a curse.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "What do you mean by, 'The Sea Watches'?",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The sea teems with spirits - from the painted colors of the reef, to the blackened deep.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Always peering, always whispering. They see what men hide, and they choose who prospers, and who drowns.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "Keep your brevity. I only need directions out of here.",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "If you value your breath, stranger, turn back to your bay and make your camp. The pass is sealed by a great wonder - a monster wrought by the sea-spirits themselves.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Take Sinang Hollow, if you wish. The cliffs will break you, and the stones will not forgive.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Yet wherever you wander, mind the waters! Bow to the spirits of tide and reef, for their gaze alone may keep you whole.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "If you're a Dwarf",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Great dark depth! What a hideous countenence! Clearly something from the fog...",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Speak! The sea watches, and I must keep my words brief.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Tell me more about the sea-spirits.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "They are the reef and the deep, the tide and the storm. We honor them with offerings borne on small candlelit boats, each one a prayer on the water.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Yet of late, no gift is enough. Since the Nayyar arrived, their fury has been unceasing.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What can you tell me about Bisawa?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "A village of silence and tradition, watched by the tide. We do not thrive, but survive with what the sea provides us.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "That is Bisawa. And strangers have no place in its keeping.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What can you tell me about the fog?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Of course it is the spirits' wrath. Mirk blames the Nayyar, but no mortal folk could summon such a curse.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Yet, I do not count the Nayyar blameless - their ships emptied our reefs, stirred the waters, and provoked the spirits' fury.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're a Nayyar Elf (Sand Elf)",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Yet your kind is not blameless - their ships emptied our reefs, stirred the waters, and provoked the spirits' fury.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Their hands may not have cast the fog, but their sins surely did.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Can you heal my wounds?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I may, for a price.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're a Nayyar Elf (Sand Elf)",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "A Nayyar begs for the healing powers of the Karu? I chuckle at the thought.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "My healing hands will only touch you if you give the gold of your people.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The cost of healing is 10 coins of gold.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "[Pay 10 Diyuul]",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Very well.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "With your wounds sealed shut, you may let me be.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "I have changed my mind.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "A waste of time.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Between a rock and a hard place",
+          "answers": [
+            {
+              "ask": "Can you heal my wounds?",
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I suppose I can lend my hands of healing to an outsider that has aided us.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "With your wounds sealed shut, you may let me be.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "day": {
     "parts": [
       {

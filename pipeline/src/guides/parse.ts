@@ -84,7 +84,7 @@ export interface Guide {
 const GLANCE = "At a glance";
 const ENDINGS = "Endings";
 /** What a list can hold. */
-const LISTS: ReadonlySet<string> = new Set(["Achievements", "Words", "Enchantments"]);
+const LISTS: ReadonlySet<string> = new Set(["Achievements", "Words", "Enchantments", "Moments"]);
 const LIST = "a list";
 const WAY = "Way";
 const PROBLEMS = "If something goes wrong";

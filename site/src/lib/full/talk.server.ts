@@ -16,7 +16,7 @@ import { factions, people, words } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { pageNamed, wordUrl } from "./glossary.server.ts";
 import { itemUrl } from "./itemlinks.server.ts";
-import { linked, type Named, type Piece } from "./links.ts";
+import { linked, type Named, type Piece, typeset } from "./links.ts";
 import type { LoreLink } from "./lore.ts";
 import { loreSaid } from "./lore.server.ts";
 import { onlyFirst, onlyPlaces, peopleNamed, questNamed } from "./named.server.ts";
@@ -64,7 +64,7 @@ function viewOf(
   const anew = () => new Set([home]);
   const said = ({ speaker, parts }: TalkLine, seen: Set<string>): TalkSpeech => ({
     speaker,
-    parts: parts.map(({ text, isAct }) => ({ pieces: onlyFirst(linked(text, named).map(asPerson), seen), isAct })), // prettier-ignore
+    parts: parts.map(({ text, isAct }) => ({ pieces: typeset(onlyFirst(linked(text, named).map(asPerson), seen)), isAct })), // prettier-ignore
   });
   const cases = (all: readonly TalkCase[], seen: Set<string>): TalkCaseView[] =>
     all.map(({ when, beats }) => ({ when, beats: beatsOf(beats, seen) }));

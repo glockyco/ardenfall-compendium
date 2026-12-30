@@ -1,6 +1,7 @@
 # Why are bone charms forbidden?
 
 <!-- picture: people/bone-charmer -->
+<!-- focus: 59 -->
 <!-- search: bone charmer charms carve carving magic law ban illegal ancestors grave spirit protection act -->
 <!-- shown: places/yanaki-graveyard, places/bone-charmer-cave, factions/arakasha-otsoboro -->
 

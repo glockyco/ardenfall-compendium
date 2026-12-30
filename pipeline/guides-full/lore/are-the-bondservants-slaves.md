@@ -1,6 +1,7 @@
 # Are the bondservants slaves?
 
 <!-- picture: people/bone-charmer-bondservant -->
+<!-- focus: 52 -->
 <!-- search: slavery slave bondservant bone charmer plantation work hakiya arakasha labor -->
 <!-- shown: places/hakiya-wazumo-plantation, places/kawasi-plantation, factions/arakasha-otsoboro -->
 

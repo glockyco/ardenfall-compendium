@@ -4,14 +4,14 @@ A Bone Charmer wants the horn of a dead wind beast, but a scholar is guarding th
 
 ## At a glance
 
-- Quest giver: a Bone Charmer southwest of the Tsubaki Hold of Administrative Enforcement <!-- page: Southwest of Tsubaki Hold of Administrative Enforcement -->
+- Quest giver: a Bone Charmer southwest of the Tsubaki Hold of Administrative Enforcement <!-- page: Southwest of the Tsubaki Hold of Administrative Enforcement -->
 - Good to have: Speech 45 or Strength 11 <!-- talk 6971 #39: Speech 45 --> <!-- talk 6971 #39: Strength 11 -->
 
-**You get:** Bone Ring of Arcane Resistance, 50 XP and +50 reputation with the Bone Charmer. <!-- page: +50 reputation with Bone Charmer --> <!-- page: Bone Ring of Arcane Resistance --> <!-- page: 50 XP -->
+**You get:** a Bone Ring of Arcane Resistance, 50 XP and +50 reputation with the Bone Charmer. <!-- page: +50 reputation with Bone Charmer --> <!-- page: Bone Ring of Arcane Resistance --> <!-- page: 50 XP -->
 
 ## Way
 
-1. **Ask the Bone Charmer about the horn.** He mentions it when you ask him what he is doing out here. <!-- talk 2e6c.5456 #17: What are you doing out here? --> <!-- talk 2e6c.5456 #1: You mentioned a horn? --> You find him southwest of the Tsubaki Hold of Administrative Enforcement. <!-- page: Southwest of Tsubaki Hold of Administrative Enforcement -->
+1. **Ask the Bone Charmer about the horn.** He mentions it when you ask him what he is doing out here. <!-- talk 2e6c.5456 #17: What are you doing out here? --> <!-- talk 2e6c.5456 #1: You mentioned a horn? --> You find him southwest of the Tsubaki Hold of Administrative Enforcement. <!-- page: Southwest of the Tsubaki Hold of Administrative Enforcement -->
 2. **Get the horn at the Wind Beast Remains.** Ask the House of Wisdom Antiquarian what he is doing. <!-- talk 6971 #40: What are you doing? --> <!-- page: Wind Beast Remains --> You can get the horn in any of these ways: <!-- page: You can also steal the Wind Beast's Horn, but House of Wisdom Antiquarian attacks you if he catches you. --> <!-- picture: people/house-of-wisdom-antiquarian --> <!-- at: people/house-of-wisdom-antiquarian -->
    - **Talk him out of it:** you need Speech 45. <!-- talk 6971 #39: Speech 45 -->
    - **Scare him:** you need Strength 11. <!-- talk 6971 #39: Strength 11 -->

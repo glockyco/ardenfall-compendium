@@ -1,3 +1,4 @@
+import { Wording } from "../../src/publish/wording.ts";
 import { describe, expect, test } from "bun:test";
 import type { Snapshot } from "../../../contract/generated/snapshot.ts";
 import type { SourceKind } from "../../src/publish/document.ts";
@@ -97,7 +98,7 @@ describe("the easiest way", () => {
         containers: [container("c", { lootLists: rolls(2) })],
       },
       "lying",
-      "You can find it in Westford, but taking it is theft.",
+      "You can find it in Westford, but taking it is stealing.",
     ],
     [
       "a good chance in a shop before next to none for free",
@@ -127,7 +128,7 @@ describe("the easiest way", () => {
         containers: [container("sky", { items: [count(CUP)], position: { ...at(80), y: 60 } })],
       },
       "lying",
-      "You can find it in Westford, but taking it is theft.",
+      "You can find it in Westford, but taking it is stealing.",
     ],
     [
       "a bought thing before a stolen one",
@@ -228,14 +229,14 @@ describe("the first sentence of an item", () => {
     const chest = container("c", { name: "Chest", items: [count(CUP)] });
     expect(sentence({ containers: [chest] })).toBe("It is in a chest in Westford.");
     expect(sentence({ containers: [{ ...chest, lock: lock() }] })).toBe(
-      "It is in a locked chest in Westford. The chest opens with a lockpick (Hard).",
+      "It is in a locked chest in Westford. You need a lockpick (Hard).",
     );
   });
 
   test("gives the chance of all equal barrels together", () => {
     const containers = ["a", "b"].map((id) => container(id, { lootLists: rolls(5) }));
     expect(sentence({ lootLists: [oneIn(5)], containers })).toBe(
-      "There is a 36% chance to find it in one of the 2 barrels in Westford.",
+      "There is a 36% chance to find it in the 2 barrels in Westford.",
     );
   });
 
@@ -266,11 +267,11 @@ describe("the first sentence of an item", () => {
       carries: [{ item: CUP, count: 1, durability: null }],
     });
     expect(sentence({ people: [holder("a", "Ann")] })).toBe(
-      "Ann in Westford carries it and can be pickpocketed.",
+      "You can pickpocket it from Ann in Westford.",
     );
     // Several people of one name are not one person.
     expect(sentence({ people: [holder("a", "Villager"), holder("b", "Villager")] })).toBe(
-      "A Villager in Westford carries it and can be pickpocketed.",
+      "You can pickpocket it from a Villager in Westford.",
     );
   });
 
@@ -300,9 +301,9 @@ describe("the first sentence of an item", () => {
       build: { productName, gameVersion, gameAssemblySha256 },
       fingerprint: playFingerprint(loaded, "placedItem", thing, front),
     };
-    const published = publishItems(loaded, fitPlays(loaded, [record]));
+    const published = publishItems(loaded, fitPlays(loaded, [record]), new Wording(new Map()));
     expect(page(published, "tin-cup").easiest?.text).toBe(
-      "You can find it in Westford behind a locked door, but taking it is theft. You need the Brass Key or a lockpick (Hard).",
+      "You can find it in Westford behind a locked door (Hard), but taking it is stealing. The Brass Key opens it too.",
     );
   });
 

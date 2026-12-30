@@ -100,6 +100,7 @@ class LoreChecker {
           settings.get("description") ?? intro?.text ?? `${first.name}: "${first.quote}"`,
         search: settings.get("search") ?? "",
         picture: settings.get("picture")!,
+        focus: this.#try(at, 1, () => focusOf(settings.get("focus"))) ?? null,
         pages: pages.map((page) => `/${page}`),
         ...this.#answers(at, read),
         spoilers,
@@ -228,6 +229,14 @@ class LoreChecker {
       questions: [...questions],
     };
   }
+}
+
+/** From 0 for the upper edge to 100 for the lower one. */
+function focusOf(written: string | undefined): number | null {
+  if (written === undefined) return null;
+  const focus = Number(written);
+  if (!(focus >= 0 && focus <= 100)) throw new Error(`"${written}" is no focus from 0 to 100`);
+  return focus;
 }
 
 const textsIn = (value: unknown): string[] =>
