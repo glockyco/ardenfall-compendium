@@ -1,0 +1,92 @@
+<script lang="ts">
+  import type { Greeting } from "./glossary.server.ts";
+
+  /** A whole line of words that the site explains, each with what it means, and who says it. */
+  const { greeting }: { greeting: Greeting } = $props();
+  /** The comma or the full stop that belongs to a word of the greeting. */
+  const after = (at: number) => {
+    const next = greeting.words[at + 1];
+    return next && !next.href ? next.text.trimEnd() : "";
+  };
+</script>
+
+<div class="greeting">
+  {#if greeting.figure}
+    <div class="figure sun">
+      <img
+        src={greeting.figure.src}
+        srcset={greeting.figure.srcset}
+        sizes="(max-width: 40rem) 8rem, 15rem"
+        alt=""
+      />
+    </div>
+  {/if}
+  <div>
+    <blockquote>
+      {#each greeting.words as { text, meaning, href }, at (at)}
+        {#if href}<a {href}>{text}{after(at)}<small>{meaning}</small></a>{/if}
+      {/each}
+    </blockquote>
+    <p class="by"><a href={greeting.by.href}>{greeting.by.name}</a></p>
+  </div>
+</div>
+
+<style>
+  .greeting {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin: 0;
+  }
+  .figure {
+    --sun: var(--sun-person);
+    position: relative;
+    flex: none;
+    width: clamp(8rem, 20vw, 15rem);
+    aspect-ratio: 1 / 1.1;
+    overflow: hidden;
+    border-radius: 0 0 999px 999px;
+  }
+  .figure::before {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+  }
+  .figure img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    scale: 1.1;
+    transform-origin: 50% 100%;
+  }
+  /* Each word stands above what it means, as in a textbook. */
+  .greeting blockquote {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin: 0;
+  }
+  blockquote > a {
+    color: var(--ink);
+    font: 700 var(--title-2) / 1 var(--display);
+    text-decoration: none;
+  }
+  blockquote > a:hover {
+    color: var(--beam);
+  }
+  blockquote > a small {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--tone-plant);
+    font:
+      400 var(--text-lead) / 1.2 "Alegreya Sans",
+      "Alegreya Sans Fallback",
+      sans-serif;
+  }
+  .by {
+    margin-top: var(--space-3);
+    font-size: var(--text-small);
+  }
+</style>

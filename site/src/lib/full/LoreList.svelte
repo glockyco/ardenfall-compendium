@@ -2,13 +2,15 @@
   import Head from "#lib/components/Head.svelte";
   import { titled } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
+  import type { Greeting as Line } from "./glossary.server.ts";
+  import Greeting from "./Greeting.svelte";
   import type { loreList } from "./lore.server.ts";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
   import Title from "./Title.svelte";
 
   /** The questions about the world, and the books that belong together. */
-  const { data }: { data: ReturnType<typeof loreList> } = $props();
+  const { data }: { data: ReturnType<typeof loreList> & { greeting: Line | undefined } } = $props();
   const { post } = $derived(data);
 </script>
 
@@ -46,9 +48,18 @@
       {/each}
     </ul>
   </Part>
+  {#if data.greeting}
+    <Part id="words" title="Words and languages" href="/words">
+      <Greeting greeting={data.greeting} />
+      <p class="all"><a href="/words">All words and what they mean</a></p>
+    </Part>
+  {/if}
 </Page>
 
 <style>
+  .all {
+    margin-top: var(--space-4);
+  }
   .top {
     display: grid;
     gap: var(--space-4) var(--space-5);
