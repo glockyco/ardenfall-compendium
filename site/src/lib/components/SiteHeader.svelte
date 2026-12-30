@@ -1,7 +1,15 @@
 <script lang="ts">
   import { page } from "$app/state";
   import { isDemo } from "#lib/build.ts";
-  import { aboutPath, discordUrl, demoUrl, gameUrl, siteName, supportUrl } from "#lib/site.ts";
+  import {
+    aboutPath,
+    discordUrl,
+    demoUrl,
+    gameUrl,
+    rulesRoute,
+    siteName,
+    supportUrl,
+  } from "#lib/site.ts";
   import Search from "#lib/full/Search.svelte";
   import type { MenuEntry } from "../menu.ts";
   import Mark from "./Mark.svelte";
@@ -44,6 +52,13 @@
   );
   const holds = (entries: readonly { href: string }[]) => entries.some(({ href }) => href === here);
 
+  /** What the search offers before a reader types, the parts that most of them look for. */
+  const WAYS = ["/places", "/people", "/creatures", "/items", "/spells", rulesRoute];
+  const ways = $derived([
+    ...first,
+    ...WAYS.flatMap((href) => groups.flatMap(({ entries }) => entries.filter((entry) => entry.href === href))), // prettier-ignore
+  ].slice(0, 8).map((entry) => (entry.href === "/items" ? { ...entry, name: "Items" } : entry))); // prettier-ignore
+
   let nav: HTMLElement;
   const open = () => nav.querySelectorAll<HTMLDetailsElement>("details[open]");
   function onkeydown(event: KeyboardEvent) {
@@ -60,9 +75,9 @@
 
 <svelte:window onpointerdown={(event) => left(event.target)} />
 
-{#snippet tiles(entries: MenuEntry[], sizes: string)}
+{#snippet tiles(entries: MenuEntry[], sizes: string, isBand = false)}
   {#each entries as entry (entry.href)}
-    <li><MenuTile {entry} isHere={entry.href === here} {sizes} /></li>
+    <li><MenuTile {entry} isHere={entry.href === here} {sizes} {isBand} /></li>
   {/each}
 {/snippet}
 
@@ -148,7 +163,9 @@
             />
           {:else}
             {#if id !== "world"}<h2>{name}</h2>{/if}
-            <ul class="bands" class:pairs={id === "world"}>{@render tiles(entries, "60vw")}</ul>
+            <ul class="bands" class:pairs={id === "world"}>
+              {@render tiles(entries, "60vw", true)}
+            </ul>
             {#if id === "world"}{@render places("45vw")}{/if}
           {/if}
         {/each}
@@ -158,7 +175,7 @@
         </ul>
       </div>
     </details>
-    <Search />
+    <Search {ways} />
     {#each links as link (link.href)}
       <a class="icon" href={link.href} aria-label={link.name} title={link.name}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={link.icon} /></svg>
@@ -482,24 +499,6 @@
     gap: var(--space-0);
     --symbols-at: 50cqh;
   }
-  .bands :global(.tile) {
-    align-items: center;
-  }
-  .bands :global(.tile b) {
-    width: 58%;
-    padding: 0 var(--space-3);
-    background: none;
-  }
-  .bands :global(.art) {
-    left: 38%;
-  }
-  .bands :global(.tile::before) {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(90deg, #2b1116 38%, transparent 62%);
-  }
   /* With the regions below them, the pages of the world take no more room than one below the other. */
   .pairs {
     grid-template-columns: 1fr 1fr;
@@ -508,9 +507,6 @@
   /* Without a neighbour, a page takes the whole line. */
   .pairs > :global(:last-child:nth-child(odd)) {
     grid-column: 1 / -1;
-  }
-  .pairs :global(.tile b) {
-    padding-right: 0;
   }
   .narrow .regions {
     grid-template-columns: repeat(3, minmax(0, 1fr));
