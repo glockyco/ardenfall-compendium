@@ -116,6 +116,18 @@
       <p><a href={data.faction.href}>Your reputation in {data.faction.name}</a></p>
     {/if}
   </Opening>
+  {#if data.entrance}
+    <img
+      class="entrance"
+      src={data.entrance.src}
+      srcset={data.entrance.srcset}
+      sizes="(max-width: 62rem) 100vw, 36rem"
+      width={data.entrance.width}
+      height={data.entrance.height}
+      alt="The entrance of {data.name} from outside"
+      loading="lazy"
+    />
+  {/if}
 {/snippet}
 {#snippet below()}
   {@render lists(data.below)}
@@ -135,7 +147,8 @@
   above={(data.opening.length > 0 && !data.isListed) ||
   data.unconfirmed ||
   data.closed.length > 0 ||
-  data.faction
+  data.faction ||
+  data.entrance
     ? above
     : undefined}
   map={hasMap ? placeMap : undefined}
@@ -161,5 +174,12 @@
 <style>
   .title {
     padding: var(--space-4) var(--sides) 0;
+  }
+  .entrance {
+    display: block;
+    width: min(100%, 36rem);
+    height: auto;
+    margin-top: var(--space-3);
+    clip-path: var(--chipped);
   }
 </style>
