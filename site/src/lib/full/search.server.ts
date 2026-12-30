@@ -1,6 +1,7 @@
 import type {
   CreatureDocument,
   ItemDocument,
+  PersonDocument,
   PlaceDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import { achievements, listPath } from "./achievementlinks.server.ts";
@@ -18,7 +19,11 @@ import {
   spells,
   typeOf,
   questUrl,
+  words,
 } from "./documents.server.ts";
+import { pageNamed, wordId } from "./factions.server.ts";
+import { enchantmentsPath } from "./enchantments.ts";
+import { doneBy, enchantments } from "./enchantments.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { character, demoPath, isDemo } from "#lib/build.ts";
 import { rulesRoute } from "#lib/site.ts";
@@ -36,16 +41,19 @@ import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo, viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { beforeId, CAVERN, hasIslands, ISLANDS, placeCard } from "./placeviews.server.ts";
-import { kindsWith, listUrl } from "./kinds.ts";
+import { kindsWith, listUrl, typeUrl } from "./kinds.ts";
 import { questLook } from "./questlinks.server.ts";
 import { guideOf, type WayPart, type WayText } from "./questguides.server.ts";
 import { ruleWords } from "../guide/rulewords.ts";
 import { rulesPage } from "./rulespage.server.ts";
 import { asking, type Entry, type Other, type SearchIndex, small, wordsOf } from "./search.ts";
 import {
+  described,
   early,
+  fullWords,
   itemWords,
   lists,
+  losable,
   pageWords as demoWords,
   questList,
   restWords,
@@ -57,6 +65,12 @@ import { confirmed, easiest, easiestOf, idOf, rankOf, type Source } from "./sour
 import { isTable } from "./track.ts";
 /** What players type to find a page or a part of one. The Demo has its own rules, and so its own words for them. */
 const pageWords = isDemo ? demoWords : { ...demoWords, ...ruleWords };
+/** By which players look for someone whose name they don't know: what they wear, and that they trade. */
+const seenOn = ({ carries, sells }: PersonDocument) =>
+  toldIn(
+    ...carries.filter(({ type }) => /^(?:Clothing|Mask|.+ Armor)$/.test(type)).map(({ item }) => item.name), // prettier-ignore
+    ...(sells.length > 0 ? ["merchant"] : []),
+  );
 
 /** Words that stand in every text. Nobody looks for what a page says by one of them. */
 const common = new Set("about again also and are back because but don each else even every from has have here how into isn its more most not one only other out over than that the their them then there they this too two until was what when who will with you your yourself".split(" ")); // prettier-ignore
@@ -248,7 +262,7 @@ export function searchIndex(): SearchIndex {
         someone.places.find(({ forms }) => forms.some((label) => someone.forms.some((form) => form.label === label && form.name === other)))?.place.name ?? where, // prettier-ignore
       ]),
       "",
-      someone.kind === "creature" ? attacksIn(someone) : "",
+      someone.kind === "creature" ? attacksIn(someone) : seenOn(someone),
     ]);
   }
   for (const quest of quests.values()) {
@@ -316,6 +330,10 @@ export function searchIndex(): SearchIndex {
   for (const kind of kindsWith(kinds)) {
     const words = itemWords[kind.id] ?? "";
     entries.push([listUrl(kind), kind.title, at(kinds, "List of items"), -1, "", [], words]);
+    // The list can show one of these alone, such as heavy armor.
+    if (!/^(?:weapons|armor|jewelry)$/.test(kind.id)) continue;
+    for (const type of kind.types.filter((one) => [...items.values()].some((item) => item.type === one))) // prettier-ignore
+      entries.push([typeUrl(type), type, at(kinds, "List of items"), -1, kind.title, []]); // prettier-ignore
   }
   // The guide and the page about the rules tell of the Demo.
   if (demoPath) {
@@ -341,10 +359,17 @@ export function searchIndex(): SearchIndex {
   }
   /** Whoever types the whole name of one that gives an ending away has it already or read of it. */
   const secrets = achievements.filter(({ isSecret }) => isSecret).map(({ name, address }): Other => [name, address, "", "", "", "outcome"]); // prettier-ignore
+  /** Every enchantment by its name, with what it does. */
+  const each = enchantments.map((one): Other => [one.name, one.id, doneBy(one), "enchantment"]);
   // The Demo has nobody who takes a player elsewhere or trains one.
   const isServed = [...people.values()].some(({ rides, teaches }) => rides.length + teaches.length > 0); // prettier-ignore
-  for (const { name, href, kind, words } of [...lists, ...(isDemo ? [early] : [])])
-    if ((isServed || href !== travelList) && (achievements.length > 0 || href !== listPath)) entries.push([href, name, at(kinds, kind), -1, "", href === listPath ? secrets : [], words]); // prettier-ignore
+  if (!isDemo)
+    for (const { name, others, meanings } of words)
+      // Whoever looks for a place or a faction wants its page.
+      if (pageNamed(name) === undefined)
+        entries.push([`/factions#${wordId(name)}`, name, at(kinds, "Word"), -1, meanings[0]!, [], others.join(" ")]); // prettier-ignore
+  for (const { name, href, kind, words } of [...lists, ...(isDemo ? [early] : [described, losable])])
+    if ((isServed || href !== travelList) && (achievements.length > 0 || href !== listPath)) entries.push([href, name, at(kinds, kind), -1, "", href === listPath ? secrets : href === enchantmentsPath ? each : [], words]); // prettier-ignore
   // A list of the same name stands before the rule.
   const { topics, effects: groups } = rulesPage;
   // Each effect has an address, as the notes do.
@@ -376,7 +401,10 @@ export function searchIndex(): SearchIndex {
     if (entry && isHealing && !unconfirmed && /^(?:Food|Potion)$/.test(type)) entry[6] = "heals";
     if (entry && versions.some(({ facts }) => /\bwhile Resting\b/.test(facts.description ?? ""))) entry[6] = restWords; // prettier-ignore
   }
-  for (const [url, words] of Object.entries(pageWords)) {
+  for (const [url, words] of [pageWords, isDemo ? {} : fullWords].flatMap((all) =>
+    Object.entries(all),
+  )) {
+    // prettier-ignore
     // A quest without a page of its own shares the address of whoever starts it.
     const entry = entries.find((each) => each[0] === url);
     if (entry) entry[6] = [entry[6], words].filter(Boolean).join(" ");

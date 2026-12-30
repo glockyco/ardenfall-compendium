@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { askedText } from "./character/selling.ts";
   import Icon from "./Icon.svelte";
   import type { Find } from "./itemsources.ts";
   import type { Piece } from "./links.ts";
@@ -15,6 +16,8 @@
     many?: string | null | undefined;
     /** A price or a chance, which stands on the right. */
     value?: string | null | undefined;
+    /** The values of the things that a price is for. The price of the reader's character stands in place of `value`. */
+    asks?: readonly number[] | undefined;
     unit?: string | undefined;
     /** Several things to search in the place, each with its own chance on the right. */
     finds?: readonly Find[] | undefined;
@@ -40,7 +43,8 @@
     name,
     href,
     many,
-    value,
+    value: given,
+    asks,
     unit,
     finds = [],
     lines = [],
@@ -53,6 +57,7 @@
     onPoint,
     children,
   }: Props = $props();
+  const value = $derived(asks ? askedText(asks) : given);
   /** Only then may the unit stand below its value, after the name has taken all the lines it can. */
   const isChance = $derived(unit?.startsWith("chance"));
   const isLed = $derived(mark !== undefined || look !== undefined);

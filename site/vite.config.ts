@@ -59,6 +59,7 @@ export default defineConfig({
   define: {
     __INDEXED__: JSON.stringify(release.audience === "public"),
     __DEMO__: JSON.stringify(release.game === "demo"),
+    __DESCRIBED__: JSON.stringify({ version: release.version, exported: release.exported }),
     __CHARACTER__: readFileSync(join(documents, "character.json"), "utf8"),
   },
   // The guide shows icons from here. The dev server gives out no file of a folder that it doesn't know.

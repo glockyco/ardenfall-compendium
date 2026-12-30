@@ -10,7 +10,6 @@
   import Rows from "./Rows.svelte";
   import Show from "./Show.svelte";
   import { linkOnce } from "./statlinks.ts";
-  import { UNCONFIRMED_HINT } from "./words.ts";
 
   interface Props {
     sources: VersionSources;
@@ -35,6 +34,7 @@
         href,
         many,
         value,
+        asks,
         unit,
         pocket,
         finds,
@@ -60,6 +60,7 @@
         {name}
         {href}
         {many}
+        {asks}
         value={value ?? (pocket ? pocketOdds(pocket) : undefined)}
         unit={value === undefined && pocket ? "chance to pickpocket" : unit}
         {finds}
@@ -105,7 +106,7 @@
   <More
     count={sources.unsure.rows.length}
     title="{sources.unsure.rows.length} unconfirmed"
-    hint={UNCONFIRMED_HINT}
+    isUnconfirmed
   >
     {@render above(sources.unsure.notes)}
     {@render list(sources.unsure.rows)}

@@ -54,7 +54,7 @@ export const partly: readonly string[] = [rulesRoute, "/character", "/factions"]
 const without: readonly [path: RegExp, reason: string][] = [
   [/^\/$/, "Home is no thing"],
   [/^\/(?:about|demo-guide|map)$/, "It is a page to read or to use, and its name says which"],
-  [/^\/(?:items(?:\/kinds\/[^/]+)?|spells|creatures|people|places|quests|achievements)$/, "It is a list, and its name says of what"], // prettier-ignore
+  [/^\/(?:items(?:\/kinds\/[^/]+|\/enchantments)?|spells|creatures|people|places|quests|achievements)$/, "It is a list, and its name says of what"], // prettier-ignore
   [/^\/photos\//, "It is a film to play"],
   [/^\/(?:character|factions|game-mechanics)$/, "Only its parts are things"],
 ];

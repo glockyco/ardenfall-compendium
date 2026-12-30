@@ -16,9 +16,12 @@ import {
   quests,
   standings,
   questUrl,
+  words,
 } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
+import { piecesOf } from "./guidetext.server.ts";
 import { linked, type Piece } from "./links.ts";
+import { slug } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
 import type { Look, Photo } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
@@ -63,6 +66,16 @@ const facesOf = (all: readonly CastLink[]): Face[] =>
     const picture = faceOf(person.kind, person.address);
     return href ? [{ name: person.name, href, ...(picture ? { picture } : {}) }] : [];
   });
+
+/** Where the words that the game explains stand. */
+export const wordsPath = "/factions#words";
+export const wordId = (name: string) => `word-${slug(name)}`;
+/** The page of a place or a faction with this name. */
+export function pageNamed(name: string): string | undefined {
+  const place = [...placeDocuments.values()].find((one) => one.name === name && one.addition === null); // prettier-ignore
+  const faction = [...factions.values()].find((one) => one.name === name);
+  return place ? `/places/${place.address}` : faction && factionUrl(faction.address);
+}
 
 const number = (amount: number) => Math.abs(amount).toLocaleString("en-US");
 const signed = (amount: number) => `${amount > 0 ? "+" : "-"}${number(amount)}`;
@@ -328,6 +341,29 @@ export function reachOf({ raises }: FactionDocument): string {
     : `${first} After that, use the ${repeated.object} ${and(times)}.`;
 }
 
+/** What a written text says of them, each sentence with whoever says it in the game. */
+const aboutOf = ({ about }: FactionDocument): { text: Piece[]; by: Piece[] }[] =>
+  about.map(({ text, people: tellers, books, isWord }) => {
+    const by = [
+      ...facesOf(tellers).map(({ name, href }) => ({ text: name, href })),
+      ...books.map(({ name, address }) => ({ text: name, href: `/items/${address}` })),
+      ...(isWord ? [{ text: "the game's own dictionary", href: wordsPath }] : []),
+    ];
+    return { text: piecesOf(text), by: by.flatMap((one, at) => (at === 0 ? [one] : [{ text: ", " }, one])) }; // prettier-ignore
+  });
+/** Every book and item that a player can get and whose own text names them. */
+function namedBy({ name }: FactionDocument): Piece[] {
+  // "Tsubaki" for "Tsubaki Otsoboro", because nobody writes the whole name.
+  const word = new RegExp(`(?<!\\p{L})${name.split(" ")[0]}(?!\\p{L})`, "u");
+  const found = [...items.values()].filter(
+    ({ unconfirmed, versions }) =>
+    unconfirmed === null && versions.some(({ facts }) => [facts.description ?? "", ...(facts.book?.pages ?? [])].some((text) => word.test(text))), // prettier-ignore
+  );
+  return found
+    .toSorted((a, b) => Number(b.type === "Book") - Number(a.type === "Book") || a.name.localeCompare(b.name, "en")) // prettier-ignore
+    .flatMap(({ name: title, address }, at) => [...(at === 0 ? [] : [{ text: ", " }]), { text: title, href: `/items/${address}` }]); // prettier-ignore
+}
+
 /** `choices` is what a quest says whose points depend on how it goes. */
 export function factionAt(address: string, choices: string) {
   const faction = factions.get(address);
@@ -344,6 +380,8 @@ export function factionAt(address: string, choices: string) {
       ...(homes.length === 0 ? [] : linked(` in ${and(homes.map((home) => home.name))}`, homes)),
     ],
     ...(scene ? { scene } : {}),
+    about: aboutOf(faction),
+    namedBy: namedBy(faction),
     gains: stepsOf(gains, true),
     losses: stepsOf(losses, false),
     merchants: facesOf(traders),
@@ -381,6 +419,16 @@ export const factionList = (merchants: readonly Face[]) => ({
   /** Whether anyone does something only for those whom a faction likes. */
   hasFriends: [...factions.values()].some(({ gains }) => gains.length > 0),
   start: standings.steps.find(({ edge }) => edge === 0)!.name,
+  /** The words that the game explains, each with the page of what bears the name. */
+  words: words.map(({ name, others, meanings, language }) => ({
+    id: wordId(name),
+    name,
+    // A place comes before the people who live there.
+    href: pageNamed(name),
+    others,
+    meaning: meanings.join(" "),
+    language,
+  })),
   // Those that change most stand first.
   clothes: clothesOf(standings.worn.toSorted((a, b) => Math.abs(b.amount) - Math.abs(a.amount))),
 });

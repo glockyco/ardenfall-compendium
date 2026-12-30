@@ -1,8 +1,9 @@
 <script lang="ts">
   import { page } from "$app/state";
   import type { Piece } from "./links.ts";
+  import { askedText } from "./character/selling.ts";
   import { kept } from "./words.ts";
-  import { firstInPart, withStats } from "./statlinks.ts";
+  import { firstInPart, withDoubt, withStats } from "./statlinks.ts";
 
   interface Props {
     pieces: readonly Piece[];
@@ -12,10 +13,12 @@
   /** A text with links in it, also to the attributes and skills that it names. A page never links to itself. */
   const { pieces, isRow = false }: Props = $props();
   const isFirst = firstInPart();
+  const isLinked = (href: string) => href !== page.url.pathname && (isRow || isFirst(href));
   const shown = $derived(
-    withStats(pieces, (href) => href !== page.url.pathname && (isRow || isFirst(href))).map(
-      (piece) => ({ ...piece, text: kept(piece.text) }),
-    ),
+    withStats(withDoubt(pieces, isLinked), isLinked).map((piece) => ({
+      ...piece,
+      text: kept(piece.asks ? askedText(piece.asks) : piece.text),
+    })),
   );
 </script>
 

@@ -258,6 +258,11 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
           text: `You can't block every attack. The page of a creature says which ones you have to dodge. Every dodge costs ${moving.dodgeStamina} Stamina.`,
         },
         {
+          id: "damage-kinds",
+          title: "Kinds of damage",
+          text: "The page of a creature says to which damage it is weak or resistant. Only the damage of spells counts as Magic. A hit with an enchanted weapon doesn't. An element such as Fire counts no matter whether a spell or an enchantment deals it.",
+        },
+        {
           id: "stagger",
           title: "Staggering",
           text: `Once your hits have taken ${stagger.health}% of an enemy's full health, your next heavy attack or arrow stuns it for ${stagger.seconds} seconds. After that, the count starts again.`,
@@ -319,7 +324,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
       id: "enchantments",
       title: "Enchantments",
       advice: "You can't enchant items yourself.",
-      lead: "You buy or find weapons, armor and jewelry that are already enchanted, such as a dagger that also poisons. The page of an item lists all of its enchanted versions. An enchantment gets stronger with the skill and the attribute of its item.",
+      lead: "You buy or find weapons, armor and jewelry that are already enchanted, such as a dagger that also poisons. The page of an item lists all of its enchanted versions, and the list of enchantments says what each one does. An enchantment gets stronger with the skill and the attribute of its item.",
       notes: [],
     },
     {

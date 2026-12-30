@@ -53,6 +53,25 @@
     </p>
     <ChangeRows changes={data.clothes} />
   </Part>
+  {#if data.words.length > 0}
+    <Part id="words" title="Words of Ardenfall">
+      <p>The game explains these words when you point at them in a conversation.</p>
+      <dl>
+        {#each data.words as { id, name, href, others, meaning, language } (id)}
+          <div {id}>
+            <dt>
+              {#if href}<a {href}>{name}</a>{:else}{name}{/if}
+              {#if language}<small>{language}</small>{/if}
+            </dt>
+            <dd>
+              {meaning}
+              {#if others.length > 0}<small>Also: {others.join(", ")}</small>{/if}
+            </dd>
+          </div>
+        {/each}
+      </dl>
+    </Part>
+  {/if}
 </Page>
 
 <style>
@@ -61,6 +80,27 @@
   }
   p {
     max-width: 46rem;
+  }
+  dl {
+    columns: 22rem;
+    column-gap: var(--space-5);
+    margin-top: var(--space-3);
+  }
+  dl > div {
+    break-inside: avoid;
+    padding-bottom: var(--space-3);
+  }
+  dt {
+    font-weight: 800;
+  }
+  dd {
+    margin: 0;
+  }
+  small {
+    display: block;
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+    font-weight: 400;
   }
   p + :global(div) {
     max-width: 46rem;

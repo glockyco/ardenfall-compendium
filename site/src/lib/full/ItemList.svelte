@@ -179,7 +179,7 @@
   {#if changed}<button type="button" class="link" onclick={clear}>Clear filters</button>{/if}
 </p>
 
-{#if stats.length > 0}<YourCharacter {stats} />{/if}
+{#if stats.length > 0}<YourCharacter {stats} isAskedAnew />{/if}
 {#if shown.length > 0}
   <div class="rows">
     <Table

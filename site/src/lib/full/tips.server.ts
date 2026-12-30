@@ -24,11 +24,14 @@ import {
   quests,
   spells,
   typeOf,
+  words,
 } from "./documents.server.ts";
+import { enchantmentsPath } from "./enchantments.ts";
+import { doneBy, enchantments } from "./enchantments.server.ts";
 import type { Fact } from "./facts.ts";
 import { aboutVersions } from "./itemabout.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
-import { effectsOf } from "./factions.server.ts";
+import { effectsOf, wordId } from "./factions.server.ts";
 import { kindOf } from "./kinds.ts";
 import { type Piece, textOf } from "./links.ts";
 import { noteOf } from "./lists.server.ts";
@@ -332,6 +335,13 @@ function ruleTips(): Tips {
   ]);
 }
 
+const plainTip = (name: string, kind: string, line: string): TipData => ({ of: "words", name, kind, lines: [line], facts: [] }); // prettier-ignore
+const enchantmentTips = (): Tips =>
+  Object.fromEntries(enchantments.map((one) => [one.id, plainTip(one.name, "Enchantment", doneBy(one))])); // prettier-ignore
+/** The words that the game explains, all of them parts of one page. */
+const wordTips = (): Tips =>
+  Object.fromEntries(words.map(({ name, meanings }) => [wordId(name), plainTip(name, "Word", meanings.join(" "))])); // prettier-ignore
+
 const statTip = (stat: (typeof character.stats)[number]): TipData => ({
   of: "stat",
   id: stat.id,
@@ -356,7 +366,8 @@ const pages: ReadonlyMap<string, () => Tips> = new Map<string, () => Tips>([
   ),
   ["character", creationTips],
   // The page of all factions is in `partly`, so it always has a file.
-  ["factions", () => ({})],
+  ["factions", wordTips],
+  [enchantmentsPath.slice(1), enchantmentTips],
   ...[...factions.keys()].map((address) => [factionUrl(address).slice(1), () => ({ "": factionTip(address) })] as const), // prettier-ignore
   [rulesRoute.slice(1), ruleTips],
 ]);

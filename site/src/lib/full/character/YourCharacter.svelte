@@ -15,12 +15,14 @@
     /** How the numbers go on with the skill, which is one of the stats. */
     steps?:
       { skill: string; title: string; table: SkillTable; note?: string | undefined } | undefined;
+    /** Whether the prices that merchants ask stay those of a new character, as in a list. */
+    isAskedAnew?: boolean;
   }
   /**
    * For whom the numbers of the page are. It opens the sliders that change them on the whole site, and shows beside
    * them how the numbers go on.
    */
-  const { stats, steps }: Props = $props();
+  const { stats, steps, isAskedAnew = false }: Props = $props();
   let isReady = $state(false);
   let isOpen = $state(false);
   const uid = $props.id();
@@ -29,7 +31,9 @@
     isReady = true;
   });
   const whom = $derived([{ text: and(stats.map((id) => `${statAt(id).name} ${valueOf(id)}`)) }]);
-  const asked = $derived(stats.some((id) => tradeStats.includes(id)) ? askedNote() : null);
+  const asked = $derived(
+    isAskedAnew && stats.some((id) => tradeStats.includes(id)) ? askedNote() : null,
+  );
   const skill = $derived(stats.map(statAt).find(({ startAsMajor }) => startAsMajor !== null));
 </script>
 

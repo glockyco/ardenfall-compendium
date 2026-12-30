@@ -6,13 +6,15 @@ import keys from "../assets/keys.svg?no-inline";
 import { ruleEffects } from "../guide/ruleeffects.ts";
 import { type RuleFacts, type RuleId, ruleTopics } from "../guide/rules.ts";
 import type { Bar } from "./bars.ts";
+import { benches, benchUrl } from "./benches.server.ts";
+import { enchantmentsPath } from "./enchantments.ts";
 import { castUrl, isSure, lookOf } from "./cast.server.ts";
 import { basics, creation, itemAt, items, people, placeDocuments, spells, states, titleOf } from "./documents.server.ts"; // prettier-ignore
 import { withIcons } from "./effects.server.ts";
 import { factionList } from "./factions.server.ts";
 import { itemUrl } from "./itemlinks.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
-import { linked, type Named, type Piece } from "./links.ts";
+import { joined, linked, type Named, type Piece } from "./links.ts";
 import { conditionText, peopleNamed } from "./named.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf } from "./photos.ts";
@@ -24,7 +26,7 @@ import { isUnconfirmed, levelsOf, money } from "./sources.ts";
 import { ruleUrl } from "./statlinks.ts";
 import type { TableRow } from "./table.ts";
 import { type Emblem, shownTopics } from "./topics.server.ts";
-import { and } from "./words.ts";
+import { and, atPlace } from "./words.ts";
 
 // The page "Game Mechanics" of the full game. `mechanics.server.ts` builds that of the Demo.
 
@@ -330,25 +332,23 @@ const benchTable = () => ({
   groups: [
     {
       id: "benches",
-      rows: [...Map.groupBy(n.brewing.stations, ({ place }) => place.address)].map(
-        ([address, all]) => {
-          const { name } = all[0]!.place;
-          const found = all
-            .toSorted((a, b) => a.name.localeCompare(b.name, "en"))
-            .flatMap(({ name: bench, spot }, at): Piece[] => [
-              ...(at === 0 ? [] : [{ text: ", " }]),
-              {
-                text: bench,
-                href: spot.map === "world" ? `/map?at=${Math.round(spot.x)},${Math.round(spot.z)},1.5` : `/map?inside=${address}`, // prettier-ignore
-              },
-            ]);
-          const asks = [...new Map(all.flatMap(({ conditions }) => conditions.map((one) => [one.text, one] as const))).values()]; // prettier-ignore
-          return row(name, [{ text: found }], {
-            href: placePath(all[0]!.place),
-            ...(asks.length > 0 ? { line: sentences(...asks.map((one) => ended(conditionText(one, one.text)))) } : {}), // prettier-ignore
-          });
-        },
-      ),
+      rows: [...Map.groupBy(benches, ({ place }) => place.address)].map(([, all]) => {
+        const { name } = all[0]!.place;
+        const there = all
+          .toSorted((a, b) => a.name.localeCompare(b.name, "en"))
+          .flatMap((found, at): Piece[] => [
+            ...(at === 0 ? [] : [{ text: ", " }]),
+            {
+              text: found.name,
+              href: benchUrl(found),
+            },
+          ]);
+        const asks = [...new Map(all.flatMap(({ conditions }) => conditions.map((one) => [one.text, one] as const))).values()]; // prettier-ignore
+        return row(name, [{ text: there }], {
+          href: placePath(all[0]!.place),
+          ...(asks.length > 0 ? { line: sentences(...asks.map((one) => ended(conditionText(one, one.text)))) } : {}), // prettier-ignore
+        });
+      }),
     },
   ],
 });
@@ -359,34 +359,37 @@ const rideTable = () => ({
   groups: [
     {
       id: "rides",
-      rows: [...people.values()].flatMap((person) => {
-        const rides = person.rides.filter(({ unconfirmed }) => !unconfirmed);
-        if (rides.length === 0) return [];
-        const home = homeOf(person);
-        const asks = new Map(rides.flatMap(({ conditions }) => conditions.map((one) => [one.text, one] as const))); // prettier-ignore
-        const to = rides.map(({ to: place, price }) => ({ text: `${place.name} for ${count(sure(price, `what ${person.name} asks for a ride`))} ${money}`, named: { name: place.name, href: placePath(place) } })); // prettier-ignore
-        return [
-          row(
-            person.name,
-            [
-              {
-                text: linked(
-                  and(to.map(({ text }) => text)),
-                  to.map(({ named }) => named),
-                ),
-              },
-            ],
-            {
-              id: `ride-${person.address}`,
-              href: castUrl(person),
-              look: faceOf(person),
-              line: sentences(
-                ...(home[0] ? [linked(home[0].name, home)] : []),
-                ...[...asks.values()].map((one) => ended(conditionText(one, one.text))),
-              ),
-            },
+      // From the pages of the places, because a traveler without a name of their own has no page. A ride stands on the
+      // pages of both ends.
+      rows: [
+        ...Map.groupBy(
+          [...placeDocuments.values()].flatMap((place) =>
+            place.rides.filter(
+              ({ from, unconfirmed }) => from.address === place.address && !unconfirmed,
+            ),
           ),
-        ];
+          ({ who, from }) => `${who} ${from.address}`,
+        ).values(),
+      ].map((rides) => {
+        // prettier-ignore
+        const [{ who, page, from }] = rides as [(typeof rides)[number]];
+        const start = sure(placeDocuments.get(from.address), `where ${who} waits`);
+        const home = [{ name: titleOf(start), href: placePath(from) }];
+        const asks = new Map(rides.flatMap(({ conditions }) => conditions.map((one) => [one.text, one] as const))); // prettier-ignore
+        const to = rides.map(({ to: place, price, arrival }): Piece[] => [
+          { text: place.name, href: placePath(place) },
+          { text: ` for ${count(sure(price, `what ${who} asks for a ride`))} ${money}${arrival ? ", to a spot " : ""}` }, // prettier-ignore
+          ...(arrival ? linked(atPlace(arrival.name), [{ name: atPlace(arrival.name).replace(/^in /, ""), href: placePath(arrival) }]) : []), // prettier-ignore
+        ]);
+        const person = people.get(page?.address ?? "");
+        return row(who, [{ text: joined(to).concat({ text: "." }) }], {
+          id: `ride-${person?.address ?? slug(`${who} ${from.address}`)}`,
+          ...(person ? { href: castUrl(person), look: faceOf(person) } : { look: "" }),
+          line: sentences(
+            linked(home[0]!.name, home),
+            ...[...asks.values()].map((one) => ended(conditionText(one, one.text))),
+          ),
+        });
       }),
     },
   ],
@@ -445,6 +448,7 @@ function links(said: RuleFacts): Record<string, string> {
       .filter(({ id }) => id === "recipes")
       .map((kind) => ["recipe", listUrl(kind)] as const),
     ["Overburdened", ruleUrl("overburdened")],
+    ["list of enchantments", enchantmentsPath],
   ]);
 }
 

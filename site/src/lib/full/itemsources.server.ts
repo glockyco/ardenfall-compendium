@@ -15,6 +15,7 @@ import { insideOf } from "./houses.server.ts";
 import { castUrl, faceOf, whoOf } from "./cast.server.ts";
 import { spotsAt } from "./insides.server.ts";
 import type { SourceRow } from "./itemsources.ts";
+import { valueBehind } from "./values.server.ts";
 import { joined, linked, type Piece } from "./links.ts";
 import type { RowSpot } from "./rows.ts";
 import {
@@ -166,6 +167,7 @@ export function rowOf(
         ? { many: `${count}` }
         : {}),
     ...(value ? { value } : {}),
+    ...valueBehind(source),
     ...(unit ? { unit } : {}),
     // A row that is named after what holds it doesn't repeat it.
     ...(what && (someone || place) ? { what } : {}),

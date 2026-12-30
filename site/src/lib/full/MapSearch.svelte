@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
   import Icon from "./Icon.svelte";
   import KindIcon from "./KindIcon.svelte";
+  import { enchantmentsPath } from "./enchantments.ts";
   import type { Wish } from "./mapaddress.ts";
   import { kinds, marksOf, slug, type Inside, type Mark } from "./marks.ts";
   import { spotName } from "./words.ts";
@@ -56,7 +57,7 @@
     if (!index) return undefined;
     const types = [...index.kinds, ...kinds.map(({ one }) => one), REGION];
     // A list of items has no marks of its own.
-    const items = index.entries.filter(([url]) => /^\/items\/[^/]+$/.test(url ?? ""));
+    const items = index.entries.filter(([url]) => /^\/items\/[^/]+$/.test(url ?? "") && url !== enchantmentsPath); // prettier-ignore
     const pages = new Map(index.entries.map((entry) => [entry[0], entry]));
     /** The search of the item shows these, with every other way to get it. */
     const isItem = ({ row }: Mark) => /^(?:finds|plants)$/.test(row.kind) && pages.has(row.href ?? null); // prettier-ignore

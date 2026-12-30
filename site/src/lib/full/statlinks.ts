@@ -1,6 +1,6 @@
 import { getContext, onDestroy, setContext } from "svelte";
 import { character } from "#lib/build.ts";
-import { rulesRoute } from "#lib/site.ts";
+import { rulesRoute, unconfirmedPath } from "#lib/site.ts";
 import type { Named, Piece } from "./links.ts";
 
 const names = character.stats.map(({ name }) => name).toSorted((a, b) => b.length - a.length);
@@ -69,6 +69,20 @@ export function withStats(pieces: readonly Piece[], isFirst: (href: string) => b
     }
     return at === 0 ? [piece] : at < text.length ? [...parts, { text: text.slice(at) }] : parts;
   });
+}
+
+/** Makes a link of the word "Unconfirmed" at the start of a text, because on a phone nobody can point at it. */
+export function withDoubt(pieces: readonly Piece[], isFirst: (href: string) => boolean): Piece[] {
+  const word = "Unconfirmed";
+  return pieces.flatMap((piece): Piece[] =>
+    piece.href || !/(?:^|\. )Unconfirmed(?:\.|$)/.test(piece.text) || !isFirst(unconfirmedPath)
+      ? [piece]
+      : [
+          { text: piece.text.slice(0, piece.text.indexOf(word)) },
+          { text: word, href: unconfirmedPath },
+          { text: piece.text.slice(piece.text.indexOf(word) + word.length) },
+        ].filter(({ text }) => text !== ""),
+  );
 }
 
 const PART = Symbol("the links of a part");

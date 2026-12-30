@@ -1,5 +1,5 @@
-import { mixedAt } from "../../../../../pipeline/src/rules/scaling.ts";
-import { sellingPrice } from "../../../../../pipeline/src/rules/prices.ts";
+import { grouped } from "../../../../../pipeline/src/publish/numbers.ts";
+import { askingPrice, sellingPrice } from "../../../../../pipeline/src/rules/prices.ts";
 import { character } from "#lib/build.ts";
 import { statAt, valueOf } from "./learned.svelte.ts";
 
@@ -14,15 +14,25 @@ export const paidFor = (value: number, isOwn: boolean): number =>
     isOwn,
   );
 
+const priceFor = (of: (id: string) => number, value: number) => {
+  const { trade } = character;
+  return askingPrice(trade, { speech: of(trade.skill), charisma: of(trade.attribute) }, value);
+};
+/** What merchants ask the reader's character, from the cheapest of some things to the dearest. */
+export function askedText(values: readonly number[]): string {
+  const prices = values.map((value) => priceFor(valueOf, value));
+  const [least, most] = [Math.min(...prices), Math.max(...prices)];
+  return least === most ? grouped(least) : `${grouped(least)} to ${grouped(most)}`;
+}
+
 /**
- * For whom the prices of the pages are that a merchant asks. They stay those of a new character, because they also
- * follow what each merchant thinks of a player. Null for a reader whose character pays the same.
+ * For whom the prices of a list are that merchants ask, because a list has only those of a new character. Null for a
+ * reader whose character pays the same.
  */
 export function askedNote(): string | null {
-  const { trade } = character;
-  const rateFor = (of: (id: string) => number) =>
-    mixedAt(trade, of(trade.skill), of(trade.attribute));
-  const percent = Math.round((rateFor((id) => statAt(id).start) / rateFor(valueOf) - 1) * 100);
+  // Of something dear, so that no rounding shows.
+  const [first, now] = [(id: string) => statAt(id).start, valueOf].map((of) => priceFor(of, 1e6)) as [number, number]; // prettier-ignore
+  const percent = Math.round((now / first - 1) * 100);
   if (percent === 0) return null;
   return `The prices that merchants ask are those for a new character. You pay about ${Math.abs(percent)}% ${percent < 0 ? "less" : "more"}.`;
 }

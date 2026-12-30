@@ -1,11 +1,18 @@
 <script lang="ts">
+  import { unconfirmedPath } from "#lib/site.ts";
   import { UNCONFIRMED_HINT } from "./words.ts";
 
-  /** Why something is unconfirmed. */
-  const { text }: { text: string } = $props();
+  /** Why something is unconfirmed. In what a press opens, such as a fold, its mark can be no link. */
+  const { text, isPlain = false }: { text: string; isPlain?: boolean } = $props();
 </script>
 
-<em title={UNCONFIRMED_HINT}>{text}</em>
+<em>
+  {#if isPlain}<span class="sign" title={UNCONFIRMED_HINT}>?</span>
+  {:else}<a class="sign" href={unconfirmedPath} title={UNCONFIRMED_HINT} aria-label="Unconfirmed">
+      ?
+    </a>
+  {/if}{text}
+</em>
 
 <style>
   em {
@@ -13,8 +20,8 @@
     color: var(--ink-soft);
     font-style: normal;
   }
-  em::before {
-    content: "?";
+  .sign {
+    position: relative;
     display: inline-grid;
     place-items: center;
     width: 1.25rem;
@@ -25,5 +32,16 @@
     font-size: 0.875rem;
     font-weight: 800;
     line-height: 1;
+    color: inherit;
+    text-decoration: none;
+  }
+  /* The area for a finger is larger than the mark. */
+  a::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem;
+  }
+  a:hover {
+    color: var(--beam);
   }
 </style>

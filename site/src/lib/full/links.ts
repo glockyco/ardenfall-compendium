@@ -2,6 +2,8 @@
 export interface Piece {
   text: string;
   href?: string;
+  /** The values of the things behind a price. The page then writes what merchants ask the reader's character. */
+  asks?: readonly number[];
 }
 
 /** A name in a text, with the page that it leads to. */
