@@ -26,6 +26,7 @@ public sealed class PhotoShot
     [JsonProperty("hour", Required = Required.Always)] public float Hour { get; set; }
 
     /// <summary>The asset name, such as `weather_coast_clear`, or `clear` for the clear weather of the region.</summary>
+    /// <remarks>Only one that a player can have at the place. Others are refused.</remarks>
     [JsonProperty("weather", Required = Required.Always)] public string Weather { get; set; } = "";
 
     [JsonProperty("width", Required = Required.Always)] public int Width { get; set; }
@@ -57,6 +58,12 @@ public sealed class PhotoShot
 
     /// <summary>Parts of the names of objects to leave out, such as a bank of coloured mist.</summary>
     [JsonProperty("hide", Required = Required.Always)] public string[] Hide { get; set; } = System.Array.Empty<string>();
+
+    /// <summary>
+    /// Plants, shadows and details as far away as the game can draw them. Otherwise the settings of someone who has never
+    /// changed any.
+    /// </summary>
+    [JsonProperty("bestQuality", Required = Required.Always)] public bool BestQuality { get; set; }
 
     [JsonProperty("subject", Required = Required.Always)] public PhotoSubject Subject { get; set; } = new();
 }
@@ -171,6 +178,9 @@ public sealed class PhotoTaken
     [JsonProperty("region")] public string? Region { get; set; }
 
     [JsonProperty("weather")] public string? Weather { get; set; }
+
+    /// <summary>The weathers that a player can have there.</summary>
+    [JsonProperty("weathers")] public IReadOnlyList<string> Weathers { get; set; } = new List<string>();
 
     [JsonProperty("milliseconds")] public long Milliseconds { get; set; }
 }

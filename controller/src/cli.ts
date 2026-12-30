@@ -7,6 +7,7 @@ import { chosenCells, parseMapPlan } from "./map/plan";
 import { subjectsOf } from "./photos/from-snapshot";
 import { seenFrom, SETUP } from "./photos/models";
 import { renderModels } from "./photos/render";
+import { compareWithPlayer, parseStands } from "./photos/compare";
 import { takePhotos } from "./photos/run";
 import { gameOf } from "../../pipeline/src/snapshot/identity";
 import { shotsOf, type Look } from "./photos/shots-from-snapshot";
@@ -28,6 +29,8 @@ const USAGE = `Usage:
                      [--into <folder name>] [--stop-above <GB>] [--no-quit] [--max-memory <GB>]
   controller photos  --url <ws-url> --output <dir> --plugins <dir> --list <file> (--take | --scout)
                      [--only <name,name>] [--into <folder name>] [--stop-above <GB>] [--no-quit] [--max-memory <GB>]
+  controller compare --url <ws-url> --output <dir> --plugins <dir> --list <file>
+                     [--into <folder name>] [--stop-above <GB>] [--no-quit] [--max-memory <GB>]
   controller models  --url <ws-url> --output <dir> --plugins <dir> --snapshot <dir> --plays <dir>
                      [--only <name,name>] [--kind <person,character,item>]
                      [--into <folder name>] [--stop-above <GB>] [--no-quit] [--max-memory <GB>]
@@ -42,6 +45,9 @@ capture draws the cells of a map from above.
 --take takes the shots of a list and --scout tries the many views of its scouts in small. The game must run with
 -ardenfall-photos, as for capture. --into goes on with a run that ended early. Once the game
 needs more than --stop-above, it quits, and the exit code 75 says that pictures are left.
+compare shows that a picture is what a player sees. For each stand of a list it copies the screen of a player who
+stands there, takes the picture from the same eyes and measures the difference. The game must run with
+-ardenfall-photos and with a window.
 models draws the people, creatures and items that have a page, each alone and transparent, in the main menu.
 shots writes a list for photos that shows every place, creature and person with a page.
 place puts pictures where the site looks for them, as large as their budget allows. Models know their pages, and
@@ -131,6 +137,28 @@ async function main(argv: string[]): Promise<void> {
         game: list.game,
         shots,
         run: values.into ?? `${values.scout ? "scout" : "take"}-${stamp()}`,
+        ...(stopAbove === undefined ? {} : { stopAbove: 1024 * number(stopAbove, "--stop-above") }),
+      });
+      if (result.left > 0) process.exitCode = 75;
+      return result;
+    });
+  } else if (command === "compare") {
+    const { values } = parseArgs({
+      args,
+      options: {
+        ...SESSION_FLAGS,
+        list: { type: "string" },
+        into: { type: "string" },
+        "stop-above": { type: "string" },
+      },
+    });
+    const list = parseStands(await Bun.file(required(values.list, "--list")).json());
+    const stopAbove = values["stop-above"];
+    await withSession(values, async (session) => {
+      const result = await compareWithPlayer({
+        ...session,
+        list,
+        run: values.into ?? `compare-${stamp()}`,
         ...(stopAbove === undefined ? {} : { stopAbove: 1024 * number(stopAbove, "--stop-above") }),
       });
       if (result.left > 0) process.exitCode = 75;

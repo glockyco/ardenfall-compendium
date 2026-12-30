@@ -40,6 +40,25 @@ public sealed class PhotosTakeCommand : RefusingCommand<PhotosTakeArgs, PhotoTak
     }
 }
 
+/// <summary>Copies the screen of a player at a place, to compare pictures with.</summary>
+public sealed class PhotosSeeCommand : RefusingCommand<PhotosSeeArgs, PhotoSeen>
+{
+    private readonly PhotoSession _session;
+
+    public PhotosSeeCommand(PhotoSession session)
+        : base("photos.see", ControlCommandKind.Job, mutatesState: true) => _session = session;
+
+    protected override Task<PhotoSeen> Run(
+        ControlCommandContext<PhotoSeen> context, PhotosSeeArgs args, CancellationToken cancellationToken)
+    {
+        Folder(args.Stand.File);
+        return _session.See(
+            args.Stand,
+            step => context.Progress.Report(new ControlCommandProgress(new JObject { ["step"] = step })),
+            cancellationToken);
+    }
+}
+
 /// <summary>Draws one model alone, in the main menu.</summary>
 public sealed class PhotosRenderCommand : RefusingCommand<PhotosRenderArgs, ModelRendered>
 {
