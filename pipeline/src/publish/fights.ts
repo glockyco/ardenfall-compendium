@@ -331,7 +331,7 @@ export function armorOf({ rules }: LoadedSnapshot, forms: readonly Form[]): stri
     ],
     "or",
   );
-  return `Its armor works best against weak hits. It halves ${hits}${varies ? ", depending on its level," : ""} and takes less off stronger ones.`;
+  return `Its armor works best against weak hits. The armor halves ${hits}${varies ? ", depending on its level," : ""} and blocks a smaller share of stronger ones.`;
 }
 
 function attackRows(

@@ -158,10 +158,10 @@ describe("creatures", () => {
       }).armor;
     expect(page(0, 0)).toBeNull();
     expect(page(12, 0)).toBe(
-      "Its armor works best against weak hits. It halves a weapon hit of 12 damage and takes less off stronger ones.",
+      "Its armor works best against weak hits. The armor halves a weapon hit of 12 damage and blocks a smaller share of stronger ones.",
     );
     expect(page(12, 5, 20)).toBe(
-      "Its armor works best against weak hits. It halves a weapon hit of 12 to 20 damage or a spell of 5 damage, depending on its level, and takes less off stronger ones.",
+      "Its armor works best against weak hits. The armor halves a weapon hit of 12 to 20 damage or a spell of 5 damage, depending on its level, and blocks a smaller share of stronger ones.",
     );
   });
 

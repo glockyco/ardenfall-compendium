@@ -121,12 +121,12 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
       short: "Saving",
       advice:
         "Press F5 to save the game and F9 to load your newest save. With a controller, save and load in the menu.",
-      lead: `The game also saves by itself every ${saving.minutes} minutes. When you die, you load a save and only lose what you did since then.`,
+      lead: `The game also saves by itself every ${saving.minutes} minutes. When you die, you load a save and only lose what you did after that save.`,
       notes: [
         {
           id: "cannot-save",
           title: "No saving near enemies",
-          text: `You can't quicksave while an enemy is within ${saving.enemies} m of you, and the game doesn't save by itself either. You can still save in the menu, but not during a conversation or while you rest.`,
+          text: `While an enemy is within ${saving.enemies} m of you, you can't save with F5, and the game doesn't save by itself. You can still save in the menu, unless you are in a conversation or resting.`,
         },
         {
           id: "dying",
@@ -183,7 +183,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "night",
           title: "Light at night",
-          text: "Put a torch on a quickslot, then use the quickslot to hold it. It never burns out, but you can't hold a weapon at the same time. Enemies see you better in the light.",
+          text: "To hold a torch, put it on a quickslot and then use that quickslot. It never burns out, but you can't hold a weapon at the same time. Enemies see you better in the light.",
         },
         {
           id: "moon",
@@ -421,7 +421,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "stolen",
           title: "Stolen items",
-          text: `${n.fences} buy stolen or illegal items, even if nobody saw you take them. The guards take your stolen items when you pay your bounty or go to jail.${crime.keeps.length > 0 ? ` In ${crime.keeps.map(({ name }) => name).join(" and ")}, you can steal them back from the Confiscation Lockbox near the jail. Everywhere else, they are gone for good.` : ""} You keep everything else.`,
+          text: `${n.fences} buy stolen or illegal items, even if nobody saw you take them. When you pay your bounty or go to jail, the guards take your stolen items, but you keep all others.${crime.keeps.length > 0 ? ` In ${crime.keeps.map(({ name }) => name).join(" and ")}, you can steal them back from the Confiscation Lockbox near the jail. Everywhere else, the stolen items are gone for good.` : ""}`,
         },
         {
           id: "pickpocketing",

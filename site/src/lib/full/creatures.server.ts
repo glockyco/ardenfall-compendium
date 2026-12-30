@@ -140,12 +140,12 @@ function glanceSides(creature: CreatureDocument): [left: Glance[], right: Glance
       { label: "Level", value: levelText(creature) },
       { label: "Health", value: healthText(creature) },
       ...(fight.damage > 0
-        ? [{ label: PER_HIT, value: `up to ${whole(fight.damage)}`, note: and(fight.hows) }]
+        ? [{ label: PER_HIT, value: `up to ${whole(fight.damage)}`, note: and(fight.hows, "or") }]
         : attacks.length > 0
           ? [{ label: PER_HIT, value: "None", isNone: true }]
           : []),
       ...(wakes.damage > 0
-        ? [{ label: "Damage when it wakes up", value: whole(wakes.damage) }]
+        ? [{ label: "Damage it deals when it wakes up", value: whole(wakes.damage) }]
         : []),
       ...(reach > 0 ? [{ label: "Range", value: `${whole(reach)} m` }] : []),
     ],

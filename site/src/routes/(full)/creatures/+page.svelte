@@ -18,7 +18,7 @@
   kinds={data.kinds}
   regions={data.regions}
   noun={["creature", "creatures"]}
-  last={{ id: "compare", title: "Creature comparison", content: compared }}
+  last={{ id: "compare", title: "Compare all creatures", content: compared }}
 >
   <p class="way"><a href="#compare">Compare all creatures</a></p>
 </CastList>

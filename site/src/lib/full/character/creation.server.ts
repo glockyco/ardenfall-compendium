@@ -85,7 +85,12 @@ const lookAround = ({ page, places }: Reward): Look =>
   places.flatMap(({ address }) => viewOf(photosOf("place", address).scene) ?? [])[0] ||
   "";
 /** What a character needs, and what it can be: `with Strength 5` and `as a female character`. */
-const byNeed = (text: string) => `${/ character$/.test(text) ? "as" : "with"} ${text}`;
+/** Some needs say who a player is, such as `a female character or Strength 6`, and the others what they have. */
+const wordNeed = (text: string, is: string, has: string) => {
+  const [, who, rest] = /^(.* character)(?: or (.*))?$/.exec(text) ?? [];
+  return who ? `${is}${who}${rest ? ` or ${has}${rest}` : ""}` : `${has}${text}`;
+};
+const byNeed = (text: string) => wordNeed(text, "as ", "with ");
 /** What a reply also asks for or takes instead, with links to the attributes, skills, traits and items in it. */
 const choicesIn = (said: string, needs: readonly RewardNeed[]): Piece[] =>
   linked(said, [
@@ -129,7 +134,12 @@ export function rowOf(reward: Reward): RewardRow {
     ...(said.length > 0 ? [said] : []),
     ...(isWay || quest === null ? [] : [[{ text: quest, ...(url ? { href: url } : {}) }]]),
     ...(also.length > 0
-      ? [choicesIn(`Only ${and(also.map(({ text }) => byNeed(text)))}`, also)]
+      ? [
+          choicesIn(
+            `You also need ${and(also.map(({ text }) => wordNeed(text, "to be ", "to have ")))}`,
+            also,
+          ),
+        ]
       : []),
     ...(instead.length > 0
       ? [

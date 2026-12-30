@@ -537,8 +537,8 @@ const ARMS: readonly [type: RegExp, called: string][] = [
   [/^Throwing (?:weapon|blade)$/i, "throwing weapons"],
   [/ Stave$/, "staves"],
   [/ Slate$/, "slates"],
-  [/^Throwing potion$/, "throwing potions"],
   [/ Scroll$/, "scrolls"],
+  [/^Throwing potion$/, "throwing potions"],
 ];
 /** How strong someone is who attacks a player on sight, as the page of a creature says it. */
 function fightOf({ fight, carries }: PersonDocument): Fact[] {
@@ -550,7 +550,13 @@ function fightOf({ fight, carries }: PersonDocument): Fact[] {
     { label: "Health", value: range([health.from, health.to]) },
     ...(hit === null
       ? []
-      : [{ label: PER_HIT, value: `up to ${hit}`, note: "with a weapon, without critical hits" }]),
+      : [
+          {
+            label: PER_HIT,
+            value: `up to ${hit}`,
+            note: "with a weapon, not counting critical hits",
+          },
+        ]),
     ...(arms.length > 0 ? [{ label: arms.length > 1 ? "Weapons and magic" : "Weapon", value: capitalized(and(arms)) }] : []), // prettier-ignore
   ];
 }
