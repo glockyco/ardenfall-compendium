@@ -53,6 +53,25 @@ export interface Result {
   place: string;
 }
 
+/** The kinds of pages by their address, each with the heading of its results. */
+const SECTIONS: readonly [start: string, title: string][] = [
+  ["/quests/", "Quests"],
+  ["/people/", "People"],
+  ["/creatures/", "Creatures"],
+  ["/places/", "Places"],
+  ["/items/kinds/", "Lists"],
+  ["/items/", "Items"],
+  ["/spells/", "Spells"],
+  ["/factions/", "Factions"],
+  ["/achievements/", "Achievements"],
+  ["/character", "Character"],
+  ["/game-mechanics", "Game Mechanics"],
+];
+/** Many results by the kind of their pages. The kind with the best result comes first, and each keeps its order. */
+export const grouped = (results: readonly Result[]): { title: string; results: Result[] }[] =>
+  [...Map.groupBy(results, ({ url, kind }) => url === null ? `${kind}s` : (SECTIONS.find(([start]) => url.startsWith(start))?.[1] ?? "Lists"))] // prettier-ignore
+    .map(([title, own]) => ({ title, results: own }));
+
 /** A name with its words, each by its number in the vocabulary. */
 interface Name {
   entry: Entry;

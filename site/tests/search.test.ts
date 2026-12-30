@@ -3,9 +3,10 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
 import type { CreationDocument } from "../../pipeline/src/publish/document.ts";
-import { searcher, type SearchIndex } from "../src/lib/full/search.ts";
+import { grouped, type Result, searcher, type SearchIndex } from "../src/lib/full/search.ts";
 import { pageWords } from "../src/lib/full/searchlists.ts";
 import { demoRoute, guidePath, rulesRoute } from "../src/lib/site.ts";
+import { fullBuild } from "../playwright.config.ts";
 import { cavernPath, islandsPath } from "../src/lib/guide/islands.ts";
 
 const build = join(import.meta.dirname, "../build");
@@ -293,4 +294,35 @@ test("the search gives away no outcome of a quest that the reader hasn't named",
   expect(names("Bo dies")[0]).toBe("Bo dies");
   expect(names("bo dead")).toContain("Bo is dead");
   expect(names("light lamp")).toContain("Light the lamp");
+});
+
+test("the quests of a town or a region are found by its name, on the part of its page", async () => {
+  const full = join(import.meta.dirname, "..", fullBuild);
+  const look = searcher(JSON.parse(await readFile(join(full, "search.json"), "utf8")) as SearchIndex); // prettier-ignore
+  for (const [query, address] of [
+    ["quests zorbleton", "zorbleton"],
+    ["invented fens quests", "invented-fens"],
+  ] as const) {
+    expect(look(query)[0]?.url).toBe(`/places/${address}#quests`);
+    expect(await readFile(join(full, "places", `${address}.html`), "utf8")).toContain(
+      'id="quests"',
+    );
+  }
+});
+
+test("all results stand by the kind of their pages, the kind of the best one first", () => {
+  const result = (url: string | null, kind: string): Result => ({ url, name: `${url}`, kind, icon: null, place: "" }); // prettier-ignore
+  const [snorf, list, hat, quest, blatt] = [
+    result("/people/snorf", "Person"),
+    result("/items/kinds/hats", "List of items"),
+    result("/items/hat", "Clothing"),
+    result(null, "Quest"),
+    result("/people/blatt", "Person"),
+  ] as const;
+  expect(grouped([snorf, list, hat, quest, blatt])).toEqual([
+    { title: "People", results: [snorf, blatt] },
+    { title: "Lists", results: [list] },
+    { title: "Items", results: [hat] },
+    { title: "Quests", results: [quest] },
+  ]);
 });
