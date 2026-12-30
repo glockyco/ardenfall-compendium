@@ -20,6 +20,7 @@ required_managed_dlls=(
   # The pictures set up a camera, keep people moving and mute the game.
   UnityEngine.AnimationModule.dll
   UnityEngine.AudioModule.dll
+  UnityEngine.ScreenCaptureModule.dll
   Unity.RenderPipelines.Core.Runtime.dll
   Unity.RenderPipelines.Universal.Runtime.dll
   Sirenix.OdinInspector.Attributes.dll
@@ -34,9 +35,10 @@ required_managed_dlls=(
   ALINE.dll
 )
 
-# What draws the trees. Each game has its own version, under its own name.
-for dll in "$SRC"/GPUInstancer*.dll; do
-  required_managed_dlls+=("$(basename "$dll")")
+# What draws the trees, of which each game has its own version, under its own name. And how the eyes get used to the
+# light, which the Demo doesn't have.
+for dll in "$SRC"/GPUInstancer*.dll "$SRC"/OccaSoftware.AutoExposure.Runtime.dll; do
+  [[ ! -e "$dll" ]] || required_managed_dlls+=("$(basename "$dll")")
 done
 
 missing=0

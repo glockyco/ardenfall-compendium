@@ -129,6 +129,9 @@ internal static partial class ThisGame
     /// <summary>The step of a frame ends at the whole way, so the eyes arrive with the first one.</summary>
     public static void LetEyesArrive(Ardenfall.Avatar.EyeMovement eyes) => eyes.responsiveness = float.MaxValue;
 
+    /// <summary>The Demo draws every picture with the same exposure.</summary>
+    public static void AdaptAtOnce(UnityEngine.Rendering.VolumeProfile profile) { }
+
     /// <summary>The Demo has no clouds between a high camera and the ground.</summary>
     public static void HideClouds() { }
 }
