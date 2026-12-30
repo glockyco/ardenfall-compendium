@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, expect, test } from "bun:test";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import sharp from "sharp";
 import { fingerprint } from "../../pipeline/src/snapshot/identity";
 import { BUDGETS, CLIP_KILOBYTES, placePictures, type PlaceOptions } from "../src/photos/place";
@@ -122,8 +122,64 @@ test("a folder never holds the pictures of two builds", async () => {
 
 test("a shot that no run has is a mistake in the choice", async () => {
   const models = [await run("demo", ["item/cup"])];
-  expect(place({ models, chosen: { "places/bay/scene": "bay" } })).rejects.toThrow('"bay"');
-  expect(place({ models, chosen: { "places/bay": "bay" } })).rejects.toThrow("no place");
+  expect(place({ models, chosen: { "places/bay/scene": { shot: "bay" } } })).rejects.toThrow(
+    '"bay"',
+  );
+  expect(place({ models, chosen: { "places/bay": { shot: "bay" } } })).rejects.toThrow("no place");
+});
+
+/** A run with one shot, whose right half has this grey and whose left half is black. */
+async function shot(name: string, grey = 255): Promise<string> {
+  const from = await mkdtemp(join(folder, "shots-"));
+  const half = {
+    create: {
+      width: 50,
+      height: 60,
+      channels: 3 as const,
+      background: { r: grey, g: grey, b: grey },
+    },
+  };
+  await sharp({ create: { width: 100, height: 60, channels: 3, background: "#000" } })
+    .composite([{ input: await sharp(half).png().toBuffer(), left: 50, top: 0 }])
+    .png()
+    .toFile(join(from, "a.png"));
+  const entry = {
+    shot: { name },
+    file: "a.png",
+    sha256: await sha256(join(from, "a.png")),
+    problems: [],
+  };
+  await writeFile(join(from, "photos.json"), JSON.stringify({ build: {}, pictures: [entry] }));
+  return from;
+}
+
+test("a cut picture is that part of the shot, never larger and with the same colours", async () => {
+  const photos = [await shot("bay")];
+  const chosen = { "factions/bay/scene": { shot: "bay", cut: [50, 0, 50, 40] as const } };
+  expect(await place({ photos, chosen })).toMatchObject([{ width: 50 }]);
+  const { data, info } = await sharp(join(to, "factions/bay/scene.png")).raw().toBuffer({ resolveWithObject: true }); // prettier-ignore
+  expect([info.width, info.height]).toEqual([50, 40]);
+  expect(data.every((value) => value === 255)).toBe(true);
+});
+
+test("of two runs with a shot of one name, the choice can name the run", async () => {
+  const [first, last] = [await shot("bay", 100), await shot("bay", 200)];
+  const cut = [50, 0, 50, 60] as const;
+  const greyOf = async (name: string) =>
+    (
+      await sharp(join(to, `${name}.png`))
+        .raw()
+        .toBuffer()
+    )[0];
+  await place({
+    photos: [first, last],
+    chosen: {
+      "quests/bay/scene": { shot: "bay", run: basename(first), cut },
+      "places/bay/entrance": { shot: "bay", cut },
+    },
+  });
+  expect(await greyOf("quests/bay/scene")).toBe(100);
+  expect(await greyOf("places/bay/entrance")).toBe(200);
 });
 
 /** A folder with one filmed spell. Its clips are only bytes, because nothing here reads them. */
