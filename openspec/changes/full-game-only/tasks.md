@@ -89,7 +89,7 @@ The branch `demo` keeps the live site, so `main` doesn't need any of this.
 
 These are not tied to the release. The concepts come first, because both affect what we collect while we play the game.
 
-- [ ] Make the lore easy to discover. It is spread over conversations, books, descriptions of items, rumors, and posts by the studio on Discord and Steam. The concept goes to `spikes/public-site/lore`.
+- [ ] Make the lore easy to discover. It is spread over conversations, books, descriptions of items, rumors, and posts by the studio on Discord and Steam. The concept in `spikes/public-site/lore` proposes pages such as "Where does the fog come from?", which quote everyone who has an answer. It still needs a decision.
 - [ ] Give the pictures of the game a place of their own, where people like to browse and come back. The concept goes to `spikes/public-site/gallery`.
 
 ## Not planned
