@@ -82,11 +82,20 @@ export class GuideSources {
     }
   }
 
-  /** Who says a conversation, by the names that a player sees. */
+  /** Who says the nodes of a conversation, by name. Others can join in, and the node names them. */
   speakersOf(where: string): string[] {
-    const { graph } = this.#dialogue(/^talk (\S+) /.exec(where)?.[1] ?? "", where);
+    const [, digits = "", numbers = ""] = /^talk (\S+)((?: #\d+)+)$/.exec(where) ?? [];
+    const { graph } = this.#dialogue(digits, where);
     const story = this.site.items.context.stories.find((one) => one.graph === graph);
-    return [...new Set((story?.speakers ?? []).flatMap(({ name }) => name ?? []))];
+    const holders = (story?.speakers ?? []).flatMap(({ name }) => name?.trim() ?? []);
+    const nodes = graph.nodes.filter(({ id }) => numbers.split(" ").includes(`#${id}`));
+    const said = nodes.flatMap(
+      ({ speakers }) =>
+      speakers.length === 0
+        ? holders
+        : speakers.flatMap((one) => (one.role === "speaker" ? holders : (this.#who(one)?.split(", ") ?? []))), // prettier-ignore
+    );
+    return [...new Set(said)];
   }
 
   #quest(name: string): Quest {
