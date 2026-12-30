@@ -388,7 +388,10 @@ export function searchIndex(): SearchIndex {
   entries.push([lorePath, "Lore", at(kinds, "List of questions"), -1, "", [], "story history background canon"]); // prettier-ignore
   for (const [address, question] of questions) {
     const { title, intro, exchanges, clues } = question;
-    const said = [...exchanges.flat().flatMap(({ name, quote }) => [name, quote]), ...clues];
+    const said = [
+      ...exchanges.flat().flatMap(({ name, quote }) => [name, quote]),
+      ...clues.map(({ text }) => text),
+    ];
     entries.push([loreUrl(address), title, at(kinds, "Lore"), at(icons, viewOf(pictureFor(question))!), "", [], question.settings.search ?? "", toldIn(intro, ...said)]); // prettier-ignore
   }
   const lost = lostOf();
