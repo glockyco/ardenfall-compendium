@@ -1,83 +1,90 @@
-# Tasks
+# What is left until the release
 
-Everything that is left until the release on 25 January 2027 stands here, in the order of the work. The [roadmap](../../../ROADMAP.md) gives the reasons. Reports in `spikes/` hold the details, and what they leave open gets a line here.
+Ardenfall is released on 25 January 2027. By then, the site of the full game should be ready to replace the site of the Demo. This list has all the work until then, in the order in which it should be done.
 
-## 1. Finish what is started
+## 1. Finish the pages in progress
 
-- [x] 1.1 Give the Demo's site the branch `demo`, and refuse to deploy its documents from `main`.
-- [x] 1.2 Home, quests, regions, lists, achievements and Game Mechanics for the full game.
-- [x] 1.3 Two rounds of simulated players, and the repair of what stopped them.
-- [ ] 1.4 Everything counts as reachable unless something proves otherwise, and what is clearly closed gets no page. Count the pages that say "unconfirmed" before and after (514 on 30 December).
-- [ ] 1.5 Controls and ways: the button from a row to the map, headings that stay in view, names on the map that aren't cut off.
-- [ ] 1.6 Factions, enchantments and words as pages with a purpose.
-- [ ] 1.7 Read every new sentence of 1.4 to 1.6 before the merge.
-- [ ] 1.8 Show the result on one card, then push after a yes.
+- [x] Write home, quests, regions, achievements and Game Mechanics for the full game.
+- [x] Add a button that shows the place of a row on the map, and keep the heading of a long page in view.
+- [ ] Show the right name on the quest map. When you point at one quest, the map still shows the name of the quest you clicked before.
+- [ ] Treat places as reachable unless we can prove that they aren't. On 30 December, 514 of 1,188 pages called something unconfirmed. Count them again afterwards.
+- [ ] Rework the pages about factions, enchantments and the words of Ardenfall. They only listed data and didn't answer the questions that bring people there.
+- [ ] Read all new text, test everything together, show the pages and ask for permission to push `main`.
 
-## 2. Repair the known faults
+## 2. Fix known problems
 
-- [x] 2.1 Opening hours of a merchant who takes a break.
-- [ ] 2.2 Eleven recipes say "On Drink" about the recipe itself.
-- [ ] 2.3 Search: "best sword", "house", "steam deck", "companion" and "ishgana inn" give wrong or no answers.
-- [ ] 2.4 Half sentences such as "Once you talk to Outlaw Guard Yorish in the quest".
-- [ ] 2.5 Long lists on a phone: weapons and spells.
-- [ ] 2.6 Nearly empty pages: fill them, join them with another page or leave them out.
-- [ ] 2.7 The same names and pictures for the kinds of items on home and on Items.
-- [ ] 2.8 Every change of reputation on a quest page leads to the faction. "Between a rock and a hard place" still leads to the village.
-- [ ] 2.9 Go through both rounds of reports (`spikes/audit/ea-1229`, `ea-1230`) and note here what is still open.
-- [ ] 2.10 Make the text of books findable, or say here why not.
-- [ ] 2.11 Open points of [`tooltips`](../tooltips/tasks.md).
-- [ ] 2.12 Say what Zoa cures besides wounds, that nobody but a summoned creature follows a player, and what is known about playing on a Steam Deck, if the full game confirms it.
-- [ ] 2.13 Tests for the ten wrong rules that no test noticed, such as "more than" read as "at least" (`spikes/audit/audit-1228/testing.md`, part 5). Check first which of them another test catches by now.
+- [x] Show all opening hours of Yoichi Shuncho. His page said that he closes at 12:00, but he only takes a break.
+- [x] Remove "On Drink" and "On Consume" from recipes. Players drink the potion, not the recipe.
+- [ ] Improve the search. "best sword" finds a note called "Password", "house" misses the house near Akaga, and "ishgana inn" misses Yurtkeeper Nori, who rents out beds there.
+- [ ] Search the text of books too, so that a player who remembers a sentence can find the book.
+- [ ] Rewrite unfinished sentences such as "Once you talk to Outlaw Guard Yorish in the quest "Disenchanted"." They are on about 80 pages.
+- [ ] Make it faster to find something in the long lists on a phone. The list of spells is about 12 screens long, and the list of weapons about 10.
+- [ ] Use the same names and pictures for the kinds of items everywhere. Home says "Magic items", but the page Items says "Slates, scrolls and staves".
+- [ ] Link reputation with Bisawa to the faction. In "Between a rock and a hard place", it leads to the village.
+- [ ] Read the reports of the simulated players again (`spikes/audit/ea-1229` and `spikes/audit/ea-1230`), and add every problem that still exists to this list.
+- [ ] Try the tooltips with a screen reader and in the browser of the Steam overlay. The steps are in [`tooltips`](../tooltips/tasks.md).
+- [ ] Test the rules that no test covers. On 28 December, we put mistakes into the code on purpose, and ten of them went unnoticed (`spikes/audit/audit-1228/testing.md`). One of them read "more than 5" as "at least 5".
 
-## 3. Play the full game
+## 3. Add what is missing on nearly empty pages
 
-Needs a yes before the start, and a word to the coordinator before and after.
+On 30 December, 7 people, 4 places and 63 items had fewer than 60 words on their page.
 
-- [ ] 3.1 Play all 25 quests as their walkthroughs say, with each ending, and record it in `pipeline/plays-full`.
-- [ ] 3.2 Settle the 22 open rules (`spikes/audit/ea-1229/RulesOpen.md`).
-- [ ] 3.3 Try the places in `spikes/audit/ea-1230/PlaysToMake.md`, and what 1.4 leaves in doubt.
-- [ ] 3.4 Take the pictures in `spikes/audit/ea-1230/PicturesToTake.md` again, and those that quest steps lack.
-- [ ] 3.5 Play again what only a play of the Demo proved, or leave it out.
-- [ ] 3.6 Questions of players that only a play answers (`spikes/audit/audit-1229/questions.md`, last part): what works against a Kimashi, compass and quest markers, and how a controller puts an item on the wheel.
-- [ ] 3.7 The way past the Giant Creature by sea for "Rule Breaker": does it work in the full game, and do its whirlpools belong on the map of the achievement?
+- [ ] Show what people say. We have the conversations of 144 of the 225 people with a name, but their pages show almost nothing of them. For example, Yusuf Sherin tells you that he is a surveyor, and his page doesn't mention it. An attempt in September was hard to read. Try again with a few very different people, and show the drafts before all pages change.
+- [ ] Find out where the items without a known source come from. They are about two thirds of the nearly empty item pages. The cause can be missing data in our export, a mistake in our rules, or an item that the game doesn't hand out yet.
+- [ ] Look at the four places in the game and describe what is there: Arakasha Stronghold, Sari Outlook, Utsu-Ara Smithy and the Small Cavern in the Plains of Gan.
 
-## 4. Show it to others
+- [ ] Write a sentence about each thing that players can see but not reach. Otherwise they keep looking for a way.
+- [ ] Add pictures to the steps of quests that have none.
 
-- [ ] 4.1 Put the full site behind a password at its own address, with a way to report mistakes that isn't public.
-- [ ] 4.2 Send Josh the address after a yes, and ask whether one or two players may see it and whether some of it may be public before the release. Ask too whether the pictures from the game are fine with the studio.
-- [ ] 4.3 Ask them whether closed endings on quest pages help or annoy, because that was meant as a try.
-- [ ] 4.4 Repair what they find.
+## 4. Export everything that a player can use
 
-## 5. Get ready for updates
+A lot of the game is behind things that you click, open or walk into. Our export doesn't know all kinds of them yet, such as stoves, training dummies and many objects that open a text.
 
-- [ ] 5.1 Export the values in `pipeline/src/rules/unexported.ts` with the mod.
-- [ ] 5.2 Finish [`track-interactables`](../track-interactables/tasks.md) for the full game.
-- [ ] 5.3 Rehearse the update from 0.8.3.21 to 0.8.3.22, and close the gaps that the roadmap lists.
-- [ ] 5.4 Repair what makes an export or a run for pictures fail unnoticed: a lost connection that counts as "refused", unknown effects of spells and enchantments, other mods, and no limit for memory.
-- [ ] 5.5 Export again after the studio's last large update, and play what changed.
+- [ ] Extend the mod so that it lists every such thing. The plan is in [`track-interactables`](../track-interactables/proposal.md).
+- [ ] Let the mod also export the values that we copied from the game's files by hand (`pipeline/src/rules/unexported.ts`).
+- [ ] Stop the export with an error when the connection to the game breaks, when other mods are active, when memory runs out or when the game has a new kind of effect. Until now, some of these went unnoticed.
+- [ ] Export version 0.8.3.22, which Steam installed on 29 December, and compare it with 0.8.3.21. This is also our rehearsal for the studio's next large update. The [roadmap](../../../ROADMAP.md) says what is still missing for updates.
+- [ ] Keep a copy of each version of the game that we export, because Steam deletes the old one.
+- [ ] Decide what the site should say about each thing that the new export finds.
 
-## 6. Take the Demo out of `main`
+## 5. Play the full game
 
-- [x] 6.1 List what exists for the Demo alone (`design.md`).
-- [ ] 6.2 Remove the Demo guide, its texts and `isDemo` from the site. Move the tests to the full site or to invented documents.
-- [ ] 6.3 Remove its reader, build, findings, plays, walkthroughs, photo lists and `scripts/compare-demo.sh`.
-- [ ] 6.4 Remove its mod and the split that only served two games. An export of the accepted build has the same content as before.
-- [ ] 6.5 Remove the check for traces once nothing has to be hidden any more.
-- [ ] 6.6 Correct the README, the guides and the skills.
+Ask for permission before starting the game, and tell the coordinator before and after.
 
-## 7. Release
+- [ ] Follow the walkthroughs of all 25 quests, including every ending. So far, nobody has checked them by playing the full game.
+- [ ] Answer the 22 open questions about the rules (`spikes/audit/ea-1229/RulesOpen.md`).
+- [ ] Go to the places that are still unconfirmed, and to those that we only tried in the Demo (`spikes/audit/ea-1230/PlaysToMake.md`).
+- [ ] Check two claims about weapons: whether the slam of a greataxe hits enemies that the swing missed, and how far a dagger reaches.
+- [ ] Find out what works against a Kimashi, whether the game has a compass and quest markers, and how to assign items with a controller. Players asked about all three.
+- [ ] Check whether you can still get past the Giant Creature by sea. If so, show the whirlpools on the page of the achievement "Rule Breaker".
+- [ ] Take the missing and the bad pictures again (`spikes/audit/ea-1230/PicturesToTake.md`).
 
-- [ ] 7.1 A page for the first hour, once 3 has shown how it goes.
-- [ ] 7.2 Look at each kind of page at 390, 768 and 1280 px, in three browsers.
-- [ ] 7.3 Rehearse the release day and the way back, and decide where the pictures and clips of the full game are stored.
-- [ ] 7.4 Show the version of the game on every page, such as in the footer.
-- [ ] 7.5 Ask for the yes, replace the Demo's site, make the repository public and correct the Steam guide and the posts.
+## 6. Show the site to the developers
 
-## Decided against
+- [ ] Put the full site online at its own address with a password. Its link for reporting mistakes must not lead to the public list.
+- [ ] Ask for permission, then send Josh the address. Ask him whether the full site may go public before 25 January, and what he thinks of the hidden endings on quest pages.
+- [ ] Fix what the developers find.
 
-So that nobody proposes these again without a new reason:
+## 7. Remove the Demo from `main`
 
-- **A map that glides on after a drag.** It was tried and caused more problems than stopping at once (30 December).
-- **A search in conversations, and whole conversations on the pages of people.** Quests and skills show the replies that matter.
-- **Models to turn in 3D.** The pictures of the models replaced them.
-- **A collection of screenshots of the game's interface.** A picture is taken when a page needs it.
+The branch `demo` keeps the live site, so `main` doesn't need any of this.
+
+- [ ] Remove the Demo guide, all texts about the Demo and every `isDemo` from the site. Tests that read the Demo's pages get invented data or the pages of the full game.
+- [ ] Remove everything for the Demo from the pipeline and the controller.
+- [ ] Remove the mod for the Demo, and merge the code that was only split because there were two mods.
+- [ ] Remove the check that searches the public site for beta content, once the full game is public.
+- [ ] Update the README, the agent instructions and the skills.
+
+## 8. Release
+
+- [ ] Write a page for the first hour of the game, based on what we saw while playing.
+- [ ] Export the game again after the studio's large update, and play what changed.
+- [ ] Show the version of the game on every page.
+- [ ] Decide where the pictures and clips of the full game are stored.
+- [ ] Look at every kind of page on a phone, a tablet and a desktop, and in Chrome, Firefox and Safari.
+- [ ] Practice the release, and also how to go back to the old site.
+- [ ] Ask for permission, then replace the Demo's site, make the repository public, and update the Steam guide and the Discord posts.
+
+## Not planned
+
+- The map stops at once when you let go of it. We tried a map that keeps gliding, and it caused more problems than it solved.
