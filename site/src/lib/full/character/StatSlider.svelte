@@ -2,6 +2,7 @@
   import type { Snippet } from "svelte";
   import { iconUrl } from "../pictures.ts";
   import { firstInPart } from "../statlinks.ts";
+  import NumberField from "./NumberField.svelte";
   import { set, statAt, takeOver, valueOf } from "./learned.svelte.ts";
 
   interface Props {
@@ -22,7 +23,8 @@
 
 <div class="stat">
   {#if icon}<img src={iconUrl(icon)} alt="" width="32" height="32" />{/if}
-  <a class="name" href="/character/{address}">{name}</a>
+  <!-- With the Tab key, a card would lie over the sliders that the reader is on the way to. -->
+  <a class="name" href="/character/{address}" data-no-card>{name}</a>
   <input
     type="range"
     data-stat={id}
@@ -33,20 +35,15 @@
     style:--at={(valueOf(id) - 1) / (most - 1)}
     oninput={(event) => set(id, event.currentTarget.valueAsNumber)}
   />
-  <input
-    type="number"
-    data-stat={id}
-    aria-label={name}
-    inputmode="numeric"
-    min="1"
-    max={most}
-    value={valueOf(id)}
-    oninput={(event) => set(id, event.currentTarget.valueAsNumber)}
-    onchange={(event) => {
-      set(id, event.currentTarget.valueAsNumber);
-      event.currentTarget.value = String(valueOf(id));
-    }}
-  />
+  <div class="value">
+    <NumberField
+      stat={id}
+      label={name}
+      {most}
+      value={valueOf(id)}
+      onSet={(value) => set(id, value)}
+    />
+  </div>
   {#if children}<div class="below">{@render children()}</div>{/if}
 </div>
 
@@ -67,17 +64,8 @@
     font-weight: 800;
     line-height: 1.2;
   }
-  input[type="number"] {
+  .value {
     grid-area: value;
-    width: 100%;
-    height: 2.75rem;
-    padding: 0 var(--space-0) 0 var(--space-2);
-    border: 1px solid var(--line-control);
-    border-radius: 0;
-    background: var(--ground);
-    color: var(--ink);
-    font: inherit;
-    font-weight: 800;
   }
   input[type="range"] {
     grid-area: slider;

@@ -14,6 +14,7 @@ import { isInSight, questLook } from "../questlinks.server.ts";
 import { slug } from "../marks.ts";
 import { placePath } from "../placelinks.ts";
 import { figureOf, viewOf, type Look, type Photo } from "../photos.ts";
+import { and } from "../words.ts";
 
 /** Where the points of attributes or of skills come from, in the same words on every page. */
 export function riseOf({ isAttribute }: Pick<CharacterStat, "isAttribute">): string {
@@ -83,9 +84,11 @@ const lookAround = ({ page, places }: Reward): Look =>
   (page && figureOf(page.kind, photosOf(page.kind, page.address).cutout)) ||
   places.flatMap(({ address }) => viewOf(photosOf("place", address).scene) ?? [])[0] ||
   "";
+/** What a character needs, and what it can be: `with Strength 5` and `as a female character`. */
+const byNeed = (text: string) => `${/ character$/.test(text) ? "as" : "with"} ${text}`;
 /** What a reply also asks for or takes instead, with links to the attributes, skills, traits and items in it. */
-const choicesIn = (start: string, needs: readonly RewardNeed[], last: string): Piece[] =>
-  linked(`${start} ${needs.map(({ text }) => text).join(` ${last} `)}`, [
+const choicesIn = (said: string, needs: readonly RewardNeed[]): Piece[] =>
+  linked(said, [
     ...needs.flatMap(({ stats }) =>
       stats.flatMap(({ words, stat }) => {
         const page = character.stats.find(({ id }) => id === stat);
@@ -125,8 +128,20 @@ export function rowOf(reward: Reward): RewardRow {
     ...(isKnown && whom.length > 0 ? [whom] : []),
     ...(said.length > 0 ? [said] : []),
     ...(isWay || quest === null ? [] : [[{ text: quest, ...(url ? { href: url } : {}) }]]),
-    ...(instead.length > 0 ? [choicesIn("Or with", instead, "or")] : []),
-    ...(also.length > 0 ? [choicesIn("Also needs", also, "and")] : []),
+    ...(also.length > 0
+      ? [choicesIn(`Only ${and(also.map(({ text }) => byNeed(text)))}`, also)]
+      : []),
+    ...(instead.length > 0
+      ? [
+          choicesIn(
+            `Or ${and(
+              instead.map(({ text }) => byNeed(text)),
+              "or",
+            )}`,
+            instead,
+          ),
+        ]
+      : []),
   ];
   return {
     id: `${text} ${from} ${quest} ${reply}`,

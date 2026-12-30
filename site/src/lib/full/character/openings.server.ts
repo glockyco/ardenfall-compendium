@@ -81,11 +81,26 @@ function stepIn(
   return null;
 }
 
-function thingOf(reward: Reward): string {
+/** What a player does with a thing, because its name alone doesn't say it. */
+const DEEDS: Readonly<Record<string, string>> = {
+  "Heavy Board": "Shove away",
+  Vent: "Unblock",
+  "strength Bloodbound Heart": "Destroy",
+  "alteration_magic Bloodbound Heart": "Merge with",
+};
+/** `in Westford and Eastford`, or each place with its own word where those differ. */
+function inPlaces(names: readonly string[]): string {
+  const all = names.map((name) => atPlace(name));
+  return all.every((one) => one.startsWith("in ")) ? `in ${and(all.map((one) => one.slice(3)))}` : and(all); // prettier-ignore
+}
+
+function thingOf(reward: Reward, stat: string): string {
   const { kind, text, from, quest, page, places } = reward;
-  if (kind === "object" || kind === "lock") return text;
-  if (kind === "shortcut") return from ?? text;
-  if (kind === "way") return `Another option in ${quest}`;
+  const s = places.length > 1 ? "s" : "";
+  if (kind === "lock") return `Open the ${text}${s}`;
+  if (kind === "object") return `${DEEDS[`${stat} ${text}`] ?? DEEDS[text] ?? "Get past"} the ${text}${s}`; // prettier-ignore
+  if (kind === "shortcut") return `Take the shortcut${s}${from === null ? "" : ` through the ${from}${s}`}`; // prettier-ignore
+  if (kind === "way") return `Choose another reply in the quest "${quest}"`;
   if (kind === "reply" && page === null && places[0]) return `${text} ${atPlace(places[0].name)}`;
   if (!isGiverKnown(reward)) return `${text} in ${quest}`;
   return from === null ? text : `${text} from ${from}`;
@@ -94,10 +109,12 @@ function thingOf(reward: Reward): string {
 /** What an attribute or a skill opens, from the lowest points on. */
 export function checksOf({ id, name }: CharacterStat): CheckRow[] {
   const rows = creation.openings
-    .filter(({ stat }) => stat === id)
+    // Every character has the first point.
+    .filter(({ stat, points }) => stat === id && points > 1)
     .flatMap(({ points, rewards }) => rewards.map((reward) => ({ points, reward })));
   return rows.map(({ points, reward }) => {
     const row = rowOf(reward);
+    const thing = thingOf(reward, id);
     const step = stepWith(`${name} ${points}`, reward);
     const isThing = reward.kind === "object" || reward.kind === "lock";
     const isInWorld = isThing || reward.kind === "shortcut";
@@ -115,11 +132,11 @@ export function checksOf({ id, name }: CharacterStat): CheckRow[] {
       id: `${points} ${row.id}`,
       points,
       thing:
-        !step && isInWorld && reward.places.length > 0
-          ? `${thingOf(reward)} ${and(reward.places.map(({ name }) => atPlace(name)))}`
-          : thingOf(reward),
+        isInWorld && reward.places.length > 0
+          ? `${thing} ${inPlaces(reward.places.map(({ name }) => name))}`
+          : thing,
       links: step
-        ? [{ name: thingOf(reward), href: step.quest.href }]
+        ? [{ name: thing, href: step.quest.href }]
         : reward.places.map(({ name, address }) => ({ name, href: `/places/${address}` })),
       look: step?.look ?? row.look,
       lines: [
