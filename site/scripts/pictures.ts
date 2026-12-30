@@ -181,7 +181,7 @@ async function drawHarbor() {
   await write(
     shot.clone().extract({ left: 1730, top: 0, width: 1920, height: 2160 }),
     "harbor-tall",
-    [640, 1080],
+    [640, 800, 1080],
     52,
   );
 }
