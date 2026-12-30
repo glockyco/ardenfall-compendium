@@ -3,7 +3,13 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
 import type { CreationDocument } from "../../pipeline/src/publish/document.ts";
-import { grouped, type Result, searcher, type SearchIndex } from "../src/lib/full/search.ts";
+import {
+  type Entry,
+  grouped,
+  type Result,
+  searcher,
+  type SearchIndex,
+} from "../src/lib/full/search.ts";
 import { pageWords } from "../src/lib/full/searchlists.ts";
 import { demoRoute, guidePath, rulesRoute } from "../src/lib/site.ts";
 import { fullBuild } from "../playwright.config.ts";
@@ -279,12 +285,25 @@ test("a part of a word counts only when nothing else fits", () => {
 });
 
 test("the word for a kind of weapon finds the names that end with it, and no password", () => {
-  const entries = ["Password", "Pickaxe", "Bowl", "Greatsword", "Greataxe", "Longbow"].map((name) => [`/items/${name.toLowerCase()}`, name, 0, -1, "", []]); // prettier-ignore
-  const search = searcher({ kinds: ["Item"], icons: [], entries } as SearchIndex);
+  const entries: Entry[] = ["Password", "Pickaxe", "Bowl", "Greatsword", "Greataxe", "Longbow"].map((name) => [`/items/${name.toLowerCase()}`, name, 0, -1, "", []]); // prettier-ignore
+  const search = searcher({ kinds: ["Item"], icons: [], entries });
   const names = (query: string) => search(query).map(({ name }) => name);
   expect(names("sword")).toEqual(["Greatsword"]);
   expect(names("axe")).toEqual(["Greataxe"]);
   expect(names("bow")[0]).toBe("Longbow");
+});
+
+test("a passage finds its book, which comes after the names that fit until a sentence is remembered", () => {
+  const entries: Entry[] = [
+    ["/places/temple", "Mountain Temple", 0, -1, "", []],
+    ["/spells/ship", "Ship", 0, -1, "", []],
+    ["/items/log", "Captain's Log", 0, -1, "", [], "", "", 0, "mountain temple gave our ship crew deserved rest"],
+  ]; // prettier-ignore
+  const search = searcher({ kinds: [""], icons: [], entries });
+  const names = (query: string) => search(query).map(({ name }) => name);
+  expect(names("mountain temple")).toEqual(["Mountain Temple", "Captain's Log"]);
+  expect(names("gave the crew of our ship a deserved rest")[0]).toBe("Captain's Log");
+  expect(names("crew")).toEqual([]);
 });
 
 test("a word that the site knows is no typo of another one", () => {

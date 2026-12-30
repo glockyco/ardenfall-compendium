@@ -15,8 +15,8 @@ Ardenfall is released on 25 January 2027. By then, the site of the full game sho
 
 - [x] Show all opening hours of Yoichi Shuncho. His page said that he closes at 12:00, but he only takes a break.
 - [x] Remove "On Drink" and "On Consume" from recipes. Players drink the potion, not the recipe.
-- [ ] Improve the search. "best sword" finds a note called "Password", "house" misses the house near Akaga, and "ishgana inn" misses Yurtkeeper Nori, who rents out beds there.
-- [ ] Search the text of books too, so that a player who remembers a sentence can find the book.
+- [x] Improve the search. "best sword" found a note called "Password", "house" missed the house near Akaga, and "ishgana inn" missed Yurtkeeper Nori, who rents out beds there.
+- [x] Search the text of books too, so that a player who remembers a sentence can find the book.
 - [ ] Rewrite unfinished sentences such as "Once you talk to Outlaw Guard Yorish in the quest "Disenchanted"." They are on about 80 pages.
 - [ ] Make it faster to find something in the long lists on a phone. The list of spells is about 12 screens long, and the list of weapons about 10.
 - [x] Use the same names and pictures for the kinds of items everywhere. Home said "Magic items", but the page Items said "Slates, scrolls and staves".
@@ -25,11 +25,23 @@ Ardenfall is released on 25 January 2027. By then, the site of the full game sho
 - [ ] Try the tooltips with a screen reader and in the browser of the Steam overlay. The steps are in [`tooltips`](../tooltips/tasks.md).
 - [ ] Test the rules that no test covers. On 28 December, we put mistakes into the code on purpose, and ten of them went unnoticed (`spikes/audit/audit-1228/testing.md`). One of them read "more than 5" as "at least 5".
 
+### Make the site look and read as one
+
+The font sizes, spaces and labels differ between places that do the same job, because the rules only stand in a guide and nothing checks them. Five audits of 30 December are in `spikes/audit/ea-1230/personas`.
+
+- [ ] Give each kind of text, space and state one look, use it on every page, and let a check fail on any other.
+- [ ] Say facts of the same kind alike. In the services of Chasa, two sentences about the same quests have different sizes.
+- [ ] Give the selected step or row another colour than the one under the pointer.
+- [ ] Replace header pictures that show nothing of the person's surroundings, such as the one of Yusuf Sherin.
+- [ ] Replace strange labels, such as "Midnight to midnight" for a person who stays in one place all day.
+- [ ] Let a check find curly quotes and the other patterns that the text rules exclude.
+- [ ] Fix what the audits found, and repeat them with new testers.
+
 ## 3. Add what is missing on nearly empty pages
 
 On 30 December, 7 people, 4 places and 63 items had fewer than 60 words on their page.
 
-- [ ] Show what people say. We have the conversations of 144 of the 225 people with a name, but their pages show almost nothing of them. For example, Yusuf Sherin tells you that he is a surveyor, and his page doesn't mention it. An attempt in September was hard to read. Try again with a few very different people, and show the drafts before all pages change.
+- [ ] Show what people say. We have the conversations of 144 of the 225 people with a name, but their pages show almost nothing of them. For example, Yusuf Sherin tells you that he is a surveyor, and his page doesn't mention it. In the chosen draft, every question opens its answer. Before all pages change, explain or remove the indentation of follow-up questions, and make the part look and read better.
 - [ ] Find out where the items without a known source come from. They are about two thirds of the nearly empty item pages. The cause can be missing data in our export, a mistake in our rules, or an item that the game doesn't hand out yet.
 - [ ] Look at the four places in the game and describe what is there: Arakasha Stronghold, Sari Outlook, Utsu-Ara Smithy and the Small Cavern in the Plains of Gan.
 
@@ -66,7 +78,16 @@ Ask for permission before starting the game, and tell the coordinator before and
 - [ ] Ask for permission, then send Josh the address. Ask him whether the full site may go public before 25 January, and what he thinks of the hidden endings on quest pages.
 - [ ] Fix what the developers find.
 
-## 7. Remove the Demo from `main`
+## 7. Add lore, a gallery and a guessing game
+
+All three belong into the release.
+
+- [ ] Build the pages about lore. Each answers one question, such as "Where does the fog come from?", with the words of everyone who has an answer (`spikes/public-site/lore`). Improve the sample first: its top picture shows no fog, and one of its sentences is awkward.
+- [ ] Build the gallery (`spikes/public-site/gallery`). First decide what people would do there and which features help them with it.
+- [ ] Build a game in which you guess where a picture was taken. It can be played at any time, in rounds, and not only once a day.
+- [ ] Find other pages on which a picture would help, and leave out those where it would be too much.
+
+## 8. Remove the Demo from `main`
 
 The branch `demo` keeps the live site, so `main` doesn't need any of this.
 
@@ -76,7 +97,7 @@ The branch `demo` keeps the live site, so `main` doesn't need any of this.
 - [ ] Remove the check that searches the public site for beta content, once the full game is public.
 - [ ] Update the README, the agent instructions and the skills.
 
-## 8. Release
+## 9. Release
 
 - [ ] Write a page for the first hour of the game, based on what we saw while playing.
 - [ ] Export the game again after the studio's large update, and play what changed.
@@ -85,13 +106,6 @@ The branch `demo` keeps the live site, so `main` doesn't need any of this.
 - [ ] Look at every kind of page on a phone, a tablet and a desktop, and in Chrome, Firefox and Safari.
 - [ ] Practice the release, and also how to go back to the old site.
 - [ ] Ask for permission, then replace the Demo's site, make the repository public, and update the Steam guide and the Discord posts.
-
-## Ideas that need a concept first
-
-These are not tied to the release. The concepts come first, because both affect what we collect while we play the game.
-
-- [ ] Make the lore easy to discover. It is spread over conversations, books, descriptions of items, rumors, and posts by the studio on Discord and Steam. The concept in `spikes/public-site/lore` proposes pages such as "Where does the fog come from?", which quote everyone who has an answer. It still needs a decision.
-- [ ] Give the pictures of the game a place of their own, where people like to browse and come back. The concept in `spikes/public-site/gallery` proposes a gallery in which each view can be seen at dawn, by day, in the evening and at night, and a daily game in which you guess where a picture was taken. It still needs a decision.
 
 ## Not planned
 

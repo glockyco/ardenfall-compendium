@@ -38,6 +38,8 @@ export type Entry = [
   text?: string,
   /** How hard it is to get, from 0 for what a merchant always has. Of equal results the easiest comes first. */
   effort?: number,
+  /** The words of a book, for a reader who remembers a passage. */
+  read?: string,
 ];
 /** What search.json holds. People, creatures and quests become entries with kinds of their own. */
 export interface SearchIndex {
@@ -103,6 +105,8 @@ export const wordsOf = (text: string) =>
 export const small: ReadonlySet<string> = new Set(["of", "the", "a", "an", "to", "in", "on", "and", "for", "as", "with"]); // prettier-ignore
 /** What a reader writes around the word that counts, as in "how do I heal". A name can hold them too. */
 export const asking: ReadonlySet<string> = new Set(["how", "where", "what", "which", "who", "when", "why", "is", "are", "do", "does", "can", "i", "my", "me", "find", "get", "near", "there", "any", "some", "all", "best", "better", "good", "fast", "list"]); // prettier-ignore
+/** Words that stand in every text. Nobody looks for what a page says by one of them. */
+export const common: ReadonlySet<string> = new Set("about again also and are back because but don each else even every from has have here how into isn its more most not one only other out over than that the their them then there they this too two until was what when who will with you your yourself".split(" ")); // prettier-ignore
 /** A word with the same meaning is worth less than a whole name, and more than a part of one. */
 const MEANT = 0.98;
 /** So much is a word of the text worth. */
@@ -137,6 +141,9 @@ function readings(word: string): [reading: string, worth: number][] {
 export const FEW = 8;
 /** So many versions of an item stand as results of their own below it. Arms and rings can have many more. */
 const VERSIONS = 3;
+
+/** So many words are a sentence that a reader remembers from a book, and no name. */
+const SENTENCE = 4;
 
 /** How many typos a word of this length may have. */
 const allowed = (length: number) => (length < 4 ? 0 : length < 8 ? 1 : 2);
@@ -278,6 +285,22 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
     named(entry, [entry[1], "", entry[4], entry[6], entry[7]]),
     ...entry[5].map((other) => named(entry, other)),
   ]);
+  const books = names
+    .filter(({ entry, part, text }) => entry[9] !== undefined && part === "" && text === entry[1])
+    .map((name) => ({ name, read: new Set(wordsOf(name.entry[9]!)) }));
+  /** The books that hold every word, the shortest one first. The last word can go on, because the reader may still type. */
+  const passages = (all: readonly string[]) => {
+    const said = all.filter((word, at) => word.length > 2 && (at === all.length - 1 || !common.has(word)) && !small.has(word) && !asking.has(word)); // prettier-ignore
+    if (said.length < 2) return { isSentence: false, found: [] };
+    const last = said.at(-1)!;
+    const isIn = (read: ReadonlySet<string>) =>
+      said.slice(0, -1).every((word) => read.has(word)) &&
+      (read.has(last) || common.has(last) || (last.length > 3 && [...read].some((word) => word.startsWith(last)))); // prettier-ignore
+    return {
+      isSentence: said.length >= SENTENCE,
+      found: books.filter(({ read }) => isIn(read)).sort((a, b) => a.read.size - b.read.size).map(({ name }) => name), // prettier-ignore
+    };
+  };
   /** Those that a part of a query may find. */
   const open = names.filter(({ secret }) => secret === undefined);
   const outcomes = names.filter(({ secret }) => secret === "outcome");
@@ -433,6 +456,8 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
       );
       whole(typed, true, false);
     }
+    const { isSentence, found: remembered } = passages(all);
+    const isRemembered = found.size === 0 && isSentence && remembered.length > 0;
     if (found.size === 0) partly(typed);
     if (found.size === 0) whole(all.map((word) => compare(word, fitInside)), false, false); // prettier-ignore
     const best = [...found.values()]
@@ -446,6 +471,9 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
           a.name.text.localeCompare(b.name.text, "en"),
       )
       .map(({ name }) => name);
+    const others = remembered.filter(({ entry }) => !found.has(entry));
+    if (isRemembered) best.unshift(...others);
+    else best.push(...others);
     // A guide can ask for one version of a potion, and the place of the item itself is that of another.
     const [first] = best;
     const versions = first?.part === "" && first.entry[0]?.startsWith("/items/") ? first.entry[5].filter(([, part]) => part !== "") : []; // prettier-ignore

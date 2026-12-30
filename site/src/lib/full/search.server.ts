@@ -47,7 +47,15 @@ import { questLook } from "./questlinks.server.ts";
 import { guideOf, type WayPart, type WayText } from "./questguides.server.ts";
 import { ruleWords } from "../guide/rulewords.ts";
 import { rulesPage } from "./rulespage.server.ts";
-import { asking, type Entry, type Other, type SearchIndex, small, wordsOf } from "./search.ts";
+import {
+  asking,
+  common,
+  type Entry,
+  type Other,
+  type SearchIndex,
+  small,
+  wordsOf,
+} from "./search.ts";
 import {
   described,
   early,
@@ -73,14 +81,17 @@ const seenOn = ({ carries, sells }: PersonDocument) =>
     ...(sells.length > 0 ? ["merchant"] : []),
   );
 
-/** Words that stand in every text. Nobody looks for what a page says by one of them. */
-const common = new Set("about again also and are back because but don each else even every from has have here how into isn its more most not one only other out over than that the their them then there they this too two until was what when who will with you your yourself".split(" ")); // prettier-ignore
 /** The words of a text that a search can look for, each once. */
 const toldIn = (...texts: string[]) =>
   [...new Set(texts.flatMap(wordsOf))]
     .filter((word) => /^[a-z]{3,}$/.test(word))
     .filter((word) => !small.has(word) && !asking.has(word) && !common.has(word))
     .join(" ");
+/** The words of a book or letter, if it is one. */
+const readIn = (versions: ItemDocument["versions"]): [] | [string] => {
+  const read = toldIn(...versions.flatMap(({ facts }) => facts.book?.pages ?? []));
+  return read === "" ? [] : [read];
+};
 const inAll = (all: readonly (readonly Piece[])[]) => all.map(textOf).join(" ");
 
 type Quest = Parameters<typeof guideOf>[0] & { name: string; steps: readonly { title: string }[] };
@@ -207,6 +218,7 @@ export function searchIndex(): SearchIndex {
       "",
       "",
       effortOf(item),
+      ...readIn(versions),
     ]);
   }
   for (const place of placeDocuments.values()) {
