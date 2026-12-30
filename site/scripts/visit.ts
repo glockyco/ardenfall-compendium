@@ -1,6 +1,6 @@
 // Opens every page of finished sites, without scripts and with them, and says what a sample of each kind can't show: a
 // script that throws, a file that is missing and a page that is wider than a narrow phone. Each of them comes from what
-// a single page holds.
+// a single page holds. It also weighs what a phone loads for home.
 //
 //   bun run --cwd site visit <built site ...>
 import { statSync } from "node:fs";
@@ -8,6 +8,7 @@ import { readdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { chromium, type Page } from "@playwright/test";
 import { chromiumArgs } from "../playwright.config.ts";
+import { weightFault } from "./weight.ts";
 
 const WIDTHS = [390, 320];
 /** Text of other systems is a little wider than here. GitHub's Linux found a row that only just fitted on a Mac. */
@@ -21,20 +22,23 @@ export async function faultsOf(folder: string): Promise<string[]> {
   const files = await readdir(folder, { recursive: true });
   const pages = files.filter((file) => file.endsWith(".html")).toSorted();
   if (pages.length === 0) throw new Error(`${folder} holds no pages`);
+  const fileAt = (path: string) =>
+    [path, `${path}.html`, join(path, "index.html")]
+      .map((each) => join(folder, each))
+      .find((each) => statSync(each, { throwIfNoEntry: false })?.isFile());
   const server = Bun.serve({
     port: 0,
     hostname: "127.0.0.1",
     fetch: (request) => {
-      const path = decodeURIComponent(new URL(request.url).pathname);
-      const file = [path, `${path}.html`, join(path, "index.html")]
-        .map((each) => join(folder, each))
-        .find((each) => statSync(each, { throwIfNoEntry: false })?.isFile());
+      const file = fileAt(decodeURIComponent(new URL(request.url).pathname));
       return file ? new Response(Bun.file(file)) : new Response(null, { status: 404 });
     },
   });
   const found = new Set<string>();
   const browser = await chromium.launch({ args: chromiumArgs });
   try {
+    const heavy = await weightFault(browser, server.url.href, fileAt);
+    if (heavy) found.add(`index.html ${heavy}`);
     // Without scripts the versions and ways of a page all stand open, so this sees more than a reader does.
     for (const javaScriptEnabled of [false, true]) {
       const context = await browser.newContext({ javaScriptEnabled });

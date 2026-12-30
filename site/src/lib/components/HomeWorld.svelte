@@ -6,16 +6,17 @@
 </script>
 
 <section aria-labelledby="home-map">
-  <div class="ground" style:--shape={world.shape}>
-    {#each world.tiles as { src, right, down, width, height } (src)}
-      <img
-        {src}
-        style="left:{right}%;top:{down}%;width:{width}%;height:{height}%"
-        alt=""
-        loading="lazy"
-        decoding="async"
-      />
-    {/each}
+  <div class="ground" style:--shape={world.picture.width / world.picture.height}>
+    <img
+      src={world.picture.src}
+      srcset={world.picture.srcset}
+      sizes="(max-width: 47.99rem) calc(100vw - 3.25rem), 29rem"
+      width={world.picture.width}
+      height={world.picture.height}
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
     {#each world.towns as { name, href, right, down } (href)}
       <a class="town" {href} style="left:{right}%;top:{down}%">{name}</a>
     {/each}
@@ -54,9 +55,8 @@
     }
   }
   img {
-    position: absolute;
-    max-width: none;
-    transition: filter var(--calm);
+    width: 100%;
+    height: 100%;
   }
   h2 {
     position: absolute;
