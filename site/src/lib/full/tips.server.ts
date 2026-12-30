@@ -9,7 +9,7 @@ import type {
 import { character } from "#lib/build.ts";
 import { rulesRoute } from "#lib/site.ts";
 import { aboutIslands, cavern } from "../guide/places.ts";
-import { achievements } from "./achievementlinks.server.ts";
+import { achievements, listPath } from "./achievementlinks.server.ts";
 import { isSure, lookOf } from "./cast.server.ts";
 import { adviceOf, glanceOf } from "./creatures.server.ts";
 import {
@@ -253,11 +253,13 @@ function questTips(address: string): Tips {
       lines: lines(quest.opening, quest.about && `"${opened(quest.about)}"`),
       facts: [],
     },
-    // Each ending is an achievement, which its part of the page explains.
+    // An ending that gives an achievement has its card.
     ...Object.fromEntries(
-      achievements
-        .filter(({ href }) => href.startsWith(`${url}#`))
-        .map((one) => [one.href.slice(url.length + 1), medalTip(one)]),
+      achievements.flatMap((one) =>
+        one.about
+          .filter((page) => page.startsWith(`${url}#`))
+          .map((page) => [page.slice(url.length + 1), medalTip(one)]),
+      ),
     ),
   };
 }
@@ -348,7 +350,7 @@ const pages: ReadonlyMap<string, () => Tips> = new Map<string, () => Tips>([
   ...[...placeDocuments.values()].map((one) => [`places/${one.address}`, () => ({ "": placeTip(one) })] as const), // prettier-ignore
   ...(hasIslands ? [ISLANDS, CAVERN] : []).map((address) => [`places/${address}`, () => ({ "": writtenTip(address) })] as const), // prettier-ignore
   ...[...quests.keys()].map((address) => [`quests/${address}`, () => questTips(address)] as const),
-  ...achievements.filter(({ href }) => !href.includes("#")).map((one) => [one.href.slice(1), () => ({ "": medalTip(one) })] as const), // prettier-ignore
+  ...achievements.filter(({ address, href }) => href === `${listPath}/${address}`).map((one) => [one.href.slice(1), () => ({ "": medalTip(one) })] as const), // prettier-ignore
   ...character.stats.map(
     (stat) => [`character/${stat.address}`, () => ({ "": statTip(stat) })] as const,
   ),

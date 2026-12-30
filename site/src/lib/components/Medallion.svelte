@@ -3,7 +3,8 @@
 
   /** An achievement icon in a painted ring. Give the size with `--medallion`. */
   interface Props {
-    icon: string;
+    /** Without one, a question mark stands for an achievement that a reader hasn't asked for. */
+    icon?: string | undefined;
     tone: Tone | "creature";
     /** A ring without a meaning is quiet. */
     isPlain?: boolean;
@@ -12,7 +13,8 @@
 </script>
 
 <span style:--tone={isPlain ? "var(--line-control)" : `var(--tone-${tone})`}>
-  <img src={icon} alt="" width="192" height="192" loading="lazy" />
+  {#if icon}<img src={icon} alt="" width="192" height="192" loading="lazy" />
+  {:else}<b aria-hidden="true">?</b>{/if}
 </span>
 
 <style>
@@ -37,6 +39,14 @@
     :global(a:hover) > span::before {
       rotate: 110deg;
     }
+  }
+  b {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--ink-soft);
+    font: 700 calc(var(--medallion, 6rem) * 0.42) / 1 var(--display);
   }
   img {
     position: absolute;

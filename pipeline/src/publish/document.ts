@@ -1277,17 +1277,32 @@ export interface AchievementDocument {
   readonly name: string;
   /** By this the game asks Steam for it. */
   readonly key: string;
-  /** What to do for it, short enough for a tile. */
-  readonly action: string;
-  /** The page and the part of it that explain it, such as `quests/lost-goose#home`. Null with a guide. */
-  readonly explained: string | null;
+  /** What to do for it, short enough for a tile, then what else a player has to know. */
+  readonly texts: readonly GuideText[];
+  /**
+   * The pages and the parts of them that explain it, such as `quests/lost-goose#home`. Several endings of a quest can
+   * give the same one. Empty with a guide.
+   */
+  readonly explained: readonly string[];
+  /** The id of its group. Null in a list without groups. */
+  readonly group: string | null;
+  /** Whether it gives away how a quest can end. */
+  readonly isSecret: boolean;
   readonly guide: QuestGuide | null;
+}
+export interface AchievementGroup {
+  readonly id: string;
+  /** Our own word for them. A `name` would be the game's. */
+  readonly heading: string;
+  /** What holds for all of them. */
+  readonly texts: readonly GuideText[];
 }
 export interface AchievementsDocument {
   readonly intro: readonly GuideText[];
-  /** In the order in which one character can get them. */
+  readonly groups: readonly AchievementGroup[];
+  /** In the order of the list. */
   readonly all: readonly AchievementDocument[];
-  /** The way to all of them. */
+  /** The way to all of them with one character. Empty when nobody has written it. */
   readonly steps: readonly GuidePart[];
 }
 

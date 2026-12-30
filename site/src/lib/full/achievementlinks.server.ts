@@ -1,9 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { AchievementsDocument } from "../../../../pipeline/src/publish/document.ts";
+import { isDemo } from "#lib/build.ts";
 import { endings, toneOf } from "#lib/guide/content.ts";
 import { guidePath } from "#lib/site.ts";
 import { documentsFolder } from "./documents.server.ts";
+import type { Piece } from "./links.ts";
 import type { Medal } from "./medal.ts";
 import { achievementPhoto } from "./photos.server.ts";
 
@@ -14,23 +16,32 @@ export const told = existsSync(file)
   : undefined;
 
 export const listPath = "/achievements";
-const colorOf = (explained: string | null) => {
+const colorOf = (explained: string | undefined) => {
   const ending = endings.find(({ id }) => `/${explained}` === `${guidePath}#${id}`);
   return ending && toneOf(ending.pin);
 };
 
-/** All of them, in the order in which one character can get them. */
-export const achievements = (told?.all ?? []).map(({ key, address, name, action, explained }) => ({
-  key,
-  address,
-  name,
-  line: action,
-  href: explained === null ? `${listPath}/${address}` : `/${explained}`,
+/** All of them, in the order of the list. */
+export const achievements = (told?.all ?? []).map(({ key, address, name, texts, explained, group, isSecret }) => {
   /** Where the list shows it. A page that explains it leads there, and not to itself. */
-  entry: `${listPath}#${address}`,
-  icon: achievementPhoto(address, "icon").src,
-  tone: colorOf(explained),
-}));
+  const entry = `${listPath}#${address}`;
+  const [first] = explained;
+  return {
+    key,
+    address,
+    name,
+    line: texts[0]!.text.replace(/\.$/, ""),
+    // A list in groups says itself all that a player has to know.
+    href: group !== null ? entry : first === undefined ? `${listPath}/${address}` : `/${first}`,
+    entry,
+    /** The pages that it is about, and the endings that give it. */
+    about: explained.map((page) => `/${page}`),
+    /** Whether it gives away how a quest can end. Then it stays closed until a reader asks for it. */
+    isSecret,
+    icon: achievementPhoto(address, "icon").src,
+    tone: colorOf(first),
+  };
+}); // prettier-ignore
 
 /** All of them for `Medals`, which says nothing about keys. */
 export const medals = () =>
@@ -43,11 +54,30 @@ export const achievementUrl = (address: string): string | undefined =>
 /** Those with a page of their own. */
 export const withGuides = (told?.all ?? []).flatMap(({ guide, address }) => (guide ? [address] : [])); // prettier-ignore
 
-/** The three that stand for all of them on a tile, the middle one in front. */
+/** Those that stand for all of them on a tile, chosen by eye. The middle one is in front. */
+const SHOWN = isDemo
+  ? ["a-gift-to-the-sea", "thief", "civilization-at-last"]
+  : ["homecooked-meal", "grandmaster", "piercing-from-the-heavens"];
+/** Those chosen, and others in place of any that the game no longer has. */
 export function shownMedals(): string[] {
-  return ["a-gift-to-the-sea", "thief", "civilization-at-last"].map((address) => {
-    const icon = achievements.find((one) => one.address === address)?.icon;
-    if (!icon) throw new Error(`there is no icon of the achievement ${address}`);
-    return icon;
-  });
+  const open = achievements.filter(({ isSecret }) => !isSecret);
+  const chosen = SHOWN.flatMap((address) => open.find((one) => one.address === address) ?? []);
+  return [...new Set([...chosen, ...open])].slice(0, SHOWN.length).map(({ icon }) => icon);
+}
+
+/** What the page of a quest says about its achievements. How many there are gives no ending away. */
+export function awardsOf(quest: string): Piece[] | null {
+  const path = `/quests/${quest}`;
+  if (isDemo)
+    return told && path === guidePath
+      ? [{ text: "The Demo has seven more " }, { text: "achievements", href: listPath }, { text: "." }] // prettier-ignore
+      : null;
+  const count = achievements.filter(({ about }) => about.some((page) => page.split("#")[0] === path)).length; // prettier-ignore
+  if (count === 0) return null;
+  const words = count === 1 ? "1 achievement" : `${count} achievements`;
+  return [
+    { text: "This quest has " },
+    { text: words, href: `${listPath}#${quest}` },
+    { text: "." },
+  ];
 }

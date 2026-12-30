@@ -86,8 +86,8 @@ export function refusals(
   reader.read(places.index, INDEX_FIELDS, "places");
   reader.read(published.factions.standings, STANDINGS_FIELDS, "standings");
   if (published.achievements !== null) {
-    const { intro, steps } = published.achievements;
-    reader.read({ intro, steps }, ROUTE_FIELDS, "achievements");
+    const { intro, groups, steps } = published.achievements;
+    reader.read({ intro, groups, steps }, ROUTE_FIELDS, "achievements");
   }
 
   for (const { kind, documents } of kinds) {

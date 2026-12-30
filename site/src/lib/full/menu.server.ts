@@ -1,4 +1,4 @@
-import { demoPath } from "../build.ts";
+import { demoPath, isDemo } from "../build.ts";
 import { rulesRoute } from "../site.ts";
 import type { MenuArt, MenuEntry, MenuParts } from "../menu.ts";
 import { picture } from "../pictures.ts";
@@ -39,6 +39,7 @@ function kindArt(kind: ReturnType<typeof kindsWith>[number]): MenuArt {
 /** The pages of the menu in their order, each with what stands for it. */
 export function menuParts(): MenuParts {
   const kinds = kindsWith([...items.values()].map(({ type }) => type));
+  const medals: MenuEntry[] = achievements.length > 0 ? [{ name: "Achievements", href: listPath, art: { medals: shownMedals() } }] : []; // prettier-ignore
   const world: MenuEntry[] = [
     { name: "Places", href: "/places", art: painted("places") },
     { name: "People", href: "/people", art: painted("people", "person", true) },
@@ -61,11 +62,12 @@ export function menuParts(): MenuParts {
       href: rulesRoute,
       art: { ...painted("rules"), tone: "#17423f" },
     },
+    ...(isDemo ? [] : medals),
   ];
   const first: MenuEntry[] = [
     ...(demoPath ? [{ name: "Demo guide", href: demoPath, art: painted("demo-guide") }] : []),
     { name: "Quests", href: "/quests", art: painted("quests", "creature") },
-    ...(achievements.length > 0 ? [{ name: "Achievements", href: listPath, art: { medals: shownMedals() } }] : []), // prettier-ignore
+    ...(isDemo ? medals : []),
     {
       name: "Map",
       href: "/map",

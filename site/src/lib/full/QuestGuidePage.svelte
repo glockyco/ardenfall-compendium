@@ -7,7 +7,7 @@
   import Facts from "./Facts.svelte";
   import { openFold } from "./folds.ts";
   import Groups from "./Groups.svelte";
-  import { inOne, textOf } from "./links.ts";
+  import { inOne, type Piece, textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
   import { toMap } from "./mapover.ts";
   import { toRow } from "./torow.ts";
@@ -31,7 +31,7 @@
 
   type Data = ReturnType<typeof questAt> & {
     names: { name: string; x: number; y: number }[];
-    achievements: string | null;
+    awards: Piece[] | null;
   };
   const { data, guide }: { data: Data; guide: WayGuide } = $props();
 
@@ -42,6 +42,7 @@
   const endings = $derived(guide.endings.rows);
   const picked = $derived(endings.find(({ id }) => id === ending));
   const ids = $derived(endings.map(({ id }) => id));
+  const hasMedals = $derived(endings.some(({ icon }) => icon));
 
   const done = useDone();
   let isAsked = $state(false);
@@ -187,7 +188,8 @@
                 name,
                 href: `#${id}`,
                 tone: toneOf(id),
-                ...(icon ? { look: { src: icon, isMedal: true as const } } : {}),
+                // An empty look keeps the room, so that all names stand in one line.
+                ...(icon ? { look: { src: icon, isMedal: true as const } } : hasMedals ? { look: "" } : {}), // prettier-ignore
                 cells: cells.map((cell) => ({ text: cell ?? "" })),
               })),
             },
@@ -212,11 +214,7 @@
       {#if ready && isTold}Choose an ending to see only its steps.{/if}
     </p>
   {/if}
-  {#if data.achievements}
-    <p class="note" id="achievements">
-      The Demo has seven more <a href={data.achievements}>achievements</a>.
-    </p>
-  {/if}
+  {#if data.awards}<p class="note" id="achievements"><Pieces pieces={data.awards} /></p>{/if}
 {/snippet}
 {#snippet few()}
   {#each data.groups as { id: group, title, cards } (group)}

@@ -42,6 +42,7 @@ const framed = [
     "/creatures/snorfblatt",
     "/spells/glimmerbolt",
     rulesRoute,
+    "/achievements",
     "/character",
     "/character/light-weapon",
     "/places/zorbleton",

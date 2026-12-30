@@ -1,4 +1,4 @@
-import type { AchievementDocument, AchievementLink, AchievementsDocument, QuestGuide } from "../publish/document.ts"; // prettier-ignore
+import type { AchievementDocument, AchievementGroup, AchievementLink, AchievementsDocument, QuestGuide } from "../publish/document.ts"; // prettier-ignore
 import type { Published } from "../publish/site.ts";
 import { slug } from "../publish/text.ts";
 import type { CheckedGuides } from "./check.ts";
@@ -10,14 +10,24 @@ import { tellGuide } from "./tell.ts";
 
 /** The text with the list of all achievements and the way to them. Every other file is a guide to one. */
 const LIST = "list.md";
-const itemsOf = (list: Guide): readonly GuideItem[] => list.achievements?.items ?? [];
+/** A point with others below it is the heading of a group. */
+const isGroup = ({ items }: GuideItem) => items.length > 0;
+interface Listed {
+  readonly item: GuideItem;
+  readonly group: GuideItem | null;
+}
+const itemsOf = (list: Guide): readonly Listed[] =>
+  (list.achievements?.items ?? []).flatMap((item): Listed[] =>
+    isGroup(item) ? item.items.map((one) => ({ item: one, group: item })) : [{ item, group: null }],
+  );
+const idOf = ({ id, title }: GuideItem) => id ?? slug(title ?? "");
 
 /** The names of the achievements, for the texts about quests. A list that can't be read has none yet. */
 export function linksOf(texts: Readonly<Record<string, string>>): AchievementLink[] {
   const text = texts[LIST];
   if (text === undefined) return [];
   try {
-    return itemsOf(parseGuide(LIST, text)).flatMap(({ title }) =>
+    return itemsOf(parseGuide(LIST, text)).flatMap(({ item: { title } }) =>
       title === null ? [] : [{ name: title, address: slug(title) }],
     );
   } catch (error) {
@@ -65,35 +75,48 @@ export function checkAchievements(
   const list = read(LIST);
   if (list === null) return nothing;
 
-  const all = itemsOf(list.guide).flatMap(({ line, title, key, explained, passages }) => {
+  const listed = itemsOf(list.guide);
+  const all = listed.flatMap(({ item, group }) => {
+    const { line, title, key, explained, passages, isSecret } = item;
     const stop = (problem: string): [] => {
       problems.push(`achievements/${LIST}, line ${line}: ${problem}`);
       return [];
     };
-    const [action, ...more] = passages;
-    if (title === null || key === null || action === undefined || more.length > 0)
-      return stop("an achievement needs its name, its key and one sentence");
+    if (title === null || key === null || passages.length === 0 || isGroup(item))
+      return stop("an achievement needs its name, its key and a sentence");
+    if (group === null && listed.some((one) => one.group !== null))
+      return stop(`${title} stands in no group, but others do`);
     if (!known.has(key)) return stop(`the game never gives an achievement "${key}"`);
     const address = slug(title);
     const file = `${address}.md`;
-    if ((texts[file] === undefined) === (explained === null))
+    if ((texts[file] === undefined) === (explained.length === 0))
       return stop(`${title} needs either a text of its own or a page that explains it`);
-    const missing = explained === null ? null : missingIn(explained, site, quests);
-    if (missing !== null) return stop(missing);
-    const own = explained === null ? read(file) : null;
+    for (const page of explained) {
+      const missing = missingIn(page, site, quests);
+      if (missing !== null) return stop(missing);
+    }
+    // The site shows it below its quest, once a reader asks how that one can end.
+    if (isSecret && !explained.every((page) => page.startsWith("quests/")))
+      return stop(`${title} is secret, so the page of a quest has to explain it`);
+    const own = explained.length === 0 ? read(file) : null;
     if (own !== null && own.guide.name !== title)
       return stop(`${file} is about "${own.guide.name}"`);
     const guide = own?.told ?? null;
-    return [{ kind: "achievement", address, name: title, key, action: action.text.replace(/\.$/, ""), explained, guide } satisfies AchievementDocument]; // prettier-ignore
+    const link = names.linker(list.guide);
+    return [{ kind: "achievement", address, name: title, key, texts: passages.map(link), explained, group: group && idOf(group), isSecret, guide } satisfies AchievementDocument]; // prettier-ignore
   });
   for (const file of Object.keys(texts))
-    if (
-      file !== LIST &&
-      !itemsOf(list.guide).some(({ title }) => `${slug(title ?? "")}.md` === file)
-    )
+    if (file !== LIST && !listed.some(({ item: { title } }) => `${slug(title ?? "")}.md` === file))
       problems.push(`achievements/${file}: the list has no such achievement`);
+  const groups = (list.guide.achievements?.items ?? [])
+    .filter(isGroup)
+    .map((group): AchievementGroup => ({
+      id: idOf(group),
+      heading: group.title ?? "",
+      texts: group.passages.map(names.linker(list.guide)),
+    }));
   const { intro, steps } = list.told;
-  return { document: { intro, all, steps }, problems, byHand, spoken };
+  return { document: { intro, groups, all, steps }, problems, byHand, spoken };
 }
 
 /** Every achievement that a rule or a conversation of the game gives. */
