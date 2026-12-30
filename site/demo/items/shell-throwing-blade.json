@@ -95,6 +95,12 @@
             "remark": null
           },
           {
+            "label": "Attack speed",
+            "value": "100%",
+            "note": null,
+            "remark": null
+          },
+          {
             "label": "Chance to pick it up again",
             "value": "100%",
             "note": null,

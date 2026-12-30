@@ -1339,6 +1339,8 @@ export interface AchievementDocument {
   readonly group: string | null;
   /** Whether it gives away how a quest can end. */
   readonly isSecret: boolean;
+  /** Whether a quest can make it impossible for a character. The texts say when. */
+  readonly isMissable: boolean;
   readonly guide: QuestGuide | null;
 }
 export interface AchievementGroup {

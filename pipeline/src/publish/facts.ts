@@ -579,7 +579,8 @@ export class FactReader {
       );
       add(
         "Attack speed",
-        !speedMultiplier || speedMultiplier === 1 ? null : percent(speedMultiplier),
+        // Bows hold 0 where a number would stand.
+        speedMultiplier ? percent(speedMultiplier) : null,
       );
       // `ProjectileSettings.CalculateDamageFalloff` goes down to nothing over the second distance.
       const falloff = weapon.falloff ?? -1;
