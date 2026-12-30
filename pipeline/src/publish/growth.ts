@@ -27,11 +27,14 @@ function shareFor({ strength }: LoadedSnapshot["rules"], scale: Scale, learned: 
 }
 
 /** Some tooltips call an attribute by the name that only the files of the game have, such as Intelligence. */
-const withStatNames = ({ snapshot: { stats } }: LoadedSnapshot, text: string): string =>
-  stats.reduce((told, { used, gameId, name }) => {
+export function withStatNames({ snapshot: { stats } }: LoadedSnapshot, text: string): string {
+  const named = stats.reduce((told, { used, gameId, name }) => {
     const called = capitalized(gameId);
     return used && name !== null && name !== called ? told.replace(new RegExp(`\\b${called}\\b`, "g"), name) : told; // prettier-ignore
   }, text);
+  // The screen of the character calls the school Conjuring Magic, and no file has the other name.
+  return named.replace(/\bConjuration(?= (?:Magic|Spell Power)\b)/g, "Conjuring");
+}
 
 /** The text for a new character, with what the browser needs for any other one. */
 export function grownText(
