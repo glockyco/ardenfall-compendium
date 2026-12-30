@@ -49,6 +49,21 @@
     const here = data.drops.find(isHere) ?? data.drops[0];
     return { here, others: data.drops.filter((group) => group !== here) };
   };
+  /** The parts in their order. Where nothing drops in the chosen place, it still drops elsewhere. */
+  const parts = $derived.by(() => {
+    const homes = { id: "homes", title: "Places" };
+    return [
+      ...(isOne ? [] : [homes]),
+      { id: "fight", title: "Combat" },
+      ...(isOne ? [homes] : []),
+      ...(data.drops.some(({ drops }) => drops.length > 0)
+        ? [{ id: "drops", title: "Drops" }]
+        : []),
+      ...(data.quests.length > 0 ? [{ id: "quests", title: data.quests.length === 1 ? "Quest" : "Quests" }] : []), // prettier-ignore
+      ...(data.callers.length > 0 ? [{ id: "callers", title: "Summoned by" }] : []),
+      ...(data.sayings.length > 0 ? [{ id: "sayings", title: "In books and on items" }] : []),
+    ];
+  });
 </script>
 
 <Head
@@ -134,6 +149,7 @@
 {/snippet}
 
 <CastPage
+  {parts}
   name={data.name}
   rows={data.homes}
   first={first.length > 0 ? first : data.homes}

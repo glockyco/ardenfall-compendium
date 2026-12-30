@@ -80,6 +80,38 @@
         0 && // prettier-ignore
       (isStanding || homes.length === 0),
   );
+  /** The titles of the parts, which the links to them share. */
+  const titles = $derived({
+    shop: "For sale",
+    day: "Schedule",
+    travel: "Travel",
+    services: "Services",
+    quests: data.quests.length === 1 ? "Quest" : "Quests",
+    gifts: "Gifts",
+    homes: data.isDayOfEach ? "Schedule" : "Places",
+    prices: "Prices",
+    pockets: "Pickpocketing",
+    carries: data.wearsAll ? "Equipment" : "Belongings",
+    sayings: "In books and on items",
+  });
+  /** Those of a trader. Nobody else has enough of them to need links. */
+  const parts = $derived.by(() => {
+    if (!sells) return [];
+    const shown: Record<keyof typeof titles, boolean> = {
+      shop: true,
+      day: hasDay,
+      travel: data.rides.length > 0,
+      services: data.services.length + data.losses.length > 0,
+      quests: data.quests.length > 0,
+      gifts: data.gifts.length > 0,
+      homes: !isStanding && homes.length > 0,
+      prices: true,
+      pockets: data.pockets.length > 0,
+      carries: data.worn.length > 0,
+      sayings: data.sayings.length > 0,
+    };
+    return (Object.keys(shown) as (keyof typeof titles)[]).filter((id) => shown[id]).map((id) => ({ id, title: titles[id] })); // prettier-ignore
+  });
   /** Only what a thief gets from them is left to tell, and it begins beside the map. */
   const isBare = $derived(isPlain && !hasDay);
 </script>
@@ -134,7 +166,7 @@
   {/each}
 {/snippet}
 {#snippet terms()}
-  <Part id="prices" title="Prices">
+  <Part id="prices" title={titles.prices}>
     {#each prices as pieces, at (at)}<p class="before"><Pieces {pieces} /></p>{/each}
     <p><a href={ruleUrl("money")}>Trading</a></p>
   </Part>
@@ -159,32 +191,35 @@
 {/snippet}
 {#snippet day(chosen: string | undefined, show: ((id: string) => void) | undefined)}
   {#if hasDay}
-    <Part id="day" title="Schedule">
+    <Part id="day" title={titles.day}>
       <Schedule hours={data.day} {chosen} onShow={show} />
     </Part>
   {/if}
 {/snippet}
 {#snippet services()}
   {#if data.rides.length > 0}
-    <Part id="travel" title="Travel">
+    <Part id="travel" title={titles.travel}>
       {#each data.rideNotes as pieces, at (at)}<p class="before"><Pieces {pieces} /></p>{/each}
       {#if data.rideDoubt}<p class="before"><Doubt text={data.rideDoubt} /></p>{/if}
       <Rows>
-        {#each data.rides as { name, href, price, look, unconfirmed } (name)}
+        {#each data.rides as { name, href, price, arrival, look, unconfirmed } (name)}
           <ListRow
             {name}
             {href}
             {look}
             value={`${price}`}
             unit={money}
-            lines={unconfirmed ? [[{ text: `Unconfirmed. ${unconfirmed}` }]] : []}
+            lines={[
+              ...(arrival ? [arrival] : []),
+              ...(unconfirmed ? [[{ text: `Unconfirmed. ${unconfirmed}` }]] : []),
+            ]}
           />
         {/each}
       </Rows>
     </Part>
   {/if}
   {#if data.services.length + data.losses.length > 0}
-    <Part id="services" title="Services">
+    <Part id="services" title={titles.services}>
       <Rows>
         {#each data.services as { title, price, lines } (title)}
           <ListRow name={title} value={price} unit={money} {lines} />
@@ -196,7 +231,7 @@
 {/snippet}
 {#snippet others(chosen: string | undefined, show: ((id: string) => void) | undefined)}
   {#if data.quests.length > 0}
-    <Part id="quests" title={data.quests.length === 1 ? "Quest" : "Quests"}>
+    <Part id="quests" title={titles.quests}>
       <Rows>
         {#each data.quests as { name, href, look, lines, unconfirmed } (name)}
           <ListRow
@@ -210,7 +245,7 @@
     </Part>
   {/if}
   {#if data.gifts.length > 0}
-    <Part id="gifts" title="Gifts">
+    <Part id="gifts" title={titles.gifts}>
       {#each data.gifts as { needed, wares: list } (needed)}
         {@render wares(list)}
         {#if needed}<p class="after">{needed}</p>{/if}
@@ -218,7 +253,7 @@
     </Part>
   {/if}
   {#if !isStanding && homes.length > 0}
-    <Part id="homes" title={data.isDayOfEach ? "Schedule" : "Places"}>
+    <Part id="homes" title={titles.homes}>
       {#each data.homeNotes as pieces, at (at)}<p class="before"><Pieces {pieces} /></p>{/each}
       <Homes {homes} most={6} {chosen} onShow={show} said={data.unconfirmed} />
     </Part>
@@ -226,7 +261,7 @@
 {/snippet}
 {#snippet stolen()}
   {#if data.pockets.length > 0}
-    <Part id="pockets" title="Pickpocketing">
+    <Part id="pockets" title={titles.pockets}>
       <p class="before">
         Crouch behind {them} to pickpocket {them}.
         {#if data.fine}
@@ -244,20 +279,22 @@
     </Part>
   {/if}
   {#if data.worn.length > 0}
-    <Part id="carries" title={data.wearsAll ? "Equipment" : "Belongings"}>
+    <Part id="carries" title={titles.carries}>
       <p class="before">
         You only get these by killing {them}.
         {#if data.kill}If anyone sees you, you get a {data.kill}.{/if}
       </p>
       {#if isBare}{@render wares(data.worn)}
-      {:else}<More title="Show all {data.worn.length}">{@render wares(data.worn)}</More>{/if}
+      {:else}<More count={data.worn.length} title="Show all {data.worn.length}">
+          {@render wares(data.worn)}
+        </More>{/if}
     </Part>
   {/if}
 {/snippet}
 
 {#snippet below()}
   {#if data.sayings.length > 0}
-    <Part id="sayings" title="In books and on items"><Sayings sayings={data.sayings} /></Part>
+    <Part id="sayings" title={titles.sayings}><Sayings sayings={data.sayings} /></Part>
   {/if}
 {/snippet}
 
@@ -271,6 +308,7 @@
 {/snippet}
 
 <CastPage
+  {parts}
   name={data.name}
   under={hasDay ? line : undefined}
   rest={!sells && !isBare && data.pockets.length + data.worn.length > 0 ? stolen : undefined}
@@ -290,7 +328,7 @@
 >
   {#snippet children(chosen, show)}
     {#if sells}
-      <Part id="shop" title="For sale">
+      <Part id="shop" title={titles.shop}>
         {@const at =
           data.homes.find(({ id }) => id === data.shop) ??
           data.usual.find(({ spots }) => spots.length > 0)}

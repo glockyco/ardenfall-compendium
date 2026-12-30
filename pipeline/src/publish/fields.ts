@@ -450,6 +450,7 @@ export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
       page: castLink("from"),
       spot,
       price: value,
+      arrival: placeLink("leadsTo"),
       conditions: list(condition),
       unconfirmed: doubt,
     } as const),
@@ -599,6 +600,7 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
     fields({
       to: placeLink("leadsTo"),
       price: value,
+      arrival: placeLink("leadsTo"),
       conditions: list(condition),
       unconfirmed: doubt,
     } as const),

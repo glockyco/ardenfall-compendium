@@ -183,7 +183,7 @@
         {@render raising(raises.slice(0, FEW))}
       </Rows>
       {#if raises.length > FEW}
-        <More title="{raises.length - FEW} more">
+        <More count={raises.length - FEW} title="{raises.length - FEW} more">
           <Rows>{@render raising(raises.slice(FEW))}</Rows>
         </More>
       {/if}
@@ -275,7 +275,9 @@
         {#if levels.length === 1 || stat.isAttribute}
           {@render list(own.slice(0, FEW))}
           {#if own.length > FEW}
-            <More title="{own.length - FEW} more">{@render list(own.slice(FEW))}</More>
+            <More count={own.length - FEW} title="{own.length - FEW} more">
+              {@render list(own.slice(FEW))}
+            </More>
           {/if}
         {:else}
           <Part level="h3" title={level === 0 ? "No skill" : `${stat.name} ${level}`}>
@@ -334,7 +336,9 @@
     <Part id="checks" title="{stat.name} checks">
       {@render checking(checks.slice(0, FEW))}
       {#if checks.length > FEW}
-        <More title="{checks.length - FEW} more">{@render checking(checks.slice(FEW))}</More>
+        <More count={checks.length - FEW} title="{checks.length - FEW} more">
+          {@render checking(checks.slice(FEW))}
+        </More>
       {/if}
     </Part>
   {/if}
@@ -345,7 +349,9 @@
         <Part level="h3" title={name}>
           {@render locking(own.slice(0, FEW))}
           {#if own.length > FEW}
-            <More title="{own.length - FEW} more">{@render locking(own.slice(FEW))}</More>
+            <More count={own.length - FEW} title="{own.length - FEW} more">
+              {@render locking(own.slice(FEW))}
+            </More>
           {/if}
         </Part>
       {/each}

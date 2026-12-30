@@ -14,7 +14,7 @@ import type {
   PersonDocument,
   PlaceDocument,
 } from "../../pipeline/src/publish/document.ts";
-import { isFloating } from "../../pipeline/src/publish/at-place.ts";
+import { isFloating, spotName } from "../../pipeline/src/publish/at-place.ts";
 import { ACCEPTED_BUILD } from "../../pipeline/src/snapshot/identity.ts";
 import { sellingPrice } from "../../pipeline/src/rules/prices.ts";
 import { shareOf } from "../../pipeline/src/rules/scaling.ts";
@@ -26,7 +26,7 @@ import type { SearchIndex } from "../src/lib/full/search.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
 import { guards } from "../src/lib/guide/mechanics.ts";
 import { origin, rulesRoute } from "../src/lib/site.ts";
-import { pagesOf, saidIn } from "./pages.ts";
+import { documentsIn, pagesOf, saidIn } from "./pages.ts";
 import { islandsPath } from "../src/lib/guide/islands.ts";
 import { islandFlight } from "../src/lib/guide/items.ts";
 
@@ -479,7 +479,8 @@ test("the page of a village has the chances for a thief of the pages of its peop
   const pockets = (path: string) => {
     const [, list = ""] = saidIn(pages.get(path)!)
       .replaceAll("|Only here|", "|")
-      .split("|Pickpocketing|");
+      .split("|Pickpocketing|")
+      .slice(-2);
     return new Map([...list.matchAll(/(?<=\|)([^|]+)\|((?:under )?\d+%)\|/g)].map(([, name, chance]) => [name!, chance!])); // prettier-ignore
   };
   const people = [...pages.keys()].filter((path) => path.startsWith("/people/"));
@@ -646,4 +647,37 @@ test("every row of a list links the place where a player gets something", async 
     .filter((cell) => places.some((name) => cell.replace(/<[^>]+>/g, "").includes(name)));
   expect(cells.length).toBeGreaterThan(1);
   for (const cell of cells) expect(cell).toMatch(/<a href="\/places\//);
+});
+
+test("a page of many parts leads to each of them, and every link of it finds its part", async () => {
+  let long = 0;
+  for (const [path, html] of await pagesOf(fullSite)) {
+    if (!/^\/(?:places|people|creatures)\/|^\/character$/.test(path)) continue;
+    const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+    const parts = [...main.matchAll(/<h2[^>]* id="([^"]+)"/g)].map(([, id]) => id!);
+    const [links] = /<nav[^>]*aria-label="On this page"[\s\S]*?<\/nav>/.exec(main) ?? [];
+    const led = [...(links ?? "").matchAll(/href="#([^"]+)"/g)].map(([, id]) => id!);
+    if (path === "/character") for (const id of led) expect(main, path).toContain(`id="${id}"`);
+    else if (parts.length >= 6 || led.length > 0) expect(led, path).toEqual(parts);
+    long += Number(led.length > 0);
+  }
+  expect(long).toBeGreaterThan(0);
+});
+
+test("no fold hides less than it takes to open it", async () => {
+  const tiny = /<summary[^>]*>\s*(?:<!--.*?-->)*(?:[12] (?:more|unconfirmed)|Show all [12]|[^<]*\([12]\))(?:<!--.*?-->)*\s*<\/summary>/; // prettier-ignore
+  for (const site of [publicSite, fullSite])
+    for (const [path, html] of await pagesOf(site))
+      expect(tiny.exec(html)?.[0], path).toBeUndefined();
+});
+
+test("a ride says where in the place it ends, on the pages of the driver and of the place", async () => {
+  const pages = await pagesOf(fullSite);
+  const drivers = documentsIn<PersonDocument>(join(documents, "people"));
+  const rides = drivers.flatMap(({ address, rides }) => rides.flatMap(({ to, arrival }) => arrival ? [{ driver: address, to, arrival }] : [])); // prettier-ignore
+  expect(rides.length).toBeGreaterThan(0);
+  for (const { driver, to, arrival } of rides)
+    for (const path of [`/people/${driver}`, `/places/${to.address}`])
+      // A page has no link to itself, so there the name stands in the sentence.
+      expect(saidIn(pages.get(path)!).replaceAll("|", " "), path).toContain(`You arrive ${spotName(arrival.name)}`); // prettier-ignore
 });

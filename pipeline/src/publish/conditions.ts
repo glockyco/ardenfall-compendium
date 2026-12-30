@@ -18,6 +18,7 @@ import type {
   MomentCondition,
   NeedCondition,
 } from "./document.ts";
+import { atPlace } from "./at-place.ts";
 import { reachedAfter } from "./gates.ts";
 import { bodyOf } from "./nameless.ts";
 import type { Moments, Way } from "./moments.ts";
@@ -193,7 +194,7 @@ export function until(ways: readonly Way[], nameOf: QuestNames): Until | null {
   const kills = told
     .filter((way) => !isMixed(way))
     .flatMap((way) => way.flatMap((deed) => (deed.kind === "kill" ? [deed] : [])));
-  for (const { who, count } of kills) clauses.push(`you kill ${killedOf(who, count)}`);
+  for (const kill of kills) clauses.push(`you kill ${killedOf(kill)}`);
   const plain = told.filter((way) => !isMixed(way) && way.every(({ kind }) => kind !== "kill"));
   for (const [quest, own] of Map.groupBy(plain, (way) => way.at(-1)?.quest ?? null)) {
     const name = nameOf(quest);
@@ -214,7 +215,7 @@ export function until(ways: readonly Way[], nameOf: QuestNames): Until | null {
       ? `Quest: ${[...new Set(names)].join(", ")}`
       : kill === undefined
         ? "After a conversation"
-        : `After you kill ${killedOf(kill.who, kill.count)}`;
+        : `After you kill ${killedOf(kill)}`;
   const text = listed(clauses, "or");
   const talks = told.flat().flatMap((deed) => (deed.kind === "talk" ? (deed.who ?? []) : []));
   return {
@@ -226,13 +227,25 @@ export function until(ways: readonly Way[], nameOf: QuestNames): Until | null {
   };
 }
 
-/** Such as `5 Marsh Rats` or `any 5 of the Bandits and their Dogs`. */
-const killedOf = (who: readonly string[], count: number): string =>
-  who.length === 1
-    ? count === 1
-      ? withArticle(who[0]!)
-      : `${count} ${who[0]}s`
-    : `${count} of the ${listed(who.map((name) => `${name}s`), "and")}`; // prettier-ignore
+/** So many places fit into the sentence. */
+const FEW_PLACES = 2;
+/** Such as `5 Marsh Rats in Westford` or `5 of the Bandits and Dogs`. */
+function killedOf({ who, count, total, places }: Extract<Way[number], { kind: "kill" }>): string {
+  const names = listed(
+    who.map((name) => `${name}s`),
+    "and",
+  );
+  const some =
+    who.length === 1
+      ? count === 1
+        ? withArticle(who[0]!)
+        : `${count} ${names}`
+      : count === total
+        ? `the ${count} ${names}`
+        : `${count} of the ${names}`;
+  const where = places.length > FEW_PLACES ? [] : places.map(atPlace);
+  return where.length === 0 ? some : `${some} ${listed(where, "and")}`;
+}
 
 const STATES = { start: "has started", end: "is over", failure: "has failed" } as const;
 const VERBS = { start: "start it", end: "complete it", failure: "fail it" } as const;

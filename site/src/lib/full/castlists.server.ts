@@ -1,28 +1,20 @@
 import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
-import type { CreatureDocument, Habitat, PersonDocument, PlaceDocument } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
-import { byName, type Card, type Shelf } from "./castlist.ts";
+import type { Habitat, PersonDocument, PlaceDocument } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
+import { byName, type Card, type CastData, type PlaceGroup, type Shelf } from "./castlist.ts";
 import { countOf, faceOf, isCutout, isGuard, isSure } from "./cast.server.ts";
 import { levelText, levelsOf } from "./creatures.server.ts"; // prettier-ignore
-import { creatures, items, people, placeDocuments } from "./documents.server.ts";
-import type { Named } from "./links.ts";
+import { creatures, items, people, placeDocuments, placeTitle, titleOf } from "./documents.server.ts"; // prettier-ignore
+import type { Named, Piece } from "./links.ts";
 import { placeNamed, questNamed } from "./named.server.ts";
-import { and } from "./words.ts";
+import { photosOf } from "./photos.server.ts";
+import { placePath } from "./placelinks.ts";
+import { placesIn, regionsInOrder } from "./regionorder.server.ts";
+import { and, isPlaceName } from "./words.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import { many, personAt, purposes, purposesOf, type Purpose } from "./people.server.ts";
 
-/** The name of a place with what sets it apart from its namesakes. */
-export const titleOf = ({ name, addition }: PlaceDocument) =>
-  addition ? `${name} ${addition}` : name;
-
-/** Where they are for certain, or where they may be when nobody knows. */
-function placesOf(habitats: readonly Habitat[]): string[] {
-  const sure = habitats.filter(isSure);
-  const shown = sure.length > 0 ? sure : habitats;
-  return [...new Set(shown.map(({ place }) => titleOf(placeDocuments.get(place.address)!)))];
-}
-
-/** What players look for. Who is there for another reason stands only in the whole list. */
+/** What players look for in the list of people. Who is there for another reason stands only among all of them. */
 const titles: Partial<Record<Purpose, string>> = {
   quests: "Quest givers",
   trade: "Merchants",
@@ -133,30 +125,107 @@ export function sentenceFor(href: string, place: PlaceDocument): string | undefi
   return `${line}.`;
 }
 
-function personCard(person: PersonDocument, purpose: Purpose): Card {
+/** Where they are for certain, or where they may be when nobody knows. */
+function homesIn(habitats: readonly Habitat[]): PlaceDocument[] {
+  const sure = habitats.filter(isSure);
+  const shown = sure.length > 0 ? sure : habitats;
+  return [...new Set(shown.map(({ place }) => placeDocuments.get(place.address)!))];
+}
+/** The addresses that a filter by place or by region finds them with. */
+const addressesOf = (homes: readonly PlaceDocument[]) =>
+  [...new Set(homes.flatMap(({ address, region }) => [address, region?.address ?? address]))]; // prettier-ignore
+/** The regions of the filter, each with the places at which one of the cards is. */
+function regionsOf(cards: readonly Card[]): PlaceGroup[] {
+  const used = new Set(cards.flatMap(({ places }) => places));
+  return regionsInOrder()
+    .filter(({ address }) => used.has(address))
+    .map(({ address, name }) => ({
+      address,
+      name,
+      places: placesIn(address)
+        .filter((place) => used.has(place.address))
+        .map((place) => ({ address: place.address, name: titleOf(place) }))
+        .toSorted((a, b) => a.name.localeCompare(b.name, "en")),
+    }));
+}
+
+/** Such as `Ishgana`, or `17 places` for a crowd. */
+function whereOf(person: PersonDocument): Piece[] {
+  const sure = person.places.filter(isSure);
+  const spots = [...new Map((sure.length > 0 ? sure : person.places).map(({ place }) => [placeTitle(place), place]))]; // prettier-ignore
+  if (spots.length > 2) return [{ text: `${spots.length} places` }];
+  return spots.flatMap(([name, place], at) => [...(at > 0 ? [{ text: " and " }] : []), { text: name, href: placePath(place) }]); // prettier-ignore
+}
+/** What someone does, as the pages of places say it. Whoever starts several quests says so. */
+function toldFor(person: PersonDocument, purpose: Purpose): string | null {
+  if (purpose === "other") return null;
+  const line = lineOf(person, purpose);
+  const quests = new Set(person.quests.map(({ quest }) => quest)).size;
+  if (purpose === "quests") return `Starts "${line}"${quests > 1 ? ` and ${NUMBERS[quests - 1]} more` : ""}`; // prettier-ignore
+  return purpose === "part" ? `Appears in "${line}"` : line;
+}
+function personCard(person: PersonDocument): Card {
   const picture = faceOf("person", person.address);
+  const purposes = purposesOf(person);
+  const line = toldFor(person, purposes[0]!);
   return {
     href: `/people/${person.address}`,
     name: person.name,
     ...(picture ? { picture, isCutout: isCutout("person", person.address) } : {}),
-    words: lineOf(person, purpose),
-    places: placesOf(person.places),
+    ...(line ? { line } : {}),
+    where: whereOf(person),
+    ...(person.unconfirmed ? { unconfirmed: person.unconfirmed } : {}),
+    kinds: Object.fromEntries(purposes.filter((each) => each in titles).map((each) => [each, toldFor(person, each)])), // prettier-ignore
+    places: addressesOf(homesIn(person.places)),
     ...(countOf(person) > 1 ? { isShared: true } : {}),
   };
 }
 
-/** Someone who can do several things stands on each shelf that fits. */
-export const peopleShelves = (): Shelf[] =>
-  purposes
-    .map((purpose) => ({
-      id: purpose,
-      title: titles[purpose] ?? null,
-      cards: [...people.values()]
-        .filter((person) => purposesOf(person).includes(purpose))
-        .map((person) => personCard(person, purpose))
-        .toSorted(byName),
-    }))
-    .filter(({ cards }) => cards.length > 0);
+/** So many people make a place worth a heading of its own. */
+const SEVERAL = 3;
+/**
+ * Everyone once, by the region where they are. First come those who do something for a player. A name that people in
+ * several regions share belongs to none of them.
+ */
+export function peopleList(): CastData {
+  const all = [...people.values()].map((person) => ({
+    card: personCard(person),
+    regions: new Set(homesIn(person.places).map(({ region, address }) => region?.address ?? address)), // prettier-ignore
+    rank: purposes.indexOf(purposesOf(person)[0]!),
+  }));
+  const sorted = all.toSorted((a, b) => Number(a.card.isShared ?? false) - Number(b.card.isShared ?? false) || a.rank - b.rank || byName(a.card, b.card)); // prettier-ignore
+  const regions = regionsInOrder();
+  // A place with a few people stands above them instead of on each of their rows.
+  const homes = Map.groupBy(sorted, ({ card }) => card.where?.length === 1 ? card.where[0]!.text : ""); // prettier-ignore
+  for (const [name, own] of homes) {
+    const href = own[0]!.card.where?.[0]?.href;
+    if (href && isPlaceName(name) && own.length >= SEVERAL) for (const { card, regions: around } of own) if (around.size === 1) card.home = { name, href }; // prettier-ignore
+  }
+  const placed = new Set<Card>();
+  const shelves = regions.map((region): Shelf => {
+    const { scene } = photosOf("place", region.address);
+    const own = sorted.filter((one) => one.regions.has(region.address) && one.regions.size === 1);
+    for (const { card } of own) placed.add(card);
+    return {
+      id: region.address,
+      title: region.name,
+      href: placePath(region),
+      ...(scene ? { picture: scene } : {}),
+      cards: own.map(({ card }) => card),
+    };
+  });
+  const rest = sorted.filter(({ card }) => !placed.has(card));
+  const cards = sorted.map(({ card }) => card);
+  return {
+    shelves: [
+      ...shelves,
+      { id: "several", title: "In several regions", cards: rest.filter((one) => one.regions.size > 1).map(({ card }) => card) }, // prettier-ignore
+      { id: "elsewhere", title: "Elsewhere", cards: rest.filter((one) => one.regions.size < 2).map(({ card }) => card) }, // prettier-ignore
+    ].filter((shelf) => shelf.cards.length > 0),
+    kinds: Object.entries(titles).flatMap(([id, title]) => (cards.some(({ kinds = {} }) => id in kinds) ? [{ id, title }] : [])), // prettier-ignore
+    regions: regionsOf(cards),
+  };
+}
 
 /** The shelves go by the lowest level of a creature, which is the first number on its card. */
 const bands = [
@@ -165,30 +234,25 @@ const bands = [
   { id: "late", title: "Starting at level 7 or higher", to: Infinity },
 ];
 
-function creatureCard(creature: CreatureDocument): Card {
-  const picture = faceOf("creature", creature.address);
+export function creatureList(): CastData {
+  const shelves = bands.map(({ id, title }): Shelf => ({ id, title, cards: [] }));
+  for (const creature of creatures.values()) {
+    const picture = faceOf("creature", creature.address);
+    const at = bands.findIndex(({ to }) => levelsOf(creature).from <= to);
+    shelves[at]!.cards.push({
+      href: `/creatures/${creature.address}`,
+      name: creature.name,
+      ...(picture ? { picture, isCutout: isCutout("creature", creature.address) } : {}),
+      line: `Level ${levelText(creature)}`,
+      kinds: { [bands[at]!.id]: null },
+      places: addressesOf(homesIn(creature.places)),
+    });
+  }
+  const shown = shelves.filter(({ cards }) => cards.length > 0);
+  for (const { cards } of shown) cards.sort(byName);
   return {
-    href: `/creatures/${creature.address}`,
-    name: creature.name,
-    ...(picture ? { picture, isCutout: isCutout("creature", creature.address) } : {}),
-    line: `Level ${levelText(creature)}`,
-    places: placesOf(creature.places),
+    shelves: shown,
+    kinds: shown.map(({ id, title }) => ({ id, title })),
+    regions: regionsOf(shown.flatMap(({ cards }) => cards)),
   };
-}
-export function creatureShelves(): Shelf[] {
-  const all = [...creatures.values()].toSorted((a, b) => a.name.localeCompare(b.name, "en"));
-  let from = 0;
-  return bands
-    .map(({ id, title, to }) => {
-      const own = all.filter(
-        (creature) => levelsOf(creature).from > from && levelsOf(creature).from <= to,
-      );
-      from = to;
-      return {
-        id,
-        title,
-        cards: own.map(creatureCard),
-      };
-    })
-    .filter(({ cards }) => cards.length > 0);
 }

@@ -3,7 +3,7 @@
   import Icon from "./Icon.svelte";
   import { kindsWith, listUrl, type Kind } from "./kinds.ts";
   import KindIcon from "./KindIcon.svelte";
-  import { FEW, searcher, type Result, type SearchIndex } from "./search.ts";
+  import { FEW, grouped, searcher, type Result, type SearchIndex } from "./search.ts";
   import { questList } from "./searchlists.ts";
   import { demoPath } from "#lib/build.ts";
   import { demoRoute, rulesRoute } from "#lib/site.ts";
@@ -37,7 +37,16 @@
   const found = $derived(find?.(query, Infinity) ?? []);
   /** Whether the reader wants to see everything that fits, and not only the best. */
   let isWhole = $state(false);
-  const results = $derived(isWhole ? found : found.slice(0, FEW));
+  const groups = $derived.by(() => {
+    let from = 0;
+    return grouped(found).map((group) => {
+      const own = { ...group, from };
+      from += group.results.length;
+      return own;
+    });
+  });
+  /** In the order in which they stand in the window, which the arrow keys follow. */
+  const results = $derived(isWhole ? groups.flatMap((group) => group.results) : found.slice(0, FEW)); // prettier-ignore
   const typed = $derived(query.trim() !== "");
 
   onMount(() => {
@@ -105,22 +114,57 @@
     void open();
   }
 
+  /** With a keyboard the field keeps the focus, so that the arrow keys go on. On a phone that would cover the results. */
+  function all() {
+    at = 0;
+    isWhole = true;
+    list?.scrollTo({ top: 0 });
+    if (matchMedia("(hover: hover)").matches) dialog.querySelector("input")!.focus();
+  }
+  const optionAt = (index: number) => list?.querySelector<HTMLElement>(`#search-${index}`);
   function keys(event: KeyboardEvent) {
     const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
     if (step && results.length > 0) {
       event.preventDefault();
       at = (at + step + results.length) % results.length;
-      list?.children[at]?.scrollIntoView({ block: "nearest" });
+      optionAt(at)?.scrollIntoView({ block: "nearest" });
     } else if (event.key === "Escape") {
       // Some browsers only empty the field.
       event.preventDefault();
       dialog.close();
     } else if (event.key === "Enter") {
       event.preventDefault();
-      list?.children[at]?.querySelector("a")?.click();
+      const option = optionAt(at);
+      if (option instanceof HTMLAnchorElement) option.click();
     }
   }
 </script>
+
+{#snippet option(result: Result, index: number)}
+  {@const { url, name, kind, icon, place } = result}
+  <li role="presentation">
+    <!-- The field keeps the focus. -->
+    <svelte:element
+      this={url ? "a" : "div"}
+      id="search-{index}"
+      role="option"
+      aria-selected={index === at}
+      aria-disabled={url ? undefined : "true"}
+      href={url ?? undefined}
+      tabindex="-1"
+      class="result"
+      onclick={() => url && dialog.close()}
+      onpointermove={() => (at = index)}
+    >
+      <span class="icon">
+        {#if icon}<Icon look={icon} size={32} />{:else}<KindIcon id={markOf(result)} />{/if}
+      </span>
+      <span>
+        <strong>{name}</strong><small>{[kind, place].filter(Boolean).join(", ")}</small>
+      </span>
+    </svelte:element>
+  </li>
+{/snippet}
 
 <svelte:window onkeydown={shortcut} onclick={pressed} />
 
@@ -181,36 +225,32 @@
       </button>
     </div>
 
-    <ul id="search-results" role="listbox" aria-label="Results" bind:this={list} hidden={!typed}>
-      {#each results as result, index (index)}
-        {@const { url, name, kind, icon, place } = result}
-        <li role="presentation">
-          <!-- The field keeps the focus. -->
-          <svelte:element
-            this={url ? "a" : "div"}
-            id="search-{index}"
-            role="option"
-            aria-selected={index === at}
-            aria-disabled={url ? undefined : "true"}
-            href={url ?? undefined}
-            tabindex="-1"
-            class="result"
-            onclick={() => url && dialog.close()}
-            onpointermove={() => (at = index)}
-          >
-            <span class="icon">
-              {#if icon}<Icon look={icon} size={32} />{:else}<KindIcon id={markOf(result)} />{/if}
-            </span>
-            <span>
-              <strong>{name}</strong><small>{[kind, place].filter(Boolean).join(", ")}</small>
-            </span>
-          </svelte:element>
-        </li>
-      {/each}
-    </ul>
+    <!-- All results stand by their kinds. The few best ones need no headings. -->
+    <div
+      id="search-results"
+      role="listbox"
+      aria-label="Results"
+      class="results"
+      bind:this={list}
+      hidden={!typed}
+    >
+      {#if isWhole}
+        {#each groups as { title, results: own, from } (title)}
+          <!-- A list of options may hold no heading, so the group itself has the name. -->
+          <p class="kind" aria-hidden="true">{title}</p>
+          <ul role="group" aria-label={title}>
+            {#each own as result, index (index)}{@render option(result, from + index)}{/each}
+          </ul>
+        {/each}
+      {:else}
+        <ul role="presentation">
+          {#each results as result, index (index)}{@render option(result, index)}{/each}
+        </ul>
+      {/if}
+    </div>
 
     {#if found.length > results.length}
-      <button type="button" class="again" onclick={() => (isWhole = true)}>
+      <button type="button" class="again" onclick={all}>
         Show all {found.length} results
       </button>
     {/if}
@@ -343,13 +383,26 @@
     color: var(--link);
     text-decoration-line: underline;
   }
-  ul {
+  .results {
     min-height: 0;
     margin-top: var(--space-2);
     overflow-y: auto;
   }
-  ul[hidden] {
+  .results[hidden] {
     display: none;
+  }
+  .kind {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: var(--space-2) var(--space-2) var(--space-1);
+    background: var(--panel);
+    color: var(--accent);
+    font: 700 var(--title-4) / 1.1 var(--display);
+  }
+  /* What the keys reach stands below the heading that stays. */
+  .result {
+    scroll-margin-top: 2.75rem;
   }
   .result {
     display: flex;

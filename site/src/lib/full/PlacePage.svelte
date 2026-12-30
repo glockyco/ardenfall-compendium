@@ -48,6 +48,15 @@
     const look = card.isCutout ? (/^(?:finds)$/.test(kind) ? undefined : figureOf(kind === "creatures" ? "creature" : "person", picture)) : (viewOf(picture) ?? icon); // prettier-ignore
     return { ...card, ...(look ? { look } : {}), lines: line ? [linked(line, names)] : [] };
   };
+  const parts = $derived([
+    ...data.lists,
+    ...data.beside,
+    ...(data.tiles.length > 0 ? [{ id: "places", title: "Places" }] : []),
+    ...data.below,
+    ...data.groups,
+    ...(data.near.length > 0 ? [{ id: "near", title: "Nearby" }] : []),
+    ...(data.rest.length > 0 ? [{ id: "more", title: everything }] : []),
+  ]);
   const hasMap = $derived(Boolean(data.worldMap ?? data.insides[0]));
   let map = $state<PlaceMap>();
   let chosen = $state.raw<(typeof all)[number]>();
@@ -139,11 +148,12 @@
     </Part>
   {/if}
   {#if data.rest.length > 0}
-    <Rest title={everything} parts={data.rest} chosen={chosen?.id} {onShow} />
+    <Rest id="more" title={everything} parts={data.rest} chosen={chosen?.id} {onShow} />
   {/if}
 {/snippet}
 
 <Page
+  {parts}
   above={(data.opening.length > 0 && !data.isListed) || data.unconfirmed || data.faction
     ? above
     : undefined}

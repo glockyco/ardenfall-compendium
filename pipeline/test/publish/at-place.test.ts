@@ -7,4 +7,9 @@ test("the spots where a player starts stand in a sentence without a second prepo
   expect(isPlaceName(START_SPOT.demo)).toBe(false);
   expect(spotName(START_SPOT.demo)).toBe("on the beach where you start");
   expect(atPlace("Westford")).toBe("in Westford");
+  expect(atPlace("Southwest of Westford")).toBe("southwest of Westford");
+});
+
+test("a place whose own name holds an of is no spot beside another one", () => {
+  expect(atPlace("Fields of Snorf")).toBe("in Fields of Snorf");
 });

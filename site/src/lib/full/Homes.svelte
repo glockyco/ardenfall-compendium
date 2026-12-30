@@ -35,7 +35,11 @@
   </More>
 {/if}
 {#if unsure.length > 0}
-  {#if sure.length > 0}<More title="{unsure.length} unconfirmed" hint={UNCONFIRMED_HINT}>
+  {#if sure.length > 0}<More
+      count={unsure.length}
+      title="{unsure.length} unconfirmed"
+      hint={UNCONFIRMED_HINT}
+    >
       {@render unproven()}
     </More>
   {:else}{@render unproven()}{/if}

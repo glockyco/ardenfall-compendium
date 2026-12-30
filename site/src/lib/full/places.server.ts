@@ -4,7 +4,6 @@ import type {
   Condition,
   PlaceDocument,
   PlaceFind,
-  PlaceLink,
   PlaceRow,
   Resident,
   Spot,
@@ -20,7 +19,7 @@ import {
   reasonOf,
   whoOf,
 } from "./cast.server.ts";
-import { isHelpful, isTrader, lineFor, namesFor, titleOf } from "./castlists.server.ts";
+import { isHelpful, isTrader, lineFor, namesFor } from "./castlists.server.ts";
 import {
   interiorMaps,
   isSettlement,
@@ -28,6 +27,8 @@ import {
   people,
   placeDocuments,
   places,
+  placeTitle,
+  titleOf,
   typeOf,
   questUrl,
 } from "./documents.server.ts";
@@ -37,7 +38,7 @@ import { photosOf } from "./photos.server.ts";
 import { isFilling, viewOf } from "./photos.ts";
 import { questLook, questPartsAt } from "./questlinks.server.ts";
 import { servicesIn } from "./services.server.ts";
-import { conditionText, namedIn, peopleNamed } from "./named.server.ts";
+import { conditionText, namedIn, onlyPlaces, peopleNamed } from "./named.server.ts";
 import { linksOf, wayOf } from "./ways.server.ts";
 import type { Group, List, Part, PlaceCard, Row, RowSpot } from "./rows.ts";
 import {
@@ -60,17 +61,6 @@ export function placeAt(address: string): PlaceDocument {
   if (!document) throw new Error(`there is no place "${address}"`);
   return document;
 }
-/** The name of a place as a link says it, with what sets it apart from its namesakes. */
-const nameOf = ({ name, address }: PlaceLink) => {
-  const place = placeAt(address);
-  return name === place.name ? titleOf(place) : name;
-};
-
-/** The names that only one place has, so that a text can link them. */
-const known = [...Map.groupBy(placeDocuments.values(), ({ name }) => name).values()].flatMap(
-  (same) => (same.length === 1 ? [{ name: same[0]!.name, href: placeUrl(same[0]!.address) }] : []),
-);
-/** A sentence about a place, with links to the others that it names. */
 /** The keys to an interior. */
 export const keysTo = ({ ways }: PlaceDocument) =>
   linksOf(ways.flatMap((way) => way.in?.conditions ?? []).flatMap(({ items }) => items));
@@ -82,7 +72,7 @@ export const withPlaces = (
   others: readonly { name: string; href: string }[],
 ): Piece[] =>
   // prettier-ignore
-  linked(text, [...known.filter(({ href }) => href !== placeUrl(own)), ...others]);
+  linked(text, [...onlyPlaces.filter(({ href }) => href !== placeUrl(own)), ...others]);
 
 /** A place as a card. Its line says what tells it apart: the doubt about it, its namesakes or what kind of place it is. */
 export function tileOf(place: PlaceDocument) {
@@ -361,7 +351,7 @@ function wayRows({ address, name, ways, type }: PlaceDocument): Draft[] {
       const spots = [...new Set(same.map(({ where }) => where ?? name))];
       const [{ to, oneWay }] = same;
       return {
-        ...row("interiors", nameOf(to), same, {
+        ...row("interiors", placeTitle(to), same, {
           href: placeUrl(to.address),
           // The entrances of an interior are spots on the map, and several can lead to one place.
           ...(isInside ? {} : viewIn(to.address)),
@@ -401,17 +391,21 @@ function rideRows({ address, rides }: PlaceDocument): Draft[] {
         ...pictureOf(same[0]!.page),
         brief: same.flatMap(({ to }, index) => [
           { text: index === 0 ? "To " : index === same.length - 1 ? " and " : ", " },
-          { text: nameOf(to), href: placeUrl(to.address) },
+          { text: placeTitle(to), href: placeUrl(to.address) },
         ]),
         spots: [{ ...spot, ...whoOf(same[0]!.page) }],
         ...(doubt ? { unconfirmed: doubt } : {}),
         lines: [
-          ...same.map(({ to, price }) => {
+          ...same.map(({ to, price, arrival }) => {
             const other = isAway ? from : to;
+            const end = arrival
+              ? [{ text: `. You arrive ${splitPlace(arrival.name)[0]}` }, { text: spotName(arrival.name), href: placeUrl(arrival.address) }, { text: "." }] // prettier-ignore
+              : [];
             return [
               { text: isAway ? "From " : "To " },
-              { text: nameOf(other), href: placeUrl(other.address) },
+              { text: placeTitle(other), href: placeUrl(other.address) },
               { text: ` for ${price} ${money}` },
+              ...end,
             ];
           }),
           // Whoever takes a player to one place asks the same for every other one.
@@ -557,7 +551,7 @@ function placeRows({ places: within }: PlaceDocument): Draft[] {
     const isInside = type === "Interior";
     return {
       kind: isInside ? "interiors" : "places",
-      name: nameOf(link),
+      name: placeTitle(link),
       href: placeUrl(link.address),
       ...viewIn(link.address),
       lines: type === "Settlement" || isInside ? [textOf(typeOf(place) ?? "")] : [],
@@ -657,12 +651,12 @@ function around({ address, type, centre: middle, places: within, ways }: PlaceDo
       return [{ place, at, away: Math.hypot(east, north), direction: ROSE[(turn + 8) % 8]! }];
     })
     .toSorted((a, b) => Number(own.has(b.place.address)) - Number(own.has(a.place.address)) || a.away - b.away); // prettier-ignore
+  const { name } = placeAt(address);
   return sorted.slice(0, Math.max(AROUND, own.size)).map(({ place, at, direction }) => ({
     id: `near-${place.address}`,
     ...tileOf(place),
-    name: titleOf(place),
-    lines: [textOf(direction)],
-    spots: allOf([at]),
+    lines: [textOf(place.addition === null ? direction : place.addition.endsWith(` of ${name}`) ? capitalized(place.addition) : `${direction}, ${place.addition}`)], // prettier-ignore
+    spots: allOf([at]).map((spot) => ({ ...spot, name: titleOf(place) })),
   }));
 }
 
@@ -965,7 +959,7 @@ export function entrancesOf(place: PlaceDocument): Row[] {
   const hasMap = interiorMaps.has(place.address);
   return wayRows(place).map((each, at) => {
     const own = place.ways
-      .filter(({ to }) => placeUrl(to.address) === each.href && nameOf(to) === each.name)
+      .filter(({ to }) => placeUrl(to.address) === each.href && placeTitle(to) === each.name)
       .map(({ here }) => ({ ...here, inside: place.address }));
     return { ...each, id: `way-${at}`, spots: hasMap ? own : each.spots };
   });

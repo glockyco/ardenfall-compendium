@@ -82,4 +82,6 @@
 {/snippet}
 
 {@render table(first)}
-{#if rest.length > 0}<More title="{rest.length} more">{@render table(rest)}</More>{/if}
+{#if rest.length > 0}<More count={rest.length} title="{rest.length} more">
+    {@render table(rest)}
+  </More>{/if}

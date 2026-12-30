@@ -12,7 +12,14 @@
   description="The people of {game}: where to find them, what they sell and which quests they give."
   path="/people"
 />
-<CastList title="People" shelves={data.shelves} noun={["person", "people"]} isPicked isMixed>
+<CastList
+  title="People"
+  shelves={data.shelves}
+  kinds={data.kinds}
+  regions={data.regions}
+  noun={["person", "people"]}
+  isRows
+>
   {#if !isDemo}
     <Opening><p>Many of them belong to a <a href="/factions">faction</a>.</p></Opening>
   {/if}

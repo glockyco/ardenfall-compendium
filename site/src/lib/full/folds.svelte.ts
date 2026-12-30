@@ -2,13 +2,13 @@ import { onMount } from "svelte";
 import { afterNavigate } from "$app/navigation";
 
 /**
- * The rows that a reader has opened a fold to see, so that the map beside a list shows them too. Call it while a
+ * The rows that a reader has opened a fold to see, with those that were too few for one, so that the map beside a list shows them too. Call it while a
  * component starts.
  */
 export function watchFolds(): { isOpened: (row: { readonly id: string }) => boolean } {
   let opened = $state.raw<readonly string[]>([]);
   const read = () => {
-    opened = [...document.querySelectorAll("details[open] [id]")]
+    opened = [...document.querySelectorAll("details[open] [id], [data-open] [id]")]
       .filter((each) => !each.closest("details:not([open])"))
       .map(({ id }) => id);
   };

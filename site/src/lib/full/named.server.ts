@@ -5,7 +5,7 @@ import type {
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
 import { castUrl } from "./cast.server.ts";
-import { creatures, items, people, questUrl } from "./documents.server.ts";
+import { creatures, items, people, placeDocuments, questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Named, type Piece } from "./links.ts";
 import { lockNamed } from "./statlinks.ts";
@@ -33,6 +33,9 @@ export const placeNamed = ({ name, address }: Pick<PlaceLink, "name" | "address"
     name: each,
     href: placePath({ name, address }),
   }));
+
+/** The places whose name no other one has, so that a text can link them. */
+export const onlyPlaces: readonly Named[] = [...Map.groupBy(placeDocuments.values(), ({ name }) => name).values()].flatMap((same) => (same.length === 1 ? [{ name: same[0]!.name, href: placePath(same[0]!) }] : [])); // prettier-ignore
 
 /** Stands once where the damage of bows stands beside that of other weapons. */
 const shot = [...items.values()].flatMap(({ versions }) => versions.flatMap(({ facts }) => facts.shot ?? []))[0]; // prettier-ignore

@@ -527,7 +527,9 @@ class PlacePublisher {
       for (const { place: ref, cost } of facts.travelRoutes) {
         const place = loaded.rows.place.get(ref.id);
         const to = place === undefined ? null : world.linkOf(place);
-        if (to === null) continue;
+        if (to === null || place === undefined) continue;
+        // `FastTravelNode` puts the player there.
+        const end = place.travelPosition === null ? null : this.#link(place.travelPosition);
         const ride: Ride = {
           from,
           to: to.link,
@@ -535,6 +537,7 @@ class PlacePublisher {
           page: pageOf(this.context, appearance),
           spot: world.spot(position),
           price: cost,
+          arrival: end === null || end.name === to.link.name ? null : end,
           conditions: offer.isDoubted ? [] : offer.needed,
           unconfirmed: doubtIn(conditions) ?? (offer.isDoubted ? refusal : to.unconfirmed),
         };

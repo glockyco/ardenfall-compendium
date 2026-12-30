@@ -13,13 +13,27 @@ import { castUrl, countOf, neededFor, doubtOf, lookOf, isGuard, isSure, onlyWith
 import { homesOf, pointsOf, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
 import { dayOfEach, seenDoing } from "./days.server.ts";
-import { items, people, placeDocuments, worldMap, questUrl } from "./documents.server.ts";
+import {
+  items,
+  people,
+  placeDocuments,
+  placeTitle,
+  worldMap,
+  questUrl,
+} from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { kindOf, kinds } from "./kinds.ts";
 import { linked, type Piece, textOf } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { PART, questLook, questPartsAt, rolesOf } from "./questlinks.server.ts";
-import { conditionText, namedIn, peopleNamed, placeNamed, questNamed } from "./named.server.ts";
+import {
+  conditionText,
+  namedIn,
+  onlyPlaces,
+  peopleNamed,
+  placeNamed,
+  questNamed,
+} from "./named.server.ts";
 import { lossesOf, type Service, servicesOf } from "./services.server.ts";
 import { viewOf, type Look } from "./photos.ts";
 import { actId } from "./acts.ts";
@@ -361,7 +375,7 @@ export function hoursOf(person: PersonDocument): Hour[] {
         from,
         to,
         lines: [
-          ...(place && !only ? [[{ text: splitPlace(place.name)[0].replace(/^./, (c) => c.toUpperCase()) }, { text: spotName(place.name), href: placePath(place) }]] : []), // prettier-ignore
+          ...(place && !only ? [[{ text: splitPlace(placeTitle(place))[0].replace(/^./, (c) => c.toUpperCase()) }, { text: spotName(placeTitle(place)), href: placePath(place) }]] : []), // prettier-ignore
           ...(act === "sleep" ? asleepOf(person) : companyOf(person, { from, to, act, spot })),
         ],
         spots,
@@ -446,7 +460,7 @@ function movesOf(person: PersonDocument): Row[] {
   if (moved.length < 2 || !moved.some(([moment]) => moment === undefined)) return homesOf(person.places, "people", linkTo(person)); // prettier-ignore
   // Who only moves within one place stays there for a reader.
   const [start] = moved.find(([moment]) => moment === undefined)![1];
-  if (sure.every(({ place }) => place.name === start!.place.name))
+  if (sure.every(({ place }) => placeTitle(place) === placeTitle(start!.place)))
     return homesOf(
       [start!, ...person.places.filter((place) => !isSure(place))],
       "people",
@@ -581,8 +595,10 @@ export function personAt(address: string) {
     /** What a quest takes away again, unless it stands above their shop. */
     losses: lossesOf(person),
     rides: rides
-      .map(({ to, price, unconfirmed }) => ({
+      .map(({ to, price, arrival, unconfirmed }) => ({
         name: to.name,
+        /** Where in a wide place the ride ends. */
+        arrival: arrival ? [{ text: `You arrive ${splitPlace(arrival.name)[0]}` }, { text: spotName(arrival.name), href: placePath(arrival) }, { text: "." }] : null, // prettier-ignore
         href: `/places/${to.address}`,
         price,
         look: viewOf(photosOf("place", to.address).scene),
@@ -590,7 +606,7 @@ export function personAt(address: string) {
       }))
       .toSorted((a, b) => a.price - b.price),
     /** What holds for every ride: what a player needs first, or why nobody knows whether they are taken along. */
-    rideNotes: (rides[0]?.conditions ?? []).map((condition) => conditionText(condition)),
+    rideNotes: (rides[0]?.conditions ?? []).map((condition) => linked(told(condition), [...namedIn(condition), ...onlyPlaces])), // prettier-ignore
     rideDoubt: rides.every((ride) => ride.unconfirmed === rides[0]!.unconfirmed)
       ? (rides[0]?.unconfirmed ?? null)
       : null,

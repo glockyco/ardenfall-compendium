@@ -123,7 +123,7 @@
     <Part {id} {title}>
       {@render table(sure, title)}
       {#if unsure.length > 0}
-        <More title="{unsure.length} unconfirmed" hint={UNCONFIRMED_HINT}>
+        <More count={unsure.length} title="{unsure.length} unconfirmed" hint={UNCONFIRMED_HINT}>
           {@render table(unsure, `${title}, unconfirmed`)}
         </More>
       {/if}

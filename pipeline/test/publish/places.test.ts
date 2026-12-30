@@ -105,7 +105,11 @@ describe("a ride", () => {
     amount: 8,
     subjects: [{ kind: "stat", id: "stat marksman" }],
   });
-  const rideWith = (nodes: Parameters<typeof talk>[1], edges: Parameters<typeof talk>[2]) => {
+  const rideWith = (
+    nodes: Parameters<typeof talk>[1],
+    edges: Parameters<typeof talk>[2],
+    eastford = village("Eastford", 1000),
+  ) => {
     const driver = person("ann", "Ann", {
       dialogues: [{ kind: "dialogue", id: "drive" }],
       travelRoutes: [{ place: { kind: "place", id: "Eastford" }, cost: 30 }],
@@ -113,7 +117,7 @@ describe("a ride", () => {
     const members: Partial<Snapshot> = {
       items: [COIN],
       quests: [quest("lost")],
-      places: [village("Westford"), village("Eastford", 1000)],
+      places: [village("Westford"), eastford],
       people: [driver],
       dialogues: [talk("drive", nodes, edges)],
     };
@@ -130,6 +134,13 @@ describe("a ride", () => {
     );
     expect(ride?.unconfirmed).toBeNull();
     expect(ride?.conditions).toMatchObject([{ text: "Needs 500 Pennies with you or Aim 8." }]);
+  });
+
+  test("says where in a wide place it ends", () => {
+    const arrivalAt = (x: number) =>
+      rideWith([drives], [], { ...village("Eastford", 1000), travelPosition: at(x) })?.arrival;
+    expect(arrivalAt(1000)).toBeNull();
+    expect(arrivalAt(1090)?.name).toBe("East of Eastford");
   });
 
   test("that nobody can get says so", () => {

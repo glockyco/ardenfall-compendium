@@ -4,7 +4,7 @@ import { until } from "../../src/publish/conditions.ts";
 import { Moments } from "../../src/publish/moments.ts";
 import { indexSnapshot } from "../../src/snapshot/load.ts";
 import { check, quest, snapshotOf } from "../snapshot/support.ts";
-import { action, part, reply, talk, WORLD } from "./support.ts";
+import { action, at, part, person, reply, talk, WORLD } from "./support.ts";
 
 const isLit = check({ kind: "questVariable", name: "lit", value: "True", questPart: part("lamp") });
 const light = action("setQuestVariable", { name: "lit", value: "True", questPart: part("lamp") });
@@ -12,8 +12,10 @@ const happens = { kind: "questEvent" as const, questPart: { ...part("lamp"), eve
 
 /** The moment of a check, in words. The conversation belongs to Old Wick. */
 function momentOf(asked: Check, members: Partial<Snapshot>): string | null {
-  const moments = new Moments(indexSnapshot(snapshotOf({ ...WORLD, ...members })), (id) =>
-    id === "chat" ? ["Old Wick"] : null,
+  const moments = new Moments(
+    indexSnapshot(snapshotOf({ ...WORLD, ...members })),
+    (id) => (id === "chat" ? ["Old Wick"] : null),
+    ({ x }) => (x < 100 ? "Westford" : "North of Eastford"),
   );
   return until(moments.before(asked), (one) => one?.name ?? null)?.text ?? null;
 }
@@ -43,6 +45,21 @@ const lamp = (nodes: Parameters<typeof talk>[1], edges?: Parameters<typeof talk>
     ],
     graph: talk("rules", nodes, edges).graph,
   });
+/** Some people whom a quest counts. */
+const GROUP = {
+  number: 7,
+  gameClass: "CharacterGroupQuestObject",
+  name: null,
+  members: null,
+  dialogues: [],
+  dialogueForm: null,
+  places: [],
+  radius: null,
+  anyHeight: null,
+  journalEntry: null,
+  during: null,
+  schedule: null,
+};
 const task = { ...part("lamp"), phase: 0, objective: 0 };
 
 describe("what a player does before something changes", () => {
@@ -146,5 +163,27 @@ describe("what a player does before something changes", () => {
       { entry: true, trigger: entered, actions: [light] },
     ]);
     expect(momentOf(isLit, { quests: [rules] })).toBeNull();
+  });
+
+  test("tells whom to kill and where they are, or a reader looks at other people of that name", () => {
+    const group = { ...GROUP, people: ["a", "b", "c"].map((id) => ({ kind: "person" as const, id })) }; // prettier-ignore
+    const killed = (amount: number, spots: readonly number[]) =>
+      momentOf(
+        check({
+          kind: "dead",
+          comparison: "GreaterOrEqualTo",
+          amount,
+          who: { role: "questObject", ref: null, quest: { kind: "quest", id: "lamp" }, questObject: 7, name: null }, // prettier-ignore
+        }),
+        {
+          quests: [quest("lamp", { objects: [group] })],
+          people: ["a", "b", "c"].map((id, index) => ({
+            ...person(id, id === "c" ? "Marsh Hound" : "Raider"),
+            position: at(spots[index]),
+          })),
+        },
+      );
+    expect(killed(3, [0, 1, 2])).toBe("you kill the 3 Marsh Hounds and Raiders in Westford");
+    expect(killed(2, [0, 1, 200])).toBe("you kill 2 of the Marsh Hounds and Raiders in Westford and north of Eastford"); // prettier-ignore
   });
 });

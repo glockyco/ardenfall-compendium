@@ -1,18 +1,16 @@
 import type { QuestDocument, QuestNote } from "../../../../pipeline/src/publish/document.ts";
 import { faceOf, isCutout, lookOf } from "./cast.server.ts";
-import { placeDocuments, places, quests } from "./documents.server.ts";
+import { placeDocuments, placeTitle, quests } from "./documents.server.ts";
 import { onWorld } from "./insides.server.ts";
 import { itemUrl } from "./itemlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { placePath } from "./placelinks.ts";
 import { photosOf } from "./photos.server.ts";
+import { farOf, nearest } from "./regionorder.server.ts";
 import type { Look, Photo } from "./photos.ts";
 import type { RowSpot } from "./rows.ts";
 import { slug } from "./marks.ts";
 import { and, atPlace } from "./words.ts";
-
-/** Where every character begins. The regions and quests nearest to it come first. */
-const START = "bisawa";
 
 /** One quest of the list, with what helps a player to choose it. */
 export interface QuestEntry {
@@ -42,11 +40,6 @@ export interface QuestRegion {
   quests: QuestEntry[];
 }
 
-const centres = new Map(places.outdoors.map(({ address, centre }) => [address, centre]));
-const start = centres.get(START);
-const farOf = (spot: { x: number; z: number } | undefined) =>
-  spot && start ? Math.hypot(spot.x - start.x, spot.z - start.z) : Infinity;
-
 const questHref = (address: string) => `/quests/${address}`;
 const named = (quest: { name: string; address: string }) => ({ name: quest.name, href: questHref(quest.address) }); // prettier-ignore
 const about = (text: string, all: readonly { name: string; address: string }[]) => linked(text, all.map(named)); // prettier-ignore
@@ -63,6 +56,9 @@ function needOf({ quest, text, about: what }: QuestNote): Piece[] {
   if (what.does === "start") return about(`Once you have started ${quoted(quest)}`, [quest]);
   return about(`During ${quoted(quest)}`, [quest]);
 }
+/** With a full stop at its end, as the sentence above it in the row has one. */
+const stopped = (pieces: readonly Piece[]): Piece[] =>
+  /[.!?]$/.test(pieces.at(-1)?.text ?? "") ? [...pieces] : [...pieces, { text: "." }];
 /** What it needs, and which quests a player can't have beside it. Both sides say so. */
 function notesOf(quest: QuestDocument): Piece[][] {
   const others = (all: QuestDocument["closes"]) => all.flatMap(({ quest: other }) => other ?? []);
@@ -85,7 +81,7 @@ function notesOf(quest: QuestDocument): Piece[][] {
       .map((other) => about(`You can only complete this quest or ${quoted(other)}`, [other])),
     ...lost.map((other) => about(`You can't start it after ${quoted(other)}`, [other])),
     ...(ends.length > 0 ? [about(`You can't start ${and(ends.map(quoted), "or")} after it`, ends)] : []), // prettier-ignore
-  ];
+  ].map(stopped);
 }
 
 function entryOf(quest: QuestDocument, follows: boolean): QuestEntry {
@@ -106,7 +102,7 @@ function entryOf(quest: QuestDocument, follows: boolean): QuestEntry {
           ...(picture ? { picture } : {}),
         }
       : null,
-    where: place ? linked(atPlace(place.name), [{ name: atPlace(place.name).replace(/^in /, ""), href: placePath(place) }]) : [], // prettier-ignore
+    where: place ? linked(atPlace(placeTitle(place)), [{ name: atPlace(placeTitle(place)).replace(/^in /, ""), href: placePath(place) }]) : [], // prettier-ignore
     ask: guide?.intro.map(({ text }) => text).join(" ") ?? journal ?? "",
     notes: notesOf(quest),
     follows,
@@ -128,12 +124,6 @@ function regionOf({ starts }: QuestDocument) {
   const place = placeDocuments.get(starts[0]?.place.address ?? "");
   return place?.region?.address ?? place?.address ?? "";
 }
-/** How near to the start of the game anything of a region lies. */
-function nearest(address: string): number {
-  const own = placeDocuments.get(address)?.places.map((place) => farOf(centres.get(place.address))) ?? []; // prettier-ignore
-  return Math.min(farOf(centres.get(address)), ...own);
-}
-
 /** Those who start a chain by their way from the start, each with all that follow it. */
 function inOrder(own: readonly QuestDocument[]): QuestEntry[] {
   const here = new Set(own.map(({ address }) => address));

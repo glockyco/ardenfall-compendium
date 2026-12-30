@@ -1,3 +1,4 @@
+import type { Named, Piece } from "./links.ts";
 import type { Photo } from "./photos.ts";
 
 /** Someone in a list, with what a player would look for. */
@@ -9,11 +10,17 @@ export interface Card {
   picture?: Photo;
   /** The picture shows the figure in front of nothing. */
   isCutout?: boolean;
-  /** The one value that a player compares in the whole list, such as the level. */
+  /** The one value that a player compares in the whole list, such as the level, or the first thing that one does. */
   line?: string;
-  /** What a reader can also type to find it, such as `Heals you`. The card doesn't show it. */
-  words?: string;
-  /** The names of the places where they are. */
+  /** Where someone is, for a row. */
+  where?: Piece[];
+  /** The place in which several of the list are, so that it stands once above them. */
+  home?: Named;
+  /** Why nobody knows whether a player gets there. */
+  unconfirmed?: string;
+  /** Each choice above the list that keeps it, with the line that it shows then, or null for its own. */
+  kinds?: Record<string, string | null>;
+  /** The addresses of the places where they are and of the regions around those. */
   places: string[];
   /** Whether several people have this name. */
   isShared?: boolean;
@@ -23,25 +30,54 @@ export const byName = (a: Card, b: Card): number =>
   Number(a.isShared ?? false) - Number(b.isShared ?? false) || a.name.localeCompare(b.name, "en");
 export interface Shelf {
   id: string;
-  /** Without one, its cards stand only in the whole list. */
-  title: string | null;
+  title: string;
   /** The page of what the title names. */
   href?: string;
+  picture?: Photo;
   cards: Card[];
+}
+/** The cards of a shelf by the place that stands above them, and then those who are alone at theirs. */
+export function byHome(cards: readonly Card[]): { home: Named | undefined; cards: Card[] }[] {
+  const groups = [...Map.groupBy(cards, ({ home }) => home?.href).values()];
+  return groups
+    .map((own) => ({ home: own[0]!.home, cards: own }))
+    .toSorted((a, b) => Number(!a.home) - Number(!b.home) || b.cards.length - a.cards.length);
+}
+/** A region with the places in it at which the list has anyone. */
+export interface PlaceGroup {
+  address: string;
+  name: string;
+  places: { address: string; name: string }[];
+}
+/** What a list shows above its shelves. */
+export interface CastData {
+  shelves: Shelf[];
+  /** The choices above the list, such as the merchants. */
+  kinds: { id: string; title: string }[];
+  regions: PlaceGroup[];
 }
 
 export interface Filter {
-  /** A part of the name, the line or the words. */
+  /** A part of the name or of a line. */
   typed: string;
+  /** The address of a place or of a region. */
   place: string;
+  /** One of the choices above the list. */
+  kind: string;
 }
 /** The shelves with the cards that fit. A shelf without any is left out. */
-export function filtered(shelves: readonly Shelf[], { typed, place }: Filter): Shelf[] {
+export function filtered(shelves: readonly Shelf[], { typed, place, kind }: Filter): Shelf[] {
   const words = typed.trim().toLowerCase();
-  const fits = (card: Card) =>
-    `${card.name} ${card.line ?? ""} ${card.words ?? ""}`.toLowerCase().includes(words) &&
-    (!place || card.places.includes(place));
+  const fits = ({ name, line, kinds = {}, places }: Card) =>
+    [name, line, ...Object.values(kinds)].some((text) => text?.toLowerCase().includes(words)) &&
+    (!place || places.includes(place)) &&
+    (!kind || kind in kinds);
+  /** A merchant who also starts a quest shows the goods among the merchants. */
+  const asked = (card: Card): Card => {
+    const line = card.kinds?.[kind];
+    return line ? { ...card, line } : card;
+  };
   return shelves
-    .map((shelf) => ({ ...shelf, cards: shelf.cards.filter(fits) }))
+    .map((shelf) => ({ ...shelf, cards: shelf.cards.filter(fits).map(asked) }))
     .filter(({ cards }) => cards.length > 0);
 }

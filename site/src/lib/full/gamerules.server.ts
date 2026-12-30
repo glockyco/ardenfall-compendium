@@ -7,8 +7,7 @@ import { ruleEffects } from "../guide/ruleeffects.ts";
 import { type RuleFacts, type RuleId, ruleTopics } from "../guide/rules.ts";
 import type { Bar } from "./bars.ts";
 import { castUrl, isSure, lookOf } from "./cast.server.ts";
-import { titleOf } from "./castlists.server.ts";
-import { basics, creation, itemAt, items, people, placeDocuments, spells, states } from "./documents.server.ts"; // prettier-ignore
+import { basics, creation, itemAt, items, people, placeDocuments, spells, states, titleOf } from "./documents.server.ts"; // prettier-ignore
 import { withIcons } from "./effects.server.ts";
 import { factionList } from "./factions.server.ts";
 import { itemUrl } from "./itemlinks.server.ts";

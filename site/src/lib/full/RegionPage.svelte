@@ -56,6 +56,16 @@
     chosen = all.find((item) => item.id === id);
     void toRow(chosen?.id);
   }
+  const parts = $derived(
+    [
+      quests.length > 0 && { id: "quests", title: "Quests" },
+      { id: "places", title: "Places" },
+      inside.length > 0 && { id: "dungeons", title: "Dungeons and interiors" },
+      helpers.length > 0 && { id: "merchants", title: "Merchants and services" },
+      beasts.length > 0 && { id: "creatures", title: "Creatures" },
+      data.rest.length > 0 && { id: "more", title: `More in ${data.name}` },
+    ].filter((part) => part !== false),
+  );
   const listed = $derived(
     [
       quests.length > 0 && "quests",
@@ -125,11 +135,12 @@
     <Part id="creatures" title="Creatures">{@render rows(beasts)}</Part>
   {/if}
   {#if data.rest.length > 0}
-    <Rest title="More in {data.name}" parts={data.rest} chosen={chosen?.id} {onShow} />
+    <Rest id="more" title="More in {data.name}" parts={data.rest} chosen={chosen?.id} {onShow} />
   {/if}
 {/snippet}
 
 <Page
+  {parts}
   above={data.opening.length > 0 || data.unconfirmed ? above : undefined}
   map={regionMap}
   label="Map of {data.name}"

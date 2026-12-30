@@ -12,7 +12,14 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { awayLine, doubtOf, lookOf, isSure, openingOf, reasonOf, whoOf } from "./cast.server.ts";
-import { creatures, interiorMaps, items, placeDocuments, worldMap } from "./documents.server.ts";
+import {
+  creatures,
+  interiorMaps,
+  items,
+  placeDocuments,
+  placeTitle,
+  worldMap,
+} from "./documents.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
 import { slug } from "./marks.ts";
 import { linked, type Piece } from "./links.ts";
@@ -444,7 +451,7 @@ export function homesOf(
       return {
         id: `home-${at}`,
         kind,
-        name: place.name,
+        name: placeTitle(place),
         href: placePath(place),
         ...(top > 1 ? { many: span(count, top) } : {}),
         lines: [
@@ -607,9 +614,9 @@ export function creatureAt(address: string) {
 }
 /** Such as `in Westford and north of Eastford`, with a link for each. */
 function linksTo(homes: readonly Habitat[]): Piece[] {
-  const unique = [...new Map(homes.map(({ place }) => [place.name, place])).values()];
+  const unique = [...new Map(homes.map(({ place }) => [placeTitle(place), place])).values()];
   return unique.flatMap((place, at) => {
-    const [before, name] = splitPlace(place.name);
+    const [before, name] = splitPlace(placeTitle(place));
     return [
       { text: `${at === 0 ? "" : at === unique.length - 1 ? " and " : ", "}${before}` },
       { text: name, href: placePath(place) },

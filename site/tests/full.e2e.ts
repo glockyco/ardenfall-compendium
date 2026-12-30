@@ -52,11 +52,13 @@ test("the rest of the sources unfolds in place, and what is unconfirmed says why
   await page.goto(potion);
   // A place that always has it stays in view beside the chests, which are one row.
   await expect(source(page, "Zorbleton Cellar").first()).toBeVisible();
-  await expect(source(page, "Invented Hollow")).toHaveCount(1);
-  await expect(source(page, "Invented Hollow 11")).toHaveCount(0);
+  await expect(source(page, "Invented Hollow").first()).toBeVisible();
+  const rows = waysOn(page).getByRole("listitem").filter({ visible: true });
+  const few = await rows.count();
   await page.getByText(/^\d+ more$/).click();
-  await expect(source(page, "Invented Hollow 11")).toBeVisible();
-  await page.getByText(/^\d+ unconfirmed$/).click();
+  await expect.poll(() => rows.count()).toBeGreaterThan(few);
+  // So few that no fold hides them.
+  await expect(waysOn(page).getByText(/^\d+ unconfirmed$/)).toBeVisible();
   await expect(waysOn(page)).toContainText("It stands on ground that no known way leads to.");
 });
 
@@ -232,6 +234,7 @@ test.describe("on a phone", () => {
       const menu = page.getByRole("navigation", { name: "Site" });
       await menu.getByText("Menu").click();
       await expect(menu.getByRole("link", { name: "Creatures" })).toBeVisible();
+      await expect(menu.getByRole("link", { name: "Invented Fens" })).toHaveAttribute("href", "/places/invented-fens"); // prettier-ignore
       const { violations } = await new AxeBuilder({ page }).include("header").analyze();
       expect(violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)])).toEqual([]);
       await menu.getByRole("link", { name: "Creatures" }).click();
@@ -334,6 +337,39 @@ test("the list of places leads to every place by its region", async ({ page }) =
   await expect(page.locator("main .card")).toHaveCount(1);
   await page.locator("main .card").getByRole("link").click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zorbleton Cellar");
+});
+
+test("an address shows the people of a region or of a place in it", async ({ page }) => {
+  const main = page.getByRole("main");
+  await page.goto("/people?place=quaggy-end");
+  await expect(page.getByRole("status")).toContainText("1 person");
+  await expect(main.getByRole("link", { name: "Old Wimble" })).toBeVisible();
+  await expect(main.getByRole("link", { name: "Merla Thistlewick" })).toHaveCount(0);
+  await page.goto("/people?place=invented-fens");
+  await expect(main.getByRole("link", { name: "Old Wimble" })).toBeVisible();
+  await expect(main.getByRole("link", { name: "Merla Thistlewick" })).toBeVisible();
+});
+
+test("a search with many results offers all of them, and the arrows go through the kinds", async ({
+  page,
+}) => {
+  await page.goto("/people");
+  await page.getByRole("button", { name: "Search" }).press("Enter");
+  const field = search(page).getByRole("combobox");
+  await field.fill("s");
+  const options = search(page).getByRole("option");
+  await expect(options).toHaveCount(8);
+  const all = search(page).getByRole("button", { name: /^Show all \d+ results$/ });
+  const count = Number(/\d+/.exec((await all.textContent())!)![0]);
+  await all.click();
+  await expect(options).toHaveCount(count);
+  await expect(search(page).getByRole("group").first()).toBeVisible();
+  await expect(field).toBeFocused();
+  await field.press("ArrowUp");
+  await expect(options.last()).toHaveAttribute("aria-selected", "true");
+  await expect(options.last()).toBeInViewport();
+  const { violations } = await new AxeBuilder({ page }).include("#search").analyze();
+  expect(violations.map(({ id, nodes }) => [id, nodes[0]?.html])).toEqual([]);
 });
 
 test("a region shows its places beside the map", async ({ page }) => {

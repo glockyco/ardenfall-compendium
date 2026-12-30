@@ -41,7 +41,7 @@
       {@render head(trait, "h3")}
       <Rewards rewards={trait.rewards.slice(0, FEW)} />
       {#if trait.rewards.length > FEW}
-        <More title="{trait.rewards.length - FEW} more">
+        <More count={trait.rewards.length - FEW} title="{trait.rewards.length - FEW} more">
           <Rewards rewards={trait.rewards.slice(FEW)} />
         </More>
       {/if}

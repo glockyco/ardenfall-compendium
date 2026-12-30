@@ -1,4 +1,8 @@
-import type { CreatureDocument, ItemDocument } from "../../../../pipeline/src/publish/document.ts";
+import type {
+  CreatureDocument,
+  ItemDocument,
+  PlaceDocument,
+} from "../../../../pipeline/src/publish/document.ts";
 import { achievements, listPath } from "./achievementlinks.server.ts";
 import { castUrl, lookOf } from "./cast.server.ts";
 import {
@@ -8,6 +12,8 @@ import {
   items,
   people,
   placeDocuments,
+  placeTitle,
+  titleOf,
   quests,
   spells,
   typeOf,
@@ -22,7 +28,10 @@ import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
 import { places } from "#lib/guide/places.ts";
 import { demoGuide } from "./demoguide.server.ts";
 import { type Piece, textOf } from "./links.ts";
-import { capitalized, lower } from "./words.ts";
+import { textAbout } from "./houses.server.ts";
+import { contentOf } from "./places.server.ts";
+import { regionOf } from "./regions.server.ts";
+import { atPlace, capitalized, lower } from "./words.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo, viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
@@ -69,6 +78,15 @@ const spotsBefore = (address: string, name: string): Other[] => {
     return [title, beforeId(at), name, words];
   });
 };
+
+/** The part of a page with the quests that start in a town, another place or a region, for "quests westford". */
+function questsAt(place: PlaceDocument): Other[] {
+  // The written pages of the Demo have parts of their own.
+  if (textAbout(place.address)) return [];
+  const { lists, below } = contentOf(place);
+  const has = place.type === "Region" ? regionOf(place.address).quests.length > 0 : [...lists, ...below].some(({ id }) => id === "quests"); // prettier-ignore
+  return has ? [[`Quests ${atPlace(titleOf(place))}`, "quests", place.region?.name ?? ""]] : [];
+}
 
 /** The steps of a quest with their folds, what can go wrong and the endings, each with the address that opens it. */
 function questParts(quest: Quest): Other[] {
@@ -191,7 +209,7 @@ export function searchIndex(): SearchIndex {
       at(kinds, typeOf(place) ?? "Place"),
       view ? at(icons, view) : -1,
       unconfirmed ? "Unconfirmed" : around,
-      spotsBefore(address, name),
+      [...spotsBefore(address, name), ...questsAt(place)],
       "",
       checkedIn(({ place: where }) => where === address),
     ]);
@@ -210,7 +228,7 @@ export function searchIndex(): SearchIndex {
   for (const someone of [...people.values(), ...creatures.values()]) {
     const { kind, address, name, places, unconfirmed } = someone;
     const url = castUrl({ kind, address, name })!;
-    const all = [...new Set(places.map(({ place }) => place.name))];
+    const all = [...new Set(places.map(({ place }) => placeTitle(place)))];
     const where = all.length > 2 ? `${all.length} places` : all.join(" and ");
     const figure = figureOf(kind, photosOf(kind, address).cutout);
     // The game puts some effects in front of the name, such as "Burning Wolf".
@@ -242,7 +260,7 @@ export function searchIndex(): SearchIndex {
       at(kinds, "Quest"),
       look ? at(icons, look) : -1,
       // One unconfirmed step doesn't change where it starts.
-      starts[0]?.place.name ?? (unconfirmed ? "Unconfirmed" : ""),
+      (starts[0] && placeTitle(starts[0].place)) ?? (unconfirmed ? "Unconfirmed" : ""),
       questParts(quest),
       "",
       toldIn(about ?? "", ...(quest.guide?.intro.map(({ text }) => text) ?? [])),

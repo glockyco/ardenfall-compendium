@@ -2,22 +2,20 @@ import type { PlaceDocument } from "../../../../pipeline/src/publish/document.ts
 import type { Card, Shelf } from "./castlist.ts";
 import { placeDocuments } from "./documents.server.ts";
 import { placeUrl, sorted, tileOf } from "./places.server.ts";
+import { placesIn, regionsInOrder } from "./regionorder.server.ts";
 
 const cardOf = (place: PlaceDocument): Card => ({ ...tileOf(place), places: [] });
 
-/** Every place, by the region that it lies in. */
+/** Every place, by the region that it lies in, from the start of the game outward. */
 export function placeShelves(): Shelf[] {
-  const all = [...placeDocuments.values()];
-  const regions = all
-    .filter(({ type }) => type === "Region")
-    .toSorted((a, b) => a.name.localeCompare(b.name, "en"))
-    .flatMap(({ name, address }): Shelf[] => {
-      const own = sorted(all.filter(({ region }) => region?.address === address));
-      return own.length > 0
-        ? [{ id: address, title: name, href: placeUrl(address), cards: own.map(cardOf) }]
-        : [];
-    });
-  const elsewhere = sorted(all.filter(({ type, region }) => type !== "Region" && !region));
+  const regions = regionsInOrder().map(({ name, address }) => ({
+    id: address,
+    title: name,
+    href: placeUrl(address),
+    cards: sorted(placesIn(address)).map(cardOf),
+  }));
+  const shown = new Set(regions.flatMap(({ id, cards }) => [placeUrl(id), ...cards.map(({ href }) => href)])); // prettier-ignore
+  const elsewhere = sorted([...placeDocuments.values()].filter(({ address }) => !shown.has(placeUrl(address)))); // prettier-ignore
   return elsewhere.length > 0
     ? [...regions, { id: "elsewhere", title: "Other places", cards: elsewhere.map(cardOf) }]
     : regions;

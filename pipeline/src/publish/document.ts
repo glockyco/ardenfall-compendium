@@ -571,6 +571,8 @@ export interface Ride {
   readonly page: CastLink | null;
   readonly spot: Spot;
   readonly price: number;
+  /** Where in the place it ends, such as `East of Westford`. Null when the name of the place says enough. */
+  readonly arrival: PlaceLink | null;
   /** What a player needs before they are taken along. */
   readonly conditions: readonly Condition[];
   /** Why we don't know whether a player can take it. Null when they can. */
@@ -797,6 +799,8 @@ export interface PersonDocument extends CastDocument {
   readonly rides: readonly {
     readonly to: PlaceLink;
     readonly price: number;
+    /** Where in the place it ends. Null when the name of the place says enough. */
+    readonly arrival: PlaceLink | null;
     readonly conditions: readonly Condition[];
     readonly unconfirmed: string | null;
   }[];
