@@ -83,6 +83,9 @@ internal static partial class ThisGame
 
     public static bool HasScript(Ardenfall.Questing.QuestData quest) => false;
 
+    /// <summary>The Demo has no mod menu.</summary>
+    public static IEnumerable<string> ActiveMods() => Enumerable.Empty<string>();
+
     /// <summary>The window is for skills, in spite of the name of its field.</summary>
     public static IEnumerable<(bool IsAttribute, ModifyStatsUI Window)> LevelEditors(LevelUpUILayer layer)
     {

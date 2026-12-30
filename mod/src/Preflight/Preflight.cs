@@ -18,6 +18,7 @@ public static class Preflight
 
     public static Readiness Menu(Build build) => Check(
         ("build", () => RunningBuild.Refusal(build)),
+        ("otherMods", OtherMods.Refusal),
         ("lookupTable", LookupTable),
         ("masterData", () =>
             ArdenfallMasterData.Instance == null ? "ArdenfallMasterData is not loaded"

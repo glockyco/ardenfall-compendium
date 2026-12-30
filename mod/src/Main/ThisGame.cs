@@ -115,6 +115,10 @@ internal static class ThisGame
     /// <summary>Whether code decides what the quest does. The graph then tells only a part of it.</summary>
     public static bool HasScript(QuestData quest) => QuestScript.GetScriptType(quest.questID) != null;
 
+    /// <summary>The mods that the game's own mod menu has switched on. The game loads them when the main menu opens.</summary>
+    public static IEnumerable<string> ActiveMods() =>
+        MonoBehaviourSingleton<ModManager>.Instance.Mods.Select(mod => mod.metadata.modId);
+
     /// <summary>The parts of the window for a new level, and whether each is for attributes.</summary>
     public static IEnumerable<(bool IsAttribute, ModifyStatsUI Window)> LevelEditors(LevelUpUILayer layer)
     {
