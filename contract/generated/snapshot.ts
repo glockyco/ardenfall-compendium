@@ -875,6 +875,8 @@ export interface Map {
   gridHeight: number;
   sightShare: number;
   sightShareOnceAware: number;
+  hearingShare: number;
+  hearingShareUnseen: number;
   opensInstead: Ref | null;
   pictures: readonly MapPicture[];
   distantPicture: MapPicture | null;
@@ -1124,6 +1126,7 @@ export interface Race {
   groups: readonly string[];
   lifeMode: string;
   sight: Sight;
+  staggerSeconds: number | null;
 }
 
 export interface Recipe {
@@ -1340,6 +1343,7 @@ export interface Snapshot {
   factions: readonly Faction[];
   balance: Balance;
   levelPoints: readonly LevelPoints[];
+  worldNumbers: readonly BalanceValue[];
   maps: readonly Map[];
   cells: readonly Cell[];
   regionAreas: readonly RegionArea[];
@@ -1680,6 +1684,10 @@ export interface Weapon {
   canBlock: boolean | null;
   canParry: boolean | null;
   blockStaminaMultiplier: number | null;
+  quickAttackStaminaMultiplier: number | null;
+  heavyAttackStaminaMultiplier: number | null;
+  aimingSpeedMultiplier: number | null;
+  parrySeconds: number | null;
   falloffDistance: number | null;
   falloff: number | null;
   recoverChance: number | null;

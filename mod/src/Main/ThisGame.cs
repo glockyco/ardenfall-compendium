@@ -119,6 +119,18 @@ internal static class ThisGame
     public static IEnumerable<string> ActiveMods() =>
         MonoBehaviourSingleton<ModManager>.Instance.Mods.Select(mod => mod.metadata.modId);
 
+    public static double? StaggerSeconds(CharacterRace race) => race.staggerTime.Get();
+
+    /// <summary>What each difficulty makes of the damage that a player does and takes and of the experience they get.</summary>
+    public static IEnumerable<BalanceValue> Difficulties(UnityEngine.GameObject player) =>
+        DifficultiesOf(player.GetComponent<PlayerDifficultyController>());
+
+    public static IReadOnlyList<BalanceValue> DifficultiesOf(PlayerDifficultyController controller) => BalanceNumbers.Of(
+        controller,
+        from difficulty in Enum.GetNames(typeof(GameDifficulty))
+        from what in new[] { "DamageOut", "DamageIn", "XP" }
+        select $"{difficulty.ToLowerInvariant()}{what}Multiplier");
+
     /// <summary>The parts of the window for a new level, and whether each is for attributes.</summary>
     public static IEnumerable<(bool IsAttribute, ModifyStatsUI Window)> LevelEditors(LevelUpUILayer layer)
     {

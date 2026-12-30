@@ -5,6 +5,7 @@ import schema from "../../../contract/generated/snapshot.schema.json";
 import { gapIssues, isGap, refuseGaps } from "../../../contract/gaps.ts";
 import type { Kind, Ref, Snapshot } from "../../../contract/generated/snapshot.ts";
 import { type GameRules, rulesOf } from "../rules/game.ts";
+import { isOlder, refuseAwaited, withoutAwaited } from "./awaited.ts";
 
 export type Member = keyof Snapshot;
 
@@ -75,15 +76,21 @@ export class SnapshotError extends Error {
 
 const ajv = new Ajv2020({ allErrors: true });
 ajv.addSchema(schema, "snapshot");
-const validators = new Map<Member, ValidateFunction>();
+ajv.addSchema(withoutAwaited(schema), "older");
+const validators = new Map<string, ValidateFunction>();
 const SHOWN_ERRORS = 20;
 
 /** The violations of the contract in one member of a snapshot. */
-export function validateMember(member: Member, value: unknown): string[] {
-  let validate = validators.get(member);
+export function validateMember(
+  member: Member,
+  value: unknown,
+  contract: "snapshot" | "older" = "snapshot",
+): string[] {
+  const reference = `${contract}#/$defs/Snapshot/properties/${member}`;
+  let validate = validators.get(reference);
   if (validate === undefined) {
-    validate = ajv.compile({ $ref: `snapshot#/$defs/Snapshot/properties/${member}` });
-    validators.set(member, validate);
+    validate = ajv.compile({ $ref: reference });
+    validators.set(reference, validate);
   }
   if (validate(value)) return [];
   const errors = validate.errors ?? [];
@@ -117,16 +124,22 @@ export async function readMembers(folder: string): Promise<{
 
 export async function loadSnapshot(folder: string): Promise<LoadedSnapshot> {
   const { members, unknownFiles } = await readMembers(folder);
+  const older = isOlder(members.get("build"));
+  const required = new Set(
+    (older ? withoutAwaited(schema) : schema).$defs.Snapshot.required as Member[],
+  );
   const issues = unknownFiles.map((file) => `${file}: the contract has no such member`);
   for (const member of SNAPSHOT_MEMBERS) {
-    if (members.has(member)) issues.push(...validateMember(member, members.get(member)));
-    else issues.push(`${member}.json is missing`);
+    if (members.has(member))
+      issues.push(...validateMember(member, members.get(member), older ? "older" : "snapshot"));
+    else if (required.has(member)) issues.push(`${member}.json is missing`);
   }
   if (issues.length === 0) issues.push(...gapIssues(members));
   if (issues.length > 0) throw new SnapshotError(issues);
 
   // Every member passed its schema.
-  const loaded = indexSnapshot(Object.fromEntries(members) as unknown as Snapshot);
+  const indexed = indexSnapshot(Object.fromEntries(members) as unknown as Snapshot);
+  const loaded = older ? { ...indexed, snapshot: refuseAwaited(indexed.snapshot) } : indexed;
   const missingImages = await Promise.all(
     loaded.snapshot.images.map(async (image) => {
       const file = await stat(join(folder, image.path)).catch(() => null);

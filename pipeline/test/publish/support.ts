@@ -132,6 +132,8 @@ const GRID = {
   gridHeight: 1,
   sightShare: 1,
   sightShareOnceAware: 1,
+  hearingShare: 1,
+  hearingShareUnseen: 0.5,
   opensInstead: null,
   pictures: [],
   distantPicture: null,

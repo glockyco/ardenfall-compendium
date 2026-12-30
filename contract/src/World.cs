@@ -37,6 +37,12 @@ public sealed record Map
     /// <summary>The same for <see cref="Sight.DistanceOnceAware"/>.</summary>
     public required double SightShareOnceAware { get; init; }
 
+    /// <summary>What reaches the people in this map of the distance at which a sound can be heard, where 1 is all of it.</summary>
+    public required double HearingShare { get; init; }
+
+    /// <summary>The factor on top of <see cref="HearingShare"/> for a sound from a spot that the listener can't see.</summary>
+    public required double HearingShareUnseen { get; init; }
+
     /// <summary>
     /// The map that the map screen opens while the player is in this one, or null when it opens this one.
     /// Nobody sees the <see cref="Pictures"/> of a map that has another one here.

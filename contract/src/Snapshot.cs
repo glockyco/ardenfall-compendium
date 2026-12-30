@@ -42,6 +42,9 @@ public sealed record Snapshot
     public required Balance Balance { get; init; }
     public required IReadOnlyList<LevelPoints> LevelPoints { get; init; }
 
+    /// <summary>The numbers that only the scene holds in which the game plays, such as the length of a day.</summary>
+    public required IReadOnlyList<BalanceValue> WorldNumbers { get; init; }
+
     public required IReadOnlyList<Map> Maps { get; init; }
     public required IReadOnlyList<Cell> Cells { get; init; }
     public required IReadOnlyList<RegionArea> RegionAreas { get; init; }

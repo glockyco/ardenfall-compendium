@@ -321,7 +321,7 @@ test("a requirement names a race as the character creation does, with the name t
     items: [COIN],
     characters: [character("own"), character("someone")],
     people: [bo()],
-    races: [{ id: "marsh", assetName: "marsh", parent: null, name: "Marsh Elf", shortName: null, groups: [], lifeMode: "Alive", sight: { distance: 0, distanceOnceAware: 0, angle: 0, nearAngle: 0, nearDistance: 0 } }],
+    races: [{ id: "marsh", assetName: "marsh", parent: null, name: "Marsh Elf", shortName: null, groups: [], lifeMode: "Alive", sight: { distance: 0, distanceOnceAware: 0, angle: 0, nearAngle: 0, nearDistance: 0 }, staggerSeconds: 2 }],
     playableRaces: [
       {
         id: "reed",

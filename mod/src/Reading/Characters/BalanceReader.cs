@@ -20,13 +20,21 @@ public sealed partial class BalanceReader : IReader<Balance>
         "RPGBalanceLegacy.trainingAttributeCostPerLevel",
     };
 
+    /// <summary>`CharacterStatsController.GetMoveSoundIntensity` and `NPCSensors.OnAISoundDetect`: how loud steps are and who hears them.</summary>
+    private static readonly string[] Hearing =
+    {
+        nameof(AIBalance.aiSoundMoveBaseMult), nameof(AIBalance.aiSoundMoveStealthMult), nameof(AIBalance.aiSoundMoveAgilityMult),
+        nameof(AIBalance.aiSoundMoveCrouchMult), nameof(AIBalance.aiSoundMoveCrouchStealthMult), nameof(AIBalance.aiSoundMoveRunMult),
+        nameof(AIBalance.aiSoundMoveSprintMult), nameof(AIBalance.aiSoundMoveRadius), nameof(AIBalance.aiSoundStrengthThreshold),
+    };
+
     public IEnumerable<Balance> Read(ReadingRun run)
     {
         yield return new Balance
         {
             // The game reads its formulas' numbers from both assets, in spite of the second one's name.
             Values = Numbers(run, RPGBalance.Instance).Concat(Numbers(run, RPGBalanceLegacy.Instance))
-                .Concat(ThisGame.MoreBalance()).ToList(),
+                .Concat(BalanceNumbers.Of(AIBalance.Instance, Hearing)).Append(Backups()).Concat(ThisGame.MoreBalance()).ToList(),
             TrainingCosts = TrainingCosts(),
             CharacterCreation = Creation(run),
         };
@@ -38,6 +46,15 @@ public sealed partial class BalanceReader : IReader<Balance>
             if (!TrainingCurves.Contains(name))
                 run.Report(ProblemKind.ReadFailed, null, name, $"No reader for a number of the type {type}");
         });
+
+    /// <summary>How many older files the game keeps beside the newest one, for each kind of save.</summary>
+    private static BalanceValue Backups()
+    {
+        const string field = "backupCount";
+        var count = typeof(GlobalSaveManager).GetField(field, BindingFlags.Static | BindingFlags.NonPublic)
+            ?? throw new MissingFieldException(nameof(GlobalSaveManager), field);
+        return new BalanceValue { Name = $"{nameof(GlobalSaveManager)}.{field}", Values = new double[] { (int)count.GetValue(null) } };
+    }
 
     /// <summary>`TrainLayerUI.GetTrainingCost`.</summary>
     private static IReadOnlyList<TrainingCost> TrainingCosts()
@@ -83,9 +100,23 @@ public sealed partial class BalanceReader : IReader<Balance>
     private static int Points(object editor) => CharacterRows.Private<int>(editor, "startingPoints");
 }
 
-/// <summary>Every public number of a balance asset, found by reflection so that a new one is not missed.</summary>
 public static class BalanceNumbers
 {
+    /// <summary>The named numbers of an object, which can be private. A name that the game no longer has throws.</summary>
+    public static IReadOnlyList<BalanceValue> Of(object owner, IEnumerable<string> fields)
+    {
+        var values = new List<BalanceValue>();
+        foreach (var field in fields)
+        {
+            var value = Members.Field<object?>(owner, field);
+            Add($"{owner.GetType().Name}.{field}", typeof(object), value, values, (name, type) =>
+                throw new InvalidOperationException($"No reader for {name}, a number of the type {type}."));
+        }
+
+        return values;
+    }
+
+    /// <summary>Every public number of a balance asset, found by reflection so that a new one is not missed.</summary>
     /// <param name="unread">Takes the name and type of a field that this code cannot turn into numbers.</param>
     public static IReadOnlyList<BalanceValue> Of(object asset, Action<string, Type> unread)
     {

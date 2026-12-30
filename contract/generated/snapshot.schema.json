@@ -3669,6 +3669,8 @@
         "gridHeight",
         "sightShare",
         "sightShareOnceAware",
+        "hearingShare",
+        "hearingShareUnseen",
         "opensInstead",
         "pictures",
         "distantPicture"
@@ -3706,6 +3708,12 @@
           "type": "number"
         },
         "sightShareOnceAware": {
+          "type": "number"
+        },
+        "hearingShare": {
+          "type": "number"
+        },
+        "hearingShareUnseen": {
           "type": "number"
         },
         "opensInstead": {
@@ -5028,7 +5036,8 @@
         "shortName",
         "groups",
         "lifeMode",
-        "sight"
+        "sight",
+        "staggerSeconds"
       ],
       "properties": {
         "id": {
@@ -5078,6 +5087,16 @@
         },
         "sight": {
           "$ref": "#/$defs/Sight"
+        },
+        "staggerSeconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },
@@ -6038,6 +6057,7 @@
         "factions",
         "balance",
         "levelPoints",
+        "worldNumbers",
         "maps",
         "cells",
         "regionAreas",
@@ -6202,6 +6222,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/LevelPoints"
+          }
+        },
+        "worldNumbers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BalanceValue"
           }
         },
         "maps": {
@@ -8043,6 +8069,10 @@
         "canBlock",
         "canParry",
         "blockStaminaMultiplier",
+        "quickAttackStaminaMultiplier",
+        "heavyAttackStaminaMultiplier",
+        "aimingSpeedMultiplier",
+        "parrySeconds",
         "falloffDistance",
         "falloff",
         "recoverChance",
@@ -8226,6 +8256,46 @@
           ]
         },
         "blockStaminaMultiplier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quickAttackStaminaMultiplier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "heavyAttackStaminaMultiplier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "aimingSpeedMultiplier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parrySeconds": {
           "anyOf": [
             {
               "type": "number"

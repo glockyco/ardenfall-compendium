@@ -41,6 +41,7 @@ public static partial class SnapshotMembers
         SnapshotMember.From(nameof(Snapshot.Factions), new FactionsReader()),
         SnapshotMember.From(nameof(Snapshot.Balance), new BalanceReader()),
         SnapshotMember.FromWorldScene(nameof(Snapshot.LevelPoints), new LevelPointsReader()),
+        SnapshotMember.FromWorldScene(nameof(Snapshot.WorldNumbers), new WorldNumbersReader()),
 
         SnapshotMember.From(nameof(Snapshot.Maps), new MapReader()),
         SnapshotMember.From(nameof(Snapshot.Cells), new CellReader(new UnitySceneTable())),
