@@ -7,7 +7,6 @@
   import { game, titled } from "#lib/build.ts";
   import type { Awards } from "./achievements.server.ts";
   import AwardRow from "./AwardRow.svelte";
-  import { useDone } from "./done.svelte.ts";
   import { inOne } from "./links.ts";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
@@ -15,16 +14,14 @@
   import Title from "./Title.svelte";
 
   /**
-   * All achievements of the full game. Those for the endings of a quest stay closed until a reader asks for them or
-   * has ticked the quest.
+   * All achievements of the full game. Those for the endings of a quest stay closed until a reader asks for them.
    */
   const { data }: { data: Awards } = $props();
   const quests = $derived(data.groups.flatMap((group) => group.quests));
 
-  const done = useDone();
   /** The addresses of the quests whose achievements the reader wants to see. */
   const asked = new SvelteSet<string>();
-  const isTold = (quest: string) => asked.has(quest) || done.has(quest);
+  const isTold = (quest: string) => asked.has(quest);
   let ready = $state(false);
   onMount(() => (ready = true));
 

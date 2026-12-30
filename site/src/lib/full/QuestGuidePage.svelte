@@ -3,7 +3,6 @@
   import { onMount, tick } from "svelte";
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
-  import { useDone } from "./done.svelte.ts";
   import Facts from "./Facts.svelte";
   import { openFold } from "./folds.ts";
   import Groups from "./Groups.svelte";
@@ -44,10 +43,12 @@
   const ids = $derived(endings.map(({ id }) => id));
   const hasMedals = $derived(endings.some(({ icon }) => icon));
 
-  const done = useDone();
   let isAsked = $state(false);
-  /** Whether the page tells how the quest can end. Until a reader asks for it, only the way is there. */
-  const isTold = $derived(isAsked || ending !== undefined || endings.length === 0 || done.has(data.address)); // prettier-ignore
+  /**
+   * Whether the page tells how the quest can end. Until a reader asks for it, only the way is there. A tick at "Done"
+   * doesn't ask, because whoever knows one ending may want to play the others.
+   */
+  const isTold = $derived(isAsked || ending !== undefined || endings.length === 0);
   /** The endings begin where the reader stands, so the page must not move under them. */
   const tell = () => (isAsked = true);
 

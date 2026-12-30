@@ -33,6 +33,9 @@ test("the page tells no ending until a reader asks for it", async ({ page }) => 
   await expect(page.getByRole("heading", { name: "Walkthrough" })).toBeVisible();
   for (const { name } of guide.endings)
     await expect(page.getByText(name).filter({ visible: true })).toHaveCount(0);
+  // Whoever ticks the quest knows one ending and may want to play the others.
+  await page.getByRole("checkbox", { name: `${quest.name}: done` }).check();
+  await expect(page.getByRole("button", { name: "Show the endings" })).toBeVisible();
   await page.getByRole("button", { name: "Show the choices and endings" }).first().click();
   for (const { name } of guide.endings) await expect(row(page, name)).toBeVisible();
 });
