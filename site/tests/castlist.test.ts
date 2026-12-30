@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { byHome, filtered, type Card, type Filter } from "../src/lib/full/castlist.ts";
+import { byHome, filtered, sharedHomes, type Card, type Filter } from "../src/lib/full/castlist.ts";
 
 const card = (name: string, more: Partial<Card> = {}): Card => ({
   href: `/people/${name}`,
@@ -52,5 +52,19 @@ test("who is alone at a place stands after those whose place has a heading", () 
       ["Mill", "B", "C"],
       [undefined, "A"],
     ],
+  );
+});
+
+test("only people who are always at one place stand below its heading", () => {
+  const mill = { text: "Mill", href: "/places/mill" };
+  const at = (name: string, ...where: NonNullable<Card["where"]>) => ({
+    card: card(name, { where }),
+    regions: new Set(["fens"]),
+  });
+  const settled = ["Snorf", "Blatt", "Wimbler"].map((name) => at(name, mill));
+  const moving = ["Plim", "Moot", "Tock"].map((name) => at(name, mill, { text: " or " }, { text: "Bog", href: "/places/bog" })); // prettier-ignore
+  const homes = sharedHomes([...moving, ...settled]);
+  expect([...homes].map(([{ name }, home]) => [name, home.name, home.href])).toEqual(
+    settled.map(({ card: { name } }) => [name, "Mill", "/places/mill"]),
   );
 });
