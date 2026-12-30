@@ -15,9 +15,10 @@
     display: grid;
     gap: var(--space-4) var(--space-5);
   }
+  /* One voice stands in the middle of the row, so that nobody looks for an answer beside it. */
   .alone {
-    width: min(100%, 46rem);
-    margin-inline: auto;
+    grid-template-columns: minmax(0, 46rem);
+    justify-content: center;
   }
   @media (min-width: 62.01rem) {
     ul:not(.alone) {
