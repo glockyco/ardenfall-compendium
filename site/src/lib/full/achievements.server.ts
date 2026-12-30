@@ -1,4 +1,4 @@
-import type { GuidePart, QuestGuide } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
+import type { AchievementDocument, GuidePart, QuestDocument, QuestGuide } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
 import { isDemo } from "#lib/build.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 import { whirlpools } from "#lib/guide/places.ts";
@@ -8,11 +8,12 @@ import { guidePath } from "#lib/site.ts";
 import { achievements, listPath, medals, told } from "./achievementlinks.server.ts";
 import type { CardItem } from "./cards.ts";
 import { faceOf } from "./cast.server.ts";
-import { creatures, names } from "./documents.server.ts";
+import { creatures, names, quests, questUrlAt } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
-import { achievementPhoto, photosOf } from "./photos.server.ts";
+import { achievementPhoto, photosOf, questScene } from "./photos.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
 import { guideOf, type WayPart } from "./questguides.server.ts";
+import { sceneAt } from "./quests.server.ts";
 
 const WHIRLPOOLS = "whirlpools";
 /** What the pipeline can't link, because it is a part of a page and no page. */
@@ -64,6 +65,58 @@ function wayOf(address: string, guide: QuestGuide) {
     problems: way.problems,
   };
 }
+
+/** An achievement in the list of the full game. */
+export interface Award {
+  address: string;
+  name: string;
+  icon: string;
+  /** The page of the quest, the place or the person where a player gets it, or the list of what it takes. */
+  href?: string | undefined;
+  texts: Piece[][];
+  /** The endings that give it. */
+  endings: { name: string; href: string }[];
+}
+/** Who starts a quest. Several quests start in one place, whose picture would stand there twice. */
+const giverOf = ([start]: QuestDocument["starts"]) =>
+  start?.page ? photosOf(start.page.kind, start.page.address).cutout : undefined;
+/** All achievements in their groups. Those that give an ending away stand below their quests. */
+export function awards() {
+  if (!told) throw new Error("the documents hold no achievements");
+  const { all, groups } = told;
+  const awardOf = ({ address, name, texts, explained, isSecret }: AchievementDocument): Award => ({
+    address,
+    name,
+    icon: achievementPhoto(address, "icon").src,
+    href: isSecret ? undefined : `/${explained[0]}`,
+    texts: texts.map(piecesOf),
+    endings: explained.flatMap((page) => {
+      const [path = "", part] = page.split("#");
+      const ending = quests.get(path.replace(/^quests\//, ""))?.guide?.endings.find(({ id }) => id === part);
+      return ending ? [{ name: ending.name, href: `/${page}` }] : [];
+    }), // prettier-ignore
+  });
+  const questOf = ([address, own]: [string, AchievementDocument[]]) => {
+    const quest = quests.get(address)!;
+    return { address, name: quest.name, href: questUrlAt(address)!, scene: sceneAt(quest), giver: questScene(address) ? undefined : giverOf(quest.starts), awards: own.map(awardOf) }; // prettier-ignore
+  };
+  return {
+    listPath,
+    count: all.length,
+    groups: groups.map(({ id, heading, texts }) => {
+      const own = all.filter(({ group }) => group === id);
+      const secret = Map.groupBy(own.filter(({ isSecret }) => isSecret), ({ explained: [page = ""] }) => page.replace(/^quests\/|#.*$/g, "")); // prettier-ignore
+      return {
+        id,
+        heading,
+        texts: texts.map(piecesOf),
+        awards: own.filter(({ isSecret }) => !isSecret).map(awardOf),
+        quests: [...secret].map(questOf),
+      };
+    }),
+  };
+}
+export type Awards = ReturnType<typeof awards>;
 
 export function overview() {
   if (!told) throw new Error("the documents hold no achievements");

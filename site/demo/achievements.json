@@ -11,14 +11,40 @@
       "links": []
     }
   ],
+  "groups": [],
   "all": [
     {
       "kind": "achievement",
       "address": "civilization-at-last",
       "name": "Civilization At Last",
       "key": "ENTER_BISAWA",
-      "action": "Arrive in Bisawa",
-      "explained": "demo-guide#cave",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Arrive in Bisawa",
+          "links": [
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "demo-guide#cave"
+      ],
+      "group": null,
+      "isSecret": false,
       "guide": null
     },
     {
@@ -26,8 +52,16 @@
       "address": "thief",
       "name": "Thief",
       "key": "STEAL-ITEM3",
-      "action": "Steal something",
-      "explained": null,
+      "texts": [
+        {
+          "mark": null,
+          "text": "Steal something",
+          "links": []
+        }
+      ],
+      "explained": [],
+      "group": null,
+      "isSecret": false,
       "guide": {
         "roles": [],
         "intro": [
@@ -239,8 +273,33 @@
       "address": "a-salty-snack",
       "name": "A Salty Snack",
       "key": "JELLYFISH_EAT",
-      "action": "Eat Chasa's jellyfish",
-      "explained": "quests/a-lantern-for-the-sea#a-salty-snack",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Eat Chasa's jellyfish",
+          "links": [
+            {
+              "text": "Chasa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chasa",
+                "address": "chasa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "quests/a-lantern-for-the-sea#a-salty-snack"
+      ],
+      "group": null,
+      "isSecret": false,
       "guide": null
     },
     {
@@ -248,8 +307,33 @@
       "address": "a-gift-to-the-sea",
       "name": "A Gift to the Sea",
       "key": "JELLYFISH_ENDING_GIFT",
-      "action": "Make a wish with Chasa's boat",
-      "explained": "quests/a-lantern-for-the-sea#a-gift-to-the-sea",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Make a wish with Chasa's boat",
+          "links": [
+            {
+              "text": "Chasa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Chasa",
+                "address": "chasa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "quests/a-lantern-for-the-sea#a-gift-to-the-sea"
+      ],
+      "group": null,
+      "isSecret": false,
       "guide": null
     },
     {
@@ -257,8 +341,16 @@
       "address": "island-hopper",
       "name": "Island Hopper",
       "key": "VISIT_ALL_ISLANDS",
-      "action": "Visit the four floating islands",
-      "explained": null,
+      "texts": [
+        {
+          "mark": null,
+          "text": "Visit the four floating islands",
+          "links": []
+        }
+      ],
+      "explained": [],
+      "group": null,
+      "isSecret": false,
       "guide": {
         "roles": [],
         "intro": [
@@ -807,8 +899,31 @@
       "address": "rule-breaker",
       "name": "Rule Breaker",
       "key": "GO_AROUND",
-      "action": "Swim around the Giant Creature",
-      "explained": null,
+      "texts": [
+        {
+          "mark": null,
+          "text": "Swim around the Giant Creature",
+          "links": [
+            {
+              "text": "Giant Creature",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Giant Creature",
+                "address": "giant-creature"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [],
+      "group": null,
+      "isSecret": false,
       "guide": {
         "roles": [],
         "intro": [
@@ -1112,8 +1227,46 @@
       "address": "a-serene-end",
       "name": "A Serene End",
       "key": "BEAST_ENDING_FREED",
-      "action": "Mix the Blossom of Serenity into Yogek's mixture",
-      "explained": "quests/between-a-rock-and-a-hard-place#serene-end",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Mix the Blossom of Serenity into Yogek's mixture",
+          "links": [
+            {
+              "text": "Blossom of Serenity",
+              "item": {
+                "name": "Blossom of Serenity",
+                "address": "blossom-of-serenity"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            },
+            {
+              "text": "Yogek",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Hermit Yogek",
+                "address": "hermit-yogek"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "quests/between-a-rock-and-a-hard-place#serene-end"
+      ],
+      "group": null,
+      "isSecret": false,
       "guide": null
     },
     {
@@ -1121,8 +1274,46 @@
       "address": "a-mysterious-end",
       "name": "A Mysterious End",
       "key": "BEAST_ENDING_SHRUNK",
-      "action": "Mix the Mysterious Flower into Yogek's mixture",
-      "explained": "quests/between-a-rock-and-a-hard-place#mysterious-end",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Mix the Mysterious Flower into Yogek's mixture",
+          "links": [
+            {
+              "text": "Mysterious Flower",
+              "item": {
+                "name": "Mysterious Flower",
+                "address": "mysterious-flower"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            },
+            {
+              "text": "Yogek",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Hermit Yogek",
+                "address": "hermit-yogek"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "quests/between-a-rock-and-a-hard-place#mysterious-end"
+      ],
+      "group": null,
+      "isSecret": false,
       "guide": null
     },
     {
@@ -1130,8 +1321,46 @@
       "address": "a-chaotic-end",
       "name": "A Chaotic End",
       "key": "BEAST_ENDING_EXPLODED",
-      "action": "Mix the Vine of Chaos into Yogek's mixture",
-      "explained": "quests/between-a-rock-and-a-hard-place#chaotic-end",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Mix the Vine of Chaos into Yogek's mixture",
+          "links": [
+            {
+              "text": "Vine of Chaos",
+              "item": {
+                "name": "Vine of Chaos",
+                "address": "vine-of-chaos"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            },
+            {
+              "text": "Yogek",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Hermit Yogek",
+                "address": "hermit-yogek"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "quests/between-a-rock-and-a-hard-place#chaotic-end"
+      ],
+      "group": null,
+      "isSecret": false,
       "guide": null
     },
     {
@@ -1139,8 +1368,18 @@
       "address": "a-crushing-end",
       "name": "A Crushing End",
       "key": "BEAST_ENDING_CRUSHED",
-      "action": "Break the beam in the food store",
-      "explained": "quests/between-a-rock-and-a-hard-place#crushing-end",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Break the beam in the food store",
+          "links": []
+        }
+      ],
+      "explained": [
+        "quests/between-a-rock-and-a-hard-place#crushing-end"
+      ],
+      "group": null,
+      "isSecret": false,
       "guide": null
     },
     {
@@ -1148,8 +1387,33 @@
       "address": "a-violent-end",
       "name": "A Violent End",
       "key": "BEAST_ENDING_SLAUGHTERED",
-      "action": "Attack the Giant Creature",
-      "explained": "quests/between-a-rock-and-a-hard-place#violent-end",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Attack the Giant Creature",
+          "links": [
+            {
+              "text": "Giant Creature",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "creature",
+                "name": "Giant Creature",
+                "address": "giant-creature"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": [
+        "quests/between-a-rock-and-a-hard-place#violent-end"
+      ],
+      "group": null,
+      "isSecret": false,
       "guide": null
     },
     {
@@ -1157,8 +1421,16 @@
       "address": "well-trained",
       "name": "Well Trained",
       "key": "LEVEL_TO_3",
-      "action": "Reach level 3",
-      "explained": null,
+      "texts": [
+        {
+          "mark": null,
+          "text": "Reach level 3",
+          "links": []
+        }
+      ],
+      "explained": [],
+      "group": null,
+      "isSecret": false,
       "guide": {
         "roles": [],
         "intro": [

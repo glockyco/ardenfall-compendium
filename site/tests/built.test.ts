@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { expect, test } from "bun:test";
 import sharp from "sharp";
 import type {
+  AchievementsDocument,
   CharacterDocument,
   CreationDocument,
   CreatureDocument,
@@ -326,6 +327,18 @@ test("a list whose rows ask a player to fly says once how", async () => {
     expect(flights, path).toBeLessThanOrEqual(lists);
   }
   expect(told).toBeGreaterThan(1);
+});
+
+test("the search names no achievement that gives an ending away", async () => {
+  const { all } = JSON.parse(await readFile(join(documents, "achievements.json"), "utf8")) as AchievementsDocument; // prettier-ignore
+  const { entries } = JSON.parse(await readFile(join(fullSite, "search.json"), "utf8")) as SearchIndex; // prettier-ignore
+  const others = entries.flatMap((entry) => entry[5]);
+  for (const { name } of all.filter(({ isSecret }) => isSecret)) {
+    expect(entries.filter((entry) => entry[1] === name)).toEqual([]);
+    expect(others.filter(([other]) => other === name).map((other) => other[5])).toEqual([
+      "outcome",
+    ]);
+  }
 });
 
 test("a place that has a picture shows it wherever a list or the search leads there", async () => {

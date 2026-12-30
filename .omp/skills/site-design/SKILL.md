@@ -19,6 +19,7 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 | Things that have a page and a picture                  | `Cards`, with `isLarge` for fewer than four             |
 | Any other list                                         | `RowList` with `ListRow`                                |
 | Quests to choose from                                  | `QuestRow`, with `Tick` for what the reader has done    |
+| Achievements with what they ask for                    | `AwardRow`                                              |
 | Things that differ in numbers                          | `Table`, with what they share once above it             |
 | Versions of an item or spell with the ways to get them | `Ways`                                                  |
 | The rest of a long list                                | `More` with its `count`, which leaves a few rows open   |

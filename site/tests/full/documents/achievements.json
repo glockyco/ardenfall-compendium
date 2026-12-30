@@ -1,0 +1,196 @@
+{
+  "intro": [],
+  "groups": [
+    {
+      "id": "levels",
+      "heading": "Levels",
+      "texts": []
+    },
+    {
+      "id": "deeds",
+      "heading": "Things to do",
+      "texts": []
+    },
+    {
+      "id": "quests",
+      "heading": "Quests",
+      "texts": [
+        {
+          "mark": null,
+          "text": "The ending of a quest decides which achievement you get.",
+          "links": []
+        }
+      ]
+    }
+  ],
+  "all": [
+    {
+      "kind": "achievement",
+      "address": "mudlark",
+      "name": "Mudlark",
+      "key": "LEVEL_2",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Reach level 2.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "It takes 40 XP.",
+          "links": []
+        }
+      ],
+      "explained": ["game-mechanics#levels"],
+      "group": "levels",
+      "isSecret": false,
+      "guide": null
+    },
+    {
+      "kind": "achievement",
+      "address": "bog-strider",
+      "name": "Bog Strider",
+      "key": "LEVEL_4",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Reach level 4.",
+          "links": []
+        },
+        {
+          "mark": null,
+          "text": "It takes 400 XP.",
+          "links": []
+        }
+      ],
+      "explained": ["game-mechanics#levels"],
+      "group": "levels",
+      "isSecret": false,
+      "guide": null
+    },
+    {
+      "kind": "achievement",
+      "address": "dry-feet",
+      "name": "Dry Feet",
+      "key": "ENTER_ZORBLETON",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Arrive in Zorbleton.",
+          "links": [
+            {
+              "text": "Zorbleton",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Zorbleton",
+                "address": "zorbleton"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            }
+          ]
+        }
+      ],
+      "explained": ["places/zorbleton"],
+      "group": "deeds",
+      "isSecret": false,
+      "guide": null
+    },
+    {
+      "kind": "achievement",
+      "address": "snorf-whisperer-of-the-moot",
+      "name": "Snorf Whisperer of the Moot",
+      "key": "MEET_WIMBLE",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Talk to Old Wimble while it rains.",
+          "links": [
+            {
+              "text": "Old Wimble",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Old Wimble",
+                "address": "old-wimble"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "version": null
+            }
+          ]
+        },
+        {
+          "mark": null,
+          "text": "You can wait in his house until it does.",
+          "links": []
+        }
+      ],
+      "explained": ["people/old-wimble"],
+      "group": "deeds",
+      "isSecret": false,
+      "guide": null
+    },
+    {
+      "kind": "achievement",
+      "address": "wibbled-away",
+      "name": "Wibbled Away",
+      "key": "BEAST_GONE",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Let the creature leave.",
+          "links": []
+        }
+      ],
+      "explained": [
+        "quests/between-a-rock-and-a-hard-place#serene-end",
+        "quests/between-a-rock-and-a-hard-place#mysterious-end"
+      ],
+      "group": "quests",
+      "isSecret": true,
+      "guide": null
+    },
+    {
+      "kind": "achievement",
+      "address": "gone-to-pieces",
+      "name": "Gone to Pieces",
+      "key": "BEAST_BROKEN",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Break the creature.",
+          "links": []
+        }
+      ],
+      "explained": ["quests/between-a-rock-and-a-hard-place#chaotic-end"],
+      "group": "quests",
+      "isSecret": true,
+      "guide": null
+    },
+    {
+      "kind": "achievement",
+      "address": "pole-position",
+      "name": "Pole Position",
+      "key": "POLE",
+      "texts": [
+        {
+          "mark": null,
+          "text": "Keep the pole for yourself.",
+          "links": []
+        }
+      ],
+      "explained": ["quests/the-boat-pole"],
+      "group": "quests",
+      "isSecret": true,
+      "guide": null
+    }
+  ],
+  "steps": []
+}

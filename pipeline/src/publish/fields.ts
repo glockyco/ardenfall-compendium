@@ -846,12 +846,18 @@ export const ACHIEVEMENT_FIELDS: FieldsOf<AchievementDocument> = {
   address: code,
   name: written,
   key: code,
-  action: written,
-  explained: code,
+  texts: list(guideText),
+  explained: list(code),
+  group: code,
+  isSecret: value,
   guide,
 };
 /** What stands around the list of the achievements. */
-export const ROUTE_FIELDS = { intro: list(guideText), steps: list(guidePart) } as const;
+export const ROUTE_FIELDS = {
+  intro: list(guideText),
+  groups: list(fields({ id: code, heading: written, texts: list(guideText) } as const)),
+  steps: list(guidePart),
+} as const;
 
 export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
   kind: code,

@@ -36,8 +36,10 @@ export interface GuideItem {
   readonly path: readonly { readonly x: number; readonly y: number }[];
   /** The key by which the game gives the achievement that the point tells of. */
   readonly key: string | null;
-  /** The page and the part that explain it, such as `quests/lost-goose#home`. */
-  readonly explained: string | null;
+  /** The pages and the parts that explain it, such as `quests/lost-goose#home`. */
+  readonly explained: readonly string[];
+  /** Whether it gives away how a quest can end. */
+  readonly isSecret: boolean;
   /** Whether it stays closed below the others, because only some readers need it. */
   readonly isFolded: boolean;
   /** What the title rests on when it says something by itself. */
@@ -88,7 +90,7 @@ const CHANGES = "After the quest";
 const BY_HAND = /^[DCTGI]: /;
 const COMMENT = /<!-- (.+?) -->/g;
 /** Comments that say something about a point and not what it rests on. */
-const SETTING = /<!-- (?:(for|picture|at|id|path|key|in): (.+?)|(optional|folded)) -->/g;
+const SETTING = /<!-- (?:(for|picture|at|id|path|key|in): (.+?)|(optional|folded|secret)) -->/g;
 const NAMED = /^<!-- name: (.+) = (none|[a-z]+\/[a-z0-9-]+) -->$/;
 
 export class GuideError extends Error {
@@ -178,8 +180,10 @@ export function parseGuide(file: string, source: string): Guide {
   }
 
   if (name === null) return stop(1, "the text has no name");
-  const way = blocks.get(WAY);
-  if (way === undefined || way.items.length === 0) return stop(lines.length, `"${WAY}" is missing`);
+  // A list of achievements says what each one asks for, so it doesn't need a way to all of them.
+  const way = blocks.get(WAY) ?? { title: WAY, passages: [], items: [], after: [] };
+  if (way.items.length === 0 && !blocks.has(ACHIEVEMENTS))
+    return stop(lines.length, `"${WAY}" is missing`);
   return {
     name,
     intro: blocks.get("")!.passages,
@@ -219,7 +223,8 @@ function itemOf(file: string, line: number, isNumbered: boolean, words: string):
     at: settings.get("at") ?? null,
     id: settings.get("id") ?? null,
     key: settings.get("key") ?? null,
-    explained: settings.get("in") ?? null,
+    explained: settings.get("in")?.split(" | ") ?? [],
+    isSecret: settings.has("secret"),
     // Such as `-157.7,-1049.4 -156,-1052`.
     path: (settings.get("path")?.split(" ") ?? []).map((spot) => {
       const [x, y] = spot.split(",").map(Number);

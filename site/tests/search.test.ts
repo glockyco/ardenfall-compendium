@@ -282,6 +282,8 @@ test("the search gives away no outcome of a quest that the reader hasn't named",
   const quest: SearchIndex["entries"][number] = ["/quests/a-lamp", "A Lamp", 0, -1, "Westford", [
     ["Light the lamp", "step-1", "A Lamp, step 1", "", ""],
     ["Bo dies", "bo-dies", "A Lamp", "", "", "outcome"],
+    ["The Fire", "the-fire", "A Lamp", "", "", "outcome"],
+    ["A Quiet Night", "a-quiet-night", "A Lamp", "", "", "outcome"],
     ["Bo is dead", "bo-is-dead", "A Lamp", "", "the people of westford", "problem"],
   ]]; // prettier-ignore
   const look = searcher({ kinds: ["Quest", "Person"], icons: [], entries: [quest, ["/people/bo", "Bo", 1, -1, "Westford", []]] }); // prettier-ignore
@@ -292,6 +294,9 @@ test("the search gives away no outcome of a quest that the reader hasn't named",
   }
   expect(names("bo")).toEqual(["Bo"]);
   expect(names("Bo dies")[0]).toBe("Bo dies");
+  expect(names("fire")).not.toContain("The Fire");
+  expect(names("quiet")).not.toContain("A Quiet Night");
+  expect(names("quiet night")).toEqual(["A Quiet Night"]);
   expect(names("bo dead")).toContain("Bo is dead");
   expect(names("light lamp")).toContain("Light the lamp");
 });

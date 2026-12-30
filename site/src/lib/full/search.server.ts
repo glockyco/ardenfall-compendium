@@ -266,7 +266,8 @@ export function searchIndex(): SearchIndex {
       toldIn(about ?? "", ...(quest.guide?.intro.map(({ text }) => text) ?? [])),
     ]);
   }
-  for (const { name, line, href, icon } of achievements) {
+  for (const { name, line, href, icon, isSecret } of achievements) {
+    if (isSecret) continue;
     const look: Look = { src: icon, isMedal: true };
     entries.push([href, name, at(kinds, "Achievement"), at(icons, look), line, []]);
   }
@@ -338,10 +339,12 @@ export function searchIndex(): SearchIndex {
         toldIn(inAll(text)),
       ]);
   }
+  /** Whoever types the whole name of one that gives an ending away has it already or read of it. */
+  const secrets = achievements.filter(({ isSecret }) => isSecret).map(({ name, address }): Other => [name, address, "", "", "", "outcome"]); // prettier-ignore
   // The Demo has nobody who takes a player elsewhere or trains one.
   const isServed = [...people.values()].some(({ rides, teaches }) => rides.length + teaches.length > 0); // prettier-ignore
   for (const { name, href, kind, words } of [...lists, ...(isDemo ? [early] : [])])
-    if ((isServed || href !== travelList) && (achievements.length > 0 || href !== listPath)) entries.push([href, name, at(kinds, kind), -1, "", [], words]); // prettier-ignore
+    if ((isServed || href !== travelList) && (achievements.length > 0 || href !== listPath)) entries.push([href, name, at(kinds, kind), -1, "", href === listPath ? secrets : [], words]); // prettier-ignore
   // A list of the same name stands before the rule.
   const { topics, effects: groups } = rulesPage;
   // Each effect has an address, as the notes do.

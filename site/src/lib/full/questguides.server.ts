@@ -200,7 +200,9 @@ function endingsOf(
     rows: endings.map(({ id, name, facts }) => ({
       id,
       name,
-      icon: achievements.find(({ href }) => href === `/quests/${address}#${id}`)?.icon ?? icons[id],
+      icon:
+        achievements.find(({ about }) => about.includes(`/quests/${address}#${id}`))?.icon ??
+        icons[id],
       cells: columns.map((column) => {
         const fact = facts.find(({ label }) => (label ?? "") === column);
         return fact === undefined ? null : piecesOf(fact.value);
