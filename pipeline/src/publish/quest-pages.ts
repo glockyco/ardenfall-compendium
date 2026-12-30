@@ -7,6 +7,7 @@ import type {
   QuestLink,
   QuestNote,
   QuestOption,
+  QuestReward,
   QuestStep,
 } from "./document.ts";
 import { doubtIn } from "./gate.ts";
@@ -23,7 +24,7 @@ import {
   note,
 } from "./quest-facts.ts";
 import { unknownIn as unknownRules } from "./quest-kinds.ts";
-import { ResultReader } from "./quest-results.ts";
+import { type Pay, ResultReader } from "./quest-results.ts";
 import { sceneOf, unreadTriggers } from "./quest-scene.ts";
 import { StepReader, type Task } from "./quest-steps.ts";
 import {
@@ -453,11 +454,14 @@ class QuestReader {
     }
     const final = this.#results.result(main.moves, start.run);
     const all = [...choices.values()].flat().filter(({ result }) => !result.isLost);
-    const rewards = [...final.gains]
+    const usual = this.#results.pay([this.#results.paid(main.moves)]).map(({ text }) => text);
+    // Every other gain either comes with every good end or isn't certain.
+    const certain = [...final.gains]
       .filter(([key]) =>
         all.every(({ result, move }) => result.gains.has(key) || this.#gaveBefore(main, move, key)),
       )
-      .map(([, gain]) => gain);
+      .flatMap(([key, gain]) => (usual.includes(key) ? [] : gain));
+    const rewards = [...this.#payOf(main, choices), ...certain];
     const ending = final.closing.filter((line) =>
       all.every(({ result }) => result.closing.includes(line)),
     );
@@ -795,6 +799,26 @@ class QuestReader {
   }
 
   /** Something that a player had before the choice stays theirs. */
+  /** The money and the XP that every good end brings, with the amounts that there are. */
+  #payOf(main: Way, choices: ReadonlyMap<number, readonly Alternative[]>): QuestReward[] {
+    const usual = this.#results.paid(main.moves);
+    const isOther = ({ coins, experience }: Pay) =>
+      coins !== usual.coins || experience !== usual.experience;
+    const others = [...choices].map(([at, all]) =>
+      all
+        .filter(({ result }) => !result.isLost)
+        .map(({ way, early }) => {
+          const before = early === undefined ? main.moves.slice(0, at) : [];
+          return this.#results.paid([...before, ...way.moves]);
+        })
+        .filter(isOther),
+    );
+    // Each way leaves the main one at a single step, so nothing here knows what two such choices bring together.
+    if (others.filter((ends) => ends.length > 0).length > 1)
+      throw new Error(`two choices of "${this.#quest.name}" change what it pays`);
+    return this.#results.pay([usual, ...others.flat()]);
+  }
+
   #gaveBefore(main: Way, move: Move, key: string): boolean {
     const index = main.moves.findIndex((one) => one === move);
     return index > 0 && this.#results.gains(main.moves.slice(0, index)).has(key);

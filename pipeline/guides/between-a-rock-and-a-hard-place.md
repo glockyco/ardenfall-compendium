@@ -31,7 +31,7 @@ A giant creature is stuck in the pass between Bisawa and Akaga and blocks the ro
   - Afterwards: -80 reputation with Bisawa, and 200 Diyuul from Iago <!-- page: -80 reputation with Bisawa --> <!-- page: 200 Diyuul -->
 - **A Violent End** <!-- id: violent-end --> <!-- T: the name of the achievement -->
   - How: hit the creature four times <!-- rule #28: graphVariable hitsOnOgobi is 4 -->
-  - Afterwards: -10,000 reputation with Bisawa <!-- page: -10,000 reputation with Bisawa -->
+  - Afterwards: reputation with Bisawa down to Despised <!-- page: Reputation with Bisawa down to Despised -->
 
 After every ending but A Violent End, Zoa heals you for free and Chasa lets you sleep in her house. <!-- page: Zoa heals you for free. --> <!-- page: Chasa lets you sleep for free. --> Sleeping there makes you Well Rested for 36 minutes. During that time you only get 1% of the usual XP, for example 1 XP instead of 10 for a Hollow Horn. <!-- T: played on 28 December, 2,160 seconds, and 1 XP instead of 10 for a Hollow Horn -->
 
@@ -92,7 +92,7 @@ After every ending but A Violent End, Zoa heals you for free and Chasa lets you 
 - **people/gekki:** He sells lockpicks, which you can use on the trapdoor to the food store. <!-- near -96, 43, -1065: FullyLocked Very Easy, Food Store Key --> <!-- T: played -->
 - **people/hiamo:** She sometimes sells Potions of Lesser Enhance Strength, Potions of Lesser Enhance Intelligence and Throwing Potions of Lesser Poison. Any of them can help you unblock the vent below the Blossom of Serenity. <!-- T: read in the game -->
 - **creatures/giant-creature:** It is stuck in the pass to Akaga. <!-- T: played -->
-  - **Fight:** If you hit it four times, the quest ends with A Violent End and you lose 10,000 reputation with Bisawa. Save first. <!-- rule #28: graphVariable hitsOnOgobi is 4 --> <!-- page: -10,000 reputation with Bisawa -->
+  - **Fight:** If you hit it four times, the quest ends with A Violent End and your reputation with Bisawa falls to Despised. Save first. <!-- rule #28: graphVariable hitsOnOgobi is 4 --> <!-- page: Reputation with Bisawa down to Despised -->
 - **creatures/red-ogobi:** One of them lives near the way to Hermit Yogek in Sinang Hollow. Yogek won't talk to you while it chases you, so run away from it before you go to him. <!-- T: played -->
 - **creatures/hollow-horn:** The one at the pond in Sinang Hollow shoots at you on the way to the Mysterious Flower, until you dive into the water. <!-- T: played -->
 - **creatures/coratiba:** One of them stands right next to the Blossom of Serenity. You can take the blossom without fighting it. <!-- T: played -->

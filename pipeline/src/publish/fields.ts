@@ -989,6 +989,7 @@ export const CREATION_FIELDS: FieldsOf<CreationDocument> = {
     anchor: true,
     fields: {
       name: term,
+      called: list(term),
       address: code,
       description: game,
       skills: list(fields({ stat: code, points: value } as const)),
@@ -998,6 +999,8 @@ export const CREATION_FIELDS: FieldsOf<CreationDocument> = {
   levelPoints: list(
     fields({
       isAttribute: value,
+      first: value,
+      each: value,
       points: value,
       most: fields({ skill: value, major: value } as const),
     } as const),

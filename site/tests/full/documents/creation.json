@@ -73,6 +73,7 @@
   "races": [
     {
       "name": "Zorbel",
+      "called": ["Fen Folk"],
       "address": "zorbel",
       "description": "Zorbels live below the fens.",
       "skills": [
@@ -89,6 +90,7 @@
     },
     {
       "name": "Quib",
+      "called": [],
       "address": "quib",
       "description": "Quibs are strong for their size.",
       "skills": [
@@ -107,6 +109,8 @@
   "levelPoints": [
     {
       "isAttribute": false,
+      "first": 2,
+      "each": 1,
       "points": 10,
       "most": {
         "skill": 4,
@@ -115,6 +119,8 @@
     },
     {
       "isAttribute": true,
+      "first": 3,
+      "each": 2,
       "points": 1,
       "most": null
     }

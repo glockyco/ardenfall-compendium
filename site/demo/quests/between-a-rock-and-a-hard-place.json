@@ -741,7 +741,7 @@
             "steps": [],
             "rewards": [
               {
-                "text": "-10,000 reputation with Bisawa",
+                "text": "Reputation with Bisawa down to Despised",
                 "item": null,
                 "standing": {
                   "faction": "Bisawa",
@@ -1103,7 +1103,7 @@
         },
         "fight": {
           "mark": null,
-          "text": "If you hit it four times, the quest ends with A Violent End and you lose 10,000 reputation with Bisawa. Save first.",
+          "text": "If you hit it four times, the quest ends with A Violent End and your reputation with Bisawa falls to Despised. Save first.",
           "links": [
             {
               "text": "Bisawa",
@@ -2020,7 +2020,7 @@
             "label": "Afterwards",
             "value": {
               "mark": null,
-              "text": "-10,000 reputation with Bisawa",
+              "text": "Reputation with Bisawa down to Despised",
               "links": [
                 {
                   "text": "Bisawa",

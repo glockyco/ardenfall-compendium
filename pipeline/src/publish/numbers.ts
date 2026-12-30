@@ -7,3 +7,12 @@ export function grouped(value: number): string {
 export function amountOf(name: string, count: number): string {
   return count === 1 ? name : `${name} (${grouped(count)})`;
 }
+
+/** What one of several ways brings, such as `200 or 300`, and `200 to 600` for more than two. */
+export function oneOf(values: readonly number[]): string {
+  const [least = 0, ...others] = [...new Set(values)].toSorted((a, b) => a - b);
+  const most = others.at(-1);
+  return most === undefined
+    ? grouped(least)
+    : `${grouped(least)} ${others.length > 1 ? "to" : "or"} ${grouped(most)}`;
+}

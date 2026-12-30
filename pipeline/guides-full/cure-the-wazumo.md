@@ -16,7 +16,7 @@ One of Warden Hakiya's giant worms is sick. Find a cure for it. <!-- quest: The 
 - **The worshippers live**
   - You get: 300 Diyuul, 100 XP and +50 reputation with Worm Warden Hakiya <!-- page: +50 reputation with Worm Warden Hakiya --> <!-- page: 300 Diyuul --> <!-- page: 100 XP -->
 - **The worshippers die**
-  - You get: 600 Diyuul, 100 XP and +50 reputation with Worm Warden Hakiya <!-- page: +50 reputation with Worm Warden Hakiya --> <!-- talk 4127 #33: I have taken care of those worshippers for you. --> <!-- page: 600 Diyuul --> <!-- page: 100 XP -->
+  - You get: 600 Diyuul, 100 XP and +50 reputation with Worm Warden Hakiya <!-- page: +50 reputation with Worm Warden Hakiya --> <!-- talk 4127 #33: I have taken care of those worshippers for you. --> <!-- page: 600 Diyuul --> <!-- page: 300 or 600 Diyuul --> <!-- page: 100 XP -->
 
 ## Way
 

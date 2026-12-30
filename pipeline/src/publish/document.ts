@@ -1026,6 +1026,10 @@ export interface CreationDocument {
 }
 export interface LevelPoints {
   readonly isAttribute: boolean;
+  /** The first level that brings them. */
+  readonly first: number;
+  /** After how many levels they come again. */
+  readonly each: number;
   readonly points: number;
   /** How many of them one skill takes, and one that the player made a major skill. Null for attributes. */
   readonly most: { readonly skill: number; readonly major: number } | null;
@@ -1048,6 +1052,8 @@ export interface TraitChoice {
 }
 export interface RaceChoice {
   readonly name: string;
+  /** Its other names in talks and on people. The character creation doesn't show them. */
+  readonly called: readonly string[];
   readonly address: string;
   readonly description: string;
   readonly skills: readonly { readonly stat: string; readonly points: number }[];
@@ -1361,12 +1367,17 @@ export type NoteFact =
   /** These people die. */
   | { readonly kind: "death"; readonly whose: readonly string[] }
   /** What a player has to do in another quest before this one can start. */
-  | {
-      readonly kind: "first";
-      readonly does: "complete" | "start" | "continue";
-      /** Whether only some characters have to, such as those of one people. */
-      readonly isForSome: boolean;
-    };
+  | QuestFirst;
+export interface QuestFirst {
+  readonly kind: "first";
+  /**
+   * How far the other one has to be: complete, started or at a step after which this one can also start. For
+   * `continue` it still has to be open.
+   */
+  readonly does: "complete" | "start" | "reach" | "continue";
+  /** Whether only some characters have to, such as those of one people. */
+  readonly isForSome: boolean;
+}
 
 export interface QuestStep {
   /** The task in the words of the journal. */

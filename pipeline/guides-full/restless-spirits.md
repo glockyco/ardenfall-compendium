@@ -10,7 +10,7 @@ Something is wrong at the graveyard of the Yan herders. Find out what it is for 
 ## Endings
 
 - **The Bone Charmers go**
-  - You get: 300 Diyuul and 100 XP <!-- page: 300 Diyuul --> <!-- page: 100 XP -->
+  - You get: 300 Diyuul and 100 XP <!-- page: 300 Diyuul --> <!-- page: 250 or 300 Diyuul --> <!-- page: 100 XP -->
 - **The Bone Charmers stay**
   - You get: 250 Diyuul, 100 XP and Potion of Standard Levitation (3) <!-- page: 250 Diyuul --> <!-- page: 100 XP --> <!-- page: Potion of Standard Levitation (3) -->
   - The Master of the Herd: no longer talks to you once he knows about it <!-- page: Master of the Herd no longer talks to you. --> <!-- talk 1412 #28: Flee from these lands and never return. You are no longer welcome among my people. -->

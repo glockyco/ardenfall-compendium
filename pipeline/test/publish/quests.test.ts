@@ -788,7 +788,7 @@ describe("a choice", () => {
     };
   };
 
-  test("each reply holds its own result, and the page names only what doesn't depend on it", () => {
+  test("each reply holds its own result, and the page names what every good end brings", () => {
     const { steps, rewards, ending } = page(choosing());
     const options = steps[1]?.choice?.options ?? [];
     expect(
@@ -802,7 +802,7 @@ describe("a choice", () => {
       [["Bram has eaten her."], [], ["100 Pennies"]],
       [["She flew away."], ["The quest fails."], []],
     ]);
-    expect(rewards).toEqual([]);
+    expect(rewards.map(({ text }) => text)).toEqual(["40 or 100 Pennies"]);
     expect(ending).toEqual(["Ada knows where her goose is."]);
   });
 
@@ -1104,7 +1104,8 @@ describe("a choice", () => {
         gains.map(({ text }) => text),
       ]),
     ).toEqual([[["Bram the Miller"], ["The goose is back. Pay me."], [], ["Goose Feather"]]]);
-    expect(rewards).toEqual([]);
+    // The feather comes only from Bram.
+    expect(rewards.map(({ text }) => text)).toEqual(["40 or 100 Pennies"]);
   });
 
   test("an end that asks for something else first is an option that says so", () => {

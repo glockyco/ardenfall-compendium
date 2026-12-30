@@ -4,7 +4,7 @@ import { publishCreation } from "../../src/publish/creation.ts";
 import type { BasicsDocument, CharacterDocument } from "../../src/publish/document.ts";
 import { rulesRefusals } from "../../src/publish/refusals.ts";
 import type { GameRules } from "../../src/rules/game.ts";
-import { check, item, itemRef, quest } from "../snapshot/support.ts";
+import { character, check, item, itemRef, quest } from "../snapshot/support.ts";
 import { action, at, COIN, person, placed, PLAYER, publishedSite, reply, talk } from "./support.ts";
 
 const edge = (from: number, to: number, port: string | null = null) => ({ from, to, port });
@@ -308,4 +308,41 @@ describe("what the points of an attribute or a skill open", () => {
       );
     });
   });
+});
+
+test("a requirement names a race as the character creation does, with the name that talks use", () => {
+  const isReed = check({
+    kind: "race",
+    subjects: [{ kind: "race", id: "marsh" }],
+    who: PLAYER,
+  });
+  const either = check({ kind: "any", checks: [asks("marksman", 5), isReed] });
+  const site = publishedSite({
+    items: [COIN],
+    characters: [character("own"), character("someone")],
+    people: [bo()],
+    races: [{ id: "marsh", assetName: "marsh", parent: null, name: "Marsh Elf", shortName: null, groups: [], lifeMode: "Alive", sight: { distance: 0, distanceOnceAware: 0, angle: 0, nearAngle: 0, nearDistance: 0 } }],
+    playableRaces: [
+      {
+        id: "reed",
+        name: "Reed Elf",
+        description: "They live in the reeds.",
+        character: { kind: "character", id: "own" },
+        races: [{ kind: "race", id: "marsh" }],
+        skillModifiers: [],
+      },
+    ],
+    dialogues: [
+      talk(
+        "talk",
+        [{ replies: [reply("ask", { check: either }), reply("no")] }, { actions: [action("changeMoney", { who: PLAYER, amount: 30 })] }],
+        [edge(1, 2, "ask")],
+      ),
+    ],
+  }); // prettier-ignore
+  const { races, openings } = publishCreation(site);
+  expect(races).toMatchObject([{ name: "Reed Elf", called: ["Marsh Elf"] }]);
+  expect(openings).toMatchObject([
+    { rewards: [{ instead: [{ text: "a Reed Elf (Marsh Elf) character" }] }] },
+  ]);
 });

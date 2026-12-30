@@ -34,6 +34,6 @@ Yugen the Silk, a merchant in Akaga, wants a cloth that only the Nasuke family w
 ## If something goes wrong
 
 - **You broke the loom:** you can't repair it anymore. <!-- talk 2870 #12: *A loom stands silently in the corner. It seems to be completely broken now.* --> You then need Speech 20 to convince Kioko, or you can ask Shojiro instead. <!-- talk 3047 #19: Speech 20 -->
-- **Shojiro won't deal with you:** he doesn't do business with Sand Elves. <!-- talk 5424 #1: not race player Sand Elf one of -->
+- **Shojiro won't deal with you:** he doesn't do business with a Nayyar Elf (Sand Elf). <!-- talk 5424 #1: not race player Sand Elf one of -->
 - **Yugen has no use for you at the start:** come back once your reputation with Akaga is Accepted. <!-- talk 2857 #53: (questState The Caravan's New Clothes is unstarted and a reputation of Accepted or better -->
 - **Kioko is dead:** you can't start or complete the quest anymore. <!-- quest: needs Kioko Nasuke BeforeQuest, DuringQuest, AfterQuest -->

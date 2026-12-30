@@ -12,7 +12,7 @@ Steal a document for Officer Ajashi of the Arakasha from the house of Shoksu Oso
 ## Way
 
 1. **Tell Ajashi that you destroyed the Beacon.** He is at the Utsu-Ara Watchtower from 6:00 to midnight. <!-- talk 1526 #44: Traveler. Tread respectfully here, for you stand before the great watchtower of Clan --> <!-- person Officer Ajashi: 6:00 to midnight --> You destroy it in "Dying Light", so complete that quest first. <!-- page: Complete the quest "Dying Light" first. -->
-2. **Steal the Navarakanlu Land Rights Treaty.** The treaty is in the cellar of the Osoga Residence, the big house on the hill in Akaga. <!-- near 11, 36, -989: Navarakanlu Land Rights Treaty, owned by Nanami Osoga, Kiyasodan Osoga --> <!-- I: cellar, because it lies below the house's trapdoor --> The front door is open from 6:00 to midnight. <!-- near 16, 50, -988: Osoga Residence --> <!-- near 16, 50, -988: locked midnight to 6:00 --> If you leave the bone charm from Ajashi in the house, the Osogas blame the Bone Charmers for the theft. This is optional and changes nothing for you. <!-- talk 1526 #16: Here's a little bone charm. --> <!-- page: Place the Bone Charmer's Mark in Osoga's Home -->
+2. **Steal the Navarakanlu Land Rights Treaty.** The treaty is in the cellar of the Osoga Residence, the big house on the hill in Akaga. <!-- near 11, 36, -989: Navarakanlu Land Rights Treaty, owned by Nanami Osoga, Kiyasodan Osoga --> <!-- I: cellar, because it lies below the house's trapdoor --> The front door is open from 6:00 to midnight. <!-- near 16, 50, -988: Osoga Residence --> <!-- near 16, 50, -988: locked midnight to 6:00 --> If you leave the Bone Amulet of Shadows from Ajashi in the house, the Osogas blame the Bone Charmers for the theft. This is optional and changes nothing for you. <!-- talk 1526 #16: Here's a little bone charm. --> <!-- page: Place the Bone Charmer's Mark in Osoga's Home -->
 3. **Bring the treaty to Ajashi.** Tell him that you have the document and hand it over. <!-- talk 1526 #25: I have acquired the Sazziad document. -->
 
 ## If something goes wrong
@@ -20,3 +20,7 @@ Steal a document for Officer Ajashi of the Arakasha from the house of Shoksu Oso
 - **You repaired the Beacon:** you can't start this quest anymore. <!-- page: You can't start it anymore once you complete the quest "Beneath the Beacon's Glow". -->
 - **You told Ajashi that you won't serve the Arakasha:** he never offers you the quest again. <!-- talk 1526 #21: setGraphVariable permanentRefusalQuest Set True -->
 - **Ajashi is dead:** you can't start or complete the quest anymore. <!-- quest: needs Officer Ajashi BeforeQuest, DuringQuest -->
+
+## Roles
+
+- **people/officer-ajashi:** At the start he gives you the Bone Amulet of Shadows, which you can leave in the house as a false trail. Bring him the Navarakanlu Land Rights Treaty from there. <!-- talk 1526 #16: Here's a little bone charm. --> <!-- page people/officer-ajashi: Bone Amulet of Shadows --> <!-- page: Place the Bone Charmer's Mark in Osoga's Home --> <!-- talk 1526 #25: I have acquired the Sazziad document. -->

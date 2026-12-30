@@ -27,7 +27,7 @@ A giant creature is stuck in the pass and blocks the only road out of Bisawa. <!
   - Bisawa: no healing, no bed, and Mirk attacks you <!-- page: Zoa no longer heals you. --> <!-- page: Chasa no longer has a bed for you. --> <!-- page: Mirk attacks you when you talk to him. -->
 - **A Violent End** <!-- id: violent-end --> <!-- T: the name of its achievement in the Demo, as in site/src/lib/guide/content.ts -->
   - Creature: destroys Bisawa <!-- page: The village of Bisawa was in its destructive path. -->
-  - Reputation: -10,000 <!-- page: -10,000 reputation with Bisawa --> <!-- rule #110: changeFactionStanding player Bisawa Custom -10000 -->
+  - Reputation: down to Despised <!-- page: Reputation with Bisawa down to Despised --> <!-- rule #110: changeFactionStanding player Bisawa Custom -10000 -->
   - Bisawa: almost everyone is dead <!-- page: Zoa, Mirk, Chasa, Hiamo, Iago the Old, Bisawa Villager and Delver Nisa die. -->
 
 Every ending opens the road and gives 100 XP. <!-- page: 100 XP -->
