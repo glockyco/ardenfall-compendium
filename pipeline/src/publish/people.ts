@@ -17,7 +17,7 @@ import type {
   Source,
   Version,
 } from "./document.ts";
-import { isPlaceName } from "./at-place.ts";
+import { atPlace, isPlaceName } from "./at-place.ts";
 import { closedHours } from "./closed.ts";
 import { canRun, dayOf, householdOf } from "./days.ts";
 import { armorOf, formsOf } from "./fights.ts";
@@ -30,9 +30,10 @@ import { servicesOf } from "./services.ts";
 import { type Step, stepsOf } from "./stories.ts";
 import { isBehindDoor } from "./conditions.ts";
 import { creatureOpening, personOpening, type Services } from "./openings.ts";
-import { shownText } from "./text.ts";
+import { shownText, capitalized } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
 import { inSteps, pricesAfterQuests, pricesOf, purchasesOf, traderOf } from "./trade.ts";
+import { publishedTalks, type TalkPerson } from "./talks.ts";
 import { Voices } from "./voices.ts";
 import { versionName } from "./version-name.ts";
 
@@ -147,7 +148,7 @@ class CastPublisher {
       canBePickpocketed: page.appearances.some((one) => one.facts.canBePickpocketed),
       carries: this.#listed(page, "person"),
       losses: this.#losses(page),
-      ...this.#life(page),
+      ...this.#life(page, groups[0] ?? null),
     });
   }
 
@@ -412,7 +413,10 @@ class CastPublisher {
   }
 
   /** What only a single person has, and not several of one name. */
-  #life({ appearances }: CastPage): Pick<PersonDocument, "voice" | "day" | "home" | "closed"> {
+  #life(
+    { appearances, link }: CastPage,
+    group: string | null,
+  ): Pick<PersonDocument, "voice" | "talks" | "day" | "home" | "closed"> {
     const { loaded, world } = this.items.context;
     const ids = new Set(appearances.map(({ figure: { origin } }) => origin.id));
     const people = [...ids].flatMap((id) => loaded.rows.person.get(id) ?? []);
@@ -423,6 +427,10 @@ class CastPublisher {
     const isAlike = new Set(closed.map((each) => JSON.stringify(each))).size === 1;
     return {
       voice: isOne ? this.#voices.of(person) : null,
+      talks: publishedTalks(
+        this.items.context,
+        this.#speakers(people, appearances, isOne ? link.name : null, group),
+      ),
       day: isOne
         ? dayOf(world, person, new Set(this.#places.keys()), loaded.snapshot.usableObjects)
         : null,
@@ -430,6 +438,30 @@ class CastPublisher {
       // All who sell on one page keep the same hours, or the page can't tell any.
       closed: isAlike && people.length === ids.size ? (closed[0] ?? []) : [],
     };
+  }
+
+  #speakers(
+    people: readonly Person[],
+    appearances: CastPage["appearances"],
+    name: string | null,
+    group: string | null,
+  ): TalkPerson[] {
+    const { loaded, world } = this.items.context;
+    return people.map((person) => {
+      const own = appearances.find(({ figure }) => figure.origin.id === person.id);
+      const { gender = null, age = null, race = null } = own?.facts ?? {};
+      const place = own === undefined ? [] : [atPlace(world.link(own.position).name)];
+      const sex = { Male: "man", Female: "woman" }[gender ?? ""];
+      const called = shownText(loaded.rows.race.get(race?.id ?? "")?.name ?? null);
+      const mates = this.#homeOf(person)?.others.map(({ called }) => `The one who lives with ${called}`) ?? []; // prettier-ignore
+      const traits = [
+        ...place.map((where) => `The one ${where}`),
+        ...(sex === undefined ? [] : [age === "Old" ? `Old ${sex}` : capitalized(sex)]),
+        ...(called === null ? [] : [called]),
+        ...mates,
+      ];
+      return { person, name, gender, group, level: own?.level ?? 1, traits };
+    });
   }
 
   #homeOf(person: Person): Household | null {

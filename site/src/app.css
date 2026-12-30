@@ -299,6 +299,21 @@ a:hover {
   margin-top: var(--space-3);
 }
 
+/* A heading over a few rows within a part, where one of the display letters would be louder than the rows. */
+.minor {
+  margin-block: var(--space-4) var(--space-1);
+  color: var(--ink);
+  font: var(--font-name);
+}
+.minor:first-child {
+  margin-top: 0;
+}
+/* The label above a text: when or for whom it holds. */
+.when {
+  color: var(--ink-soft);
+  font: var(--font-label);
+}
+
 /* What works only with scripts keeps its room until they run. Without any it isn't there. */
 .for-scripts {
   visibility: hidden;

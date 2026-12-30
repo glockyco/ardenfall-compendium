@@ -145,3 +145,16 @@ test.describe("without scripts", () => {
     await expect(page.getByRole("link", { name: trader.sells[0]!.item.name })).toBeVisible();
   });
 });
+
+test("an address of a line within an answer opens every fold around it", async ({ page }) => {
+  const speaker = find(people, "person with a line that an answer brings", ({ talks }) =>
+    talks.some(({ topics }) => topics.some(({ after }) => after !== null)),
+  );
+  await page.goto(`/people/${speaker.address}`);
+  const inner = page.locator("details details[id]").first();
+  await expect(inner).toBeHidden();
+  const id = await inner.getAttribute("id");
+  await page.goto(`/people/${speaker.address}?again#${id}`);
+  await expect(inner).toHaveAttribute("open", "");
+  await expect(inner.locator("p").first()).toBeVisible();
+});

@@ -49,6 +49,12 @@
     toneOf(
       own.length === 1 ? own[0]! : ending !== undefined && own.includes(ending) ? ending : null,
     );
+  /** Steps, branches and pictures take the whole width. Lists and folds follow the text beside a picture. */
+  const isWide = (part: WayPart, isStep: boolean) =>
+    isTable(part) ||
+    part.below === "ways" ||
+    part.below === "steps" ||
+    (part.below === "decision" && !isStep);
   const sizes = "(max-width: 40rem) 90vw, 13rem";
 </script>
 
@@ -220,7 +226,11 @@
               {@render words(part)}
             </div>
             {@render picture(part)}
-            <div class="wide" class:splits={kind === "step" && part.below === "decision"}>
+            <div
+              class="below"
+              class:wide={isWide(part, kind === "step")}
+              class:splits={kind === "step" && part.below === "decision"}
+            >
               {@render below(part, kind === "step")}
             </div>
             {#if onTell && kind === "step" && part.below === "decision"}
@@ -405,7 +415,14 @@
   .wide {
     grid-column: 1 / -1;
   }
-  .wide:empty {
+  /* The picture stands beside both. The room that it needs more than the text stays below them. */
+  .row:has(> .below:not(.wide)) {
+    grid-template-rows: auto 1fr;
+  }
+  .row:has(> .below:not(.wide)) > img {
+    grid-area: 1 / 2 / span 2;
+  }
+  .below:empty {
     display: none;
   }
   .row > img {
@@ -577,6 +594,9 @@
   @media (max-width: 40rem) {
     .row {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .row:has(> .below:not(.wide)) > img {
+      grid-area: auto;
     }
     .row > img {
       margin-top: var(--space-3);

@@ -79,10 +79,8 @@
             <a {href}>{name}</a>
           </svelte:element>
           <!-- The whole card is the link, so its line holds none. -->
-          <div class="lines">
-            {#if line}<p>{line}</p>{/if}
-            {#if when}<p>{when}</p>{/if}
-          </div>
+          {#if line}<p>{line}</p>{/if}
+          {#if when}<p>{when}</p>{/if}
         </div>
         <!-- It lies above the link, which spans the card. -->
         {#if id && tie?.has(id)}<div class="show"><Show {id} {name} /></div>{/if}
@@ -139,8 +137,8 @@
     text-align: center;
   }
   /*
-   * A figure, its name and its lines stand in rows of the whole list, so that a name of two lines moves the lines of
-   * its neighbours as well. The space below a card is its own, because the rows inside it have none between them.
+   * The figures of a line end at one height, so the names begin at one. A name and its facts stay together, however many
+   * lines the names beside it have. The space below a card is its own, because the rows inside it have none between them.
    */
   ul:not(:has(.scene)) {
     row-gap: 0;
@@ -149,14 +147,8 @@
   ul:not(:has(.scene)) > .card {
     display: grid;
     grid-template-rows: subgrid;
-    grid-row: span 3;
-    padding-bottom: var(--space-4);
-  }
-  ul:not(:has(.scene)) > .card > .text {
-    display: grid;
-    grid-template-rows: subgrid;
     grid-row: span 2;
-    align-content: start;
+    padding-bottom: var(--space-4);
   }
   .figure {
     position: relative;
@@ -286,12 +278,6 @@
     outline: 3px solid var(--beam);
     outline-offset: 3px;
     border-radius: 2px;
-  }
-  .lines {
-    display: contents;
-  }
-  ul:not(:has(.scene)) .lines {
-    display: block;
   }
   p:not(.name) {
     /* The line lies above the link, which spans the card, and lets clicks through to it. */
@@ -536,8 +522,6 @@
       width: 4.25rem;
     }
     .slim:not(:has(.scene)) > .card > .text {
-      display: block;
-      grid-row: auto;
       padding: 0;
     }
     .slim p:not(.name) {
