@@ -1,7 +1,15 @@
 import type { Facts } from "../../../../pipeline/src/publish/document.ts";
 import { type Scale, type Share, textAt } from "../../../../pipeline/src/rules/scaling.ts";
 import { reached, scaleIn } from "./character/steps.ts";
-import { type EffectLine, linesOf, type Measure, measuresOf, merged } from "./effects.ts";
+import {
+  type EffectLine,
+  isPlainWhen,
+  linesOf,
+  type Measure,
+  measuresOf,
+  merged,
+} from "./effects.ts";
+import { shortText, whenText } from "./effecttext.ts";
 import { isSameForAll } from "./needs.ts";
 import { damageOf, shotWith } from "./shots.ts";
 import type { Piece } from "./links.ts";
@@ -227,7 +235,14 @@ export function aboutOf(
     const { value } = fact;
     return { label, value: typeof value === "string" ? value : value.map((piece) => piece.text).join("") }; // prettier-ignore
   };
-  const { common, measures, own } = effectsOf(versions, shareFor);
+  const effects = effectsOf(versions, shareFor);
+  // The page of a spell tells what a slate casts, in the words of the game.
+  const isCast = all.some(({ spells }) => spells.length > 0);
+  const worded = ({ when, text }: EffectLine): EffectLine =>
+    isCast ? { when, text } : { when: isPlainWhen(when) ? null : whenText(when!), text: shortText(text) }; // prettier-ignore
+  const { measures } = effects;
+  const common = effects.common.map(worded);
+  const own = effects.own.map((lines) => lines.map(worded));
   /** A note is a sentence and has no room in a column. */
   const remarks = numbers.map((own) =>
     own

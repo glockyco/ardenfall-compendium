@@ -1,6 +1,6 @@
 import type { Facts, ItemDocument, Version } from "../../../../pipeline/src/publish/document.ts";
 import { character, isDemo } from "#lib/build.ts";
-import type { GrownText, Scale } from "../../../../pipeline/src/rules/scaling.ts";
+import type { Scale } from "../../../../pipeline/src/rules/scaling.ts";
 import { damageOf, strengthsOf } from "./shots.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import { atPlace } from "../../../../pipeline/src/publish/at-place.ts";
@@ -261,12 +261,8 @@ export const noteOf = (item: ItemDocument, version: Version): string =>
   plans[kindOf(item.type).id]!.line?.({ item, version }) ?? "";
 
 /** What a version does, each with what sets it off. */
-const effectsOf = ({ facts: { effects } }: Version): GrownText[] =>
-  effects.map(({ when, text, grows }, at) => {
-    // An effect that something else sets off says so once.
-    const isTold = isPlainWhen(when) || effects[at - 1]?.when === when;
-    return { text: isTold ? text : `${when}: ${text}`, grows };
-  });
+const effectsOf = ({ facts: { effects } }: Version): Row["effects"] =>
+  effects.map(({ when, text, grows }) => ({ when: isPlainWhen(when) ? null : when, text, grows }));
 
 /** Such as `Lesser` and `Supreme`, because a guide asks for one of them by name. Nothing where the others have names of their own. */
 function gradesOf(others: readonly Version[]): string[] {
