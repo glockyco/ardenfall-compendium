@@ -20,6 +20,8 @@ Facts are generated from the game. Quest steps, decisions and short guides are w
 
 Until the game is released, the site at ardenfall.compendiums.org covers the Demo and is built only from the released Demo, because the studio asks testers to avoid spoilers. Once the full site is right, ask Josh Stein whether some of it may be public earlier.
 
+The tasks stand in one list, [`full-game-only`](openspec/changes/full-game-only/tasks.md), in this order: finish what is started, repair known faults, play all quests in the full game, show the site to others, rehearse an update, take the Demo out of `main`, release. New kinds of pages wait until the walkthroughs have been played, because a wrong step costs more trust than a missing page. The points below say what each part has to reach.
+
 1. **Leave the Demo behind.** `main` describes only the full game, as [`full-game-only`](openspec/changes/full-game-only/proposal.md) plans. The branch `demo` keeps the live site and takes only corrections.
 2. **Close the gaps that the Demo's site had**, for the full game:
    - A sentence for each thing that players see and can't reach.

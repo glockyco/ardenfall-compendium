@@ -36,6 +36,7 @@ This repository builds a map and reference for players of Ardenfall. [`ROADMAP.m
 
 ## Records
 
+- What is left until the release stands in one list, [`full-game-only`](openspec/changes/full-game-only/tasks.md). Add a finding there when you make it, tick it when it is done, and take the next work from its top.
 - Larger work gets a proposal and a task list in `openspec/changes/`, without specifications (`skill://openspec`). Test the behavior that has to stay, and explain a trap in the game's data in a comment beside the code that handles it.
 - Don't write measured counts into guides or comments. They are wrong after the next game update.
 - When an export has a shape that breaks a check, such as a row without a name or a reference to nothing, test that shape with invented values. The helpers in `pipeline/test/snapshot/support.ts` build small snapshots.
