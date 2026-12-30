@@ -21,9 +21,10 @@ Chasa from Bisawa needs a glowing jellyfish as an offering to the sea spirits. <
 2. **Grab a jellyfish in the Bubbledew Cavern.** <!-- at: step Find the Glowing Jellyfish in the coral forest cavern --> <!-- picture: quests/a-lantern-for-the-sea/stop-jellyfish = A blue jellyfish with bright white arms floats at the surface of the water in the cave --> The cave is at the western edge of the forest north of Bisawa. <!-- quest: This cavern is within the northern coral forest at the western edge. --> <!-- page: Bubbledew Cavern --> The jellyfish floats on the water. Swim to it and choose "Grab a jellyfish". <!-- talk 2060 #6: [Grab a jellyfish] --> <!-- D: the marker of the quest and the picture of the cave -->
 3. **Bring it to Chasa.** When you give her the jellyfish, she takes you to the beach. <!-- talk 4876 #26: Come with me to the shore. --> She sends her own boat out to sea there and leaves the second one to you. <!-- talk 4876 #42: The second boat is yours. -->
 4. **Go to the second boat.** <!-- at: step Push the boat to the sea --> Choose "Push it out to sea", then decide what happens to the offering. <!-- talk 7294 #21: [Push it out to sea] -->
-   - **A Gift to the Sea:** make a wish. <!-- talk 7294 #6: [...wish for wealth] --> <!-- talk 7294 #6: [...wish for power] --> <!-- talk 7294 #6: [...wish for wisdom] -->
-   - **A Salty Snack:** choose "Grab the food and put it in your mouth" instead of a wish. <!-- talk 7294 #6: [...grab the food and put it in your mouth] -->
+   - **Make a wish:** you can wish for wealth, power or wisdom. <!-- for: A Gift to the Sea --> <!-- talk 7294 #6: [...wish for wealth] --> <!-- talk 7294 #6: [...wish for power] --> <!-- talk 7294 #6: [...wish for wisdom] -->
+   - **Eat the offering:** choose "Grab the food and put it in your mouth" instead of a wish. <!-- for: A Salty Snack --> <!-- talk 7294 #6: [...grab the food and put it in your mouth] -->
 
 ## If something goes wrong
 
+- **You didn't make a wish:** <!-- lost --> the quest fails if you choose "Grab the food and put it in your mouth" at the second boat. <!-- talk 7294 #6: [...grab the food and put it in your mouth] --> <!-- talk 7294 #4: setQuestState A Lantern for the Sea failed -->
 - **Chasa is dead:** you can't start or complete the quest anymore. <!-- quest: needs Chasa BeforeQuest, DuringQuest -->

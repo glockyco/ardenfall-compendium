@@ -25,7 +25,7 @@ const pinOf = (map: Locator, label: string) =>
 /** Opens the page with everything on it. It keeps the endings to itself at first. */
 async function openTold(page: Page, address: string) {
   await page.goto(address);
-  await page.getByRole("button", { name: "Show the endings" }).click();
+  await page.getByRole("button", { name: "Show the endings" }).first().click();
 }
 
 test("the page tells no ending until a reader asks for it", async ({ page }) => {
@@ -35,9 +35,23 @@ test("the page tells no ending until a reader asks for it", async ({ page }) => 
     await expect(page.getByText(name).filter({ visible: true })).toHaveCount(0);
   // Whoever ticks the quest knows one ending and may want to play the others.
   await page.getByRole("checkbox", { name: `${quest.name}: done` }).check();
-  await expect(page.getByRole("button", { name: "Show the endings" })).toBeVisible();
-  await page.getByRole("button", { name: "Show the choices and endings" }).first().click();
+  await expect(page.getByRole("button", { name: "Show the endings" }).first()).toBeVisible();
+
+  // A step gives its choices alone, and takes them back.
+  const at = guide.steps.findIndex(({ below, parts }) => below === "decision" && parts.some(({ texts }) => texts.length > 0)); // prettier-ignore
+  const step = page.locator(`#step-${at + 1}`);
+  const choices = guide.steps[at]!.parts.map(({ title }) => page.getByRole("heading", { name: title!.text })); // prettier-ignore
+  await step.getByRole("button", { name: "Show the choices" }).click();
+  for (const choice of choices) await expect(choice).toBeVisible();
+  for (const { name } of guide.endings)
+    await expect(page.getByText(name).filter({ visible: true })).toHaveCount(0);
+  await step.getByRole("button", { name: "Hide the choices" }).click();
+  for (const choice of choices) await expect(choice).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Show the endings" }).first().click();
   for (const { name } of guide.endings) await expect(row(page, name)).toBeVisible();
+  await page.getByRole("button", { name: "Hide the endings" }).click();
+  for (const { name } of guide.endings) await expect(row(page, name)).toBeHidden();
 });
 
 test("an ending can be chosen, stays in the address and can be taken back", async ({ page }) => {
