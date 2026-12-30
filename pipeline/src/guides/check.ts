@@ -13,7 +13,7 @@ import { checkAchievements, linksOf } from "./achievements.ts";
 import type { Published } from "../publish/site.ts";
 import { checkFacts, holds, plain } from "./facts.ts";
 import { Names } from "./names.ts";
-import { factsOf, type Guide, GuideError, parseGuide } from "./parse.ts";
+import { factsOf, type Guide, GuideError, type GuideItem, parseGuide } from "./parse.ts";
 import { GuideSources } from "./sources.ts";
 import { tellGuide } from "./tell.ts";
 
@@ -89,6 +89,7 @@ export function checkTexts(
       problems.push(error instanceof GuideError ? text : `${file}: ${text}`);
     }
     checkFacts(file, guide, sources, problems, byHand);
+    problems.push(...undoubted(guide, quest).map((problem) => `${file}: ${problem}`));
     const told = factsOf(guide).flatMap(({ where, value }) =>
       where === "page" ? [plain(value)] : [],
     );
@@ -104,6 +105,29 @@ export function checkTexts(
   byHand.push(...told.byHand);
   for (const name of told.spoken) spoken.add(name);
   return { guides, achievements: told.document, problems, byHand, spoken };
+}
+
+/**
+ * The tasks of the journal that nobody has confirmed and of which the text says nothing. A reader of the walkthrough
+ * looks for a doubt at its step and doesn't know the names of the journal.
+ */
+function undoubted({ way }: Guide, { steps }: QuestDocument): string[] {
+  const doubted = steps.flatMap(({ title, unconfirmed }) => (unconfirmed === null ? [] : title));
+  const all = (items: readonly GuideItem[]): GuideItem[] =>
+    items.flatMap((item) => [item, ...all(item.items)]);
+  const telling = all(way.items).filter(({ open }) => open.length > 0);
+  const told = new Set(telling.flatMap(({ open }) => open));
+  return [
+    ...doubted
+      .filter((title) => !told.has(title))
+      .map((title) => `"${title}" is unconfirmed, and no step says so with \`open: ${title}\``),
+    ...[...told]
+      .filter((title) => !doubted.includes(title))
+      .map((title) => `nothing about "${title}" is unconfirmed anymore`),
+    ...telling
+      .filter(({ passages }) => !passages.some(({ text }) => /\bunconfirmed\b/i.test(text)))
+      .map(({ line }) => `line ${line} never says what is unconfirmed`),
+  ];
 }
 
 /** The endings of a text say how the quest itself ends, and the site names the achievement. */
@@ -158,9 +182,10 @@ export function withGuides(
   site: Published,
   { guides, achievements }: Pick<CheckedGuides, "guides" | "achievements">,
 ): Published {
-  const documents = site.quests.documents.map((quest) => ({
-    ...quest,
-    guide: guides.get(quest.address) ?? null,
-  }));
+  const documents = site.quests.documents.map((quest) => {
+    const guide = guides.get(quest.address) ?? null;
+    // A written text says at its own steps what is unconfirmed.
+    return { ...quest, guide, unconfirmed: guide === null ? quest.unconfirmed : null };
+  });
   return { ...site, achievements, quests: { ...site.quests, documents } };
 }

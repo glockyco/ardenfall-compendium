@@ -38,16 +38,18 @@ import { photosOf } from "./photos.server.ts";
 import { isFilling, viewOf } from "./photos.ts";
 import { questLook, questPartsAt } from "./questlinks.server.ts";
 import { servicesIn } from "./services.server.ts";
-import { conditionText, namedIn, onlyPlaces, peopleNamed } from "./named.server.ts";
+import { conditionText, namedIn, onlyPlaces, peopleNamed, secretsOf } from "./named.server.ts";
 import { linksOf, wayOf } from "./ways.server.ts";
 import type { Group, List, Part, PlaceCard, Row, RowSpot } from "./rows.ts";
 import {
   clauseOf,
   confirmed,
+  isSame,
   isSteady,
   isTimed,
   keyFor,
   money,
+  secretIn,
   thereOf,
   told,
   wares,
@@ -116,9 +118,9 @@ function* merged<T extends Lying>(rows: readonly T[], keyOf: (row: T) => string)
 /** What holds for all of the rows. */
 const shared = ([first, ...others]: readonly Lying[]) =>
   first!.conditions.filter(
-    ({ kind, text }) =>
-      kind !== "unconfirmed" &&
-      others.every(({ conditions }) => conditions.some((other) => other.text === text)),
+    (condition) =>
+      condition.kind !== "unconfirmed" &&
+      others.every(({ conditions }) => conditions.some((other) => isSame(other, condition))),
   );
 
 /** Where they are, unless one of them is in the place itself. */
@@ -488,9 +490,11 @@ const isLocked = ({ conditions }: Pick<Lying, "conditions">) =>
   conditions.some(({ kind }) => kind === "locked");
 const lockOf = ({ conditions }: Lying) =>
   conditions.flatMap(({ kind, text }) => (kind === "locked" ? [text] : [])).join(" ");
+/** Whether something isn't always there. */
+const isBound = ({ kind }: Condition) => /^(?:later|appears|quest)$/.test(kind);
 /** When something is there that isn't always, after how many of it there are. */
 function whenThere({ conditions }: PlaceRow, isOne: boolean): string {
-  const bound = conditions.filter(({ kind }) => /^(?:later|appears|quest)$/.test(kind));
+  const bound = conditions.filter(isBound);
   const [only, ...others] = bound;
   const hours = only?.kind === "appears" ? only.hours : null;
   const clause = only && clauseOf(only, "until");
@@ -507,17 +511,20 @@ function partly(rows: readonly PlaceRow[]): Piece[][] {
   const owned = own.filter(({ conditions }) => conditions.some(({ kind }) => kind === "theft" || kind === "display")); // prettier-ignore
   const others = Map.groupBy(
     rows.filter((each) => !own.includes(each)),
-    ({ conditions }) => conditions.filter(({ kind }) => /^(?:later|appears|quest)$/.test(kind)).map(told).join(" "), // prettier-ignore
+    ({ conditions }) => conditions.filter(isBound).map((each) => `${told(each)} ${secretIn(each) ?? ""}`).join(" "), // prettier-ignore
   );
   const names = rows.flatMap(({ conditions }) => conditions.flatMap(namedIn));
   return [
     ...(owned.length > 0 && !all.some(({ kind }) => kind === "theft" || kind === "display")
-      ? [owned.length === own.length ? "Taking from them is theft." : sum(owned) === 1 ? "1 of them belongs to someone, so taking from it is theft." : `${sum(owned)} of them belong to someone, so taking from those is theft.`] // prettier-ignore
+      ? [[owned.length === own.length ? "Taking from them is theft." : sum(owned) === 1 ? "1 of them belongs to someone, so taking from it is theft." : `${sum(owned)} of them belong to someone, so taking from those is theft.`]] // prettier-ignore
       : []),
-    ...[...others.values()].map(
-      (some) => `${sum(some)} more${whenThere(some[0]!, sum(some) === 1)}`,
-    ),
-  ].map((text) => linked(text, names));
+    ...[...others.values()].map((some) => [
+      `${sum(some)} more${whenThere(some[0]!, sum(some) === 1)}`,
+      ...some[0]!.conditions.filter(isBound).flatMap(secretsOf),
+    ]),
+  ].map((parts) =>
+    parts.flatMap((part) => (typeof part === "string" ? linked(part, names) : part)),
+  );
 }
 const objects = (kind: string, rows: readonly PlaceRow[]) =>
   [...merged(rows, (each) => `${each.name}|${lockOf(each)}`)]

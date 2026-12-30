@@ -110,7 +110,8 @@
             "short": "After you talk to him",
             "moment": {
               "relation": "after",
-              "clause": "you talk to him on the beach where you start"
+              "clause": "you talk to him on the beach where you start",
+              "secret": null
             },
             "during": null
           }
@@ -150,7 +151,8 @@
           "short": "After you talk to him",
           "moment": {
             "relation": "after",
-            "clause": "you talk to him on the beach where you start"
+            "clause": "you talk to him on the beach where you start",
+            "secret": null
           },
           "during": null
         }

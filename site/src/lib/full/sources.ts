@@ -61,6 +61,12 @@ export const clauseOf = (condition: Condition, relation: Moment["relation"]): st
   isTimed(condition) && condition.moment?.relation === relation
     ? (condition.moment.clause ?? undefined)
     : undefined;
+/** What a condition keeps to itself, because it would give a quest away. */
+export const secretIn = (condition: Condition): string | null =>
+  (isTimed(condition) && condition.moment?.secret) || null;
+/** Whether two conditions say the same, also in what they keep to themselves. */
+export const isSame = (one: Condition, other: Condition): boolean =>
+  one.text === other.text && secretIn(one) === secretIn(other);
 /** Whether someone who would leave the player alone has to die for it. */
 export const isKilling = ({ conditions }: Pick<Source, "conditions">) =>
   conditions.some(({ kind }) => kind === "kill");

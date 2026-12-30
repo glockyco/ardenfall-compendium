@@ -120,6 +120,17 @@ function idsOf({ endings, steps, problems }: QuestGuide) {
   };
 }
 
+/** The picture that a text chooses, such as `places/westford`. */
+export function photoAt(address: string, path: string): Photo | undefined {
+  const [folder = "", name = "", file] = path.split("/");
+  if (folder === "quests") return questPhoto(name, file ?? "");
+  if (folder === "achievements") return achievementPhoto(name, file ?? "");
+  const kind = KINDS[folder];
+  if (kind === undefined) throw new Error(`the quest ${address} names no kind of picture: ${path}`);
+  const { scene, cutout } = photosOf(kind, name);
+  return scene ?? (kind === "item" ? cutout : undefined);
+}
+
 /** The interior in which the game marks these spots for a task of the quest. */
 const interiorOf = ({ steps }: Pick<QuestDocument, "steps">, [first]: GuidePart["spots"]): string =>
   steps
@@ -136,21 +147,11 @@ function partsOf(
   const { address } = quest;
   /** No picture stands on the page twice, also not the one at its top. */
   const shown = new Set([top?.src]);
-  const photoAt = (path: string): Photo | undefined => {
-    const [folder = "", name = "", file] = path.split("/");
-    if (folder === "quests") return questPhoto(name, file ?? "");
-    if (folder === "achievements") return achievementPhoto(name, file ?? "");
-    const kind = KINDS[folder];
-    if (kind === undefined)
-      throw new Error(`the quest ${address} names no kind of picture: ${path}`);
-    const { scene, cutout } = photosOf(kind, name);
-    return scene ?? (kind === "item" ? cutout : undefined);
-  };
   const partOf = (part: GuidePart, isBranch: boolean, step: string | null): WayPart => {
     const own = pathOf(part.title);
     // The view of a place doesn't show what a player does there, so only a text can choose one.
     const path = part.picture ?? (isBranch || own?.startsWith("places/") ? null : own);
-    const found = path === null || path === "none" ? undefined : photoAt(path);
+    const found = path === null || path === "none" ? undefined : photoAt(address, path);
     const picture = found && !shown.has(found.src) ? found : undefined;
     shown.add(picture?.src);
     const spot = part.at ?? own;

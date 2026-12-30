@@ -9,7 +9,9 @@ import { castUrl, lookOf } from "../cast.server.ts";
 import { photosOf } from "../photos.server.ts";
 import { creation, items, questUrl } from "../documents.server.ts";
 import { character } from "#lib/build.ts";
-import { linked, type Piece } from "../links.ts";
+import { behind, linked, type Piece } from "../links.ts";
+import { isInSight, questLook } from "../questlinks.server.ts";
+import { slug } from "../marks.ts";
 import { placePath } from "../placelinks.ts";
 import { figureOf, viewOf, type Look, type Photo } from "../photos.ts";
 
@@ -52,10 +54,15 @@ export interface RewardRow {
   /** The XP that the reply itself gives. */
   experience: number | null;
 }
+/** Whether a page can name who gives something. A quest can keep them back, as they can be its answer. */
+export const isGiverKnown = ({ quest, page }: Reward): boolean =>
+  quest === null || page === null || isInSight(slug(quest), page);
 /** The item itself, a pile of the money, or else the place or whoever gives it. */
-const lookFor = ({ kind, item, page, places }: Reward): Look =>
-  (item?.address && lookOf(item.address)) ||
-  (kind === "money" && lookOf("diyuul")) ||
+const lookFor = (reward: Reward): Look =>
+  (reward.item?.address && lookOf(reward.item.address)) ||
+  (reward.kind === "money" && lookOf("diyuul")) ||
+  (isGiverKnown(reward) ? lookAround(reward) : ((reward.quest && questLook(reward.quest)) ?? ""));
+const lookAround = ({ page, places }: Reward): Look =>
   (page && figureOf(page.kind, photosOf(page.kind, page.address).cutout)) ||
   places.flatMap(({ address }) => viewOf(photosOf("place", address).scene) ?? [])[0] ||
   "";
@@ -86,10 +93,20 @@ export function rowOf(reward: Reward): RewardRow {
     const one = places.length === 1 ? "In " : index === 0 ? "One in " : "one in ";
     return [{ text: `${before}${one}` }, { text: name, href: `/places/${address}` }];
   });
+  const whom: Piece[] = from === null || isThing || isReply ? [] : [{ text: from, ...(who ? { href: who } : {}) }]; // prettier-ignore
+  const isKnown = isGiverKnown(reward);
+  // What a player says in a quest tells what they can do there and what comes of it.
+  const said: Piece[] =
+    reply === null
+      ? []
+      : quest === null
+        ? [{ text: reply }]
+        : [behind("Show the reply", [...(isKnown || whom.length === 0 ? [] : [...whom, { text: ": " }]), { text: reply }])]; // prettier-ignore
   const lines: Piece[][] = [
     ...(isWay ? [[{ text }]] : []),
-    ...(isThing ? (at.length > 0 ? [at] : []) : from === null || isReply ? [] : [[{ text: from, ...(who ? { href: who } : {}) }]]), // prettier-ignore
-    ...(reply === null ? [] : [[{ text: reply }]]),
+    ...(isThing && at.length > 0 ? [at] : []),
+    ...(isKnown && whom.length > 0 ? [whom] : []),
+    ...(said.length > 0 ? [said] : []),
     ...(isWay || quest === null ? [] : [[{ text: quest, ...(url ? { href: url } : {}) }]]),
     ...(instead.length > 0 ? [choicesIn("Or with", instead, "or")] : []),
     ...(also.length > 0 ? [choicesIn("Also needs", also, "and")] : []),

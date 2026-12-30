@@ -64,7 +64,8 @@
           "people": [],
           "moment": {
             "relation": "until",
-            "clause": "the quest \"The Missing Teapot\" is over"
+            "clause": "the quest \"The Missing Teapot\" is over",
+            "secret": null
           },
           "during": null
         }
@@ -176,7 +177,7 @@
       "free": {
         "quests": [
           {
-            "name": "The Missing Teapot",
+            "name": "Between a rock and a hard place",
             "isAnyEnd": false
           }
         ]

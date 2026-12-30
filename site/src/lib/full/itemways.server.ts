@@ -17,7 +17,7 @@ import { joined, type Piece } from "./links.ts";
 import { type Joint, together } from "./oneplace.ts";
 import { items, people } from "./documents.server.ts";
 import { pocketOf } from "./thefts.server.ts";
-import { eachValueOf, giver, holdersOf, isCrime, isKilling, isSomeone, isSteady, isTaking, isTheft, isUnconfirmed, odds, placeKey, range, shareOf, TOGETHER, togetherOf, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
+import { eachValueOf, giver, holdersOf, isCrime, isKilling, isSomeone, isSteady, isTaking, isTheft, isTimed, isUnconfirmed, odds, placeKey, range, secretIn, shareOf, TOGETHER, togetherOf, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
 import { and, capitalized, isPlaceName, several, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
@@ -383,8 +383,10 @@ function once<T extends SourceRow>({ notes, rows }: { notes: Piece[][]; rows: T[
 
 /** What comes only at one point of the game has a list of its own, so that the point stands once above it. */
 function byMoment({ id, title, rows }: WayGroup): WayGroup[] {
-  const momentOf = ({ conditions }: Source) =>
-    conditions.find(({ kind }) => kind === "later" || kind === "quest")?.text;
+  const momentOf = ({ conditions }: Source) => {
+    const moment = conditions.find(isTimed);
+    return moment && `${moment.text} ${secretIn(moment) ?? ""}`;
+  };
   const later = [...Map.groupBy(rows, momentOf)].flatMap(([moment, own]) =>
     moment !== undefined && own.length >= EACH && own.length < rows.length ? [own] : [],
   );

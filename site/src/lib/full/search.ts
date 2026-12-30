@@ -105,6 +105,8 @@ const MEANT = 0.98;
 const TOLD = 0.6;
 /** The least that a word has to fit to count without the rest of a name. */
 const FITS = 0.65;
+/** Whoever types a word from the name of a quest more likely means the quest than a thing that shares the word. */
+const QUEST = 0.06;
 /** What a name is worth beside a text when the query holds it as a whole, such as "Kimashi" in "kill kimashi". */
 const HELD = 0.9;
 /** When not all words fit, a name is worth more than a word of the same meaning. */
@@ -164,6 +166,8 @@ function typos(a: string, b: string, limit: number, open = false): number {
 /** How well a typed word fits a word of a name as it is, from 0 to 1. "bow" also finds the bows, such as "shortbow". */
 function fit(typed: string, word: string): number {
   if (typed === word) return 1;
+  // Such as "beacon" for "Beacon's", which stands here without its apostrophe.
+  if (word === `${typed}s`) return 0.98;
   if (word.startsWith(typed)) return 0.8 + 0.15 * (typed.length / word.length);
   return compounds.has(typed) && word.endsWith(typed) ? 0.55 : 0;
 }
@@ -236,6 +240,8 @@ function together(joined: string, name: string, limit: number): number {
   return begun <= limit ? 0.6 - 0.1 * begun : 0;
 }
 
+const isQuest = ({ entry }: Name): boolean => entry[0]?.startsWith("/quests/") === true;
+
 /** Prepares an index once for all queries of a visit. */
 export function searcher({ kinds, icons, entries }: SearchIndex) {
   const vocabulary = new Map<string, number>();
@@ -299,7 +305,10 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
     // Each page once, by the name that fits best. The name of the page itself wins a tie.
     const found = new Map<Entry, { name: Name; value: number }>();
     const add = (name: Name, value: number) => {
-      if (value > (found.get(name.entry)?.value ?? 0)) found.set(name.entry, { name, value });
+      const before = found.get(name.entry);
+      // A quest whose own name fits stands for all of its steps.
+      if (before && isQuest(name) && before.name.part === "" && name.part !== "") return;
+      if (value > (before?.value ?? 0)) found.set(name.entry, { name, value });
     };
     const asks = isAsked.includes(true) && isAsked.includes(false);
     /** Whatever fits every word that counts. */
@@ -314,7 +323,8 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
         const isNamed = () => counted.some(({ fits }) => bestOf(fits, name.words) >= FITS);
         if (name.secret === "problem" && (counted.length < 2 || !isNamed())) continue;
         if (!withText) {
-          const own = score(typed, name, isSmall);
+          const fits = score(typed, name, isSmall);
+          const own = fits > 0 && isQuest(name) && name.part === "" ? fits + QUEST : fits;
           add(name, own < 0.8 ? Math.max(own, together(joined, name.joined, limit)) : own);
           // The query as it stands is worth more, because a name can begin with "Where".
           if (asks) add(name, MEANT * score(asked, name, isSmall));

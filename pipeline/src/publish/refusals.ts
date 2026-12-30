@@ -179,19 +179,51 @@ function documentsOf(published: Published): Documents[] {
   ];
 }
 
+/** What a player says, as a condition quotes it: the deed in brackets says enough. */
+const quoted = (reply: string): string =>
+  `"${/^\[([^\]]+)\]/.exec(reply)?.[1] ?? reply.replaceAll('"', "'")}"`;
+
+/**
+ * What the pages of the quests keep closed until a reader asks for it: their endings, what to say for each of them and
+ * the steps that only one of them has.
+ */
+function untoldIn({ quests }: Published): ReadonlySet<string> {
+  return new Set(
+    quests.documents.flatMap(({ guide, steps }) => {
+      if (guide === null || guide.endings.length === 0) return [];
+      const open = new Set(
+        steps.flatMap((step) => [step, ...step.anyOf]).map(({ title }) => title),
+      );
+      const options = steps.flatMap(({ choice }) => choice?.options ?? []);
+      const said = options.flatMap(({ ways }) =>
+        ways.flatMap(({ kind, label }) => (kind === "say" ? quoted(label) : [])),
+      );
+      const own = options.flatMap((option) => option.steps.map(({ title }) => title));
+      return [
+        ...guide.endings.map(({ name }) => name),
+        ...said,
+        ...own.filter((title) => !open.has(title)).map(quoted),
+      ];
+    }),
+  );
+}
+
 /** Reads a document by its declared fields. */
 class Reader {
+  readonly #untold: ReadonlySet<string>;
   readonly #hidden: HiddenNames;
   readonly #assetNames: ReadonlySet<string>;
   readonly #addresses: ReadonlyMap<DocumentKind, ReadonlySet<string>>;
 
   constructor(
-    { items }: Published,
+    published: Published,
     kinds: readonly Documents[],
     private readonly audience: Audience,
     private readonly problems: Set<string>,
     spoken: ReadonlySet<string>,
   ) {
+    const { items } = published;
+    this.#untold = untoldIn(published);
     this.#hidden = new HiddenNames(items, spoken);
     const { snapshot } = items.context.loaded;
     // Assets with a plain word for a name, such as `lockpick`, prove nothing.
@@ -259,7 +291,12 @@ class Reader {
     if (this.#assetNames.has(text)) problems.add(`${path}: the asset name "${text}"`);
     if (rule === "quest" && !this.#hidden.isQuest(text))
       problems.add(`${path}: the quest "${text}" isn't published`);
-    const isChecked = rule === "ours" || rule === "written" || rule === "quest";
+    if (rule === "ours" && !/^(?:quest|achievement) /.test(path)) {
+      const untold = [...this.#untold].find((words) => text.includes(words));
+      if (untold !== undefined)
+        problems.add(`${path}: it gives a quest away with ${untold} in "${text.slice(0, 80)}"`);
+    }
+    const isChecked = rule === "ours" || rule === "secret" || rule === "written" || rule === "quest"; // prettier-ignore
     const name = isChecked ? this.#hidden.in(text, rule === "written") : null;
     if (name !== null) problems.add(`${path}: it names "${name}", which isn't published`);
   }

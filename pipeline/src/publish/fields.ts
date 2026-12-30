@@ -63,6 +63,8 @@ export type TextRule =
   | "game"
   /** A name or a sentence of ours. It can't name what isn't published. */
   | "ours"
+  /** The same for what a reader has to ask for, because it gives a quest away. */
+  | "secret"
   /** A sentence of a written text, which can call people by a part of their name. */
   | "written"
   /** The name of a quest and nothing else. */
@@ -153,11 +155,12 @@ const value = { value: true } as const;
 const list = <S extends Shape>(shape: S) => ({ list: shape }) as const;
 const each = <S extends Shape>(shape: S) => ({ each: shape }) as const;
 const fields = <F extends Fields>(members: F) => ({ fields: members }) as const;
-const [code, term, game, ours, written, doubt] = [
+const [code, term, game, ours, secret, written, doubt] = [
   text("code"),
   text("term"),
   text("game"),
   text("ours"),
+  text("secret"),
   text("written"),
   text("doubt"),
 ];
@@ -227,7 +230,7 @@ const told = {
 } as const;
 const moment = {
   ...told,
-  moment: fields({ relation: code, clause: ours } as const),
+  moment: fields({ relation: code, clause: ours, secret } as const),
   during: text("quest"),
 } as const;
 const taking = {
@@ -831,6 +834,7 @@ const guidePart: { readonly fields: FieldsOf<GuidePart> } = {
 };
 
 const guide = fields({
+  banner: code,
   roles: list(fields({ page: code, text: guideText, fight: guideText } as const)),
   intro: list(guideText),
   glance: list(guideFact),

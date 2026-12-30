@@ -14,6 +14,7 @@ import type {
   ItemDocument,
   PersonDocument,
   PlaceDocument,
+  QuestDocument,
 } from "../../pipeline/src/publish/document.ts";
 import { isFloating, spotName } from "../../pipeline/src/publish/at-place.ts";
 import { ACCEPTED_BUILD } from "../../pipeline/src/snapshot/identity.ts";
@@ -23,7 +24,7 @@ import { fullBuild, releasedBuild } from "../playwright.config.ts";
 import { compare } from "../scripts/compare.ts";
 import { leaks } from "../scripts/leaks.ts";
 import type { MarkRow } from "../src/lib/full/marks.ts";
-import type { SearchIndex } from "../src/lib/full/search.ts";
+import { searcher, type SearchIndex, wordsOf } from "../src/lib/full/search.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
 import { guards } from "../src/lib/guide/mechanics.ts";
 import { origin, rulesRoute } from "../src/lib/site.ts";
@@ -440,6 +441,39 @@ test("a bow does the damage of a shot, with its arrow, wherever a page shows it"
     expect(own.split(`with a|${arrows[0]!.name}|`)).toHaveLength(2);
     expect(pages.get(`/items/${address}`)).toContain(`href="/items/${arrows[0]!.address}"`);
   }
+});
+
+/** Everything in a finished page but what waits for a press. */
+const inSight = (html: string): string =>
+  new HTMLRewriter()
+    .on(".secret, .branch, .splits, .join, .only", { element: (part) => void part.remove() })
+    .transform(html);
+
+test("no page, card or result of the search tells how a quest ends before a reader asks", async () => {
+  const quests = documentsIn<QuestDocument>(join(documents, "quests"));
+  const endings = quests.flatMap(({ guide }) => guide?.endings.map(({ name }) => name) ?? []);
+  const { traits } = JSON.parse(await readFile(join(documents, "creation.json"), "utf8")) as CreationDocument; // prettier-ignore
+  const replies = traits.flatMap(({ rewards }) => rewards.flatMap(({ quest, reply }) => (quest && reply) || [])); // prettier-ignore
+  const conditions = documentsIn<CreatureDocument>(join(documents, "creatures")).flatMap(({ places }) => places.flatMap((place) => place.conditions)); // prettier-ignore
+  const choices = conditions.flatMap((one) => ("moment" in one && one.moment?.secret) || []);
+  /** The names of the endings, and in quotes what a player says for one of them. */
+  const untold = [...endings, ...[...replies, ...choices].flatMap((text) => /"[^"]+"/.exec(text) ?? [])]; // prettier-ignore
+  for (const all of [endings, replies, choices]) expect(all.length).toBeGreaterThan(0);
+  const tells = (text: string) => untold.filter((words) => text.includes(words));
+
+  const pages = await pagesOf(fullSite);
+  const whole = [...pages.values()].map(saidIn).join();
+  // What is hidden still has to be there for whoever asks.
+  expect(tells(whole)).toEqual(untold);
+  for (const [address, html] of pages) expect(tells(saidIn(inSight(html))), address).toEqual([]);
+  for (const file of await readdir(join(fullSite, "tips"), { recursive: true }))
+    if (file.endsWith(".json"))
+      expect(tells(await readFile(join(fullSite, "tips", file), "utf8")), file).toEqual([]);
+
+  const find = searcher(JSON.parse(await readFile(join(fullSite, "search.json"), "utf8")) as SearchIndex); // prettier-ignore
+  const words = new Set([...quests.flatMap(({ name }) => wordsOf(name)), ...untold.flatMap(wordsOf)]); // prettier-ignore
+  for (const word of words)
+    expect(tells(find(word, 99).map(({ name }) => name).join()), word).toEqual([]); // prettier-ignore
 });
 
 test("the page of every weapon names its kind and says as the rules do how fast it attacks", async () => {

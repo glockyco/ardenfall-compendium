@@ -229,6 +229,20 @@ test("every page that has words of its own is still there", () => {
   expect(Object.keys(pageWords).filter((url) => !known.has(url))).toEqual([]);
 });
 
+test("a word from the name of a quest finds the quest and not one of its steps", () => {
+  const steps: [string, string, string][] = [["Get the Glimmer Lens", "step-3", "Step 3"]];
+  const entries: SearchIndex["entries"] = [
+    ["/items/glimmer-lens", "Glimmer Lens", 0, -1, "", []],
+    ["/quests/below-the-glimmers-glow", "Below the Glimmer's Glow", 1, -1, "", steps],
+  ];
+  const search = searcher({ kinds: ["Item", "Quest"], icons: [], entries });
+  expect(search("glimmer").map(({ name }) => name)).toEqual([
+    "Below the Glimmer's Glow",
+    "Glimmer Lens",
+  ]);
+  expect(search("get glimmer lens").map(({ url }) => url)).toContain("/quests/below-the-glimmers-glow#step-3"); // prettier-ignore
+});
+
 test("of equal results, what a merchant always has comes before what lies only in one spot", () => {
   // Nothing is as useful to someone who types "potion" as the one that heals.
   const potions = find("potion").map(({ url }) => url);

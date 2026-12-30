@@ -2,7 +2,17 @@
 export interface Piece {
   text: string;
   href?: string;
+  /** Such a part has no text of its own, so that whatever only shows texts leaves it out. */
+  secret?: Secret;
 }
+/** What gives a quest away and waits for a reader who asks for it. */
+export interface Secret {
+  /** The words to press, such as `Show which one`. */
+  ask: string;
+  pieces: readonly Piece[];
+}
+/** The end of a sentence that keeps something to itself. */
+export const behind = (ask: string, pieces: readonly Piece[]): Piece => ({ text: "", secret: { ask, pieces } }); // prettier-ignore
 
 /** A name in a text, with the page that it leads to. */
 export interface Named {
@@ -10,7 +20,10 @@ export interface Named {
   href: string;
 }
 
-export const textOf = (pieces: readonly Piece[]) => pieces.map(({ text }) => text).join("");
+export const textOf = (pieces: readonly Piece[]): string => pieces.map(({ text }) => text).join("");
+/** The same with what waits for a press, to tell whether two texts say the same. */
+export const wholeTextOf = (pieces: readonly Piece[]): string =>
+  pieces.map(({ text, secret }) => text + (secret ? wholeTextOf(secret.pieces) : "")).join("");
 
 const isLetter = (letter: string | undefined) => letter !== undefined && /\p{L}/u.test(letter);
 
@@ -47,8 +60,8 @@ export const joined = (sentences: readonly (readonly Piece[])[]): Piece[] =>
   sentences
     .filter(({ length }) => length > 0)
     .flatMap((pieces, at, all) => {
-      const before = all[at - 1]?.at(-1);
-      return before ? [{ text: /[.!?]$/.test(before.text) ? " " : ". " }, ...pieces] : pieces;
+      const before = textOf(all[at - 1] ?? []);
+      return at > 0 ? [{ text: /[.!?]$/.test(before) ? " " : ". " }, ...pieces] : pieces;
     });
 
 /** The things of a list such as `1 Potion of Speed, 4 Potions of Levitation`, each without its comma. */

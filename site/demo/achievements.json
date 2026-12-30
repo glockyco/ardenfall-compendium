@@ -63,6 +63,7 @@
       "group": null,
       "isSecret": false,
       "guide": {
+        "banner": null,
         "roles": [],
         "intro": [
           {
@@ -352,6 +353,7 @@
       "group": null,
       "isSecret": false,
       "guide": {
+        "banner": null,
         "roles": [],
         "intro": [
           {
@@ -925,6 +927,7 @@
       "group": null,
       "isSecret": false,
       "guide": {
+        "banner": null,
         "roles": [],
         "intro": [
           {
@@ -1432,6 +1435,7 @@
       "group": null,
       "isSecret": false,
       "guide": {
+        "banner": null,
         "roles": [],
         "intro": [
           {

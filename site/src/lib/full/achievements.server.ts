@@ -10,10 +10,10 @@ import type { CardItem } from "./cards.ts";
 import { faceOf } from "./cast.server.ts";
 import { creatures, names, quests, questUrlAt } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
-import { achievementPhoto, photosOf, questScene } from "./photos.server.ts";
+import { achievementPhoto, photosOf } from "./photos.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
 import { guideOf, type WayPart } from "./questguides.server.ts";
-import { sceneAt } from "./quests.server.ts";
+import { hasSharedScene, sceneAt } from "./quests.server.ts";
 
 const WHIRLPOOLS = "whirlpools";
 /** What the pipeline can't link, because it is a part of a page and no page. */
@@ -45,7 +45,7 @@ const linkedIn = (part: WayPart): WayPart => ({
   folds: part.folds.map(linkedIn),
 });
 
-const NOTHING: Omit<QuestGuide, "steps"> = { roles: [], intro: [], glance: [], endings: [], shared: [], changes: [], problems: [] }; // prettier-ignore
+const NOTHING: Omit<QuestGuide, "steps"> = { banner: null, roles: [], intro: [], glance: [], endings: [], shared: [], changes: [], problems: [] }; // prettier-ignore
 /** The whirlpools, when a step warns of them. A text that names one links to what it does. */
 function signsIn(parts: readonly WayPart[]): Sign[] {
   const href = ruleUrl(WHIRLPOOLS);
@@ -98,7 +98,7 @@ export function awards() {
   });
   const questOf = ([address, own]: [string, AchievementDocument[]]) => {
     const quest = quests.get(address)!;
-    return { address, name: quest.name, href: questUrlAt(address)!, scene: sceneAt(quest), giver: questScene(address) ? undefined : giverOf(quest.starts), awards: own.map(awardOf) }; // prettier-ignore
+    return { address, name: quest.name, href: questUrlAt(address)!, scene: sceneAt(quest), giver: hasSharedScene(quest) ? giverOf(quest.starts) : undefined, awards: own.map(awardOf) }; // prettier-ignore
   };
   return {
     listPath,

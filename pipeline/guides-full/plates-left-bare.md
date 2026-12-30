@@ -25,8 +25,10 @@ You always get 50 Diyuul, 100 XP and +30 reputation with Akaga and with Shrine M
 ## Way
 
 1. **Ask Noriko whether you can help.** She is at the Gunozabyu Temple from 6:00 to midnight. <!-- talk 6385 #0: Is there anything I can help you with? --> <!-- person Shrine Maiden Noriko: Working 6:00 to midnight --> As a Sand Elf you have to complete "Dying Light" first and tell her about it. <!-- page: As a Sand Elf you have to complete the quest "Dying Light" first. -->
-2. **Find proof against Guro.** Look into the basket by his home in Akaga, or ask Nanami Osoga whether she saw anything. <!-- near 47, 38, -1039: Basket --> <!-- page: Nanami Osoga --> <!-- picture: people/nanami-osoga -->
-3. **Confront Guro.** He is at home all day, and he admits the theft at once. <!-- person Guro: Working 6:00 to midnight --> <!-- talk 4623 #0: I found shrine offerings in your basket. --> <!-- talk 4623 #26: *The elf's expression shifts to shock.* Oh? --> <!-- picture: people/guro --> <!-- at: people/guro -->
+2. **Find out who takes the offerings.** <!-- picture: people/nanami-osoga --> <!-- at: step Find the missing offerings --> Ask Nanami Osoga in Akaga whether she saw anything, or look for the offerings yourself. <!-- page: Nanami Osoga -->
+   - **Where the offerings are:** in the basket by Guro's home. <!-- near 47, 38, -1039: Basket --> <!-- folded -->
+3. **Confront the thief.** He is at home all day, and he admits the theft at once. <!-- person Guro: Working 6:00 to midnight --> <!-- talk 4623 #0: I found shrine offerings in your basket. --> <!-- talk 4623 #26: *The elf's expression shifts to shock.* Oh? --> <!-- picture: none --> <!-- at: people/guro -->
+   - **Who the thief is:** Guro, who lives in Akaga. <!-- page: Guro --> <!-- folded -->
    - **Guro dies:** you can kill him now or at any other time during the quest. Tell Noriko about it afterwards. <!-- talk 6385 #34: Guro was the one taking the offerings. --> <!-- page: You can skip steps 1 and 2 for "Kill Guro". -->
 4. **Tell Noriko.** <!-- for: Guro works at the shrine | Guro goes free | Guro goes to prison --> What you tell her decides what happens to him: <!-- talk 6385 #21: He should pay for his actions. -->
    - **Guro works at the shrine:** say that he offered to work off his debt there. <!-- talk 6385 #21: He offered to work here to pay off his debt. -->
@@ -37,4 +39,4 @@ You always get 50 Diyuul, 100 XP and +30 reputation with Akaga and with Shrine M
 
 - **You repaired the lens of the Beacon:** Noriko no longer wants your help, so you can't start the quest anymore. <!-- page: You can't start it anymore after the step "Repair the Beacon's Lens" of the quest "Beneath the Beacon's Glow". -->
 - **You told Noriko that it's not your concern:** she never offers you the quest again. <!-- talk 6385 #46: setQuestState Plates Left Bare failed -->
-- **Guro was dead before you met Noriko, or she is dead herself:** you can't start the quest anymore. <!-- quest: needs Shrine Maiden Noriko  BeforeQuest, DuringQuest --> <!-- quest: needs Guro BeforeQuest -->
+- **Noriko is dead, or the thief was dead before you met her:** you can't start the quest anymore. <!-- quest: needs Shrine Maiden Noriko  BeforeQuest, DuringQuest --> <!-- quest: needs Guro BeforeQuest -->

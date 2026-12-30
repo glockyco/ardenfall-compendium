@@ -8,7 +8,7 @@ import type { Cast } from "./cast.ts";
 import type { CastLink, PersonDocument, Purchases } from "./document.ts";
 import { doubtIn } from "./gate.ts";
 import type { Merchant } from "./merchants.ts";
-import { type QuestNames, until } from "./conditions.ts";
+import { type QuestNames, sinceTalk, until } from "./conditions.ts";
 import type { StandingChanges } from "./quest-results.ts";
 import { isRole } from "./roles.ts";
 import type { Step } from "./stories.ts";
@@ -277,7 +277,7 @@ export function pricesOf(
     const isAtEnd = ways.length === 1 && ways[0]?.length === 1 && ways[0][0]?.kind === "end";
     return changes.map((change) => ({
       change,
-      when: `once ${before.text} and ${talk}`,
+      when: sinceTalk(before, who),
       quest: before.quests[0] ?? null,
       talk: isAtEnd ? talk : null,
     }));

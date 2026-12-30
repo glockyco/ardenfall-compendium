@@ -24,7 +24,7 @@ import { bodyOf } from "./nameless.ts";
 import type { Moments, Way } from "./moments.ts";
 import type { World } from "./world.ts";
 import { needsOf, type Step, type Story, stepsOf } from "./stories.ts";
-import { headOf, listed, shownText, unique, withArticle } from "./text.ts";
+import { capitalized, headOf, listed, shownText, unique, withArticle } from "./text.ts";
 import { type Ask, eitherOf, needCondition, textOf } from "./asks.ts";
 import { UNNAMED } from "./unnamed.ts";
 
@@ -85,22 +85,24 @@ export function momentCondition(
 /** The sentence of a moment without its full stop, for one that goes on around it. */
 export function phraseOf({ moment, during }: Pick<MomentCondition, "moment" | "during">): string {
   if (moment === null) return `During the quest "${during}"`;
-  const { relation, clause } = moment;
+  const { relation, clause, secret } = moment;
   if (clause === null) return "Not there at the start of the game";
   switch (relation) {
     case "until":
       return `Appears after ${clause}`;
     case "after":
       return `Moves here after ${clause}`;
-    case "once":
-      return during === null ? `Once ${clause}` : `During the quest "${during}", once ${clause}`;
+    case "once": {
+      const once = since({ text: clause, secret });
+      return during === null ? capitalized(once) : `During the quest "${during}", ${once}`;
+    }
     case "sale":
       return `For sale ${clause}`;
   }
 }
 
 /** For something that the game brings in after the start. */
-const LATER = momentCondition("later", { relation: "until", clause: null }, null, {
+const LATER = momentCondition("later", { relation: "until", clause: null, secret: null }, null, {
   ...UNNAMED,
   short: "Not at the start",
 });
@@ -153,7 +155,7 @@ export function broughtBy(quests: readonly Quest[], nameOf: QuestNames): Until |
   if (names.length === 0) return null;
   const named = names.map((name) => `"${name}"`);
   const text = `the quest${names.length > 1 ? "s" : ""} ${listed(named, "and")} ${names.length > 1 ? "bring" : "brings"} it about`;
-  return { text, short: `Quest: ${names.join(", ")}`, quests: names, people: [] };
+  return { text, secret: null, short: `Quest: ${names.join(", ")}`, quests: names, people: [] };
 }
 
 /** The name of a quest that a page may name, or null. */
@@ -161,20 +163,59 @@ export type QuestNames = (quest: Quest | null) => string | null;
 
 export function notUntil(words: Until | null): Condition {
   if (words === null) return LATER;
-  return momentCondition("later", { relation: "until", clause: words.text }, null, words);
+  const { text: clause, secret } = words;
+  return momentCondition("later", { relation: "until", clause, secret }, null, words);
 }
 
 /** What has to have happened, such as `you complete "Find the lamp" in the quest "The Long Night"`. */
 interface Until {
   readonly text: string;
+  /** What the text keeps to itself, as `Moment` explains it. */
+  readonly secret: string | null;
   readonly short: string;
-  /** The quests and the people that the text names. */
+  /** The quests and the people that the text or its secret names. */
   readonly quests: readonly string[];
   readonly people: readonly string[];
 }
 
-/** Null when we can't tell, or when the pages don't name the quest. */
+/** `once you complete "Find the lamp"`, or `after one of the choices in the quest "The Lamp"`. */
+export const since = ({ text, secret }: Pick<Until, "text" | "secret">): string =>
+  `${secret === null ? "once" : "after"} ${text}`;
+
+/** The same when a player also has to talk to someone afterwards. */
+export const sinceTalk = (before: Pick<Until, "text" | "secret">, who: string): string =>
+  before.secret === null
+    ? `${since(before)} and you've talked to ${who} again`
+    : `${since(before)} and another talk with ${who}`;
+
+/**
+ * Whether the ways name what the page of a quest keeps closed until a reader asks for it: something to choose in a
+ * conversation, or a task that a player can leave out and that nothing else stands in for.
+ */
+const tellsChoice = (ways: readonly Way[], nameOf: QuestNames): boolean =>
+  ways.some((way) =>
+    way.some(
+      (deed) =>
+        nameOf(deed.quest) !== null &&
+        ((deed.kind === "talk" && deed.reply !== null) ||
+          (deed.kind === "step" && deed.isOptional && ways.length === 1)),
+    ),
+  );
+
+/** Null when we can't tell, or when the pages don't name the quest. What gives a quest away stays in `secret`. */
 export function until(ways: readonly Way[], nameOf: QuestNames): Until | null {
+  const words = wordsOf(ways, nameOf);
+  if (words === null || !tellsChoice(ways, nameOf)) return words;
+  const names = listed(words.quests.map((name) => `"${name}"`), "and"); // prettier-ignore
+  const quests = `the quest${words.quests.length > 1 ? "s" : ""} ${names}`;
+  // Of several ways each leads there, so the quest brings it whatever a player chooses among them.
+  const text = ways.length === 1 ? `one of the choices in ${quests}` : `one of the steps of ${quests}`; // prettier-ignore
+  const [only, ...others] = words.quests;
+  const secret = others.length > 0 || only === undefined ? words.text : inQuest(words.text, only);
+  return { ...words, text, secret };
+}
+
+function wordsOf(ways: readonly Way[], nameOf: QuestNames): Until | null {
   const names: string[] = [];
   const clauses: string[] = [];
   // What is said in a quest tells more than that the same quest is over, and a mere conversation tells less.
@@ -186,7 +227,7 @@ export function until(ways: readonly Way[], nameOf: QuestNames): Until | null {
   });
   const isMixed = (way: Way) => new Set(way.map(({ kind }) => kind)).size > 1;
   for (const way of told.filter(isMixed)) {
-    const parts = way.map((deed) => until([[deed]], nameOf));
+    const parts = way.map((deed) => wordsOf([[deed]], nameOf));
     if (parts.includes(null)) return null;
     clauses.push(listed(parts.flatMap((part) => part?.text ?? []), "and")); // prettier-ignore
     names.push(...way.flatMap(({ quest }) => nameOf(quest) ?? []));
@@ -220,6 +261,7 @@ export function until(ways: readonly Way[], nameOf: QuestNames): Until | null {
   const talks = told.flat().flatMap((deed) => (deed.kind === "talk" ? (deed.who ?? []) : []));
   return {
     text,
+    secret: null,
     short,
     // A clause that several ways share can leave a name out.
     quests: [...new Set(names)].filter((name) => text.includes(`"${name}"`)),
@@ -353,7 +395,11 @@ export function offerConditions(
       ? [
           momentCondition(
             name === null ? "later" : "quest",
-            { relation: "once", clause: isPassing ? inQuest(words.text, name) : words.text },
+            {
+              relation: "once",
+              clause: isPassing ? inQuest(words.text, name) : words.text,
+              secret: words.secret,
+            },
             isPassing ? name : null,
             {
               short: words.short,
@@ -440,7 +486,7 @@ function routesTo(graph: Graph, nodeId: number): Graph[] {
 
 /** A clause for a sentence that has named the quest already. */
 const inQuest = (clause: string, name: string): string =>
-  clause.replace(` in the quest "${name}"`, "");
+  clause.replace(` in the quest "${name}"`, "").replace(` of the quest "${name}"`, "");
 
 /** Whether a conversation only gets to a step while its quest is in a state that the quest itself ends again. */
 function endsInside({ nodes, edges }: Graph, nodeId: number, quest: Quest): boolean {

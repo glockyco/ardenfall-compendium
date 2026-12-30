@@ -298,6 +298,7 @@
   "ending": ["The ferry runs again."],
   "unconfirmed": null,
   "guide": {
+    "banner": null,
     "roles": [],
     "intro": [
       {
@@ -404,7 +405,14 @@
             }
           }
         ],
-        "services": []
+        "services": [
+          {
+            "kind": "service",
+            "who": "Old Wimble",
+            "service": "heal",
+            "isLost": false
+          }
+        ]
       },
       {
         "id": "mysterious-end",
@@ -419,7 +427,14 @@
             }
           }
         ],
-        "services": []
+        "services": [
+          {
+            "kind": "service",
+            "who": "Old Wimble",
+            "service": "heal",
+            "isLost": false
+          }
+        ]
       },
       {
         "id": "chaotic-end",

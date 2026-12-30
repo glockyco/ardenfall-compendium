@@ -59,7 +59,23 @@
       "chance": {
         "kind": "certain"
       },
-      "conditions": []
+      "conditions": [
+        {
+          "kind": "later",
+          "text": "Appears after one of the choices in the quest \"Between a rock and a hard place\".",
+          "short": "Quest: Between a rock and a hard place",
+          "items": [],
+          "factions": [],
+          "quests": ["Between a rock and a hard place"],
+          "people": ["Merla Thistlewick"],
+          "moment": {
+            "relation": "until",
+            "clause": "one of the choices in the quest \"Between a rock and a hard place\"",
+            "secret": "you choose \"Throw the bell back\" when talking to Merla Thistlewick"
+          },
+          "during": null
+        }
+      ]
     }
   ],
   "forms": [

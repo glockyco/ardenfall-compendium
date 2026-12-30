@@ -19,6 +19,8 @@ import {
   lockConditions,
   momentCondition,
   offerConditions,
+  since,
+  sinceTalk,
   until,
   wayForItself,
   THEFT,
@@ -584,7 +586,10 @@ class Finder {
           clause:
             before == null
               ? `after a conversation${partner}`
-              : `once ${before.text}${who === "" ? "" : ` and you've talked to ${who} again`}`,
+              : who === ""
+                ? since(before)
+                : sinceTalk(before, who),
+          secret: before?.secret ?? null,
         },
         null,
         {

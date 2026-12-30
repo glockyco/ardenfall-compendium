@@ -25,6 +25,11 @@ test("the list tells no ending of a quest until a reader asks for it", async ({ 
   await page.getByRole("button", { name: `Show ${own.length} achievements` }).click();
   for (const one of own) await expect(name(one.name)).toBeVisible();
   for (const one of others) await expect(name(one.name)).toBeHidden();
+  // Whoever ticks a quest knows one of its endings and not the others.
+  await page.evaluate((done) => localStorage.setItem("quests-done", JSON.stringify([done])), questOf(others[0]!)); // prettier-ignore
+  await page.reload();
+  await expect(page.getByRole("button", { name: /^Show / }).first()).toBeVisible();
+  for (const one of secret) await expect(name(one.name)).toBeHidden();
 });
 
 test("an address opens the achievement that it names", async ({ page }) => {

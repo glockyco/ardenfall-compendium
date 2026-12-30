@@ -3,7 +3,6 @@
   import { onMount, tick } from "svelte";
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
-  import { useDone } from "./done.svelte.ts";
   import Facts from "./Facts.svelte";
   import { openFold } from "./folds.ts";
   import Groups from "./Groups.svelte";
@@ -44,10 +43,12 @@
   const ids = $derived(endings.map(({ id }) => id));
   const hasMedals = $derived(endings.some(({ icon }) => icon));
 
-  const done = useDone();
   let isAsked = $state(false);
-  /** Whether the page tells how the quest can end. Until a reader asks for it, only the way is there. */
-  const isTold = $derived(isAsked || ending !== undefined || endings.length === 0 || done.has(data.address)); // prettier-ignore
+  /**
+   * Whether the page tells how the quest can end. Until a reader asks for it, only the way is there. A tick at "Done"
+   * doesn't ask, because whoever knows one ending may want to play the others.
+   */
+  const isTold = $derived(isAsked || ending !== undefined || endings.length === 0);
   /** The endings begin where the reader stands, so the page must not move under them. */
   const tell = () => (isAsked = true);
 
@@ -168,7 +169,7 @@
 
 {#snippet kind()}{data.where ? `Quest ${data.where}` : "Quest"}{/snippet}
 {#snippet above()}
-  <Opening pieces={inOne(guide.intro)} unconfirmed={data.unconfirmed} />
+  <Opening pieces={inOne(guide.intro)} />
   <Facts {facts} isWide />
   {#if endings.length > 0}
     <Part id="endings" title="Endings">
@@ -218,23 +219,36 @@
 {/snippet}
 {#snippet few()}
   {#each data.groups as { id: group, title, cards } (group)}
-    <Part id={group} {title}>
-      <Rows>
-        {#each cards as { id, name, href, line, picture, isCutout, kind } (id)}
-          <ListRow
-            {name}
-            {href}
-            look={isCutout
-              ? figureOf(kind === "creatures" ? "creature" : "person", picture)
-              : (viewOf(picture) ?? "")}
-            lines={line ? [[{ text: line }]] : []}
-          />
-        {/each}
-      </Rows>
-    </Part>
+    <Part id={group} {title}>{@render rows(cards)}</Part>
   {/each}
+  {@render others()}
 {/snippet}
-{#snippet many()}<Groups groups={data.groups} />{/snippet}
+{#snippet many()}
+  <Groups groups={data.groups} />
+  {@render others()}
+{/snippet}
+{#snippet rows(cards: Data["others"])}
+  <Rows>
+    {#each cards as { id, name, href, line, picture, isCutout, kind } (id)}
+      <ListRow
+        {name}
+        {href}
+        look={isCutout
+          ? figureOf(kind === "creatures" ? "creature" : "person", picture)
+          : (viewOf(picture) ?? "")}
+        lines={line ? [[{ text: line }]] : []}
+      />
+    {/each}
+  </Rows>
+{/snippet}
+<!-- One of them can be the answer to what the quest asks. -->
+{#snippet others()}
+  {#if data.others.length > 0}
+    <div class="fold">
+      <More title="Show who else takes part">{@render rows(data.others)}</More>
+    </div>
+  {/if}
+{/snippet}
 
 <div class="quest" class:untold={!isTold} class:waiting={!ready}>
   <Scene picture={data.scene} position="50% {50 + 100 * (data.scene?.sky ?? 0)}%">
