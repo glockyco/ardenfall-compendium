@@ -19,6 +19,18 @@ namespace ArdenfallCompendium.Photos;
 /// </summary>
 public sealed partial class PhotoSession
 {
+    /// How far a stand may lie above its ground, in meters. The sea floor below a pier is farther away.
+    private const float StandHeight = 3;
+
+    /// Everything that a player can stand on.
+    private static int Holding(PlayerCharacter player)
+    {
+        var mask = 0;
+        for (var layer = 0; layer < 32; layer++)
+            if (layer != player.gameObject.layer && !Physics.GetIgnoreLayerCollision(player.gameObject.layer, layer)) mask |= 1 << layer;
+        return mask;
+    }
+
     /// <summary>Of game time, until eyes have got used even to the darkest picture.</summary>
     private const float SeenSeconds = 6;
 
@@ -47,13 +59,17 @@ public sealed partial class PhotoSession
                 foreach (var step in OnMap(stand.Map, place, cancellation)) yield return step;
                 if (Vector3.Distance(place, player.Transform.position) > 5)
                 {
+                    // `HoldPlayer` keeps them there. `TeleportFar` would open a loading screen that never closes here.
                     _stand = place;
-                    player.TeleportFar(place);
-                    foreach (var step in UntilInPlay(EnterSeconds, cancellation)) yield return step;
-                    if (!Physics.Raycast(place, Vector3.down, out var ground, 100, LayerUtility.GetStaticLayerMask(), QueryTriggerInteraction.Ignore))
-                        throw new ExportRefusal("noGround", $"There is no ground below {place}.");
-                    _stand = ground.point;
+                    player.Transform.position = place;
+                    // The camera follows the player, and only then the game knows what to load.
+                    for (var frame = 0; frame < 5; frame++) yield return NextFrame;
+                    foreach (var step in Loaded(cancellation, report)) yield return step;
                 }
+
+                if (!Physics.Raycast(place, Vector3.down, out var ground, StandHeight, Holding(player), QueryTriggerInteraction.Ignore))
+                    throw new ExportRefusal("noGround", $"Nothing holds a player within {StandHeight} m below {place}.");
+                _stand = ground.point;
 
                 HidePlayer();
                 Turn(player, stand);
@@ -67,7 +83,7 @@ public sealed partial class PhotoSession
                 report("looking");
                 foreach (var step in Settled(SeenSeconds, cancellation)) yield return step;
 
-                File.Delete(stand.File);
+                if (File.Exists(stand.File)) File.Delete(stand.File);
                 var eyes = CameraManager.CurrentCamera;
                 ScreenCapture.CaptureScreenshot(stand.File);
                 // The engine writes the file after the frame and says nothing about it.
