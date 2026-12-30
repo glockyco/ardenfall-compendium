@@ -52,7 +52,10 @@ export class Presences {
   }
 
   #of(kind: SceneKind, { id, presentAtStart }: Switched, outer: ReadonlySet<string>): Presence {
-    const naming = (this.#naming.get(`${kind} ${id}`) ?? []).filter(({ by }) => !outer.has(by.id));
+    // An encounter never brings itself, although the export of 0.8.3.22 lists two of them among what they bring.
+    const isBroughtBy = ({ by }: { by: Switch }) =>
+      !outer.has(by.id) && !(kind === "encounter" && by.id === id);
+    const naming = (this.#naming.get(`${kind} ${id}`) ?? []).filter(isBroughtBy);
     /** `when` is the check that has to hold for the object to be there. */
     const deciding: { outlook: Outlook; need: Need; when: Check | null }[] = [];
     let disabled: string | undefined;
