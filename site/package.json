@@ -21,6 +21,7 @@
     "test": "playwright test --project=chromium --project=phone",
     "test:browsers": "playwright test --project=firefox --project=webkit --workers=1",
     "deploy": "bun run scripts/deploy.ts",
+    "deploy:preview": "bun run scripts/deploy-preview.ts",
     "pictures": "bun run scripts/pictures.ts",
     "brush": "bun run scripts/brush.ts"
   },

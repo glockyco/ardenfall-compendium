@@ -35,7 +35,7 @@ export default tseslint.config(
       "worktrees/",
       "**/.svelte-kit/",
       "site/build/",
-      "site/.wrangler/",
+      "**/.wrangler/",
       "site/test-results/",
       "mod/bin/",
       "mod/obj/",

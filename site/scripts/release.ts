@@ -19,6 +19,9 @@ export function releaseOf(documents: string): Release {
   const release = JSON.parse(readFileSync(path, "utf8")) as Release;
   if (release.game !== "demo" && release.game !== "main")
     throw new Error(`${path} doesn't say which game it is about. Publish the documents again.`);
+  // The pages word some sentences differently while they stand behind a password.
+  if (release.audience !== "public" && release.audience !== "protected")
+    throw new Error(`${path} doesn't say who may see the site. Publish the documents again.`);
   return release;
 }
 
