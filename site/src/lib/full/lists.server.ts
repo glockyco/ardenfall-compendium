@@ -28,6 +28,7 @@ import { isSameForAll } from "./needs.ts";
 import { offerOf } from "./selling.server.ts";
 import { castsOf, lineOf } from "./spells.server.ts";
 import { interiorAt, openedBy } from "./uses.server.ts";
+import { beginningOf } from "./reading.ts";
 import { linksOf } from "./ways.server.ts";
 import { detailsOf, speedLabel } from "./weapons.server.ts";
 import { and } from "./words.ts";
@@ -228,10 +229,12 @@ const plans: Record<string, Plan> = {
     ],
   },
   books: {
-    line: ({ version }) => {
-      const raises = version.facts.book?.raises;
-      return raises ? `Raises ${raises.name} by ${raises.by}` : "";
+    line: ({ item, version }) => {
+      const { raises, pages = [] } = version.facts.book ?? {};
+      const start = beginningOf(item.name, pages);
+      return [raises ? `Raises ${raises.name} by ${raises.by}.` : "", start && `"${start}"`].filter(Boolean).join(" "); // prettier-ignore
     },
+    isTold: true,
     columns: [sells],
     sort: { by: "name", down: false },
   },

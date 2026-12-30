@@ -59,7 +59,7 @@ const factsOf = (facts: readonly Fact[]): TipFact[] =>
     ...(note ? { note: plain(note) } : {}),
     ...(isNone ? { isNone } : {}),
   }));
-const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
+const sentence = (text: string) => (/[.!?]"?$/.test(text) ? text : `${text}.`);
 /** So many letters of a longer text stand on a card, always in whole sentences. The page has the rest. */
 const LONGEST = 200;
 function opened(text: string): string {
