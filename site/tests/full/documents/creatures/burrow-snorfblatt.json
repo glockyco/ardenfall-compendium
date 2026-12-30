@@ -115,6 +115,7 @@
   "opening": "The Burrow Snorfblatt lives in Snorf Burrow.",
   "boss": false,
   "armor": null,
+  "armorAt": [],
   "drops": [],
   "dropsAt": [],
   "rest": {

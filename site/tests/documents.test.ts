@@ -24,6 +24,7 @@ const single: Record<string, Fields> = {
   places: declared.INDEX_FIELDS,
   standings: declared.STANDINGS_FIELDS,
   basics: declared.RULES_FIELDS,
+  lore: declared.LORE_FIELDS,
 };
 
 test("the invented documents have every member that the pipeline writes, and no other", async () => {

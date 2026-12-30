@@ -99,11 +99,12 @@
     cursor: pointer;
   }
   button:is(:hover, .pointed) {
-    color: var(--beam);
+    background: var(--panel-raised);
+    color: var(--ink);
   }
   button[aria-pressed="true"] {
     background: var(--lit);
-    color: var(--ink);
+    color: var(--beam);
     font-weight: 800;
   }
   button:focus-visible {

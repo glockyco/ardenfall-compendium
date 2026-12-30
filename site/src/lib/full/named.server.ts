@@ -58,10 +58,10 @@ export const namedIn = (condition: Condition): Named[] => [
 ];
 
 /** The choice or the step that a condition keeps to itself, for the end of its text. */
-export function secretsOf(condition: Condition): Piece[] {
+export function secretsOf(condition: Condition, title = "Show which one"): Piece[] {
   const secret = secretIn(condition);
   if (secret === null) return [];
-  return [behind("Show which one", linked(`${capitalized(secret)}.`, namedIn(condition)))];
+  return [behind(title, linked(`${capitalized(secret)}.`, namedIn(condition)))];
 }
 /** A condition with links to everything that it names. `text` is what stands on the page for it. */
 export const conditionText = (condition: Condition, text = told(condition)): Piece[] => [

@@ -21,6 +21,7 @@ import { checkLore } from "./lore.ts";
 import { checkEnchantments, checkWords, LIST } from "./lists.ts";
 import { Names } from "./names.ts";
 import { factsOf, type Guide, GuideError, type GuideItem, parseGuide } from "./parse.ts";
+import { slipsIn } from "./slips.ts";
 import { GuideSources } from "./sources.ts";
 import { tellGuide } from "./tell.ts";
 
@@ -134,6 +135,13 @@ export function checkTexts(
           `${file}: the export says "${result}", and no \`page:\` of the text rests on it`,
         );
   }
+  const { snapshot, rows } = site.items.context.loaded;
+  const known = {
+    people: site.cast.people,
+    traits: snapshot.balance.characterCreation.traitChoices.flatMap(({ id }) => rows.trait.get(id)?.name ?? []), // prettier-ignore
+  };
+  for (const [file, text] of [texts, awards, groups].flatMap((all) => Object.entries(all)))
+    problems.push(...slipsIn(file, text, known));
   const told = checkAchievements(awards, site, sources, guides);
   problems.push(...told.problems);
   byHand.push(...told.byHand);

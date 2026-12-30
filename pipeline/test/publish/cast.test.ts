@@ -157,9 +157,11 @@ describe("creatures", () => {
         spawners: [bringing("a", "young", 1), bringing("b", "old", 4)],
       }).armor;
     expect(page(0, 0)).toBeNull();
-    expect(page(12, 0)).toBe("Its armor halves weapon hits of 12 damage. Stronger hits lose less.");
+    expect(page(12, 0)).toBe(
+      "Its armor works best against weak hits. The armor halves a weapon hit of 12 damage and blocks a smaller share of stronger ones.",
+    );
     expect(page(12, 5, 20)).toBe(
-      "Its armor halves weapon hits of 12 to 20 damage and spells of 5 damage, depending on its level. Stronger hits lose less.",
+      "Its armor works best against weak hits. The armor halves a weapon hit of 12 to 20 damage or a spell of 5 damage, depending on its level, and blocks a smaller share of stronger ones.",
     );
   });
 

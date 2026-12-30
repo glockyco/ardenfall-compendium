@@ -33,6 +33,7 @@
   import { bookPictureUrl, iconUrl } from "./pictures.ts";
   import Pieces from "./Pieces.svelte";
   import Recipe from "./Recipe.svelte";
+  import { paragraphsOf } from "./reading.ts";
   import Rows from "./Rows.svelte";
   import { damageOf } from "./shots.ts";
   import SourceList from "./SourceList.svelte";
@@ -383,27 +384,22 @@
   {@render brewed()}
 </Ways>
 
-{#snippet read(text: string, page: number, lore: Record<string, LoreLink>)}
-  {#each text.split("\n") as line, at (at)}
-    {@const link = lore[`${page}-${at}`]}
-    {#if line.trim() !== ""}
-      <p>{line.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"')}</p>
-    {/if}
-    {#if link}<LoreNote {...link} />{/if}
+{#snippet read(pages: readonly string[], first: number, lore: Record<string, LoreLink>)}
+  {#each pages as page, at (at)}
+    {#each paragraphsOf(page) as text, line (line)}
+      {@const link = lore[`${first + at}-${line}`]}
+      <p>{text}</p>
+      {#if link}<LoreNote {...link} />{/if}
+    {/each}
   {/each}
 {/snippet}
 {#snippet texts()}
-  {@const { before, after } = data.volumes}
-
   {#each item.versions as { book }, at (at)}
     {#if book && (book.pages.length > 0 || book.pictureSha256)}
       {@const { pages } = book}
       {@const open = opened(pages)}
       <Part title="Text">
         <div class="book">
-          {#if before}
-            <p>Previous book: <a href={before.href}>{before.name}</a></p>
-          {/if}
           {#if book.pictureSha256}
             <img
               src={bookPictureUrl(book.pictureSha256)}
@@ -411,23 +407,23 @@
               loading="lazy"
             />
           {/if}
-          {#each pages.slice(0, open) as text, page (page)}
-            {@render read(text, page, data.lore[at]!)}
-          {/each}
+          {@render read(pages.slice(0, open), 0, data.lore[at]!)}
           {#if pages.length > open}
             <More title="{pages.length - open} more {pages.length - open === 1 ? 'page' : 'pages'}">
-              {#each pages.slice(open) as text, page (page)}
-                {@render read(text, page + open, data.lore[at]!)}
-              {/each}
+              {@render read(pages.slice(open), open, data.lore[at]!)}
             </More>
-          {/if}
-          {#if after}
-            <p>Next book: <a href={after.href}>{after.name}</a></p>
           {/if}
         </div>
       </Part>
     {/if}
   {/each}
+  {#if item.related.length > 0}
+    <Part title="Related books">
+      <Rows>
+        {#each item.related as { name, href, look } (href)}<ListRow {name} {href} {look} />{/each}
+      </Rows>
+    </Part>
+  {/if}
 {/snippet}
 {#snippet purpose()}
   {@render texts()}
@@ -474,7 +470,7 @@
     }
   }
   .book {
-    max-width: 40rem;
+    max-width: 46rem;
   }
   .book p {
     margin-bottom: var(--space-3);

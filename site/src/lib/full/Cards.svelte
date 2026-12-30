@@ -259,6 +259,9 @@
     color: var(--ink);
     text-decoration: none;
   }
+  .chosen .name a {
+    color: var(--beam);
+  }
   a::after {
     content: "";
     position: absolute;

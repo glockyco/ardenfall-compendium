@@ -272,11 +272,14 @@ const membersOf = ({ members, home }: FactionDocument): CardItem[] =>
     };
   });
 
-/** The place where a player meets most of them, of those that belong to no other faction more. */
+/** Its own picture, such as a member beside the banner, or else the place where a player meets most of them. */
 function sceneOf({
   address,
   home,
-}: FactionDocument): { picture: Photo; place: string } | undefined {
+}: FactionDocument): { picture: Photo; place?: string } | undefined {
+  const { scene: own } = photosOf("faction", address);
+  if (own) return { picture: own };
+  // Of the places, one that belongs to no other faction more.
   const isTheirs = (place: string, count: number) =>
     [...counts].every(([other, own]) => other === address || (own.get(place) ?? 0) < count);
   const places = [...counts.get(address)!]

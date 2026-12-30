@@ -655,7 +655,9 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
   buys: fields({ money: value, share: value, otherShare: value, takesStolen: value } as const),
   gives: castItems,
   takes: list(fields({ item: itemLink("needs"), count: value, quest: text("quest") } as const)),
-  teaches: list(fields({ skill: term, price: value, conditions: list(condition) } as const)),
+  teaches: list(
+    fields({ skill: term, price: value, upTo: value, conditions: list(condition) } as const),
+  ),
   services: list(
     fields({
       kind: code,
@@ -677,6 +679,7 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
     } as const),
   ),
   quests: list(fields({ quest: text("quest"), conditions: list(condition) } as const)),
+  fight: fields({ level: range, health: range, hit: value } as const),
   canBePickpocketed: value,
   carries: castItems,
   losses: list(fields({ quest: text("quest"), stages: list(code) } as const)),
@@ -725,6 +728,7 @@ export const CREATURE_FIELDS: FieldsOf<CreatureDocument> = {
   isPlaced: value,
   boss: value,
   armor: ours,
+  armorAt: list(fields({ forms: list(ours), armor: ours } as const)),
   drops: list(fields({ ...castItem, isSure: value, carriers: value } as const)),
   dropsAt: list(
     fields({
@@ -937,6 +941,7 @@ export const ACHIEVEMENT_FIELDS: FieldsOf<AchievementDocument> = {
   explained: list(code),
   group: code,
   isSecret: value,
+  isMissable: value,
   guide,
 };
 /** What stands around the list of the achievements. */

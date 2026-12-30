@@ -1,0 +1,197 @@
+{
+  "description": "What people say about the marsh.",
+  "post": {
+    "quote": "We never measured it.",
+    "href": "https://example.org/marsh",
+    "title": "The Marsh",
+    "site": "Blog",
+    "date": "1 May 2026"
+  },
+  "groups": [
+    {
+      "title": "The marsh",
+      "questions": ["how-deep-is-the-marsh", "who-drove-the-carts"]
+    }
+  ],
+  "books": [
+    {
+      "text": "A ledger that nobody wrote",
+      "books": [
+        {
+          "name": "The Ledger of Snorfblatts",
+          "address": "the-ledger-of-snorfblatts"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "address": "how-deep-is-the-marsh",
+      "title": "How deep is the marsh?",
+      "intro": [
+        {
+          "text": "Three carts sank near ",
+          "href": null
+        },
+        {
+          "text": "Quaggy End",
+          "href": "/places/quaggy-end"
+        },
+        {
+          "text": ".",
+          "href": null
+        }
+      ],
+      "description": "Three carts sank near Quaggy End.",
+      "search": "mud wizard",
+      "picture": "places/quaggy-end/mud",
+      "pages": ["/places/quaggy-end", "/factions/snorf-moot", "/words#word-quagla"],
+      "exchanges": [
+        [
+          {
+            "person": {
+              "kind": "person",
+              "name": "Ferrywoman Plim",
+              "address": "ferrywoman-plim"
+            },
+            "book": null,
+            "who": [
+              {
+                "text": "Takes people across the marsh",
+                "href": null
+              }
+            ],
+            "quote": [
+              {
+                "text": "Deep enough for three carts and a wizard.",
+                "kind": "said"
+              }
+            ],
+            "note": [
+              {
+                "text": "Nobody has found the carts.",
+                "href": null
+              }
+            ],
+            "answer": {
+              "talk": 0,
+              "ask": "How deep is it?"
+            }
+          },
+          {
+            "person": null,
+            "book": {
+              "name": "The Ledger of Snorfblatts",
+              "address": "the-ledger-of-snorfblatts"
+            },
+            "who": [
+              {
+                "text": "Written by nobody",
+                "href": null
+              }
+            ],
+            "quote": [
+              {
+                "text": "The second page.",
+                "kind": "said"
+              }
+            ],
+            "note": [],
+            "answer": null
+          }
+        ]
+      ],
+      "post": {
+        "quote": "We never measured it.",
+        "href": "https://example.org/marsh",
+        "title": "The Marsh",
+        "site": "Blog",
+        "date": "1 May 2026"
+      },
+      "spoilers": [
+        {
+          "title": "Did the wizard come back?",
+          "quest": "The Boat Pole",
+          "exchanges": [
+            [
+              {
+                "person": {
+                  "kind": "person",
+                  "name": "Old Wimble",
+                  "address": "old-wimble"
+                },
+                "book": null,
+                "who": [
+                  {
+                    "text": "Waits at the pole",
+                    "href": null
+                  }
+                ],
+                "quote": [
+                  {
+                    "text": "Quibbered into a frog",
+                    "kind": "said"
+                  },
+                  {
+                    "text": "[a large one]",
+                    "kind": "ours"
+                  },
+                  {
+                    "text": ".",
+                    "kind": "said"
+                  },
+                  {
+                    "text": "He croaks.",
+                    "kind": "act"
+                  }
+                ],
+                "note": [],
+                "answer": null
+              }
+            ]
+          ],
+          "post": null
+        }
+      ],
+      "next": ["who-drove-the-carts"]
+    },
+    {
+      "address": "who-drove-the-carts",
+      "title": "Who drove the carts?",
+      "intro": [],
+      "description": "Old Wimble: \"Nobody sober.\"",
+      "search": "",
+      "picture": "places/quaggy-end/mud",
+      "pages": [],
+      "exchanges": [
+        [
+          {
+            "person": {
+              "kind": "person",
+              "name": "Old Wimble",
+              "address": "old-wimble"
+            },
+            "book": null,
+            "who": [
+              {
+                "text": "Saw them pass",
+                "href": null
+              }
+            ],
+            "quote": [
+              {
+                "text": "Nobody sober.",
+                "kind": "said"
+              }
+            ],
+            "note": [],
+            "answer": null
+          }
+        ]
+      ],
+      "post": null,
+      "spoilers": [],
+      "next": ["how-deep-is-the-marsh"]
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import type {
   CreationDocument,
   CreatureDocument,
   ItemDocument,
+  LoreDocument,
   PersonDocument,
   PlaceDocument,
   QuestDocument,
@@ -358,6 +359,42 @@ test("someone who looks for a place that nobody gets to learns that", async () =
   }
 });
 
+test("each answer about the lore leads to the words on the page of the person, and they lead back", async () => {
+  const { questions } = JSON.parse(await readFile(join(documents, "lore.json"), "utf8")) as LoreDocument; // prettier-ignore
+  const pages = await pagesOf(fullSite);
+  let answers = 0;
+  for (const { address, exchanges, pages: about } of questions) {
+    const own = `/lore/${address}`;
+    const html = pages.get(own)!;
+    for (const { person, quote, answer } of exchanges.flat()) {
+      if (person === null || answer === null) continue;
+      const [, part] = new RegExp(`href="/people/${person.address}#([^"]+)"`).exec(html)!;
+      const [, after] = pages.get(`/people/${person.address}`)!.split(`id="${part}"`);
+      const [row] = after!.split('id="ask-');
+      expect(saidIn(row!)).toContain(quote[0]!.text);
+      expect(row).toContain(`href="${own}"`);
+      answers++;
+    }
+    for (const page of about)
+      expect(pages.get(page.split("#")[0]!), page).toContain(`href="${own}"`);
+  }
+  expect(answers).toBeGreaterThan(0);
+});
+
+test("what a quest reveals about the lore stays out of the search and the cards", async () => {
+  const { questions } = JSON.parse(await readFile(join(documents, "lore.json"), "utf8")) as LoreDocument; // prettier-ignore
+  const search = await readFile(join(fullSite, "search.json"), "utf8");
+  const hidden = questions.flatMap(({ address, spoilers }) => spoilers.flatMap(({ exchanges }) => exchanges.flat().map(({ quote }) => ({ address, text: quote[0]!.text })))); // prettier-ignore
+  expect(hidden.length).toBeGreaterThan(0);
+  for (const { address, text } of hidden) {
+    const card = await readFile(join(fullSite, "tips/lore", `${address}.json`), "utf8");
+    expect(card).toContain("What ");
+    expect(card).not.toContain(text);
+    // The search holds the words of a page one by one, and the first one stands nowhere else.
+    expect(search).not.toContain(wordsOf(text)[0]!);
+  }
+});
+
 test("a place that has a picture shows it wherever a list or the search leads there", async () => {
   const pages = await pagesOf(publicSite);
   const has = (href: string) => existsSync(join(publicSite, `photos${href}`));
@@ -686,12 +723,12 @@ test("what a merchant pays stands on the page of an item and in its list, with w
     const page = text(await readFile(join(fullSite, `items/${address}.html`), "utf8"));
     if (facts.value === 0 || facts.questItem) {
       seen.never++;
-      expect(page, address).not.toContain("Sells for");
+      expect(page, address).not.toContain("Selling price");
       continue;
     }
     seen[dealers.length > 0 ? "full" : "less"]++;
     const paid = sellingPrice(trade, seller, facts.value, dealers.length > 0);
-    expect(page, address).toContain(`Sells for ${paid} Diyuul to `);
+    expect(page, address).toContain(`Selling price ${paid} Diyuul from `);
     const row = lists.flatMap((html) => html.match(/<tr[\s>].*?<\/tr>/gs) ?? []).find((each) => each.includes(`href="/items/${address}"`)); // prettier-ignore
     expect(text(row!), address).toContain(`${paid}`);
   }

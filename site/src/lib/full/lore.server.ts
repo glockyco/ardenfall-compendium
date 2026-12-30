@@ -4,6 +4,7 @@ import type {
   LoreQuestionDocument,
   LoreVoiceDocument,
 } from "../../../../pipeline/src/publish/document.ts";
+import { plain } from "../../../../pipeline/src/guides/facts.ts";
 import type { CardItem } from "./cards.ts";
 import { faceOf, pictureOf } from "./cast.server.ts";
 import { items, lore, questUrl } from "./documents.server.ts";
@@ -12,6 +13,7 @@ import type { LoreAnswersView, LoreLink, LoreView, LoreVoiceView } from "./lore.
 import { slug } from "./marks.ts";
 import { namedPhoto, photosOf } from "./photos.server.ts";
 import type { Photo } from "./photos.ts";
+import { paragraphsOf } from "./reading.ts";
 import { askId } from "./talk.ts";
 
 export const lorePath = "/lore";
@@ -137,16 +139,8 @@ export function loreRead(address: string, pages: readonly string[]): Record<stri
     if (page !== `/items/${address}`) continue;
     const words = voice.quote.filter(({ kind }) => kind === "said").flatMap(({ text }) => text.split("[...]")).map((text) => text.trim()).find(Boolean)!; // prettier-ignore
     for (const [at, text] of pages.entries())
-      for (const [line, one] of text.split("\n").entries())
-        if (one.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').includes(words)) found[`${at}-${line}`] = linkOf(question, page); // prettier-ignore
+      for (const [number, one] of paragraphsOf(text).entries())
+        if (plain(one).includes(plain(words))) found[`${at}-${number}`] = linkOf(question, page); // prettier-ignore
   }
   return found;
-}
-/** The books before and after one that belong together. */
-export function volumesOf(address: string): { before?: Named; after?: Named } {
-  const row = lore?.books.find(({ books }) => books.some((one) => one.address === address));
-  const named = row?.books.map(({ name, address: own }) => ({ name, href: `/items/${own}`, isIt: own === address })) ?? []; // prettier-ignore
-  const at = named.findIndex(({ isIt }) => isIt);
-  const [before, after] = [named[at - 1], named[at + 1]];
-  return { ...(before ? { before } : {}), ...(after ? { after } : {}) };
 }

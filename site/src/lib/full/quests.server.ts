@@ -17,7 +17,7 @@ import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import type { Look, Photo } from "./photos.ts";
 import { castUrl, faceOf, lookOf, isCutout } from "./cast.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
-import { quests, questUrl } from "./documents.server.ts";
+import { names, quests, questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece, textOf } from "./links.ts";
 import { slug } from "./marks.ts";
@@ -418,6 +418,19 @@ export function questAt(address: string) {
     worldMap: `/map?quest=${address}`,
     unconfirmed,
   };
+}
+/** The names on the map of a quest: besides the towns, those of the places that its steps name stand there at once. */
+export function namesFor(address: string) {
+  const { guide, steps } = quests.get(address)!;
+  const inPart = (part: GuidePart): string[] => [
+    ...[part.title, ...part.texts].flatMap((text) => text?.links.flatMap(({ place }) => place?.name ?? []) ?? []), // prettier-ignore
+    ...part.parts.flatMap(inPart),
+  ];
+  const own = new Set(guide ? guide.steps.flatMap(inPart) : steps.flatMap(({ place }) => place?.name ?? [])); // prettier-ignore
+  const isMain = (one: (typeof names)[number]) => one.isMain || own.has(one.name);
+  return names
+    .map((one) => ({ ...one, isMain: isMain(one) }))
+    .toSorted((a, b) => Number(own.has(b.name)) - Number(own.has(a.name)));
 }
 /** The opening says `north of Westford` with a small letter. */
 const placeNameIn = (place: PlaceLink) => whereOf(place).replace(/^in /, "");

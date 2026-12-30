@@ -29,4 +29,5 @@
   columns={["XP needed", ...SHOWN].map((label) => ({ label }))}
   groups={[{ id: "all-levels", rows }]}
   isShort
+  isKept
 />

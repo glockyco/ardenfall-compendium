@@ -796,6 +796,14 @@ export interface PersonOpening {
   readonly tellsRace: boolean;
 }
 
+/** What a player faces in people who attack on sight. */
+export interface Fight {
+  readonly level: Range;
+  readonly health: Range;
+  /** The most that a blow or an arrow of theirs does before armor, without enchantments. Null for who has no weapon. */
+  readonly hit: number | null;
+}
+
 export interface PersonDocument extends CastDocument {
   readonly kind: "person";
   readonly opening: PersonOpening;
@@ -817,6 +825,8 @@ export interface PersonDocument extends CastDocument {
     readonly skill: string;
     /** What the dearest point costs. Null when the game doesn't say it. */
     readonly price: number | null;
+    /** Up to which value of the skill they train someone, which is their own. */
+    readonly upTo: number;
     readonly conditions: readonly Condition[];
   }[];
   /** What else they do for a player. */
@@ -834,6 +844,8 @@ export interface PersonDocument extends CastDocument {
     readonly quest: string;
     readonly conditions: readonly Condition[];
   }[];
+  /** How strong those are who attack a player on sight. Null for who leaves a player alone. */
+  readonly fight: Fight | null;
   readonly canBePickpocketed: boolean;
   /** What a player finds on their body or in their pockets. */
   readonly carries: readonly CastItem[];
@@ -1022,6 +1034,8 @@ export interface CreatureDocument extends CastDocument {
   readonly boss: boolean;
   /** What its armor does to the hits of a player, over all its forms. Null without armor. */
   readonly armor: string | null;
+  /** The same for the forms of each place, where that isn't the same everywhere. */
+  readonly armorAt: readonly { readonly forms: readonly string[]; readonly armor: string | null }[];
   /** From the most likely to the rarest. */
   readonly drops: readonly Drop[];
   /** What those in one place drop, where that isn't the same everywhere. */
@@ -1407,6 +1421,8 @@ export interface AchievementDocument {
   readonly group: string | null;
   /** Whether it gives away how a quest can end. */
   readonly isSecret: boolean;
+  /** Whether a quest can make it impossible for a character. The texts say when. */
+  readonly isMissable: boolean;
   readonly guide: QuestGuide | null;
 }
 export interface AchievementGroup {
