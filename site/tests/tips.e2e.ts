@@ -130,7 +130,7 @@ test("a link to a version shows that version for the reader's character", async 
   }, found!);
   await rest(page.locator(`main a[href="${found!.url}"]`));
   await expect(card(page)).toContainText(found!.name);
-  await expect(card(page)).toContainText(`${found!.seconds} seconds`);
+  await expect(card(page)).toContainText(`${found!.seconds} s`);
 });
 
 test("a card has the numbers of the page that it is about", async ({ page }) => {

@@ -1,5 +1,7 @@
 <script lang="ts">
+  import Icon from "./Icon.svelte";
   import KindIcon from "./KindIcon.svelte";
+  import type { Look } from "./photos.ts";
 
   interface Chip {
     href: string;
@@ -7,6 +9,8 @@
     count?: number;
     /** The kind of mark beside the title. */
     kind?: string;
+    /** The picture before the title. */
+    look?: Look | undefined;
     isCurrent?: boolean;
   }
   interface Props {
@@ -16,9 +20,9 @@
     onPick?: ((href: string) => void) | undefined;
   }
   const { label, chips, onPick }: Props = $props();
-  /** On a phone the row is wider than the page. It starts where the reader is. */
-  function show(row: HTMLElement) {
-    const current = row.querySelector<HTMLElement>("[aria-current]");
+  /** On a phone the row is wider than the page. It shows the chip where the reader is, also after another choice. */
+  function show(row: HTMLElement, all: readonly Chip[]) {
+    const current = row.querySelectorAll("a")[all.findIndex(({ isCurrent }) => isCurrent)];
     if (current && row.scrollWidth > row.clientWidth)
       row.scrollLeft = current.offsetLeft - (row.clientWidth - current.offsetWidth) / 2;
   }
@@ -26,8 +30,8 @@
 
 <!-- Links to the parts of a page, to its sisters or to its versions. -->
 <nav aria-label={label}>
-  <ul {@attach show}>
-    {#each chips as { href, title, count, kind, isCurrent } (href)}
+  <ul {@attach (row) => show(row, chips)}>
+    {#each chips as { href, title, count, kind, look, isCurrent } (href)}
       <li>
         <a
           {href}
@@ -39,6 +43,7 @@
             })}
         >
           {#if kind}<KindIcon id={kind} />{/if}
+          {#if look}<Icon {look} size={21} />{/if}
           {title}
           {#if count}<small>{count}</small>{/if}
         </a>

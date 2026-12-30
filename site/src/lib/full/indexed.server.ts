@@ -10,9 +10,11 @@ import {
   placeDocuments,
   quests,
   spells,
+  words,
 } from "./documents.server.ts";
 import { enchantmentsPath } from "./enchantments.ts";
 import { factionUrl } from "./factionlinks.server.ts";
+import { wordsPath } from "./glossary.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
 import { hasIslands } from "./placeviews.server.ts";
 
@@ -37,6 +39,7 @@ export const indexed: string[] = [
   ...[...creatures.keys()].map((address) => `/creatures/${address}`),
   "/factions",
   ...[...factions.keys()].map(factionUrl).filter((path) => path !== "/factions"),
+  ...(words.length > 0 ? [wordsPath] : []),
   "/spells",
   ...[...spells.keys()].map((address) => `/spells/${address}`),
   "/character",

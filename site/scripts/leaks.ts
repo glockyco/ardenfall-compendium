@@ -34,6 +34,8 @@ async function traces(documents: string) {
   const addresses = new Set<string>();
   const pictures = new Set<string>();
   const visit = (value: unknown, key: string): void => {
+    // The headings by which we sort the words and the enchantments are our own.
+    if (key === "group") return;
     if (Array.isArray(value)) value.forEach((each) => visit(each, key));
     else if (value && typeof value === "object")
       for (const [inner, each] of Object.entries(value)) visit(each, inner);

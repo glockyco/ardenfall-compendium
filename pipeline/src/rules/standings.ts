@@ -15,6 +15,8 @@ interface Step {
 
 /** The best that anyone can think of a player. `CharacterRelationshipState` keeps the number there. */
 const BEST = 399;
+/** `StatCheck.CalculateFailureReputation`: what a person thinks after a reply whose check fails. */
+export const FAILED_CHECK = -25;
 /** Whether a change takes even the best reputation to the worst step. Its size then says nothing more. */
 export const isRuin = (steps: readonly Pick<Step, "from">[], by: number): boolean =>
   BEST + by < (steps[1]?.from ?? -Infinity);

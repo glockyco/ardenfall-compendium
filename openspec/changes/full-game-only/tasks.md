@@ -6,30 +6,42 @@ Ardenfall is released on 25 January 2027. By then, the site of the full game sho
 
 - [x] Write home, quests, regions, achievements and Game Mechanics for the full game.
 - [x] Add a button that shows the place of a row on the map, and keep the heading of a long page in view.
-- [ ] Show the right name on the quest map. When you point at one quest, the map still shows the name of the quest you clicked before.
+- [x] Show the right name on the quest map. When you point at one quest, the map showed the name of the quest you clicked before.
 - [ ] Treat places as reachable unless we can prove that they aren't. On 30 December, 514 of 1,188 pages called something unconfirmed. Count them again afterwards.
-- [ ] Rework the pages about factions, enchantments and the words of Ardenfall. They only listed data and didn't answer the questions that bring people there.
+- [x] Rework the pages about factions, enchantments and the words of Ardenfall. They only listed data and didn't answer the questions that bring people there.
 - [ ] Read all new text, test everything together, show the pages and ask for permission to push `main`.
 
 ## 2. Fix known problems
 
 - [x] Show all opening hours of Yoichi Shuncho. His page said that he closes at 12:00, but he only takes a break.
 - [x] Remove "On Drink" and "On Consume" from recipes. Players drink the potion, not the recipe.
-- [ ] Improve the search. "best sword" finds a note called "Password", "house" misses the house near Akaga, and "ishgana inn" misses Yurtkeeper Nori, who rents out beds there.
-- [ ] Search the text of books too, so that a player who remembers a sentence can find the book.
+- [x] Improve the search. "best sword" found a note called "Password", "house" missed the house near Akaga, and "ishgana inn" missed Yurtkeeper Nori, who rents out beds there.
+- [x] Search the text of books too, so that a player who remembers a sentence can find the book.
 - [ ] Rewrite unfinished sentences such as "Once you talk to Outlaw Guard Yorish in the quest "Disenchanted"." They are on about 80 pages.
 - [ ] Make it faster to find something in the long lists on a phone. The list of spells is about 12 screens long, and the list of weapons about 10.
-- [ ] Use the same names and pictures for the kinds of items everywhere. Home says "Magic items", but the page Items says "Slates, scrolls and staves".
+- [x] Use the same names and pictures for the kinds of items everywhere. Home said "Magic items", but the page Items said "Slates, scrolls and staves".
 - [ ] Link reputation with Bisawa to the faction. In "Between a rock and a hard place", it leads to the village.
 - [ ] Read the reports of the simulated players again (`spikes/audit/ea-1229` and `spikes/audit/ea-1230`), and add every problem that still exists to this list.
 - [ ] Try the tooltips with a screen reader and in the browser of the Steam overlay. The steps are in [`tooltips`](../tooltips/tasks.md).
 - [ ] Test the rules that no test covers. On 28 December, we put mistakes into the code on purpose, and ten of them went unnoticed (`spikes/audit/audit-1228/testing.md`). One of them read "more than 5" as "at least 5".
 
+### Make the site look and read as one
+
+The font sizes, spaces and labels differ between places that do the same job, because the rules only stand in a guide and nothing checks them. Five audits of 30 December are in `spikes/audit/ea-1230/personas`.
+
+- [ ] Give each kind of text, space and state one look, use it on every page, and let a check fail on any other.
+- [ ] Say facts of the same kind alike. In the services of Chasa, two sentences about the same quests have different sizes.
+- [ ] Give the selected step or row another colour than the one under the pointer.
+- [ ] Replace header pictures that show nothing of the person's surroundings, such as the one of Yusuf Sherin.
+- [ ] Replace strange labels, such as "Midnight to midnight" for a person who stays in one place all day.
+- [ ] Let a check find curly quotes and the other patterns that the text rules exclude.
+- [ ] Fix what the audits found, and repeat them with new testers.
+
 ## 3. Add what is missing on nearly empty pages
 
 On 30 December, 7 people, 4 places and 63 items had fewer than 60 words on their page.
 
-- [ ] Show what people say. We have the conversations of 144 of the 225 people with a name, but their pages show almost nothing of them. For example, Yusuf Sherin tells you that he is a surveyor, and his page doesn't mention it. An attempt in September was hard to read. Try again with a few very different people, and show the drafts before all pages change.
+- [ ] Show what people say. We have the conversations of 144 of the 225 people with a name, but their pages show almost nothing of them. For example, Yusuf Sherin tells you that he is a surveyor, and his page doesn't mention it. In the chosen draft, every question opens its answer. Before all pages change, explain or remove the indentation of follow-up questions, and make the part look and read better.
 - [ ] Find out where the items without a known source come from. They are about two thirds of the nearly empty item pages. The cause can be missing data in our export, a mistake in our rules, or an item that the game doesn't hand out yet.
 - [ ] Look at the four places in the game and describe what is there: Arakasha Stronghold, Sari Outlook, Utsu-Ara Smithy and the Small Cavern in the Plains of Gan.
 
@@ -51,13 +63,14 @@ A lot of the game is behind things that you click, open or walk into. Our export
 
 Ask for permission before starting the game, and tell the coordinator before and after.
 
+- [ ] Compare our pictures with what a player sees, before we take any others. On many daylight pictures of the full game, the sky is white and the sea is bright green, while the Demo has a blue sky at the same place and hour (`spikes/public-site/gallery/sky.jpg`). If our tool causes this, repair it and take the pictures of all places again.
 - [ ] Follow the walkthroughs of all 25 quests, including every ending. So far, nobody has checked them by playing the full game.
 - [ ] Answer the 22 open questions about the rules (`spikes/audit/ea-1229/RulesOpen.md`).
 - [ ] Go to the places that are still unconfirmed, and to those that we only tried in the Demo (`spikes/audit/ea-1230/PlaysToMake.md`).
 - [ ] Check two claims about weapons: whether the slam of a greataxe hits enemies that the swing missed, and how far a dagger reaches.
 - [ ] Find out what works against a Kimashi, whether the game has a compass and quest markers, and how to assign items with a controller. Players asked about all three.
 - [ ] Check whether you can still get past the Giant Creature by sea. If so, show the whirlpools on the page of the achievement "Rule Breaker".
-- [ ] Take the missing and the bad pictures again (`spikes/audit/ea-1230/PicturesToTake.md`).
+- [ ] Take the missing and the bad pictures again (`spikes/audit/ea-1230/PicturesToTake.md`). Take the pictures for the gallery in the same session (`spikes/public-site/gallery/shots.md`), because nearly all of ours show the day in clear weather.
 
 ## 6. Show the site to the developers
 
@@ -65,7 +78,16 @@ Ask for permission before starting the game, and tell the coordinator before and
 - [ ] Ask for permission, then send Josh the address. Ask him whether the full site may go public before 25 January, and what he thinks of the hidden endings on quest pages.
 - [ ] Fix what the developers find.
 
-## 7. Remove the Demo from `main`
+## 7. Add lore, a gallery and a guessing game
+
+All three belong into the release.
+
+- [ ] Build the pages about lore. Each answers one question, such as "Where does the fog come from?", with the words of everyone who has an answer (`spikes/public-site/lore`). Improve the sample first: its top picture shows no fog, and one of its sentences is awkward.
+- [ ] Build the gallery (`spikes/public-site/gallery`). First decide what people would do there and which features help them with it.
+- [ ] Build a game in which you guess where a picture was taken. It can be played at any time, in rounds, and not only once a day.
+- [ ] Find other pages on which a picture would help, and leave out those where it would be too much.
+
+## 8. Remove the Demo from `main`
 
 The branch `demo` keeps the live site, so `main` doesn't need any of this.
 
@@ -75,7 +97,7 @@ The branch `demo` keeps the live site, so `main` doesn't need any of this.
 - [ ] Remove the check that searches the public site for beta content, once the full game is public.
 - [ ] Update the README, the agent instructions and the skills.
 
-## 8. Release
+## 9. Release
 
 - [ ] Write a page for the first hour of the game, based on what we saw while playing.
 - [ ] Export the game again after the studio's large update, and play what changed.

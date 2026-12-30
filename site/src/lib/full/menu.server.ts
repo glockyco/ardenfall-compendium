@@ -4,12 +4,13 @@ import type { MenuArt, MenuEntry, MenuParts } from "../menu.ts";
 import { picture } from "../pictures.ts";
 import { achievements, listPath, shownMedals } from "./achievementlinks.server.ts";
 import { items } from "./documents.server.ts";
+import { greeting, wordsPath } from "./glossary.server.ts";
 import { kindOf, kindsWith, listUrl } from "./kinds.ts";
 import { photosOf } from "./photos.server.ts";
 import { placePath } from "./placelinks.ts";
 import { regionsInOrder } from "./regionorder.server.ts";
 import { iconUrl } from "./pictures.ts";
-import { sampleOf } from "./samples.server.ts";
+import { kindPicture } from "./samples.server.ts";
 
 const routes = Object.keys(import.meta.glob("/src/routes/**/+page.svelte")).map((file) =>
   file.replace(/^\/src\/routes|\/\([^)]+\)|\/\+page\.svelte$/g, ""),
@@ -29,10 +30,9 @@ function painted(id: string, sun?: MenuArt["sun"], isStanding?: true): MenuArt {
   };
 }
 
-/** A kind by the thing chosen for it, else by the one that its page starts with, else by its symbol. */
+/** A kind by its picture, or else by its symbol. */
 function kindArt(kind: ReturnType<typeof kindsWith>[number]): MenuArt {
-  const cutout =
-    photosOf("menu", kind.id).cutout ?? photosOf("kind", kind.id).cutout ?? sampleOf(kind)?.picture;
+  const cutout = kindPicture(kind);
   if (cutout) return { cutout, sun: "thing" };
   const icon = [...items.values()].find((item) => item.icon && kindOf(item.type) === kind)?.icon;
   return { sun: "thing", ...(icon ? { symbol: iconUrl(icon) } : {}) };
@@ -47,6 +47,10 @@ export function menuParts(): MenuParts {
     { name: "People", href: "/people", art: painted("people", "person", true) },
     { name: "Creatures", href: "/creatures", art: painted("creatures", "creature") },
     { name: "Factions", href: "/factions", art: painted("factions", undefined, true) },
+    // Whoever says the greeting at the head of the page.
+    ...(greeting
+      ? [{ name: "Words", href: wordsPath, art: { ...(greeting.scene ? { scene: greeting.scene } : {}), ...(greeting.figure ? { cutout: greeting.figure } : {}), sun: "person", isStanding: true } } satisfies MenuEntry] // prettier-ignore
+      : []),
   ];
   const character: MenuEntry[] = [
     {

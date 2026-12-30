@@ -104,6 +104,14 @@ const CLOSEST = 1.4;
 const SHORE = 45;
 /** So much closer than at first, in steps of the zoom, the other names come. */
 const CLOSER = 0.5;
+/** So long a reader points at the same row before the map names it, in milliseconds. A mouse that crosses a list stays below. */
+const REST = 150;
+
+/** The name of some marks, drawn once. */
+interface Label {
+  name: string;
+  letters: Atlas;
+}
 
 /** The one farthest north, above which no other mark lies. */
 const topOf = <T extends Point>(marks: readonly T[]): T =>
@@ -166,7 +174,13 @@ export async function mountPlace(options: Options) {
   /** The marks of the rows that the reader points at. */
   let lit: readonly PlaceMark[] = [];
   /** The name at the chosen marks. */
-  let label: { name: string; letters: Atlas } | undefined;
+  let label: Label | undefined;
+  /** The marks at which the reader rests, with their name. The chosen ones step back for them. */
+  let rested: { marks: readonly PlaceMark[]; label: Label | undefined } = {
+    marks: [],
+    label: undefined,
+  };
+  let resting: ReturnType<typeof setTimeout> | undefined;
   /** Where each name stood last, so that it doesn't jump while the map moves. */
   const moves = new Map<string, [number, number]>();
 
@@ -314,8 +328,8 @@ export async function mountPlace(options: Options) {
     });
     if (still) taken.push(corner(size));
     return names.flatMap(({ name, x, y, isMain }) => {
-      // A chosen mark says its name itself.
-      if ((!isMain && !isClose) || picked.some((mark) => mark.name === name)) return [];
+      // A mark that a reader has chosen or points at says its name itself.
+      if ((!isMain && !isClose) || rested.label?.name === name || picked.some((mark) => mark.name === name)) return []; // prettier-ignore
       const spot = at({ x, y });
       const isIn =
         spot.x > pane.left && spot.y > pane.top && spot.x < pane.right && spot.y < pane.bottom;
@@ -375,6 +389,15 @@ export async function mountPlace(options: Options) {
     const away = seen.filter((mark) => Math.hypot(...shiftOf(mark)) > (radius * scale) / 2);
     const ring = radius * scale * 1.2 + 3;
     const front = shownFor(lit, moment);
+    const chosen = new Set(picked.map(keyOf));
+    const others = rested.marks.every((mark) => chosen.has(keyOf(mark)))
+      ? []
+      : shownFor(rested.marks, moment);
+    /** Two rings with one name would leave open which mark it names. */
+    const isBack = others.length > 0;
+    const [named, told] = isBack
+      ? [others, rested.marks === lit ? rested.label : undefined]
+      : [picked, label];
     return [
       ...ground.layers(moment, lifted),
       ...layersOf(container, traces, moment),
@@ -414,12 +437,10 @@ export async function mountPlace(options: Options) {
         }),
         counts,
       ),
-      ...(label
-        ? [signs("label", labelAt(topOf(picked), label, ring, moment), label.letters)]
-        : []),
+      ...(told ? [signs("label", labelAt(topOf(named), told, ring, moment), told.letters)] : []),
       dots(
         "rings",
-        [...front, ...picked].map((mark) => ({
+        [...front, ...(isBack ? [] : picked)].map((mark) => ({
           ...moment.under(standing(moment).at(mark)),
           radius: ring,
           fill: [0, 0, 0, 0],
@@ -444,10 +465,10 @@ export async function mountPlace(options: Options) {
       ),
     ];
   }
-  /** The name of the chosen mark. It leaves the map with its mark. */
+  /** The name of a mark. It leaves the map with its mark. */
   function labelAt(
     mark: PlaceMark,
-    { name, letters }: NonNullable<typeof label>,
+    { name, letters }: Label,
     ring: number,
     moment: Moment,
   ): Sign[] {
@@ -517,14 +538,12 @@ export async function mountPlace(options: Options) {
   }
   /** Where the reader has moved each ground, so that the way back leads there. */
   const views = new Map<Ground, { view: View; spots: string }>();
-  /** Writes the name of the chosen marks once, when they share one. The names of several places would cover each other. */
-  async function write() {
-    label = undefined;
-    const [first] = picked;
-    if (!first || picked.some(({ name }) => name !== first.name)) return;
+  /** Draws the name of some marks once, when they share one. The names of several places would cover each other. */
+  async function labelOf(some: readonly PlaceMark[]): Promise<Label | undefined> {
+    const [first] = some;
+    if (!first || some.some(({ name }) => name !== first.name)) return undefined;
     // In an interior the name would cover the ways between its marks.
-    if (inside && picked.length > 1) return;
-    const own = picked;
+    if (inside && some.length > 1) return undefined;
     const look = { dark, colour: css("--ink"), font: css("--display"), size: 18 };
     let { name } = first;
     let letters = await drawNames([name], look);
@@ -533,8 +552,21 @@ export async function mountPlace(options: Options) {
       name = halved(name);
       letters = await drawNames([name], look);
     }
-    if (picked !== own && picked[0]?.name !== first.name) return;
-    label = { name, letters };
+    return { name, letters };
+  }
+  async function write() {
+    label = undefined;
+    const own = picked;
+    const next = await labelOf(own);
+    if (picked !== own && picked[0]?.name !== own[0]?.name) return;
+    label = next;
+    stage.refresh();
+  }
+  /** Names what the reader rests at. A mark under the mouse has its name from the page already. */
+  async function rest(marks: readonly PlaceMark[]) {
+    const label = pointed ? undefined : await labelOf(marks);
+    if (lit !== marks) return;
+    rested = { marks, label };
     stage.refresh();
   }
   await stage.ready;
@@ -592,11 +624,17 @@ export async function mountPlace(options: Options) {
       if (before && before.spots === JSON.stringify(held)) stage.jump(before.view);
       else stage.start();
     },
-    /** Lets the marks of the rows stand out that a reader points at. */
+    /** Lets the marks of the rows stand out that a reader points at, and names them once the reader rests there. */
     point(marks: readonly PlaceMark[]) {
       if (lit.length + marks.length === 0) return;
       lit = marks;
       stage.refresh();
+      clearTimeout(resting);
+      resting = setTimeout(() => void rest(marks), REST);
+    },
+    destroy() {
+      clearTimeout(resting);
+      stage.destroy();
     },
     /** Moves to all of these spots when one of them is out of sight. */
     async frame(spots: readonly Point[]) {

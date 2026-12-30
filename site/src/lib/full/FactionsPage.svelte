@@ -1,18 +1,28 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
   import type { PageData } from "../../routes/(full)/factions/$types.js";
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
-  import ChangeRows from "./ChangeRows.svelte";
+  import { shareFor, statsOf } from "./character/learned.svelte.ts";
+  import { scaleIn } from "./character/steps.ts";
+  import YourCharacter from "./character/YourCharacter.svelte";
+  import { likedFor } from "./liking.ts";
+  import ListRow from "./ListRow.svelte";
   import Opening from "./Opening.svelte";
+  import OpinionShares from "./OpinionShares.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
-  import Pieces from "./Pieces.svelte";
+  import Rows from "./Rows.svelte";
+  import Sides from "./Sides.svelte";
   import Standings from "./Standings.svelte";
   import Title from "./Title.svelte";
+  import WornSets from "./WornSets.svelte";
 
   const { data }: { data: NonNullable<PageData["all"]> } = $props();
+
+  const stats = $derived(statsOf(data.likings.flatMap(({ effect }) => scaleIn(effect) ?? [])));
 
   // Every faction had its part of this page before it got a page of its own.
   onMount(() => {
@@ -23,53 +33,66 @@
 
 <Head
   title={titled("Factions")}
-  description="Factions in {game}, with the reputation levels and their effect on prices."
+  description="The {data.tiles
+    .length} factions of {game}. Merchants charge less if they like you, and people who despise you won't talk or trade with you."
   path="/factions"
 />
 
 <Page>
   <Title name="Factions" />
   <Opening>
-    <p>
-      You can't join factions. Quests and some replies change your reputation with them. A better
-      reputation lowers the prices of their merchants{data.hasFriends
-        ? ", and some people only help you if their faction likes you"
-        : ""}.
-    </p>
+    <p>You can't join a faction. Quests and some replies change your reputation with it.</p>
   </Opening>
-  <Part id="levels" title="Reputation">
-    <Standings steps={data.steps} start={data.start} />
-    <div class="tiles"><Cards items={data.tiles} isLarge /></div>
-  </Part>
-  <Part id="people" title="Personal relationships">
+  <div class="tiles"><Cards items={data.tiles} isLarge heading="p" /></div>
+  <Part id="people" title="People's opinion of you">
     <p>
-      <Pieces
-        pieces={[
-          {
-            text: "Merchants also charge less if they like you personally. What someone thinks of you depends on your Charisma, your clothes and how you have treated them. A crime doesn't change your reputation with their faction, but the people who see it will like you less.",
-          },
-        ]}
-      />
+      Merchants charge less if they like you. In a conversation, hover over the symbol beside
+      someone's name to see what they think of you.
     </p>
-    <ChangeRows changes={data.clothes} />
+    <OpinionShares shares={data.shares} />
+    <div class="sum">
+      <Part id="levels" title="Levels of reputation" level="h3">
+        <Standings steps={data.steps} start={data.start} />
+      </Part>
+    </div>
   </Part>
-  {#if data.words.length > 0}
-    <Part id="words" title="Words of Ardenfall">
-      <p>The game explains these words when you point at them in a conversation.</p>
-      <dl>
-        {#each data.words as { id, name, href, others, meaning, language } (id)}
-          <div {id}>
-            <dt>
-              {#if href}<a {href}>{name}</a>{:else}{name}{/if}
-              {#if language}<small>{language}</small>{/if}
-            </dt>
-            <dd>
-              {meaning}
-              {#if others.length > 0}<small>Also: {others.join(", ")}</small>{/if}
-            </dd>
-          </div>
+  {#if data.sets.length > 0}
+    <Part id="clothes" title="Clothes">
+      <p>One piece of a set has the full effect.</p>
+      <WornSets sets={data.sets} />
+    </Part>
+  {/if}
+  {#if data.likings.length > 0}
+    <Part id="liked" title="Items that make people like you">
+      <YourCharacter {stats} />
+      <Rows>
+        {#each data.likings as { name, href, look, effect, level, way } (href)}
+          {@const { points, seconds } = likedFor(textAt(effect, shareFor))!}
+          <ListRow
+            {name}
+            {href}
+            look={look ?? ""}
+            value="+{points}"
+            lines={[
+              [
+                {
+                  text:
+                    seconds === null
+                      ? "Everyone, while you wear it"
+                      : `The target${level ? `, up to level ${level}` : ""}, for ${seconds} s`,
+                },
+              ],
+              way,
+            ]}
+          />
         {/each}
-      </dl>
+      </Rows>
+    </Part>
+  {/if}
+  {#if data.sides.length > 0}
+    <Part id="sides" title="Quests that exclude each other">
+      <p>If you complete one of these quests, you can't complete the other.</p>
+      <Sides sides={data.sides} />
     </Part>
   {/if}
 </Page>
@@ -78,32 +101,10 @@
   .tiles {
     margin-top: var(--space-5);
   }
+  .sum {
+    margin-top: var(--space-5);
+  }
   p {
     max-width: 46rem;
-  }
-  dl {
-    columns: 22rem;
-    column-gap: var(--space-5);
-    margin-top: var(--space-3);
-  }
-  dl > div {
-    break-inside: avoid;
-    padding-bottom: var(--space-3);
-  }
-  dt {
-    font-weight: 800;
-  }
-  dd {
-    margin: 0;
-  }
-  small {
-    display: block;
-    color: var(--ink-soft);
-    font-size: var(--text-small);
-    font-weight: 400;
-  }
-  p + :global(div) {
-    max-width: 46rem;
-    margin-top: var(--space-2);
   }
 </style>

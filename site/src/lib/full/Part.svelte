@@ -239,14 +239,20 @@
       font-size: 1.5rem;
     }
     /* The held line has room for a single one. */
-    .pictured > .now > .named {
-      white-space: nowrap;
+    .pictured > .now :global(h2) {
+      margin-right: 0;
+      text-wrap: nowrap;
     }
     .pictured > .now > p {
       display: none;
     }
     .pictured > .now > button {
       margin-left: auto;
+    }
+  }
+  @media (max-width: 23rem) {
+    .pictured .named {
+      font-size: 1.375rem;
     }
   }
 

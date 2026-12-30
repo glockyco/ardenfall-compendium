@@ -8,6 +8,8 @@ import type {
   RulesDocument,
   CreationDocument,
   CreatureDocument,
+  EnchantmentDocument,
+  Group,
   FactionDocument,
   ItemDocument,
   PersonDocument,
@@ -40,6 +42,11 @@ function documentsIn<T extends { readonly address: string }>(kind: string): Map<
   }
   return found;
 }
+/** A list that not every game publishes. */
+function listIn<T>(name: string): readonly T[] {
+  const file = join(documents, `${name}.json`);
+  return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as T[]) : [];
+}
 const items = documentsIn<ItemDocument>("items");
 if (items.size === 0) throw new Error(`${documents} holds no items`);
 
@@ -65,8 +72,9 @@ const standings = JSON.parse(
 /** The effects that someone can have without choosing them, by the name that the game shows. */
 const states = new Map((JSON.parse(readFileSync(join(documents, "effects.json"), "utf8")) as StateDocument[]).map((state) => [state.name, state])); // prettier-ignore
 /** The words of the world that the game explains itself. The Demo publishes none. */
-const wordsPath = join(documents, "words.json");
-const words = existsSync(wordsPath) ? (JSON.parse(readFileSync(wordsPath, "utf8")) as WordDocument[]) : []; // prettier-ignore
+const words = listIn<WordDocument>("words");
+/** What sorts the enchantments by what they do for a player. The Demo has too few to need it. */
+const enchantmentGroups = listIn<EnchantmentDocument & { group: Group }>("enchantments");
 /** The game's own map, cut to the playable area. */
 const worldMap = JSON.parse(readFileSync(join(documents, "map.json"), "utf8")) as WorldMap;
 const tilePath = (tile: string) => join(documents, "map", `${tile}.webp`);
@@ -116,6 +124,7 @@ export {
   bounties,
   creatures,
   documentsIn,
+  enchantmentGroups,
   factions,
   interiorMaps,
   items,

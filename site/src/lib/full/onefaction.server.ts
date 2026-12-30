@@ -4,6 +4,7 @@ import { guidePath } from "#lib/site.ts";
 import { endings } from "../guide/places.ts";
 import { factions, people, quests, standings } from "./documents.server.ts";
 import { factionAt, factionList, reachOf } from "./factions.server.ts";
+import { opinions } from "./opinion.server.ts";
 import { namedPhoto } from "./photos.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { servicesOf } from "./services.server.ts";
@@ -27,7 +28,7 @@ export function onlyFaction() {
   const [faction, ...others] = [...factions.values()];
   if (!faction || others.length > 0) return undefined;
   const { raises, lowers, icon, members: all, merchants } = factionAt(faction.address, "Depends on the ending."); // prettier-ignore
-  const { steps, start, clothes } = factionList(merchants);
+  const { steps, start } = factionList(merchants);
   const members = faction.members.flatMap(({ address }) => people.get(address) ?? []);
   /** What someone does from a step on, which the prices don't tell. */
   const does = (step: string): Piece[][] =>
@@ -56,7 +57,7 @@ export function onlyFaction() {
       place: "Bisawa at dusk, seen from the water",
     },
     start,
-    clothes,
+    opinions: opinions(),
     steps: steps.map((step, at) => ({ ...step, texts: texts(step, at) })),
     /** The endings of one quest stand one by one, and every other change is a row. */
     quest: { name: quest.name, href: guidePath, endings: byEnding(faction.name) },

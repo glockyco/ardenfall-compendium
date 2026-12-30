@@ -1,7 +1,15 @@
 import sharp, { type Sharp } from "sharp";
 import { character } from "#lib/build.ts";
 import { contrast, ground, ink, meanOf, type Rgb } from "./contrast.ts";
-import { creation, factions, imagePath, items, spells, states } from "./documents.server.ts";
+import {
+  creation,
+  enchantmentGroups,
+  factions,
+  imagePath,
+  items,
+  spells,
+  states,
+} from "./documents.server.ts";
 import { iconUrl, picturesOf } from "./pictures.ts";
 
 /** The game's own drawings by the address of their file, each with the hash of its source. */
@@ -11,6 +19,7 @@ export const drawings = new Map([
     ...spells.values(),
     ...factions.values(),
     ...states.values(),
+    ...enchantmentGroups,
     ...character.stats,
     ...creation.traits,
   ].flatMap(({ icon }) => (icon ? [[iconUrl(icon), icon.sha256] as const] : [])),

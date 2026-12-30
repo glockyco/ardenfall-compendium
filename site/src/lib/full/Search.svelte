@@ -1,12 +1,14 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Icon from "./Icon.svelte";
-  import { kindsWith, listUrl, type Kind } from "./kinds.ts";
   import KindIcon from "./KindIcon.svelte";
   import { FEW, grouped, searcher, type Result, type SearchIndex } from "./search.ts";
-  import { questList } from "./searchlists.ts";
-  import { demoPath } from "#lib/build.ts";
+  import MenuTile from "../components/MenuTile.svelte";
+  import type { MenuEntry } from "../menu.ts";
   import { demoRoute, rulesRoute } from "#lib/site.ts";
+
+  /** The parts of the site, for a reader who has typed nothing yet or found nothing. */
+  const { ways }: { ways: readonly MenuEntry[] } = $props();
 
   let dialog: HTMLDialogElement;
   let list = $state<HTMLElement>();
@@ -14,9 +16,6 @@
   let at = $state(0);
   let progress = $state<"idle" | "loading" | "failed">("idle");
   let find = $state.raw<ReturnType<typeof searcher>>();
-  let lists = $state.raw<Kind[]>([]);
-  /** Where a reader goes on when nothing fits. */
-  let ways = $state.raw<{ name: string; href: string }[]>([]);
   /** The mark of a result without a drawing, by the word that says what it is. */
   const markOf = ({ url, kind }: Result) =>
     [rulesRoute, demoRoute].some((page) => url?.startsWith(page))
@@ -83,12 +82,7 @@
     try {
       const response = await fetch("/search.json");
       if (!response.ok) throw new Error(`${response.status}`);
-      const index = (await response.json()) as SearchIndex;
-      find = searcher(index);
-      lists = kindsWith(index.kinds);
-      ways = [...(demoPath ? [demoPath] : []), "/map", questList.href].flatMap((href) =>
-        index.entries.filter(([url]) => url === href).map(([, name]) => ({ name, href })),
-      );
+      find = searcher((await response.json()) as SearchIndex);
       progress = "idle";
     } catch {
       progress = "failed";
@@ -204,7 +198,7 @@
         aria-controls="search-results"
         aria-autocomplete="list"
         aria-activedescendant={results.length > 0 ? `search-${at}` : undefined}
-        placeholder="Search items, people, places, quests"
+        placeholder="Items, people, places, quests"
         autocomplete="off"
         autocapitalize="off"
         spellcheck="false"
@@ -217,11 +211,13 @@
       <button
         type="button"
         class="close"
+        aria-label="Close"
+        title="Close (Esc)"
         command="close"
         commandfor="search"
         onclick={() => dialog.close()}
       >
-        Close
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
       </button>
     </div>
 
@@ -265,18 +261,13 @@
       {:else if typed && find && results.length === 0}No results.
       {:else if typed && !find}Loading.{/if}
     </p>
-    {#if typed && find && results.length === 0}
-      <nav aria-label="Other ways to look">
-        {#each ways as { name, href } (href)}
-          <a {href} onclick={() => dialog.close()}>{name}</a>
-        {/each}
-      </nav>
-    {/if}
-    {#if !typed && lists.length > 0}
-      <nav aria-label="Lists of items">
-        {#each lists as kind (kind.id)}
-          <a href={listUrl(kind)} onclick={() => dialog.close()}>{kind.title}</a>
-        {/each}
+    {#if !typed || (find && results.length === 0)}
+      <nav aria-label="Parts of the site">
+        <ul>
+          {#each ways as entry (entry.href)}
+            <li><MenuTile {entry} sizes="12rem" isBand onclick={() => dialog.close()} /></li>
+          {/each}
+        </ul>
       </nav>
     {/if}
   </div>
@@ -367,6 +358,12 @@
     font: inherit;
     font-size: 1.25rem;
   }
+  /* The field nearly always has the focus, so its frame itself shows it. */
+  input:focus-visible {
+    border-color: var(--beam);
+    outline: 1px solid var(--beam);
+    outline-offset: 0;
+  }
   input::placeholder {
     color: var(--ink-soft);
     opacity: 1;
@@ -378,7 +375,17 @@
     min-height: 2.75rem;
     margin-top: var(--space-1);
   }
-  .close,
+  .close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.25rem;
+    margin-right: calc(-1 * var(--space-2));
+    padding: 0;
+  }
+  .close:hover {
+    color: var(--beam);
+  }
   .again {
     color: var(--link);
     text-decoration-line: underline;
@@ -443,15 +450,18 @@
     color: var(--ink-soft);
   }
   nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-3);
-    margin-top: var(--space-2);
+    min-height: 0;
+    margin-top: var(--space-3);
+    overflow-y: auto;
   }
-  nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
+  nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1);
+  }
+  nav li {
+    --tile-name: 1.3125rem;
+    height: 5.5rem;
   }
   @media (max-width: 48rem) {
     .open {
@@ -467,6 +477,10 @@
     dialog {
       width: 100vw;
       margin-top: 0;
+    }
+
+    nav li {
+      --tile-name: 1.1875rem;
     }
     /* The keyboard covers the lower half. */
     .box {

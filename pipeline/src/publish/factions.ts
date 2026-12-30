@@ -5,6 +5,7 @@ import type {
   CastLink,
   ChangedStanding,
   FactionDocument,
+  Link,
   PersonDocument,
   StandingEffect,
   StandingsDocument,
@@ -116,26 +117,32 @@ class FactionPublisher {
     return most !== undefined && most[1] > people.length / 2 ? most[0] : null;
   }
 
-  /** What clothes do as long as they are worn. */
+  /** What clothes do as long as they are worn. Those that change most stand first. */
   #worn(factionId: string | null): WornStanding[] {
     const { snapshot } = this.items.context.loaded;
-    const found = new Map<string, WornStanding>();
-    for (const { id, reputation } of snapshot.itemTags) {
-      const amount = reputation
-        .filter(({ factions }) => factions.some((faction) => faction.id === factionId))
-        .reduce((sum, one) => sum + one.amount, 0);
-      if (amount === 0) continue;
-      for (const item of snapshot.items) {
-        if (!item.tags.some((tag) => tag.id === id)) continue;
-        const page = this.items.pageOf.get(item.id);
-        if (page === undefined || page.version.unconfirmed !== null) continue;
-        const { name } = page.version;
-        found.set(name, { item: { name, address: page.document.address }, amount });
-      }
-    }
-    return [...found.values()].sort(
-      (a, b) => b.amount - a.amount || a.item.name.localeCompare(b.item.name, "en"),
-    );
+    return snapshot.itemTags
+      .flatMap(({ id, name: written, reputation }): WornStanding[] => {
+        const amount = reputation
+          .filter(({ factions }) => factions.some((faction) => faction.id === factionId))
+          .reduce((sum, one) => sum + one.amount, 0);
+        if (amount === 0) return [];
+        const pages = new Map<string, Link>();
+        for (const item of snapshot.items) {
+          if (!item.tags.some((tag) => tag.id === id)) continue;
+          const page = this.items.pageOf.get(item.id);
+          if (page === undefined || page.version.unconfirmed !== null) continue;
+          const { address, name } = page.document;
+          pages.set(address, { name, address });
+        }
+        if (pages.size === 0) return [];
+        const name = shownText(written);
+        if (name === null) throw new Error(`The clothes ${id} change what people think and have no name.`); // prettier-ignore
+        const items = [...pages.values()].sort((a, b) => a.name.localeCompare(b.name, "en"));
+        return [{ name, items, amount }];
+      })
+      .sort(
+        (a, b) => Math.abs(b.amount) - Math.abs(a.amount) || a.name.localeCompare(b.name, "en"),
+      );
   }
 
   /** What a player gets or loses at a step, from every conversation that asks for the standing. */

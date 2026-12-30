@@ -1630,6 +1630,38 @@ export interface WordDocument {
   readonly meanings: readonly string[];
   /** Such as `Karu Language`. Null when the game names none. */
   readonly language: string | null;
+  /** Null without a written list. */
+  readonly group: Group | null;
+  /** Lines in which someone says it. Empty without a written list. */
+  readonly quotes: readonly Quotation[];
+}
+
+/** A heading of ours under which a list puts several things. */
+export interface Group {
+  readonly id: string;
+  readonly title: string;
+}
+
+/** The game's own words with whoever says them, or with the books that hold them. */
+export interface Quotation {
+  readonly text: string;
+  readonly people: readonly CastLink[];
+  readonly books: readonly Link[];
+}
+
+/**
+ * An enchantment that an item of the pages has. The effects of an item name it with `from` and `when`, and hold what it
+ * does there.
+ */
+export interface EnchantmentDocument {
+  readonly name: string;
+  /** What sets it off. The game gives one name to several that differ in this. */
+  readonly when: string | null;
+  /** What the game puts beside the name of an item that has it, such as `Barbed` or `of the Victor`. */
+  readonly called: readonly string[];
+  readonly icon: Icon | null;
+  /** What it does for a player. Null without a written list. */
+  readonly group: Group | null;
 }
 
 export interface StandingEffect {
@@ -1665,8 +1697,11 @@ export interface ChangedStanding {
   readonly note: string | null;
 }
 
+/** Clothes that belong together. One piece does as much as all of them, as in `GetFactionEquipmentModifier`. */
 export interface WornStanding {
-  readonly item: Link;
+  /** What the game calls them in a conversation, such as `Raggy Clothing`. */
+  readonly name: string;
+  readonly items: readonly Link[];
   readonly amount: number;
 }
 
@@ -1832,6 +1867,19 @@ export interface RulesDocument extends SharedRules {
     readonly attackAt: number;
     /** The places with a jail whose chest holds what the guards took. */
     readonly keeps: readonly PlaceLink[];
+  };
+  /** How much less someone likes a player for something, in points. */
+  readonly offences: {
+    /** For a reply whose check fails. */
+    readonly failedCheck: number;
+    /** For a killing that they see, until the player has no bounty any more. */
+    readonly kill: number;
+    /** For each hit against them, and how much of it a paid bounty doesn't undo. */
+    readonly hit: number;
+    readonly hitForGood: number;
+    /** For something of theirs, by its value, and how much of it stays at most. */
+    readonly theft: { readonly least: number; readonly most: number };
+    readonly theftForGood: number;
   };
   readonly lockpick: Link;
   readonly repair: {

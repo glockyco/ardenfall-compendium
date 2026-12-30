@@ -28,6 +28,6 @@ export function load({ params }: { params: { kind: string } }) {
     title,
     note: NOTES[id] ?? [],
     listing: listingOf(kind),
-    kinds: kinds.map(({ id: other, title: name }) => ({ id: other, title: name })),
+    kinds: kinds.map(({ id: other, short }) => ({ id: other, short })),
   };
 }

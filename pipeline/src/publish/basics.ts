@@ -1,6 +1,7 @@
-import type { Action, Item } from "../../../contract/generated/snapshot.ts";
+import type { Action, Balance, Item } from "../../../contract/generated/snapshot.ts";
 import { balanceNumber } from "../rules/checks.ts";
 import { FULL, skillForFull } from "../rules/scaling.ts";
+import { FAILED_CHECK } from "../rules/standings.ts";
 import { UNEXPORTED } from "../rules/unexported.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Link, RulesDocument } from "./document.ts";
@@ -262,6 +263,7 @@ export function publishRules({ items }: Published): RulesDocument {
         }),
       ),
     },
+    offences: offencesIn(balance),
     lockpick: itemWith(({ gameClass }) => gameClass === "LockpickItemData", "lockpicks"),
     repair: {
       cost: old("repairDurabilityCost"),
@@ -275,6 +277,25 @@ export function publishRules({ items }: Published): RulesDocument {
       money: number("defaultShopGoldRefreshTime") / DAY,
     },
     brewing: brewingOf(items),
+  };
+}
+
+/**
+ * What `CharacterAIUtility.ApplyCrimeModifier` takes from an opinion where crimes count. The part with `Temp` ends in
+ * `OnBountyClear`, and the one with `Perm` stays.
+ */
+function offencesIn(balance: Balance): RulesDocument["offences"] {
+  const lost = (name: string) => -balanceNumber(balance, `RPGBalance.${name}`);
+  const sum = (crime: string) => lost(`${crime}.bountyTempRelationship`) + lost(`${crime}.bountyPermRelationship`); // prettier-ignore
+  // It follows the value between two ends, and the maximum of a negative number is the smaller loss.
+  const theft = (end: "minimum" | "maximum") => ["Temp", "Perm"].reduce((all, part) => all + lost(`ownedStealItemCrimeMod.bounty${part}Relationship.${end}`), 0); // prettier-ignore
+  return {
+    failedCheck: -FAILED_CHECK,
+    kill: sum("seeKillCrimeMod"),
+    hit: sum("damageCrimeMod"),
+    hitForGood: lost("damageCrimeMod.bountyPermRelationship"),
+    theft: { least: theft("maximum"), most: theft("minimum") },
+    theftForGood: lost("ownedStealItemCrimeMod.bountyPermRelationship.minimum"),
   };
 }
 

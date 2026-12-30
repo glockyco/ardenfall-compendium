@@ -42,6 +42,8 @@ export function publishWords({ items, cast }: Pick<Published, "items" | "cast">)
       others: [...others],
       meanings: [...meanings],
       language,
+      group: null,
+      quotes: [],
     })) // prettier-ignore
     .sort((a, b) => a.name.localeCompare(b.name, "en"));
 }

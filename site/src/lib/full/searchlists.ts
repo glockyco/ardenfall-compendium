@@ -33,8 +33,9 @@ export const sameWords: ReadonlyMap<string, string> = new Map([
   ["enchantments", "enchantment"],
 ]);
 
-/** Words with which the game ends others, such as "Shortbow", "Greatsword" and "Greataxe". */
-export const compounds: ReadonlySet<string> = new Set(["bow", "sword", "axe"]);
+/** Names that hold the word for a kind of weapon at their end. "Password" and "Pickaxe" are none. */
+export const isWeaponOf = (typed: string, word: string) =>
+  /^(?:bow|sword|axe)$/.test(typed) && /^(?:short|long|great)$/.test(word.slice(0, -typed.length)) && word.endsWith(typed); // prettier-ignore
 
 /** What the search leads to besides the pages of the documents. */
 interface Listed {
@@ -79,6 +80,7 @@ export const lists: readonly Listed[] = [
   { name: "Spells", href: "/spells", kind: "List of spells", words: "spell magic mana cast casting school damage mage start first" }, // prettier-ignore
   { name: "Enchantments", href: enchantmentsPath, kind: "List of items", words: "enchantment enchanted enchant enchanting" }, // prettier-ignore
   { name: "Factions", href: "/factions", kind: "List of factions", words: "faction reputation standing guild" }, // prettier-ignore
+  { name: "Words", href: "/words", kind: "List of words", words: "word language languages dictionary glossary translation translate meaning lore karu" }, // prettier-ignore
   { name: "Map", href: "/map", kind: "Map", words: "world maps" },
   { name: "Achievements", href: "/achievements", kind: "List of achievements", words: "achievement trophy trophies" }, // prettier-ignore
   { name: "About", href: aboutPath, kind: "About this site", words: "contact mistake error bug report kofi donate support discord" }, // prettier-ignore
@@ -111,13 +113,13 @@ export const questList = {
   name: "Quests",
   href: "/quests",
   kind: "List of quests",
-  words: "quest mission",
+  words: "quest mission main story",
 } as const satisfies Listed;
 
 /** By what someone does for a player. */
 export const serviceWords = {
   heal: "heal healer healing health cure",
-  bed: "bed bedroll sleep sleeping inn",
+  bed: "bed bedroll sleep sleeping inn rent room",
   repair: "repair fix blacksmith smith",
 } as const;
 
@@ -144,6 +146,7 @@ export const restWords = "camp camping bedroll sleep rest wait";
 export const fullWords: Readonly<Record<string, string>> = {
   "/places/akaga": "harbor harbour port dock docks",
   "/creatures/giant-creature": "tentacle tentacles octopus kraken",
+  "/people/kiyasodan-osoga": "buy player house home housing",
 };
 
 /** By the address of a page or of a part of it. The tests stop when the Demo has one of them no more. */

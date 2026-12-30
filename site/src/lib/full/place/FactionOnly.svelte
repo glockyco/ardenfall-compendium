@@ -1,19 +1,19 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
   import { described, game, titled } from "#lib/build.ts";
-  import { ruleLink } from "../statlinks.ts";
   import ChangeRows from "../ChangeRows.svelte";
   import type { OneFaction } from "../onefaction.server.ts";
   import ListRow from "../ListRow.svelte";
   import Members from "../Members.svelte";
   import Opening from "../Opening.svelte";
-  import Pieces from "../Pieces.svelte";
+  import OpinionShares from "../OpinionShares.svelte";
   import Page from "../Page.svelte";
   import Part from "../Part.svelte";
   import Rows from "../Rows.svelte";
   import Scene from "../Scene.svelte";
   import Standings from "../Standings.svelte";
   import Title from "../Title.svelte";
+  import WornSets from "../WornSets.svelte";
 
   /** The page of all factions where there is only one: what its people think of a player, and what changes that. */
   const { data }: { data: OneFaction } = $props();
@@ -52,21 +52,13 @@
     {#if data.reach}<p class="reach">{data.reach}</p>{/if}
   </Part>
   {#snippet side()}
-    <Part id="people" title="Personal relationships">
-      <p>
-        <Pieces
-          pieces={[
-            {
-              text: "Merchants also charge less if they like you personally. What someone thinks of you depends on your Charisma, your clothes and how you have treated them. A ",
-            },
-            ruleLink("crime", "bounty"),
-            {
-              text: " doesn't change your reputation, but the people who see it will like you less.",
-            },
-          ]}
-        />
-      </p>
-      <ChangeRows changes={data.clothes} />
+    <Part id="people" title="People's opinion of you">
+      <OpinionShares shares={data.opinions.shares} />
+      {#if data.opinions.sets.length > 0}
+        <Part id="clothes" title="Clothes" level="h3">
+          <WornSets sets={data.opinions.sets} />
+        </Part>
+      {/if}
     </Part>
   {/snippet}
   {#snippet below()}<Members members={data.members} />{/snippet}
@@ -78,8 +70,5 @@
   }
   .reach {
     margin-block: var(--space-3);
-  }
-  p + :global(div) {
-    margin-top: var(--space-3);
   }
 </style>

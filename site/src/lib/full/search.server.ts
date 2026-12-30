@@ -22,7 +22,7 @@ import {
   questUrl,
   words,
 } from "./documents.server.ts";
-import { pageNamed, wordId } from "./factions.server.ts";
+import { pageNamed, wordsPath, wordUrl } from "./glossary.server.ts";
 import { enchantmentsPath } from "./enchantments.ts";
 import { doneBy, enchantments } from "./enchantments.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
@@ -47,7 +47,15 @@ import { questLook } from "./questlinks.server.ts";
 import { guideOf, type WayPart, type WayText } from "./questguides.server.ts";
 import { ruleWords } from "../guide/rulewords.ts";
 import { rulesPage } from "./rulespage.server.ts";
-import { asking, type Entry, type Other, type SearchIndex, small, wordsOf } from "./search.ts";
+import {
+  asking,
+  common,
+  type Entry,
+  type Other,
+  type SearchIndex,
+  small,
+  wordsOf,
+} from "./search.ts";
 import {
   described,
   early,
@@ -73,14 +81,17 @@ const seenOn = ({ carries, sells }: PersonDocument) =>
     ...(sells.length > 0 ? ["merchant"] : []),
   );
 
-/** Words that stand in every text. Nobody looks for what a page says by one of them. */
-const common = new Set("about again also and are back because but don each else even every from has have here how into isn its more most not one only other out over than that the their them then there they this too two until was what when who will with you your yourself".split(" ")); // prettier-ignore
 /** The words of a text that a search can look for, each once. */
 const toldIn = (...texts: string[]) =>
   [...new Set(texts.flatMap(wordsOf))]
     .filter((word) => /^[a-z]{3,}$/.test(word))
     .filter((word) => !small.has(word) && !asking.has(word) && !common.has(word))
     .join(" ");
+/** The words of a book or letter, if it is one. */
+const readIn = (versions: ItemDocument["versions"]): [] | [string] => {
+  const read = toldIn(...versions.flatMap(({ facts }) => facts.book?.pages ?? []));
+  return read === "" ? [] : [read];
+};
 const inAll = (all: readonly (readonly Piece[])[]) => all.map(textOf).join(" ");
 
 type Quest = Parameters<typeof guideOf>[0] & { name: string; steps: readonly { title: string }[] };
@@ -207,6 +218,7 @@ export function searchIndex(): SearchIndex {
       "",
       "",
       effortOf(item),
+      ...readIn(versions),
     ]);
   }
   for (const place of placeDocuments.values()) {
@@ -263,7 +275,7 @@ export function searchIndex(): SearchIndex {
         someone.places.find(({ forms }) => forms.some((label) => someone.forms.some((form) => form.label === label && form.name === other)))?.place.name ?? where, // prettier-ignore
       ]),
       "",
-      someone.kind === "creature" ? attacksIn(someone) : seenOn(someone),
+      someone.kind === "creature" ? attacksIn(someone) : `${seenOn(someone)} ${toldIn(...all)}`,
     ]);
   }
   for (const quest of quests.values()) {
@@ -294,6 +306,9 @@ export function searchIndex(): SearchIndex {
       icon ? at(icons, iconUrl(icon)) : -1,
       unconfirmed ? "Unconfirmed" : (skill ?? ""),
       [],
+      "",
+      "",
+      Number(Boolean(unconfirmed)),
     ]);
   for (const { address, name, icon, description, rewards } of creation.traits)
     entries.push([
@@ -360,21 +375,21 @@ export function searchIndex(): SearchIndex {
   }
   /** Whoever types the whole name of one that gives an ending away has it already or read of it. */
   const secrets = achievements.filter(({ isSecret }) => isSecret).map(({ name, address }): Other => [name, address, "", "", "", "outcome"]); // prettier-ignore
-  /** Every enchantment by its name, with what it does. */
-  const each = enchantments.map((one): Other => [one.name, one.id, doneBy(one), "enchantment"]);
+  /** Every enchantment by its name and by the word in the names of its items, with what it does. */
+  const each = enchantments.map((one): Other => [one.name, one.id, doneBy(one), `enchantment ${one.called ?? ""}`.trim()]); // prettier-ignore
   // The Demo has nobody who takes a player elsewhere or trains one.
   const isServed = [...people.values()].some(({ rides, teaches }) => rides.length + teaches.length > 0); // prettier-ignore
   if (!isDemo)
     for (const { name, others, meanings } of words)
       // Whoever looks for a place or a faction wants its page.
       if (pageNamed(name) === undefined)
-        entries.push([`/factions#${wordId(name)}`, name, at(kinds, "Word"), -1, meanings[0]!, [], others.join(" ")]); // prettier-ignore
+        entries.push([wordUrl(name), name, at(kinds, "Word"), -1, meanings[0]!, [], others.join(" ")]); // prettier-ignore
   const lost = lostOf();
   const own = isDemo
     ? [early]
     : [described, ...(lost.isMostly || lost.byReply > 0 ? [losable] : [])];
-  for (const { name, href, kind, words } of [...lists, ...own])
-    if ((isServed || href !== travelList) && (achievements.length > 0 || href !== listPath)) entries.push([href, name, at(kinds, kind), -1, "", href === listPath ? secrets : href === enchantmentsPath ? each : [], words]); // prettier-ignore
+  for (const { name, href, kind, words: told } of [...lists, ...own])
+    if ((isServed || href !== travelList) && (achievements.length > 0 || href !== listPath) && (words.length > 0 || href !== wordsPath)) entries.push([href, name, at(kinds, kind), -1, "", href === listPath ? secrets : href === enchantmentsPath ? each : [], told]); // prettier-ignore
   // A list of the same name stands before the rule.
   const { topics, effects: groups } = rulesPage;
   // Each effect has an address, as the notes do.

@@ -75,10 +75,11 @@ const words: Readonly<Record<string, string>> = {
   stacking: "stack twice duration",
   reputation: "reputation faction factions standing opinion relationship guild join like",
   "first-impression": "charisma clothes disposition",
+  "bad-opinion": "fail dislike hate hated despised angry forgive refuse",
   travel: "fast travel boat ferry ride mount horse carriage transport map caravan stranger",
   "mark-recall": "teleport teleportation fast travel portal",
   controls:
-    "control keybind keybinds key keys binding bindings keyboard mouse controller gamepad button xbox deck",
+    "control keybind keybinds key keys binding bindings keyboard mouse controller gamepad button xbox steam deck",
   "third-person": "camera view first person",
   "map-markers": "marker markers mark pin waypoint note",
   "field-of-view": "fov brightness bright gamma dark settings options",

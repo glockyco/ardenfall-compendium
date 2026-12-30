@@ -224,6 +224,10 @@
     return last < 0 ? pages.length : last + 1;
   }
   const uses = $derived(item.uses);
+  /** Whoever opens the page of a book wants to read it. */
+  const isRead = $derived(
+    item.versions.some(({ book }) => book && (book.pages.length > 0 || book.pictureSha256)),
+  );
   const NONE = { notes: [], unsure: { notes: [], rows: [] }, insides: [] };
   /** The one property that all recipes use it for, so that no row has to say it. */
   const properties = $derived([...new Set(item.ingredientOf.flatMap(({ as }) => as ?? []))]);
@@ -354,8 +358,7 @@
   bind:now
   names={data.names}
   worldMap="/map?item={item.address}"
-  isMapFirst={item.versions.some(({ book }) => book && book.pages.length > 0)}
-  before={uses.isFirst ? purpose : undefined}
+  before={uses.isFirst || isRead ? purpose : undefined}
   uses={uses.rows}
   below={item.rivals || item.casters.length > 0 ? compared : undefined}
 >
@@ -364,6 +367,11 @@
       <Part title="Recipe"><Recipe recipe={facts} looks={data.looks} {learned} /></Part>
     </div>
   {/each}
+  {#if !uses.isFirst}{@render usedFor()}{/if}
+  {@render brewed()}
+</Ways>
+
+{#snippet texts()}
   {#each item.versions as { book }, at (at)}
     {#if book && (book.pages.length > 0 || book.pictureSha256)}
       {@const { pages } = book}
@@ -387,13 +395,13 @@
       </Part>
     {/if}
   {/each}
-  {#if !uses.isFirst}{@render usedFor()}{/if}
-  {@render brewed()}
-</Ways>
-
+{/snippet}
 {#snippet purpose()}
-  {@render teaches()}
-  {@render usedFor()}
+  {@render texts()}
+  {#if uses.isFirst}
+    {@render teaches()}
+    {@render usedFor()}
+  {/if}
 {/snippet}
 {#snippet compared()}
   {#each item.casters as { spell, list } (spell)}
