@@ -44,7 +44,7 @@
     position: relative;
     container-type: inline-size;
     width: calc(100% - 2 * var(--space-2));
-    margin: var(--space-5) 0 var(--space-3);
+    margin: var(--map-top, var(--space-5)) 0 var(--space-3);
     aspect-ratio: var(--shape);
   }
   /* Above the size of a phone it doesn't fill more than a screen. */
@@ -93,8 +93,11 @@
       0 0 1.25rem var(--ground-deep);
   }
   .region {
-    width: min-content;
-    padding: var(--space-2);
+    width: max-content;
+    max-width: 10rem;
+    padding: var(--space-1) var(--space-2);
+    font: var(--font-tile);
+    text-wrap: balance;
   }
   .town {
     font: var(--font-tile);

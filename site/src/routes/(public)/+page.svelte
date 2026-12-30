@@ -6,9 +6,12 @@
   import HomeQuests from "#lib/components/HomeQuests.svelte";
   import HomeWorld from "#lib/components/HomeWorld.svelte";
   import { game, isDemo } from "#lib/build.ts";
+  import { useDraft } from "#lib/components/lab/draft.svelte.ts";
+  import LabHome from "#lib/components/lab/LabHome.svelte";
   import { origin, siteName } from "#lib/site.ts";
 
   const { data } = $props();
+  const draft = useDraft();
 
   // Without a name of its own, a search engine shows the name of compendiums.org for this subdomain.
   const site = {
@@ -32,13 +35,15 @@
   path="/"
 />
 
-<HomeHero />
-<div class="home">
-  <div class="quests"><HomeQuests givers={data.givers} /></div>
-  <div class="map"><HomeWorld world={data.world} /></div>
-  <div class="items"><HomeItems kinds={data.kinds} /></div>
-  <div class="doors"><HomeDoors doors={data.doors} /></div>
-</div>
+{#if draft.now !== "now"}<LabHome home={data.labHome} kinds={data.kinds} />{:else}
+  <HomeHero />
+  <div class="home">
+    <div class="quests"><HomeQuests givers={data.givers} /></div>
+    <div class="map"><HomeWorld world={data.world} /></div>
+    <div class="items"><HomeItems kinds={data.kinds} /></div>
+    <div class="doors"><HomeDoors doors={data.doors} /></div>
+  </div>
+{/if}
 
 <style>
   .home {

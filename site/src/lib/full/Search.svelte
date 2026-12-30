@@ -3,7 +3,8 @@
   import Icon from "./Icon.svelte";
   import KindIcon from "./KindIcon.svelte";
   import { FEW, grouped, searcher, type Result, type SearchIndex } from "./search.ts";
-  import MenuTile from "../components/MenuTile.svelte";
+  import Round from "../components/lab/Round.svelte";
+  import Wide from "../components/lab/Wide.svelte";
   import type { MenuEntry } from "../menu.ts";
   import { demoRoute, rulesRoute } from "#lib/site.ts";
 
@@ -264,8 +265,10 @@
     {#if !typed || (find && results.length === 0)}
       <nav aria-label="Parts of the site">
         <ul>
-          {#each ways as entry (entry.href)}
-            <li><MenuTile {entry} sizes="12rem" isBand onclick={() => dialog.close()} /></li>
+          {#each ways as entry, at (entry.href)}
+            <li class:wide={at >= 3}>
+              {#if at < 3}<Round {entry} />{:else}<Wide {entry} sizes="14rem" />{/if}
+            </li>
           {/each}
         </ul>
       </nav>
@@ -452,10 +455,11 @@
   }
   nav ul {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-1);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+    --round: 4.5rem;
   }
-  nav li {
+  nav .wide {
     height: 5.5rem;
   }
   @media (max-width: 48rem) {
@@ -468,6 +472,16 @@
     .open span,
     kbd {
       display: none;
+    }
+    nav ul {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    nav li {
+      grid-column: span 2;
+    }
+    nav .wide {
+      grid-column: span 3;
+      height: 5rem;
     }
     dialog {
       width: 100vw;
