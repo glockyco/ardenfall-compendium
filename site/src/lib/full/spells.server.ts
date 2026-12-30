@@ -17,9 +17,10 @@ import { whereFirst } from "./ways.server.ts";
 import { clipOf, photosOf } from "./photos.server.ts";
 import { iconUrl } from "./pictures.ts";
 import type { TipTool } from "./tips.ts";
-import type { Casts } from "./versions.ts";
+import { type Casts, columnsOf } from "./versions.ts";
 import { lookOf } from "./cast.server.ts";
 import type { Look } from "./photos.ts";
+import { and } from "./words.ts";
 import { confirmed, idOf, leftOut, rankOf } from "./sources.ts";
 import { isSameForAll } from "./needs.ts";
 import { reachOf } from "./reach.server.ts";
@@ -109,6 +110,40 @@ interface ToolPart {
   unsure: Strength[];
 }
 
+const uniqueOf = (all: readonly Casting[]) => [...new Map(all.map((each) => [each.item.name, each])).values()]; // prettier-ignore
+/** With which versions the creature that comes gets better with the skill. The table shows one version at a time. */
+function growthIn(spell: SpellDocument): string | null {
+  const summoning = uniqueOf(shownOf(spell).filter(({ summons }) => summons));
+  if (summoning.length === 0) return null;
+  const levelsOf = ({ summons }: Casting) => new Set(summons!.forms.map(({ level }) => level));
+  const fixed = summoning.filter((casting) => levelsOf(casting).size === 1);
+  const name = summoning[0]!.summons!.page?.name ?? "creature";
+  if (fixed.length === summoning.length) return `The ${name} has the same level at every skill.`;
+  const but = fixed.length > 0 ? `, but not with the ${and(fixed.map(({ item }) => item.name))}` : ""; // prettier-ignore
+  return `With a higher skill the ${name} has a higher level${but}.`;
+}
+/**
+ * Says that a weaker version lasts longer than a stronger one, where its time is all that sets it apart. It would
+ * otherwise look like a mistake of the page.
+ */
+function oddityIn(strengths: readonly (Strength & { casting: Casting })[]): string | null {
+  const known = strengths.filter(({ casting }) => casting.unconfirmed === null);
+  const odd = [...Map.groupBy(known, ({ casting }) => toolOf(casting).id).values()].flatMap(
+    (own) => {
+      const sorted = own.toSorted(
+        (a, b) => STRENGTHS.indexOf(a.short) - STRENGTHS.indexOf(b.short),
+      );
+      const all = columnsOf(sorted, () => ({ times: 1, plus: 0 })) ?? [];
+      if (all.some((measures) => measures.length !== 1 || measures[0]!.label !== "Duration"))
+        return [];
+      const times = all.map(([time]) => Number.parseFloat(time!.value));
+      return sorted.filter((_, at) => times.slice(at + 1).some((time) => time < times[at]!));
+    },
+  );
+  const [first] = odd;
+  return first ? `The ${first.name} really lasts longer than the stronger versions.` : null;
+}
+
 export function spellAt(address: string) {
   const spell = spells.get(address);
   if (!spell) throw new Error(`there is no spell "${address}"`);
@@ -188,7 +223,7 @@ export function spellAt(address: string) {
     name: titleOf(spell),
     skill,
     school: `/spells#${schoolId(skill)}`,
-    strength: spell.strength,
+    notes: [growthIn(spell), spell.strength, oddityIn(strengths)].flatMap((note) => note ?? []),
     /** The others of the same magic that a player can get. */
     others: others(spell),
     icon: iconOfSpell(spell),

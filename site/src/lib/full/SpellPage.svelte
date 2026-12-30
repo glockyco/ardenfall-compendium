@@ -196,6 +196,7 @@
       </p>
     {/each}
     {#if data.reach}<p><Pieces pieces={data.reach} /></p>{/if}
+    {#if data.notes.length > 0}<p class="note">{data.notes.join(" ")}</p>{/if}
   </Opening>
 </Banner>
 
@@ -208,19 +209,10 @@
   worldMap="/map?item={open.item}"
   title={only ? `Where to get the ${only.name}` : undefined}
   below={data.others.length > 0 ? others : undefined}
->
-  {#if data.strength}
-    <p class="note">
-      <Pieces pieces={[{ text: data.strength }]} />
-      <a href="/character">Attributes and skills</a>
-    </p>
-  {/if}
-</Ways>
+/>
 
 <style>
   .note {
-    margin-top: var(--space-3);
-    color: var(--ink-soft);
-    font-size: var(--text-small);
+    font-size: var(--text);
   }
 </style>

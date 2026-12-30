@@ -91,7 +91,7 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
         skill: shownText(rows.stat.get(spell.skill?.id ?? "")?.name ?? null),
         // Some spells are marked as illegal, but the game never shows it, and `CastSpellAIMessage`, which would
         // tell a witness, is never sent.
-        strength: strengthOf(context, all),
+        strength: strengthOf(context, all, spell),
         castings: all,
         // What is known of one that has a source tells more than that another has none.
         unconfirmed: isProven
@@ -102,12 +102,17 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
     .sort((a, b) => a.address.localeCompare(b.address, "en"));
 }
 
-/** What its time means and how healthy a summoned creature is. Null for a spell that summons nobody. */
+/** What raises a dead body. It gets the same timer as a summoned creature. */
+const RAISES = new Set(["RaiseDeadSpellEffect", "RaiseDeadAOESpellEffect"]);
+/** What its time means and how healthy a summoned creature is. Null for a spell without a creature. */
 function strengthOf(
   { loaded }: PublishedItems["context"],
   castings: readonly Casting[],
+  { casts }: Spell,
 ): string | null {
   const sentences: string[] = [];
+  if (casts.some(({ action: { gameClass } }) => RAISES.has(gameClass)))
+    sentences.push(summonTime(loaded));
   if (castings.some(({ summons }) => summons !== null)) {
     const { summonedHealth } = loaded.rules.strength;
     sentences.push(summonTime(loaded));
