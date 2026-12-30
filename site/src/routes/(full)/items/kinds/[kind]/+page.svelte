@@ -23,7 +23,7 @@
     label="Kinds of items"
     chips={data.kinds.map((kind) => ({
       href: listUrl(kind),
-      title: kind.title,
+      title: kind.short,
       isCurrent: kind.id === data.id,
     }))}
   />

@@ -34,3 +34,7 @@ export function sampleOf(kind: Kind): { item: ItemDocument; picture: Photo } | u
         a.item.name.localeCompare(b.item.name, "en"),
     )[0];
 }
+
+/** The picture of a kind, the same in the menu, on home and on Items: the thing chosen for it, or else a typical one. */
+export const kindPicture = (kind: Kind): Photo | undefined =>
+  photosOf("menu", kind.id).cutout ?? photosOf("kind", kind.id).cutout ?? sampleOf(kind)?.picture;

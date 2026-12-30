@@ -19,7 +19,7 @@ Ardenfall is released on 25 January 2027. By then, the site of the full game sho
 - [ ] Search the text of books too, so that a player who remembers a sentence can find the book.
 - [ ] Rewrite unfinished sentences such as "Once you talk to Outlaw Guard Yorish in the quest "Disenchanted"." They are on about 80 pages.
 - [ ] Make it faster to find something in the long lists on a phone. The list of spells is about 12 screens long, and the list of weapons about 10.
-- [ ] Use the same names and pictures for the kinds of items everywhere. Home says "Magic items", but the page Items says "Slates, scrolls and staves".
+- [x] Use the same names and pictures for the kinds of items everywhere. Home said "Magic items", but the page Items said "Slates, scrolls and staves".
 - [ ] Link reputation with Bisawa to the faction. In "Between a rock and a hard place", it leads to the village.
 - [ ] Read the reports of the simulated players again (`spikes/audit/ea-1229` and `spikes/audit/ea-1230`), and add every problem that still exists to this list.
 - [ ] Try the tooltips with a screen reader and in the browser of the Steam overlay. The steps are in [`tooltips`](../tooltips/tasks.md).
@@ -84,6 +84,13 @@ The branch `demo` keeps the live site, so `main` doesn't need any of this.
 - [ ] Look at every kind of page on a phone, a tablet and a desktop, and in Chrome, Firefox and Safari.
 - [ ] Practice the release, and also how to go back to the old site.
 - [ ] Ask for permission, then replace the Demo's site, make the repository public, and update the Steam guide and the Discord posts.
+
+## Ideas that need a concept first
+
+These are not tied to the release. The concepts come first, because both affect what we collect while we play the game.
+
+- [ ] Make the lore easy to discover. It is spread over conversations, books, descriptions of items, rumors, and posts by the studio on Discord and Steam. The concept goes to `spikes/public-site/lore`.
+- [ ] Give the pictures of the game a place of their own, where people like to browse and come back. The concept goes to `spikes/public-site/gallery`.
 
 ## Not planned
 

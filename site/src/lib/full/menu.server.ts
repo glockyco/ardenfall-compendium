@@ -9,7 +9,7 @@ import { photosOf } from "./photos.server.ts";
 import { placePath } from "./placelinks.ts";
 import { regionsInOrder } from "./regionorder.server.ts";
 import { iconUrl } from "./pictures.ts";
-import { sampleOf } from "./samples.server.ts";
+import { kindPicture } from "./samples.server.ts";
 
 const routes = Object.keys(import.meta.glob("/src/routes/**/+page.svelte")).map((file) =>
   file.replace(/^\/src\/routes|\/\([^)]+\)|\/\+page\.svelte$/g, ""),
@@ -29,10 +29,9 @@ function painted(id: string, sun?: MenuArt["sun"], isStanding?: true): MenuArt {
   };
 }
 
-/** A kind by the thing chosen for it, else by the one that its page starts with, else by its symbol. */
+/** A kind by its picture, or else by its symbol. */
 function kindArt(kind: ReturnType<typeof kindsWith>[number]): MenuArt {
-  const cutout =
-    photosOf("menu", kind.id).cutout ?? photosOf("kind", kind.id).cutout ?? sampleOf(kind)?.picture;
+  const cutout = kindPicture(kind);
   if (cutout) return { cutout, sun: "thing" };
   const icon = [...items.values()].find((item) => item.icon && kindOf(item.type) === kind)?.icon;
   return { sun: "thing", ...(icon ? { symbol: iconUrl(icon) } : {}) };
