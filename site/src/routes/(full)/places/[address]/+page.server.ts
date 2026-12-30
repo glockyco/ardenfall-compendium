@@ -3,7 +3,7 @@ import { interiorMaps, names, placeDocuments, typeOf } from "#lib/full/documents
 import { insideOf } from "#lib/full/insides.server.ts";
 import { regionOf } from "#lib/full/regions.server.ts";
 import { factionNamed } from "#lib/full/factionlinks.server.ts";
-import { photosOf } from "#lib/full/photos.server.ts";
+import { entranceOf, photosOf } from "#lib/full/photos.server.ts";
 import {
   contentOf,
   keysTo,
@@ -64,6 +64,7 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     faction: factionNamed(name),
     unconfirmed,
     picture: photosOf("place", address).scene,
+    entrance: entranceOf(address),
     ...content,
     /** The list beside the map names every entrance, so the sentence about them stands only in search results. */
     isListed: content.lists.some(({ id, rows }) => id === "entrances" && rows.length > 0), // prettier-ignore
