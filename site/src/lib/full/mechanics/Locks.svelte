@@ -1,22 +1,27 @@
 <script lang="ts">
   import { character } from "#lib/build.ts";
   import { lockChance } from "../../../../../pipeline/src/rules/scaling.ts";
-  import type { Drawings } from "../mechanics.server.ts";
   import { valueOf } from "../character/learned.svelte.ts";
   import YourCharacter from "../character/YourCharacter.svelte";
 
-  const { data }: { data: Drawings["locks"] } = $props();
+  const { data }: { data: { levels: readonly string[]; icon: string } } = $props();
+  const { skill, attribute } = character.locks;
   const rows = $derived(
     character.locks.levels
       .filter(({ name }) => data.levels.includes(name))
       .map((level) => {
-        const { real } = lockChance(character.locks, level, valueOf(character.locks.skill), 0);
+        const { real } = lockChance(
+          character.locks,
+          level,
+          valueOf(character.locks.skill),
+          attribute === null ? 0 : valueOf(attribute),
+        );
         return { name: level.name, from: level.from.skill, chance: real };
       }),
   );
 </script>
 
-<YourCharacter stats={[character.locks.skill]} />
+<YourCharacter stats={attribute === null ? [skill] : [skill, attribute]} />
 <ul>
   {#each rows as { name, from, chance } (name)}
     {@const opened = Math.round(chance * 10)}

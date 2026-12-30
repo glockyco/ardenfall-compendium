@@ -13,9 +13,8 @@ export function pocketOf({ forms }: PersonDocument, row: CastItem): Pocket | und
     : undefined;
 }
 
-/** What a failed try costs, from the cheapest of these things to the dearest. Null while the documents don't say it. */
-export function fineFor(pockets: readonly Pocket[]): { least: number; most: number } | null {
-  if (bounties === null) return null;
+/** What a failed try costs, from the cheapest of these things to the dearest. */
+export function fineFor(pockets: readonly Pocket[]): { least: number; most: number } {
   const worth = Math.max(0, ...pockets.map(({ value }) => value));
   return { least: bounties.theftLeast, most: Math.max(bounties.theftLeast, bounties.theftTimes * worth) }; // prettier-ignore
 }

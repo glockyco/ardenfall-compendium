@@ -1,5 +1,5 @@
 import type { CharacterDocument } from "../../../pipeline/src/publish/document.ts";
-import { demoRoute, rulesRoute, siteName } from "./site.ts";
+import { demoRoute, siteName } from "./site.ts";
 
 // vite.config.ts replaces these with what the documents of the build say.
 declare const __INDEXED__: boolean;
@@ -11,8 +11,7 @@ export const isIndexed = __INDEXED__;
 /** Whether the pages are about the Demo and not about the full game. */
 export const isDemo = __DEMO__;
 
-/** The pages that tell of the Demo alone. The full site has none of them, and nothing there may link to one. */
-export const rulesPath = isDemo ? rulesRoute : undefined;
+/** The page that tells of the Demo alone. The full site doesn't have it, and nothing there may link to it. */
 export const demoPath = isDemo ? demoRoute : undefined;
 
 /** What the pages need to calculate for the reader's character, by the rules of this game. */

@@ -112,6 +112,11 @@
         "skill": 4,
         "major": 6
       }
+    },
+    {
+      "isAttribute": true,
+      "points": 1,
+      "most": null
     }
   ],
   "openings": [

@@ -136,7 +136,7 @@
 {#snippet terms()}
   <Part id="prices" title="Prices">
     {#each prices as pieces, at (at)}<p class="before"><Pieces {pieces} /></p>{/each}
-    {#if ruleUrl("money")}<p><a href={ruleUrl("money")}>Trading</a></p>{/if}
+    <p><a href={ruleUrl("money")}>Trading</a></p>
   </Part>
 {/snippet}
 

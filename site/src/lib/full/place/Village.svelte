@@ -67,12 +67,10 @@
         </div>
         <div>
           <Part level="h3" title="Pickpocketing">
-            {#if data.fine}
-              <p>
-                Crouch behind someone to pickpocket them. If you fail, you get a bounty of
-                {data.fine.least} to {data.fine.most}, depending on the value of the thing.
-              </p>
-            {/if}
+            <p>
+              Crouch behind someone to pickpocket them. If you fail, you get a bounty of
+              {data.fine.least} to {data.fine.most}, depending on the value of the thing.
+            </p>
             <SpotRows rows={pockets} {shows} />
             <YourCharacter stats={pocketStats} />
           </Part>

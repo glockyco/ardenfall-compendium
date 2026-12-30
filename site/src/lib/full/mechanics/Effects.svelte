@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { NotePicture } from "#lib/guide/topics.ts";
   import type { ShownEffects } from "../effects.server.ts";
   import Icon from "../Icon.svelte";
   import Part from "../Part.svelte";
@@ -6,31 +7,16 @@
   import Shot from "./Shot.svelte";
 
   /** The effects on the player beside those on enemies. Each has an address, so that texts and the search lead to it. */
-  const { groups }: { groups: ShownEffects } = $props();
-  const shots = [
-    {
-      name: "effects-play",
-      caption: "While you play",
-      alt: "The icons of Bubble Dew, Wet and Speed to the left of the small map",
-    },
-    {
-      name: "effects-inventory",
-      caption: "In your inventory",
-      alt: "The name, the remaining time and the description of Wet above its icon",
-    },
-    {
-      name: "effects-enemy",
-      caption: "On an enemy",
-      alt: "The icons of Frost and Bleeding below the health bar of a Hollow Horn",
-    },
-  ];
+  const { groups, shots = [] }: { groups: ShownEffects; shots?: readonly NotePicture[] } = $props();
 </script>
 
-<div class="shots">
-  {#each shots as shot (shot.name)}
-    <Shot {...shot} width={960} height={480} sizes="(max-width: 40rem) 100vw, 32rem" />
-  {/each}
-</div>
+{#if shots.length > 0}
+  <div class="shots">
+    {#each shots as shot (shot.name)}
+      <Shot {...shot} width={960} height={480} sizes="(max-width: 40rem) 100vw, 32rem" />
+    {/each}
+  </div>
+{/if}
 <div class="groups">
   {#each groups as { id: group, title, effects } (group)}
     <Part id={group} {title} level="h3">

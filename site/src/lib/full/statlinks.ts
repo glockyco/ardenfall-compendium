@@ -1,5 +1,6 @@
 import { getContext, onDestroy, setContext } from "svelte";
-import { character, rulesPath } from "#lib/build.ts";
+import { character } from "#lib/build.ts";
+import { rulesRoute } from "#lib/site.ts";
 import type { Named, Piece } from "./links.ts";
 
 const names = character.stats.map(({ name }) => name).toSorted((a, b) => b.length - a.length);
@@ -7,18 +8,12 @@ const hrefs = new Map(character.stats.map(({ name, address }) => [name, `/charac
 /** Whether a label is nothing but the name of an attribute or a skill. */
 export const isStat = (label: string) => hrefs.has(label);
 
-/** A part of the page about the rules by its id. Undefined where the site has no such page. */
-export const ruleUrl = (id: string): string | undefined => rulesPath && `${rulesPath}#${id}`;
-/** A text that leads there, or only the text. */
-export function ruleLink(text: string, id: string): Piece {
-  const href = ruleUrl(id);
-  return href ? { text, href } : { text };
-}
+/** A part of the page about the rules by its id. */
+export const ruleUrl = (id: string): string => `${rulesRoute}#${id}`;
+/** A text that leads there. */
+export const ruleLink = (text: string, id: string): Piece => ({ text, href: ruleUrl(id) });
 /** A name that leads there wherever a text says it. */
-export function ruleNamed(name: string, id: string): Named[] {
-  const href = ruleUrl(id);
-  return href ? [{ name, href }] : [];
-}
+export const ruleNamed = (name: string, id: string): Named => ({ name, href: ruleUrl(id) });
 
 /** The topic of the rules behind a skill, by its id, with the words that lead there. */
 export const skillRules: Readonly<Record<string, readonly [topic: string, text: string]>> = {
@@ -39,7 +34,7 @@ export const skillRules: Readonly<Record<string, readonly [topic: string, text: 
 };
 
 /** Where a player reads how to open a lock. */
-export const locksPath = ruleUrl("lockpicking") ?? `/character/${character.stats.find(({ id }) => id === character.locks.skill)!.address}#locks`; // prettier-ignore
+export const locksPath = ruleUrl("lockpicking");
 /** The words for a lock that a text can hold, with the page that explains them. */
 export const lockNamed = (level: string): Named[] =>
   [`lockpick (${level})`, `lockpick: ${level}`, `Lockpick: ${level}`].map((name) => ({

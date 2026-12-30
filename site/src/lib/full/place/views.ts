@@ -27,7 +27,7 @@ export interface VillageData extends PlaceData {
   houses: PlaceRow[];
   pockets: PocketRow[];
   /** The bounty for a failed try. */
-  fine: { least: number; most: number } | null;
+  fine: { least: number; most: number };
   worn: PlaceRow[];
   /** What a thief has to know here. */
   theft: string | undefined;

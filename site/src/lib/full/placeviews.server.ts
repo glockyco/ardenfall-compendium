@@ -473,7 +473,7 @@ export function housesIn(place: PlaceDocument): PlaceRow[] {
 /** What people of a place carry that is worth a crime, by whether a player can pickpocket it. */
 export function carriedIn(place: PlaceDocument): {
   pockets: PocketRow[];
-  fine: { least: number; most: number } | null;
+  fine: { least: number; most: number };
   worn: PlaceRow[];
 } {
   const rows = stashesIn(place.address)

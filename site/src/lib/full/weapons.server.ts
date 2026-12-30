@@ -32,8 +32,7 @@ export function detailsOf(address: string, { details }: Pick<Facts, "details">):
 /** What sets the kind of a weapon apart, for its page. */
 export function fightingWith(address: string): Piece[] | null {
   const kind = kindOf(address);
-  const href = kind && ruleUrl(kind.part);
-  return kind && href ? [{ text: kind.name, href }, { text: `: ${kind.brief}` }] : null;
+  return kind ? [{ text: kind.name, href: ruleUrl(kind.part) }, { text: `: ${kind.brief}` }] : null;
 }
 
 const detail = (address: string, label: string): string => {
@@ -57,7 +56,7 @@ const stealthOf = () => {
   const factors = new Set(melee.map((address) => detail(address, "Stealth attack")));
   const [factor, ...others] = factors;
   if (!factor || others.length > 0) throw new Error("the page has one factor for all attacks from hiding, and they differ"); // prettier-ignore
-  return factor.replace(/ .*/, "");
+  return factor.replace(/x .*/, "");
 };
 
 export function weaponNotes() {

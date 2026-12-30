@@ -9,6 +9,7 @@ import type {
   CreationDocument,
   ItemDocument,
   RecipeFacts,
+  RulesDocument,
   Source,
   StateDocument,
 } from "./document.ts";
@@ -29,6 +30,7 @@ import {
   PLACE_FIELDS,
   QUEST_FIELDS,
   ROUTE_FIELDS,
+  RULES_FIELDS,
   type Shape,
   SPELL_FIELDS,
   STANDINGS_FIELDS,
@@ -122,8 +124,7 @@ export interface RuleDocuments {
   readonly creation: CreationDocument;
   readonly character: CharacterDocument;
   readonly effects: readonly StateDocument[];
-  /** Null for a game whose rules no page tells. */
-  readonly basics: BasicsDocument | null;
+  readonly basics: BasicsDocument | RulesDocument;
 }
 
 /** Why the documents about the rules must not be written. */
@@ -138,7 +139,7 @@ export function rulesRefusals(
   reader.read(creation, CREATION_FIELDS, "creation");
   reader.read(character, CHARACTER_FIELDS, "character");
   for (const effect of effects) reader.read(effect, STATE_FIELDS, `effects ${effect.name}`);
-  if (basics !== null) reader.read(basics, BASICS_FIELDS, "basics");
+  reader.read(basics, "growth" in basics ? RULES_FIELDS : BASICS_FIELDS, "basics");
   return [...problems];
 }
 

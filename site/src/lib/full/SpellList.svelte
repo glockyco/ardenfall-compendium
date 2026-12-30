@@ -116,7 +116,7 @@
   </More>
   <p>
     <a href={listUrl(kindOf("Slate"))}>All slates, scrolls and staves</a>
-    {#if ruleUrl("spells")}<a href={ruleUrl("spells")}>How spells work</a>{/if}
+    <a href={ruleUrl("spells")}>How spells work</a>
   </p>
   {#if stats.length > 0}<YourCharacter {stats} />{/if}
   {#each schools as { id, title, sure, unsure } (id)}

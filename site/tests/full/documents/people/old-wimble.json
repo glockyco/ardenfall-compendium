@@ -162,7 +162,13 @@
       "quest": "The Missing Teapot"
     }
   ],
-  "teaches": [],
+  "teaches": [
+    {
+      "skill": "Marksman",
+      "price": 3,
+      "conditions": []
+    }
+  ],
   "services": [
     {
       "kind": "heal",
@@ -175,6 +181,20 @@
           }
         ]
       },
+      "from": null,
+      "upTo": null
+    },
+    {
+      "kind": "bed",
+      "price": 6,
+      "free": null,
+      "from": null,
+      "upTo": null
+    },
+    {
+      "kind": "repair",
+      "price": 2,
+      "free": null,
       "from": null,
       "upTo": null
     }

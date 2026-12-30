@@ -6,7 +6,7 @@
   import { FEW, searcher, type Result, type SearchIndex } from "./search.ts";
   import { questList } from "./searchlists.ts";
   import { demoPath } from "#lib/build.ts";
-  import { demoPages } from "#lib/site.ts";
+  import { demoRoute, rulesRoute } from "#lib/site.ts";
 
   let dialog: HTMLDialogElement;
   let list = $state<HTMLElement>();
@@ -19,7 +19,7 @@
   let ways = $state.raw<{ name: string; href: string }[]>([]);
   /** The mark of a result without a drawing, by the word that says what it is. */
   const markOf = ({ url, kind }: Result) =>
-    demoPages.some((page) => url?.startsWith(page))
+    [rulesRoute, demoRoute].some((page) => url?.startsWith(page))
       ? "quests"
       : ({
           Person: "people",

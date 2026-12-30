@@ -1,4 +1,5 @@
-import { demoPath, rulesPath } from "../build.ts";
+import { demoPath } from "../build.ts";
+import { rulesRoute } from "../site.ts";
 import type { MenuArt, MenuEntry, MenuParts } from "../menu.ts";
 import { picture } from "../pictures.ts";
 import { achievements, listPath, shownMedals } from "./achievementlinks.server.ts";
@@ -55,9 +56,11 @@ export function menuParts(): MenuParts {
       href: "/spells",
       art: { ...painted("spells"), tone: "#1d2c4d" },
     },
-    ...(rulesPath
-      ? [{ name: "Game Mechanics", href: rulesPath, art: { ...painted("rules"), tone: "#17423f" } }]
-      : []),
+    {
+      name: "Game Mechanics",
+      href: rulesRoute,
+      art: { ...painted("rules"), tone: "#17423f" },
+    },
   ];
   const first: MenuEntry[] = [
     ...(demoPath ? [{ name: "Demo guide", href: demoPath, art: painted("demo-guide") }] : []),

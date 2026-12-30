@@ -1,9 +1,23 @@
 <script lang="ts">
-  import type { Drawings } from "../mechanics.server.ts";
+  import type { Piece } from "../links.ts";
   import Pieces from "../Pieces.svelte";
   import Shot from "./Shot.svelte";
 
-  const { data }: { data: Drawings["bounty"] } = $props();
+  interface Props {
+    data: {
+      lock: number;
+      assault: number;
+      theftTimes: number;
+      kill: number;
+      stopAt: number;
+      bountyForDay: number;
+      below: readonly Piece[];
+      /** What happens to someone who neither pays nor goes to jail. */
+      refused: string;
+    };
+    shots?: readonly { name: string; alt: string }[];
+  }
+  const { data, shots = [] }: Props = $props();
   const crimes = $derived([
     { at: data.lock, name: "Picking someone's lock, each try", value: `${data.lock}` },
     { at: data.assault, name: "Hurting someone", value: `${data.assault}` },
@@ -13,22 +27,13 @@
   const line = $derived(data.stopAt / data.kill);
 </script>
 
-<div class="shots">
-  <Shot
-    name="crime-steal"
-    alt="&quot;Steal&quot; is written in red below a potion on a merchant's table"
-    width={1000}
-    height={800}
-    sizes="(max-width: 40rem) 100vw, 24rem"
-  />
-  <Shot
-    name="crime-pickpocket"
-    alt="&quot;Take Selected Item&quot; and &quot;Pickpocket&quot; are written in red below Iago the Old"
-    width={1000}
-    height={800}
-    sizes="(max-width: 40rem) 100vw, 24rem"
-  />
-</div>
+{#if shots.length > 0}
+  <div class="shots">
+    {#each shots as shot (shot.name)}
+      <Shot {...shot} width={1000} height={800} sizes="(max-width: 40rem) 100vw, 24rem" />
+    {/each}
+  </div>
+{/if}
 <ul class="crimes">
   {#each crimes as { name, value } (name)}
     <li><strong>{value}</strong> {name}</li>
@@ -60,7 +65,7 @@
       </div>
       <div>
         <dt>Fight or run</dt>
-        <dd>The guards attack you on sight for a day.</dd>
+        <dd>{data.refused}</dd>
       </div>
     </dl>
   </li>

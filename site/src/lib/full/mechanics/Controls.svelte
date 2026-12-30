@@ -1,6 +1,11 @@
 <script lang="ts">
-  import { keys } from "#lib/guide/mechanics.ts";
   import Table from "../Table.svelte";
+
+  interface Keys {
+    title: string;
+    rows: [does: string, keyboard: string, controller: string | null][];
+  }
+  const { keys }: { keys: readonly Keys[] } = $props();
 </script>
 
 <Table

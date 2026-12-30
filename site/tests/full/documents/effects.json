@@ -1,1 +1,114 @@
-[]
+[
+  {
+    "name": "Bleeding",
+    "icon": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tint": "#7ae9c7ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Blind",
+    "icon": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tint": "#7ae9c7ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Bubble Dew",
+    "icon": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tint": "#7ae9c7ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Dirty",
+    "icon": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tint": "#7ae9c7ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Exhausted",
+    "icon": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tint": "#7ae9c7ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Fire",
+    "icon": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tint": "#7ae9c7ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Frost",
+    "icon": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tint": "#7ae9c7ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Overburdened",
+    "icon": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tint": "#7ae9c7ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Poison",
+    "icon": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tint": "#7ae9c7ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Shock",
+    "icon": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tint": "#7ae9c7ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Stun",
+    "icon": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tint": "#7ae9c7ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Weakened",
+    "icon": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tint": "#7ae9c7ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Well Rested",
+    "icon": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tint": "#7ae9c7ff"
+    },
+    "ends": []
+  },
+  {
+    "name": "Wet",
+    "icon": {
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tint": "#7ae9c7ff"
+    },
+    "ends": []
+  }
+]

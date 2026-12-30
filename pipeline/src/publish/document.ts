@@ -11,7 +11,7 @@ import type {
   Pockets,
   Scale,
 } from "../rules/scaling.ts";
-import type { Blocking, Icon } from "../../../contract/generated/snapshot.ts";
+import type { Blocking, Craft, Icon } from "../../../contract/generated/snapshot.ts";
 
 // The documents that the site renders. Every string is worded for players here, in the pipeline, so the
 // site only lays it out. A value that an item lacks is null, and a list that has nothing is empty.
@@ -1535,17 +1535,10 @@ export interface WornStanding {
   readonly amount: number;
 }
 
-/** The numbers on the page about the rules of the Demo. Shares are percentages. */
-export interface BasicsDocument {
+/** The numbers of the rules that both games have. Shares are percentages. */
+interface SharedRules {
   /** How many times the damage a headshot does. */
   readonly headshot: number;
-  /** What is left of some hits with this much armor. */
-  readonly armor: {
-    readonly rating: number;
-    /** What gets through any armor. */
-    readonly least: number;
-    readonly hits: readonly { readonly hit: number; readonly left: number }[];
-  };
   readonly bounties: {
     /** How many times the value of a stolen thing. */
     readonly theftTimes: number;
@@ -1559,27 +1552,12 @@ export interface BasicsDocument {
     /** How much bounty costs a day in jail. */
     readonly bountyForDay: number;
   };
-  /** What is left of a number for a new character, a trained one and the best. */
-  readonly strengths: readonly {
-    readonly attribute: number;
-    readonly skill: number;
-    readonly melee: number;
-    readonly thrown: number;
-    readonly bow: number;
-    readonly armor: number;
-    readonly potion: number;
-    readonly spell: number;
-  }[];
-  /** After how many days a merchant has money again. */
-  readonly merchantDays: number;
   /** With this Alchemy a potion does what its text says. */
   readonly fullAlchemy: number;
   readonly belowSkill: { readonly item: number; readonly enchantments: number };
   readonly broken: { readonly item: number; readonly enchantments: number };
   /** The XP that each level needs for the next one. */
   readonly levels: readonly { readonly level: number; readonly xp: number }[];
-  /** At level 1. */
-  readonly carries: readonly { readonly endurance: number; readonly weight: number }[];
   /** What moving costs. The speeds are in percent of the one without a key. */
   readonly moving: {
     readonly runSpeed: number;
@@ -1602,6 +1580,148 @@ export interface BasicsDocument {
       /** The health that a second without breath costs. */
       readonly damage: number;
     };
+  };
+}
+
+/** The numbers on the page about the rules of the Demo. */
+export interface BasicsDocument extends SharedRules {
+  /** What is left of some hits with this much armor. */
+  readonly armor: {
+    readonly rating: number;
+    /** What gets through any armor. */
+    readonly least: number;
+    readonly hits: readonly { readonly hit: number; readonly left: number }[];
+  };
+  /** What is left of a number for a new character, a trained one and the best. */
+  readonly strengths: readonly {
+    readonly attribute: number;
+    readonly skill: number;
+    readonly melee: number;
+    readonly thrown: number;
+    readonly bow: number;
+    readonly armor: number;
+    readonly potion: number;
+    readonly spell: number;
+  }[];
+  /** After how many days a merchant has money again. */
+  readonly merchantDays: number;
+  /** At level 1. */
+  readonly carries: readonly { readonly endurance: number; readonly weight: number }[];
+}
+
+/** The numbers and names on the page about the rules of the full game. Shares and speeds are in percent. */
+export interface RulesDocument extends SharedRules {
+  readonly saving: {
+    /** The minutes between two automatic saves. */
+    readonly minutes: number;
+    /** How many saves of one kind stay. */
+    readonly kept: number;
+    /** With an enemy so near, in meters, a player can neither save by key nor rest. */
+    readonly enemies: number;
+  };
+  readonly difficulties: readonly {
+    readonly name: string;
+    /** What is left of the damage that a player does and takes. */
+    readonly dealt: number;
+    readonly taken: number;
+  }[];
+  readonly resting: {
+    /** What heals a player who waits. */
+    readonly supplies: Link;
+    /** A day of the game in minutes. */
+    readonly day: number;
+    /** What a night in a rented bed adds to each gain of XP, and for how many minutes. */
+    readonly rested: { readonly xp: number; readonly minutes: number };
+  };
+  readonly growth: {
+    readonly lastLevel: number;
+    /** The most points of an attribute for a new character, and later. */
+    readonly attribute: { readonly start: number; readonly most: number };
+    /** What each major skill gets by itself on every second level. */
+    readonly majorSkill: number;
+  };
+  readonly blocking: {
+    /** What is left of the damage of a blocked hit. */
+    readonly damage: number;
+    /** A block counts as a parry when it begins so many seconds before the hit. */
+    readonly parrySeconds: number;
+    readonly parryStuns: number;
+    /** So many levels above the player, an attacker is parried only with this chance. */
+    readonly above: number;
+    readonly chance: number;
+  };
+  readonly stagger: {
+    /** The share of the health of an enemy that hits have to take. */
+    readonly health: number;
+    readonly seconds: number;
+  };
+  readonly armor: {
+    /** What gets through any armor. */
+    readonly least: number;
+    readonly ratings: readonly number[];
+    /** What is left of a hit, for each of the ratings. */
+    readonly hits: readonly { readonly hit: number; readonly left: readonly number[] }[];
+  };
+  /** The kinds of melee weapons. Multiples of the damage stand as they are, such as 1.5. */
+  readonly weapons: readonly {
+    readonly name: string;
+    readonly heavy: number;
+    readonly critical: { readonly chance: number; readonly times: number };
+    readonly stealth: number;
+    readonly bleeds: number;
+    readonly stuns: number;
+    readonly stamina: { readonly attack: number; readonly heavy: number; readonly block: number };
+    /** While a player holds the button for a heavy attack. */
+    readonly chargeSpeed: number;
+  }[];
+  readonly running: {
+    /** The Stamina that a second of running costs with a drawn weapon, in light and in heavy armor. */
+    readonly light: number;
+    readonly heavy: number;
+    /** The seconds until Stamina comes back, after using it and after using it up. */
+    readonly pause: number;
+    readonly emptyPause: number;
+  };
+  /** The speed of someone who carries too much. */
+  readonly overburdened: number;
+  /** How far steps can be heard, compared with those of someone upright without Stealth. */
+  readonly hearing: readonly {
+    readonly isCrouched: boolean;
+    readonly stealth: number;
+    readonly share: number;
+  }[];
+  readonly crime: {
+    /** What refusing to go to jail adds to the bounty. */
+    readonly refusal: number;
+    /** Above this, guards attack at once. */
+    readonly attackAt: number;
+    /** The places with a jail whose chest holds what the guards took. */
+    readonly keeps: readonly PlaceLink[];
+  };
+  readonly lockpick: Link;
+  readonly repair: {
+    /** What a person asks for each missing point of durability. */
+    readonly cost: number;
+    readonly kit: Link;
+    readonly uses: number;
+    /** What one use restores. */
+    readonly points: number;
+    readonly share: number;
+  };
+  /** After how many days a merchant has new goods and money again. */
+  readonly merchants: { readonly goods: number; readonly money: number };
+  readonly brewing: {
+    readonly stations: readonly {
+      readonly craft: Craft;
+      readonly name: string;
+      readonly place: PlaceLink;
+      readonly spot: Spot;
+      readonly conditions: readonly Condition[];
+    }[];
+    /** What lets a player brew or cook anywhere. */
+    readonly carried: readonly { readonly craft: Craft; readonly item: Link }[];
+    /** What a new character can already make. */
+    readonly known: readonly { readonly craft: Craft; readonly item: Link }[];
   };
 }
 

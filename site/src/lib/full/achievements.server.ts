@@ -18,10 +18,10 @@ const WHIRLPOOLS = "whirlpools";
 /** What the pipeline can't link, because it is a part of a page and no page. */
 const parts = [
   { name: "Unblock the vent", href: `${guidePath}#vent` },
-  ...ruleNamed("bounty", "bounty"),
-  ...(isDemo ? ruleNamed("whirlpool", WHIRLPOOLS) : []),
+  ruleNamed("bounty", "bounty"),
   ...(isDemo
     ? [
+        ruleNamed("whirlpool", WHIRLPOOLS),
         { name: "island northeast of Bisawa", href: `${islandsPath}#northeast` },
         { name: "island southwest of Bisawa", href: `${islandsPath}#southwest` },
         { name: "highest island in the south", href: `${islandsPath}#south` },

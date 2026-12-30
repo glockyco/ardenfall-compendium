@@ -41,6 +41,7 @@ const framed = [
     "/people/merla-thistlewick",
     "/creatures/snorfblatt",
     "/spells/glimmerbolt",
+    rulesRoute,
     "/character",
     "/character/light-weapon",
     "/places/zorbleton",
