@@ -74,13 +74,14 @@
 
 <style>
   .greeting + .greeting {
-    margin-top: var(--space-2);
+    margin-top: var(--space-3);
   }
   .soft {
     color: var(--ink-soft);
+    font: var(--font-small);
   }
-  .greeting > * + .when {
-    margin-top: var(--space-2);
+  .ask + :global(.when) {
+    margin-top: var(--space-1);
   }
   .ask {
     font: var(--font-name);

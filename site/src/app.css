@@ -313,6 +313,9 @@ a:hover {
   color: var(--ink-soft);
   font: var(--font-label);
 }
+.when:not(:first-child) {
+  margin-top: var(--space-3);
+}
 
 /* What works only with scripts keeps its room until they run. Without any it isn't there. */
 .for-scripts {

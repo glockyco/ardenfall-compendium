@@ -84,49 +84,80 @@ export function looksOff(): string[] {
   return [...faults.values()];
 }
 
+/** The space above and below the letters of a heading, and what stands above it. A space beside a picture is missing. */
+interface HeadingSpace {
+  heading: string;
+  above?: number;
+  after?: string;
+  below?: number;
+}
 /**
- * The space from the letters of each heading to the next text below it, where no picture stands between them. Lists,
- * tables and sentences bring margins of their own, and a heading once stood at six distances from what it names.
+ * The spaces around the headings of a page, from letter to letter. Lists, tables and sentences bring margins of their
+ * own, and a heading once stood at six distances from what it names.
  */
-export function headingSpaces(): { heading: string; space: number }[] {
+export function headingSpaces(): HeadingSpace[] {
+  const visible = (one: Element) => one.checkVisibility({ opacityProperty: true, visibilityProperty: true }); // prettier-ignore
+  const holdsText = (one: Element) => [...one.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.nodeValue!.trim()); // prettier-ignore
   /** The upper edge of the capitals and the line on which the letters stand. */
   const lettersOf = (one: Element) => {
     const range = document.createRange();
     range.selectNodeContents(one);
-    const boxes = [...range.getClientRects()].filter(
-      ({ width, height }) => width > 1 && height > 1,
-    );
+    const boxes = [...range.getClientRects()].filter(({ width, height }) => width > 1 && height > 1); // prettier-ignore
     if (boxes.length === 0) return undefined;
     const size = parseFloat(getComputedStyle(one).fontSize);
     const blank = (boxes[0]!.height - size * 0.66) / 2;
-    return { top: boxes[0]!.top + blank, bottom: boxes.at(-1)!.bottom - blank };
+    return { top: boxes[0]!.top + blank, bottom: Math.max(...boxes.map(({ bottom }) => bottom)) - blank }; // prettier-ignore
   };
-  const visible = (one: Element) => one.checkVisibility({ opacityProperty: true, visibilityProperty: true }); // prettier-ignore
-  return [...document.querySelectorAll("main .flow > :is(h2, h3)")]
-    .filter(visible)
+  // What is fixed to the window lies over any of it.
+  const fixed = [...document.querySelectorAll("main *")].filter((one) => getComputedStyle(one).position === "fixed"); // prettier-ignore
+  const seen = [...document.querySelectorAll("main *")]
+    .filter((one) => visible(one) && !fixed.some((other) => other.contains(one)))
+    .flatMap((one) => {
+      if (!one.matches("img, canvas, .button")) return holdsText(one) ? [{ one, bottom: lettersOf(one)?.bottom ?? 0 }] : []; // prettier-ignore
+      return [{ one, bottom: one.getBoundingClientRect().bottom }];
+    });
+  /** From the letters of the lowest thing above a part in its column. */
+  const aboveOf = (heading: Element, top: number): Partial<HeadingSpace> => {
+    const part = heading.closest("section.h2");
+    const before = part?.previousElementSibling;
+    if (heading.localName !== "h2" || !before || !visible(before)) return {};
+    const [last] = seen.filter(({ one }) => before.contains(one)).toSorted((a, b) => b.bottom - a.bottom); // prettier-ignore
+    if (!last) return {};
+    const after = `${last.one.localName} "${last.one.textContent!.trim().slice(0, 30)}"`;
+    return { above: Math.round(top - last.bottom), after };
+  };
+  /** To the letters below it, where no picture stands between them. */
+  const belowOf = (heading: Element, bottom: number): Partial<HeadingSpace> => {
+    const next = (heading.closest(".heading, .marked") ?? heading).nextElementSibling;
+    if (!next || !visible(next)) return {};
+    const from = heading.getBoundingClientRect().bottom;
+    const isDrawn = [...next.querySelectorAll("*"), next].filter(visible).some((one) => {
+      const { top, height } = one.getBoundingClientRect();
+      const painted = getComputedStyle(one, "::before");
+      return top < from + 60 && ((height > 50 && one.matches("img, svg, canvas")) || (painted.content !== "none" && (painted.backgroundColor !== "rgba(0, 0, 0, 0)" || painted.backgroundImage !== "none"))); // prettier-ignore
+    });
+    if (isDrawn) return {};
+    const tops = [next, ...next.querySelectorAll("*")]
+      .filter((one) => visible(one) && holdsText(one))
+      .flatMap((one) => lettersOf(one)?.top ?? []);
+    return tops.length > 0 ? { below: Math.round(Math.min(...tops) - bottom) } : {};
+  };
+  // The name of a place before its picture keeps to that.
+  return [
+    ...document.querySelectorAll("main .flow:not(.pictured) > :is(h2, h3, .heading, .marked)"),
+  ]
+    .map((one) => (one.matches("h2, h3") ? one : one.querySelector("h2, h3")!))
+    .filter((heading) => heading && !heading.matches(".minor") && visible(heading))
     .flatMap((heading) => {
-      const next = heading.nextElementSibling;
-      if (!next || !visible(next)) return [];
-      const from = heading.getBoundingClientRect().bottom;
-      const isDrawn = [...next.querySelectorAll("*"), next].filter(visible).some((one) => {
-        const { top, height } = one.getBoundingClientRect();
-        const painted = getComputedStyle(one, "::before");
-        return top < from + 60 && ((height > 50 && one.matches("img, svg, canvas")) || (painted.content !== "none" && (painted.backgroundColor !== "rgba(0, 0, 0, 0)" || painted.backgroundImage !== "none"))); // prettier-ignore
-      });
-      if (isDrawn) return [];
-      const texts = [next, ...next.querySelectorAll("*")].filter(
-        (one) => visible(one) && [...one.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.nodeValue!.trim()), // prettier-ignore
-      );
-      const tops = texts.flatMap((one) => lettersOf(one)?.top ?? []);
       const own = lettersOf(heading);
-      return own && tops.length > 0
-        ? [
-            {
-              heading: heading.textContent!.trim(),
-              space: Math.round(Math.min(...tops) - own.bottom),
-            },
-          ]
-        : [];
+      if (!own) return [];
+      return [
+        {
+          heading: heading.textContent!.trim(),
+          ...aboveOf(heading, own.top),
+          ...belowOf(heading, own.bottom),
+        },
+      ];
     });
 }
 

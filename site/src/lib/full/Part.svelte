@@ -61,7 +61,7 @@
   <!-- The address leads to the part. A browser would look for a held heading where it is held. -->
   <section
     class="h2 held flow"
-    class:long={title.length > 24}
+    class:long={title.length > (own.art ? 18 : 24)}
     class:pictured={picture}
     id={name}
     aria-labelledby="{name}-heading"
@@ -374,6 +374,9 @@
   }
   /* Short parts beside a map or a long list stay in view with it, and a second held line would say something else. */
   @media (min-width: 62.01rem) {
+    :global(.split > .side) .held:not(:first-child) {
+      margin-top: var(--space-part);
+    }
     :global(.split > .side) .held > .heading {
       position: relative;
       top: 0;
