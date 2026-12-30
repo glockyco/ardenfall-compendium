@@ -77,6 +77,8 @@ test("a quest that a reader ticks stays ticked and leaves the list of what is le
   await page.getByRole("button", { name: "Hide them" }).click();
   await expect(page.getByRole("heading", { level: 3, name })).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 3 })).toHaveCount(written.length - 1);
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 3 })).toHaveCount(written.length - 1);
 });
 
 mapTest(

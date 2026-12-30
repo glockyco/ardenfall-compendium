@@ -10,12 +10,14 @@
   import ListRow from "./ListRow.svelte";
   import { tieMap } from "./maptie.svelte.ts";
   import More from "./More.svelte";
+  import MoreQuests from "./MoreQuests.svelte";
   import Page from "./Page.svelte";
   import Opening from "./Opening.svelte";
   import Part from "./Part.svelte";
   import { figureOf, viewOf } from "./photos.ts";
   import Pieces from "./Pieces.svelte";
   import type { WayGuide, WayPart } from "./questguides.server.ts";
+  import type { QuestNeighbours } from "./questlist.server.ts";
   import type { questAt } from "./quests.server.ts";
   import QuestTrack from "./QuestTrack.svelte";
   import Rows from "./Rows.svelte";
@@ -29,6 +31,7 @@
   type Data = ReturnType<typeof questAt> & {
     names: { name: string; x: number; y: number }[];
     awards: Piece[] | null;
+    near: QuestNeighbours | null;
   };
   const { data, guide }: { data: Data; guide: WayGuide } = $props();
 
@@ -196,9 +199,12 @@
   {/each}
   {@render others()}
 {/snippet}
-{#snippet many()}
-  <Groups groups={data.groups} />
-  {@render others()}
+{#snippet below()}
+  {#if count > 3}
+    <Groups groups={data.groups} />
+    {@render others()}
+  {/if}
+  {#if data.near}<MoreQuests near={data.near} />{/if}
 {/snippet}
 {#snippet rows(cards: Data["others"])}
   <Rows>
@@ -236,7 +242,7 @@
     label="Where the steps of {data.name} are"
     side={isAside ? few : undefined}
     isMapKept
-    below={count > 3 ? many : undefined}
+    {below}
   >
     <Part id="steps" title="Walkthrough">
       {#if picked}

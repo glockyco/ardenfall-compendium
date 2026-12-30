@@ -7,11 +7,11 @@ import { faceOf, isCutout, lookOf } from "./cast.server.ts";
 import { people, placeDocuments, placeTitle, quests } from "./documents.server.ts";
 import { onWorld } from "./insides.server.ts";
 import { itemUrl } from "./itemlinks.server.ts";
-import { linked, type Piece } from "./links.ts";
+import { linked, type Piece, textOf } from "./links.ts";
 import { placePath } from "./placelinks.ts";
 import { photosOf } from "./photos.server.ts";
 import { farOf, nearest } from "./regionorder.server.ts";
-import type { Look, Photo } from "./photos.ts";
+import { figureOf, type Look, type Photo } from "./photos.ts";
 import type { RowSpot } from "./rows.ts";
 import { slug } from "./marks.ts";
 import { and, atPlace } from "./words.ts";
@@ -46,6 +46,14 @@ export interface QuestRegion {
   href?: string;
   picture?: Photo;
   quests: QuestEntry[];
+}
+
+export interface QuestNeighbours {
+  region: string;
+  /** The list of all of them. */
+  href: string;
+  /** `from` says who starts it and where. */
+  quests: { name: string; href: string; look?: Look; from?: string }[];
 }
 
 const questHref = (address: string) => `/quests/${address}`;
@@ -193,6 +201,22 @@ export const questRegions = (): QuestRegion[] =>
         quests: inOrder(own),
       };
     });
+
+/** The other quests of the same region, in the order of the list. Null where there is none. */
+export function neighboursOf(address: string): QuestNeighbours | null {
+  const region = questRegions().find(({ quests }) => quests.some(({ id }) => id === address));
+  const others = region?.quests.filter(({ id }) => id !== address) ?? [];
+  if (!region || others.length === 0) return null;
+  return {
+    region: region.name,
+    href: `/quests#${region.id}`,
+    quests: others.map(({ name, href, giver, where }) => {
+      const look = figureOf("person", giver?.picture);
+      const from = [giver?.name, textOf(where)].filter(Boolean).join(" ");
+      return { name, href, ...(look ? { look } : {}), ...(from ? { from } : {}) };
+    }),
+  };
+}
 
 /** What the list says above its quests: whether most end with whoever starts them, and how many end with a reply. */
 export function lostOf() {

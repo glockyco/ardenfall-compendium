@@ -7,6 +7,7 @@
   import ListRow from "./ListRow.svelte";
   import { tieMap } from "./maptie.svelte.ts";
   import More from "./More.svelte";
+  import MoreQuests from "./MoreQuests.svelte";
   import Page from "./Page.svelte";
   import Opening from "./Opening.svelte";
   import Part from "./Part.svelte";
@@ -14,6 +15,7 @@
   import Quote from "./Quote.svelte";
   import QuestChoice from "./QuestChoice.svelte";
   import QuestSteps from "./QuestSteps.svelte";
+  import type { QuestNeighbours } from "./questlist.server.ts";
   import type { questAt } from "./quests.server.ts";
   import Rows from "./Rows.svelte";
   import Scene from "./Scene.svelte";
@@ -21,7 +23,10 @@
   import Title from "./Title.svelte";
   import { idOfLabel } from "./track.ts";
 
-  type Data = ReturnType<typeof questAt> & { names: { name: string; x: number; y: number }[] };
+  type Data = ReturnType<typeof questAt> & {
+    names: { name: string; x: number; y: number }[];
+    near: QuestNeighbours | null;
+  };
   const { data }: { data: Data } = $props();
 
   tieMap({
@@ -132,6 +137,7 @@
     </Part>
   {/if}
   {#if data.groups.length > 0}<Groups groups={data.groups} />{/if}
+  {#if data.near}<MoreQuests near={data.near} />{/if}
 {/snippet}
 
 <Scene picture={data.scene} position="50% {50 + 100 * (data.scene?.sky ?? 0)}%">

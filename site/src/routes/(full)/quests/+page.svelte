@@ -33,7 +33,18 @@
 
   tieMap({ rows: () => all });
   let ready = $state(false);
-  onMount(() => (ready = true));
+  onMount(() => {
+    const address = new URLSearchParams(location.search);
+    [isShort, isLosing] = [address.has("left"), address.has("lost")];
+    ready = true;
+  });
+  /** The address keeps what the list shows, for a reload, the way back and whoever gets the link. */
+  $effect(() => {
+    if (!ready) return;
+    const search = [...(isShort ? ["left"] : []), ...(isLosing ? ["lost"] : [])].join("&");
+    if (search !== location.search.slice(1))
+      history.replaceState(history.state, "", location.pathname + (search && `?${search}`) + location.hash); // prettier-ignore
+  });
 </script>
 
 <Head
