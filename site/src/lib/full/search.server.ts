@@ -4,6 +4,7 @@ import type {
   PersonDocument,
   PlaceDocument,
 } from "../../../../pipeline/src/publish/document.ts";
+import { lostOf } from "./questlist.server.ts";
 import { achievements, listPath } from "./achievementlinks.server.ts";
 import { castUrl, lookOf } from "./cast.server.ts";
 import {
@@ -368,7 +369,11 @@ export function searchIndex(): SearchIndex {
       // Whoever looks for a place or a faction wants its page.
       if (pageNamed(name) === undefined)
         entries.push([`/factions#${wordId(name)}`, name, at(kinds, "Word"), -1, meanings[0]!, [], others.join(" ")]); // prettier-ignore
-  for (const { name, href, kind, words } of [...lists, ...(isDemo ? [early] : [described, losable])])
+  const lost = lostOf();
+  const own = isDemo
+    ? [early]
+    : [described, ...(lost.isMostly || lost.byReply > 0 ? [losable] : [])];
+  for (const { name, href, kind, words } of [...lists, ...own])
     if ((isServed || href !== travelList) && (achievements.length > 0 || href !== listPath)) entries.push([href, name, at(kinds, kind), -1, "", href === listPath ? secrets : href === enchantmentsPath ? each : [], words]); // prettier-ignore
   // A list of the same name stands before the rule.
   const { topics, effects: groups } = rulesPage;

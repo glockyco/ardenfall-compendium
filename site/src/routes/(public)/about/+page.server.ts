@@ -3,6 +3,7 @@ import { creatures, items, people, placeDocuments, spells } from "#lib/full/docu
 import { menuParts } from "#lib/full/menu.server.ts";
 import { photosOf, questScene } from "#lib/full/photos.server.ts";
 import { placesInOrder } from "#lib/full/placeviews.server.ts";
+import { picture } from "#lib/pictures.ts";
 
 const { first, groups } = menuParts();
 const entries = [...first, ...groups.flatMap(({ entries }) => entries)];
@@ -22,6 +23,7 @@ export const load = () => ({
     ...kindOf("/places", placesInOrder()?.length ?? placeDocuments.size, "places"),
     ...kindOf(listPath, achievements.length, "achievements"),
   ],
-  played: photosOf("place", "strange-cavern").scene,
+  // Whether something frees the way through these vines was one of the things that only a test could tell.
+  played: photosOf("place", "strange-cavern").scene ?? picture("demo-frost-vines"),
   written: questScene("between-a-rock-and-a-hard-place"),
 });

@@ -29,8 +29,10 @@ export interface QuestEntry {
   ask: string;
   /** How it goes together with other quests, and what it needs. */
   notes: Piece[][];
-  /** How a player can lose it for good. It doesn't name anyone whom the list doesn't name anyway. */
+  /** Whether a player can lose it for good with a reply. */
   loss: Piece[] | null;
+  /** Whether it is lost once the one who starts it is dead, as most quests are. */
+  endsWithGiver: boolean;
   /** Whether it stands below the quest that it follows. */
   follows: boolean;
   /** Such as `400 Diyuul` and `250 XP`. */
@@ -94,32 +96,28 @@ function notesOf(quest: QuestDocument): Piece[][] {
 
 /** Who has to live for a quest, by its name. */
 const needed = Map.groupBy([...people.values()].flatMap(({ name, losses }) => losses.map(({ quest }) => ({ quest, name }))), ({ quest }) => quest); // prettier-ignore
-/** The deaths and the replies after which nobody can complete it any more. What each of them does stands on its page. */
-function lossOf({ address, name, starts, steps, early, guide }: QuestDocument): Piece[] | null {
-  const giver = starts[0]?.name;
-  const dead = needed.get(name) ?? [];
-  const isGiver = dead.some((one) => one.name === giver);
-  const isOther = dead.some((one) => one.name !== giver);
+/** Whether nobody can complete it any more once the one who starts it is dead. */
+const endsWithGiver = ({ name, starts }: QuestDocument) =>
+  (needed.get(name) ?? []).some((one) => one.name === starts[0]?.name);
+/** Whether one of the replies ends it for good. Which one, only its page tells. */
+function hasWrongReply({ steps, early, guide }: QuestDocument): boolean {
   const optionsIn = ({ choice, anyOf, instead }: QuestDocument["steps"][number]): QuestOption[] => [
     ...(choice?.options ?? []).flatMap((one) => [one, ...one.steps.flatMap(optionsIn)]),
     ...[...anyOf, ...instead].flatMap(optionsIn),
   ];
-  const failing = [...steps.flatMap(optionsIn), ...early].filter(({ fails }) => fails).flatMap(({ ways }) => ways); // prettier-ignore
-  const isKill = failing.some(({ kind }) => kind === "kill");
-  const isReply = failing.some(({ kind }) => kind === "say") || guide?.problems.some(({ losesQuest }) => losesQuest); // prettier-ignore
-  const reasons = [
-    ...(isReply ? ["you give the wrong reply"] : []),
-    ...(isGiver ? [`${giver} dies`] : []),
-    ...(isOther || (isKill && !isGiver)
-      ? [`someone ${isGiver ? "else in it" : "in it"} dies`]
-      : []),
-  ];
-  if (reasons.length === 0) return null;
-  const more = guide && guide.problems.length > 0 ? `${questHref(address)}#problems` : undefined;
+  const failing = [...steps.flatMap(optionsIn), ...early].filter(({ fails }) => fails);
+  return (
+    failing.some(({ ways }) => ways.some(({ kind }) => kind === "say")) ||
+    (guide?.problems.some(({ losesQuest }) => losesQuest) ?? false)
+  );
+}
+function lossOf(quest: QuestDocument): Piece[] | null {
+  if (!hasWrongReply(quest)) return null;
+  const more = quest.guide && quest.guide.problems.length > 0 ? `${questHref(quest.address)}#problems` : undefined; // prettier-ignore
   return [
     { text: "You can " },
     { text: "lose it for good", ...(more ? { href: more } : {}) },
-    { text: ` if ${and(reasons, "or")}.` },
+    { text: " with a wrong reply." },
   ];
 }
 
@@ -145,6 +143,7 @@ function entryOf(quest: QuestDocument, follows: boolean): QuestEntry {
     ask: guide?.intro.map(({ text }) => text).join(" ") ?? journal ?? "",
     notes: notesOf(quest),
     loss: lossOf(quest),
+    endsWithGiver: endsWithGiver(quest),
     follows,
     pay: rewards.flatMap(
       ({ text, item, standing }) =>
@@ -194,3 +193,12 @@ export const questRegions = (): QuestRegion[] =>
         quests: inOrder(own),
       };
     });
+
+/** What the list says above its quests: whether most end with whoever starts them, and how many end with a reply. */
+export function lostOf() {
+  const all = questRegions().flatMap((region) => region.quests);
+  return {
+    isMostly: all.filter((quest) => quest.endsWithGiver).length > all.length / 2,
+    byReply: all.filter(({ loss }) => loss).length,
+  };
+}

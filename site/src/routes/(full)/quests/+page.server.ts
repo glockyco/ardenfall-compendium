@@ -1,4 +1,4 @@
 import { names } from "#lib/full/documents.server.ts";
-import { questRegions } from "#lib/full/questlist.server.ts";
+import { lostOf, questRegions } from "#lib/full/questlist.server.ts";
 
-export const load = () => ({ regions: questRegions(), names });
+export const load = () => ({ regions: questRegions(), lost: lostOf(), names });

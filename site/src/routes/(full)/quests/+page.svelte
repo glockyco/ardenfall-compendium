@@ -15,9 +15,8 @@
   const all = $derived(data.regions.flatMap(({ quests }) => quests));
   const count = $derived(all.filter(({ id }) => done.has(id)).length);
   let isShort = $state(false);
-  /** Whether only those show that a player can lose for good. */
+  /** Whether only those show that a player can lose with a reply. */
   let isLosing = $state(false);
-  const losing = $derived(all.filter(({ loss }) => loss));
   const regions = $derived(
     isLosing
       ? data.regions
@@ -56,18 +55,22 @@
 {#snippet above()}
   <div>
     <Title name="Quests" />
-    {#if losing.length > 0}
+    {#if data.lost.isMostly || data.lost.byReply > 0}
       <p class="left" id="lost">
-        You can lose at least {losing.length} of the {all.length} quests for good, through a reply or
-        a death.
-        <button
-          type="button"
-          class="link"
-          class:for-scripts={!ready}
-          onclick={() => (isLosing = !isLosing)}
-        >
-          {isLosing ? "Show all quests" : "Show only these"}
-        </button>
+        {#if data.lost.isMostly}You lose most quests for good if whoever starts them dies.{/if}
+        {#if data.lost.byReply > 0}
+          A wrong reply can end at least {data.lost.byReply} of the {all.length}{data.lost.isMostly
+            ? ", too"
+            : ""}.
+          <button
+            type="button"
+            class="link"
+            class:for-scripts={!ready}
+            onclick={() => (isLosing = !isLosing)}
+          >
+            {isLosing ? "Show all quests" : "Show only these"}
+          </button>
+        {/if}
       </p>
     {/if}
     {#if count > 0}

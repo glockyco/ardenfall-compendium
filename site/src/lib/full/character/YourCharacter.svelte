@@ -23,6 +23,8 @@
    * them how the numbers go on.
    */
   const { stats, steps, isAskedAnew = false }: Props = $props();
+  /** More of them than this would fill lines before the list begins. The sliders name them all. */
+  const NAMED = 5;
   let isReady = $state(false);
   let isOpen = $state(false);
   const uid = $props.id();
@@ -40,7 +42,8 @@
 <div class="character">
   <!-- The names in it are links, which can't stand in the summary of a fold. -->
   <div class="line">
-    <p>Your character: <b><Pieces pieces={whom} /></b></p>
+    {#if stats.length > NAMED}<p>The numbers are for your character.</p>
+    {:else}<p>Your character: <b><Pieces pieces={whom} /></b></p>{/if}
     <button
       class="change"
       class:waiting={!isReady}
