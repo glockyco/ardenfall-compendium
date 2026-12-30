@@ -51,13 +51,14 @@ A lot of the game is behind things that you click, open or walk into. Our export
 
 Ask for permission before starting the game, and tell the coordinator before and after.
 
+- [ ] Compare our pictures with what a player sees, before we take any others. On many daylight pictures of the full game, the sky is white and the sea is bright green, while the Demo has a blue sky at the same place and hour (`spikes/public-site/gallery/sky.jpg`). If our tool causes this, repair it and take the pictures of all places again.
 - [ ] Follow the walkthroughs of all 25 quests, including every ending. So far, nobody has checked them by playing the full game.
 - [ ] Answer the 22 open questions about the rules (`spikes/audit/ea-1229/RulesOpen.md`).
 - [ ] Go to the places that are still unconfirmed, and to those that we only tried in the Demo (`spikes/audit/ea-1230/PlaysToMake.md`).
 - [ ] Check two claims about weapons: whether the slam of a greataxe hits enemies that the swing missed, and how far a dagger reaches.
 - [ ] Find out what works against a Kimashi, whether the game has a compass and quest markers, and how to assign items with a controller. Players asked about all three.
 - [ ] Check whether you can still get past the Giant Creature by sea. If so, show the whirlpools on the page of the achievement "Rule Breaker".
-- [ ] Take the missing and the bad pictures again (`spikes/audit/ea-1230/PicturesToTake.md`).
+- [ ] Take the missing and the bad pictures again (`spikes/audit/ea-1230/PicturesToTake.md`). Take the pictures for the gallery in the same session (`spikes/public-site/gallery/shots.md`), because nearly all of ours show the day in clear weather.
 
 ## 6. Show the site to the developers
 
@@ -90,7 +91,7 @@ The branch `demo` keeps the live site, so `main` doesn't need any of this.
 These are not tied to the release. The concepts come first, because both affect what we collect while we play the game.
 
 - [ ] Make the lore easy to discover. It is spread over conversations, books, descriptions of items, rumors, and posts by the studio on Discord and Steam. The concept in `spikes/public-site/lore` proposes pages such as "Where does the fog come from?", which quote everyone who has an answer. It still needs a decision.
-- [ ] Give the pictures of the game a place of their own, where people like to browse and come back. The concept goes to `spikes/public-site/gallery`.
+- [ ] Give the pictures of the game a place of their own, where people like to browse and come back. The concept in `spikes/public-site/gallery` proposes a gallery in which each view can be seen at dawn, by day, in the evening and at night, and a daily game in which you guess where a picture was taken. It still needs a decision.
 
 ## Not planned
 
