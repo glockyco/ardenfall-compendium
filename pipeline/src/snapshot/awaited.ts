@@ -1,9 +1,8 @@
 import type { Build, Snapshot } from "../../../contract/generated/snapshot.ts";
 
 /**
- * Members that the contract got after the last accepted exports, by the record that holds them. The next export of
- * a game has them. When every accepted export does, delete this file and its two uses in `load.ts`, and put the new
- * members to use where `rules/unexported.ts` still holds their values.
+ * Members that the contract got after the accepted export of the Demo, by the record that holds them. The next export
+ * of the Demo has them. Then delete this file and its two uses in `load.ts`.
  */
 const AWAITED = {
   Snapshot: ["things", "worldNumbers"],
@@ -17,16 +16,13 @@ const AWAITED = {
   Map: ["hearingShare", "hearingShareUnseen"],
 } as const;
 
-/** The mods that wrote the accepted exports of the Demo and of the full game. Any other export has to be complete. */
-const OLDER_MODS: ReadonlySet<string> = new Set([
-  "48d7e71c03b5622a17202bb0b75f21e8045dcd7b4508a996c39ba091e5ddc779",
-  "670d61ef30a5ae034fb36b9c6f43cbaf9feef2a5a49fe7274269892137bf476d",
-]);
+/** The mod that wrote the accepted export of the Demo. Any other export has to be complete. */
+const OLDER_MOD = "48d7e71c03b5622a17202bb0b75f21e8045dcd7b4508a996c39ba091e5ddc779";
 
 /** Whether the export was accepted before the contract had the awaited members. */
 export function isOlder(build: unknown): boolean {
   const { modSha256 } = (build ?? {}) as Partial<Build>;
-  return modSha256 !== undefined && OLDER_MODS.has(modSha256);
+  return modSha256 === OLDER_MOD;
 }
 
 interface Schema {
