@@ -1,5 +1,5 @@
-import type { Named, Piece } from "./links.ts";
 import type { TalkAsk } from "../../../../pipeline/src/publish/document.ts";
+import type { Piece } from "./links.ts";
 
 /** Words, or what someone does while they speak. */
 export interface TalkSaid {
@@ -12,10 +12,6 @@ export interface TalkSpeech {
   speaker: string | null;
   parts: readonly TalkSaid[];
 }
-export interface TalkReplyView {
-  asks: readonly TalkAsk[];
-  beats: readonly TalkBeat[];
-}
 export interface TalkCaseView {
   /** Null for what everyone else hears. */
   when: string | null;
@@ -24,28 +20,28 @@ export interface TalkCaseView {
 export type TalkBeat =
   | { kind: "says"; lines: readonly TalkSpeech[] }
   | { kind: "effects"; effects: readonly (readonly Piece[])[] }
-  | { kind: "replies"; replies: readonly TalkReplyView[] }
-  | { kind: "cases" | "chance"; cases: readonly TalkCaseView[] }
-  | { kind: "asked"; ask: string; href: string };
+  | { kind: "replies"; replies: readonly TalkQuestion[] }
+  | { kind: "cases" | "chance"; cases: readonly TalkCaseView[] };
+/** What a player can say, with the answer. What the answer lets them say next stands in it. */
 export interface TalkQuestion {
-  /** The part of the address that leads to it. */
-  id: string;
+  /** The part of the address that leads to it. A reply within an answer has none. */
+  id?: string;
   asks: readonly TalkAsk[];
+  /** What it does to a reputation. */
+  gains: readonly string[];
   beats: readonly TalkBeat[];
-  /** What a player can ask after the answer. */
-  further: readonly TalkQuestion[];
 }
 export interface TalkView {
-  name: string;
-  href: string;
+  /** Who of several people says it. */
+  who: string | null;
   first: readonly TalkBeat[];
   others: readonly { when: string; lines: readonly TalkSpeech[] }[];
   questions: readonly TalkQuestion[];
-  /** The quests that change what they say. */
-  quests: readonly Named[];
-  size: number;
+  /** What a quest changes, each question with its answers. A question of null is a greeting. */
+  quests: readonly {
+    name: string;
+    answers: readonly { ask: string | null; cases: readonly TalkCaseView[] }[];
+  }[];
+  /** Whether all of it can stand open. */
+  isShort: boolean;
 }
-
-/** All questions in the order in which they stand, each after the one that leads to it. */
-export const inOrder = (questions: readonly TalkQuestion[]): TalkQuestion[] =>
-  questions.flatMap((question) => [question, ...inOrder(question.further)]);

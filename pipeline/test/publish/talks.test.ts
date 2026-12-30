@@ -20,7 +20,7 @@ const question = (text: string, members: Partial<Node> = {}): Partial<Node> => (
 const says = (line: string): Partial<Node> => ({ lines: [line], entry: false });
 const to = (from: number, next: number, port: string | null = null): Edge => ({ from, to: next, port }); // prettier-ignore
 
-const cup = quest("cup", { name: "The Broken Cup" });
+const cup = quest("cup", { name: "The Cup and the Mill" });
 const loaded = indexSnapshot(snapshotOf({ quests: [cup] }));
 const told = (dialogue: Dialogue) =>
   talkOf(
@@ -31,6 +31,7 @@ const told = (dialogue: Dialogue) =>
 const linesIn = (dialogue: Dialogue) => linesOf(told(dialogue)).map(({ text }) => text);
 
 test("what someone says after a quest stays out, and the quest is named", () => {
+  // The name of the quest stands among the conditions, where an "and" joins them.
   const isOver = check({ kind: "questState", value: "succeeded", questPart: part("cup") });
   const dialogue = talk(
     "ada",
@@ -46,7 +47,12 @@ test("what someone says after a quest stays out, and the quest is named", () => 
     [to(2, 3, "out"), to(3, 4, "yes"), to(3, 5, "no"), to(6, 7, "out")],
   );
   expect(linesIn(dialogue)).toEqual(["Good day.", "It stands on the shelf."]);
-  expect(told(dialogue).quests).toEqual(["The Broken Cup"]);
+  // It stands apart, by the quest.
+  const [later] = told(dialogue).quests;
+  expect(later!.quest).toBe("The Cup and the Mill");
+  expect(later!.answers.map(({ ask }) => ask)).toEqual(["How is the cup?", "Why did you do it?"]);
+  expect(later!.answers[0]).toMatchObject({ when: "After you complete the quest" });
+  expect(JSON.stringify(later!.answers[0])).toContain("You broke it.");
 });
 
 test("a question that an answer opens comes after it, and one that nothing opens is left out", () => {
@@ -84,7 +90,7 @@ test("a question that stands there once for each race is one question", () => {
   expect(told(dialogue).topics).toHaveLength(1);
   expect(linesOf(told(dialogue)).map(({ text, needs }) => [text, ...needs])).toEqual([
     ["The spirit of the mill."],
-    ["Nothing that you would understand.", "Dwarf"],
+    ["Nothing that you would understand.", "If you're a Dwarf"],
   ]);
 });
 
@@ -104,6 +110,41 @@ test("what follows several replies stands once, below them", () => {
     ["Well, since you ask.", "Can you help me?", "Please."],
     ["How rude.", "Can you help me?", "Now!"],
     ["The mill is behind the hill.", "Can you help me?"],
+  ]);
+});
+
+test("an answer that goes on as another one does is told whole in both places", () => {
+  const long =
+    "Every boat came home from the sea that day, and only the one of my husband did not.";
+  const dialogue = talk(
+    "ada",
+    [
+      question("What happened to your husband?"),
+      says(long),
+      question("Whom do you mourn?"),
+      says("I thought that I hid it better than that. My husband, dear stranger, my husband."),
+    ],
+    [to(1, 2, "out"), to(3, 4, "out"), to(4, 2)],
+  );
+  const heard = linesOf(told(dialogue)).filter(({ text }) => text === long);
+  expect(heard.map(({ asks }) => asks[0])).toEqual([
+    "What happened to your husband?",
+    "Whom do you mourn?",
+  ]);
+});
+
+test("two people of one name each keep their own words", () => {
+  const herder = (id: string, gender: "Male" | "Female") =>
+    person(id, "Herder", { gender, dialogues: [{ kind: "dialogue", id }] });
+  const site = publishedSite({
+    places: [village("Westford")],
+    people: [herder("one", "Male"), herder("two", "Female")],
+    dialogues: [talk("one", [greeting("My goats!")]), talk("two", [greeting("No goats here.")])],
+  });
+  const page = site.cast.people.find(({ name }) => name === "Herder")!;
+  expect(page.talks.map((one) => [one.who, linesOf(one)[0]!.text])).toEqual([
+    ["Man in Westford", "My goats!"],
+    ["Woman in Westford", "No goats here."],
   ]);
 });
 

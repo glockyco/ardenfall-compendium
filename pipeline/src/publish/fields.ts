@@ -575,46 +575,52 @@ const someone = {
   unconfirmed: doubt,
 };
 
-const talkLines = list(
-  fields({ speaker: ours, parts: list(fields({ text: spoken, isAct: value } as const)) } as const),
-);
-const talkAsks = list(fields({ text: spoken, needs: list(ours) } as const));
-/** A reply leads to further replies, so these hold themselves. */
-const talkCases: { readonly list: ShapeOf<TalkCase> } = list(
-  fields({
-    when: ours,
-    get beats() {
-      return talkBeats;
-    },
-  } as const),
-);
-const talkBeats: { readonly list: ShapeOf<Beat> } = {
-  list: {
-    kinds: {
-      says: { kind: code, lines: talkLines },
-      effects: {
-        kind: code,
-        effects: list(
-          fields({ text: ours, item: itemLink("gives"), quest: text("quest") } as const),
-        ),
+/** A talk. What a player says next leads to further replies, so these hold themselves. */
+function beatsWith(said: ShapeOf<string>): { readonly list: ShapeOf<Beat> } {
+  const cases: { readonly list: ShapeOf<TalkCase> } = list(
+    fields({
+      when: ours,
+      get beats() {
+        return beats;
       },
-      replies: {
-        kind: code,
-        replies: list(
-          fields({
-            asks: talkAsks,
-            get beats() {
-              return talkBeats;
-            },
-          } as const),
-        ),
+    } as const),
+  );
+  const beats: { readonly list: ShapeOf<Beat> } = {
+    list: {
+      kinds: {
+        says: { kind: code, lines: linesWith(said) },
+        effects: {
+          kind: code,
+          effects: list(
+            fields({ text: ours, item: itemLink("gives"), quest: text("quest") } as const),
+          ),
+        },
+        replies: {
+          kind: code,
+          replies: list(
+            fields({
+              asks: asksWith(said),
+              get beats() {
+                return beats;
+              },
+            } as const),
+          ),
+        },
+        cases: { kind: code, cases },
+        chance: { kind: code, cases },
+        asked: { kind: code, ask: said },
       },
-      cases: { kind: code, cases: talkCases },
-      chance: { kind: code, cases: talkCases },
-      asked: { kind: code, ask: spoken },
     },
-  },
-};
+  };
+  return beats;
+}
+const linesWith = (said: ShapeOf<string>) =>
+  list(fields({ speaker: ours, parts: list(fields({ text: said, isAct: value } as const)) } as const)); // prettier-ignore
+const asksWith = (said: ShapeOf<string>) =>
+  list(fields({ text: said, needs: list(ours) } as const));
+const [talkLines, talkAsks, talkBeats] = [linesWith(spoken), asksWith(spoken), beatsWith(spoken)];
+/** What a quest changes waits for a press, so it can say how the quest went. */
+const laterBeats = beatsWith(game);
 
 export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
   kind: code,
@@ -662,12 +668,20 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
   carries: castItems,
   losses: list(fields({ quest: text("quest"), stages: list(code) } as const)),
   voice: game,
-  talk: fields({
-    first: talkBeats,
-    others: list(fields({ when: ours, lines: talkLines } as const)),
-    topics: list(fields({ asks: talkAsks, after: spoken, beats: talkBeats } as const)),
-    quests: list(text("quest")),
-  } as const),
+  talks: list(
+    fields({
+      who: ours,
+      first: talkBeats,
+      others: list(fields({ when: ours, lines: talkLines } as const)),
+      topics: list(fields({ asks: talkAsks, after: spoken, beats: talkBeats } as const)),
+      quests: list(
+        fields({
+          quest: text("quest"),
+          answers: list(fields({ ask: game, when: ours, beats: laterBeats } as const)),
+        } as const),
+      ),
+    } as const),
+  ),
   day: fields({
     parts: list(
       fields({

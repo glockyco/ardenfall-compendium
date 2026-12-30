@@ -1,11 +1,11 @@
 <script lang="ts">
-  import type { Snippet } from "svelte";
   import type { PageData } from "../../routes/(full)/people/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
   import { described, titled } from "#lib/build.ts";
   import { ruleLink, ruleUrl } from "./statlinks.ts";
   import Banner from "./Banner.svelte";
   import CastPage from "./CastPage.svelte";
+  import Dialogue from "./Dialogue.svelte";
   import Doubt from "./Doubt.svelte";
   import Homes from "./Homes.svelte";
   import Hours from "./Hours.svelte";
@@ -26,12 +26,7 @@
   import { pocketOdds, pocketStats } from "./character/pockets.ts";
   import { tradeStats } from "./character/selling.ts";
 
-  interface Props {
-    data: PageData;
-    /** What they say. */
-    dialogue?: Snippet | undefined;
-  }
-  const { data, dialogue }: Props = $props();
+  const { data }: { data: PageData } = $props();
   /**
    * So many of each kind on sale stand open. The heading says how many there are, so a buyer sees what kinds there are
    * before all of the goods.
@@ -81,8 +76,8 @@
   /** Someone who does nothing for a player. Their day then takes the wide column, or their equipment stands open in it. */
   const isPlain = $derived(
     !sells &&
-      !dialogue &&
-      data.quests.length +
+      data.talks.length +
+        data.quests.length +
         data.gifts.length +
         data.rides.length +
         data.services.length +
@@ -110,7 +105,7 @@
     if (!sells) return [];
     const shown: Record<keyof typeof titles, boolean> = {
       shop: true,
-      dialogue: dialogue !== undefined,
+      dialogue: data.talks.length > 0,
       day: hasDay,
       travel: data.rides.length > 0,
       services: data.services.length + data.losses.length > 0,
@@ -177,6 +172,11 @@
       {/if}
     </Part>
   {/each}
+{/snippet}
+{#snippet dialogue()}
+  {#if data.talks.length > 0}
+    <Dialogue id="dialogue" title={titles.dialogue} talks={data.talks} />
+  {/if}
 {/snippet}
 {#snippet terms()}
   <Part id="prices" title={titles.prices}>
@@ -365,7 +365,7 @@
         {/each}
         {@render shelves(data.stock)}
       </Part>
-      {@render dialogue?.()}
+      {@render dialogue()}
     {:else if isBare}
       {@render stolen()}
     {:else if isPlain}
@@ -373,7 +373,7 @@
     {:else}
       {@render others()}
       {@render services()}
-      {@render dialogue?.()}
+      {@render dialogue()}
     {/if}
   {/snippet}
 </CastPage>

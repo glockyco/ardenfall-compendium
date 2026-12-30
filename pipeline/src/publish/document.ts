@@ -829,8 +829,8 @@ export interface PersonDocument extends CastDocument {
   }[];
   /** What they say about themselves, in their own words. Null when nothing of the kind is known. */
   readonly voice: string | null;
-  /** What a player can hear from them before any quest. Null for several people on one page and for who says nothing. */
-  readonly talk: Talk | null;
+  /** What they say. Several of one name on a page each have their own talk. */
+  readonly talks: readonly Talk[];
   /** What they do through the day. Null for several people on one page and for who only stands there. */
   readonly day: Day | null;
   /** Null for someone without a home that a page shows. */
@@ -841,15 +841,26 @@ export interface PersonDocument extends CastDocument {
 
 /** What someone says, in the words of the game. */
 export interface Talk {
+  /** Who of several people says it, such as `The one in Westford`. Null when the page has only one talk. */
+  readonly who: string | null;
   /** What they say when a player first speaks to them. */
   readonly first: readonly Beat[];
   /** What they say instead to some, or later. */
   readonly others: readonly { readonly when: string; readonly lines: readonly TalkLine[] }[];
   readonly topics: readonly TalkTopic[];
-  /** The quests that change what they say. */
-  readonly quests: readonly string[];
+  /** What a quest changes. It can give the end of the quest away, so a page keeps it closed. */
+  readonly quests: readonly TalkLater[];
 }
-/** Something that a player can say, with what it takes, such as the trait Mystic. */
+export interface TalkLater {
+  readonly quest: string;
+  readonly answers: readonly {
+    /** The question that gets another answer. Null for a greeting. */
+    readonly ask: string | null;
+    readonly when: string | null;
+    readonly beats: readonly Beat[];
+  }[];
+}
+/** Something that a player can say, with what it takes, such as `Needs the Mystic trait.` */
 export interface TalkAsk {
   readonly text: string;
   readonly needs: readonly string[];
@@ -891,7 +902,7 @@ export type Beat =
   | { readonly kind: "cases"; readonly cases: readonly TalkCase[] }
   /** One of them, by chance. */
   | { readonly kind: "chance"; readonly cases: readonly TalkCase[] }
-  /** They go on as they do after another question. */
+  /** They go on as they do after another question. No document has it, because the rest of the answer takes its place. */
   | { readonly kind: "asked"; readonly ask: string };
 
 export interface PersonService {
