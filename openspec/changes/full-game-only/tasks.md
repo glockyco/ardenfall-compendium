@@ -22,6 +22,9 @@ Ardenfall is released on 25 January 2027. By then, the site of the full game sho
 - [ ] Make it faster to find something in the long lists on a phone. The list of spells is about 12 screens long, and the list of weapons about 10.
 - [x] Use the same names and pictures for the kinds of items everywhere. Home said "Magic items", but the page Items said "Slates, scrolls and staves".
 - [ ] Link reputation with Bisawa to the faction. In "Between a rock and a hard place", it leads to the village.
+- [ ] Say that Yoichi Shuncho sells potions. The page of Akaga lists him with "jewelry, recipes, slates and more", so a player who looked for potions there nearly missed him.
+- [ ] Make clear who pays the selling price. A player read "Selling price 72 Diyuul from Sazziad Merchant" as the price that the merchant asks.
+- [ ] Give "Casting spells" and "How spells work" names that tell them apart. A new visitor opened both to find out which one she needed.
 - [ ] Read the reports of the simulated players again (`spikes/audit/ea-1229` and `spikes/audit/ea-1230`), and add every problem that still exists to this list.
 - [ ] Try the tooltips with a screen reader and in the browser of the Steam overlay. The steps are in [`tooltips`](../tooltips/tasks.md).
 - [ ] Test the rules that no test covers. On 28 December, we put mistakes into the code on purpose, and ten of them went unnoticed (`spikes/audit/audit-1228/testing.md`). One of them read "more than 5" as "at least 5".
@@ -39,8 +42,8 @@ The font sizes, spaces and labels differ between places that do the same job, be
 - [ ] Rewrite the sentences that the site fills in from patterns, and add a script that lists every new or changed pattern once. Read that list before each release and after each export, because good writing needs regular reading.
 - [x] Fix what the simulated players found on 30 December. Steps no longer reveal the endings, the mouse wheel no longer changes a character, lists show where to buy something and for how much, and a new table compares all creatures.
 - [ ] Say on the pages of Zoa and Chasa that they still help you if you break the beam before you ask Iago.
-- [ ] Redesign the menu. With six entries, "World" became a row of narrow slices, and lore and pictures need a place too. The entries at the top of every page may change as well.
-- [ ] Redesign the landing page together with the menu. "Quests" takes the largest tile for a single link, and people, creatures and the rules stand at the very bottom.
+- [ ] Build the new menu on the branch `menu`. World opens six equal tiles and Character four, and the regions leave the menu. The sixth tile of World is "Words" until the gallery exists, and "Pictures" after that.
+- [ ] Build the new landing page on the same branch. "Quests" lists the regions with their quests and what the reader has done, and World and Character have the same tiles as in the menu.
 - [ ] Repeat the audits with new testers, once the shared design and the new sentences are on all pages.
 
 ## 3. Add what is missing on nearly empty pages
