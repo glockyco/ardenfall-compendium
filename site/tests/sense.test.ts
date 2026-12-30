@@ -23,7 +23,7 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
     "says always beside a condition",
     "people/bo.html",
     '<h2>For sale</h2><p>Only during the quest "Light the Lamp".</p><p>Always in stock.</p>',
-    "<h2>For sale</h2><p>Always in stock.</p><h2>Gifts</h2><p>Once you've talked to Ann.</p>",
+    "<h2>For sale</h2><p>Always in stock.</p><h2>Gifts</h2><p>Only once you've talked to Ann.</p>",
   ],
   [
     "says always beside a condition",

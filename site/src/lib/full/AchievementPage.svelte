@@ -1,6 +1,6 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { described, titled } from "#lib/build.ts";
+  import { game, titled } from "#lib/build.ts";
   import type { Entry } from "./achievements.server.ts";
   import Banner from "./Banner.svelte";
   import Cards from "./Cards.svelte";
@@ -14,7 +14,7 @@
 
 <Head
   title={titled(`${data.name} achievement`)}
-  description={described(textOf(inOne(data.intro)))}
+  description="{data.name} in {game}. {textOf(inOne(data.intro))}"
   path="{data.listPath}/{data.address}"
 />
 

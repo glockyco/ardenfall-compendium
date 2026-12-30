@@ -1,3 +1,4 @@
+import { sinceMoment } from "./since.ts";
 import { isNameless, whoseBody } from "./nameless.ts";
 import type { Cast } from "./cast.ts";
 import { isBehindDoor, isBreakIn } from "./conditions.ts";
@@ -17,7 +18,7 @@ import { marksIn } from "./gate.ts";
 import { needWords } from "./need-words.ts";
 import { grouped } from "./numbers.ts";
 import { coinOf } from "./stories.ts";
-import { atPlace } from "./at-place.ts";
+import { atPlace, isFloating } from "./at-place.ts";
 import { capitalized, headOf, listed, uncapitalized, withArticle } from "./text.ts";
 import type { World } from "./world.ts";
 
@@ -70,7 +71,7 @@ function effortOf(
     has("itself") ? 1 : 0,
     has("kill") ? 1 : 0,
     STEPS.filter((step) => share < step).length,
-    has("way") || has("away") ? 1 : 0,
+    has("way") || has("away") || isFloating(place?.name ?? "") ? 1 : 0,
     has("theft") || isRobbery || conditions.some(isBreakIn) ? 1 : 0,
     kind === "creature" || isRobbery ? 1 : 0,
     conditions.some((condition) => WAITING.has(condition.kind)) ? 1 : 0,
@@ -277,7 +278,7 @@ function sentence(
   const isSaid = ending !== "" && main?.kind !== "locked";
   // Every door and the chest itself can have a lock.
   const untold = locks.length > 0 ? locks : main === null || isSaid ? [] : [main];
-  const after = untold.map((condition) => afterwards(condition, source)).join("");
+  const after = untold.map((condition) => afterwards(condition, source, doors.length > 0)).join("");
   return `${said}${ending}${but}.${after}`;
 }
 
@@ -295,7 +296,7 @@ function inSentence(condition: Condition): string {
     case "skill":
       return ` with ${condition.short}`;
     case "later":
-      return condition.moment?.relation === "after" ? ` after ${condition.moment.clause}` : "";
+      return condition.moment?.relation === "after" ? ` ${sinceMoment(condition.moment)}` : "";
     case "needs": {
       const { ask } = condition;
       return ask === null ? "" : ` ${needWords(ask)}`;
@@ -305,16 +306,17 @@ function inSentence(condition: Condition): string {
   }
 }
 
-function afterwards(condition: Condition, { from }: Source): string {
+function afterwards(condition: Condition, { from }: Source, isBehind: boolean): string {
   const { text } = condition;
   // A reward for a quest goes without saying to whoever completes it.
   if (condition.kind === "theft") return "";
   if (condition.kind === "reward" && condition.when === "success") return "";
   if (condition.kind === "locked") {
-    const { of, opens, isOpenable } = condition;
+    const { of, opens, where } = condition;
     if (opens === null) return "";
-    if (of === "door") return ` ${opens}`;
-    return isOpenable ? ` The ${noun(from).name} ${uncapitalized(opens)}` : ` ${text}`;
+    // The sentence has said where it is, and that a chest is locked.
+    if (of === "door") return text.slice(where.length + 1);
+    return isBehind ? ` For the ${noun(from).name}, ${uncapitalized(opens)}` : ` ${opens}`;
   }
   if (condition.kind === "learn") return ` You learn the recipe ${condition.how}.`;
   return ` ${text}`;
@@ -349,16 +351,16 @@ function oddsOf(chance: Chance): number | null {
   return chance.kind === "certain" ? null : chance.any;
 }
 
-const spotsOf = ({ count }: Source): string => (count > 1 ? ` in ${count} spots` : "");
+const spotsOf = ({ count }: Source): string => (count > 1 ? ` in ${count} places` : "");
 
 function contained(source: Source, { subject, object, isPlural }: ItemWords): string {
   const odds = oddsOf(source.chance);
   const { name } = noun(source.from);
   const where = (many: string) =>
-    source.count === 1 ? holder(source) : `${many} of the ${source.count} ${name}s`;
+    source.count === 1 ? holder(source) : `${many}the ${source.count} ${name}s`;
   return odds === null
-    ? `${subject} ${isPlural ? "are" : "is"} in ${where("each")}${at(source)}`
-    : `There is ${chanceOf(odds)} to find ${object} in ${where("one")}${at(source)}`;
+    ? `${subject} ${isPlural ? "are" : "is"} in ${where("each of ")}${at(source)}`
+    : `There is ${chanceOf(odds)} to find ${object} in ${where("")}${at(source)}`;
 }
 
 /** All that a player searches in a place, such as `the 6 crates and 2 barrels`. */
@@ -386,7 +388,7 @@ function onBody(
   const one = whose === null ? (from ?? "body") : `body of ${called ?? whose}`;
   const many = whose === null ? `${count} ${one}s` : `bodies of ${count} ${whose}s`;
   if (odds !== null) {
-    const where = count === 1 ? `the ${one}` : `one of the ${many}`;
+    const where = count === 1 ? `the ${one}` : `the ${many}`;
     return `There is ${chanceOf(odds)} to find ${object} on ${where}${at(source)}`;
   }
   return count === 1

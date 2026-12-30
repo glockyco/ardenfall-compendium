@@ -18,7 +18,7 @@ const laterWith = (relation: Moment["relation"], clause: string | null) =>
     ...UNNAMED,
     short: "Later",
   });
-const NOBODY = { race: null, gender: null, age: null, housemates: [] };
+const NOBODY = { gender: null, housemates: [] };
 
 describe("the first sentence of a person", () => {
   const ann = { name: "Ann", places: [lives("Westford")] };
@@ -39,8 +39,8 @@ describe("the first sentence of a person", () => {
     textOfOpening(personOpening({ ...ann, places }, NOBODY, { ...nothing, ...services }));
 
   test("says who someone is who does nothing for a player", () => {
-    const opening = personOpening(ann, { ...NOBODY, race: "Hill Elf", age: "Old" }, nothing);
-    expect(textOfOpening(opening)).toBe("Ann is an old Hill Elf in Westford.");
+    const opening = personOpening(ann, NOBODY, nothing);
+    expect(textOfOpening(opening)).toBe("You find Ann in Westford.");
   });
 
   test("says what someone does, and the rest of a stock only when there is nothing else", () => {
@@ -60,7 +60,7 @@ describe("the first sentence of a person", () => {
     const later = laterWith("after", "you talk to them in Westford");
     const places = [lives("Westford"), lives("Near Old Hut", { conditions: [later] })];
     expect(says({ wares: ["Potions"] }, places)).toBe(
-      "Ann sells potions near Old Hut after you talk to them in Westford.",
+      "Ann sells potions near Old Hut once you talk to them in Westford.",
     );
   });
 
@@ -82,21 +82,21 @@ describe("the first sentence of a person", () => {
       textOfOpening(
         personOpening(
           { name: "Dock Guard", places: [lives("Westford", { most })] },
-          { ...NOBODY, race: "Hill Elf", housemates },
+          { ...NOBODY, housemates },
           nothing,
         ),
       );
-    expect(guards(1)).toBe("The Dock Guard is a Hill Elf in Westford.");
+    expect(guards(1)).toBe("You find the Dock Guard in Westford.");
     expect(guards(2, [["Ann"], ["Ben", "Cleo"]])).toBe(
-      "Two people have the name Dock Guard. You meet them in Westford. One lives with Ann and the other with Ben and Cleo.",
+      "There are two Dock Guards. You meet them in Westford. One lives with Ann and the other with Ben and Cleo.",
     );
     expect(guards(3, [["Ann"], ["Ben"]])).toBe(
-      "3 people have the name Dock Guard. You meet them in Westford. One lives with Ann and one with Ben.",
+      "There are 3 Dock Guards. You meet them in Westford. One lives with Ann and one with Ben.",
     );
     expect(guards(2, [["Ann"], ["Ann"]])).toBe(
-      "Two people have the name Dock Guard. You meet them in Westford. Both live with Ann.",
+      "There are two Dock Guards. You meet them in Westford. Both live with Ann.",
     );
-    expect(guards(9)).toBe("9 people have the name Dock Guard. You meet them in Westford.");
+    expect(guards(9)).toBe("There are 9 Dock Guards. You meet them in Westford.");
   });
 });
 
@@ -131,7 +131,7 @@ describe("what the first sentence of a person promises", () => {
       says({ wares: ["Food"], limit: later }, [lives("Westford", { conditions: [later] })]),
     ).toBe(
       // prettier-ignore
-      'Ann sells food in Westford, but only after the quest "Light the Lamp" is over.',
+      'Ann sells food in Westford, but only once the quest "Light the Lamp" is over.',
     );
   });
 
@@ -174,17 +174,16 @@ describe("what an opening knows about itself", () => {
   };
   const over = momentCondition("later", { relation: "until", clause: 'the quest "Light the Lamp" is over', secret: null }, null, { ...UNNAMED, short: "Later", quests: ["Light the Lamp"] }); // prettier-ignore
   const opens = (places: Habitat[], services: Partial<Services> = {}) =>
-    personOpening({ name: "Ann", places }, { ...NOBODY, race: "Hill Elf" }, { ...nothing, ...services }); // prettier-ignore
+    personOpening({ name: "Ann", places }, NOBODY, { ...nothing, ...services }); // prettier-ignore
 
-  test("who does nothing for a player is told by race, place and the quest that brings them", () => {
+  test("who does nothing for a player is told by the place and the quest that brings them", () => {
     const opening = opens([lives("Westford", { conditions: [over] })]);
     expect(opening).toMatchObject({
-      first: "Ann is a Hill Elf in Westford",
-      others: ['They are only there after the quest "Light the Lamp" is over.'],
+      first: "You find Ann in Westford",
+      others: ['They are only there once the quest "Light the Lamp" is over.'],
       place: { name: "Westford" },
       quests: ["Light the Lamp"],
       tells: [over.text],
-      tellsRace: true,
     });
   });
 
@@ -194,7 +193,6 @@ describe("what an opening knows about itself", () => {
     expect(opens(moving, { wares: ["Food"] })).toMatchObject({
       place: { name: "Farwatch" },
       tells: [later.text],
-      tellsRace: false,
     });
     expect(opens([lives("Near Old Hut"), lives("Farwatch")]).place?.name).toBe("Farwatch");
   });
@@ -285,7 +283,7 @@ describe("the first sentence of a place", () => {
       ],
     };
     expect(placePage(members, "old-hut").opening).toBe(
-      "The entrance is in Westford. It is locked and opens with Brass Key or a lockpick (Hard).",
+      "The entrance is in Westford. It is locked (Hard). The Brass Key opens it too.",
     );
   });
 });

@@ -54,22 +54,27 @@ export function offerOf(type: string, { facts, dealers, sources }: Version): Off
   // Of a stolen thing, the best price is no use when only someone else takes it.
   const stolen: Piece[] =
     isStolen && fences.length > 0 && buyers.some(({ buys }) => !buys.takesStolen)
-      ? [{ text: "Only " }, ...named(fences, "and"), { text: ` buy${fences.length === 1 ? "s" : ""} it if it's stolen` }] // prettier-ignore
+      ? [{ text: "If it's stolen, only " }, ...named(fences, "and"), { text: ` buy${fences.length === 1 ? "s" : ""} it.` }] // prettier-ignore
       : [];
   const stop = { text: "." };
+  /** Names help only as long as a player has to look for the right one. */
+  const isCrowd = buyers.length > MOST + 1 && 2 * buyers.length > merchants.length;
+  const crowd = buyers.length === merchants.length ? "every merchant" : "most merchants";
   return {
     value,
     isOwn: own.length > 0,
     to: [
       { text: "to " },
-      ...named(buyers),
+      ...(isCrowd ? [{ text: crowd }] : named(buyers)),
       ...(stolen.length > 0 ? [{ text: ". " }, ...stolen] : []),
     ],
     best: [
-      buyers.length === all.length
+      isCrowd
+        ? [{ text: `You get the best price from ${crowd}` }, stop]
+        : buyers.length === all.length
         ? [{ text: "You can sell it to " }, ...named(buyers), stop]
         : [...named(buyers, "and"), { text: ` pay${buyers.length === 1 ? "s" : ""} the most for it` }, stop], // prettier-ignore
-      ...(stolen.length > 0 ? [[...stolen, stop]] : []),
+      ...(stolen.length > 0 ? [stolen] : []),
     ],
   };
 }

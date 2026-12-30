@@ -588,7 +588,6 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
     place: placeLink("liesIn"),
     quests: list(text("quest")),
     tells: list(ours),
-    tellsRace: value,
   } as const),
   race: term,
   gender: term,

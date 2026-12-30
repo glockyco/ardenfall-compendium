@@ -1,16 +1,15 @@
-import { type Hint, WHERE } from "../reach/away.ts";
 import type { AwayCondition, Condition } from "./document.ts";
 import { UNNAMED } from "./unnamed.ts";
 
 // Where to look for what lies above, below or beside the paths. Things of one place share a row although each lies
 // at a height of its own, so a row gives the range.
 
-const SHORT = { above: "up", below: "down", beside: "off the path" } as const;
+const SHORT = { above: "up", below: "down" } as const;
 
-export function awayCondition(is: Hint["is"], from: number, to = from): AwayCondition {
+export function awayCondition(is: AwayCondition["is"], from: number, to = from): AwayCondition {
   const metres = from === to ? `${from} m` : `${from} to ${to} m`;
-  const text = `About ${metres} ${WHERE[is]}.`;
-  return { kind: "away", text, short: `${metres} ${SHORT[is]}`, ...UNNAMED, is, from, to };
+  const short = `${metres} ${SHORT[is]}`;
+  return { kind: "away", text: `About ${short}.`, short, ...UNNAMED, is, from, to };
 }
 
 const isAway = (one: unknown): one is AwayCondition =>

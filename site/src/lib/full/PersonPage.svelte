@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/people/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { described, titled } from "#lib/build.ts";
+  import { titled } from "#lib/build.ts";
   import { ruleLink, ruleUrl } from "./statlinks.ts";
   import Banner from "./Banner.svelte";
   import CastPage from "./CastPage.svelte";
@@ -61,7 +61,7 @@
   const prices = $derived<Piece[][]>([
     [
       {
-        text: `Speech and Charisma lower these prices. They also depend on how much ${data.isMany ? "they like" : `${data.name} likes`} you, and raggy clothes make that worse.`,
+        text: `Speech and Charisma lower these prices. You also pay less if ${data.isMany ? "they like" : `${data.name} likes`} you, and more if you wear rags.`,
       },
     ],
     ...data.priceChanges,
@@ -119,11 +119,7 @@
   const isBare = $derived(isPlain && !hasDay);
 </script>
 
-<Head
-  title={titled(data.name)}
-  description={described(textOf(data.opening))}
-  path="/people/{data.address}"
-/>
+<Head title={titled(data.name)} description={textOf(data.opening)} path="/people/{data.address}" />
 
 <!-- `said` is the note that stands above them already, such as the days on which all versions are there. -->
 {#snippet wares(list: readonly Ware[], said: string | null = null)}

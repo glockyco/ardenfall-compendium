@@ -45,7 +45,7 @@ import type { Hour, Row } from "./rows.ts";
 import type { Fact } from "./facts.ts";
 import type { Pocket } from "./character/pockets.ts";
 import { fineFor, pocketOf } from "./thefts.server.ts";
-import { ALWAYS, chanceOf, clauseOf, isSame, isTaking, isTimed, money, odds, secretIn, shareOf, stockOf, told } from "./sources.ts"; // prettier-ignore
+import { ALWAYS, chanceOf, sinceIn, isSame, isTaking, money, odds, secretIn, shareOf, stockOf, told } from "./sources.ts"; // prettier-ignore
 import { and, atPlace, capitalized, clock, lower, span, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
@@ -249,7 +249,7 @@ function questsOf(person: PersonDocument): QuestRole[] {
       const unique = [...new Map(rows.map((row) => [row.item.name, row])).values()];
       return unique.flatMap(({ item, count = 1 }, at) => [
         ...(at === 0 ? [] : [{ text: at === unique.length - 1 ? " and " : ", " }]),
-        ...(count === 1 && !item.name.startsWith("The ") ? [{ text: "the " }] : []),
+        ...(count === 1 && !/^The |'s? /.test(item.name) ? [{ text: "the " }] : []),
         { text: amountOf(item.name, count), href: itemUrl(item)! },
       ]);
     };
@@ -379,7 +379,7 @@ export function hoursOf(person: PersonDocument): Hour[] {
         id: `hour-${at}`,
         kind: actId(act),
         name: seen ?? (isOutside(person, spot, act) ? `${doing} outside the house` : doing),
-        label: value.replace(/^m/, "M"),
+        label: joined.length === 1 ? person.name : `${seen ?? doing}, ${value}`,
         value: value.replace(/^m/, "M"),
         from,
         to,
@@ -398,10 +398,7 @@ export function hoursOf(person: PersonDocument): Hour[] {
 
 /** Such as `Only during the quest "Light the Lamp".` */
 function onlyWhen(condition: Condition): Piece[] {
-  const text = told(condition);
-  const isOffer =
-    isTimed(condition) && (condition.moment === null || condition.moment.relation === "once");
-  return conditionText(condition, isOffer ? `Only ${lower(text)}` : text);
+  return conditionText(condition);
 }
 
 /** What they give for the things of a player. */
@@ -413,7 +410,7 @@ function buysOf(person: PersonDocument): string[] {
   const They = capitalized(they);
   const less = buys.otherShare === null ? "" : `, and ${buys.otherShare}% for things ${they} ${not} usually buy`; // prettier-ignore
   return [
-    `At first ${they} ${pay} about ${buys.share}% of an item's value${less}.`,
+    `${They} ${pay} a new character about ${buys.share}% of an item's value${less}.`,
     buys.takesStolen ? `${They} also ${buy} stolen items.` : `${They} ${not} buy stolen items.`,
   ];
 }
@@ -463,10 +460,10 @@ export function purposesOf(person: PersonDocument): Purpose[] {
  */
 function movesOf(person: PersonDocument): Row[] {
   const movingBy = ({ conditions }: PersonDocument["places"][number]) =>
-    conditions.find((one) => clauseOf(one, "until") !== undefined);
+    conditions.find((one) => sinceIn(one, "until") !== undefined);
   const momentOf = (place: PersonDocument["places"][number]) => {
     const by = movingBy(place);
-    return by && `${clauseOf(by, "until")} ${secretIn(by) ?? ""}`;
+    return by && `${sinceIn(by, "until")} ${secretIn(by) ?? ""}`;
   };
   const sure = person.places.filter(isSure);
   const moved = [...Map.groupBy(sure, momentOf)];
@@ -483,7 +480,7 @@ function movesOf(person: PersonDocument): Row[] {
     .toSorted(([a], [b]) => Number(a !== undefined) - Number(b !== undefined))
     .map(([, places], at): Row => {
       const by = movingBy(places[0]!);
-      const clause = by && clauseOf(by, "until");
+      const clause = by && sinceIn(by, "until");
       const secrets = by ? secretsOf(by) : [];
       const own = homesOf(places, "people", linkTo(person));
       const names = [...new Map(own.map(({ name, href }) => [name, { text: name, href: href! }])).values()]; // prettier-ignore
@@ -523,7 +520,7 @@ function glanceOf(person: PersonDocument): Fact[] {
   return [
     ...(open.length > 0 && isShop ? [{ label: "Open", value: and(open.map(({ from, to }) => `${clock(from)} to ${clock(to)}`)) }] : []), // prettier-ignore
     ...servicesOf(person).filter(isBrief).map(({ title, price }) => ({ label: title, value: `${price} ${money}` })), // prettier-ignore
-    ...(buys ? [{ label: "Money to buy with", value: `${grouped(buys.money)} ${money}` }] : []),
+    ...(buys ? [{ label: "Can spend", value: `${grouped(buys.money)} ${money}` }] : []),
     ...factionsOf(person),
   ];
 }
@@ -579,7 +576,7 @@ export function personAt(address: string) {
     address,
     name,
     /** Such as `Old Marsh Elf`, unless the first sentence says it. */
-    kind: countOf(person) > 1 || person.race === null || person.opening.tellsRace ? null : [person.age === "Old" ? "Old" : null, person.race].filter(Boolean).join(" "), // prettier-ignore
+    kind: countOf(person) > 1 || person.race === null ? null : [person.age === "Old" ? "Old" : null, person.race].filter(Boolean).join(" "), // prettier-ignore
     opening: [
       ...openingOf({ ...person, opening: openingFor(person).text }, [
         // A quest without a page leads to whoever starts it, which can be this page.

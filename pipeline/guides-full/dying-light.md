@@ -20,7 +20,7 @@ You get 250 Diyuul, 250 XP, +100 reputation with Arakasha Otsoboro and -30 with 
 **After the quest**
 
 - Sadegh, the Bookseller and the Sazziad Merchant raise their prices by about 6%, and Fujimaru by about 10%. <!-- page: The prices of Sadegh qul Abaza, the Bookseller and the Sazziad Merchant rise by about 6%. --> <!-- page: The prices of Yoichi Shuncho and Fujimaru Moramoa rise by about 10%. -->
-- You can't enter the Beacon Room anymore. <!-- page: You can't get into the Beacon Room in Sazziad Lighthouse anymore. -->
+- You can't enter the Beacon Room anymore. <!-- page: You can't get into the Beacon Room at the Sazziad Lighthouse anymore. -->
 - Sagyo now also sells weapons with Gunozabyu's Blessings, and his prices fall by 20% once you have talked to him again after the quest. <!-- page: Metalsmith Sagyo's prices fall by 20% once you've talked to him again. --> <!-- page: From then on Metalsmith Sagyo also sells Dagger of Gunozabyu's Blessings -->
 - Yoichi's prices rise by about 10%, and by another 20% once you've talked to him. <!-- page: The prices of Yoichi Shuncho and Fujimaru Moramoa rise by about 10%. --> <!-- page: Yoichi Shuncho's prices rise by another 20% once you've talked to him. -->
 - You can start "Between The Lines", and as a Nayyar Elf (Sand Elf) also "Plates Left Bare". <!-- page: Between The Lines --> <!-- page: After this quest, if you are a Nayyar Elf (Sand Elf) -->

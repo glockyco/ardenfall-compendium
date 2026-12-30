@@ -315,21 +315,13 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
   const height = best.conditions.find(({ kind }) => kind === "away");
   const what = holdersOf(holdersAt(open.find((source) => placeKey(source) === placeKey(best))!, sources)); // prettier-ignore
   const alike = places.filter((source) => told(source) === value).length - 1;
-  const less = places.length - 1 - alike;
   // One place stands for all with its chance.
   const where =
     places.length === 1
       ? capitalized(what)
-      : `Best place${isBetterStolen ? " without stealing" : ""}: ${what}`;
+      : `Best chance${isBetterStolen ? " without stealing" : ""}: ${what}`;
   const counted = (count: number) => `${count} other place${count === 1 ? " is" : "s are"}`;
-  const after = [
-    ".",
-    ...(alike > 0
-      ? [` ${counted(alike)} just as good${less > 0 ? `, and ${less} ${less === 1 ? "is" : "are"} worse` : ""}.`]
-      : less > 0
-        ? [` ${counted(less)} worse.`]
-        : []),
-  ].join(""); // prettier-ignore
+  const after = alike > 0 ? `. ${counted(alike)} just as good.` : ".";
   return {
     id,
     name: capitalized(names),

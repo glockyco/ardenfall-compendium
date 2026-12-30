@@ -96,8 +96,7 @@
       "address": "zorbleton"
     },
     "quests": ["The Missing Teapot"],
-    "tells": [],
-    "tellsRace": false
+    "tells": []
   },
   "race": "Marsh Elf",
   "gender": "Male",

@@ -13,6 +13,7 @@
     "menu-pictures": "bun run scripts/menu-pictures.ts",
     "leaks": "bun run scripts/leaks.ts",
     "compare": "bun run scripts/compare.ts",
+    "patterns": "bun run scripts/patterns.ts",
     "build:full": "bun run scripts/build-full.ts",
     "preview": "wrangler dev --local --port 8797",
     "build:test": "bun run scripts/build-test.ts",

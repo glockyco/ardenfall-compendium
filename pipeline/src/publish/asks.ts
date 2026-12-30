@@ -131,7 +131,7 @@ export function eitherOf(ways: readonly (readonly Condition[])[]): NeedCondition
     kind: "needs",
     text: isPlain
       ? `Needs ${listed(words, "or")}.`
-      : [texts[0]!, ...texts.slice(1).map(lowered)].join(" Or "),
+      : `${texts.map((each, at) => (at === 0 ? each : lowered(each).replace(/^only /, "")).replace(/\.$/, "")).join(", or ")}.`,
     short: shorts.join(" or "),
     items: all.flatMap(({ items }) => items),
     factions: all.flatMap(({ factions }) => factions),

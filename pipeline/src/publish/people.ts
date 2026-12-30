@@ -116,7 +116,7 @@ class CastPublisher {
       ...someone,
       opening: personOpening(
         this.#toldApart(someone),
-        { ...facts, race, housemates: this.#housemates(page) },
+        { gender: facts.gender, housemates: this.#housemates(page) },
         {
           wares: this.#shops(page)[0]?.sells ?? [],
           shops: this.#shops(page).map(({ address }) => address),
@@ -508,6 +508,7 @@ function inOwnWords(person: PersonDocument): PersonDocument {
   const say = (text: string) =>
     text
       .replaceAll(`talk to ${name}`, `${isBrought ? "find" : "talk to"} ${them}`)
+      .replaceAll(`talked to ${name}`, `${isBrought ? "found" : "talked to"} ${them}`)
       .replaceAll(`when talking to ${name}`, `when talking to ${them}`)
       .replaceAll(` or ${name}`, ` or ${them}`);
   const told = <T extends { readonly conditions: readonly Condition[] }>(row: T): T => ({

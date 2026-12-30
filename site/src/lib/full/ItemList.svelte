@@ -144,7 +144,7 @@
       >
         {#each heads as { id, label: name } (id)}
           {#if id === "source"}
-            <option value={id}>Surest to find first</option>
+            <option value={id}>Easiest to find first</option>
             <option value="-{id}">Rarest first</option>
           {:else if id !== "name"}
             <option value="-{id}">{name}, highest first</option>

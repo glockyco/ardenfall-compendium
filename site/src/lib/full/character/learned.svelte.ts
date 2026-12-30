@@ -157,14 +157,14 @@ export function lackOf(scale: Scale): "weak" | "unusable" | null {
 }
 /** Whether a too low skill only makes a thing weaker. */
 export const isUsableWithout = ({ curve }: Scale) => character.curves[curve]?.tooLow != null;
-/** What a too low skill costs, such as `with less, it does half the damage`. It stands at what an item asks for. */
+/** What a too low skill costs, such as `Below that, it does half its damage.`. It stands at what an item asks for. */
 export function costOfLack({ curve }: Scale): string {
   const left = character.curves[curve]?.tooLow;
-  if (left == null) return "you can't use it with less";
+  if (left == null) return "Below that, you can't use it.";
   const what = /^(?:melee|bow|thrown)$/.test(curve) ? "does" : /armor$/i.test(curve) ? "gives" : null; // prettier-ignore
   // Only what grows with the skill is halved, and each number of a spell has a part that doesn't grow.
-  if (what === null) return "with less, it's weaker";
-  return `with less, it ${what} ${left === 0.5 ? "half" : `${Math.round(left * 100)}% of`} the ${what === "does" ? "damage" : "armor"}`;
+  if (what === null) return "Below that, it's weaker.";
+  return `Below that, it ${what} ${left === 0.5 ? "half" : `${Math.round(left * 100)}% of`} its ${what === "does" ? "damage" : "armor"}.`;
 }
 /** The creature that the reader's spell calls. The strongest one within reach comes. */
 export function formOf(

@@ -272,9 +272,9 @@ export function summonTime({ snapshot: { balance } }: LoadedSnapshot): string {
     Math.abs(balanceNumber(balance, `RPGBalanceLegacy.killTimerAmount${when}`)),
   ) as [number, number, number];
   return (
-    `The duration is for a fight. Outside of fights, your creature stays ${rounded(fight / idle)} times as long.` +
+    `It stays this long in a fight, and ${rounded(fight / idle)} times as long outside of one.` +
     (hit > 0
-      ? ` Every hit it takes shortens the time by ${rounded(hit)} second${hit === 1 ? "" : "s"}.`
+      ? ` Each hit that it takes costs it ${rounded(hit)} second${hit === 1 ? "" : "s"}.`
       : "")
   );
 }

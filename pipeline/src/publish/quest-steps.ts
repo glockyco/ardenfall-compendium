@@ -1,3 +1,4 @@
+import { placeNamed } from "./at-place.ts";
 import type { Check, Position, Quest } from "../../../contract/generated/snapshot.ts";
 import { shownItemName } from "../rules/names.ts";
 import type { QuestRun, RunEvent } from "../rules/quest-run.ts";
@@ -435,7 +436,7 @@ export class StepReader {
 function titleBy({ people, place }: QuestStep): string | null {
   const [someone] = people;
   if (someone !== undefined) return `Talk to ${someone.name}`;
-  return place === null ? null : `Go to ${place.name}`;
+  return place === null ? null : `Go to ${placeNamed(place.name)}`;
 }
 
 /** A thing that lies where the step before leads is found there, and not only when someone asks for it. */

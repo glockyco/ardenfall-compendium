@@ -42,7 +42,9 @@
 <div class="character">
   <!-- The names in it are links, which can't stand in the summary of a fold. -->
   <div class="line">
-    {#if stats.length > NAMED}<p>The numbers are for your character.</p>
+    {#if stats.length > NAMED}<p>
+        {asked ? "Damage and sale prices" : "The numbers"} are for your character.
+      </p>
     {:else}<p>Your character: <b><Pieces pieces={whom} /></b></p>{/if}
     <button
       class="change"

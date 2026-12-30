@@ -279,7 +279,7 @@ export type Condition =
 interface Told {
   /** The whole sentence. */
   readonly text: string;
-  /** The same in a few words without a full stop, such as `Lockpick: Medium`, for a row of a table. */
+  /** The same in a few words without a full stop, such as `Locked (Medium)`, for a row of a table. */
   readonly short: string;
   /** The keys and items that the text names. */
   readonly items: readonly Link[];
@@ -297,7 +297,7 @@ export interface LockCondition extends Told {
   readonly of: "itself" | "door";
   /** The first sentence without its full stop, such as `Behind a locked door` or `Locked from 22:00 to 6:30`. */
   readonly where: string;
-  /** The rest, such as `Opens with a lockpick (Hard).`. Null for doors on the way when `where` says it all. */
+  /** The rest, such as `You need a lockpick (Hard).`. Null for doors on the way when `where` says it all. */
   readonly opens: string | null;
   /** Whether anything opens it. */
   readonly isOpenable: boolean;
@@ -341,7 +341,7 @@ export interface Moment {
    */
   readonly relation: "until" | "after" | "once" | "sale";
   /**
-   * What a player does then, such as `you complete "Find the lamp"`, or `one of the choices in the quest "The Lamp"`
+   * What a player has done then, such as `you have lit the lamp`, or `a choice in the quest "The Lamp"`
    * when that would give the quest away. Null when we only know that it comes later.
    */
   readonly clause: string | null;
@@ -417,10 +417,10 @@ export interface PlainCondition extends Told {
     | "display";
 }
 
-/** How high or how far from the next path something lies, such as `About 9 m above the ground.`. */
+/** How far to look up or down for something, such as `About 9 m up.` */
 export interface AwayCondition extends Told {
   readonly kind: "away";
-  readonly is: "above" | "below" | "beside";
+  readonly is: "above" | "below";
   /** In metres. Both are the same for a single thing. */
   readonly from: number;
   readonly to: number;
@@ -792,8 +792,6 @@ export interface PersonOpening {
   readonly quests: readonly string[];
   /** The texts of the conditions that it tells. */
   readonly tells: readonly string[];
-  /** Whether it tells the race. */
-  readonly tellsRace: boolean;
 }
 
 export interface PersonDocument extends CastDocument {

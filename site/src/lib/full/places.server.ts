@@ -43,7 +43,7 @@ import { conditionText, namedIn, onlyPlaces, peopleNamed, secretsOf } from "./na
 import { linksOf, wayOf } from "./ways.server.ts";
 import type { Group, List, Part, PlaceCard, Row, RowSpot } from "./rows.ts";
 import {
-  clauseOf,
+  sinceIn,
   confirmed,
   isSame,
   isSteady,
@@ -130,10 +130,9 @@ function whereOf(rows: readonly Lying[]): string | undefined {
   const [first, second] = names;
   if (names.includes(null) || !first) return undefined;
   if (!second) return first;
-  const [[side, place], [other, same]] = [splitPlace(first), splitPlace(second)];
+  const [[, side, place] = [], [, other, same] = []] = [first, second].map((name) => /^((?:North|South)?(?:east|west)?|East|West) of (.+)$/i.exec(name) ?? []); // prettier-ignore
   // Two sides of one place name it once.
-  if (names.length === 2 && place === same && side.endsWith(" of ") && other.endsWith(" of "))
-    return `${capitalized(side.slice(0, -" of ".length))} and ${other}${same}`;
+  if (names.length === 2 && side && other && place === same) return `${side} and ${other.toLowerCase()} of ${place}`; // prettier-ignore
   return names.length === 2
     ? `${first} and ${spotName(second)}`
     : `${first} and ${names.length - 1} more places`;
@@ -164,10 +163,7 @@ function tellOf(
   // A chest with a lock of its own can stand behind a locked door.
   const locks = conditions.filter((condition) => condition.kind === "locked");
   const crime = conditions.find((condition) => condition.kind === "theft");
-  const isShop = kind === "shops";
   const lines = conditions.filter(isTold).map((condition) => {
-    if (isShop && condition.kind === "quest" && condition.during !== null)
-      return conditionText(condition, `Only ${lower(condition.text)}`);
     return conditionText(
       condition,
       condition.kind === "display" ? condition.text : told(condition),
@@ -501,9 +497,9 @@ function whenThere({ conditions }: PlaceRow, isOne: boolean): string {
   const bound = conditions.filter(isBound);
   const [only, ...others] = bound;
   const hours = only?.kind === "appears" ? only.hours : null;
-  const clause = only && clauseOf(only, "until");
+  const since = only && sinceIn(only, "until");
   if (others.length === 0 && hours) return ` ${isOne ? "is" : "are"} only there from ${hours}.`;
-  if (others.length === 0 && clause) return ` appear${isOne ? "s" : ""} after ${clause}.`;
+  if (others.length === 0 && since) return ` appear${isOne ? "s" : ""} ${since}.`;
   return `: ${lower(bound.map(told).join(" "))}`;
 }
 /** What is true of some of them only, with how many that are. */
@@ -520,7 +516,7 @@ function partly(rows: readonly PlaceRow[]): Piece[][] {
   const names = rows.flatMap(({ conditions }) => conditions.flatMap(namedIn));
   return [
     ...(owned.length > 0 && !all.some(({ kind }) => kind === "theft" || kind === "display")
-      ? [[owned.length === own.length ? "Taking from them is theft." : sum(owned) === 1 ? "1 of them belongs to someone, so taking from it is theft." : `${sum(owned)} of them belong to someone, so taking from those is theft.`]] // prettier-ignore
+      ? [[owned.length === own.length ? "Taking from them is stealing." : sum(owned) === 1 ? "One of them belongs to someone, so taking from it is stealing." : `${sum(owned)} of them belong to someone, so taking from those is stealing.`]] // prettier-ignore
       : []),
     ...[...others.values()].map((some) => [
       `${sum(some)} more${whenThere(some[0]!, sum(some) === 1)}`,
@@ -915,7 +911,7 @@ function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
     serving.add(row.href);
   for (const row of rowsOf("shops")) add(row, saleOf(row));
   for (const row of rowsOf("travel"))
-    if (isLeaving(place, row)) add(row, `Travel ${lower(plainOf(row.brief))}`);
+    if (isLeaving(place, row)) add(row, `Takes you ${lower(plainOf(row.brief))}`);
   const services = servicesIn(place.address);
   for (const row of rowsOf("people")) {
     const own = services.get(row.href ?? "") ?? [];
@@ -932,7 +928,7 @@ function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
       row: { ...row, id: `person-${row.href!.split("/").at(-1)}` },
       line:
         does.length > 0
-          ? does.join(". ")
+          ? and(does.map((each, at) => (at === 0 ? each : lower(each))))
           : // Whoever trades here has a shop here.
             `${lineFor(row.href!, place) ?? ""}${isTrader(row.href!) ? ` ${shopPlace(row.href!)}` : ""}`,
       when,
@@ -962,10 +958,15 @@ function shopPlace(href: string): string {
 function briefly(condition: Condition): string {
   if (isTimed(condition)) {
     const { moment, during, quests, text } = condition;
-    if (during !== null) return "Only during a quest";
+    if (during !== null) return `Only during "${during}"`;
     if (moment?.relation === "sale") return text.replace(/\.$/, "");
     if (moment?.clause === null) return "Not at the start of the game";
-    return quests.length > 0 ? "Only after a quest" : "Not at the start";
+    return quests.length > 0
+      ? `Only after ${and(
+          quests.map((name) => `"${name}"`),
+          "or",
+        )}`
+      : "Not at the start of the game";
   }
   if (condition.kind === "appears" && condition.share !== null) return "Only on some days";
   return told(condition).replace(/\.$/, "");

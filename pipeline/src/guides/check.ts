@@ -127,6 +127,7 @@ export function checkTexts(
           `${file}: the export says "${result}", and no \`page:\` of the text rests on it`,
         );
   }
+  problems.push(...site.items.context.world.moments.wording.problems());
   const told = checkAchievements(awards, site, sources, guides);
   problems.push(...told.problems);
   byHand.push(...told.byHand);

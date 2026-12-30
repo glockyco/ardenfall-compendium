@@ -16,7 +16,7 @@ test("two ways to get something stand in one sentence", () => {
   // What isn't a demand keeps its own sentence.
   const trade = needs("Lantern Oil", "gives");
   expect(eitherOf([[talk], [trade]])).toMatchObject({
-    text: "Needs Speech 40. Or you hand over Lantern Oil.",
+    text: "Needs Speech 40, or you hand over Lantern Oil.",
     ask: null,
   });
 });

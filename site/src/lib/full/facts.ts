@@ -134,7 +134,7 @@ function numbersOf(
       ...(remark === null ? {} : { remark: [[{ text: remark }]] }),
     });
   // What a theft costs and how hard it is to pickpocket follow the value.
-  if (facts.value > 0 && type !== "Money") list.push({ label: "Value", value: `${facts.value} ${money}`, isMinor: true }); // prettier-ignore
+  if (facts.value > 0 && type !== "Money") list.push({ label: "Value", value: `${grouped(facts.value)} ${money}`, isMinor: true }); // prettier-ignore
   if (facts.weight > 0) list.push({ label: "Weight", value: `${facts.weight}`, isMinor: true });
   return list;
 }

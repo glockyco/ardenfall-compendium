@@ -2,7 +2,7 @@
   import type { PageData } from "../../routes/(full)/items/[address]/$types.js";
   import { FULL, type Scale, skillForFull } from "../../../../pipeline/src/rules/scaling.ts";
   import Head from "#lib/components/Head.svelte";
-  import { character, described, titled } from "#lib/build.ts";
+  import { character, game, titled } from "#lib/build.ts";
   import {
     costOfLack,
     lackOf,
@@ -235,9 +235,8 @@
 
 <Head
   title={titled(called)}
-  description={described(
-    `${called}${/ \([^)]+\)$/.test(called) ? "" : ` (${item.type})`}.${item.way ? ` ${item.way}` : ""}`,
-  )}
+  description="{called}{/ \([^)]+\)$/.test(called) ? '' : ` (${item.type})`} in {game}. {item.way ??
+    (isRead ? 'Read the text and see where to find it.' : 'What it is worth and what it does.')}"
   path="/items/{item.address}"
 />
 
@@ -377,7 +376,7 @@
       {@const { pages } = book}
       {@const open = opened(pages)}
       <Part title="Text">
-        <div class="book">
+        <blockquote class="book">
           {#if book.pictureSha256}
             <img
               src={bookPictureUrl(book.pictureSha256)}
@@ -391,7 +390,7 @@
               {#each pages.slice(open) as text, at (at)}<p>{text}</p>{/each}
             </More>
           {/if}
-        </div>
+        </blockquote>
       </Part>
     {/if}
   {/each}

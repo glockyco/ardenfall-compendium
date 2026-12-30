@@ -34,5 +34,5 @@ export function askedNote(): string | null {
   const [first, now] = [(id: string) => statAt(id).start, valueOf].map((of) => priceFor(of, 1e6)) as [number, number]; // prettier-ignore
   const percent = Math.round((now / first - 1) * 100);
   if (percent === 0) return null;
-  return `The prices that merchants ask are those for a new character. You pay about ${Math.abs(percent)}% ${percent < 0 ? "less" : "more"}.`;
+  return `What merchants ask is for a new character. You pay about ${Math.abs(percent)}% ${percent < 0 ? "less" : "more"}.`;
 }

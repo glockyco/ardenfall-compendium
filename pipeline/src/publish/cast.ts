@@ -187,7 +187,7 @@ export class Cast {
     const them = pronounsOf(
       toldGender(person.facts.gender, this.#talks.get(personId) ?? []),
     ).object;
-    const clause = `you talk to ${them} ${atPlace(name)}`;
+    const clause = `you have talked to ${them} ${atPlace(name)}`;
     const moment = { relation: "after", clause, secret: null } as const;
     return momentCondition("later", moment, null, {
       ...UNNAMED,
@@ -255,7 +255,12 @@ export class Cast {
         if (broughtBy === null) return marks;
         const deeds = this.world.moments.beforeStep(broughtBy, stepsTo(broughtBy, id, position));
         const nameOf: QuestNames = (quest) => this.world.questName(quest);
-        return [notUntil(until(deeds, nameOf) ?? bringing([broughtBy], nameOf)), ...marks];
+        return [
+          notUntil(
+            until(deeds, nameOf, this.world.moments.wording) ?? bringing([broughtBy], nameOf),
+          ),
+          ...marks,
+        ];
       }
       case "encounter": {
         const row = rows.encounter.get(origin.id);
@@ -297,16 +302,16 @@ export class Cast {
             kind: "respawn",
             // `NPCRandomSpawner.TryRespawn` waits for the last of them, for the time and for the player to leave.
             text: `Comes back ${back} after you kill all of them here, once you've left the area.`,
-            short: `Back after ${back}`,
+            short: `Comes back after ${back}`,
             ...UNNAMED,
           });
         }
         if (isLater) {
-          const text = "Appears after you kill the first ones here and leave for a while.";
+          const text = "Appears once you have killed the first ones here and left for a while.";
           found.push({
             kind: "respawn",
             text,
-            short: "After you kill the first group",
+            short: "Only comes once you have killed the first group",
             ...UNNAMED,
           });
         }

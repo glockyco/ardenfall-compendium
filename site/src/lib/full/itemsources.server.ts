@@ -19,7 +19,7 @@ import { valueBehind } from "./values.server.ts";
 import { joined, linked, type Piece } from "./links.ts";
 import type { RowSpot } from "./rows.ts";
 import {
-  clauseOf,
+  sinceIn,
   conditionsOf,
   isSame,
   giver,
@@ -94,9 +94,9 @@ function sentencesOf(condition: Condition, source: Source): string[] {
   // A row that names the house needs no words for its locked door.
   if (condition.kind === "locked" && condition.of === "door" && condition.opens && insideOf(source))
     return [condition.opens];
-  const move = clauseOf(condition, "after");
+  const move = sinceIn(condition, "after");
   // Above a list or beside a map, nobody would know who moves.
-  return [move === undefined ? condition.text : `${source.from} moves here after ${move}.`];
+  return [move === undefined ? condition.text : `${source.from} moves here ${move}.`];
 }
 /** What all rows of a list ask for, so that it stands once above them. A single row says it itself. */
 export function commonOf(sources: readonly Source[]): Condition[] {

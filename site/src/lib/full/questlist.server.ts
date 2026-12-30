@@ -68,11 +68,12 @@ const before = ({ needs }: QuestDocument) =>
 function needOf({ quest, text, about: what }: QuestNote): Piece[] {
   if (quest === null) return [{ text }];
   if (what?.kind !== "first" || what.isForSome) return about(text, [quest]);
-  if (what.does === "complete") return about(`After ${quoted(quest)}`, [quest]);
-  if (what.does === "start") return about(`Once you have started ${quoted(quest)}`, [quest]);
+  if (what.does === "complete") return about(`Only after you complete ${quoted(quest)}`, [quest]);
+  if (what.does === "start") return about(`Only once you have started ${quoted(quest)}`, [quest]);
   // Which step that is would tell how the other quest goes. The page of this one names it.
-  if (what.does === "reach") return about(`Once you are partway through ${quoted(quest)}`, [quest]);
-  return about(`During ${quoted(quest)}`, [quest]);
+  if (what.does === "reach")
+    return about(`Only once you are partway through ${quoted(quest)}`, [quest]);
+  return about(`Only during ${quoted(quest)}`, [quest]);
 }
 /** With a full stop at its end, as the sentence above it in the row has one. */
 const stopped = (pieces: readonly Piece[]): Piece[] =>

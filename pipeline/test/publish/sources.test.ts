@@ -130,13 +130,13 @@ describe("containers", () => {
     const published = publish(members);
     expect(sourcesOf(published, "gem").map(texts)).toEqual([
       [],
-      ["Locked. Opens with Brass Key or a lockpick (Hard)."],
-      ["Locked. Opens with Brass Key."],
+      ["Locked (Hard). The Brass Key opens it too."],
+      ["Locked. You need the Brass Key."],
       ["Owned by someone, so taking it is theft."],
     ]);
     expect(
       sourcesOf(published, "gem").map(({ conditions }) => conditions.map(({ short }) => short)),
-    ).toEqual([[], ["Key or lockpick: Hard"], ["Key"], ["Theft"]]);
+    ).toEqual([[], ["Locked (Hard)"], ["Locked"], ["Theft"]]);
     const [, first] = sourcesOf(published, "gem");
     expect(first?.conditions[0]?.items).toEqual([{ name: "Brass Key", address: "brass-key" }]);
     expect(page(published, "brass-key").uses.opens).toHaveLength(2);
@@ -293,7 +293,7 @@ describe("people and creatures", () => {
       spawners: [spawner("s", { stages: [stage("guard"), stage("imp")] })],
     });
     expect(texts(row ?? never())).toContain(
-      "Appears after you kill the first ones here and leave for a while.",
+      "Appears once you have killed the first ones here and left for a while.",
     );
   });
 
@@ -377,7 +377,7 @@ describe("people and creatures", () => {
         ],
       })[0]?.conditions.at(-1);
     expect(laterOf(false)).toMatchObject({
-      text: 'Appears after the quest "Light the Lamp" has started.',
+      text: 'Appears once the quest "Light the Lamp" has started.',
       short: "Quest: Light the Lamp",
     });
     expect(laterOf(true)?.short).toBe("Not at the start");
@@ -760,7 +760,7 @@ describe("conversations and quests", () => {
         placedItems: [placed("gem")],
       }).filter(({ kind }) => kind === "gift");
     expect(errand(true)).toEqual([]);
-    expect(errand(false).map(texts)).toEqual([['During the quest "The Errand".']]);
+    expect(errand(false).map(texts)).toEqual([['Only during the quest "The Errand".']]);
   });
 });
 

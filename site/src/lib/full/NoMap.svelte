@@ -8,9 +8,7 @@
 
 <div class="no-map">
   <p>
-    {reason instanceof NoGraphics
-      ? "This map needs WebGL, which isn't available in your browser."
-      : "The map didn't load."}
+    {reason instanceof NoGraphics ? "Your browser can't show this map." : "The map didn't load."}
   </p>
   {#if children}<p>{@render children()}</p>{/if}
 </div>

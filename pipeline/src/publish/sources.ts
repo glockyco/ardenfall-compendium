@@ -1,3 +1,4 @@
+import { since } from "./since.ts";
 import type {
   CountedRef,
   Position,
@@ -19,7 +20,6 @@ import {
   lockConditions,
   momentCondition,
   offerConditions,
-  since,
   sinceTalk,
   until,
   wayForItself,
@@ -573,7 +573,11 @@ class Finder {
       switching.flatMap(({ speakers }) => (speakers ?? []).flatMap(({ name }) => name ?? [])),
     );
     const deeds = switching.map(({ story: { graph }, nodeId, action }) =>
-      until(world.moments.beforeTalk(graph, nodeId, action), (quest) => world.questName(quest)),
+      until(
+        world.moments.beforeTalk(graph, nodeId, action),
+        (quest) => world.questName(quest),
+        world.moments.wording,
+      ),
     );
     // One conversation that asks for nothing is enough.
     const before = deeds.includes(null) ? null : deeds[0];
@@ -588,7 +592,7 @@ class Finder {
             before == null
               ? `after a conversation${partner}`
               : who === ""
-                ? since(before)
+                ? since(before.text, before.secret)
                 : sinceTalk(before, who),
           secret: before?.secret ?? null,
         },

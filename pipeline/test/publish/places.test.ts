@@ -170,11 +170,11 @@ describe("doors", () => {
       [
         1,
         [
-          "Locked. Opens with Brass Key or a lockpick (Hard), or from the inside.",
+          "Locked (Hard). The Brass Key opens it too. It opens from the inside too.",
           "Opening this lock is a crime, even with the key.",
         ],
       ],
-      [1, ["Locked from 22:00 to 6:30. Opens with a lockpick (Hard)."]],
+      [1, ["Locked from 22:00 to 6:30 (Hard)."]],
       [2, []],
     ]);
     expect(doors[0]?.conditions[0]?.items).toEqual([{ name: "Brass Key", address: "brass-key" }]);
@@ -292,7 +292,7 @@ describe("who is here", () => {
       { name: "Imp", count: 2, most: 3, chance: { kind: "certain" }, level: { from: 1, to: 1 } },
     ]);
     expect(texts(creatures[0] ?? { conditions: [] })[0]).toBe(
-      'Appears after the quest "War" has started.',
+      'Appears once the quest "War" has started.',
     );
   });
 

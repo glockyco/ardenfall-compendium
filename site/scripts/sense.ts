@@ -2,6 +2,7 @@
 // a number went in. Each sentence of a page is right by itself, so only the page as a whole shows these.
 
 import { guidePath } from "../src/lib/site.ts";
+import { type Text, textsOf } from "./texts.ts";
 
 /** A page as a reader sees it: its name, and its parts with the sentences and rows between two headings. */
 interface Page {
@@ -36,7 +37,9 @@ const wordsOf = (html: string) =>
 
 function read(html: string): Page {
   const main = (/<main\b[\s\S]*<\/main>/.exec(html)?.[0] ?? "")
-    .replace(/<(script|style|svg|blockquote)\b[\s\S]*?<\/\1>/g, "")
+    .replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, "")
+    // The words of the game are none of ours, but something stands there.
+    .replace(/<blockquote\b[\s\S]*?<\/blockquote>/g, "<q></q>")
     .replace(/<!--[\s\S]*?-->/g, "");
   const levels = [0, ...[...main.matchAll(/<h([1-6])\b/g)].map(([, level]) => Number(level))];
   const parts = main.split(/<h[1-6]\b/).map((part, at) => {
@@ -45,7 +48,7 @@ function read(html: string): Page {
     const below = part.replace(/^[^>]*>[\s\S]*?<\/h[1-6]>/, "");
     const isLast = (levels[at + 1] ?? 0) <= levels[at]!;
     return {
-      isEmpty: at > 0 && levels[at]! > 1 && isLast && wordsOf(below) === "" && !/<(?:img|canvas|input)\b/.test(below), // prettier-ignore
+      isEmpty: at > 0 && levels[at]! > 1 && isLast && wordsOf(below) === "" && !/<(?:img|canvas|input|q)\b/.test(below), // prettier-ignore
       level: levels[at]!,
       heading: wordsOf(/^[^>]*>([\s\S]*?)<\/h[1-6]>/.exec(part)?.[1] ?? ""),
       rows: rows.map(([, row]) => wordsOf(row!)),
@@ -55,7 +58,7 @@ function read(html: string): Page {
   const below = main.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/, "");
   return {
     name: wordsOf(/<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(main)?.[1] ?? ""),
-    isBare: /<h1\b/.test(main) && wordsOf(below) === "" && !/<(?:img|canvas|input)\b/.test(below),
+    isBare: /<h1\b/.test(main) && wordsOf(below) === "" && !/<(?:img|canvas|input|q)\b/.test(below),
     text: wordsOf(main),
     ids: [...main.matchAll(/<[a-z][^>]*?\sid="([^"]+)"/g)].map(([, id]) => id!),
     parts,
@@ -65,7 +68,7 @@ function read(html: string): Page {
 // A new character has the reputation that a merchant asks for until they lose it, and who buys a stolen thing says
 // nothing about where a player gets it.
 const CONDITION =
-  /(?:^|[|.] )(?:Only (?!here|sells to you if your reputation |[^.|]* buys? it if )|Appears? after |Once |During |After |There on |From some |For sale (?:once|after) )/;
+  /(?:^|[|.] )(?:Only (?!here|sells to you if your reputation |[^.|]* buys? it if )|Appears? (?:after|once) |Once |During |After |There on |From some |For sale (?:once|after) )/;
 const isAlways = (text: string) => /\bAlways\b(?! have\b)/.test(text);
 /** An "Always" at the edge is about the thing before it, and any other about the whole row. */
 const promisesTooMuch = (row: string) => {
@@ -95,7 +98,7 @@ const checks: Record<string, Check> = {
     path.startsWith("people/")
       ? parts
           .flatMap(({ sentences, rows }) => [...sentences, ...rows])
-          .filter((text) => /\b(?:appears?|there) after\b/i.test(text) && text.includes(`talk to ${name}`)) // prettier-ignore
+          .filter((text) => /\b(?:appears?|there) (?:after|once)\b/i.test(text) && new RegExp(`talk(?:ed)? to ${name}`).test(text)) // prettier-ignore
       : [],
 
   /**
@@ -172,11 +175,52 @@ const checks: Record<string, Check> = {
       ),
 };
 
+/** What stands in quotation marks is a name or a line of the game, which has its own spelling. */
+const ownWords = (text: string) => text.replace(/"[^"]*"/g, "");
+const has =
+  (pattern: RegExp, ...kinds: Text["kind"][]) =>
+  ({ text, kind }: Text) =>
+    (kinds.length === 0 || kinds.includes(kind)) && pattern.test(ownWords(text));
+
+/** Words that nobody says. `.omp/skills/site-text` has the reason and a better sentence for each. */
+const unsaid: Record<string, (text: Text) => boolean> = {
+  /** "Midnight to midnight". */
+  "names a time that is no time": has(/\b(midnight|\d{1,2}:\d\d) to \1\b|(?<!\d)0:00\b/i),
+  /** "Show Near the start of the game on the map": the name of a row fits into no sentence. */
+  "puts the name of a row into a sentence": has(/^Show (?!\d).* on the map$/, "name"),
+  /** "Chest. Only at night" beside "Chest. Only at night." */
+  "ends without a full stop": ({ text, kind }) =>
+    kind === "seen" && /\p{Ll}{2}\. \p{Lu}\p{Ll}+ .*[\p{L}\d]$/u.test(ownWords(text)),
+  /** "After you kill the first group." */
+  "has half a sentence": has(/(?:^|[.!] )(?:After|Once|Until) [^,.]*\.(?: |$)/),
+  /** "Back after 1 day. Back after 1 day." */
+  "says a sentence twice": ({ text }) => {
+    const sentences = text.split(/(?<=[.!?]) /).filter((one) => / .* /.test(one));
+    return new Set(sentences).size < sentences.length;
+  },
+  /** "2000 Diyuul". */
+  "has a large number without a comma": has(/(?<![\d.,#:/-])[1-9]\d{3,}(?= \p{L})(?! \w+ 20\d\d)/u),
+  /** "the Yugen's Contract". */
+  "has an article before a name that has none": has(
+    /\b(?:you|him|her|them) the \p{Lu}[\p{L}-]*'s \p{Lu}/u,
+  ),
+  /** "It changes 1 more thing." */
+  "counts what it leaves out": has(/\b\d+ more things?\b/),
+  /** "Aktu-Aktu's Invitation (Note)." */
+  "says nothing about the page": has(/^[^.]*\([^)]*\)\.?$/, "description"),
+};
+
 /** Everything on one page that a reader can't make sense of, with the sentence. */
 export function senseless(path: string, html: string): string[] {
   const page = read(html);
-  return Object.entries(checks).flatMap(([fault, check]) =>
-    [...new Set(check(page, path))].map((text) => `${fault}: ${text.slice(0, 200)}`),
+  const texts = textsOf(html);
+  return [
+    ...Object.entries(checks).map(([fault, check]) => [fault, check(page, path)] as const),
+    ...Object.entries(unsaid).map(
+      ([fault, isWrong]) => [fault, texts.filter(isWrong).map(({ text }) => text)] as const,
+    ),
+  ].flatMap(([fault, found]) =>
+    [...new Set(found)].map((text) => `${fault}: ${text.slice(0, 200)}`),
   );
 }
 

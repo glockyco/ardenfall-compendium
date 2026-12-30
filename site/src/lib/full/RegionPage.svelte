@@ -18,6 +18,7 @@
   import Rows from "./Rows.svelte";
   import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
+  import { atPlace } from "./words.ts";
 
   type Data = NonNullable<PageData["listed"]> & { region: null; around: NonNullable<PageData["around"]> }; // prettier-ignore
   /** A region with everything that lies at its places: first what there is to do, and then who and what is there. */
@@ -37,6 +38,7 @@
     ...data.rest.flatMap(({ rows }) => rows),
   ]);
   tieMap({ rows: () => all });
+  const elsewhere = $derived(`Elsewhere ${atPlace(data.name)}`);
   const parts = $derived(
     [
       quests.length > 0 && { id: "quests", title: "Quests" },
@@ -44,7 +46,7 @@
       inside.length > 0 && { id: "dungeons", title: "Dungeons and interiors" },
       helpers.length > 0 && { id: "merchants", title: "Merchants and services" },
       beasts.length > 0 && { id: "creatures", title: "Creatures" },
-      data.rest.length > 0 && { id: "more", title: "Outside these places" },
+      data.rest.length > 0 && { id: "more", title: elsewhere },
     ].filter((part) => part !== false),
   );
   const listed = $derived(
@@ -113,7 +115,7 @@
     </Part>
   {/if}
   {#if data.rest.length > 0}
-    <Rest id="more" title="Outside these places" parts={data.rest} />
+    <Rest id="more" title={elsewhere} parts={data.rest} />
   {/if}
 {/snippet}
 

@@ -62,7 +62,8 @@
 
 <Head
   title={titled(title)}
-  description={["Map of", title, `in ${game}.`, textOf(data.opening)].join(" ").trim()}
+  description="{textOf(data.opening) ||
+    `${title} is a place in ${game}.`} With a map of everything there."
   path="/places/{data.address}"
 />
 

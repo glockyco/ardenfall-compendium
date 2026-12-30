@@ -245,7 +245,7 @@
     {/if}
     {@render spots("No known place.")}
   {:else if listing}
-    <h2 tabindex="-1" bind:this={heading}>In view</h2>
+    <h2 tabindex="-1" bind:this={heading}>On this part of the map</h2>
     {@render spots("Nothing here.")}
   {/if}
 </section>

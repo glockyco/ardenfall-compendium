@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/creatures/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { described, titled } from "#lib/build.ts";
+  import { titled } from "#lib/build.ts";
   import Banner from "./Banner.svelte";
   import CreatureHero from "./CreatureHero.svelte";
   import CastPage from "./CastPage.svelte";
@@ -70,7 +70,7 @@
 
 <Head
   title={titled(data.name)}
-  description={described([textOf(data.opening), `${data.numbers}.`].join(" ").trim())}
+  description={[textOf(data.opening), `${data.numbers}.`].join(" ").trim()}
   path="/creatures/{data.address}"
 />
 

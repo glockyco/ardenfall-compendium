@@ -314,7 +314,7 @@ export function effectsOf(faction: FactionDocument): string[] {
   const names = traders.map(({ name }) => name);
   const all = [
     ...(names.length > 0 ? [`A good reputation lowers the prices of ${someOf(names)}, and a bad one raises them.`] : []), // prettier-ignore
-    ...gains.flatMap(({ brief, step }) => (brief === null ? [] : [`${capitalized(brief)} at ${step}.`])), // prettier-ignore
+    ...gains.flatMap(({ brief, step }) => (brief === null ? [] : [`At ${step}, you get ${brief}.`])), // prettier-ignore
     ...losses.map(({ only, step }) => `${only} at ${above(step)}.`),
   ];
   const line = lineOf(faction);

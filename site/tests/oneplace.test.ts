@@ -89,7 +89,7 @@ test("each chest of a place has its own chance and what it takes, and the senten
 test("finds with one chance leave it to the place", () => {
   const cellar = { name: "Old Cellar", href: "/places/old-cellar", value: "1%", unit: "chance" };
   const rows = ["1", "2"].map((id) => row(id, { ...cellar, what: "Chest", lines: [[{ text: `Lock ${id}.` }]] })); // prettier-ignore
-  const joint = { value: "2%", unit: "chance in all of them together" };
+  const joint = { value: "2%", unit: "chance to find one here" };
   const [both] = together(rows, isSomeone, () => joint);
   expect(both).toMatchObject(joint);
   expect(findsOf(both!)).toEqual(["Chest | Lock 1.", "Chest | Lock 2."]);

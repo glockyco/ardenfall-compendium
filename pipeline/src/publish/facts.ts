@@ -599,20 +599,21 @@ export class FactReader {
           : ground === null
             ? "only from a dead enemy"
             : body === null
-              ? "not from a dead enemy"
+              ? "never from a dead enemy"
               : `${body} from a dead enemy`,
       );
     }
     const wear = WEAR[gameClass];
     if (equipment?.durability != null && wear !== undefined) {
       const perUse = Math.abs(balanceNumber(balance, `RPGBalance.${wear.perUse}`));
-      const rest = percent(balanceNumber(balance, `RPGBalance.${wear.rest}`));
+      const left = balanceNumber(balance, `RPGBalance.${wear.rest}`);
+      const rest = left === 0.5 ? "half" : `${percent(left)} of`;
       if (perUse > 0)
         add(
           "Durability",
           `${grouped(Math.round(equipment.durability / perUse))} ${wear.unit}`,
-          `until it breaks, then it ${wear.does} ${rest} of its ${wear.what}`,
-          `Once it breaks, it ${wear.does} ${rest} of its ${wear.what}.`,
+          `until it breaks, and then it ${wear.does} ${rest} its ${wear.what}`,
+          `Once it breaks, it ${wear.does} ${rest} its ${wear.what}.`,
         );
     }
     if (potion !== null && !potion.drinkable && potion.radius > 0) {

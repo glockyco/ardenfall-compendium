@@ -7,7 +7,7 @@
   import Pieces from "./Pieces.svelte";
   import type { Piece } from "./links.ts";
   import Rows from "./Rows.svelte";
-  import { splitPlace, spotName } from "./words.ts";
+  import { atPlace, splitPlace, spotName } from "./words.ts";
 
   interface Props {
     cards: readonly Card[];
@@ -62,7 +62,7 @@
 {#if groups.every(({ home }) => !home)}{@render group(cards, "Also: ")}
 {:else}
   {#each groups as { home, cards: own } (home?.href)}
-    <Part level="h3" title={home?.name ?? `Elsewhere in ${region}`} href={home?.href}>
+    <Part level="h3" title={home?.name ?? `Elsewhere ${atPlace(region)}`} href={home?.href}>
       {@render group(own, home ? "Also here: " : "Also: ")}
     </Part>
   {/each}

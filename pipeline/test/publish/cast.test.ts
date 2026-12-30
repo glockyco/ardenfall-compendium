@@ -777,7 +777,7 @@ describe("someone whom a quest moves", () => {
 
   test("sells only there when the trade waits for the move, and the page says what leads to it", () => {
     expect(shopsIn(isMoved)).toEqual([
-      ["Farwatch", ["Moves here after you talk to them in Westford."]],
+      ["Farwatch", ["Moves here once you have talked to them in Westford."]],
     ]);
     const site = publishedSite(members(isMoved));
     const sold = site.items.documents.flatMap(({ versions }) => versions[0]?.sources ?? []);
@@ -790,14 +790,14 @@ describe("someone whom a quest moves", () => {
       site.cast.people[0]?.sells.map(({ conditions }) => conditions.map(({ kind }) => kind)),
     ).toEqual([[]]);
     expect(textOfOpening(site.cast.people[0]!.opening)).toBe(
-      "Trader Bo sells miscellaneous items in Farwatch after you talk to them in Westford.",
+      "Trader Bo sells miscellaneous items in Farwatch once you have talked to them in Westford.",
     );
     expect(refusals(site)).toEqual([]);
   });
 
   test("sells at the first spot when the trade doesn't wait for it", () => {
     expect(shopsIn(null)).toEqual([["Westford", []]]);
-    expect(shopsIn(hasTalked)).toEqual([["Westford", ["Once you talk to Trader Bo."]]]);
+    expect(shopsIn(hasTalked)).toEqual([["Westford", ["Only once you talk to Trader Bo."]]]);
   });
 });
 
@@ -1032,7 +1032,7 @@ describe("someone whom a quest puts somewhere when the game creates it", () => {
       }),
     ],
   });
-  const LATER = 'Appears after the quest "The Long Night" is over.';
+  const LATER = 'Appears once the quest "The Long Night" is over.';
   const shops = (site: ReturnType<typeof publishedSite>) =>
     site.places.documents.flatMap(({ name, shops: own }) =>
       own.map(({ conditions }) => [name, ...conditions.map(({ text }) => text)]),
@@ -1045,7 +1045,7 @@ describe("someone whom a quest puts somewhere when the game creates it", () => {
       page?.places.map(({ place, conditions }) => [place.name, conditions.map(({ text }) => text)]),
     ).toEqual([["Westford", [LATER]]]);
     expect(textOfOpening(page!.opening)).toBe(
-      'Trader Bo sells miscellaneous items in Westford, but only after the quest "The Long Night" is over.',
+      'Trader Bo sells miscellaneous items in Westford, but only once the quest "The Long Night" is over.',
     );
     expect(shops(site)).toEqual([["Westford", LATER]]);
     const sources = site.items.documents.flatMap(({ versions }) => versions[0]?.sources ?? []);
