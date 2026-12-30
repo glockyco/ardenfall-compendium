@@ -2,7 +2,7 @@
 // has, and then only looks up how well they fit. That takes a few milliseconds and needs no library.
 
 import type { Look } from "./photos.ts";
-import { compounds, sameWords } from "./searchlists.ts";
+import { isWeaponOf, sameWords } from "./searchlists.ts";
 
 /** A name that leads to a part of a page. */
 export type Other = [
@@ -85,6 +85,8 @@ interface Name {
   /** What the page is, such as "Quest". */
   kind: number[];
   told: number[];
+  /** The words of its place, which count beside another word that fits, as in "Ishgana inn". */
+  around: number[];
   secret: Secret | undefined;
 }
 
@@ -111,6 +113,8 @@ const FITS = 0.65;
 const QUEST = 0.06;
 /** What a name is worth beside a text when the query holds it as a whole, such as "Kimashi" in "kill kimashi". */
 const HELD = 0.9;
+/** Where something is, beside a word for what it is. Its own name is worth more. */
+const AROUND = 0.95;
 /** When not all words fit, a name is worth more than a word of the same meaning. */
 const PART = 0.7;
 
@@ -171,7 +175,7 @@ function fit(typed: string, word: string): number {
   // Such as "beacon" for "Beacon's", which stands here without its apostrophe.
   if (word === `${typed}s`) return 0.98;
   if (word.startsWith(typed)) return 0.8 + 0.15 * (typed.length / word.length);
-  return compounds.has(typed) && word.endsWith(typed) ? 0.55 : 0;
+  return isWeaponOf(typed, word) ? 0.94 : 0;
 }
 /** Any other part of a word counts only when nothing else fits. */
 const fitInside = (typed: string, word: string) => fit(typed, word) || (typed.length > 2 && word.includes(typed) ? 0.5 : 0); // prettier-ignore
@@ -267,6 +271,7 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
     meant: numbersOf(words),
     kind: part === "" ? numbersOf(kinds[entry[2]] ?? "") : [],
     told: numbersOf(told),
+    around: numbersOf(place),
     secret,
   });
   const names = entries.flatMap((entry) => [
@@ -336,14 +341,19 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
         let sum = 0;
         let isMeant = false;
         let isKind = false;
+        let isOnlyAround = true;
         for (const typed of counted) {
           const own = meantBy(typed, name, isLoose);
           const told = withText ? TOLD * toldBy(typed, name) : 0;
           const best = bestOf(typed.fits, name.words);
-          const value = Math.max(own, told, best < FITS ? 0 : best);
+          const said = Math.max(own, told, best < FITS ? 0 : best);
+          const around = counted.length > 1 ? AROUND * bestOf(typed.fits, name.around) : 0;
+          const value = Math.max(said, around < FITS ? 0 : around);
+          if (said > 0) isOnlyAround = false;
           // "caravan quest" is the quest and not the place. One such word can help the others, and alone it says nothing.
           if (value === 0 && !isKind && counted.length > 1 && bestOf(typed.fits, name.kind) === 1) {
             isKind = isMeant = true;
+            isOnlyAround = false;
             sum += FITS;
             continue;
           }
@@ -354,7 +364,7 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
           isMeant ||= value > best || value === own;
           sum += value;
         }
-        if (sum > 0 && isMeant) add(name, (MEANT * sum) / counted.length);
+        if (sum > 0 && isMeant && !isOnlyAround) add(name, (MEANT * sum) / counted.length);
       }
     };
     /** The pages whose whole name the reader has typed, whatever the other words are. */

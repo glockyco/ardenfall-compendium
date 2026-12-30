@@ -263,7 +263,7 @@ export function searchIndex(): SearchIndex {
         someone.places.find(({ forms }) => forms.some((label) => someone.forms.some((form) => form.label === label && form.name === other)))?.place.name ?? where, // prettier-ignore
       ]),
       "",
-      someone.kind === "creature" ? attacksIn(someone) : seenOn(someone),
+      someone.kind === "creature" ? attacksIn(someone) : `${seenOn(someone)} ${toldIn(...all)}`,
     ]);
   }
   for (const quest of quests.values()) {
@@ -294,6 +294,9 @@ export function searchIndex(): SearchIndex {
       icon ? at(icons, iconUrl(icon)) : -1,
       unconfirmed ? "Unconfirmed" : (skill ?? ""),
       [],
+      "",
+      "",
+      Number(Boolean(unconfirmed)),
     ]);
   for (const { address, name, icon, description, rewards } of creation.traits)
     entries.push([

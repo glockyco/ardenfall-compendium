@@ -34,6 +34,8 @@ const searches: [query: string, address: string][] = [
   // Healing, sleep, trade and money.
   ["heal", "/people/zoa"],
   ["bed", "/people/chasa"],
+  ["bisawa inn", "/people/chasa"],
+  ["steam deck", `${rulesRoute}#controller`],
   ["sell", `${rulesRoute}#money`],
   ["shop", "/people?show=trade"],
   ["sell stolen", `${rulesRoute}#stolen`],
@@ -274,6 +276,15 @@ test("a part of a word counts only when nothing else fits", () => {
     .toSorted((a, b) => b.length - a.length);
   // Nothing else holds so many letters of it in a row.
   expect(find(longest!.slice(1, -1)).map(({ name }) => name)).toContain(longest!);
+});
+
+test("the word for a kind of weapon finds the names that end with it, and no password", () => {
+  const entries = ["Password", "Pickaxe", "Bowl", "Greatsword", "Greataxe", "Longbow"].map((name) => [`/items/${name.toLowerCase()}`, name, 0, -1, "", []]); // prettier-ignore
+  const search = searcher({ kinds: ["Item"], icons: [], entries } as SearchIndex);
+  const names = (query: string) => search(query).map(({ name }) => name);
+  expect(names("sword")).toEqual(["Greatsword"]);
+  expect(names("axe")).toEqual(["Greataxe"]);
+  expect(names("bow")[0]).toBe("Longbow");
 });
 
 test("a word that the site knows is no typo of another one", () => {
