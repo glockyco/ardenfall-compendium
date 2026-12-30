@@ -45,17 +45,16 @@
   .xp {
     padding: 0 0 var(--space-1) var(--space-3);
     color: var(--link);
-    font-weight: 800;
+    font: var(--font-name);
   }
   .step {
     min-height: calc(8rem + var(--step) * 2rem);
     padding: var(--space-2) var(--space-3);
     background: color-mix(in oklab, var(--bar) calc(var(--step) * 16%), var(--panel-raised));
-    line-height: 1.4;
+    font: var(--font-text);
   }
   h3 {
     margin-bottom: var(--space-1);
-    font-size: var(--title-4);
   }
   @media (max-width: 62rem) {
     ol {
@@ -73,7 +72,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr 1.3fr;
       min-height: 0;
-      font-size: var(--text-small);
+      font: var(--font-text);
     }
     h3 {
       grid-column: 1 / -1;

@@ -101,8 +101,8 @@
   .sun img {
     position: relative;
     /* A rim of light, without which a thin or dark thing is lost on its sun. */
-    --rim: drop-shadow(0 0 0.6px rgb(255 236 214 / 90%))
-      drop-shadow(0 0 0.6px rgb(255 236 214 / 60%));
+    --rim: drop-shadow(0 0 0.6px color-mix(in srgb, var(--ink) 90%, transparent))
+      drop-shadow(0 0 0.6px color-mix(in srgb, var(--ink) 60%, transparent));
     filter: var(--rim);
   }
   /* Something slim lies across its sun and stands out of it at both ends. Smaller, a sword would be a line. */

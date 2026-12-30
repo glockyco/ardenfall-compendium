@@ -57,18 +57,16 @@
   }
   h3 {
     margin-top: var(--space-2);
-    font-size: var(--title-3);
     text-align: center;
   }
   p {
     margin-block: var(--space-1) var(--space-3);
-    line-height: 1.35;
+    font: var(--font-text);
     text-align: center;
     text-wrap: balance;
   }
   dl {
     margin: 0;
-    line-height: 1.3;
   }
   dl > div {
     display: grid;
@@ -79,11 +77,11 @@
   }
   dt {
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   dd {
     margin: 0;
-    font-weight: 800;
+    font: var(--font-name);
   }
   a {
     text-decoration-thickness: 1px;

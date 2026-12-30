@@ -25,10 +25,10 @@
         : `${recipe.skill} ${range.from} to ${range.to}`;
 </script>
 
-{#if learned.length > 0}<p class="learned"><Pieces pieces={learned} /></p>{/if}
+{#if learned.length > 0}<p><Pieces pieces={learned} /></p>{/if}
 <div class="recipe">
   {#if fixed.length > 0}
-    <div>
+    <div class="flow">
       <p>Ingredients</p>
       <Rows>
         {#each fixed as { count, items } (items[0]!.name)}
@@ -38,14 +38,14 @@
     </div>
   {/if}
   {#each choices as { count, name, items } (name)}
-    <div>
+    <div class="flow">
       <p>{count === 1 ? "One" : `${count} of the same`} {name} ingredient</p>
       <Rows>
         {#each items as item (item.name)}{@render link(item)}{/each}
       </Rows>
     </div>
   {/each}
-  <div>
+  <div class="flow">
     <p>Makes</p>
     <Rows>
       {#each recipe.products as { item, skill: range } (item.name + (range?.from ?? ""))}
@@ -69,12 +69,5 @@
   .recipe {
     display: grid;
     gap: var(--space-4);
-  }
-  p {
-    margin-bottom: var(--space-1);
-    color: var(--ink-soft);
-  }
-  .learned {
-    margin-bottom: var(--space-3);
   }
 </style>

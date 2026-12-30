@@ -34,13 +34,9 @@
     gap: var(--space-1);
     align-content: start;
   }
-  h3 {
-    font-size: var(--title-4);
-    line-height: 1.15;
-  }
   .or {
-    color: var(--beam);
-    font: 700 var(--title-3) / 1 var(--display);
+    color: var(--ink-soft);
+    font: var(--font-group);
   }
   @media (min-width: 40.01rem) {
     .choice {

@@ -40,7 +40,6 @@
     border-radius: 0;
     background: var(--ground);
     color: var(--ink);
-    font: inherit;
-    font-weight: 800;
+    font: var(--font-name);
   }
 </style>

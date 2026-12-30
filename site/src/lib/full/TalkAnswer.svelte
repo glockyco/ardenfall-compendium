@@ -52,12 +52,8 @@
   .when:first-child:not(:only-child) {
     margin-top: var(--space-1);
   }
-  .when,
   .effect {
     color: var(--ink-soft);
-    font-size: var(--text-small);
-  }
-  .when {
-    font-weight: 800;
+    font: var(--font-small);
   }
 </style>

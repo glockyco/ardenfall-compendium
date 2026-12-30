@@ -246,8 +246,7 @@
     border: 1px solid var(--line-control);
     background: var(--ground-deep);
     color: var(--ink);
-    font-size: var(--text-small);
-    line-height: 1.35;
+    font: var(--font-small);
   }
   div:popover-open {
     animation: appear var(--quick) var(--ease);

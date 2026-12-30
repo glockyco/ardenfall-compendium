@@ -58,6 +58,7 @@
     margin-right: var(--space-2);
     padding: 0;
     color: var(--ink-soft);
+    font: var(--font-small);
   }
   label {
     position: relative;
@@ -67,7 +68,7 @@
     padding: 0 var(--space-3);
     background: var(--panel);
     clip-path: var(--chipped);
-    font-weight: 800;
+    font: var(--font-name);
     cursor: pointer;
   }
   label:hover {

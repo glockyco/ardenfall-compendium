@@ -203,9 +203,8 @@
 <style>
   table {
     width: 100%;
-    font-size: var(--text);
+    font: var(--font-small);
     border-collapse: collapse;
-    line-height: 1.3;
     text-align: left;
   }
   th,
@@ -220,8 +219,7 @@
   thead th {
     padding-top: 0;
     color: var(--ink-soft);
-    font-size: var(--text-small);
-    font-weight: 400;
+    font: var(--font-small);
     vertical-align: bottom;
   }
   .unseen {
@@ -236,7 +234,7 @@
     border-top: 1px solid var(--line);
   }
   tbody :is(th, .number) {
-    font-weight: 800;
+    font: var(--font-name);
   }
   .number {
     /* All numbers of a page stand in columns of one width, unless a name needs more. */
@@ -251,7 +249,7 @@
   .words {
     width: calc((100cqi - 11 * var(--space-5)) / 12 * 5 + 4 * var(--space-5));
     padding-left: 0;
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   :is(.worded, .crowded) .words {
     width: calc(var(--room) / var(--words));
@@ -279,10 +277,7 @@
   small {
     margin-left: var(--space-0);
     color: var(--ink-soft);
-    font:
-      400 var(--text-small) / 1.3 "Alegreya Sans",
-      "Alegreya Sans Fallback",
-      sans-serif;
+    font: var(--font-small);
   }
   td small {
     display: block;
@@ -294,8 +289,7 @@
   .line {
     display: block;
     color: var(--ink-soft);
-    font-size: var(--text-small);
-    font-weight: 400;
+    font: var(--font-small);
   }
   .faint {
     color: var(--ink-soft);
@@ -321,7 +315,6 @@
     border: 0;
     background: none;
     color: inherit;
-    font: inherit;
     /* A name in two lines ends where its numbers do. */
     text-align: inherit;
     cursor: pointer;
@@ -338,7 +331,7 @@
   }
   [aria-sort] {
     color: var(--ink);
-    font-weight: 800;
+    font: var(--font-label);
   }
   svg {
     width: 0.625rem;
@@ -362,13 +355,14 @@
   }
   .heading th {
     padding: var(--space-4) 0 var(--space-1);
-    font: 700 var(--title-4) / 1.1 var(--display);
+    font: var(--font-group);
   }
   thead + .heading th {
     padding-top: var(--space-2);
   }
   .below td {
     padding-top: 0;
+    color: var(--ink-soft);
   }
   tr:has(+ .below) > * {
     padding-bottom: 0.125rem;
@@ -399,23 +393,21 @@
   i {
     display: none;
     color: var(--ink-soft);
-    font-size: var(--text-small);
-    font-style: normal;
-    font-weight: 400;
+    font: var(--font-small);
   }
   /* A narrow column has no room for columns. Each row is a block: its numbers side by side with their labels above
      them, and its words as text behind theirs. */
   .wide {
     /* The query below counts in the size of this text, so that a table with many numbers changes sooner. */
     container: table / inline-size;
-    font-size: 1rem;
+    font-size: var(--counted, 1rem);
   }
   .wide.many {
-    font-size: 1.25rem;
+    --counted: 1.25rem;
   }
   /* A name beside words and several numbers needs a whole line of its own on a tablet. */
   .wide.worded {
-    font-size: 1.625rem;
+    --counted: 1.625rem;
   }
   .short .number {
     width: auto;
@@ -429,11 +421,7 @@
   @container (max-width: 20rem) {
     .short .number {
       padding-left: 0.125rem;
-      font-size: var(--text-small);
-    }
-    /* The longest word of a name such as "Goldenflower Throwing Blade" sets the width of its column. */
-    .short thead .number {
-      font-size: 0.75rem;
+      font: var(--font-label);
     }
   }
   @container table (max-width: 30em) {
@@ -519,7 +507,7 @@
     .number > i {
       display: block;
       align-self: end;
-      line-height: 1.1;
+      font: var(--font-small);
     }
     .words > i {
       display: inline;

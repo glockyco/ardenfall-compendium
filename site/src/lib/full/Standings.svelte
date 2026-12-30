@@ -33,7 +33,7 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    line-height: 1.3;
+    font: var(--font-text);
   }
   li {
     position: relative;
@@ -65,12 +65,12 @@
   }
   b {
     display: block;
-    font: 700 var(--title-4) / 1.1 var(--display);
+    font: var(--font-group);
   }
   span {
     display: block;
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   div {
     margin-top: var(--space-2);

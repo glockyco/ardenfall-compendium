@@ -180,8 +180,9 @@
   }
   .map {
     height: min(85vw, 26rem);
-    /* A mark near the edge must not widen the page while the map settles. */
-    overflow-x: clip;
+    /* A mark near the edge must not widen the page while the map settles. The ring around its caption needs some room. */
+    overflow: clip;
+    overflow-clip-margin: 6px;
   }
   /* What follows across the page keeps the same distance as the parts in a column. */
   .whole > :global(* + *) {
@@ -331,7 +332,7 @@
   }
   strong {
     overflow: hidden;
-    font: 700 var(--title-4) / 1.2 var(--display);
+    font: var(--font-tile);
     text-overflow: ellipsis;
     white-space: nowrap;
   }

@@ -13,7 +13,7 @@
 <span class="secret" class:open={isOpen}><Pieces {pieces} isRow /></span>
 <button
   type="button"
-  class="link"
+  class="link opens"
   class:waiting={!ready}
   aria-expanded={isOpen}
   onclick={() => (isOpen = !isOpen)}
@@ -26,9 +26,11 @@
   button {
     position: relative;
     min-height: 0;
-    font-weight: 800;
   }
   button::after {
+    margin: 0 var(--space-0) 0 var(--space-1);
+  }
+  button::before {
     content: "";
     position: absolute;
     inset: -0.5rem 0;

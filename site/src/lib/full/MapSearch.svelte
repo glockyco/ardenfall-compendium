@@ -248,8 +248,7 @@
     border-radius: 0;
     background: var(--ground-deep);
     color: var(--ink);
-    font: inherit;
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   input::placeholder {
     color: var(--ink-soft);
@@ -288,7 +287,7 @@
     margin-block: 1px;
     padding: var(--space-2) var(--space-2);
     clip-path: var(--chipped);
-    line-height: 1.2;
+    font: var(--font-name);
     cursor: pointer;
   }
   li[aria-selected="true"] {
@@ -301,6 +300,6 @@
   small {
     display: block;
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
 </style>

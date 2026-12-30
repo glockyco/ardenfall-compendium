@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import svelte from "eslint-plugin-svelte";
@@ -23,6 +24,42 @@ const spaces = {
               loc: context.sourceCode.getLocFromIndex(node.range[0] + index),
               message: `${size} in "${whole.trim()}" isn't on the scale. Take a \`--space\` of app.css.`,
             });
+    },
+  }),
+};
+
+/**
+ * The look of a text comes from the nine roles in `site/src/app.css`, and every colour from its names. A component that
+ * sets a size, a weight or a line height makes a tenth role, and sentences of one kind then differ from page to page.
+ */
+const named = new Set(
+  readFileSync(new URL("site/src/app.css", import.meta.url), "utf8").match(/--font-[a-z-]+(?=:)/g),
+);
+const roles = {
+  create: (context) => ({
+    SvelteStyleElement(node) {
+      const css = context.sourceCode
+        .getText(node)
+        .replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, " "));
+      const report = (index, message) =>
+        context.report({
+          loc: context.sourceCode.getLocFromIndex(node.range[0] + index),
+          message,
+        });
+      for (const { 0: whole, 1: property, 2: value, index } of css.matchAll(
+        /(?<![\w-])(font(?:-size|-weight|-family)?|line-height|letter-spacing|text-transform)\s*:\s*([^;}]*)/g,
+      )) {
+        const role = /^var\((--font-[a-z-]+)\)$/.exec(value.trim())?.[1];
+        const isRole = property === "font" && (named.has(role) || value.trim() === "inherit");
+        // A container query in `em` counts in the size of its container.
+        const isMeasure = property === "font-size" && value.includes("--counted");
+        if (!isRole && !isMeasure)
+          report(index, `"${whole.trim()}" isn't one of the roles. Take a \`--font\` of app.css.`);
+      }
+      for (const { 0: colour, index } of css.matchAll(
+        /#[\da-f]{3,8}\b(?=[^{}]*[;}])|\b(?:rgba?|hsla?|oklch|oklab)\((?!from)[^)]*\)/gi,
+      ))
+        report(index, `${colour} has no name. Take a colour of app.css.`);
     },
   }),
 };
@@ -71,7 +108,7 @@ export default tseslint.config(
       ],
     },
   },
-  { plugins: { site: { rules: { spaces } } } },
+  { plugins: { site: { rules: { roles, spaces } } } },
   {
     // Links on the pages come from typed content and can carry a `#` fragment. The rule
     // `svelte/no-navigation-without-resolve` reports such an `href` although it is right
@@ -81,6 +118,7 @@ export default tseslint.config(
     files: ["**/*.svelte", "**/*.svelte.ts"],
     rules: {
       "svelte/no-at-html-tags": "error",
+      "site/roles": "error",
       "site/spaces": "error",
       "svelte/no-navigation-without-resolve": [
         "error",

@@ -113,13 +113,13 @@
   {#if here && here.drops.length + others.length > 0}
     <Part id="drops" title="Drops">
       {#if others.length > 0}
-        <p class="before"><Pieces pieces={whichOf(here, false)} />:</p>
+        <p><Pieces pieces={whichOf(here, false)} />:</p>
       {/if}
       {@render list(here.drops)}
       {#each others as group (textOf(group.places))}
         {@const { places: own, drops } = group}
         <More title={textOf(whichOf(group, true))}>
-          {#if own.length / 2 > FEW}<p class="before"><Pieces pieces={own} /></p>{/if}
+          {#if own.length / 2 > FEW}<p><Pieces pieces={own} /></p>{/if}
           {@render list(drops)}
         </More>
       {/each}
@@ -197,9 +197,5 @@
   ul {
     display: grid;
     gap: var(--space-2);
-  }
-  .before {
-    margin-bottom: var(--space-2);
-    color: var(--ink-soft);
   }
 </style>

@@ -432,18 +432,17 @@
     display: grid;
     gap: var(--space-1);
     margin-top: var(--space-3);
-    font-size: var(--text-lead);
-    line-height: 1.4;
+    max-width: 46rem;
+    font: var(--font-lead);
   }
   .does:empty {
     display: none;
   }
   .later {
     color: var(--ink-soft);
-    font-size: var(--text);
+    font: var(--font-small);
   }
   .description {
-    color: var(--ink-soft);
     font-style: italic;
   }
   @media (scripting: enabled) {
@@ -455,7 +454,8 @@
     max-width: 46rem;
   }
   .book p {
-    margin-bottom: var(--space-3);
+    max-width: var(--reading);
+    margin-bottom: var(--space-2);
     white-space: pre-line;
   }
 </style>

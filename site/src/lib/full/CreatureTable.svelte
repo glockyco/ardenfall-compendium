@@ -86,14 +86,14 @@
   @media (max-width: 62rem) {
     label {
       display: grid;
-      gap: 0.2rem;
+      gap: var(--space-0);
       max-width: 24rem;
       margin-bottom: var(--space-2);
     }
   }
   span {
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   select {
     min-height: 2.75rem;
@@ -102,6 +102,5 @@
     border-radius: 2px;
     background: var(--ground-deep);
     color: var(--ink);
-    font: inherit;
   }
 </style>

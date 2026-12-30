@@ -171,9 +171,7 @@
     white-space: nowrap;
     background: var(--tone, var(--ink));
     color: var(--ink-dark);
-    font:
-      800 1rem/1 "Alegreya Sans",
-      sans-serif;
+    font: var(--font-pin);
     text-decoration: none;
   }
   a:hover {

@@ -104,7 +104,7 @@
                   </span>
                   <button
                     type="button"
-                    class="button quiet"
+                    class="button quiet opens"
                     aria-label="Show {awards.length === 1
                       ? 'the achievement'
                       : `${awards.length} achievements`} for {quest}"
@@ -202,7 +202,7 @@
     width: auto;
     height: 12rem;
     object-fit: contain;
-    filter: drop-shadow(0 0.4rem 0.7rem rgb(24 7 10 / 55%));
+    filter: drop-shadow(0 0.4rem 0.7rem color-mix(in srgb, var(--ground-deep) 55%, transparent));
   }
   /* The picture has its tower at the edge, which stays free. */
   .wide .art .giver {
@@ -214,12 +214,15 @@
     position: absolute;
     inset: 35% 0 0;
     z-index: 1;
-    background: linear-gradient(to top, rgb(24 7 10 / 90%) 15%, rgb(24 7 10 / 0%));
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--ground-deep) 90%, transparent) 15%,
+      transparent
+    );
   }
   h3 {
     position: relative;
     z-index: 2;
-    font: 700 var(--title-4) / 1.1 var(--display);
   }
   h3 a {
     color: var(--ink);

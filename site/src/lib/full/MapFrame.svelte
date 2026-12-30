@@ -177,6 +177,7 @@
     background: var(--ground-deep);
   }
   .loading {
+    font: var(--font-small);
     position: absolute;
     inset: 0;
     display: grid;
@@ -199,7 +200,6 @@
   figcaption {
     padding-top: var(--space-2);
     color: var(--ink-soft);
-    font-size: 1rem;
-    line-height: 1.35;
+    font: var(--font-small);
   }
 </style>
