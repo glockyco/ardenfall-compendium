@@ -1,3 +1,4 @@
+import { oneItem, theOwn } from "../../../../pipeline/src/publish/roles.ts";
 import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
 import type { Habitat, PersonDocument, PlaceDocument } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
@@ -62,10 +63,10 @@ export function lineOf(person: PersonDocument, purpose: Purpose): string {
       const key = person.gives.find(({ item }) => item.name === gift?.name)?.item.address;
       const opens = (key && items.get(key)?.uses.opens) || [];
       // The pages of the factions call it so too.
-      return isHouseKey(gift?.name ?? "") && opens.length > 0 ? "Gives you a house" : `Gives you ${gift?.name}`; // prettier-ignore
+      return isHouseKey(gift?.name ?? "") && opens.length > 0 ? "Gives you a house" : `Gives you ${oneItem(gift?.name ?? "")}`; // prettier-ignore
     }
     case "treasure":
-      return `Has ${[...page.pockets, ...page.worn].find(({ isOnly }) => isOnly)?.name}`;
+      return `Has ${theOwn([...page.pockets, ...page.worn].find(({ isOnly }) => isOnly)?.name ?? "")}`;
     case "other":
       return "";
   }

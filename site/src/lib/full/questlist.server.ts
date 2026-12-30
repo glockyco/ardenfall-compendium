@@ -107,8 +107,10 @@ function notesOf(quest: QuestDocument): Piece[][] {
     ...needs,
     ...either
       .filter(({ address }) => !said.has(address))
-      .map((other) => about(`You can only complete this quest or ${quoted(other)}`, [other])),
-    ...lost.map((other) => about(`You can't start it after ${quoted(other)}`, [other])),
+      .map((other) =>
+        about(`You can complete either this quest or ${quoted(other)}, but not both`, [other]),
+      ),
+    ...lost.map((other) => about(`You can't start this quest after ${quoted(other)}`, [other])),
     ...(ends.length > 0 ? [about(`You can't start ${and(ends.map(quoted), "or")} after it`, ends)] : []), // prettier-ignore
   ].map(stopped);
 }

@@ -1,4 +1,5 @@
-import { headOf } from "./text.ts";
+import { isSeveralThings } from "./plural.ts";
+import { headOf, withArticle } from "./text.ts";
 
 /** English words for what someone does or is. Whoever has only such a word has no name of their own. */
 const ROLES = new Set(
@@ -24,3 +25,6 @@ export function theOwn(name: string): string {
   const owner = /^(.*?)'s? /.exec(name)?.[1];
   return /^The /.test(name) || (owner !== undefined && !isRole(owner)) ? name : `the ${name}`;
 }
+/** What a player gets, such as `a Mill Key`, `the Butcher's Knife` or `Leather Boots`. */
+export const oneItem = (name: string): string =>
+  /^The |'s? /.test(name) ? theOwn(name) : isSeveralThings(name, "") ? name : withArticle(name);

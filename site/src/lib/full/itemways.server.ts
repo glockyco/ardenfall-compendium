@@ -151,9 +151,8 @@ function placesOf(sources: readonly Source[], isStart = true): Piece[] {
   const places = [...new Map(sources.flatMap(({ place }) => (place ? [[place.name, place] as const] : []))).values()]; // prettier-ignore
   const [only, ...others] = places;
   if (only && others.length === 0 && isStart) return [{ text: only.name, href: placePath(only) }];
-  const nearest = places.length <= EACH ? places : places.slice(0, 2);
-  const rest = places.length - nearest.length;
-  const named = placesInText(nearest);
+  const named = placesInText(places.length <= EACH ? places : places.slice(0, 2));
+  const rest = places.length - named.reduce((sum, { count }) => sum + count, 0);
   return named.flatMap(({ before, name, place }, at): Piece[] => {
     const isLast = at === named.length - 1 && rest === 0;
     const between = beforePlace(named.map((one) => one.name), at, isLast);
@@ -330,7 +329,7 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
   const where =
     places.length === 1
       ? capitalized(what)
-      : `Best chance${isBetterStolen ? " without stealing" : ""}: ${what}`;
+      : `The best of them${isBetterStolen ? " without stealing" : ""}: ${what}`;
   const counted = (count: number) => `${count} other place${count === 1 ? " is" : "s are"}`;
   const after = alike > 0 ? `. ${counted(alike)} just as good.` : ".";
   return {

@@ -41,7 +41,7 @@ import { interiorAt, openedBy } from "./uses.server.ts";
 import { beginningOf } from "./reading.ts";
 import { linksOf } from "./ways.server.ts";
 import { detailsOf, speedLabel } from "./weapons.server.ts";
-import { and } from "./words.ts";
+import { and, placeInText } from "./words.ts";
 import type { Named } from "./links.ts";
 
 type Entry = { item: ItemDocument; version: Version };
@@ -271,7 +271,7 @@ const plans: Record<string, Plan> = {
     line: ({ item: { uses, ...item } }) =>
       unique([
         ...uses.opens.map(
-          (door) => `Opens ${openedBy(item.name, door)} ${atPlace(door.place.name)}`,
+          (door) => `Opens ${placeInText(openedBy(item.name, door))} ${atPlace(door.place.name)}`,
         ),
         ...uses.quests.map(({ quest, text }) => (quest ? `Quest: ${quest}` : text)),
       ]).join(". "),

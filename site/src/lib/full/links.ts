@@ -69,7 +69,9 @@ export const joined = (sentences: readonly (readonly Piece[])[]): Piece[] =>
 /** Several sentences in a row end with a full stop, also when a place or a price stands last. A phrase alone has none. */
 export function ended(pieces: readonly Piece[]): Piece[] {
   const text = textOf(pieces);
-  return /[.!?] /.test(text) && !/[.!?]$/.test(text) ? [...pieces, { text: "." }] : [...pieces];
+  return /[.!?] /.test(text) && !/[.!?]["”]?$/.test(text)
+    ? [...pieces, { text: "." }]
+    : [...pieces];
 }
 
 /** The things of a list such as `1 Potion of Speed, 4 Potions of Levitation`, each without its comma. */

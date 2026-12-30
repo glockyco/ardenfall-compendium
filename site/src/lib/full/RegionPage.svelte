@@ -2,11 +2,12 @@
   import type { PageData } from "../../routes/(full)/places/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
   import Doubt from "./Doubt.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { titled } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
   import { useDone } from "./done.svelte.ts";
   import KindIcon from "./KindIcon.svelte";
   import ListRow from "./ListRow.svelte";
+  import { textOf } from "./links.ts";
   import { tieMap } from "./maptie.svelte.ts";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
@@ -18,7 +19,7 @@
   import Rows from "./Rows.svelte";
   import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
-  import { atPlace } from "./words.ts";
+  import { atPlace, placeInText, someOf } from "./words.ts";
 
   type Data = NonNullable<PageData["listed"]> & { region: null; around: NonNullable<PageData["around"]> }; // prettier-ignore
   /** A region with everything that lies at its places: first what there is to do, and then who and what is there. */
@@ -49,20 +50,13 @@
       data.rest.length > 0 && { id: "more", title: elsewhere },
     ].filter((part) => part !== false),
   );
-  const listed = $derived(
-    [
-      quests.length > 0 && "quests",
-      "places",
-      inside.length > 0 && "dungeons",
-      helpers.length > 0 && "merchants",
-      beasts.length > 0 && "creatures",
-    ].filter((part) => typeof part === "string"),
-  );
 </script>
 
 <Head
   title={titled(data.name)}
-  description="{data.name} in {game}: {listed.join(', ')} and a map."
+  description="{textOf(data.opening)} You can go to {someOf(
+    data.tiles.map(({ name }) => placeInText(name)),
+  )}."
   path="/places/{data.address}"
 />
 

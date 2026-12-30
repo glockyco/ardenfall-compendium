@@ -301,7 +301,7 @@ export class Cast {
           found.push({
             kind: "respawn",
             text,
-            short: "Appears once you have killed the first group",
+            short: "Appears once you have killed the first ones there",
             ...UNNAMED,
           });
         }

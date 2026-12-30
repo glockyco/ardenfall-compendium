@@ -1,3 +1,4 @@
+import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { character } from "#lib/build.ts";
 import { itemUrl } from "./itemlinks.server.ts";
 import type {
@@ -308,7 +309,7 @@ const shopRows = ({ shops }: PlaceDocument) =>
       ...linkTo(same[0].page),
       ...pictureOf(same[0].page),
       brief: textOf(wares(same[0].sells)),
-      lines: same[0].sells.length > 0 ? [textOf(same[0].sells.join(", "))] : [],
+      lines: same[0].sells.length > 0 ? [textOf(`Sells ${goodsOf(same[0].sells)}.`)] : [],
     }),
   );
 

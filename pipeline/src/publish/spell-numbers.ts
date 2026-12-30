@@ -266,13 +266,13 @@ function growsWithSkill({
   return reads(casts);
 }
 
-/** How a summoned creature spends its time, after `CharacterKillTimerController`. */
-export function summonTime({ snapshot: { balance } }: LoadedSnapshot): string {
+/** How a summoned creature, such as `the creature`, spends its time, after `CharacterKillTimerController`. */
+export function summonTime({ snapshot: { balance } }: LoadedSnapshot, whose: string): string {
   const [idle, fight, hit] = ["Idle", "Combat", "Hit"].map((when) =>
     Math.abs(balanceNumber(balance, `RPGBalanceLegacy.killTimerAmount${when}`)),
   ) as [number, number, number];
   return (
-    `The duration counts in a fight. Outside of one, it stays ${rounded(fight / idle)} times as long.` +
+    `The duration is for a fight. Outside of one, ${whose} stays ${rounded(fight / idle)} times as long.` +
     (hit > 0
       ? ` Each hit that it takes shortens its time by ${rounded(hit)} second${hit === 1 ? "" : "s"}.`
       : "")

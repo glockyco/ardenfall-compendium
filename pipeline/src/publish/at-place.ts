@@ -63,11 +63,11 @@ export function atPlace(name: string): string {
 const SIDE = /^((?:North|South)(?:east|west)?|East|West) of (.+)$/;
 /**
  * Several places in one sentence, each with the words before its name: `in ` and `Westford`. The sides of one place
- * stand together, such as `north, east and south of Westford`.
+ * stand together, such as `north, east and south of Westford`, and `count` says how many they are.
  */
 export function placesInText<T extends { readonly name: string }>(
   places: readonly T[],
-): { readonly before: string; readonly name: string; readonly place: T }[] {
+): { readonly before: string; readonly name: string; readonly place: T; readonly count: number }[] {
   const groups = Map.groupBy(places, ({ name }) => SIDE.exec(name)?.[2] ?? name);
   return [...groups].flatMap(([around, own]) => {
     const sided = own.flatMap(({ name }) => SIDE.exec(name)?.[1]?.toLowerCase() ?? []);
@@ -77,9 +77,11 @@ export function placesInText<T extends { readonly name: string }>(
     return [
       ...whole.map((place) => {
         const name = placeNamed(place.name);
-        return { before: atPlace(place.name).slice(0, -name.length), name, place };
+        return { before: atPlace(place.name).slice(0, -name.length), name, place, count: 1 };
       }),
-      ...(beside ? [{ before: "", name: `${sides} of ${around}`, place: beside }] : []),
+      ...(beside
+        ? [{ before: "", name: `${sides} of ${around}`, place: beside, count: sided.length }]
+        : []),
     ];
   });
 }

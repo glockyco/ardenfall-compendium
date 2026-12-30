@@ -34,12 +34,13 @@ const MANY = 3;
 /** The spots by name, or how many there are when naming them all would fill the page. */
 function spotsOf(places: readonly Habitat[]): string {
   const unique = new Map(places.map(({ place }) => [place.name, place]));
-  const spots = placesInText([...unique.values()]).map(({ before, name }) => `${before}${name}`);
+  const spots = placesInText([...unique.values()]);
   // One more name is shorter than a count that hides it.
   const shown = spots.length <= MANY + 1 ? spots : spots.slice(0, 2);
-  const rest = spots.length - shown.length;
-  const said = shown.map((spot, at) => `${beforePlace(shown, at, rest === 0 && at === shown.length - 1)}${spot}`); // prettier-ignore
-  return `${said.join("")}${rest > 0 ? ` and in ${rest} other places` : ""}`;
+  const rest = unique.size - shown.reduce((sum, { count }) => sum + count, 0);
+  const names = shown.map(({ name }) => name);
+  const said = shown.map(({ before, name }, at) => `${beforePlace(names, at, rest === 0 && at === names.length - 1)}${before}${name}`); // prettier-ignore
+  return `${said.join("")}${rest > 0 ? ` and in ${rest} other place${rest === 1 ? "" : "s"}` : ""}`;
 }
 
 /** What someone does for a player. */

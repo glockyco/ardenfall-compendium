@@ -1,4 +1,5 @@
 // Who buys an item from a player, and for which share of its value.
+import { capitalized } from "./words.ts";
 import type { PersonDocument, Version } from "../../../../pipeline/src/publish/document.ts";
 import { castUrl } from "./cast.server.ts";
 import { people } from "./documents.server.ts";
@@ -70,7 +71,7 @@ export function offerOf(type: string, { facts, dealers, sources }: Version): Off
     ],
     best: [
       isCrowd
-        ? [{ text: `You get the best price from ${crowd}` }, stop]
+        ? [{ text: `${capitalized(crowd)} ${crowd.startsWith("every") ? "pays" : "pay"} these prices` }, stop]
         : buyers.length === all.length
         ? [{ text: "You can sell it to " }, ...named(buyers), stop]
         : [...named(buyers, "and"), { text: ` pay${buyers.length === 1 ? "s" : ""} the most for it` }, stop], // prettier-ignore

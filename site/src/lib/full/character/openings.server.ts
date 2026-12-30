@@ -1,3 +1,4 @@
+import { theOwn } from "../../../../../pipeline/src/publish/roles.ts";
 import { itemUrl } from "../itemlinks.server.ts";
 import type {
   CharacterStat,
@@ -223,6 +224,7 @@ function keysOf(conditions: readonly Condition[]): Piece[][] {
       { text: "Also opens with " },
       ...keys.flatMap(({ name, address }, at): Piece[] => [
         ...(at === 0 ? [] : [{ text: " or " }]),
+        ...(theOwn(name) === name ? [] : [{ text: "the " }]),
         { text: name, ...(address ? { href: itemUrl({ name, address }) } : {}) },
       ]),
     ],

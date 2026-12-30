@@ -343,9 +343,6 @@
   rest={!sells && !isBare && data.pockets.length + data.worn.length > 0 ? stolen : undefined}
   side={sells ? beside : hasDay && !isPlain ? day : undefined}
   still={data.still}
-  legend={data.day.length === 1 && data.homes.length === 1 && !data.shop
-    ? "Here day and night."
-    : undefined}
   {rows}
   {first}
   start={data.shop}

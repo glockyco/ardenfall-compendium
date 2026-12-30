@@ -1522,7 +1522,7 @@ describe("another quest", () => {
       ],
     };
     expect(wordsOf(page(all).closes)).toContain(
-      'You can only complete this quest or "Grain for Bram", not both.',
+      'You can complete either this quest or "Grain for Bram", but not both.',
     );
     const rival = page(all, "grain-for-bram");
     expect(rival.blocks).toEqual([

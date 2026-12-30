@@ -17,7 +17,7 @@ import { fightingWith } from "#lib/full/weapons.server.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 
 const worthOf = (value: number) =>
-  value > 0 ? `The item is worth ${grouped(value)} ${money}.` : "You can't sell the item.";
+  value > 0 ? `Its value is ${grouped(value)} ${money}.` : "You can't sell the item.";
 
 export const entries = () => [...items.keys()].map((address) => ({ address }));
 
