@@ -7,6 +7,8 @@ description: Take pictures of the running Ardenfall for the website, such as map
 
 Ask before you start the game. `skill://live-extraction` covers installing and deploying the mod.
 
+A picture helps readers to see what is there. Less haze, a brighter dark place, a good hour and clear weather are fine. A picture may not show what the game never shows, such as composed light or a weather that never occurs at the place, and it may not leave out something that a player would look for, such as the fog on a page about the fog.
+
 ## Capture the map
 
 `map.capture` draws one cell of a map's grid straight from above, once with its water and once without. It works in the new game that `photos.enter` starts, so no save is read or changed. The controller goes through the cells of a plan and writes the pictures and their record, `map.json`, to `snapshots/maps/<demo|main>/<run>/`. [`demo.json`](../../../controller/maps/demo.json) is the Demo's plan. A plan for the full game never goes into Git.
@@ -47,7 +49,9 @@ Ask before you start the game. `skill://live-extraction` covers installing and d
 5. `controller place --public --photos <run> --models <run> --chosen controller/photos/demo-chosen.json --to <documents>/photos` puts pictures where the site looks for them, and makes each one small enough for the budget of its kind in `place.ts`. Models know their pages, and the chosen file says which shot stands where. A folder takes the pictures of one build only, and `--public` refuses any other than a public one. `--clips <folder>` adds filmed spells from the `clips.json` in it (`clips.ts`). `--same <file>` names the spells whose clips from the Demo may stand in the full game too, because the files of both games show the same look.
 6. `controller pick --from <run> --to <dir> <name>` copies single pictures at full size, such as for home. It takes only pictures of a public build that have no problem and are unchanged since the game took them.
 
-- `weather` is the name of an asset, or `clear` for the clear weather of the region that the camera is in.
+- `weather` is the name of an asset, or `clear` for the clear weather of the place. The mod refuses a weather that a player never has there, because some areas have one of their own, such as a forest in constant fog. `weathers` in the record names the possible ones.
+- The current game measures how bright a picture is and follows over some seconds. Its time stands still while a picture is taken, so `PhotoCamera.Adapted` lets that happen at once for each picture. Without it, the light of the first picture stays for all others, and a sky by day turns white.
+- `PhotoCamera.cs` copies the player's own camera, so that it keeps the game's distances and smoothing.
 - `brighten` is the most stops by which a picture gets brighter when the character in it is hard to see, or the whole place without one. With a character it stops where the rest of the picture would turn too bright.
 - `haze` is the share of the game's haze that stays. The haze also lifts dark rocks out of black, so a picture with less of it needs another hour or more `exposure`.
 - `"head": true` in a subject frames the head and the chest from the pose the person has. Of several `angles` around someone, the mod takes the one with the freest view and the emptiest background. Without a `distance` the subject fills the picture.
@@ -59,8 +63,18 @@ Ask before you start the game. `skill://live-extraction` covers installing and d
 - Batch mode draws no camera by itself. `PhotoCamera` draws from a step after `LateUpdate`, because the game queues its trees there.
 - `controller shots --snapshot <folder> --plays pipeline/plays --look <look.json> --to <list.json>` writes a list with every place, creature and person that has a page. Places come as scouts with eight sides each, people where they are at the hour of the list. Someone whose routine lies far from where they start is looked for at the start, because the game loads them there. The look file holds the `defaults` and `scoutDefaults` of the list.
 - `--into <run>` goes on with a run and takes only the pictures that are missing or whose shot has changed.
-- After a visit to the caves the game draws everything outside almost white. The controller therefore takes the map of the start first and asks for a new start before it would go back.
+- The controller takes the map of the start first and asks for a new start before it would go back from the caves.
 - `hide` leaves out objects by a part of their name. The Demo's harbor has a bank of green mist, `green-fog_fog`.
+
+### Compare the pictures with a player's screen
+
+After a change to the picture code or an update of the game, check that the tool sees what a player sees:
+
+```sh
+bun run controller/src/cli.ts compare --url <ws-url> --output snapshots --plugins <dir> --list <stands.json>
+```
+
+The game must run with `-ardenfall-photos` and `--window`, because batch mode has no screen. A stand names a point above the ground, the direction, the hours and, if not all, the weathers. The player really stands there and the engine copies its own screen. Then the tool takes a picture from the same eyes, without any help such as less haze. `comparison.json` holds the difference of each pair and `alike`, and a file `-pair.jpg` shows both, with the player's screen on the left. Look at the pairs too.
 
 ### Draw models alone
 
