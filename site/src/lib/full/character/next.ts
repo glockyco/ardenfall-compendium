@@ -21,7 +21,7 @@ export const gearIn = ({
 /** Something that an attribute or a skill opens. */
 export interface Check {
   points: number;
-  /** Such as `Heavy Board in Sinang Hollow` or `200 Diyuul from Iago the Old`. */
+  /** Such as `Shove away the Heavy Board in Sinang Hollow` or `200 Diyuul from Iago the Old`. */
   thing: string;
   /** The pages behind the names in it. */
   links: readonly Named[];

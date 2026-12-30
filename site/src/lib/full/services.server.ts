@@ -223,15 +223,14 @@ export function servicesOf(person: PersonDocument): Service[] {
         ...(losses.length > 0 ? { loss: stoppingBy(losses) } : {}),
       };
     }),
-    ...teaches.map(({ skill, price, conditions }): Service => {
-      const cost = price === null ? [] : [`Up to ${price} ${money} per point.`];
-      const limit = `${They} can't train you past ${their} own skill.`;
+    ...teaches.map(({ skill, price, upTo, conditions }): Service => {
+      const cost = price === null ? [] : [[{ text: `Each point costs up to ${price} ${money}.` }]];
       return {
-        title: `Trains ${skill}`,
-        brief: `Trains ${skill}`,
+        title: `Trains ${skill} up to ${upTo}`,
+        brief: `Trains ${skill} up to ${upTo}`,
         price: null,
         lines: [
-          [{ text: [...cost, limit].join(" ") }],
+          ...cost,
           ...conditions
             .filter(({ kind }) => kind !== "unconfirmed")
             .map((each) => conditionText(each, each.text)),

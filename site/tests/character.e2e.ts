@@ -189,3 +189,17 @@ test("no more traits can be chosen than the game allows", async ({ page }) => {
   await first!.click();
   await expect(others.at(-1)!).toBeEnabled();
 });
+
+test("a mouse wheel over a number in use moves the page and keeps the number", async ({ page }) => {
+  await page.goto("/character");
+  for (const field of [page.getByRole("spinbutton").last(), page.locator("#level")]) {
+    await field.scrollIntoViewIfNeeded();
+    await field.fill("4");
+    await expect.poll(() => page.evaluate(() => JSON.stringify(localStorage))).toContain("4");
+    await field.hover();
+    const before = await page.evaluate(() => scrollY);
+    await page.mouse.wheel(0, 100);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before);
+    await expect(field).toHaveValue("4");
+  }
+});

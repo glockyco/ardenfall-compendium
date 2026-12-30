@@ -3,6 +3,7 @@
 // as "" and that of each version by its part of the address.
 import { rulesRoute } from "#lib/site.ts";
 import type { AboutVersion, Fact } from "./facts.ts";
+import type { GrownText } from "../../../../pipeline/src/rules/scaling.ts";
 import type { Look, Photo } from "./photos.ts";
 import type { Casts } from "./versions.ts";
 
@@ -31,7 +32,7 @@ export interface TipTool {
   isUsedUp: boolean;
   castings: { name: string; casts: Casts; mana: number; skill: string | null }[];
 }
-/** What the build knows of a card. The reader's character makes the numbers of the last three. */
+/** What the build knows of a card. The reader's character makes the numbers of all but the first. */
 export type TipData =
   | ({ of: "words"; facts: TipFact[] } & Head)
   | ({
@@ -43,6 +44,8 @@ export type TipData =
       note: string | null;
     } & Head)
   | ({ of: "spell"; does: string; tools: TipTool[] } & Head)
+  /** What sets it off, and what it does on each of its items. */
+  | ({ of: "enchantment"; when: string | null; all: GrownText[][] } & Head)
   | ({ of: "stat"; id: string } & Head);
 /** The cards of one page, by the part of its address. That of the page itself is "". */
 export type Tips = Record<string, TipData>;

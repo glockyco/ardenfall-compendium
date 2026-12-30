@@ -367,6 +367,7 @@
   "talks": [],
   "rides": [],
   "quests": [],
+  "fight": null,
   "canBePickpocketed": true,
   "carries": [
     {

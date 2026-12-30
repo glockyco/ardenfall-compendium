@@ -12,7 +12,9 @@ export const views = () =>
       ware,
       pocket,
       group: groupOf({ followers }),
-      checks: checks.map(({ points, thing, links }) => ({ points, thing, links })),
+      checks: checks
+        .filter(({ isNamed }) => isNamed)
+        .map(({ points, thing, links }) => ({ points, thing, links })),
       opening: opening.replace(/ So does .*$/, ""),
       followers: followers.map((each) => ({ ...each, look: undefined, way: [] })),
     };

@@ -656,6 +656,7 @@
   "isPlaced": false,
   "boss": false,
   "armor": null,
+  "armorAt": [],
   "drops": [
     {
       "item": {

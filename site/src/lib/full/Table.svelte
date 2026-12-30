@@ -25,6 +25,8 @@
     label?: string | undefined;
     /** Whether it stays a table in a narrow column, because it holds only short numbers. */
     isShort?: boolean;
+    /** Whether the names of the columns stay in view, because the table is longer than the window. A sorted list always keeps them. */
+    isKept?: boolean;
     /** What stands below the numbers of a row, over its whole width. */
     below?: Snippet<[row: TableRow]> | undefined;
   }
@@ -39,6 +41,7 @@
     sort,
     label,
     isShort = false,
+    isKept = false,
     below,
   }: Props = $props();
   /** Without the columns of words, which have lines of their own on a phone. */
@@ -114,8 +117,9 @@
     aria-label={label}
     class:pictured={groups.some(({ rows }) => rows.some(({ look }) => look))}
     class:list={sort}
+    class:kept={isKept}
     class:worded={words > 1}
-    class:named={phoneWords > 1}
+    class:named={phoneWords > 1 || columns.some(({ isNamed }) => isNamed)}
     class:crowded={words > 0 && numbers >= MANY}
   >
     <thead>
@@ -301,9 +305,10 @@
     opacity: 0.7;
   }
   /* The head stays above the rows of a long list. */
-  .list thead th {
+  :is(.list, .kept) thead th {
     position: sticky;
-    top: var(--header);
+    /* Below the heading of its part, where that stays in view too. */
+    top: calc(var(--header) + var(--held, 0rem));
     z-index: 1;
     /* The torn edge of the menu bar reaches that far over it. */
     padding-block: var(--space-2) 0;
@@ -495,6 +500,9 @@
       max-width: 100%;
       padding-top: var(--space-0);
     }
+    .number small {
+      white-space: normal;
+    }
     .words {
       margin-top: var(--space-0);
     }
@@ -543,7 +551,7 @@
     /* All of them stay in view with the first. */
     .worded > .list thead {
       position: sticky;
-      top: var(--header);
+      top: calc(var(--header) + var(--held, 0rem));
       z-index: 1;
       padding-top: var(--space-2);
       background: var(--ground);
