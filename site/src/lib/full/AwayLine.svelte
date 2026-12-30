@@ -58,7 +58,6 @@
     border-top: 1px solid var(--line-control);
     background: var(--ground-deep);
     color: var(--ink);
-    font: inherit;
     cursor: pointer;
   }
   button:hover {

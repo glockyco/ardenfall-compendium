@@ -125,7 +125,7 @@
 
 <style>
   .left {
+    max-width: var(--reading);
     margin-top: var(--space-2);
-    color: var(--ink-soft);
   }
 </style>

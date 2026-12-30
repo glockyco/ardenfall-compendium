@@ -172,7 +172,7 @@
     {@const limit = title === ALWAYS || list.length - OPEN <= 2 ? list.length : OPEN}
     {@const said = isAlways || title === ALWAYS ? ALWAYS : null}
     <Part {title} level="h3">
-      {#if note}<p class="before">{note}</p>{/if}
+      {#if note}<p>{note}</p>{/if}
       {@render wares(list.slice(0, limit), said)}
       {#if list.length > limit}
         <More title="{list.length - limit} more">
@@ -189,7 +189,7 @@
 {/snippet}
 {#snippet terms()}
   <Part id="prices" title={titles.prices}>
-    {#each prices as pieces, at (at)}<p class="before"><Pieces {pieces} /></p>{/each}
+    {#each prices as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
     <YourCharacter stats={tradeStats} />
     <p><a href={ruleUrl("money")}>Trading</a></p>
   </Part>
@@ -226,8 +226,8 @@
 {#snippet services()}
   {#if data.rides.length > 0}
     <Part id="travel" title={titles.travel}>
-      {#each data.rideNotes as pieces, at (at)}<p class="before"><Pieces {pieces} /></p>{/each}
-      {#if data.rideDoubt}<p class="before"><Doubt text={data.rideDoubt} /></p>{/if}
+      {#each data.rideNotes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
+      {#if data.rideDoubt}<p><Doubt text={data.rideDoubt} /></p>{/if}
       <Rows>
         {#each data.rides as { name, href, price, arrival, look, unconfirmed } (name)}
           <ListRow
@@ -246,13 +246,20 @@
     </Part>
   {/if}
   {#if data.services.length + data.losses.length > 0}
+    {@const isOne = data.services.length === 1}
     <Part id="services" title={titles.services}>
       <Rows>
         {#each data.services as { title, price, lines } (title)}
-          <ListRow name={title} value={price} unit={money} {lines} />
+          <!-- What ends the only service is about its row. -->
+          <ListRow
+            name={title}
+            value={price}
+            unit={money}
+            lines={isOne ? [...lines, ...data.losses] : lines}
+          />
         {/each}
       </Rows>
-      {#each data.losses as pieces, at (at)}<p class="after"><Pieces {pieces} /></p>{/each}
+      {#if !isOne}{#each data.losses as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}{/if}
     </Part>
   {/if}
 {/snippet}
@@ -274,14 +281,14 @@
   {#if data.gifts.length > 0}
     <Part id="gifts" title={titles.gifts}>
       {#each data.gifts as { needed, wares: list } (needed)}
+        {#if needed}<p>{needed}</p>{/if}
         {@render wares(list)}
-        {#if needed}<p class="after">{needed}</p>{/if}
       {/each}
     </Part>
   {/if}
   {#if !isStanding && homes.length > 0}
     <Part id="homes" title={titles.homes}>
-      {#each data.homeNotes as pieces, at (at)}<p class="before"><Pieces {pieces} /></p>{/each}
+      {#each data.homeNotes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
       <Homes {homes} most={6} said={data.unconfirmed} />
     </Part>
   {/if}
@@ -289,7 +296,7 @@
 {#snippet stolen()}
   {#if data.pockets.length > 0}
     <Part id="pockets" title={titles.pockets}>
-      <p class="before">
+      <p>
         Crouch behind {them} to pickpocket {them}.
         {#if data.fine}
           If you fail, you get a
@@ -307,7 +314,7 @@
   {/if}
   {#if data.worn.length > 0}
     <Part id="carries" title={titles.carries}>
-      <p class="before">
+      <p>
         You only get these by killing {them}.
         {#if data.kill}If anyone sees you, you get a {data.kill}.{/if}
       </p>
@@ -370,9 +377,9 @@
             </button>
           </p>
         {/if}
-        {#each data.shopNotes as pieces, at (at)}<p class="before"><Pieces {pieces} /></p>{/each}
+        {#each data.shopNotes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
         {#each [...(data.closed ? [data.closed] : []), ...(isAlways ? [`${ALWAYS}.`] : [])] as note (note)}
-          <p class="before">{note}</p>
+          <p>{note}</p>
         {/each}
         {@render shelves(data.stock)}
       </Part>
@@ -394,19 +401,6 @@
 </CastPage>
 
 <style>
-  .before,
-  .after {
-    color: var(--ink-soft);
-  }
-  .before {
-    margin-bottom: var(--space-2);
-  }
-  .after {
-    margin-top: var(--space-1);
-  }
-  .find {
-    margin-bottom: var(--space-3);
-  }
   /* Beside the text, the map is in view already. */
   @media (min-width: 62.01rem) {
     .find {

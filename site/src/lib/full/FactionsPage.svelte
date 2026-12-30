@@ -104,7 +104,4 @@
   .sum {
     margin-top: var(--space-5);
   }
-  p {
-    max-width: 46rem;
-  }
 </style>

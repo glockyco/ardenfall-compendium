@@ -1176,8 +1176,7 @@
     padding: 0.125rem var(--space-2) var(--space-0);
     background: var(--ground-deep);
     color: var(--ink-soft);
-    font-size: var(--text-small);
-    line-height: 1.3;
+    font: var(--font-small);
   }
 
   /* On the same line as the name of the site in the header. */

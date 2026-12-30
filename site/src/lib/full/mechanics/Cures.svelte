@@ -25,6 +25,5 @@
 <style>
   p {
     margin-block: var(--space-1) var(--space-3);
-    color: var(--ink-soft);
   }
 </style>

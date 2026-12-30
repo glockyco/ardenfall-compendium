@@ -46,17 +46,15 @@
     align-content: start;
     gap: var(--space-1);
     width: 6.5rem;
-    font-size: var(--text-small);
-    line-height: 1.2;
+    font: var(--font-small);
     text-align: center;
   }
   h3 {
     margin-bottom: var(--space-1);
-    font-size: var(--title-4);
   }
   .means {
     margin-top: var(--space-1);
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
 </style>

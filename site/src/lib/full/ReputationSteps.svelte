@@ -10,7 +10,7 @@
 
 <ul>
   {#each steps as { name, range, good, people, texts } (name)}
-    <li style:--good="{good}%">
+    <li class="flow" style:--good="{good}%">
       <h3>{name} <small>{range}</small></h3>
       {#if people.length > 0}
         <Rows>
@@ -47,13 +47,9 @@
   }
   h3 {
     margin-bottom: var(--space-3);
-    font-size: var(--title-3);
   }
   small {
     color: var(--ink-soft);
-    font:
-      400 var(--text-small) "Alegreya Sans",
-      "Alegreya Sans Fallback",
-      sans-serif;
+    font: var(--font-small);
   }
 </style>

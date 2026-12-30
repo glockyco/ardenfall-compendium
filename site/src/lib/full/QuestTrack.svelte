@@ -61,6 +61,12 @@
     toneOf(
       own.length === 1 ? own[0]! : ending !== undefined && own.includes(ending) ? ending : null,
     );
+  /** Steps, branches and pictures take the whole width. Lists and folds follow the text beside a picture. */
+  const isWide = (part: WayPart, isStep: boolean) =>
+    isTable(part) ||
+    part.below === "ways" ||
+    part.below === "steps" ||
+    (part.below === "decision" && !isStep);
   const sizes = "(max-width: 40rem) 90vw, 13rem";
 </script>
 
@@ -178,6 +184,8 @@
     <li
       class={kind}
       class:other={isOther(own)}
+      class:chosen={step !== null && tie?.chosen === idOfLabel(step)}
+      class:pointed={step !== null && tie?.isPointed([idOfLabel(step)])}
       id={step ? idOfLabel(step) : undefined}
       {@attach onRow(step ?? part?.label ?? null)}
     >
@@ -196,13 +204,7 @@
           {/if}
         {/each}
         {#if number}
-          <span
-            class="number"
-            class:chosen={step !== null && tie?.chosen === idOfLabel(step)}
-            class:pointed={step !== null && tie?.isPointed([idOfLabel(step)])}
-            style:--from={span[0]}
-            style:--to={span[1]}
-          >
+          <span class="number" style:--from={span[0]} style:--to={span[1]}>
             {within ? `${within}.${number}` : number}
           </span>
         {/if}
@@ -235,13 +237,17 @@
               {@render words(part)}
             </div>
             {@render picture(part)}
-            <div class="wide" class:splits={kind === "step" && part.below === "decision"}>
+            <div
+              class="below"
+              class:wide={isWide(part, kind === "step")}
+              class:splits={kind === "step" && part.below === "decision"}
+            >
               {@render below(part, kind === "step")}
             </div>
             {#if ask}
               <button
                 type="button"
-                class="button quiet tell"
+                class="button quiet opens tell"
                 aria-expanded={ask.isOpen}
                 onclick={ask.onPress}
               >
@@ -325,8 +331,7 @@
     border-radius: 1.1rem;
     background: var(--ink);
     color: var(--ink-dark);
-    font-weight: 800;
-    line-height: 1;
+    font: var(--font-pin);
   }
   /* A number with the letter of its branch needs more room than the line. */
   .dotted {
@@ -338,20 +343,38 @@
         max(3.1rem, var(--width)) / 2
     );
     width: max(3.1rem, var(--width));
-    font-size: 0.9375rem;
   }
   .number {
     transition:
       background var(--quick),
       box-shadow var(--quick);
   }
-  .number.chosen {
+  .chosen > .lanes > .number {
     background: var(--beam);
   }
-  .number.pointed {
+  .pointed > .lanes > .number {
     box-shadow:
       0 0 0 2px var(--ground),
       0 0 0 4px var(--ink);
+  }
+  /* The area of a step ends above the next one, and its sign at the edge of the text as in a row. */
+  .step > .body {
+    position: relative;
+    isolation: isolate;
+  }
+  .step > .body::before {
+    content: "";
+    position: absolute;
+    inset: -0.5rem -0.75rem calc(var(--space-4) - var(--space-2)) 0;
+    z-index: -1;
+    clip-path: var(--chipped);
+    transition: background var(--quick);
+  }
+  .pointed > .body::before {
+    background: var(--panel);
+  }
+  .chosen > .body::before {
+    background: var(--lit);
   }
   .body {
     min-width: 0;
@@ -366,7 +389,11 @@
   .branch > .body > .row {
     position: relative;
     padding: var(--space-3) 0 var(--space-3) var(--space-3);
-    background: linear-gradient(90deg, rgb(255 241 221 / 7%), transparent 75%);
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ink) 7%, transparent),
+      transparent 75%
+    );
   }
   .branch > .body > .row::before {
     content: "";
@@ -385,8 +412,7 @@
   .folded {
     padding: var(--space-1) 0;
     color: var(--ink-soft);
-    font-weight: 800;
-    line-height: 1.3;
+    font: var(--font-name);
   }
   .folded .label > :global(.pin) {
     background: none;
@@ -402,13 +428,25 @@
     gap: 0 var(--space-3);
     align-items: start;
   }
-  .wide {
+  .below {
     grid-column: 1 / -1;
   }
-  .wide:empty {
+  /* The picture stands beside the text and what follows it. The room that it needs beyond them stays below. */
+  .row > img + .below:not(.wide) {
+    grid-column: 1;
+  }
+  .row:has(> img + .below:not(.wide)) {
+    grid-template-rows: auto 1fr;
+  }
+  .row > img:has(+ .below:not(.wide)) {
+    grid-area: 1 / 2 / span 2;
+  }
+  .below:empty {
     display: none;
   }
   .row > img {
+    /* The filled sign of a chosen step reaches farther than its letters at rest. */
+    margin-left: var(--space-2);
     width: 12.5rem;
     height: auto;
     aspect-ratio: 3 / 2;
@@ -417,7 +455,7 @@
   }
   h3,
   h4 {
-    line-height: 1.12;
+    font: var(--font-group);
   }
   /* The way to the map stands at the end of the first line. */
   .name {
@@ -427,17 +465,14 @@
   }
   .name > :global(button) {
     flex: none;
-    margin: -0.375rem 0;
-  }
-  h4 {
-    font: 700 var(--title-4) / 1.12 var(--display);
+    margin: -0.25rem 0 -0.5rem;
   }
   .row p {
     margin-top: var(--space-1);
   }
   small {
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   .lettered {
     padding: 0;
@@ -463,8 +498,7 @@
     padding: 0.05rem var(--space-2) 0.1rem;
     background: var(--panel-raised);
     clip-path: var(--chipped);
-    font-size: var(--text-small);
-    font-weight: 800;
+    font: var(--font-label);
   }
   .tell {
     grid-column: 1 / -1;
@@ -472,7 +506,7 @@
     margin-top: var(--space-2);
   }
   .decide {
-    background: var(--beam);
+    background: var(--accent);
     color: var(--ink-dark);
   }
   .mark b {
@@ -481,14 +515,13 @@
     padding: 0 var(--space-2);
     background: var(--crimson);
     clip-path: var(--chipped);
-    font-weight: 800;
   }
   .only {
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--space-2);
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   .body > .only {
     margin-bottom: var(--space-0);
@@ -523,7 +556,7 @@
     transition: opacity var(--calm);
   }
   dt {
-    font-weight: 800;
+    font: var(--font-name);
   }
   dd {
     display: flex;
@@ -536,9 +569,6 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
     gap: var(--space-3);
     margin-top: var(--space-2);
-  }
-  .ways > li {
-    line-height: 1.4;
   }
   .ways img {
     width: 100%;
@@ -586,8 +616,11 @@
     .row {
       grid-template-columns: minmax(0, 1fr);
     }
+    .row > img:has(+ .below:not(.wide)) {
+      grid-area: auto;
+    }
     .row > img {
-      margin-top: var(--space-3);
+      margin: var(--space-3) 0 0;
       width: 100%;
       aspect-ratio: 2 / 1;
     }

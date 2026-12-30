@@ -198,6 +198,7 @@
   .count {
     margin-top: var(--space-3);
     color: var(--ink-soft);
+    font: var(--font-small);
   }
   .count .link {
     margin-left: var(--space-2);

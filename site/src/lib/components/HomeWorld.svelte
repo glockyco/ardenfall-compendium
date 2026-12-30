@@ -62,7 +62,7 @@
     position: absolute;
     top: var(--inset);
     left: var(--inset);
-    font: 700 var(--title-2) / 1 var(--display);
+    font: var(--font-poster);
   }
   h2 a {
     color: var(--ink);
@@ -83,7 +83,7 @@
     z-index: 1;
     translate: -50% -50%;
     color: var(--ink);
-    font: 700 clamp(1.125rem, 5.4cqi, 1.625rem) / 1.05 var(--display);
+    font: var(--font-group);
     text-align: center;
     text-decoration: none;
     text-shadow:
@@ -97,8 +97,8 @@
     padding: var(--space-2);
   }
   .town {
-    font-size: clamp(1.0625rem, 4cqi, 1.1875rem);
-    color: #ffc9a0;
+    font: var(--font-tile);
+    color: var(--paint-dawn);
   }
   a:hover {
     color: var(--beam);

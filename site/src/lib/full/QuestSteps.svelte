@@ -33,9 +33,6 @@
     border-radius: 50%;
     background: var(--ink);
     color: var(--ink-dark);
-    font:
-      800 1rem/1 "Alegreya Sans",
-      "Alegreya Sans Fallback",
-      sans-serif;
+    font: var(--font-pin);
   }
 </style>

@@ -72,8 +72,8 @@
         var(--tone-door) 21%,
         var(--tone-blossom) 24%,
         var(--crimson) 27%,
-        #3b3560 33%,
-        #3b3560 47%,
+        var(--paint-night) 33%,
+        var(--paint-night) 47%,
         var(--tone-step) 50%
       );
   }
@@ -87,9 +87,7 @@
     border: 0;
     background: var(--panel);
     color: var(--ink-soft);
-    font: inherit;
-    font-size: var(--text-small);
-    line-height: 1.2;
+    font: var(--font-small);
     text-align: left;
   }
   .night {
@@ -105,7 +103,7 @@
   button[aria-pressed="true"] {
     background: var(--lit);
     color: var(--beam);
-    font-weight: 800;
+    font: var(--font-label);
   }
   button:focus-visible {
     outline-offset: -3px;

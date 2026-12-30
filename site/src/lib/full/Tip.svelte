@@ -64,9 +64,7 @@
     flex: none;
   }
   .name {
-    font-size: var(--text);
-    font-weight: 800;
-    line-height: 1.2;
+    font: var(--font-name);
   }
   .soft,
   dt,
@@ -82,16 +80,15 @@
   }
   dd {
     margin: 0;
-    font-weight: 800;
+    font: var(--font-label);
   }
   small {
-    font-size: 1em;
-    font-weight: 400;
+    font: var(--font-small);
   }
   .lack {
     color: var(--accent);
   }
   .none {
-    font-weight: 400;
+    font: var(--font-small);
   }
 </style>

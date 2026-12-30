@@ -119,7 +119,6 @@
     transform-origin: 50% 10%;
   }
   h3 {
-    font: 700 var(--title-3) / 1.05 var(--display);
     text-wrap: balance;
   }
   h3 a {
@@ -132,17 +131,17 @@
   .who {
     margin-top: var(--space-1);
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   .ask {
     margin-top: var(--space-1);
-    line-height: 1.4;
+    font: var(--font-text);
     text-wrap: pretty;
   }
   .note {
     margin-top: var(--space-1);
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   .gain {
     display: grid;
@@ -152,14 +151,14 @@
     text-align: right;
   }
   strong {
-    font-weight: 800;
+    font: var(--font-name);
     white-space: nowrap;
   }
   .thing {
     display: grid;
     justify-items: end;
     max-width: 8rem;
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   /* What a reader can do with the quest: tick it, and see where it starts. */
   .acts {

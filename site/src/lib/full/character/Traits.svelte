@@ -87,11 +87,11 @@
   .name {
     flex: 1;
     margin: 0;
-    font: 700 var(--title-4) / 1.1 var(--display);
+    font: var(--font-group);
   }
   p {
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   .lack {
     color: var(--ink);

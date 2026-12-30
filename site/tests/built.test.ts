@@ -128,6 +128,11 @@ test("the comparison finds what a reader would stumble over, and nothing in a go
     await writeFile(join(build, "tips/creatures", card!), "{}");
     const creature = `/creatures/${card!.replace(".json", "")}`;
     await change("spells.html", inMain(`<a href="${creature}">1</a><a href="/tips/factions.json">2</a>`)); // prettier-ignore
+    // The same people as pictures on one page of a kind and as a list on another.
+    const cast = (row: string) => inMain(`<section class="h2"><h2>Crew</h2><ul>${row}</ul></section>`); // prettier-ignore
+    const link = '<a href="/people/old-wimble">Old Wimble</a>';
+    await change("places/zorbleton.html", cast(`<li class="card">${link}</li>`));
+    await change("places/snorf-burrow.html", cast(`<li><div class="head">${link}</div></li>`));
     const found = (await compare(build, documents)).join("\n");
     for (const fault of [
       `spells.html has no card for its link to ${creature}`,
@@ -141,6 +146,7 @@ test("the comparison finds what a reader would stumble over, and nothing in a go
       "about.html leads to /map?find=people/nobody",
       "about.html leads to /map?inside=nowhere",
       "people.html has an id twice: twin",
+      'places: the people of "Crew" are',
       "people/old-wimble.html doesn't name the quest /quests/the-missing-teapot, which leads there",
     ])
       expect(found).toContain(fault);

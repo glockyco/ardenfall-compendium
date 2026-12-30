@@ -60,12 +60,12 @@
 
 {#snippet flown(isOpen: boolean)}
   {#if sources.flight?.isOpen === isOpen}
-    <p class="flight"><Pieces pieces={sources.flight.pieces} /></p>
+    <p><Pieces pieces={sources.flight.pieces} /></p>
   {/if}
 {/snippet}
 
 {#if sources.rows.length > 0}
-  <div>
+  <div class="flow">
     {@render above(sources.notes)}
     {@render list(sources.rows)}
     {@render flown(true)}
@@ -92,13 +92,3 @@
     {@render list(sources.unsure.rows)}
   </More>
 {/if}
-
-<style>
-  p {
-    margin-bottom: var(--space-2);
-    color: var(--ink-soft);
-  }
-  .flight {
-    margin-top: var(--space-2);
-  }
-</style>

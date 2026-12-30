@@ -48,7 +48,7 @@
   What comes of them stays closed until a reader asks for it.
 -->
 {#each groups as { title, own } (title)}
-  <div class="title">{title}</div>
+  <div class="minor">{title}</div>
   <ul>
     {#each own as option, at (at)}
       <FoldRow id={option.id}>
@@ -157,11 +157,6 @@
 {/snippet}
 
 <style>
-  .title {
-    margin-top: var(--space-3);
-    color: var(--ink);
-    font-weight: 800;
-  }
   ul {
     margin-top: var(--space-1);
   }
@@ -189,7 +184,6 @@
   small {
     display: block;
     color: var(--ink-soft);
-    font-size: var(--text-small);
-    font-weight: 400;
+    font: var(--font-small);
   }
 </style>
