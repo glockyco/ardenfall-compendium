@@ -1,4 +1,5 @@
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
+import type { Facts } from "../../../../pipeline/src/publish/document.ts";
 import type { GrownText } from "../../../../pipeline/src/rules/scaling.ts";
 
 /** What an item does, and what sets it off. */
@@ -10,6 +11,10 @@ export interface EffectLine {
 /** Whether a short text can leave out what sets an effect off, because everyone knows how to drink a potion. */
 export const isPlainWhen = (when: string | null) =>
   when === null || /^(?:On (?:Drink|Consume|Equip)|Primary)$/.test(when);
+
+/** The effects of an item. Those of a recipe are of what it makes, and nobody drinks, eats or throws the recipe. */
+export const effectsIn = ({ effects, teaches }: Pick<Facts, "effects" | "teaches">) =>
+  teaches ? effects.map((effect) => ({ ...effect, when: null })) : effects;
 
 /** A number or a range with its sign and its percent, such as `+20%` or `26 to 35`. */
 const NUMBER = /[+-]?\d+(?:\.\d+)?(?: to \d+(?:\.\d+)?)?%?/g;

@@ -8,7 +8,7 @@ import { scaleIn } from "./character/steps.ts";
 import { lookOf } from "./cast.server.ts";
 import { rowUrl } from "./itemlinks.server.ts";
 import { items, spells } from "./documents.server.ts";
-import { isPlainWhen } from "./effects.ts";
+import { effectsIn, isPlainWhen } from "./effects.ts";
 import { manaOf } from "./facts.ts";
 import { kindOf, type Kind } from "./kinds.ts";
 import {
@@ -264,8 +264,12 @@ export const noteOf = (item: ItemDocument, version: Version): string =>
   plans[kindOf(item.type).id]!.line?.({ item, version }) ?? "";
 
 /** What a version does, each with what sets it off. */
-const effectsOf = ({ facts: { effects } }: Version): Row["effects"] =>
-  effects.map(({ when, text, grows }) => ({ when: isPlainWhen(when) ? null : when, text, grows }));
+const effectsOf = ({ facts }: Version): Row["effects"] =>
+  effectsIn(facts).map(({ when, text, grows }) => ({
+    when: isPlainWhen(when) ? null : when,
+    text,
+    grows,
+  }));
 
 /** Such as `Lesser` and `Supreme`, because a guide asks for one of them by name. Nothing where the others have names of their own. */
 function gradesOf(others: readonly Version[]): string[] {
