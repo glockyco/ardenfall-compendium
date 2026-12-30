@@ -376,18 +376,17 @@ test("a quest tells which replies count and each payment after it", () => {
   }
 });
 
-test("a faction says first what a reputation brings, and then what changes it and by how much", () => {
+test("a faction says what changes its opinion and by how much, and what a good one brings", () => {
   const seen = { gains: 0, none: 0 };
   for (const { address, gains, traders, raises, lowers } of factions) {
     const own = page(`/factions/${address}`);
     const isUseful = gains.length + traders.length > 0;
     seen[isUseful ? "gains" : "none"]++;
-    expect(own.includes("|Benefits|")).toBe(isUseful);
-    if (isUseful) expect(own.indexOf("|Benefits|")).toBeLessThan(own.indexOf("|Reputation gains|"));
-    const benefits = part(`/factions/${address}`, "Benefits", "Reputation gains");
+    expect(own.includes("|A good reputation|")).toBe(isUseful);
+    const good = isUseful ? between(own, "|A good reputation|") : "";
     for (const { step, page: who } of gains)
-      expect(between(benefits, `${step}|`)).toContain(`|${who!.name}|`);
-    for (const { name } of traders) expect(benefits).toContain(`|${name}|`);
+      expect(between(good, `${step}|`)).toContain(`|${who!.name}|`);
+    for (const { name } of traders) expect(good).toContain(`|${name}|`);
     for (const [title, sign, rows] of [
       ["Reputation gains", "+", raises],
       ["Reputation losses", "", lowers],

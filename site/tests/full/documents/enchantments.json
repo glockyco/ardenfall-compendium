@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Hurry",
+    "when": "On Hit",
+    "called": ["Hurried"],
+    "icon": null,
+    "group": {
+      "id": "speed",
+      "title": "Speed"
+    }
+  },
+  {
+    "name": "Frostbite",
+    "when": "On Hit",
+    "called": ["of Frostbite"],
+    "icon": null,
+    "group": {
+      "id": "cold",
+      "title": "Cold"
+    }
+  }
+]

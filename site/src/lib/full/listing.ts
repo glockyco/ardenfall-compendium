@@ -1,7 +1,8 @@
 import type { GrownText, Scale, Share } from "../../../../pipeline/src/rules/scaling.ts";
 import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
 import { reached, scaleIn } from "./character/steps.ts";
-import { said } from "./effects.ts";
+import { linesOf } from "./effects.ts";
+import { shortText, whenText } from "./effecttext.ts";
 import type { Named, Piece } from "./links.ts";
 import type { PaidFor } from "./facts.ts";
 import type { Look } from "./photos.ts";
@@ -64,7 +65,7 @@ export interface Row {
   /** The pages of what the note names. */
   names: Named[];
   /** What it does. */
-  effects: GrownText[];
+  effects: (GrownText & { when: string | null })[];
   cells: (Cell | Growing | Casting | Sale)[];
   /** The numbers of a weapon or a piece of armor. Empty for everything else. */
   strengths: Strength[];
@@ -128,7 +129,8 @@ export function countedFor(
   const lacking = cells.flatMap((cell) => ("asks" in cell && isLow(cell.asks) ? [cell.asks] : []))[0]; // prettier-ignore
   const main = cells.findIndex((cell) => "grows" in cell);
   const cast = cells.flatMap((cell) => ("casts" in cell ? [castOf(cell, shareFor).text] : []));
-  const does = effects.map((effect) => said(textAt(effect, shareFor)));
+  const does = linesOf(effects.map((effect) => ({ when: effect.when, text: textAt(effect, shareFor) }))) // prettier-ignore
+    .map(({ when, text }) => [when && `${whenText(when)}:`, shortText(text)].filter(Boolean).join(" ")); // prettier-ignore
   return {
     ...rest,
     strength: strengthFor(strengths, shareFor),

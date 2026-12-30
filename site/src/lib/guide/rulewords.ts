@@ -75,6 +75,7 @@ const words: Readonly<Record<string, string>> = {
   stacking: "stack twice duration",
   reputation: "reputation faction factions standing opinion relationship guild join like",
   "first-impression": "charisma clothes disposition",
+  "bad-opinion": "fail dislike hate hated despised angry forgive refuse",
   travel: "fast travel boat ferry ride mount horse carriage transport map caravan stranger",
   "mark-recall": "teleport teleportation fast travel portal",
   controls:

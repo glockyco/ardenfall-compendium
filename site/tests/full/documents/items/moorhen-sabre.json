@@ -212,7 +212,7 @@
         "effects": [
           {
             "when": "On Hit",
-            "from": null,
+            "from": "Hurry",
             "text": "Increases Speed by 15% for 2 seconds.",
             "grows": null
           }
@@ -345,7 +345,7 @@
         "effects": [
           {
             "when": "On Hit",
-            "from": null,
+            "from": "Frostbite",
             "text": "Slows down.",
             "grows": null
           }

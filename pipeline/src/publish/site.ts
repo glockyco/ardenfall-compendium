@@ -1,13 +1,21 @@
 import type { Plays } from "../reach/plays.ts";
 import type { Audience } from "../reach/reach.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
-import type { AchievementsDocument, SpellDocument } from "./document.ts";
+import { gameOf } from "../snapshot/identity.ts";
+import type {
+  AchievementsDocument,
+  EnchantmentDocument,
+  SpellDocument,
+  WordDocument,
+} from "./document.ts";
+import { publishEnchantments } from "./enchantments.ts";
 import { type PublishedFactions, publishFactions } from "./factions.ts";
 import { publishItems, type PublishedItems } from "./items.ts";
 import { publishCast, type PublishedCast } from "./people.ts";
 import { publishPlaces, type PublishedPlaces } from "./places.ts";
 import { type PublishedQuests, publishQuests } from "./quest-pages.ts";
 import { publishSpells } from "./spells.ts";
+import { publishWords } from "./words.ts";
 
 /** Every document of a site. */
 export interface Published {
@@ -17,6 +25,9 @@ export interface Published {
   readonly spells: readonly SpellDocument[];
   readonly factions: PublishedFactions;
   readonly quests: PublishedQuests;
+  /** The words of the world that the game explains itself. */
+  readonly words: readonly WordDocument[];
+  readonly enchantments: readonly EnchantmentDocument[];
   /** Null as long as no written text tells of them. */
   readonly achievements: AchievementsDocument | null;
 }
@@ -34,6 +45,9 @@ export function publishSite(loaded: LoadedSnapshot, audience: Audience, plays: P
     spells: publishSpells(items),
     factions,
     quests,
+    // The Demo's site has no page for them.
+    words: gameOf(loaded.snapshot.build) === "demo" ? [] : publishWords({ items, cast }),
+    enchantments: publishEnchantments(items),
     achievements: null,
   };
 }

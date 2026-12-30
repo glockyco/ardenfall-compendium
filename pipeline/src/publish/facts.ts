@@ -12,7 +12,7 @@ import { balanceNumber } from "../rules/checks.ts";
 import type { Scale } from "../rules/scaling.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { bonusesOf } from "./bonuses.ts";
-import { growthsOf, grownText, isWritten, type Written } from "./growth.ts";
+import { growthsOf, grownText, isWritten, type Written, withStatNames } from "./growth.ts";
 import { grouped } from "./numbers.ts";
 import type {
   Applied,
@@ -206,7 +206,12 @@ export class FactReader {
     // A recipe with several products has no tooltip. The game shows this line instead.
     const described = effectText(taught?.description ?? "");
     if (effects.length === 0 && described !== null)
-      effects.push({ when: null, from: null, text: described, grows: null });
+      effects.push({
+        when: null,
+        from: null,
+        text: withStatNames(this.loaded, described),
+        grows: null,
+      });
     const slots = equipment?.slots.join("+") ?? "";
     return {
       description: shownText(item.description),
@@ -452,6 +457,7 @@ export class FactReader {
 
   /** A line of the tooltip with what the character changes in it. */
   #grown(item: Item, line: EffectText): EffectText {
+    const named = (one: EffectText) => ({ ...one, text: withStatNames(this.loaded, one.text) });
     const { spell, potion } = item;
     const { when, text } = line;
     const name = shownText(item.name) ?? item.id;
@@ -465,7 +471,7 @@ export class FactReader {
         ),
       };
     const enchanted = this.#enchanted(item);
-    if (potion === null && enchanted.length === 0) return line;
+    if (potion === null && enchanted.length === 0) return named(line);
     const lines =
       potion !== null
         ? potion.effects.flatMap(({ effect, level }) => {
@@ -482,7 +488,7 @@ export class FactReader {
     const told = own === undefined ? line : { ...line, when: own.when, from: own.from };
     const scale: Scale = potion === null ? this.#enchantmentScale(item) : this.#potionScale(item);
     // An item that asks for neither an attribute nor a skill does what its text says for everyone.
-    if (potion === null && scale.minimum === 0 && (scale.attribute === null || scale.skill === null)) return told; // prettier-ignore
+    if (potion === null && scale.minimum === 0 && (scale.attribute === null || scale.skill === null)) return named(told); // prettier-ignore
     const { unscaled } = this.loaded.rules.strength;
     const numbers = growthsOf(text, lines, (sentence) => {
       if (!unscaled.some(({ about }) => about.test(sentence))) this.onUnknown(name, sentence);

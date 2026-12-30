@@ -17,7 +17,7 @@ interface Listed {
   readonly group: GuideItem | null;
 }
 const itemsOf = (list: Guide): readonly Listed[] =>
-  (list.achievements?.items ?? []).flatMap((item): Listed[] =>
+  (list.list?.items ?? []).flatMap((item): Listed[] =>
     isGroup(item) ? item.items.map((one) => ({ item: one, group: item })) : [{ item, group: null }],
   );
 const idOf = ({ id, title }: GuideItem) => id ?? slug(title ?? "");
@@ -108,13 +108,11 @@ export function checkAchievements(
   for (const file of Object.keys(texts))
     if (file !== LIST && !listed.some(({ item: { title } }) => `${slug(title ?? "")}.md` === file))
       problems.push(`achievements/${file}: the list has no such achievement`);
-  const groups = (list.guide.achievements?.items ?? [])
-    .filter(isGroup)
-    .map((group): AchievementGroup => ({
-      id: idOf(group),
-      heading: group.title ?? "",
-      texts: group.passages.map(names.linker(list.guide)),
-    }));
+  const groups = (list.guide.list?.items ?? []).filter(isGroup).map((group): AchievementGroup => ({
+    id: idOf(group),
+    heading: group.title ?? "",
+    texts: group.passages.map(names.linker(list.guide)),
+  }));
   const { intro, steps } = list.told;
   return { document: { intro, groups, all, steps }, problems, byHand, spoken };
 }

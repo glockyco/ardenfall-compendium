@@ -52,10 +52,13 @@
   ],
   "worn": [
     {
-      "item": {
-        "name": "Hat of the Moot",
-        "address": "hat-of-the-moot"
-      },
+      "name": "Silly Hats",
+      "items": [
+        {
+          "name": "Hat of the Moot",
+          "address": "hat-of-the-moot"
+        }
+      ],
       "amount": 15
     }
   ]

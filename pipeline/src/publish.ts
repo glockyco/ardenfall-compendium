@@ -20,7 +20,6 @@ import type { PublishedPlaces } from "./publish/places.ts";
 import { publishStates } from "./publish/states.ts";
 import { publishSite } from "./publish/site.ts";
 import { type Thing, thingsOf } from "./publish/things.ts";
-import { publishWords } from "./publish/words.ts";
 import { rulesRefusal } from "./rules/strength.ts";
 import { fingerprint, gameOf, publicRefusal } from "./snapshot/identity.ts";
 import { SnapshotError } from "./snapshot/load.ts";
@@ -65,7 +64,8 @@ async function main(): Promise<number> {
     character: publishCharacter(loaded),
     effects: publishStates(loaded),
     basics: gameOf(build) === "demo" ? basicsOf(loaded) : publishRules(site),
-    words: gameOf(build) === "demo" ? null : publishWords(site),
+    words: gameOf(build) === "demo" ? null : site.words,
+    enchantments: gameOf(build) === "demo" ? null : site.enchantments,
   };
   const problems = [
     ...refusals(site, audience, guides?.spoken),

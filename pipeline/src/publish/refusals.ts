@@ -7,6 +7,7 @@ import type {
   BasicsDocument,
   CharacterDocument,
   CreationDocument,
+  EnchantmentDocument,
   ItemDocument,
   RecipeFacts,
   RulesDocument,
@@ -21,6 +22,7 @@ import {
   CREATION_FIELDS,
   CREATURE_FIELDS,
   type Direction,
+  ENCHANTMENT_FIELDS,
   FACTION_FIELDS,
   type Fields,
   INDEX_FIELDS,
@@ -129,12 +131,13 @@ export interface RuleDocuments {
   readonly basics: BasicsDocument | RulesDocument;
   /** Null for the Demo, whose site has no page for them. */
   readonly words: readonly WordDocument[] | null;
+  readonly enchantments: readonly EnchantmentDocument[] | null;
 }
 
 /** Why the documents about the rules must not be written. */
 export function rulesRefusals(
   published: Published,
-  { creation, character, effects, basics, words }: RuleDocuments,
+  { creation, character, effects, basics, words, enchantments }: RuleDocuments,
   audience: Audience,
   spoken: ReadonlySet<string>,
 ): string[] {
@@ -144,6 +147,7 @@ export function rulesRefusals(
   reader.read(character, CHARACTER_FIELDS, "character");
   for (const effect of effects) reader.read(effect, STATE_FIELDS, `effects ${effect.name}`);
   for (const word of words ?? []) reader.read(word, WORD_FIELDS, `words ${word.name}`);
+  for (const one of enchantments ?? []) reader.read(one, ENCHANTMENT_FIELDS, `enchantments ${one.name}`); // prettier-ignore
   reader.read(basics, "growth" in basics ? RULES_FIELDS : BASICS_FIELDS, "basics");
   return [...problems];
 }

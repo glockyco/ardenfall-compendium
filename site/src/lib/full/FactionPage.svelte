@@ -4,8 +4,10 @@
   import { game, titled } from "#lib/build.ts";
   import ChangeRows from "./ChangeRows.svelte";
   import Face from "./Face.svelte";
+  import { linked } from "./links.ts";
   import ListRow from "./ListRow.svelte";
   import Members from "./Members.svelte";
+  import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
   import Pieces from "./Pieces.svelte";
@@ -13,8 +15,11 @@
   import Rows from "./Rows.svelte";
   import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
+  import { and } from "./words.ts";
 
   const { data }: { data: PageData } = $props();
+  /** So many merchants show their faces before the sentence that names all of them. */
+  const FACES = 3;
 </script>
 
 <Head
@@ -34,74 +39,86 @@
 </Scene>
 
 {#snippet top()}
-  {#if data.about.length > 0 || data.namedBy.length > 0}
-    <Part id="about" title="Background">
-      {#each data.about as { text, by }, at (at)}
-        <p class="said"><Pieces pieces={text} /> <small>(<Pieces pieces={by} />)</small></p>
-      {/each}
-      {#if data.namedBy.length > 0}
-        <p class="named">Named in: <Pieces pieces={data.namedBy} /></p>
+  <Opening pieces={data.about.text}>
+    {#if data.about.by.length > 0}
+      <p class="by">Said by <Pieces pieces={data.about.by} />.</p>
+    {/if}
+  </Opening>
+{/snippet}
+{#snippet effects()}
+  {#if data.gains.length + data.merchants.length > 0}
+    <Part id="gains" title="A good reputation">
+      {#if data.merchants.length > 0}
+        <div class="merchants">
+          <span class="faces">
+            {#each data.merchants.slice(0, FACES) as { href, picture } (href)}<Face
+                {picture}
+              />{/each}
+          </span>
+          <p>
+            Lower prices from <Pieces
+              pieces={linked(and(data.merchants.map(({ name }) => name)), data.merchants)}
+            />.
+          </p>
+        </div>
       {/if}
+      {#if data.gains.length > 0}<ReputationSteps steps={data.gains} />{/if}
     </Part>
   {/if}
-  {#if data.gains.length + data.merchants.length > 0}{@render benefits()}{/if}
+  {#if data.losses.length > 0}
+    <Part id="losses" title="A bad reputation"><ReputationSteps steps={data.losses} /></Part>
+  {/if}
 {/snippet}
-{#snippet benefits()}
-  <Part id="gains" title="Benefits">
-    {#if data.gains.length > 0}<ReputationSteps steps={data.gains} />{/if}
-    {#if data.merchants.length > 0}
-      <p>
-        A better reputation lowers the prices of
-        {data.merchants.length === 1 ? "this merchant" : "these merchants"}.
-      </p>
+{#snippet rest()}
+  <Members members={data.members} />
+  {#if data.namedBy.length > 0}
+    <Part id="read" title="Books and items that mention {data.name}">
       <Rows>
-        {#each data.merchants as { name, href, picture } (href)}
-          <ListRow {name} {href}>
-            {#snippet mark()}<Face {picture} />{/snippet}
-          </ListRow>
+        {#each data.namedBy as { name, href, look, line } (href)}
+          <ListRow {name} {href} look={look ?? ""} lines={[[{ text: line }]]} />
         {/each}
       </Rows>
-    {/if}
-  </Part>
-{/snippet}
-{#snippet harm()}
-  {#if data.lowers.length > 0}
-    <Part id="lowers" title="Reputation losses"><ChangeRows changes={data.lowers} /></Part>
-  {/if}
-  {#if data.losses.length > 0}
-    <Part id="losses" title="Penalties"><ReputationSteps steps={data.losses} /></Part>
+    </Part>
   {/if}
 {/snippet}
-
-{#snippet members()}<Members members={data.members} />{/snippet}
 
 <Page
-  above={data.about.length + data.namedBy.length + data.gains.length + data.merchants.length > 0
-    ? top
-    : undefined}
-  side={data.lowers.length + data.losses.length > 0 ? harm : undefined}
-  below={members}
+  above={data.about.text.length > 0 ? top : undefined}
+  side={data.gains.length + data.merchants.length + data.losses.length > 0 ? effects : undefined}
+  below={rest}
 >
   <Part id="raises" title="Reputation gains">
     <ChangeRows changes={data.raises} />
     {#if data.reach}<p>{data.reach}</p>{/if}
   </Part>
+  {#if data.lowers.length > 0}
+    <Part id="lowers" title="Reputation losses"><ChangeRows changes={data.lowers} /></Part>
+  {/if}
+  <p class="more"><a href="/factions#people">More about reputation</a></p>
 </Page>
 
 <style>
-  .said,
-  .named {
-    max-width: var(--reading);
-  }
-  .said + .said {
-    margin-top: var(--space-2);
-  }
-  small,
-  .named {
+  .by {
     color: var(--ink-soft);
     font-size: var(--text-small);
   }
-  .named {
-    margin-top: var(--space-3);
+  .merchants {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    line-height: 1.35;
+  }
+  .merchants + :global(ul) {
+    margin-top: var(--space-4);
+  }
+  .faces {
+    display: flex;
+    flex: none;
+  }
+  .faces > :global(* + *) {
+    margin-left: -1rem;
+  }
+  .more {
+    margin-top: var(--space-4);
   }
 </style>

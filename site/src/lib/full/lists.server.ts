@@ -1,6 +1,6 @@
 import type { Facts, ItemDocument, Version } from "../../../../pipeline/src/publish/document.ts";
 import { character, isDemo } from "#lib/build.ts";
-import type { GrownText, Scale } from "../../../../pipeline/src/rules/scaling.ts";
+import type { Scale } from "../../../../pipeline/src/rules/scaling.ts";
 import { damageOf, strengthsOf } from "./shots.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import { atPlace } from "../../../../pipeline/src/publish/at-place.ts";
@@ -8,7 +8,7 @@ import { scaleIn } from "./character/steps.ts";
 import { lookOf } from "./cast.server.ts";
 import { rowUrl } from "./itemlinks.server.ts";
 import { items, spells } from "./documents.server.ts";
-import { isPlainWhen } from "./effects.ts";
+import { effectsIn, isPlainWhen } from "./effects.ts";
 import { manaOf } from "./facts.ts";
 import { kindOf, type Kind } from "./kinds.ts";
 import {
@@ -28,6 +28,7 @@ import { isSameForAll } from "./needs.ts";
 import { offerOf } from "./selling.server.ts";
 import { castsOf, lineOf } from "./spells.server.ts";
 import { interiorAt, openedBy } from "./uses.server.ts";
+import { beginningOf } from "./reading.ts";
 import { linksOf } from "./ways.server.ts";
 import { detailsOf, speedLabel } from "./weapons.server.ts";
 import { and } from "./words.ts";
@@ -228,10 +229,12 @@ const plans: Record<string, Plan> = {
     ],
   },
   books: {
-    line: ({ version }) => {
-      const raises = version.facts.book?.raises;
-      return raises ? `Raises ${raises.name} by ${raises.by}` : "";
+    line: ({ item, version }) => {
+      const { raises, pages = [] } = version.facts.book ?? {};
+      const start = beginningOf(item.name, pages);
+      return [raises ? `Raises ${raises.name} by ${raises.by}.` : "", start && `"${start}"`].filter(Boolean).join(" "); // prettier-ignore
     },
+    isTold: true,
     columns: [sells],
     sort: { by: "name", down: false },
   },
@@ -261,12 +264,12 @@ export const noteOf = (item: ItemDocument, version: Version): string =>
   plans[kindOf(item.type).id]!.line?.({ item, version }) ?? "";
 
 /** What a version does, each with what sets it off. */
-const effectsOf = ({ facts: { effects } }: Version): GrownText[] =>
-  effects.map(({ when, text, grows }, at) => {
-    // An effect that something else sets off says so once.
-    const isTold = isPlainWhen(when) || effects[at - 1]?.when === when;
-    return { text: isTold ? text : `${when}: ${text}`, grows };
-  });
+const effectsOf = ({ facts }: Version): Row["effects"] =>
+  effectsIn(facts).map(({ when, text, grows }) => ({
+    when: isPlainWhen(when) ? null : when,
+    text,
+    grows,
+  }));
 
 /** Such as `Lesser` and `Supreme`, because a guide asks for one of them by name. Nothing where the others have names of their own. */
 function gradesOf(others: readonly Version[]): string[] {

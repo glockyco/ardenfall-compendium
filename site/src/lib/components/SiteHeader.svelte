@@ -342,6 +342,10 @@
     grid-template-columns: minmax(0, 1fr) clamp(14rem, 22vw, 19rem);
     gap: var(--space-3);
   }
+  /* The longest name fits into the width of its picture. */
+  .world .slats {
+    --tile-name: clamp(1.5rem, 2.1vw, 2.25rem);
+  }
   /* A strip of its landscape for each region, with the name before the darker side. */
   .regions {
     display: grid;
@@ -500,6 +504,10 @@
   .pairs {
     grid-template-columns: 1fr 1fr;
     --tile-name: 1.3125rem;
+  }
+  /* Without a neighbour, a page takes the whole line. */
+  .pairs > :global(:last-child:nth-child(odd)) {
+    grid-column: 1 / -1;
   }
   .pairs :global(.tile b) {
     padding-right: 0;

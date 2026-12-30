@@ -253,5 +253,16 @@
         }
       }
     ]
+  },
+  "offences": {
+    "failedCheck": 20,
+    "kill": 90,
+    "hit": 35,
+    "hitForGood": 8,
+    "theft": {
+      "least": 4,
+      "most": 55
+    },
+    "theftForGood": 8
   }
 }

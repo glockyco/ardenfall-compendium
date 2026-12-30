@@ -77,14 +77,17 @@ function needOf({ quest, text, about: what }: QuestNote): Piece[] {
 /** With a full stop at its end, as the sentence above it in the row has one. */
 const stopped = (pieces: readonly Piece[]): Piece[] =>
   /[.!?]$/.test(pieces.at(-1)?.text ?? "") ? [...pieces] : [...pieces, { text: "." }];
-/** What it needs, and which quests a player can't have beside it. Both sides say so. */
+const closedBy = ({ closes }: Pick<QuestDocument, "closes">) => closes.flatMap(({ quest: other }) => other ?? []); // prettier-ignore
+/** The quests of which a player can only complete one with this one. Both sides say so. */
+export const rivalsOf = (quest: QuestDocument) =>
+  closedBy(quest).filter(
+    (other) =>
+    closedBy(quests.get(other.address) ?? { closes: [] }).some((each) => each.address === quest.address), // prettier-ignore
+  );
+/** What it needs, and which quests a player can't have beside it. */
 function notesOf(quest: QuestDocument): Piece[][] {
-  const others = (all: QuestDocument["closes"]) => all.flatMap(({ quest: other }) => other ?? []);
-  const own = others(quest.closes);
-  const isMutual = ({ address }: { address: string }) =>
-    others(quests.get(address)?.closes ?? []).some((each) => each.address === quest.address);
-  const either = own.filter(isMutual);
-  const lost = own.filter((other) => !isMutual(other));
+  const either = rivalsOf(quest);
+  const lost = closedBy(quest).filter((other) => !either.includes(other));
   const ends = quest.blocks.map(({ quest: other }) => other);
   const needs = quest.needs.map((need) => {
     const pieces = needOf(need);

@@ -1,6 +1,8 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { unconfirmedPath } from "#lib/site.ts";
+  import Icon from "./Icon.svelte";
+  import type { Look } from "./photos.ts";
   import { UNCONFIRMED_HINT } from "./words.ts";
 
   interface Props {
@@ -10,9 +12,11 @@
     isUnconfirmed?: boolean;
     open?: boolean;
     /** How many rows it holds, where it holds rows. One or two stand open, because a fold is as high as they are. */
-    count?: number;
+    count?: number | undefined;
     /** As a line of a row, which has its own name. */
     isLine?: boolean;
+    /** What some of its rows are about, so that a reader sees it before they open the fold. */
+    looks?: readonly Look[];
     children: Snippet;
   }
   const {
@@ -21,12 +25,19 @@
     open = false,
     count,
     isLine = false,
+    looks = [],
     children,
   }: Props = $props();
 </script>
 
 {#snippet inside()}
-  <summary title={isUnconfirmed ? UNCONFIRMED_HINT : undefined}>{title}</summary>
+  <summary title={isUnconfirmed ? UNCONFIRMED_HINT : undefined}>
+    {#if looks.length > 0}
+      <span class="looks">
+        {#each looks as look, at (at)}<Icon {look} size={22} />{/each}
+      </span>
+    {/if}{title}
+  </summary>
   <div>
     <!-- A summary opens the fold, so its own words can't be a link. -->
     {#if isUnconfirmed}<p class="why">
@@ -44,11 +55,11 @@
     {@render children()}
   </div>
 {:else if open}
-  <details open class:line={isLine}>
+  <details open class:line={isLine} class:pictured={looks.length > 0}>
     {@render inside()}
   </details>
 {:else}
-  <details class:line={isLine}>
+  <details class:line={isLine} class:pictured={looks.length > 0}>
     {@render inside()}
   </details>
 {/if}
@@ -82,8 +93,19 @@
     font-weight: 400;
     line-height: 1.3;
   }
+  /* Its pictures are as high as the area for a finger, so they need the room. */
+  .line.pictured {
+    margin-block: 0;
+  }
   .line[open] {
     margin-bottom: 0;
+  }
+  .looks {
+    display: flex;
+  }
+  /* They overlap a little, as the things of one pile. */
+  .looks > :global(* + *) {
+    margin-left: -0.375rem;
   }
   summary::-webkit-details-marker {
     display: none;

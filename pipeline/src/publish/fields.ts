@@ -13,8 +13,10 @@ import type {
   Condition,
   CreationDocument,
   CreatureDocument,
+  EnchantmentDocument,
   FactionDocument,
   Form,
+  Group,
   GuideFact,
   GuidePart,
   GuideText,
@@ -925,7 +927,11 @@ const changed: ShapeOf<ChangedStanding> = fields({
   page: castLink("concerns"),
   reply: game,
 } as const);
-const worn: ShapeOf<WornStanding> = fields({ item: itemLink("concerns"), amount: value } as const);
+const worn: ShapeOf<WornStanding> = fields({
+  name: term,
+  items: list(itemLink("concerns")),
+  amount: value,
+} as const);
 
 export const FACTION_FIELDS: FieldsOf<FactionDocument> = {
   kind: code,
@@ -950,11 +956,29 @@ export const FACTION_FIELDS: FieldsOf<FactionDocument> = {
   traders: list(castLink("concerns")),
 };
 
+const group: ShapeOf<Group> = fields({ id: code, title: ours } as const);
+
 export const WORD_FIELDS: FieldsOf<WordDocument> = {
   name: game,
   others: list(game),
   meanings: list(game),
   language: game,
+  group,
+  quotes: list(
+    fields({
+      text: game,
+      people: list(castLink("from")),
+      books: list(itemLink("from")),
+    } as const),
+  ),
+};
+
+export const ENCHANTMENT_FIELDS: FieldsOf<EnchantmentDocument> = {
+  name: game,
+  when: term,
+  called: list(game),
+  icon,
+  group,
 };
 
 export const STANDINGS_FIELDS: FieldsOf<StandingsDocument> = {
@@ -1205,6 +1229,14 @@ export const RULES_FIELDS: FieldsOf<RulesDocument> = {
     refusal: value,
     attackAt: value,
     keeps: list(placeLink("liesIn")),
+  } as const),
+  offences: fields({
+    failedCheck: value,
+    kill: value,
+    hit: value,
+    hitForGood: value,
+    theft: fields({ least: value, most: value } as const),
+    theftForGood: value,
   } as const),
   lockpick: itemLink("needs"),
   repair: fields({
