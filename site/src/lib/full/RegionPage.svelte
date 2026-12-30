@@ -108,7 +108,7 @@
     <Part id="creatures" title="Creatures">
       {#each Map.groupBy(beasts, ({ unconfirmed }) => unconfirmed ?? "") as [reason, some] (reason)}
         {#if reason}<p class="doubt"><Doubt text={reason} /></p>{/if}
-        {@render rows(some)}
+        <Cards items={some} isSlim />
       {/each}
     </Part>
   {/if}

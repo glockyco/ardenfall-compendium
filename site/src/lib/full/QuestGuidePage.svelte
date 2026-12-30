@@ -8,20 +8,17 @@
   import { openFold } from "./folds.ts";
   import Groups from "./Groups.svelte";
   import { inOne, type Piece, textOf } from "./links.ts";
-  import ListRow from "./ListRow.svelte";
   import { tieMap } from "./maptie.svelte.ts";
   import More from "./More.svelte";
   import MoreQuests from "./MoreQuests.svelte";
   import Page from "./Page.svelte";
   import Opening from "./Opening.svelte";
   import Part from "./Part.svelte";
-  import { figureOf, viewOf } from "./photos.ts";
   import Pieces from "./Pieces.svelte";
   import type { WayGuide } from "./questguides.server.ts";
   import type { QuestNeighbours } from "./questlist.server.ts";
   import type { questAt } from "./quests.server.ts";
   import QuestTrack, { AFFECTS, type Ask, DECIDES } from "./QuestTrack.svelte";
-  import Rows from "./Rows.svelte";
   import Scene from "./Scene.svelte";
   import SpotMap from "./SpotMap.svelte";
   import Table from "./Table.svelte";
@@ -237,34 +234,20 @@
   {#each data.groups as { id: group, title, cards } (group)}
     <Part id={group} {title}><Cards items={cards} isSlim isBeside /></Part>
   {/each}
-  {@render others()}
+  {@render others(true)}
 {/snippet}
 {#snippet below()}
   {#if count > 3}
     <Groups groups={data.groups} />
-    {@render others()}
+    {@render others(false)}
   {/if}
   {#if data.near}<MoreQuests near={data.near} />{/if}
 {/snippet}
-{#snippet rows(cards: Data["others"])}
-  <Rows>
-    {#each cards as { id, name, href, line, picture, isCutout, kind } (id)}
-      <ListRow
-        {name}
-        {href}
-        look={isCutout
-          ? figureOf(kind === "creatures" ? "creature" : "person", picture)
-          : (viewOf(picture) ?? "")}
-        lines={line ? [[{ text: line }]] : []}
-      />
-    {/each}
-  </Rows>
-{/snippet}
 <!-- One of them can be the answer to what the quest asks. -->
-{#snippet others()}
+{#snippet others(isBeside: boolean)}
   {#if data.others.length > 0}
     <div class="fold">
-      <More title="Show who else takes part">{@render rows(data.others)}</More>
+      <More title="Show who else takes part"><Cards items={data.others} isSlim {isBeside} /></More>
     </div>
   {/if}
 {/snippet}
