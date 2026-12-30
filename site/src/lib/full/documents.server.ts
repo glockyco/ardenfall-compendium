@@ -12,6 +12,7 @@ import type {
   ItemDocument,
   PersonDocument,
   PlaceDocument,
+  PlaceLink,
   PlacesDocument,
   QuestDocument,
   SpellDocument,
@@ -78,6 +79,15 @@ const places = JSON.parse(readFileSync(join(documents, "places.json"), "utf8")) 
 
 /** Whether it is a village or a town. */
 export const isSettlement = ({ type }: PlaceDocument): boolean => type === "Settlement";
+
+/** The name of a place with what sets it apart from its namesakes. */
+export const titleOf = ({ name, addition }: PlaceDocument) =>
+  addition ? `${name} ${addition}` : name;
+/** The same for a link to it. The name of a spot beside a place, such as `North of Westford`, stays. */
+export function placeTitle({ name, address }: Pick<PlaceLink, "name" | "address">): string {
+  const place = placeDocuments.get(address);
+  return place?.name === name ? titleOf(place) : name;
+}
 
 /** What kind of place it is, for readers. */
 export const typeOf = ({ type, isDungeon }: PlaceDocument) => (isDungeon ? "Dungeon" : type);

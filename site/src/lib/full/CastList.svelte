@@ -1,83 +1,88 @@
 <script lang="ts">
   import { onMount, type Snippet } from "svelte";
-  import { byName, filtered, type Card, type Shelf } from "./castlist.ts";
+  import { filtered, type Card, type CastData, type Shelf } from "./castlist.ts";
   import Cards from "./Cards.svelte";
+  import CastRows from "./CastRows.svelte";
   import Chips from "./Chips.svelte";
   import Filters from "./Filters.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
+  import RegionBand from "./RegionBand.svelte";
   import Title from "./Title.svelte";
 
   interface Props {
     title: string;
     shelves: readonly Shelf[];
+    /** The choices above the list. Without them, links there lead to the shelves. */
+    kinds?: CastData["kinds"];
+    /** The regions and places of the filter. */
+    regions?: CastData["regions"];
     /** Such as `creature` and `creatures`. The second is also the id of their mark on the map. */
     noun: [one: string, many: string];
-    /** Whether the buttons above the list choose a shelf. Else they lead to it. */
-    isPicked?: boolean;
-    /** Whether someone can stand on several shelves. The whole list then has everyone once, without shelves. */
-    isMixed?: boolean;
+    /** Whether each has a row with several facts instead of a card. */
+    isRows?: boolean;
     /** What stands below the title. */
     children?: Snippet;
   }
-  const { title, shelves, noun, isPicked = false, isMixed = false, children }: Props = $props();
+  const {
+    title,
+    shelves,
+    kinds = [],
+    regions = [],
+    noun,
+    isRows = false,
+    children,
+  }: Props = $props();
 
   /** So few that a reader sees all of them at once, without filters. Several regions of places always tell something. */
   const FEW = 24;
 
   let typed = $state("");
+  /** The address of the place or region that a reader chose. */
   let place = $state("");
-  /** The id of the shelf that a reader chose. */
-  let picked = $state("");
+  /** The id of the choice above the list. */
+  let kind = $state("");
   /** Without scripts the page shows everyone and no controls. */
   let ready = $state(false);
 
   const cards = $derived(shelves.flatMap((shelf) => shelf.cards));
-  /** Everyone once, as on their first shelf. */
-  const everyone = $derived(
-    [...new Map(cards.toReversed().map((card) => [card.href, card])).values()].toSorted(byName),
-  );
-  const isFew = $derived((isPicked || shelves.length === 1) && everyone.length <= FEW);
-  const places = $derived([...new Set(cards.flatMap((card) => card.places))].sort((a, b) => a.localeCompare(b, "en"))); // prettier-ignore
-  const own = $derived(shelves.find(({ id }) => id === picked));
-  const whole = $derived(isMixed ? [{ id: "all", title: "", cards: everyone }] : shelves);
-  const shown = $derived(filtered(own ? [{ ...own, title: "" }] : whole, { typed, place }));
+  const isPicked = $derived(kinds.length > 0);
+  const isFew = $derived((isPicked || shelves.length === 1) && cards.length <= FEW);
+  const shown = $derived(filtered(shelves, { typed, place, kind }));
   /** A card without a picture shows the mark of its kind. */
-  const drawn = (cards: readonly Card[]) => cards.map((card) => ({ kind: noun[1], ...card }));
+  const drawn = (some: readonly Card[]) => some.map((card) => ({ kind: noun[1], ...card }));
   const isFiltered = $derived(Boolean(typed || place));
-  const count = $derived(shown.flatMap((shelf) => shelf.cards).length);
+  const counted = (count: number) => `${count} ${noun[count === 1 ? 0 : 1]}`;
+  const found = $derived(shown.reduce((sum, shelf) => sum + shelf.cards.length, 0));
   /** The number helps to choose what the list shows. A link to a shelf further down needs none. */
-  const chips = $derived([
-    ...(isPicked
-      ? [{ href: "?", title: "All", count: everyone.length, isCurrent: picked === "" }]
-      : []),
-    ...shelves.flatMap(({ id, title: name, cards: { length } }) =>
-      name === null
-        ? []
-        : [
-            {
-              href: isPicked ? `?show=${id}` : `#${id}`,
-              title: name,
-              ...(isPicked ? { count: length } : {}),
-              isCurrent: id === picked,
-            },
-          ],
-    ),
-  ]);
-  const pick = (href: string) => (picked = new URLSearchParams(href).get("show") ?? "");
+  const chips = $derived(
+    isPicked
+      ? [
+          { href: "?", title: "All", count: cards.length, isCurrent: kind === "" },
+          ...kinds.map((each) => ({
+            href: `?show=${each.id}`,
+            title: each.title,
+            count: cards.filter((card) => each.id in (card.kinds ?? {})).length,
+            isCurrent: each.id === kind,
+          })),
+        ]
+      : shelves.map(({ id, title: name }) => ({ href: `#${id}`, title: name })),
+  );
+  const pick = (href: string) => (kind = new URLSearchParams(href).get("show") ?? "");
 
   onMount(() => {
     const address = new URLSearchParams(location.search);
     typed = address.get("q") ?? "";
-    place = places.find((each) => each === address.get("place")) ?? "";
-    picked =
-      shelves.find(({ id, title: name }) => isPicked && name !== null && id === address.get("show"))
-        ?.id ?? "";
+    const wanted = address.get("place");
+    const all = regions.flatMap((region) => [region, ...region.places]);
+    // An older address holds the name.
+    place = all.find((each) => each.address === wanted || each.name === wanted)?.address ?? "";
+    kind = kinds.find(({ id }) => id === address.get("show"))?.id ?? "";
     ready = true;
   });
   $effect(() => {
     if (!ready) return;
-    const query = new URLSearchParams(Object.entries({ q: typed, place, show: picked }).filter(([, value]) => value)); // prettier-ignore
+    const query = new URLSearchParams(Object.entries({ q: typed, place, show: kind }).filter(([, value]) => value)); // prettier-ignore
     const search = query.size > 0 ? `?${query}` : "";
     if (search !== location.search)
       history.replaceState(history.state, "", location.pathname + search + location.hash);
@@ -87,12 +92,15 @@
   }
 </script>
 
+{#snippet list(some: readonly Card[], name: string, heading: "h2" | "h3")}
+  {#if isRows}<CastRows cards={some} {name} isWhole={typed.trim() !== ""} />
+  {:else}<Cards items={drawn(some)} {heading} isSlim={isPicked} />{/if}
+{/snippet}
+
 <Page>
   <Title name={title} />
   {@render children?.()}
-  {#if isFew && !isMixed}
-    <div class="everyone"><Cards items={drawn(everyone)} heading="h2" isSlim={isPicked} /></div>
-  {:else}
+  {#if chips.length > 1 && !(isFew && !isRows)}
     <div class:for-scripts={isPicked && !ready}>
       <Chips
         label={isPicked ? `Kinds of ${noun[1]}` : "On this page"}
@@ -100,34 +108,48 @@
         onPick={isPicked ? pick : undefined}
       />
     </div>
-    {#if !isFew}
-      <Filters label="Filter {title}" isReady={ready}>
-        <label class="typed">
-          <span>Name</span>
-          <input type="search" bind:value={typed} autocomplete="off" spellcheck="false" />
+  {/if}
+  {#if !isFew}
+    <Filters label="Filter {title}" isReady={ready}>
+      <label class="typed">
+        <span>Name</span>
+        <input type="search" bind:value={typed} autocomplete="off" spellcheck="false" />
+      </label>
+      {#if regions.length > 0}
+        <label class="place">
+          <span>Region or place</span>
+          <select bind:value={place}>
+            <option value="">Any</option>
+            {#each regions as { address, name, places } (address)}
+              <optgroup label={name}>
+                <option value={address}>All of {name}</option>
+                {#each places as each (each.address)}
+                  <option value={each.address}>{each.name}</option>
+                {/each}
+              </optgroup>
+            {/each}
+          </select>
         </label>
-        {#if places.length > 0}
-          <label>
-            <span>Place</span>
-            <select bind:value={place}>
-              <option value="">Any</option>
-              {#each places as each (each)}<option>{each}</option>{/each}
-            </select>
-          </label>
-        {/if}
-      </Filters>
-    {/if}
-    <p class="count" role="status">
-      {#if isFiltered}
-        {count === 0 ? "No matches" : `${count} ${noun[count === 1 ? 0 : 1]}`}
-        <button type="button" class="link" onclick={clear}>Clear filters</button>
       {/if}
-    </p>
-    {#each shown as { id, title: name, href, cards: some } (id)}
-      {#if name}
-        <Part {id} title={name} {href}><Cards items={drawn(some)} isSlim={isPicked} /></Part>
+    </Filters>
+  {/if}
+  <p class="count" role="status">
+    {#if isFiltered}
+      {found === 0 ? "No matches" : counted(found)}
+      <button type="button" class="link" onclick={clear}>Clear filters</button>
+    {/if}
+  </p>
+  {#if isFew && !isRows}
+    <div class="everyone">{@render list(cards, title, "h2")}</div>
+  {:else}
+    {#each shown as { id, title: name, href, picture, cards: some } (id)}
+      {#if picture}
+        <section aria-labelledby={id}>
+          <RegionBand {id} {name} {href} {picture} count={counted(some.length)} />
+          <div class="rows">{@render list(some, name, "h3")}</div>
+        </section>
       {:else}
-        <div class="everyone"><Cards items={drawn(some)} heading="h2" isSlim={isPicked} /></div>
+        <Part {id} title={name} {href}>{@render list(some, name, "h3")}</Part>
       {/if}
     {/each}
   {/if}
@@ -143,5 +165,11 @@
   }
   .link {
     margin-left: var(--space-2);
+  }
+  section {
+    margin-top: var(--space-5);
+  }
+  .rows {
+    margin-top: var(--space-3);
   }
 </style>

@@ -9,7 +9,7 @@ import type {
 import { isDemo } from "#lib/build.ts";
 import { guards } from "#lib/guide/mechanics.ts";
 import { WAY_THERE } from "../../../../pipeline/src/reach/away.ts";
-import { items, people, placeDocuments } from "./documents.server.ts";
+import { items, people, placeDocuments, titleOf } from "./documents.server.ts";
 import { kindOf } from "./kinds.ts";
 import { linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
@@ -121,7 +121,11 @@ const placeNames = (places: readonly Habitat[]) =>
         placeCalled.get(name.replace(/^(?:Near|\p{L}+ of) /u, "")) ?? address,
       ]),
     ),
-  ].map((address) => ({ name: placeDocuments.get(address)!.name, href: `/places/${address}` }));
+  ].flatMap((address) => {
+    const place = placeDocuments.get(address)!;
+    // The sentence says what sets a place apart, and its link holds all of that.
+    return [...new Set([titleOf(place), place.name])].map((name) => ({ name, href: `/places/${address}` })); // prettier-ignore
+  });
 
 /** The first sentence, with links to the places in it. */
 export const openingOf = (

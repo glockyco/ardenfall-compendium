@@ -5,7 +5,7 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { faceOf, isSure } from "./cast.server.ts";
 import { lineOf, namesFor } from "./castlists.server.ts";
-import { creatures, people, placeDocuments } from "./documents.server.ts";
+import { creatures, people, placeDocuments, placeTitle } from "./documents.server.ts";
 import { onWorld } from "./insides.server.ts";
 import { linked } from "./links.ts";
 import { purposesOf } from "./people.server.ts";
@@ -39,7 +39,7 @@ export function regionOf(address: string) {
         ...(look ? { look } : {}),
         lines: [
           linked(lineOf(person, purpose), namesFor(href)),
-          [{ text: home.place.name, href: placePath(home.place) }],
+          [{ text: placeTitle(home.place), href: placePath(home.place) }],
         ],
         spots: spotsOf(homes.slice(0, 1)),
       },

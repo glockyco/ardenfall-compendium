@@ -1,5 +1,3 @@
-import { creatureShelves } from "#lib/full/castlists.server.ts";
+import { creatureList } from "#lib/full/castlists.server.ts";
 
-export const load = () => ({
-  shelves: creatureShelves(),
-});
+export const load = () => creatureList();

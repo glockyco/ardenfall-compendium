@@ -11,4 +11,10 @@
   description="The creatures of {game}: where they live, how strong they are and what they drop."
   path="/creatures"
 />
-<CastList title="Creatures" shelves={data.shelves} noun={["creature", "creatures"]} isPicked />
+<CastList
+  title="Creatures"
+  shelves={data.shelves}
+  kinds={data.kinds}
+  regions={data.regions}
+  noun={["creature", "creatures"]}
+/>
