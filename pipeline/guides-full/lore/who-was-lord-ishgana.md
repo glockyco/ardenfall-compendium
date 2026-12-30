@@ -1,6 +1,6 @@
 # Who was Lord Ishgana?
 
-<!-- picture: places/ishgana -->
+<!-- picture: places/ishgana, factions/ishgana-wind-wizards -->
 <!-- search: founder wizard ori tree black book ishgana -->
 <!-- shown: places/ishgana -->
 

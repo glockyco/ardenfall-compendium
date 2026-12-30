@@ -7,7 +7,8 @@ Ardenfall is released on 25 January 2027. By then, the site of the full game sho
 - [x] Write home, quests, regions, achievements and Game Mechanics for the full game.
 - [x] Add a button that shows the place of a row on the map, and keep the heading of a long page in view.
 - [x] Show the right name on the quest map. When you point at one quest, the map showed the name of the quest you clicked before.
-- [ ] Treat places as reachable unless we can prove that they aren't. On 30 December, 514 of 1,188 pages called something unconfirmed. Count them again afterwards.
+- [x] Treat places as reachable unless we can prove that they aren't. The number of pages that call something unconfirmed went from 517 of 1,188 to 211 of 1,178. Most of these are about items without a known source.
+- [ ] Replace "unconfirmed" with two clear states. Whatever is placed in the world counts as obtainable, unless a barrier, a disabled area or something similar excludes it. Whatever has no source can't be obtained in this version, and its page says so. First search all files of the game for references that our export doesn't read, because a gap there would turn into a false claim.
 - [x] Rework the pages about factions, enchantments and the words of Ardenfall. They only listed data and didn't answer the questions that bring people there.
 - [ ] Read all new text, test everything together, show the pages and ask for permission to push `main`.
 
@@ -35,38 +36,45 @@ The font sizes, spaces and labels differ between places that do the same job, be
 - [ ] Replace header pictures that show nothing of the person's surroundings, such as the one of Yusuf Sherin.
 - [ ] Replace strange labels, such as "Midnight to midnight" for a person who stays in one place all day.
 - [ ] Let a check find curly quotes and the other patterns that the text rules exclude.
+- [ ] Rewrite the sentences that the site fills in from patterns, and add a script that lists every new or changed pattern once. Read that list before each release and after each export, because good writing needs regular reading.
 - [ ] Fix what the audits found, and repeat them with new testers.
 
 ## 3. Add what is missing on nearly empty pages
 
 On 30 December, 7 people, 4 places and 63 items had fewer than 60 words on their page.
 
-- [ ] Show what people say. We have the conversations of 144 of the 225 people with a name, but their pages show almost nothing of them. For example, Yusuf Sherin tells you that he is a surveyor, and his page doesn't mention it. In the chosen draft, every question opens its answer. Before all pages change, explain or remove the indentation of follow-up questions, and make the part look and read better.
+- [x] Show what people say. The pages of 84 people now have a part "Dialogue", in which every question opens its answer.
+- [ ] Say on the pages of Chief Renhai, Zoa and others which deed in a quest leads to which answer.
+- [ ] Let the search find a question that players can ask someone.
+- [ ] Find out who starts "Where the Wind Blows". Renhai's page says that she does, and the page of the quest names Tama.
 - [ ] Find out where the items without a known source come from. They are about two thirds of the nearly empty item pages. The cause can be missing data in our export, a mistake in our rules, or an item that the game doesn't hand out yet.
 - [ ] Look at the four places in the game and describe what is there: Arakasha Stronghold, Sari Outlook, Utsu-Ara Smithy and the Small Cavern in the Plains of Gan.
 
-- [ ] Write a sentence about each thing that players can see but not reach. Otherwise they keep looking for a way.
+- [x] Write a sentence about each place that players can see or hear of but not reach. Otherwise they keep looking for a way.
 - [ ] Add pictures to the steps of quests that have none.
 
 ## 4. Export everything that a player can use
 
 A lot of the game is behind things that you click, open or walk into. Our export doesn't know all kinds of them yet, such as stoves, training dummies and many objects that open a text.
 
-- [ ] Extend the mod so that it lists every such thing. The plan is in [`track-interactables`](../track-interactables/proposal.md).
-- [ ] Let the mod also export the values that we copied from the game's files by hand (`pipeline/src/rules/unexported.ts`).
-- [ ] Stop the export with an error when the connection to the game breaks, when other mods are active, when memory runs out or when the game has a new kind of effect. Until now, some of these went unnoticed.
+- [x] Extend the mod so that it lists every such thing. The plan is in [`track-interactables`](../track-interactables/proposal.md).
+- [x] Let the mod also export the values that we copied from the game's files by hand (`pipeline/src/rules/unexported.ts`).
+- [x] Stop the export with an error when the connection to the game breaks, when other mods are active, when memory runs out or when the game has a new kind of effect. Until now, some of these went unnoticed.
 - [ ] Export version 0.8.3.22, which Steam installed on 29 December, and compare it with 0.8.3.21. This is also our rehearsal for the studio's next large update. The [roadmap](../../../ROADMAP.md) says what is still missing for updates.
-- [ ] Keep a copy of each version of the game that we export, because Steam deletes the old one.
+- [ ] After that export, take the values from it and delete what stood in for them: `pipeline/src/rules/unexported.ts` with its use in `pipeline/src/publish/basics.ts`, and `pipeline/src/snapshot/awaited.ts` with its use in `load.ts`. The latter says which members older exports lack.
+- [x] Keep a copy of each version of the game that we export, because Steam deletes the old one. `bun run game:keep` makes it, and 0.8.3.22 is kept.
+- [ ] Read the mini quests and the quests written as code, once the game uses them. Version 0.8.3.22 has the classes and only tests of its developers.
 - [ ] Decide what the site should say about each thing that the new export finds.
 
 ## 5. Play the full game
 
 Ask for permission before starting the game, and tell the coordinator before and after.
 
-- [ ] Compare our pictures with what a player sees, before we take any others. On many daylight pictures of the full game, the sky is white and the sea is bright green, while the Demo has a blue sky at the same place and hour (`spikes/public-site/gallery/sky.jpg`). If our tool causes this, repair it and take the pictures of all places again.
+- [ ] Find out why the sky is white by day in the full game but never in the Demo. Compare our tool with the normal camera of the game at different hours and in different weather. Then take the pictures with a wrong sky again. Less haze and more light in dark places are fine, because they help readers to see.
+- [ ] Find out what the objects "Akaga Fog" and "Tornado" in the sea near Akaga are. We hid them on the world map, although players see them.
 - [ ] Follow the walkthroughs of all 25 quests, including every ending. So far, nobody has checked them by playing the full game.
 - [ ] Answer the 22 open questions about the rules (`spikes/audit/ea-1229/RulesOpen.md`).
-- [ ] Go to the places that are still unconfirmed, and to those that we only tried in the Demo (`spikes/audit/ea-1230/PlaysToMake.md`).
+- [ ] Go to the things that are still unconfirmed, to those that we only tried in the Demo and to those that no path leads to (`spikes/audit/ea-1230/PlaysToMake.md`).
 - [ ] Check two claims about weapons: whether the slam of a greataxe hits enemies that the swing missed, and how far a dagger reaches.
 - [ ] Find out what works against a Kimashi, whether the game has a compass and quest markers, and how to assign items with a controller. Players asked about all three.
 - [ ] Check whether you can still get past the Giant Creature by sea. If so, show the whirlpools on the page of the achievement "Rule Breaker".

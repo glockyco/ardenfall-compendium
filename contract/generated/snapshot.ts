@@ -875,6 +875,8 @@ export interface Map {
   gridHeight: number;
   sightShare: number;
   sightShareOnceAware: number;
+  hearingShare: number;
+  hearingShareUnseen: number;
   opensInstead: Ref | null;
   pictures: readonly MapPicture[];
   distantPicture: MapPicture | null;
@@ -1124,6 +1126,7 @@ export interface Race {
   groups: readonly string[];
   lifeMode: string;
   sight: Sight;
+  staggerSeconds: number | null;
 }
 
 export interface Recipe {
@@ -1340,6 +1343,7 @@ export interface Snapshot {
   factions: readonly Faction[];
   balance: Balance;
   levelPoints: readonly LevelPoints[];
+  worldNumbers: readonly BalanceValue[];
   maps: readonly Map[];
   cells: readonly Cell[];
   regionAreas: readonly RegionArea[];
@@ -1361,6 +1365,7 @@ export interface Snapshot {
   plants: readonly Plant[];
   craftingStations: readonly CraftingStation[];
   usableObjects: readonly UsableObject[];
+  things: readonly Thing[];
   spawners: readonly Spawner[];
   encounters: readonly Encounter[];
   quests: readonly Quest[];
@@ -1562,6 +1567,19 @@ export interface TextStyle {
   after: string;
 }
 
+export interface Thing {
+  id: string;
+  hasSavedId: boolean;
+  gameClass: string;
+  objectName: string;
+  name: string | null;
+  position: Position;
+  presentAtStart: boolean;
+  rows: readonly Ref[];
+  effects: readonly AppliedEffect[];
+  leftOut: string | null;
+}
+
 export interface TimeRange {
   from: number;
   to: number;
@@ -1680,6 +1698,10 @@ export interface Weapon {
   canBlock: boolean | null;
   canParry: boolean | null;
   blockStaminaMultiplier: number | null;
+  quickAttackStaminaMultiplier: number | null;
+  heavyAttackStaminaMultiplier: number | null;
+  aimingSpeedMultiplier: number | null;
+  parrySeconds: number | null;
   falloffDistance: number | null;
   falloff: number | null;
   recoverChance: number | null;

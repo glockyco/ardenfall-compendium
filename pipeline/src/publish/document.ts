@@ -272,6 +272,7 @@ export type Condition =
   | AppearCondition
   | SkillCondition
   | LearnCondition
+  | AwayCondition
   | UnconfirmedCondition
   | PlainCondition;
 
@@ -416,14 +417,18 @@ export interface PlainCondition extends Told {
     | "display";
 }
 
-/** We don't know whether a player gets that far. The text says why. The public site has none of these. */
+/** How high or how far from the next path something lies, such as `About 9 m above the ground.`. */
+export interface AwayCondition extends Told {
+  readonly kind: "away";
+  readonly is: "above" | "below" | "beside";
+  /** In metres. Both are the same for a single thing. */
+  readonly from: number;
+  readonly to: number;
+}
+
+/** Something speaks against it that a player can have it. The text says what. The site of the Demo has none of these. */
 export interface UnconfirmedCondition extends Told {
   readonly kind: "unconfirmed";
-  /**
-   * `way` when a player may not get there at all, `spot` when only the last metres to it are unknown, and `distance`
-   * when the text says how far it is from the ground that a player surely reaches.
-   */
-  readonly about: "way" | "spot" | "distance";
 }
 
 export type ConditionKind = Condition["kind"];
@@ -461,6 +466,16 @@ export interface PlacesDocument {
     /** Why we don't know whether a player gets there. Null when they do. */
     readonly unconfirmed: string | null;
   }[];
+}
+
+/** A place that the game names and that no player gets to. */
+export interface ClosedPlaceDocument {
+  readonly name: string;
+  readonly address: string;
+  /** Where it lies, such as `North Wood is a region east of Westford.`. Null when its land isn't in the game either. */
+  readonly opening: string | null;
+  /** The address of the closest settlement, from which players see it. Null without its land. */
+  readonly beside: string | null;
 }
 
 /** Several places can have one name, such as the stops of a caravan. */
@@ -829,8 +844,8 @@ export interface PersonDocument extends CastDocument {
   }[];
   /** What they say about themselves, in their own words. Null when nothing of the kind is known. */
   readonly voice: string | null;
-  /** What a player can hear from them before any quest. Null for several people on one page and for who says nothing. */
-  readonly talk: Talk | null;
+  /** What they say. Several of one name on a page each have their own talk. */
+  readonly talks: readonly Talk[];
   /** What they do through the day. Null for several people on one page and for who only stands there. */
   readonly day: Day | null;
   /** Null for someone without a home that a page shows. */
@@ -841,15 +856,26 @@ export interface PersonDocument extends CastDocument {
 
 /** What someone says, in the words of the game. */
 export interface Talk {
+  /** Who of several people says it, such as `The one in Westford`. Null when the page has only one talk. */
+  readonly who: string | null;
   /** What they say when a player first speaks to them. */
   readonly first: readonly Beat[];
   /** What they say instead to some, or later. */
   readonly others: readonly { readonly when: string; readonly lines: readonly TalkLine[] }[];
   readonly topics: readonly TalkTopic[];
-  /** The quests that change what they say. */
-  readonly quests: readonly string[];
+  /** What a quest changes. It can give the end of the quest away, so a page keeps it closed. */
+  readonly quests: readonly TalkLater[];
 }
-/** Something that a player can say, with what it takes, such as the trait Mystic. */
+export interface TalkLater {
+  readonly quest: string;
+  readonly answers: readonly {
+    /** The question that gets another answer. Null for a greeting. */
+    readonly ask: string | null;
+    readonly when: string | null;
+    readonly beats: readonly Beat[];
+  }[];
+}
+/** Something that a player can say, with what it takes, such as `Needs the Mystic trait.` */
 export interface TalkAsk {
   readonly text: string;
   readonly needs: readonly string[];
@@ -891,7 +917,7 @@ export type Beat =
   | { readonly kind: "cases"; readonly cases: readonly TalkCase[] }
   /** One of them, by chance. */
   | { readonly kind: "chance"; readonly cases: readonly TalkCase[] }
-  /** They go on as they do after another question. */
+  /** They go on as they do after another question. No document has it, because the rest of the answer takes its place. */
   | { readonly kind: "asked"; readonly ask: string };
 
 export interface PersonService {
@@ -1634,6 +1660,70 @@ export interface WordDocument {
   readonly group: Group | null;
   /** Lines in which someone says it. Empty without a written list. */
   readonly quotes: readonly Quotation[];
+}
+
+/** Words of ours. Null for those without a link, which is the address of a page. */
+export interface LorePiece {
+  readonly text: string;
+  readonly href: string | null;
+}
+/** What a person or a book says about a question. One of the two is null. */
+export interface LoreVoiceDocument {
+  readonly person: CastLink | null;
+  readonly book: Link | null;
+  /** Who they are, in a few words. */
+  readonly who: readonly LorePiece[];
+  readonly quote: readonly {
+    readonly text: string;
+    /** Whether they say it, do it while they speak, or whether we explain a word there. */
+    readonly kind: "said" | "act" | "ours";
+  }[];
+  /** What a reader has to know besides. Empty for most. */
+  readonly note: readonly LorePiece[];
+  /** The conversation on their page, by its number from 0, and the question that they answer with it. */
+  readonly answer: { readonly talk: number; readonly ask: string } | null;
+}
+/** A public post of the developers. */
+export interface LorePost {
+  readonly quote: string;
+  readonly href: string;
+  readonly title: string;
+  readonly site: string;
+  readonly date: string;
+}
+export interface LoreAnswersDocument {
+  /** One voice alone, or two that answer each other. */
+  readonly exchanges: readonly (readonly LoreVoiceDocument[])[];
+  readonly post: LorePost | null;
+}
+/** A question about the world, with everyone who answers it. */
+export interface LoreQuestionDocument extends LoreAnswersDocument {
+  readonly address: string;
+  readonly title: string;
+  readonly intro: readonly LorePiece[];
+  /** For search engines. */
+  readonly description: string;
+  /** What a player may type besides the words of the title. */
+  readonly search: string;
+  /** Whose scene it shows, such as `places/westford`. */
+  readonly picture: string;
+  /** The pages of what it is about, which lead to it. */
+  readonly pages: readonly string[];
+  /** What a quest reveals, below a question that gives nothing away. */
+  readonly spoilers: readonly (LoreAnswersDocument & {
+    readonly title: string;
+    readonly quest: string;
+  })[];
+  /** The addresses of the questions that follow from it. */
+  readonly next: readonly string[];
+}
+export interface LoreDocument {
+  readonly description: string;
+  readonly post: LorePost;
+  readonly groups: readonly { readonly title: string; readonly questions: readonly string[] }[];
+  /** Books that belong together, with what they are about. */
+  readonly books: readonly { readonly text: string; readonly books: readonly Link[] }[];
+  readonly questions: readonly LoreQuestionDocument[];
 }
 
 /** A heading of ours under which a list puts several things. */

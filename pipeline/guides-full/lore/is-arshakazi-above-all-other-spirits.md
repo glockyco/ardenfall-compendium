@@ -2,7 +2,7 @@
 
 <!-- picture: places/gunozabyu-temple -->
 <!-- search: god gods religion faith reinuku reinoku kuwanag gunozabyu ogobi highest spirit temple shrine wind -->
-<!-- shown: places/gunozabyu-temple, places/utsu-ara-watchtower, places/shuko-yan -->
+<!-- shown: places/gunozabyu-temple, places/utsu-ara-watchtower, places/shuko-yan, words#word-gunozabyu -->
 
 Arshakazi is the spirit of the sky and the wind. <!-- talk 54bb1c9b #14: Arshakazi is the sky and the wind -->
 
@@ -11,6 +11,8 @@ Arshakazi is the spirit of the sky and the wind. <!-- talk 54bb1c9b #14: Arshaka
 Serves Arshakazi in the [Utsu-Ara Watchtower](/places/utsu-ara-watchtower) <!-- talk 54bb1c9b #0: Welcome to the threefold shrine of Arshakazi --> <!-- page people/shrinemaiden-norie: Utsu-Ara Watchtower -->
 
 > Every temple in Aruden [Ardenfall] worships Arshakazi, whether they know it or not. [...] Those at the coast... what is the name of their town? Akaga? They worship the Great Ogobi, a spirit of the land who gave protection in times of calamity. Did he not act in Arshakazi's will? <!-- talk 54bb1c9b #16 -->
+
+She is taking over the [Haneyura Temple](/places/haneyura-temple-of-the-flower), because her lord wants every temple in his lands to worship Arshakazi. <!-- talk fab2f4cf.4427 #13: Lord Zeku carries it to every corner of these lands. No temple shall stand unclaimed. Each shall bear our bronze bell, and the Haneyura Temple is merely the next. -->
 
 ### [Shrine Maiden Noriko](/people/shrine-maiden-noriko)
 
@@ -25,10 +27,6 @@ Serves Gunozabyu, the Great Ogobi, in [Akaga](/places/akaga), asked what she wor
 Lives with a herd of yanaki in the Plains of Gan, asked about the spirits there <!-- talk 30df6fbc #4: wife to the master of the herd --> <!-- page places/shuko-yan: Plains of Gan -->
 
 > Greatest of all is Kuwanag, the first yanaki, who lived in times long ago when all things were greater than they are now. His flesh fed our ancestors, and from his seed grew the herds that still feed us now. <!-- talk 30df6fbc #9 -->
-
-## Clues
-
-- Norie is taking over the [Haneyura Temple](/places/haneyura-temple-of-the-flower), because her lord wants every temple in his lands to worship Arshakazi. <!-- talk fab2f4cf #13: Lord Zeku carries it to every corner of these lands. No temple shall stand unclaimed. Each shall bear our bronze bell, and the Haneyura Temple is merely the next. -->
 
 ## More questions
 

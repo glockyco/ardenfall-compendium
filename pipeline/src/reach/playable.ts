@@ -1,14 +1,15 @@
 import type { AreaShape, Cell, Door, Position, Ref } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
-import { awayGap, FAR, WAY_IN, WAY_THERE } from "./away.ts";
+import { type Away, doubtFrom, FAR, type Hint, hintFrom, WAY_IN, WAY_THERE } from "./away.ts";
 import { BODY, Ground, type Part } from "./ground.ts";
 import { type Cut, type Reach, reachable, unavailable, unconfirmed } from "./reach.ts";
-import { all, cut, type Need, NOTHING, type Reading } from "./solver.ts";
+import { type Land, rowsOf, type Sorted, sortGround, type Wall } from "./closed.ts";
+import { all, cut, isIn, type Need, NOTHING, type Reading } from "./solver.ts";
 import type { WayThere } from "./plays.ts";
 import { type Block, isBetween, isUnder, type Point, uprightBlock } from "./shapes.ts";
 
 /** A way that something other than walking opens: a door, a ride or a step of a quest. */
-interface Passage {
+export interface Passage {
   /** Null for one that brings a player from wherever they are. */
   readonly from: Position | null;
   readonly to: Position;
@@ -33,33 +34,43 @@ export interface Zone {
   readonly door: Door | null;
 }
 
-interface Wall {
-  readonly id: string;
-  readonly mapId: string;
-  readonly block: Block;
-}
-
 interface AreaOptions {
   readonly passages: readonly Passage[];
   /** By the map. */
   readonly zones: ReadonlyMap<string, readonly Zone[]>;
-  readonly walls: readonly Wall[];
+  /** By the map. */
+  readonly walls: ReadonlyMap<string, readonly Wall[]>;
+  /** Whether a player gets to all ground that nothing named closes. The Demo knows only proven ground. */
+  readonly isOpen: boolean;
 }
 
-interface Level {
-  readonly ground: Ground;
+interface Level extends Land {
+  readonly mapId: string;
+  /** What the closed doors before some ground ask for. */
+  readonly lockedBy: Map<Part, Need>;
   readonly zones: readonly Zone[];
-  readonly walls: readonly Wall[];
   readonly ways: Map<Part, Reading>;
   /** The ground on which a player can stand once something holds. */
   readonly stops: Map<Part, Need[]>;
   /** What is cut off, by what the first thing on its way would take. */
   readonly cuts: Map<Part, Need>;
+  /** The ground that something closes. Empty until the open reading. */
+  readonly closed: Map<Part, Need>;
+  /** What closes the ground around a spot without any. Null until the open reading. */
+  closing: Sorted["closing"] | null;
+  /** The open ground that no step leads to. */
+  readonly apart: Set<Part>;
 }
 
 /** Whether something holds in the reading that is being followed. */
 type Holds = (need: Need) => boolean;
 type Standing = readonly [Level, Part];
+
+interface Stretch {
+  readonly pieces: readonly (readonly Point[])[];
+  /** Whether a player gets there. */
+  readonly isSure: boolean;
+}
 
 /** What the closed doors on the way to some ground ask for. */
 interface Toll {
@@ -115,10 +126,10 @@ interface Spot {
  * The part of a build in which a player can walk. It starts on the ground of a new character.
  *
  * The proven reading follows only the walkable ground, the jumps and drops that the export found clear, and
- * the ways whose needs hold. The possible one adds
- * jumps, drops and whatever else might work. `mark` then goes on through walls, through areas that end the
- * game and through closed doors. What only it finds is cut off by the first of them on its way. What
- * nothing finds stands on ground of its own.
+ * the ways whose needs hold. The open one adds all ground that no wall, no area and no locked door closes
+ * (`closed.ts`). The possible one passes every check that nobody can read, and in the Demo it adds the jumps
+ * and drops. `mark` then goes on through walls, through areas that end the game and through closed doors.
+ * What only it finds is cut off by the first of them on its way.
  */
 /** This far from any ground, a thing belongs to nothing that a player could get to. In metres. */
 const NOWHERE = 30;
@@ -132,6 +143,7 @@ export class PlayableArea {
   readonly #enteredCuts = new Map<string, Need>();
   readonly #waiting: Set<Passage>;
   readonly #spots = new WeakMap<Position | Region, Spot>();
+  readonly #beside = new WeakMap<Position, Need | string | null>();
   /** Where someone can touch what stands at a position. */
   readonly #touched: ReadonlyMap<Position, readonly AreaShape[]>;
   /** Who owns what stands at a position. */
@@ -141,13 +153,16 @@ export class PlayableArea {
   #tolls: Map<Level, Map<Part, Toll>> | null = null;
   #routes: Map<Level, Map<Part, readonly string[]>> | null = null;
   private readonly passages: readonly Passage[];
+  /** The reading in which a player gets somewhere. */
+  readonly sure: Reading;
 
   constructor(
     private readonly loaded: LoadedSnapshot,
     private readonly cutOf: (need: Need) => Cut | null,
-    { passages, zones, walls }: AreaOptions,
+    { passages, zones, walls, isOpen }: AreaOptions,
   ) {
     this.passages = passages;
+    this.sure = isOpen ? "open" : "proven";
     this.#touched = touchedAt(loaded);
     const { placedItems, containers } = loaded.snapshot;
     this.#owners = new Map(
@@ -158,21 +173,61 @@ export class PlayableArea {
     this.#waiting = new Set(passages);
     for (const row of loaded.snapshot.grounds) {
       const own = zones.get(row.map.id) ?? [];
-      const standing = walls.filter(({ mapId }) => mapId === row.map.id);
+      const here = walls.get(row.map.id) ?? [];
+      const turning = own.flatMap(({ inside, block, enter }) => (inside === null ? [] : [{ block, closes: enter }])); // prettier-ignore
+      const standing = isOpen ? [...rowsOf(here), ...turning] : here;
       const ground = new Ground(
         row,
         own.map(({ block }) => block),
         standing.map(({ block }) => block),
         loaded.snapshot.crossings.filter(({ map }) => map.id === row.map.id),
       );
+      const lockedBy = new Map<Part, Need>();
       this.#levels.set(row.map.id, {
+        mapId: row.map.id,
+        lockedBy,
         ground,
         zones: own,
         walls: standing,
+        closes: (part) => {
+          const zone = own[ground.areaOf(part)];
+          return zone === undefined || zone.inside === null ? null : zone.enter;
+        },
+        locks: (part) => lockedBy.get(part) ?? null,
         ways: new Map(),
         stops: new Map(),
         cuts: new Map(),
+        closed: new Map(),
+        closing: null,
+        apart: new Set(),
       });
+    }
+  }
+
+  /** Tells the closed ground from the open one, once all certain ground is known. */
+  #sort(holds: Holds): void {
+    const levels = [...this.#levels.values()];
+    for (const { ground, zones, ways, lockedBy } of levels)
+      for (const [part, way] of ways) {
+        const zone = zones[ground.areaOf(part)];
+        if (way !== "proven" || zone?.door == null || holds(zone.leave)) continue;
+        for (const to of ground.bordersOf(part)) if (!ways.has(to)) lockedBy.set(to, zone.leave);
+      }
+    const doors = this.passages.flatMap(({ from, to, isMove }) =>
+      from === null || isMove || this.#isLeftOut(from) ? [] : [{ from: this.#spot(from), to }],
+    );
+    const sorted = sortGround(
+      levels,
+      ({ ways }, part) => ways.get(part) === "proven",
+      (isOpen) =>
+        doors.flatMap(({ from: { level, parts }, to }) =>
+          level !== undefined && parts.some((part) => isOpen(level, part)) ? this.#arrive(to) : [],
+        ),
+    );
+    for (const [level, { closed, apart, closing }] of sorted) {
+      level.closing = closing;
+      for (const [part, by] of closed) level.closed.set(part, by);
+      for (const part of apart) level.apart.add(part);
     }
   }
 
@@ -187,8 +242,13 @@ export class PlayableArea {
       open.push([level, part]);
     };
     if (this.#reading === null) for (const [level, part] of this.#start(holds)) reach(level, part);
-    if (this.#reading !== reading && reading === "possible") {
-      // What is proven can lead on with a jump.
+    if (this.#reading !== reading && reading !== "proven") {
+      if (reading === "open") {
+        this.#sort(holds);
+        for (const level of this.#levels.values())
+          if (!this.#isInterior(level.mapId)) for (const part of level.apart) reach(level, part);
+      }
+      // What an earlier reading found can lead on with a jump.
       for (const level of this.#levels.values())
         for (const part of level.ways.keys()) open.push([level, part]);
     }
@@ -329,12 +389,12 @@ export class PlayableArea {
     return closest === undefined ? null : (known.get(closest) ?? null);
   }
 
-  /** What every proven ground asks for at the least. A cheaper way that comes up later replaces the first one. */
+  /** What all ground that a player gets to asks for at the least. A cheaper way that comes up later replaces the first one. */
   #findTolls(holds: Holds): Map<Level, Map<Part, Toll>> {
     const tolls = new Map<Level, Map<Part, Toll>>();
     const open: [Level, Part, Toll][] = [];
     const visit = (level: Level, part: Part, toll: Toll): void => {
-      if (level.ways.get(part) !== "proven") return;
+      if (!isIn(level.ways.get(part), this.sure)) return;
       const known = tolls.get(level) ?? new Map<Part, Toll>();
       if (toll.effort >= (known.get(part)?.effort ?? Infinity)) return;
       tolls.set(level, known.set(part, toll));
@@ -342,6 +402,22 @@ export class PlayableArea {
     };
     for (const [level, part] of this.#start(holds)) visit(level, part, FREE);
     const usable = this.passages.filter(({ need }) => holds(need));
+    const left = new Map<Level, Set<Part>>();
+    // Nobody has tried a jump over a gap, so any way through doors that a player can open comes before it.
+    const jump = (): void => {
+      for (const [level, known] of tolls) {
+        const done = left.get(level) ?? new Set();
+        left.set(level, done);
+        for (const [part, toll] of [...known]) {
+          if (done.has(part)) continue;
+          done.add(part);
+          const isNew = (to: Part) => !known.has(to);
+          this.#step(level, part, isNew, (to, need) => {
+            if (need === null || holds(need)) visit(level, to, toll);
+          });
+        }
+      }
+    };
     do {
       // It also walks over what is added on the way.
       for (const [level, part, toll] of open) {
@@ -363,6 +439,7 @@ export class PlayableArea {
         if (toll === null) continue;
         for (const [level, part] of this.#arrive(to)) visit(level, part, past(toll, door));
       }
+      if (open.length === 0 && this.sure === "open") jump();
     } while (open.length > 0);
     return tolls;
   }
@@ -421,6 +498,8 @@ export class PlayableArea {
     for (const level of this.#levels.values()) {
       for (const [part, [need]] of level.stops) if (need !== undefined) mark(level, part, need);
     }
+    for (const level of this.#levels.values())
+      for (const [part, by] of level.closed) mark(level, part, by);
     const waiting = new Set(this.#waiting);
     for (;;) {
       for (const passage of waiting) {
@@ -450,15 +529,33 @@ export class PlayableArea {
   /** Whether a player gets to a spot in a reading. */
   reaches(position: Position | Region, reading: Reading): boolean {
     const { fixed, level, parts, interior } = this.#spot(position);
+    if (fixed !== null) return false;
     if (interior !== null && !isIn(this.#entered.get(interior.id), reading)) return false;
-    return fixed === null && parts.some((part) => isIn(level?.ways.get(part), reading));
+    if (level !== undefined && parts.some((part) => isAt(level, part, reading))) return true;
+    // A spot without ground within reach, such as one on a ledge.
+    if (parts.length > 0 || position instanceof Region || level === undefined) return false;
+    return (
+      isIn("open", reading) && this.sure === "open" && this.#besideSpot(level, position) === null
+    );
+  }
+
+  /** What closes the ground beside a spot that has none, or why nobody can tell. Null when it is open. */
+  #besideSpot(level: Level, position: Position): Need | string | null {
+    const known = this.#beside.get(position);
+    if (known !== undefined) return known;
+    const { ground } = level;
+    const isFar = ground.awayFrom(position, FAR, () => true) === null;
+    const doubt = isFar ? WAY_THERE : ground.isBuried(position) ? UNDER_GROUND : null;
+    const found = level.closing?.(position) ?? doubt;
+    this.#beside.set(position, found);
+    return found;
   }
 
   /** Whether a player gets to a spot. */
   at(position: Position): Reach {
-    const { fixed, level, interior } = this.#spot(position);
+    const { fixed, level, parts, interior } = this.#spot(position);
     if (fixed !== null) return fixed;
-    if (this.reaches(position, "proven")) {
+    if (this.reaches(position, this.sure)) {
       return reachable(
         interior === null
           ? "Its ground hangs together with where a new character starts."
@@ -471,11 +568,27 @@ export class PlayableArea {
       const blocked = this.blockOf(position);
       if (blocked !== null) return this.#cutBy(blocked);
     }
-    if (interior !== null && entered !== "proven") return unconfirmed(WAY_IN);
+    if (interior !== null && !isIn(entered, this.sure)) return unconfirmed(WAY_IN);
+    if (this.sure === "open" && level !== undefined && parts.length === 0) {
+      const why = this.#besideSpot(level, position);
+      if (typeof why === "string") return unconfirmed(why);
+    }
     if (interior === null && level?.ground.isFarFrom(position, NOWHERE) === true)
       return unavailable("It hangs in the air, far from anything to stand on.", null);
-    const away = level?.ground.awayFrom(position, FAR, (part) => level.ways.get(part) === "proven");
-    return unconfirmed(awayGap(away ?? null));
+    return unconfirmed(this.sure === "open" ? WAY_THERE : doubtFrom(this.#awayFrom(position)));
+  }
+
+  /** How far a spot is from the ground to which a certain way leads. Null when that is far or no help. */
+  #awayFrom(position: Position): Away | null {
+    const { level } = this.#spot(position);
+    if (level === undefined) return null;
+    return level.ground.awayFrom(position, FAR, (part) => level.ways.get(part) === "proven");
+  }
+
+  /** Where a spot lies that no certain way leads to, in words that help to find it. Null when they don't. */
+  hintOf(position: Position): Hint | null {
+    if (this.sure !== "open" || this.reaches(position, "proven")) return null;
+    return this.reaches(position, this.sure) ? hintFrom(this.#awayFrom(position)) : null;
   }
 
   /** What stops a player on the way to a spot, or null when nothing known does. */
@@ -483,7 +596,15 @@ export class PlayableArea {
     const { fixed, level, parts, interior } = this.#spot(position);
     if (fixed !== null) return fixed.kind === "unavailable" ? cutNeed(fixed.cut) : null;
     if (this.reaches(position, "possible")) return null;
-    const [by] = parts.flatMap((part) => level?.cuts.get(part) ?? []);
+    const [own] = parts.flatMap((part) => level?.cuts.get(part) ?? []);
+    const beside =
+      level === undefined ||
+      parts.length > 0 ||
+      position instanceof Region ||
+      level.closing === null
+        ? null
+        : this.#besideSpot(level, position);
+    const by = own ?? (beside === null || typeof beside === "string" ? undefined : beside);
     if (by !== undefined || interior === null || this.#entered.has(interior.id)) return by ?? null;
     return this.#enteredCuts.get(interior.id) ?? null;
   }
@@ -512,10 +633,10 @@ export class PlayableArea {
     } else if (level !== undefined) {
       const parts = blocks.flatMap((block) => [...level.ground.within(block)]);
       const ways = parts.flatMap((part) => level.ways.get(part) ?? []);
-      way = ways.includes("proven") ? "proven" : ways[0];
+      way = READINGS.find((reading) => ways.includes(reading));
       by = parts.flatMap((part) => level.cuts.get(part) ?? [])[0];
     }
-    if (way === "proven") return reachable("A player can walk there.");
+    if (isIn(way, this.sure)) return reachable("A player can walk there.");
     if (way === undefined && by !== undefined) return this.#cutBy(by);
     return unconfirmed(WAY_THERE);
   }
@@ -552,13 +673,16 @@ export class PlayableArea {
   }
 
   /** The ground below some spots to which no certain way leads, each connected part with its pieces. */
-  groundUnder(mapId: string, spots: readonly Point[]): (readonly Point[])[][] {
+  groundUnder(mapId: string, spots: readonly Point[]): Stretch[] {
     const level = this.#levels.get(mapId);
     if (level === undefined) return [];
     const parts = new Set(spots.flatMap((spot) => level.ground.under(spot) ?? []));
     return [...parts]
       .filter((part) => level.ways.get(part) !== "proven")
-      .map((part) => [...level.ground.shapeOf([part])]);
+      .map((part) => ({
+        pieces: [...level.ground.shapeOf([part])],
+        isSure: isAt(level, part, this.sure),
+      }));
   }
 
   /**
@@ -600,18 +724,23 @@ export class PlayableArea {
 
   /** Visits the ground around a part, with what it takes to get there. Null when it takes nothing. */
   #leave(
-    { ground, zones, walls, ways }: Level,
+    level: Level,
     part: Part,
     reading: Reading,
     /** `through` holds the numbers of the areas that a jump passes. */
     go: (to: Part, need: Need | null, through: readonly number[]) => void,
   ): void {
+    const { ground, zones } = level;
     const own = zones[ground.areaOf(part)];
     for (const to of ground.bordersOf(part)) {
       const zone = zones[ground.areaOf(to)];
       go(
         to,
-        all(...(own === undefined ? [] : [own.leave]), ...(zone === undefined ? [] : [zone.enter])),
+        level.closed.get(to) ??
+          all(
+            ...(own === undefined ? [] : [own.leave]),
+            ...(zone === undefined ? [] : [zone.enter]),
+          ),
         [],
       );
     }
@@ -619,34 +748,43 @@ export class PlayableArea {
       const passed = through.flatMap((number) => zones[number] ?? []);
       go(
         to,
-        all(
-          own?.leave ?? NOTHING,
-          ...passed.flatMap(({ enter, leave }) => [enter, leave]),
-          zones[ground.areaOf(to)]?.enter ?? NOTHING,
-        ),
+        level.closed.get(to) ??
+          all(
+            own?.leave ?? NOTHING,
+            ...passed.flatMap(({ enter, leave }) => [enter, leave]),
+            zones[ground.areaOf(to)]?.enter ?? NOTHING,
+          ),
         through,
       );
     }
-    if (reading === "proven") return;
-    ground.stepFrom(
-      part,
-      (to) => !ways.has(to),
-      (to, wall) =>
-        go(
-          to,
-          wall === null
-            ? (zones[ground.areaOf(to)]?.enter ?? null)
-            : cut("It lies behind an invisible wall.", walls[wall]?.id ?? null),
-          [],
-        ),
-    );
+    if (reading !== "proven")
+      this.#step(
+        level,
+        part,
+        (to) => !level.ways.has(to),
+        (to, need) => go(to, need, []),
+      );
+  }
+
+  /** Visits the ground to which a jump, a climb or a drop could lead, whether or not it works. */
+  #step(
+    { ground, zones, walls, closed }: Level,
+    part: Part,
+    isWanted: (to: Part) => boolean,
+    go: (to: Part, need: Need | null) => void,
+  ): void {
+    for (const { to, wall } of ground.stepsFrom(part)) {
+      if (!isWanted(to)) continue;
+      const need = wall === null ? zones[ground.areaOf(to)]?.enter : walls[wall]?.closes;
+      go(to, closed.get(to) ?? need ?? null);
+    }
   }
 
   /** Whether anything leads into the interior of a spot, even if no floor shows the way to it. */
   #isInside(position: Position, reading: Reading): boolean {
     const { interior } = this.#spot(position);
     return (
-      reading === "possible" && interior !== null && isIn(this.#entered.get(interior.id), reading)
+      reading !== "proven" && interior !== null && isIn(this.#entered.get(interior.id), reading)
     );
   }
 
@@ -659,9 +797,12 @@ export class PlayableArea {
     return null;
   }
 
+  #isLeftOut({ cell }: Position): boolean {
+    return this.loaded.rows.cell.get(cell?.id ?? "")?.inBuild === false;
+  }
+
   #arrive(at: Position): Standing[] {
-    const cell = this.loaded.rows.cell.get(at.cell?.id ?? "");
-    if (cell !== undefined && !cell.inBuild) return [];
+    if (this.#isLeftOut(at)) return [];
     const level = this.#levels.get(at.map.id);
     const part = level?.ground.under(at) ?? null;
     return level === undefined || part === null ? [] : [[level, part]];
@@ -735,6 +876,9 @@ export function touchedAt({ snapshot }: LoadedSnapshot): Map<Position, readonly 
   return found;
 }
 
+/** From the most certain one. */
+const READINGS = ["proven", "open", "possible"] as const;
+const UNDER_GROUND = "It may be stuck under the ground.";
 const NOT_IN_BUILD = "This build of the game leaves the area out.";
 
 function leftOut({ id }: Cell): Reach {
@@ -745,8 +889,9 @@ function cutNeed({ reason, by }: Cut): Need {
   return cut(reason, by);
 }
 
-function isIn(way: Reading | undefined, reading: Reading): boolean {
-  return way === "proven" || (way === "possible" && reading === "possible");
+/** Whether a player gets to some ground of an interior that they are in, or of the world. */
+function isAt({ ways, apart }: Level, part: Part, reading: Reading): boolean {
+  return isIn(ways.get(part), reading) || (isIn("open", reading) && apart.has(part));
 }
 
 function isOver(block: Block, spot: Position): boolean {

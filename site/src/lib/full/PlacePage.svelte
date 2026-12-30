@@ -6,11 +6,12 @@
   import { watchFolds } from "./folds.svelte.ts";
   import Groups from "./Groups.svelte";
   import { linked, textOf } from "./links.ts";
-  import LoreNote from "./LoreNote.svelte";
+  import LoreNotes from "./LoreNotes.svelte";
   import { tieMap } from "./maptie.svelte.ts";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
+  import Pieces from "./Pieces.svelte";
   import PlaceMap from "./PlaceMap.svelte";
   import Rest from "./Rest.svelte";
   import { figureOf, viewOf } from "./photos.ts";
@@ -72,9 +73,7 @@
       {data.type && data.type !== "Place" ? `${data.type} in` : "In"}
       <a href={data.region.href}>{data.region.name}</a>
     </span>
-  {:else}
-    {data.type}
-  {/if}
+  {:else}{data.type}{/if}
 {/snippet}
 {#snippet heading()}
   <Title
@@ -84,15 +83,13 @@
   />
 {/snippet}
 {#if !data.picture}<div class="title">{@render heading()}</div>{/if}
-{#if data.picture}
-  <Scene
+{#if data.picture}<Scene
     picture={data.picture}
     position="50% {50 + 100 * (data.picture.sky ?? 0)}%"
     alt={data.name}
   >
     {@render heading()}
-  </Scene>
-{/if}
+  </Scene>{/if}
 
 {#snippet lists(some: typeof data.lists)}
   {#each some as { id, title: name, rows } (id)}
@@ -115,15 +112,12 @@
 
 {#snippet above()}
   <Opening pieces={data.isListed ? [] : data.opening} unconfirmed={data.unconfirmed}>
+    {#each data.closed as pieces (pieces)}<p><Pieces {pieces} /></p>{/each}
     {#if data.faction}
       <p><a href={data.faction.href}>Your reputation in {data.faction.name}</a></p>
     {/if}
   </Opening>
-  {#if data.lore.length > 0}
-    <div class="lore">
-      {#each data.lore as one (one.href)}<LoreNote {...one} />{/each}
-    </div>
-  {/if}
+  <LoreNotes notes={data.lore} />
 {/snippet}
 {#snippet below()}
   {@render lists(data.below)}
@@ -140,9 +134,10 @@
 
 <Page
   {parts}
-  above={data.lore.length > 0 ||
-  (data.opening.length > 0 && !data.isListed) ||
+  above={(data.opening.length > 0 && !data.isListed) ||
   data.unconfirmed ||
+  data.closed.length > 0 ||
+  data.lore.length > 0 ||
   data.faction
     ? above
     : undefined}
@@ -167,12 +162,6 @@
 </Page>
 
 <style>
-  .lore {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 32rem));
-    gap: var(--space-3);
-    margin-top: var(--space-3) !important;
-  }
   .title {
     padding: var(--space-4) var(--sides) 0;
   }

@@ -124,8 +124,9 @@
       <li id="unconfirmed">
         <h3>Unconfirmed</h3>
         <p>
-          Some things are in the game's files, but nobody knows for certain that a player can get
-          them or get to them. The site calls them unconfirmed. If you find one in the game, please
+          Some things are in the game's files, but nobody knows how to get them. A few others may be
+          stuck under the ground or never appear. The site calls them unconfirmed. If you find one
+          in the game, please
           <a href={contactUrl}>tell me</a>.
         </p>
       </li>

@@ -3,12 +3,15 @@ import { connect, HotReplError, type RuntimeRequest, type RuntimeTransport } fro
 import type { HandshakeMessage, ServerMessage } from "@hotrepl/protocol";
 import { ControlCommandError } from "../src/control-types";
 import { SdkControllerClient } from "../src/sdk-control-client";
+import { ConnectionLost } from "../src/session-end";
 
 class FakeRuntimeTransport implements RuntimeTransport {
   readonly requests: RuntimeRequest[] = [];
   closed = false;
   hangCommandsList = false;
   runningPolls = 0;
+  /** What every request meets once the game is gone. */
+  gone: Error | undefined;
 
   async handshake(): Promise<HandshakeMessage> {
     return {
@@ -40,6 +43,7 @@ class FakeRuntimeTransport implements RuntimeTransport {
 
   async request(request: RuntimeRequest): Promise<ServerMessage> {
     this.requests.push(request);
+    if (this.gone !== undefined) throw this.gone;
     if (request.type === "commands_list" && this.hangCommandsList)
       return new Promise<ServerMessage>(() => {});
     switch (request.type) {
@@ -205,6 +209,36 @@ describe("SdkControllerClient", () => {
       retryable: true,
       details: { scene: "menu" },
     });
+  });
+
+  // A run of pictures goes on after a refusal, so a lost game must not look like one.
+  it.each([
+    [
+      "a closed socket",
+      new HotReplError({
+        kind: "precondition_failed",
+        code: "webSocketNotOpen",
+        message: "HotRepl WebSocket is not open.",
+        retryable: true,
+      }),
+    ],
+    ["a socket that closes under a request", new Error("HotRepl WebSocket connection closed.")],
+    [
+      "another client in our place",
+      new HotReplError({
+        kind: "conflict",
+        code: "sessionEvicted",
+        message: "Session was evicted: replaced.",
+        retryable: false,
+      }),
+    ],
+  ])("tells %s from a refusal of the game", async (_, gone) => {
+    const runtime = new FakeRuntimeTransport();
+    const client = await testClient(runtime);
+    const { jobId } = await client.startJob("export.read", {});
+    runtime.gone = gone;
+    for (const ask of [() => client.jobStatus(jobId), () => client.startJob("export.read", {})])
+      await expect(ask()).rejects.toBeInstanceOf(ConnectionLost);
   });
 
   it("adapts SDK job handles to startJob and jobStatus", async () => {

@@ -356,6 +356,12 @@ internal static partial class NodeTypes
         [GraphReader.ClassName(typeof(AttachedReturn<>))] = "belongs to the graphs of random events",
     };
 
+    /// <summary>
+    /// Classes of nodes and tasks that the game has and that no conversation or quest for players uses yet, with what
+    /// they are for. A graph that holds one still gives an unread node and a problem.
+    /// </summary>
+    public static readonly Dictionary<string, string> NotYetUsed = new();
+
     /// <summary>Nodes that lead somewhere else, which `GraphReader` follows itself.</summary>
     public static readonly HashSet<string> Wiring = new(new[]
     {

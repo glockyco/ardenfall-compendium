@@ -5,6 +5,8 @@ import { factions, people, placeDocuments, words } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import type { MenuArt } from "../menu.ts";
 import { linked, type Named, type Piece } from "./links.ts";
+import type { LoreLink } from "./lore.ts";
+import { loreOf } from "./lore.server.ts";
 import { slug } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
 import type { Photo } from "./photos.ts";
@@ -37,6 +39,7 @@ interface WordView {
   scene?: Photo;
   emblem?: string;
   quotes: Quote[];
+  lore: LoreLink[];
 }
 /** A whole line of known words, for the head of the page: each with what it means. */
 interface Greeting {
@@ -111,6 +114,7 @@ function viewOf({ name, meanings, language, quotes }: WordDocument): WordView {
     meaning: meanings.join(" "),
     ...(scene ? { scene } : {}),
     ...(icon ? { emblem: iconUrl(icon) } : {}),
+    lore: loreOf(wordUrl(name)),
     quotes: quotes.flatMap((quote): Quote[] => {
       const by = sayer(quote);
       if (!by) return [];

@@ -20,16 +20,21 @@ interface Switched {
 }
 
 const THERE: Presence = { need: NOTHING, broughtBy: null, isLasting: true };
-const HIDDEN = "It isn't there at the start of the game, and we don't know when it appears.";
+const HIDDEN = "It may never appear in the game.";
+/** The words in the list of the Demo's things, whose documents stay as they are. */
+const HIDDEN_IN_DEMO =
+  "It isn't there at the start of the game, and we don't know when it appears.";
 
 /** Whether the objects of the scenes are there. */
 export class Presences {
+  readonly #hidden: string;
   readonly #naming = new Map<string, { readonly by: Switch; readonly turnsOn: boolean }[]>();
   constructor(
-    { snapshot }: LoadedSnapshot,
+    { snapshot, rules }: LoadedSnapshot,
     private readonly checks: Checks,
     private readonly needs: NeedReader,
   ) {
+    this.#hidden = rules.onlyProven ? HIDDEN_IN_DEMO : HIDDEN;
     for (const by of snapshot.switches) {
       const name = (key: string, turnsOn: boolean): void => {
         this.#naming.set(key, [...(this.#naming.get(key) ?? []), { by, turnsOn }]);
@@ -78,7 +83,7 @@ export class Presences {
     }
     if (deciding.length === 0) {
       if (presentAtStart) return THERE;
-      const need = disabled === undefined ? unread(HIDDEN) : cut(NEVER_CREATED, disabled);
+      const need = disabled === undefined ? unread(this.#hidden) : cut(NEVER_CREATED, disabled);
       return { need, broughtBy: [], isLasting: false };
     }
     const { atStart, canFail } = every(deciding.map(({ outlook }) => outlook));

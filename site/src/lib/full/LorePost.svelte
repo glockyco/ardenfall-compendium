@@ -1,12 +1,12 @@
 <script lang="ts">
-  import type { LorePostView } from "./lore.ts";
+  import type { LorePost } from "../../../../pipeline/src/publish/document.ts";
 
-  /** What the studio wrote about it outside the game. */
-  const { quote, href, title, when }: LorePostView = $props();
+  /** What the developers wrote about it outside the game. */
+  const { quote, href, title, site, date }: LorePost = $props();
 </script>
 
 <p class="quote">"{quote}"</p>
-<p class="from"><a {href}>{title}</a>, {when}</p>
+<p class="from"><a {href}>{title}</a>, {site}, {date}</p>
 
 <style>
   p {

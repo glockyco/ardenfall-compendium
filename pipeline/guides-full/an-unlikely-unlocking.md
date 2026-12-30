@@ -24,7 +24,7 @@ After the quest, the agent is gone for good, no matter how it ends. <!-- page: C
 
 ## Way
 
-1. **Talk to Marihisha in Adventurer's Camp.** He asks you to change the agent's mind. <!-- talk 8721 #51: please go speak with the Black Moth agent --> It is unconfirmed whether you can get up to the camp. <!-- D: he stands 17 m above the closest ground to which a proven way leads --> <!-- open: Convince Black Moth agent to aid adventurers | Return to the Ambitious Leader -->
+1. **Talk to Marihisha in Adventurer's Camp.** He asks you to change the agent's mind. <!-- talk 8721 #51: please go speak with the Black Moth agent --> The camp is about 17 m above the nearest path. <!-- D: he stands 17 m above the closest ground to which a proven way leads -->
    - **Offer to teach them yourself:** with Thievery 20, you can teach the adventurers to pick locks, which completes the quest at once. <!-- talk 8721 #50: Thievery 20 --> <!-- talk 8721 #62: triggerQuestEvent An Unlikely Unlocking event 0 --> <!-- for: The adventurers learn to pick locks -->
    - **Go to the agent:** tell Marihisha that you will help. <!-- talk 8721 #50: Sure, I'll help. --> <!-- for: The adventurers learn to pick locks | You break the agent out | You let him out in secret | You kill him -->
      1. **Talk to him in the cage.** Start by asking him how he got there. <!-- talk 9009 #30: How did someone like you get thrown in here? --> <!-- picture: quests/an-unlikely-unlocking/cage = An elf in a black hood sits in an iron cage on the grass --> <!-- at: people/cowled-elf -->

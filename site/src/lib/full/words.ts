@@ -26,7 +26,7 @@ export const span = (from: number, to: number) =>
 /** `midnight` or `6:00`. */
 export const clock = (hour: number) => (hour % 24 === 0 ? "midnight" : `${hour % 24}:00`);
 /** What "unconfirmed" means, for whoever points at the word. */
-export const UNCONFIRMED_HINT = "We don't know for certain that you can get there.";
+export const UNCONFIRMED_HINT = "Nobody knows for certain that you can get it.";
 
 /** A plain word such as `Grave marker` gets an article, and a name of its own keeps its capitals. */
 export const isPlain = (name: string) => !/\s\p{Lu}/u.test(name);

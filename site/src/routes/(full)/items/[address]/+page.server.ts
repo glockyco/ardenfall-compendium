@@ -13,7 +13,7 @@ import { usesOf } from "#lib/full/uses.server.ts";
 import { fightingWith } from "#lib/full/weapons.server.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 
-import { loreRead, volumesOf } from "#lib/full/lore.server.ts";
+import { LOST, loreRead, volumesOf } from "#lib/full/lore.server.ts";
 
 export const entries = () => [...items.keys()].map((address) => ({ address }));
 
@@ -38,7 +38,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
     book: version.facts.book && { pages: version.facts.book.pages, pictureSha256: version.facts.book.pictureSha256 }, // prettier-ignore
     raises: version.facts.book?.raises ?? null,
     teaches: version.facts.teaches,
-    withoutSource: version.facts.book && version.withoutSource === "No known source." ? "This text is in the game's files, but we haven't found it in the game yet." : version.withoutSource, // prettier-ignore
+    withoutSource: version.facts.book && version.withoutSource === "No known source." ? LOST : version.withoutSource, // prettier-ignore
     recipes: recipesOf(version),
     sources: {
       ...sourcesOf(version, at, uses.rows, item.type === "Money"),

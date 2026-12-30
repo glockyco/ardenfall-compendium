@@ -2,7 +2,7 @@
 
 <!-- picture: places/utsu-ara-watchtower -->
 <!-- search: government lord king emperor clan otsoboro tsubaki arakasha shinwa kitaru karu empire aruden politics -->
-<!-- shown: places/utsu-ara-watchtower, places/akaga, factions/tsubaki-otsoboro, factions/arakasha-otsoboro, factions/sazziad-empire -->
+<!-- shown: places/utsu-ara-watchtower, places/akaga, factions/tsubaki-otsoboro, factions/arakasha-otsoboro, factions/sazziad-empire, words#word-otsoboro, words#word-aruden -->
 
 ### [Tsubaki Blademaster Kenza](/people/tsubaki-blademaster-kenza)
 
@@ -30,17 +30,15 @@ Forced to work on a farm in the lands of the Arakasha <!-- talk 46b774f9 #12: We
 
 Agent of the [Sazziad Empire](/factions/sazziad-empire) <!-- page quests/disenchanted: Eman qul Rasharut, an agent of the Sazziad Empire -->
 
-> Ardenfall has not yet fully bent the knee to Imperial rule, though much of the province yields in part - granting compliance in exchange for promised defenses and privileges. <!-- talk 6e2ac9d1 #112 --> <!-- during: quests/disenchanted -->
+> Ardenfall has not yet fully bent the knee to Imperial rule, though much of the province yields in part - granting compliance in exchange for promised defenses and privileges. <!-- talk 6e2ac9d1.1772 #112 --> <!-- during: quests/disenchanted -->
+
+In a [treaty](/items/navarakanlu-land-rights-treaty), the Tsubaki gave the Empire a strip of their land for excavations. Anyone who breaks the treaty, even one of the Tsubaki, is judged by the Empire's law. <!-- page items/navarakanlu-land-rights-treaty: Breaking of any terms listed therein shall be met with appropriate consequences under Imperial Sazziad law, regardless of which side committed the violation [...] shall be managed directly by the Sazziad Empire -->
 
 ### [Shrine Maiden Noriko](/people/shrine-maiden-noriko)
 
 Keeps the shrine in Akaga, speaking to a Sand Elf <!-- talk a9093502 #4: I am maiden to the shrine of Gunozabyu -->
 
 > Your people invaded our lands and now lord over us as if we were your subjects. Aruden belongs to the Karu, and our spirits want you gone. <!-- talk a9093502 #27 -->
-
-## Clues
-
-- In a [treaty](/items/navarakanlu-land-rights-treaty), the Tsubaki gave the Empire a strip of their land for excavations. Anyone who breaks the treaty, even one of the Tsubaki, is judged by the Empire's law. <!-- page items/navarakanlu-land-rights-treaty: Breaking of any terms listed therein shall be met with appropriate consequences under Imperial Sazziad law, regardless of which side committed the violation [...] shall be managed directly by the Sazziad Empire -->
 
 ## More questions
 

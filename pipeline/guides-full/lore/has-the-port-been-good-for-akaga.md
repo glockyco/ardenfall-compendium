@@ -1,6 +1,6 @@
 # Has the port been good for Akaga?
 
-<!-- picture: places/sazziad-lighthouse -->
+<!-- picture: places/sazziad-lighthouse, factions/akaga, factions/sazziad-empire -->
 <!-- search: lighthouse port ships trade fishermen repair destroy beacon khosh sagyo empire -->
 <!-- shown: places/akaga, places/sazziad-lighthouse -->
 
@@ -24,7 +24,7 @@ Fishes in the bay <!-- page people/kiyonori-takeo: Fishes -->
 
 Keeper of the Beacon <!-- talk 206eb1ae #17: I keep the Beacon and the grounds -->
 
-> They miss when Akaga was nothing - life made more sense to them then. They hate the Beacon and the progress it's brought. They're just feelin' sorry for themselves, the whole lot of 'em. Things change - sometimes we need to change with them. <!-- talk f0fe2b8c #106 --> <!-- during: quests/beneath-the-beacons-glow -->
+> They miss when Akaga was nothing - life made more sense to them then. They hate the Beacon and the progress it's brought. They're just feelin' sorry for themselves, the whole lot of 'em. Things change - sometimes we need to change with them. <!-- talk f0fe2b8c.4569 #106 --> <!-- during: quests/beneath-the-beacons-glow -->
 
 ### [Metalsmith Sagyo](/people/metalsmith-sagyo)
 
@@ -38,7 +38,7 @@ Smith in Akaga <!-- page people/metalsmith-sagyo: Akaga -->
 
 Innkeeper in Akaga <!-- talk a52449df #23: I've been running this inn for decades now -->
 
-> Sagyo looks at the port and counts what Akaga has lost. I look at it and count the beds I fill. Neither of us is lying. <!-- talk 2348e173 #3 --> <!-- during: places/akaga -->
+> Sagyo looks at the port and counts what Akaga has lost. I look at it and count the beds I fill. Neither of us is lying. <!-- talk 2348e173.9198 #3 --> <!-- during: places/akaga -->
 
 ## How do people in Akaga live without the Beacon?
 

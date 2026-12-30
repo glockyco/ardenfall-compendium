@@ -3,6 +3,7 @@ import type { InteriorMap } from "../map/interiors.ts";
 import type { WorldMap } from "../map/world.ts";
 import type { Curve, Scale } from "../rules/scaling.ts";
 import type {
+  ClosedPlaceDocument,
   AchievementDocument,
   BasicsDocument,
   CastItem,
@@ -48,6 +49,10 @@ import type {
   StandingEffect,
   StandingsDocument,
   WordDocument,
+  LoreAnswersDocument,
+  LoreDocument,
+  LorePiece,
+  LorePost,
   StateDocument,
   Beat,
   TalkCase,
@@ -76,7 +81,7 @@ export type TextRule =
   | "written"
   /** The name of a quest and nothing else. */
   | "quest"
-  /** Why something is unconfirmed. The public site has none. */
+  /** Why something is unconfirmed. The site of the Demo has none. */
   | "doubt"
   /** The kind of a condition, of which one says that something is unconfirmed. */
   | "condition";
@@ -280,9 +285,10 @@ const condition: ShapeOf<Condition> = {
     regrows: told,
     stock: told,
     display: told,
+    away: { ...told, is: code, from: value, to: value },
     skill: { ...told, isMet: value },
     learn: { ...told, how: ours },
-    unconfirmed: { ...told, about: code },
+    unconfirmed: told,
   },
 };
 const recipe: ShapeOf<RecipeFacts> = fields({
@@ -496,6 +502,13 @@ export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
   unconfirmed: doubt,
 };
 
+export const CLOSED_FIELDS: FieldsOf<ClosedPlaceDocument> = {
+  name: written,
+  address: code,
+  opening: written,
+  beside: code,
+};
+
 export const INDEX_FIELDS: FieldsOf<PlacesDocument> = {
   outdoors: list({
     link: "holds",
@@ -575,46 +588,52 @@ const someone = {
   unconfirmed: doubt,
 };
 
-const talkLines = list(
-  fields({ speaker: ours, parts: list(fields({ text: spoken, isAct: value } as const)) } as const),
-);
-const talkAsks = list(fields({ text: spoken, needs: list(ours) } as const));
-/** A reply leads to further replies, so these hold themselves. */
-const talkCases: { readonly list: ShapeOf<TalkCase> } = list(
-  fields({
-    when: ours,
-    get beats() {
-      return talkBeats;
-    },
-  } as const),
-);
-const talkBeats: { readonly list: ShapeOf<Beat> } = {
-  list: {
-    kinds: {
-      says: { kind: code, lines: talkLines },
-      effects: {
-        kind: code,
-        effects: list(
-          fields({ text: ours, item: itemLink("gives"), quest: text("quest") } as const),
-        ),
+/** A talk. What a player says next leads to further replies, so these hold themselves. */
+function beatsWith(said: ShapeOf<string>): { readonly list: ShapeOf<Beat> } {
+  const cases: { readonly list: ShapeOf<TalkCase> } = list(
+    fields({
+      when: ours,
+      get beats() {
+        return beats;
       },
-      replies: {
-        kind: code,
-        replies: list(
-          fields({
-            asks: talkAsks,
-            get beats() {
-              return talkBeats;
-            },
-          } as const),
-        ),
+    } as const),
+  );
+  const beats: { readonly list: ShapeOf<Beat> } = {
+    list: {
+      kinds: {
+        says: { kind: code, lines: linesWith(said) },
+        effects: {
+          kind: code,
+          effects: list(
+            fields({ text: ours, item: itemLink("gives"), quest: text("quest") } as const),
+          ),
+        },
+        replies: {
+          kind: code,
+          replies: list(
+            fields({
+              asks: asksWith(said),
+              get beats() {
+                return beats;
+              },
+            } as const),
+          ),
+        },
+        cases: { kind: code, cases },
+        chance: { kind: code, cases },
+        asked: { kind: code, ask: said },
       },
-      cases: { kind: code, cases: talkCases },
-      chance: { kind: code, cases: talkCases },
-      asked: { kind: code, ask: spoken },
     },
-  },
-};
+  };
+  return beats;
+}
+const linesWith = (said: ShapeOf<string>) =>
+  list(fields({ speaker: ours, parts: list(fields({ text: said, isAct: value } as const)) } as const)); // prettier-ignore
+const asksWith = (said: ShapeOf<string>) =>
+  list(fields({ text: said, needs: list(ours) } as const));
+const [talkLines, talkAsks, talkBeats] = [linesWith(spoken), asksWith(spoken), beatsWith(spoken)];
+/** What a quest changes waits for a press, so it can say how the quest went. */
+const laterBeats = beatsWith(game);
 
 export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
   kind: code,
@@ -662,12 +681,20 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
   carries: castItems,
   losses: list(fields({ quest: text("quest"), stages: list(code) } as const)),
   voice: game,
-  talk: fields({
-    first: talkBeats,
-    others: list(fields({ when: ours, lines: talkLines } as const)),
-    topics: list(fields({ asks: talkAsks, after: spoken, beats: talkBeats } as const)),
-    quests: list(text("quest")),
-  } as const),
+  talks: list(
+    fields({
+      who: ours,
+      first: talkBeats,
+      others: list(fields({ when: ours, lines: talkLines } as const)),
+      topics: list(fields({ asks: talkAsks, after: spoken, beats: talkBeats } as const)),
+      quests: list(
+        fields({
+          quest: text("quest"),
+          answers: list(fields({ ask: game, when: ours, beats: laterBeats } as const)),
+        } as const),
+      ),
+    } as const),
+  ),
   day: fields({
     parts: list(
       fields({
@@ -1023,6 +1050,52 @@ export const WORD_FIELDS: FieldsOf<WordDocument> = {
       books: list(itemLink("from")),
     } as const),
   ),
+};
+
+const lorePieces: ShapeOf<readonly LorePiece[]> = list(fields({ text: written, href: code }));
+const lorePost: ShapeOf<LorePost> = fields({
+  quote: game,
+  href: code,
+  title: game,
+  site: term,
+  date: term,
+});
+const loreAnswers: FieldsOf<LoreAnswersDocument> = {
+  exchanges: list(
+    list(
+      fields({
+        person: castLink("from"),
+        book: itemLink("from"),
+        who: lorePieces,
+        quote: list(fields({ text: game, kind: code } as const)),
+        note: lorePieces,
+        answer: fields({ talk: value, ask: spoken } as const),
+      } as const),
+    ),
+  ),
+  post: lorePost,
+};
+export const LORE_FIELDS: FieldsOf<LoreDocument> = {
+  description: written,
+  post: lorePost,
+  groups: list(fields({ title: written, questions: list(code) } as const)),
+  books: list(fields({ text: written, books: list(itemLink("concerns")) } as const)),
+  questions: list({
+    anchor: true,
+    fields: {
+      address: code,
+      title: written,
+      intro: lorePieces,
+      description: written,
+      // Words such as "canon", which no reader sees.
+      search: code,
+      picture: code,
+      pages: list(code),
+      ...loreAnswers,
+      spoilers: list(fields({ title: written, quest: text("quest"), ...loreAnswers } as const)),
+      next: list(code),
+    },
+  } as const),
 };
 
 export const ENCHANTMENT_FIELDS: FieldsOf<EnchantmentDocument> = {

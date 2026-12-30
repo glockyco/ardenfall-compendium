@@ -51,6 +51,19 @@ describe("loadSnapshot", () => {
     expect(issues).toContain("items/0/value");
   });
 
+  test("reads an export that was accepted before the contract grew, and refuses what it lacks", async () => {
+    const complete = snapshotOf({});
+    const { things: _, ...older } = complete;
+    const accepted = "670d61ef30a5ae034fb36b9c6f43cbaf9feef2a5a49fe7274269892137bf476d";
+    const build = { ...complete.build, modSha256: accepted };
+    const { snapshot } = await loadSnapshot(await write({ ...older, build }));
+    // An empty list would say that the world holds nothing to use.
+    expect(() => snapshot.things).toThrow("older than the member things");
+
+    const issues = await issuesOf(async () => loadSnapshot(await write(older)));
+    expect(issues).toBe("things.json is missing");
+  });
+
   test("names an image whose file is missing", async () => {
     const folder = await write(
       snapshotOf({ images: [{ sha256: "c", path: "images/c.png", width: 1, height: 1 }] }),

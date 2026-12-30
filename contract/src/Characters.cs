@@ -399,6 +399,10 @@ public sealed record Race
     public required string LifeMode { get; init; }
 
     public required Sight Sight { get; init; }
+
+    /// <summary>For how long a hit that staggers someone of the race stops them.</summary>
+    [NullOnlyForGap]
+    public required double? StaggerSeconds { get; init; }
 }
 
 /// <summary>

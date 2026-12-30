@@ -54,6 +54,7 @@ public sealed partial class SwitchReader : ISceneReader
             rows.Switches,
             cell.All<QuestSceneObjectSwapper>().Where(swapper => swapper.quest != null && !swapper.quest.disabled),
             (swapper, owner, placed) => Row(
+                run,
                 cell,
                 swapper,
                 owner,
@@ -66,6 +67,7 @@ public sealed partial class SwitchReader : ISceneReader
         cell.Each(run, Kind.Switch, rows.Switches, cell.All<TimeRangeTrigger>(), (trigger, owner, placed) =>
         {
             var row = Row(
+                run,
                 cell,
                 trigger,
                 owner,
@@ -79,6 +81,7 @@ public sealed partial class SwitchReader : ISceneReader
         {
             var calls = Activations(reactor).ToList();
             return Row(
+                run,
                 cell,
                 reactor,
                 owner,
@@ -123,14 +126,19 @@ public sealed partial class SwitchReader : ISceneReader
                 SpeakersOff = row.SpeakersOff.Where(cell.CanSpeak).ToList(),
             };
             if (row.TurnsOn.Count + row.TurnsOff.Count + row.SpeakersOn.Count + row.SpeakersOff.Count == 0)
+            {
                 rows.Switches.RemoveAt(index);
+                cell.Forget(new Ref { Kind = Kind.Switch, Id = row.Id });
+            }
             else
                 rows.Switches[index] = row;
         }
     }
 
+    /// <summary>The row of a switch, or null for one that changes no row.</summary>
     /// <param name="off">What is there while the switch is off. It turns that on again itself, unless `onlyTurnsOff`.</param>
     private static Contract.Switch? Row(
+        ReadingRun run,
         CellScene cell,
         MonoBehaviour component,
         Ref owner,
@@ -144,21 +152,31 @@ public sealed partial class SwitchReader : ISceneReader
         cell.AddSwitched(switchedOn.Concat(switchedOff));
         var (turnsOn, speakersOn) = Under(cell, switchedOn);
         var (turnsOff, speakersOff) = Under(cell, switchedOff);
-        return turnsOn.Count + speakersOn.Count + turnsOff.Count + speakersOff.Count == 0
-            ? null
-            : new Contract.Switch
-            {
-                Id = owner.Id,
-                HasSavedId = placed.HasSavedId,
-                GameClass = component.GetType().Name,
-                Position = placed.Position,
-                PresentAtStart = placed.PresentAtStart,
-                When = null,
-                TurnsOn = turnsOn,
-                TurnsOff = turnsOff,
-                SpeakersOn = speakersOn,
-                SpeakersOff = speakersOff,
-            };
+        if (turnsOn.Count + speakersOn.Count + turnsOff.Count + speakersOff.Count == 0)
+        {
+            var held = switchedOn.Concat(switchedOff).Where(target => target != null)
+                .SelectMany(target => target!.GetComponentsInChildren<MonoBehaviour>(includeInactive: true))
+                .Where(found => found != null).Select(found => found.GetType());
+            if (UsableComponents.WithoutReason(held) is { Count: > 0 } usable)
+                run.Report(
+                    ProblemKind.UnreadComponent, owner, component.GetType().FullName!,
+                    $"'{component.name}' changes no row, but a player can use what it turns on or off: {string.Join(", ", usable)}.");
+            return null;
+        }
+
+        return new Contract.Switch
+        {
+            Id = owner.Id,
+            HasSavedId = placed.HasSavedId,
+            GameClass = component.GetType().Name,
+            Position = placed.Position,
+            PresentAtStart = placed.PresentAtStart,
+            When = null,
+            TurnsOn = turnsOn,
+            TurnsOff = turnsOff,
+            SpeakersOn = speakersOn,
+            SpeakersOff = speakersOff,
+        };
     }
 
     /// <summary>The switch, on during these hours of each day.</summary>

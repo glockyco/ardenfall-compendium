@@ -3,13 +3,15 @@
 <!-- picture: places/akaga -->
 <!-- description: A fog lies on the sea off Akaga. Some people blame the spirits, others the Sand Elves. -->
 <!-- search: mist curse akaga bisawa beacon nayyar tsubaki green -->
-<!-- shown: places/akaga, places/bisawa, places/sazziad-lighthouse -->
+<!-- shown: places/akaga, places/bisawa, places/sazziad-lighthouse, factions/bisawa -->
 
 ### [Hiamo](/people/hiamo)
 
 Merchant in [Bisawa](/places/bisawa) <!-- page people/hiamo: Hiamo sells potions, scrolls, slates and more -->
 
 > Folks all say different. The fog's been here since I was small. <!-- talk bd84774a #49 -->
+
+She is an adult, and the Empire built its port in Akaga only about ten years ago. <!-- page people/hiamo: Adult --> <!-- talk e4838c10 #13: Must've been about a decade now -->
 
 ---
 
@@ -31,13 +33,13 @@ Fisherman in Bisawa <!-- talk 481f967a.202402 #0: The fisherman looks around -->
 
 Smith in [Akaga](/places/akaga), arguing with a guard of the Empire <!-- page people/metalsmith-sagyo: Akaga -->
 
-> The fog is all your fault! You and your kind curse the land and seas with your wars and abominable machines! <!-- talk 2348e173 #56 --> <!-- during: places/akaga -->
+> The fog is all your fault! You and your kind curse the land and seas with your wars and abominable machines! <!-- talk 2348e173.6163 #56 --> <!-- during: places/akaga -->
 
 ### [Port Guard Zeregh](/people/port-guard-zeregh)
 
 Guards the port and its lighthouse, the [Beacon](/places/sazziad-lighthouse), for the [Sazziad Empire](/factions/sazziad-empire) <!-- talk e4838c10 #21: I guard this port for the civilizing hand of the Sazziad Empire -->
 
-> Oh, how backwards you simple folk have it! It is the Beacon, our great technology, that has repelled the fog from the bay. <!-- talk 2348e173 #57 --> <!-- during: places/akaga -->
+> Oh, how backwards you simple folk have it! It is the Beacon, our great technology, that has repelled the fog from the bay. <!-- talk 2348e173.6163 #57 --> <!-- during: places/akaga -->
 
 ---
 
@@ -46,10 +48,6 @@ Guards the port and its lighthouse, the [Beacon](/places/sazziad-lighthouse), fo
 Memoirs of a general of the Empire, who fought the [Tsubaki](/factions/tsubaki-otsoboro) there <!-- page items/battle-of-akaga-bay: Memoirs of General-Advisor Harun qul Hazzadin -->
 
 > As smaller Tsubaki vessels crashed into ours, we managed to capture a mage who quickly confirmed our suspicions: their flagship contained a device that used some sort of magic to create the mist. [...] I kept pushing and flipping levers at random until the machine sputtered and groaned in protest. [...] The mist parted away, revealing a battlefield turned calamity. [...] All seemed peaceful, until one fateful morning I walked out from my home and looked beyond... from the sea, I saw the mist return. But it was different this time, slow and delicate. <!-- page items/battle-of-akaga-bay -->
-
-## Clues
-
-- [Port Guard Zeregh](/people/port-guard-zeregh) says that the Empire built its port about ten years ago. Hiamo is an adult and remembers the fog from when she was small, so it was probably there before the port. <!-- talk e4838c10 #13: Must've been about a decade now --> <!-- page people/hiamo: Adult -->
 
 ## From the developers
 

@@ -13,19 +13,19 @@
 
   /** A question about the world, with everyone who answers it. */
   const { data }: { data: LoreView } = $props();
-  const { exchanges, clues, post, spoilers, next } = $derived(data);
+  const { about, exchanges, post, spoilers, next } = $derived(data);
 </script>
 
 <Head title={titled(data.title)} description={data.description} path="/lore/{data.address}" />
 
-{#snippet kind()}<a href="/lore">Lore</a>{/snippet}
+{#snippet kind()}<span>Question about <a href={about.href}>{about.name}</a></span>{/snippet}
 <Scene picture={data.picture} isLow alt="">
   <Title name={data.title} {kind} />
 </Scene>
 
 {#snippet above()}<Opening pieces={data.intro} />{/snippet}
 <Page above={data.intro.length > 0 ? above : undefined}>
-  <LoreTexts {exchanges} {clues} {post} />
+  <LoreTexts {exchanges} {post} />
   {#if spoilers.length > 0}
     <Part id="spoilers" title="Spoilers">
       {#each spoilers as { title, quest, ...texts } (title)}
@@ -36,7 +36,7 @@
       {/each}
     </Part>
   {/if}
-  <Part id="next" title="More questions"><Cards items={next} isLarge /></Part>
+  <Part id="next" title="More questions" href="/lore"><Cards items={next} isLarge /></Part>
 </Page>
 
 <style>

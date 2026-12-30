@@ -1,6 +1,7 @@
 import type {
   Action,
   Check,
+  Dialogue,
   Lock,
   Node,
   Participant,
@@ -81,6 +82,13 @@ export class GuideSources {
     }
   }
 
+  /** Who says a conversation, by the names that a player sees. */
+  speakersOf(where: string): string[] {
+    const { graph } = this.#dialogue(/^talk (\S+) /.exec(where)?.[1] ?? "", where);
+    const story = this.site.items.context.stories.find((one) => one.graph === graph);
+    return [...new Set((story?.speakers ?? []).flatMap(({ name }) => name ?? []))];
+  }
+
   #quest(name: string): Quest {
     const found = this.#loaded.snapshot.quests.filter((one) => !one.disabled && one.name === name);
     return only(found, `quest "${name}"`);
@@ -88,6 +96,16 @@ export class GuideSources {
 
   #talk(rest: string): string[] {
     const [, digits = "", number] = /^([\w.]+) #(\d+)$/.exec(rest) ?? [];
+    const { id, graph } = this.#dialogue(digits, `conversation ${rest}`);
+    const story = this.site.items.context.stories.find((one) => one.graph === graph);
+    const { holders } = this.site.items.context.world.chain;
+    // Nobody holds the text of a sign or of a jellyfish.
+    if (story === undefined && holders.get(id)?.some(({ figure }) => figure !== null))
+      throw new Error(`nobody whom a player can meet holds talk ${rest}`);
+    return this.#nodeLines(graph.nodes, number, story?.speakers?.[0]?.level ?? 1, null);
+  }
+
+  #dialogue(digits: string, what: string): Dialogue {
     const [first = "", second] = digits.split(".");
     const begins = (part: number, letters: string) => (id: string) =>
       id.split(".")[part]?.replace("-", "").startsWith(letters);
@@ -97,9 +115,7 @@ export class GuideSources {
     const found = own.length > 0 ? own : where(begins(0, first), begins(1, second ?? ""));
     if (found.length > 1)
       throw new Error(`these begin with ${digits}: ${found.map(({ id }) => id).join(", ")}`);
-    const { graph } = only(digits === "" ? [] : found, `conversation ${rest}`);
-    const story = this.site.items.context.stories.find((one) => one.graph === graph);
-    return this.#nodeLines(graph.nodes, number, story?.speakers?.[0]?.level ?? 1, null);
+    return only(digits === "" ? [] : found, what);
   }
 
   #rule(rest: string, questName: string): string[] {

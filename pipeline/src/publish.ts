@@ -9,13 +9,13 @@ import { fitPlays, playsOf } from "./reach/plays.ts";
 import { publishInteriors } from "./map/interiors.ts";
 import { publishMap } from "./map/publish.ts";
 import { publishRules } from "./publish/basics.ts";
+import { publishClosedPlaces } from "./publish/closed-places.ts";
 import { publishCharacter } from "./publish/character.ts";
 import { publishCreation } from "./publish/creation.ts";
 import { mapRefusals, refusals, type RuleDocuments, rulesRefusals } from "./publish/refusals.ts";
 import { replaceDocuments } from "./publish/replace.ts";
 import { staleMeetings } from "./publish/days.ts";
 import type { Spot } from "./publish/document.ts";
-import { marksIn } from "./publish/gate.ts";
 import type { PublishedPlaces } from "./publish/places.ts";
 import { publishStates } from "./publish/states.ts";
 import { publishSite } from "./publish/site.ts";
@@ -54,7 +54,7 @@ async function main(): Promise<number> {
     return 1;
   }
   const plays = fitPlays(loaded, await playsOf(build.productName, playsFolder));
-  const plain = publishSite(loaded, audience, plays);
+  const plain = publishSite(loaded, plays);
   const guides = guidesFolder === "none" ? null : await checkGuides(guidesFolder, plain);
   const site = guides === null ? plain : withGuides(plain, guides);
   const { items, places, cast, spells, factions, quests } = site;
@@ -66,10 +66,12 @@ async function main(): Promise<number> {
     basics: gameOf(build) === "demo" ? basicsOf(loaded) : publishRules(site),
     words: gameOf(build) === "demo" ? null : site.words,
     enchantments: gameOf(build) === "demo" ? null : site.enchantments,
+    lore: site.lore,
+    closed: gameOf(build) === "demo" ? null : publishClosedPlaces(site),
   };
   const problems = [
-    ...refusals(site, audience, guides?.spoken),
-    ...rulesRefusals(site, rules, audience, guides?.spoken ?? new Set()),
+    ...refusals(site, guides?.spoken),
+    ...rulesRefusals(site, rules, guides?.spoken ?? new Set()),
     ...(guides?.problems ?? []),
     ...staleMeetings(loaded.snapshot.people),
   ];
@@ -103,19 +105,18 @@ async function main(): Promise<number> {
     for (const [name, document] of Object.entries(single))
       if (document !== null) await writeJson(join(into, `${name}.json`), document);
     if (things !== null) await writeFile(join(into, "things.json"), linesOf(things));
-    const map = await publishMap(loaded, items.evidence, doubtedSpots(places), capture, into);
+    const map = await publishMap(loaded, items.evidence, spotsOf(places), capture, into);
     const interiors = await publishInteriors(
       loaded,
       items.evidence,
       { places: places.documents, items: documents },
-      audience === "public",
       join(into, "interiors"),
     );
     drawn.push(
       `${map.tiles.length} tiles of the map, from ${map.west}, ${map.south} to ${map.east}, ${map.north}`,
       `${interiors.length} maps of interiors`,
     );
-    return mapRefusals(site, { map, interiors }, audience);
+    return mapRefusals(site, { map, interiors });
   });
   if (refused.length > 0) return refuse(refused);
 
@@ -148,11 +149,11 @@ async function main(): Promise<number> {
   return 0;
 }
 
-/** Where people and quests are to which no certain way leads. Readers look for those first. */
-const doubtedSpots = ({ documents }: PublishedPlaces): Spot[] =>
+/** Where the pages show something. */
+const spotsOf = ({ documents }: PublishedPlaces): Spot[] =>
   documents.flatMap(
-    ({ people, quests, shops }) =>
-    [...people, ...quests, ...shops].flatMap(({ conditions, spots }) => marksIn(conditions).length > 0 ? spots : []), // prettier-ignore
+    ({ people, creatures, quests, shops, finds, plants, containers }) =>
+    [people, creatures, quests, shops, finds, plants, containers].flat().flatMap(({ spots }) => spots), // prettier-ignore
   );
 
 /** One line for each, so that a comparison of two versions names the things. */

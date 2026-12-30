@@ -196,7 +196,7 @@ export function dropsOf(path: string, html: string): Drop[] {
     const rows = parts.flatMap((part) => (part.heading === "Drops" ? part.rows : []));
     // Where the places differ, each has a list of its own, and all but the first are closed.
     // The next heading ends the part.
-    const [drops = ""] = html.split(/\sid="drops"/)[1]?.split(/<h2\b/) ?? [];
+    const [drops = ""] = html.split(/<h2\b[^>]*>(?:<!--.*?-->)*Drops\b/)[1]?.split(/<h2\b/) ?? [];
     const lists = 1 + (drops.match(/<summary\b/g)?.length ?? 0);
     const told = rows.map((row) => ({
       item: row.split(/ \(| \| /)[0]!,

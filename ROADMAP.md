@@ -8,11 +8,13 @@ Unfinished parts stay out of the menu, and a change removes what it replaces. A 
 
 A page exists for something a player can meet, hold, learn, join, read or visit in normal play, under the name the game shows. A single barrel, plant or coin is a marker on the map and a row on the item it can hold.
 
-What the files hold but no player can reach stays out of pages, lists, search and map: land behind walls, content that the game has disabled and pieces of a future update. Reachability is [proven from the game](pipeline/AGENTS.md#decide-what-can-be-reached) and computed again for every build. Something that a player can see and that no proven way leads to gets a sentence, not silence.
+A player gets everywhere unless something in the game [closes the way](pipeline/AGENTS.md#decide-what-can-be-reached), because the calculation knows no jumps, drops, swimming or lifts and its doubts would tell nothing about the game. It is computed again for every build.
+
+What the developers have closed stays out of pages, lists, search and map: land behind a row of invisible walls, parts of the world that the build leaves out, content that the game has disabled and pieces of a future update. A trick that leads there changes nothing. A place that a player sees or hears of and can't get to gets one sentence where they would look for it, and the search finds it.
 
 A page is designed, not a dump of what the export knows. What people come for stands first and is easy to see, related facts stand together, long lists are grouped, and trivial things are one step away or left out. The page states facts and leaves the verdict to the player: no "worth buying", no best picks and no advice by level.
 
-Pictures answer a question that the text can't, such as where an icon stands on the screen or what the vines look like. Places, people and creatures open with a screenshot from the game, taken where a player meets them, and items show a render of their own model. Until a picture exists, the page does without it.
+Pictures answer a question that the text can't, such as where an icon stands on the screen or what the vines look like. Places, people and creatures open with a screenshot from the game, taken where a player meets them, and items show a render of their own model. Until a picture exists, the page does without it. A picture may have less haze or more light than the game, so that readers can see what is there. It never shows something that the game doesn't, such as light that was calculated afterwards, and it never leaves out what a player would look for in that place.
 
 Facts are generated from the game. Quest steps, decisions and short guides are written, and each step names the game objects it relies on so that a build stops when an update changes them.
 
@@ -28,7 +30,6 @@ We also have to be ready for updates, because the studio plans another large one
 
 - We don't notice when Steam has a new version of the game.
 - We have no list of the values that an update changed, such as prices and damage. The page about an update needs it.
-- When the comparison of two versions finds new spells, enchantments or effects, it doesn't report them (`pipeline/src/update/kinds.ts`).
 - The scripts that find spells with a new look are still in `spikes/`. They belong into the repository, so that we only film those spells again.
 
 ## On the release day

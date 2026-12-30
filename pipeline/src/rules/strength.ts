@@ -170,7 +170,10 @@ const GAMES: Readonly<
 > = {
   [PRODUCT_NAME]: {
     rules: fullGame,
-    builds: ["f0bdff6099a042b9cb202541ea8be8691944d0e954ce67a8a370f076c9a0952f"],
+    builds: [
+      "f0bdff6099a042b9cb202541ea8be8691944d0e954ce67a8a370f076c9a0952f",
+      "bbc1a698c27c72bf3abdc65a3dd5b4c66136e2e768f6f4ce94f6f3f4c195a0a6",
+    ],
   },
   [DEMO_PRODUCT_NAME]: {
     rules: demo,

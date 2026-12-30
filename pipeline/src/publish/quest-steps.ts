@@ -12,13 +12,12 @@ import type {
   Spot,
 } from "./document.ts";
 import { lockConditions } from "./conditions.ts";
-import { doubtIn, isAboutSpot, UNCONFIRMED } from "./gate.ts";
+import { doubtIn, mark } from "./gate.ts";
 import type { QuestFacts } from "./quest-facts.ts";
 import { type Move, type QuestScene, QuestWays } from "./quest-ways.ts";
 import type { Step, Story } from "./stories.ts";
 import { said, shownText, unique } from "./text.ts";
 import { plainNeed } from "./asks.ts";
-import { UNNAMED } from "./unnamed.ts";
 
 /** A step of the page with the stage that it belongs to, and the move of the way that does it. */
 export interface Task {
@@ -199,24 +198,15 @@ export class StepReader {
       const [speaker] = alive.toSorted(
         (a, b) => (marked.length === 0 ? 0 : away(a) - away(b)) || a.marks.length - b.marks.length,
       );
-      // Where something lies that the talk needs is said where a player gets it.
-      const needed = (step?.marks ?? []).filter((mark) => !isAboutSpot(mark));
-      marks = [...needed, ...(speaker?.marks ?? [])];
+      marks = [...(step?.marks ?? []), ...(speaker?.marks ?? [])];
       if (speaker?.isPerson === true && speaker.name !== null)
         people = [{ name: speaker.name, page: this.#cast(speaker.name), count: 1, part: "talk" }];
       if (speaker !== undefined) positions = [speaker.position];
       // Nobody knows where the conversation is held, unless the game marks it on its own map.
       if (story === undefined) {
-        const shown = marked.flatMap((mark) => world.marksAt(mark) ?? []);
-        const isSure = marked.some((mark) => world.marksAt(mark)?.length === 0);
-        const unknown: Condition = {
-          kind: "unconfirmed",
-          text: "Exact spot unknown.",
-          short: UNCONFIRMED,
-          about: "way",
-          ...UNNAMED,
-        };
-        marks = isSure ? [] : [shown[0] ?? unknown];
+        const shown = marked.flatMap((spot) => world.marksAt(spot) ?? []);
+        const isSure = marked.some((spot) => world.marksAt(spot)?.length === 0);
+        marks = isSure ? [] : [shown[0] ?? mark("Exact spot unknown.")];
       }
     } else if (act.kind === "death") {
       const dead = this.dead(act.people);

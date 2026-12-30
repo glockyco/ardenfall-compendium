@@ -8,18 +8,10 @@ import {
   readCapture,
 } from "../../../pipeline/src/map/capture";
 import { gameOf, type BuildIdentity } from "../../../pipeline/src/snapshot/identity";
-import {
-  attempt,
-  gameFolder,
-  openSession,
-  quit,
-  SHARED_COMMANDS,
-  type SessionOptions,
-} from "../export-orchestrator";
-import { waitForGame } from "../game-session";
-import { JobRunner } from "../jobs";
-import { gameFootprint, type Footprint } from "../photos/memory";
+import type { JobRunner } from "../jobs";
+import { gameFootprint } from "../photos/memory";
 import { sha256, writeRecord } from "../photos/record";
+import { gameFolder, type GameSession, type SessionOptions, withGame } from "../session";
 import { requireNumber, requireString, requireStrings } from "../values";
 import { type Cell, type MapLook, type MapPlan, nameOf } from "./plan";
 
@@ -29,70 +21,66 @@ export interface MapCaptureOptions extends SessionOptions {
   run: string;
   /** Megabytes of the game after which it draws no further cell. The rest needs a new start of the game. */
   stopAbove?: number;
-  measure?: () => Promise<Footprint>;
 }
 
 /** Draws the cells of a map from above, in a new game that nobody plays. */
-export async function captureMap(options: MapCaptureOptions) {
-  const log = options.log ?? (() => undefined);
-  const { client, plan } = options;
-  await openSession(
+export function captureMap(options: MapCaptureOptions) {
+  return withGame(
     options,
-    [...SHARED_COMMANDS, ["photos.enter", "job"], ["map.capture", "job"]],
-    log,
+    [
+      ["photos.enter", "job"],
+      ["map.capture", "job"],
+    ],
+    (session) => runCapture(options, session),
   );
-  const jobs = new JobRunner(client, log, options.jobStallMs);
-  try {
-    const build = await waitForGame(client, options);
-    const game = gameOf(build);
-    if (game !== plan.game)
-      throw new Error(`The plan is for the game "${plan.game}", but "${game}" runs.`);
-    const folder = join(resolve(options.outputBaseDir), "maps", game, options.run);
-    await mkdir(folder, { recursive: true });
-    let record = await openRecord(folder, build, plan.look);
-    const isLeft = (cell: Cell) =>
-      !record.empty.includes(nameOf(cell)) &&
-      !record.cells.some(({ x, y }) => x === cell.x && y === cell.y);
-    const left = plan.cells.filter(isLeft);
-    let peak = 0;
+}
 
-    if (left.length > 0) {
-      const { output } = await jobs.run("photos.enter", {});
-      log({ phase: "photos.enter", status: "completed", map: output.map });
-      if (output.map !== plan.look.map)
-        throw new Error(`The new game starts on the map "${output.map as string}".`);
-    }
-    while (left.length > 0) {
-      const cell = left.shift()!;
-      const drawn = await draw(jobs, folder, cell, plan.look, record.look as MapLook);
-      record = {
-        ...record,
-        cellSize: drawn.cellSize,
-        // Each region has a clear weather of its own, so all cells take the one of the first.
-        look: { ...plan.look, weather: drawn.weather },
-        ...(drawn.picture === null
-          ? { empty: [...record.empty, nameOf(cell)] }
-          : { cells: [...record.cells, drawn.picture] }),
-      };
-      await writeRecord(folder, MAP_RECORD, record);
-      const footprint = await (options.measure ?? gameFootprint)();
-      peak = Math.max(peak, footprint.peak);
-      log({
-        phase: "map.capture",
-        status: "completed",
-        cell: nameOf(cell),
-        ...drawn.said,
-        footprint: footprint.total,
-      });
-      if (options.stopAbove !== undefined && footprint.total > options.stopAbove) break;
-    }
-    return { folder, drawn: record.cells.length, empty: record.empty.length, left: left.length, peak }; // prettier-ignore
-  } catch (error) {
-    await attempt("map cancel", log, () => jobs.cancelActive());
-    throw error;
-  } finally {
-    if (options.noQuit !== true) await quit(client, log);
+async function runCapture(options: MapCaptureOptions, { build, jobs, log, takeOver }: GameSession) {
+  takeOver();
+  const { plan } = options;
+  const game = gameOf(build);
+  if (game !== plan.game)
+    throw new Error(`The plan is for the game "${plan.game}", but "${game}" runs.`);
+  const folder = join(resolve(options.outputBaseDir), "maps", game, options.run);
+  await mkdir(folder, { recursive: true });
+  let record = await openRecord(folder, build, plan.look);
+  const isLeft = (cell: Cell) =>
+    !record.empty.includes(nameOf(cell)) &&
+    !record.cells.some(({ x, y }) => x === cell.x && y === cell.y);
+  const left = plan.cells.filter(isLeft);
+  let peak = 0;
+
+  if (left.length > 0) {
+    const { output } = await jobs.run("photos.enter", {});
+    log({ phase: "photos.enter", status: "completed", map: output.map });
+    if (output.map !== plan.look.map)
+      throw new Error(`The new game starts on the map "${output.map as string}".`);
   }
+  while (left.length > 0) {
+    const cell = left.shift()!;
+    const drawn = await draw(jobs, folder, cell, plan.look, record.look as MapLook);
+    record = {
+      ...record,
+      cellSize: drawn.cellSize,
+      // Each region has a clear weather of its own, so all cells take the one of the first.
+      look: { ...plan.look, weather: drawn.weather },
+      ...(drawn.picture === null
+        ? { empty: [...record.empty, nameOf(cell)] }
+        : { cells: [...record.cells, drawn.picture] }),
+    };
+    await writeRecord(folder, MAP_RECORD, record);
+    const footprint = await (options.measure ?? gameFootprint)();
+    peak = Math.max(peak, footprint.peak);
+    log({
+      phase: "map.capture",
+      status: "completed",
+      cell: nameOf(cell),
+      ...drawn.said,
+      footprint: footprint.total,
+    });
+    if (options.stopAbove !== undefined && footprint.total > options.stopAbove) break;
+  }
+  return { folder, drawn: record.cells.length, empty: record.empty.length, left: left.length, peak }; // prettier-ignore
 }
 
 async function draw(jobs: JobRunner, folder: string, cell: Cell, plan: MapLook, look: MapLook) {

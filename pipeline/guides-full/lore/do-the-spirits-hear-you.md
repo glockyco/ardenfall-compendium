@@ -8,9 +8,9 @@ People in [Bisawa](/places/bisawa) send food out to sea on small boats, as offer
 
 ### [Chasa](/people/chasa)
 
-Waits for her husband, who didn't come back from the sea <!-- talk 481f967a #11: My husband never returned from the sea -->
+Waits for her husband, who didn't come back from the sea <!-- talk 481f967a.7555 #11: My husband never returned from the sea -->
 
-> I seek a cave jellyfish to give to the sea-spirits. Their flavor is sweet, almost like a berry's, and the spirits love it very much. Whenever I send one out, the sea becomes calm, the sound of its waves a soothing song. <!-- talk 5826b57b #3 --> <!-- during: quests/a-lantern-for-the-sea -->
+> I seek a cave jellyfish to give to the sea-spirits. Their flavor is sweet, almost like a berry's, and the spirits love it very much. Whenever I send one out, the sea becomes calm, the sound of its waves a soothing song. <!-- talk 5826b57b.4876 #3 --> <!-- during: quests/a-lantern-for-the-sea -->
 
 ### [Mirk](/people/mirk)
 

@@ -44,6 +44,7 @@ internal static partial class ThisGame
         Lacks<Resistance>(nameof(Resistance.DamageForm)),
         Lacks<Resistance>(nameof(Resistance.Origin)),
         Lacks<Resistance>(nameof(Resistance.OnlyAgainst)),
+        Lacks<Race>(nameof(Race.StaggerSeconds)),
         Lacks<Stat>(nameof(Stat.ShortName)),
         Lacks<CharacterCreation>(nameof(CharacterCreation.StartingItems)),
         Lacks<CharacterCreation>(nameof(CharacterCreation.DemoRewardsEnabled)),

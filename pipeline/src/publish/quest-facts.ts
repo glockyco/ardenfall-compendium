@@ -121,9 +121,9 @@ export class QuestFacts {
     return this.items.context;
   }
 
-  /** The public site has nothing that isn't proven. */
-  get isPublic(): boolean {
-    return this.items.context.world.audience === "public";
+  /** Whether the pages leave out what is unconfirmed. */
+  get onlyProven(): boolean {
+    return this.items.context.world.onlyProven;
   }
 
   /** Money, with every amount that it can be. */

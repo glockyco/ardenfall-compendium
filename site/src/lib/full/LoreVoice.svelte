@@ -4,7 +4,7 @@
   import Pieces from "./Pieces.svelte";
 
   /** What one person or one book says. The second of two looks back at the first from the other side. */
-  const { name, href, figure, isBook, who, quote, note, isAnswer = false }: LoreVoiceView & { isAnswer?: boolean } = $props(); // prettier-ignore
+  const { name, href, figure, isBook, who, quote, notes, isAnswer = false }: LoreVoiceView & { isAnswer?: boolean } = $props(); // prettier-ignore
 </script>
 
 <li class:answer={isAnswer}>
@@ -18,7 +18,7 @@
     </p>
     <!-- prettier-ignore -->
     <p class="quote">"{#each quote as { text, kind }, at (at)}{#if kind === "act"}<em>{text}</em>{:else if kind === "ours"}<span>{text}</span>{:else}{text}{/if}{/each}"</p>
-    {#if note}<p class="note">{note}</p>{/if}
+    {#each notes as pieces, at (at)}<p class="note"><Pieces {pieces} isRow /></p>{/each}
   </div>
 </li>
 

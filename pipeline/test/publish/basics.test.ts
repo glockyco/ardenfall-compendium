@@ -22,14 +22,14 @@ describe("where a player brews", () => {
         grounds: [floors("outside", [-10, -10, 10, 10])],
         craftingStations: [
           station("Copper Still", 2),
-          station("Lost Still", 29),
+          station("Buried Still", 5, { position: { ...at(5), y: -9 } }),
           station("Old Still", 3, { presentAtStart: false }),
         ],
       }),
     );
     expect(stations.map(({ name, conditions }) => [name, conditions.length > 0])).toEqual([
       ["Copper Still", false],
-      ["Lost Still", true],
+      ["Buried Still", true],
     ]);
   });
 

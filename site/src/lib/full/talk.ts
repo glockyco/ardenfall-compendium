@@ -1,6 +1,7 @@
-import type { Named, Piece } from "./links.ts";
-import type { LoreLink } from "./lore.ts";
 import type { TalkAsk } from "../../../../pipeline/src/publish/document.ts";
+import type { Piece } from "./links.ts";
+import type { LoreLink } from "./lore.ts";
+import { slug } from "./marks.ts";
 
 /** Words, or what someone does while they speak. */
 export interface TalkSaid {
@@ -13,10 +14,6 @@ export interface TalkSpeech {
   speaker: string | null;
   parts: readonly TalkSaid[];
 }
-export interface TalkReplyView {
-  asks: readonly TalkAsk[];
-  beats: readonly TalkBeat[];
-}
 export interface TalkCaseView {
   /** Null for what everyone else hears. */
   when: string | null;
@@ -25,34 +22,36 @@ export interface TalkCaseView {
 export type TalkBeat =
   | { kind: "says"; lines: readonly TalkSpeech[] }
   | { kind: "effects"; effects: readonly (readonly Piece[])[] }
-  | { kind: "replies"; replies: readonly TalkReplyView[] }
-  | { kind: "cases" | "chance"; cases: readonly TalkCaseView[] }
-  | { kind: "asked"; ask: string; href: string };
+  | { kind: "replies"; replies: readonly TalkQuestion[] }
+  | { kind: "cases" | "chance"; cases: readonly TalkCaseView[] };
+/** What a player can say, with the answer. What the answer lets them say next stands in it. */
 export interface TalkQuestion {
-  /** The part of the address that leads to it. */
-  id: string;
+  /** The part of the address that leads to it. A reply within an answer has none. */
+  id?: string;
   asks: readonly TalkAsk[];
+  /** What it does to a reputation. */
+  gains: readonly string[];
   beats: readonly TalkBeat[];
   /** The question of the lore that it answers. */
-  lore: LoreLink | null;
-  /** What a player can ask after the answer. */
-  further: readonly TalkQuestion[];
+  lore?: LoreLink;
 }
 export interface TalkView {
-  name: string;
-  href: string;
+  /** Who of several people says it. */
+  who: string | null;
   first: readonly TalkBeat[];
   others: readonly { when: string; lines: readonly TalkSpeech[] }[];
   questions: readonly TalkQuestion[];
-  /** The quests that change what they say. */
-  quests: readonly Named[];
-  size: number;
+  /** What a quest changes, each question with its answers. A question of null is a greeting. */
+  quests: readonly {
+    name: string;
+    /** Whether the labels alone don't say which of several answers a player gets. */
+    isUnclear: boolean;
+    answers: readonly { ask: string | null; cases: readonly TalkCaseView[] }[];
+  }[];
+  /** Whether all of it can stand open. */
+  isShort: boolean;
 }
 
-/** All questions in the order in which they stand, each after the one that leads to it. */
-export const inOrder = (questions: readonly TalkQuestion[]): TalkQuestion[] =>
-  questions.flatMap((question) => [question, ...inOrder(question.further)]);
-
-/** The address of a question within the page of whoever answers it. */
-export const askId = (ask: string) =>
-  `ask-${ask.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60)}`; // prettier-ignore
+/** The part of a page that holds the answer to a question, by the number of the conversation. */
+export const askId = (talk: number, ask: string) =>
+  `ask-${talk === 0 ? "" : `${talk + 1}-`}${slug(ask).slice(0, 60)}`;

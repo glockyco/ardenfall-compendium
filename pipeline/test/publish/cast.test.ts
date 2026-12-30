@@ -1,3 +1,4 @@
+import type { GameRules } from "../../src/rules/game.ts";
 import { textOfOpening } from "../../src/publish/openings.ts";
 import { describe, expect, test } from "bun:test";
 import type {
@@ -36,6 +37,7 @@ import {
   shop,
 } from "../snapshot/support.ts";
 import {
+  AS_IN_DEMO,
   action,
   applied,
   at,
@@ -142,7 +144,7 @@ describe("creatures", () => {
       ["Fang", false],
       ["Fur", true],
     ]);
-    expect(refusals(publishedSite(wolves), "protected")).toEqual([]);
+    expect(refusals(publishedSite(wolves))).toEqual([]);
   });
 
   test("its armor is told by the hit that loses half", () => {
@@ -462,10 +464,10 @@ describe("people", () => {
   test("the public site leaves out whom nobody is proven to meet", () => {
     const far = { ...person("p", "Olga"), position: at(0, 0, "cellar") };
     const people = [far, person("granny", "Granny")];
-    const names = (audience: "public" | "protected") =>
-      publishedSite({ people }, audience).cast.people.map(({ name }) => name);
-    expect(names("public")).toEqual(["Granny"]);
-    expect(names("protected")).toEqual(["Granny", "Olga"]);
+    const names = (rules: Partial<GameRules>) =>
+      publishedSite({ people }, rules).cast.people.map(({ name }) => name);
+    expect(names(AS_IN_DEMO)).toEqual(["Granny"]);
+    expect(names({})).toEqual(["Granny", "Olga"]);
   });
 
   test("a merchant's page has the wares with their price", () => {
@@ -552,7 +554,7 @@ describe("spells", () => {
       ["Dim Scroll", ["Shines for 3 seconds"], 10, null, "lying"],
       ["Bright Scroll", ["Shines for 9 seconds"], 30, null, "lying"],
     ]);
-    expect(refusals(site, "protected")).toEqual([]);
+    expect(refusals(site)).toEqual([]);
   });
 
   test("a summoning spell calls the creature of its strength, and skill adds to it", () => {
@@ -676,8 +678,8 @@ describe("spells", () => {
       items: [casting("far", "Lost Scroll", 1, "x")],
       placedItems: [placed("far", { position: at(0, 0, "cellar") })],
     };
-    expect(publishedSite(members, "public").spells).toEqual([]);
-    expect(publishedSite(members, "protected").spells[0]?.unconfirmed).not.toBeNull();
+    expect(publishedSite(members, AS_IN_DEMO).spells).toEqual([]);
+    expect(publishedSite(members).spells[0]?.unconfirmed).not.toBeNull();
   });
 
   test("a spell whose item doesn't name it is refused", () => {
@@ -694,7 +696,7 @@ describe("spells", () => {
       })),
     }));
     const spoiled = { ...site, items: { ...site.items, documents } };
-    expect(refusals(spoiled, "protected").join()).toContain("doesn't name the spell");
+    expect(refusals(spoiled).join()).toContain("doesn't name the spell");
   });
 });
 
@@ -790,7 +792,7 @@ describe("someone whom a quest moves", () => {
     expect(textOfOpening(site.cast.people[0]!.opening)).toBe(
       "Trader Bo sells miscellaneous items in Farwatch after you talk to them in Westford.",
     );
-    expect(refusals(site, "protected")).toEqual([]);
+    expect(refusals(site)).toEqual([]);
   });
 
   test("sells at the first spot when the trade doesn't wait for it", () => {
@@ -1051,7 +1053,7 @@ describe("someone whom a quest puts somewhere when the game creates it", () => {
     expect(sources[0]?.conditions.map(({ text }) => text)).toContain(LATER);
     // The place of the story isn't given away anywhere.
     expect(site.places.documents.flatMap(({ people }) => people)).toHaveLength(1);
-    expect(refusals(site, "protected")).toEqual([]);
+    expect(refusals(site)).toEqual([]);
   });
 
   test("still talks about another quest where they are let go", () => {

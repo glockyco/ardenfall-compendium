@@ -36,6 +36,7 @@ import {
   secretsOf,
 } from "./named.server.ts";
 import { lossesOf, type Service, servicesOf } from "./services.server.ts";
+import { talksAt } from "./talk.server.ts";
 import { valueOfWare } from "./values.server.ts";
 import { viewOf, type Look } from "./photos.ts";
 import { actId } from "./acts.ts";
@@ -595,6 +596,7 @@ export function personAt(address: string) {
     ],
     factions: person.groups.flatMap((group) => factionNamed(group) ?? []),
     voice: person.voice ?? null,
+    talks: talksAt(address),
     unconfirmed: person.unconfirmed,
     figure: photosOf("person", address).cutout,
     glance: glanceOf(person),

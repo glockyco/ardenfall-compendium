@@ -37,6 +37,7 @@ public sealed class SceneRows
     public List<Plant> Plants { get; } = new();
     public List<CraftingStation> CraftingStations { get; } = new();
     public List<UsableObject> UsableObjects { get; } = new();
+    public List<Thing> Things { get; } = new();
     public List<Contract.Spawner> Spawners { get; } = new();
     public List<Encounter> Encounters { get; } = new();
     public List<Dialogue> Dialogues { get; } = new();
@@ -157,11 +158,36 @@ public sealed class CellScene
         Scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<T>(includeInactive: true));
 
     private readonly List<(Transform At, Ref Row)> _rows = new();
+    private readonly Dictionary<Component, List<Ref>> _made = new();
     private readonly List<(Transform At, string Id)> _speakers = new();
 
     /// <summary>The rows read so far whose object is the given one or lies below it.</summary>
     public IEnumerable<Ref> RowsUnder(Transform root) =>
         _rows.Where(row => row.At.IsChildOf(root)).Select(row => row.Row);
+
+    /// <summary>
+    /// The rows that the readers made of a component, with the conversations of one that talks. A component that only
+    /// helps another on its object, such as the lock of a door, gives the rows of that one.
+    /// </summary>
+    public IReadOnlyList<Ref> RowsOf(Component component) =>
+        _made.TryGetValue(component, out var own)
+            ? own
+            : component.GetComponents<MonoBehaviour>()
+                .SelectMany(other => other != null && _made.TryGetValue(other, out var rows) ? rows : Enumerable.Empty<Ref>())
+                .Distinct().ToList();
+
+    /// <summary>Notes a row of a component.</summary>
+    public void AddMade(Component component, Ref row)
+    {
+        if (!_made.TryGetValue(component, out var rows)) _made.Add(component, rows = new List<Ref>());
+        if (!rows.Contains(row)) rows.Add(row);
+    }
+
+    /// <summary>Takes back a row that the export leaves out after all.</summary>
+    public void Forget(Ref row)
+    {
+        foreach (var rows in _made.Values) rows.Remove(row);
+    }
 
     /// <summary>
     /// The rows that nobody can touch without this part of their object. A door can lie above the part that a switch
@@ -280,6 +306,7 @@ public sealed class CellScene
             if (row == null) continue;
             rows.Add(row);
             _rows.Add((component.transform, owner));
+            AddMade(component, owner);
         }
     }
 }

@@ -234,8 +234,9 @@
   .pictured.held > .heading:not(.now) > p {
     translate: 2.375rem;
   }
+  /* All headings of a page have one size, also those without a picture. */
   @media (max-width: 40rem) {
-    .pictured .named {
+    :global(html:has(.h2.pictured)) .named {
       font-size: 1.5rem;
     }
     /* The held line has room for a single one. */
@@ -251,7 +252,7 @@
     }
   }
   @media (max-width: 23rem) {
-    .pictured .named {
+    :global(html:has(.h2.pictured)) .named {
       font-size: 1.375rem;
     }
   }

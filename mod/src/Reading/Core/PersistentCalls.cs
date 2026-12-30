@@ -59,6 +59,25 @@ public static class PersistentCalls
         type.GetField(name, Any) ?? throw new System.MissingFieldException(type.FullName, name);
 }
 
+/// <summary>What the targets of an event do to a player.</summary>
+public static class EventTargets
+{
+    private static readonly HiddenField<AddStatusEffectToPlayer, List<LeveledStatusEffect>> Added = new("statusEffectsToApply");
+
+    private static readonly HashSet<System.Type> Shows = new()
+    {
+        typeof(VFXTrigger), typeof(Ardenfall.Audio.ArdenAudioPlayer), typeof(Ardenfall.Utility.PlayAnimation), typeof(ParticleSystem),
+        // `SwitchReader` looks at the rows below the object.
+        typeof(GameObject),
+    };
+
+    /// <summary>Whether a target changes only what the player sees and hears.</summary>
+    public static bool OnlyShows(Object target) => Shows.Contains(target.GetType());
+
+    /// <summary>The effects that a target gives the player.</summary>
+    public static IReadOnlyList<LeveledStatusEffect> Given(AddStatusEffectToPlayer target) => Added.Of(target);
+}
+
 /// <summary>The values that Unity saves with a component, down through its lists and the game's own classes.</summary>
 public static class SavedFields
 {

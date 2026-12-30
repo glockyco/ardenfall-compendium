@@ -18,7 +18,6 @@ import {
   lookOf,
   isSure,
   openingOf,
-  reasonOf,
   whoOf,
 } from "./cast.server.ts";
 import {
@@ -474,7 +473,7 @@ export function homesOf(
       );
       // In an interior without a map, the marks stand at the ways into it.
       const isHere = spots[0]?.map === "world" || own.some(({ inside }) => inside);
-      const doubt = reasonOf(conditions);
+      const doubt = doubtOf(conditions);
       const way = wayOf(conditions);
       const levels = span(level.from, level.to);
       const there = thereOf([{ chance, conditions }]);

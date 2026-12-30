@@ -1,7 +1,6 @@
 import type { Check, Item, Reply } from "../../../contract/generated/snapshot.ts";
 import { Evidence } from "../reach/evidence.ts";
 import type { Plays } from "../reach/plays.ts";
-import type { Audience } from "../reach/reach.ts";
 import { isMoney } from "../rules/money.ts";
 import { shownItemName } from "../rules/names.ts";
 import { isRef, type LoadedSnapshot } from "../snapshot/load.ts";
@@ -9,7 +8,7 @@ import { Cast } from "./cast.ts";
 import type { CastLink, Facts, ItemDocument, Link, Source, Version } from "./document.ts";
 import { easiestWay } from "./easiest.ts";
 import { FactReader } from "./facts.ts";
-import { doubtAbout, doubtIn } from "./gate.ts";
+import { doubtIn } from "./gate.ts";
 import {
   groupItems,
   type GroupedPage,
@@ -53,11 +52,7 @@ interface Missing {
 
 const NO_SOURCE = "No known source.";
 
-export function publishItems(
-  loaded: LoadedSnapshot,
-  audience: Audience,
-  plays: Plays,
-): PublishedItems {
+export function publishItems(loaded: LoadedSnapshot, plays: Plays): PublishedItems {
   const { snapshot, rows } = loaded;
   const evidence = new Evidence(loaded, plays);
 
@@ -76,16 +71,17 @@ export function publishItems(
     },
     (item, what) => unknown.add(`${item}: ${what}`),
   );
-  const contextOf = (scope: Audience) => {
-    const world = new World(loaded, evidence, link, scope);
+  const contextOf = (withoutDoubts: boolean) => {
+    const world = new World(loaded, evidence, link, withoutDoubts);
     const cast = new Cast(loaded, world);
     const stories = liveStories(loaded, world, cast);
     return { loaded, world, cast, stories, facts, link };
   };
   const itself = (itemId: string) => itemId;
-  const context = contextOf(audience);
-  // The rows are grouped alike for everyone, and then the public pages lose the versions that aren't proven.
-  const marked = audience === "protected" ? context : contextOf("protected");
+  const { onlyProven } = loaded.rules;
+  const context = contextOf(onlyProven);
+  // The rows are grouped alike, and then the pages of the Demo lose the versions that aren't proven.
+  const marked = onlyProven ? contextOf(false) : context;
   const given = findSources({ ...marked, versionOf: itself });
   const roles: ItemRoles = { given: new Set(given.keys()), ...mentions(loaded, marked.stories) };
 
@@ -98,7 +94,7 @@ export function publishItems(
     if (reason !== null) left.set(reason, [...(left.get(reason) ?? []), item.assetName]);
     return reason === null;
   });
-  const proven = audience === "protected" ? null : findSources({ ...context, versionOf: itself });
+  const proven = onlyProven ? findSources({ ...context, versionOf: itself }) : null;
   const isShown = ({ id }: Item) => proven === null || proven.has(id);
 
   const pages = groupItems(
@@ -148,7 +144,7 @@ export function publishItems(
     cast: context.cast,
     recipeLink: recipeLinks(loaded, sources, versionOf, link),
   };
-  const all = audience === "protected" ? sources : findSources({ ...marked, versionOf });
+  const all = onlyProven ? findSources({ ...marked, versionOf }) : sources;
   const merchants = merchantsOf(context, stepsOf(context.stories));
   const doubtful = new Set<Version>();
   const pageOf = new Map<string, { document: ItemDocument; version: Version }>();
@@ -160,7 +156,7 @@ export function publishItems(
         dealersIn(loaded, merchants, item),
       );
       const isLeftOut = ({ conditions }: Source) => doubtIn(conditions) !== null;
-      if (audience === "public" && all.get(id)?.some(isLeftOut)) doubtful.add(document);
+      if (onlyProven && all.get(id)?.some(isLeftOut)) doubtful.add(document);
       return document;
     });
     // A name without its strength stands for several. A single one is called what the game calls it. The address
@@ -239,7 +235,7 @@ const namesOf = ({ rows }: LoadedSnapshot, { versions }: GroupedPage): string[] 
   ),
 ];
 
-/** The versions that the audience gets to see, or null when that is none of them. */
+/** The versions that the pages show, or null when that is none of them. */
 function shownPart(
   page: GroupedPage,
   isShown: (item: Item) => boolean,
@@ -273,7 +269,7 @@ function versionDocument(
   const [item] = version.rows;
   if (item === undefined) throw new Error(`${version.name} has no item.`);
   const facts = reader.facts(item);
-  const doubts = sources.map(({ conditions }) => doubtAbout(conditions));
+  const doubts = sources.map(({ conditions }) => doubtIn(conditions));
   return {
     name: version.name,
     label: labelOf(page, version, facts, reader),

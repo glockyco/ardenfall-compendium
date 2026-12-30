@@ -33,6 +33,8 @@ public sealed class MapReader : IReader<Map?>
                 GridHeight = map.gridSize.y,
                 SightShare = map.mapSettings.aiVisionMultiplier,
                 SightShareOnceAware = map.mapSettings.aiVisionAwareVisionMultiplier,
+                HearingShare = map.mapSettings.aiHearingMultiplier,
+                HearingShareUnseen = map.mapSettings.aiHearingHiddenMultiplier,
                 OpensInstead = run.Ref(map.mapSettings.mapOverride, owner, "MapSettings.mapOverride"),
                 Pictures = pictures,
                 DistantPicture = MapPictures.Distant(run, map, owner),

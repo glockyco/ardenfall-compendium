@@ -1,10 +1,10 @@
 import type { Plays } from "../reach/plays.ts";
-import type { Audience } from "../reach/reach.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { gameOf } from "../snapshot/identity.ts";
 import type {
   AchievementsDocument,
   EnchantmentDocument,
+  LoreDocument,
   SpellDocument,
   WordDocument,
 } from "./document.ts";
@@ -30,10 +30,12 @@ export interface Published {
   readonly enchantments: readonly EnchantmentDocument[];
   /** Null as long as no written text tells of them. */
   readonly achievements: AchievementsDocument | null;
+  /** The same. */
+  readonly lore: LoreDocument | null;
 }
 
-export function publishSite(loaded: LoadedSnapshot, audience: Audience, plays: Plays): Published {
-  const items = publishItems(loaded, audience, plays);
+export function publishSite(loaded: LoadedSnapshot, plays: Plays): Published {
+  const items = publishItems(loaded, plays);
   const places = publishPlaces(items);
   const cast = publishCast(items, places);
   const factions = publishFactions(items, places, cast);
@@ -49,5 +51,6 @@ export function publishSite(loaded: LoadedSnapshot, audience: Audience, plays: P
     words: gameOf(loaded.snapshot.build) === "demo" ? [] : publishWords({ items, cast }),
     enchantments: publishEnchantments(items),
     achievements: null,
+    lore: null,
   };
 }

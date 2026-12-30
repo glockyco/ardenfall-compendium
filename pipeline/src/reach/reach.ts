@@ -1,7 +1,4 @@
 // Whether a player can have something, and how we know.
-import { type Gap, gapOf } from "./away.ts";
-
-export type Audience = "public" | "protected";
 
 /** What rules something out, with the row of the export that does it. */
 export interface Cut {
@@ -14,18 +11,15 @@ export type Reach =
   | { readonly kind: "reachable"; readonly proof: string }
   /** It is in the files, but every way to it is cut. */
   | { readonly kind: "unavailable"; readonly cut: Cut }
-  /** No complete way is known, and nothing rules one out. */
-  | { readonly kind: "unconfirmed"; readonly gap: Gap };
+  /** Something speaks against it and nothing rules it out. The gap is the whole sentence. */
+  | { readonly kind: "unconfirmed"; readonly gap: string };
 
 export const reachable = (proof: string): Reach => ({ kind: "reachable", proof });
 export const unavailable = (reason: string, by: string | null): Reach => ({
   kind: "unavailable",
   cut: { reason, by },
 });
-export const unconfirmed = (gap: Gap | string): Reach => ({
-  kind: "unconfirmed",
-  gap: gapOf(gap),
-});
+export const unconfirmed = (gap: string): Reach => ({ kind: "unconfirmed", gap });
 
 /** Reads a class. Leaving one out is an error of the types, so nobody can forget one. */
 export function byClass<T>(
@@ -33,7 +27,7 @@ export function byClass<T>(
   readers: {
     readonly reachable: (proof: string) => T;
     readonly unavailable: (cut: Cut) => T;
-    readonly unconfirmed: (gap: Gap) => T;
+    readonly unconfirmed: (gap: string) => T;
   },
 ): T {
   switch (reach.kind) {

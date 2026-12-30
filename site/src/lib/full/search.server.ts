@@ -7,7 +7,9 @@ import type {
 import { lostOf } from "./questlist.server.ts";
 import { achievements, listPath } from "./achievementlinks.server.ts";
 import { castUrl, lookOf } from "./cast.server.ts";
+import { CLOSED, closedPath } from "./closedplaces.server.ts";
 import {
+  closedPlaces,
   creation,
   creatures,
   factions,
@@ -383,17 +385,17 @@ export function searchIndex(): SearchIndex {
   if (!isDemo)
     for (const { name, others, meanings } of words)
       // Whoever looks for a place or a faction wants its page.
-      if (pageNamed(name) === undefined)
+      if (pageNamed(name) === undefined && !closedPlaces.some((place) => place.name === name))
         entries.push([wordUrl(name), name, at(kinds, "Word"), -1, meanings[0]!, [], others.join(" ")]); // prettier-ignore
-  entries.push([lorePath, "Lore", at(kinds, "List of questions"), -1, "", [], "story history background canon"]); // prettier-ignore
-  for (const [address, question] of questions) {
-    const { title, intro, exchanges, clues } = question;
-    const said = [
-      ...exchanges.flat().flatMap(({ name, quote }) => [name, quote]),
-      ...clues.map(({ text }) => text),
-    ];
-    entries.push([loreUrl(address), title, at(kinds, "Lore"), at(icons, viewOf(pictureFor(question))!), "", [], question.settings.search ?? "", toldIn(intro, ...said)]); // prettier-ignore
+  if (questions.size > 0)
+    entries.push([lorePath, "Lore", at(kinds, "List of questions"), -1, "", [], "story history background canon"]); // prettier-ignore
+  for (const question of questions.values()) {
+    const { address, title, intro, exchanges, search } = question;
+    const said = exchanges.flat().flatMap(({ person, book, quote, note }) => [(person ?? book)!.name, ...quote.map(({ text }) => text), ...note.map(({ text }) => text)]); // prettier-ignore
+    entries.push([loreUrl(address), title, at(kinds, "Lore"), at(icons, viewOf(pictureFor(question))!), "", [], search, toldIn(...intro.map(({ text }) => text), ...said)]); // prettier-ignore
   }
+  for (const { name } of closedPlaces)
+    entries.push([closedPath, name, at(kinds, "Place"), -1, CLOSED, []]);
   const lost = lostOf();
   const own = isDemo
     ? [early]

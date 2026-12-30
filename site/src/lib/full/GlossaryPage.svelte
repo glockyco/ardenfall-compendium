@@ -3,6 +3,7 @@
   import { game, titled } from "#lib/build.ts";
   import Face from "./Face.svelte";
   import type { Glossary } from "./glossary.server.ts";
+  import LoreNote from "./LoreNote.svelte";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
@@ -62,7 +63,7 @@
   {#each groups as { id, title, words } (id)}
     <Part {id} {title}>
       <dl class:views={words.some(({ scene }) => scene)}>
-        {#each words as { id: own, name, href, language, meaning, scene, emblem, quotes } (own)}
+        {#each words as { id: own, name, href, language, meaning, scene, emblem, quotes, lore } (own)}
           <div id={own} class:pictured={scene}>
             {#if scene}
               <img
@@ -90,6 +91,7 @@
                   </p>
                 </blockquote>
               {/each}
+              {#each lore as one (one.href)}<LoreNote {...one} />{/each}
             </dd>
           </div>
         {/each}

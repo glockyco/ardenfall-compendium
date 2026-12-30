@@ -24,7 +24,7 @@ export function gameOf({ productName }: Pick<Build, "productName">): Game {
  * computes it. A fingerprint tells an old build from the current one without naming a version of the closed
  * beta.
  */
-export const ACCEPTED_BUILD = "f0bdff6099a042b9cb202541ea8be8691944d0e954ce67a8a370f076c9a0952f";
+export const ACCEPTED_BUILD = "bbc1a698c27c72bf3abdc65a3dd5b4c66136e2e768f6f4ce94f6f3f4c195a0a6";
 
 export type ReleasedBuild = Omit<BuildIdentity, "compiledAgainstSha256">;
 

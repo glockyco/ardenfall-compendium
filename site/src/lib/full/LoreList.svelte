@@ -9,10 +9,10 @@
 
   /** The questions about the world, and the books that belong together. */
   const { data }: { data: ReturnType<typeof loreList> } = $props();
-  const { quote } = $derived(data);
+  const { post } = $derived(data);
 </script>
 
-<Head title={titled("Lore")} description={data.intro} path="/lore" />
+<Head title={titled("Lore")} description={data.description} path="/lore" />
 
 {#snippet above()}
   <div class="top">
@@ -20,20 +20,20 @@
       <Title name="Lore" />
     </div>
     <div class="quote">
-      <p>"{quote.quote}"</p>
-      <p class="by">{quote.by}, <a href={quote.href}>{quote.when}</a></p>
+      <p>"{post.quote}"</p>
+      <p class="by">{post.title}, <a href={post.href}>{post.site}, {post.date}</a></p>
     </div>
   </div>
 {/snippet}
 <Page {above}>
-  {#each data.groups as { title, cards } (title)}
-    <Part {title}><Cards items={cards} isLarge /></Part>
+  {#each data.groups as { id, title, cards } (id)}
+    <Part {id} {title}><Cards items={cards} isLarge /></Part>
   {/each}
   <Part title="Related books">
     <ul>
-      {#each data.books as { books, line } (books[0]!.href)}
+      {#each data.books as { books, text } (text)}
         <li>
-          <p>{line}</p>
+          <p>{text}</p>
           {#each books as { name, href, look } (href)}
             <a {href}>
               {#if look}

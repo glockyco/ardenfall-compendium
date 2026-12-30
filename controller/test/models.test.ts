@@ -10,7 +10,7 @@ import { cutOut, turned, writeCutout, type Glow, type Lift } from "../src/photos
 import { createdOf } from "../src/photos/from-snapshot";
 import { fileOf, modelProblems, seenFrom, turnOf, SETUP, type Subject } from "../src/photos/models";
 import { readModels, renderModels, type RenderOptions } from "../src/photos/render";
-import { deployedPlugin, FakeGame, refusal } from "./fake-game";
+import { deployedPlugin, FakeGame, FakeProcesses, refusal } from "./fake-game";
 
 const SIZE = 64;
 type Pixel = readonly [red: number, green: number, blue: number, alpha: number];
@@ -262,6 +262,8 @@ describe("a run over models", () => {
       client,
       {
         client,
+        maxMemory: 16_000,
+        processes: new FakeProcesses(client),
         url: "ws://127.0.0.1:1",
         outputBaseDir: folder,
         pluginsDir: plugin.pluginsDir,

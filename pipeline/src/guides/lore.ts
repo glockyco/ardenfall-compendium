@@ -1,134 +1,256 @@
-/** What the game has to say for a sentence to be true. */
-export interface LoreFact {
-  line: number;
-  /** Such as `talk 7755 #1` or `page items/some-book`. */
-  where: string;
-  value: string;
-}
-/** Someone or a book, with what they say. */
-export interface LoreVoice {
-  name: string;
-  href: string;
-  /** Who they are, in a few words. */
-  who: string;
-  quote: string;
-  /** The page of the quest or the place that leads to the line, when the page of the speaker leaves it out. */
-  during: string | null;
-  where: string;
-  line: number;
-}
-/** What the developers wrote about it outside the game. */
-export interface LorePost {
-  quote: string;
-  href: string;
-  title: string;
-  site: string;
-  date: string;
-}
-export interface LoreTexts {
-  /** One voice alone, or two that answer each other. */
-  exchanges: LoreVoice[][];
-  /** Sentences with their links as `[name](/address)`. */
-  clues: { text: string; line: number }[];
-  post: LorePost | null;
-}
-export interface LoreQuestion extends LoreTexts {
-  title: string;
-  intro: string;
-  settings: Record<string, string>;
-  /** What only a player who has done the quest should read, below a question that gives nothing away. */
-  spoilers: (LoreTexts & { title: string; quest: string })[];
-  next: string[];
-  facts: LoreFact[];
-  /** `none of people/x: fog|mist`: nobody there says one of these words. */
-  silences: { line: number; page: string; except: string[]; words: string }[];
+import type {
+  CastLink,
+  Link,
+  LoreAnswersDocument,
+  LoreDocument,
+  LorePiece,
+  LoreQuestionDocument,
+  LoreVoiceDocument,
+  PersonDocument,
+} from "../publish/document.ts";
+import type { Published } from "../publish/site.ts";
+import { slug } from "../publish/text.ts";
+import type { CheckedGuides } from "./check.ts";
+import { holds, plain } from "./facts.ts";
+import {
+  type LoreAnswers,
+  type LoreQuestionText,
+  type LoreSentence,
+  type LoreVoiceText,
+  parseLore,
+  parseLoreList,
+  quotePartsOf,
+  spokenIn,
+} from "./lore-text.ts";
+import { LIST } from "./lists.ts";
+import { GuideError } from "./parse.ts";
+import type { GuideSources } from "./sources.ts";
+
+/**
+ * Compares every quotation and every sentence about the lore with the export. A line that changed, or that somebody
+ * else says, stops the publication, because a page would put words into the mouth of the wrong person.
+ */
+export function checkLore(
+  texts: Readonly<Record<string, string>>,
+  site: Published,
+  sources: GuideSources,
+): Pick<CheckedGuides, "problems"> & { readonly lore: LoreDocument | null } {
+  const { [LIST]: list, ...files } = texts;
+  if (list === undefined && Object.keys(files).length === 0) return { lore: null, problems: [] };
+  const checker = new LoreChecker(site, sources, new Set(Object.keys(files).map(addressOf)));
+  const questions = Object.entries(files).flatMap(([file, text]) => checker.question(file, text));
+  const lore = checker.list(list, questions);
+  return { lore, problems: checker.problems };
 }
 
-const COMMENT = /<!--\s*(.*?)\s*-->/g;
-/** The headings that a page has besides those of its spoilers. */
-const CLUES = "Clues";
-const DEVELOPERS = "From the developers";
-const MORE = "More questions";
+const addressOf = (file: string) => file.replace(/\.md$/, "");
 
-const texts = (): LoreTexts => ({ exchanges: [], clues: [], post: null });
+class LoreChecker {
+  readonly problems: string[] = [];
+  readonly #people: ReadonlyMap<string, PersonDocument>;
+  readonly #books: ReadonlyMap<string, Link>;
 
-/** Reads a question of the lore, as `pipeline/guides-full/lore/*.md` holds it. */
-export function parseLore(file: string, text: string): LoreQuestion {
-  const found: LoreQuestion = { ...texts(), title: "", intro: "", settings: {}, spoilers: [], next: [], facts: [], silences: [] }; // prettier-ignore
-  let part: LoreTexts = found;
-  let heading = "";
-  let voice: LoreVoice | undefined;
-  let isApart = true;
-  for (const [index, raw] of text.split("\n").entries()) {
-    const line = index + 1;
-    const fail = (why: string): never => {
-      throw new Error(`${file}, line ${line}: ${why}`);
-    };
-    const notes = [...raw.matchAll(COMMENT)].map(([, note]) => note!);
-    const said = raw.replace(COMMENT, "").replace(/\s+/g, " ").trim();
-    const isQuote = said.startsWith("> ");
-    const sources: string[] = [];
-    let post: LorePost | null = null;
-    for (const note of notes) {
-      const [, kind = "", rest = ""] = /^(\w+)(?::? (.*))?$/.exec(note) ?? fail(`nobody knows what "${note}" is`); // prettier-ignore
-      const [, where, value] = /^(.+?): (.+)$/.exec(note) ?? [];
-      if (kind === "none") {
-        const [, page = "", words = ""] = /^of (\S+(?: except [\w, -]+)?): (.+)$/.exec(rest) ?? fail("needs a page and words"); // prettier-ignore
-        const [at = "", others = ""] = page.split(" except ");
-        found.silences.push({ line, page: at, except: others.split(", ").filter(Boolean), words });
-      } else if (kind === "talk" || kind === "page" || kind === "word") {
-        if (isQuote) sources.push(note);
-        else if (where && value) found.facts.push({ line, where, value });
-        else fail(`${note} names no words to look for`);
-      } else if (kind === "after") {
-        if (![CLUES, DEVELOPERS, MORE, ""].includes(heading)) found.spoilers.at(-1)!.quest = rest;
-        else fail("only spoilers come after a quest");
-      } else if (kind === "during" && voice) voice.during = rest;
-      else if (kind === "post") {
-        const [href = "", title = "", site = "", date = ""] = rest.split(" | ");
-        if (!date) fail("a post needs its address, its title, its site and its date");
-        post = { quote: said.slice(2), href, title, site, date };
-      } else if (!said && !heading && !voice) found.settings[kind] = rest;
-      else fail(`${kind} has no place here`);
-    }
-    if (said === "") continue;
-    if (post) part.post = post;
-    else if (said.startsWith("# ")) found.title = said.slice(2);
-    else if (said.startsWith("## ")) {
-      heading = said.slice(3);
-      voice = undefined;
-      isApart = true;
-      if (![CLUES, DEVELOPERS, MORE].includes(heading)) found.spoilers.push({ ...texts(), title: heading, quest: "" }); // prettier-ignore
-      part = found.spoilers.at(-1) ?? found;
-    } else if (said === "---") isApart = true;
-    else if (said.startsWith("### ")) {
-      const [, name = "", href = ""] = /^### \[([^\]]+)\]\((\S+)\)$/.exec(said) ?? fail("a voice is a link to its page"); // prettier-ignore
-      voice = { name, href, who: "", quote: "", during: null, where: "", line };
-      if (isApart) part.exchanges.push([]);
-      isApart = false;
-      if (part.exchanges.at(-1)!.push(voice) > 2) fail("only two can answer each other");
-    } else if (isQuote) {
-      const speaker = voice ?? fail("a quotation needs its speaker");
-      if (sources.length !== 1) fail("a quotation has one source");
-      // Prettier writes what someone does while they speak between underscores, and the game between asterisks.
-      speaker.quote = said.slice(2).replace(/_([^_]+)_/g, "*$1*");
-      [speaker.where, speaker.line] = [sources[0]!, line];
-    } else if (said.startsWith("- ")) {
-      if (heading === MORE) found.next.push(said.slice(2));
-      else part.clues.push({ text: said.slice(2), line });
-    } else if (voice) voice.who = said;
-    else if (heading === "") found.intro = [found.intro, said].filter(Boolean).join(" ");
-    else fail("this line belongs to nothing");
+  constructor(
+    private readonly site: Published,
+    private readonly sources: GuideSources,
+    private readonly known: ReadonlySet<string>,
+  ) {
+    this.#people = new Map(site.cast.people.map((one) => [`/people/${one.address}`, one]));
+    this.#books = new Map(site.items.documents.map(({ name, address }) => [`/items/${address}`, { name, address }])); // prettier-ignore
   }
-  for (const { name, quote, who, line } of voicesOf(found))
-    if (!quote || !who) throw new Error(`${file}, line ${line}: ${name} needs a line about them and a quotation`); // prettier-ignore
-  for (const { title, quest } of found.spoilers)
-    if (!quest) throw new Error(`${file}: "${title}" doesn't say after which quest`);
-  return found;
+
+  #try<T>(at: string, line: number, read: () => T): T | undefined {
+    try {
+      return read();
+    } catch (error) {
+      const words = error instanceof Error ? error.message : String(error);
+      this.problems.push(error instanceof GuideError ? words : `${at}, line ${line}: ${words}`);
+      return undefined;
+    }
+  }
+
+  question(file: string, text: string): LoreQuestionDocument[] {
+    const at = `lore/${file}`;
+    const read = this.#try(at, 1, () => parseLore(at, text));
+    if (read === undefined) return [];
+    this.#facts(at, read);
+    const { title, settings, next } = read;
+    const pages = (settings.get("shown") ?? "").split(", ").filter((page) => page !== "");
+    for (const page of pages) this.#page(at, 1, `/${page}`);
+    for (const one of next) this.#question(at, one);
+    const spoilers = read.spoilers.map((one) => {
+      this.#try(at, one.line, () => {
+        if (!this.site.quests.documents.some(({ name }) => name === one.quest))
+          throw new Error(`there is no page of the quest "${one.quest}"`);
+      });
+      return { title: one.title, quest: one.quest, ...this.#answers(at, one) };
+    });
+    const intro = this.#pieces(at, read.intro);
+    const [[first]] = read.exchanges as [[LoreVoiceText]];
+    return [
+      {
+        address: addressOf(file),
+        title,
+        intro,
+        description:
+          settings.get("description") ??
+          (intro.map(({ text }) => text).join("") ||
+            `${first.name}: "${quotePartsOf(first.quote)
+              .map(({ text }) => text)
+              .join("")}"`),
+        search: settings.get("search") ?? "",
+        picture: settings.get("picture")!,
+        pages: pages.map((page) => `/${page}`),
+        ...this.#answers(at, read),
+        spoilers,
+        next: next.map((one) => one.text),
+      },
+    ];
+  }
+
+  #answers(at: string, { exchanges, post }: LoreAnswers): LoreAnswersDocument {
+    return {
+      exchanges: exchanges.map((voices) => voices.flatMap((voice) => this.#voice(at, voice) ?? [])),
+      post,
+    };
+  }
+
+  #voice(at: string, voice: LoreVoiceText): LoreVoiceDocument | undefined {
+    const { line, name, href, who, quote, note, during } = voice;
+    const person = this.#people.get(href);
+    const book = this.#books.get(href);
+    if ((person ?? book)?.name !== name) {
+      this.problems.push(`${at}, line ${line}: "${name}" is no name of ${href}`);
+      return undefined;
+    }
+    this.#try(at, line, () => {
+      if (!this.#isSaid(voice.where, spokenIn(quote)))
+        throw new Error(`${name} doesn't say this in ${voice.where}: ${quote}`);
+      if (person !== undefined) this.#ownWords(person, voice);
+    });
+    if (during !== null) this.#page(at, line, `/${during}`);
+    const link: CastLink | null = person === undefined ? null : { kind: "person", name, address: person.address }; // prettier-ignore
+    return {
+      person: link,
+      book: book ?? null,
+      who: this.#pieces(at, [who!]),
+      quote: quotePartsOf(quote),
+      note: note === null ? [] : this.#pieces(at, [note]),
+      answer: person === undefined ? null : answerOf(person, quote),
+    };
+  }
+
+  /** The words belong to the person, and not to somebody else with a conversation of their own. */
+  #ownWords(person: PersonDocument, { name, where, quote, during }: LoreVoiceText): void {
+    const speakers = this.sources.speakersOf(where);
+    if (!speakers.includes(name))
+      throw new Error(`${speakers.join(" and ") || "nobody"} says ${where}, not ${name}`);
+    const all = plain(textsIn(person.talks).join(" "));
+    const isThere = sentencesOf(quote).every((sentence) => all.includes(sentence));
+    if (!isThere && during === null)
+      throw new Error(`the page of ${name} doesn't hold these words, so say with \`during\` where they are heard: ${quote}`); // prettier-ignore
+  }
+
+  /** The parts of a shortened quotation in their order. Several nodes of one conversation can hold them. */
+  #isSaid(where: string, parts: readonly string[]): boolean {
+    const [, start, numbers = ""] = /^(talk \S+)((?: #\d+)+)$/.exec(where) ?? [];
+    const spots = start === undefined ? [where] : numbers.trim().split(" ").map((number) => `${start} ${number}`); // prettier-ignore
+    const text = plain(spots.flatMap((spot) => this.sources.at(spot, "")).join(" "));
+    let from = 0;
+    for (const part of parts.map(plain)) {
+      const found = text.indexOf(part, from);
+      if (found < 0 || !holds(text.slice(found), part)) return false;
+      from = found + part.length;
+    }
+    return true;
+  }
+
+  #facts(at: string, { facts }: LoreQuestionText): void {
+    for (const { line, where, value } of facts)
+      this.#try(at, line, () => {
+        if (!this.#isSaid(where, spokenIn(value)))
+          throw new Error(`expected ${value} in ${where}, which says something else`);
+      });
+  }
+
+  #page(at: string, line: number, href: string): void {
+    this.#try(at, line, () => {
+      const [, word] = /^\/words(?:#word-(.+))?$/.exec(href) ?? [];
+      if (word !== undefined) {
+        if (!this.site.words.some(({ name }) => slug(name) === word)) throw new Error(`there is no word ${href}`); // prettier-ignore
+      } else this.sources.at(`page ${href.slice(1)}`, "");
+    });
+  }
+
+  #question(at: string, { line, text }: LoreSentence): void {
+    if (!this.known.has(text)) this.problems.push(`${at}, line ${line}: there is no question ${text}`); // prettier-ignore
+  }
+
+  /** The links of a sentence, which stand in it as `[name](/address)`. */
+  #pieces(at: string, sentences: readonly LoreSentence[]): LorePiece[] {
+    return sentences.flatMap(({ line, text }, index) =>
+      `${index > 0 ? " " : ""}${text}`
+        .split(/(\[[^\]]+\]\([^)]+\))/)
+        .filter((part) => part !== "")
+        .map((part) => {
+          const [, name, href] = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part) ?? [];
+          if (name === undefined || href === undefined) return { text: part, href: null };
+          this.#page(at, line, href);
+          return { text: name, href };
+        }),
+    );
+  }
+
+  list(text: string | undefined, questions: readonly LoreQuestionDocument[]): LoreDocument | null {
+    const at = `lore/${LIST}`;
+    const read = this.#try(at, 1, () => {
+      if (text === undefined) throw new Error("the page of the lore has no list");
+      return parseLoreList(at, text);
+    });
+    if (read === undefined) return null;
+    const { description, post, groups } = read;
+    const listed = groups.flatMap((group) => group.questions);
+    for (const one of listed) this.#question(at, one);
+    for (const address of this.known) {
+      const times = listed.filter((one) => one.text === address).length;
+      if (times !== 1) this.problems.push(`${at}: the question ${address} stands there ${times} times`); // prettier-ignore
+    }
+    const books = read.books.map(({ line, addresses, text: about }) => ({
+      text: about,
+      books: addresses.flatMap((address) => {
+        const book = this.#books.get(`/items/${address}`);
+        if (book === undefined) this.problems.push(`${at}, line ${line}: there is no page items/${address}`); // prettier-ignore
+        return book ?? [];
+      }),
+    }));
+    return {
+      description,
+      post,
+      groups: groups.map(({ title, questions: own }) => ({ title, questions: own.map((one) => one.text) })), // prettier-ignore
+      books,
+      questions: [...questions],
+    };
+  }
 }
 
-export const voicesOf = ({ exchanges, spoilers }: LoreQuestion): LoreVoice[] =>
-  [...exchanges, ...spoilers.flatMap((one) => one.exchanges)].flat();
-/** The words of the game in a quotation, without what explains a word between brackets, in the order in which they stand. */
-export const partsOf = (quote: string): string[] =>
-  quote.split("[...]").map((part) => part.replace(/ ?\[[^\]]+\]/g, ""));
+const textsIn = (value: unknown): string[] =>
+  typeof value === "string" ? [value] : typeof value === "object" && value !== null ? Object.values(value).flatMap(textsIn) : []; // prettier-ignore
+/** The sentences of a quotation, because a page shows the paragraphs and what someone does apart from each other. */
+const sentencesOf = (quote: string): string[] =>
+  spokenIn(quote)
+    .flatMap((part) => part.split(/(?<=[.!?]) |\*[^*]*\*/))
+    .map(plain)
+    .filter((sentence) => sentence !== "");
+
+/** The question on the page of the person under which most of the quotation stands. */
+function answerOf({ talks }: PersonDocument, quote: string): LoreVoiceDocument["answer"] {
+  const sentences = sentencesOf(quote);
+  const all = talks.flatMap(({ topics }, talk) =>
+    topics.map(({ asks, beats }) => {
+      const text = plain(textsIn(beats).join(" "));
+      return { talk, ask: asks[0]!.text, held: sentences.filter((one) => text.includes(one)).length }; // prettier-ignore
+    }),
+  );
+  const [best] = all.toSorted((a, b) => b.held - a.held);
+  return best === undefined || best.held === 0 ? null : { talk: best.talk, ask: best.ask };
+}

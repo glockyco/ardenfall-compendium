@@ -3,19 +3,11 @@ import { isDeepStrictEqual } from "node:util";
 import { join, resolve } from "node:path";
 import { gameOf, type BuildIdentity, type Game } from "../../../pipeline/src/snapshot/identity";
 import { ControlCommandError } from "../control-types";
-import {
-  attempt,
-  gameFolder,
-  openSession,
-  quit,
-  SHARED_COMMANDS,
-  type SessionOptions,
-} from "../export-orchestrator";
-import { waitForGame } from "../game-session";
-import { JobRunner } from "../jobs";
+import type { JobRunner } from "../jobs";
+import { gameFolder, type GameSession, type SessionOptions, withGame } from "../session";
 import { requireNumber, requireString } from "../values";
 import { measureLight, problems, type Taken } from "./judge";
-import { gameFootprint, type Footprint } from "./memory";
+import { gameFootprint } from "./memory";
 import { readRecord, RECORD, sha256, writeRecord, type PhotoRecord, type Picture } from "./record";
 import { drawSheets } from "./sheet";
 import type { Shot } from "./shot-list";
@@ -31,7 +23,6 @@ export interface PhotoOptions extends SessionOptions {
    * rest needs a new start of the game.
    */
   stopAbove?: number;
-  measure?: () => Promise<Footprint>;
 }
 
 interface PhotoRun {
@@ -47,100 +38,99 @@ interface PhotoRun {
 }
 
 /** Takes the shots in a new game and judges each picture. A shot that fails doesn't stop the others. */
-export async function takePhotos(options: PhotoOptions): Promise<PhotoRun> {
-  const log = options.log ?? (() => undefined);
-  const { client, shots } = options;
-  await openSession(
+export function takePhotos(options: PhotoOptions): Promise<PhotoRun> {
+  return withGame(
     options,
-    [...SHARED_COMMANDS, ["photos.enter", "job"], ["photos.take", "job"]],
-    log,
+    [
+      ["photos.enter", "job"],
+      ["photos.take", "job"],
+    ],
+    (session) => runShots(options, session),
   );
-  const jobs = new JobRunner(client, log, options.jobStallMs);
-  try {
-    const build = await waitForGame(client, options);
-    const game = gameOf(build);
-    if (game !== options.game)
-      throw new Error(`The list is for the game "${options.game}", but "${game}" runs.`);
-    log({ phase: "menu", status: "ready", game });
-    let peak = 0;
-    const measure = async (after: string) => {
-      const footprint = await (options.measure ?? gameFootprint)();
-      peak = Math.max(peak, footprint.peak);
-      log({ phase: "memory", status: "measured", after, ...footprint });
-      return footprint.total;
-    };
+}
 
-    const folder = join(resolve(options.outputBaseDir), "photos", game, options.run);
-    await mkdir(folder, { recursive: true });
-    const record = await openRecord(folder, game, build);
-    const failedBefore = (shot: Shot) =>
-      record.pictures.some((entry) => "failure" in entry && isDeepStrictEqual(entry.shot, shot));
-    // One that failed before comes last, or it could use up each new start of the game.
-    const left = shots
-      .filter((shot) => !isDone(record, shot))
-      .toSorted((one, other) => Number(failedBefore(one)) - Number(failedBefore(other)));
-    await measure("menu");
-    let current = "";
-    let moved = false;
+async function runShots(
+  options: PhotoOptions,
+  { build, jobs, log, takeOver }: GameSession,
+): Promise<PhotoRun> {
+  takeOver();
+  const { shots } = options;
+  const game = gameOf(build);
+  if (game !== options.game)
+    throw new Error(`The list is for the game "${options.game}", but "${game}" runs.`);
+  let peak = 0;
+  const measure = async (after: string) => {
+    const footprint = await (options.measure ?? gameFootprint)();
+    peak = Math.max(peak, footprint.peak);
+    log({ phase: "memory", status: "measured", after, ...footprint });
+    return footprint.total;
+  };
 
-    if (left.length > 0) {
-      const { output } = await jobs.run("photos.enter", {});
-      log({ phase: "photos.enter", status: "completed", ...output });
-      await measure("world");
-      const start = requireString(output.map, "photos.enter map");
-      // The game draws wrong light after it has come back from another map, so each start leaves its first map
-      // once at most.
-      left.sort((one, other) => Number(one.map !== start) - Number(other.map !== start));
-      current = start;
-    }
-    while (left.length > 0) {
-      if (left[0]!.map !== current && moved) break;
-      moved ||= left[0]!.map !== current;
-      current = left[0]!.map;
-      const shot = left.shift()!;
-      const taken = await take(jobs, folder, shot);
-      const footprint = await measure(shot.name);
-      const entry = "failure" in taken ? taken : { ...taken, footprint };
-      record.pictures = [...record.pictures.filter((old) => old.shot.name !== shot.name), entry];
-      await writeRecord(folder, RECORD, record);
-      log({
-        phase: "photos.take",
-        name: shot.name,
-        ...("failure" in entry
-          ? { status: "failed", error: entry.failure }
-          : {
-              status: "completed",
-              problems: entry.problems,
-              ms: entry.taken.milliseconds,
-              memory: entry.taken.memory,
-            }),
-      });
-      if (options.stopAbove !== undefined && footprint > options.stopAbove) break;
-    }
+  const folder = join(resolve(options.outputBaseDir), "photos", game, options.run);
+  await mkdir(folder, { recursive: true });
+  const record = await openRecord(folder, game, build);
+  const failedBefore = (shot: Shot) =>
+    record.pictures.some((entry) => "failure" in entry && isDeepStrictEqual(entry.shot, shot));
+  // One that failed before comes last, or it could use up each new start of the game.
+  const left = shots
+    .filter((shot) => !isDone(record, shot))
+    .toSorted((one, other) => Number(failedBefore(one)) - Number(failedBefore(other)));
+  await measure("menu");
+  let current = "";
+  let moved = false;
 
-    const entries = shots.flatMap((shot) =>
-      record.pictures.filter((entry) => entry.shot.name === shot.name),
-    );
-    const pictures = entries.flatMap((entry) => ("failure" in entry ? [] : [entry]));
-    const good = pictures.filter((picture) => picture.problems.length === 0).length;
-    return {
-      folder,
-      good,
-      withProblems: pictures.length - good,
-      failed: entries.length - pictures.length,
-      left: left.filter((shot) => !failedBefore(shot)).length,
-      peak,
-      sheets: await drawSheets(
-        folder,
-        pictures.map(({ shot, file, problems }) => ({ name: shot.name, file, problems })),
-      ),
-    };
-  } catch (error) {
-    await attempt("photos cancel", log, () => jobs.cancelActive());
-    throw error;
-  } finally {
-    if (options.noQuit !== true) await quit(client, log);
+  if (left.length > 0) {
+    const { output } = await jobs.run("photos.enter", {});
+    log({ phase: "photos.enter", status: "completed", ...output });
+    await measure("world");
+    const start = requireString(output.map, "photos.enter map");
+    // The game draws wrong light after it has come back from another map, so each start leaves its first map
+    // once at most.
+    left.sort((one, other) => Number(one.map !== start) - Number(other.map !== start));
+    current = start;
   }
+  while (left.length > 0) {
+    if (left[0]!.map !== current && moved) break;
+    moved ||= left[0]!.map !== current;
+    current = left[0]!.map;
+    const shot = left.shift()!;
+    const taken = await take(jobs, folder, shot);
+    const footprint = await measure(shot.name);
+    const entry = "failure" in taken ? taken : { ...taken, footprint };
+    record.pictures = [...record.pictures.filter((old) => old.shot.name !== shot.name), entry];
+    await writeRecord(folder, RECORD, record);
+    log({
+      phase: "photos.take",
+      name: shot.name,
+      ...("failure" in entry
+        ? { status: "failed", error: entry.failure }
+        : {
+            status: "completed",
+            problems: entry.problems,
+            ms: entry.taken.milliseconds,
+            memory: entry.taken.memory,
+          }),
+    });
+    if (options.stopAbove !== undefined && footprint > options.stopAbove) break;
+  }
+
+  const entries = shots.flatMap((shot) =>
+    record.pictures.filter((entry) => entry.shot.name === shot.name),
+  );
+  const pictures = entries.flatMap((entry) => ("failure" in entry ? [] : [entry]));
+  const good = pictures.filter((picture) => picture.problems.length === 0).length;
+  return {
+    folder,
+    good,
+    withProblems: pictures.length - good,
+    failed: entries.length - pictures.length,
+    left: left.filter((shot) => !failedBefore(shot)).length,
+    peak,
+    sheets: await drawSheets(
+      folder,
+      pictures.map(({ shot, file, problems }) => ({ name: shot.name, file, problems })),
+    ),
+  };
 }
 
 async function take(

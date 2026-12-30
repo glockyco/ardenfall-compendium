@@ -1,6 +1,6 @@
 # Is the Watchful Eye alive?
 
-<!-- picture: places/tsubaki-hold-of-administrative-enforcement -->
+<!-- picture: places/tsubaki-hold-of-administrative-enforcement, words#word-tsukasa -->
 <!-- search: orb sphere machine spirit tsukasa hold -->
 <!-- shown: places/tsubaki-hold-of-administrative-enforcement -->
 

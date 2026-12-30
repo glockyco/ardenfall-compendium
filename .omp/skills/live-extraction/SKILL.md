@@ -12,17 +12,21 @@ Ask before you install, deploy, start the game or run a probe that changes its s
 1. Fill in `.env` from [`.env.example`](../../../.env.example). Give `ARDENFALL_SNAPSHOT_OUT` a path on the host. A path such as `C:\...` puts the snapshots into the Wine prefix.
 2. Run `bun run bepinex:install` once per game installation. In a CrossOver bottle it also sets the `winhttp` override. Without that override the game starts normally and loads no plugins.
 3. Run `bun run hotrepl:setup` to build and deploy the mod. Repeat it after each change to the mod, then restart the game. An export refuses a game whose loaded plugin differs from the deployed file.
-4. Start Steam in the bottle and run `bun run hotrepl:launch`. It starts the game in batch mode, without a window, and returns when the main menu is ready. Never start the game through Steam for an export, because it then opens fullscreen over whatever the person is doing and can take over the `HOTREPL_PORT` of another game.
-5. Run `bun run hotrepl:export` and leave the game in its main menu. The export loads no save. It reads the game, goes through every cell scene, publishes the snapshot under `snapshots/` in the output folder, checks it against the contract and quits the game. `--no-quit` leaves the game running for another export.
-6. Read the printed phases and what the snapshot reports as unread or unresolved. [`export-orchestrator.ts`](../../../controller/src/export-orchestrator.ts) holds the steps and time limits. [`game-pictures`](../game-pictures/SKILL.md#capture-the-map) explains `bun run hotrepl:capture`, which draws a map from above.
-7. Run `bun run snapshot:check <snapshot folder> --previous <last accepted folder>`, or `--first` when none is accepted yet. [`snapshot-update`](../snapshot-update/SKILL.md#judge-a-snapshot) explains what to do with a finding.
-8. Run `bun run hotrepl:remove` when you need no further export. It takes the mod and HotRepl out of the game again, so that a normal start doesn't load them.
+4. Run `bun run game:keep`. Steam deletes a version when it installs the next one, and the copy in `games/` of the output folder keeps its files. The command says how large the copy is, leaves out BepInEx, and refuses when the disk would get too full. `--measure` only names the numbers.
+5. Start Steam in the bottle and run `bun run hotrepl:launch`. It starts the game in batch mode, without a window, and returns when the main menu is ready. Never start the game through Steam for an export, because it then opens fullscreen over whatever the person is doing and can take over the `HOTREPL_PORT` of another game.
+6. Run `bun run hotrepl:export` and leave the game in its main menu. The export loads no save. It reads the game, goes through every cell scene, publishes the snapshot under `snapshots/` in the output folder, checks it against the contract and quits the game. `--no-quit` leaves the game running for another export. Ctrl+C ends the export and closes the game. Above 16 GB of memory it closes the game too, and `--max-memory <GB>` sets another limit.
+7. Read the printed phases and what the snapshot reports as unread or unresolved. [`export-orchestrator.ts`](../../../controller/src/export-orchestrator.ts) holds the steps and time limits. [`game-pictures`](../game-pictures/SKILL.md#capture-the-map) explains `bun run hotrepl:capture`, which draws a map from above.
+8. Run `bun run snapshot:check <snapshot folder> --previous <last accepted folder>`, or `--first` when none is accepted yet. [`snapshot-update`](../snapshot-update/SKILL.md#judge-a-snapshot) explains what to do with a finding.
+9. Run `bun run hotrepl:remove` when you need no further export. It takes the mod and HotRepl out of the game again, so that a normal start doesn't load them.
 
 An export made before a change to the extraction code says nothing about the changed code. Export again.
 
 When it fails:
 
 - `unfinishedExport`: the controller or the game went away during the last export. Add `--resume` to go on with the steps that are missing, or `--discard-unfinished` to start over. Only the same game and mod can resume. The same goes for a snapshot whose folder ends in `-without-crossings`: the test of the crossings failed, and `--resume` repeats only that.
+- "The connection to the game is lost", "Stopped by" or a message about memory: the game is closed, and the finished steps are on disk. Start the game again and add `--resume`. The same commands for pictures go on with `--into <folder name>`.
+- `otherMods`: other mods are active, and the message names them. Turn them off in the game's own menu or take them out of `BepInEx/plugins/`, then restart the game.
+- `unknownEffects`: a spell or an enchantment has an effect of a class that the mod can't read. Read the class in `mod/src/Reading/Items/SpellActions.cs`.
 - `untouchedWorld`: this session has loaded a world, and the game keeps its records after it returns to the menu. Restart the game.
 - "is not the accepted build": the game was updated, or the wrong one runs. After an intended update, copy the assemblies, rebuild the mod and set the fingerprint that the message prints in [`identity.ts`](../../../pipeline/src/snapshot/identity.ts).
 - The snapshot breaks the contract: it was moved to `rejected/` in the output folder, and the message names the rows.

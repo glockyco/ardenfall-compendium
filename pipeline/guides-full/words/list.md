@@ -12,12 +12,12 @@
   - **Viasha** Viasha! The Ori's burning bright again - and so is my flyer! Ha! <!-- page people/flyer-mochihiro: Flyer Mochihiro --> <!-- talk 0d14e1d5 #28: Viasha! The Ori's burning bright again - and so is my flyer! Ha! -->
   - **Ameki** Greetings, Ameki. <!-- page people/teabrewer-meiji: Teabrewer Meiji --> <!-- talk d79119d5 #4: Greetings, Ameki. -->
 - **Insults**
-  - **Iramata** Or perhaps a Iramata looking for trouble? <!-- page people/hutsa: Hutsa --> <!-- talk 3bdfe136 #22: Or perhaps a Iramata looking for trouble? -->
+  - **Iramata** Or perhaps a Iramata looking for trouble? <!-- page people/hutsa: Hutsa --> <!-- talk 295e69c3 #19: Or perhaps a Iramata looking for trouble? -->
   - **Sazzi** I'd hurry on back to the desert if I were you, Sazzi. <!-- page people/shojiro-nasuke: Shojiro Nasuke --> <!-- talk a0b0e26d #16: I'd hurry on back to the desert if I were you, Sazzi. -->
   - **Sky-worshippers** Sky-worshippers and dwarves, the lot of them. <!-- page people/ein-yoshihaida: Ein Yoshihaida --> <!-- talk 17f452ad #38: Sky-worshippers and dwarves, the lot of them. -->
   - **Gunka** I can't get this disgusting Gunka out of my mouth. <!-- page people/hutsa: Hutsa --> <!-- talk 295e69c3 #14: I can't get this disgusting Gunka out of my mouth. -->
 - **Numbers and measures**
-  - **Sare** I must have flown Sare or Aio Nujatski! <!-- page people/hutsa: Hutsa --> <!-- talk 3bdfe136 #14: I must have flown Sare or Aio Nujatski! -->
+  - **Sare**
   - **Aio**
   - **Nujatski**
   - **Diyuul** A bed costs 50 Diyuul. <!-- page people/yurtkeeper-nori: Yurtkeeper Nori --> <!-- talk a52449df #65: A bed costs 50 Diyuul. -->

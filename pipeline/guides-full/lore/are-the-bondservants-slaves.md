@@ -18,6 +18,8 @@ Owner of the [Hakiya Wazumo Plantation](/places/hakiya-wazumo-plantation) <!-- t
 
 > These bone charmer slaves can be purchased for a handful of coin and all I need to provide them with is shelter and enough food to keep them from collapsing. [...] Besides, by teaching them to do honest work, we lift these savages from barbarism. <!-- talk d19edbb5 #24 -->
 
+He used to employ skilled workers, until he could no longer pay what they asked for. <!-- talk d19edbb5 #24: We used to have skilled workers on our plantation [...] they demanded an adjustment of their wages which I simply wasn't able to pay -->
+
 ---
 
 ### [Bondservant Piya](/people/bondservant-piya)
@@ -39,10 +41,6 @@ Does the same work beside her <!-- talk 6967d5b5 #4: I care for my master's Wazu
 Old man, one of the masters of the tradition <!-- talk 46b774f9 #23: he is one of the masters -->
 
 > This old one is not here by choice. Heavy are the chains that bind the people of this one to this land. But if this is the price of keeping the way of the ancestors, it is worth every year. <!-- talk db77ffd3 #26 -->
-
-## Clues
-
-- [Kioko Nasuke](/people/kioko-nasuke) lets a Bone Charmer named [Buwanag](/people/buwanag) live on her farm and gives him a few coins for his work. <!-- talk 11fb56fe #19: He's a Bone Charmer, that much is certain [...] I give him a few coins for keeping the paddies -->
 
 ## More questions
 

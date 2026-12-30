@@ -22,19 +22,15 @@ Written after Lord Jigya's time <!-- page items/commentary-on-the-bone-charmers-
 
 ### [Bone Charmer](/people/bone-charmer)
 
-Carves in the [Yanaki Graveyard](/places/yanaki-graveyard) <!-- talk 53d20d33 #2: A graveyard of animals amidst the endless plains -->
+Carves in the [Yanaki Graveyard](/places/yanaki-graveyard) <!-- talk 53d20d33.1497 #2: A graveyard of animals amidst the endless plains -->
 
-> The sand-skins [the Sand Elves] that rule our people now have declared our practice illegal, a defilement of remains. We do not defile. We honor the dead with our rituals. By carving the bones, we imbue them with power. Through our carvings, the dead speak again. <!-- talk 53d20d33 #28 --> <!-- during: quests/restless-spirits -->
+> The sand-skins [the Sand Elves] that rule our people now have declared our practice illegal, a defilement of remains. We do not defile. We honor the dead with our rituals. By carving the bones, we imbue them with power. Through our carvings, the dead speak again. <!-- talk 53d20d33.1497 #28 --> <!-- during: quests/restless-spirits -->
 
 ### [Tsubaki Clerk Aratsa](/people/tsubaki-clerk-aratsa)
 
-Tax collector of the [Tsubaki](/factions/tsubaki-otsoboro), asked whether bone charms are illegal <!-- talk 3c53ea74 #1: make sure they understand their income is taxable under Tsubaki law -->
+Tax collector of the [Tsubaki](/factions/tsubaki-otsoboro), asked whether bone charms are illegal <!-- talk 3c53ea74.7869 #1: make sure they understand their income is taxable under Tsubaki law -->
 
-> Technically, yes. But that law was passed by House Arakasha, and is not part of Tsubaki law. While the Empire decided to adopt it for all of Aruden [Ardenfall], we are only concerned with enforcing Tsubaki regulations here. [...] They could be selling drugs for all I care [...] <!-- talk 3c53ea74 #28 --> <!-- during: quests/a-bone-to-pick -->
-
-## Clues
-
-- [Worm Warden Hakiya](/people/worm-warden-hakiya) replaced the paid craftsmen on his plantation with convicted Bone Charmers, who get only food and shelter. <!-- talk d19edbb5 #24: We used to have skilled workers on our plantation before Arakasha implemented the new policy for civilizing the bone charmers [...] all I need to provide them with is shelter and enough food to keep them from collapsing -->
+> Technically, yes. But that law was passed by House Arakasha, and is not part of Tsubaki law. While the Empire decided to adopt it for all of Aruden [Ardenfall], we are only concerned with enforcing Tsubaki regulations here. [...] They could be selling drugs for all I care [...] <!-- talk 3c53ea74.7869 #28 --> <!-- during: quests/a-bone-to-pick -->
 
 ## Why does Officer Ajashi give you a bone charm?
 

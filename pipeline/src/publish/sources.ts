@@ -39,6 +39,7 @@ import type {
 import { type FactReader, productsBySkill, worth } from "./facts.ts";
 import { byEffort } from "./easiest.ts";
 import { marksIn, together } from "./gate.ts";
+import { sharedConditions, sharedKey } from "./hints.ts";
 import { grouped } from "./numbers.ts";
 import { merchantsOf } from "./merchants.ts";
 import { type Step, type Story, stepsOf } from "./stories.ts";
@@ -656,7 +657,7 @@ function rowsOf(
   const groups = new Map<string, { place: Place | null; finds: Found[] }>();
   for (const find of finds) {
     const place = find.position === null ? null : world.place(find.position);
-    const key = JSON.stringify([
+    const key = sharedKey([
       find.kind,
       find.from,
       place?.name,
@@ -721,7 +722,7 @@ function row(place: Place | null, finds: readonly Found[], world: World, cast: C
     conditions: [
       ...first.doors,
       ...(taking ? [takeCondition(taking, owner, from && cast.called(from, page))] : []),
-      ...first.conditions,
+      ...sharedConditions(finds.map(({ conditions }) => conditions)),
     ],
     recipe: first.recipe ?? null,
   };

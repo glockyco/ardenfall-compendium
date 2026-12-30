@@ -8,6 +8,8 @@ namespace ArdenfallCompendium.Reading;
 
 internal sealed partial class SpellActions
 {
+    static partial void AddOwn() => OnlyNamed.Add(typeof(MarkRecallSpellEffect));
+
     /// <summary>The effects of spells that the released Demo lacks or works out in another way.</summary>
     private SpellAction Own(SpellEffect effect, SpellAction action, SpellData spell)
     {
@@ -50,7 +52,7 @@ internal sealed partial class SpellActions
                 };
 
             default:
-                return action;
+                return WithNameOnly(effect, action);
         }
     }
 
@@ -77,7 +79,7 @@ internal sealed partial class SpellActions
                 };
 
             default:
-                return action;
+                return WithNameOnly(effect, action);
         }
     }
 

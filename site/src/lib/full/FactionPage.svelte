@@ -6,6 +6,7 @@
   import Face from "./Face.svelte";
   import { linked } from "./links.ts";
   import ListRow from "./ListRow.svelte";
+  import LoreNotes from "./LoreNotes.svelte";
   import Members from "./Members.svelte";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
@@ -44,6 +45,7 @@
       <p class="by">Said by <Pieces pieces={data.about.by} />.</p>
     {/if}
   </Opening>
+  <LoreNotes notes={data.lore} />
 {/snippet}
 {#snippet effects()}
   {#if data.gains.length + data.merchants.length > 0}
@@ -83,7 +85,7 @@
 {/snippet}
 
 <Page
-  above={data.about.text.length > 0 ? top : undefined}
+  above={data.about.text.length + data.lore.length > 0 ? top : undefined}
   side={data.gains.length + data.merchants.length + data.losses.length > 0 ? effects : undefined}
   below={rest}
 >

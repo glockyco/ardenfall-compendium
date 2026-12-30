@@ -1,14 +1,10 @@
 <script lang="ts">
   import Face from "./Face.svelte";
-  import type { LoreLink } from "./lore.ts";
+  import { type LoreLink, saidBy } from "./lore.ts";
 
   /** The way from an answer to the others who answer the same question. */
   const { title, href, faces, more }: LoreLink = $props();
-  const names = $derived([
-    ...faces.map(({ name }) => name),
-    ...(more > 0 ? [more === 1 ? "another person" : `${more} others`] : []),
-  ]);
-  const who = $derived(names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0]); // prettier-ignore
+  const who = $derived(saidBy({ faces, more }));
 </script>
 
 <div class="note">
@@ -17,7 +13,7 @@
   </span>
   <p>
     <a {href}>{title}</a>
-    {#if who}<small>What {who} {names.length > 1 ? "say" : "says"}</small>{/if}
+    {#if who}<small>What {who}</small>{/if}
   </p>
 </div>
 
