@@ -84,13 +84,25 @@ const lookAround = ({ page, places }: Reward): Look =>
   (page && figureOf(page.kind, photosOf(page.kind, page.address).cutout)) ||
   places.flatMap(({ address }) => viewOf(photosOf("place", address).scene) ?? [])[0] ||
   "";
-/** What a character needs, and what it can be: `with Strength 5` and `as a female character`. */
 /** Some needs say who a player is, such as `a female character or Strength 6`, and the others what they have. */
 const wordNeed = (text: string, is: string, has: string) => {
   const [, who, rest] = /^(.* character)(?: or (.*))?$/.exec(text) ?? [];
   return who ? `${is}${who}${rest ? ` or ${has}${rest}` : ""}` : `${has}${text}`;
 };
-const byNeed = (text: string) => wordNeed(text, "as ", "with ");
+/** Each of several needs is enough: `with the Glue or Tin trait, as an Old Elf character or with Strength 5`. */
+function byNeeds(texts: readonly string[]): string {
+  const traits = texts.flatMap((text) => /^the (.+) trait$/.exec(text)?.[1] ?? []);
+  const others = texts
+    .filter((text) => !/^the .+ trait$/.test(text))
+    .map((text) => {
+      const [, standing, faction] = /^a reputation of (.+) with (.+)$/.exec(text) ?? [];
+      return standing ? `if your reputation with ${faction} is ${standing}` : wordNeed(text, "as ", "with "); // prettier-ignore
+    });
+  return and(
+    [...(traits.length > 0 ? [`with the ${and(traits, "or")} trait`] : []), ...others],
+    "or",
+  );
+}
 /** What a reply also asks for or takes instead, with links to the attributes, skills, traits and items in it. */
 const choicesIn = (said: string, needs: readonly RewardNeed[]): Piece[] =>
   linked(said, [
@@ -142,15 +154,7 @@ export function rowOf(reward: Reward): RewardRow {
         ]
       : []),
     ...(instead.length > 0
-      ? [
-          choicesIn(
-            `Also works ${and(
-              instead.map(({ text }) => byNeed(text)),
-              "or",
-            )}`,
-            instead,
-          ),
-        ]
+      ? [choicesIn(`Also works ${byNeeds(instead.map(({ text }) => text))}`, instead)]
       : []),
   ];
   return {

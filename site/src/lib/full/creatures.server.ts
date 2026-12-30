@@ -41,7 +41,7 @@ import type { Row } from "./rows.ts";
 import { stillOf } from "#lib/map/still.ts";
 import { ringOf } from "#lib/map/reach.ts";
 import { odds, secretIn, shareOf, thereOf, told } from "./sources.ts";
-import { beforePlace, and, capitalized, placesInText, span } from "./words.ts";
+import { beforePlace, and, capitalized, placesInText, spotName, span } from "./words.ts";
 import { conditionText } from "./named.server.ts";
 import { wayOf } from "./ways.server.ts";
 import { placePath } from "./placelinks.ts";
@@ -453,6 +453,8 @@ export function dropsAt({ drops, dropsAt: all }: CreatureDocument, place: PlaceL
 /** The same drops of several places once, with the places. */
 interface DropGroup {
   places: Piece[];
+  /** The name of each of them, as it stands within a sentence. */
+  names: string[];
   /** Whether only a single one lives there. */
   drops: Drop[];
 }
@@ -664,6 +666,7 @@ export function creatureAt(address: string) {
   const groups = Map.groupBy(sure.length > 0 ? sure : creature.places, ({ place }) => JSON.stringify(dropsAt(creature, place))); // prettier-ignore
   const drops = [...groups].map(([own, here]): DropGroup => ({
     places: linksTo(here),
+    names: [...new Set(here.map(({ place }) => spotName(placeTitle(place))))],
     drops: JSON.parse(own) as Drop[],
   }));
   const { cutout: figure, ...others } = photosOf("creature", address);
