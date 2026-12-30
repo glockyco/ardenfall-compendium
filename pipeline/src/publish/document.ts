@@ -1678,24 +1678,24 @@ export interface WordDocument {
   readonly quotes: readonly Quotation[];
 }
 
-/** Words of ours. Null for those without a link, which is the address of a page. */
-export interface LorePiece {
+/** Sentences of ours. The links stand in the text in their order. */
+export interface LoreText {
   readonly text: string;
-  readonly href: string | null;
+  readonly links: readonly { readonly text: string; readonly href: string }[];
 }
 /** What a person or a book says about a question. One of the two is null. */
 export interface LoreVoiceDocument {
   readonly person: CastLink | null;
   readonly book: Link | null;
   /** Who they are, in a few words. */
-  readonly who: readonly LorePiece[];
-  readonly quote: readonly {
-    readonly text: string;
-    /** Whether they say it, do it while they speak, or whether we explain a word there. */
-    readonly kind: "said" | "act" | "ours";
-  }[];
-  /** What a reader has to know besides. Empty for most. */
-  readonly note: readonly LorePiece[];
+  readonly who: LoreText;
+  /**
+   * `[...]` marks a cut, other words in brackets are ours, and what someone does while they speak stands between
+   * stars, as the game has it.
+   */
+  readonly quote: string;
+  /** What a reader has to know besides. */
+  readonly note: LoreText | null;
   /** The conversation on their page, by its number from 0, and the question that they answer with it. */
   readonly answer: { readonly talk: number; readonly ask: string } | null;
 }
@@ -1716,7 +1716,7 @@ export interface LoreAnswersDocument {
 export interface LoreQuestionDocument extends LoreAnswersDocument {
   readonly address: string;
   readonly title: string;
-  readonly intro: readonly LorePiece[];
+  readonly intro: LoreText | null;
   /** For search engines. */
   readonly description: string;
   /** What a player may type besides the words of the title. */

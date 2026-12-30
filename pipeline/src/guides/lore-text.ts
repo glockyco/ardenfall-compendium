@@ -21,7 +21,7 @@ export interface LoreVoiceText {
   readonly href: string;
   /** Who they are, in a few words. */
   who: LoreSentence | null;
-  /** `[...]` marks a cut, other words in brackets are ours, and what stands between underscores is what they do. */
+  /** `[...]` marks a cut, other words in brackets are ours, and what stands between stars is what they do. */
   quote: string;
   where: string;
   note: LoreSentence | null;
@@ -126,7 +126,7 @@ export function parseLore(file: string, text: string): LoreQuestionText {
       if (voice === null || voice.quote !== "") return fail("a quotation needs its own speaker");
       if (sources.length !== 1) fail("a quotation has one source");
       // Prettier writes what someone does while they speak between underscores, and the game between asterisks.
-      [voice.quote, voice.where] = [said.slice(2), sources[0]!];
+      [voice.quote, voice.where] = [said.slice(2).replace(/_([^_]+)_/g, "*$1*"), sources[0]!];
     } else if (heading === MORE && said.startsWith("- "))
       found.next.push({ line, text: said.slice(2) });
     else if (voice !== null && voice.quote === "" && voice.who === null)
@@ -149,21 +149,7 @@ export function parseLore(file: string, text: string): LoreQuestionText {
 export const voicesIn = ({ exchanges, spoilers }: LoreQuestionText): LoreVoiceText[] =>
   [...exchanges, ...spoilers.flatMap((one) => one.exchanges)].flat();
 
-/** A quotation with what isn't said in it: the words of ours between brackets, and what someone does. */
-export function quotePartsOf(
-  quote: string,
-): { readonly text: string; readonly kind: "said" | "act" | "ours" }[] {
-  // prettier-ignore
-  return quote
-    .split(/(_[^_]+_|\[[^\].]+\])/)
-    .filter((text) => text !== "")
-    .map((text) =>
-      /^_.+_$/.test(text)
-        ? { text: text.slice(1, -1), kind: "act" }
-        : { text, kind: /^\[[^\].]+\]$/.test(text) ? "ours" : "said" },
-    );
-}
-/** The words of the game in it, between its cuts, in their order. */
+/** The words of the game in a quotation, between its cuts, in their order. */
 export const spokenIn = (quote: string): string[] =>
   quote
     .split("[...]")

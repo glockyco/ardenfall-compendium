@@ -1,7 +1,7 @@
 import type {
   LoreAnswersDocument,
-  LorePiece,
   LoreQuestionDocument,
+  LoreText,
   LoreVoiceDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import { plain } from "../../../../pipeline/src/guides/facts.ts";
@@ -34,8 +34,25 @@ export function pictureFor({ picture }: LoreQuestionDocument): Photo {
   return scene;
 }
 
-const piecesOf = (pieces: readonly LorePiece[]): Piece[] =>
-  pieces.map(({ text, href }) => (href === null ? { text } : { text, href }));
+function piecesOf({ text, links }: LoreText): Piece[] {
+  const pieces: Piece[] = [];
+  let rest = text;
+  for (const link of links) {
+    const at = rest.indexOf(link.text);
+    pieces.push({ text: rest.slice(0, at) }, link);
+    rest = rest.slice(at + link.text.length);
+  }
+  return [...pieces, { text: rest }].filter((piece) => piece.text !== "");
+}
+/** A quotation, with what someone does while they speak and our own words apart from what they say. */
+const quoteOf = (quote: string): LoreVoiceView["quote"] =>
+  quote
+    .split(/(\*[^*]+\*|\[[^\].]+\])/)
+    .filter((part) => part !== "")
+    .map((part) => {
+      if (/^\*.+\*$/.test(part)) return { text: part.slice(1, -1), kind: "act" };
+      return { text: part, kind: /^\[[^\].]+\]$/.test(part) ? "ours" : "said" };
+    });
 const pageOf = ({ person, book }: LoreVoiceDocument): string =>
   person ? `/people/${person.address}` : `/items/${book!.address}`;
 
@@ -50,8 +67,8 @@ function voiceOf(voice: LoreVoiceDocument): LoreVoiceView {
     ...(figure ? { figure } : {}),
     isBook: book !== null,
     who: piecesOf(who),
-    quote,
-    notes: [...(note.length > 0 ? [piecesOf(note)] : []), ...(isLost ? [[{ text: LOST }]] : [])],
+    quote: quoteOf(quote),
+    notes: [...(note ? [piecesOf(note)] : []), ...(isLost ? [[{ text: LOST }]] : [])],
   };
 }
 /** Below a book that nobody has found. */
@@ -82,7 +99,7 @@ export function loreAt(address: string): LoreView {
     address,
     title,
     about: aboutOf(address),
-    intro: piecesOf(intro),
+    intro: intro ? piecesOf(intro) : [],
     description,
     picture: pictureFor(question),
     spoilers: spoilers.map((one) => ({
@@ -138,7 +155,7 @@ export function loreRead(address: string, pages: readonly string[]): Record<stri
   const found: Record<string, LoreLink> = {};
   for (const { question, voice, page } of voices) {
     if (page !== `/items/${address}`) continue;
-    const words = voice.quote.filter(({ kind }) => kind === "said").flatMap(({ text }) => text.split("[...]")).map((text) => text.trim()).find(Boolean)!; // prettier-ignore
+    const words = quoteOf(voice.quote).filter(({ kind }) => kind === "said").flatMap(({ text }) => text.split("[...]")).map((text) => text.trim()).find(Boolean)!; // prettier-ignore
     for (const [at, text] of pages.entries())
       for (const [number, one] of paragraphsOf(text).entries())
         if (plain(one).includes(plain(words))) found[`${at}-${number}`] = linkOf(question, page); // prettier-ignore

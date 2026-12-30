@@ -396,8 +396,8 @@ export function searchIndex(): SearchIndex {
     entries.push([lorePath, "Lore", at(kinds, "List of questions"), -1, "", [], "story history background canon"]); // prettier-ignore
   for (const question of questions.values()) {
     const { address, title, intro, exchanges, search } = question;
-    const said = exchanges.flat().flatMap(({ person, book, quote, note }) => [(person ?? book)!.name, ...quote.map(({ text }) => text), ...note.map(({ text }) => text)]); // prettier-ignore
-    entries.push([loreUrl(address), title, at(kinds, "Lore"), at(icons, viewOf(pictureFor(question))!), "", [], search, toldIn(...intro.map(({ text }) => text), ...said)]); // prettier-ignore
+    const said = exchanges.flat().flatMap(({ person, book, quote, note }) => [(person ?? book)!.name, quote, note?.text ?? ""]); // prettier-ignore
+    entries.push([loreUrl(address), title, at(kinds, "Lore"), at(icons, viewOf(pictureFor(question))!), "", [], search, toldIn(intro?.text ?? "", ...said)]); // prettier-ignore
   }
   for (const { name } of closedPlaces)
     entries.push([closedPath, name, at(kinds, "Place"), -1, CLOSED, []]);

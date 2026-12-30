@@ -3,8 +3,8 @@ import type {
   Link,
   LoreAnswersDocument,
   LoreDocument,
-  LorePiece,
   LoreQuestionDocument,
+  LoreText,
   LoreVoiceDocument,
   PersonDocument,
 } from "../publish/document.ts";
@@ -19,7 +19,6 @@ import {
   type LoreVoiceText,
   parseLore,
   parseLoreList,
-  quotePartsOf,
   spokenIn,
 } from "./lore-text.ts";
 import { LIST } from "./lists.ts";
@@ -88,7 +87,7 @@ class LoreChecker {
       });
       return { title: one.title, quest: one.quest, ...this.#answers(at, one) };
     });
-    const intro = this.#pieces(at, read.intro);
+    const intro = read.intro.length === 0 ? null : this.#text(at, read.intro);
     const [[first]] = read.exchanges as [[LoreVoiceText]];
     return [
       {
@@ -96,11 +95,7 @@ class LoreChecker {
         title,
         intro,
         description:
-          settings.get("description") ??
-          (intro.map(({ text }) => text).join("") ||
-            `${first.name}: "${quotePartsOf(first.quote)
-              .map(({ text }) => text)
-              .join("")}"`),
+          settings.get("description") ?? intro?.text ?? `${first.name}: "${first.quote}"`,
         search: settings.get("search") ?? "",
         picture: settings.get("picture")!,
         pages: pages.map((page) => `/${page}`),
@@ -136,9 +131,9 @@ class LoreChecker {
     return {
       person: link,
       book: book ?? null,
-      who: this.#pieces(at, [who!]),
-      quote: quotePartsOf(quote),
-      note: note === null ? [] : this.#pieces(at, [note]),
+      who: this.#text(at, [who!]),
+      quote,
+      note: note === null ? null : this.#text(at, [note]),
       answer: person === undefined ? null : answerOf(person, quote),
     };
   }
@@ -189,19 +184,16 @@ class LoreChecker {
     if (!this.known.has(text)) this.problems.push(`${at}, line ${line}: there is no question ${text}`); // prettier-ignore
   }
 
-  /** The links of a sentence, which stand in it as `[name](/address)`. */
-  #pieces(at: string, sentences: readonly LoreSentence[]): LorePiece[] {
-    return sentences.flatMap(({ line, text }, index) =>
-      `${index > 0 ? " " : ""}${text}`
-        .split(/(\[[^\]]+\]\([^)]+\))/)
-        .filter((part) => part !== "")
-        .map((part) => {
-          const [, name, href] = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part) ?? [];
-          if (name === undefined || href === undefined) return { text: part, href: null };
-          this.#page(at, line, href);
-          return { text: name, href };
-        }),
+  /** Sentences with their links, which stand in them as `[name](/address)`. */
+  #text(at: string, sentences: readonly LoreSentence[]): LoreText {
+    const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
+    const links = sentences.flatMap(({ line, text }) =>
+      [...text.matchAll(LINK)].map(([, name, href]) => {
+        this.#page(at, line, href!);
+        return { text: name!, href: href! };
+      }),
     );
+    return { text: sentences.map(({ text }) => text.replace(LINK, "$1")).join(" "), links };
   }
 
   list(text: string | undefined, questions: readonly LoreQuestionDocument[]): LoreDocument | null {

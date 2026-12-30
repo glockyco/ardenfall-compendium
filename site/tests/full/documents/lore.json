@@ -28,20 +28,15 @@
     {
       "address": "how-deep-is-the-marsh",
       "title": "How deep is the marsh?",
-      "intro": [
-        {
-          "text": "Three carts sank near ",
-          "href": null
-        },
-        {
-          "text": "Quaggy End",
-          "href": "/places/quaggy-end"
-        },
-        {
-          "text": ".",
-          "href": null
-        }
-      ],
+      "intro": {
+        "text": "Three carts sank near Quaggy End.",
+        "links": [
+          {
+            "text": "Quaggy End",
+            "href": "/places/quaggy-end"
+          }
+        ]
+      },
       "description": "Three carts sank near Quaggy End.",
       "search": "mud wizard",
       "picture": "places/quaggy-end/mud",
@@ -55,24 +50,15 @@
               "address": "ferrywoman-plim"
             },
             "book": null,
-            "who": [
-              {
-                "text": "Takes people across the marsh",
-                "href": null
-              }
-            ],
-            "quote": [
-              {
-                "text": "Deep enough for three carts and a wizard.",
-                "kind": "said"
-              }
-            ],
-            "note": [
-              {
-                "text": "Nobody has found the carts.",
-                "href": null
-              }
-            ],
+            "who": {
+              "text": "Takes people across the marsh",
+              "links": []
+            },
+            "quote": "Deep enough for three carts and a wizard.",
+            "note": {
+              "text": "Nobody has found the carts.",
+              "links": []
+            },
             "answer": {
               "talk": 0,
               "ask": "How deep is it?"
@@ -84,19 +70,12 @@
               "name": "The Ledger of Snorfblatts",
               "address": "the-ledger-of-snorfblatts"
             },
-            "who": [
-              {
-                "text": "Written by nobody",
-                "href": null
-              }
-            ],
-            "quote": [
-              {
-                "text": "The second page.",
-                "kind": "said"
-              }
-            ],
-            "note": [],
+            "who": {
+              "text": "Written by nobody",
+              "links": []
+            },
+            "quote": "The second page.",
+            "note": null,
             "answer": null
           }
         ]
@@ -121,31 +100,12 @@
                   "address": "old-wimble"
                 },
                 "book": null,
-                "who": [
-                  {
-                    "text": "Waits at the pole",
-                    "href": null
-                  }
-                ],
-                "quote": [
-                  {
-                    "text": "Quibbered into a frog",
-                    "kind": "said"
-                  },
-                  {
-                    "text": "[a large one]",
-                    "kind": "ours"
-                  },
-                  {
-                    "text": ".",
-                    "kind": "said"
-                  },
-                  {
-                    "text": "He croaks.",
-                    "kind": "act"
-                  }
-                ],
-                "note": [],
+                "who": {
+                  "text": "Waits at the pole",
+                  "links": []
+                },
+                "quote": "Quibbered into a frog [a large one]. *He croaks.*",
+                "note": null,
                 "answer": null
               }
             ]
@@ -158,7 +118,7 @@
     {
       "address": "who-drove-the-carts",
       "title": "Who drove the carts?",
-      "intro": [],
+      "intro": null,
       "description": "Old Wimble: \"Nobody sober.\"",
       "search": "",
       "picture": "places/quaggy-end/mud",
@@ -172,19 +132,12 @@
               "address": "old-wimble"
             },
             "book": null,
-            "who": [
-              {
-                "text": "Saw them pass",
-                "href": null
-              }
-            ],
-            "quote": [
-              {
-                "text": "Nobody sober.",
-                "kind": "said"
-              }
-            ],
-            "note": [],
+            "who": {
+              "text": "Saw them pass",
+              "links": []
+            },
+            "quote": "Nobody sober.",
+            "note": null,
             "answer": null
           }
         ]

@@ -51,7 +51,7 @@ import type {
   WordDocument,
   LoreAnswersDocument,
   LoreDocument,
-  LorePiece,
+  LoreText,
   LorePost,
   StateDocument,
   Beat,
@@ -1057,7 +1057,10 @@ export const WORD_FIELDS: FieldsOf<WordDocument> = {
   ),
 };
 
-const lorePieces: ShapeOf<readonly LorePiece[]> = list(fields({ text: written, href: code }));
+const loreText: ShapeOf<LoreText> = fields({
+  text: written,
+  links: list(fields({ text: written, href: code } as const)),
+} as const);
 const lorePost: ShapeOf<LorePost> = fields({
   quote: game,
   href: code,
@@ -1071,9 +1074,9 @@ const loreAnswers: FieldsOf<LoreAnswersDocument> = {
       fields({
         person: castLink("from"),
         book: itemLink("from"),
-        who: lorePieces,
-        quote: list(fields({ text: game, kind: code } as const)),
-        note: lorePieces,
+        who: loreText,
+        quote: game,
+        note: loreText,
         answer: fields({ talk: value, ask: spoken } as const),
       } as const),
     ),
@@ -1090,7 +1093,7 @@ export const LORE_FIELDS: FieldsOf<LoreDocument> = {
     fields: {
       address: code,
       title: written,
-      intro: lorePieces,
+      intro: loreText,
       description: written,
       // Words such as "canon", which no reader sees.
       search: code,

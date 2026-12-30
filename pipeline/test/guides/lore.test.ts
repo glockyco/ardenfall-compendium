@@ -48,17 +48,11 @@ const bert = (words: string, source: string) =>
   `### [Bert](/people/bert)\n\nMiller\n\n> ${words} <!-- talk ${source} -->\n`;
 
 describe("a question about the lore", () => {
-  test("keeps what someone says, does and what we add apart, and knows which question they answer", () => {
+  test("keeps the words of two who answer each other and knows which question they answer", () => {
     const { problems, lore } = check(`${ADA}\n${bert("Ada ate it herself.", "8866 #1")}`);
     expect(problems).toEqual([]);
     const [[ada, other] = []] = lore!.questions[0]!.exchanges;
-    expect(ada?.quote.map(({ kind, text }) => [kind, text.trim()])).toEqual([
-      ["said", "The fox."],
-      ["act", "She sighs."],
-      ["said", "It"],
-      ["ours", "[the fox]"],
-      ["said", "always comes at night [...]"],
-    ]);
+    expect(ada?.quote).toBe("The fox. *She sighs.* It [the fox] always comes at night [...]");
     expect(ada?.answer).toEqual({ talk: 0, ask: "Who took the goose?" });
     expect(other?.person?.address).toBe("bert");
   });
