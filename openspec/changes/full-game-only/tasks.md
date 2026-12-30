@@ -40,7 +40,7 @@ The font sizes, spaces and labels differ between places that do the same job, be
 - [x] Fix what the simulated players found on 30 December. Steps no longer reveal the endings, the mouse wheel no longer changes a character, lists show where to buy something and for how much, and a new table compares all creatures.
 - [ ] Say on the pages of Zoa and Chasa that they still help you if you break the beam before you ask Iago.
 - [ ] Redesign the menu. With six entries, "World" became a row of narrow slices, and lore and pictures need a place too. The entries at the top of every page may change as well.
-- [ ] Redesign the landing page together with the menu. "Quests" takes the largest tile for a single link, and people, creatures and the rules stand at the very bottom.
+- [ ] Redesign the landing page together with the menu. It has about 30 links, while those of Ancient Kingdoms and other good wikis have 70 to 170 and lead straight to each region, faction or class. "Quests" takes the largest tile for a single link.
 - [ ] Repeat the audits with new testers, once the shared design and the new sentences are on all pages.
 
 ## 3. Add what is missing on nearly empty pages
