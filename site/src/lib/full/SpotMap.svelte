@@ -284,7 +284,6 @@
   }
   .spots :global(.map-number:is(:hover, .pointed)) {
     box-shadow: 0 0 0 2px var(--ink);
-    scale: 1.1;
   }
   .key {
     margin-right: var(--space-3);

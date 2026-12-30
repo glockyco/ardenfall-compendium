@@ -50,6 +50,7 @@ import { figureOf, type Photo } from "./photos.ts";
 import { placePath } from "./placelinks.ts";
 import { questAt } from "./quests.server.ts";
 import type { WayPart } from "./questguides.server.ts";
+import { idOfLabel, isOpenable } from "./track.ts";
 import type { RowSpot } from "./rows.ts";
 import { CAVERN, hasIslands, islandsView, spotAt } from "./placeviews.server.ts";
 import { servicesIn } from "./services.server.ts";
@@ -633,23 +634,41 @@ export function itemSpots({ address, name: item, versions }: ItemDocument): Item
   return { name: item, ...looking(address), rows, inside };
 }
 
-const partsOf = (part: WayPart): WayPart[] => [part, ...part.parts.flatMap(partsOf)];
-/** Where each step of a quest is. Its title can tell what comes, so a mark has only the number. */
+/** A pin of the map beside a walkthrough: its number, what stands behind it there and where it is. */
+interface Stop {
+  label: string;
+  name: string;
+  spots: readonly RowSpot[];
+}
+/** The pins of a step. Its choices have pins of their own, as long as their names don't tell how the quest ends. */
+function stopsOf(step: WayPart, at: number, endings: readonly { name: string }[]): Stop[] {
+  const number = `${at + 1}`;
+  const all = (part: WayPart): RowSpot[] => [...part.spots, ...part.parts.flatMap(all)];
+  if (step.below === "decision" && !isOpenable(step, endings))
+    return [{ label: number, name: `Step ${number}`, spots: all(step) }];
+  const [lettered, plain] = [step.parts.filter(({ label }) => label), step.parts.filter(({ label }) => !label)]; // prettier-ignore
+  return [
+    { label: number, name: step.name, spots: [...step.spots, ...plain.flatMap(all)] },
+    ...lettered.map((part) => ({ label: part.label!, name: part.name || step.name, spots: all(part) })), // prettier-ignore
+  ];
+}
+/** Where each step of a quest is, with the numbers and names that its page gives them. */
 export function stepSpots(address: string): ItemSpots {
   const { name, guide, steps } = questAt(address);
-  const all: (readonly RowSpot[])[] = guide
-    ? guide.steps.map((step) => partsOf(step).flatMap(({ spots }) => spots))
-    : steps.map(({ spots }) => spots ?? []);
+  const all: Stop[] = guide
+    ? guide.steps.flatMap((step, at) => stopsOf(step, at, guide.endings.rows))
+    : steps.map(({ number, title, spots }) => ({ label: `${number}`, name: title, spots: spots ?? [] })); // prettier-ignore
   const rows: MarkRow[] = [];
   const inside: Record<string, MarkRow[]> = {};
-  for (const [at, spots] of all.entries()) {
+  for (const { label, name: title, spots } of all) {
     const row = {
       kind: "quests",
-      id: `step-${at + 1}`,
-      name: `Step ${at + 1}`,
+      id: `step-${label}`,
+      number: label,
+      name: title,
       where: "",
       lines: [],
-      href: `/quests/${address}#step-${at + 1}`,
+      href: `/quests/${address}#${idOfLabel(label)}`,
     };
     const outside = spots.filter((spot) => !spot.inside);
     if (outside.length > 0) rows.push({ ...row, spots: outside.map(({ x, z }) => [x, z]) });

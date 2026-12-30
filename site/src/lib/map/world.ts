@@ -9,6 +9,7 @@ import {
   drawCounts,
   drawMarks,
   drawNames,
+  drawPins,
   markSize,
   partOf,
   type Height,
@@ -35,7 +36,8 @@ export interface WorldMark extends Point {
   name?: string;
   /** Written beside the mark where it stands alone. */
   label?: string;
-  /** A town keeps its name where other marks crowd around it. */
+  /** Written in the mark in place of the sign of its kind, such as `3a` for a step of a quest. */
+  number?: string;
   /** Other ground lies over it, or the ground below it is taken away. */
   height?: Height;
   /** The marks that this one stands for, because they would cover each other. */
@@ -130,6 +132,8 @@ export async function mountWorld(options: Options) {
   let groups = new Map<string, readonly Sign[]>();
   /** What a search has found. Everything else steps back. */
   let hits: readonly WorldMark[] | undefined;
+  /** The numbers of what a search has found. */
+  let pins = drawPins([], { dark, colour: css("--ink") });
   let selected: WorldMark | undefined;
   let pointed: WorldMark | undefined;
   /** The marks of the row that the reader points at in a list. */
@@ -174,7 +178,11 @@ export async function mountWorld(options: Options) {
   };
   const titleOf = ({ name, label, heap }: WorldMark) => name ?? (heap ? undefined : label);
   const groupOf = ({ kind, unconfirmed, height }: WorldMark) => partOf(kind, unconfirmed, height);
-  const signOf = (mark: WorldMark): Sign => ({ x: mark.x, y: mark.y, part: groupOf(mark) });
+  const signOf = (mark: WorldMark): Sign => ({
+    x: mark.x,
+    y: mark.y,
+    part: mark.number ?? groupOf(mark),
+  });
   const partedAt = parting({ size: markSize, most: 44, small: 0.72 });
   let stood: ReturnType<typeof standsAt> | undefined;
   /** Many marks at one spot become one with their number. As close as it gets, each stands for itself. */
@@ -183,7 +191,8 @@ export async function mountWorld(options: Options) {
     const chosen = selected?.id;
     return gathered(some, gatheringScale(pixels), {
       reach: markSize,
-      groupOf: (mark) => (mark.name || mark.id === chosen ? undefined : groupOf(mark)),
+      groupOf: (mark) =>
+        mark.name || mark.number || mark.id === chosen ? undefined : groupOf(mark),
     }).map((one) => (isHeap(one) ? { ...one.at, id: `heap ${one.at.id}`, heap: one.all } : one));
   }
   let kept: { key: string; some: readonly WorldMark[]; all: readonly WorldMark[] } | undefined;
@@ -425,7 +434,7 @@ export async function mountWorld(options: Options) {
         "spots",
         ties.map(([[x, y] = [0, 0]]) => ({ x, y, radius: 2.5, fill: ink })),
       ),
-      signs("hits", hits || stand.isParted ? stand.signs : [], icons),
+      signs("hits", hits || stand.isParted ? stand.signs : [], stand.all.some(({ number }) => number) ? pins : icons), // prettier-ignore
       signs(
         "counts",
         stand.all.flatMap((mark) => {
@@ -470,14 +479,18 @@ export async function mountWorld(options: Options) {
         ),
         beam,
       ),
-      signs(
-        "front",
-        front.map(({ mark, scale }) => ({
-          ...signOf(mark),
-          shift: stand.shiftOf(mark),
-          scale: scale * stand.scale,
-        })),
-        icons,
+      ...[false, true].map((isPin) =>
+        signs(
+          isPin ? "front pins" : "front",
+          front
+            .filter(({ mark }) => (mark.number !== undefined) === isPin)
+            .map(({ mark, scale }) => ({
+              ...signOf(mark),
+              shift: stand.shiftOf(mark),
+              scale: scale * stand.scale,
+            })),
+          isPin ? pins : icons,
+        ),
       ),
       signs(
         "crimes",
@@ -600,6 +613,7 @@ export async function mountWorld(options: Options) {
     /** Lets the results of a search stand out, or ends that. */
     find(next: readonly WorldMark[] | undefined) {
       hits = next;
+      pins = drawPins(next?.flatMap(({ number }) => number ?? []) ?? [], { dark, colour: css("--ink") }); // prettier-ignore
       pointed = undefined;
       stage.refresh();
     },
