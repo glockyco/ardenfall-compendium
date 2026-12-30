@@ -30,6 +30,12 @@ The build also stops when the page of the quest has a reward, a loss or a lastin
 
 `bun run pipeline/src/guides.ts <snapshot folder> <plays folder> <guides folder>` checks the texts without publishing. It also lists the sources with a letter, which a person has to look up again after an update.
 
+## Sort the words and the enchantments
+
+The game puts neither into groups, so `words/list.md` and `enchantments/list.md` in the guides of the full game do. A point with others below it is the heading of a group, and `<!-- id: loud -->` gives it an address of its own. The publication stops when the game has a word or an enchantment that stands in no group, or the list one that the game lost.
+
+A word can have a line of the game behind its name, which the page puts into quotation marks. It has to be the whole value of its `talk` or `page` comment, and a second comment names the page of whoever says it. For a word that the game explains twice, `<!-- word Reinuku: ... -->` picks the meaning.
+
 ## Write about an achievement
 
 The texts about achievements lie in the folder `achievements` of the guides, in the same form and with the same sources. Without that folder the site has no page about them.
