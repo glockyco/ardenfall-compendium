@@ -2,7 +2,7 @@
   import { onMount } from "svelte";
   import Filters from "./Filters.svelte";
   import { lackOf, shareFor, statsOf } from "./character/learned.svelte.ts";
-  import { paidFor, tradeStats } from "./character/selling.ts";
+  import { askedFor, paidFor, tradeStats } from "./character/selling.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import { type Counted, countedFor, filtered, type Listing, queryOf, scalesIn, sorted } from "./listing.ts"; // prettier-ignore
   import { linked } from "./links.ts";
@@ -28,7 +28,9 @@
 
   /** With the numbers of the reader's character, by which the list also sorts. */
   const counted = $derived(
-    rows.map((row) => countedFor(row, shareFor, (scale) => lackOf(scale) !== null, paidFor)),
+    rows.map((row) =>
+      countedFor(row, shareFor, (scale) => lackOf(scale) !== null, paidFor, askedFor),
+    ),
   );
   const found = $derived(sorted(filtered(counted, picked, typed), columns, sort));
   const sure = $derived(found.filter(({ source }) => source));
@@ -47,7 +49,7 @@
   /** What the numbers in view follow. A list of one kind of weapon needs only one skill. */
   const stats = $derived.by(() => {
     const items = new Set((unsure || isOnlyUnsure ? found : sure).map(({ item }) => item));
-    const isSold = columns.some(({ id }) => id === "sells");
+    const isSold = columns.some(({ id }) => /^(?:buys|sells)$/.test(id));
     return [...new Set([...statsOf(rows.filter(({ item }) => items.has(item)).flatMap(scalesIn)), ...(isSold ? tradeStats : [])])]; // prettier-ignore
   });
   const code = $derived((sort.down ? "-" : "") + sort.by);
@@ -88,12 +90,15 @@
     names,
     cells,
     source,
+    danger,
     more,
     unconfirmed,
+    tag,
   }: Counted): TableRow => ({
     id: href.replace(/^.*\//, "").replace("#", "-"),
     name,
     line: linked(note, names),
+    tag,
     look: look ?? "",
     href,
     isFaint: source === null,
@@ -103,7 +108,10 @@
         note: then,
         isLack: asks !== undefined && lackOf(asks) !== null,
       })),
-      { text: source ?? `Unconfirmed. ${unconfirmed ?? ""}`, note: more },
+      {
+        text: source ?? `Unconfirmed. ${unconfirmed ?? ""}`,
+        note: [danger, more].filter(Boolean).join(". "),
+      },
     ],
   });
   function clear() {
@@ -179,7 +187,7 @@
   {#if changed}<button type="button" class="link" onclick={clear}>Clear filters</button>{/if}
 </p>
 
-{#if stats.length > 0}<YourCharacter {stats} isAskedAnew />{/if}
+{#if stats.length > 0}<YourCharacter {stats} />{/if}
 {#if shown.length > 0}
   <div class="rows">
     <Table
@@ -190,7 +198,8 @@
         ...columns.map(({ id, label: name, isText }) => ({
           label: name,
           isText,
-          isExtra: id !== main,
+          // Beside the number that a player compares, a phone has room for the price.
+          isExtra: id !== main && id !== "buys",
           sort: sortingBy(id),
         })),
         { label: "Where to get it", isText: true, sort: sortingBy("source") },
