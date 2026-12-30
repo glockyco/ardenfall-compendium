@@ -7,6 +7,8 @@ export interface Column {
   href?: string | undefined;
   /** Words need room and start on the left. Numbers end on the right. */
   isText?: boolean | undefined;
+  /** Whether a phone says what the words are, where they don't say it themselves. It always does with several such columns. */
+  isNamed?: boolean;
   /** Left out where a row is a block, because a phone shows only what a reader compares. */
   isExtra?: boolean;
   /** For a list that a reader sorts. */

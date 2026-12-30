@@ -7,11 +7,22 @@ import type {
   Shots,
   WakingBlow,
 } from "../../../contract/generated/snapshot.ts";
+import type { Contents } from "../rules/contents.ts";
 import type { Fighter } from "../rules/game.ts";
+import { attributeAt } from "../rules/learned.ts";
+import { shareOf } from "../rules/scaling.ts";
 import { dealtWith, nameWith, strengthens } from "../rules/starting-effects.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Appearance, Cast } from "./cast.ts";
-import type { AttackEffect, AttackRow, Form, Link, Shooting, SummonedForm } from "./document.ts";
+import type {
+  AttackEffect,
+  AttackRow,
+  Fight,
+  Form,
+  Link,
+  Shooting,
+  SummonedForm,
+} from "./document.ts";
 import { capitalized, listed, percent, rounded, shownText } from "./text.ts";
 import type { World } from "./world.ts";
 
@@ -203,6 +214,55 @@ function isUsed(
   );
 }
 
+/** How strong people are who attack a player on sight. Null without any, and where nobody has read how they learn. */
+export function enemyOf(
+  context: FightContext,
+  contents: Pick<Contents, "ofPerson">,
+  appearances: readonly Appearance[],
+): Fight | null {
+  if (appearances.length === 0 || context.loaded.rules.skillAt === null) return null;
+  const between = (values: readonly number[]) => ({ from: Math.min(...values), to: Math.max(...values) }); // prettier-ignore
+  const forms = formsOf(context, appearances);
+  const hits = appearances.flatMap((one) => hardestHit(context.loaded, contents, one) ?? []);
+  return {
+    level: between(forms.map(({ level }) => level)),
+    health: between(forms.map(({ health }) => health)),
+    hit: hits.length === 0 ? null : Math.round(Math.max(...hits)),
+  };
+}
+
+/**
+ * The hardest hit with any weapon that someone may carry, as `CalculateDamage` of `MeleeItem` and `BowItem` counts it.
+ * They follow the same rules as the player, with the attributes and the skill of their level.
+ */
+function hardestHit(
+  { rows, rules }: LoadedSnapshot,
+  contents: Pick<Contents, "ofPerson">,
+  { facts, level, carries }: Appearance,
+): number | null {
+  const own = [...contents.ofPerson(carries, level)].flatMap(([id, { chance }]) => {
+    const item = chance > 0 ? rows.item.get(id) : undefined;
+    return item?.weapon
+      ? [{ weapon: item.weapon, minimum: item.equipment?.minimumSkill ?? 0 }]
+      : [];
+  });
+  const arrows = own.flatMap(({ weapon }) => (weapon.kind === "arrow" ? weapon.damage : []));
+  const skill = rules.skillAt?.(level);
+  if (skill === undefined) return null;
+  const hits = own.flatMap(({ weapon, minimum }) => {
+    const { kind, damage, heavyAttackMultiplier } = weapon;
+    if (kind === "arrow" || (kind === "bow" && arrows.length === 0)) return [];
+    const curve = rules.strength.curve(kind);
+    const attribute = rows.stat.get(weapon.attribute?.id ?? "")?.gameId;
+    if (curve === null || attribute === undefined)
+      throw new Error("The export doesn't say what the damage of a weapon follows.");
+    const whole = kind === "bow" ? damage + Math.max(...arrows) : damage * (heavyAttackMultiplier ?? 1); // prettier-ignore
+    const { times, plus } = shareOf(curve, { attribute, skill: "", minimum }, { attribute: attributeAt(rows, facts, attribute, level), skill }); // prettier-ignore
+    return [(whole * times + plus) * facts.damageMultiplier];
+  });
+  return hits.length === 0 ? null : Math.max(...hits);
+}
+
 /** What a character is like when a spell calls it to fight for the player. */
 export function summonedAt(
   loaded: LoadedSnapshot,
@@ -263,17 +323,15 @@ export function armorOf({ rules }: LoadedSnapshot, forms: readonly Form[]): stri
   }
   // The share that a hit loses depends on its strength alone, and a hit as strong as the rating loses half.
   const varies = [weapons, spells].some((rating) => rating.includes(" to "));
-  const halved =
-    weapons === spells
-      ? `Its armor halves hits of ${weapons} damage`
-      : `Its armor halves ${listed(
-          [
-            ...(has(weapons) ? [`weapon hits of ${weapons} damage`] : []),
-            ...(has(spells) ? [`spells of ${spells} damage`] : []),
-          ],
-          "and",
-        )}`;
-  return `${halved}${varies ? ", depending on its level" : ""}. Stronger hits lose less.`;
+  const hits = listed(
+    [
+      ...(weapons === spells ? [`a hit of ${weapons} damage`] : []),
+      ...(weapons !== spells && has(weapons) ? [`a weapon hit of ${weapons} damage`] : []),
+      ...(weapons !== spells && has(spells) ? [`a spell of ${spells} damage`] : []),
+    ],
+    "or",
+  );
+  return `Its armor works best against weak hits. It halves ${hits}${varies ? ", depending on its level," : ""} and takes less off stronger ones.`;
 }
 
 function attackRows(

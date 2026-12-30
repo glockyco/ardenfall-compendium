@@ -86,6 +86,7 @@
     }
   ],
   "quests": [],
+  "fight": null,
   "canBePickpocketed": false,
   "carries": [],
   "losses": [],

@@ -118,7 +118,13 @@ export interface StatView {
   bows: Piece[] | null;
   followers: Follower[];
   raises: Raising[];
-  trainers: { address: string; name: string; look: Look | undefined; price: number | null }[];
+  trainers: {
+    address: string;
+    name: string;
+    look: Look | undefined;
+    price: number | null;
+    upTo: number;
+  }[];
 }
 
 const scalesOf = ({ facts: { scale, magicScale, effects } }: Version): Scale[] => [
@@ -392,7 +398,7 @@ export function statViewOf(stat: CharacterStat): StatView {
     trainers: [...people.values()].flatMap(({ address, name, teaches }) =>
       teaches
         .filter(({ skill }) => skill === stat.name)
-        .map(({ price }) => ({ address, name, look: lookOf(address), price })),
+        .map(({ price, upTo }) => ({ address, name, look: lookOf(address), price, upTo })),
     ),
   };
 }

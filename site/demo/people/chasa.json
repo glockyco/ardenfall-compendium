@@ -109,6 +109,7 @@
       "conditions": []
     }
   ],
+  "fight": null,
   "canBePickpocketed": true,
   "carries": [
     {

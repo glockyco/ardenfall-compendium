@@ -34,7 +34,7 @@ import { linked, type Piece } from "./links.ts";
 import { effectGroups } from "../guide/effects.ts";
 import { ruleNamed, ruleUrl } from "./statlinks.ts";
 import { isDemo } from "#lib/build.ts";
-import type { Look, Photo } from "./photos.ts";
+import { figureOf, type Look, type Photo } from "./photos.ts";
 import { photosOf, veiled } from "./photos.server.ts";
 import { fightsAt, questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
@@ -109,12 +109,23 @@ const HOWS: Record<AttackRow["kind"], string> = {
   Waking: "when it wakes",
 };
 
-/** The same answers in the same order for every creature. A range, weakness or resistance that it lacks is left out. */
-export function glanceOf(creature: CreatureDocument): Glance[] {
+/** The hardest hit in a fight with every way to deal it. What only a sleeping one does stands apart, because it comes once. */
+const hardestOf = (attacks: readonly AttackRow[]) => {
+  const damage = most([0, ...attacks.map(hitOf)]);
+  const same = attacks.filter((attack) => whole(hitOf(attack)) === whole(damage));
+  return { damage, hows: [...new Set(same.map(({ kind }) => HOWS[kind]))] };
+};
+const isWaking = ({ kind }: AttackRow) => kind === "Waking";
+
+/**
+ * The same answers in the same order for every creature: what it is and does on the left of its figure, and what hurts
+ * it on the right. A range, weakness or resistance that it lacks is left out.
+ */
+function glanceSides(creature: CreatureDocument): [left: Glance[], right: Glance[]] {
   const forms = formsOf(creature);
   const attacks = forms.flatMap((form) => form.attacks);
-  const hardest = attacks.toSorted((a, b) => hitOf(b) - hitOf(a))[0];
-  const hit = hardest ? hitOf(hardest) : 0;
+  const fight = hardestOf(attacks.filter((attack) => !isWaking(attack)));
+  const wakes = hardestOf(attacks.filter(isWaking));
   const all = resistancesOf(creature);
   const weak = all.filter(({ share }) => share < 0);
   const strong = all.filter(({ share }) => share > 0).toSorted((a, b) => b.share - a.share);
@@ -125,47 +136,83 @@ export function glanceOf(creature: CreatureDocument): Glance[] {
   const against = (rows: typeof all) =>
     rows.map(({ against: what, share }) => `${what} ${percent(share)}`).join(", ");
   return [
-    { label: "Level", value: levelText(creature) },
-    { label: "Health", value: healthText(creature) },
-    hit > 0 && hardest
-      ? {
-          label: PER_HIT,
-          value: `up to ${whole(hit)}`,
-          note: HOWS[hardest.kind],
-        }
-      : attacks.length > 0
-        ? { label: PER_HIT, value: "None", isNone: true }
-        : [],
-    ...(reach > 0 ? [{ label: "Range", value: `${whole(reach)} m` }] : []),
-    ...(weak.length > 0
-      ? [
-          {
-            label: weak.length > 1 ? "Weaknesses" : "Weakness",
-            value: against(weak).replaceAll(/ (\d)/g, " +$1"),
-            ...KINDS_OF_DAMAGE,
-          },
-        ]
-      : []),
-    ...(immune.length > 0
-      ? [
-          {
-            label: "Immune to",
-            value: and(immune.map(({ against: what }) => what)),
-            ...KINDS_OF_DAMAGE,
-          },
-        ]
-      : []),
-    ...(partly.length > 0
-      ? [
-          {
-            label: partly.length > 1 ? "Resistances" : "Resistance",
-            value: against(partly),
-            ...KINDS_OF_DAMAGE,
-          },
-        ]
-      : []),
-    { label: "XP", value: range(forms.map(({ experience }) => experience)) },
-  ].flat();
+    [
+      { label: "Level", value: levelText(creature) },
+      { label: "Health", value: healthText(creature) },
+      ...(fight.damage > 0
+        ? [{ label: PER_HIT, value: `up to ${whole(fight.damage)}`, note: and(fight.hows) }]
+        : attacks.length > 0
+          ? [{ label: PER_HIT, value: "None", isNone: true }]
+          : []),
+      ...(wakes.damage > 0
+        ? [{ label: "Damage when it wakes up", value: whole(wakes.damage) }]
+        : []),
+      ...(reach > 0 ? [{ label: "Range", value: `${whole(reach)} m` }] : []),
+    ],
+    [
+      ...(weak.length > 0
+        ? [
+            {
+              label: weak.length > 1 ? "Weaknesses" : "Weakness",
+              value: against(weak).replaceAll(/ (\d)/g, " +$1"),
+              ...KINDS_OF_DAMAGE,
+            },
+          ]
+        : []),
+      ...(immune.length > 0
+        ? [
+            {
+              label: "Immune to",
+              value: and(immune.map(({ against: what }) => what)),
+              ...KINDS_OF_DAMAGE,
+            },
+          ]
+        : []),
+      ...(partly.length > 0
+        ? [
+            {
+              label: partly.length > 1 ? "Resistances" : "Resistance",
+              value: against(partly),
+              ...KINDS_OF_DAMAGE,
+            },
+          ]
+        : []),
+      { label: "XP", value: range(forms.map(({ experience }) => experience)) },
+    ],
+  ];
+}
+export const glanceOf = (creature: CreatureDocument): Glance[] => glanceSides(creature).flat();
+
+/** A creature in the table that compares all of them, with the numbers by which a reader sorts it. */
+export interface CreatureRow {
+  address: string;
+  name: string;
+  look: Look | undefined;
+  level: { text: string; from: number; to: number };
+  health: { text: string; from: number; to: number };
+  damage: number;
+  /** Such as `Shock +25%`, or nothing. */
+  weakness: string;
+  /** Such as `with a shot`. */
+  how: string;
+  isUnconfirmed: boolean;
+}
+export function creatureRow(creature: CreatureDocument): CreatureRow {
+  const forms = formsOf(creature);
+  const { damage, hows } = hardestOf(forms.flatMap(({ attacks }) => attacks.filter((attack) => !isWaking(attack)))); // prettier-ignore
+  const health = forms.map((form) => form.health);
+  const weak = resistancesOf(creature).filter(({ share }) => share < 0);
+  return {
+    address: creature.address,
+    name: creature.name,
+    look: figureOf("creature", photosOf("creature", creature.address).cutout),
+    level: { text: levelText(creature), ...levelsOf(creature) },
+    health: { text: healthText(creature), from: least(health), to: most(health) },
+    damage: Math.round(damage),
+    how: damage > 0 ? and(hows) : "",
+    weakness: weak.map(({ against, share }) => `${against} +${percent(share)}`).join(", "),
+    isUnconfirmed: creature.unconfirmed !== null,
+  };
 }
 const SHOCK = "Shock";
 /** Whether a creature deals Shock damage to a player. In the Demo, none does. */
@@ -233,7 +280,7 @@ export function adviceOf(creature: CreatureDocument): string[] {
     const stopped = [...(strikes.every(({ block }) => block === "everybody") ? ["block"] : []), ...(strikes.every(({ canParry }) => canParry) ? ["parry"] : [])]; // prettier-ignore
     const can = stopped.length > 0 ? `you can ${and(stopped, "or")}` : "";
     if (row > 1)
-      lines.push(`In melee, it strikes up to ${row} times in a row.${can ? ` ${capitalized(can)} its strikes.` : ""}`); // prettier-ignore
+      lines.push(`In melee, it strikes up to ${row === 2 ? "twice" : `${row} times`} in a row.${can ? ` ${capitalized(can)} its strikes.` : ""}`); // prettier-ignore
     else if (can) lines.push(`${capitalized(can)} its melee attacks.`);
   }
   const effects = new Set(
@@ -243,7 +290,8 @@ export function adviceOf(creature: CreatureDocument): string[] {
     ),
   );
   const plain = [...effects].filter((effect) => EFFECTS[effect] === undefined);
-  if (plain.length > 0) lines.push(`Its attacks inflict ${and(plain)}.`);
+  // "sets you on fire" of one attack, and "set you on fire" of all.
+  if (plain.length > 0) lines.push(`Its attacks ${and(plain.map((effect) => doneTo(effect).replace(/^(\w+)s\b/, "$1")))}.`); // prettier-ignore
   lines.push(...[...effects].flatMap((effect) => EFFECTS[effect] ?? []));
   if (attacks.some(({ applies }) => applies.some(({ helps }) => helps)))
     lines.push("It makes the creatures around it stronger.");
@@ -313,7 +361,7 @@ function attacksOf(creature: CreatureDocument): Attack[] {
       ];
       const does = first.applies.map(({ effect, seconds }) => {
         const all = same.flatMap(({ applies }) => applies.filter((each) => each.effect === effect).map((each) => each.seconds ?? 0)); // prettier-ignore
-        return `${DOES[effect] ?? `gives you ${effect}`}${seconds ? ` for ${range(all)} s` : ""}`;
+        return `${doneTo(effect)}${seconds ? ` for ${range(all)} s` : ""}`;
       });
       const notes = [
         ...(heads.length > 0 ? [`${range(heads)} if it hits your head`] : []),
@@ -340,13 +388,14 @@ function attacksOf(creature: CreatureDocument): Attack[] {
 const DOES: Partial<Record<string, string>> = {
   Blind: "blinds you",
   "Collapse Levitation": "ends your Levitation",
-  Fire: "burns you",
+  Fire: "sets you on fire",
   "Mana Drain": "drains your Mana",
   Pull: "pulls you",
   Shock: "shocks you",
   Stunned: "stuns you",
   Wet: "makes you wet",
 };
+const doneTo = (effect: string) => DOES[effect] ?? `gives you ${effect}`;
 const NAMES: Record<AttackRow["kind"], string> = {
   Melee: "Strike",
   Ranged: "Shot",
@@ -387,7 +436,9 @@ function listed(drops: readonly DropRow[], count: number | null): Drop[] {
               ? "Always"
               : count === null
                 ? "Not always"
-                : `${carriers} of ${count}`,
+                : carriers === count
+                  ? "Always"
+                  : `${carriers} of the ${count} there`,
         share: shareOf(best) * (isSure || count === null ? 1 : carriers / count),
       };
     })
@@ -546,8 +597,10 @@ export const pointsOf = (rows: readonly Row[]) =>
 
 /** Everything that differs between those in two places. */
 interface View {
-  glance: Glance[];
+  /** What stands on each side of its figure. */
+  glance: [left: Glance[], right: Glance[]];
   advice: Piece[][];
+  armor: string | null;
   attacks: Attack[];
 }
 /** The creature as it is in one place: with the forms that it has there. */
@@ -555,6 +608,7 @@ const formIn = (creature: CreatureDocument, home: Habitat): CreatureDocument => 
   ...creature,
   places: [home],
   forms: creature.forms.filter(({ label }) => home.forms.includes(label)),
+  armor: (creature.armorAt.find(({ forms }) => JSON.stringify(forms) === JSON.stringify(home.forms)) ?? creature).armor, // prettier-ignore
 });
 /** What the game calls those of these forms, such as `Burning Wolf`. Null when that is the name of the page or not one name. */
 function calledIn({ name, forms }: CreatureDocument): string | null {
@@ -562,8 +616,9 @@ function calledIn({ name, forms }: CreatureDocument): string | null {
   return first === undefined || others.length > 0 || first === name ? null : first;
 }
 const viewOf = (creature: CreatureDocument): View => ({
-  glance: glanceOf(creature),
+  glance: glanceSides(creature),
   advice: adviceOf(creature).map((line) => linked(line, onYou)),
+  armor: creature.armor,
   attacks: attacksOf(creature),
 });
 
@@ -627,7 +682,6 @@ export function creatureAt(address: string) {
     /** The page shows these only without a figure, and the build makes only what a page shows. */
     photos: figure ? {} : others,
     views,
-    armor: creature.armor,
     /** What a fight does to a quest, which matters more than how strong the creature is. */
     warnings: fightsAt(`/creatures/${address}`),
     drops,
