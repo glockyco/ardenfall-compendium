@@ -1,6 +1,7 @@
 <script lang="ts">
   import Doubt from "./Doubt.svelte";
   import { textOf } from "./links.ts";
+  import FoldRow from "./FoldRow.svelte";
   import ListRow from "./ListRow.svelte";
   import Pieces from "./Pieces.svelte";
   import QuestStepText from "./QuestStepText.svelte";
@@ -50,95 +51,89 @@
   <div class="title">{title}</div>
   <ul>
     {#each own as option, at (at)}
-      <li>
-        <details id={option.id}>
-          <summary>
-            <span>
-              {#if option.counted}
-                <span class="deed">{option.counted.title}</span>
-              {:else}
-                {#each option.deeds as { label, then, needs, unconfirmed } ([label, ...then].join())}
-                  <span class="deed">
-                    {label}
-                    {#each needs as pieces, index (index)}
-                      <small class:linked={pieces.some(({ href }) => href)}>{textOf(pieces)}</small>
-                    {/each}
-                    {#if unconfirmed}<small><Doubt text={unconfirmed} isPlain /></small>{/if}
-                  </span>
+      <FoldRow id={option.id}>
+        {#snippet label()}
+          {#if option.counted}
+            <span class="deed">{option.counted.title}</span>
+          {:else}
+            {#each option.deeds as { label, then, needs, unconfirmed } ([label, ...then].join())}
+              <span class="deed">
+                {label}
+                {#each needs as pieces, index (index)}
+                  <small class:linked={pieces.some(({ href }) => href)}>{textOf(pieces)}</small>
                 {/each}
-              {/if}
-              {#if option.note}<small>{option.note}</small>{/if}
-              {#if option.ends}<small>Ends the quest</small>{/if}
-            </span>
-          </summary>
-          <div>
-            <!-- A link in what opens the fold would lead away by mistake. -->
-            {#each linkedNeeds(option) as pieces, index (index)}<p><Pieces {pieces} /></p>{/each}
-            {#if option.counted}
-              <p>One way to this ending:</p>
-              <ol>
-                {#each option.counted.way as reply, index (index)}<li>{reply}</li>{/each}
-              </ol>
-              <p>{option.counted.rule}</p>
-              {#if option.counted.replies.length > 0}
-                <p>These replies count toward it:</p>
-                <ul class="replies">
-                  {#each option.counted.replies as { text, needs } (text)}
-                    <li>
-                      {text}
-                      {#each needs as pieces, index (index)}<small>
-                          <Pieces {pieces} />
-                        </small>{/each}
-                    </li>
-                  {/each}
-                </ul>
-              {/if}
-            {:else}
-              {#each option.deeds as { label, isKill, before, then } ([label, ...then].join())}
-                {#if option.deeds.length > 1 && before.length + then.length > 0}
-                  <p>
-                    {before.length > 0
-                      ? `Before ${label} say ${inTurn(before)}`
-                      : isKill
-                        ? `After you ${lower(label)}, say ${inTurn(then)}`
-                        : `After ${label} say ${inTurn(then)}`}
-                  </p>
-                {:else}
-                  {#if before.length > 0}<p>First say {inTurn(before)}</p>{/if}
-                  {@render talk(then)}
-                {/if}
-              {/each}
-            {/if}
-            {#if option.answer}<Quote text={option.answer} isSmall />{/if}
-            {#each [...option.outcome, ...option.changes] as pieces, index (index)}<p>
-                <Pieces {pieces} />
-              </p>{/each}
-            {#each option.journal as line (line)}<Quote text={line} isSmall />{/each}
-            {#if option.steps.length > 0}
-              <Rows>
-                {#each option.steps as step, index (index)}
-                  <ListRow
-                    name={step.title}
-                    lines={step.lines}
-                    tags={step.isOptional ? [{ text: "Optional" }] : []}
-                    heading="h4"
-                  >
-                    <QuestStepText {step} />
-                  </ListRow>
-                {/each}
-              </Rows>
-            {/if}
-            {#each option.branches as { then, needs, rewards }, index (index)}
-              <div>
-                {@render talk(then)}
-                {#each needs as pieces, number (number)}<p><Pieces {pieces} /></p>{/each}
-                {@render gains(rewards)}
-              </div>
+                {#if unconfirmed}<small><Doubt text={unconfirmed} isPlain /></small>{/if}
+              </span>
             {/each}
-            {@render gains(option.rewards)}
+          {/if}
+          {#if option.note}<small>{option.note}</small>{/if}
+          {#if option.ends}<small>Ends the quest</small>{/if}
+        {/snippet}
+        <!-- A link in what opens the fold would lead away by mistake. -->
+        {#each linkedNeeds(option) as pieces, index (index)}<p><Pieces {pieces} /></p>{/each}
+        {#if option.counted}
+          <p>One way to this ending:</p>
+          <ol>
+            {#each option.counted.way as reply, index (index)}<li>{reply}</li>{/each}
+          </ol>
+          <p>{option.counted.rule}</p>
+          {#if option.counted.replies.length > 0}
+            <p>These replies count toward it:</p>
+            <ul class="replies">
+              {#each option.counted.replies as { text, needs } (text)}
+                <li>
+                  {text}
+                  {#each needs as pieces, index (index)}<small>
+                      <Pieces {pieces} />
+                    </small>{/each}
+                </li>
+              {/each}
+            </ul>
+          {/if}
+        {:else}
+          {#each option.deeds as { label, isKill, before, then } ([label, ...then].join())}
+            {#if option.deeds.length > 1 && before.length + then.length > 0}
+              <p>
+                {before.length > 0
+                  ? `Before ${label} say ${inTurn(before)}`
+                  : isKill
+                    ? `After you ${lower(label)}, say ${inTurn(then)}`
+                    : `After ${label} say ${inTurn(then)}`}
+              </p>
+            {:else}
+              {#if before.length > 0}<p>First say {inTurn(before)}</p>{/if}
+              {@render talk(then)}
+            {/if}
+          {/each}
+        {/if}
+        {#if option.answer}<Quote text={option.answer} isSmall />{/if}
+        {#each [...option.outcome, ...option.changes] as pieces, index (index)}<p>
+            <Pieces {pieces} />
+          </p>{/each}
+        {#each option.journal as line (line)}<Quote text={line} isSmall />{/each}
+        {#if option.steps.length > 0}
+          <Rows>
+            {#each option.steps as step, index (index)}
+              <ListRow
+                name={step.title}
+                lines={step.lines}
+                tags={step.isOptional ? [{ text: "Optional" }] : []}
+                heading="h4"
+              >
+                <QuestStepText {step} />
+              </ListRow>
+            {/each}
+          </Rows>
+        {/if}
+        {#each option.branches as { then, needs, rewards }, index (index)}
+          <div>
+            {@render talk(then)}
+            {#each needs as pieces, number (number)}<p><Pieces {pieces} /></p>{/each}
+            {@render gains(rewards)}
           </div>
-        </details>
-      </li>
+        {/each}
+        {@render gains(option.rewards)}
+      </FoldRow>
     {/each}
   </ul>
 {/each}
@@ -171,7 +166,7 @@
     margin-top: var(--space-1);
   }
   /* What has a link stands in the open part, where a press on it is meant. */
-  [open] .linked {
+  :global([open] > summary) .linked {
     display: none;
   }
   .replies {
@@ -180,48 +175,6 @@
     margin: 0;
     padding-left: var(--space-3);
     list-style: disc;
-  }
-  ul:not(.replies) > li {
-    border-top: 1px solid var(--line);
-  }
-  ul:not(.replies) > li:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-  summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-    min-height: 2.75rem;
-    padding: var(--space-0) 0;
-    color: var(--link);
-    font-weight: 800;
-    line-height: 1.25;
-    list-style: none;
-    cursor: pointer;
-    transition: color var(--quick);
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  summary:hover {
-    color: var(--beam);
-  }
-  /* The same arrow as every other fold. */
-  summary::after {
-    content: "";
-    flex: none;
-    width: 0.6rem;
-    height: 0.6rem;
-    margin-right: var(--space-0);
-    border: solid currentColor;
-    border-width: 0 2.5px 2.5px 0;
-    rotate: 45deg;
-    translate: 0 -0.15rem;
-  }
-  [open] > summary::after {
-    rotate: 225deg;
-    translate: 0 0.15rem;
   }
   ol {
     display: grid;
@@ -238,17 +191,5 @@
     color: var(--ink-soft);
     font-size: var(--text-small);
     font-weight: 400;
-  }
-  details > div {
-    display: grid;
-    gap: var(--space-1);
-    padding-bottom: var(--space-3);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    summary::after {
-      transition:
-        rotate var(--calm) var(--ease),
-        translate var(--calm) var(--ease);
-    }
   }
 </style>
