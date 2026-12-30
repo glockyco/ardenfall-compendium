@@ -5,7 +5,7 @@ Someone is stealing the offerings from Shrine Maiden Noriko's shrine in Akaga. F
 ## At a glance
 
 - Quest giver: Shrine Maiden Noriko at the Gunozabyu Temple, 6:00 to midnight <!-- person Shrine Maiden Noriko: 6:00 to midnight -->
-- Unlocked by: "Dying Light", but only if you play a Nayyar Elf (Sand Elf) <!-- page: As a Nayyar Elf (Sand Elf) you have to complete the quest "Dying Light" first. -->
+- Unlocked by: "Dying Light", but only if you play a Nayyar Elf (Sand Elf) <!-- page: As a Nayyar Elf (Sand Elf), you have to complete the quest "Dying Light" first. -->
 - Good to have: Speech 10 or the Mercenary trait <!-- talk 6385 #21: Speech 10 --> <!-- talk 6385 #21: the Mercenary trait -->
 
 ## Endings
@@ -24,7 +24,7 @@ You always get 50 Diyuul, 100 XP and +30 reputation with Akaga and with Shrine M
 
 ## Way
 
-1. **Ask Noriko whether you can help.** She is at the Gunozabyu Temple from 6:00 to midnight. <!-- talk 6385 #0: Is there anything I can help you with? --> <!-- person Shrine Maiden Noriko: Working 6:00 to midnight --> As a Nayyar Elf (Sand Elf) you have to complete "Dying Light" first and tell her about it. <!-- page: As a Nayyar Elf (Sand Elf) you have to complete the quest "Dying Light" first. -->
+1. **Ask Noriko whether you can help.** She is at the Gunozabyu Temple from 6:00 to midnight. <!-- talk 6385 #0: Is there anything I can help you with? --> <!-- person Shrine Maiden Noriko: Working 6:00 to midnight --> As a Nayyar Elf (Sand Elf), you have to complete "Dying Light" first and tell her about it. <!-- page: As a Nayyar Elf (Sand Elf), you have to complete the quest "Dying Light" first. -->
 2. **Find out who takes the offerings.** <!-- picture: people/nanami-osoga --> <!-- at: step Find the missing offerings --> Ask Nanami Osoga in Akaga whether she saw anything, or look for the offerings yourself. <!-- page: Nanami Osoga -->
    - **Where the offerings are:** in the basket by Guro's home. <!-- near 47, 38, -1039: Basket --> <!-- folded -->
 3. **Confront the thief.** He is at home all day, and he admits the theft at once. <!-- person Guro: Working 6:00 to midnight --> <!-- talk 4623 #0: I found shrine offerings in your basket. --> <!-- talk 4623 #26: *The elf's expression shifts to shock.* Oh? --> <!-- picture: none --> <!-- at: people/guro -->

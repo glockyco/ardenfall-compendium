@@ -56,8 +56,7 @@
     "quests": [],
     "tells": [],
     "first": "Hermit Yogek sells potions and throwing potions in Sinang Hollow",
-    "others": [],
-    "tellsRace": false
+    "others": []
   },
   "race": "Karu Elf",
   "gender": "Male",
@@ -611,7 +610,7 @@
           ],
           "people": [],
           "kind": "quest",
-          "text": "During the quest \"Between a rock and a hard place\".",
+          "text": "Only during the quest \"Between a rock and a hard place\".",
           "short": "Quest: Between a rock and a hard place",
           "moment": null,
           "during": "Between a rock and a hard place"
@@ -687,8 +686,8 @@
           "isWorn": true,
           "who": "Hermit Yogek",
           "kind": "kill",
-          "text": "Hermit Yogek wears it. Kill him and take it from his body.",
-          "also": "You can also kill him and take it from his body.",
+          "text": "Hermit Yogek wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
           "short": "Kill them"
         }
       ]
@@ -696,6 +695,122 @@
   ],
   "losses": [],
   "voice": "Bisawa! My birthplace - though hardly my destiny. A modest fishing village, salt-stung and narrow in its imagination.",
+  "talks": [
+    {
+      "who": null,
+      "first": [],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What are you doing out here?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Bisawa! My birthplace - though hardly my destiny. A modest fishing village, salt-stung and narrow in its imagination.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Though it may surprise you - STUN you - behind this resounding voice, the great Alchemist Yogek was once a fisherman's son - oh yes!",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Yet while others cast nets for daggerhead, I harvested the reef's... stranger treasures - luminous fronds, the glowing seep of jellyfish, secrets that clung to the tide pools.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "And - whats more - the clearest advantage of all - any explosion, blaze, or enthusiastic miscalculation consumes only my modest camp!",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Can I create potions as well?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "He laughs",
+                      "isAct": true
+                    },
+                    {
+                      "text": "Hah! I'm afraid the great spirits have not given outsiders such as you the ability to create concoctions. But do not fret, I am sure once the world opens up in several moons, you will find a way.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Do you have any potions for sale?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Ha! The stranger asks an alchemist whether he has potions. Yes, yes, the answer is always yes.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
   "day": {
     "parts": [
       {

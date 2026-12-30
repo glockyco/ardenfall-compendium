@@ -3,7 +3,7 @@
   import { askedText } from "./character/selling.ts";
   import Icon from "./Icon.svelte";
   import type { Find } from "./itemsources.ts";
-  import type { Piece } from "./links.ts";
+  import { ended, type Piece } from "./links.ts";
   import { mapTie } from "./maptie.svelte.ts";
   import type { Look } from "./photos.ts";
   import Pieces from "./Pieces.svelte";
@@ -116,7 +116,7 @@
           </p>{/if}
       </div>
     {/each}
-    {#each lines as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
+    {#each lines as pieces, at (at)}<p><Pieces pieces={ended(pieces)} /></p>{/each}
     {@render children?.()}
     {#if !children}{@render told()}{/if}
   </div>

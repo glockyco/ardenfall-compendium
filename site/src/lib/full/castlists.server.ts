@@ -1,3 +1,4 @@
+import { oneItem, theOwn } from "../../../../pipeline/src/publish/roles.ts";
 import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
 import type { Habitat, PersonDocument, PlaceDocument } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
@@ -10,7 +11,7 @@ import { placeNamed, questNamed } from "./named.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { placePath } from "./placelinks.ts";
 import { placesIn, regionsInOrder } from "./regionorder.server.ts";
-import { and, isPlaceName } from "./words.ts";
+import { and, isPlaceName, placeInText } from "./words.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import { many, personAt, purposes, purposesOf, type Purpose } from "./people.server.ts";
 
@@ -62,10 +63,10 @@ export function lineOf(person: PersonDocument, purpose: Purpose): string {
       const key = person.gives.find(({ item }) => item.name === gift?.name)?.item.address;
       const opens = (key && items.get(key)?.uses.opens) || [];
       // The pages of the factions call it so too.
-      return isHouseKey(gift?.name ?? "") && opens.length > 0 ? "Gives you a house" : `Gives you ${gift?.name}`; // prettier-ignore
+      return isHouseKey(gift?.name ?? "") && opens.length > 0 ? "Gives you a house" : `Gives you ${oneItem(gift?.name ?? "")}`; // prettier-ignore
     }
     case "treasure":
-      return `Has ${[...page.pockets, ...page.worn].find(({ isOnly }) => isOnly)?.name}`;
+      return `Has ${theOwn([...page.pockets, ...page.worn].find(({ isOnly }) => isOnly)?.name ?? "")}`;
     case "other":
       return "";
   }
@@ -121,7 +122,7 @@ export function sentenceFor(href: string, place: PlaceDocument): string | undefi
   if (purpose === "part") return `Appears in the quest "${line}".`;
   const rides = person.rides.filter(({ unconfirmed }) => !unconfirmed);
   if (purpose === "service" && rides.length > 0)
-    return `Takes you to ${and([...new Set(rides.map(({ to }) => to.name))])}.`;
+    return `Takes you to ${and([...new Set(rides.map(({ to }) => placeInText(to.name)))])}.`;
   return `${line}.`;
 }
 

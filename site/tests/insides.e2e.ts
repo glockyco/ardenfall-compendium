@@ -27,7 +27,7 @@ mapTest("an item that lies outside too starts with the world", async ({ page }) 
   await expect(choice(page, "World map")).toHaveAttribute("aria-pressed", "true");
   // A press on a row inside opens the cave.
   await page
-    .getByRole("button", { name: `Show ${cellar} on the map` })
+    .getByRole("button", { name: `Map: ${cellar}` })
     .first()
     .click();
   await expect(choice(page, cellar)).toHaveAttribute("aria-pressed", "true");
@@ -46,7 +46,7 @@ mapTest("the choice of maps stays in one line on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto("/items/draught-of-gloamlight");
   await page
-    .getByRole("button", { name: `Show ${cellar} on the map` })
+    .getByRole("button", { name: `Map: ${cellar}` })
     .first()
     .click();
   const box = await maps(page).boundingBox();
@@ -89,7 +89,7 @@ mapTest("the button for the whole map also shows the marks of a chosen row", asy
   let first = 0;
   await expect.poll(async () => (first = await lineDistance(pane))).toBeGreaterThan(0);
   // The chests lie much farther apart than what the first view holds.
-  await page.getByRole("button", { name: "Show Chests on the map" }).click();
+  await page.getByRole("button", { name: "Map: Chests" }).click();
   await page.getByRole("button", { name: "Zoom in" }).click();
   await whole.click();
   await expect.poll(() => lineDistance(pane)).toBeLessThan(first * 0.8);

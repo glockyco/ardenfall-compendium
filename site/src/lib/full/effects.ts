@@ -31,7 +31,8 @@ const singular = (text: string) =>
 const joined = (text: string) =>
   text.replace(
     /^Applies (\S+(?: to \S+)?) (\p{L}+ Damage) on impact\. Applies ((?!0 )\S+(?: to \S+)?) \2 over (\d+(?:\.\d+)? seconds?)\.?$/iu,
-    "$1 $2 on impact and $3 more over $4.",
+    (_, hit: string, kind: string, more: string, time: string) =>
+      `${hit} ${kind.replace(/Damage$/i, "damage")} on impact and ${more} more over ${time}.`,
   );
 export const said = (text: string) => ended(joined(singular(text)));
 
@@ -134,16 +135,21 @@ export const SUMMONED = "Number summoned";
 /** The most that one hit of a creature takes. */
 export const PER_HIT = "Damage per hit";
 const sentenceCase = (words: string) => words.charAt(0) + words.slice(1).toLowerCase();
+const bareOf = (value: string) => value.replace(/^\+/, "");
 /** `+1 Agility`, `15% harder to see` or `for 60 s`. */
 export function phraseOf({ label, value }: Measure): string {
   if (label === "Duration") return `for ${value}`;
   if (label === PER_HIT) return `hits for ${value}`;
-  if (label === SUMMONED) return `${value} at once`;
-  return `${value} ${/^\p{Lu}\p{Ll}+$/u.test(label) && value.startsWith("+") && label !== "Relationship" ? label : label.toLowerCase()}`;
+  if (label === SUMMONED) return value === "1" ? "" : `${value} at once`;
+  if (label === "Relationship") return `likes you ${bareOf(value)} points more`;
+  return `${value} ${/^\p{Lu}\p{Ll}+$/u.test(label) && value.startsWith("+") ? label : label.toLowerCase()}`;
 }
 /** What a spell does with its numbers: `Makes a target run away for 8 s`, or `Summons a Snorf, 53 health, for 7 s`. */
 export function withNumbers(does: string, measures: readonly Measure[]): string {
   const isTime = ({ label }: Measure) => label === "Duration";
+  const liking = measures.find(({ label }) => label === "Relationship");
+  if (liking && / likes you more\.?$/.test(does))
+    return withNumbers(does.replace(/ more\.?$/, ` ${bareOf(liking.value)} points more`), measures.filter((each) => each !== liking)); // prettier-ignore
   const told = [does.replace(/\.$/, ""), ...measures.filter((each) => !isTime(each)).map(phraseOf)].filter(Boolean); // prettier-ignore
   const times = measures.filter(isTime).map(phraseOf);
   return [told.join(", "), ...times].join(told.length > 1 ? ", " : " ");

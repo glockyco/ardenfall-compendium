@@ -130,13 +130,13 @@ describe("containers", () => {
     const published = publish(members);
     expect(sourcesOf(published, "gem").map(texts)).toEqual([
       [],
-      ["Locked. Opens with Brass Key or a lockpick (Hard)."],
-      ["Locked. Opens with Brass Key."],
-      ["Owned by someone, so taking it is theft."],
+      ["Locked (Hard). The Brass Key opens it too."],
+      ["Locked. You need the Brass Key."],
+      ["Owned by someone, so taking it is stealing."],
     ]);
     expect(
       sourcesOf(published, "gem").map(({ conditions }) => conditions.map(({ short }) => short)),
-    ).toEqual([[], ["Key or lockpick: Hard"], ["Key"], ["Theft"]]);
+    ).toEqual([[], ["Locked (Hard)"], ["Locked"], ["Theft"]]);
     const [, first] = sourcesOf(published, "gem");
     expect(first?.conditions[0]?.items).toEqual([{ name: "Brass Key", address: "brass-key" }]);
     expect(page(published, "brass-key").uses.opens).toHaveLength(2);
@@ -293,7 +293,7 @@ describe("people and creatures", () => {
       spawners: [spawner("s", { stages: [stage("guard"), stage("imp")] })],
     });
     expect(texts(row ?? never())).toContain(
-      "Appears after you kill the first ones here and leave for a while.",
+      "Appears once you have killed the first ones here and left for a while.",
     );
   });
 
@@ -377,7 +377,7 @@ describe("people and creatures", () => {
         ],
       })[0]?.conditions.at(-1);
     expect(laterOf(false)).toMatchObject({
-      text: 'Appears after the quest "Light the Lamp" has started.',
+      text: 'Appears once the quest "Light the Lamp" has started.',
       short: "Quest: Light the Lamp",
     });
     expect(laterOf(true)?.short).toBe("Not at the start");
@@ -395,7 +395,7 @@ describe("what people wear", () => {
   };
   const POCKET = "You can pickpocket it from them, or take it from their body if you kill them.";
   const WORN = "Ann wears it. Kill them and take it from their body.";
-  const MAYBE = "Kill them and take it from their body, or pickpocket it while they don't wear it."; // prettier-ignore
+  const MAYBE = "Kill them and take it from their body, or pickpocket it while they aren't wearing it."; // prettier-ignore
 
   test("can't be pickpocketed", () => {
     expect(ways(item("key", { name: "Key" }), wears("Hat", ["Head"]))).toEqual([POCKET, WORN]);
@@ -414,7 +414,7 @@ describe("what people wear", () => {
   });
 
   test("is only one of several things for the same place", () => {
-    expect(ways(wears("Cap", ["Head"]), wears("Hat", ["Head"]), wears("Boots", ["Feet"]))).toEqual([
+    expect(ways(wears("Cap", ["Head"]), wears("Hat", ["Head"]), wears("Boot", ["Feet"]))).toEqual([
       MAYBE,
       MAYBE,
       WORN,
@@ -422,7 +422,7 @@ describe("what people wear", () => {
     // A hand for each ring.
     const hands = ["Left", "Right"];
     expect(ways(wears("Ring", hands), wears("Band", hands))).toEqual([WORN, WORN]);
-    expect(ways(wears("Ring", hands), wears("Gloves", hands, true))).toEqual([MAYBE, MAYBE]);
+    expect(ways(wears("Ring", hands), wears("Glove", hands, true))).toEqual([MAYBE, MAYBE]);
   });
 });
 
@@ -760,7 +760,7 @@ describe("conversations and quests", () => {
         placedItems: [placed("gem")],
       }).filter(({ kind }) => kind === "gift");
     expect(errand(true)).toEqual([]);
-    expect(errand(false).map(texts)).toEqual([['During the quest "The Errand".']]);
+    expect(errand(false).map(texts)).toEqual([['Only during the quest "The Errand".']]);
   });
 });
 
@@ -866,7 +866,7 @@ describe("recipes", () => {
     });
     const [row] = sourcesOf(published, "soup");
     expect(row).toMatchObject({ kind: "recipe", from: "Leek Soup", place: null, spots: [] });
-    expect(texts(row ?? never())).toEqual(["You learn it from Leek Soup Recipe."]);
+    expect(texts(row ?? never())).toEqual(["You learn it from the Leek Soup Recipe."]);
     expect(page(published, "leek").uses.ingredientOf).toEqual([
       { recipe: { name: "Leek Soup", address: "leek-soup-recipe" }, count: 2, as: null },
     ]);

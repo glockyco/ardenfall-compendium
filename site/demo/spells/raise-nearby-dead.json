@@ -8,7 +8,7 @@
     "tint": "#9f62c5ff"
   },
   "skill": "Conjuring Magic",
-  "strength": "The duration is for a fight. Outside of fights, your creature stays 2.5 times as long. Every hit it takes shortens the time by 1 second.",
+  "strength": "The duration applies during a fight. Outside of one, the raised body stays 2.5 times as long. Each hit that it takes shortens its time by 1 second.",
   "castings": [
     {
       "item": {
@@ -107,7 +107,7 @@
         "recipe": null
       },
       "way": {
-        "text": "There is a 5% chance to find it in the 4 chests in Bubbledew Cavern.",
+        "text": "There is a 5% chance to find it in the 4 chests in the Bubbledew Cavern.",
         "version": null,
         "kind": "container",
         "page": null,

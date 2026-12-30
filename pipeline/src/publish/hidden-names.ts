@@ -38,6 +38,10 @@ export class HiddenNames {
       // A template for people can have the name of their race.
       sort(rows.race.get(facts.race?.id ?? "")?.name ?? null, isShown);
     }
+    // Whoever creates a character reads both names of a race.
+    for (const { name, races } of snapshot.playableRaces)
+      for (const one of [name, ...races.map(({ id }) => rows.race.get(id)?.name ?? null)])
+        sort(one, true);
     for (const { facts } of snapshot.characters) if (!facts.randomName) sort(facts.name, false);
     for (const holders of chain.holders.values())
       for (const { name, figure, need } of holders)

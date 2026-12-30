@@ -16,9 +16,9 @@ Three would-be adventurers have locked up a Black Moth agent because he won't te
   - Needs: Strength 10 <!-- talk 9009 #32: Strength 10 -->
   - You get: 300 Diyuul and 50 XP, and the quest fails <!-- page: 300 Diyuul --> <!-- page: 50 XP -->
 - **You let him out in secret**
-  - You get: nothing, and the quest fails <!-- talk 9009 #65: questVariable An Unlikely Unlocking lockpickedDoor is True --> <!-- D: talk 9009 after #65 fails the quest -->
+  - You get: no reward, and the quest fails <!-- talk 9009 #65: questVariable An Unlikely Unlocking lockpickedDoor is True --> <!-- D: talk 9009 after #65 fails the quest -->
 - **You kill him**
-  - You get: nothing, and the quest fails <!-- talk 9009 #45: kill Cowled Elf player --> <!-- page: Cowled Elf dies. --> <!-- page: The quest fails. -->
+  - You get: no reward, and the quest fails <!-- talk 9009 #45: kill Cowled Elf player --> <!-- page: Cowled Elf dies. --> <!-- page: The quest fails. -->
 
 After the quest, the agent is gone for good, no matter how it ends. <!-- page: Cowled Elf is gone for good. -->
 

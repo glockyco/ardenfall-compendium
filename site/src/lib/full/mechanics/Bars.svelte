@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Bar } from "../bars.ts";
   import Icon from "../Icon.svelte";
+  import { ended } from "../links.ts";
   import Pieces from "../Pieces.svelte";
 
   /** Things side by side, each with a bar as long as its number. */
@@ -15,7 +16,7 @@
         <p class="name">
           {#if href}<a {href}>{name}</a>{:else}{name}{/if}
         </p>
-        {#if line}<p class="line"><Pieces pieces={line} /></p>{/if}
+        {#if line}<p class="line"><Pieces pieces={ended(line)} /></p>{/if}
       </div>
       <p class="value">
         {value}{#if unit}<small>&nbsp;{unit}</small>{/if}

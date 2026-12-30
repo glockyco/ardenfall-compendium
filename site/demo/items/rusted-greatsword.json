@@ -10,7 +10,7 @@
     "tint": "#7ae9c7ff"
   },
   "easiest": {
-    "text": "The Wounded Looter in Katsowa Coastal Cavern drops it when killed.",
+    "text": "The Wounded Looter in the Katsowa Coastal Cavern drops it when killed.",
     "version": null,
     "kind": "person",
     "page": {
@@ -89,8 +89,8 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "until it breaks, then it does 50% of its damage",
-            "remark": "Once it breaks, it does 50% of its damage."
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
           }
         ],
         "effects": [],
@@ -164,10 +164,10 @@
               "people": [],
               "isInPockets": false,
               "isInPocketsUnworn": false,
-              "isWorn": true,
+              "isWorn": false,
               "who": "the Wounded Looter",
               "kind": "take",
-              "text": "The Wounded Looter wears it, and you can take it from his body.",
+              "text": "The Wounded Looter carries it, and you can take it from his body.",
               "also": "You can also take it from his body.",
               "short": "Dropped when killed"
             }

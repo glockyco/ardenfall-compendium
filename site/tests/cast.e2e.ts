@@ -42,7 +42,7 @@ const title = (page: Page) => page.getByRole("heading", { level: 1 });
 mapTest("a part of the day shows its place on the map", async ({ page }) => {
   await page.goto(`/people/${trader.address}`);
   const row = page.getByRole("listitem").filter({ hasText: "Keeps the shop" });
-  const button = row.getByRole("button", { name: /^Show .* on the map$/ });
+  const button = row.getByRole("button", { name: /^Map: / });
   await button.click();
   await expect(button).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("region", { name: "Map" })).toBeInViewport();
@@ -125,7 +125,7 @@ mapTest("the numbers and drops of a creature are those of the chosen place", asy
     `${common.forms.find((form) => form.level === level.from)!.health}`;
   const health = page.getByRole("term").filter({ hasText: /^Health$/ }).locator("xpath=following-sibling::dd"); // prettier-ignore
   await expect(health).toHaveText(healthAt(weak));
-  const button = page.getByRole("button", { name: new RegExp(`^Show ${strong.place.name}.* on the map$`) }); // prettier-ignore
+  const button = page.getByRole("button", { name: new RegExp(`^Map: ${strong.place.name}`) }); // prettier-ignore
   await button.click();
   await expect(health).toHaveText(healthAt(strong));
   const drops = page.getByRole("region", { name: "Drops" }).getByRole("listitem");
@@ -141,7 +141,7 @@ test.describe("without scripts", () => {
     await expect(page.getByRole("searchbox")).toHaveCount(0);
     await page.getByRole("link", { name: trader.name }).last().click();
     await expect(page.getByText("Keeps the shop")).toBeVisible();
-    await expect(page.getByRole("button", { name: /on the map$/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /^Map: / })).toHaveCount(0);
     await expect(page.getByRole("link", { name: trader.sells[0]!.item.name })).toBeVisible();
   });
 });

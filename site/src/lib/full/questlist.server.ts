@@ -74,11 +74,13 @@ const before = ({ needs }: QuestDocument) =>
 function needOf({ quest, text, about: what }: QuestNote): Piece[] {
   if (quest === null) return [{ text }];
   if (what?.kind !== "first" || what.isForSome) return about(text, [quest]);
-  if (what.does === "complete") return about(`After ${quoted(quest)}`, [quest]);
-  if (what.does === "start") return about(`Once you have started ${quoted(quest)}`, [quest]);
+  if (what.does === "complete") return about(`Only after you complete ${quoted(quest)}`, [quest]);
+  if (what.does === "start")
+    return about(`Available once you have started ${quoted(quest)}`, [quest]);
   // Which step that is would tell how the other quest goes. The page of this one names it.
-  if (what.does === "reach") return about(`Once you are partway through ${quoted(quest)}`, [quest]);
-  return about(`During ${quoted(quest)}`, [quest]);
+  if (what.does === "reach")
+    return about(`Available once you are partway through ${quoted(quest)}`, [quest]);
+  return about(`Only during ${quoted(quest)}`, [quest]);
 }
 /** With a full stop at its end, as the sentence above it in the row has one. */
 const stopped = (pieces: readonly Piece[]): Piece[] =>
@@ -98,15 +100,17 @@ function notesOf(quest: QuestDocument): Piece[][] {
   const needs = quest.needs.map((need) => {
     const pieces = needOf(need);
     const isEither = either.some(({ address }) => address === need.quest?.address);
-    return isEither ? [...pieces, { text: ". You can only complete one of the two" }] : pieces;
+    return isEither ? [...pieces, { text: ". You can't complete both quests" }] : pieces;
   });
   const said = new Set(quest.needs.map((need) => need.quest?.address));
   return [
     ...needs,
     ...either
       .filter(({ address }) => !said.has(address))
-      .map((other) => about(`You can only complete this quest or ${quoted(other)}`, [other])),
-    ...lost.map((other) => about(`You can't start it after ${quoted(other)}`, [other])),
+      .map((other) =>
+        about(`You can complete either this quest or ${quoted(other)}, but not both`, [other]),
+      ),
+    ...lost.map((other) => about(`You can't start this quest after ${quoted(other)}`, [other])),
     ...(ends.length > 0 ? [about(`You can't start ${and(ends.map(quoted), "or")} after it`, ends)] : []), // prettier-ignore
   ].map(stopped);
 }

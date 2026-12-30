@@ -14,7 +14,7 @@
     "tint": "#7ae9c7ff"
   },
   "easiest": {
-    "text": "You can find a Rusted Dagger of Burning in Katsowa Coastal Cavern.",
+    "text": "You can find a Rusted Dagger of Burning in the Katsowa Coastal Cavern.",
     "version": "Rusted Dagger of Burning",
     "kind": "lying",
     "page": null,
@@ -95,8 +95,8 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "until it breaks, then it does 50% of its damage",
-            "remark": "Once it breaks, it does 50% of its damage."
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
           }
         ],
         "effects": [],
@@ -149,10 +149,10 @@
               "people": [],
               "isInPockets": false,
               "isInPocketsUnworn": false,
-              "isWorn": true,
+              "isWorn": false,
               "who": "Gekki",
               "kind": "kill",
-              "text": "Gekki wears it. Kill him and take it from his body.",
+              "text": "Gekki carries it. Kill him and take it from his body.",
               "also": "You can also kill him and take it from his body.",
               "short": "Kill them"
             }
@@ -240,8 +240,8 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "until it breaks, then it does 50% of its damage",
-            "remark": "Once it breaks, it does 50% of its damage."
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
           }
         ],
         "effects": [
@@ -466,8 +466,8 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "until it breaks, then it does 50% of its damage",
-            "remark": "Once it breaks, it does 50% of its damage."
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
           }
         ],
         "effects": [
@@ -641,8 +641,8 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "until it breaks, then it does 50% of its damage",
-            "remark": "Once it breaks, it does 50% of its damage."
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
           }
         ],
         "effects": [

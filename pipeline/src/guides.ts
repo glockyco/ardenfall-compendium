@@ -1,4 +1,5 @@
 import { checkGuides } from "./guides/check.ts";
+import { wordingOf } from "./guides/moments.ts";
 import { openExport } from "./open.ts";
 import { publishSite } from "./publish/site.ts";
 import { fitPlays, playsOf } from "./reach/plays.ts";
@@ -22,7 +23,8 @@ async function main(): Promise<number> {
   const { loaded } = await openExport(folder);
   const plays = fitPlays(loaded, await playsOf(loaded.snapshot.build.productName, playsFolder));
   // The Demo has no values beyond what its own pages show.
-  const { guides, problems, byHand } = await checkGuides(guidesFolder, publishSite(loaded, plays));
+  const site = publishSite(loaded, plays, await wordingOf(guidesFolder));
+  const { guides, problems, byHand } = await checkGuides(guidesFolder, site);
   process.stdout.write(
     `${[...byHand, `${guides.size} texts, ${byHand.length} sources to look up by hand`].join("\n")}\n`,
   );

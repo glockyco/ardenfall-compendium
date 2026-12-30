@@ -1,4 +1,5 @@
 // What the panel of a mark says. Nothing else on the map explains it, so each line is a sentence of its own.
+import { sinceMoment } from "../../../../pipeline/src/publish/since.ts";
 import type {
   CastLink,
   Condition,
@@ -12,7 +13,7 @@ import { people } from "./documents.server.ts";
 import {
   amountHere,
   chanceOf,
-  clauseOf,
+  sinceIn,
   isTaking,
   isTimed,
   money,
@@ -32,17 +33,18 @@ function whenHere(conditions: readonly Condition[], page: CastLink | null): stri
     if (share !== null) {
       const person = page?.kind === "person" ? people.get(page.address) : undefined;
       const they = person && pronoun(person);
-      return `${chanceEachDay(share)} If ${they ? `${lower(they)} isn't` : person ? "nobody is" : "it isn't"} here, come back the next day.`; // prettier-ignore
+      return `${chanceEachDay(share)} If ${they ? `${lower(they)} isn't` : person ? "nobody is" : "it isn't"} there, come back the next day.`; // prettier-ignore
     }
     return hours === null ? text : `Here from ${hours}.`;
   }
   const asked = conditions.find(isTimed);
   if (!asked) return null;
   const { text, moment } = asked;
-  if (moment === null) return `Only here ${lower(text)}`;
+  const appearing = text.replace(/^(?:Only|Available) /, "Appears ");
+  if (moment === null) return appearing;
   switch (moment.relation) {
     case "once":
-      return `Only here ${lower(text)}`;
+      return appearing;
     case "after": {
       const who = page?.kind === "person" ? people.get(page.address) : undefined;
       const they = who && pronoun(who);
@@ -51,7 +53,7 @@ function whenHere(conditions: readonly Condition[], page: CastLink | null): stri
     case "until":
       return moment.clause === null
         ? "Not here at the start of the game."
-        : `Only here after ${moment.clause}.`;
+        : `Appears ${sinceMoment(moment)}.`;
     case "sale":
       return text;
   }
@@ -61,7 +63,7 @@ function whenHere(conditions: readonly Condition[], page: CastLink | null): stri
 export function beforeMove(page: CastLink | null, place: PlaceLink): string | null {
   const person = page?.kind === "person" ? people.get(page.address) : undefined;
   if (!person || person.sells.length === 0) return null;
-  const isMove = (condition: Condition) => clauseOf(condition, "after") !== undefined;
+  const isMove = (condition: Condition) => sinceIn(condition, "after") !== undefined;
   const [shop] = person.places.filter(({ conditions }) => conditions.some(isMove));
   const isHere = person.places.some((home) => home.place.name === place.name && !home.conditions.some(isMove)); // prettier-ignore
   if (!shop || !isHere) return null;

@@ -87,7 +87,7 @@ mapTest(
     await page.setViewportSize({ width: 390, height: 700 });
     await page.goto(`/quests/${choosing.quest.address}`);
     const step = stepOf(page, choosing.step);
-    const button = step.getByRole("button", { name: /^Show .* on the map$/ });
+    const button = step.getByRole("button", { name: /^Map: |on the map$/ });
     await expect(button).toBeVisible();
     await step.locator("summary").first().click();
     await expect(step.locator("details").first()).toHaveAttribute("open", "");

@@ -36,7 +36,7 @@
 <Part {id} {title}>
   {#if few.length > 0}<div data-open>{@render list(few)}</div>{/if}
   {#each many as part (part.id)}
-    <More title="{part.title} ({part.rows.length})">{@render list(part.rows)}</More>
+    <More title={part.title}>{@render list(part.rows)}</More>
   {/each}
 </Part>
 

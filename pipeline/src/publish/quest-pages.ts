@@ -11,6 +11,7 @@ import type {
   QuestStep,
 } from "./document.ts";
 import { doubtIn } from "./gate.ts";
+import type { Cast } from "./cast.ts";
 import type { PublishedItems } from "./items.ts";
 import type { PublishedPlaces } from "./places.ts";
 import { type Alternative, ChoiceReader, type LaterTalk } from "./quest-choices.ts";
@@ -40,7 +41,7 @@ import {
 } from "./quest-ways.ts";
 import { questName } from "./quests.ts";
 import { atPlace } from "./at-place.ts";
-import { listed, slug, unique } from "./text.ts";
+import { capitalized, listed, slug, unique } from "./text.ts";
 import { tradeText, wayOfPrices } from "./trade.ts";
 
 export interface PublishedQuests {
@@ -287,7 +288,7 @@ class QuestPublisher {
       kind: "quest",
       address: slug(name),
       name,
-      opening: openingOf(first),
+      opening: openingOf(first, this.#facts.context.cast),
       about: pages.about(),
       starts,
       needs: notes,
@@ -993,8 +994,8 @@ const withChanges = (step: QuestStep, all: readonly (readonly QuestNote[])[]): Q
         },
 });
 
-function openingOf({ name, place, page }: QuestGiver): string {
-  const who = page?.name ?? name;
+function openingOf({ name, place, page }: QuestGiver, cast: Cast): string {
+  const who = page === null ? name : capitalized(cast.called(page.name, page));
   return who === null
     ? `This quest starts ${atPlace(place.name)}.`
     : `${who} starts this quest ${atPlace(place.name)}.`;

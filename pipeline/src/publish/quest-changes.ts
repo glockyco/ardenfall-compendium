@@ -1,3 +1,4 @@
+import { atPlace } from "./at-place.ts";
 import type { Action, Check, Node, Quest } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun, RunScope } from "../rules/quest-run.ts";
 import type { CastLink, NoteFact, QuestNote } from "./document.ts";
@@ -526,7 +527,7 @@ export class ChangeReader {
         : [{ name, place: world.link(position).name }],
     );
     return unique(rooms, ({ name }) => name).map(({ name, place }) =>
-      note(`You can't get into the ${name} in ${place} anymore.`, []),
+      note(`You can't get into the ${name} ${atPlace(place)} anymore.`, []),
     );
   }
 

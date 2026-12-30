@@ -1,3 +1,4 @@
+import type { Wording } from "./wording.ts";
 import type {
   Action,
   Check,
@@ -83,6 +84,7 @@ export class Moments {
     speakersOf: (dialogueId: string) => readonly string[] | null,
     /** The name of a spot, or null when no page shows it. */
     private readonly placeOf: (position: Position) => string | null,
+    readonly wording: Wording,
   ) {
     const { snapshot, rows } = loaded;
     for (const quest of snapshot.quests)

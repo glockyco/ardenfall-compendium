@@ -138,8 +138,8 @@
               "isWorn": true,
               "who": "Mirk",
               "kind": "kill",
-              "text": "Mirk wears it. Kill him and take it from his body.",
-              "also": "You can also kill him and take it from his body.",
+              "text": "Mirk wears them. Kill him and take them from his body.",
+              "also": "You can also kill him and take them from his body.",
               "short": "Kill them"
             },
             {
@@ -196,8 +196,8 @@
               "isWorn": true,
               "who": "a Bisawa Villager",
               "kind": "kill",
-              "text": "A Bisawa Villager wears it. Kill her and take it from her body.",
-              "also": "You can also kill her and take it from her body.",
+              "text": "A Bisawa Villager wears them. Kill her and take them from her body.",
+              "also": "You can also kill her and take them from her body.",
               "short": "Kill them"
             },
             {

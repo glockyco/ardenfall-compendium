@@ -61,7 +61,7 @@ mapTest("the address of a cave holds the entrance, and leads back to it", async 
 });
 mapTest("another way out of a cave leads to its own entrance", async ({ page }) => {
   await goIn(page, first.mark);
-  await button(page, "List of the marks in view").click();
+  await button(page, "List what the map shows").click();
   const panel = page.locator(".panel");
   await panel.getByRole("button", { name: second.exit }).first().click();
   await expect(panel).not.toContainText("You enter here.");

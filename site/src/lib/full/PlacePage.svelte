@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/places/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { described, game, titled } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
   import { watchFolds } from "./folds.svelte.ts";
   import Groups from "./Groups.svelte";
@@ -18,7 +18,7 @@
   import type { PlaceCard, Row } from "./rows.ts";
   import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
-  import { lower } from "./words.ts";
+  import { atPlace, lower } from "./words.ts";
 
   const { data }: { data: NonNullable<PageData["listed"]> } = $props();
   const title = $derived(data.addition ? `${data.name} ${data.addition}` : data.name);
@@ -41,7 +41,7 @@
   ]);
 
   /** Most of it lies around an outdoor place and not in it. A region leaves what lies at its places to their pages. */
-  const everything = $derived(`More in ${data.name}`);
+  const everything = $derived(`More ${atPlace(data.name)}`);
   /** A few people beside the map are rows, because cards need the width of the page. */
   const rowOfCard = ({ line, names = [], ...card }: PlaceCard): Row => {
     const { kind, picture, icon } = card;
@@ -63,7 +63,13 @@
 
 <Head
   title={titled(title)}
-  description={["Map of", title, `in ${game}.`, textOf(data.opening)].join(" ").trim()}
+  description={described(
+    [
+      // The entrance of a cave stands there without the name of the cave.
+      ...(textOf(data.opening).includes(data.name) ? [] : [`${title} is a place in ${game}.`]),
+      textOf(data.opening),
+    ].join(" "),
+  )}
   path="/places/{data.address}"
 />
 
