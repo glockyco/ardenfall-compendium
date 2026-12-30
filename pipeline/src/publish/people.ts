@@ -33,6 +33,7 @@ import { creatureOpening, personOpening, type Services } from "./openings.ts";
 import { shownText } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
 import { inSteps, pricesAfterQuests, pricesOf, purchasesOf, traderOf } from "./trade.ts";
+import { publishedTalk } from "./talks.ts";
 import { Voices } from "./voices.ts";
 import { versionName } from "./version-name.ts";
 
@@ -147,7 +148,7 @@ class CastPublisher {
       canBePickpocketed: page.appearances.some((one) => one.facts.canBePickpocketed),
       carries: this.#listed(page, "person"),
       losses: this.#losses(page),
-      ...this.#life(page),
+      ...this.#life(page, groups[0] ?? null),
     });
   }
 
@@ -412,7 +413,10 @@ class CastPublisher {
   }
 
   /** What only a single person has, and not several of one name. */
-  #life({ appearances }: CastPage): Pick<PersonDocument, "voice" | "day" | "home" | "closed"> {
+  #life(
+    { appearances, link }: CastPage,
+    group: string | null,
+  ): Pick<PersonDocument, "voice" | "talk" | "day" | "home" | "closed"> {
     const { loaded, world } = this.items.context;
     const ids = new Set(appearances.map(({ figure: { origin } }) => origin.id));
     const people = [...ids].flatMap((id) => loaded.rows.person.get(id) ?? []);
@@ -423,6 +427,12 @@ class CastPublisher {
     const isAlike = new Set(closed.map((each) => JSON.stringify(each))).size === 1;
     return {
       voice: isOne ? this.#voices.of(person) : null,
+      talk: publishedTalk(this.items.context, people, {
+        name: isOne ? link.name : null,
+        gender: appearances[0]?.facts.gender ?? null,
+        group,
+        level: appearances[0]?.level ?? 1,
+      }),
       day: isOne
         ? dayOf(world, person, new Set(this.#places.keys()), loaded.snapshot.usableObjects)
         : null,

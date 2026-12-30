@@ -1,7 +1,7 @@
 import type { Graph } from "../../../contract/generated/snapshot.ts";
 
 /** How a sentence goes on about someone whom it has named. */
-interface Pronouns {
+export interface Pronouns {
   readonly subject: string;
   readonly object: string;
   readonly possessive: string;

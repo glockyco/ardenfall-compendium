@@ -296,6 +296,8 @@ class Reader {
     if (this.#assetNames.has(text)) problems.add(`${path}: the asset name "${text}"`);
     if (rule === "quest" && !this.#hidden.isQuest(text))
       problems.add(`${path}: the quest "${text}" isn't published`);
+    if (rule === "spoken" && this.#untold.has(quoted(text)))
+      problems.add(`${path}: it gives a quest away with "${text.slice(0, 80)}"`);
     if (rule === "ours" && !/^(?:quest|achievement) /.test(path)) {
       const untold = [...this.#untold].find((words) => text.includes(words));
       if (untold !== undefined)
