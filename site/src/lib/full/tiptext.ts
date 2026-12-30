@@ -16,7 +16,7 @@ import { and, capitalized, someOf } from "./words.ts";
 
 /** The numbers by which a player tells what a thing is good for. Its page has the others. */
 const TOLD = new Set(["Damage", "Heavy attack", "Physical armor", "Magic armor", "Maximum Mana", "Mana", "Cooldown", NEEDS]); // prettier-ignore
-const PRICE = "Sells for";
+const PRICE = "Selling price";
 /** So many versions stand by name. */
 const MOST = 5;
 
@@ -30,7 +30,9 @@ const whomOf = (stats: readonly string[]) =>
 /** One line for each version with the numbers in which it differs. Those that differ in words stand only by name. */
 function versionFacts(versions: ReturnType<typeof aboutOf>["versions"]): TipFact[] {
   const rows = versions.map(({ short, numbers }): TipFact => {
-    const told = numbers.filter(({ label }) => !/^(?:Sells for|Value|Weight|Slot)$/.test(label));
+    const told = numbers.filter(
+      ({ label }) => !/^(?:Selling price|Value|Weight|Slot)$/.test(label),
+    );
     return { label: short, value: told.length > 1 ? told.map(phraseOf).join(", ") : (told[0]?.value ?? "") }; // prettier-ignore
   });
   if (rows.length === 0) return [];

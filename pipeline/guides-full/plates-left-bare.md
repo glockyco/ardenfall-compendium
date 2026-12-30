@@ -29,11 +29,11 @@ You always get 50 Diyuul, 100 XP and +30 reputation with Akaga and with Shrine M
    - **Where the offerings are:** in the basket by Guro's home. <!-- near 47, 38, -1039: Basket --> <!-- folded -->
 3. **Confront the thief.** He is at home all day, and he admits the theft at once. <!-- person Guro: Working 6:00 to midnight --> <!-- talk 4623 #0: I found shrine offerings in your basket. --> <!-- talk 4623 #26: *The elf's expression shifts to shock.* Oh? --> <!-- picture: none --> <!-- at: people/guro -->
    - **Who the thief is:** Guro, who lives in Akaga. <!-- page: Guro --> <!-- folded -->
-   - **Guro dies:** you can kill him now or at any other time during the quest. Tell Noriko about it afterwards. <!-- talk 6385 #34: Guro was the one taking the offerings. --> <!-- page: You can skip steps 1 and 2 for "Kill Guro". -->
-4. **Tell Noriko.** <!-- for: Guro works at the shrine | Guro goes free | Guro goes to prison --> What you tell her decides what happens to him: <!-- talk 6385 #21: He should pay for his actions. -->
-   - **Guro works at the shrine:** say that he offered to work off his debt there. <!-- talk 6385 #21: He offered to work here to pay off his debt. -->
-   - **Guro goes free:** say that he begs for forgiveness. <!-- talk 6385 #21: He is apologetic and wants nothing more than to beg the spirits for forgiveness. -->
-   - **Guro goes to prison:** say that he should pay for his crime. <!-- talk 6385 #21: He should pay for his actions. -->
+   - **Kill him:** you can do this at any time during the quest. Tell Noriko about it afterwards. <!-- for: Guro dies --> <!-- talk 6385 #34: Guro was the one taking the offerings. --> <!-- page: You can skip steps 1 and 2 for "Kill Guro". -->
+4. **Tell Noriko.** <!-- for: Guro works at the shrine | Guro goes free | Guro goes to prison --> What you tell her decides what happens to the thief. <!-- talk 6385 #21: He should pay for his actions. -->
+   - **Say that he wants to work:** he offered to work off his debt at the shrine. <!-- for: Guro works at the shrine --> <!-- talk 6385 #21: He offered to work here to pay off his debt. -->
+   - **Say that he is sorry:** he begs the spirits for forgiveness. <!-- for: Guro goes free --> <!-- talk 6385 #21: He is apologetic and wants nothing more than to beg the spirits for forgiveness. -->
+   - **Say that he should pay for it** <!-- for: Guro goes to prison --> <!-- talk 6385 #21: He should pay for his actions. -->
 
 ## If something goes wrong
 

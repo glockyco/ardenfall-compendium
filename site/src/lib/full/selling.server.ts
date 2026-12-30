@@ -10,7 +10,7 @@ export interface Offer {
   value: number;
   /** Whether the merchants deal in such things, so that they pay the full share. */
   isOwn: boolean;
-  /** Such as `to Hiamo or Gekki`, whoever has the most money first. */
+  /** Such as `from Hiamo or Gekki`, whoever has the most money first. */
   to: Piece[];
   /** The same as sentences, such as `Hiamo and Gekki pay the most for it.`, or `You can sell it to Hiamo or Gekki.` where nobody pays less. */
   best: Piece[][];
@@ -61,7 +61,7 @@ export function offerOf(type: string, { facts, dealers, sources }: Version): Off
     value,
     isOwn: own.length > 0,
     to: [
-      { text: "to " },
+      { text: "from " },
       ...named(buyers),
       ...(stolen.length > 0 ? [{ text: ". " }, ...stolen] : []),
     ],

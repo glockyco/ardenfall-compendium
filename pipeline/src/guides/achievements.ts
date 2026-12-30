@@ -77,7 +77,7 @@ export function checkAchievements(
 
   const listed = itemsOf(list.guide);
   const all = listed.flatMap(({ item, group }) => {
-    const { line, title, key, explained, passages, isSecret } = item;
+    const { line, title, key, explained, passages, isSecret, losesQuest } = item;
     const stop = (problem: string): [] => {
       problems.push(`achievements/${LIST}, line ${line}: ${problem}`);
       return [];
@@ -103,7 +103,7 @@ export function checkAchievements(
       return stop(`${file} is about "${own.guide.name}"`);
     const guide = own?.told ?? null;
     const link = names.linker(list.guide);
-    return [{ kind: "achievement", address, name: title, key, texts: passages.map(link), explained, group: group && idOf(group), isSecret, guide } satisfies AchievementDocument]; // prettier-ignore
+    return [{ kind: "achievement", address, name: title, key, texts: passages.map(link), explained, group: group && idOf(group), isSecret, isMissable: losesQuest, guide } satisfies AchievementDocument]; // prettier-ignore
   });
   for (const file of Object.keys(texts))
     if (file !== LIST && !listed.some(({ item: { title } }) => `${slug(title ?? "")}.md` === file))

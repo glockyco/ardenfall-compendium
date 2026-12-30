@@ -686,12 +686,12 @@ test("what a merchant pays stands on the page of an item and in its list, with w
     const page = text(await readFile(join(fullSite, `items/${address}.html`), "utf8"));
     if (facts.value === 0 || facts.questItem) {
       seen.never++;
-      expect(page, address).not.toContain("Sells for");
+      expect(page, address).not.toContain("Selling price");
       continue;
     }
     seen[dealers.length > 0 ? "full" : "less"]++;
     const paid = sellingPrice(trade, seller, facts.value, dealers.length > 0);
-    expect(page, address).toContain(`Sells for ${paid} Diyuul to `);
+    expect(page, address).toContain(`Selling price ${paid} Diyuul from `);
     const row = lists.flatMap((html) => html.match(/<tr[\s>].*?<\/tr>/gs) ?? []).find((each) => each.includes(`href="/items/${address}"`)); // prettier-ignore
     expect(text(row!), address).toContain(`${paid}`);
   }
