@@ -177,9 +177,9 @@
             {#each advice as pieces, at (at)}<li><Pieces {pieces} /></li>{/each}
           </ul>
         {/if}
-        {#if attacks.length > 0 || data.armor}
+        {#if data.armor}<p>{data.armor}</p>{/if}
+        {#if attacks.length > 0}
           <More title="Full stats">
-            {#if data.armor}<p>{data.armor}</p>{/if}
             <Rows>
               {#each attacks as { name, damage, notes }, at (at)}
                 <ListRow {name} value={damage} unit="damage" lines={[[{ text: notes }]]} />

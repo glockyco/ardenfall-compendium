@@ -20,11 +20,20 @@ interface Race {
 }
 const CREATED = "creation";
 /** What the reader has chosen for a new character. The points of attributes stand in `own`. */
-const created = $state<{ race: Race | null; majors: string[]; traits: string[] }>({
+const created = $state<{ race: Race | null; majors: string[]; traits: string[]; level: number }>({
   race: null,
   majors: [],
   traits: [],
+  level: 1,
 });
+/** The level of the reader's character, from which their Health, Mana, Stamina and Carry weight follow. */
+export const levelOf = () => created.level;
+const reached = (level: number) => Math.min(Math.max(Math.round(level), 1), character.most.level);
+export function setLevel(level: number) {
+  if (!Number.isFinite(level)) return;
+  created.level = reached(level);
+  keep();
+}
 /** What a new character with these choices has. */
 export function startOf(id: string): number {
   const major = created.majors.includes(id) ? character.beginning.major : 0;
@@ -35,7 +44,7 @@ export const isMajor = (id: string) => created.majors.includes(id);
 export const majorCount = () => created.majors.length;
 export const hasTrait = (address: string) => created.traits.includes(address);
 export const traitCount = () => created.traits.length;
-export const isCreated = () => created.race !== null || created.majors.length > 0 || created.traits.length > 0; // prettier-ignore
+export const isCreated = () => created.level > 1 || created.race !== null || created.majors.length > 0 || created.traits.length > 0; // prettier-ignore
 
 /** The choices change what a skill starts with. A number that the reader has set stays, because it is the one in their game. */
 export function chooseRace(race: Race | null) {
@@ -56,6 +65,7 @@ export function startAnew() {
   created.race = null;
   created.majors = [];
   created.traits = [];
+  created.level = 1;
   for (const id of Object.keys(own)) delete own[id];
   keep();
 }
@@ -103,6 +113,7 @@ export function recall() {
     created.race = chosen.race ?? null;
     created.majors = (chosen.majors ?? []).filter((id) => stats.has(id));
     created.traits = chosen.traits ?? [];
+    created.level = reached(chosen.level ?? 1);
   } catch {
     // Without storage every visit starts with a new character.
   }
