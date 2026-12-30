@@ -75,7 +75,7 @@ mapTest(
     await frame.scrollIntoViewIfNeeded();
     const box = (await frame.boundingBox())!;
     const spot = { x: box.width / 2 - 21, y: box.height / 2 };
-    const ring = () => pixelsNear(frame, "--beam", spot);
+    const ring = () => pixelsNear(frame, "--ink", spot);
     const row = page.getByRole("listitem").filter({ has: mark });
     const ground = () => row.evaluate((node) => getComputedStyle(node, "::before").backgroundColor);
     const plain = await ground();
