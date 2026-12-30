@@ -11,15 +11,21 @@ const light = action("setQuestVariable", { name: "lit", value: "True", questPart
 const happens = { kind: "questEvent" as const, questPart: { ...part("lamp"), event: 1 } };
 
 /** The moment of a check, in words. The conversation belongs to Old Wick. */
-function momentOf(asked: Check, members: Partial<Snapshot>): string | null {
+const momentOf = (asked: Check, members: Partial<Snapshot>): string | null =>
+  wordsOf(asked, members)?.text ?? null;
+function wordsOf(asked: Check, members: Partial<Snapshot>) {
   const moments = new Moments(
     indexSnapshot(snapshotOf({ ...WORLD, ...members })),
     (id) => (id === "chat" ? ["Old Wick"] : null),
     ({ x }) => (x < 100 ? "Westford" : "North of Eastford"),
   );
-  return until(moments.before(asked), (one) => one?.name ?? null)?.text ?? null;
+  return until(moments.before(asked), (one) => one?.name ?? null);
 }
-const lamp = (nodes: Parameters<typeof talk>[1], edges?: Parameters<typeof talk>[2]) =>
+const lamp = (
+  nodes: Parameters<typeof talk>[1],
+  edges?: Parameters<typeof talk>[2],
+  optional = false,
+) =>
   quest("lamp", {
     name: "Light the Lamp",
     phases: [
@@ -36,7 +42,7 @@ const lamp = (nodes: Parameters<typeof talk>[1], edges?: Parameters<typeof talk>
             journalEntry: null,
             successJournalEntry: null,
             failureJournalEntry: null,
-            optional: false,
+            optional,
             hidden: false,
             markers: [],
           },
@@ -74,6 +80,16 @@ describe("what a player does before something changes", () => {
     );
   });
 
+  test("keeps a task to itself that a player can leave out, because it decides something", () => {
+    const fills = action("setObjective", { value: "succeeded", questPart: task });
+    const edges = [{ from: 1, to: 2, port: null }];
+    const rules = lamp([{ actions: [fills] }, { actions: [light] }], edges, true);
+    expect(wordsOf(isLit, { quests: [rules] })).toMatchObject({
+      text: 'one of the choices in the quest "Light the Lamp"',
+      secret: 'you complete "Fill the lamp with oil"',
+    });
+  });
+
   test("is the task for whose end the quest waits, or the end of the quest", () => {
     const begins = action("setQuestPhase", { questPart: { ...task, objective: null } });
     const after = (first: Parameters<typeof talk>[1][number], port: string) =>
@@ -87,7 +103,7 @@ describe("what a player does before something changes", () => {
     expect(after(watches, "On Succeed")).toBe('the quest "Light the Lamp" is over');
   });
 
-  test("is the reply that sets off the event for which the quest waits", () => {
+  test("keeps a choice to itself, or a page would give away how the quest can end", () => {
     const rules = lamp([{ trigger: check(happens), actions: [light] }]);
     const sets = action("triggerQuestEvent", { questPart: happens.questPart });
     const chat = (others: boolean) =>
@@ -100,9 +116,10 @@ describe("what a player does before something changes", () => {
         [{ from: 1, to: 2, port: "a" }, ...(others ? [{ from: 1, to: 2, port: "b" }] : [])],
         { quest: { kind: "quest", id: "lamp" } },
       );
-    expect(momentOf(isLit, { quests: [rules], dialogues: [chat(false)] })).toBe(
-      'you tell Old Wick "Here is a match." in the quest "Light the Lamp"',
-    );
+    expect(wordsOf(isLit, { quests: [rules], dialogues: [chat(false)] })).toMatchObject({
+      text: 'one of the choices in the quest "Light the Lamp"',
+      secret: 'you tell Old Wick "Here is a match."',
+    });
     // When every reply leads there, the reply doesn't matter.
     expect(momentOf(isLit, { quests: [rules], dialogues: [chat(true)] })).toBe(
       'you talk to Old Wick in the quest "Light the Lamp"',
@@ -148,9 +165,10 @@ describe("what a player does before something changes", () => {
       { quest: { kind: "quest", id: "lamp" } },
     );
     const rules = lamp([{ trigger: check(happens), actions: [light] }]);
-    expect(momentOf(isLit, { quests: [rules], dialogues: [chat] })).toBe(
-      'you choose "Untie" when talking to Old Wick in the quest "Light the Lamp"',
-    );
+    expect(wordsOf(isLit, { quests: [rules], dialogues: [chat] })).toMatchObject({
+      text: 'one of the choices in the quest "Light the Lamp"',
+      secret: 'you choose "Untie" when talking to Old Wick',
+    });
   });
 
   test("stays unknown when one of the ways asks for nothing that we can name", () => {

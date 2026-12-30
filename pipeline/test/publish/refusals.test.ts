@@ -1,8 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import type { Snapshot } from "../../../contract/generated/snapshot.ts";
-import type { ItemDocument, Uses, Version } from "../../src/publish/document.ts";
+import { refusals } from "../../src/publish/refusals.ts";
+import type { ItemDocument, QuestDocument, Uses, Version } from "../../src/publish/document.ts";
 import { item, quest } from "../snapshot/support.ts";
-import { person, placed, problemsOf, recipeFor, village } from "./support.ts";
+import { person, placed, problemsOf, publishedSite, recipeFor, village } from "./support.ts";
 
 // Every document here is right at first, and then a test spoils one.
 
@@ -89,6 +90,26 @@ describe("names of what isn't published", () => {
     const items = [cup, item("plain", { name: "Cup" })];
     expect(problemsOf({ ...members, items }, undefined, "public")).toEqual([]);
   });
+});
+
+test("a page can't tell what the page of a quest keeps closed", () => {
+  const site = publishedSite(members);
+  const chosen = { ways: [{ kind: "say", label: "[Break the cup] Oops." }], steps: [] };
+  const lost = {
+    address: "the-lost-cup",
+    name: "The Lost Cup",
+    guide: { endings: [{ name: "The cup breaks" }] },
+    steps: [{ title: "Find the cup", anyOf: [], choice: { options: [chosen] } }],
+  } as unknown as QuestDocument;
+  const quests = { ...site.quests, documents: [lost] };
+  const found = (text: string) => {
+    const spoil = change({ uses: usedIn(null, text) });
+    const items = { ...site.items, documents: spoil(site.items.documents) };
+    return refusals({ ...site, items, quests }, "protected").filter((one) => one.startsWith("tin-cup")); // prettier-ignore
+  };
+  expect(found("It takes one.")).toEqual([]);
+  for (const text of ['It appears after you choose "Break the cup".', "Only if The cup breaks."])
+    expect(found(text).join()).toContain("gives a quest away");
 });
 
 describe("links that only one page knows", () => {

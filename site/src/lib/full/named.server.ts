@@ -7,11 +7,19 @@ import type {
 import { castUrl } from "./cast.server.ts";
 import { creatures, items, people, placeDocuments, questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
-import { linked, type Named, type Piece } from "./links.ts";
+import { behind, linked, type Named, type Piece } from "./links.ts";
 import { lockNamed } from "./statlinks.ts";
-import { confirmed, easiest, easiestLabel, easiestVersion, type Source, told } from "./sources.ts";
+import {
+  confirmed,
+  easiest,
+  easiestLabel,
+  easiestVersion,
+  secretIn,
+  type Source,
+  told,
+} from "./sources.ts";
 import { linksOf } from "./ways.server.ts";
-import { spotName } from "./words.ts";
+import { capitalized, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
 // The data says what a sentence names, so nothing here looks for names in a text. Many of them are ordinary words.
@@ -49,9 +57,17 @@ export const namedIn = (condition: Condition): Named[] => [
   ...(condition.kind === "locked" && condition.level !== null ? lockNamed(condition.level) : []),
 ];
 
+/** The choice or the step that a condition keeps to itself, for the end of its text. */
+export function secretsOf(condition: Condition): Piece[] {
+  const secret = secretIn(condition);
+  if (secret === null) return [];
+  return [behind("Show which one", linked(`${capitalized(secret)}.`, namedIn(condition)))];
+}
 /** A condition with links to everything that it names. `text` is what stands on the page for it. */
-export const conditionText = (condition: Condition, text = told(condition)): Piece[] =>
-  linked(text, [...linksOf(condition.items), ...namedIn(condition)]);
+export const conditionText = (condition: Condition, text = told(condition)): Piece[] => [
+  ...linked(text, [...linksOf(condition.items), ...namedIn(condition)]),
+  ...secretsOf(condition),
+];
 
 /** The first of some confirmed sources in a few words, as `easiest` says it, with links to who has it and where. */
 export function wayBy(sources: readonly Source[], version: string | null = null): Piece[] {
@@ -79,7 +95,9 @@ export function wayToItem(item: ItemDocument): Piece[] | null {
 
 /** Leaves each page a link only where it stands first. `seen` holds those that are links already. */
 export const onlyFirst = (pieces: readonly Piece[], seen: Set<string>): Piece[] =>
-  pieces.map(({ text, href }) => {
+  pieces.map((piece) => {
+    const { text, href } = piece;
+    if (piece.secret) return piece;
     if (href === undefined || seen.has(href)) return { text };
     seen.add(href);
     return { text, href };

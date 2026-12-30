@@ -173,6 +173,7 @@ export function tellGuide(
   };
   const intro = names.linker(guide);
   return {
+    banner: guide.banner,
     roles: block(guide.roles).items.map(roleOf),
     intro: guide.intro.map(intro),
     glance: block(guide.glance).items.flatMap((item) => factOf(item, names.linker(guide))),

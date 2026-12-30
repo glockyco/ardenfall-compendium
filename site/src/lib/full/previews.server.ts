@@ -22,7 +22,8 @@ import { drawn } from "./drawings.server.ts";
 import { menuParts } from "./menu.server.ts";
 import { backdropOf } from "./people.server.ts";
 import type { Photo } from "./photos.ts";
-import { photoFiles, photosOf, questScene } from "./photos.server.ts";
+import { photoFiles, photosOf } from "./photos.server.ts";
+import { hasSharedScene, sceneAt } from "./quests.server.ts";
 import { iconUrl } from "./pictures.ts";
 import { placeCard } from "./placeviews.server.ts";
 
@@ -86,10 +87,9 @@ const kinds: Record<string, (address: string) => Preview | undefined> = {
   quests(address) {
     const quest = quests.get(address);
     if (!quest) return undefined;
-    const scene = questScene(address);
-    if (scene) return { name: quest.name, art: { scene } };
+    const around = sceneAt(quest);
+    if (around && !hasSharedScene(quest)) return { name: quest.name, art: { scene: around } };
     const [start] = quest.starts;
-    const around = photosOf("place", start?.place.address ?? "").scene;
     const kind = start?.page?.kind ?? "person";
     const { cutout } = photosOf(kind, start?.page?.address ?? "");
     return { name: quest.name, art: figureOf(kind, around, cutout) };

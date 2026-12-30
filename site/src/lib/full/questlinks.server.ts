@@ -5,6 +5,7 @@ import type {
   PlaceLink,
   GuideLink,
   GuidePart,
+  GuideText,
   QuestDocument,
   QuestNote,
   QuestOption,
@@ -176,6 +177,29 @@ function partsOf(quest: QuestDocument): void {
 }
 for (const quest of quests.values()) partsOf(quest);
 
+/** Everyone whom the page of a quest names in sight, by the address of the quest. */
+const inSight = new Map(
+  [...quests.values()].map(({ address, guide, starts }) => {
+    const textsIn = ({ title, texts, below, parts }: GuidePart): (GuideText | null)[] => [
+      title,
+      ...texts,
+      ...(below === "decision" ? [] : parts.flatMap(textsIn)),
+    ];
+    const texts = guide ? [...guide.intro, ...guide.glance.map(({ value }) => value), ...guide.steps.flatMap(textsIn), ...guide.problems.map(({ title }) => title)] : []; // prettier-ignore
+    const named = texts.flatMap((text) => text?.links.flatMap(({ cast }) => cast ?? []) ?? []);
+    const pages = [...starts.map(({ page }) => page), ...named];
+    return [address, guide && new Set(pages.map(castUrl))] as const;
+  }),
+);
+/**
+ * Whether the page of a quest names someone before a reader asks for more. Whom only its choices or its folds name
+ * can be the answer to what the quest asks. A quest without a written text keeps nobody back.
+ */
+export const isInSight = (quest: string, page: CastLink): boolean =>
+  isAddressInSight(quest, castUrl(page));
+const isAddressInSight = (quest: string, href: string | undefined): boolean =>
+  inSight.get(quest)?.has(href) ?? true;
+
 /** What the written text of a quest says of a page. Undefined when the text tells no roles. */
 function roleIn({ guide }: QuestDocument, href: string): Piece[] | null | undefined {
   if (guide === null || guide.roles.length === 0) return undefined;
@@ -212,7 +236,9 @@ export function questPartsAt(href: string, known: ReadonlySet<string>): QuestPar
       const role = roleIn(quest, href);
       if (role === null && !isReward) return [];
       const url = questUrlAt(address);
-      const steps = [...numbers].toSorted(([a], [b]) => a - b);
+      // The step would say on the page of a thief that the quest looks for one.
+      const isKept = /^\/(?:people|creatures)\//.test(href) && !isAddressInSight(address, href);
+      const steps = isKept ? [] : [...numbers].toSorted(([a], [b]) => a - b);
       const [first] = steps;
       const text = role
         ? textOf(role)

@@ -169,7 +169,7 @@
 
 {#snippet kind()}{data.where ? `Quest ${data.where}` : "Quest"}{/snippet}
 {#snippet above()}
-  <Opening pieces={inOne(guide.intro)} unconfirmed={data.unconfirmed} />
+  <Opening pieces={inOne(guide.intro)} />
   <Facts {facts} isWide />
   {#if endings.length > 0}
     <Part id="endings" title="Endings">
@@ -219,23 +219,36 @@
 {/snippet}
 {#snippet few()}
   {#each data.groups as { id: group, title, cards } (group)}
-    <Part id={group} {title}>
-      <Rows>
-        {#each cards as { id, name, href, line, picture, isCutout, kind } (id)}
-          <ListRow
-            {name}
-            {href}
-            look={isCutout
-              ? figureOf(kind === "creatures" ? "creature" : "person", picture)
-              : (viewOf(picture) ?? "")}
-            lines={line ? [[{ text: line }]] : []}
-          />
-        {/each}
-      </Rows>
-    </Part>
+    <Part id={group} {title}>{@render rows(cards)}</Part>
   {/each}
+  {@render others()}
 {/snippet}
-{#snippet many()}<Groups groups={data.groups} />{/snippet}
+{#snippet many()}
+  <Groups groups={data.groups} />
+  {@render others()}
+{/snippet}
+{#snippet rows(cards: Data["others"])}
+  <Rows>
+    {#each cards as { id, name, href, line, picture, isCutout, kind } (id)}
+      <ListRow
+        {name}
+        {href}
+        look={isCutout
+          ? figureOf(kind === "creatures" ? "creature" : "person", picture)
+          : (viewOf(picture) ?? "")}
+        lines={line ? [[{ text: line }]] : []}
+      />
+    {/each}
+  </Rows>
+{/snippet}
+<!-- One of them can be the answer to what the quest asks. -->
+{#snippet others()}
+  {#if data.others.length > 0}
+    <div class="fold">
+      <More title="Show who else takes part">{@render rows(data.others)}</More>
+    </div>
+  {/if}
+{/snippet}
 
 <div class="quest" class:untold={!isTold} class:waiting={!ready}>
   <Scene picture={data.scene} position="50% {50 + 100 * (data.scene?.sky ?? 0)}%">

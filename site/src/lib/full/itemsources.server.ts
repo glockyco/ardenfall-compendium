@@ -9,7 +9,7 @@ import type {
 import { ruleNamed } from "./statlinks.ts";
 import { questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
-import { namedIn } from "./named.server.ts";
+import { namedIn, secretsOf } from "./named.server.ts";
 import { isFlight, linksOf, toFly, wayOf } from "./ways.server.ts";
 import { insideOf } from "./houses.server.ts";
 import { castUrl, faceOf, whoOf } from "./cast.server.ts";
@@ -20,6 +20,7 @@ import type { RowSpot } from "./rows.ts";
 import {
   clauseOf,
   conditionsOf,
+  isSame,
   giver,
   eachValueOf,
   isSomeone,
@@ -61,15 +62,17 @@ function piecesOf(
 }
 /** What a player needs or risks. The page says once how to fly to the islands. */
 export const toldOf = (condition: Condition, isFolded: boolean) =>
-  (isFlight(condition) ? toFly : wayOf([condition])) ??
-  piecesOf(
-    condition.kind === "unconfirmed"
-      ? `${isFolded ? "" : "Unconfirmed. "}${condition.text}`
-      : told(condition),
-    condition.items,
-    namedIn(condition),
-    condition.kind === "bounty" ? BOUNTY : NONE,
-  );
+  (isFlight(condition) ? toFly : wayOf([condition])) ?? [
+    ...piecesOf(
+      condition.kind === "unconfirmed"
+        ? `${isFolded ? "" : "Unconfirmed. "}${condition.text}`
+        : told(condition),
+      condition.items,
+      namedIn(condition),
+      condition.kind === "bounty" ? BOUNTY : NONE,
+    ),
+    ...secretsOf(condition),
+  ];
 /** The same way below another one of the same person. */
 export const alsoOf = (condition: Condition): Condition =>
   isTaking(condition) ? { ...condition, text: condition.also } : condition;
@@ -102,7 +105,7 @@ export function commonOf(sources: readonly Source[]): Condition[] {
   return sayable(first).filter(
     (condition) =>
       !isFlight(condition) &&
-      others.every((other) => sayable(other).some((each) => each.text === condition.text)),
+      others.every((other) => sayable(other).some((each) => isSame(each, condition))),
   );
 }
 

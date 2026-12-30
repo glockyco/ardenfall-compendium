@@ -40,6 +40,8 @@ export interface GuideItem {
   readonly explained: readonly string[];
   /** Whether it gives away how a quest can end. */
   readonly isSecret: boolean;
+  /** The tasks of the journal that nobody has confirmed. The step says so in the words of a player. */
+  readonly open: readonly string[];
   /** Whether it stays closed below the others, because only some readers need it. */
   readonly isFolded: boolean;
   /** What the title rests on when it says something by itself. */
@@ -59,6 +61,8 @@ export interface GuideBlock {
 /** The written text about one quest. */
 export interface Guide {
   readonly name: string;
+  /** The picture at the top of the page, such as `places/westford`. Null when the site chooses. */
+  readonly banner: string | null;
   readonly intro: readonly Passage[];
   /** What a player wants to know before the quest: who starts it, what it takes. */
   readonly glance: GuideBlock | null;
@@ -90,8 +94,10 @@ const CHANGES = "After the quest";
 const BY_HAND = /^[DCTGI]: /;
 const COMMENT = /<!-- (.+?) -->/g;
 /** Comments that say something about a point and not what it rests on. */
-const SETTING = /<!-- (?:(for|picture|at|id|path|key|in): (.+?)|(optional|folded|secret)) -->/g;
+const SETTING =
+  /<!-- (?:(for|picture|at|id|path|key|in|open): (.+?)|(optional|folded|secret)) -->/g;
 const NAMED = /^<!-- name: (.+) = (none|[a-z]+\/[a-z0-9-]+) -->$/;
+const BANNER = /^<!-- banner: ([a-z]+(?:\/[a-z0-9-]+)+) -->$/;
 
 export class GuideError extends Error {
   constructor(file: string, line: number, problem: string) {
@@ -126,6 +132,7 @@ export function parseGuide(file: string, source: string): Guide {
 
   const names = new Map<string, string>();
   let name: string | null = null;
+  let banner: string | null = null;
   let block: Draft | null = null;
   /** The points that are open, each with how far it is indented. */
   let points: { indent: number; item: Item }[] = [];
@@ -139,6 +146,11 @@ export function parseGuide(file: string, source: string): Guide {
     const [, same, page] = NAMED.exec(text) ?? [];
     if (same !== undefined && page !== undefined) {
       names.set(same, page);
+      continue;
+    }
+    const [, picture] = BANNER.exec(text) ?? [];
+    if (picture !== undefined) {
+      banner = picture;
       continue;
     }
     const heading = /^(#+) (.+)$/.exec(text);
@@ -186,6 +198,7 @@ export function parseGuide(file: string, source: string): Guide {
     return stop(lines.length, `"${WAY}" is missing`);
   return {
     name,
+    banner,
     intro: blocks.get("")!.passages,
     glance: blocks.get(GLANCE) ?? null,
     endings: blocks.get(ENDINGS) ?? null,
@@ -232,6 +245,7 @@ function itemOf(file: string, line: number, isNumbered: boolean, words: string):
         throw new GuideError(file, line, `"${spot}" is no spot of a path`);
       return { x, y };
     }),
+    open: settings.get("open")?.split(" | ") ?? [],
     isFolded: settings.has("folded"),
     facts: [...own.matchAll(COMMENT)].map(([, comment]) => factOf(file, line, comment!)),
     passages: passagesOf(file, line, rest.slice(own.length)),

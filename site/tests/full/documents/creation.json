@@ -67,7 +67,26 @@
       "description": "Moss answers you.",
       "icon": null,
       "needs": null,
-      "rewards": []
+      "rewards": [
+        {
+          "kind": "way",
+          "text": "Another option",
+          "item": null,
+          "from": "Merla Thistlewick",
+          "reply": "(Moss Whisperer) \"The moss saw you sink the bell.\"",
+          "experience": null,
+          "page": {
+            "kind": "person",
+            "name": "Merla Thistlewick",
+            "address": "merla-thistlewick"
+          },
+          "places": [],
+          "quest": "Between a rock and a hard place",
+          "spot": null,
+          "also": [],
+          "instead": []
+        }
+      ]
     }
   ],
   "races": [

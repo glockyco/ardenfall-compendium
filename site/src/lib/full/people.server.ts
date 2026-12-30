@@ -23,7 +23,7 @@ import {
 } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { kindOf, kinds } from "./kinds.ts";
-import { linked, type Piece, textOf } from "./links.ts";
+import { linked, type Piece, textOf, wholeTextOf } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { PART, questLook, questPartsAt, rolesOf } from "./questlinks.server.ts";
 import {
@@ -33,6 +33,7 @@ import {
   peopleNamed,
   placeNamed,
   questNamed,
+  secretsOf,
 } from "./named.server.ts";
 import { lossesOf, type Service, servicesOf } from "./services.server.ts";
 import { viewOf, type Look } from "./photos.ts";
@@ -43,7 +44,7 @@ import type { Hour, Row } from "./rows.ts";
 import type { Fact } from "./facts.ts";
 import type { Pocket } from "./character/pockets.ts";
 import { fineFor, pocketOf } from "./thefts.server.ts";
-import { ALWAYS, chanceOf, clauseOf, isTaking, isTimed, money, odds, shareOf, stockOf, told } from "./sources.ts"; // prettier-ignore
+import { ALWAYS, chanceOf, clauseOf, isSame, isTaking, isTimed, money, odds, secretIn, shareOf, stockOf, told } from "./sources.ts"; // prettier-ignore
 import { and, atPlace, capitalized, clock, lower, span, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
@@ -114,7 +115,10 @@ function wareOfAll(rows: readonly CastItem[], isOnly: (row: CastItem) => boolean
  */
 function stockOfAll({ address, sells }: PersonDocument): Shelf[] {
   const laterOf = ({ conditions }: CastItem) => conditions.find(({ kind }) => kind === "later");
-  const groups = Map.groupBy(sells, (row) => laterOf(row)?.text);
+  const groups = Map.groupBy(sells, (row) => {
+    const later = laterOf(row);
+    return later && `${later.text} ${secretIn(later) ?? ""}`;
+  });
   // What holds for the whole shop stands above it.
   const usual = groups.size === 1 ? sells : (groups.get(undefined) ?? []);
   const added = groups.size === 1 ? [] : [...groups].filter(([text]) => text !== undefined);
@@ -149,8 +153,8 @@ function stockOfAll({ address, sells }: PersonDocument): Shelf[] {
       .filter(({ own }) => own.length > 0)
       .toSorted((a, b) => b.own.length - a.own.length)
       .map(({ title, own }) => shelf(title, own)),
-    ...added.map(([text, rows]) => {
-      const { short, quests } = laterOf(rows[0]!)!;
+    ...added.map(([, rows]) => {
+      const { short, quests, text } = laterOf(rows[0]!)!;
       const title = quests.length === 0 ? short : `After the quest "${quests.join(", ")}"`;
       return shelf(title, rows, text);
     }),
@@ -453,8 +457,12 @@ export function purposesOf(person: PersonDocument): Purpose[] {
  * each moment that moves them. The game doesn't say for how long they stay there.
  */
 function movesOf(person: PersonDocument): Row[] {
-  const momentOf = ({ conditions }: PersonDocument["places"][number]) =>
-    conditions.flatMap((one) => clauseOf(one, "until") ?? [])[0];
+  const movingBy = ({ conditions }: PersonDocument["places"][number]) =>
+    conditions.find((one) => clauseOf(one, "until") !== undefined);
+  const momentOf = (place: PersonDocument["places"][number]) => {
+    const by = movingBy(place);
+    return by && `${clauseOf(by, "until")} ${secretIn(by) ?? ""}`;
+  };
   const sure = person.places.filter(isSure);
   const moved = [...Map.groupBy(sure, momentOf)];
   if (moved.length < 2 || !moved.some(([moment]) => moment === undefined)) return homesOf(person.places, "people", linkTo(person)); // prettier-ignore
@@ -468,15 +476,18 @@ function movesOf(person: PersonDocument): Row[] {
     );
   const rows = moved
     .toSorted(([a], [b]) => Number(a !== undefined) - Number(b !== undefined))
-    .map(([moment, places], at): Row => {
+    .map(([, places], at): Row => {
+      const by = movingBy(places[0]!);
+      const clause = by && clauseOf(by, "until");
+      const secrets = by ? secretsOf(by) : [];
       const own = homesOf(places, "people", linkTo(person));
       const names = [...new Map(own.map(({ name, href }) => [name, { text: name, href: href! }])).values()]; // prettier-ignore
       return {
         id: `move-${at}`,
         kind: "people",
-        name: moment ? `Once ${moment}` : "At the start",
+        name: clause ? `${secrets.length > 0 ? "After" : "Once"} ${clause}` : "At the start",
         label: names.map(({ text }) => text).join(", "),
-        lines: [names.flatMap((name, i) => [...(i === 0 ? [] : [{ text: i === names.length - 1 ? " and " : ", " }]), name])], // prettier-ignore
+        lines: [names.flatMap((name, i) => [...(i === 0 ? [] : [{ text: i === names.length - 1 ? " and " : ", " }]), name]), ...(secrets.length > 0 ? [secrets] : [])], // prettier-ignore
         spots: own.flatMap(({ spots }) => spots),
       };
     });
@@ -526,16 +537,19 @@ export function personAt(address: string) {
   const day = hoursOf(person);
   /** The first sentence says since when they are there. */
   const isSaid = (text: string) => person.opening.tells.includes(text);
+  /** What the first sentence keeps to itself. */
+  const saidThere = [...person.places, ...person.sells, ...person.teaches].flatMap(({ conditions }) => conditions).filter(({ text }) => isSaid(text)); // prettier-ignore
+  const untold = [...new Map(saidThere.map((condition) => [secretIn(condition), condition])).values()].flatMap(secretsOf); // prettier-ignore
   const each = dayOfEach(person);
   const moves = each.length > 0 ? each : movesOf(person);
   const [only, ...others] = moves;
   // Beside other places, the row has to keep what tells it apart.
   /** What is true of all their places. It stands once above them, unless the first sentence says it. */
-  const everywhere = others.length === 0 ? [] : only!.lines.filter((line) => others.every(({ lines }) => lines.some((other) => textOf(other) === textOf(line)))); // prettier-ignore
+  const everywhere = others.length === 0 ? [] : only!.lines.filter((line) => others.every(({ lines }) => lines.some((other) => wholeTextOf(other) === wholeTextOf(line)))); // prettier-ignore
   const homes =
     only && others.length === 0
       ? [{ ...only, lines: only.lines.filter((line) => !isSaid(textOf(line))) }]
-      : moves.map((row) => ({ ...row, lines: row.lines.filter((line) => !everywhere.some((other) => textOf(other) === textOf(line))) })); // prettier-ignore
+      : moves.map((row) => ({ ...row, lines: row.lines.filter((line) => !everywhere.some((other) => wholeTextOf(other) === wholeTextOf(line))) })); // prettier-ignore
   const isUsual = ({ conditions }: PersonDocument["places"][number]) => conditions.every(({ kind }) => kind === "stock"); // prettier-ignore
   /** Where they are before any quest moves them, or as close to that as we know. */
   const usual = [person.places.filter(isUsual), person.places.filter(isSure), person.places].find((some) => some.length > 0) ?? []; // prettier-ignore
@@ -553,16 +567,19 @@ export function personAt(address: string) {
     name,
     /** Such as `Old Marsh Elf`, unless the first sentence says it. */
     kind: countOf(person) > 1 || person.race === null || person.opening.tellsRace ? null : [person.age === "Old" ? "Old" : null, person.race].filter(Boolean).join(" "), // prettier-ignore
-    opening: openingOf({ ...person, opening: openingFor(person).text }, [
-      // A quest without a page leads to whoever starts it, which can be this page.
-      ...[...questsWith(person)]
-        .flatMap(questNamed)
-        .filter(({ href }) => !href.startsWith(`/people/${address}#`)),
-      ...rides.flatMap(({ to }) => placeNamed(to)),
-      ...[...person.places, ...person.sells, ...person.teaches].flatMap(({ conditions }) =>
-        conditions.flatMap(namedIn),
-      ),
-    ]),
+    opening: [
+      ...openingOf({ ...person, opening: openingFor(person).text }, [
+        // A quest without a page leads to whoever starts it, which can be this page.
+        ...[...questsWith(person)]
+          .flatMap(questNamed)
+          .filter(({ href }) => !href.startsWith(`/people/${address}#`)),
+        ...rides.flatMap(({ to }) => placeNamed(to)),
+        ...[...person.places, ...person.sells, ...person.teaches].flatMap(({ conditions }) =>
+          conditions.flatMap(namedIn),
+        ),
+      ]),
+      ...untold,
+    ],
     factions: person.groups.flatMap((group) => factionNamed(group) ?? []),
     voice: person.voice ?? null,
     unconfirmed: person.unconfirmed,
@@ -578,11 +595,13 @@ export function personAt(address: string) {
     /** What has to happen before they open their shop, as far as it is true of everything on sale. */
     shopNotes: (person.sells[0]?.conditions ?? [])
       .filter(
-        ({ kind, text }) =>
+        (condition) =>
           // The places say on how many days someone is there.
-          !/^(?:stock|unconfirmed|appears)$/.test(kind) &&
-          !isSaid(text) &&
-          person.sells.every(({ conditions }) => conditions.some((other) => other.text === text)),
+          !/^(?:stock|unconfirmed|appears)$/.test(condition.kind) &&
+          !isSaid(condition.text) &&
+          person.sells.every(({ conditions }) =>
+            conditions.some((other) => isSame(other, condition)),
+          ),
       ) // prettier-ignore
       .map(onlyWhen),
     priceChanges: person.priceChanges.map(({ text, quest }) =>
@@ -606,7 +625,7 @@ export function personAt(address: string) {
       }))
       .toSorted((a, b) => a.price - b.price),
     /** What holds for every ride: what a player needs first, or why nobody knows whether they are taken along. */
-    rideNotes: (rides[0]?.conditions ?? []).map((condition) => linked(told(condition), [...namedIn(condition), ...onlyPlaces])), // prettier-ignore
+    rideNotes: (rides[0]?.conditions ?? []).map((condition) => [...linked(told(condition), [...namedIn(condition), ...onlyPlaces]), ...secretsOf(condition)]), // prettier-ignore
     rideDoubt: rides.every((ride) => ride.unconfirmed === rides[0]!.unconfirmed)
       ? (rides[0]?.unconfirmed ?? null)
       : null,

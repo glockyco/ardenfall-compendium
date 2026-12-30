@@ -187,7 +187,8 @@ export class Cast {
     const them = pronounsOf(
       toldGender(person.facts.gender, this.#talks.get(personId) ?? []),
     ).object;
-    const moment = { relation: "after", clause: `you talk to ${them} ${atPlace(name)}` } as const;
+    const clause = `you talk to ${them} ${atPlace(name)}`;
+    const moment = { relation: "after", clause, secret: null } as const;
     return momentCondition("later", moment, null, {
       ...UNNAMED,
       short: `After you talk to ${them}`,

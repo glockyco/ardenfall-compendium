@@ -14,7 +14,7 @@ Clayformer Eri hears strange sounds from Narihari's work tent after dark. Find o
 1. **Talk to Eri in Ishgana.** She is at home from 6:00 to 18:00. <!-- person Clayformer Eri: Working 6:00 to 18:00 --> She only gives you the quest after you have started "Where the Wind Blows". <!-- page: Start the quest "Where the Wind Blows" first. -->
 2. **Go to Narihari's work tent at night.** The sounds start around 20:00. <!-- talk 8794 #19: They start around the twentieth hour --> Talk to whoever is in there. <!-- talk 7076 #2: *The elf recoils, clearly startled by your sudden appearance.* By the spirits - who are you? -->
    - You can keep his secret, tell him to stop or tell him to come clean. You complete the quest with each of these replies. <!-- talk 7076 #91: Your secret stays with me. --> <!-- talk 7076 #91: You should tell him the truth. He deserves to know. -->
-   - If you blackmail him, you get 100 Diyuul more, <!-- talk 7076 #65: *With a narrow-eyed look, he pulls a pouch from his belt.* Blackmail, then? --> but Narihari won't make the flutes for you in "A Breath of Fresh Air". <!-- talk b35a.8771 #2: questVariable Snooping Around Choice_Blackmailed is True -->
+   - If you blackmail him, you get 100 Diyuul more. <!-- talk 7076 #65: *With a narrow-eyed look, he pulls a pouch from his belt.* Blackmail, then? --> Narihari then won't make the flutes for you in "A Breath of Fresh Air". <!-- talk b35a.8771 #2: questVariable Snooping Around Choice_Blackmailed is True -->
 
 ## If something goes wrong
 

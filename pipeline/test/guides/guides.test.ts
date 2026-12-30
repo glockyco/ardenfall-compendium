@@ -153,6 +153,25 @@ describe("what a written text rests on", () => {
   });
 });
 
+describe("a task that nobody has confirmed", () => {
+  const documents = site.quests.documents.map((one) => ({
+    ...one,
+    steps: one.steps.map((step) => ({ ...step, title: "Find her", unconfirmed: "Nobody knows." })),
+  }));
+  const doubted = { ...site, quests: { ...site.quests, documents } };
+  const step = (words: string) =>
+    problemsWith(`<!-- talk 7755 #1: Aim 30 --> ${words} <!-- I: untried -->`, doubted);
+
+  test("stops the publication until the step says so, or the walkthrough would sound certain", () => {
+    expect(step("She is by the pond.").join()).toContain('"Find her" is unconfirmed');
+    expect(step("She is by the pond. <!-- open: Find her -->").join()).toContain("never says what");
+    expect(step("It is unconfirmed whether you reach her. <!-- open: Find her -->")).toEqual([]);
+    expect(problemsWith("<!-- talk 7755 #1: Aim 30 --> <!-- open: Find her -->").join()).toContain(
+      'nothing about "Find her"',
+    );
+  });
+});
+
 describe("what a quest gives and changes", () => {
   const text = "+5 reputation with Westford";
   const documents = site.quests.documents.map((one) => ({

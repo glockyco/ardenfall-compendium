@@ -14,7 +14,10 @@ import { UNNAMED } from "../../src/publish/unnamed.ts";
 const lives = (name: string, members: Partial<Habitat> = {}) =>
   ({ place: { name, address: "x" }, conditions: [], most: 1, ...members }) as unknown as Habitat;
 const laterWith = (relation: Moment["relation"], clause: string | null) =>
-  momentCondition("later", { relation, clause }, null, { ...UNNAMED, short: "Later" });
+  momentCondition("later", { relation, clause, secret: null }, null, {
+    ...UNNAMED,
+    short: "Later",
+  });
 const NOBODY = { race: null, gender: null, age: null, housemates: [] };
 
 describe("the first sentence of a person", () => {
@@ -166,7 +169,7 @@ describe("what an opening knows about itself", () => {
     quests: [],
     rides: [],
   };
-  const over = momentCondition("later", { relation: "until", clause: 'the quest "Light the Lamp" is over' }, null, { ...UNNAMED, short: "Later", quests: ["Light the Lamp"] }); // prettier-ignore
+  const over = momentCondition("later", { relation: "until", clause: 'the quest "Light the Lamp" is over', secret: null }, null, { ...UNNAMED, short: "Later", quests: ["Light the Lamp"] }); // prettier-ignore
   const opens = (places: Habitat[], services: Partial<Services> = {}) =>
     personOpening({ name: "Ann", places }, { ...NOBODY, race: "Hill Elf" }, { ...nothing, ...services }); // prettier-ignore
 

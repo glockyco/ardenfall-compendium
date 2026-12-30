@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from "$app/state";
   import type { Piece } from "./links.ts";
+  import Secret from "./Secret.svelte";
   import { kept } from "./words.ts";
   import { firstInPart, withStats } from "./statlinks.ts";
 
@@ -12,6 +13,7 @@
   /** A text with links in it, also to the attributes and skills that it names. A page never links to itself. */
   const { pieces, isRow = false }: Props = $props();
   const isFirst = firstInPart();
+  const space = " ";
   const shown = $derived(
     withStats(pieces, (href) => href !== page.url.pathname && (isRow || isFirst(href))).map(
       (piece) => ({ ...piece, text: kept(piece.text) }),
@@ -19,6 +21,8 @@
   );
 </script>
 
-{#each shown as { text, href }, index (index)}{#if href && href !== page.url.pathname}<a {href}>
+{#each shown as { text, href, secret }, index (index)}{#if secret}{#if index > 0}{space}{/if}<Secret
+      {...secret}
+    />{:else if href && href !== page.url.pathname}<a {href}>
       {text}
     </a>{:else}{text}{/if}{/each}

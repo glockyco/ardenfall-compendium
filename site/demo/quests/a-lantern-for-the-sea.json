@@ -311,6 +311,7 @@
   ],
   "unconfirmed": null,
   "guide": {
+    "banner": null,
     "roles": [
       {
         "page": "places/bubbledew-cavern",

@@ -20,7 +20,7 @@ import { confirmed, getting, isSteady, isUnconfirmed, levelsOf, type Source } fr
 import { and, atPlace, span } from "../words.ts";
 import { houseAt } from "../houses.server.ts";
 import type { Check } from "./next.ts";
-import { rowOf, type RewardRow } from "./creation.server.ts";
+import { isGiverKnown, rowOf, type RewardRow } from "./creation.server.ts";
 
 /** A reply, a gap or a thing that opens with enough points. */
 export type CheckRow = RewardRow & Check;
@@ -81,11 +81,13 @@ function stepIn(
   return null;
 }
 
-function thingOf({ kind, text, from, quest, page, places }: Reward): string {
+function thingOf(reward: Reward): string {
+  const { kind, text, from, quest, page, places } = reward;
   if (kind === "object" || kind === "lock") return text;
   if (kind === "shortcut") return from ?? text;
   if (kind === "way") return `Another option in ${quest}`;
   if (kind === "reply" && page === null && places[0]) return `${text} ${atPlace(places[0].name)}`;
+  if (!isGiverKnown(reward)) return `${text} in ${quest}`;
   return from === null ? text : `${text} from ${from}`;
 }
 

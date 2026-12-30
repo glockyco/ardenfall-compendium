@@ -540,8 +540,9 @@ const sameOf = (row: CastItem): string =>
 function inWords(condition: Condition, say: (text: string) => string): Condition {
   const text = say(condition.text);
   if (!isTimed(condition) || condition.moment === null) return { ...condition, text };
-  const { relation, clause } = condition.moment;
-  return { ...condition, text, moment: { relation, clause: clause && say(clause) } };
+  const { relation, clause, secret } = condition.moment;
+  const moment = { relation, clause: clause && say(clause), secret: secret && say(secret) };
+  return { ...condition, text, moment };
 }
 
 const keyOf = ({ kind, address }: { readonly kind: string; readonly address: string }) =>

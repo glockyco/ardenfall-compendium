@@ -990,6 +990,7 @@
   "ending": [],
   "unconfirmed": null,
   "guide": {
+    "banner": null,
     "roles": [
       {
         "page": "people/iago-the-old",

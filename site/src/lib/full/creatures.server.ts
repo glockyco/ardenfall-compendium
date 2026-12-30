@@ -31,7 +31,7 @@ import { fightsAt, questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
 import { stillOf } from "#lib/map/still.ts";
 import { ringOf } from "#lib/map/reach.ts";
-import { odds, shareOf, thereOf, told } from "./sources.ts";
+import { odds, secretIn, shareOf, thereOf, told } from "./sources.ts";
 import { and, capitalized, span, splitPlace } from "./words.ts";
 import { conditionText } from "./named.server.ts";
 import { wayOf } from "./ways.server.ts";
@@ -416,7 +416,7 @@ export function homesOf(
       level,
       forms,
       chance,
-      shown(conditions).map(told),
+      shown(conditions).map((each) => [told(each), secretIn(each)]),
       wayOf(conditions),
       doubtOf(conditions),
     ]),

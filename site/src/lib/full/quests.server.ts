@@ -23,7 +23,8 @@ import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece, textOf } from "./links.ts";
 import { slug } from "./marks.ts";
 import { photosOf, questScene } from "./photos.server.ts";
-import { guideOf } from "./questguides.server.ts";
+import { guideOf, photoAt } from "./questguides.server.ts";
+import { isInSight } from "./questlinks.server.ts";
 import { conditionText } from "./named.server.ts";
 import type { Group, PlaceCard, Row } from "./rows.ts";
 import { atPlace } from "./words.ts";
@@ -335,13 +336,13 @@ function paymentsOf({ afterwards }: QuestDocument): QuestPayment[] {
 }
 
 /** Everyone whom a player meets on the way. Whom only a choice brings in stays with the choice. */
-function castOf({ starts, steps, guide }: QuestDocument): PlaceCard[] {
-  const cards = new Map<string, PlaceCard>();
+function castOf({ starts, steps, guide }: QuestDocument): { page: CastLink; card: PlaceCard }[] {
+  const cards = new Map<string, { page: CastLink; card: PlaceCard }>();
   const add = (name: string, page: CastLink | null): void => {
     const href = castUrl(page);
     if (page === null || href === undefined || cards.has(href)) return;
     const picture = faceOf(page.kind, page.address);
-    cards.set(href, {
+    const card: PlaceCard = {
       id: slug(name),
       spots: [],
       name,
@@ -349,12 +350,13 @@ function castOf({ starts, steps, guide }: QuestDocument): PlaceCard[] {
       line: "",
       kind: page.kind === "person" ? "people" : "creatures",
       ...(picture ? { picture, isCutout: isCutout(page.kind, page.address) } : {}),
-    });
+    };
+    cards.set(href, { page, card });
   };
   for (const { name, page } of starts) if (name !== null) add(name, page);
   // A written text also names those whom a player can ask instead.
   const named = (part: GuidePart): CastLink[] =>
-    [...[part.title, ...part.texts].flatMap((text) => text?.links.flatMap(({ cast }) => cast ?? []) ?? []), ...part.parts.flatMap(named)]; // prettier-ignore
+    [...[part.title, ...part.texts].flatMap((text) => text?.links.flatMap(({ cast }) => cast ?? []) ?? []), ...[...part.parts, ...part.folds].flatMap(named)]; // prettier-ignore
   for (const page of guide?.steps.flatMap(named) ?? []) add(page.name, page);
   for (const step of steps)
     for (const { people } of [step, ...step.anyOf])
@@ -376,6 +378,7 @@ export function questAt(address: string) {
     quest;
   const [giver] = starts;
   const scene = sceneAt(quest);
+  const cast = castOf(quest);
   const numbered = steps.map((step, at): NumberedStep => ({
     ...stepOf(step),
     number: at + 1,
@@ -410,7 +413,9 @@ export function questAt(address: string) {
     blocks: quest.blocks.map(followOf),
     payments: paymentsOf(quest),
     ending,
-    groups: groupsOf(castOf(quest)),
+    groups: groupsOf(cast.filter(({ page }) => isInSight(address, page)).map(({ card }) => card)),
+    /** Whom the page names only where a reader asks for more. */
+    others: cast.filter(({ page }) => !isInSight(address, page)).map(({ card }) => card),
     worldMap: worldMapOf("quests", name, giver ? [giver] : []),
     unconfirmed,
   };
@@ -418,6 +423,13 @@ export function questAt(address: string) {
 /** The opening says `north of Westford` with a small letter. */
 const placeNameIn = (place: PlaceLink) => whereOf(place).replace(/^in /, "");
 
-/** What stands at the top of a quest: a picture of its own, or that of the place where it starts. */
-export const sceneAt = ({ address, starts: [giver] }: QuestDocument): Photo | undefined =>
-  questScene(address) ?? photosOf("place", giver?.place.address ?? "").scene;
+/**
+ * What stands at the top of a quest: the picture that its text chooses, one of its own or that of the place where it
+ * starts.
+ */
+export const sceneAt = ({ address, guide, starts: [giver] }: QuestDocument): Photo | undefined =>
+  (guide?.banner && photoAt(address, guide.banner)) ||
+  (questScene(address) ?? photosOf("place", giver?.place.address ?? "").scene);
+/** Whether the picture at the top is that of the place, which several quests share. */
+export const hasSharedScene = ({ address, guide }: QuestDocument): boolean =>
+  !!guide?.banner || questScene(address) === undefined;

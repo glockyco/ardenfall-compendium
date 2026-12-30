@@ -160,9 +160,11 @@ function cures(): (Omit<Bar, "share" | "value"> & {
     })),
   ];
 }
-/** Without the period of the last piece. */
-const ended = (pieces: readonly Piece[]): Piece[] =>
-  pieces.map((piece, at) => (at === pieces.length - 1 ? { ...piece, text: piece.text.replace(/\.$/, "") } : piece)); // prettier-ignore
+/** Without the period of the last words. */
+const ended = (pieces: readonly Piece[]): Piece[] => {
+  const last = pieces.findLastIndex(({ text }) => text !== "");
+  return pieces.map((piece, at) => (at === last ? { ...piece, text: piece.text.replace(/\.$/, "") } : piece)); // prettier-ignore
+};
 
 const slug = (text: string) => text.toLowerCase().replaceAll(/[^a-z\d]+/g, "-");
 const row = (name: string, cells: TableRow["cells"], more: Partial<TableRow> = {}): TableRow => ({ id: `row-${slug(name)}`, name, cells, ...more }); // prettier-ignore

@@ -284,7 +284,7 @@ interface Told {
   readonly factions: readonly string[];
   /** The quests that the text names. */
   readonly quests: readonly string[];
-  /** The people that the text names. */
+  /** The people that the text or its secret names. */
   readonly people: readonly string[];
 }
 
@@ -337,8 +337,16 @@ export interface Moment {
    * then on, and `sale` for goods.
    */
   readonly relation: "until" | "after" | "once" | "sale";
-  /** What a player does then, such as `you complete "Find the lamp"`. Null when we only know that it comes later. */
+  /**
+   * What a player does then, such as `you complete "Find the lamp"`, or `one of the choices in the quest "The Lamp"`
+   * when that would give the quest away. Null when we only know that it comes later.
+   */
   readonly clause: string | null;
+  /**
+   * The step or the choice that the clause keeps to itself, such as `you choose "Break the lamp"`. The site shows it
+   * once a reader asks for it. Null when the clause says all.
+   */
+  readonly secret: string | null;
 }
 
 /** For which end of a quest someone gets a reward. */
@@ -1258,6 +1266,8 @@ export interface GuideRole {
   readonly fight: GuideText | null;
 }
 export interface QuestGuide {
+  /** The picture at the top, such as `places/westford`. Null when the site chooses. */
+  readonly banner: string | null;
   /** Empty when the text tells no roles. */
   readonly roles: readonly GuideRole[];
   readonly intro: readonly GuideText[];

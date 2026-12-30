@@ -165,7 +165,8 @@
           "people": [],
           "moment": {
             "relation": "until",
-            "clause": "the quest \"The Missing Teapot\" is over"
+            "clause": "the quest \"The Missing Teapot\" is over",
+            "secret": null
           },
           "during": null
         }
@@ -382,7 +383,8 @@
           "people": [],
           "moment": {
             "relation": "until",
-            "clause": "the quest \"The Missing Teapot\" is over"
+            "clause": "the quest \"The Missing Teapot\" is over",
+            "secret": null
           },
           "during": null
         }
