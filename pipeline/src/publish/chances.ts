@@ -1,4 +1,5 @@
 import type { Chance, Source } from "./document.ts";
+import { sharedConditions } from "./hints.ts";
 
 export const CERTAIN = 1 - 1e-9;
 
@@ -99,7 +100,7 @@ export function chanceIn(holders: readonly Pick<Source, "chance">[]): Chance {
 
 /**
  * All that a player searches together with a source, as one source. A condition of only some of them falls away, because
- * a lock of one chest doesn't hold for the others.
+ * a lock of one chest doesn't hold for the others. How high they lie becomes a range.
  */
 export function wholeOf(source: Source, all: readonly Source[]): Source {
   const holders = holdersAt(source, all);
@@ -109,8 +110,10 @@ export function wholeOf(source: Source, all: readonly Source[]): Source {
     spots: holders.flatMap(({ spots }) => spots),
     count: holders.reduce((sum, { count }) => sum + count, 0),
     chance: chanceIn(holders),
-    conditions: source.conditions.filter(({ text }) =>
-      holders.every(({ conditions }) => conditions.some((other) => other.text === text)),
+    conditions: sharedConditions([source, ...holders].map(({ conditions }) => conditions)).filter(
+      ({ kind, text }) =>
+        kind === "away" ||
+        holders.every(({ conditions }) => conditions.some((other) => other.text === text)),
     ),
   };
 }
