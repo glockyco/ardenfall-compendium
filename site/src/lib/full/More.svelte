@@ -7,11 +7,13 @@
     /** What a word of the title means, for whoever points at it. */
     hint?: string | undefined;
     open?: boolean;
+    /** How many rows it holds, where it holds rows. One or two stand open, because a fold is as high as they are. */
+    count?: number;
     /** As a line of a row, which has its own name. */
     isLine?: boolean;
     children: Snippet;
   }
-  const { title, hint, open = false, isLine = false, children }: Props = $props();
+  const { title, hint, open = false, count, isLine = false, children }: Props = $props();
 </script>
 
 {#snippet inside()}
@@ -20,7 +22,13 @@
 {/snippet}
 
 <!-- With `open` as a value, Svelte would undo what the reader did before the scripts ran. -->
-{#if open}
+{#if count !== undefined && count < 3}
+  <!-- What nobody has confirmed gets no mark on the map before a reader asks for it. -->
+  <div class="few" data-open={hint ? undefined : ""}>
+    {#if hint}<p title={hint}>{title}</p>{/if}
+    {@render children()}
+  </div>
+{:else if open}
   <details open class:line={isLine}>
     {@render inside()}
   </details>
@@ -82,8 +90,13 @@
     rotate: 225deg;
     translate: 0 0.15rem;
   }
-  div {
+  details > div {
     padding: var(--space-1) 0 var(--space-2);
+  }
+  .few > p {
+    margin-top: var(--space-2);
+    color: var(--ink-soft);
+    font-weight: 800;
   }
   @media (prefers-reduced-motion: no-preference) {
     summary::after {

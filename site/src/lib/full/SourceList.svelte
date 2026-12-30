@@ -91,7 +91,7 @@
   </div>
 {/if}
 {#if others > 0}
-  <More title="{others} more">
+  <More count={others} title="{others} more">
     {#each sources.rest as { id, title, notes, rows } (id)}
       <Part {title} level="h3">
         {@render above(notes)}
@@ -102,7 +102,11 @@
   </More>
 {/if}
 {#if sources.unsure.rows.length > 0}
-  <More title="{sources.unsure.rows.length} unconfirmed" hint={UNCONFIRMED_HINT}>
+  <More
+    count={sources.unsure.rows.length}
+    title="{sources.unsure.rows.length} unconfirmed"
+    hint={UNCONFIRMED_HINT}
+  >
     {@render above(sources.unsure.notes)}
     {@render list(sources.unsure.rows)}
   </More>
