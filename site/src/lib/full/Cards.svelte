@@ -402,7 +402,8 @@
     margin: 0 0 var(--space-3) var(--space-3);
     object-fit: contain;
   }
-  .large > .scene {
+  /* Without an emblem the text has the whole width, or a short line would make the name small. */
+  .large > .scene:has(.emblem) {
     grid-template-columns: auto minmax(0, 1fr);
   }
   /* No position, because the link has to span the photo and not the text. */

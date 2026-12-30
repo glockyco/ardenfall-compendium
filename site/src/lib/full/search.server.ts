@@ -387,9 +387,8 @@ export function searchIndex(): SearchIndex {
         entries.push([wordUrl(name), name, at(kinds, "Word"), -1, meanings[0]!, [], others.join(" ")]); // prettier-ignore
   entries.push([lorePath, "Lore", at(kinds, "List of questions"), -1, "", [], "story history background canon"]); // prettier-ignore
   for (const [address, question] of questions) {
-    const { title, intro, sections } = question;
-    const open = sections.filter(({ after }) => after === null);
-    const said = open.flatMap(({ title, voices, points }) => [title, ...voices.flatMap(({ name, quote }) => [name, quote]), ...points]); // prettier-ignore
+    const { title, intro, exchanges, clues } = question;
+    const said = [...exchanges.flat().flatMap(({ name, quote }) => [name, quote]), ...clues];
     entries.push([loreUrl(address), title, at(kinds, "Lore"), at(icons, viewOf(pictureFor(question))!), "", [], question.settings.search ?? "", toldIn(intro, ...said)]); // prettier-ignore
   }
   const lost = lostOf();

@@ -38,7 +38,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
     book: version.facts.book && { pages: version.facts.book.pages, pictureSha256: version.facts.book.pictureSha256 }, // prettier-ignore
     raises: version.facts.book?.raises ?? null,
     teaches: version.facts.teaches,
-    withoutSource: version.facts.book && version.withoutSource === "No known source." ? "The text is in the game's files. We haven't found the book in the game yet." : version.withoutSource, // prettier-ignore
+    withoutSource: version.facts.book && version.withoutSource === "No known source." ? "This text is in the game's files, but we haven't found it in the game yet." : version.withoutSource, // prettier-ignore
     recipes: recipesOf(version),
     sources: {
       ...sourcesOf(version, at, uses.rows, item.type === "Money"),

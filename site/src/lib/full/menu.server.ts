@@ -7,7 +7,7 @@ import { items } from "./documents.server.ts";
 import { greeting, wordsPath } from "./glossary.server.ts";
 import { kindOf, kindsWith, listUrl } from "./kinds.ts";
 import { lorePath } from "./lore.server.ts";
-import { namedPhoto, photosOf } from "./photos.server.ts";
+import { photosOf } from "./photos.server.ts";
 import { placePath } from "./placelinks.ts";
 import { regionsInOrder } from "./regionorder.server.ts";
 import { iconUrl } from "./pictures.ts";
@@ -48,7 +48,7 @@ export function menuParts(): MenuParts {
     { name: "People", href: "/people", art: painted("people", "person", true) },
     { name: "Creatures", href: "/creatures", art: painted("creatures", "creature") },
     { name: "Factions", href: "/factions", art: painted("factions", undefined, true) },
-    { name: "Lore", href: lorePath, art: { scene: namedPhoto("places/akaga/fog"), isClose: true } },
+    { name: "Lore", href: lorePath, art: { scene: photosOf("place", "bisawa").scene } },
     // Whoever says the greeting at the head of the page.
     ...(greeting
       ? [{ name: "Words", href: wordsPath, art: { ...(greeting.scene ? { scene: greeting.scene } : {}), ...(greeting.figure ? { cutout: greeting.figure } : {}), sun: "person", isStanding: true } } satisfies MenuEntry] // prettier-ignore

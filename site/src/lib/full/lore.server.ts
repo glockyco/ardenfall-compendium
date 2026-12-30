@@ -1,13 +1,12 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { parseLore, type LorePost, type LoreQuestion, type LoreSection, type LoreVoice } from "../../../../pipeline/src/guides/lore.ts"; // prettier-ignore
+import { parseLore, partsOf, type LoreFact, type LorePost, type LoreQuestion, type LoreTexts, type LoreVoice } from "../../../../pipeline/src/guides/lore.ts"; // prettier-ignore
 import type { TalkTopic } from "../../../../pipeline/src/publish/document.ts";
-import { faceOf, pictureOf } from "./cast.server.ts";
+import { countOf, faceOf, pictureOf } from "./cast.server.ts";
 import type { CardItem } from "./cards.ts";
-import { items, people, quests, words } from "./documents.server.ts";
-import { wordUrl } from "./glossary.server.ts";
-import { linked, type Named, type Piece } from "./links.ts";
-import type { LoreLink, LorePostView, LoreSideView, LoreView, LoreVoiceView } from "./lore.ts";
+import { items, people, quests } from "./documents.server.ts";
+import { type Named, type Piece, textOf } from "./links.ts";
+import type { LoreLink, LorePostView, LoreTextsView, LoreView, LoreVoiceView } from "./lore.ts";
 import { namedPhoto, photosOf } from "./photos.server.ts";
 import type { Photo } from "./photos.ts";
 import { askId } from "./talk.ts";
@@ -38,87 +37,79 @@ function piecesOf(text: string): Piece[] {
   }); // prettier-ignore
 }
 
-/** The words of the world, which few readers know when they come from a search. */
-const terms: readonly Named[] = words.flatMap(({ name, others }) => [name, ...others].map((one) => ({ name: one, href: wordUrl(name) }))); // prettier-ignore
-
-/** "Lord Ishgana" is a man, and the village is named after him. */
-const asPerson = (piece: Piece, at: number, all: readonly Piece[]): Piece => (/(?:Lord|wizard,) $/.test(all[at - 1]?.text ?? "") ? { text: piece.text } : piece); // prettier-ignore
-
 /** The first question whose answer on the page of the person holds the words. */
 function askFor(address: string, quote: string): TalkTopic | undefined {
-  const words = quote
-    .split(/\[\.\.\.\]|\*/)[0]!
-    .split(/(?<=[.!?]) /)[0]!
-    .trim();
-  return people.get(address)?.talk?.topics.find(({ beats }) => JSON.stringify(beats).replace(/\\"/g, '"').includes(words)); // prettier-ignore
+  const [first = ""] = partsOf(quote)[0]!
+    .replace(/^\*[^*]+\* ?/, "")
+    .split(/(?<=[.!?]) |\*/);
+  return people.get(address)?.talk?.topics.find(({ beats }) => JSON.stringify(beats).replace(/\\"/g, '"').includes(first.trim())); // prettier-ignore
 }
 
-function voiceOf({ name, href, who, quote, heard, during }: LoreVoice): LoreVoiceView {
+function voiceOf({ name, href, who, quote, during }: LoreVoice): LoreVoiceView {
   const [, kind, address = ""] = href.split("/");
   const isBook = kind === "items";
-  const face = isBook ? pictureOf(address) : faceOf("person", address);
+  // A page about several people has the picture of one of them, who can be somebody else than the speaker.
+  const isOne = !isBook && countOf(people.get(address)!) === 1;
+  const figure = isBook ? pictureOf(address) : isOne ? faceOf("person", address) : undefined;
   const topic = isBook || during ? undefined : askFor(address, quote);
-  // A quarrel in a place stands on no page, so only its words say when it takes place.
-  const to = during ? (during.startsWith("quests/") ? `/${during}` : undefined) : topic ? `${href}#${askId(topic.asks[0]!.text)}` : `${href}#dialogue`; // prettier-ignore
-  const isLost = isBook && items.get(address)!.versions.every(({ withoutSource }) => withoutSource === "No known source."); // prettier-ignore
+  const isLost = isBook && items.get(address)!.versions.every(({ withoutSource }) => withoutSource !== null); // prettier-ignore
   return {
     name,
-    href,
-    ...(face ? { face } : {}),
+    href: topic ? `${href}#${askId(topic.asks[0]!.text)}` : href,
+    ...(figure ? { figure } : {}),
     isBook,
     who: piecesOf(who),
-    quote: quote.split(/(\*[^*]+\*)/).filter(Boolean).map((part) => part.startsWith("*") ? { pieces: [{ text: part.slice(1, -1) }], isAct: true } : { pieces: linked(part, terms).map(asPerson), isAct: false }), // prettier-ignore
-    heard: heard ? { name: heard, ...(to ? { href: to } : {}) } : isLost ? { name: "The text is in the game's files. We haven't found the book in the game yet." } : null, // prettier-ignore
+    quote: quote.split(/(\*[^*]+\*|\[[^\].]+\])/).filter(Boolean).map((text) => text.startsWith("*") ? { text: text.slice(1, -1), kind: "act" } : { text, kind: /^\[[^\].]+\]$/.test(text) ? "ours" : "said" }), // prettier-ignore
+    ...(isLost ? { note: "This text is in the game's files, but we haven't found it in the game yet." } : {}), // prettier-ignore
   };
 }
-const sideOf = ({ title, voices }: LoreSection): LoreSideView => ({ title, voices: voices.map(voiceOf) }); // prettier-ignore
 export const postOf = ({ quote, href, title, site, date }: LorePost): LorePostView => ({ quote, href, title, when: `${site}, ${date}` }); // prettier-ignore
+/** A clue, whose links to people open the answer that it comes from. */
+function clueOf(text: string, facts: readonly LoreFact[]): Piece[] {
+  return piecesOf(text).map((piece) => {
+    const [, address] = /^\/people\/(.+)$/.exec(piece.href ?? "") ?? [];
+    if (!address) return piece;
+    const topic = facts.filter(({ where }) => where.startsWith("talk")).map(({ value }) => askFor(address, value)).find(Boolean);
+    return topic ? { ...piece, href: `${piece.href}#${askId(topic.asks[0]!.text)}` } : piece;
+  }); // prettier-ignore
+}
+const textsOf = ({ exchanges, clues, post }: LoreTexts, facts: readonly LoreFact[]): LoreTextsView => ({ exchanges: exchanges.map((voices) => voices.map(voiceOf)), clues: clues.map(({ text, line }) => clueOf(text, facts.filter((one) => one.line === line))), post: post && postOf(post) }); // prettier-ignore
 
-const cardOf = (address: string): CardItem | undefined => {
+/** A question alone, because its picture and its title already fill a card. */
+const cardOf = (address: string): CardItem => {
   const question = questions.get(address);
-  return question && { name: question.title, href: loreUrl(address), picture: pictureFor(question), kind: "places" }; // prettier-ignore
+  if (!question) throw new Error(`there is no question ${address}`);
+  return { name: question.title, href: loreUrl(address), picture: pictureFor(question), kind: "places" }; // prettier-ignore
 };
 
 export function loreAt(address: string): LoreView {
   const question = questions.get(address);
   if (!question) throw new Error(`there is no question ${address}`);
-  const open = question.sections.filter(({ after }) => after === null);
-  const later = [...Map.groupBy(question.sections.filter(({ after }) => after !== null), ({ after }) => after!)]; // prettier-ignore
-  const postIn = (some: LoreSection[]) => some.flatMap(({ post }) => post ?? []).map(postOf)[0] ?? null; // prettier-ignore
-  const sidesIn = (some: LoreSection[]) => some.filter(({ voices }) => voices.length > 0).map(sideOf); // prettier-ignore
+  const [[first]] = question.exchanges as [[LoreVoice]];
   return {
+    ...textsOf(question, question.facts),
     address,
     title: question.title,
     intro: piecesOf(question.intro),
+    description:
+      question.settings.description ??
+      (textOf(piecesOf(question.intro)) || `${first.name}: "${first.quote}"`),
     picture: pictureFor(question),
-    sides: sidesIn(open),
-    clues: open.flatMap(({ points }) => points.map(piecesOf)),
-    post: postIn(open),
-    after: later.map(([name, some]) => {
-      const quest = [...quests.values()].find((one) => one.name === name);
-      if (!quest) throw new Error(`there is no quest ${name}`);
-      return { quest: { name, href: `/quests/${quest.address}` }, sides: sidesIn(some), clues: some.flatMap(({ points }) => points.map(piecesOf)), post: postIn(some) }; // prettier-ignore
+    spoilers: question.spoilers.map((one) => {
+      const quest = [...quests.values()].find(({ name }) => name === one.quest);
+      if (!quest) throw new Error(`there is no quest ${one.quest}`);
+      return { ...textsOf(one, question.facts), title: one.title, quest: { name: quest.name, href: `/quests/${quest.address}` } }; // prettier-ignore
     }),
-    next: question.next.flatMap((next) => cardOf(next) ?? sampleCards.get(next) ?? []),
+    next: question.next.map(cardOf),
   };
 }
 
 const list = readFileSync(join(folder, "lore.md"), "utf8");
-/** The questions of the entry page that have no page yet, only for the samples. */
-const sampleCards = new Map<string, CardItem>(
-  [...list.matchAll(/^ {2}- (\S+) \| (\S+) \| (.+?) \| (.+?) \| (.+?) \| /gm)].map(([, address, picture, name, quote, by]) => [address!, { name: name!, href: `${lorePath}#${address}`, id: address!, picture: photoAt(picture!), line: `"${quote}" ${by}`, when: "No page in this sample", kind: "places" }]), // prettier-ignore
-);
-/** What the entry page shows of a question: one line that someone says. */
-const withLine = (address: string): CardItem => {
-  const [, by, quote] = /^(.+?): (.+)$/.exec(questions.get(address)!.settings.card!)!;
-  return { ...cardOf(address)!, line: `"${quote}" ${by}` };
-};
-
 export function loreList() {
   const groups: { title: string; cards: CardItem[] }[] = [];
   for (const [, title, address] of list.matchAll(/^- ([^|\n]+)$|^ {2}- ([\w-]+)/gm))
     if (title) groups.push({ title, cards: [] });
-    else groups.at(-1)!.cards.push(questions.has(address!) ? withLine(address!) : sampleCards.get(address!)!); // prettier-ignore
+    else groups.at(-1)!.cards.push(cardOf(address!));
   const [, intro = ""] = /^<!-- description: (.+?) -->$/m.exec(list) ?? [];
   const [, quote = "", post = ""] = /^> (.+?) <!-- post: (.+?) -->/m.exec(list) ?? [];
   const [href = "", by = "", site = "", date = ""] = post.split(" | ");
@@ -133,24 +124,20 @@ function bookCard(address: string) {
 
 /** Whoever answers a question, and the places that it is about. */
 const linksBy = new Map<string, { address: string; voice: LoreVoice | null; isLate: boolean }[]>();
-for (const [address, { sections, settings }] of questions) {
+for (const [address, { exchanges, spoilers, settings }] of questions) {
   const add = (page: string, voice: LoreVoice | null, isLate: boolean) => linksBy.set(page, [...(linksBy.get(page) ?? []), { address, voice, isLate }]); // prettier-ignore
   for (const page of (settings.shown ?? "").split(", ").filter(Boolean)) add(`/${page}`, null, false); // prettier-ignore
-  for (const { voices, after } of sections)
-    for (const voice of voices) add(voice.href, voice, after !== null);
+  for (const voice of exchanges.flat()) add(voice.href, voice, false);
+  for (const voice of spoilers.flatMap((one) => one.exchanges.flat())) add(voice.href, voice, true);
 }
 const linkOf = (address: string, own: string): LoreLink => {
-  const question = questions.get(address)!;
-  const faces = question.sections
-    .filter(({ after }) => after === null)
-    .flatMap(({ voices }) => voices)
-    .filter(({ href }) => href !== own && href.startsWith("/people/"))
-    .flatMap(({ name, href }) => {
-      // prettier-ignore
-      const face = faceOf("person", href.slice("/people/".length));
-      return face ? [{ name, face }] : [];
-    });
-  return { title: question.title, href: loreUrl(address), picture: pictureFor(question), faces: faces.slice(0, 3), more: Math.max(0, faces.length - 3) }; // prettier-ignore
+  const { title, exchanges } = questions.get(address)!;
+  const others = new Map(exchanges.flat().filter(({ href }) => href !== own && href.startsWith("/people/")).map(({ name, href }) => [name, href])); // prettier-ignore
+  const faces = [...others].flatMap(([name, href]) => {
+    const face = faceOf("person", href.slice("/people/".length));
+    return face ? [{ name, face }] : [];
+  });
+  return { title, href: loreUrl(address), faces: faces.slice(0, 3), more: Math.max(0, faces.length - 3) }; // prettier-ignore
 };
 /** The questions of a place. */
 export const loreOf = (page: string): LoreLink[] =>
@@ -173,7 +160,11 @@ export function loreRead(address: string, pages: readonly string[]): Record<stri
   const page = `/items/${address}`;
   const found: Record<string, LoreLink> = {};
   for (const { address: question, voice } of linksBy.get(page) ?? []) {
-    const words = voice?.quote.split("[...]")[0]!.trim();
+    const words =
+      voice &&
+      partsOf(voice.quote)
+        .find((one) => one.trim())!
+        .trim();
     for (const [at, text] of pages.entries())
       for (const [line, one] of text.split("\n").entries())
         if (words && one.replace(/[\u2018\u2019]/g, "'").includes(words)) found[`${at}-${line}`] = linkOf(question, page); // prettier-ignore
