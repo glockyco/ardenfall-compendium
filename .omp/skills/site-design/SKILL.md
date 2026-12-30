@@ -43,7 +43,7 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 - While a reader is in a part of a long page, its heading stays below the header and opens the list of all parts. Give a heading that a page draws itself no `position: sticky`, because two held lines would lie on each other.
 - Only `ListRow` and `Cards` put a mark on a picture. Marks covered texts wherever a page did it itself.
 - Every link to a thing shows a card on hover, made by [`tips.server.ts`](../../../site/src/lib/full/tips.server.ts). A card answers what the thing is and whether it matters now, with the values of its page. It names all of something, says that there is more or leaves it out, because a reader takes a card for the whole answer.
-- A page of a quest starts without its outcomes. Mark whatever tells how it can end as `secret`, so that it waits for the button. Every other page keeps the same to itself with `behind` from [`links.ts`](../../../site/src/lib/full/links.ts), which puts it behind a press within the sentence. A tick at "Done" opens nothing.
+- A page of a quest starts without its outcomes. Mark whatever tells how it can end as `secret`, so that it waits for the button. A step opens its own choices, which are named after what a player does, and closes them again. Every other page keeps the same to itself with `behind` from [`links.ts`](../../../site/src/lib/full/links.ts), which puts it behind a press within the sentence. A tick at "Done" opens nothing.
 - Keep the strong part of a picture free, such as the village and the lighthouse on home. Text and fades go over its empty part, such as water or sky, or below the picture. Check it in a wide, a short and a narrow window.
 - Home shows first what most players look for: search, quests, the map and the kinds of items. Every other page gets a small tile, and nothing on home is a random example. Names in tiles that stand together have the same number of lines.
 - Home and the menu name pages without saying what they contain. A page that few visitors look for belongs in the menu only.
@@ -95,7 +95,7 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 
 - [`stage.ts`](../../../site/src/lib/map/stage.ts) carries every map. Give a new one a file beside [`spots.ts`](../../../site/src/lib/map/spots.ts). Draw ground, lines and marks as layers, and only links, buttons and names as HTML.
 - Position everything in game units. Never paint over or invent terrain.
-- Names, marks and lines never cover each other, and the edge of a map cuts no name. A name at a mark takes its place from `placeAbove`, and one under the mouse from `MapTip`. At rest a map names only the settlements.
+- Names, marks and lines never cover each other, and the edge of a map cuts no name. A name at a mark takes its place from `placeAbove`, and one under the mouse from `MapTip`. At rest a map names only the settlements, and on the page of a quest also the places that its steps name.
 - On a page with text, one finger or a plain wheel over the map scrolls the page. [`gestures.ts`](../../../site/src/lib/map/gestures.ts) does that, so deck.gl's own controller stays off.
 - Keep deck.gl on 9.3. Version 9.4 crashed the graphics process of Steam's overlay browser on Windows, where players read this site. Try a newer one there first.
 - A legend says only what the marks and lines mean.

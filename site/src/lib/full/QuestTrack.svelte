@@ -1,3 +1,15 @@
+<script lang="ts" module>
+  /** The button of a step that opens its choices or the endings. */
+  export interface Ask {
+    flag: string;
+    label: string;
+    isOpen: boolean;
+    onPress: () => void;
+  }
+  export const DECIDES = "Your choice here decides the ending";
+  export const AFFECTS = "This affects the ending";
+</script>
+
 <script lang="ts">
   import { inOne } from "./links.ts";
   import { mapTie } from "./maptie.svelte.ts";
@@ -22,10 +34,10 @@
     within?: string | null;
     /** The ending that the reader has chosen. */
     ending: string | undefined;
-    /** Shows the endings, which the page keeps to itself until then. */
-    onTell?: (() => void) | undefined;
+    /** What a step says of its choices while the page keeps the endings to itself, by the place of the step. */
+    asks?: ((at: number) => Ask | undefined) | undefined;
   }
-  const { parts, endings, all, isDecision = false, isInner = false, within = null, ending, onTell }: Props = $props(); // prettier-ignore
+  const { parts, endings, all, isDecision = false, isInner = false, within = null, ending, asks }: Props = $props(); // prettier-ignore
 
   const tie = mapTie();
   /** Pointing at a step or at a part of it with a pin of its own lights the pin. */
@@ -168,6 +180,7 @@
 <ol class="track" style:--n={lines} class:inner={isInner} class:dotted={within}>
   {#each rows as { kind, part, number, endings: own, lanes, span, isNamed }, at (at)}
     {@const step = isInner ? null : number}
+    {@const ask = kind === "step" ? asks?.(Number(number) - 1) : undefined}
     <li
       class={kind}
       class:other={isOther(own)}
@@ -206,10 +219,8 @@
           </p>
         {:else if part}
           {#if isNamed}<p class="only">Only for {@render chips(own)}</p>{/if}
-          {#if kind === "step" && part.below === "decision"}
-            <p class="flag decide">
-              {isTable(part) ? "This affects the ending" : "Your choice here decides the ending"}
-            </p>
+          {#if ask || (kind === "step" && part.below === "decision")}
+            <p class="flag decide">{ask?.flag ?? (isTable(part) ? AFFECTS : DECIDES)}</p>
           {/if}
           <div class="row">
             <div>
@@ -220,7 +231,7 @@
                 {#if step}<Show id={idOfLabel(step)} name="step {step}" />{/if}
               </div>
               {#if part.isOptional}<small>Optional</small>{/if}
-              {#if kind === "branch" && !all.some(({ name }) => name === part.name)}
+              {#if kind === "branch" && own.length > 0 && !all.some(({ name }) => name === part.name)}
                 <p class="only">Leads to {@render chips(own)}</p>
               {/if}
               {@render words(part)}
@@ -233,9 +244,14 @@
             >
               {@render below(part, kind === "step")}
             </div>
-            {#if onTell && kind === "step" && part.below === "decision"}
-              <button type="button" class="button quiet opens tell" onclick={onTell}>
-                Show the choices and endings
+            {#if ask}
+              <button
+                type="button"
+                class="button quiet opens tell"
+                aria-expanded={ask.isOpen}
+                onclick={ask.onPress}
+              >
+                {ask.label}
               </button>
             {/if}
           </div>

@@ -8,6 +8,7 @@
   import MapRow from "./MapRow.svelte";
   import { kinds, type Lead, type Mark } from "./marks.ts";
   import type { Look } from "./photos.ts";
+  import Pin from "./Pin.svelte";
   import Rows from "./Rows.svelte";
   import Tag from "./Tag.svelte";
   import { UNCONFIRMED_HINT } from "./words.ts";
@@ -105,9 +106,10 @@
 {/snippet}
 
 <!-- Every picture has its room before it is there. What has none shows its mark in the ring of the cards. -->
-{#snippet figure(look: Look | undefined, kind: string, unconfirmed: boolean)}
+{#snippet figure(look: Look | undefined, kind: string, unconfirmed: boolean, number?: string)}
   <div class="figure" class:drawn={!look || typeof look === "string"}>
     {#if look}<Icon {look} size={56} />
+    {:else if number}<Pin label={number} />
     {:else}<KindIcon id={kind} {unconfirmed} />{/if}
   </div>
 {/snippet}
@@ -150,7 +152,7 @@
           <div class="view" style:--sky={row.view.sky}>
             {#key row.view.src}<img src={row.view.src} alt="" />{/key}
           </div>
-        {:else}{@render figure(row.look, row.kind, row.unconfirmed !== undefined)}{/if}
+        {:else}{@render figure(row.look, row.kind, row.unconfirmed !== undefined, row.number)}{/if}
         <div>
           <p class="kind">
             <KindIcon id={row.kind} unconfirmed={row.unconfirmed !== undefined} />

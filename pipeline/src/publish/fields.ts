@@ -933,6 +933,7 @@ export const ACHIEVEMENT_FIELDS: FieldsOf<AchievementDocument> = {
   explained: list(code),
   group: code,
   isSecret: value,
+  isMissable: value,
   guide,
 };
 /** What stands around the list of the achievements. */

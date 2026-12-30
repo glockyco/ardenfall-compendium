@@ -7,11 +7,13 @@ import { atPlace } from "../../../../pipeline/src/publish/at-place.ts";
 import { scaleIn } from "./character/steps.ts";
 import { lookOf } from "./cast.server.ts";
 import { rowUrl } from "./itemlinks.server.ts";
-import { items, spells } from "./documents.server.ts";
+import { isSettlement, items, placeDocuments, spells } from "./documents.server.ts";
+import { beastsIn } from "./placeviews.server.ts";
 import { effectsIn, isPlainWhen } from "./effects.ts";
 import { manaOf } from "./facts.ts";
 import { kindOf, type Kind } from "./kinds.ts";
 import {
+  type Asked,
   type Casting,
   type Cell,
   cellOf,
@@ -22,7 +24,15 @@ import {
   type Row,
   type Sale,
 } from "./listing.ts";
-import { confirmed, leftOut, rankOf, ways, waysOf as waysTo } from "./sources.ts";
+import {
+  confirmed,
+  leftOut,
+  range,
+  rankOf,
+  type Source,
+  ways,
+  waysOf as waysTo,
+} from "./sources.ts";
 import { placeNamed, questNamed, wayBy } from "./named.server.ts";
 import { isSameForAll } from "./needs.ts";
 import { offerOf } from "./selling.server.ts";
@@ -35,7 +45,7 @@ import { and } from "./words.ts";
 import type { Named } from "./links.ts";
 
 type Entry = { item: ItemDocument; version: Version };
-type ColumnOf = Column & { cell: (entry: Entry) => Cell | Growing | Casting | Sale };
+type ColumnOf = Column & { cell: (entry: Entry) => Cell | Growing | Casting | Sale | Asked };
 interface Plan {
   /** What it is in a few words, below its name. */
   line?: (entry: Entry) => string;
@@ -84,11 +94,22 @@ const growing = (
 /** The best price that a merchant pays, for the reader's character. */
 const sells: ColumnOf = {
   id: "sells",
-  label: "Sells for",
+  label: "Selling price",
   cell: ({ item, version }) => {
     const offer = offerOf(item.type, version);
     return { offer: offer && { value: offer.value, isOwn: offer.isOwn } };
   },
+};
+/** What merchants ask the reader's character for it. */
+const buys: ColumnOf = {
+  id: "buys",
+  label: "Buying price",
+  isPartial: true,
+  cell: ({ version }) => ({
+    asked: confirmed(version.sources).some(({ kind }) => kind === "shop")
+      ? version.facts.value
+      : null,
+  }),
 };
 /** What it brings for the room that it takes. */
 const perWeight: ColumnOf = {
@@ -156,7 +177,7 @@ const worn = ({ item, version }: Entry) =>
 const plans: Record<string, Plan> = {
   weapons: {
     line: worn,
-    columns: [growing("damage", "Damage", damageOf), speed, skill, weight, sells],
+    columns: [growing("damage", "Damage", damageOf), speed, skill, weight, buys, sells],
     sort: { by: "damage", down: true },
     filters: [slotFilter],
   },
@@ -167,6 +188,7 @@ const plans: Record<string, Plan> = {
       growing("magic", "Magic armor", (facts) => facts.magicArmor, (facts) => facts.magicScale), // prettier-ignore
       skill,
       weight,
+      buys,
       sells,
     ],
     sort: { by: "physical", down: true },
@@ -174,13 +196,18 @@ const plans: Record<string, Plan> = {
   },
   clothes: {
     line: ({ version }) => version.facts.slot ?? "",
-    columns: [weight, sells],
+    columns: [weight, buys, sells],
     sort: { by: "name", down: false },
     filters: [slotFilter],
   },
-  jewelry: { isTold: true, columns: [sells], sort: { by: "name", down: false }, byVersion: true },
-  potions: { isTold: true, columns: [sells], sort: { by: "name", down: false } },
-  food: { isTold: true, columns: [sells], sort: { by: "name", down: false } },
+  jewelry: {
+    isTold: true,
+    columns: [buys, sells],
+    sort: { by: "name", down: false },
+    byVersion: true,
+  },
+  potions: { isTold: true, columns: [buys, sells], sort: { by: "name", down: false } },
+  food: { isTold: true, columns: [buys, sells], sort: { by: "name", down: false } },
   magic: {
     line: ({ item }) => schoolOf(item.type),
     hasEffects: false,
@@ -189,6 +216,7 @@ const plans: Record<string, Plan> = {
       mana,
       number("cooldown", "Cooldown", (facts) => facts.cooldown, " s"),
       skill,
+      buys,
       sells,
     ],
     sort: { by: "source", down: false },
@@ -205,6 +233,7 @@ const plans: Record<string, Plan> = {
         label: "Recipes",
         cell: ({ item }) => cellOf(item.uses.ingredientOf.length || null),
       },
+      buys,
       sells,
     ],
     sort: { by: "recipes", down: true },
@@ -218,7 +247,7 @@ const plans: Record<string, Plan> = {
     },
     names: ({ version }) =>
       (version.facts.teaches?.ingredients ?? []).flatMap(({ items: some }) => linksOf(some)),
-    columns: [sells],
+    columns: [buys, sells],
     sort: { by: "name", down: false },
     filters: [
       {
@@ -235,7 +264,7 @@ const plans: Record<string, Plan> = {
       return [raises ? `Raises ${raises.name} by ${raises.by}.` : "", start && `"${start}"`].filter(Boolean).join(" "); // prettier-ignore
     },
     isTold: true,
-    columns: [sells],
+    columns: [buys, sells],
     sort: { by: "name", down: false },
   },
   keys: {
@@ -256,7 +285,7 @@ const plans: Record<string, Plan> = {
     columns: [],
     sort: { by: "name", down: false },
   },
-  other: { columns: [sells, weight, perWeight], sort: { by: "sells", down: true } },
+  other: { columns: [buys, sells, weight, perWeight], sort: { by: "sells", down: true } },
 };
 
 /** What an item is in a few words, below its name. */
@@ -278,6 +307,24 @@ function gradesOf(others: readonly Version[]): string[] {
   return known.every(isStrength) ? known.map(({ label }) => label!) : [];
 }
 
+/** The first way in a few words. The price has a column of its own. */
+const wayWithin = (sources: readonly Source[]) => wayBy(sources.map((source) => ({ ...source, price: null }))); // prettier-ignore
+/** How strong the creatures are where something lies. Those of a town belong to its people. */
+function dangerAt(source: Source | undefined): string | null {
+  const place = source?.place && placeDocuments.get(source.place.address);
+  if (
+    !place ||
+    isSettlement(place) ||
+    !/^(?:lying|plant|container|body|creature)$/.test(source.kind)
+  )
+    return null;
+  const isThere = (where: string | null) => (where ?? place.name) === source.place!.name;
+  const beasts = beastsIn(place, isThere).filter(({ isHarmless }) => !isHarmless);
+  if (beasts.length === 0) return null;
+  const [from, to] = [Math.min(...beasts.map((each) => each.from)), Math.max(...beasts.map((each) => each.to))]; // prettier-ignore
+  return `Creatures of level ${range({ from, to })}`;
+}
+
 function rowOf(entry: Entry, plan: Plan): Row {
   const { item, version } = entry;
   const many = item.versions.length > 1;
@@ -295,9 +342,19 @@ function rowOf(entry: Entry, plan: Plan): Row {
     effects: plan.hasEffects === false ? [] : effectsOf(version),
     cells: plan.columns.map((column) => column.cell(entry)),
     strengths: strengthsOf(version.facts),
-    source: sources.length > 0 ? wayBy(sources) : null,
+    source: sources.length > 0 ? wayWithin(sources) : null,
+    danger: dangerAt(sources[0]),
     more: leftOut(version, others, { names: gradesOf(others) }),
     rank: rankOf(sources),
+    ways: Object.fromEntries(
+      waysTo(sources)
+        .slice(1)
+        .map(({ title, rows }) => [
+          title,
+          { source: wayWithin(rows), rank: rankOf(rows), danger: dangerAt(rows[0]) },
+        ]),
+    ),
+    tag: version.facts.illegal ? "Illegal" : null,
     unconfirmed: sources.length > 0 ? null : (version.unconfirmed ?? version.withoutSource),
     picks: {
       type: [item.type],
@@ -317,7 +374,7 @@ export function listingOf(kind: Kind): Listing {
     .flatMap((item) => item.versions.map((version): Entry => ({ item, version })));
   const full = entries.map((entry) => rowOf(entry, plan));
   // The Demo has nothing for some columns, such as recipes or magic armor.
-  const isUsed = (cell: Row["cells"][number]) => ("grows" in cell ? cell.grows !== null : "offer" in cell ? cell.offer !== null : "casts" in cell || cell.text !== ""); // prettier-ignore
+  const isUsed = (cell: Row["cells"][number]) => ("grows" in cell ? cell.grows !== null : "asked" in cell ? cell.asked !== null : "offer" in cell ? cell.offer !== null : "casts" in cell || cell.text !== ""); // prettier-ignore
   const used = plan.columns.map((_, at) => full.some(({ cells }) => isUsed(cells[at]!)));
   const rows = full.map((row) => ({ ...row, cells: row.cells.filter((_, at) => used[at]) }));
   const columns = plan.columns.filter((_, at) => used[at]).map(({ cell: _, ...column }) => column);

@@ -12,6 +12,45 @@ export interface MarkLook {
   drawing: string;
 }
 
+/** Draws the pins of numbered steps, as they stand on the map beside a walkthrough. Each part has its number as name. */
+export function drawPins(
+  labels: readonly string[],
+  { dark, colour }: Pick<NameLook, "dark" | "colour">,
+): Atlas {
+  // prettier-ignore
+  const sharpness = 3;
+  const height = markSize * sharpness;
+  const image = document.createElement("canvas");
+  const pen = image.getContext("2d")!;
+  const font = `800 ${17 * sharpness}px "Alegreya Sans", sans-serif`;
+  pen.font = font;
+  const parts: Atlas["parts"] = {};
+  let x = 0;
+  for (const label of new Set(labels)) {
+    const width = Math.max(height, Math.ceil(pen.measureText(label).width) + 16 * sharpness);
+    parts[label] = { x, y: 0, width, height };
+    x += width;
+  }
+  image.width = Math.max(1, x);
+  image.height = height;
+  Object.assign(pen, { font, textAlign: "center", textBaseline: "middle" });
+  for (const [label, { x: left, width }] of Object.entries(parts)) {
+    for (const [inset, fill] of [
+      [0, dark],
+      [2 * sharpness, colour],
+    ] as const) {
+      const [w, h] = [width - 2 * inset, height - 2 * inset];
+      pen.beginPath();
+      pen.roundRect(left + inset, inset, w, h, h / 2);
+      pen.fillStyle = fill;
+      pen.fill();
+    }
+    pen.fillStyle = dark;
+    pen.fillText(label, left + width / 2, height * 0.54);
+  }
+  return { image, sharpness, parts };
+}
+
 /** What a mark says about its height: that other ground lies over it, or that the ground below it is taken away. */
 export type Height = "below" | "above";
 /** The part of the atlas for a mark. */

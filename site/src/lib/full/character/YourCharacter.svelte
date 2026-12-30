@@ -6,7 +6,6 @@
   import StatSlider from "./StatSlider.svelte";
   import Table from "../Table.svelte";
   import { and } from "../words.ts";
-  import { askedNote, tradeStats } from "./selling.ts";
   import { isMoved, isOwn, recall, reset, startOf, statAt, valueOf } from "./learned.svelte.ts";
 
   interface Props {
@@ -15,14 +14,12 @@
     /** How the numbers go on with the skill, which is one of the stats. */
     steps?:
       { skill: string; title: string; table: SkillTable; note?: string | undefined } | undefined;
-    /** Whether the prices that merchants ask stay those of a new character, as in a list. */
-    isAskedAnew?: boolean;
   }
   /**
    * For whom the numbers of the page are. It opens the sliders that change them on the whole site, and shows beside
    * them how the numbers go on.
    */
-  const { stats, steps, isAskedAnew = false }: Props = $props();
+  const { stats, steps }: Props = $props();
   /** More of them than this would fill lines before the list begins. The sliders name them all. */
   const NAMED = 5;
   let isReady = $state(false);
@@ -33,9 +30,6 @@
     isReady = true;
   });
   const whom = $derived([{ text: and(stats.map((id) => `${statAt(id).name} ${valueOf(id)}`)) }]);
-  const asked = $derived(
-    isAskedAnew && stats.some((id) => tradeStats.includes(id)) ? askedNote() : null,
-  );
   const skill = $derived(stats.map(statAt).find(({ startAsMajor }) => startAsMajor !== null));
 </script>
 
@@ -55,7 +49,6 @@
       Change
     </button>
   </div>
-  {#if asked}<p class="asked">{asked}</p>{/if}
   {#if isOpen}
     <div id={uid} class="panel" class:both={steps}>
       <div class="stats">
@@ -111,8 +104,7 @@
     gap: 0 var(--space-2);
     min-height: 2.75rem;
   }
-  .line p,
-  .asked {
+  .line p {
     color: var(--ink-soft);
     font: var(--font-small);
   }

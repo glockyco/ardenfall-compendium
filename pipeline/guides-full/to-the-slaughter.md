@@ -19,8 +19,8 @@ Gorash, the yanaki of Tillmaster Motoshi, has gone mad and broken out of his pen
 
 1. **Talk to Motoshi in Ishgana.** Promise to deal with Gorash, his yanaki, who has gone mad. <!-- talk 4898 #95: You need someone to put the beast down? I can do that. --> He is at the east side of the village from 6:00 to midnight. <!-- person Tillmaster Motoshi: 6:00 to midnight -->
 2. **Go to Gorash.** He is west of Ishgana. <!-- page: West of Ishgana -->
-   - **Gorash dies:** kill him. <!-- rule #7: dead Gorash -->
-   - **Gorash goes home:** hum to him, then choose the replies in which you keep humming, move slowly and stay gentle. After that, send him home. <!-- talk 3770 #6: *Lower your voice and hum a soft tune. --> <!-- talk 3770 #18: *Send the animal home.* --> A wrong reply starts a fight. <!-- D: talk 3770, the other replies start the fight -->
+   - **Kill him** <!-- for: Gorash dies --> <!-- rule #7: dead Gorash -->
+   - **Send him home:** hum to him, then choose the replies in which you keep humming, move slowly and stay gentle. After that, send him home. <!-- for: Gorash goes home --> <!-- talk 3770 #6: *Lower your voice and hum a soft tune. --> <!-- talk 3770 #18: *Send the animal home.* --> A wrong reply starts a fight. <!-- D: talk 3770, the other replies start the fight -->
 3. **Go back to Motoshi.** Tell him how it went. <!-- talk 4898 #17: I took care of the beast. --> <!-- talk 4898 #10: I calmed your yanaki down. It's back in the pen, all safe and sound. -->
 
 ## If something goes wrong

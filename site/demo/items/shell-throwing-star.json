@@ -85,6 +85,12 @@
             "remark": null
           },
           {
+            "label": "Attack speed",
+            "value": "100%",
+            "note": null,
+            "remark": null
+          },
+          {
             "label": "Range",
             "value": "12 m",
             "note": "full damage up to 10 m",
