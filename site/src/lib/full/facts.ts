@@ -118,10 +118,10 @@ function numbersOf(
   if (offer) {
     const paid = paidFor(offer.value, offer.isOwn);
     list.push({
-      label: "Sells for",
-      value: paid === 0 ? "Nothing" : `${grouped(paid)} ${money}`,
+      label: "Selling price",
+      value: paid === 0 ? "None" : `${grouped(paid)} ${money}`,
       note: paid === 0 ? undefined : offer.to,
-      cell: { label: "Sells for", value: grouped(paid) },
+      cell: { label: "Selling price", value: grouped(paid) },
       ...(paid === 0 ? {} : { remark: offer.best }),
     });
   }
@@ -221,7 +221,7 @@ export function aboutOf(
   const differing = labels.filter((label) => !shared.includes(label));
   /** What it sells for follows its value and is what a player asks, so versions have room for only one of them. */
   const columns = differing.filter(
-    (label) => label !== "Value" || !differing.includes("Sells for"),
+    (label) => label !== "Value" || !differing.includes("Selling price"),
   );
   /** Such as `Light Weapon` over the levels, when all of them ask for one skill. */
   const isLevel = isSame(all.map(({ skill }) => skill?.name));

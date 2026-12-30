@@ -21,6 +21,7 @@ import {
   worldMap,
   questUrl,
 } from "./documents.server.ts";
+import { PER_HIT } from "./effects.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { kindOf, kinds } from "./kinds.ts";
 import { linked, type Piece, textOf, wholeTextOf } from "./links.ts";
@@ -35,7 +36,8 @@ import {
   questNamed,
   secretsOf,
 } from "./named.server.ts";
-import { lossesOf, type Service, servicesOf } from "./services.server.ts";
+import { lossesOf, type Service, servicesOf, shopLossesOf } from "./services.server.ts";
+import { talksAt } from "./talk.server.ts";
 import { valueOfWare } from "./values.server.ts";
 import { viewOf, type Look } from "./photos.ts";
 import { actId } from "./acts.ts";
@@ -522,9 +524,41 @@ function glanceOf(person: PersonDocument): Fact[] {
   const isShop = person.sells.length > 0;
   return [
     ...(open.length > 0 && isShop ? [{ label: "Open", value: and(open.map(({ from, to }) => `${clock(from)} to ${clock(to)}`)) }] : []), // prettier-ignore
+    ...fightOf(person),
     ...servicesOf(person).filter(isBrief).map(({ title, price }) => ({ label: title, value: `${price} ${money}` })), // prettier-ignore
     ...(buys ? [{ label: "Money to buy with", value: `${grouped(buys.money)} ${money}` }] : []),
     ...factionsOf(person),
+  ];
+}
+/** What people who attack on sight carry to fight with. A bow says nothing without its arrows, which stand below. */
+const ARMS: readonly [type: RegExp, called: string][] = [
+  [/^Light Weapon$/, "light weapons"],
+  [/^Heavy Weapon$/, "heavy weapons"],
+  [/^(?:Shortbow|Longbow|Bow)$/, "bows"],
+  [/^Throwing (?:weapon|blade)$/i, "throwing weapons"],
+  [/ Stave$/, "staves"],
+  [/ Slate$/, "slates"],
+  [/ Scroll$/, "scrolls"],
+  [/^Throwing potion$/, "throwing potions"],
+];
+/** How strong someone is who attacks a player on sight, as the page of a creature says it. */
+function fightOf({ fight, carries }: PersonDocument): Fact[] {
+  if (!fight) return [];
+  const { level, health, hit } = fight;
+  const arms = ARMS.flatMap(([type, called]) => (carries.some((row) => type.test(row.type)) ? [called] : [])); // prettier-ignore
+  return [
+    { label: "Level", value: span(level.from, level.to) },
+    { label: "Health", value: range([health.from, health.to]) },
+    ...(hit === null
+      ? []
+      : [
+          {
+            label: PER_HIT,
+            value: `up to ${hit}`,
+            note: "with a weapon, not counting critical hits",
+          },
+        ]),
+    ...(arms.length > 0 ? [{ label: arms.length > 1 ? "Weapons and magic" : "Weapon", value: capitalized(and(arms)) }] : []), // prettier-ignore
   ];
 }
 /** All of them, because the page of each faction lists its people. */
@@ -552,7 +586,13 @@ export function personAt(address: string) {
   const isSaid = (text: string) => person.opening.tells.includes(text);
   /** What the first sentence keeps to itself. */
   const saidThere = [...person.places, ...person.sells, ...person.teaches].flatMap(({ conditions }) => conditions).filter(({ text }) => isSaid(text)); // prettier-ignore
-  const untold = [...new Map(saidThere.map((condition) => [secretIn(condition), condition])).values()].flatMap(secretsOf); // prettier-ignore
+  const untold = [
+    ...new Map(saidThere.map((condition) => [secretIn(condition), condition])).values(),
+  ].flatMap((condition) => {
+    const [quest] = condition.quests;
+    // The sentences before it can name several quests.
+    return secretsOf(condition, quest === undefined ? undefined : `Show the step of "${quest}"`);
+  });
   const each = dayOfEach(person);
   const moves = each.length > 0 ? each : movesOf(person);
   const [only, ...others] = moves;
@@ -578,8 +618,8 @@ export function personAt(address: string) {
   return {
     address,
     name,
-    /** Such as `Old Marsh Elf`, unless the first sentence says it. */
-    kind: countOf(person) > 1 || person.race === null || person.opening.tellsRace ? null : [person.age === "Old" ? "Old" : null, person.race].filter(Boolean).join(" "), // prettier-ignore
+    /** Such as `Old Marsh Elf`. */
+    kind: countOf(person) > 1 || person.race === null ? null : [person.age === "Old" ? "Old" : null, person.race].filter(Boolean).join(" "), // prettier-ignore
     opening: [
       ...openingOf({ ...person, opening: openingFor(person).text }, [
         // A quest without a page leads to whoever starts it, which can be this page.
@@ -595,6 +635,7 @@ export function personAt(address: string) {
     ],
     factions: person.groups.flatMap((group) => factionNamed(group) ?? []),
     voice: person.voice ?? null,
+    talks: talksAt(address),
     unconfirmed: person.unconfirmed,
     figure: photosOf("person", address).cutout,
     glance: glanceOf(person),
@@ -606,24 +647,27 @@ export function personAt(address: string) {
     /** What a thief can take instead of buying it. */
     display: person.sells.flatMap(({ conditions }) => conditions.filter(({ kind }) => kind === "display").map(({ text }) => text))[0] ?? null, // prettier-ignore
     /** What has to happen before they open their shop, as far as it is true of everything on sale. */
-    shopNotes: (person.sells[0]?.conditions ?? [])
-      .filter(
-        (condition) =>
-          // The places say on how many days someone is there.
-          !/^(?:stock|unconfirmed|appears)$/.test(condition.kind) &&
-          !isSaid(condition.text) &&
-          person.sells.every(({ conditions }) =>
-            conditions.some((other) => isSame(other, condition)),
-          ),
-      ) // prettier-ignore
-      .map(onlyWhen),
+    shopNotes: [
+      ...(person.sells[0]?.conditions ?? [])
+        .filter(
+          (condition) =>
+            // The places say on how many days someone is there.
+            !/^(?:stock|unconfirmed|appears)$/.test(condition.kind) &&
+            !isSaid(condition.text) &&
+            person.sells.every(({ conditions }) =>
+              conditions.some((other) => isSame(other, condition)),
+            ),
+        ) // prettier-ignore
+        .map(onlyWhen),
+      ...shopLossesOf(person),
+    ],
     priceChanges: person.priceChanges.map(({ text, quest }) =>
       linked(text, quest === null ? [] : questNamed(quest)),
     ),
     buys: buysOf(person),
     services: servicesOf(person)
       .filter((service) => !isBrief(service))
-      .map(({ terms: _, ...service }) => service),
+      .map(({ title, price, lines }) => ({ title, price, lines })),
     /** What a quest takes away again, unless it stands above their shop. */
     losses: lossesOf(person),
     rides: rides

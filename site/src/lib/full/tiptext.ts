@@ -7,6 +7,8 @@ import {
   valueOf,
 } from "./character/learned.svelte.ts";
 import { paidFor } from "./character/selling.ts";
+import { doneOn } from "./enchantments.ts";
+import { whenText } from "./effecttext.ts";
 import { isPlainWhen, overAll, phraseOf } from "./effects.ts";
 import { aboutOf, type Fact, NEEDS, scalesOf } from "./facts.ts";
 import { textOf } from "./links.ts";
@@ -16,7 +18,7 @@ import { and, capitalized, someOf } from "./words.ts";
 
 /** The numbers by which a player tells what a thing is good for. Its page has the others. */
 const TOLD = new Set(["Damage", "Heavy attack", "Physical armor", "Magic armor", "Maximum Mana", "Mana", "Cooldown", NEEDS]); // prettier-ignore
-const PRICE = "Sells for";
+const PRICE = "Selling price";
 /** So many versions stand by name. */
 const MOST = 5;
 
@@ -30,7 +32,9 @@ const whomOf = (stats: readonly string[]) =>
 /** One line for each version with the numbers in which it differs. Those that differ in words stand only by name. */
 function versionFacts(versions: ReturnType<typeof aboutOf>["versions"]): TipFact[] {
   const rows = versions.map(({ short, numbers }): TipFact => {
-    const told = numbers.filter(({ label }) => !/^(?:Sells for|Value|Weight|Slot)$/.test(label));
+    const told = numbers.filter(
+      ({ label }) => !/^(?:Selling price|Value|Weight|Slot)$/.test(label),
+    );
     return { label: short, value: told.length > 1 ? told.map(phraseOf).join(", ") : (told[0]?.value ?? "") }; // prettier-ignore
   });
   if (rows.length === 0) return [];
@@ -112,10 +116,23 @@ function spellTip(data: Extract<TipData, { of: "spell" }>): Tip {
   };
 }
 
+function enchantmentTip(data: Extract<TipData, { of: "enchantment" }>): Tip {
+  const { when, all, lines: _, ...head } = data;
+  const does = doneOn(all, shareFor);
+  const scales = all.flat().flatMap(({ grows }) => grows?.scale ?? []);
+  return {
+    ...head,
+    lines: [when === null ? does : `${whenText(when)}: ${does}`],
+    facts: [],
+    whom: whomOf(statsOf(scales)),
+  };
+}
+
 /** A card for the reader's character, with the numbers that its page has. */
 export function tipFor(data: TipData): Tip {
   if (data.of === "item") return itemTip(data);
   if (data.of === "spell") return spellTip(data);
+  if (data.of === "enchantment") return enchantmentTip(data);
   if (data.of === "words") return data;
   return { ...data, facts: [{ label: "Your character", value: `${valueOf(data.id)}` }] };
 }

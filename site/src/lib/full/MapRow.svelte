@@ -3,6 +3,7 @@
   import ListRow from "./ListRow.svelte";
   import { mapTie } from "./maptie.svelte.ts";
   import type { Mark } from "./marks.ts";
+  import Pin from "./Pin.svelte";
 
   interface Props {
     /** The marks for which the row stands. The first one says what it is. */
@@ -22,7 +23,10 @@
   const line = $derived(about?.line ?? row.lines[0]);
 </script>
 
-{#snippet lead()}<KindIcon id={row.kind} unconfirmed={row.unconfirmed !== undefined} />{/snippet}
+{#snippet lead()}
+  {#if row.number}<Pin label={row.number} />
+  {:else}<KindIcon id={row.kind} unconfirmed={row.unconfirmed !== undefined} />{/if}
+{/snippet}
 
 <ListRow
   name={about?.name ?? row.name}

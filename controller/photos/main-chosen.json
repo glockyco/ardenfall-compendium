@@ -1,0 +1,1013 @@
+{
+  "creatures/albino-dozaru/scene": {
+    "shot": "creature-albino-dozaru",
+    "run": "run-20261224-people"
+  },
+  "creatures/alpha-laiken/scene": {
+    "shot": "creature-alpha-laiken-again",
+    "run": "run-20261225-212433"
+  },
+  "creatures/armored-dunokuno/scene": {
+    "shot": "creature-armored-dunokuno-again",
+    "run": "run-20261225-212433"
+  },
+  "creatures/armored-wazumo/scene": {
+    "shot": "creature-armored-wazumo-again",
+    "run": "run-20261225-212433"
+  },
+  "creatures/arohari/scene": {
+    "shot": "creature-arohari",
+    "run": "run-20261224-people"
+  },
+  "creatures/bozaru/scene": {
+    "shot": "creature-bozaru",
+    "run": "run-20261224-people"
+  },
+  "creatures/bunayu/scene": {
+    "shot": "creature-bunayu",
+    "run": "run-20261224-people"
+  },
+  "creatures/coratiba-planula/scene": {
+    "shot": "creature-coratiba-planula",
+    "run": "run-20261224-people"
+  },
+  "creatures/coratiba/scene": {
+    "shot": "creature-coratiba-again",
+    "run": "run-20261225-212433"
+  },
+  "creatures/duno/scene": {
+    "shot": "creature-duno",
+    "run": "run-20261224-people"
+  },
+  "creatures/dunokuno/scene": {
+    "shot": "creature-dunokuno",
+    "run": "run-20261224-people"
+  },
+  "creatures/dusk-arohari/scene": {
+    "shot": "creature-dusk-arohari",
+    "run": "run-20261224-people"
+  },
+  "creatures/fara-laiken/scene": {
+    "shot": "creature-fara-laiken-again",
+    "run": "run-20261226-080224"
+  },
+  "creatures/giant-creature/scene": {
+    "shot": "creature-giant-creature",
+    "run": "run-20261224-people"
+  },
+  "creatures/gouging-itsaru/scene": {
+    "shot": "creature-gouging-itsaru-again",
+    "run": "run-20261226-080224"
+  },
+  "creatures/hollow-horn/scene": {
+    "shot": "creature-hollow-horn",
+    "run": "run-20261224-people"
+  },
+  "creatures/itsaru/scene": {
+    "shot": "creature-itsaru",
+    "run": "run-20261224-people"
+  },
+  "creatures/javak/scene": {
+    "shot": "creature-javak",
+    "run": "run-20261224-people"
+  },
+  "creatures/kawamoku/scene": {
+    "shot": "creature-kawamoku",
+    "run": "run-20261224-people"
+  },
+  "creatures/kimashi/scene": {
+    "shot": "creature-kimashi-again",
+    "run": "run-20261225-212433"
+  },
+  "creatures/laiken/scene": {
+    "shot": "creature-laiken-again",
+    "run": "run-20261225-212433"
+  },
+  "creatures/niko/scene": {
+    "shot": "creature-niko",
+    "run": "run-20261224-people"
+  },
+  "creatures/ogobi/scene": {
+    "shot": "creature-ogobi-again",
+    "run": "run-20261225-212433"
+  },
+  "creatures/overburdened-treasured-ogobi/scene": {
+    "shot": "creature-overburdened-treasured-ogobi",
+    "run": "run-20261224-people"
+  },
+  "creatures/red-ogobi/scene": {
+    "shot": "creature-red-ogobi",
+    "run": "run-20261224-people"
+  },
+  "creatures/rotvine/scene": {
+    "shot": "creature-rotvine",
+    "run": "run-20261224-people"
+  },
+  "creatures/scorched-arohari/scene": {
+    "shot": "creature-scorched-arohari",
+    "run": "run-20261224-people"
+  },
+  "creatures/sick-wazumo/scene": {
+    "shot": "creature-sick-wazumo-again",
+    "run": "run-20261225-212433"
+  },
+  "creatures/skyleech/scene": {
+    "shot": "creature-skyleech",
+    "run": "run-20261224-people"
+  },
+  "creatures/snippy/scene": {
+    "shot": "creature-snippy",
+    "run": "run-20261224-people"
+  },
+  "creatures/tame-yanaki/scene": {
+    "shot": "creature-tame-yanaki",
+    "run": "run-20261224-people"
+  },
+  "creatures/tamed-laiken/scene": {
+    "shot": "creature-tamed-laiken",
+    "run": "run-20261224-people"
+  },
+  "creatures/tamed-wazumo/scene": {
+    "shot": "creature-tamed-wazumo",
+    "run": "run-20261224-people"
+  },
+  "creatures/tanayu/scene": {
+    "shot": "creature-tanayu",
+    "run": "run-20261224-people"
+  },
+  "creatures/teleporting-kimashi/scene": {
+    "shot": "creature-teleporting-kimashi",
+    "run": "run-20261224-people"
+  },
+  "creatures/treasured-ogobi/scene": {
+    "shot": "creature-treasured-ogobi",
+    "run": "run-20261224-people"
+  },
+  "creatures/tsakili/scene": {
+    "shot": "creature-tsakili",
+    "run": "run-20261224-people"
+  },
+  "creatures/venuki-seeding/scene": {
+    "shot": "creature-venuki-seeding",
+    "run": "run-20261224-people"
+  },
+  "creatures/wazumo-larvae/scene": {
+    "shot": "creature-wazumo-larvae",
+    "run": "run-20261224-people"
+  },
+  "creatures/wazumo/scene": {
+    "shot": "creature-wazumo-again",
+    "run": "run-20261225-212433"
+  },
+  "creatures/windswept-ogobi/scene": {
+    "shot": "creature-windswept-ogobi",
+    "run": "run-20261224-people"
+  },
+  "factions/arakasha-otsoboro/scene": {
+    "shot": "person-officer-ajashi",
+    "run": "run-20261224-people"
+  },
+  "factions/ishgana-wind-wizards/scene": {
+    "shot": "person-flyer-mochihiro",
+    "run": "run-20261224-people"
+  },
+  "factions/sazziad-empire/scene": {
+    "shot": "person-sazziad-port-guard",
+    "run": "run-20261224-people"
+  },
+  "factions/tsubaki-otsoboro/scene": {
+    "shot": "person-handler-nuru",
+    "run": "run-20261224-people"
+  },
+  "people/aia-moramoa/scene": {
+    "shot": "person-aia-moramoa-again",
+    "run": "run-20261226-080224"
+  },
+  "people/alchemist-kazuki/scene": {
+    "shot": "person-alchemist-kazuki",
+    "run": "run-20261224-people"
+  },
+  "people/ami-kawasi/scene": {
+    "shot": "person-ami-kawasi",
+    "run": "run-20261224-people"
+  },
+  "people/arakasha-guard-kata/spot": {
+    "shot": "spot-arakasha-guard-kata",
+    "run": "run-20261227-000213"
+  },
+  "people/arakasha-guard/scene": {
+    "shot": "person-arakasha-guard",
+    "run": "run-20261224-people"
+  },
+  "people/artisan-ayarva/scene": {
+    "shot": "person-artisan-ayarva-again",
+    "run": "run-20261226-080224"
+  },
+  "people/bahkini/spot": {
+    "shot": "person-bahkini-side-2",
+    "run": "run-20261227-000213",
+    "cut": [0, 0, 3840, 1858]
+  },
+  "people/beast-breaker/scene": {
+    "shot": "person-beast-breaker",
+    "run": "run-20261224-people"
+  },
+  "people/begari-qul-begari/scene": {
+    "shot": "person-begari-qul-begari",
+    "run": "run-20261224-people"
+  },
+  "people/bisawa-villager/scene": {
+    "shot": "person-bisawa-villager",
+    "run": "run-20261224-people"
+  },
+  "people/bondservant-piya/scene": {
+    "shot": "person-bondservant-piya-again",
+    "run": "run-20261226-080224"
+  },
+  "people/bone-charmer-bondservant/scene": {
+    "shot": "person-bone-charmer-bondservant",
+    "run": "run-20261224-people"
+  },
+  "people/bone-charmer/scene": {
+    "shot": "person-bone-charmer",
+    "run": "run-20261224-people"
+  },
+  "people/bookseller/scene": {
+    "shot": "person-bookseller",
+    "run": "run-20261224-people"
+  },
+  "people/butcher/scene": {
+    "shot": "person-butcher-again",
+    "run": "run-20261225-212433"
+  },
+  "people/buwanag/spot": {
+    "shot": "spot-buwanag",
+    "run": "run-20261227-000213"
+  },
+  "people/chasa/scene": {
+    "shot": "person-chasa",
+    "run": "run-20261224-people"
+  },
+  "people/chief-renhai/scene": {
+    "shot": "person-chief-renhai",
+    "run": "run-20261224-people"
+  },
+  "people/clayformer-eri/scene": {
+    "shot": "person-clayformer-eri-again",
+    "run": "run-20261226-080224"
+  },
+  "people/cowled-elf/spot": {
+    "shot": "spot-cowled-elf",
+    "run": "run-20261227-000213"
+  },
+  "people/crimson-serpent-alchemist/scene": {
+    "shot": "person-crimson-serpent-alchemist",
+    "run": "run-20261224-people"
+  },
+  "people/crimson-serpent-disciple/scene": {
+    "shot": "person-crimson-serpent-disciple",
+    "run": "run-20261224-people"
+  },
+  "people/crimson-serpent-invoker/scene": {
+    "shot": "person-crimson-serpent-invoker",
+    "run": "run-20261224-people"
+  },
+  "people/cult-leader-hebichi/scene": {
+    "shot": "person-cult-leader-hebichi",
+    "run": "run-20261224-people"
+  },
+  "people/delver-nisa/scene": {
+    "shot": "person-delver-nisa",
+    "run": "run-20261224-people"
+  },
+  "people/dirisa-of-bawasi-maro/spot": {
+    "shot": "spot-dirisa-of-bawasi-maro",
+    "run": "run-20261227-000213"
+  },
+  "people/ein-yoshihaida/scene": {
+    "shot": "person-ein-yoshihaida-again",
+    "run": "run-20261226-080224"
+  },
+  "people/eman-qul-rasharut/scene": {
+    "shot": "person-eman-qul-rasharut",
+    "run": "run-20261224-people"
+  },
+  "people/enakashu-sako/scene": {
+    "shot": "person-enakashu-sako",
+    "run": "run-20261224-people"
+  },
+  "people/enchanter-kinji/spot": {
+    "shot": "spot-enchanter-kinji",
+    "run": "run-20261227-000213"
+  },
+  "people/fisherman/scene": {
+    "shot": "person-fisherman",
+    "run": "run-20261224-people"
+  },
+  "people/fishmonger-payana/scene": {
+    "shot": "person-fishmonger-payana",
+    "run": "run-20261224-people"
+  },
+  "people/fishmonger-yungi/scene": {
+    "shot": "person-fishmonger-yungi",
+    "run": "run-20261224-people"
+  },
+  "people/flamemaker-hidari/scene": {
+    "shot": "person-flamemaker-hidari",
+    "run": "run-20261224-people"
+  },
+  "people/flyer-mochihiro/scene": {
+    "shot": "person-flyer-mochihiro",
+    "run": "run-20261224-people"
+  },
+  "people/fujimaru-moramoa/scene": {
+    "shot": "person-fujimaru-moramoa",
+    "run": "run-20261224-people"
+  },
+  "people/gekki/scene": {
+    "shot": "person-gekki",
+    "run": "run-20261224-people"
+  },
+  "people/guro/scene": {
+    "shot": "person-guro",
+    "run": "run-20261224-people"
+  },
+  "people/handler-hara/scene": {
+    "shot": "person-handler-hara",
+    "run": "run-20261224-people"
+  },
+  "people/handler-nuru/scene": {
+    "shot": "person-handler-nuru",
+    "run": "run-20261224-people"
+  },
+  "people/hermit-yogek/scene": {
+    "shot": "person-hermit-yogek",
+    "run": "run-20261224-people"
+  },
+  "people/hiamo/scene": {
+    "shot": "person-hiamo",
+    "run": "run-20261224-people"
+  },
+  "people/house-of-wisdom-antiquarian/scene": {
+    "shot": "person-house-of-wisdom-antiquarian",
+    "run": "run-20261224-people"
+  },
+  "people/house-of-wisdom-member/scene": {
+    "shot": "person-house-of-wisdom-member",
+    "run": "run-20261224-people"
+  },
+  "people/hunter-ninsei/spot": {
+    "shot": "spot-hunter-ninsei",
+    "run": "run-20261227-000213",
+    "cut": [0, 0, 1920, 778]
+  },
+  "people/hutsa/spot": {
+    "shot": "spot-hutsa",
+    "run": "run-20261227-000213",
+    "cut": [0, 260, 1920, 820]
+  },
+  "people/iago-the-old/scene": {
+    "shot": "person-iago-the-old",
+    "run": "run-20261224-people"
+  },
+  "people/jazemae-shuncho/scene": {
+    "shot": "person-jazemae-shuncho",
+    "run": "run-20261224-people"
+  },
+  "people/karu-elf/scene": {
+    "shot": "person-karu-elf-again",
+    "run": "run-20261226-080224"
+  },
+  "people/katsura-shuko-yan/scene": {
+    "shot": "person-katsura-shuko-yan",
+    "run": "run-20261224-people"
+  },
+  "people/keeper-of-wazishi/scene": {
+    "shot": "person-keeper-of-wazishi",
+    "run": "run-20261224-people"
+  },
+  "people/khosh-qul-zesh/scene": {
+    "shot": "person-khosh-qul-zesh",
+    "run": "run-20261224-people"
+  },
+  "people/kijuro-tetsune/spot": {
+    "shot": "person-kijuro-tetsune-again",
+    "run": "run-20261227-000213"
+  },
+  "people/kioko-nasuke/scene": {
+    "shot": "person-kioko-nasuke",
+    "run": "run-20261224-people"
+  },
+  "people/kiyasodan-osoga/scene": {
+    "shot": "person-kiyasodan-osoga",
+    "run": "run-20261224-people"
+  },
+  "people/kiyonori-takeo/scene": {
+    "shot": "person-kiyonori-takeo",
+    "run": "run-20261224-people"
+  },
+  "people/magic-fence-kai-eja/scene": {
+    "shot": "person-magic-fence-kai-eja",
+    "run": "run-20261224-people"
+  },
+  "people/manager-kumanosuki/scene": {
+    "shot": "person-manager-kumanosuki",
+    "run": "run-20261224-people"
+  },
+  "people/marihisha/scene": {
+    "shot": "person-marihisha",
+    "run": "run-20261224-people"
+  },
+  "people/masetake-sako/scene": {
+    "shot": "person-masetake-sako",
+    "run": "run-20261224-people"
+  },
+  "people/master-of-the-herd/scene": {
+    "shot": "person-master-of-the-herd",
+    "run": "run-20261224-people"
+  },
+  "people/mechanist-shunisa/scene": {
+    "shot": "person-mechanist-shunisa",
+    "run": "run-20261224-people"
+  },
+  "people/metalsmith-kita/scene": {
+    "shot": "person-metalsmith-kita-again",
+    "run": "run-20261226-080224"
+  },
+  "people/metalsmith-sagyo/scene": {
+    "shot": "person-metalsmith-sagyo",
+    "run": "run-20261224-people"
+  },
+  "people/mirk/scene": {
+    "shot": "person-mirk",
+    "run": "run-20261224-people"
+  },
+  "people/monk-koi/scene": {
+    "shot": "person-monk-koi",
+    "run": "run-20261224-people"
+  },
+  "people/nanami-osoga/scene": {
+    "shot": "person-nanami-osoga",
+    "run": "run-20261224-people"
+  },
+  "people/nobleman/scene": {
+    "shot": "person-nobleman",
+    "run": "run-20261224-people"
+  },
+  "people/observer-arayim/scene": {
+    "shot": "person-observer-arayim",
+    "run": "run-20261224-people"
+  },
+  "people/officer-ajashi/scene": {
+    "shot": "person-officer-ajashi",
+    "run": "run-20261224-people"
+  },
+  "people/ogobi-farmer/scene": {
+    "shot": "person-ogobi-farmer",
+    "run": "run-20261224-people"
+  },
+  "people/ore-kawasi/scene": {
+    "shot": "person-ore-kawasi-again",
+    "run": "run-20261226-080224"
+  },
+  "people/outlaw-guard-acantzi/scene": {
+    "shot": "person-outlaw-guard-acantzi",
+    "run": "run-20261224-people"
+  },
+  "people/outlaw-guard-yorish/scene": {
+    "shot": "person-outlaw-guard-yorish",
+    "run": "run-20261224-people"
+  },
+  "people/outlaw-leader/scene": {
+    "shot": "person-outlaw-leader",
+    "run": "run-20261224-people"
+  },
+  "people/outlaw-scout/scene": {
+    "shot": "person-outlaw-scout",
+    "run": "run-20261224-people"
+  },
+  "people/outlaw/scene": {
+    "shot": "person-outlaw",
+    "run": "run-20261224-people"
+  },
+  "people/pilgrim-shihan/scene": {
+    "shot": "person-pilgrim-shihan",
+    "run": "run-20261224-people"
+  },
+  "people/pilgrim/scene": {
+    "shot": "person-pilgrim",
+    "run": "run-20261224-people"
+  },
+  "people/port-guard-zeregh/scene": {
+    "shot": "person-port-guard-zeregh",
+    "run": "run-20261224-people"
+  },
+  "people/powder-master/scene": {
+    "shot": "person-powder-master",
+    "run": "run-20261224-people"
+  },
+  "people/redashi-of-iron-wings/scene": {
+    "shot": "person-redashi-of-iron-wings",
+    "run": "run-20261224-people"
+  },
+  "people/roku-takamaro/scene": {
+    "shot": "person-roku-takamaro",
+    "run": "run-20261224-people"
+  },
+  "people/ryu-yoshiaki/scene": {
+    "shot": "person-ryu-yoshiaki",
+    "run": "run-20261224-people"
+  },
+  "people/sadegh-qul-abaza/scene": {
+    "shot": "person-sadegh-qul-abaza",
+    "run": "run-20261224-people"
+  },
+  "people/sazziad-guard/scene": {
+    "shot": "person-sazziad-guard",
+    "run": "run-20261224-people"
+  },
+  "people/sazziad-merchant/spot": {
+    "shot": "spot-sazziad-merchant",
+    "run": "run-20261227-000213",
+    "cut": [0, 0, 1920, 810]
+  },
+  "people/sazziad-nobleman/spot": {
+    "shot": "spot-sazziad-nobleman",
+    "run": "run-20261227-000213"
+  },
+  "people/sazziad-port-guard/scene": {
+    "shot": "person-sazziad-port-guard",
+    "run": "run-20261224-people"
+  },
+  "people/sazziad-worker/scene": {
+    "shot": "person-sazziad-worker",
+    "run": "run-20261224-people"
+  },
+  "people/shojiro-nasuke/scene": {
+    "shot": "person-shojiro-nasuke",
+    "run": "run-20261224-people"
+  },
+  "people/shrine-maiden-noriko/scene": {
+    "shot": "person-shrine-maiden-noriko",
+    "run": "run-20261224-people"
+  },
+  "people/shrinemaiden-norie/scene": {
+    "shot": "person-shrinemaiden-norie",
+    "run": "run-20261224-people"
+  },
+  "people/shrinemaiden-tama/scene": {
+    "shot": "person-shrinemaiden-tama",
+    "run": "run-20261224-people"
+  },
+  "people/spirit-of-everlasting-hunger/spot": {
+    "shot": "spot-spirit-of-everlasting-hunger",
+    "run": "run-20261227-000213"
+  },
+  "people/starmapper-sinae/scene": {
+    "shot": "person-starmapper-sinae",
+    "run": "run-20261224-people"
+  },
+  "people/tai-abaza/scene": {
+    "shot": "person-tai-abaza",
+    "run": "run-20261224-people"
+  },
+  "people/takiji/scene": {
+    "shot": "person-takiji",
+    "run": "run-20261224-people"
+  },
+  "people/teabrewer-meiji/spot": {
+    "shot": "person-teabrewer-meiji-again",
+    "run": "run-20261227-000213"
+  },
+  "people/technician-sukaru/scene": {
+    "shot": "person-technician-sukaru",
+    "run": "run-20261224-people"
+  },
+  "people/teika/scene": {
+    "shot": "person-teika",
+    "run": "run-20261224-people"
+  },
+  "people/thorne-abazar/scene": {
+    "shot": "person-thorne-abazar",
+    "run": "run-20261224-people"
+  },
+  "people/tillmaster-motoshi/scene": {
+    "shot": "person-tillmaster-motoshi",
+    "run": "run-20261224-people"
+  },
+  "people/toyoshi-seiesnsui/scene": {
+    "shot": "person-toyoshi-seiesnsui-again",
+    "run": "run-20261226-080224"
+  },
+  "people/trader-shono/scene": {
+    "shot": "person-trader-shono",
+    "run": "run-20261224-people"
+  },
+  "people/traveler-ise/scene": {
+    "shot": "person-traveler-ise",
+    "run": "run-20261224-people"
+  },
+  "people/traveling-businessman/scene": {
+    "shot": "person-traveling-businessman",
+    "run": "run-20261224-people"
+  },
+  "people/traveling-merchant/scene": {
+    "shot": "person-traveling-merchant",
+    "run": "run-20261224-people"
+  },
+  "people/treefeller-narihari/scene": {
+    "shot": "person-treefeller-narihari-again",
+    "run": "run-20261226-080224"
+  },
+  "people/tsubaki-blademaster-kenza/scene": {
+    "shot": "person-tsubaki-blademaster-kenza",
+    "run": "run-20261224-people"
+  },
+  "people/tsubaki-clerk-aratsa/scene": {
+    "shot": "person-tsubaki-clerk-aratsa",
+    "run": "run-20261224-people"
+  },
+  "people/tsubaki-warhand-rosanjin/scene": {
+    "shot": "person-tsubaki-warhand-rosanjin",
+    "run": "run-20261224-people"
+  },
+  "people/utashgu/scene": {
+    "shot": "person-utashgu",
+    "run": "run-20261224-people"
+  },
+  "people/war-hand/scene": {
+    "shot": "person-war-hand-again",
+    "run": "run-20261225-212433"
+  },
+  "people/watcher-keitaro/scene": {
+    "shot": "person-watcher-keitaro",
+    "run": "run-20261224-people"
+  },
+  "people/watcher-tetsuya/scene": {
+    "shot": "person-watcher-tetsuya",
+    "run": "run-20261224-people"
+  },
+  "people/wazumo-worshipper/scene": {
+    "shot": "person-wazumo-worshipper",
+    "run": "run-20261224-people"
+  },
+  "people/weaver-ume/scene": {
+    "shot": "person-weaver-ume",
+    "run": "run-20261224-people"
+  },
+  "people/wind-wizard/scene": {
+    "shot": "person-wind-wizard",
+    "run": "run-20261224-people"
+  },
+  "people/wisp-harvester/scene": {
+    "shot": "person-wisp-harvester-again",
+    "run": "run-20261225-212433"
+  },
+  "people/worm-maiden-hakiya/scene": {
+    "shot": "person-worm-maiden-hakiya-again",
+    "run": "run-20261226-080224"
+  },
+  "people/worm-warden-hakiya/scene": {
+    "shot": "person-worm-warden-hakiya",
+    "run": "run-20261224-people"
+  },
+  "people/wounded-looter/scene": {
+    "shot": "person-wounded-looter",
+    "run": "run-20261224-people"
+  },
+  "people/yan-herder/scene": {
+    "shot": "person-yan-herder",
+    "run": "run-20261224-people"
+  },
+  "people/yitoya/scene": {
+    "shot": "person-yitoya",
+    "run": "run-20261224-people"
+  },
+  "people/yoichi-shuncho/scene": {
+    "shot": "person-yoichi-shuncho",
+    "run": "run-20261224-people"
+  },
+  "people/yugen-the-silk/scene": {
+    "shot": "person-yugen-the-silk",
+    "run": "run-20261224-people"
+  },
+  "people/yurtkeeper-nori/scene": {
+    "shot": "person-yurtkeeper-nori-again",
+    "run": "run-20261225-212433"
+  },
+  "people/zoa/scene": {
+    "shot": "person-zoa",
+    "run": "run-20261224-people"
+  },
+  "places/adventurers-camp/scene": {
+    "shot": "place-adventurers-camp",
+    "run": "run-20261224-places"
+  },
+  "places/akaga/scene": {
+    "shot": "place-akaga",
+    "run": "run-20261224-places"
+  },
+  "places/akagashi-workshop/scene": {
+    "shot": "place-akagashi-workshop",
+    "run": "run-20261224-places"
+  },
+  "places/arakasha-stronghold/entrance": {
+    "shot": "person-monk-koi",
+    "run": "run-20261224-people",
+    "cut": [700, 0, 1900, 1069]
+  },
+  "places/arakasha-stronghold/scene": {
+    "shot": "place-arakasha-stronghold",
+    "run": "run-20261224-places"
+  },
+  "places/arawasi-crags/scene": {
+    "shot": "region-arawasi-crags-1",
+    "run": "run-20261225-212433"
+  },
+  "places/asagyashu-arohari-ruins/scene": {
+    "shot": "place-asagyashu-arohari-ruins",
+    "run": "run-20261224-places"
+  },
+  "places/beast-breaker-camp/scene": {
+    "shot": "place-beast-breaker-camp",
+    "run": "run-20261224-places"
+  },
+  "places/bisawa/scene": {
+    "shot": "place-bisawa",
+    "run": "run-20261224-places"
+  },
+  "places/bone-charmer-cave/entrance": {
+    "shot": "creature-windswept-ogobi",
+    "run": "run-20261224-people"
+  },
+  "places/bone-charmer-cave/scene": {
+    "shot": "inside-bone-charmer-cave-3",
+    "run": "run-20261224-places"
+  },
+  "places/bubbledew-cavern/scene": {
+    "shot": "inside-bubbledew-cavern-3",
+    "run": "run-20261224-places"
+  },
+  "places/butchers-camp/scene": {
+    "shot": "header-butchers-camp-1",
+    "run": "run-20261227-000213"
+  },
+  "places/caravan-merchant/scene": {
+    "shot": "place-caravan-merchant",
+    "run": "run-20261224-places"
+  },
+  "places/chasm/scene": {
+    "shot": "inside-chasm-6",
+    "run": "run-20261224-places"
+  },
+  "places/falanas-maro-settlement/scene": {
+    "shot": "place-falanas-maro-settlement",
+    "run": "run-20261224-places"
+  },
+  "places/golden-flower-docks/scene": {
+    "shot": "place-golden-flower-docks",
+    "run": "run-20261224-places"
+  },
+  "places/gunozabyu-temple/scene": {
+    "shot": "place-gunozabyu-temple",
+    "run": "run-20261224-places"
+  },
+  "places/hakiya-wazumo-plantation/scene": {
+    "shot": "place-hakiya-wazumo-plantation",
+    "run": "run-20261224-places"
+  },
+  "places/haneyura-temple-of-the-flower/scene": {
+    "shot": "place-haneyura-temple-of-the-flower",
+    "run": "run-20261224-places"
+  },
+  "places/ishgana/scene": {
+    "shot": "header-ishgana-1",
+    "run": "run-20261227-000213"
+  },
+  "places/itsaru-burrow/scene": {
+    "shot": "inside-itsaru-burrow-1",
+    "run": "run-20261224-places"
+  },
+  "places/karu-ruin-cave/scene": {
+    "shot": "inside-karu-ruin-cave-1",
+    "run": "run-20261224-places"
+  },
+  "places/katsowa-coastal-cavern/scene": {
+    "shot": "inside-katsowa-coastal-cavern-6",
+    "run": "run-20261224-places"
+  },
+  "places/kawasi-plantation/scene": {
+    "shot": "place-kawasi-plantation",
+    "run": "run-20261224-places"
+  },
+  "places/korsa-niru-temple-ruins/scene": {
+    "shot": "place-korsa-niru-temple-ruins",
+    "run": "run-20261224-places"
+  },
+  "places/lost-vein/scene": {
+    "shot": "place-lost-vein",
+    "run": "run-20261224-places"
+  },
+  "places/lucentmere/scene": {
+    "shot": "place-lucentmere",
+    "run": "run-20261224-places"
+  },
+  "places/meiji-teahouse/scene": {
+    "shot": "place-meiji-teahouse",
+    "run": "run-20261224-places"
+  },
+  "places/merchant-camp/scene": {
+    "shot": "place-merchant-camp",
+    "run": "run-20261224-places"
+  },
+  "places/nasuke-homestead/scene": {
+    "shot": "place-nasuke-homestead",
+    "run": "run-20261224-places",
+    "cut": [440, 460, 3022, 1700]
+  },
+  "places/outlaw-hideout/scene": {
+    "shot": "inside-outlaw-hideout-4",
+    "run": "run-20261224-places"
+  },
+  "places/pagitulo-aquafields/scene": {
+    "shot": "place-pagitulo-aquafields",
+    "run": "run-20261224-places"
+  },
+  "places/plains-of-gan/scene": {
+    "shot": "region-plains-of-gan-3",
+    "run": "run-20261225-212433"
+  },
+  "places/sari-outlook/scene": {
+    "shot": "retake-sari-outlook-5",
+    "run": "run-20261225-212433"
+  },
+  "places/sazziad-lighthouse/scene": {
+    "shot": "place-sazziad-lighthouse",
+    "run": "run-20261224-places"
+  },
+  "places/sharabyu-ruins/scene": {
+    "shot": "place-sharabyu-ruins",
+    "run": "run-20261224-places"
+  },
+  "places/shattered-sanctum/scene": {
+    "shot": "retake-shattered-sanctum-4",
+    "run": "run-20261225-212433"
+  },
+  "places/shisivi-wood/scene": {
+    "shot": "region-shisivi-wood-2",
+    "run": "run-20261225-212433"
+  },
+  "places/shuko-yan/scene": {
+    "shot": "place-shuko-yan",
+    "run": "run-20261224-places"
+  },
+  "places/silver-stream/scene": {
+    "shot": "retake-silver-stream-2",
+    "run": "run-20261225-212433"
+  },
+  "places/sinang-hollow/scene": {
+    "shot": "place-sinang-hollow",
+    "run": "run-20261224-places"
+  },
+  "places/small-cavern-in-arawasi-crags/scene": {
+    "shot": "place-small-cavern-in-arawasi-crags",
+    "run": "run-20261224-places"
+  },
+  "places/small-cavern-in-plains-of-gan/scene": {
+    "shot": "header-small-cavern-gan-2",
+    "run": "run-20261227-000213"
+  },
+  "places/suromi-southern-coast/scene": {
+    "shot": "header-suromi-coast-2",
+    "run": "run-20261227-000213"
+  },
+  "places/traveling-caravan-north-of-hakiya-wazumo-plantation/scene": {
+    "shot": "header-caravan-hakiya-1",
+    "run": "run-20261227-000213",
+    "cut": [0, 356, 1920, 724]
+  },
+  "places/traveling-caravan-northeast-of-akaga/scene": {
+    "shot": "place-traveling-caravan-northeast-of-akaga",
+    "run": "run-20261224-places"
+  },
+  "places/traveling-caravan-northeast-of-ishgana/scene": {
+    "shot": "place-traveling-caravan-northeast-of-ishgana",
+    "run": "run-20261224-places"
+  },
+  "places/traveling-caravan-west-of-pagitulo-aquafields/scene": {
+    "shot": "header-caravan-pagitulo-1",
+    "run": "run-20261227-000213",
+    "cut": [0, 356, 1920, 724]
+  },
+  "places/tsubaki-hold-of-administrative-enforcement/scene": {
+    "shot": "place-tsubaki-hold-of-administrative-enforcement",
+    "run": "run-20261224-places"
+  },
+  "places/twisted-hollow/scene": {
+    "shot": "retake-twisted-hollow-4",
+    "run": "run-20261226-080224"
+  },
+  "places/underground-preservium/scene": {
+    "shot": "inside-underground-preservium-2",
+    "run": "run-20261224-places",
+    "cut": [0, 420, 2560, 1440]
+  },
+  "places/utsu-ara-smithy/scene": {
+    "shot": "place-utsu-ara-smithy",
+    "run": "run-20261224-places"
+  },
+  "places/utsu-ara-watchtower/scene": {
+    "shot": "place-utsu-ara-watchtower",
+    "run": "run-20261224-places"
+  },
+  "places/wahasi-forest/scene": {
+    "shot": "region-wahasi-forest-3",
+    "run": "run-20261225-212433"
+  },
+  "places/waterlogged-cavern/scene": {
+    "shot": "inside-waterlogged-cavern-6",
+    "run": "run-20261224-places"
+  },
+  "places/wazumo-ruin/scene": {
+    "shot": "inside-wazumo-ruin-2",
+    "run": "run-20261224-places",
+    "cut": [0, 480, 2880, 1620]
+  },
+  "places/wind-beast-remains/scene": {
+    "shot": "place-wind-beast-remains",
+    "run": "run-20261224-places"
+  },
+  "places/wisp-field/scene": {
+    "shot": "place-wisp-field",
+    "run": "run-20261224-places"
+  },
+  "places/yakuvaru/scene": {
+    "shot": "region-yakuvaru-2",
+    "run": "run-20261225-212433"
+  },
+  "places/yanaki-graveyard/scene": {
+    "shot": "retake-yanaki-graveyard-2",
+    "run": "run-20261225-212433"
+  },
+  "quests/a-bone-to-pick/scene": {
+    "shot": "person-tsubaki-clerk-aratsa",
+    "run": "run-20261224-people"
+  },
+  "quests/a-breath-of-fresh-air/scene": {
+    "shot": "person-chief-renhai",
+    "run": "run-20261224-people"
+  },
+  "quests/beneath-the-beacons-glow/scene": {
+    "shot": "person-khosh-qul-zesh",
+    "run": "run-20261224-people"
+  },
+  "quests/cart-before-the-yanaki/scene": {
+    "shot": "person-takiji",
+    "run": "run-20261224-people"
+  },
+  "quests/cleaned-up/scene": {
+    "shot": "person-flamemaker-hidari",
+    "run": "run-20261224-people"
+  },
+  "quests/disenchanted/scene": {
+    "shot": "quest-disenchanted-bridge-2",
+    "run": "run-20261226-080224"
+  },
+  "quests/dying-light/scene": {
+    "shot": "person-artisan-ayarva-again",
+    "run": "run-20261226-080224"
+  },
+  "quests/festival-of-the-wandering-wind/scene": {
+    "shot": "place-ishgana-2",
+    "run": "run-20261224-places",
+    "cut": [0, 480, 3840, 1680]
+  },
+  "quests/flowers-on-their-grave/scene": {
+    "shot": "person-monk-koi",
+    "run": "run-20261224-people"
+  },
+  "quests/horn-in-ones-side/scene": {
+    "shot": "person-house-of-wisdom-antiquarian",
+    "run": "run-20261224-192814"
+  },
+  "quests/snooping-around/scene": {
+    "shot": "person-clayformer-eri-again",
+    "run": "run-20261226-080224"
+  },
+  "quests/spirited-away/scene": {
+    "shot": "person-shrinemaiden-tama",
+    "run": "run-20261224-people"
+  },
+  "quests/the-caravans-new-clothes/scene": {
+    "shot": "person-yugen-the-silk-again",
+    "run": "run-20261226-080224"
+  },
+  "quests/to-the-slaughter/scene": {
+    "shot": "person-tillmaster-motoshi",
+    "run": "run-20261224-people"
+  },
+  "quests/where-the-wind-blows/scene": {
+    "shot": "header-ishgana-2",
+    "run": "run-20261227-000213"
+  }
+}

@@ -167,7 +167,8 @@
     {
       "skill": "Marksman",
       "price": 3,
-      "conditions": []
+      "conditions": [],
+      "upTo": 20
     }
   ],
   "services": [
@@ -200,6 +201,7 @@
       "upTo": null
     }
   ],
+  "talks": [],
   "rides": [],
   "quests": [
     {
@@ -207,6 +209,7 @@
       "conditions": []
     }
   ],
+  "fight": null,
   "canBePickpocketed": true,
   "carries": [],
   "losses": [

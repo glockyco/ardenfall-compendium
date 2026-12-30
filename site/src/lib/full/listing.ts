@@ -37,6 +37,10 @@ export interface Sale {
   /** For a list of what is worth its room in a bag, the weight that shares the price. */
   weight?: number;
 }
+/** What merchants ask. Null for what none of them has. */
+export interface Asked {
+  asked: number | null;
+}
 /** Such as "80 s". Empty for what an item doesn't have. */
 export const cellOf = (number: number | null | undefined, unit = ""): Cell =>
   number == null ? { text: "" } : { text: `${number}${unit}`, number };
@@ -66,15 +70,21 @@ export interface Row {
   names: Named[];
   /** What it does. */
   effects: (GrownText & { when: string | null })[];
-  cells: (Cell | Growing | Casting | Sale)[];
+  cells: (Cell | Growing | Casting | Sale | Asked)[];
   /** The numbers of a weapon or a piece of armor. Empty for everything else. */
   strengths: Strength[];
   /** The first source in a few words. Null when no source is confirmed. */
   source: Piece[] | null;
+  /** How strong the creatures are there, such as `Creatures of level 9 to 11`. Null where nobody attacks. */
+  danger: string | null;
   /** The other versions of the item and the other ways to this one, such as `3 more versions, 1 more way`. */
   more: string | null;
   /** How surely a player gets it that way, from 0 for the surest. */
   rank: number;
+  /** The first source of each other way to get it, by the words of the filter. */
+  ways: Record<string, Pick<Row, "source" | "rank" | "danger">>;
+  /** What sets it apart before anything else, such as that the law forbids it. */
+  tag: string | null;
   /** Why nobody can say that a player gets it. Null when a source is confirmed. */
   unconfirmed: string | null;
   /** The value of each filter that finds the row. */
@@ -124,6 +134,7 @@ export function countedFor(
   shareFor: ShareFor,
   isLow: (scale: Scale) => boolean,
   paidFor: PaidFor,
+  askedFor: (value: number) => number,
 ): Counted {
   const { effects, cells, note, strengths, ...rest } = row;
   const lacking = cells.flatMap((cell) => ("asks" in cell && isLow(cell.asks) ? [cell.asks] : []))[0]; // prettier-ignore
@@ -148,9 +159,11 @@ export function countedFor(
           }
         : "casts" in cell
           ? castOf(cell, shareFor)
-          : "offer" in cell
-            ? cellOf(cell.offer && Number((paidFor(cell.offer.value, cell.offer.isOwn) / (cell.weight ?? 1)).toFixed(cell.weight ? 1 : 0))) // prettier-ignore
-            : cell,
+          : "asked" in cell
+            ? cellOf(cell.asked === null ? null : askedFor(cell.asked))
+            : "offer" in cell
+              ? cellOf(cell.offer && Number((paidFor(cell.offer.value, cell.offer.isOwn) / (cell.weight ?? 1)).toFixed(cell.weight ? 1 : 0))) // prettier-ignore
+              : cell,
     ),
   };
 }
@@ -203,15 +216,20 @@ export function sorted(rows: readonly Counted[], columns: readonly Column[], { b
     .toSorted((a, b) => compare(a, b) || byName(a, b) * names);
 }
 
-/** The rows that match every filter and hold every typed word. */
+/**
+ * The rows that match every filter and hold every typed word. Whoever looks for one way to get things sees how to get
+ * them in that way.
+ */
 export function filtered(rows: readonly Counted[], picked: Record<string, string>, typed: string) {
   const words = typed.toLowerCase().split(/\s+/).filter(Boolean);
   const wanted = Object.entries(picked).filter(([, value]) => value);
-  return rows.filter((row) => {
-    if (!wanted.every(([id, value]) => row.picks[id]?.includes(value))) return false;
-    const text = `${row.name} ${row.note} ${row.words}`.toLowerCase();
-    return words.every((word) => text.includes(word));
-  });
+  return rows
+    .filter((row) => {
+      if (!wanted.every(([id, value]) => row.picks[id]?.includes(value))) return false;
+      const text = `${row.name} ${row.note} ${row.words}`.toLowerCase();
+      return words.every((word) => text.includes(word));
+    })
+    .map((row) => ({ ...row, ...row.ways[picked["from"] ?? ""] }));
 }
 
 /** The part of the address that keeps a search, filters and an order other than the first one. */

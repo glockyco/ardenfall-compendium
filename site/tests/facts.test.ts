@@ -143,7 +143,7 @@ test("a row of a list has the number, the skill and the place of one version", (
     "armor with versions in two places",
     items.filter(isApart),
   )) {
-    const row = page("/items/kinds/armor").split(`|${name}|`)[1]!.split("|Sells for|");
+    const row = page("/items/kinds/armor").split(`|${name}|`)[1]!.split("|Selling price|");
     const [, skill] = /\|Needs\|(\d+)\|/.exec(row[0]!)!;
     const own = versions.find(({ facts }) => facts.skill!.minimum === Number(skill))!;
     const { physicalArmor, scale } = own.facts;
@@ -271,13 +271,15 @@ test("a person's page tells the day, where a quest moves them and what a quest o
     quest.steps.flatMap(({ choice }) =>
       (choice?.options ?? []).flatMap(
         ({ changes }) =>
-        changes.flatMap(({ about, text }) => (about?.kind === "service" && about.isLost ? [{ quest, text, who: about.who }] : [])), // prettier-ignore
+        changes.flatMap(({ about }) => (about?.kind === "service" && about.isLost ? [{ quest, who: about.who }] : [])), // prettier-ignore
       ),
     ),
   );
-  for (const { quest, text, who } of some("service that a quest ends", ended)) {
+  for (const { quest, who } of some("service that a quest ends", ended)) {
     const { address } = people.find(({ name }) => name === who)!;
-    expect(between(page(`/people/${address}`), `|${quest.name}|`)).toContain(text);
+    expect(part(`/people/${address}`, "Services", "Quests")).toMatch(
+      new RegExp(`\\|Stops [^|]*\\|${quest.name}\\|`),
+    );
   }
 });
 
@@ -469,4 +471,22 @@ test("what belongs together leads to each other", () => {
       if (conditions.some(({ kind }) => kind === "locked"))
         expect(page(`/places/${address}`)).toContain(`|${name}|`);
   }
+});
+
+test("a line that needs something says so, and its own answer stands under it", () => {
+  const plain = (text: string) => text.replaceAll("|", " ").replaceAll(/\s+/g, " ");
+  let needy = 0;
+  for (const { address, talks } of people)
+    for (const { topics } of talks) {
+      const told = plain(part(`/people/${address}`, "Dialogue"));
+      for (const { asks, beats } of topics) {
+        const [{ text, needs }] = asks as [(typeof asks)[number]];
+        const [beat] = beats;
+        if (beat?.kind !== "says") continue;
+        const words = beat.lines[0]!.parts.map((one) => one.text).join(" ");
+        expect(told).toContain([text, ...needs, words].join(" "));
+        needy += needs.length;
+      }
+    }
+  expect(needy).toBeGreaterThan(0);
 });

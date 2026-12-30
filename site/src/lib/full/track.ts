@@ -32,6 +32,31 @@ const isSame = (own: readonly string[], other: readonly string[] | undefined) =>
 /** Branches that hold nothing but their name and their endings, which are a small table within the step. */
 export const isTable = ({ below, parts }: WayPart): boolean =>
   below === "decision" && parts.every((part) => part.texts.length + part.parts.length === 0);
+/**
+ * Whether a reader can see what there is to choose in a step without hearing how the quest ends. A table has nothing
+ * but the endings, and a branch that is named after its ending tells it.
+ */
+export const isOpenable = (step: WayPart, endings: readonly { name: string }[]): boolean =>
+  step.below === "decision" &&
+  !isTable(step) &&
+  !step.parts.some((part) => endings.some(({ name }) => name === part.name));
+/** A step without a word of the endings. Its choices are there once a reader opens them. */
+export function untold(
+  step: WayPart,
+  endings: readonly { name: string }[],
+  isOpen: boolean,
+): WayPart {
+  if (step.below === "decision" && !(isOpen && isOpenable(step, endings)))
+    return { ...step, endings: [], below: "points", parts: [], label: null };
+  // What is folded below a choice says what comes of it.
+  const parts = step.parts.map((part) => ({ ...untold(part, endings, isOpen), folds: [] }));
+  return { ...step, endings: [], parts };
+}
+/** Whether an address leads to this part or to one within it. */
+export const holds = ({ id, label, parts, folds }: WayPart, address: string): boolean =>
+  id === address ||
+  (label !== null && idOfLabel(label) === address) ||
+  [...parts, ...folds].some((part) => holds(part, address));
 const branchesOf = (part: WayPart) =>
   part.below === "decision" && !isTable(part) ? part.parts : [];
 

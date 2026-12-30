@@ -18,7 +18,7 @@ import { fitting, middle, scaleOf, type Point, type Size, type View } from "./ca
 import { groundsOf, wholeOf, type Drawn, type Ground } from "./ground.ts";
 import { gathered, gatheringScale, isHeap } from "./heap.ts";
 import { placeAbove, placeNear, type Box } from "./labels.ts";
-import { type Atlas, colourOf, dots, paths, signs, type Colour, type Sign } from "./layers.ts";
+import { type Atlas, colourOf, type Dot, dots, paths, signs, type Sign } from "./layers.ts";
 import { markAt } from "./marks.ts";
 import { mountStage, type Moment } from "./stage.ts";
 import { closestOf } from "./tiles.ts";
@@ -127,7 +127,7 @@ export async function mountPlace(options: Options) {
   let { marks, spots: held, inside } = options;
   const css = (name: string) => getComputedStyle(container).getPropertyValue(name).trim();
   const [dark, beam] = [css("--ground-deep"), colourOf(container, "--beam")];
-  const tie: Colour = [...colourOf(container, "--ink")];
+  const ink = colourOf(container, "--ink");
   const nameLook = { dark, colour: css("--ink-soft"), font: css("--display"), size: 15 };
   const groundFor = groundsOf(colourOf(container, "--beam"), map, options.tileUrl, css("--shallows"), () => stage.refresh()); // prettier-ignore
   let ground: Ground;
@@ -175,7 +175,7 @@ export async function mountPlace(options: Options) {
   let lit: readonly PlaceMark[] = [];
   /** The name at the chosen marks. */
   let label: Label | undefined;
-  /** The marks at which the reader rests, with their name. The chosen ones step back for them. */
+  /** The marks at which the reader rests, with their name. That of the chosen ones steps back for it. */
   let rested: { marks: readonly PlaceMark[]; label: Label | undefined } = {
     marks: [],
     label: undefined,
@@ -393,11 +393,11 @@ export async function mountPlace(options: Options) {
     const others = rested.marks.every((mark) => chosen.has(keyOf(mark)))
       ? []
       : shownFor(rested.marks, moment);
-    /** Two rings with one name would leave open which mark it names. */
-    const isBack = others.length > 0;
-    const [named, told] = isBack
-      ? [others, rested.marks === lit ? rested.label : undefined]
-      : [picked, label];
+    /** Only one name shows, that of what the reader points at. */
+    const [named, told] =
+      others.length > 0
+        ? [others, rested.marks === lit ? rested.label : undefined]
+        : [picked, label];
     return [
       ...ground.layers(moment, lifted),
       ...layersOf(container, traces, moment),
@@ -411,12 +411,12 @@ export async function mountPlace(options: Options) {
             [x, y],
           ];
         }),
-        tie,
+        ink,
         1.5,
       ),
       dots(
         "spots",
-        away.map(({ x, y }) => ({ x, y, radius: 2.5, fill: tie })),
+        away.map(({ x, y }) => ({ x, y, radius: 2.5, fill: ink })),
       ),
       signs(
         "marks",
@@ -438,15 +438,8 @@ export async function mountPlace(options: Options) {
         counts,
       ),
       ...(told ? [signs("label", labelAt(topOf(named), told, ring, moment), told.letters)] : []),
-      dots(
-        "rings",
-        [...front, ...(isBack ? [] : picked)].map((mark) => ({
-          ...moment.under(standing(moment).at(mark)),
-          radius: ring,
-          fill: [0, 0, 0, 0],
-        })),
-        beam,
-      ),
+      dots("pointed", ringsAt(front, ring, moment), ink),
+      dots("chosen", ringsAt(picked, ring, moment), beam),
       signs(
         "front",
         [...(pointed ? [pointed] : []), ...front, ...picked].map((mark) => signOf(mark, moment, 1.2)), // prettier-ignore
@@ -465,6 +458,12 @@ export async function mountPlace(options: Options) {
       ),
     ];
   }
+  const ringsAt = (some: readonly PlaceMark[], radius: number, moment: Moment): Dot[] =>
+    some.map((mark) => ({
+      ...moment.under(standing(moment).at(mark)),
+      radius,
+      fill: [0, 0, 0, 0],
+    }));
   /** The name of a mark. It leaves the map with its mark. */
   function labelAt(
     mark: PlaceMark,

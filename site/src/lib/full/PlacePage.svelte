@@ -18,6 +18,7 @@
   import type { PlaceCard, Row } from "./rows.ts";
   import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
+  import { lower } from "./words.ts";
 
   const { data }: { data: NonNullable<PageData["listed"]> } = $props();
   const title = $derived(data.addition ? `${data.name} ${data.addition}` : data.name);
@@ -67,18 +68,20 @@
 />
 
 {#snippet kind()}
-  {#if data.region}
+  {#if data.isSaid}<!-- The sentence below says it. -->
+  {:else if data.region}
     <span>
       {data.type && data.type !== "Place" ? `${data.type} in` : "In"}
       <a href={data.region.href}>{data.region.name}</a>
     </span>
-  {:else}{data.type}{/if}
+  {:else if data.type}<span>{data.type}</span>{/if}
+  {#if data.danger}<span>Enemies of {lower(data.danger)}</span>{/if}
 {/snippet}
 {#snippet heading()}
   <Title
     name={data.name}
     addition={data.addition}
-    kind={!data.isSaid && (data.region ?? data.type) ? kind : undefined}
+    kind={data.danger || (!data.isSaid && (data.region ?? data.type)) ? kind : undefined}
   />
 {/snippet}
 {#if !data.picture}<div class="title">{@render heading()}</div>{/if}
@@ -116,6 +119,18 @@
       <p><a href={data.faction.href}>Your reputation in {data.faction.name}</a></p>
     {/if}
   </Opening>
+  {#if data.entrance}
+    <img
+      class="entrance"
+      src={data.entrance.src}
+      srcset={data.entrance.srcset}
+      sizes="(max-width: 62rem) 100vw, 36rem"
+      width={data.entrance.width}
+      height={data.entrance.height}
+      alt="The entrance of {data.name} from outside"
+      loading="lazy"
+    />
+  {/if}
 {/snippet}
 {#snippet below()}
   {@render lists(data.below)}
@@ -135,7 +150,8 @@
   above={(data.opening.length > 0 && !data.isListed) ||
   data.unconfirmed ||
   data.closed.length > 0 ||
-  data.faction
+  data.faction ||
+  data.entrance
     ? above
     : undefined}
   map={hasMap ? placeMap : undefined}
@@ -161,5 +177,12 @@
 <style>
   .title {
     padding: var(--space-4) var(--sides) 0;
+  }
+  .entrance {
+    display: block;
+    width: min(100%, 36rem);
+    height: auto;
+    margin-top: var(--space-3);
+    clip-path: var(--chipped);
   }
 </style>

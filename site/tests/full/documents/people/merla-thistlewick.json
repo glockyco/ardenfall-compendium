@@ -364,8 +364,10 @@
   "takes": [],
   "teaches": [],
   "services": [],
+  "talks": [],
   "rides": [],
   "quests": [],
+  "fight": null,
   "canBePickpocketed": true,
   "carries": [
     {
