@@ -69,7 +69,7 @@ export function gainsOf(
   return [...opened, ...(gear ? [gear] : []), ...own];
 }
 
-/** The best weapon that a player gets for sure against the one that is the best before, or the best piece of armor. */
+/** The best weapon that a player gets for sure against the one that is the best before, or the armor that gains most. */
 function strongestOf(
   followers: Row["followers"],
   { from, to }: { from: number; to: number },
@@ -80,11 +80,12 @@ function strongestOf(
     const at = (points: number) => reached(number, scale, (one) => shareAt(one, points));
     return [{ name, isWeapon, before: at(from), after: at(to) }];
   });
-  const bestBy = (value: "before" | "after") => numbered.toSorted((a, b) => Number(b[value]) - Number(a[value]))[0]; // prettier-ignore
-  const best = bestBy("after");
-  if (!best) return null;
-  // Pieces of armor are worn together, so none replaces another.
-  const old = best.isWeapon ? bestBy("before")! : best;
+  const mostBy = (value: (one: (typeof numbered)[number]) => number) => numbered.toSorted((a, b) => value(b) - value(a))[0]; // prettier-ignore
+  const strongest = mostBy(({ after }) => Number(after));
+  if (!strongest) return null;
+  // Pieces of armor are worn together, so none replaces another, and the one that gains most says what the points bring.
+  const best = strongest.isWeapon ? strongest : mostBy(({ after, before }) => Number(after) - Number(before))!; // prettier-ignore
+  const old = best.isWeapon ? mostBy(({ before }) => Number(before))! : best;
   if (!isFelt(old.before, best.after)) return null;
   const than = `instead of ${old.before}${old.name === best.name ? "" : ` with the ${old.name}`}`;
   return `${best.name} ${best.after} ${best.isWeapon ? "damage" : "armor"} ${than}`;

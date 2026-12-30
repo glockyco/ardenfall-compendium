@@ -3,6 +3,7 @@
   import { lackOf, shareFor } from "./character/learned.svelte.ts";
   import type { Rival, Rivals } from "./compare.server.ts";
   import More from "./More.svelte";
+  import { strengthFor } from "./shots.ts";
   import Table from "./Table.svelte";
   import type { TableRow } from "./table.ts";
 
@@ -15,11 +16,7 @@
   const { rivals, address }: Props = $props();
   const FEW = 6;
   type Shown = Rival["versions"][number] & Pick<Rival, "address" | "look">;
-  const exact = ({ numbers }: Rival["versions"][number]) =>
-    numbers.reduce((sum, { number, scale }) => {
-      const { times, plus } = scale ? shareFor(scale) : { times: 1, plus: 0 };
-      return sum + number * times + plus;
-    }, 0);
+  const exact = ({ numbers }: Rival["versions"][number]) => strengthFor(numbers, shareFor);
   const shown = $derived(
     rivals.list.map(({ versions, ...rival }): Shown => ({
       ...rival,
@@ -38,7 +35,7 @@
     { label: "Where to get it", isText: true },
   ]);
   const neededOf = ({ skill, minimum }: Shown) =>
-    minimum <= 1 ? (shared ? "No skill" : (skill ?? "No skill")) : shared ? `${minimum}` : `${skill} ${minimum}`; // prettier-ignore
+    minimum <= 1 ? "No skill" : shared ? `${minimum}` : `${skill} ${minimum}`;
   const rowOf = (rival: Shown): TableRow => {
     const { address: at, name, href, look, slot, numbers, speed, way, more } = rival;
     const [first] = numbers;
@@ -53,7 +50,7 @@
       href: at === address ? undefined : href,
       cells: [
         ...rivals.columns.map((_, index) => ({
-          text: numbers[index] ? reached(numbers[index].number, numbers[index].scale, shareFor) : "0", // prettier-ignore
+          text: numbers[index] ? reached(numbers[index].number, numbers[index].scale, shareFor) : "None", // prettier-ignore
           note:
             index === 0 && learned !== null
               ? `${learned} with skill ${first!.scale!.minimum}`

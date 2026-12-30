@@ -64,9 +64,16 @@ export const clauseOf = (condition: Condition, relation: Moment["relation"]): st
 /** Whether someone who would leave the player alone has to die for it. */
 export const isKilling = ({ conditions }: Pick<Source, "conditions">) =>
   conditions.some(({ kind }) => kind === "kill");
-/** What a player pays for with their reputation. Whoever carries something has to be robbed or killed. */
+/** Whether a player has to rob or kill someone for it. Whoever attacks first drops what they have like a creature. */
+const isRobbing = ({ conditions, kind }: { conditions: readonly Condition[]; kind: string }) =>
+  isKilling({ conditions }) ||
+  (kind === "person" && conditions.some((one) => isTaking(one) && one.isInPockets));
+/** What a player pays for with their reputation. */
 export const isCrime = (source: Pick<Source, "conditions" | "kind">) =>
-  isTheft(source) || source.kind === "person";
+  isTheft(source) || isRobbing(source);
+/** What takes a crime or a fight with someone who wears it. Easier ways come before it. */
+export const isCostly = (source: Pick<Source, "conditions" | "kind">) =>
+  isCrime(source) || source.kind === "person";
 /** How many of an item a player may take in a place for certain: what lies around, in containers and on bodies. */
 export const surelyIn = (sources: readonly Source[], address: string): number =>
   confirmed(sources)
@@ -88,9 +95,11 @@ export function crimeOf({
   const shortOf = (about: Condition["kind"]) => conditions.find((each) => each.kind === about)?.short; // prettier-ignore
   const theft = shortOf("theft");
   if (theft) return theft;
-  const isDeadly = isKilling({ conditions });
-  if (!isDeadly && kind !== "person") return null;
-  return [isDeadly ? `Kill ${from ?? "someone"}` : "Pickpocket or kill", shortOf("bounty")]
+  if (!isRobbing({ conditions, kind })) return null;
+  return [
+    isKilling({ conditions }) ? `Kill ${from ?? "someone"}` : "Pickpocket or kill",
+    shortOf("bounty"),
+  ]
     .filter(Boolean)
     .join(", ");
 }
@@ -299,14 +308,14 @@ const isBound = ({ conditions }: Source) =>
   conditions.some(({ kind }) => /^(?:way|itself|locked|needs|quest|reward|later)$/.test(kind));
 /**
  * How surely a player gets something, from 0 for what always lies there for free. Money comes next, then a chance, and
- * something stolen counts like a chance of one in ten, because it costs a bounty.
+ * something stolen or taken in a fight with someone counts like a chance of one in ten.
  */
 export function rankOf(sources: readonly Source[]): number {
   const [first] = sources;
   if (!first) return 9;
   const { chance, price } = wholeOf(first, sources);
   if (isKilling(first)) return 8;
-  if (isCrime(first)) return chance.kind === "certain" ? 2.9 : 5 - chance.any;
+  if (isCostly(first)) return chance.kind === "certain" ? 2.9 : 5 - chance.any;
   if (chance.kind === "certain") return (price === null ? 0 : 1) + (isBound(first) ? 0.5 : 0);
   return 3 - chance.any;
 }
@@ -428,14 +437,14 @@ function takesOf({ kind, conditions }: Source): string[] {
     thing && others.length === 0 ? `with ${withArticle(thing.name)}` : null,
     given ? withinLine(given.short) : null,
     isStolen
-      ? `theft${locked ? `${lock.of === "door" ? "" : ","} ${locked}` : ""}`
+      ? `theft${locked ? `${lock.of === "door" && !lock.isByHours ? "" : ","} ${locked}` : ""}`
       : locked
         ? `${locked}${lock.isCrime ? ", crime" : ""}`
         : null,
   ].flatMap((text) => text ?? []);
 }
 /** What a player does to whoever has it: the words before the name. */
-const doing = ({ kind, isInPockets, isInPocketsUnworn }: TakeCondition): string => {
+export const doing = ({ kind, isInPockets, isInPocketsUnworn }: TakeCondition): string => {
   if (kind === "kill") return isInPocketsUnworn ? "Kill or pickpocket" : "Kill";
   return isInPockets ? "Pickpocket or kill" : "Dropped by";
 };
@@ -456,10 +465,12 @@ function wayOf(first: Source, all: readonly Source[], start: (verb: string) => s
   const victim = `${taking?.who ?? from}${place ? ` ${atPlace(place.name)}` : ""}`;
   if (taking?.kind === "kill") {
     // It comes after every other way, so whatever follows takes a killing too.
-    const isOne = source.count === 1 && all.every(({ from: other }) => other === from);
+    const isSame = from !== null && all.every(({ from: other }) => other === from);
+    const isOne = isSame && source.count === 1;
+    const anyone = isSame ? (taking.who ?? withArticle(from)) : "someone";
     const isHere = all.every((other) => placeKey(other) === placeKey(source));
     const there = place ? `${isHere ? " " : ", for example "}${atPlace(place.name)}` : "";
-    return [`${start(doing(taking))} ${isOne ? victim : `someone for it${there}`}`, luck]
+    return [`${start(doing(taking))} ${isOne ? victim : `${anyone} for it${there}`}`, luck]
       .filter(Boolean)
       .join(", ");
   }

@@ -1,5 +1,4 @@
 import type { ItemDocument, Version } from "../../../../pipeline/src/publish/document.ts";
-import type { Scale } from "../../../../pipeline/src/rules/scaling.ts";
 import { lookOf } from "./cast.server.ts";
 import { items } from "./documents.server.ts";
 import type { Look } from "./photos.ts";
@@ -7,7 +6,7 @@ import type { Piece } from "./links.ts";
 import { rowUrl } from "./itemlinks.server.ts";
 import { wayBy } from "./named.server.ts";
 import { confirmed, leftOut, rankOf } from "./sources.ts";
-import { damageOf } from "./shots.ts";
+import { damageOf, type Strength, strengthsOf } from "./shots.ts";
 import { detailsOf, speedLabel } from "./weapons.server.ts";
 
 /** Something that a player could wear or wield instead. */
@@ -22,7 +21,7 @@ interface RivalVersion {
   name: string;
   href: string;
   /** The number to compare, as the tooltip has it, and the second one, such as that of a heavy attack. */
-  numbers: { number: number; scale: Scale | null }[];
+  numbers: Strength[];
   skill: string | null;
   minimum: number;
   way: readonly Piece[];
@@ -42,28 +41,16 @@ export interface Rivals {
 
 const versionOf = (item: ItemDocument, version: Version): RivalVersion => {
   const { facts } = version;
-  const damage = damageOf(facts);
-  const { heavyAttackDamage: heavy, physicalArmor, magicArmor, scale, magicScale } = facts;
-  const pairs: [number | null, Scale | null][] =
-    damage === null
-      ? [
-          [physicalArmor, scale],
-          [magicArmor, magicScale],
-        ]
-      : [
-          [damage, scale],
-          [heavy, scale],
-        ];
   return {
     name: version.name,
     href: rowUrl(item, version),
-    numbers: pairs.flatMap(([number, by]) => (number ? [{ number, scale: by }] : [])),
+    numbers: strengthsOf(facts),
     skill: facts.skill?.name ?? null,
     minimum: facts.skill?.minimum ?? 0,
     way: wayBy(confirmed(version.sources)),
     more: leftOut(version, item.versions.filter((each) => each !== version)), // prettier-ignore
     speed: detailsOf(item.address, facts).find(({ label }) => label === speedLabel)?.value ?? null,
-    slot: damage === null ? null : facts.slot,
+    slot: damageOf(facts) === null ? null : facts.slot,
   };
 };
 

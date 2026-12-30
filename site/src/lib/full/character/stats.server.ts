@@ -21,7 +21,7 @@ import { rulesNumbers } from "../rules.server.ts";
 import { rowOf } from "../spells.server.ts";
 import type { Look } from "../photos.ts";
 import { iconUrl } from "../pictures.ts";
-import { confirmed, isCrime, isKilling, rankOf, type Source } from "../sources.ts";
+import { confirmed, isCrime, rankOf, type Source } from "../sources.ts";
 import type { Piece } from "../links.ts";
 import { bowNote, wayBy, wayToItem } from "../named.server.ts";
 import { pocketOf } from "../thefts.server.ts";
@@ -165,7 +165,7 @@ const shareIn = (sources: readonly Source[]) =>
   Math.max(
     0,
     ...sources
-      .filter((source) => !isCrime(source) && !isKilling(source))
+      .filter((source) => !isCrime(source))
       .map((source) => (source.chance.kind === "certain" ? 1 : source.chance.any)),
   );
 /** What a player gets for sure first, and of that the strongest. */

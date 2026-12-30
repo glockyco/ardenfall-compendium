@@ -146,7 +146,7 @@ test("a way in a few words says who has it, where and how often, and of which ve
     conditions: [taken("kill")],
     count: 3,
   });
-  expect(easiest([villager])).toBe("Kill someone for it north of Westford");
+  expect(easiest([villager])).toBe("Kill a Villager for it north of Westford");
   const bo = {
     ...villager,
     from: "Bo",
@@ -179,7 +179,10 @@ test("what the law forbids names the act and the price of it", () => {
   expect(crime({ conditions: [condition("theft", "Theft")] })).toBe("Theft");
   const killing = [taken("kill"), condition("bounty", "bounty of 1,000")];
   expect(crime({ kind: "person", from: "Snorri", conditions: killing })).toBe("Kill Snorri, bounty of 1,000"); // prettier-ignore
-  expect(crime({ kind: "person", from: "Snorri" })).toBe("Pickpocket or kill");
+  const inPockets = [taken("take", { isInPockets: true })];
+  expect(crime({ kind: "person", from: "Snorri", conditions: inPockets })).toBe("Pickpocket or kill"); // prettier-ignore
+  // Whoever attacks a player drops it, and nobody can pickpocket what they wear.
+  expect(crime({ kind: "person", from: "Raider", conditions: [taken("take")] })).toBeNull();
 });
 
 test("what is sure comes before a chance, and what is free before what costs money or a bounty", () => {

@@ -57,9 +57,10 @@ import {
   goTo,
   keyFor,
   thereOf,
-  isCrime,
-  isKilling,
+  isCostly,
+  doing,
   isSteady,
+  isTaking,
   isTheft,
   isUnconfirmed,
   odds,
@@ -177,7 +178,7 @@ for (const { address, type, versions } of items.values())
         value: share === 1 ? "Always" : odds(share),
         share,
         worth: facts.value,
-        list: type === "Quest item" ? "quest items" : kindOf(type).title.replace(/ and .*$/, ""),
+        list: type === "Quest item" ? "quest items" : kindOf(type).short,
       };
       for (const spot of source.spots) {
         const own = loot.get(spotKey(spot)) ?? [];
@@ -191,7 +192,7 @@ const kindsOf = (lists: readonly string[]) =>
     [...Map.groupBy(lists, (list) => list)]
       .toSorted(([, a], [, b]) => b.length - a.length)
       .slice(0, 3)
-      .map(([list]) => (list === "Miscellaneous" ? "other things" : list.toLowerCase())),
+      .map(([list]) => (list === "Other" ? "other things" : list.toLowerCase())),
   );
 /** What the containers of a row hold. Two that look alike can hold different things. */
 function lootOf(spots: readonly Spot[]): Pick<MarkRow, "holds" | "holdsAt"> {
@@ -572,11 +573,9 @@ export function insides(): Inside[] {
 function briefOf(source: Source): string {
   const { value, unit } = valueOf(source);
   const price = value && source.kind === "shop" ? `${value} ${unit}` : value;
-  const who = isKilling(source)
-    ? `Kill ${giver(source)}`
-    : source.kind === "person"
-      ? `Pickpocket or kill ${giver(source)}`
-      : giver(source);
+  const taking = source.conditions.find(isTaking);
+  // What a creature leaves needs no words.
+  const who = taking && source.kind !== "creature" ? `${doing(taking)} ${giver(source)}` : giver(source); // prettier-ignore
   return [who, price, isTheft(source) ? "(theft)" : ""].filter(Boolean).join(" ");
 }
 
@@ -607,7 +606,7 @@ export function itemSpots({ address, name: item, versions }: ItemDocument): Item
         share: source.chance.kind === "certain" ? 1 : Math.round(source.chance.any * 1000) / 1000,
         brief: [versions.length > 1 ? `${name}:` : "", briefOf(source)].filter(Boolean).join(" "),
         lines: linesAt(false),
-        ...(isSteady(source) && !isCrime(source) ? { isSteady: true as const } : {}),
+        ...(isSteady(source) && !isCostly(source) ? { isSteady: true as const } : {}),
         ...forbidden(source),
         ...doubt,
       };

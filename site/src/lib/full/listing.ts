@@ -5,6 +5,7 @@ import { said } from "./effects.ts";
 import type { Named, Piece } from "./links.ts";
 import type { PaidFor } from "./facts.ts";
 import type { Look } from "./photos.ts";
+import { type Strength, strengthFor } from "./shots.ts";
 import { type Casts, effectOf, scaleOf, summonedBy } from "./versions.ts";
 
 /** A value in a list. */
@@ -43,6 +44,8 @@ export interface Column {
   label: string;
   /** Words and not a number. */
   isText?: boolean;
+  /** A number by which the versions of an item compare, such as damage. */
+  isStrength?: boolean;
   /** The game says nothing of it for some things, so an empty cell stays empty. */
   isPartial?: boolean;
 }
@@ -63,6 +66,8 @@ export interface Row {
   /** What it does. */
   effects: GrownText[];
   cells: (Cell | Growing | Casting | Sale)[];
+  /** The numbers of a weapon or a piece of armor. Empty for everything else. */
+  strengths: Strength[];
   /** The first source in a few words. Null when no source is confirmed. */
   source: Piece[] | null;
   /** The other versions of the item and the other ways to this one, such as `3 more versions, 1 more way`. */
@@ -77,8 +82,10 @@ export interface Row {
   words: string;
 }
 /** A row with the numbers of one character. */
-export interface Counted extends Omit<Row, "effects" | "cells"> {
+export interface Counted extends Omit<Row, "effects" | "cells" | "strengths"> {
   cells: Cell[];
+  /** What the versions of an item compare by. */
+  strength: number;
 }
 export interface Filter {
   id: string;
@@ -117,13 +124,14 @@ export function countedFor(
   isLow: (scale: Scale) => boolean,
   paidFor: PaidFor,
 ): Counted {
-  const { effects, cells, note, ...rest } = row;
+  const { effects, cells, note, strengths, ...rest } = row;
   const lacking = cells.flatMap((cell) => ("asks" in cell && isLow(cell.asks) ? [cell.asks] : []))[0]; // prettier-ignore
   const main = cells.findIndex((cell) => "grows" in cell);
   const cast = cells.flatMap((cell) => ("casts" in cell ? [castOf(cell, shareFor).text] : []));
   const does = effects.map((effect) => said(textAt(effect, shareFor)));
   return {
     ...rest,
+    strength: strengthFor(strengths, shareFor),
     // The filter by name or effect finds a spell by what it does.
     words: [rest.words, ...cast].join(" "),
     note: [note && does.length > 0 ? `${note}.` : note, ...does].filter(Boolean).join(" "),
@@ -166,8 +174,10 @@ export const scalesIn = ({ effects, cells }: Row): Scale[] => [
 const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "en");
 
 /**
- * Each item once, in the version that comes first in this order: the strongest one where the highest damage leads, and
- * otherwise the one that is the surest to get. What nobody can get comes last, and so does a row without the value.
+ * Each item once. A weapon or a piece of armor stands in its strongest version, the same one as in the table on its page,
+ * unless the list goes by something else, such as the price. Then the version stands there that comes first in this
+ * order, as it does for everything without such numbers. Of equal ones it is the one that is the surest to get. What
+ * nobody can get comes last, and so does a row without the value.
  */
 export function sorted(rows: readonly Counted[], columns: readonly Column[], { by, down }: Sort) {
   const at = columns.findIndex(({ id }) => id === by);
@@ -180,8 +190,11 @@ export function sorted(rows: readonly Counted[], columns: readonly Column[], { b
     if (!x.text || !y.text) return Number(!x.text) - Number(!y.text);
     return (x.number! - y.number!) * (down ? -1 : 1);
   };
-  const first = (best: Counted, each: Counted) =>
-    (compare(each, best) || each.rank - best.rank) < 0 ? each : best;
+  const isByStrength = at < 0 ? by === "name" : columns[at]!.isStrength === true;
+  const first = (best: Counted, each: Counted) => {
+    const order = isByStrength ? Number(!each.source) - Number(!best.source) : compare(each, best);
+    return (order || best.strength - each.strength || each.rank - best.rank) < 0 ? each : best;
+  };
   const names = by === "name" && down ? -1 : 1;
   return [...Map.groupBy(rows, ({ item }) => item).values()]
     .map((own) => own.reduce(first))
