@@ -7,10 +7,12 @@ import type {
   QuestGuide,
   QuestOption,
   QuestStep,
+  SaidFact,
   ServiceFact,
 } from "../publish/document.ts";
 import { checkAchievements, linksOf } from "./achievements.ts";
 import type { Published } from "../publish/site.ts";
+import { checkFactions, withSaid } from "./factions.ts";
 import { checkFacts, holds, plain } from "./facts.ts";
 import { Names } from "./names.ts";
 import { factsOf, type Guide, GuideError, type GuideItem, parseGuide } from "./parse.ts";
@@ -21,6 +23,8 @@ export interface CheckedGuides {
   /** By the address of the quest. */
   readonly guides: ReadonlyMap<string, QuestGuide>;
   readonly achievements: AchievementsDocument | null;
+  /** What each faction is, by its address. */
+  readonly factions: ReadonlyMap<string, readonly SaidFact[]>;
   /** What the export says differently, each with its file and line. */
   readonly problems: readonly string[];
   /** What only a person can look up again after an update. */
@@ -33,8 +37,9 @@ export interface CheckedGuides {
 export async function checkGuides(folder: string, site: Published): Promise<CheckedGuides> {
   const texts = await textsOf(folder);
   if (Object.keys(texts).length === 0) throw new Error(`${folder} has no texts about quests.`);
-  const awards = join(folder, "achievements");
-  return checkTexts(texts, site, existsSync(awards) ? await textsOf(awards) : {});
+  const others = async (name: string) =>
+    existsSync(join(folder, name)) ? await textsOf(join(folder, name)) : {};
+  return checkTexts(texts, site, await others("achievements"), await others("factions"));
 }
 
 async function textsOf(folder: string): Promise<Record<string, string>> {
@@ -49,6 +54,8 @@ export function checkTexts(
   site: Published,
   /** Those about achievements, without which the site has no page about them. */
   awards: Readonly<Record<string, string>> = {},
+  /** Those about factions, whose pages say nothing about them without one. */
+  groups: Readonly<Record<string, string>> = {},
 ): CheckedGuides {
   const guides = new Map<string, QuestGuide>();
   const problems: string[] = [];
@@ -103,8 +110,12 @@ export function checkTexts(
   const told = checkAchievements(awards, site, sources, guides);
   problems.push(...told.problems);
   byHand.push(...told.byHand);
-  for (const name of told.spoken) spoken.add(name);
-  return { guides, achievements: told.document, problems, byHand, spoken };
+  const said = checkFactions(groups, site, sources);
+  problems.push(...said.problems);
+  byHand.push(...said.byHand);
+  for (const name of [...told.spoken, ...said.spoken]) spoken.add(name);
+  const { factions } = said;
+  return { guides, achievements: told.document, factions, problems, byHand, spoken };
 }
 
 /**
@@ -180,12 +191,17 @@ function servicesAfter(quest: QuestDocument): Map<string, ServiceFact> {
 /** The documents with the written texts in them. */
 export function withGuides(
   site: Published,
-  { guides, achievements }: Pick<CheckedGuides, "guides" | "achievements">,
+  { guides, achievements, factions }: Pick<CheckedGuides, "guides" | "achievements" | "factions">,
 ): Published {
   const documents = site.quests.documents.map((quest) => {
     const guide = guides.get(quest.address) ?? null;
     // A written text says at its own steps what is unconfirmed.
     return { ...quest, guide, unconfirmed: guide === null ? quest.unconfirmed : null };
   });
-  return { ...site, achievements, quests: { ...site.quests, documents } };
+  return {
+    ...site,
+    achievements,
+    factions: { ...site.factions, factions: withSaid(site.factions.factions, factions) },
+    quests: { ...site.quests, documents },
+  };
 }

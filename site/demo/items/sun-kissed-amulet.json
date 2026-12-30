@@ -66,11 +66,13 @@
         "effects": [
           {
             "when": null,
+            "from": "Enhance Elemental",
             "text": "Enhances the Elemental Magic skill by 10.",
             "grows": null
           },
           {
             "when": null,
+            "from": "Athletics",
             "text": "Enhances the Athletics skill by 10.",
             "grows": null
           }

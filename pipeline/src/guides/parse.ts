@@ -44,6 +44,8 @@ export interface GuideItem {
   readonly open: readonly string[];
   /** Whether it stays closed below the others, because only some readers need it. */
   readonly isFolded: boolean;
+  /** Whether it is something to say or do that ends the quest for good. */
+  readonly losesQuest: boolean;
   /** What the title rests on when it says something by itself. */
   readonly facts: readonly Fact[];
   readonly passages: readonly Passage[];
@@ -95,7 +97,7 @@ const BY_HAND = /^[DCTGI]: /;
 const COMMENT = /<!-- (.+?) -->/g;
 /** Comments that say something about a point and not what it rests on. */
 const SETTING =
-  /<!-- (?:(for|picture|at|id|path|key|in|open): (.+?)|(optional|folded|secret)) -->/g;
+  /<!-- (?:(for|picture|at|id|path|key|in|open): (.+?)|(optional|folded|secret|lost)) -->/g;
 const NAMED = /^<!-- name: (.+) = (none|[a-z]+\/[a-z0-9-]+) -->$/;
 const BANNER = /^<!-- banner: ([a-z]+(?:\/[a-z0-9-]+)+) -->$/;
 
@@ -118,6 +120,14 @@ interface Item extends GuideItem {
 
 /** Reads the written text about a quest. It stops at everything that it doesn't know. */
 export function parseGuide(file: string, source: string): Guide {
+  const guide = parseText(file, source);
+  // A list of achievements says what each one asks for, so it doesn't need a way to all of them.
+  if (guide.way.items.length === 0 && guide.achievements === null)
+    throw new GuideError(file, source.split("\n").length, `"${WAY}" is missing`);
+  return guide;
+}
+/** The same for a few sentences about something that nobody follows step by step, such as a faction. */
+export function parseText(file: string, source: string): Guide {
   const lines = source.split("\n");
   const stop = (line: number, problem: string): never => {
     throw new GuideError(file, line, problem);
@@ -192,10 +202,7 @@ export function parseGuide(file: string, source: string): Guide {
   }
 
   if (name === null) return stop(1, "the text has no name");
-  // A list of achievements says what each one asks for, so it doesn't need a way to all of them.
   const way = blocks.get(WAY) ?? { title: WAY, passages: [], items: [], after: [] };
-  if (way.items.length === 0 && !blocks.has(ACHIEVEMENTS))
-    return stop(lines.length, `"${WAY}" is missing`);
   return {
     name,
     banner,
@@ -247,6 +254,7 @@ function itemOf(file: string, line: number, isNumbered: boolean, words: string):
     }),
     open: settings.get("open")?.split(" | ") ?? [],
     isFolded: settings.has("folded"),
+    losesQuest: settings.has("lost"),
     facts: [...own.matchAll(COMMENT)].map(([, comment]) => factOf(file, line, comment!)),
     passages: passagesOf(file, line, rest.slice(own.length)),
     items: [],

@@ -78,6 +78,7 @@
         "effects": [
           {
             "when": "On Hit",
+            "from": null,
             "text": "Stuns the target for 4 seconds.",
             "grows": null
           }

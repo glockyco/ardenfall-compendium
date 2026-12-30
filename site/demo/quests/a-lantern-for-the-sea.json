@@ -659,6 +659,7 @@
           ]
         },
         "isOptional": false,
+        "losesQuest": false,
         "endings": [
           "a-gift-to-the-sea",
           "a-salty-snack"
@@ -713,6 +714,7 @@
           ]
         },
         "isOptional": false,
+        "losesQuest": false,
         "endings": [
           "a-gift-to-the-sea",
           "a-salty-snack"
@@ -778,6 +780,7 @@
           "links": []
         },
         "isOptional": false,
+        "losesQuest": false,
         "endings": [
           "a-gift-to-the-sea",
           "a-salty-snack"
@@ -882,6 +885,7 @@
           ]
         },
         "isOptional": false,
+        "losesQuest": false,
         "endings": [
           "a-gift-to-the-sea",
           "a-salty-snack"
@@ -916,6 +920,7 @@
           "links": []
         },
         "isOptional": false,
+        "losesQuest": false,
         "endings": [
           "a-gift-to-the-sea",
           "a-salty-snack"
@@ -950,6 +955,7 @@
               "links": []
             },
             "isOptional": false,
+            "losesQuest": false,
             "endings": [
               "a-gift-to-the-sea"
             ],
@@ -978,6 +984,7 @@
               "links": []
             },
             "isOptional": false,
+            "losesQuest": false,
             "endings": [
               "a-salty-snack"
             ],
@@ -1005,6 +1012,7 @@
                   "links": []
                 },
                 "isOptional": false,
+                "losesQuest": false,
                 "endings": [
                   "a-salty-snack"
                 ],
@@ -1055,6 +1063,7 @@
           ]
         },
         "isOptional": false,
+        "losesQuest": false,
         "endings": [
           "a-gift-to-the-sea",
           "a-salty-snack"
@@ -1084,6 +1093,7 @@
           "links": []
         },
         "isOptional": false,
+        "losesQuest": false,
         "endings": [
           "a-gift-to-the-sea",
           "a-salty-snack"

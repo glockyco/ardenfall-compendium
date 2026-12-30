@@ -33,7 +33,8 @@ import { insidesOf, spotsAt } from "./insides.server.ts";
 import { slug } from "./marks.ts";
 import { linked, type Piece } from "./links.ts";
 import { effectGroups } from "../guide/effects.ts";
-import { ruleNamed } from "./statlinks.ts";
+import { ruleNamed, ruleUrl } from "./statlinks.ts";
+import { isDemo } from "#lib/build.ts";
 import type { Look, Photo } from "./photos.ts";
 import { photosOf, veiled } from "./photos.server.ts";
 import { fightsAt, questPartsAt } from "./questlinks.server.ts";
@@ -91,10 +92,14 @@ interface Glance {
   label: string;
   value: string;
   note?: string;
+  /** What explains the kinds of damage. */
+  href?: string;
   /** The answer is that there is nothing, which is said quietly. */
   isNone?: boolean;
 }
 
+/** Which hits count as Magic or as an element. The page about the Demo doesn't say it. */
+const KINDS_OF_DAMAGE = isDemo ? {} : { href: ruleUrl("damage-kinds") };
 const HOWS: Record<AttackRow["kind"], string> = {
   Melee: "in melee",
   Ranged: "with a shot",
@@ -138,14 +143,27 @@ export function glanceOf(creature: CreatureDocument): Glance[] {
           {
             label: weak.length > 1 ? "Weaknesses" : "Weakness",
             value: against(weak).replaceAll(/ (\d)/g, " +$1"),
+            ...KINDS_OF_DAMAGE,
           },
         ]
       : []),
     ...(immune.length > 0
-      ? [{ label: "Immune to", value: and(immune.map(({ against: what }) => what)) }]
+      ? [
+          {
+            label: "Immune to",
+            value: and(immune.map(({ against: what }) => what)),
+            ...KINDS_OF_DAMAGE,
+          },
+        ]
       : []),
     ...(partly.length > 0
-      ? [{ label: partly.length > 1 ? "Resistances" : "Resistance", value: against(partly) }]
+      ? [
+          {
+            label: partly.length > 1 ? "Resistances" : "Resistance",
+            value: against(partly),
+            ...KINDS_OF_DAMAGE,
+          },
+        ]
       : []),
     { label: "XP", value: range(forms.map(({ experience }) => experience)) },
   ].flat();
@@ -391,7 +409,7 @@ interface DropGroup {
 
 /** The large map with the marks of someone or something. Who is only in interiors has none in the world. */
 export function worldMapOf(
-  kind: "people" | "creatures" | "quests",
+  kind: "people" | "creatures",
   name: string,
   homes: readonly Pick<Habitat, "place" | "spots" | "conditions">[],
 ): string {

@@ -386,7 +386,15 @@
     "share": 0.5,
     "asks": 2,
     "pays": 0.4,
-    "paysOther": 0.5
+    "paysOther": 0.5,
+    "opinion": {
+      "perCharisma": 4,
+      "neutral": 5,
+      "better": 0.3,
+      "worse": 0.5,
+      "least": 0.2,
+      "most": 1.5
+    }
   },
   "movement": [
     {

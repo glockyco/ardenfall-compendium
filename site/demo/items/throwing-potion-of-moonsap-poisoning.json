@@ -87,6 +87,7 @@
         "effects": [
           {
             "when": "On Hit",
+            "from": null,
             "text": "Applies 0.7 Poison Damage over 10 seconds.",
             "grows": {
               "scale": {

@@ -36,6 +36,7 @@ import {
   secretsOf,
 } from "./named.server.ts";
 import { lossesOf, type Service, servicesOf } from "./services.server.ts";
+import { valueOfWare } from "./values.server.ts";
 import { viewOf, type Look } from "./photos.ts";
 import { actId } from "./acts.ts";
 import { isOn } from "#lib/map/reach.ts";
@@ -59,6 +60,8 @@ export interface Ware {
   href: string;
   look?: Look;
   price: string | null;
+  /** The values of its versions, from which the price of the reader's character follows. */
+  asks?: readonly number[];
   note: string;
   /** What the note names. */
   named?: { name: string; href: string }[];
@@ -104,6 +107,7 @@ function wareOfAll(rows: readonly CastItem[], isOnly: (row: CastItem) => boolean
     href: itemUrl({ name, address }),
     ...(first!.look ? { look: first!.look } : {}),
     price: range(rows.flatMap(({ price }) => price ?? [])),
+    asks: rows.flatMap((row) => valueOfWare(row).asks ?? []),
     note: `${versions.length} versions${often}`,
     ...(versions.every((each) => each.isOnly) ? { isOnly: true } : {}),
     versions,
@@ -169,6 +173,7 @@ function wareOf(row: CastItem): Ware {
     href: itemUrl(row.item)!,
     ...(look ? { look } : {}),
     price: row.price === null ? null : grouped(row.price),
+    ...valueOfWare(row),
     note: row.price === null ? "" : (stockOf(row) ?? ""),
   };
 }

@@ -42,7 +42,7 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
         version: versionName(document, version),
         type: document.type,
         slot: isDouble ? slot : null,
-        effects: lines.map(({ when: _, ...line }) => line),
+        effects: lines.map(({ text, grows }) => ({ text, grows })),
         manaCost: facts.manaCost ?? 0,
         manaNeeded: facts.manaNeeded,
         cooldown: facts.cooldown,

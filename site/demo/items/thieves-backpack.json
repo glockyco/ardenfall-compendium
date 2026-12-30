@@ -78,11 +78,13 @@
         "effects": [
           {
             "when": "On Equip",
+            "from": "Carry Weight",
             "text": "+50 Max Carry Weight.",
             "grows": null
           },
           {
-            "when": "On Equip",
+            "when": null,
+            "from": "Muffle",
             "text": "Muffles footsteps by 20%.",
             "grows": null
           }

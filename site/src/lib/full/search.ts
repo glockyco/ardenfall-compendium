@@ -82,6 +82,8 @@ interface Name {
   /** All words without spaces, for "steelwing" and "restore healthpotion". */
   joined: string;
   meant: number[];
+  /** What the page is, such as "Quest". */
+  kind: number[];
   told: number[];
   secret: Secret | undefined;
 }
@@ -263,6 +265,7 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
     words: numbersOf(text),
     joined: wordsOf(text).join(""),
     meant: numbersOf(words),
+    kind: part === "" ? numbersOf(kinds[entry[2]] ?? "") : [],
     told: numbersOf(told),
     secret,
   });
@@ -332,11 +335,18 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
         // The name can help the words that mean the same, and both can help the text.
         let sum = 0;
         let isMeant = false;
+        let isKind = false;
         for (const typed of counted) {
           const own = meantBy(typed, name, isLoose);
           const told = withText ? TOLD * toldBy(typed, name) : 0;
           const best = bestOf(typed.fits, name.words);
           const value = Math.max(own, told, best < FITS ? 0 : best);
+          // "caravan quest" is the quest and not the place. One such word can help the others, and alone it says nothing.
+          if (value === 0 && !isKind && counted.length > 1 && bestOf(typed.fits, name.kind) === 1) {
+            isKind = isMeant = true;
+            sum += FITS;
+            continue;
+          }
           if (value === 0) {
             sum = 0;
             break;

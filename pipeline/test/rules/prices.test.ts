@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import {
+  askingPrice,
   buyingPrice,
   dealsIn,
   newCharacter,
@@ -32,6 +33,16 @@ test("Speech lowers the price, and a low Charisma takes a share of that away", (
   // Barter is 0.5 + 4 * 0.125 = 1, and with the full share of Charisma 0.5 + 0.25 = 0.75.
   expect(buyingPrice(numbers(0, 0), buyer, 30)).toBe(60);
   expect(buyingPrice(numbers(0, 1), buyer, 30)).toBe(80);
+});
+
+test("a merchant asks less from someone with much Charisma, because they like them more", () => {
+  const rule = {
+    ...{ add: 1, perSkill: 0, perAttribute: 0, share: 0, asks: 3 },
+    opinion: { perCharisma: 8, neutral: 5, better: 0.2, worse: 0.7, least: 0.1, most: 1.2 },
+  };
+  const asked = [5, 10, 0].map((charisma) => askingPrice(rule, { speech: 3, charisma }, 100));
+  // Opinions of 0, 40 and -40, which divide the price by 1, 1.02 and 0.93.
+  expect(asked).toEqual([300, 294, 323]);
 });
 
 test("a merchant pays a share of the value, and less of it for what they don't deal in", () => {

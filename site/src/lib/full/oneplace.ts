@@ -66,9 +66,9 @@ function personOf<T extends SourceRow>(rows: readonly T[]): T {
   const seen = new Set([first.at, first.ways, ...first.lines].flatMap((line = []) => line.flatMap(({ href }) => href ?? []))); // prettier-ignore
   const isNew = ({ href }: Piece) => href !== undefined && !seen.has(href);
   const lines = others.map((row) => {
-    const { at = [], ways = [], value, unit } = row;
+    const { at = [], ways = [], value, asks, unit } = row;
     const { what, lines: own } = row.also ?? row;
-    const price = value ? [{ text: `Also ${value.endsWith("%") ? "" : "for "}${value} ${unit}` }] : []; // prettier-ignore
+    const price = !value ? [] : value.endsWith("%") ? [{ text: `Also ${value} ${unit}` }] : [{ text: "Also for " }, { text: value, ...(asks ? { asks } : {}) }, { text: ` ${unit}` }]; // prettier-ignore
     // The place stands above already. In a sentence, a second link to the same page is only a name.
     const place = at.filter((piece) => piece.href === undefined || isNew(piece));
     const said = own.map(

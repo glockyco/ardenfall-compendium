@@ -82,11 +82,13 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Casts a ball of flame.",
             "grows": null
           },
           {
             "when": "Primary",
+            "from": null,
             "text": "Applies 21 Fire Damage on impact. Applies 19 Fire Damage over 6 seconds.",
             "grows": {
               "scale": {
@@ -124,11 +126,13 @@
           },
           {
             "when": "Secondary",
+            "from": null,
             "text": "Casts a volley of short ranged fireballs",
             "grows": null
           },
           {
             "when": "Secondary",
+            "from": null,
             "text": "Applies 14 Fire Damage on impact. Applies 21 Fire Damage over 3 seconds.",
             "grows": {
               "scale": {

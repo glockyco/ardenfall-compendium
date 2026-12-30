@@ -15,7 +15,6 @@
   import Table from "./Table.svelte";
   import type { TableRow } from "./table.ts";
   import Title from "./Title.svelte";
-  import { UNCONFIRMED_HINT } from "./words.ts";
   import { effectOf, scaleOf, sentenceFor, summonedBy } from "./versions.ts";
 
   const { schools, first }: { schools: readonly School[]; first: readonly SpellRow[] } = $props();
@@ -123,7 +122,7 @@
     <Part {id} {title}>
       {@render table(sure, title)}
       {#if unsure.length > 0}
-        <More count={unsure.length} title="{unsure.length} unconfirmed" hint={UNCONFIRMED_HINT}>
+        <More count={unsure.length} title="{unsure.length} unconfirmed" isUnconfirmed>
           {@render table(unsure, `${title}, unconfirmed`)}
         </More>
       {/if}

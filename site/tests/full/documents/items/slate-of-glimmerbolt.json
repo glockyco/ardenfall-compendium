@@ -62,11 +62,13 @@
         "effects": [
           {
             "when": null,
+            "from": null,
             "text": "Casts a glimmer of light.",
             "grows": null
           },
           {
             "when": null,
+            "from": null,
             "text": "Applies 13 Fire Damage on impact.",
             "grows": {
               "scale": {
@@ -180,11 +182,13 @@
         "effects": [
           {
             "when": null,
+            "from": null,
             "text": "Casts a glimmer of light.",
             "grows": null
           },
           {
             "when": null,
+            "from": null,
             "text": "Applies 30 Fire Damage on impact.",
             "grows": {
               "scale": {

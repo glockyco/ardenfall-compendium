@@ -62,11 +62,13 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Casts short-range ice spikes across the ground.",
             "grows": null
           },
           {
             "when": "Primary",
+            "from": null,
             "text": "Applies 32 Frost Damage on Hit. Slows down and applies 12 Frost Damage over 3 seconds.",
             "grows": {
               "scale": {

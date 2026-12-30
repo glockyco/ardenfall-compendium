@@ -93,6 +93,7 @@ export function tellGuide(
       path: item.path,
       title: titled,
       isOptional: item.isOptional,
+      losesQuest: item.losesQuest,
       endings: endings.map(idOf),
       texts,
       picture: item.picture,

@@ -2,14 +2,14 @@
   import { character } from "#lib/build.ts";
   import { derivedAt, textAt } from "../../../../../pipeline/src/rules/scaling.ts";
   import type { Drawings } from "../mechanics.server.ts";
-  import { shareFor, valueOf } from "../character/learned.svelte.ts";
+  import { levelOf, shareFor, valueOf } from "../character/learned.svelte.ts";
   import YourCharacter from "../character/YourCharacter.svelte";
   import Bars from "./Bars.svelte";
 
   const { data }: { data: Drawings["healing"] } = $props();
   const { potion, meat, anduli, seconds, sparks, zoa } = $derived(data);
   const rule = character.derived.find(({ name }) => name === "Health")!;
-  const all = $derived(derivedAt(rule, 1, valueOf));
+  const all = $derived(derivedAt(rule, levelOf(), valueOf));
   const restored = $derived(Number(/\d+/.exec(textAt(potion.effect, shareFor))?.[0]));
   const bars = $derived([
     {

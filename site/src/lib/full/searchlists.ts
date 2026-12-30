@@ -2,7 +2,8 @@
 // map. Each row is one meaning, and `search.ts` lets a whole name win against them. What a page itself says needs no
 // word here, because `search.server.ts` takes that from the page.
 
-import { aboutPath, demoRoute, guidePath, rulesRoute } from "#lib/site.ts";
+import { aboutPath, demoRoute, guidePath, rulesRoute, unconfirmedPath } from "#lib/site.ts";
+import { enchantmentsPath } from "./enchantments.ts";
 import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
 
 /** Words that mean the same wherever they stand in a name: what a player types, and what the game says. */
@@ -76,21 +77,26 @@ export const lists: readonly Listed[] = [
   { name: "Creatures", href: "/creatures", kind: "List of creatures", words: "creature monster enemy animal beast boss" }, // prettier-ignore
   { name: "Places", href: "/places", kind: "List of places", words: "place location town village city region cave dungeon entrance loot treasure" }, // prettier-ignore
   { name: "Spells", href: "/spells", kind: "List of spells", words: "spell magic mana cast casting school damage mage start first" }, // prettier-ignore
+  { name: "Enchantments", href: enchantmentsPath, kind: "List of items", words: "enchantment enchanted enchant enchanting" }, // prettier-ignore
   { name: "Factions", href: "/factions", kind: "List of factions", words: "faction reputation standing guild" }, // prettier-ignore
   { name: "Map", href: "/map", kind: "Map", words: "world maps" },
   { name: "Achievements", href: "/achievements", kind: "List of achievements", words: "achievement trophy trophies" }, // prettier-ignore
   { name: "About", href: aboutPath, kind: "About this site", words: "contact mistake error bug report kofi donate support discord" }, // prettier-ignore
+  { name: "Unconfirmed", href: unconfirmedPath, kind: "About this site", words: "unconfirmed unknown unsure doubt" }, // prettier-ignore
 ];
+/** What About says of the full game. */
+export const described: Listed = { name: "Version of the game", href: `${aboutPath}#game`, kind: "About this site", words: "version patch update build date current data full game" }; // prettier-ignore
+/** The quests that a reply or a death ends. The list of the Demo has none. */
+export const losable: Listed = { name: "Quests that you can lose", href: "/quests#lost", kind: "List of quests", words: "missable miss missed lose losing lost fail failed" }; // prettier-ignore
 /** What About says of the Demo and the full game, as long as the site is about the Demo. */
 export const early: Listed = { name: "Demo and full game", href: `${aboutPath}#game`, kind: "About this site", words: "early access release date come out new old long length hours" }; // prettier-ignore
 
 /** By the id of the list in `kinds.ts`. */
 export const itemWords: Readonly<Record<string, string>> = {
-  weapons:
-    "weapon knife dagger sword axe blade bow critical crit strongest best enchantment enchanted effect",
-  armor: "armour defense helmet shield enchantment enchanted effect",
+  weapons: "weapon knife dagger sword axe blade bow critical crit strongest best",
+  armor: "armour defense helmet shield",
   clothes: "bag clothes cloth outfit mask pouch",
-  jewelry: "jewel ring amulet necklace earring enchantment enchanted effect",
+  jewelry: "jewel ring amulet necklace earring",
   potions: "potion poison perfume",
   food: "drink eat eating hungry hunger meal tea alcohol cook cooking",
   magic: "slate scroll stave staff wand tablet",
@@ -126,12 +132,19 @@ export const markWords: Readonly<Record<string, string>> = {
   people: "npc person",
   creatures: "creature monster enemy animal beast",
   plants: "plant herb ingredient",
+  benches: "brew brewing cook cooking craft crafting alchemy bench table station pot",
   containers: "container loot chest",
   doors: "door house home locked",
 };
 
 /** For what a player uses to rest, which its description says. */
 export const restWords = "camp camping bedroll sleep rest wait";
+
+/** The same as `pageWords` for what only the full game has. */
+export const fullWords: Readonly<Record<string, string>> = {
+  "/places/akaga": "harbor harbour port dock docks",
+  "/creatures/giant-creature": "tentacle tentacles octopus kraken",
+};
 
 /** By the address of a page or of a part of it. The tests stop when the Demo has one of them no more. */
 export const pageWords: Readonly<Record<string, string>> = {

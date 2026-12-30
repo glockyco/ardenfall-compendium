@@ -87,6 +87,7 @@
         "effects": [
           {
             "when": "On Hit",
+            "from": null,
             "text": "Limits the view distance for the target over 10 seconds.",
             "grows": null
           }

@@ -63,6 +63,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Restores 80 Glow over 5 seconds.",
             "grows": null
           }
@@ -113,6 +114,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Restores 160 Glow over 3 seconds.",
             "grows": null
           }

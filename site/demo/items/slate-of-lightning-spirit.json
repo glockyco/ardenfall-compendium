@@ -77,6 +77,7 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Summons 2 lightning orbs that hover around you for 7 seconds.",
             "grows": null
           }

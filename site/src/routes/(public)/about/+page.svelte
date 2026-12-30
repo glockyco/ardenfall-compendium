@@ -1,6 +1,6 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { isDemo, titled } from "#lib/build.ts";
+  import { dataDay, gameVersion, isDemo, titled } from "#lib/build.ts";
   import MenuArt from "#lib/components/MenuArt.svelte";
   import { cavernPath } from "#lib/guide/islands.ts";
   import Page from "#lib/full/Page.svelte";
@@ -110,14 +110,23 @@
     </p>
   </Part>
   <Part id="project" title="About the site">
-    <ul class="three">
+    <ul class="two">
       <li id="game">
         <h3>{isDemo ? "Demo and full game" : "The game"}</h3>
         <p>
           {#if isDemo}
             All pages are about the <a href={demoUrl}>Ardenfall Demo</a>, which is free on Steam.
             The full game follows once Early Access starts, planned for 25&nbsp;January 2027.
-          {:else}All pages are about the full game.{/if}
+          {:else}All pages are about <a href={gameUrl}>the full game</a>.{/if}
+          The data is from version {gameVersion}, as it was on {dataDay}.
+        </p>
+      </li>
+      <li id="unconfirmed">
+        <h3>Unconfirmed</h3>
+        <p>
+          Some things are in the game's files, but nobody knows for certain that a player can get
+          them or get to them. The site calls them unconfirmed. If you find one in the game, please
+          <a href={contactUrl}>tell me</a>.
         </p>
       </li>
       <li id="mistakes">
@@ -186,7 +195,8 @@
     aspect-ratio: 4 / 3;
     clip-path: var(--chipped);
   }
-  .three {
+  .three,
+  .two {
     display: grid;
     gap: var(--space-5);
   }
@@ -224,6 +234,9 @@
     .hello {
       grid-template-columns: auto minmax(0, 1fr);
       align-items: center;
+    }
+    .two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   /* A tablet has no room for three columns of text, so a picture stands beside its text. */

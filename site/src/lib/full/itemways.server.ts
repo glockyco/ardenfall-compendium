@@ -12,6 +12,7 @@ import { insidesOf } from "./insides.server.ts";
 import { flightFor } from "./ways.server.ts";
 import { onlyFirst } from "./named.server.ts";
 import { alsoOf, commonOf, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
+import { valueBehind } from "./values.server.ts";
 import type { Find, SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
 import { joined, type Piece } from "./links.ts";
 import { type Joint, together } from "./oneplace.ts";
@@ -247,16 +248,21 @@ function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): 
   const prices = way.flatMap(({ price }) => price ?? []);
   const value =
     prices.length > 0
-      ? { value: range({ from: Math.min(...prices), to: Math.max(...prices) }), unit: rows[0]!.unit! } // prettier-ignore
+      ? { value: range({ from: Math.min(...prices), to: Math.max(...prices) }), asks: way.flatMap((one) => valueBehind(one).asks ?? []), unit: rows[0]!.unit! } // prettier-ignore
       : isSteady(first)
         ? {}
         : values.size === 1
           ? { value: rows[0]!.value!, unit: rows[0]!.unit! }
           : { value: upTo(way.map(oneOf)), unit: way.some(({ count }) => count > 1) ? "chance each" : "chance" }; // prettier-ignore
   /** A place with what a player has to know there. */
-  const lineOf = ({ value: each, unit }: SourceRow, at: number) =>
+  const lineOf = ({ value: each, asks, unit }: SourceRow, at: number) =>
     joined([
-      [...placesOf([way[at]!]), { text: values.size > 1 && each ? `, ${each} ${unit}.` : "." }],
+      [
+        ...placesOf([way[at]!]),
+        ...(values.size > 1 && each
+          ? [{ text: ", " }, { text: each, ...(asks ? { asks } : {}) }, { text: ` ${unit}.` }]
+          : [{ text: "." }]),
+      ],
       ...details[at]!,
     ]);
   const away = others.filter(({ place }) => place?.name !== first.place?.name);

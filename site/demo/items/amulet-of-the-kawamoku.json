@@ -75,6 +75,7 @@
         "effects": [
           {
             "when": null,
+            "from": "Enhance Thievery",
             "text": "Enhances the Thievery skill by 10.",
             "grows": null
           }

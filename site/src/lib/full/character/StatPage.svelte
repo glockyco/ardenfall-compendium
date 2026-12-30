@@ -25,6 +25,7 @@
   import {
     isOwn,
     learnedFor,
+    levelOf,
     shareFor,
     startOf,
     statAt,
@@ -50,7 +51,7 @@
   const rule = $derived(skillRules[stat.id]);
 
   const at = $derived(shareAt(stat, character, learnedFor));
-  const changes = $derived(changesOf(data, character, at, valueOf));
+  const changes = $derived(changesOf(data, character, at, valueOf, levelOf()));
   /** What it opens stands above the table already. */
   const next = $derived(nextOf({ ...data, checks: [] }, changes, now, character, at));
   const rows = $derived(

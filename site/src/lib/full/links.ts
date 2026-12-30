@@ -4,6 +4,8 @@ export interface Piece {
   href?: string;
   /** Such a part has no text of its own, so that whatever only shows texts leaves it out. */
   secret?: Secret;
+  /** The values of the things behind a price. The page then writes what merchants ask the reader's character. */
+  asks?: readonly number[];
 }
 /** What gives a quest away and waits for a reader who asks for it. */
 export interface Secret {

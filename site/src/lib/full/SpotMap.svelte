@@ -223,7 +223,8 @@
       {#if inside}
         {@const legend = legendOf(inside.floors.length, inside.shapes.endsWith("/all.json"))}
         {#if legend}<p>{legend}</p>{/if}
-        <a href="/map?inside={inside.address}">Large map</a>
+        {@const asked = /(?:quest|item)=[^&]+/.exec(href)?.[0]}
+        <a href="/map?inside={inside.address}{asked ? `&${asked}` : ''}">Large map</a>
         <a href="/places/{inside.address}">{inside.name}</a>
       {:else}<a {href}>Large map</a>{/if}
     {/snippet}

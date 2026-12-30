@@ -13,6 +13,7 @@ import type {
 import { isDemo } from "#lib/build.ts";
 import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
 import { cavern, whirlpools } from "#lib/guide/places.ts";
+import { benches } from "./benches.server.ts";
 import { castUrl, lookOf, whoOf } from "./cast.server.ts";
 import { sentenceFor } from "./castlists.server.ts";
 import { dropsAt } from "./creatures.server.ts";
@@ -42,11 +43,14 @@ import {
 } from "./marks.ts";
 import { foundHere } from "./found.ts";
 import { textAbout } from "./houses.server.ts";
-import { isDrawn, onDrawing } from "./insides.server.ts";
+import { isDrawn, onDrawing, onWorld } from "./insides.server.ts";
 import { beforeMove, getHere, homeBehind, needs } from "./panel.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo } from "./photos.ts";
 import { placePath } from "./placelinks.ts";
+import { questAt } from "./quests.server.ts";
+import type { WayPart } from "./questguides.server.ts";
+import type { RowSpot } from "./rows.ts";
 import { CAVERN, hasIslands, islandsView, spotAt } from "./placeviews.server.ts";
 import { servicesIn } from "./services.server.ts";
 import { ruleUrl } from "./statlinks.ts";
@@ -445,6 +449,11 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
         ...doubt,
       });
     }
+  for (const { id, name, spot, place: at, conditions } of benches)
+    if (at.address === place.address) {
+      const { lines, ...doubt } = split(conditions);
+      add({ kind: "benches", id, name, where: at.name, lines, at: [spot], ...doubt });
+    }
   for (const { name, where, spots, conditions } of place.containers) {
     const { lines, ...doubt } = split(conditions);
     const own = spots.filter((spot) => isHere(spot) && filled.has(spotKey(spot)));
@@ -618,6 +627,43 @@ export function itemSpots({ address, name: item, versions }: ItemDocument): Item
       if (own.spots.length > 0) (inside[place.address] ??= []).push({ ...row, ...own });
     }
   return { name: item, ...looking(address), rows, inside };
+}
+
+const partsOf = (part: WayPart): WayPart[] => [part, ...part.parts.flatMap(partsOf)];
+/** Where each step of a quest is. Its title can tell what comes, so a mark has only the number. */
+export function stepSpots(address: string): ItemSpots {
+  const { name, guide, steps } = questAt(address);
+  const all: (readonly RowSpot[])[] = guide
+    ? guide.steps.map((step) => partsOf(step).flatMap(({ spots }) => spots))
+    : steps.map(({ spots }) => spots ?? []);
+  const rows: MarkRow[] = [];
+  const inside: Record<string, MarkRow[]> = {};
+  for (const [at, spots] of all.entries()) {
+    const row = {
+      kind: "quests",
+      id: `step-${at + 1}`,
+      name: `Step ${at + 1}`,
+      where: "",
+      lines: [],
+      href: `/quests/${address}#step-${at + 1}`,
+    };
+    const outside = spots.filter((spot) => !spot.inside);
+    if (outside.length > 0) rows.push({ ...row, spots: outside.map(({ x, z }) => [x, z]) });
+    for (const [within, own] of Map.groupBy(
+      spots.filter((spot) => spot.inside),
+      (spot) => spot.inside!,
+    )) {
+      // prettier-ignore
+      const doors = onWorld([], within).map(({ x, z }): [number, number] => [x, z]);
+      if (doors.length > 0) rows.push({ ...row, ...leadInto(within), spots: doors });
+      const drawn = indoors(
+        within,
+        own.map(({ x, y, z }) => ({ map: "interior", x, y, z })),
+      );
+      (inside[within] ??= []).push({ ...row, ...drawn });
+    }
+  }
+  return { name, rows, inside };
 }
 
 /** The regions with the middle of each. One without a spot of its own has its name amid its places. */

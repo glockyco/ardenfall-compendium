@@ -124,6 +124,7 @@
       <noscript>
         {#if still}{@render still()}{:else}<p class="none">The map didn't load.</p>{/if}
       </noscript>
+      {#if !map}<p class="loading" role="status">Loading the map</p>{/if}
       {#if map}<MapControls {map} {limits} {hint} {whole} />{/if}
     </div>
     <figcaption>{@render links()}</figcaption>
@@ -174,6 +175,25 @@
     place-items: center;
     padding: var(--space-3);
     background: var(--ground-deep);
+  }
+  .loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    color: var(--ink-soft);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .loading {
+      animation: waiting 1.6s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes waiting {
+    to {
+      opacity: 0.45;
+    }
   }
   figcaption {
     padding-top: var(--space-2);

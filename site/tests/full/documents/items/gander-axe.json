@@ -72,6 +72,7 @@
         "effects": [
           {
             "when": null,
+            "from": null,
             "text": "Hums when a goose is near.",
             "grows": null
           }

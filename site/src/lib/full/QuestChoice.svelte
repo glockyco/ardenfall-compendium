@@ -63,7 +63,7 @@
                     {#each needs as pieces, index (index)}
                       <small class:linked={pieces.some(({ href }) => href)}>{textOf(pieces)}</small>
                     {/each}
-                    {#if unconfirmed}<small><Doubt text={unconfirmed} /></small>{/if}
+                    {#if unconfirmed}<small><Doubt text={unconfirmed} isPlain /></small>{/if}
                   </span>
                 {/each}
               {/if}

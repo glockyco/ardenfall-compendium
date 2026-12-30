@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDemo } from "#lib/build.ts";
 import { cavernReplies } from "../guide/replies.ts";
@@ -18,6 +18,7 @@ import type {
   SpellDocument,
   StandingsDocument,
   StateDocument,
+  WordDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import type { InteriorMap } from "../../../../pipeline/src/map/interiors.ts";
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
@@ -63,6 +64,9 @@ const standings = JSON.parse(
 ) as StandingsDocument;
 /** The effects that someone can have without choosing them, by the name that the game shows. */
 const states = new Map((JSON.parse(readFileSync(join(documents, "effects.json"), "utf8")) as StateDocument[]).map((state) => [state.name, state])); // prettier-ignore
+/** The words of the world that the game explains itself. The Demo publishes none. */
+const wordsPath = join(documents, "words.json");
+const words = existsSync(wordsPath) ? (JSON.parse(readFileSync(wordsPath, "utf8")) as WordDocument[]) : []; // prettier-ignore
 /** The game's own map, cut to the playable area. */
 const worldMap = JSON.parse(readFileSync(join(documents, "map.json"), "utf8")) as WorldMap;
 const tilePath = (tile: string) => join(documents, "map", `${tile}.webp`);
@@ -127,6 +131,7 @@ export {
   standings,
   states,
   tilePath,
+  words,
   worldMap,
 };
 

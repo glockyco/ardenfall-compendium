@@ -19,6 +19,7 @@
   import Casters from "./Casters.svelte";
   import Compare from "./Compare.svelte";
   import { aboutOf, type Fact, NEEDS, scalesOf, skillTable } from "./facts.ts";
+  import { enchantmentsPath, enchantmentUrl } from "./enchantments.ts";
   import Facts from "./Facts.svelte";
   import { kindOf, listUrl } from "./kinds.ts";
   import { linked } from "./links.ts";
@@ -44,6 +45,11 @@
   const about = $derived(aboutOf(item.type, item.about, shareFor, paidFor));
   const scales = $derived(scalesOf(item.about));
   /** Whether a thief gets it from someone, which depends on the character too. */
+  const isSold = $derived(
+    item.versions.some(({ sources: { rows, rest } }) =>
+      [...rows, ...rest.flatMap((group) => group.rows)].some(({ asks }) => asks),
+    ),
+  );
   const isPocketed = $derived(
     item.versions.some(({ sources: { rows, rest } }) =>
       [...rows, ...rest.flatMap((group) => group.rows)].some(({ pocket }) => pocket),
@@ -52,7 +58,7 @@
   const stats = $derived([
     ...new Set([
       ...statsOf(scales),
-      ...(item.about.some(({ offer }) => offer) ? tradeStats : []),
+      ...(isSold || item.about.some(({ offer }) => offer) ? tradeStats : []),
       ...(isPocketed ? pocketStats : []),
     ]),
   ]);
@@ -69,7 +75,12 @@
     const scale = scalesOf([item.about[index]!]).find((one) => one.minimum > 1 && lackOf(one));
     if (!scale) return {};
     if (label === NEEDS || label === facts.skill?.name) return { isLack: true };
-    const later = laterOf(label, scale, index);
+    const now = about.versions[index]?.numbers.find((one) => one.label === label)?.value;
+    const then = skilled.versions[index]?.numbers.find((one) => one.label === label)?.value;
+    const isWeak = scale.curve === "enchantment" || lackingIn([item.about[index]!]).length > 0;
+    const later =
+      laterOf(label, scale, index) ??
+      (isWeak && then !== undefined && then !== now ? `${then} with skill ${scale.minimum}` : null);
     return later ? { note: later } : {};
   }
   const groups = $derived<VersionGroup[]>([
@@ -82,7 +93,10 @@
           id: ids[index]!,
           name,
           short: row?.short ?? name,
-          texts: (row?.texts ?? []).map(({ label, text }) => ({ when: label, text })),
+          texts: [
+            ...(row?.texts ?? []).map(({ label, text }) => ({ when: label, text })),
+            ...laterIn(index),
+          ],
           numbers: (row?.numbers ?? []).map((one) => ({ ...one, ...lackIn(index, one.label) })),
           way: item.ways[index]!,
           sources,
@@ -147,12 +161,61 @@
     }),
   );
 
+  /** What the enchantments do for who has the skill that the item asks for, because a lack of it weakens them. */
+  const skilled = $derived(
+    aboutOf(
+      item.type,
+      item.about,
+      (scale) => shareFor(scale, lackOf(scale) ? scale.minimum : undefined),
+      paidFor,
+    ),
+  );
+  const lackingIn = (some: typeof item.about) => scalesOf(some).filter((scale) => scale.curve === "enchantment" && lackOf(scale)); // prettier-ignore
+  const whomFor = ({ skill, minimum }: Scale) => `With ${statAt(skill!).name} ${minimum}`;
+  /** The same for what only one version does, below its own words. */
+  function laterIn(index: number) {
+    const [scale] = lackingIn([item.about[index]!]);
+    if (!scale) return [];
+    const then = skilled.versions[index]?.texts ?? [];
+    return (about.versions[index]?.texts ?? []).flatMap(({ text }, line) => {
+      const other = then[line];
+      return !other || JSON.stringify(other.text) === JSON.stringify(text)
+        ? []
+        : [{ when: whomFor(scale), text: other.text }];
+    });
+  }
+  const later = $derived.by(() => {
+    const lacking = lackingIn(item.about);
+    const [first] = lacking;
+    if (!first?.skill) return null;
+    const then = skilled.lines;
+    const lines = then.filter(({ text }, at) => text !== about.lines[at]?.text);
+    if (lines.length === 0) return null;
+    const isOne = lacking.every(({ minimum }) => minimum === first.minimum);
+    return {
+      whom: isOne ? whomFor(first) : "With the skill that each version needs",
+      text: lines.map(({ when, text }) => (when ? `${when}: ${text}` : text)).join(" "),
+    };
+  });
+  /** The enchantments of all versions. A page with many of them names none. */
+  const enchantments = $derived([
+    ...new Map(
+      item.about.flatMap(({ facts }) =>
+        facts.effects.flatMap(
+          ({ from, when }) =>
+          from === null ? [] : [[`${from} ${when}`, { name: from, href: enchantmentUrl(from, when) }] as const], // prettier-ignore
+        ),
+      ),
+    ).values(),
+  ]);
   /** Each recipe once. The strengths of a potion come from the same one. */
   const recipes = $derived([
     ...new Map(
       item.versions.flatMap(({ recipes: own }) => own.map((each) => [each.facts.name, each])),
     ).values(),
   ]);
+  /** So many enchantments stand by their names. */
+  const FEW_ENCHANTMENTS = 4;
   /** So many letters of a book stand open, because the first page often holds only the title. */
   const SAMPLE = 200;
   function opened(pages: readonly string[]) {
@@ -245,6 +308,22 @@
         <Pieces pieces={linked(text, data.called)} />
       </p>
     {/each}
+    {#if later}<p class="later">
+        <Pieces pieces={[{ text: `${later.whom}: ${later.text}` }]} />
+      </p>{/if}
+    {#if enchantments.length > 0}
+      <p class="later">
+        {#if enchantments.length <= FEW_ENCHANTMENTS}
+          {enchantments.length === 1 ? "Enchantment" : "Enchantments"}:
+          <Pieces
+            pieces={enchantments.flatMap((one, at) => [
+              ...(at > 0 ? [{ text: ", " }] : []),
+              { text: one.name, href: one.href },
+            ])}
+          />
+        {:else}<a href={enchantmentsPath}>All enchantments</a>{/if}
+      </p>
+    {/if}
     {#if item.fighting}<p><Pieces pieces={item.fighting} /></p>{/if}
     {#if item.reach}<p><Pieces pieces={item.reach} /></p>{/if}
     {#if uses.note}<p>{uses.note}</p>{/if}
@@ -339,6 +418,10 @@
   }
   .does:empty {
     display: none;
+  }
+  .later {
+    color: var(--ink-soft);
+    font-size: var(--text);
   }
   .description {
     color: var(--ink-soft);

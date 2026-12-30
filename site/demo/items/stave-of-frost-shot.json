@@ -62,11 +62,13 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Casts a fast moving shard of ice.",
             "grows": null
           },
           {
             "when": "Primary",
+            "from": null,
             "text": "Applies 14 Frost Damage on impact. Slows down and applies 14 Frost Damage over 8 seconds.",
             "grows": {
               "scale": {
@@ -104,11 +106,13 @@
           },
           {
             "when": "Secondary",
+            "from": null,
             "text": "Casts short-range ice spikes across the ground.",
             "grows": null
           },
           {
             "when": "Secondary",
+            "from": null,
             "text": "Applies 26 Frost Damage on Hit. Slows down and applies 5.8 Frost Damage over 3 seconds.",
             "grows": {
               "scale": {

@@ -254,7 +254,7 @@ describe("what the points of an attribute or a skill open", () => {
           ...one,
           rewards: one.rewards.map((reward) => ({ ...reward, quest: name })),
         }));
-        const rest = { character: {} as CharacterDocument, basics: {} as BasicsDocument, effects: [] }; // prettier-ignore
+        const rest = { character: {} as CharacterDocument, basics: {} as BasicsDocument, effects: [], words: null }; // prettier-ignore
         const rules = { creation: { ...creation, openings: named }, ...rest };
         return rulesRefusals(site, rules, "protected", new Set()).filter((problem) =>
           problem.startsWith("creation"),

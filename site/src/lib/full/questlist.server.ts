@@ -1,6 +1,10 @@
-import type { QuestDocument, QuestNote } from "../../../../pipeline/src/publish/document.ts";
+import type {
+  QuestDocument,
+  QuestNote,
+  QuestOption,
+} from "../../../../pipeline/src/publish/document.ts";
 import { faceOf, isCutout, lookOf } from "./cast.server.ts";
-import { placeDocuments, placeTitle, quests } from "./documents.server.ts";
+import { people, placeDocuments, placeTitle, quests } from "./documents.server.ts";
 import { onWorld } from "./insides.server.ts";
 import { itemUrl } from "./itemlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
@@ -25,6 +29,8 @@ export interface QuestEntry {
   ask: string;
   /** How it goes together with other quests, and what it needs. */
   notes: Piece[][];
+  /** How a player can lose it for good. It doesn't name anyone whom the list doesn't name anyway. */
+  loss: Piece[] | null;
   /** Whether it stands below the quest that it follows. */
   follows: boolean;
   /** Such as `400 Diyuul` and `250 XP`. */
@@ -86,6 +92,37 @@ function notesOf(quest: QuestDocument): Piece[][] {
   ].map(stopped);
 }
 
+/** Who has to live for a quest, by its name. */
+const needed = Map.groupBy([...people.values()].flatMap(({ name, losses }) => losses.map(({ quest }) => ({ quest, name }))), ({ quest }) => quest); // prettier-ignore
+/** The deaths and the replies after which nobody can complete it any more. What each of them does stands on its page. */
+function lossOf({ address, name, starts, steps, early, guide }: QuestDocument): Piece[] | null {
+  const giver = starts[0]?.name;
+  const dead = needed.get(name) ?? [];
+  const isGiver = dead.some((one) => one.name === giver);
+  const isOther = dead.some((one) => one.name !== giver);
+  const optionsIn = ({ choice, anyOf, instead }: QuestDocument["steps"][number]): QuestOption[] => [
+    ...(choice?.options ?? []).flatMap((one) => [one, ...one.steps.flatMap(optionsIn)]),
+    ...[...anyOf, ...instead].flatMap(optionsIn),
+  ];
+  const failing = [...steps.flatMap(optionsIn), ...early].filter(({ fails }) => fails).flatMap(({ ways }) => ways); // prettier-ignore
+  const isKill = failing.some(({ kind }) => kind === "kill");
+  const isReply = failing.some(({ kind }) => kind === "say") || guide?.problems.some(({ losesQuest }) => losesQuest); // prettier-ignore
+  const reasons = [
+    ...(isReply ? ["you give the wrong reply"] : []),
+    ...(isGiver ? [`${giver} dies`] : []),
+    ...(isOther || (isKill && !isGiver)
+      ? [`someone ${isGiver ? "else in it" : "in it"} dies`]
+      : []),
+  ];
+  if (reasons.length === 0) return null;
+  const more = guide && guide.problems.length > 0 ? `${questHref(address)}#problems` : undefined;
+  return [
+    { text: "You can " },
+    { text: "lose it for good", ...(more ? { href: more } : {}) },
+    { text: ` if ${and(reasons, "or")}.` },
+  ];
+}
+
 function entryOf(quest: QuestDocument, follows: boolean): QuestEntry {
   const { address, name, starts, guide, about: journal, rewards } = quest;
   const [giver] = starts;
@@ -107,6 +144,7 @@ function entryOf(quest: QuestDocument, follows: boolean): QuestEntry {
     where: place ? linked(atPlace(placeTitle(place)), [{ name: atPlace(placeTitle(place)).replace(/^in /, ""), href: placePath(place) }]) : [], // prettier-ignore
     ask: guide?.intro.map(({ text }) => text).join(" ") ?? journal ?? "",
     notes: notesOf(quest),
+    loss: lossOf(quest),
     follows,
     pay: rewards.flatMap(
       ({ text, item, standing }) =>

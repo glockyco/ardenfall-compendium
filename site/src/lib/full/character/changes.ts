@@ -18,6 +18,7 @@ import {
   shareOf,
   written,
 } from "../../../../../pipeline/src/rules/scaling.ts";
+import { askingPrice, sellingPrice } from "../../../../../pipeline/src/rules/prices.ts";
 import type { Check } from "./next.ts";
 import { reached, stepsOf } from "./steps.ts";
 import type { Follower, StatView } from "./stats.server.ts";
@@ -116,6 +117,7 @@ export function changesOf(
   character: CharacterDocument,
   shareAt: (scale: Scale, points: number) => Share,
   valueOf: (id: string) => number,
+  level: number,
 ): Change[] {
   const at = (id: string | null, points: number) => id === null ? 0 : id === stat.id ? points : valueOf(id); // prettier-ignore
   const examples = examplesOf(stat, followers);
@@ -169,9 +171,8 @@ export function changesOf(
           tells: name === "Buying" ? (to: string, from: string) => `Prices ${Math.round((1 - Number(to) / Number(from)) * 100)}% lower` : null, // prettier-ignore
           at: (points: number) => {
             const { trade } = character;
-            const rate = mixedAt(trade, at(trade.skill, points), at(trade.attribute, points));
-            const price = name === "Buying" ? trade.asks / rate : trade.pays * rate;
-            return `${Math.round(price * ware.value)}`;
+            const trader = { speech: at(trade.skill, points), charisma: at(trade.attribute, points) }; // prettier-ignore
+            return `${name === "Buying" ? askingPrice(trade, trader, ware.value) : sellingPrice(trade, trader, ware.value, true)}`;
           },
         }))
       : []),
@@ -191,7 +192,7 @@ export function changesOf(
       name: derived.name,
       isGear: false,
       tells: instead(derived.name),
-      at: (points: number) => `${derivedAt(derived, 1, (id) => at(id, points))}`,
+      at: (points: number) => `${derivedAt(derived, level, (id) => at(id, points))}`,
     })),
   ];
   // A column that is the same in every row says nothing.

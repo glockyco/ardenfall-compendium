@@ -31,6 +31,8 @@ const words: Readonly<Record<string, string>> = {
   fighting: "fight combat battle damage formula calculation heavy attack hit chance miss",
   blocking: "block parry shield defend counter",
   dodging: "dodge evade roll",
+  "damage-kinds":
+    "weakness weak resistance resistant immune magic magical element elemental fire frost shock poison physical damage type",
   stagger: "stagger stun",
   stamina: "stamina tired empty refill",
   weapons:
@@ -73,7 +75,7 @@ const words: Readonly<Record<string, string>> = {
   stacking: "stack twice duration",
   reputation: "reputation faction factions standing opinion relationship guild join like",
   "first-impression": "charisma clothes disposition",
-  travel: "fast travel boat ferry ride mount horse carriage transport map caravan",
+  travel: "fast travel boat ferry ride mount horse carriage transport map caravan stranger",
   "mark-recall": "teleport teleportation fast travel portal",
   controls:
     "control keybind keybinds key keys binding bindings keyboard mouse controller gamepad button xbox deck",

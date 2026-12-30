@@ -77,6 +77,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Fall slowly for 15 seconds.",
             "grows": null
           }
@@ -1134,6 +1135,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Fall slowly for 30 seconds.",
             "grows": null
           }

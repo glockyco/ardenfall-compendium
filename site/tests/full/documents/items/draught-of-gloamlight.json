@@ -62,6 +62,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Restores 41 Glow over 5 seconds.",
             "grows": {
               "scale": {
@@ -317,7 +318,7 @@
           "chance": {
             "kind": "certain"
           },
-          "price": 42,
+          "price": 25,
           "conditions": [
             {
               "kind": "stock",
@@ -366,7 +367,7 @@
             },
             "any": 0.438
           },
-          "price": 55,
+          "price": 25,
           "conditions": [
             {
               "kind": "stock",
@@ -1182,6 +1183,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Restores 82 Glow over 3 seconds.",
             "grows": {
               "scale": {

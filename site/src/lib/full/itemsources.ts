@@ -28,6 +28,8 @@ export interface SourceRow {
   finds?: Find[];
   /** The price, or the chance of one of them. */
   value?: string;
+  /** The values of the things that the price is for, by which it follows the reader's character. */
+  asks?: readonly number[];
   unit?: string;
   /** What a thief's chance to take it depends on. The page shows that of the reader's character as the value. */
   pocket?: Pocket;

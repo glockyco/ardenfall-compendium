@@ -62,6 +62,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Restores 71 Mana over 3 seconds.",
             "grows": {
               "scale": {

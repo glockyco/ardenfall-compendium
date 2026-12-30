@@ -15,7 +15,18 @@
   const all = $derived(data.regions.flatMap(({ quests }) => quests));
   const count = $derived(all.filter(({ id }) => done.has(id)).length);
   let isShort = $state(false);
-  const marked = $derived(isShort ? all.filter(({ id }) => !done.has(id)) : all);
+  /** Whether only those show that a player can lose for good. */
+  let isLosing = $state(false);
+  const losing = $derived(all.filter(({ loss }) => loss));
+  const regions = $derived(
+    isLosing
+      ? data.regions
+          .map((region) => ({ ...region, quests: region.quests.filter(({ loss }) => loss) }))
+          .filter(({ quests }) => quests.length > 0)
+      : data.regions,
+  );
+  const listed = $derived(regions.flatMap(({ quests }) => quests));
+  const marked = $derived(isShort ? listed.filter(({ id }) => !done.has(id)) : listed);
 
   let map = $state<PlaceMap>();
   let chosen = $state.raw<(typeof all)[number]>();
@@ -45,6 +56,20 @@
 {#snippet above()}
   <div>
     <Title name="Quests" />
+    {#if losing.length > 0}
+      <p class="left" id="lost">
+        You can lose at least {losing.length} of the {all.length} quests for good, through a reply or
+        a death.
+        <button
+          type="button"
+          class="link"
+          class:for-scripts={!ready}
+          onclick={() => (isLosing = !isLosing)}
+        >
+          {isLosing ? "Show all quests" : "Show only these"}
+        </button>
+      </p>
+    {/if}
     {#if count > 0}
       <p class="left">
         {count} of {all.length} done
@@ -76,7 +101,7 @@
   chosen={chosen && { id: chosen.id, name: chosen.name }}
   isMapKept
 >
-  {#each data.regions as region (region.id)}
+  {#each regions as region (region.id)}
     {#if !isShort || region.quests.some(({ id }) => !done.has(id))}
       <QuestShelf
         {region}

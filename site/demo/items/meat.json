@@ -66,6 +66,7 @@
         "effects": [
           {
             "when": "On Consume",
+            "from": null,
             "text": "Restores 100 Health over 30 seconds.",
             "grows": null
           }
@@ -949,6 +950,7 @@
         "effects": [
           {
             "when": "On Consume",
+            "from": null,
             "text": "Restores 150 Health over 30 seconds.",
             "grows": null
           }
@@ -1089,6 +1091,7 @@
         "effects": [
           {
             "when": "On Consume",
+            "from": null,
             "text": "Restores 220 Health over 30 seconds.",
             "grows": null
           }

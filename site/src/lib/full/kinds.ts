@@ -51,6 +51,10 @@ export const kindsWith = (types: readonly string[]) =>
 
 export const listUrl = ({ id }: Pick<Kind, "id">) => `/items/kinds/${id}`;
 
+/** The same list with only one of its types, such as heavy armor. */
+export const typeUrl = (type: string) =>
+  `${listUrl(kindOf(type))}?type=${encodeURIComponent(type)}`;
+
 export function kindOf(type: string): Kind {
   const kind = kinds.find(({ types }) => types.includes(type));
   if (!kind) throw new Error(`no list in kinds.ts takes the type "${type}"`);

@@ -1,11 +1,13 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { unconfirmedPath } from "#lib/site.ts";
+  import { UNCONFIRMED_HINT } from "./words.ts";
 
   interface Props {
     /** Such as `16 more` or `3 unconfirmed`. */
     title: string;
-    /** What a word of the title means, for whoever points at it. */
-    hint?: string | undefined;
+    /** Whether it holds what nobody has confirmed. The word then leads to what it means. */
+    isUnconfirmed?: boolean;
     open?: boolean;
     /** How many rows it holds, where it holds rows. One or two stand open, because a fold is as high as they are. */
     count?: number;
@@ -13,19 +15,32 @@
     isLine?: boolean;
     children: Snippet;
   }
-  const { title, hint, open = false, count, isLine = false, children }: Props = $props();
+  const {
+    title,
+    isUnconfirmed = false,
+    open = false,
+    count,
+    isLine = false,
+    children,
+  }: Props = $props();
 </script>
 
 {#snippet inside()}
-  <summary title={hint}>{title}</summary>
-  <div>{@render children()}</div>
+  <summary title={isUnconfirmed ? UNCONFIRMED_HINT : undefined}>{title}</summary>
+  <div>
+    <!-- A summary opens the fold, so its own words can't be a link. -->
+    {#if isUnconfirmed}<p class="why">
+        <a href={unconfirmedPath}>What "unconfirmed" means</a>
+      </p>{/if}
+    {@render children()}
+  </div>
 {/snippet}
 
 <!-- With `open` as a value, Svelte would undo what the reader did before the scripts ran. -->
 {#if count !== undefined && count < 3}
   <!-- What nobody has confirmed gets no mark on the map before a reader asks for it. -->
-  <div class="few" data-open={hint ? undefined : ""}>
-    {#if hint}<p title={hint}>{title}</p>{/if}
+  <div class="few" data-open={isUnconfirmed ? undefined : ""}>
+    {#if isUnconfirmed}<p><a href={unconfirmedPath} title={UNCONFIRMED_HINT}>{title}</a></p>{/if}
     {@render children()}
   </div>
 {:else if open}
@@ -92,6 +107,12 @@
   }
   details > div {
     padding: var(--space-1) 0 var(--space-2);
+  }
+  .why {
+    font-size: var(--text-small);
+  }
+  .few a {
+    color: inherit;
   }
   .few > p {
     margin-top: var(--space-2);

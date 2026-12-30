@@ -27,6 +27,7 @@ const framed = [
   islandsPath,
   cavernPath,
   "/factions",
+  "/items/enchantments",
   ...[
     "/items",
     "/people",

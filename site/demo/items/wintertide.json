@@ -102,6 +102,7 @@
         "effects": [
           {
             "when": "On Heavy Attack",
+            "from": "Frost",
             "text": "Slows down and applies 1.7 Frost Damage over 4 seconds.",
             "grows": {
               "scale": {

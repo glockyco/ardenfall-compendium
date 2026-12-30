@@ -47,7 +47,7 @@ export function grownText(
 }
 
 /** What the game wrote about one effect or enchantment for its levels 1 and 10. */
-interface Written {
+export interface Written {
   readonly low: string;
   readonly high: string;
   /** The strengths that can stand behind a number, by the slots of the item. */
@@ -126,6 +126,9 @@ function growthsIn(text: string, line: Written): (Growth | null)[] | null {
   }
   return found;
 }
+
+/** Whether the line of a tooltip is this text with the numbers of its item. */
+export const isWritten = (text: string, line: Written): boolean => growthsIn(text, line) !== null;
 
 /**
  * How the numbers of a line of the tooltip follow the character. The line can hold the texts of several effects.

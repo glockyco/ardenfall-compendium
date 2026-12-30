@@ -38,5 +38,5 @@ You always get 50 Diyuul, 100 XP and +30 reputation with Akaga and with Shrine M
 ## If something goes wrong
 
 - **You repaired the lens of the Beacon:** Noriko no longer wants your help, so you can't start the quest anymore. <!-- page: You can't start it anymore after the step "Repair the Beacon's Lens" of the quest "Beneath the Beacon's Glow". -->
-- **You told Noriko that it's not your concern:** she never offers you the quest again. <!-- talk 6385 #46: setQuestState Plates Left Bare failed -->
+- **You told Noriko that it's not your concern:** <!-- lost --> she never offers you the quest again. <!-- talk 6385 #46: setQuestState Plates Left Bare failed -->
 - **Noriko is dead, or the thief was dead before you met her:** you can't start the quest anymore. <!-- quest: needs Shrine Maiden Noriko  BeforeQuest, DuringQuest --> <!-- quest: needs Guro BeforeQuest -->

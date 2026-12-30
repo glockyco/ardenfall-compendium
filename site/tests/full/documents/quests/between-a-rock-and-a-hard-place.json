@@ -620,9 +620,11 @@
             "id": "forgot",
             "alt": null,
             "path": [],
-            "folds": []
+            "folds": [],
+            "losesQuest": false
           }
-        ]
+        ],
+        "losesQuest": false
       },
       {
         "title": {
@@ -675,7 +677,8 @@
             "id": null,
             "alt": null,
             "path": [],
-            "folds": []
+            "folds": [],
+            "losesQuest": false
           },
           {
             "title": {
@@ -722,7 +725,8 @@
             "id": null,
             "alt": null,
             "path": [],
-            "folds": []
+            "folds": [],
+            "losesQuest": false
           },
           {
             "title": {
@@ -754,13 +758,15 @@
             "id": null,
             "alt": null,
             "path": [],
-            "folds": []
+            "folds": [],
+            "losesQuest": false
           }
         ],
         "id": null,
         "alt": null,
         "path": [],
-        "folds": []
+        "folds": [],
+        "losesQuest": false
       },
       {
         "title": {
@@ -813,7 +819,8 @@
             "id": null,
             "alt": null,
             "path": [],
-            "folds": []
+            "folds": [],
+            "losesQuest": false
           },
           {
             "title": {
@@ -833,13 +840,15 @@
             "id": null,
             "alt": null,
             "path": [],
-            "folds": []
+            "folds": [],
+            "losesQuest": false
           }
         ],
         "id": null,
         "alt": null,
         "path": [],
-        "folds": []
+        "folds": [],
+        "losesQuest": false
       },
       {
         "title": {
@@ -928,7 +937,8 @@
                 "id": null,
                 "alt": null,
                 "path": [],
-                "folds": []
+                "folds": [],
+                "losesQuest": false
               },
               {
                 "title": {
@@ -969,7 +979,8 @@
                     "id": null,
                     "alt": null,
                     "path": [],
-                    "folds": []
+                    "folds": [],
+                    "losesQuest": false
                   },
                   {
                     "title": {
@@ -995,7 +1006,8 @@
                     "id": null,
                     "alt": null,
                     "path": [],
-                    "folds": []
+                    "folds": [],
+                    "losesQuest": false
                   },
                   {
                     "title": {
@@ -1021,13 +1033,15 @@
                     "id": null,
                     "alt": null,
                     "path": [],
-                    "folds": []
+                    "folds": [],
+                    "losesQuest": false
                   }
                 ],
                 "id": null,
                 "alt": null,
                 "path": [],
-                "folds": []
+                "folds": [],
+                "losesQuest": false
               },
               {
                 "title": {
@@ -1053,13 +1067,15 @@
                 "id": null,
                 "alt": null,
                 "path": [],
-                "folds": []
+                "folds": [],
+                "losesQuest": false
               }
             ],
             "id": null,
             "alt": null,
             "path": [],
-            "folds": []
+            "folds": [],
+            "losesQuest": false
           },
           {
             "title": {
@@ -1101,13 +1117,15 @@
                 "y": -1040
               }
             ],
-            "folds": []
+            "folds": [],
+            "losesQuest": false
           }
         ],
         "id": null,
         "alt": null,
         "path": [],
-        "folds": []
+        "folds": [],
+        "losesQuest": false
       },
       {
         "title": {
@@ -1133,7 +1151,8 @@
         "id": null,
         "alt": null,
         "path": [],
-        "folds": []
+        "folds": [],
+        "losesQuest": false
       },
       {
         "title": {
@@ -1207,7 +1226,8 @@
                 "id": null,
                 "alt": null,
                 "path": [],
-                "folds": []
+                "folds": [],
+                "losesQuest": false
               },
               {
                 "title": null,
@@ -1229,13 +1249,15 @@
                 "id": null,
                 "alt": null,
                 "path": [],
-                "folds": []
+                "folds": [],
+                "losesQuest": false
               }
             ],
             "id": null,
             "alt": null,
             "path": [],
-            "folds": []
+            "folds": [],
+            "losesQuest": false
           },
           {
             "title": {
@@ -1261,7 +1283,8 @@
             "id": null,
             "alt": null,
             "path": [],
-            "folds": []
+            "folds": [],
+            "losesQuest": false
           },
           {
             "title": {
@@ -1287,13 +1310,15 @@
             "id": null,
             "alt": null,
             "path": [],
-            "folds": []
+            "folds": [],
+            "losesQuest": false
           }
         ],
         "id": null,
         "alt": null,
         "path": [],
-        "folds": []
+        "folds": [],
+        "losesQuest": false
       },
       {
         "title": {
@@ -1334,7 +1359,8 @@
         "id": null,
         "alt": null,
         "path": [],
-        "folds": []
+        "folds": [],
+        "losesQuest": false
       }
     ],
     "problems": [
@@ -1362,7 +1388,8 @@
         "id": null,
         "alt": null,
         "path": [],
-        "folds": []
+        "folds": [],
+        "losesQuest": false
       }
     ]
   }

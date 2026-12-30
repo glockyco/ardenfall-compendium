@@ -77,6 +77,7 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Summons a Level 1 Alpha Lyken for 15 seconds",
             "grows": {
               "scale": {

@@ -21,6 +21,7 @@
   import { ALWAYS, money } from "./sources.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import { pocketOdds, pocketStats } from "./character/pockets.ts";
+  import { tradeStats } from "./character/selling.ts";
 
   const { data }: { data: PageData } = $props();
   /**
@@ -58,7 +59,7 @@
   const prices = $derived<Piece[][]>([
     [
       {
-        text: `These prices are for a new character with Charisma 5. Speech and Charisma lower them. They also depend on how much ${data.isMany ? "they like" : `${data.name} likes`} you, and raggy clothes make that worse.`,
+        text: `Speech and Charisma lower these prices. They also depend on how much ${data.isMany ? "they like" : `${data.name} likes`} you, and raggy clothes make that worse.`,
       },
     ],
     ...data.priceChanges,
@@ -126,11 +127,12 @@
 {#snippet wares(list: readonly Ware[], said: string | null = null)}
   <Rows>
     {#each list as each (each.name)}
-      {@const { name, href, look, price, pocket, note, named, use, isOnly, versions } = each}
+      {@const { name, href, look, price, asks, pocket, note, named, use, isOnly, versions } = each}
       <ListRow
         {name}
         {href}
         look={look ?? ""}
+        {asks}
         value={price ?? (pocket ? pocketOdds(pocket) : null)}
         unit={price === null ? (pocket ? "chance" : undefined) : money}
         lines={use ? [use] : note && note !== said && !versions ? [linked(note, named ?? [])] : []}
@@ -168,6 +170,7 @@
 {#snippet terms()}
   <Part id="prices" title={titles.prices}>
     {#each prices as pieces, at (at)}<p class="before"><Pieces {pieces} /></p>{/each}
+    <YourCharacter stats={tradeStats} />
     <p><a href={ruleUrl("money")}>Trading</a></p>
   </Part>
 {/snippet}

@@ -2,8 +2,9 @@
   import { page } from "$app/state";
   import type { Piece } from "./links.ts";
   import Secret from "./Secret.svelte";
+  import { askedText } from "./character/selling.ts";
   import { kept } from "./words.ts";
-  import { firstInPart, withStats } from "./statlinks.ts";
+  import { firstInPart, withDoubt, withStats } from "./statlinks.ts";
 
   interface Props {
     pieces: readonly Piece[];
@@ -14,10 +15,12 @@
   const { pieces, isRow = false }: Props = $props();
   const isFirst = firstInPart();
   const space = " ";
+  const isLinked = (href: string) => href !== page.url.pathname && (isRow || isFirst(href));
   const shown = $derived(
-    withStats(pieces, (href) => href !== page.url.pathname && (isRow || isFirst(href))).map(
-      (piece) => ({ ...piece, text: kept(piece.text) }),
-    ),
+    withStats(withDoubt(pieces, isLinked), isLinked).map((piece) => ({
+      ...piece,
+      text: kept(piece.asks ? askedText(piece.asks) : piece.text),
+    })),
   );
 </script>
 

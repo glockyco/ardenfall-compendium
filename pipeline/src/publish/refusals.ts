@@ -12,6 +12,7 @@ import type {
   RulesDocument,
   Source,
   StateDocument,
+  WordDocument,
 } from "./document.ts";
 import {
   ACHIEVEMENT_FIELDS,
@@ -37,6 +38,7 @@ import {
   STATE_FIELDS,
   type Target,
   type TextRule,
+  WORD_FIELDS,
 } from "./fields.ts";
 import { HiddenNames } from "./hidden-names.ts";
 import { walk, walkValue } from "./shape.ts";
@@ -125,12 +127,14 @@ export interface RuleDocuments {
   readonly character: CharacterDocument;
   readonly effects: readonly StateDocument[];
   readonly basics: BasicsDocument | RulesDocument;
+  /** Null for the Demo, whose site has no page for them. */
+  readonly words: readonly WordDocument[] | null;
 }
 
 /** Why the documents about the rules must not be written. */
 export function rulesRefusals(
   published: Published,
-  { creation, character, effects, basics }: RuleDocuments,
+  { creation, character, effects, basics, words }: RuleDocuments,
   audience: Audience,
   spoken: ReadonlySet<string>,
 ): string[] {
@@ -139,6 +143,7 @@ export function rulesRefusals(
   reader.read(creation, CREATION_FIELDS, "creation");
   reader.read(character, CHARACTER_FIELDS, "character");
   for (const effect of effects) reader.read(effect, STATE_FIELDS, `effects ${effect.name}`);
+  for (const word of words ?? []) reader.read(word, WORD_FIELDS, `words ${word.name}`);
   reader.read(basics, "growth" in basics ? RULES_FIELDS : BASICS_FIELDS, "basics");
   return [...problems];
 }

@@ -45,6 +45,7 @@ import type {
   Spot,
   StandingEffect,
   StandingsDocument,
+  WordDocument,
   StateDocument,
   WornStanding,
 } from "./document.ts";
@@ -382,7 +383,7 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
         attribute: term,
         skill: fields({ name: term, minimum: value, isRequired: value } as const),
         details: list(fields({ label: term, value: ours, note: ours, remark: ours } as const)),
-        effects: list(fields({ when: game, text: game, grows } as const)),
+        effects: list(fields({ when: game, from: term, text: game, grows } as const)),
         bonuses: list(fields({ stat: code, points: growth, scale, seconds: value } as const)),
         applies: applied,
         enchantments: list(term),
@@ -830,6 +831,7 @@ const guidePart: { readonly fields: FieldsOf<GuidePart> } = {
     get folds(): ShapeOf<readonly GuidePart[]> {
       return list(guidePart);
     },
+    losesQuest: value,
   },
 };
 
@@ -930,6 +932,14 @@ export const FACTION_FIELDS: FieldsOf<FactionDocument> = {
   address: code,
   name: ours,
   icon,
+  about: list(
+    fields({
+      text: guideText,
+      people: list(castLink("from")),
+      books: list(itemLink("from")),
+      isWord: value,
+    } as const),
+  ),
   home: placeLink("concerns"),
   gains: list(effect),
   losses: list(effect),
@@ -938,6 +948,13 @@ export const FACTION_FIELDS: FieldsOf<FactionDocument> = {
   worn: list(worn),
   members: list(castLink("concerns")),
   traders: list(castLink("concerns")),
+};
+
+export const WORD_FIELDS: FieldsOf<WordDocument> = {
+  name: game,
+  others: list(game),
+  meanings: list(game),
+  language: game,
 };
 
 export const STANDINGS_FIELDS: FieldsOf<StandingsDocument> = {
@@ -1076,7 +1093,20 @@ export const CHARACTER_FIELDS: FieldsOf<CharacterDocument> = {
     bySkill: list(value),
     byAttribute: list(value),
   } as const),
-  trade: fields({ ...mixed, asks: value, pays: value, paysOther: value } as const),
+  trade: fields({
+    ...mixed,
+    asks: value,
+    pays: value,
+    paysOther: value,
+    opinion: fields({
+      perCharisma: value,
+      neutral: value,
+      better: value,
+      worse: value,
+      least: value,
+      most: value,
+    } as const),
+  } as const),
   movement: list(fields({ ...mixed, name: term } as const)),
   beginning: fields({ add: value, each: value, major: value } as const),
   most: fields({ level: value, skill: value } as const),

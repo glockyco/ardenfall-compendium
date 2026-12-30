@@ -1,5 +1,5 @@
 import { balanceNumber } from "../rules/checks.ts";
-import { mixedOf, newCharacter, payingOf } from "../rules/prices.ts";
+import { mixedOf, NEUTRAL_CHARISMA, newCharacter, payingOf } from "../rules/prices.ts";
 import { risesOf } from "../rules/levels.ts";
 import { type Beginning, beginningOf, type CurveName, FULL, type LockLevel, type Locks } from "../rules/scaling.ts"; // prettier-ignore
 import { type Game, gameOf } from "../snapshot/identity.ts";
@@ -175,6 +175,15 @@ export function publishCharacter({ snapshot, rules }: LoadedSnapshot): Character
       attribute: "charisma",
       ...payingOf(balance),
       asks: number("RPGBalance.merchantSellValueMult"),
+      // `likedFor` and `tradeFactor`
+      opinion: {
+        perCharisma: number("RPGBalanceLegacy.charismaRelationshipModifier") / NEUTRAL_CHARISMA,
+        neutral: NEUTRAL_CHARISMA,
+        better: number("RPGBalance.merchantReputationModifierPositive"),
+        worse: number("RPGBalance.merchantReputationModifierNegative"),
+        least: number("RPGBalance.merchantReputationMin"),
+        most: number("RPGBalance.merchantReputationMax"),
+      },
     },
     movement: MOVEMENT.map(([name, field]) => ({
       name,

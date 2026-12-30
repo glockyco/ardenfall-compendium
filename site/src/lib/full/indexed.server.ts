@@ -11,6 +11,7 @@ import {
   quests,
   spells,
 } from "./documents.server.ts";
+import { enchantmentsPath } from "./enchantments.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
 import { hasIslands } from "./placeviews.server.ts";
@@ -25,6 +26,7 @@ export const indexed: string[] = [
   "/map",
   "/items",
   ...kindsWith([...items.values()].map(({ type }) => type)).map(listUrl),
+  enchantmentsPath,
   ...[...items.keys()].map((address) => `/items/${address}`),
   "/places",
   ...[...placeDocuments.keys()].map((address) => `/places/${address}`),

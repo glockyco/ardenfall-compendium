@@ -43,6 +43,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Restores 36 Health over 5 seconds.",
             "grows": {
               "scale": {
@@ -100,7 +101,7 @@
           "chance": {
             "kind": "certain"
           },
-          "price": 11,
+          "price": 37,
           "conditions": [
             {
               "kind": "stock",

@@ -9,7 +9,7 @@ interface Buyer {
 }
 
 /** With this Charisma `likedFor` changes no opinion. */
-const NEUTRAL_CHARISMA = 5;
+export const NEUTRAL_CHARISMA = 5;
 /** What the Charisma of a player adds to every opinion, as `CharacterRelationshipController.GetCharismaModifier`. */
 export const likedFor = (balance: Balance, charisma: number): number =>
   Math.round(
@@ -42,6 +42,32 @@ export function buyingPrice(balance: Balance, buyer: Buyer, value: number): numb
     balanceNumber(balance, "RPGBalance.merchantSellValueMult") / barter(balance, buyer),
   );
   return roundHalfToEven(float(value * factor));
+}
+
+/** How much an opinion weighs in a price, and between which numbers the result stays. */
+interface Opinion {
+  readonly better: number;
+  readonly worse: number;
+  readonly least: number;
+  readonly most: number;
+}
+/** `StatCalculations.CalculateTradeReputationMultiplier`, by which a merchant divides what they ask. */
+export function opinionFactor({ better, worse, least, most }: Opinion, opinion: number): number {
+  const weight = opinion > 0 ? better : worse;
+  const factor = opinion === 0 ? 1 : ((opinion + 400) / 400) * weight + (1 - weight);
+  return Math.min(Math.max(factor, least), most);
+}
+/** What a merchant asks and by what it changes, as `character.json` has it. */
+interface Asking extends Omit<Mixed, "skill" | "attribute"> {
+  readonly asks: number;
+  readonly opinion: Opinion & { readonly perCharisma: number; readonly neutral: number };
+}
+/** The same as `buyingPrice` for anyone, whose Charisma also changes what merchants think of them. */
+export function askingPrice(rule: Asking, { speech, charisma }: Buyer, value: number): number {
+  const { opinion } = rule;
+  const liked = Math.round(opinion.perCharisma * (charisma - opinion.neutral));
+  const factor = float(rule.asks / mixedAt(rule, speech, charisma));
+  return roundHalfToEven(float(float(value * factor) / opinionFactor(opinion, liked)));
 }
 
 /** What a merchant pays, before the value of a thing counts. */

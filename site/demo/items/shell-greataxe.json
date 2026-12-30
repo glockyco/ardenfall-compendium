@@ -246,6 +246,7 @@
         "effects": [
           {
             "when": "On Heavy Attack",
+            "from": "Frost",
             "text": "Slows down and applies 2.3 Frost Damage over 4 seconds.",
             "grows": {
               "scale": {
@@ -1002,6 +1003,7 @@
         "effects": [
           {
             "when": "On Heavy Attack",
+            "from": "Burning",
             "text": "Applies 2.6 Fire Damage over 3 seconds.",
             "grows": {
               "scale": {
@@ -1758,6 +1760,7 @@
         "effects": [
           {
             "when": "On Heavy Attack",
+            "from": "Shock",
             "text": "Applies 1.9 Shock Damage over 0.5 seconds.",
             "grows": {
               "scale": {

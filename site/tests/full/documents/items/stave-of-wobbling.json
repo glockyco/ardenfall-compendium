@@ -62,21 +62,25 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Makes everything around you wobble.",
             "grows": null
           },
           {
             "when": "Primary",
+            "from": null,
             "text": "Applies 9 Fire Damage on impact. Applies 11 Fire Damage over 6 seconds.",
             "grows": null
           },
           {
             "when": "Secondary",
+            "from": null,
             "text": "Makes everything behind you wobble.",
             "grows": null
           },
           {
             "when": "Secondary",
+            "from": null,
             "text": "Applies 4 Fire Damage on impact. Applies 6 Fire Damage over 6 seconds.",
             "grows": null
           }

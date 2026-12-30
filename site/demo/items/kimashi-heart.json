@@ -62,6 +62,7 @@
         "effects": [
           {
             "when": "On Consume",
+            "from": null,
             "text": "Enhances the Intelligence attribute by 2 for 30 seconds.",
             "grows": null
           }

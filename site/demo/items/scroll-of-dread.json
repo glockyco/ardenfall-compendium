@@ -71,11 +71,13 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Casts Fear on the target up to Level 5 on Touch",
             "grows": null
           },
           {
             "when": "Primary",
+            "from": null,
             "text": "Makes the target run away for 8 seconds.",
             "grows": {
               "scale": {

@@ -87,6 +87,7 @@
         "effects": [
           {
             "when": "On Hit",
+            "from": null,
             "text": "Increases Speed on the target by 1.4% for 8 seconds.",
             "grows": {
               "scale": {

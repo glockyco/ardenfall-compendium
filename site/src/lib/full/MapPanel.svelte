@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { unconfirmedPath } from "#lib/site.ts";
   import Hours from "./Hours.svelte";
   import Icon from "./Icon.svelte";
   import KindIcon from "./KindIcon.svelte";
@@ -192,7 +193,7 @@
       {/if}
       {#if row.unconfirmed}
         <p class="doubt">
-          <b title={UNCONFIRMED_HINT}>Unconfirmed.</b>
+          <a href={unconfirmedPath} title={UNCONFIRMED_HINT}>Unconfirmed</a>.
           {row.unconfirmed}
         </p>
       {/if}
@@ -393,7 +394,7 @@
     margin-top: var(--space-2);
     color: var(--ink-soft);
   }
-  .doubt b {
+  .doubt a {
     color: var(--ink);
   }
   .ways {

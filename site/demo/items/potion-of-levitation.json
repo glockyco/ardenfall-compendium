@@ -81,6 +81,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Gain the ability to levitate for 5 seconds.",
             "grows": null
           }
@@ -1091,6 +1092,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Gain the ability to levitate for 10 seconds.",
             "grows": null
           }
@@ -1305,6 +1307,7 @@
         "effects": [
           {
             "when": "On Drink",
+            "from": null,
             "text": "Gain the ability to levitate for 40 seconds.",
             "grows": null
           }

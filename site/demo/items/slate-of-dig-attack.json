@@ -70,11 +70,13 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Forms short-range stone pillars across the ground.",
             "grows": null
           },
           {
             "when": "Primary",
+            "from": null,
             "text": "Applies 22 Damage on Hit.",
             "grows": {
               "scale": {

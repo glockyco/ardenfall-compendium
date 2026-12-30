@@ -165,6 +165,34 @@ describe("what the character changes", () => {
     // 2 + 8 at half of the strength. Three lamps stay three.
     expect(facts.effects[0]?.text).toBe("Burns for 6 Damage. Lights 3 lamps.");
   });
+
+  test("an enchantment that always works doesn't take over what sets off the one above it", () => {
+    const named = (id: string, name: string) => ({
+      ...{ id, name, itemNamePattern: null, icon: null, tooltip: { text: null, values: null } },
+      ...{ slots: [{ slot: 0, name: null, scalesWithSkill: false }], actions: [] },
+    });
+    const own = (id: string, level: number) => ({ enchantment: { ref: { kind: "enchantment" as const, id }, levels: [level] }, hidden: false, changesName: null }); // prettier-ignore
+    const lines = ["<b>On Kill:</b> Restores 4 Mana", "Increases Aim by 2"];
+    const { effects: shown } = factsOf(
+      item("a", {
+        name: "Feast Ring",
+        equipment: equipment({ enchantments: [own("feast", 4), own("aim", 2)] }),
+      }),
+      lines,
+      {
+        enchantments: [named("feast", "Feast"), named("aim", "Steady Aim")],
+        gameAnswers: [
+          answer(itemRef("a"), "tooltip", [], lines),
+          ...written("enchantment", "feast", "<b>On Kill:</b> Restores 1 Mana", "<b>On Kill:</b> Restores 10 Mana"), // prettier-ignore
+          ...written("enchantment", "aim", "Increases Aim by 1", "Increases Aim by 10"),
+        ],
+      },
+    );
+    expect(shown.map(({ when, from }) => ({ when, from }))).toEqual([
+      { when: "On Kill", from: "Feast" },
+      { when: null, from: "Steady Aim" },
+    ]);
+  });
 });
 
 test("a book shows its pages without the marks of the game", () => {

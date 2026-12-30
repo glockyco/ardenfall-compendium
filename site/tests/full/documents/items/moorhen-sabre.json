@@ -212,6 +212,7 @@
         "effects": [
           {
             "when": "On Hit",
+            "from": null,
             "text": "Increases Speed by 15% for 2 seconds.",
             "grows": null
           }
@@ -344,6 +345,7 @@
         "effects": [
           {
             "when": "On Hit",
+            "from": null,
             "text": "Slows down.",
             "grows": null
           }

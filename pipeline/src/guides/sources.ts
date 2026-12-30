@@ -40,6 +40,7 @@ const NEAR = 1;
  * - `page` and `page people/old-ada`: every text of a published page
  * - `numbers creatures/snapper`: its numbers with their names, such as `health 402`
  * - `drops snapper`: what the creature surely drops, such as `Snapper Fin (2)`
+ * - `word Otsoboro`: what the game says about a word of its world
  * - `XP pond` and `XP level 3`: what the creatures of a place give together, and what a level takes in all
  */
 export class GuideSources {
@@ -69,6 +70,10 @@ export class GuideSources {
         return numbersIn(this.#document(rest, questName));
       case "drops":
         return this.#drops(rest);
+      case "word":
+        return this.#loaded.snapshot.loreTerms
+          .filter(({ spellings }) => spellings.some((one) => one.trim() === rest))
+          .flatMap(({ definition }) => definition ?? []);
       case "XP":
         return [`${this.#experience(rest)} XP`];
       default:

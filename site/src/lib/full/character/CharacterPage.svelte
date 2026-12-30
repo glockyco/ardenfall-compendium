@@ -18,9 +18,11 @@
     isMajor,
     isMoved,
     learnedFor,
+    levelOf,
     majorCount,
     raceOf,
     recall,
+    setLevel,
     startAnew,
     toggleMajor,
     toggleTrait,
@@ -30,7 +32,11 @@
   import { endOf } from "../held.svelte.ts";
   import { gainsOf, gearIn, nextOf } from "./next.ts";
   import { linked, type Piece } from "../links.ts";
+  import ListRow from "../ListRow.svelte";
+  import { iconUrl } from "../pictures.ts";
   import Pieces from "../Pieces.svelte";
+  import Rows from "../Rows.svelte";
+  import { capitalized } from "../words.ts";
   import Pick from "./Pick.svelte";
   import Races from "./Races.svelte";
   import { higherStart, together } from "./starts.ts";
@@ -63,6 +69,7 @@
       .filter(({ views }) => views.length > 0),
   );
   const parts = $derived([
+    { id: "effects", title: "Overview" },
     { id: "race", title: "Race" },
     { id: "attributes", title: "Attributes" },
     ...groups.map(({ title }) => ({ id: slug(title), title })),
@@ -71,14 +78,14 @@
   const values = $derived(
     character.derived.map((derived) => ({
       name: derived.name,
-      value: `${derivedAt(derived, 1, valueOf)}`,
+      value: `${derivedAt(derived, levelOf(), valueOf)}`,
     })),
   );
   const spread = $derived(
     attributes.reduce((sum, { stat }) => sum + valueOf(stat.id) - data.points.base, 0),
   );
   const changesFor = (view: View) =>
-    changesOf(view, character, shareAt(view.stat, character, learnedFor), valueOf);
+    changesOf(view, character, shareAt(view.stat, character, learnedFor), valueOf, levelOf());
   const next = (view: View) =>
     nextOf(view, changesFor(view), valueOf(view.stat.id), character, shareAt(view.stat, character, learnedFor)) ?? view.opening; // prettier-ignore
   /** What the points of a race bring in a skill before the reader moves it. */
@@ -121,12 +128,43 @@
       <Opening
         pieces={[
           {
-            text: "Choose your race, attributes, skills and traits here. The pages of items and spells then show the damage for your character, what merchants pay you and how much less you pay them. The hints only name weapons and armor that you always get without a crime.",
+            text: "Choose your race, attributes, skills and traits here. The pages of items, spells and merchants then show the damage and the prices for your character. The hints only name weapons and armor that you always get without a crime.",
           },
         ]}
       />
     </header>
   {/snippet}
+  <Part id="effects" title="Overview">
+    {#each [{ title: "Attributes", views: attributes }, ...groups] as { title, views } (title)}
+      <Part level="h3" {title}>
+        <Rows>
+          {#each views as { stat, opening } (stat.id)}
+            <ListRow
+              name={stat.name}
+              href="/character/{stat.address}"
+              look={stat.icon ? iconUrl(stat.icon) : ""}
+              lines={[[{ text: capitalized(opening.replace(`${stat.name} `, "")) }]]}
+            />
+          {/each}
+        </Rows>
+      </Part>
+    {/each}
+  </Part>
+  <p class="level">
+    <label for="level">Your level</label>
+    <input
+      id="level"
+      type="number"
+      inputmode="numeric"
+      min="1"
+      max={character.most.level}
+      value={levelOf()}
+      onchange={(event) => {
+        setLevel(event.currentTarget.valueAsNumber);
+        event.currentTarget.value = `${levelOf()}`;
+      }}
+    />
+  </p>
   <!-- What the choices below change stays in view. -->
   <dl class="bar" bind:this={bar}>
     {#each values as { name, value } (name)}
@@ -264,6 +302,22 @@
     container-type: inline-size;
     display: grid;
     gap: var(--space-4) var(--space-5);
+  }
+  .level {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+  .level input {
+    width: 5rem;
+    min-height: 2.75rem;
+    padding: var(--space-0) var(--space-2);
+    border: 1px solid var(--line-control);
+    border-radius: 2px;
+    background: var(--ground-deep);
+    color: var(--ink);
+    font: inherit;
   }
   .title {
     display: flex;

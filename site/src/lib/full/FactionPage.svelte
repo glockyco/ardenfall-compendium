@@ -33,6 +33,19 @@
   </Title>
 </Scene>
 
+{#snippet top()}
+  {#if data.about.length > 0 || data.namedBy.length > 0}
+    <Part id="about" title="Background">
+      {#each data.about as { text, by }, at (at)}
+        <p class="said"><Pieces pieces={text} /> <small>(<Pieces pieces={by} />)</small></p>
+      {/each}
+      {#if data.namedBy.length > 0}
+        <p class="named">Named in: <Pieces pieces={data.namedBy} /></p>
+      {/if}
+    </Part>
+  {/if}
+  {#if data.gains.length + data.merchants.length > 0}{@render benefits()}{/if}
+{/snippet}
 {#snippet benefits()}
   <Part id="gains" title="Benefits">
     {#if data.gains.length > 0}<ReputationSteps steps={data.gains} />{/if}
@@ -63,7 +76,9 @@
 {#snippet members()}<Members members={data.members} />{/snippet}
 
 <Page
-  above={data.gains.length + data.merchants.length > 0 ? benefits : undefined}
+  above={data.about.length + data.namedBy.length + data.gains.length + data.merchants.length > 0
+    ? top
+    : undefined}
   side={data.lowers.length + data.losses.length > 0 ? harm : undefined}
   below={members}
 >
@@ -72,3 +87,21 @@
     {#if data.reach}<p>{data.reach}</p>{/if}
   </Part>
 </Page>
+
+<style>
+  .said,
+  .named {
+    max-width: var(--reading);
+  }
+  .said + .said {
+    margin-top: var(--space-2);
+  }
+  small,
+  .named {
+    color: var(--ink-soft);
+    font-size: var(--text-small);
+  }
+  .named {
+    margin-top: var(--space-3);
+  }
+</style>

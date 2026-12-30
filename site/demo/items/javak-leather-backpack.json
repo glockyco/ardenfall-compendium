@@ -62,6 +62,7 @@
         "effects": [
           {
             "when": "On Equip",
+            "from": "Carry Weight",
             "text": "+50 Max Carry Weight.",
             "grows": null
           }

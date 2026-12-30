@@ -70,11 +70,13 @@
         "effects": [
           {
             "when": "Primary",
+            "from": null,
             "text": "Casts a bolt of lightning.",
             "grows": null
           },
           {
             "when": "Primary",
+            "from": null,
             "text": "Applies 21 Shock Damage on impact. Applies 26 Shock Damage over 4 seconds.",
             "grows": {
               "scale": {
@@ -112,11 +114,13 @@
           },
           {
             "when": "Secondary",
+            "from": null,
             "text": "Casts a cone of lightning.",
             "grows": null
           },
           {
             "when": "Secondary",
+            "from": null,
             "text": "Deals 3.9 Shock damage. Applies 15 Shock Damage over 2 seconds.",
             "grows": {
               "scale": {
