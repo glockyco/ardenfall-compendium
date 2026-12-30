@@ -247,10 +247,10 @@
   {/each}
 {/snippet}
 
-{#snippet usedFor(chosen?: string, onShow?: (id: string) => void)}
+{#snippet usedFor()}
   {#if uses.rows.length + uses.texts.length > 0}
     <Part id="uses" title="Used for">
-      <SourceList sources={{ ...NONE, rows: uses.rows, rest: uses.rest }} {chosen} {onShow} />
+      <SourceList sources={{ ...NONE, rows: uses.rows, rest: uses.rest }} />
       {#each uses.texts as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
     </Part>
   {/if}
@@ -391,9 +391,9 @@
   {@render brewed()}
 </Ways>
 
-{#snippet purpose(chosen?: string, onShow?: (id: string) => void)}
+{#snippet purpose()}
   {@render teaches()}
-  {@render usedFor(chosen, onShow)}
+  {@render usedFor()}
 {/snippet}
 {#snippet compared()}
   {#each item.casters as { spell, list } (spell)}

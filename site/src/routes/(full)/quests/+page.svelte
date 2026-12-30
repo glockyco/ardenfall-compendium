@@ -3,12 +3,12 @@
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
   import { useDone } from "#lib/full/done.svelte.ts";
-  import { toMap } from "#lib/full/mapover.ts";
+  import { tieMap } from "#lib/full/maptie.svelte.ts";
   import Page from "#lib/full/Page.svelte";
   import PlaceMap from "#lib/full/PlaceMap.svelte";
+  import { viewOf } from "#lib/full/photos.ts";
   import QuestShelf from "#lib/full/QuestShelf.svelte";
   import Title from "#lib/full/Title.svelte";
-  import { toRow } from "#lib/full/torow.ts";
 
   const { data } = $props();
   const done = useDone();
@@ -25,26 +25,26 @@
       : data.regions,
   );
   const listed = $derived(regions.flatMap(({ quests }) => quests));
+  /** A region without a quest that is left goes, when the reader has hidden the others. */
+  const shelves = $derived(
+    isShort ? regions.filter(({ quests }) => quests.some(({ id }) => !done.has(id))) : regions,
+  );
   const marked = $derived(isShort ? listed.filter(({ id }) => !done.has(id)) : listed);
 
-  let map = $state<PlaceMap>();
-  let chosen = $state.raw<(typeof all)[number]>();
-  /** The map needs scripts, and so do the buttons that move it. */
+  tieMap({ rows: () => all });
   let ready = $state(false);
-  let isLost = $state(false);
-  onMount(() => (ready = true));
-
-  async function show(id: string) {
-    const quest = all.find((each) => each.id === id)!;
-    chosen = chosen === quest ? undefined : quest;
-    if (!chosen) return;
-    await toMap();
-    map?.go(chosen);
-  }
-  function pick(id: string | undefined) {
-    chosen = all.find((quest) => quest.id === id);
-    void toRow(chosen?.id);
-  }
+  onMount(() => {
+    const address = new URLSearchParams(location.search);
+    [isShort, isLosing] = [address.has("left"), address.has("lost")];
+    ready = true;
+  });
+  /** The address keeps what the list shows, for a reload, the way back and whoever gets the link. */
+  $effect(() => {
+    if (!ready) return;
+    const search = [...(isShort ? ["left"] : []), ...(isLosing ? ["lost"] : [])].join("&");
+    if (search !== location.search.slice(1))
+      history.replaceState(history.state, "", location.pathname + (search && `?${search}`) + location.hash); // prettier-ignore
+  });
 </script>
 
 <Head
@@ -85,35 +85,24 @@
 {/snippet}
 {#snippet questMap()}
   <PlaceMap
-    bind:this={map}
-    bind:isLost
     rows={marked}
     name="Quests"
     centre={undefined}
-    {chosen}
     names={data.names}
     whole="Show all quests"
     worldMap="/map?show=quests"
-    onPick={pick}
   />
 {/snippet}
 <Page
   {above}
+  parts={shelves.map(({ id, name, picture }) => ({ id, title: name, look: viewOf(picture) }))}
+  isHeld
+  hasJumps={false}
   map={questMap}
   label="Where the quests start"
-  chosen={chosen && { id: chosen.id, name: chosen.name }}
   isMapKept
 >
-  {#each regions as region (region.id)}
-    {#if !isShort || region.quests.some(({ id }) => !done.has(id))}
-      <QuestShelf
-        {region}
-        {isShort}
-        chosen={chosen?.id}
-        onShow={ready && !isLost ? show : undefined}
-      />
-    {/if}
-  {/each}
+  {#each shelves as region (region.id)}<QuestShelf {region} {isShort} />{/each}
 </Page>
 
 <style>

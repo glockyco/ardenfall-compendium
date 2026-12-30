@@ -2,6 +2,7 @@
   import { tick } from "svelte";
   import { page } from "$app/state";
   import { kinds, marksOf, type Inside, type ItemSpots, type Mark, type MarkRow } from "./marks.ts";
+  import { tieMap } from "./maptie.svelte.ts";
   import NoMap from "./NoMap.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
@@ -28,6 +29,8 @@
   /** What the address asks for. */
   let answer = $state.raw<Listed>();
   let failed = $state(false);
+  // No map, only the row that the address asks for.
+  const tie = tieMap({ rows: () => [] });
 
   async function load<T>(path: string): Promise<T> {
     const response = await fetch(path);
@@ -112,6 +115,7 @@
         if (isOld) return;
         failed = false;
         answer = next;
+        tie.chosen = next.chosen;
         await tick();
         if (next.chosen) document.getElementById(next.chosen)?.scrollIntoView({ block: "center" });
       })
@@ -136,7 +140,7 @@
   {/if}
   {#each listed?.parts ?? [] as { title, rows: entries } (title)}
     <Part {title} level={listed?.title ? "h3" : "h2"}>
-      <RowList rows={entries} chosen={listed?.chosen} />
+      <RowList rows={entries} />
     </Part>
   {/each}
 </Page>

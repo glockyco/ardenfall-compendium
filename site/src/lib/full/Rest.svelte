@@ -10,12 +10,9 @@
     id: string;
     title: string;
     parts: readonly Rows[];
-    /** The id of the row that the map shows. */
-    chosen: string | undefined;
-    onShow: ((id: string) => void) | undefined;
   }
   /** Long lists at the end of a page, each in a fold with the number of its rows. */
-  const { id, title, parts, chosen, onShow }: Props = $props();
+  const { id, title, parts }: Props = $props();
   /** A fold is as high as one or two rows, so those stand open together. The mark of each says what it is. */
   const few = $derived(parts.filter(({ rows }) => rows.length < 3).flatMap(({ rows }) => rows));
   const many = $derived(parts.filter(({ rows }) => rows.length >= 3));
@@ -29,10 +26,10 @@
 </script>
 
 {#snippet list(all: Rows["rows"])}
-  {#if sure(all).length > 0}<RowList rows={sure(all)} {chosen} {onShow} />{/if}
+  {#if sure(all).length > 0}<RowList rows={sure(all)} />{/if}
   {#each unsure(all) as [reason, rows] (reason)}
     <p><Doubt text={reason} /></p>
-    <RowList {rows} {chosen} {onShow} />
+    <RowList {rows} />
   {/each}
 {/snippet}
 

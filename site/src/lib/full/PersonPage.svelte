@@ -10,10 +10,12 @@
   import Hours from "./Hours.svelte";
   import { linked, type Piece, textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
+  import type { MapTie } from "./maptie.svelte.ts";
   import More from "./More.svelte";
   import Part from "./Part.svelte";
   import Pieces from "./Pieces.svelte";
   import type { Ware } from "./people.server.ts";
+  import type { Row } from "./rows.ts";
   import Quote from "./Quote.svelte";
   import Rows from "./Rows.svelte";
   import Schedule from "./Schedule.svelte";
@@ -189,13 +191,17 @@
   </Banner>
 {/snippet}
 
-{#snippet line(chosen: string | undefined, show: ((id: string) => void) | undefined)}
-  <Hours hours={data.day} {chosen} onShow={show} />
+{#snippet line(tie: MapTie<Row>)}
+  <Hours
+    hours={data.day}
+    chosen={tie.chosen}
+    onShow={tie.isReady && !tie.isLost ? tie.show : undefined}
+  />
 {/snippet}
-{#snippet day(chosen: string | undefined, show: ((id: string) => void) | undefined)}
+{#snippet day()}
   {#if hasDay}
     <Part id="day" title={titles.day}>
-      <Schedule hours={data.day} {chosen} onShow={show} />
+      <Schedule hours={data.day} />
     </Part>
   {/if}
 {/snippet}
@@ -232,7 +238,7 @@
     </Part>
   {/if}
 {/snippet}
-{#snippet others(chosen: string | undefined, show: ((id: string) => void) | undefined)}
+{#snippet others()}
   {#if data.quests.length > 0}
     <Part id="quests" title={titles.quests}>
       <Rows>
@@ -258,7 +264,7 @@
   {#if !isStanding && homes.length > 0}
     <Part id="homes" title={titles.homes}>
       {#each data.homeNotes as pieces, at (at)}<p class="before"><Pieces {pieces} /></p>{/each}
-      <Homes {homes} most={6} {chosen} onShow={show} said={data.unconfirmed} />
+      <Homes {homes} most={6} said={data.unconfirmed} />
     </Part>
   {/if}
 {/snippet}
@@ -302,10 +308,10 @@
 {/snippet}
 
 <!-- A trader is first of all a shop. What else there is to them stands below the map. -->
-{#snippet beside(chosen: string | undefined, show: ((id: string) => void) | undefined)}
-  {@render day(chosen, show)}
+{#snippet beside()}
+  {@render day()}
   {@render services()}
-  {@render others(chosen, show)}
+  {@render others()}
   {@render terms()}
   {@render stolen()}
 {/snippet}
@@ -329,17 +335,17 @@
   {top}
   below={data.sayings.length > 0 ? below : undefined}
 >
-  {#snippet children(chosen, show)}
+  {#snippet children(tie)}
     {#if sells}
       <Part id="shop" title={titles.shop}>
         {@const at =
           data.homes.find(({ id }) => id === data.shop) ??
           data.usual.find(({ spots }) => spots.length > 0)}
-        {#if show && at}
+        {#if at && tie.isReady && tie.has(at.id)}
           {@const { id } = at}
           <!-- Back from the map, the page looks for this row. -->
           <p class="find" id={id === data.shop ? undefined : id}>
-            <button type="button" class="link" onclick={() => show(id)}>
+            <button type="button" class="link" onclick={() => tie.show(id)}>
               Show {data.name} on the map
             </button>
           </p>
@@ -353,9 +359,9 @@
     {:else if isBare}
       {@render stolen()}
     {:else if isPlain}
-      {@render day(chosen, show)}
+      {@render day()}
     {:else}
-      {@render others(chosen, show)}
+      {@render others()}
       {@render services()}
     {/if}
   {/snippet}

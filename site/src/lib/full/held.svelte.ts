@@ -1,15 +1,20 @@
 import { getContext, setContext } from "svelte";
 import type { MenuArt } from "../menu.ts";
+import type { Look } from "./photos.ts";
 
-/** A part of a long page, whose heading stays below the header while the reader is in it. */
+/** A part of a page, for the links to it. */
 export interface HeldPart {
   id: string;
-  name: string;
-  /** What stands for it in the overview and beside its heading. */
+  title: string;
+  /** What stands for it beside its heading and in the overview. */
   art?: MenuArt;
   /** Its number on the map beside the text. */
   number?: number | undefined;
+  /** How the place looks that it is about. */
+  look?: Look | undefined;
 }
+/** A page with as many parts is long. */
+export const MANY = 6;
 /** The id of the window that lists the parts. A page has one. */
 export const OVERVIEW = "overview";
 
@@ -21,18 +26,14 @@ class Held {
   /** The part that the reader has all but left at the end of the page. Its heading stays no longer. */
   past = $state<string>();
   readonly parts: () => readonly HeldPart[];
-  /** What a screen reader hears at the button of a heading. */
-  readonly label: string;
-  constructor(parts: () => readonly HeldPart[], label: string) {
+  constructor(parts: () => readonly HeldPart[]) {
     this.parts = parts;
-    this.label = label;
   }
 }
 const HELD = Symbol("the parts whose headings stay in view");
-/** Call it in the component of a page. Every `Part` below that is in the list then keeps its heading in view. */
-export function holdHeadings(parts: () => readonly HeldPart[], label: string): Held {
-  return setContext(HELD, new Held(parts, label));
-}
+/** `Page` calls it. Every `Part` in it that is in the list then keeps its heading below the header while it is read. */
+export const holdHeadings = (parts: () => readonly HeldPart[]): Held =>
+  setContext(HELD, new Held(parts));
 export const heldHeadings = () => getContext<Held | undefined>(HELD);
 
 /** The last part once a page can't scroll any further, or the one that the address names there. */

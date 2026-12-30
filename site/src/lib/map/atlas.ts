@@ -152,7 +152,16 @@ interface NameLook {
   font: string;
 }
 
-/** Draws names once, so that the canvas shows them as sharp as the page would. */
+/** A name on two lines of about the same length, for a map that is narrower than all of it. One word stays whole. */
+export function halved(name: string): string {
+  const middle = name.length / 2;
+  const [space] = [...name.matchAll(/ /g)]
+    .map(({ index }) => index)
+    .toSorted((a, b) => Math.abs(a - middle) - Math.abs(b - middle));
+  return space === undefined ? name : `${name.slice(0, space)}\n${name.slice(space + 1)}`;
+}
+
+/** Draws names once, so that the canvas shows them as sharp as the page would. A name can have several lines. */
 export async function drawNames(names: readonly string[], look: NameLook): Promise<Atlas> {
   const { size, colour, dark, font } = look;
   await document.fonts.load(`700 ${size}px ${font}`);
@@ -162,26 +171,28 @@ export async function drawNames(names: readonly string[], look: NameLook): Promi
   const write = `700 ${size * sharpness}px ${font}`;
   pen.font = write;
   const outline = (size / 3.6) * sharpness;
-  const height = Math.ceil((size * 1.35 + 5) * sharpness);
+  const line = Math.ceil((size * 1.35 + 5) * sharpness);
+  const height = line * Math.max(1, ...names.map((name) => name.split("\n").length));
   const width = 2048;
   const parts: Atlas["parts"] = {};
   let [x, y] = [0, 0];
   for (const name of new Set(names)) {
-    const wide = Math.ceil(pen.measureText(name).width + outline * 2);
+    const wide = Math.ceil(Math.max(...name.split("\n").map((own) => pen.measureText(own).width)) + outline * 2); // prettier-ignore
     if (x + wide > width) [x, y] = [0, y + height];
     parts[name] = { x, y, width: wide, height };
     x += wide;
   }
   image.width = width;
   image.height = y + height;
-  Object.assign(pen, { font: write, textBaseline: "middle", lineJoin: "round" });
+  Object.assign(pen, { font: write, textAlign: "center", textBaseline: "middle", lineJoin: "round", lineWidth: outline, strokeStyle: dark, fillStyle: colour }); // prettier-ignore
   for (const [name, part] of Object.entries(parts)) {
-    const at = [part.x + outline, part.y + height * 0.52] as const;
-    pen.lineWidth = outline;
-    pen.strokeStyle = dark;
-    pen.strokeText(name, ...at);
-    pen.fillStyle = colour;
-    pen.fillText(name, ...at);
+    const lines = name.split("\n");
+    /** The lines stand closer than two names do. */
+    const step = size * 1.1 * sharpness;
+    const spots = lines.map((own, at) => [own, part.x + part.width / 2, part.y + height * (at === 0 && lines.length === 1 ? 0.52 : 0.5) + step * (at - (lines.length - 1) / 2)] as const); // prettier-ignore
+    // The outline of one line must not cover the letters of another.
+    for (const spot of spots) pen.strokeText(...spot);
+    for (const spot of spots) pen.fillText(...spot);
   }
   return { image, sharpness, parts };
 }

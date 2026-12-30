@@ -93,6 +93,26 @@ export function placeLabels(labels: Label[], radius: number, taken: Box[], withi
 }
 
 /**
+ * The middle of a name above its mark, moved so that the edge of the pane and its buttons don't cut it. Where there is no
+ * room above, it stands below. `away` is the way from the middle of the mark to that of the name.
+ */
+export function placeAbove(
+  mark: { x: number; y: number },
+  { width, height }: { width: number; height: number },
+  away: number,
+  within: Box,
+  buttons: Box,
+): { x: number; y: number } {
+  const above = mark.y - away;
+  const y = above - height / 2 < within.top ? mark.y + away : above;
+  const right = y - height / 2 < buttons.bottom ? Math.min(within.right, buttons.left) : within.right; // prettier-ignore
+  return {
+    x: Math.max(within.left + width / 2, Math.min(mark.x, right - width / 2)),
+    y,
+  };
+}
+
+/**
  * Finds room for a name that belongs to a wide area rather than to one mark: as close to the spot as nothing
  * is covered, and at most `reach` pixels away. Returns how far its middle moves, and nothing when there is no
  * room.

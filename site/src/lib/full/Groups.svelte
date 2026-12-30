@@ -4,13 +4,8 @@
   import Pieces from "./Pieces.svelte";
   import type { Group } from "./rows.ts";
 
-  interface Props {
-    groups: readonly Group[];
-    /** The id of the one that the map shows. */
-    chosen?: string | undefined;
-  }
   /** Rows of cards across the page. Short groups share a row, and a card is equally wide in all of them. */
-  const { groups, chosen }: Props = $props();
+  const { groups }: { groups: readonly Group[] } = $props();
   /** One card more in each line, where the last line would hold a single one. */
   const line = (count: number, most: number) => count > most && count % most === 1 ? most + 1 : span(count, most); // prettier-ignore
   /** A heading needs the room of two cards. */
@@ -29,7 +24,7 @@
       <Part {id} {title}>
         {#each flights ?? [{ way: [], cards }] as part, index (index)}
           {#if part.way.length > 0}<p><Pieces pieces={part.way} /></p>{/if}
-          <Cards items={part.cards} {chosen} isSlim />
+          <Cards items={part.cards} isSlim />
         {/each}
       </Part>
     </div>

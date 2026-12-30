@@ -8,9 +8,11 @@
   import Homes from "./Homes.svelte";
   import { type Piece, textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
+  import type { MapTie } from "./maptie.svelte.ts";
   import More from "./More.svelte";
   import Part from "./Part.svelte";
   import Pieces from "./Pieces.svelte";
+  import type { Row } from "./rows.ts";
   import Rows from "./Rows.svelte";
   import Sayings from "./Sayings.svelte";
   import { capitalized, splitPlace } from "./words.ts";
@@ -75,7 +77,7 @@
 {#snippet sayings()}
   <Part id="sayings" title="In books and on items"><Sayings sayings={data.sayings} /></Part>
 {/snippet}
-{#snippet top(chosen: string | undefined)}
+{#snippet top({ chosen }: MapTie<Row>)}
   {#if data.figure}
     <CreatureHero
       name={data.name}
@@ -101,13 +103,13 @@
     {/each}
   </Rows>
 {/snippet}
-{#snippet places(chosen: string | undefined, show: ((id: string) => void) | undefined)}
+{#snippet places()}
   <Part id="homes" title="Places">
-    <Homes homes={data.homes} most={MOST} {chosen} onShow={show} said={data.unconfirmed} />
+    <Homes homes={data.homes} most={MOST} said={data.unconfirmed} />
   </Part>
 {/snippet}
 
-{#snippet spoils(chosen: string | undefined)}
+{#snippet spoils({ chosen }: MapTie<Row>)}
   {@const { here, others } = dropsAt(chosen)}
   {#if here && here.drops.length + others.length > 0}
     <Part id="drops" title="Drops">
@@ -165,10 +167,10 @@
     : undefined}
   below={data.sayings.length > 0 ? sayings : undefined}
 >
-  {#snippet children(chosen, show)}
+  {#snippet children({ chosen })}
     {@const { advice, attacks } = viewAt(chosen)}
     <!-- Where its level differs, the place comes first, because the numbers below follow it. -->
-    {#if !isOne}{@render places(chosen, show)}{/if}
+    {#if !isOne}{@render places()}{/if}
     {#if data.warnings.length + advice.length + attacks.length > 0 || data.armor}
       <Part id="fight" title="Combat">
         {#each data.warnings as pieces (textOf(pieces))}<p><Pieces {pieces} /></p>{/each}
@@ -189,7 +191,7 @@
         {/if}
       </Part>
     {/if}
-    {#if isOne}{@render places(chosen, show)}{/if}
+    {#if isOne}{@render places()}{/if}
   {/snippet}
 </CastPage>
 

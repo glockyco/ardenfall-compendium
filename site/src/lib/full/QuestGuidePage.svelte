@@ -8,15 +8,16 @@
   import Groups from "./Groups.svelte";
   import { inOne, type Piece, textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
-  import { toMap } from "./mapover.ts";
-  import { toRow } from "./torow.ts";
+  import { tieMap } from "./maptie.svelte.ts";
   import More from "./More.svelte";
+  import MoreQuests from "./MoreQuests.svelte";
   import Page from "./Page.svelte";
   import Opening from "./Opening.svelte";
   import Part from "./Part.svelte";
   import { figureOf, viewOf } from "./photos.ts";
   import Pieces from "./Pieces.svelte";
   import type { WayGuide, WayPart } from "./questguides.server.ts";
+  import type { QuestNeighbours } from "./questlist.server.ts";
   import type { questAt } from "./quests.server.ts";
   import QuestTrack from "./QuestTrack.svelte";
   import Rows from "./Rows.svelte";
@@ -25,12 +26,12 @@
   import Table from "./Table.svelte";
   import Tick from "./Tick.svelte";
   import Title from "./Title.svelte";
-  import { labelsOf } from "#lib/map/numbers.ts";
-  import { marksOf } from "./track.ts";
+  import { idOfLabel, marksOf } from "./track.ts";
 
   type Data = ReturnType<typeof questAt> & {
     names: { name: string; x: number; y: number }[];
     awards: Piece[] | null;
+    near: QuestNeighbours | null;
   };
   const { data, guide }: { data: Data; guide: WayGuide } = $props();
 
@@ -66,12 +67,8 @@
     ...(reward.length > 0 ? [{ label: "Reward", value: reward }] : []),
   ]);
 
-  let map = $state<SpotMap>();
-  /** The label that the map shows, such as `3` or `3a`. */
-  let chosen = $state<string>();
-  /** Whether scripts run, so that the numbers of the steps can move the map. */
+  /** Whether scripts run, which close what the page keeps to itself. */
   let ready = $state(false);
-  let isLost = $state(false);
   onMount(() => (ready = true));
 
   /** With an ending, the map shows only the spots on the way to it. Without scripts it holds everything, as the text does. */
@@ -81,12 +78,10 @@
       ? marksOf(guide.steps, ids, ending)
       : marksOf(guide.steps.map(plain), [], undefined),
   );
-  const shown = $derived(
-    chosen === undefined
-      ? undefined
-      : marks.pins.find(({ label }) => labelsOf(label).includes(chosen!)),
-  );
-  const labels = $derived(new Set(marks.pins.flatMap(({ label }) => labelsOf(label))));
+  tieMap({
+    rows: () =>
+      marks.pins.map(({ label, name }) => ({ id: idOfLabel(label), name: `${label}. ${name}` })),
+  });
   const count = $derived(data.groups.reduce((sum, { cards }) => sum + cards.length, 0));
   /** Few people stand beside the end of the text, because a row of their own would be nearly empty. */
   const isAside = $derived(count > 0 && count < 4);
@@ -122,21 +117,6 @@
     part.tabIndex = -1;
     part.focus({ preventScroll: true });
   }
-
-  const idOf = (label: string) => (/^\d+$/.test(label) ? `step-${label}` : `spot-${label}`);
-  async function show(label: string) {
-    chosen = label;
-    await toMap();
-    map?.go(label);
-  }
-  /** A pin of several steps leads to the next of them with each press. */
-  function toStep(pin: string) {
-    const labels = labelsOf(pin);
-    const label = labels[(labels.indexOf(chosen ?? "") + 1) % labels.length]!;
-    chosen = label;
-    map?.go(label);
-    void toRow(idOf(label));
-  }
 </script>
 
 <Head
@@ -152,8 +132,6 @@
 
 {#snippet spotMap()}
   <SpotMap
-    bind:this={map}
-    bind:isLost
     href={data.worldMap}
     pins={marks.pins}
     dots={marks.dots}
@@ -162,8 +140,6 @@
     isShared
     names={data.names}
     ground={guide.ground}
-    hrefOf={(label) => `#${idOf(labelsOf(label)[0]!)}`}
-    onPick={toStep}
   />
 {/snippet}
 
@@ -223,9 +199,12 @@
   {/each}
   {@render others()}
 {/snippet}
-{#snippet many()}
-  <Groups groups={data.groups} />
-  {@render others()}
+{#snippet below()}
+  {#if count > 3}
+    <Groups groups={data.groups} />
+    {@render others()}
+  {/if}
+  {#if data.near}<MoreQuests near={data.near} />{/if}
 {/snippet}
 {#snippet rows(cards: Data["others"])}
   <Rows>
@@ -261,10 +240,9 @@
     {above}
     map={marks.pins.length > 0 ? spotMap : undefined}
     label="Where the steps of {data.name} are"
-    chosen={shown && chosen ? { id: idOf(chosen), name: `${chosen}. ${shown.name}` } : undefined}
     side={isAside ? few : undefined}
     isMapKept
-    below={count > 3 ? many : undefined}
+    {below}
   >
     <Part id="steps" title="Walkthrough">
       {#if picked}
@@ -278,9 +256,6 @@
         endings={ids}
         all={endings}
         {ending}
-        {chosen}
-        shown={labels}
-        onShow={ready && !isLost ? show : undefined}
         onTell={isTold ? undefined : tell}
       />
     </Part>

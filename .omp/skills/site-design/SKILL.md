@@ -24,9 +24,11 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 | Versions of an item or spell with the ways to get them | `Ways`                                                  |
 | The rest of a long list                                | `More` with its `count`, which leaves a few rows open   |
 | Links to the parts of a page with six or more          | `parts` of `Page`, which draws them with `Jumps`        |
-| A region above what a list holds from it               | `RegionBand`                                            |
+| Long lists one below the other                         | `parts` and `isHeld` of `Page`, with a `Part` for each  |
+| A region above what a list holds from it               | `Part` with its `picture`                               |
 | A crime or another word that sets a row apart          | `Tag`                                                   |
-| A row's place on the map                               | `Show`                                                  |
+| A row's place on the map                               | `tieMap` in the page, which gives every row its button  |
+| The way back to something far above on a phone         | `AwayLine`                                              |
 
 ## Arrange a page
 
@@ -36,6 +38,8 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 - A place whose name another one shares is shown by `placeTitle`, and compared by its address.
 - A row has its value at the right edge, without dots leading there. The number beside a chest is the chance of that one chest.
 - An item shows its picture or else the symbol of the game, as `lookOf` decides. A quest shows who starts it, as `questLook` decides. Figures stand free before their sun, without a box.
+- A page with a map calls [`tieMap`](../../../site/src/lib/full/maptie.svelte.ts) with all of its rows. `ListRow`, `QuestRow`, `Cards` and the steps of a walkthrough then light their marks, get lit by them and show the button "Map" by themselves. Another kind of row takes `on`, `isPointed` and `Show`, and never a state of its own.
+- While a reader is in a part of a long page, its heading stays below the header and opens the list of all parts. Give a heading that a page draws itself no `position: sticky`, because two held lines would lie on each other.
 - Only `ListRow` and `Cards` put a mark on a picture. Marks covered texts wherever a page did it itself.
 - Every link to a thing shows a card on hover, made by [`tips.server.ts`](../../../site/src/lib/full/tips.server.ts). A card answers what the thing is and whether it matters now, with the values of its page. It names all of something, says that there is more or leaves it out, because a reader takes a card for the whole answer.
 - A page of a quest starts without its outcomes. Mark whatever tells how it can end as `secret`, so that it waits for the button. Every other page keeps the same to itself with `behind` from [`links.ts`](../../../site/src/lib/full/links.ts), which puts it behind a press within the sentence. A tick at "Done" opens nothing.
@@ -64,7 +68,7 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 
 - [`stage.ts`](../../../site/src/lib/map/stage.ts) carries every map. Give a new one a file beside [`spots.ts`](../../../site/src/lib/map/spots.ts). Draw ground, lines and marks as layers, and only links, buttons and names as HTML.
 - Position everything in game units. Never paint over or invent terrain.
-- Names, marks and lines never cover each other. At rest a map names only the settlements.
+- Names, marks and lines never cover each other, and the edge of a map cuts no name. A name at a mark takes its place from `placeAbove`, and one under the mouse from `MapTip`. At rest a map names only the settlements.
 - On a page with text, one finger or a plain wheel over the map scrolls the page. [`gestures.ts`](../../../site/src/lib/map/gestures.ts) does that, so deck.gl's own controller stays off.
 - Keep deck.gl on 9.3. Version 9.4 crashed the graphics process of Steam's overlay browser on Windows, where players read this site. Try a newer one there first.
 - A legend says only what the marks and lines mean.

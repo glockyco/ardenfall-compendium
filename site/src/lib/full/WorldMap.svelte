@@ -17,6 +17,8 @@
   import MapPanel from "./MapPanel.svelte";
   import MapText from "./MapText.svelte";
   import MapSearch from "./MapSearch.svelte";
+  import { tieMap } from "./maptie.svelte.ts";
+  import MapTip from "./MapTip.svelte";
   import { addressOf, askedFor, readAddress, type Wish } from "./mapaddress.ts";
   import type { Look } from "./photos.ts";
   import { isAllUnsure, sceneOf } from "./mapscene.ts";
@@ -500,12 +502,26 @@
     if (!isNear || isAsked) world?.reach(mark, part, jumps);
   }
 
-  /** Chooses a row of the panel. The row goes, so the focus moves to what comes in its place. */
+  /**
+   * Chooses a row of the panel. The row goes, so the focus moves to what comes in its place. What a press on the map
+   * couldn't tell apart stays together, and the map doesn't move for it.
+   */
   async function pick(mark: Mark) {
     newWish();
-    await choose(mark);
+    if (selected && beside.includes(mark)) {
+      const all = beside;
+      select(mark);
+      beside = all;
+      write();
+      await tick();
+    } else await choose(mark);
     details?.focus();
   }
+  const tie = tieMap({
+    rows: () => marks.concat(found?.marks ?? []),
+    onShow: (mark) => void pick(mark),
+  });
+  $effect(() => world?.point(tie.pointed.flatMap((id) => tie.find(id) ?? []).map(worldMark)));
   /** Shows what the reader has looked for, and takes the focus out of the search. */
   async function search(wish: Wish) {
     await arrival;
@@ -852,10 +868,11 @@
           rooms,
           onSelect: press,
           onStack: () => climb(floors.indexOf(nextFloor(lifted, floors))),
-          onPoint(id, at, heap) {
-            const mark = reachable.find((other) => other.id === id);
+          onPoint(own, at, heap) {
+            const mark = reachable.find(({ id }) => id === own?.id);
             const name = heap ?? (mark === selected ? undefined : mark?.row.name);
             pointed = name ? { name, at } : undefined;
+            tie.point(own ? (own.heap ?? [own]).map(({ id }) => id) : []);
           },
           onMove(next) {
             moment = next;
@@ -985,11 +1002,7 @@
       {/if}
     {/if}
 
-    {#if pointed}
-      <p class="tip" style:left="{pointed.at.x}px" style:top="{pointed.at.y}px">
-        {pointed.name}
-      </p>
-    {/if}
+    {#if pointed}<MapTip {...pointed} />{/if}
 
     {#if arrow && selected && world}
       <MapArrow
@@ -1016,17 +1029,6 @@
       {ways}
       {near}
       {far}
-      onChoose={(mark) => void pick(mark)}
-      onPoint={(mark) => world?.point(mark && worldMark(mark))}
-      onBeside={async (mark) => {
-        const all = beside;
-        newWish();
-        select(mark);
-        beside = all;
-        write();
-        await tick();
-        details?.focus();
-      }}
       onFollow={(lead) => void follow(lead)}
       onWay={(id) => (ways = ways.includes(id) ? ways.filter((way) => way !== id) : [...ways, id])}
       onBack={() => void back()}
@@ -1120,17 +1122,6 @@
   .world :global(.controls) {
     top: var(--buttons-top);
   }
-  .tip {
-    position: absolute;
-    z-index: 2;
-    margin: 0;
-    padding: 0.125rem var(--space-2) var(--space-0);
-    background: var(--ground-deep);
-    translate: -50% calc(-100% - 1.5rem);
-    white-space: nowrap;
-    pointer-events: none;
-  }
-
   /* It continues the column of MapControls. */
   .lister {
     position: absolute;

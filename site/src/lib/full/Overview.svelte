@@ -2,11 +2,14 @@
   import { onMount } from "svelte";
   import MenuSuns from "../components/MenuSuns.svelte";
   import { endOf, heldHeadings, OVERVIEW } from "./held.svelte.ts";
+  import Icon from "./Icon.svelte";
 
   /** The parts of a long page in a drawer below the heading that is held. It opens like the drawers of the header. */
   const held = heldHeadings()!;
   const parts = $derived(held.parts());
   const drawn = $derived(parts.every(({ art }) => art));
+  const isPictured = $derived(parts.some(({ look }) => look));
+  const isNumbered = $derived(parts.some(({ number }) => number));
   let drawer: HTMLElement;
   /** Where the held heading ends, or the header while none is held. */
   let top = $state<number>();
@@ -25,12 +28,8 @@
   /** How much of a part still stands below its heading. */
   function leftOf(id: string) {
     const part = document.getElementById(id)!;
-    const heading = part.querySelector<HTMLElement>(":scope > .heading")!;
-    return (
-      part.getBoundingClientRect().bottom -
-      document.querySelector("header")!.getBoundingClientRect().bottom -
-      heading.offsetHeight
-    );
+    const heading = part.querySelector(":scope > .heading")!;
+    return part.getBoundingClientRect().bottom - heading.getBoundingClientRect().bottom;
   }
   onMount(follow);
   function opening(event: ToggleEvent) {
@@ -50,7 +49,7 @@
   bind:this={drawer}
   id={OVERVIEW}
   popover="auto"
-  aria-label={held.label}
+  aria-label="On this page"
   style:--top={top === undefined ? undefined : `${top}px`}
   onbeforetoggle={opening}
   onclick={(event) => (event.target as Element).closest("a") && drawer.hidePopover()}
@@ -58,17 +57,19 @@
   {#if drawn}
     <div class="suns">
       <MenuSuns
-        entries={parts.map(({ id, name, art }) => ({ name, href: `#${id}`, art: art! }))}
+        entries={parts.map(({ id, title, art }) => ({ name: title, href: `#${id}`, art: art! }))}
         at={held.read && `#${held.read}`}
         most={[3, 4, 6, 12]}
       />
     </div>
   {:else}
     <ul>
-      {#each parts as { id, name, number } (id)}
+      {#each parts as { id, title, number, look } (id)}
         <li>
           <a href="#{id}" aria-current={id === held.read ? "true" : undefined}>
-            <span class="number">{number}</span>{name}
+            {#if isNumbered}<span class="number">{number}</span>{/if}
+            {#if look}<Icon {look} size={40} />{:else if isPictured}<span class="empty"></span>{/if}
+            {title}
           </a>
         </li>
       {/each}
@@ -105,7 +106,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 2.75rem;
+    min-height: 3rem;
     color: var(--ink);
     font: 700 var(--title-4) / 1.1 var(--display);
     text-decoration: none;
@@ -126,6 +127,10 @@
     font:
       800 1rem/1 "Alegreya Sans",
       sans-serif;
+  }
+  /* The room of a picture, so that all names stand in one line. */
+  .empty {
+    width: 60px;
   }
   .number:empty {
     background: none;

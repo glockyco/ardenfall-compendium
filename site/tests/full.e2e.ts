@@ -7,6 +7,7 @@ import { fullUrl } from "../playwright.config.ts";
 import type { ItemDocument } from "../../pipeline/src/publish/document.ts";
 import { reached } from "../src/lib/full/character/steps.ts";
 import { damageOf } from "../src/lib/full/shots.ts";
+import { pixelsNear } from "./drawn.ts";
 import { forNewcomer, newcomer } from "./newcomer.ts";
 import { everywhere, mapTest, waysOn } from "./support.ts";
 
@@ -69,15 +70,34 @@ mapTest(
     const map = page.getByRole("region", { name: "Map" });
     await map.getByRole("button", { name: "Zoom in" }).waitFor();
     const mark = page.getByRole("button", { name: "Show Quaggy End on the map" });
-    await mark.press("Enter");
-    await expect(mark).toHaveAttribute("aria-pressed", "true");
-    await mark.press("Enter");
-    await expect(mark).toHaveAttribute("aria-pressed", "false");
     // The only mark lies in the middle of the map, a bit left of the buttons.
     const frame = map.locator(".live");
     await frame.scrollIntoViewIfNeeded();
     const box = (await frame.boundingBox())!;
-    await page.mouse.click(box.x + box.width / 2 - 21, box.y + box.height / 2);
+    const spot = { x: box.width / 2 - 21, y: box.height / 2 };
+    const ring = () => pixelsNear(frame, "--beam", spot);
+    const row = page.getByRole("listitem").filter({ has: mark });
+    const ground = () => row.evaluate((node) => getComputedStyle(node, "::before").backgroundColor);
+    const plain = await ground();
+    // Pointing at one lights the other.
+    expect(await ring()).toBe(0);
+    await row.hover();
+    await expect.poll(ring).toBeGreaterThan(50);
+    await page.mouse.move(box.x + 30, box.y + 30);
+    await expect.poll(ring).toBe(0);
+    await expect.poll(ground).toBe(plain);
+    await page.mouse.move(box.x + spot.x, box.y + spot.y);
+    await expect.poll(ground).not.toBe(plain);
+    await page.mouse.move(box.x + 30, box.y + 30);
+    await page.keyboard.press("Tab");
+    await mark.focus();
+    await expect.poll(ring).toBeGreaterThan(50);
+
+    await mark.press("Enter");
+    await expect(mark).toHaveAttribute("aria-pressed", "true");
+    await mark.press("Enter");
+    await expect(mark).toHaveAttribute("aria-pressed", "false");
+    await page.mouse.click(box.x + spot.x, box.y + spot.y);
     await expect(mark).toHaveAttribute("aria-pressed", "true");
     await expect(mark).toBeFocused();
   },

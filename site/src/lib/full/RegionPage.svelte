@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from "svelte";
   import type { PageData } from "../../routes/(full)/places/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
   import Doubt from "./Doubt.svelte";
@@ -8,7 +7,7 @@
   import { useDone } from "./done.svelte.ts";
   import KindIcon from "./KindIcon.svelte";
   import ListRow from "./ListRow.svelte";
-  import { toMap } from "./mapover.ts";
+  import { tieMap } from "./maptie.svelte.ts";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
@@ -18,9 +17,7 @@
   import type { PlaceRow } from "./rows.ts";
   import Rows from "./Rows.svelte";
   import Scene from "./Scene.svelte";
-  import Show from "./Show.svelte";
   import Title from "./Title.svelte";
-  import { toRow } from "./torow.ts";
 
   type Data = NonNullable<PageData["listed"]> & { region: null; around: NonNullable<PageData["around"]> }; // prettier-ignore
   /** A region with everything that lies at its places: first what there is to do, and then who and what is there. */
@@ -39,24 +36,7 @@
     ...beasts,
     ...data.rest.flatMap(({ rows }) => rows),
   ]);
-  let map = $state<PlaceMap>();
-  let chosen = $state.raw<(typeof all)[number]>();
-  /** The map needs scripts, and so do the buttons that move it. */
-  let ready = $state(false);
-  let isLost = $state(false);
-  onMount(() => (ready = true));
-  async function show(id: string) {
-    const item = all.find((each) => each.id === id)!;
-    chosen = chosen === item ? undefined : item;
-    if (!chosen) return;
-    await toMap();
-    map?.go(chosen as (typeof marked)[number]);
-  }
-  const onShow = $derived(ready && !isLost ? show : undefined);
-  function pick(id: string | undefined) {
-    chosen = all.find((item) => item.id === id);
-    void toRow(chosen?.id);
-  }
+  tieMap({ rows: () => all });
   const parts = $derived(
     [
       quests.length > 0 && { id: "quests", title: "Quests" },
@@ -93,40 +73,32 @@
 {/snippet}
 {#snippet regionMap()}
   <PlaceMap
-    bind:this={map}
-    bind:isLost
-    rows={marked as never}
+    rows={marked}
     centre={undefined}
     name={data.name}
-    chosen={chosen as never}
     names={data.names}
     whole="Show the whole region"
     worldMap={data.worldMap}
-    onPick={pick}
   />
 {/snippet}
 {#snippet rows(some: readonly PlaceRow[])}
   <Rows>
-    {#each some as { id, name, href, look, lines, value, kind, spots } (id)}
-      {#snippet mark()}
-        {#if onShow && spots.length > 0}
-          <Show {kind} {name} isChosen={id === chosen?.id} onShow={() => onShow(id)} />
-        {:else}<KindIcon id={kind} />{/if}
-      {/snippet}
-      <ListRow {id} {name} {href} {look} {lines} {value} {mark} isChosen={id === chosen?.id} />
+    {#each some as { id, name, href, look, lines, value, kind } (id)}
+      {#snippet mark()}<KindIcon id={kind} />{/snippet}
+      <ListRow {id} {name} {href} {look} {lines} {value} {mark} />
     {/each}
   </Rows>
 {/snippet}
 {#snippet places()}
   <Part id="places" title="Places">
-    <Cards items={outside} chosen={chosen?.id} {onShow} />
+    <Cards items={outside} />
   </Part>
 {/snippet}
 {#snippet below()}
   {#if quests.length > 0}{@render places()}{/if}
   {#if inside.length > 0}
     <Part id="dungeons" title="Dungeons and interiors">
-      <Cards items={inside} chosen={chosen?.id} {onShow} />
+      <Cards items={inside} />
     </Part>
   {/if}
   {#if helpers.length > 0}
@@ -141,7 +113,7 @@
     </Part>
   {/if}
   {#if data.rest.length > 0}
-    <Rest id="more" title="Outside these places" parts={data.rest} chosen={chosen?.id} {onShow} />
+    <Rest id="more" title="Outside these places" parts={data.rest} />
   {/if}
 {/snippet}
 
@@ -150,7 +122,6 @@
   above={data.opening.length > 0 || data.unconfirmed ? above : undefined}
   map={regionMap}
   label="Map of {data.name}"
-  chosen={chosen && { id: chosen.id, name: chosen.name }}
   isMapKept
   {below}
 >
@@ -158,13 +129,7 @@
     <Part id="quests" title="Quests">
       {#if count > 0}<p class="count">{count} of {quests.length} done</p>{/if}
       <ul>
-        {#each quests as quest (quest.id)}
-          <QuestRow
-            {quest}
-            isChosen={quest.id === chosen?.id}
-            onShow={onShow && (() => onShow(quest.id))}
-          />
-        {/each}
+        {#each quests as quest (quest.id)}<QuestRow {quest} />{/each}
       </ul>
     </Part>
   {:else}{@render places()}{/if}

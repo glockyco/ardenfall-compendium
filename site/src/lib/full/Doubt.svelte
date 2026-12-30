@@ -22,6 +22,9 @@
   }
   .sign {
     position: relative;
+    /* Its middle on that of the capitals. By itself it would be that of the small letters. */
+    top: calc((1ex - 1cap) / 2);
+    vertical-align: middle;
     display: inline-grid;
     place-items: center;
     width: 1.25rem;

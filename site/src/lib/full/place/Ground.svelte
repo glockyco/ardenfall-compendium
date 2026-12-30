@@ -31,7 +31,7 @@
     <Opening pieces={data.intro} />
     <Facts facts={data.facts} isWide />
   {/snippet}
-  {#snippet beside(shows)}
+  {#snippet beside()}
     {#each data.beside as { id, title, rows, picture } (id)}
       <Part {id} {title}>
         {#if picture}
@@ -45,17 +45,17 @@
             loading="lazy"
           />
         {/if}
-        <SpotRows {rows} {shows} />
+        <SpotRows {rows} />
       </Part>
     {/each}
   {/snippet}
-  {#snippet below(shows)}
+  {#snippet below()}
     {#each data.across as { id, title, rows } (id)}
-      <Part {id} {title}><SpotRows {rows} {shows} /></Part>
+      <Part {id} {title}><SpotRows {rows} /></Part>
     {/each}
     {#if data.beasts.length > 0}
       <Part id="creatures" title="Creatures">
-        <Cards items={data.beasts as PlaceCard[]} chosen={shows.chosen} onShow={shows.onShow} />
+        <Cards items={data.beasts as PlaceCard[]} />
       </Part>
     {/if}
     {#if data.near.length > 0}

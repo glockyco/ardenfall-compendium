@@ -1,24 +1,28 @@
 <script lang="ts">
   import { useDone } from "./done.svelte.ts";
   import Icon from "./Icon.svelte";
+  import { mapTie } from "./maptie.svelte.ts";
   import Pieces from "./Pieces.svelte";
   import type { QuestEntry } from "./questlist.server.ts";
   import Show from "./Show.svelte";
   import Tick from "./Tick.svelte";
 
-  interface Props {
-    quest: QuestEntry;
-    isChosen?: boolean;
-    /** Shows where it starts on the map beside the list. */
-    onShow?: (() => void) | undefined;
-  }
   /** One quest with whoever starts it, what it asks for, what it brings and how it goes together with others. */
-  const { quest, isChosen = false, onShow }: Props = $props();
+  const { quest }: { quest: QuestEntry } = $props();
   const { id, name, href, giver, where, ask, notes, loss, follows, pay, things } = $derived(quest);
   const done = useDone();
+  const tie = mapTie();
 </script>
 
-<li {id} class:follows class:chosen={isChosen} class:done={done.has(id)}>
+<li
+  {id}
+  class:follows
+  class:chosen={tie?.chosen === id}
+  class:pointed={tie?.isPointed([id])}
+  class:placed={tie?.has(id)}
+  class:done={done.has(id)}
+  {@attach tie?.on([id])}
+>
   <a class="face" {href} tabindex="-1" aria-hidden="true" data-no-card>
     {#if giver?.picture}
       <img
@@ -34,13 +38,8 @@
   <div class="text">
     <h3><a {href} data-no-card>{name}</a></h3>
     <p class="who">
-      {#if onShow}<Show kind="quests" {name} {isChosen} {onShow} />{/if}
-      <span>
-        {#if giver}{#if giver.href}<a href={giver.href}>
-              {giver.name}
-            </a>{:else}{giver.name}{/if}{/if}
-        <Pieces pieces={where} />
-      </span>
+      {#if giver}{#if giver.href}<a href={giver.href}>{giver.name}</a>{:else}{giver.name}{/if}{/if}
+      <Pieces pieces={where} />
     </p>
     <p class="ask">{ask}</p>
     {#each notes as pieces, at (at)}<p class="note"><Pieces {pieces} /></p>{/each}
@@ -54,7 +53,7 @@
       </a>
     {/each}
   </div>
-  <div class="tick"><Tick quest={id} {name} /></div>
+  <div class="acts"><Tick quest={id} {name} /><Show {id} {name} /></div>
 </li>
 
 <style>
@@ -77,8 +76,16 @@
     z-index: -1;
     clip-path: var(--chipped);
   }
+  .pointed::before {
+    background: var(--panel);
+  }
   .chosen::before {
     background: var(--lit);
+  }
+  @media (hover: hover) {
+    .placed {
+      cursor: pointer;
+    }
   }
   /* What follows a quest hangs from it by a line. */
   .follows {
@@ -123,15 +130,9 @@
     color: var(--beam);
   }
   .who {
-    display: flex;
-    align-items: center;
     margin-top: var(--space-1);
     color: var(--ink-soft);
     font-size: var(--text-small);
-  }
-  .who :global(button) {
-    flex: none;
-    margin-right: var(--space-0);
   }
   .ask {
     margin-top: var(--space-1);
@@ -160,7 +161,10 @@
     max-width: 8rem;
     font-size: var(--text-small);
   }
-  .tick {
+  /* What a reader can do with the quest: tick it, and see where it starts. */
+  .acts {
+    display: grid;
+    gap: var(--space-0);
     justify-self: end;
     margin-top: -0.5rem;
   }
@@ -187,11 +191,11 @@
       width: 0.5rem;
       height: 2.5rem;
     }
-    .tick {
-      grid-area: 1 / 3;
+    .acts {
+      grid-area: 1 / 3 / span 2;
     }
     .gain {
-      grid-column: 2 / -1;
+      grid-column: 2;
       display: flex;
       flex-wrap: wrap;
       gap: 0 var(--space-3);
@@ -200,6 +204,7 @@
     .thing {
       display: flex;
       align-items: center;
+      text-align: left;
       gap: var(--space-1);
       max-width: none;
     }

@@ -1,14 +1,12 @@
 <script lang="ts">
-  import { onMount } from "svelte";
   import type { PageData } from "../../routes/(full)/places/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
   import { watchFolds } from "./folds.svelte.ts";
-  import { toMap } from "./mapover.ts";
-  import { toRow } from "./torow.ts";
   import Groups from "./Groups.svelte";
   import { linked, textOf } from "./links.ts";
+  import { tieMap } from "./maptie.svelte.ts";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
@@ -58,25 +56,7 @@
     ...(data.rest.length > 0 ? [{ id: "more", title: everything }] : []),
   ]);
   const hasMap = $derived(Boolean(data.worldMap ?? data.insides[0]));
-  let map = $state<PlaceMap>();
-  let chosen = $state.raw<(typeof all)[number]>();
-  /** The map needs scripts, and so do the buttons that move it. */
-  let ready = $state(false);
-  let isLost = $state(false);
-  onMount(() => (ready = true));
-
-  async function show(id: string) {
-    const item = all.find((each) => each.id === id)!;
-    chosen = chosen === item ? undefined : item;
-    if (!chosen) return;
-    await toMap();
-    map?.go(item);
-  }
-  const onShow = $derived(ready && hasMap && !isLost ? show : undefined);
-  function pick(id: string | undefined) {
-    chosen = all.find((item) => item.id === id);
-    void toRow(chosen?.id);
-  }
+  tieMap({ rows: () => all });
 </script>
 
 <Head
@@ -112,23 +92,19 @@
 {#snippet lists(some: typeof data.lists)}
   {#each some as { id, title: name, rows } (id)}
     <Part {id} title={name}>
-      <RowList {rows} chosen={chosen?.id} {onShow} />
+      <RowList {rows} />
     </Part>
   {/each}
 {/snippet}
 {#snippet placeMap()}
   <PlaceMap
-    bind:this={map}
-    bind:isLost
     rows={marked}
     first={marked.filter(({ id }) => !id.startsWith("near-"))}
     {centre}
     name={data.name}
-    {chosen}
     names={data.names}
     worldMap={data.worldMap}
     insides={data.insides}
-    onPick={pick}
   />
 {/snippet}
 
@@ -141,14 +117,14 @@
 {/snippet}
 {#snippet below()}
   {@render lists(data.below)}
-  {#if data.groups.length > 0}<Groups groups={data.groups} chosen={chosen?.id} />{/if}
+  {#if data.groups.length > 0}<Groups groups={data.groups} />{/if}
   {#if data.near.length > 0}
     <Part id="near" title="Nearby">
-      <Cards items={data.near} chosen={chosen?.id} {onShow} />
+      <Cards items={data.near} />
     </Part>
   {/if}
   {#if data.rest.length > 0}
-    <Rest id="more" title={everything} parts={data.rest} chosen={chosen?.id} {onShow} />
+    <Rest id="more" title={everything} parts={data.rest} />
   {/if}
 {/snippet}
 
@@ -160,7 +136,6 @@
   map={hasMap ? placeMap : undefined}
   isMapMain
   label="Map of {data.name}"
-  {chosen}
   below={data.below.length + data.groups.length + data.near.length + data.rest.length > 0
     ? below
     : undefined}
@@ -168,12 +143,12 @@
   {@render lists(data.lists)}
   {#each data.beside as { id, title: name, cards } (id)}
     <Part {id} title={name}>
-      <RowList rows={cards.map(rowOfCard)} chosen={chosen?.id} {onShow} />
+      <RowList rows={cards.map(rowOfCard)} />
     </Part>
   {/each}
   {#if data.tiles.length > 0}
     <Part id="places" title="Places">
-      <Cards items={data.tiles} chosen={chosen?.id} {onShow} />
+      <Cards items={data.tiles} />
     </Part>
   {/if}
 </Page>

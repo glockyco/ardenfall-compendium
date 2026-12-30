@@ -113,7 +113,7 @@
 </script>
 
 {#if rows.length > 12}
-  <Filters label="Filter {label}" {unfolded} isReady={ready}>
+  <Filters label="Filter {label}" bind:unfolded isReady={ready}>
     <label class="typed">
       <span>Name or effect</span>
       <input type="search" bind:value={typed} autocomplete="off" spellcheck="false" />
