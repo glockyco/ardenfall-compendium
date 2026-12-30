@@ -146,6 +146,6 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-4);
-    margin-top: var(--space-3);
+    margin-block: var(--space-3) var(--space-1);
   }
 </style>

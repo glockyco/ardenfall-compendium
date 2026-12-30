@@ -94,12 +94,6 @@
   select {
     flex: 1;
     min-width: 0;
-    min-height: 2.75rem;
-    padding: var(--space-0) var(--space-2);
-    border: 1px solid var(--line-control);
-    border-radius: 2px;
-    background: var(--ground-deep);
-    color: var(--ink);
   }
   @media (max-width: 40rem) {
     .menu {

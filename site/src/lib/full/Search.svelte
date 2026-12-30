@@ -348,10 +348,6 @@
     min-width: 0;
     min-height: 3.25rem;
     padding: var(--space-0) var(--space-3);
-    border: 1px solid var(--line-control);
-    border-radius: 2px;
-    background: var(--ground-deep);
-    color: var(--ink);
     font: var(--font-text);
   }
   /* The field nearly always has the focus, so its frame itself shows it. */

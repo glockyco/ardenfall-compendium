@@ -242,12 +242,7 @@
   }
   input {
     width: 100%;
-    height: 2.75rem;
-    padding: 0 var(--space-2) 0 var(--space-5);
-    border: 1px solid var(--line-control);
-    border-radius: 0;
-    background: var(--ground-deep);
-    color: var(--ink);
+    padding-left: var(--space-5);
     font: var(--font-small);
   }
   input::placeholder {

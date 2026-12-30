@@ -95,12 +95,4 @@
     color: var(--ink-soft);
     font: var(--font-small);
   }
-  select {
-    min-height: 2.75rem;
-    padding: var(--space-0) var(--space-2);
-    border: 1px solid var(--line-control);
-    border-radius: 2px;
-    background: var(--ground-deep);
-    color: var(--ink);
-  }
 </style>

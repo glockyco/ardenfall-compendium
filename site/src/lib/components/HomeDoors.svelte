@@ -19,7 +19,11 @@
 <style>
   ul {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Three to a line, and two where the longest name would not fit into a third. */
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(max(8.5rem, (100% - 2 * var(--space-2)) / 3.001), 1fr)
+    );
     gap: var(--space-2);
   }
   li {
