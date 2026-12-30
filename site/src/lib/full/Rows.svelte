@@ -13,7 +13,7 @@
     display: flow-root;
   }
   ul {
-    margin-block: calc(-1 * var(--space-0)) calc(-1 * var(--space-2));
+    margin-block: calc(-1 * var(--space-0));
     display: grid;
     grid-template-columns: repeat(var(--columns, 1), minmax(0, 1fr));
     column-gap: var(--space-5);

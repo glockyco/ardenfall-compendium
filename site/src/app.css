@@ -241,6 +241,15 @@ input,
 select {
   font: inherit;
 }
+/* Every field has a thin frame and straight corners. */
+:where(select, input:not([type="range"], [type="checkbox"], [type="radio"])) {
+  min-height: 2.75rem;
+  padding: var(--space-0) var(--space-2);
+  border: 1px solid var(--line-control);
+  border-radius: 0;
+  background: var(--ground-deep);
+  color: var(--ink);
+}
 
 h1,
 h2,
@@ -312,6 +321,9 @@ a:hover {
 .when {
   color: var(--ink-soft);
   font: var(--font-label);
+}
+.when:not(:first-child) {
+  margin-top: var(--space-3);
 }
 
 /* What works only with scripts keeps its room until they run. Without any it isn't there. */
@@ -463,6 +475,10 @@ a:hover {
 .opens[aria-expanded="true"]::after {
   rotate: 225deg;
   translate: 0 0.15rem;
+}
+
+.link.opens::after {
+  margin: 0 var(--space-0) 0 var(--space-1);
 }
 
 /* Every fold opens and closes alike. */

@@ -10,7 +10,7 @@
 
 <ul>
   {#each steps as { name, range, good, people, texts } (name)}
-    <li style:--good="{good}%">
+    <li class="flow" style:--good="{good}%">
       <h3>{name} <small>{range}</small></h3>
       {#if people.length > 0}
         <Rows>

@@ -27,9 +27,6 @@
     position: relative;
     min-height: 0;
   }
-  button::after {
-    margin: 0 var(--space-0) 0 var(--space-1);
-  }
   button::before {
     content: "";
     position: absolute;

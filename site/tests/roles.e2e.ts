@@ -44,7 +44,7 @@ for (const path of sample())
       await unfold(page);
       expect.soft(await page.evaluate(looksOff), `at ${width} px`).toEqual([]);
       const spaces = await page.evaluate(headingSpaces);
-      expect.soft(spaces.filter(({ space }) => space < 16 || space > 44), `below headings at ${width} px`).toEqual([]); // prettier-ignore
+      expect.soft(spaces.filter(({ above = 60, below = 28 }) => above < 48 || above > 92 || below < 20 || below > 44), `around headings at ${width} px`).toEqual([]); // prettier-ignore
       expect.soft(await page.evaluate(cutRings), `at ${width} px`).toEqual([]);
     }
   });

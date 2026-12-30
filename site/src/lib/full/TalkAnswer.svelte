@@ -48,7 +48,9 @@
 {/each}
 
 <style>
-  .case + .case,
+  .case + .case {
+    margin-top: var(--space-2);
+  }
   .when:first-child:not(:only-child) {
     margin-top: var(--space-1);
   }

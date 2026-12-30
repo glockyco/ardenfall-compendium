@@ -11,6 +11,7 @@ import type { Thing } from "../../pipeline/src/publish/things.ts";
 import { type Inside, type MarkRow, slug } from "../src/lib/full/marks.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { isWithout, tipAt, tipIn, type Tips } from "../src/lib/full/tips.ts";
+import { mixedDesigns } from "./designs.ts";
 import { pairs } from "./pairs.ts";
 import { releaseOf } from "./release.ts";
 import { disagreements, dropsOf, senseless } from "./sense.ts";
@@ -174,6 +175,7 @@ export async function compare(build: string, documents: string): Promise<string[
   for (const [path, html] of pages) for (const fault of senseless(path, html)) found.push(`${path} ${fault}`); // prettier-ignore
   for (const [path, html] of pages) found.push(...withoutTip(path, html, data));
   found.push(...disagreements([...pages].flatMap(([path, html]) => dropsOf(path, html))));
+  found.push(...mixedDesigns(pages));
   found.push(...(await oneWay(files, async (path) => pages.get(path)!, documents)));
   // The full game gets this list with its next export.
   if (releaseOf(documents).game === "demo") {

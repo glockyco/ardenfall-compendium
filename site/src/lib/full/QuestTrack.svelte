@@ -445,6 +445,8 @@
     display: none;
   }
   .row > img {
+    /* The filled sign of a chosen step reaches farther than its letters at rest. */
+    margin-left: var(--space-2);
     width: 12.5rem;
     height: auto;
     aspect-ratio: 3 / 2;
@@ -463,7 +465,7 @@
   }
   .name > :global(button) {
     flex: none;
-    margin: -0.375rem 0;
+    margin: -0.25rem 0 -0.5rem;
   }
   .row p {
     margin-top: var(--space-1);
@@ -618,7 +620,7 @@
       grid-area: auto;
     }
     .row > img {
-      margin-top: var(--space-3);
+      margin: var(--space-3) 0 0;
       width: 100%;
       aspect-ratio: 2 / 1;
     }
