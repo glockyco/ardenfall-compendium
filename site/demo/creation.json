@@ -549,6 +549,7 @@
   "races": [
     {
       "name": "Karu Elf",
+      "called": [],
       "address": "karu-elf",
       "description": "Karu Elves are native to Aruden, and are quite agile and stealthy.",
       "skills": [
@@ -573,6 +574,9 @@
     },
     {
       "name": "Nayyar Elf",
+      "called": [
+        "Sand Elf"
+      ],
       "address": "nayyar-elf",
       "description": "Nayyar are native to the eastern lands of Kabahlan, and are adept at many forms of magic.",
       "skills": [
@@ -597,6 +601,7 @@
     },
     {
       "name": "Obsidian Dwarf",
+      "called": [],
       "address": "obsidian-dwarf",
       "description": "Obsidian Dwarves are native to the far west lands of Mekuatl. They are known to be incredibly strong.",
       "skills": [
@@ -623,6 +628,8 @@
   "levelPoints": [
     {
       "isAttribute": false,
+      "first": 2,
+      "each": 1,
       "points": 10,
       "most": {
         "skill": 5,

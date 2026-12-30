@@ -23,7 +23,7 @@ You get 250 Diyuul, 250 XP, +100 reputation with Arakasha Otsoboro and -30 with 
 - You can't enter the Beacon Room anymore. <!-- page: You can't get into the Beacon Room in Sazziad Lighthouse anymore. -->
 - Sagyo now also sells weapons with Gunozabyu's Blessings, and his prices fall by 20% once you have talked to him again after the quest. <!-- page: Metalsmith Sagyo's prices fall by 20% once you've talked to him again. --> <!-- page: From then on Metalsmith Sagyo also sells Dagger of Gunozabyu's Blessings -->
 - Yoichi's prices rise by about 10%, and by another 20% once you've talked to him. <!-- page: The prices of Yoichi Shuncho and Fujimaru Moramoa rise by about 10%. --> <!-- page: Yoichi Shuncho's prices rise by another 20% once you've talked to him. -->
-- You can start "Between The Lines", and as a Sand Elf also "Plates Left Bare". <!-- page: Between The Lines --> <!-- page: After this quest, if you are a Sand Elf -->
+- You can start "Between The Lines", and as a Nayyar Elf (Sand Elf) also "Plates Left Bare". <!-- page: Between The Lines --> <!-- page: After this quest, if you are a Nayyar Elf (Sand Elf) -->
 
 ## Way
 
@@ -42,3 +42,7 @@ You get 250 Diyuul, 250 XP, +100 reputation with Arakasha Otsoboro and -30 with 
 - **You already have the crystal:** show it to Sagyo when he tells you the plan, and skip steps 3 and 4. <!-- talk 7629 #37: This simplifies things greatly -->
 - **You already repaired the Beacon for Khosh:** you can't start this quest anymore. <!-- talk 7629 #0: not questState Beneath the Beacon's Glow is succeeded -->
 - **Sagyo is dead:** you can't start or complete the quest anymore. <!-- quest: needs Metalsmith Sagyo BeforeQuest, DuringQuest -->
+
+## Roles
+
+- **people/metalsmith-sagyo:** Once you've agreed to help him, he waits at Sari Outlook by day and by night until the quest is over. <!-- talk 7629 #122: triggerQuestEvent Dying Light event 0 --> <!-- talk 7629 #126: triggerQuestEvent Dying Light event 6 --> <!-- D: rules of the quest, both events bring him to -17, 51, -1094, and events 5 and 7 take him from there -->

@@ -2,6 +2,7 @@ import type { Action, Check, Graph, Reply } from "../../../contract/generated/sn
 import type { CastLink, Reward, RewardNeed, StatOpening } from "./document.ts";
 import { amountOf, grouped } from "./numbers.ts";
 import { paidBy } from "../rules/quest-rewards.ts";
+import { choiceOf } from "./races.ts";
 import type { Published } from "./site.ts";
 import { CheckWording, coinOf, needsOf, type Step, type Story } from "./stories.ts";
 import { type Ask, askOf, type DemandSet, textOf, together as allOf, wordsOf } from "./asks.ts";
@@ -135,7 +136,10 @@ export function rewardsOf(site: Published): Rewards {
       return { text: words, stats: [{ words, stat: stat.id }] };
     }
     const isRace = !creation.traitChoices.some(({ id }) => shownText(rows.trait.get(id)?.name ?? null) === choice); // prettier-ignore
-    return { text: isRace ? `${withArticle(choice)} character` : `the ${choice} trait`, stats: [] };
+    return {
+      text: isRace ? `${withArticle(choiceOf(loaded, choice))} character` : `the ${choice} trait`,
+      stats: [],
+    };
   };
   /** Each attribute and each skill stands alone, because another one that does as well is news on its page. */
   const statsIn = ({ ways }: Ask): Choice[] =>

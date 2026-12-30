@@ -36,7 +36,9 @@
       Boolean,
     );
     const rest = all.length - WAYS;
-    return [...all.slice(0, WAYS), ...(rest > 0 ? [`${rest} more`] : [])].join(", ");
+    const told = [...all.slice(0, WAYS), ...(rest > 0 ? [`${rest} more`] : [])];
+    // Some are sentences, and no comma follows a full stop.
+    return told.join(told.some((way) => way.endsWith(".")) ? " " : ", ");
   }
   const places = $derived([
     ...Map.groupBy(rows.slice(0, most), ([first]) => (isByPlace ? "" : placeOf(first!))),

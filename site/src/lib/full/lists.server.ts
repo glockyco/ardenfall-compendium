@@ -1,7 +1,7 @@
 import type { Facts, ItemDocument, Version } from "../../../../pipeline/src/publish/document.ts";
 import { character, isDemo } from "#lib/build.ts";
 import type { GrownText, Scale } from "../../../../pipeline/src/rules/scaling.ts";
-import { damageOf } from "./shots.ts";
+import { damageOf, strengthsOf } from "./shots.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import { atPlace } from "../../../../pipeline/src/publish/at-place.ts";
 import { scaleIn } from "./character/steps.ts";
@@ -73,6 +73,7 @@ const growing = (
 ): ColumnOf => ({
   id,
   label,
+  isStrength: true,
   cell: ({ version: { facts } }) => {
     const number = of(facts);
     return { grows: number ? { number, scale: by(facts), isAdded: facts.addsToBow } : null };
@@ -268,7 +269,7 @@ const effectsOf = ({ facts: { effects } }: Version): GrownText[] =>
   });
 
 /** Such as `Lesser` and `Supreme`, because a guide asks for one of them by name. Nothing where the others have names of their own. */
-function strengthsOf(others: readonly Version[]): string[] {
+function gradesOf(others: readonly Version[]): string[] {
   const known = others.filter(({ sources }) => confirmed(sources).length > 0);
   const isStrength = ({ label, name }: Version) => label !== null && label !== name && name.includes(label); // prettier-ignore
   return known.every(isStrength) ? known.map(({ label }) => label!) : [];
@@ -290,8 +291,9 @@ function rowOf(entry: Entry, plan: Plan): Row {
     names: plan.names?.(entry) ?? [],
     effects: plan.hasEffects === false ? [] : effectsOf(version),
     cells: plan.columns.map((column) => column.cell(entry)),
+    strengths: strengthsOf(version.facts),
     source: sources.length > 0 ? wayBy(sources) : null,
-    more: leftOut(version, others, { names: strengthsOf(others) }),
+    more: leftOut(version, others, { names: gradesOf(others) }),
     rank: rankOf(sources),
     unconfirmed: sources.length > 0 ? null : (version.unconfirmed ?? version.withoutSource),
     picks: {

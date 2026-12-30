@@ -24,6 +24,7 @@ describe("the first sentence of a person", () => {
   const ann = { name: "Ann", places: [lives("Westford")] };
   const nothing: Services = {
     wares: [],
+    shops: [],
     limit: null,
     skills: [],
     services: [],
@@ -102,6 +103,7 @@ describe("the first sentence of a person", () => {
 describe("what the first sentence of a person promises", () => {
   const nothing: Services = {
     wares: [],
+    shops: [],
     limit: null,
     skills: [],
     services: [],
@@ -162,6 +164,7 @@ describe("what the first sentence of a person promises", () => {
 describe("what an opening knows about itself", () => {
   const nothing: Services = {
     wares: [],
+    shops: [],
     limit: null,
     skills: [],
     services: [],

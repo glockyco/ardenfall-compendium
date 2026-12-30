@@ -16,6 +16,7 @@ import { marksIn } from "./gate.ts";
 import { amountOf, grouped } from "./numbers.ts";
 import { listed, shownText, unique } from "./text.ts";
 import { type Ask, askOf, type Demand, type DemandSet, textOf, together } from "./asks.ts";
+import { choiceOf } from "./races.ts";
 import type { World } from "./world.ts";
 
 /** Who or what a conversation is held with, and where. */
@@ -345,7 +346,8 @@ export class CheckWording {
         const words = [...new Set(names)].map((name) =>
           AGE_OR_SEX.has(name) ? name.toLowerCase() : name,
         );
-        const who = check.comparison === "containsAll" ? words.join(" ") : listed(words, "or");
+        const chosen = words.map((word) => choiceOf(this.loaded, word));
+        const who = check.comparison === "containsAll" ? chosen.join(" ") : listed(chosen, "or");
         const article = /^[aeiou]/i.test(who) ? "an" : "a";
         if (words.length === 0) return SILENT;
         // Someone who is old and a Hill Elf at once is neither of the two alone.

@@ -6,6 +6,7 @@ import type {
   CastLink,
   Condition,
   PlaceLink,
+  QuestFirst,
   QuestGiver,
   QuestLink,
   NoteFact,
@@ -17,12 +18,13 @@ import type {
 import { easiestSource, wayOf } from "./easiest.ts";
 import { doubtIn } from "./gate.ts";
 import type { PublishedItems } from "./items.ts";
-import { grouped } from "./numbers.ts";
+import { oneOf } from "./numbers.ts";
 import type { PublishedPlaces } from "./places.ts";
 import { type Move, NO_GRAPH, type QuestScene, QuestWays, type Way } from "./quest-ways.ts";
 import { CheckWording, coinOf, type Step, stepsOf } from "./stories.ts";
 import { capitalized, listed, said, shownText, slug, unique } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
+import { choiceOf } from "./races.ts";
 import { priceChanges, type TradeChange, type Trader, tradersOf } from "./trade.ts";
 
 /** In place of a step, for what only the end of a quest brings. */
@@ -36,7 +38,7 @@ export interface QuestTie {
   readonly opens: boolean;
   /** The step of the other one from which on that is so, or its end. Null when its start is enough. */
   readonly from: string | null;
-  /** For whom, when not for everyone, such as `a Sand Elf`. */
+  /** For whom, when not for everyone, such as `a Hill Elf`. */
   readonly who: string | null;
   /** Whether it is enough to get to the step. */
   readonly isReached?: boolean;
@@ -124,9 +126,10 @@ export class QuestFacts {
     return this.items.context.world.audience === "public";
   }
 
-  coins(count: number): QuestReward {
+  /** Money, with every amount that it can be. */
+  coins(counts: readonly number[]): QuestReward {
     const { id, name } = coinOf(this.context.loaded);
-    return { text: `${grouped(count)} ${name}`, item: this.context.link(id), standing: null };
+    return { text: `${oneOf(counts)} ${name}`, item: this.context.link(id), standing: null };
   }
 
   /** What a player calls someone. */
@@ -377,7 +380,7 @@ export class QuestFacts {
     const add = (
       text: string,
       link: QuestLink | null,
-      does: "complete" | "start" | "continue" = "continue",
+      does: QuestFirst["does"],
       isForSome = false,
     ): void => {
       const about = link === null ? null : ({ kind: "first", does, isForSome } as const);
@@ -392,7 +395,8 @@ export class QuestFacts {
         if (check.kind === "race" && !holds) {
           const barred = this.#barred(quest, check, run, ways, stepWith);
           if (barred !== null) {
-            add(barred.text, barred.tie?.quest ?? null, "continue", true);
+            const isDone = barred.tie?.from === END;
+            add(barred.text, barred.tie?.quest ?? null, isDone ? "complete" : "reach", true);
             if (barred.tie !== null) tie(barred.tie);
           }
           continue;
@@ -426,6 +430,7 @@ export class QuestFacts {
               ? `It depends on how far you are in the quest ${said}.`
               : `${capitalized(doing(step, link))} first.`,
             link,
+            step === END ? "complete" : "reach",
           );
           if (step !== undefined) tie({ quest: link, opens: true, from: step, who: null });
         } else if (check.kind === "questObjective" && holds && check.value === "started") {
@@ -443,9 +448,11 @@ export class QuestFacts {
                 ? `Only during the quest ${said}, from ${step} on.`
                 : `Get to ${step} of the quest ${said} first.`,
             link,
+            title === null || isStill ? "continue" : "reach",
           );
           tie({ quest: link, opens: true, from: title ?? null, who: null, isReached: true });
-        } else if (holds && !notes.has(link.address)) add(`Only during the quest ${said}.`, link);
+        } else if (holds && !notes.has(link.address))
+          add(`Only during the quest ${said}.`, link, "continue");
       }
       const isOwn = ({ check }: Assumption) => this.otherQuest(check, quest) === undefined;
       const own = move.needs.filter(isOwn);
@@ -453,7 +460,7 @@ export class QuestFacts {
       for (const { text } of standing === undefined
         ? this.conditions(own, () => [])
         : this.#eitherStanding(run, move, standing, ways, isOwn))
-        add(text, null);
+        add(text, null, "continue");
       run = move.run;
     }
     return { notes: [...notes.values()], ties: [...ties.values()] };
@@ -488,7 +495,8 @@ export class QuestFacts {
       ...race.subjects.map(({ id }) => this.context.loaded.rows.race.get(id)?.name ?? null),
       ...race.names,
     ].flatMap((name) => shownText(name) ?? []);
-    const who = `${/^[aeiou]/i.test(names[0] ?? "") ? "an" : "a"} ${listed([...new Set(names)], "or")}`;
+    const chosen = [...new Set(names)].map((name) => choiceOf(this.context.loaded, name));
+    const who = `${/^[aeiou]/i.test(chosen[0] ?? "") ? "an" : "a"} ${listed(chosen, "or")}`;
     const open = ways
       .movesFrom(run)
       .filter(

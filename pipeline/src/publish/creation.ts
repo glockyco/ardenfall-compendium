@@ -1,6 +1,7 @@
 import type { CreationDocument, Reward } from "./document.ts";
 import { ORDER, rewardsOf } from "./rewards.ts";
-import { risesOf } from "../rules/levels.ts";
+import { risesOf, turnsOf } from "../rules/levels.ts";
+import { otherNamesOf } from "./races.ts";
 import type { Published } from "./site.ts";
 import { shownText, slug } from "./text.ts";
 
@@ -38,9 +39,10 @@ export function publishCreation(site: Published): CreationDocument {
       .toSorted((a, b) => rank(a.rewards) - rank(b.rewards) || a.name.localeCompare(b.name, "en")),
     races: snapshot.playableRaces.map((race) => {
       const name = text(race.name, `the race ${race.id}`);
-      const called = race.races.flatMap(({ id }) => shownText(rows.race.get(id)?.name ?? null) ?? []); // prettier-ignore
+      const called = otherNamesOf(site.items.context.loaded, race);
       return {
         name,
+        called,
         address: slug(name),
         description: ended(
           text(race.description, `the description of ${name}`).replace(/[{}]/g, ""),
@@ -49,12 +51,12 @@ export function publishCreation(site: Published): CreationDocument {
           stat: statOf(stat.id),
           points: value,
         })),
-        // A conversation can know the race by another name than the character creation.
-        rewards: rewards.of([...new Set([name, ...called])]),
+        rewards: rewards.of([name, ...called]),
       };
     }),
     levelPoints: snapshot.levelPoints.map(({ isAttribute, points }) => ({
       isAttribute,
+      ...turnsOf(isAttribute),
       points,
       most: isAttribute ? null : risesOf(snapshot.balance),
     })),

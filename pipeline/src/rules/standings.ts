@@ -12,6 +12,12 @@ interface Step {
   readonly from: number | null;
 }
 
+/** The best that anyone can think of a player. `CharacterRelationshipState` keeps the number there. */
+const BEST = 399;
+/** Whether a change takes even the best reputation to the worst step. Its size then says nothing more. */
+export const isRuin = (steps: readonly Pick<Step, "from">[], by: number): boolean =>
+  BEST + by < (steps[1]?.from ?? -Infinity);
+
 /** The steps of a standing in one game. */
 export interface Standings {
   /** From the worst to the best. */

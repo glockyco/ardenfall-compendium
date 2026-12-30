@@ -13,7 +13,7 @@ Gorash, the yanaki of Tillmaster Motoshi, has gone mad and broken out of his pen
   - You get: 200 Diyuul, 50 XP and +10 reputation with the Ishgana Wind Wizards and with Tillmaster Motoshi <!-- page: +10 reputation with Tillmaster Motoshi --> <!-- page: 200 Diyuul --> <!-- page: 50 XP --> <!-- page: +10 reputation with Ishgana Wind Wizards -->
 - **Gorash goes home**
   - Needs: the Survivalist trait <!-- talk 3770 #6: Survivalist trait -->
-  - You get: 300 Diyuul, 100 XP, +30 reputation with the Ishgana Wind Wizards and +50 reputation with Tillmaster Motoshi <!-- page: +50 reputation with Tillmaster Motoshi --> <!-- page: 300 Diyuul --> <!-- page: 100 XP --> <!-- page: +30 reputation -->
+  - You get: 300 Diyuul, 100 XP, +30 reputation with the Ishgana Wind Wizards and +50 reputation with Tillmaster Motoshi <!-- page: +50 reputation with Tillmaster Motoshi --> <!-- page: 300 Diyuul --> <!-- page: 200 or 300 Diyuul --> <!-- page: 100 XP --> <!-- page: 50 or 100 XP --> <!-- page: +30 reputation -->
 
 ## Way
 

@@ -2,7 +2,7 @@ import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
 import type { Habitat, PersonDocument, PlaceDocument } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
 import { byName, type Card, type CastData, type PlaceGroup, type Shelf } from "./castlist.ts";
-import { countOf, faceOf, isCutout, isGuard, isSure } from "./cast.server.ts";
+import { countOf, faceOf, habitatsShown, isCutout, isGuard, isSure } from "./cast.server.ts";
 import { levelText, levelsOf } from "./creatures.server.ts"; // prettier-ignore
 import { creatures, items, people, placeDocuments, placeTitle, titleOf } from "./documents.server.ts"; // prettier-ignore
 import type { Named, Piece } from "./links.ts";
@@ -125,12 +125,9 @@ export function sentenceFor(href: string, place: PlaceDocument): string | undefi
   return `${line}.`;
 }
 
-/** Where they are for certain, or where they may be when nobody knows. */
-function homesIn(habitats: readonly Habitat[]): PlaceDocument[] {
-  const sure = habitats.filter(isSure);
-  const shown = sure.length > 0 ? sure : habitats;
-  return [...new Set(shown.map(({ place }) => placeDocuments.get(place.address)!))];
-}
+const homesIn = (habitats: readonly Habitat[]): PlaceDocument[] => [
+  ...new Set(habitatsShown(habitats).map(({ place }) => placeDocuments.get(place.address)!)),
+];
 /** The addresses that a filter by place or by region finds them with. */
 const addressesOf = (homes: readonly PlaceDocument[]) =>
   [...new Set(homes.flatMap(({ address, region }) => [address, region?.address ?? address]))]; // prettier-ignore
@@ -227,26 +224,34 @@ export function peopleList(): CastData {
   };
 }
 
-/** The shelves go by the lowest level of a creature, which is the first number on its card. */
+/**
+ * The shelves go by the lowest level of a creature, which is the first number on its card. One that a player may never
+ * meet can have a level and a health that nobody would expect, so it stands apart.
+ */
 const bands = [
   { id: "early", title: "Starting at level 1 or 2", to: 2 },
   { id: "middle", title: "Starting at level 3 to 6", to: 6 },
   { id: "late", title: "Starting at level 7 or higher", to: Infinity },
 ];
+const DOUBTED = { id: "unconfirmed", title: "Unconfirmed" };
 
 export function creatureList(): CastData {
-  const shelves = bands.map(({ id, title }): Shelf => ({ id, title, cards: [] }));
+  const shelves = [...bands, DOUBTED].map(({ id, title }): Shelf => ({ id, title, cards: [] }));
   for (const creature of creatures.values()) {
     const picture = faceOf("creature", creature.address);
-    const at = bands.findIndex(({ to }) => levelsOf(creature).from <= to);
-    shelves[at]!.cards.push({
-      href: `/creatures/${creature.address}`,
-      name: creature.name,
-      ...(picture ? { picture, isCutout: isCutout("creature", creature.address) } : {}),
-      line: `Level ${levelText(creature)}`,
-      kinds: { [bands[at]!.id]: null },
-      places: addressesOf(homesIn(creature.places)),
-    });
+    const { unconfirmed } = creature;
+    const band = unconfirmed ? DOUBTED : bands.find(({ to }) => levelsOf(creature).from <= to)!;
+    shelves
+      .find(({ id }) => id === band.id)!
+      .cards.push({
+        href: `/creatures/${creature.address}`,
+        name: creature.name,
+        ...(picture ? { picture, isCutout: isCutout("creature", creature.address) } : {}),
+        line: `Level ${levelText(creature)}`,
+        ...(unconfirmed ? { unconfirmed } : {}),
+        kinds: { [band.id]: null },
+        places: addressesOf(homesIn(creature.places)),
+      });
   }
   const shown = shelves.filter(({ cards }) => cards.length > 0);
   for (const { cards } of shown) cards.sort(byName);

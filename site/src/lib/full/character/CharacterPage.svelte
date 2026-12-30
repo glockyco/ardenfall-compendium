@@ -36,6 +36,7 @@
   import { higherStart, together } from "./starts.ts";
   import StatSlider from "./StatSlider.svelte";
   import Traits from "./Traits.svelte";
+  import { and } from "../words.ts";
 
   const { data }: { data: PageData } = $props();
   onMount(recall);
@@ -92,6 +93,7 @@
   /** What the reader's points open already, in the form of what comes next. */
   const open = (view: View) =>
     [...Map.groupBy(view.checks.filter(({ points }) => points <= valueOf(view.stat.id)), ({ points }) => points)] // prettier-ignore
+      .toSorted(([a], [b]) => a - b)
       .map(([points, own]) => `At ${points}: ${own.map(({ thing }) => thing).join(", ")}`);
 </script>
 
@@ -119,7 +121,7 @@
       <Opening
         pieces={[
           {
-            text: "Choose your race, attributes, skills and traits here. The pages of items and spells then show the damage for your character, what merchants pay you and how much less you pay them.",
+            text: "Choose your race, attributes, skills and traits here. The pages of items and spells then show the damage for your character, what merchants pay you and how much less you pay them. The hints only name weapons and armor that you always get without a crime.",
           },
         ]}
       />
@@ -151,7 +153,12 @@
     </div>
   </dl>
   <Part id="race" title="Race">
-    <p class="lead">You can play every race as a woman or a man.</p>
+    <p class="lead">
+      You can play every race as a woman or a man.
+      {#each data.races as { name, called } (name)}
+        {#if called.length > 0}{and([name, ...called])} are names for the same race.{/if}
+      {/each}
+    </p>
     <Races
       races={data.races}
       {gains}

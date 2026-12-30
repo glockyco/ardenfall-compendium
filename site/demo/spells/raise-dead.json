@@ -8,7 +8,7 @@
     "tint": "#9f62c5ff"
   },
   "skill": "Conjuring Magic",
-  "strength": null,
+  "strength": "The duration is for a fight. Outside of fights, your creature stays 2.5 times as long. Every hit it takes shortens the time by 1 second.",
   "castings": [
     {
       "item": {

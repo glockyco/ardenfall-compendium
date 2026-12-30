@@ -1,3 +1,4 @@
+import { isDemo } from "#lib/build.ts";
 import { itemUrl } from "./itemlinks.server.ts";
 import type {
   CastLink,
@@ -200,11 +201,14 @@ export const isInSight = (quest: string, page: CastLink): boolean =>
 const isAddressInSight = (quest: string, href: string | undefined): boolean =>
   inSight.get(quest)?.has(href) ?? true;
 
-/** What the written text of a quest says of a page. Undefined when the text tells no roles. */
+/**
+ * What the written text of a quest says of a page. Undefined when it says nothing, so that the quest does. The texts of
+ * the Demo tell all roles, and there a page without one has no part.
+ */
 function roleIn({ guide }: QuestDocument, href: string): Piece[] | null | undefined {
-  if (guide === null || guide.roles.length === 0) return undefined;
-  const role = guide.roles.find(({ page }) => `/${page}` === href);
-  return role ? piecesOf(role.text) : null;
+  const role = guide?.roles.find(({ page }) => `/${page}` === href);
+  if (role) return piecesOf(role.text);
+  return isDemo && guide !== null && guide.roles.length > 0 ? null : undefined;
 }
 
 /** The quests in whose texts a page has a role, with that role. */

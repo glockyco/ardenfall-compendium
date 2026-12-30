@@ -2,8 +2,9 @@ import { isMoney, unitsOf } from "../rules/money.ts";
 import type { Action, Node, Quest, RewardSet } from "../../../contract/generated/snapshot.ts";
 import { paidBy } from "../rules/quest-rewards.ts";
 import type { QuestRun } from "../rules/quest-run.ts";
+import { isRuin } from "../rules/standings.ts";
 import type { CastLink, Link, QuestNote, QuestReward } from "./document.ts";
-import { amountOf, grouped } from "./numbers.ts";
+import { amountOf, grouped, oneOf } from "./numbers.ts";
 import { note, type QuestFacts } from "./quest-facts.ts";
 import type { StepReader, Task } from "./quest-steps.ts";
 import { type Move, NO_GRAPH, type OtherEnd, type QuestScene } from "./quest-ways.ts";
@@ -53,6 +54,11 @@ export function standingBy(
 }
 
 /** Works out what a player gains and loses by a way. */
+/** The money and the XP of one end. */
+export interface Pay {
+  readonly coins: number;
+  readonly experience: number;
+}
 export class ResultReader {
   readonly #quest: Quest;
 
@@ -197,6 +203,63 @@ export class ResultReader {
 
   gains(moves: readonly Move[]): Map<string, QuestReward> {
     const { context } = this.facts;
+    const { coins, experience, items } = this.paid(moves);
+    const standing = new Map<string, number>();
+    const rate = (name: string | null, by: number) => {
+      if (name !== null) standing.set(name, (standing.get(name) ?? 0) + by);
+    };
+    const { factions, people } = standingBy(moves, this.#quest);
+    for (const [id, by] of factions) {
+      const row = context.loaded.rows.faction.get(id);
+      rate(row?.shownToPlayer === true ? shownText(row.name) : null, by);
+    }
+    for (const [id, by] of people) rate(this.facts.nameOf(id), by);
+    const { steps } = context.loaded.rules.standings;
+    const gains: QuestReward[] = [
+      ...this.pay([{ coins, experience }]),
+      ...[...items.values()].map(({ link, count }) => ({
+        text: amountOf(link.name, count),
+        item: link,
+        standing: null,
+      })),
+      ...[...standing].flatMap(([name, by]) =>
+        by === 0
+          ? []
+          : [
+              {
+                text: isRuin(steps, by)
+                  ? `Reputation with ${name} down to ${steps[0]!.name}`
+                  : `${by > 0 ? "+" : ""}${grouped(by)} reputation with ${name}`,
+                item: null,
+                standing: { faction: name, by },
+              },
+            ],
+      ),
+      ...this.tradeIn(moves).map((change) => ({
+        text: tradeText(change),
+        item: null,
+        standing: null,
+      })),
+    ];
+    return new Map(gains.map((gain) => [gain.text, gain]));
+  }
+
+  /** Money and XP over several ends, as far as each of them brings some. */
+  pay(ends: readonly Pay[]): QuestReward[] {
+    const [coins, experience] = [ends.map((one) => one.coins), ends.map((one) => one.experience)];
+    return [
+      ...(coins.every((count) => count > 0) ? [this.facts.coins(coins)] : []),
+      ...(experience.every((count) => count > 0)
+        ? [{ text: `${oneOf(experience)} XP`, item: null, standing: null }]
+        : []),
+    ];
+  }
+
+  /** What the moves hand over. */
+  paid(moves: readonly Move[]): Pay & {
+    readonly items: ReadonlyMap<string, { readonly link: Link; readonly count: number }>;
+  } {
+    const { context } = this.facts;
     let coins = 0;
     let experience = 0;
     const items = new Map<string, { link: Link; count: number }>();
@@ -236,44 +299,7 @@ export class ResultReader {
         if (kind === "changeMoney" && who?.role === "player") coins += Math.max(amount ?? 0, 0);
         if (kind === "giveExperience" && who?.role === "player") experience += amount ?? 0;
       }
-    const standing = new Map<string, number>();
-    const rate = (name: string | null, by: number) => {
-      if (name !== null) standing.set(name, (standing.get(name) ?? 0) + by);
-    };
-    const { factions, people } = standingBy(moves, this.#quest);
-    for (const [id, by] of factions) {
-      const row = context.loaded.rows.faction.get(id);
-      rate(row?.shownToPlayer === true ? shownText(row.name) : null, by);
-    }
-    for (const [id, by] of people) rate(this.facts.nameOf(id), by);
-    const gains: QuestReward[] = [
-      ...(coins > 0 ? [this.facts.coins(coins)] : []),
-      ...(experience > 0
-        ? [{ text: `${grouped(experience)} XP`, item: null, standing: null }]
-        : []),
-      ...[...items.values()].map(({ link, count }) => ({
-        text: amountOf(link.name, count),
-        item: link,
-        standing: null,
-      })),
-      ...[...standing].flatMap(([name, by]) =>
-        by === 0
-          ? []
-          : [
-              {
-                text: `${by > 0 ? "+" : ""}${grouped(by)} reputation with ${name}`,
-                item: null,
-                standing: { faction: name, by },
-              },
-            ],
-      ),
-      ...this.tradeIn(moves).map((change) => ({
-        text: tradeText(change),
-        item: null,
-        standing: null,
-      })),
-    ];
-    return new Map(gains.map((gain) => [gain.text, gain]));
+    return { coins, experience, items };
   }
 
   /** What happens to the prices and the goods of merchants. */

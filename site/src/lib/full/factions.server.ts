@@ -5,6 +5,7 @@ import type {
   StandingEffect,
   WornStanding,
 } from "../../../../pipeline/src/publish/document.ts";
+import { isRuin } from "../../../../pipeline/src/rules/standings.ts";
 import type { CardItem } from "./cards.ts";
 import { castUrl, faceOf, isCutout, isSure, lookOf } from "./cast.server.ts";
 import { lineFor } from "./castlists.server.ts";
@@ -65,7 +66,10 @@ const facesOf = (all: readonly CastLink[]): Face[] =>
   });
 
 const number = (amount: number) => Math.abs(amount).toLocaleString("en-US");
-const signed = (amount: number) => `${amount > 0 ? "+" : "-"}${number(amount)}`;
+const signed = (amount: number) =>
+  isRuin(standings.steps, amount)
+    ? `down to ${standings.steps[0]!.name}`
+    : `${amount > 0 ? "+" : "-"}${number(amount)}`;
 
 const rangeOf = (at: number) => {
   const { from, edge } = standings.steps[at]!;

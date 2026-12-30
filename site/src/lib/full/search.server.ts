@@ -291,8 +291,8 @@ export function searchIndex(): SearchIndex {
       "",
       toldIn(description, ...rewards.flatMap(({ text, reply }) => [text, reply ?? ""])),
     ]);
-  for (const { address, name } of creation.races)
-    entries.push([`/character#${address}`, name, at(kinds, "Race"), -1, "", []]);
+  for (const { address, name, called } of creation.races)
+    entries.push([`/character#${address}`, name, at(kinds, "Race"), -1, "", [], called.join(" ")]);
   for (const { id, address, name, icon, isAttribute } of character.stats)
     entries.push([
       `/character/${address}`,

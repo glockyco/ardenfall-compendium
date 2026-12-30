@@ -11,7 +11,16 @@ import type {
   PlaceLink,
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import { awayLine, doubtOf, lookOf, isSure, openingOf, reasonOf, whoOf } from "./cast.server.ts";
+import {
+  awayLine,
+  doubtOf,
+  habitatsShown,
+  lookOf,
+  isSure,
+  openingOf,
+  reasonOf,
+  whoOf,
+} from "./cast.server.ts";
 import {
   creatures,
   interiorMaps,
@@ -48,13 +57,16 @@ const range = (numbers: readonly number[]) => {
 
 /** The game brings in some creatures with next to no health. They would hide what the others can take. */
 const FRAIL = 10;
-const formsOf = ({ forms }: CreatureDocument): readonly Form[] => {
-  const sturdy = forms.filter(({ health }) => health >= FRAIL);
-  return sturdy.length > 0 ? sturdy : forms;
+const formsOf = ({ places, forms }: CreatureDocument): readonly Form[] => {
+  const met = new Set(habitatsShown(places).flatMap((home) => home.forms));
+  const own = forms.filter(({ label }) => met.has(label));
+  const sturdy = own.filter(({ health }) => health >= FRAIL);
+  return sturdy.length > 0 ? sturdy : own;
 };
 const hitOf = ({ damage }: AttackRow) => damage ?? 0;
-export const levelsOf = ({ places, forms }: CreatureDocument) => {
-  const levels = [...places.flatMap(({ level }) => [level.from, level.to]), ...forms.map(({ level }) => level)]; // prettier-ignore
+/** Where a player meets it for certain. What it is like elsewhere stands with those places on its page. */
+export const levelsOf = ({ places }: CreatureDocument) => {
+  const levels = habitatsShown(places).flatMap(({ level }) => [level.from, level.to]);
   return { from: least(levels), to: most(levels) };
 };
 export const levelText = (creature: CreatureDocument) => {
@@ -522,10 +534,10 @@ interface View {
   attacks: Attack[];
 }
 /** The creature as it is in one place: with the forms that it has there. */
-const formIn = (creature: CreatureDocument, { forms }: Habitat): CreatureDocument => ({
+const formIn = (creature: CreatureDocument, home: Habitat): CreatureDocument => ({
   ...creature,
-  places: [],
-  forms: creature.forms.filter(({ label }) => forms.includes(label)),
+  places: [home],
+  forms: creature.forms.filter(({ label }) => home.forms.includes(label)),
 });
 /** What the game calls those of these forms, such as `Burning Wolf`. Null when that is the name of the page or not one name. */
 function calledIn({ name, forms }: CreatureDocument): string | null {

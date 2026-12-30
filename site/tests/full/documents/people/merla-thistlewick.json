@@ -60,7 +60,7 @@
   "race": "Marsh Elf",
   "gender": "Female",
   "age": "Adult",
-  "groups": [],
+  "groups": ["Snorf Moot"],
   "sells": [
     {
       "item": {

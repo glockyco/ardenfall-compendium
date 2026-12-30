@@ -6,6 +6,7 @@ import keys from "../assets/keys.svg?no-inline";
 import { ruleEffects } from "../guide/ruleeffects.ts";
 import { type RuleFacts, type RuleId, ruleTopics } from "../guide/rules.ts";
 import type { Bar } from "./bars.ts";
+import { risenBy, riseOf } from "./character/creation.server.ts";
 import { castUrl, isSure, lookOf } from "./cast.server.ts";
 import { basics, creation, itemAt, items, people, placeDocuments, spells, states, titleOf } from "./documents.server.ts"; // prettier-ignore
 import { withIcons } from "./effects.server.ts";
@@ -395,12 +396,7 @@ const rideTable = () => ({
 });
 
 function facts(): RuleFacts {
-  const points = (isAttribute: boolean) =>
-    sure(creation.levelPoints.find((each) => each.isAttribute === isAttribute), "what a level brings"); // prettier-ignore
-  const skills = points(false);
-  const most = sure(skills.most, "how many points a skill can take");
   const start = creation.attributePoints;
-  if (points(true).points !== 1) throw new Error("the page says that a level brings one attribute point, and it doesn't"); // prettier-ignore
   const easiest = sure(character.locks.levels[0], "a lock");
   const { attribute } = character.locks;
   const chance = lockChance(character.locks, easiest, easiest.from.skill, attribute === null ? 0 : statAt(attribute).start); // prettier-ignore
@@ -412,11 +408,8 @@ function facts(): RuleFacts {
     stat: (id) => statAt(id).name,
     points: {
       attributes: start,
-      // From level 3 on, every second level brings one.
-      allAttributes: start + Math.floor((n.growth.lastLevel - 1) / 2),
-      skills: skills.points,
-      inOne: most.skill,
-      inMajor: most.major,
+      allAttributes: start + risenBy(n.growth.lastLevel, true),
+      rises: `${riseOf({ isAttribute: false })} ${riseOf({ isAttribute: true })}`,
     },
     trade: character.trade,
     fences: fences.length > 0 ? `Only ${and(fences)}` : "Few merchants",

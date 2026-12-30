@@ -11,6 +11,7 @@ import {
   textAt,
 } from "../rules/scaling.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
+import { capitalized } from "./text.ts";
 
 export const NUMBER = /\d+(?:\.\d+)?/g;
 
@@ -25,13 +26,21 @@ function shareFor({ strength }: LoadedSnapshot["rules"], scale: Scale, learned: 
   return shareOf(curve, scale, learned);
 }
 
+/** Some tooltips call an attribute by the name that only the files of the game have, such as Intelligence. */
+const withStatNames = ({ snapshot: { stats } }: LoadedSnapshot, text: string): string =>
+  stats.reduce((told, { used, gameId, name }) => {
+    const called = capitalized(gameId);
+    return used && name !== null && name !== called ? told.replace(new RegExp(`\\b${called}\\b`, "g"), name) : told; // prettier-ignore
+  }, text);
+
 /** The text for a new character, with what the browser needs for any other one. */
 export function grownText(
   loaded: LoadedSnapshot,
-  text: string,
+  written: string,
   scale: Scale,
   numbers: readonly (Growth | null)[],
 ): GrownText {
+  const text = withStatNames(loaded, written);
   if (numbers.every((each) => each === null)) return { text, grows: null };
   const grows = { scale, numbers };
   return { text: textAt({ text, grows }, (asked) => startShare(loaded, asked)), grows };

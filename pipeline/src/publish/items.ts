@@ -318,16 +318,28 @@ function labelOf(
   const enough = differing.findIndex((_, last) => isTold(differing.slice(0, last + 1)));
   const telling =
     single !== undefined ? [single] : differing.slice(0, enough === -1 ? undefined : enough + 1);
-  const words = telling.flatMap((name) => {
+  const words: string[] = [];
+  // Those that the words so far don't tell apart from it.
+  let left = others;
+  for (const name of telling) {
+    if (left.length === 1) break;
     const text = own.get(name);
-    return text === undefined
-      ? []
-      : apart(
-          text,
-          others.flatMap((other) => other.get(name) ?? []),
-        );
-  });
+    const texts = left.flatMap((other) => other.get(name) ?? []);
+    if (text !== undefined) words.push(moreOrLess(name, text, texts) ?? apart(text, texts));
+    left = left.filter((other) => other.get(name) === text);
+  }
   return capitalized(words.join(", "));
+}
+
+/** Numbers that follow the character of the reader, who would take the one of the export for their own. */
+const GROWING = new Map([["damage", "damage"], ["physical", "physical armor"], ["magic", "magic armor"]]); // prettier-ignore
+/** `less damage` or `more damage`. Null for everything else, and where more than two numbers differ. */
+function moreOrLess(name: string, text: string, all: readonly string[]): string | null {
+  const called = GROWING.get(name);
+  const numberOf = (one: string) => Number(/\d+(?:\.\d+)?/.exec(one)?.[0]);
+  const [least, most, ...others] = [...new Set(all.map(numberOf))].toSorted((a, b) => a - b);
+  if (called === undefined || most === undefined || others.length > 0) return null;
+  return `${numberOf(text) === least ? "less" : "more"} ${called}`;
 }
 
 /** Of texts that differ in one number, that number with its unit, such as `15 seconds`. Any other text stays whole. */

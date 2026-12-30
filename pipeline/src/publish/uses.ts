@@ -1,5 +1,6 @@
 import type { Check } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
+import { atPlace } from "./at-place.ts";
 import type { Cast } from "./cast.ts";
 import type { Link, Uses } from "./document.ts";
 import { doubtIn } from "./gate.ts";
@@ -93,6 +94,13 @@ function questsWith(
     uses.set(`${quest}\n${text}`, { quest, text, people });
   };
   const called = (name: string) => (cast.linkOf(name)?.kind === "creature" ? `the ${name}` : name);
+  /** Where the objects of a talk are. Of one that belongs to a quest, the page of the quest says it. */
+  const placeOf = ({ quest, speakers }: Story): string => {
+    if (quest !== null) return "";
+    const objects = (speakers ?? []).filter(({ isPerson }) => !isPerson);
+    const places = new Set(objects.map(({ position }) => world.place(position).name));
+    return places.size === 1 ? ` ${atPlace([...places][0]!)}` : "";
+  };
   const handedOver = new Set<Story["graph"]>();
   for (const { story, action } of stepsOf(stories)) {
     if (action.kind !== "takeItem" || action.who?.role !== "player") continue;
@@ -107,7 +115,7 @@ function questsWith(
       people.length > 0
         ? `You can give ${amount} to ${listed(people.map(called), "or")}.`
         : objects.length > 0
-          ? `You can use ${amount} at ${listed(objects.map(placed), "or")}.`
+          ? `You can use ${amount} at ${listed(objects.map(placed), "or")}${placeOf(story)}.`
           : story.quest === null
             ? `You can use ${amount} at an unnamed object.`
             : `The quest takes ${amount} from you.`,
@@ -126,7 +134,7 @@ function questsWith(
         people,
       );
     } else if (objects.length > 0)
-      add(quest, `You can use it at ${listed(objects.map(placed), "or")}.`);
+      add(quest, `You can use it at ${listed(objects.map(placed), "or")}${placeOf(story)}.`);
   }
   // The game marks what only a quest needs, but no step may say what for.
   const isQuestItem = [...itemIds].some((id) => loaded.rows.item.get(id)?.questItem === true);

@@ -35,7 +35,7 @@ export function isDrawn(address: string, { x, z }: Spot): boolean {
 }
 
 /** Where something of a place lies on the world map, which is where a player gets in when it lies in an interior. */
-export function onWorld(spots: readonly (Spot & RowSpot)[], address: string): RowSpot[] {
+export function onWorld(spots: readonly RowSpot[], address: string): RowSpot[] {
   const outside = spots.filter(({ map }) => map === "world");
   return outside.length > 0 ? outside : [...entrancesOf(address)];
 }

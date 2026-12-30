@@ -12,9 +12,8 @@ export interface RuleFacts extends RulesDocument {
     attributes: number;
     /** All of them, up to the last level. */
     allAttributes: number;
-    skills: number;
-    inOne: number;
-    inMajor: number;
+    /** What the levels bring, in the words of the page about the character. */
+    rises: string;
   };
   /** Who buys stolen things, in words. */
   fences: string;
@@ -202,7 +201,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
       title: "Levels",
       advice:
         "You get XP for killing enemies, for quests and for replies that need a certain trait, skill or attribute.",
-      lead: `The highest level is ${growth.lastLevel}. Every level gives you ${points.skills} skill points. You can put up to ${points.inOne} of them into one skill, or up to ${points.inMajor} into a major skill. You also get an attribute point at level 3 and every second level after it. At level 2 and every second level after it, each major skill rises by ${growth.majorSkill} by itself.`,
+      lead: `The highest level is ${growth.lastLevel}. ${points.rises} At level 2 and every second level after it, each major skill rises by ${growth.majorSkill} by itself.`,
       notes: [
         {
           id: "respec",

@@ -54,6 +54,8 @@ function needOf({ quest, text, about: what }: QuestNote): Piece[] {
   if (what?.kind !== "first" || what.isForSome) return about(text, [quest]);
   if (what.does === "complete") return about(`After ${quoted(quest)}`, [quest]);
   if (what.does === "start") return about(`Once you have started ${quoted(quest)}`, [quest]);
+  // Which step that is would tell how the other quest goes. The page of this one names it.
+  if (what.does === "reach") return about(`Once you are partway through ${quoted(quest)}`, [quest]);
   return about(`During ${quoted(quest)}`, [quest]);
 }
 /** With a full stop at its end, as the sentence above it in the row has one. */

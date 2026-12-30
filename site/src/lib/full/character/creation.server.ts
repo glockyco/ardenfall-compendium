@@ -15,15 +15,32 @@ import { slug } from "../marks.ts";
 import { placePath } from "../placelinks.ts";
 import { figureOf, viewOf, type Look, type Photo } from "../photos.ts";
 
-/** Where the points of attributes or of skills come from. A game that raises both does it in turns. */
+/** Where the points of attributes or of skills come from, in the same words on every page. */
 export function riseOf({ isAttribute }: Pick<CharacterStat, "isAttribute">): string {
   const level = creation.levelPoints.find((each) => each.isAttribute === isAttribute);
   if (!level) return `You can't raise ${isAttribute ? "attributes" : "skills"} when you level up.`;
-  const { points, most } = level;
-  const brings = `${creation.levelPoints.length > 1 ? "Every second" : "Every"} level gives you ${points}`;
-  return isAttribute || !most
-    ? `${brings} attribute ${points === 1 ? "point" : "points"}.`
-    : `${brings} skill points. You can put up to ${most.skill} of them into the same skill, or up to ${most.major} into a major skill.`;
+  const { first, each, points, most } = level;
+  const named = `${isAttribute ? "attribute" : "skill"} point${points === 1 ? "" : "s"}`;
+  // The first level is the one that a character starts with.
+  const gets =
+    first === 2 && each === 1
+      ? `Every level gives you ${points} ${named}.`
+      : `You get ${points === 1 ? `${isAttribute ? "an" : "a"}` : points} ${named} at level ${first} and every ${each === 1 ? "" : `${ordinal(each)} `}level after it.`;
+  const limit = most
+    ? ` You can put up to ${most.skill} of them into one skill, or up to ${most.major} into a major skill.`
+    : "";
+  return `${gets}${limit}`;
+}
+function ordinal(count: number): string {
+  const word = { 2: "second", 3: "third", 4: "fourth", 5: "fifth" }[count];
+  if (word === undefined) throw new Error(`no word says that points come every ${count} levels`);
+  return word;
+}
+/** How many points all levels up to this one bring together. */
+export function risenBy(level: number, isAttribute: boolean): number {
+  const own = creation.levelPoints.find((each) => each.isAttribute === isAttribute);
+  if (!own || level < own.first) return 0;
+  return own.points * (Math.floor((level - own.first) / own.each) + 1);
 }
 
 /** With how many points a skill starts, in one sentence. */
@@ -140,6 +157,8 @@ function figuresOf(address: string): Photo[] {
 
 export interface RaceView {
   name: string;
+  /** What the game calls it elsewhere. */
+  called: readonly string[];
   address: string;
   figures: Photo[];
   skills: readonly { stat: string; points: number }[];
@@ -168,8 +187,9 @@ function onceEach(rows: readonly RewardRow[]): RewardRow[] {
 export function creationView() {
   const { races, traits, picks, majorSkills } = creation;
   return {
-    races: races.map(({ name, address, skills, rewards }): RaceView => ({
+    races: races.map(({ name, called, address, skills, rewards }): RaceView => ({
       name,
+      called,
       address,
       figures: figuresOf(address),
       skills,

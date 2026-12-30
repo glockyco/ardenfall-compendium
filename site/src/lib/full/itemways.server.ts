@@ -17,7 +17,7 @@ import { joined, type Piece } from "./links.ts";
 import { type Joint, together } from "./oneplace.ts";
 import { items, people } from "./documents.server.ts";
 import { pocketOf } from "./thefts.server.ts";
-import { eachValueOf, giver, holdersOf, isCrime, isKilling, isSomeone, isSteady, isTaking, isTheft, isTimed, isUnconfirmed, odds, placeKey, range, secretIn, shareOf, TOGETHER, togetherOf, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
+import { eachValueOf, giver, holdersOf, isCostly, isKilling, isSomeone, isSteady, isTaking, isTheft, isTimed, isUnconfirmed, odds, placeKey, range, secretIn, shareOf, TOGETHER, togetherOf, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
 import { and, capitalized, isPlaceName, several, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
@@ -58,7 +58,7 @@ function bundled(sources: readonly Source[]): Way[] {
 
 /** Whether a player searches or picks up something. Everything else has someone behind it. */
 const isFind = ([{ kind }]: Way) => /^(?:lying|plant|container|body|start)$/.test(kind);
-const isHonest = ([first]: Way) => isSteady(first) && !isCrime(first) && !isKilling(first);
+const isHonest = ([first]: Way) => isSteady(first) && !isCostly(first);
 const most = (way: Way) => way.reduce((sum, { count, amount }) => sum + count * amount.to, 0);
 /** The finds of the nearest places, because all finds in a place share a row. Of money, those with the most of it. */
 function nearest(finds: readonly Way[], isMoney: boolean): Way[] {

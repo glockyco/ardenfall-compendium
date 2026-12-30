@@ -69,7 +69,8 @@ type LeftOut =
   | "only in quests that the game has switched off"
   | "a quest item that no quest uses"
   | "a key that opens nothing"
-  | "a note with nothing on it";
+  | "a note with nothing on it"
+  | "a letter to the players of the Demo";
 
 /** Why a row gets no page, or null when it gets one. */
 export function leftOut(rows: RowIndex, item: Item, roles: ItemRoles): LeftOut | null {
@@ -97,6 +98,8 @@ export function leftOut(rows: RowIndex, item: Item, roles: ItemRoles): LeftOut |
   if (item.book !== null && !item.book.text && item.book.imageSha256 === null) {
     return "a note with nothing on it";
   }
+  if (/\bplaying this demo\b/i.test(item.book?.text ?? ""))
+    return "a letter to the players of the Demo";
   return null;
 }
 
