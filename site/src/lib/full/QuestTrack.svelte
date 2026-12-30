@@ -30,7 +30,6 @@
   const tie = mapTie();
   /** Pointing at a step or at a part of it with a pin of its own lights the pin. */
   const onRow = (label: string | null) => label !== null && tie?.on([idOfLabel(label)]);
-  const isLit = (label: string) => tie?.chosen === idOfLabel(label) || tie?.isPointed([idOfLabel(label)]); // prettier-ignore
   const rows = $derived(rowsOf(parts, endings, isDecision));
   const lines = $derived(Math.max(1, endings.length));
   const toneOf = (id: string | null) =>
@@ -186,7 +185,8 @@
         {#if number}
           <span
             class="number"
-            class:lit={step !== null && isLit(step)}
+            class:chosen={step !== null && tie?.chosen === idOfLabel(step)}
+            class:pointed={step !== null && tie?.isPointed([idOfLabel(step)])}
             style:--from={span[0]}
             style:--to={span[1]}
           >
@@ -325,10 +325,17 @@
     font-size: 0.9375rem;
   }
   .number {
-    transition: background var(--quick);
+    transition:
+      background var(--quick),
+      box-shadow var(--quick);
   }
-  .lit {
+  .number.chosen {
     background: var(--beam);
+  }
+  .number.pointed {
+    box-shadow:
+      0 0 0 2px var(--ground),
+      0 0 0 4px var(--ink);
   }
   .body {
     min-width: 0;
