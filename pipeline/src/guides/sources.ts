@@ -14,7 +14,6 @@ import type {
 import { clock } from "../publish/conditions.ts";
 import type { Spot } from "../publish/document.ts";
 import type { Published } from "../publish/site.ts";
-import { experienceAfter } from "../rules/experience.ts";
 import { CheckWording } from "../publish/stories.ts";
 
 const COMPARISONS: Readonly<Record<string, string>> = {
@@ -339,7 +338,7 @@ export class GuideSources {
     const level = /^level (\d+)$/.exec(rest)?.[1];
     if (level !== undefined)
       return Array.from({ length: Number(level) - 1 }, (_, index) =>
-        experienceAfter(this.#loaded.snapshot.balance, index + 1),
+        this.#loaded.rules.experienceAfter(index + 1),
       ).reduce((sum, xp) => sum + xp, 0);
     only(this.site.places.documents.filter(({ address }) => address === rest), `place ${rest}`); // prettier-ignore
     return this.site.cast.creatures.reduce(

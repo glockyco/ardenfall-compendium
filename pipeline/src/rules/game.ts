@@ -7,6 +7,7 @@ import type {
 } from "../../../contract/generated/snapshot.ts";
 import { checkThreshold, type PassedCheck, type StatCheck } from "./checks.ts";
 import { killBounty, type Victim } from "./crimes.ts";
+import { experienceAfter } from "./experience.ts";
 import { buyingPrice, newCharacter } from "./prices.ts";
 import { type Standings, standingsOf } from "./standings.ts";
 import { type StrengthRules, strengthRules } from "./strength.ts";
@@ -36,6 +37,8 @@ export interface GameRules {
   readonly checkThreshold: (check: StatCheck) => number;
   /** The XP that a reply gives when its check is passed for the first time. Null for a game whose rule nobody has read. */
   readonly checkExperience: (check: PassedCheck) => number | null;
+  /** The XP that a player needs at this level for the next one. */
+  readonly experienceAfter: (level: number) => number;
   /** The bounty for killing someone in front of a witness. Null when there is none. */
   readonly killBounty: (victim: Victim) => number | null;
   readonly strength: StrengthRules;
@@ -68,6 +71,7 @@ export function rulesOf({ build, balance }: Pick<Snapshot, "build" | "balance">)
     },
     checkThreshold: (check) => checkThreshold(balance, check),
     checkExperience: () => null,
+    experienceAfter: (level) => experienceAfter(balance, level),
     killBounty: (victim) => killBounty(build, balance, victim),
     strength: strengthRules(build, balance),
     manaInTooltip: () => null,

@@ -55,6 +55,11 @@ export function withDemoRules({ snapshot, rows }: LoadedSnapshot): LoadedSnapsho
       ...loaded.rules,
       checkThreshold: (check) => threshold(check, levelCap),
       checkExperience: (check) => experience(check, levelCap),
+      experienceAfter: (level) => {
+        const number = (name: string) =>
+          balanceNumber(snapshot.balance, `RPGBalance.experienceRequirement${name}`);
+        return Math.ceil(number("Add") + number("Mult") * level ** number("Exp"));
+      },
       manaInTooltip: (itemId) => {
         const spell = rows.item.get(itemId)?.spell;
         const shown = snapshot.gameAnswers

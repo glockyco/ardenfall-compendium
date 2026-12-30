@@ -38,6 +38,7 @@ import type {
   Reach,
   RecipeFacts,
   Reward,
+  RulesDocument,
   Source,
   SpellDocument,
   SpellLink,
@@ -1066,13 +1067,8 @@ export const CHARACTER_FIELDS: FieldsOf<CharacterDocument> = {
   most: fields({ level: value, skill: value } as const),
 };
 
-export const BASICS_FIELDS: FieldsOf<BasicsDocument> = {
+const sharedRules = {
   headshot: value,
-  armor: fields({
-    rating: value,
-    least: value,
-    hits: list(fields({ hit: value, left: value } as const)),
-  } as const),
   bounties: fields({
     theftTimes: value,
     theftLeast: value,
@@ -1081,6 +1077,28 @@ export const BASICS_FIELDS: FieldsOf<BasicsDocument> = {
     kill: value,
   } as const),
   guards: fields({ stopAt: value, bountyForDay: value } as const),
+  fullAlchemy: value,
+  belowSkill: fields({ item: value, enchantments: value } as const),
+  broken: fields({ item: value, enchantments: value } as const),
+  levels: list(fields({ level: value, xp: value } as const)),
+  moving: fields({
+    runSpeed: value,
+    crouchSpeed: value,
+    heavyArmorSpeed: value,
+    jumpStamina: value,
+    dodgeStamina: value,
+    refill: fields({ from: value, to: value } as const),
+    fall: fields({ free: value, least: value, eachMeter: value } as const),
+    breath: fields({ seconds: value, eachEndurance: value, damage: value } as const),
+  } as const),
+} as const;
+export const BASICS_FIELDS: FieldsOf<BasicsDocument> = {
+  ...sharedRules,
+  armor: fields({
+    rating: value,
+    least: value,
+    hits: list(fields({ hit: value, left: value } as const)),
+  } as const),
   strengths: list(
     fields({
       attribute: value,
@@ -1094,20 +1112,76 @@ export const BASICS_FIELDS: FieldsOf<BasicsDocument> = {
     } as const),
   ),
   merchantDays: value,
-  fullAlchemy: value,
-  belowSkill: fields({ item: value, enchantments: value } as const),
-  broken: fields({ item: value, enchantments: value } as const),
-  levels: list(fields({ level: value, xp: value } as const)),
   carries: list(fields({ endurance: value, weight: value } as const)),
-  moving: fields({
-    runSpeed: value,
-    crouchSpeed: value,
-    heavyArmorSpeed: value,
-    jumpStamina: value,
-    dodgeStamina: value,
-    refill: fields({ from: value, to: value } as const),
-    fall: fields({ free: value, least: value, eachMeter: value } as const),
-    breath: fields({ seconds: value, eachEndurance: value, damage: value } as const),
+};
+export const RULES_FIELDS: FieldsOf<RulesDocument> = {
+  ...sharedRules,
+  saving: fields({ minutes: value, kept: value, enemies: value } as const),
+  difficulties: list(fields({ name: term, dealt: value, taken: value } as const)),
+  resting: fields({
+    supplies: itemLink("needs"),
+    day: value,
+    rested: fields({ xp: value, minutes: value } as const),
+  } as const),
+  growth: fields({
+    lastLevel: value,
+    attribute: fields({ start: value, most: value } as const),
+    majorSkill: value,
+  } as const),
+  blocking: fields({
+    damage: value,
+    parrySeconds: value,
+    parryStuns: value,
+    above: value,
+    chance: value,
+  } as const),
+  stagger: fields({ health: value, seconds: value } as const),
+  armor: fields({
+    least: value,
+    ratings: list(value),
+    hits: list(fields({ hit: value, left: list(value) } as const)),
+  } as const),
+  weapons: list(
+    fields({
+      name: term,
+      heavy: value,
+      critical: fields({ chance: value, times: value } as const),
+      stealth: value,
+      bleeds: value,
+      stuns: value,
+      stamina: fields({ attack: value, heavy: value, block: value } as const),
+      chargeSpeed: value,
+    } as const),
+  ),
+  running: fields({ light: value, heavy: value, pause: value, emptyPause: value } as const),
+  overburdened: value,
+  hearing: list(fields({ isCrouched: value, stealth: value, share: value } as const)),
+  crime: fields({
+    refusal: value,
+    attackAt: value,
+    keeps: list(placeLink("liesIn")),
+  } as const),
+  lockpick: itemLink("needs"),
+  repair: fields({
+    cost: value,
+    kit: itemLink("needs"),
+    uses: value,
+    points: value,
+    share: value,
+  } as const),
+  merchants: fields({ goods: value, money: value } as const),
+  brewing: fields({
+    stations: list(
+      fields({
+        craft: code,
+        name: term,
+        place: placeLink("liesIn"),
+        spot,
+        conditions: list(condition),
+      } as const),
+    ),
+    carried: list(fields({ craft: code, item: itemLink("needs") } as const)),
+    known: list(fields({ craft: code, item: itemLink("gives") } as const)),
   } as const),
 };
 

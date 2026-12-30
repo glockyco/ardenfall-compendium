@@ -8,6 +8,7 @@ import { checkGuides, withGuides } from "./guides/check.ts";
 import { fitPlays, playsOf } from "./reach/plays.ts";
 import { publishInteriors } from "./map/interiors.ts";
 import { publishMap } from "./map/publish.ts";
+import { publishRules } from "./publish/basics.ts";
 import { publishCharacter } from "./publish/character.ts";
 import { publishCreation } from "./publish/creation.ts";
 import { mapRefusals, refusals, type RuleDocuments, rulesRefusals } from "./publish/refusals.ts";
@@ -62,8 +63,7 @@ async function main(): Promise<number> {
     creation: publishCreation(site),
     character: publishCharacter(loaded),
     effects: publishStates(loaded),
-    // The page about the rules tells those of the Demo, like the written guide.
-    basics: gameOf(build) === "demo" ? basicsOf(loaded) : null,
+    basics: gameOf(build) === "demo" ? basicsOf(loaded) : publishRules(site),
   };
   const problems = [
     ...refusals(site, audience, guides?.spoken),

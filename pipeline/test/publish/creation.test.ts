@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { Check, Snapshot } from "../../../contract/generated/snapshot.ts";
 import { publishCreation } from "../../src/publish/creation.ts";
-import type { CharacterDocument } from "../../src/publish/document.ts";
+import type { BasicsDocument, CharacterDocument } from "../../src/publish/document.ts";
 import { rulesRefusals } from "../../src/publish/refusals.ts";
 import type { GameRules } from "../../src/rules/game.ts";
 import { check, item, itemRef, quest } from "../snapshot/support.ts";
@@ -254,7 +254,7 @@ describe("what the points of an attribute or a skill open", () => {
           ...one,
           rewards: one.rewards.map((reward) => ({ ...reward, quest: name })),
         }));
-        const rest = { character: {} as CharacterDocument, basics: null, effects: [] };
+        const rest = { character: {} as CharacterDocument, basics: {} as BasicsDocument, effects: [] }; // prettier-ignore
         const rules = { creation: { ...creation, openings: named }, ...rest };
         return rulesRefusals(site, rules, "protected", new Set()).filter((problem) =>
           problem.startsWith("creation"),
