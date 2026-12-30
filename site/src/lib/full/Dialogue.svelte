@@ -47,10 +47,10 @@
     {@render heading("During and after quests", who)}
     <p class="soft">Contains quest spoilers.</p>
     <ul>
-      {#each quests as { name, answers } (name)}
+      {#each quests as { name, isUnclear, answers } (name)}
         <FoldRow>
           {#snippet label()}{name}{/snippet}
-          {#if answers.some(({ cases }) => cases.some(({ when }) => when === "Or"))}
+          {#if isUnclear}
             <p class="soft">Which answer you get depends on what you did in the quest.</p>
           {/if}
           {#each answers as { ask, cases }, at (at)}

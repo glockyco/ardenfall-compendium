@@ -58,7 +58,8 @@ function viewOf(talk: Talk, home: string, start: string): TalkView {
     speaker,
     parts: parts.map(({ text, isAct }) => ({ pieces: onlyFirst(linked(text, named).map(asPerson), seen), isAct })), // prettier-ignore
   });
-  const cases = (all: readonly TalkCase[], seen: Set<string>): TalkCaseView[] => all.map(({ when, beats }) => ({ when, beats: beatsOf(beats, seen) })); // prettier-ignore
+  const cases = (all: readonly TalkCase[], seen: Set<string>): TalkCaseView[] =>
+    all.map(({ when, beats }) => ({ when, beats: beatsOf(beats, seen) }));
   const beatsOf = (beats: readonly Beat[], seen = anew()): TalkBeat[] =>
     beats.flatMap((beat): TalkBeat[] => {
       switch (beat.kind) {
@@ -68,7 +69,11 @@ function viewOf(talk: Talk, home: string, start: string): TalkView {
           return [{ kind: "effects", effects: beat.effects.map(({ text, item, quest }) => linked(`${text}.`, [...linkTo(item), ...(quest === null ? [] : questNamed(quest))])) }]; // prettier-ignore
         case "replies":
           return [{ kind: "replies", replies: beat.replies.map(reply) }];
-        case "cases":
+        case "cases": {
+          // "Otherwise" says nothing before the others.
+          const isElse = ({ when }: TalkCase) => when === null;
+          return [{ kind: "cases", cases: cases(beat.cases.toSorted((a, b) => Number(isElse(a)) - Number(isElse(b))), seen) }]; // prettier-ignore
+        }
         case "chance":
           return [{ kind: beat.kind, cases: cases(beat.cases, seen) }];
         case "asked":
@@ -111,7 +116,15 @@ function viewOf(talk: Talk, home: string, start: string): TalkView {
     first: beatsOf(first),
     others: others.toSorted((a, b) => Number(isLater(b)) - Number(isLater(a))).map(({ when, lines }) => { const seen = anew(); return { when, lines: lines.map((line) => said(line, seen)) }; }), // prettier-ignore
     questions: topics.filter(({ after }) => after === null).map(question),
-    quests: quests.map(({ quest, answers }) => ({ name: quest, answers: byAsk(answers).map(([ask, own]) => ({ ask, cases: cases(own.map(({ when, beats }, at) => ({ beats, when: at > 0 && when === own[at - 1]!.when ? "Or" : when })), anew()) })) })), // prettier-ignore
+    quests: quests.map(({ quest, answers }) => ({
+      name: quest,
+      answers: byAsk(answers).map(([ask, own]) => ({
+        ask,
+        cases: cases(own.map(({ when, beats }, at) => ({ when: at === 0 ? when : when === null ? "Or" : `Or ${lower(when)}`, beats })), anew()), // prettier-ignore
+      })),
+      // Several answers for one moment, or for a moment that has no words.
+      isUnclear: byAsk(answers).some(([, own]) => own.length > 1 && (own.some(({ when }) => when === null) || new Set(own.map(({ when }) => when)).size < own.length)), // prettier-ignore
+    })),
     isShort: lettersIn([first, topics]) <= SHORT,
   };
 }

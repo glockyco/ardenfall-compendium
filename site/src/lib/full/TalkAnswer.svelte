@@ -38,7 +38,7 @@
           {#if beat.kind === "chance"}
             {#if index > 0}<p class="when">Or, by chance:</p>{/if}
           {:else}
-            <p class="when">{when ?? "Usually"}:</p>
+            <p class="when">{when ?? "Otherwise"}:</p>
           {/if}
           <TalkAnswer beats={next} {open} {isInner} />
         </div>
