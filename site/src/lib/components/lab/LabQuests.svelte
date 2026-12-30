@@ -58,7 +58,7 @@
     display: grid;
     grid-auto-rows: minmax(2.75rem, 1fr);
     z-index: 1;
-    width: min(100%, 23rem);
+    width: min(100%, 18rem);
   }
   li a {
     display: flex;
@@ -82,7 +82,7 @@
   .givers {
     position: absolute;
     inset: 0 0 0 auto;
-    width: calc(100% - 25rem);
+    width: calc(100% - 22rem);
     container-type: size;
   }
   .givers::before {
@@ -97,7 +97,7 @@
     translate: -50% 0;
   }
   img {
-    --tall: min(78cqh, 78cqw);
+    --tall: min(78cqh, 56cqw);
     position: absolute;
     bottom: 0;
     left: 50%;
