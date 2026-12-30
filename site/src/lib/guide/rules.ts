@@ -20,7 +20,7 @@ export interface RuleFacts extends RulesDocument {
   /** Who trains which skill, such as `Old Ada trains Marksman for up to 50 Diyuul per point`. */
   trainers: readonly string[];
   /** How many times the value merchants ask for, and the share of it that they pay, before any skill. */
-  trade: { asks: number; pays: number };
+  trade: { asks: number; pays: number; opinion: { perCharisma: number; neutral: number } };
   /** Whoever always has them and asks the least. */
   lockpicks: { seller: string; price: number };
   /** The chance that a lock shows a new character, and the real one, in percent. */
@@ -508,14 +508,18 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
     {
       id: "reputation",
       title: "Reputation",
-      advice:
-        "Quests and what you say change how much a person or a faction likes you. You can't join a faction.",
-      lead: `The better your reputation, the lower the prices. At ${n.refusedAt}, people refuse to talk or trade with you.`,
+      advice: `Merchants charge less if they like you. At ${n.refusedAt}, people won't talk or trade with you, except for quests.`,
+      lead: "Quests and some replies change your reputation with a faction. You can't join one.",
       notes: [
         {
           id: "first-impression",
           title: "First impressions",
-          text: `With more than 5 ${charisma}, everyone likes you more from the start, and with less, they like you less. Some clothes change it too.`,
+          text: `People like you ${n.trade.opinion.perCharisma} points more for each point of ${charisma} above ${n.trade.opinion.neutral}, and ${n.trade.opinion.perCharisma} points less for each point below. Some clothes also change how much they like you.`,
+        },
+        {
+          id: "bad-opinion",
+          title: "Crimes and failed checks",
+          text: `A failed check costs you ${n.offences.failedCheck} points with that person, a hit ${n.offences.hit} and a theft up to ${n.offences.theft.most}. Everyone who sees you kill someone likes you ${n.offences.kill} points less. People forgive most of a crime after you pay your bounty.`,
         },
       ],
     },

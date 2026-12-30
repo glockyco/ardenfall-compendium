@@ -1,0 +1,176 @@
+# Enchantments
+
+## Enchantments
+
+- **Damage**
+  - **Decisive Strike**
+  - **Sundering**
+  - **Cruel**
+  - **Sweeping**
+  - **Keen**
+  - **Precision**
+  - **Deadeye**
+  - **Beast Tamer**
+  - **Assassin's Edge**
+  - **Assassin**
+  - **Last Stand**
+  - **Unbroken Line**
+  - **Rampage**
+  - **Eruption**
+  - **Retribution**
+  - **Stormcharged**
+- **Attack speed**
+  - **Quickblade**
+  - **Attack Speed**
+  - **Alfshir's Fury**
+  - **Berserk**
+  - **Molten Fury**
+- **Fire, frost and poison**
+  - **Burning**
+  - **Frost**
+  - **Shock**
+  - **Chain Thunder Target**
+  - **Poison**
+  - **Venomous**
+  - **Moonsap**
+  - **Bleed Target**
+  - **Serrated**
+  - **Wet**
+- **Stuns and fear**
+  - **Concussive**
+  - **Terrifying**
+  - **Forceful**
+  - **Pin Target**
+  - **Blind Target**
+  - **Weaken Target**
+- **Effects on attackers**
+  - **Thorns**
+  - **Magic Thorns**
+  - **Magma Heart**
+  - **Rot**
+  - **Leech**
+  - **Spellbreaker**
+  - **Proper Channels**
+  - **Dread**
+  - **Peace**
+- **Health, Mana and Stamina**
+  - **Bloodthirst**
+  - **Victor's Vigor**
+  - **Absorb Health**
+  - **Enhance Health**
+  - **Imperial Tithe**
+  - **Arcane Harvest**
+  - **Mana Siphon**
+  - **Absorb Mana**
+  - **Enhance Mana**
+  - **Mana Well**
+  - **Last Reserve**
+  - **Rallying**
+  - **Second Wind**
+  - **Absorb Stamina**
+  - **Enhance Stamina**
+- **Protection**
+  - **Bulwark**
+  - **Physical Protection**
+  - **Basalt Skin**
+  - **Bounce Back**
+  - **Gunozabyu's Blessing**
+  - **Shifting Sands**
+  - **Ranged Resistance**
+  - **Magic Protection**
+  - **Mage Skin**
+  - **Arcane Ward**
+  - **Spellward**
+  - **Oasis Ward**
+  - **Fire Resistance**
+  - **Lavawalker**
+  - **Smokeseer**
+  - **Frost Resistance**
+  - **Shock Resistance**
+  - **Elemental Resistance**
+  - **Poison Resistance**
+  - **Bleed Resistance**
+  - **Pure Blood**
+- **Spells**
+  - **Bloodcaster**
+  - **Brimming**
+  - **Altering Focus**
+  - **Conjuring Focus**
+  - **Elemental Focus**
+  - **Psychic Focus**
+  - **Quick Casting**
+  - **Desperate Channeling**
+  - **Resonance**
+- **Summons**
+  - **Sacrificial Feed Summon**
+  - **Sacrificial Feed Dead**
+  - **Stormheart**
+  - **Sun Spirit**
+- **Skills**
+  - **Strength**
+  - **Agility**
+  - **Intelligence**
+  - **Crimson Heart**
+  - **Enhance Light Weapon**
+  - **Enhance Heavy Weapon**
+  - **Enhance Marksmen**
+  - **Enhance Alteration**
+  - **Enhance Conjuration**
+  - **Enhance Elemental**
+  - **Enhance Psychic**
+  - **Enhance Alchemy**
+  - **Athletics**
+  - **Enhance Thievery**
+  - **Deftness**
+  - **Open Mind**
+- **Charisma and Speech**
+  - **Charisma**
+  - **Enhance Speech**
+  - **Vizier's Countenance**
+  - **Mandate of the Ancestors**
+  - **Love-Knot**
+  - **Seal of Lineage**
+- **Stealth**
+  - **Muffle**
+  - **Shadowveil**
+  - **Enhance Stealth**
+  - **Spymaster's Hush**
+  - **Downpour**
+  - **Mirage**
+  - **Vanishing**
+- **Movement speed**
+  - **Swift**
+  - **Dunestrider**
+  - **Edict of Haste**
+  - **Stately Gait**
+  - **Fleetstring**
+  - **Obsidian Stride**
+  - **Adrenaline**
+  - **Flowing Strikes**
+  - **Heir's Retreat**
+  - **Rainrunner**
+- **Jumping and falling**
+  - **Jump**
+  - **Bubblehop**
+  - **Pumice**
+  - **Sepal Stride**
+  - **Featherfall**
+  - **Glide**
+  - **Windborne**
+- **Water and darkness**
+  - **Waterbreathing**
+  - **Tidestrider**
+  - **Of the Deep**
+  - **Petal Gaze**
+  - **Night Eye**
+- **Carry weight and crafting**
+  - **Carry Weight**
+  - **Potion Pouch**
+  - **Slate Pouch**
+  - **Alchemy Station**
+  - **Cooking Station**
+- **Drawbacks**
+  - **Brittle Bones**
+  - **Frailty**
+  - **Kindling**
+  - **Drunken**

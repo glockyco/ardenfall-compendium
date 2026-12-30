@@ -4,6 +4,7 @@ import type { MenuArt, MenuEntry, MenuParts } from "../menu.ts";
 import { picture } from "../pictures.ts";
 import { achievements, listPath, shownMedals } from "./achievementlinks.server.ts";
 import { items } from "./documents.server.ts";
+import { greeting, wordsPath } from "./glossary.server.ts";
 import { kindOf, kindsWith, listUrl } from "./kinds.ts";
 import { photosOf } from "./photos.server.ts";
 import { placePath } from "./placelinks.ts";
@@ -47,6 +48,10 @@ export function menuParts(): MenuParts {
     { name: "People", href: "/people", art: painted("people", "person", true) },
     { name: "Creatures", href: "/creatures", art: painted("creatures", "creature") },
     { name: "Factions", href: "/factions", art: painted("factions", undefined, true) },
+    // Whoever says the greeting at the head of the page.
+    ...(greeting
+      ? [{ name: "Words", href: wordsPath, art: { ...(greeting.scene ? { scene: greeting.scene } : {}), ...(greeting.figure ? { cutout: greeting.figure } : {}), sun: "person", isStanding: true } } satisfies MenuEntry] // prettier-ignore
+      : []),
   ];
   const character: MenuEntry[] = [
     {

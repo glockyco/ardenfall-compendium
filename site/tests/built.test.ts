@@ -712,10 +712,10 @@ test("a page of many parts leads to each of them, and every link of it finds its
 });
 
 test("no fold hides less than it takes to open it", async () => {
-  const tiny = /<summary[^>]*>\s*(?:<!--.*?-->)*(?:[12] (?:more|unconfirmed)|Show all [12]|[^<]*\([12]\))(?:<!--.*?-->)*\s*<\/summary>/; // prettier-ignore
+  const tiny = /<summary[^>]*>\s*(?:[12] (?:more|unconfirmed)|Show all [12]|[^<]*\([12]\))\s*<\/summary>/; // prettier-ignore
   for (const site of [publicSite, fullSite])
     for (const [path, html] of await pagesOf(site))
-      expect(tiny.exec(html)?.[0], path).toBeUndefined();
+      expect(tiny.exec(html.replace(/<!--.*?-->/gs, ""))?.[0], path).toBeUndefined();
 });
 
 test("a ride says where in the place it ends, on the pages of the driver and of the place", async () => {

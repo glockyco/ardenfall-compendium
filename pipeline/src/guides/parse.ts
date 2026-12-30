@@ -69,8 +69,8 @@ export interface Guide {
   /** What a player wants to know before the quest: who starts it, what it takes. */
   readonly glance: GuideBlock | null;
   readonly endings: GuideBlock | null;
-  /** The list of all achievements, which only the text about them has. */
-  readonly achievements: GuideBlock | null;
+  /** A list of things that is no walkthrough, such as that of all achievements. Its heading says of what. */
+  readonly list: GuideBlock | null;
   readonly rewards: GuideBlock | null;
   readonly changes: GuideBlock | null;
   readonly way: GuideBlock;
@@ -83,7 +83,9 @@ export interface Guide {
 
 const GLANCE = "At a glance";
 const ENDINGS = "Endings";
-const ACHIEVEMENTS = "Achievements";
+/** What a list can hold. */
+const LISTS: ReadonlySet<string> = new Set(["Achievements", "Words", "Enchantments"]);
+const LIST = "a list";
 const WAY = "Way";
 const PROBLEMS = "If something goes wrong";
 const ROLES = "Roles";
@@ -121,8 +123,8 @@ interface Item extends GuideItem {
 /** Reads the written text about a quest. It stops at everything that it doesn't know. */
 export function parseGuide(file: string, source: string): Guide {
   const guide = parseText(file, source);
-  // A list of achievements says what each one asks for, so it doesn't need a way to all of them.
-  if (guide.way.items.length === 0 && guide.achievements === null)
+  // A list says what each thing in it asks for or means, so it doesn't need a way to all of them.
+  if (guide.way.items.length === 0 && guide.list === null)
     throw new GuideError(file, source.split("\n").length, `"${WAY}" is missing`);
   return guide;
 }
@@ -172,10 +174,9 @@ export function parseText(file: string, source: string): Guide {
       } else if (
         level === "##" &&
         name !== null &&
-        [GLANCE, ENDINGS, ACHIEVEMENTS, WAY, PROBLEMS, ROLES].includes(title)
+        ([GLANCE, ENDINGS, WAY, PROBLEMS, ROLES].includes(title) || LISTS.has(title))
       )
-        // prettier-ignore
-        block = open(line, title);
+        block = open(line, title, LISTS.has(title) ? LIST : title);
       else stop(line, `nobody knows the heading "${title}"`);
       continue;
     }
@@ -209,7 +210,7 @@ export function parseText(file: string, source: string): Guide {
     intro: blocks.get("")!.passages,
     glance: blocks.get(GLANCE) ?? null,
     endings: blocks.get(ENDINGS) ?? null,
-    achievements: blocks.get(ACHIEVEMENTS) ?? null,
+    list: blocks.get(LIST) ?? null,
     rewards: blocks.get(REWARDS) ?? null,
     changes: blocks.get(CHANGES) ?? null,
     way,
@@ -297,10 +298,10 @@ const factsBelow = (items: readonly GuideItem[]): Fact[] =>
 
 /** Everything that a text rests on. */
 export function factsOf(guide: Guide): Fact[] {
-  const { intro, glance, endings, achievements, rewards, changes, way, problems, roles } = guide;
+  const { intro, glance, endings, list, rewards, changes, way, problems, roles } = guide;
   return [
     ...factsIn(intro),
-    ...[glance, endings, achievements, rewards, changes, way, problems, roles].flatMap((block) =>
+    ...[glance, endings, list, rewards, changes, way, problems, roles].flatMap((block) =>
       block === null
         ? []
         : [...factsIn(block.passages), ...factsBelow(block.items), ...factsIn(block.after)],

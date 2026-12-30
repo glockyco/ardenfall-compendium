@@ -31,7 +31,8 @@ import { doneBy, enchantments } from "./enchantments.server.ts";
 import type { Fact } from "./facts.ts";
 import { aboutVersions } from "./itemabout.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
-import { effectsOf, wordId } from "./factions.server.ts";
+import { effectsOf } from "./factions.server.ts";
+import { wordId, wordsPath } from "./glossary.server.ts";
 import { kindOf } from "./kinds.ts";
 import { type Piece, textOf } from "./links.ts";
 import { noteOf } from "./lists.server.ts";
@@ -365,8 +366,9 @@ const pages: ReadonlyMap<string, () => Tips> = new Map<string, () => Tips>([
     (stat) => [`character/${stat.address}`, () => ({ "": statTip(stat) })] as const,
   ),
   ["character", creationTips],
-  // The page of all factions is in `partly`, so it always has a file.
-  ["factions", wordTips],
+  // The page of all factions is in `partly`, so it always has a file. The only one of a game has its card there.
+  ["factions", () => ({})],
+  ...(words.length > 0 ? [[wordsPath.slice(1), wordTips] as const] : []),
   [enchantmentsPath.slice(1), enchantmentTips],
   ...[...factions.keys()].map((address) => [factionUrl(address).slice(1), () => ({ "": factionTip(address) })] as const), // prettier-ignore
   [rulesRoute.slice(1), ruleTips],

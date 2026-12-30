@@ -20,7 +20,7 @@ const list = (points: string) =>
 const FEATHER = "- **Light as Air** <!-- key: FEATHER --> Find a feather <!-- T: played -->";
 const own =
   "# Light as Air\n\nFind a Goose Feather. <!-- near -30, 0, 5: Goose Feather -->\n\n## Way\n\n1. **Look around.** <!-- T: played -->\n";
-const told = (awards: Record<string, string>) => checkTexts({}, site, awards);
+const told = (achievements: Record<string, string>) => checkTexts({}, site, { achievements });
 
 describe("the texts about achievements", () => {
   test("say what to do, and have a guide or lead to a page", () => {

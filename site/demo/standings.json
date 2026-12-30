@@ -38,31 +38,31 @@
   ],
   "worn": [
     {
-      "item": {
-        "name": "Pearl Lichen Robes",
-        "address": "pearl-lichen-robes"
-      },
+      "name": "Expensive Clothing",
+      "items": [
+        {
+          "name": "Pearl Lichen Robes",
+          "address": "pearl-lichen-robes"
+        },
+        {
+          "name": "Pearl Lichen Shoes",
+          "address": "pearl-lichen-shoes"
+        }
+      ],
       "amount": 10
     },
     {
-      "item": {
-        "name": "Pearl Lichen Shoes",
-        "address": "pearl-lichen-shoes"
-      },
-      "amount": 10
-    },
-    {
-      "item": {
-        "name": "Raggy Pants",
-        "address": "raggy-pants"
-      },
-      "amount": -10
-    },
-    {
-      "item": {
-        "name": "Raggy Shirt",
-        "address": "raggy-shirt"
-      },
+      "name": "Raggy Clothing",
+      "items": [
+        {
+          "name": "Raggy Pants",
+          "address": "raggy-pants"
+        },
+        {
+          "name": "Raggy Shirt",
+          "address": "raggy-shirt"
+        }
+      ],
       "amount": -10
     }
   ]

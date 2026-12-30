@@ -22,7 +22,7 @@ import {
   questUrl,
   words,
 } from "./documents.server.ts";
-import { pageNamed, wordId } from "./factions.server.ts";
+import { pageNamed, wordsPath, wordUrl } from "./glossary.server.ts";
 import { enchantmentsPath } from "./enchantments.ts";
 import { doneBy, enchantments } from "./enchantments.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
@@ -360,21 +360,21 @@ export function searchIndex(): SearchIndex {
   }
   /** Whoever types the whole name of one that gives an ending away has it already or read of it. */
   const secrets = achievements.filter(({ isSecret }) => isSecret).map(({ name, address }): Other => [name, address, "", "", "", "outcome"]); // prettier-ignore
-  /** Every enchantment by its name, with what it does. */
-  const each = enchantments.map((one): Other => [one.name, one.id, doneBy(one), "enchantment"]);
+  /** Every enchantment by its name and by the word in the names of its items, with what it does. */
+  const each = enchantments.map((one): Other => [one.name, one.id, doneBy(one), `enchantment ${one.called ?? ""}`.trim()]); // prettier-ignore
   // The Demo has nobody who takes a player elsewhere or trains one.
   const isServed = [...people.values()].some(({ rides, teaches }) => rides.length + teaches.length > 0); // prettier-ignore
   if (!isDemo)
     for (const { name, others, meanings } of words)
       // Whoever looks for a place or a faction wants its page.
       if (pageNamed(name) === undefined)
-        entries.push([`/factions#${wordId(name)}`, name, at(kinds, "Word"), -1, meanings[0]!, [], others.join(" ")]); // prettier-ignore
+        entries.push([wordUrl(name), name, at(kinds, "Word"), -1, meanings[0]!, [], others.join(" ")]); // prettier-ignore
   const lost = lostOf();
   const own = isDemo
     ? [early]
     : [described, ...(lost.isMostly || lost.byReply > 0 ? [losable] : [])];
-  for (const { name, href, kind, words } of [...lists, ...own])
-    if ((isServed || href !== travelList) && (achievements.length > 0 || href !== listPath)) entries.push([href, name, at(kinds, kind), -1, "", href === listPath ? secrets : href === enchantmentsPath ? each : [], words]); // prettier-ignore
+  for (const { name, href, kind, words: told } of [...lists, ...own])
+    if ((isServed || href !== travelList) && (achievements.length > 0 || href !== listPath) && (words.length > 0 || href !== wordsPath)) entries.push([href, name, at(kinds, kind), -1, "", href === listPath ? secrets : href === enchantmentsPath ? each : [], told]); // prettier-ignore
   // A list of the same name stands before the rule.
   const { topics, effects: groups } = rulesPage;
   // Each effect has an address, as the notes do.

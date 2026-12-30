@@ -10,6 +10,7 @@ const OWN: ReadonlySet<string> = new Set([
     "character",
     "creation",
     "effects",
+    "enchantments",
     "interiors",
     "map",
     "places",

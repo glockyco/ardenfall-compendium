@@ -8,6 +8,7 @@ import {
   person,
   PLAYER,
   publishedSite,
+  placed,
   reply,
   startedQuest,
   talk,
@@ -273,4 +274,15 @@ test("only a faction that the game shows and whose members a player meets has a 
   expect(factions.map(({ address, members }) => [address, members.length])).toEqual([
     ["snorfs", 1],
   ]);
+});
+
+test("clothes that do something together are one set, with the pieces that a player can get", () => {
+  const tagged = (id: string, name: string) => item(id, { name, tags: [ref("itemTag", "posh")] });
+  const tag = (id: string, amount: number) => ({ id, name: "Posh Clothing", tagType: null, reputation: [{ factions: [ref("faction", "Snorfs")], amount }] }); // prettier-ignore
+  const { worn } = snorfs([{}], [], {
+    itemTags: [tag("posh", 10), tag("lost", 90)],
+    items: [tagged("hat", "Tall Hat"), tagged("coat", "Long Coat"), tagged("sock", "Lost Sock")],
+    placedItems: ["hat", "coat"].map((id) => placed(id, { position: at(0, 0) })),
+  });
+  expect(worn.map(({ name, items, amount }) => [name, items.map((one) => one.name), amount])).toEqual([["Posh Clothing", ["Long Coat", "Tall Hat"], 10]]); // prettier-ignore
 });

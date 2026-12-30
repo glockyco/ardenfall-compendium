@@ -1,154 +1,168 @@
 <script lang="ts">
-  import { onMount } from "svelte";
-  import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
-  import { lackOf, shareFor, statAt, statsOf } from "./character/learned.svelte.ts";
+  import { onMount, tick } from "svelte";
   import YourCharacter from "./character/YourCharacter.svelte";
-  import { merged, said } from "./effects.ts";
-  import type { Enchanted, Enchantment } from "./enchantments.ts";
+  import { statsOf } from "./character/learned.svelte.ts";
+  import Chips from "./Chips.svelte";
+  import { whenText } from "./effecttext.ts";
+  import EnchantmentRow from "./EnchantmentRow.svelte";
+  import type { Enchanted, Enchantment, Purpose } from "./enchantments.ts";
   import Filters from "./Filters.svelte";
-  import { typeUrl } from "./kinds.ts";
-  import type { Piece } from "./links.ts";
-  import ListRow from "./ListRow.svelte";
+  import { kinds } from "./kinds.ts";
   import More from "./More.svelte";
+  import Part from "./Part.svelte";
   import Rows from "./Rows.svelte";
+  import { toRow } from "./torow.ts";
 
-  const { enchantments }: { enchantments: readonly Enchantment[] } = $props();
+  interface Props {
+    enchantments: readonly Enchantment[];
+    purposes: readonly Purpose[];
+  }
+  /** All enchantments by what they do for a player. A reader narrows them down by that and by the item for them. */
+  const { enchantments, purposes }: Props = $props();
 
+  /** So many of a purpose stand open before a reader asks for one, a line of them on a wide page. */
+  const FIRST = 3;
+  /** An enchantment can have the name of a purpose. */
+  const partOf = (id: string) => `for-${id}`;
   let typed = $state("");
-  let kind = $state("");
+  let type = $state("");
+  let purpose = $state("");
   let isReady = $state(false);
+  /** The types that some item has, below the lists that hold them. */
+  const types = $derived(
+    kinds
+      .map((kind) => ({
+        title: kind.title,
+        types: kind.types.filter((one) => enchantments.some((own) => own.types.includes(one))),
+      })) // prettier-ignore
+      .filter((kind) => kind.types.length > 0),
+  );
   onMount(() => {
-    typed = new URLSearchParams(location.search).get("q") ?? "";
+    const address = new URLSearchParams(location.search);
+    typed = address.get("q") ?? "";
+    const [asked, wanted] = [address.get("type") ?? "", address.get("for") ?? ""];
+    if (types.some((kind) => kind.types.includes(asked))) type = asked;
+    if (purposes.some(({ id }) => id === wanted)) purpose = wanted;
     isReady = true;
+    void toRow(location.hash.slice(1));
   });
-  const kinds = $derived([...new Set(enchantments.flatMap((one) => one.kinds))]);
-  const wordsOf = (one: Enchantment) =>
-    [one.name, one.when, ...one.types, ...(one.things[0]?.texts.map(({ text }) => text) ?? [])]
-      .join(" ")
-      .toLowerCase();
-  const found = $derived(
-    enchantments.filter(
-      (one) =>
-        (kind === "" || one.kinds.includes(kind)) &&
-        typed
-          .toLowerCase()
-          .split(/\s+/)
-          .every((word) => wordsOf(one).includes(word)),
-    ),
-  );
-  const isSure = ({ things }: Enchantment) => things.some((thing) => !thing.isUnconfirmed);
-  const sure = $derived(found.filter(isSure));
-  const unsure = $derived(found.filter((one) => !isSure(one)));
-  const scales = $derived(
-    found.flatMap(({ things }) =>
-      things.flatMap(({ texts }) => texts.flatMap(({ grows }) => grows?.scale ?? [])),
-    ),
-  );
-  const stats = $derived(statsOf(scales));
+  /** Keeps the address up to date, so that a reader can share it or come back to it. */
+  $effect(() => {
+    if (!isReady) return;
+    const query = new URLSearchParams(Object.entries({ for: purpose, type, q: typed }).filter(([, value]) => value)); // prettier-ignore
+    const search = query.size > 0 ? `?${query}` : "";
+    if (search !== location.search)
+      history.replaceState(history.state, "", location.pathname + search + location.hash);
+  });
 
-  const sentencesOf = (text: string) => said(text).split(/(?<=\.)\s+/);
-  const doneOn = ({ texts }: Enchanted, by = shareFor) =>
-    texts.flatMap((text) => sentencesOf(textAt(text, by)));
-  /** What stands above all of the items already, because it is the same on each. */
-  function sharedBy({ things }: Enchantment): ReadonlySet<string> {
-    const [first, ...others] = things.map((thing) => doneOn(thing));
-    return new Set(first!.filter((sentence) => others.every((own) => own.includes(sentence))));
+  interface Shown {
+    one: Enchantment;
+    things: readonly Enchanted[];
   }
-  const foundOn = ({ types }: Enchantment): Piece[] => [
-    { text: "Found on: " },
-    ...types.flatMap((type, at) => [
-      ...(at > 0 ? [{ text: ", " }] : []),
-      { text: type, href: typeUrl(type) },
-    ]),
-  ];
-  const own = (sentences: readonly string[], shared: ReadonlySet<string>): Piece[][] => {
-    const text = sentences.filter((sentence) => !shared.has(sentence)).join(" ");
-    return text === "" ? [] : [[{ text }]];
-  };
-  /** What it does on all of its items, from the weakest to the strongest. */
-  function effectOf({ when, things }: Enchantment): Piece[] {
-    const own = things.some((thing) => !thing.isUnconfirmed)
-      ? things.filter((thing) => !thing.isUnconfirmed)
-      : things;
-    const lines = own[0]!.texts.map((_, at) =>
-      merged(own.flatMap(({ texts }) => (texts[at] ? [textAt(texts[at], shareFor)] : []))),
-    );
-    return [{ text: `${when ? `${when}: ` : ""}${lines.join(" ")}` }];
+  const wordsOf = ({ name, called, when, types: own, things }: Enchantment) =>
+    [name, called, when, when && whenText(when), ...own, ...things[0]!.texts.map(({ text }) => text)].join(" ").toLowerCase(); // prettier-ignore
+  const found = $derived(
+    enchantments
+      .filter((one) => purpose === "" || one.purpose === purpose)
+      .map((one): Shown => ({ one, things: one.things.filter((thing) => type === "" || thing.type === type) })) // prettier-ignore
+      .filter(({ one, things }) => things.length > 0 && typed.toLowerCase().split(/\s+/).every((word) => wordsOf(one).includes(word))), // prettier-ignore
+  );
+  const isSure = ({ things }: Shown) => things.some(({ way }) => way !== null);
+  const sure = $derived(found.filter(isSure));
+  const unsure = $derived(found.filter((each) => !isSure(each)));
+  const isNarrowed = $derived(purpose !== "" || type !== "" || typed !== "");
+  const stats = $derived(
+    statsOf(found.flatMap(({ things }) => things.flatMap(({ texts }) => texts.flatMap(({ grows }) => grows?.scale ?? [])))), // prettier-ignore
+  );
+  let status = $state<HTMLElement>();
+  /** Picking the same one again shows all of them. A phone goes on to what the reader picked, which lies below the filters. */
+  async function pick(href: string) {
+    const { id } = purposes.find((one) => href === `#${partOf(one.id)}`)!;
+    purpose = purpose === id ? "" : id;
+    await tick();
+    const part = document.getElementById(partOf(purpose));
+    if (part && part.getBoundingClientRect().top > innerHeight * 0.8) status?.scrollIntoView();
   }
-  /** What a reader whose skill is too low would get with enough of it. */
-  function laterOf(thing: Enchanted, shared: ReadonlySet<string>): Piece[][] {
-    const scale = thing.texts.flatMap(({ grows }) => grows && lackOf(grows.scale) ? grows.scale : [])[0]; // prettier-ignore
-    if (!scale?.skill) return [];
-    const [then] = own(
-      doneOn(thing, (one) => shareFor(one, scale.minimum)),
-      shared,
-    );
-    return then ? [[{ text: `With ${statAt(scale.skill).name} ${scale.minimum}: ` }, ...then]] : [];
+  function clear() {
+    [typed, type, purpose] = ["", "", ""];
   }
 </script>
 
+{#if purposes.length > 0}
+  <Chips
+    label="Effect"
+    isWhole
+    chips={purposes.map(({ id, title, look }) => ({
+      href: `#${partOf(id)}`,
+      title,
+      look,
+      isCurrent: id === purpose,
+    }))}
+    onPick={isReady ? (href) => void pick(href) : undefined}
+  />
+{/if}
 <Filters label="Filter enchantments" {isReady}>
   <label class="typed">
     <span>Name or effect</span>
     <input type="search" bind:value={typed} autocomplete="off" spellcheck="false" />
   </label>
   <label>
-    <span>Items</span>
-    <select bind:value={kind}>
+    <span>Kind of item</span>
+    <select bind:value={type}>
       <option value="">Any</option>
-      {#each kinds as option (option)}<option>{option}</option>{/each}
+      {#each types as { title, types: own } (title)}
+        <optgroup label={title}>
+          {#each own as option (option)}<option>{option}</option>{/each}
+        </optgroup>
+      {/each}
     </select>
   </label>
 </Filters>
 
-<p class="count" role="status">
+<p class="count" role="status" bind:this={status}>
   {found.length === 0
     ? "No matches"
     : `${sure.length} ${sure.length === 1 ? "enchantment" : "enchantments"}`}
+  {#if isNarrowed}<button type="button" class="link" onclick={clear}>Clear filters</button>{/if}
 </p>
 {#if stats.length > 0}<YourCharacter {stats} />{/if}
 
-{#snippet list(some: readonly Enchantment[])}
+{#snippet list(some: readonly Shown[])}
   <Rows>
-    {#each some as one (one.id)}
-      {@const shared = sharedBy(one)}
-      <ListRow id={one.id} name={one.name} lines={[effectOf(one), foundOn(one)]}>
-        <More title={`${one.things.length} ${one.things.length === 1 ? "item" : "items"}`} isLine>
-          <div class="things">
-            <Rows>
-              {#each one.things as thing (thing.href)}
-                <ListRow
-                  name={thing.name}
-                  href={thing.href}
-                  lines={[
-                    ...own(doneOn(thing), shared),
-                    ...laterOf(thing, shared),
-                    ...(thing.isUnconfirmed ? [[{ text: "Unconfirmed." }]] : []),
-                  ]}
-                />
-              {/each}
-            </Rows>
-          </div>
-        </More>
-      </ListRow>
-    {/each}
+    {#each some as { one, things } (one.id)}<EnchantmentRow {one} {things} />{/each}
   </Rows>
 {/snippet}
 
-{@render list(sure)}
+{#if purposes.length === 0}{@render list(sure)}{/if}
+{#each purposes as { id, title } (id)}
+  {@const own = sure.filter(({ one }) => one.purpose === id)}
+  {@const first = isNarrowed || own.length <= FIRST + 1 ? own.length : FIRST}
+  {#if own.length > 0}
+    <Part id={partOf(id)} {title}>
+      {@render list(own.slice(0, first))}
+      {#if own.length > first}
+        <More title="{own.length - first} more">{@render list(own.slice(first))}</More>
+      {/if}
+    </Part>
+  {/if}
+{/each}
 {#if unsure.length > 0}
-  <More count={unsure.length} title="{unsure.length} unconfirmed" isUnconfirmed>
-    {@render list(unsure)}
-  </More>
+  <div class="unsure">
+    <More count={unsure.length} title="{unsure.length} unconfirmed" isUnconfirmed>
+      {@render list(unsure)}
+    </More>
+  </div>
 {/if}
 
 <style>
-  /* The column of one enchantment is too narrow for several of its items beside each other. */
-  .things {
-    --columns: 1;
-  }
   .count {
     margin-top: var(--space-3);
     color: var(--ink-soft);
+  }
+  .count .link {
+    margin-left: var(--space-2);
+  }
+  .unsure {
+    margin-top: var(--space-4);
   }
 </style>

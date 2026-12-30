@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Quagla",
+    "others": [],
+    "meanings": ["'Good morning'"],
+    "language": "Moorish Language",
+    "group": {
+      "id": "greetings",
+      "title": "Greetings"
+    },
+    "quotes": [
+      {
+        "text": "Quagla, plimbo!",
+        "people": [
+          {
+            "kind": "person",
+            "name": "Merla Thistlewick",
+            "address": "merla-thistlewick"
+          }
+        ],
+        "books": []
+      }
+    ]
+  },
+  {
+    "name": "Plimbo",
+    "others": ["Plimbos"],
+    "meanings": ["'Neighbour'"],
+    "language": "Moorish Language",
+    "group": {
+      "id": "greetings",
+      "title": "Greetings"
+    },
+    "quotes": [
+      {
+        "text": "Every Plimbo counts.",
+        "people": [],
+        "books": [
+          {
+            "name": "The Ledger of Snorfblatts",
+            "address": "the-ledger-of-snorfblatts"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Zorbleton",
+    "others": [],
+    "meanings": ["A village with more geese than doors."],
+    "language": null,
+    "group": {
+      "id": "places",
+      "title": "Places"
+    },
+    "quotes": []
+  }
+]

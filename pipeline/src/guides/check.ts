@@ -3,17 +3,20 @@ import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import type {
   AchievementsDocument,
+  EnchantmentDocument,
   QuestDocument,
   QuestGuide,
   QuestOption,
   QuestStep,
   SaidFact,
   ServiceFact,
+  WordDocument,
 } from "../publish/document.ts";
 import { checkAchievements, linksOf } from "./achievements.ts";
 import type { Published } from "../publish/site.ts";
-import { checkFactions, withSaid } from "./factions.ts";
+import { checkFactions, saidOf, withSaid } from "./factions.ts";
 import { checkFacts, holds, plain } from "./facts.ts";
+import { checkEnchantments, checkWords, LIST } from "./lists.ts";
 import { Names } from "./names.ts";
 import { factsOf, type Guide, GuideError, type GuideItem, parseGuide } from "./parse.ts";
 import { GuideSources } from "./sources.ts";
@@ -25,6 +28,9 @@ export interface CheckedGuides {
   readonly achievements: AchievementsDocument | null;
   /** What each faction is, by its address. */
   readonly factions: ReadonlyMap<string, readonly SaidFact[]>;
+  /** Both in the order and the groups of their lists. */
+  readonly words: readonly WordDocument[];
+  readonly enchantments: readonly EnchantmentDocument[];
   /** What the export says differently, each with its file and line. */
   readonly problems: readonly string[];
   /** What only a person can look up again after an update. */
@@ -39,7 +45,12 @@ export async function checkGuides(folder: string, site: Published): Promise<Chec
   if (Object.keys(texts).length === 0) throw new Error(`${folder} has no texts about quests.`);
   const others = async (name: string) =>
     existsSync(join(folder, name)) ? await textsOf(join(folder, name)) : {};
-  return checkTexts(texts, site, await others("achievements"), await others("factions"));
+  return checkTexts(texts, site, {
+    achievements: await others("achievements"),
+    factions: await others("factions"),
+    words: await others("words"),
+    enchantments: await others("enchantments"),
+  });
 }
 
 async function textsOf(folder: string): Promise<Record<string, string>> {
@@ -49,13 +60,22 @@ async function textsOf(folder: string): Promise<Record<string, string>> {
   return texts;
 }
 
+type Texts = Readonly<Record<string, string>>;
+/** The texts that belong to no quest, by their folders. */
+interface OtherTexts {
+  /** Without them, the site has no page about achievements. */
+  readonly achievements?: Texts;
+  /** Without one, the page of a faction doesn't say who they are. */
+  readonly factions?: Texts;
+  /** Without a list, the words and the enchantments stand in no groups. */
+  readonly words?: Texts;
+  readonly enchantments?: Texts;
+}
+
 export function checkTexts(
-  texts: Readonly<Record<string, string>>,
+  texts: Texts,
   site: Published,
-  /** Those about achievements, without which the site has no page about them. */
-  awards: Readonly<Record<string, string>> = {},
-  /** Those about factions, whose pages say nothing about them without one. */
-  groups: Readonly<Record<string, string>> = {},
+  { achievements: awards = {}, factions: groups = {}, words = {}, enchantments = {} }: OtherTexts = {}, // prettier-ignore
 ): CheckedGuides {
   const guides = new Map<string, QuestGuide>();
   const problems: string[] = [];
@@ -114,8 +134,24 @@ export function checkTexts(
   problems.push(...said.problems);
   byHand.push(...said.byHand);
   for (const name of [...told.spoken, ...said.spoken]) spoken.add(name);
-  const { factions } = said;
-  return { guides, achievements: told.document, factions, problems, byHand, spoken };
+  const lists = {
+    words: checkWords(words[LIST], site, sources, (at, passage) => saidOf(at, passage, { mark: null, text: passage.text, links: [] }, site)), // prettier-ignore
+    enchantments: checkEnchantments(enchantments[LIST], site, sources),
+  };
+  for (const { problems: own, byHand: hand } of [lists.words, lists.enchantments]) {
+    problems.push(...own);
+    byHand.push(...hand);
+  }
+  return {
+    guides,
+    achievements: told.document,
+    factions: said.factions,
+    words: lists.words.documents,
+    enchantments: lists.enchantments.documents,
+    problems,
+    byHand,
+    spoken,
+  };
 }
 
 /**
@@ -191,7 +227,13 @@ function servicesAfter(quest: QuestDocument): Map<string, ServiceFact> {
 /** The documents with the written texts in them. */
 export function withGuides(
   site: Published,
-  { guides, achievements, factions }: Pick<CheckedGuides, "guides" | "achievements" | "factions">,
+  {
+    guides,
+    achievements,
+    factions,
+    words,
+    enchantments,
+  }: Pick<CheckedGuides, "guides" | "achievements" | "factions" | "words" | "enchantments">,
 ): Published {
   const documents = site.quests.documents.map((quest) => {
     const guide = guides.get(quest.address) ?? null;
@@ -201,6 +243,8 @@ export function withGuides(
   return {
     ...site,
     achievements,
+    words,
+    enchantments,
     factions: { ...site.factions, factions: withSaid(site.factions.factions, factions) },
     quests: { ...site.quests, documents },
   };
