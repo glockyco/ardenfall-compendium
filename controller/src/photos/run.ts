@@ -144,7 +144,7 @@ async function take(
   let taken: Taken;
   try {
     const { output } = await jobs.run("photos.take", {
-      shot: { ...wanted, file: gameFolder(join(folder, file)) },
+      shot: { ...wanted, bestQuality: true, file: gameFolder(join(folder, file)) },
     });
     requireNumber(output.visible, "photos.take visible");
     taken = output as unknown as Taken;

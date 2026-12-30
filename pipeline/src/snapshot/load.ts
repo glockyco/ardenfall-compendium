@@ -1,9 +1,10 @@
 import { readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import Ajv2020, { type ValidateFunction } from "ajv/dist/2020";
 import schema from "../../../contract/generated/snapshot.schema.json";
 import { gapIssues, isGap, refuseGaps } from "../../../contract/gaps.ts";
-import type { Kind, Ref, Snapshot } from "../../../contract/generated/snapshot.ts";
+import type { Kind, Ref, Snapshot, Switch } from "../../../contract/generated/snapshot.ts";
 import { type GameRules, rulesOf } from "../rules/game.ts";
 import { isOlder, refuseAwaited, withoutAwaited } from "./awaited.ts";
 
@@ -151,6 +152,14 @@ export async function loadSnapshot(folder: string): Promise<LoadedSnapshot> {
   return loaded;
 }
 
+/**
+ * The developers copied some objects with their ids into another scene, such as the boat of a quest. For the game both
+ * are one object, and a switch that asks the same for the same things tells nothing new.
+ */
+function isCopy(one: Switch, other: Switch): boolean {
+  return isDeepStrictEqual({ ...one, position: null }, { ...other, position: null });
+}
+
 /** Indexes the rows and checks that ids are unique and that every reference has its row. */
 export function indexSnapshot(snapshot: Snapshot): LoadedSnapshot {
   const issues: string[] = [];
@@ -158,7 +167,10 @@ export function indexSnapshot(snapshot: Snapshot): LoadedSnapshot {
   for (const kind of KINDS) {
     const rows = new Map<string, unknown>();
     for (const row of snapshot[MEMBER_OF_KIND[kind]]) {
-      if (rows.has(row.id)) issues.push(`${kind} ${row.id}: two rows have this id`);
+      const known = rows.get(row.id);
+      if (known !== undefined && kind === "switch" && isCopy(known as Switch, row as Switch))
+        continue;
+      if (known !== undefined) issues.push(`${kind} ${row.id}: two rows have this id`);
       rows.set(row.id, row);
     }
     index[kind] = rows;

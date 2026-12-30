@@ -80,6 +80,7 @@ const TAKEN: Taken = {
   people: [],
   region: null,
   weather: "clear_sky",
+  weathers: ["clear_sky", "rain"],
   milliseconds: 10,
 };
 const LIGHT = { mean: 120, contrast: 50, black: 0.01, white: 0.05 };

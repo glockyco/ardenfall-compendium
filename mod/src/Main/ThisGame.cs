@@ -17,6 +17,7 @@ using Ardenfall.UI;
 using ArdenfallCompendium.Contract;
 using FlowCanvas;
 using FlowCanvas.Macros;
+using OccaSoftware.AutoExposure.Runtime;
 
 namespace ArdenfallCompendium.Reading;
 
@@ -183,6 +184,10 @@ internal static class ThisGame
 
     /// <summary>Lets the eyes reach their focus with the first frame. They turn by at most this many degrees in a second.</summary>
     public static void LetEyesArrive(Ardenfall.Avatar.EyeMovement eyes) => eyes.saccadeSpeed = float.MaxValue;
+
+    /// <summary>The game's eyes get used to a picture at once instead of over some seconds.</summary>
+    public static void AdaptAtOnce(UnityEngine.Rendering.VolumeProfile profile) =>
+        profile.Add<AutoExposureOverride>().adaptationMode.Override(AutoExposureAdaptationMode.Instant);
 
     /// <summary>Takes away the clouds below a camera high above the world.</summary>
     public static void HideClouds()
