@@ -32,7 +32,7 @@
   <button
     type="button"
     class={pin ? "pin" : "sign"}
-    class:lit={tie.isPointed([id])}
+    class:pointed={tie.isPointed([id])}
     class:for-scripts={!tie.isReady}
     title={label}
     aria-label={label}
@@ -76,7 +76,10 @@
     height: 1.375rem;
     stroke-width: 1.75;
   }
-  .sign:is(:hover, .lit, [aria-pressed="true"]) {
+  .sign:is(:hover, .pointed) {
+    color: var(--ink);
+  }
+  .sign[aria-pressed="true"] {
     color: var(--beam);
   }
   .pin {
@@ -102,7 +105,12 @@
     height: 1.05em;
     stroke-width: 2;
   }
-  button.pin:is(:hover, .lit, [aria-pressed="true"]) {
+  button.pin:is(:hover, .pointed) {
+    box-shadow:
+      0 0 0 2px var(--ground),
+      0 0 0 4px var(--ink);
+  }
+  button.pin[aria-pressed="true"] {
     background: var(--beam);
   }
   /* The area for a finger is larger than the pin. */

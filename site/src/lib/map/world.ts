@@ -98,7 +98,7 @@ export async function mountWorld(options: Options) {
   const { container, map } = options;
   const css = (name: string) => getComputedStyle(container).getPropertyValue(name).trim();
   const [dark, beam] = [css("--ground-deep"), colourOf(container, "--beam")];
-  const tie: Colour = [...colourOf(container, "--ink")];
+  const ink = colourOf(container, "--ink");
   const look = { dark, colour: css("--ink"), font: css("--display") };
   const groundFor = groundsOf(colourOf(container, "--beam"), map, options.tileUrl, css("--shallows"), () => stage.refresh()); // prettier-ignore
   const [outside, middling, large, enter, land] = await Promise.all([
@@ -420,10 +420,10 @@ export async function mountWorld(options: Options) {
       ...(hits || !stand.isParted
         ? [...groups].map(([id, data]) => signs(`marks ${id}`, data, icons, hits ? 0.06 : 1))
         : []),
-      paths("ties", ties, tie, 1.5),
+      paths("ties", ties, ink, 1.5),
       dots(
         "spots",
-        ties.map(([[x, y] = [0, 0]]) => ({ x, y, radius: 2.5, fill: tie })),
+        ties.map(([[x, y] = [0, 0]]) => ({ x, y, radius: 2.5, fill: ink })),
       ),
       signs("hits", hits || stand.isParted ? stand.signs : [], icons),
       signs(
@@ -445,8 +445,17 @@ export async function mountWorld(options: Options) {
         [beam[0], beam[1], beam[2], 255 * (1 - spread)],
       ),
       dots(
+        "pointed",
+        lit.map((mark) => ({
+          ...moment.under(stand.at(mark)),
+          radius: ring,
+          fill: [0, 0, 0, 0],
+        })),
+        ink,
+      ),
+      dots(
         "selected",
-        [...(own && own.id !== selected?.id ? [moment.under(stand.at(own))] : []), ...lit.map((mark) => moment.under(stand.at(mark))), ...(chosen ? [chosen] : [])].map((at) => ({ ...at, radius: ring, fill: [0, 0, 0, 0] })), // prettier-ignore
+        [...(own && own.id !== selected?.id ? [moment.under(stand.at(own))] : []), ...(chosen ? [chosen] : [])].map((at) => ({ ...at, radius: ring, fill: [0, 0, 0, 0] })), // prettier-ignore
         beam,
       ),
       signs(
