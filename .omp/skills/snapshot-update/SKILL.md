@@ -23,6 +23,7 @@ Each finding points to a broken reader, a wrong rule or a change in the game. Lo
 Run `bun run pipeline/src/update.ts <folder> --previous <last accepted folder> --plays <folder> --decisions <file>` on a new export that passed the check. It computes the classes of both exports and prints a line for each thing that a person has to decide:
 
 - a kind of component, check, step or area that the last export didn't have
+- a spell, an enchantment or an effect that is new, gone or works in another way
 - an area that ends the game, moves the player or shows a message and that is new, gone or changed
 - ground that a player couldn't walk on before
 - everything that changed its class, came with a way to it or is gone, with one line for each cause
