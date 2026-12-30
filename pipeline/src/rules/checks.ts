@@ -47,7 +47,7 @@ export function checkThreshold(balance: Balance, check: StatCheck): number {
 }
 
 /** One number of the balance, under the class and field that hold it. */
-export function balanceNumber(balance: Balance, name: string): number {
+export function balanceNumber(balance: Pick<Balance, "values">, name: string): number {
   const [value, ...rest] = balance.values.find((entry) => entry.name === name)?.values ?? [];
   if (value === undefined || rest.length > 0) {
     throw new Error(`The balance needs exactly one number for ${name}.`);
