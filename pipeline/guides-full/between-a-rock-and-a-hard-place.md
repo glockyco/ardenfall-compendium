@@ -11,7 +11,7 @@ A giant creature is stuck in the pass and blocks the only road out of Bisawa. <!
 
 - **A Serene End** <!-- id: serene-end --> <!-- T: the name of its achievement in the Demo, as in site/src/lib/guide/content.ts -->
   - Creature: flies away <!-- page: The serene potion has allowed the beast to break free from its position, and it has gracefully glided away. -->
-  - Reputation: +100, and Hiamo lowers his prices by about 5% <!-- page: +100 reputation with Bisawa --> <!-- page: Hiamo's prices fall by about 5%. --> <!-- rule #114: changeFactionStanding player Bisawa Custom 100 -->
+  - Reputation: +100, and Hiamo lowers her prices by about 5% <!-- page: +100 reputation with Bisawa --> <!-- page: Hiamo's prices fall by about 5%. --> <!-- rule #114: changeFactionStanding player Bisawa Custom 100 -->
   - Bisawa: free healing and a free bed <!-- page: Zoa heals you for free. --> <!-- page: Chasa lets you sleep for free. -->
 - **A Mysterious End** <!-- id: mysterious-end --> <!-- T: the name of its achievement in the Demo, as in site/src/lib/guide/content.ts -->
   - Creature: shrinks <!-- page: it has shrunken down into a small version of itself! -->
@@ -19,11 +19,11 @@ A giant creature is stuck in the pass and blocks the only road out of Bisawa. <!
   - Bisawa: a free bed <!-- page: Chasa lets you sleep for free. -->
 - **A Chaotic End** <!-- id: chaotic-end --> <!-- T: the name of its achievement in the Demo, as in site/src/lib/guide/content.ts -->
   - Creature: explodes <!-- page: Viscera and bone fragments litter the beach, all that remains of the poor beast. -->
-  - Reputation: -50, and Hiamo raises his prices by about 10% <!-- page: -50 reputation with Bisawa --> <!-- page: Hiamo's prices rise by about 10%. --> <!-- rule #119: changeFactionStanding player Bisawa High -50 -->
+  - Reputation: -50, and Hiamo raises her prices by about 10% <!-- page: -50 reputation with Bisawa --> <!-- page: Hiamo's prices rise by about 10%. --> <!-- rule #119: changeFactionStanding player Bisawa High -50 -->
   - Bisawa: no healing and no bed <!-- page: Zoa no longer heals you. --> <!-- page: Chasa no longer has a bed for you. -->
 - **A Crushing End** <!-- id: crushing-end --> <!-- T: the name of its achievement in the Demo, as in site/src/lib/guide/content.ts -->
   - Creature: crashes into the food store <!-- page: I have successfully moved the beast by collapsing the food store underneath it. -->
-  - Reputation: -50, and Hiamo raises his prices by about 10% <!-- page: -50 reputation with Bisawa --> <!-- page: Hiamo's prices rise by about 10%. --> <!-- rule #134: changeFactionStanding player Bisawa High -50 -->
+  - Reputation: -50, and Hiamo raises her prices by about 10% <!-- page: -50 reputation with Bisawa --> <!-- page: Hiamo's prices rise by about 10%. --> <!-- rule #134: changeFactionStanding player Bisawa High -50 -->
   - Bisawa: no healing, no bed, and Mirk attacks you <!-- page: Zoa no longer heals you. --> <!-- page: Chasa no longer has a bed for you. --> <!-- page: Mirk attacks you when you talk to him. -->
 - **A Violent End** <!-- id: violent-end --> <!-- T: the name of its achievement in the Demo, as in site/src/lib/guide/content.ts -->
   - Creature: destroys Bisawa <!-- page: The village of Bisawa was in its destructive path. -->
