@@ -29,7 +29,7 @@ export interface Enchantment {
   when: string | null;
   /** The word in the names of its items, such as `Barbed`, where its own name doesn't tell. */
   called: string | null;
-  look: Look | undefined;
+  look: string | undefined;
   /** What it is for, by the id of its `Purpose`. Null in a game that sorts none. */
   purpose: string | null;
   /** The types of the items that have it, such as `Light Weapon`. */
@@ -41,5 +41,6 @@ export interface Enchantment {
 export interface Purpose {
   id: string;
   title: string;
-  look: Look | undefined;
+  /** The symbol of the game for one of them. */
+  look: string | undefined;
 }

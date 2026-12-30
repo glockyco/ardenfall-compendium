@@ -18,13 +18,11 @@
     chips: readonly Chip[];
     /** For chips that change what the page shows instead of leading elsewhere. */
     onPick?: ((href: string) => void) | undefined;
-    /** Whether a phone shows all of them, because a reader chooses among them first. */
-    isWhole?: boolean;
   }
-  const { label, chips, onPick, isWhole = false }: Props = $props();
-  /** On a phone the row is wider than the page. It starts where the reader is. */
-  function show(row: HTMLElement) {
-    const current = row.querySelector<HTMLElement>("[aria-current]");
+  const { label, chips, onPick }: Props = $props();
+  /** On a phone the row is wider than the page. It shows the chip where the reader is, also after another choice. */
+  function show(row: HTMLElement, all: readonly Chip[]) {
+    const current = row.querySelectorAll("a")[all.findIndex(({ isCurrent }) => isCurrent)];
     if (current && row.scrollWidth > row.clientWidth)
       row.scrollLeft = current.offsetLeft - (row.clientWidth - current.offsetWidth) / 2;
   }
@@ -32,7 +30,7 @@
 
 <!-- Links to the parts of a page, to its sisters or to its versions. -->
 <nav aria-label={label}>
-  <ul class:whole={isWhole} {@attach show}>
+  <ul {@attach (row) => show(row, chips)}>
     {#each chips as { href, title, count, kind, look, isCurrent } (href)}
       <li>
         <a
@@ -113,7 +111,7 @@
   }
   /* Many of them would fill half of a phone, so they lie in one line that a finger moves. */
   @media (max-width: 40rem) {
-    ul:not(.whole) {
+    ul {
       display: flex;
       flex-wrap: nowrap;
       margin-inline: calc(-1 * var(--sides));
@@ -127,9 +125,6 @@
     }
     li {
       flex: none;
-    }
-    .whole a {
-      padding-inline: var(--space-2);
     }
   }
 </style>

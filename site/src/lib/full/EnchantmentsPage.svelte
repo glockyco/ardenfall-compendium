@@ -1,24 +1,37 @@
 <script lang="ts">
-  import { onMount, tick } from "svelte";
+  import { onMount } from "svelte";
+  import Head from "../components/Head.svelte";
+  import { game, isDemo, titled } from "../build.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import { statsOf } from "./character/learned.svelte.ts";
   import Chips from "./Chips.svelte";
   import { whenText } from "./effecttext.ts";
   import EnchantmentRow from "./EnchantmentRow.svelte";
-  import type { Enchanted, Enchantment, Purpose } from "./enchantments.ts";
+  import {
+    type Enchanted,
+    type Enchantment,
+    enchantmentsPath,
+    type Purpose,
+  } from "./enchantments.ts";
   import Filters from "./Filters.svelte";
   import { kinds } from "./kinds.ts";
   import More from "./More.svelte";
+  import Opening from "./Opening.svelte";
+  import Page from "./Page.svelte";
   import Part from "./Part.svelte";
   import Rows from "./Rows.svelte";
+  import { ruleUrl } from "./statlinks.ts";
+  import Title from "./Title.svelte";
   import { toRow } from "./torow.ts";
 
   interface Props {
     enchantments: readonly Enchantment[];
     purposes: readonly Purpose[];
+    /** The part of its strength, in percent, that an enchantment has without the skill for its item. */
+    below: number;
   }
   /** All enchantments by what they do for a player. A reader narrows them down by that and by the item for them. */
-  const { enchantments, purposes }: Props = $props();
+  const { enchantments, purposes, below }: Props = $props();
 
   /** So many of a purpose stand open before a reader asks for one, a line of them on a wide page. */
   const FIRST = 3;
@@ -74,58 +87,26 @@
   const stats = $derived(
     statsOf(found.flatMap(({ things }) => things.flatMap(({ texts }) => texts.flatMap(({ grows }) => grows?.scale ?? [])))), // prettier-ignore
   );
-  let status = $state<HTMLElement>();
-  /** Picking the same one again shows all of them. A phone goes on to what the reader picked, which lies below the filters. */
-  async function pick(href: string) {
-    const { id } = purposes.find((one) => href === `#${partOf(one.id)}`)!;
-    purpose = purpose === id ? "" : id;
-    await tick();
-    const part = document.getElementById(partOf(purpose));
-    if (part && part.getBoundingClientRect().top > innerHeight * 0.8) status?.scrollIntoView();
-  }
+  /** The purposes in view, with their enchantments. */
+  const groups = $derived(
+    purposes
+      .map((each) => ({
+        ...each,
+        id: partOf(each.id),
+        own: sure.filter(({ one }) => one.purpose === each.id),
+      })) // prettier-ignore
+      .filter(({ own }) => own.length > 0),
+  );
   function clear() {
     [typed, type, purpose] = ["", "", ""];
   }
 </script>
 
-{#if purposes.length > 0}
-  <Chips
-    label="Effect"
-    isWhole
-    chips={purposes.map(({ id, title, look }) => ({
-      href: `#${partOf(id)}`,
-      title,
-      look,
-      isCurrent: id === purpose,
-    }))}
-    onPick={isReady ? (href) => void pick(href) : undefined}
-  />
-{/if}
-<Filters label="Filter enchantments" {isReady}>
-  <label class="typed">
-    <span>Name or effect</span>
-    <input type="search" bind:value={typed} autocomplete="off" spellcheck="false" />
-  </label>
-  <label>
-    <span>Kind of item</span>
-    <select bind:value={type}>
-      <option value="">Any</option>
-      {#each types as { title, types: own } (title)}
-        <optgroup label={title}>
-          {#each own as option (option)}<option>{option}</option>{/each}
-        </optgroup>
-      {/each}
-    </select>
-  </label>
-</Filters>
-
-<p class="count" role="status" bind:this={status}>
-  {found.length === 0
-    ? "No matches"
-    : `${sure.length} ${sure.length === 1 ? "enchantment" : "enchantments"}`}
-  {#if isNarrowed}<button type="button" class="link" onclick={clear}>Clear filters</button>{/if}
-</p>
-{#if stats.length > 0}<YourCharacter {stats} />{/if}
+<Head
+  title={titled("Enchantments")}
+  description="All {enchantments.length} enchantments in {game}: what they do, how strong they are and which items have them."
+  path={enchantmentsPath}
+/>
 
 {#snippet list(some: readonly Shown[])}
   <Rows>
@@ -133,26 +114,85 @@
   </Rows>
 {/snippet}
 
-{#if purposes.length === 0}{@render list(sure)}{/if}
-{#each purposes as { id, title } (id)}
-  {@const own = sure.filter(({ one }) => one.purpose === id)}
-  {@const first = isNarrowed || own.length <= FIRST + 1 ? own.length : FIRST}
-  {#if own.length > 0}
-    <Part id={partOf(id)} {title}>
+<Page
+  parts={groups.map(({ id, title, look }) => ({
+    id,
+    title,
+    ...(look ? { art: { symbol: look, sun: "thing" } } : {}),
+  }))}
+  isHeld
+  hasJumps={false}
+>
+  <Title name="Enchantments" />
+  <Opening
+    pieces={[
+      { text: "Some weapons, armor and jewelry are enchanted. You can't " },
+      { text: "enchant items", ...(isDemo ? {} : { href: ruleUrl("enchantments") }) },
+      { text: " yourself." },
+    ]}
+  />
+  {#if purposes.length > 0}
+    <Chips
+      label="Effect"
+      chips={purposes.map(({ id, title, look }) => ({
+        href: `#${partOf(id)}`,
+        title,
+        look,
+        isCurrent: id === purpose,
+      }))}
+      onPick={isReady
+        ? (href) =>
+            (purpose = href === `#${partOf(purpose)}` ? "" : href.slice(partOf("").length + 1))
+        : undefined}
+    />
+  {/if}
+  <Filters label="Filter enchantments" {isReady}>
+    <label class="typed">
+      <span>Name or effect</span>
+      <input type="search" bind:value={typed} autocomplete="off" spellcheck="false" />
+    </label>
+    <label>
+      <span>Kind of item</span>
+      <select bind:value={type}>
+        <option value="">Any</option>
+        {#each types as { title, types: own } (title)}
+          <optgroup label={title}>
+            {#each own as option (option)}<option>{option}</option>{/each}
+          </optgroup>
+        {/each}
+      </select>
+    </label>
+  </Filters>
+
+  <p class="count" role="status">
+    {found.length === 0
+      ? "No matches"
+      : `${sure.length} ${sure.length === 1 ? "enchantment" : "enchantments"}`}
+    {#if isNarrowed}<button type="button" class="link" onclick={clear}>Clear filters</button>{/if}
+  </p>
+  {#if stats.length > 0}<YourCharacter {stats} />{/if}
+
+  {#if purposes.length === 0}{@render list(sure)}{/if}
+  {#each groups as { id, title, own } (id)}
+    {@const first = isNarrowed || own.length <= FIRST + 1 ? own.length : FIRST}
+    <Part {id} {title}>
       {@render list(own.slice(0, first))}
       {#if own.length > first}
         <More title="{own.length - first} more">{@render list(own.slice(first))}</More>
       {/if}
     </Part>
+  {/each}
+  {#if unsure.length > 0}
+    <div class="unsure">
+      <More count={unsure.length} title="{unsure.length} unconfirmed" isUnconfirmed>
+        {@render list(unsure)}
+      </More>
+    </div>
   {/if}
-{/each}
-{#if unsure.length > 0}
-  <div class="unsure">
-    <More count={unsure.length} title="{unsure.length} unconfirmed" isUnconfirmed>
-      {@render list(unsure)}
-    </More>
-  </div>
-{/if}
+  <p class="below">
+    If your skill is too low for an item, its enchantments only have {below}% of their strength.
+  </p>
+</Page>
 
 <style>
   .count {
@@ -161,6 +201,10 @@
   }
   .count .link {
     margin-left: var(--space-2);
+  }
+  .below {
+    max-width: var(--reading);
+    margin-top: var(--space-3);
   }
   .unsure {
     margin-top: var(--space-4);

@@ -3,6 +3,7 @@ import type { WordDocument } from "../../../../pipeline/src/publish/document.ts"
 import { castUrl, faceOf } from "./cast.server.ts";
 import { factions, people, placeDocuments, words } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
+import type { MenuArt } from "../menu.ts";
 import { linked, type Named, type Piece } from "./links.ts";
 import { slug } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
@@ -127,14 +128,30 @@ function greetingOf(): Greeting | undefined {
 }
 
 export const greeting = greetingOf();
+/** What stands for each group: a view of one of its places, or someone who says a word of it and stands for no other. */
+function artsOf(groups: readonly (readonly WordView[])[]): (MenuArt | undefined)[] {
+  const seen = new Set<string>();
+  return groups.map((own) => {
+    const scene = own.find((word) => word.scene)?.scene;
+    if (scene) return { scene };
+    const faces = own.flatMap(({ quotes }) => quotes.flatMap(({ face }) => face ?? []));
+    const cutout = faces.find(({ src }) => !seen.has(src)) ?? faces[0];
+    if (!cutout) return undefined;
+    seen.add(cutout.src);
+    return { cutout, sun: "person", isStanding: true };
+  });
+}
 /** The groups in the order of the written list. Words without one stand together. */
-export const glossary = () => ({
-  greeting,
-  languages: [...languages.values()],
-  groups: [...Map.groupBy(words, ({ group }) => group?.id ?? "words")].map(([id, own]) => ({
+export function glossary() {
+  const groups = [...Map.groupBy(words, ({ group }) => group?.id ?? "words")].map(([id, own]) => ({
     id,
     title: own[0]!.group?.title ?? "Words",
     words: own.map(viewOf),
-  })),
-});
+  }));
+  const arts = artsOf(groups.map((group) => group.words));
+  return {
+    greeting,
+    groups: groups.map((group, at) => ({ ...group, ...(arts[at] ? { art: arts[at] } : {}) })),
+  };
+}
 export type Glossary = ReturnType<typeof glossary>;
