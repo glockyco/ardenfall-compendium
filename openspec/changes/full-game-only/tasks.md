@@ -43,7 +43,10 @@ The font sizes, spaces and labels differ between places that do the same job, be
 
 On 30 December, 7 people, 4 places and 63 items had fewer than 60 words on their page.
 
-- [ ] Show what people say. We have the conversations of 144 of the 225 people with a name, but their pages show almost nothing of them. For example, Yusuf Sherin tells you that he is a surveyor, and his page doesn't mention it. In the chosen draft, every question opens its answer. Before all pages change, explain or remove the indentation of follow-up questions, and make the part look and read better.
+- [x] Show what people say. The pages of 84 people now have a part "Dialogue", in which every question opens its answer.
+- [ ] Say on the pages of Chief Renhai, Zoa and others which deed in a quest leads to which answer.
+- [ ] Let the search find a question that players can ask someone.
+- [ ] Find out who starts "Where the Wind Blows". Renhai's page says that she does, and the page of the quest names Tama.
 - [ ] Find out where the items without a known source come from. They are about two thirds of the nearly empty item pages. The cause can be missing data in our export, a mistake in our rules, or an item that the game doesn't hand out yet.
 - [ ] Look at the four places in the game and describe what is there: Arakasha Stronghold, Sari Outlook, Utsu-Ara Smithy and the Small Cavern in the Plains of Gan.
 
