@@ -1,8 +1,8 @@
 # Has the port been good for Akaga?
 
-<!-- picture: places/sazziad-lighthouse, factions/akaga, factions/sazziad-empire -->
+<!-- picture: places/sazziad-lighthouse -->
 <!-- search: lighthouse port ships trade fishermen repair destroy beacon khosh sagyo empire -->
-<!-- shown: places/akaga, places/sazziad-lighthouse -->
+<!-- shown: places/akaga, places/sazziad-lighthouse, factions/akaga, factions/sazziad-empire -->
 
 The [Sazziad Empire](/factions/sazziad-empire) built the port of [Akaga](/places/akaga) and its lighthouse, the [Beacon](/places/sazziad-lighthouse). <!-- talk a9093502 #43: The Sazziad lighthouse. Its Beacon guides their ships through the mist -->
 

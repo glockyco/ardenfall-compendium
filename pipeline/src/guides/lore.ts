@@ -79,6 +79,8 @@ class LoreChecker {
     const { title, settings, next } = read;
     const pages = (settings.get("shown") ?? "").split(", ").filter((page) => page !== "");
     for (const page of pages) this.#page(at, 1, `/${page}`);
+    // The site knows whether there is a picture. A third part names a view of its own.
+    this.#page(at, 1, `/${settings.get("picture")!.split("/").slice(0, 2).join("/")}`);
     for (const one of next) this.#question(at, one);
     const spoilers = read.spoilers.map((one) => {
       this.#try(at, one.line, () => {

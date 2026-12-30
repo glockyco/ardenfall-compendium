@@ -1,8 +1,8 @@
 # Is the Watchful Eye alive?
 
-<!-- picture: places/tsubaki-hold-of-administrative-enforcement, words#word-tsukasa -->
+<!-- picture: places/tsubaki-hold-of-administrative-enforcement -->
 <!-- search: orb sphere machine spirit tsukasa hold -->
-<!-- shown: places/tsubaki-hold-of-administrative-enforcement -->
+<!-- shown: places/tsubaki-hold-of-administrative-enforcement, words#word-tsukasa -->
 
 The Watchful Eye floats above a roof in the [Tsubaki Hold of Administrative Enforcement](/places/tsubaki-hold-of-administrative-enforcement) and shoots at beasts and troublemakers. <!-- talk cc29fe4c #5: shoots at beasts that get too close and people that cause trouble --> The [Tsukasa](/words#word-tsukasa) built it centuries ago. <!-- talk cc29fe4c #5: The people who knew how to operate it have been dead for centuries --> <!-- talk 8d6e8fcd #6: it's an ancient Tsukasa mechanism -->
 

@@ -1,8 +1,8 @@
 # Who was Lord Ishgana?
 
-<!-- picture: places/ishgana, factions/ishgana-wind-wizards -->
+<!-- picture: places/ishgana -->
 <!-- search: founder wizard ori tree black book ishgana -->
-<!-- shown: places/ishgana -->
+<!-- shown: places/ishgana, factions/ishgana-wind-wizards -->
 
 The village of [Ishgana](/places/ishgana) still lives by the laws of the wizard who founded it. <!-- talk b437b148 #31: shaped the laws by which we still live -->
 

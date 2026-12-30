@@ -42,7 +42,7 @@ const LIST = `# Lore
 `;
 const check = (voices: string, list = LIST) =>
   checkTexts({}, site, {
-    lore: { "list.md": list, "who-took-the-goose.md": `# Who took the goose?\n\n<!-- picture: places/westford -->\n\n${voices}` }, // prettier-ignore
+    lore: { "list.md": list, "who-took-the-goose.md": `# Who took the goose?\n\n<!-- picture: people/old-ada -->\n\n${voices}` }, // prettier-ignore
   });
 const bert = (words: string, source: string) =>
   `### [Bert](/people/bert)\n\nMiller\n\n> ${words} <!-- talk ${source} -->\n`;
