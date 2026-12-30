@@ -95,8 +95,8 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "until it breaks, then it does 50% of its damage",
-            "remark": "Once it breaks, it does 50% of its damage."
+            "note": "then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
           }
         ],
         "effects": [
@@ -179,10 +179,10 @@
               "people": [],
               "isInPockets": false,
               "isInPocketsUnworn": false,
-              "isWorn": true,
+              "isWorn": false,
               "who": "Iago the Old",
               "kind": "kill",
-              "text": "Iago the Old wears it. Kill him and take it from his body.",
+              "text": "Iago the Old carries it. Kill him and take it from his body.",
               "also": "You can also kill him and take it from his body.",
               "short": "Kill them"
             },

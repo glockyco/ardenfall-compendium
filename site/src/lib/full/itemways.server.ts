@@ -19,7 +19,15 @@ import { type Joint, together } from "./oneplace.ts";
 import { items, people } from "./documents.server.ts";
 import { pocketOf } from "./thefts.server.ts";
 import { eachValueOf, giver, holdersOf, isCostly, isKilling, isSomeone, isSteady, isTaking, isTheft, isTimed, isUnconfirmed, odds, placeKey, range, secretIn, shareOf, TOGETHER, togetherOf, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
-import { and, capitalized, placesInText, several, splitPlace, spotName } from "./words.ts";
+import {
+  beforePlace,
+  and,
+  capitalized,
+  placesInText,
+  several,
+  splitPlace,
+  spotName,
+} from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
 /** So many ways stand open without a choice between them. */
@@ -148,7 +156,7 @@ function placesOf(sources: readonly Source[], isStart = true): Piece[] {
   const named = placesInText(nearest);
   return named.flatMap(({ before, name, place }, at): Piece[] => {
     const isLast = at === named.length - 1 && rest === 0;
-    const between = at === 0 ? "" : isLast ? " and " : ", ";
+    const between = beforePlace(named.map((one) => one.name), at, isLast);
     const [lead, text] = isStart && at === 0 ? (before ? [capitalized(before), name] : ["", capitalized(name)]) : [`${between}${before}`, name]; // prettier-ignore
     return [...(lead ? [{ text: lead }] : []), { text, href: placePath(place) }];
   }).concat(rest > 0 ? [{ text: ` and in ${rest} more places` }] : []); // prettier-ignore

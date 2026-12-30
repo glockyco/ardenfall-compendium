@@ -10,7 +10,7 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "It is on the Dead Looter in Katsowa Coastal Cavern.",
+    "text": "It is on the Dead Looter in the Katsowa Coastal Cavern.",
     "version": null,
     "kind": "body",
     "page": null,
@@ -67,8 +67,8 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "until it breaks, then it gives 50% of its armor",
-            "remark": "Once it breaks, it gives 50% of its armor."
+            "note": "then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
           }
         ],
         "effects": [],

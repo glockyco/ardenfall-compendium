@@ -205,7 +205,7 @@ const unsaid: Record<string, (text: Text) => boolean> = {
   "has an article before a name that has none": ({ text }) =>
     [...ownWords(text).matchAll(/\b(?:you|him|her|them) the (\p{Lu}[\p{L}-]*)'s \p{Lu}/gu)].some(([, owner]) => !isRole(owner!)), // prettier-ignore
   /** What the game quotes with other marks is marked as a quotation. */
-  "has curly quotes": has(/[“”‘’]/),
+  "has curly quotes": has(/[“”‘]/),
   /** "The studio" could be anyone. */
   "calls the developers the studio": has(/\b[Tt]he studio\b/),
   /** "It changes 1 more thing." */

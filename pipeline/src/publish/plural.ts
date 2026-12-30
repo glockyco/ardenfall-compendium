@@ -14,7 +14,7 @@ export function pluralOf(name: string): string {
 /** Whether one item is several things for a reader, such as `Leather Boots`. Nobody finds "a Leather Boots". */
 export function isSeveralThings(itemName: string, type: string): boolean {
   // Of a scroll of strong winds, the scroll counts.
-  const head = headOf(itemName);
+  const [head = ""] = headOf(itemName).split(" from ");
   return (
     !/^(?:Book|Note|Recipe)$/.test(type) &&
     !/\blens$/i.test(head) &&

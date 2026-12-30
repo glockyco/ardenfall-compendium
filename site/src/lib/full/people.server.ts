@@ -493,7 +493,7 @@ function movesOf(person: PersonDocument): Row[] {
         kind: "people",
         name: clause ? capitalized(clause) : "At the start",
         label: names.map(({ text }) => text).join(", "),
-        lines: [names.flatMap((name, i) => [...(i === 0 ? [] : [{ text: i === names.length - 1 ? " and " : ", " }]), name]), ...(secrets.length > 0 ? [secrets] : [])], // prettier-ignore
+        lines: [names.flatMap((name, i) => [...(i === 0 ? [] : [{ text: i === names.length - 1 ? " and " : ", " }]), i === 0 ? name : { ...name, text: spotName(name.text) }]), ...(secrets.length > 0 ? [secrets] : [])], // prettier-ignore
         spots: own.flatMap(({ spots }) => spots),
       };
     });

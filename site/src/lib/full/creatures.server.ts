@@ -41,7 +41,7 @@ import type { Row } from "./rows.ts";
 import { stillOf } from "#lib/map/still.ts";
 import { ringOf } from "#lib/map/reach.ts";
 import { odds, secretIn, shareOf, thereOf, told } from "./sources.ts";
-import { and, capitalized, placesInText, span } from "./words.ts";
+import { beforePlace, and, capitalized, placesInText, span } from "./words.ts";
 import { conditionText } from "./named.server.ts";
 import { wayOf } from "./ways.server.ts";
 import { placePath } from "./placelinks.ts";
@@ -700,7 +700,12 @@ function linksTo(homes: readonly Habitat[]): Piece[] {
   const unique = [...new Map(homes.map(({ place }) => [placeTitle(place), { ...place, name: placeTitle(place) }])).values()]; // prettier-ignore
   const named = placesInText(unique);
   return named.flatMap(({ before, name, place }, at) => [
-    { text: `${at === 0 ? "" : at === named.length - 1 ? " and " : ", "}${before}` },
+    {
+      text: `${beforePlace(
+        named.map((one) => one.name),
+        at,
+      )}${before}`,
+    },
     { text: name, href: placePath(place) },
   ]);
 }

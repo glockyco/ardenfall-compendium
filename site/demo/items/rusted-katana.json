@@ -91,8 +91,8 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "until it breaks, then it does 50% of its damage",
-            "remark": "Once it breaks, it does 50% of its damage."
+            "note": "then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
           }
         ],
         "effects": [],

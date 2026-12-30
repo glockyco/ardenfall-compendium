@@ -173,7 +173,7 @@ const isSame = (values: readonly unknown[]) =>
 
 /** Such as "Increases Speed." Null when a number stays that belongs to the sentence. */
 function withoutNumbers(text: string): string | null {
-  const rest = text.replace(/(?: (?:by|for|over|up to Level))? [+-]?\d+(?:\.\d+)?%?(?: to [+-]?\d+(?:\.\d+)?%?)?(?: seconds?\b)?/g, ""); // prettier-ignore
+  const rest = text.replace(/(?: (?:by|for|over|up to Level))? [+-]?\d+(?:\.\d+)?%?(?: to [+-]?\d+(?:\.\d+)?%?)?(?: seconds?\b)?/g, "").replace(/ on the target on Touch\b/, " on a target close to you"); // prettier-ignore
   return /\d/.test(rest) ? null : rest;
 }
 

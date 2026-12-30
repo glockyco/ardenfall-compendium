@@ -85,8 +85,8 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "until it breaks, then it gives 50% of its armor",
-            "remark": "Once it breaks, it gives 50% of its armor."
+            "note": "then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
           }
         ],
         "effects": [],

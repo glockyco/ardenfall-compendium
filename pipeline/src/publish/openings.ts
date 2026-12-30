@@ -11,7 +11,14 @@ import type {
 } from "./document.ts";
 import { phraseOf } from "./conditions.ts";
 import { goodsOf } from "./goods.ts";
-import { atPlace, isFloating, isPlaceName, placeNamed, placesInText } from "./at-place.ts";
+import {
+  atPlace,
+  isFloating,
+  isPlaceName,
+  beforePlace,
+  placeNamed,
+  placesInText,
+} from "./at-place.ts";
 import { capitalized, listed, uncapitalized } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
 import { pluralOf } from "./plural.ts";
@@ -28,10 +35,11 @@ const MANY = 3;
 function spotsOf(places: readonly Habitat[]): string {
   const unique = new Map(places.map(({ place }) => [place.name, place]));
   const spots = placesInText([...unique.values()]).map(({ before, name }) => `${before}${name}`);
-  if (spots.length <= MANY) return listed(spots, "and");
   // One more name is shorter than a count that hides it.
-  if (spots.length === MANY + 1) return listed(spots, "and");
-  return `${listed(spots.slice(0, 2), "and").replace(" and ", ", ")} and in ${spots.length - 2} other places`;
+  const shown = spots.length <= MANY + 1 ? spots : spots.slice(0, 2);
+  const rest = spots.length - shown.length;
+  const said = shown.map((spot, at) => `${beforePlace(shown, at, rest === 0 && at === shown.length - 1)}${spot}`); // prettier-ignore
+  return `${said.join("")}${rest > 0 ? ` and in ${rest} other places` : ""}`;
 }
 
 /** What someone does for a player. */

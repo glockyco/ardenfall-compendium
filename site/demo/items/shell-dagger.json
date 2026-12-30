@@ -99,8 +99,8 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "until it breaks, then it does 50% of its damage",
-            "remark": "Once it breaks, it does 50% of its damage."
+            "note": "then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
           }
         ],
         "effects": [],
@@ -188,7 +188,7 @@
           "conditions": [
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
+              "text": "Owned by someone, so taking it is stealing.",
               "short": "Theft",
               "items": [],
               "factions": [],
@@ -237,10 +237,10 @@
               "people": [],
               "isInPockets": false,
               "isInPocketsUnworn": false,
-              "isWorn": true,
+              "isWorn": false,
               "who": "Mirk",
               "kind": "kill",
-              "text": "Mirk wears it. Kill him and take it from his body.",
+              "text": "Mirk carries it. Kill him and take it from his body.",
               "also": "You can also kill him and take it from his body.",
               "short": "Kill them"
             },
@@ -337,8 +337,8 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "until it breaks, then it does 50% of its damage",
-            "remark": "Once it breaks, it does 50% of its damage."
+            "note": "then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
           }
         ],
         "effects": [
@@ -772,11 +772,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Locked. Opens with a lockpick (Easy).",
-              "short": "Lockpick: Easy",
+              "text": "Locked (Easy).",
+              "short": "Locked (Easy)",
               "of": "itself",
-              "where": "Locked",
-              "opens": "Opens with a lockpick (Easy).",
+              "where": "Locked (Easy)",
+              "opens": "You need a lockpick (Easy).",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -829,11 +829,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
+              "text": "Behind a locked door (Easy). Opening it is a crime. Iago's Key opens it too.",
               "short": "Behind a locked door (Easy)",
               "of": "door",
-              "where": "Behind a locked door",
-              "opens": "You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
+              "where": "Behind a locked door (Easy)",
+              "opens": "You need Iago's Key or a lockpick (Easy). Opening it is a crime.",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -841,7 +841,7 @@
             },
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
+              "text": "Owned by someone, so taking it is stealing.",
               "short": "Theft",
               "items": [],
               "factions": [],
@@ -1094,8 +1094,8 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "until it breaks, then it does 50% of its damage",
-            "remark": "Once it breaks, it does 50% of its damage."
+            "note": "then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
           }
         ],
         "effects": [
@@ -1529,11 +1529,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Locked. Opens with a lockpick (Easy).",
-              "short": "Lockpick: Easy",
+              "text": "Locked (Easy).",
+              "short": "Locked (Easy)",
               "of": "itself",
-              "where": "Locked",
-              "opens": "Opens with a lockpick (Easy).",
+              "where": "Locked (Easy)",
+              "opens": "You need a lockpick (Easy).",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -1586,11 +1586,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
+              "text": "Behind a locked door (Easy). Opening it is a crime. Iago's Key opens it too.",
               "short": "Behind a locked door (Easy)",
               "of": "door",
-              "where": "Behind a locked door",
-              "opens": "You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
+              "where": "Behind a locked door (Easy)",
+              "opens": "You need Iago's Key or a lockpick (Easy). Opening it is a crime.",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -1598,7 +1598,7 @@
             },
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
+              "text": "Owned by someone, so taking it is stealing.",
               "short": "Theft",
               "items": [],
               "factions": [],
@@ -1851,8 +1851,8 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "until it breaks, then it does 50% of its damage",
-            "remark": "Once it breaks, it does 50% of its damage."
+            "note": "then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
           }
         ],
         "effects": [
@@ -2286,11 +2286,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Locked. Opens with a lockpick (Easy).",
-              "short": "Lockpick: Easy",
+              "text": "Locked (Easy).",
+              "short": "Locked (Easy)",
               "of": "itself",
-              "where": "Locked",
-              "opens": "Opens with a lockpick (Easy).",
+              "where": "Locked (Easy)",
+              "opens": "You need a lockpick (Easy).",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -2343,11 +2343,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
+              "text": "Behind a locked door (Easy). Opening it is a crime. Iago's Key opens it too.",
               "short": "Behind a locked door (Easy)",
               "of": "door",
-              "where": "Behind a locked door",
-              "opens": "You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
+              "where": "Behind a locked door (Easy)",
+              "opens": "You need Iago's Key or a lockpick (Easy). Opening it is a crime.",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -2355,7 +2355,7 @@
             },
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
+              "text": "Owned by someone, so taking it is stealing.",
               "short": "Theft",
               "items": [],
               "factions": [],

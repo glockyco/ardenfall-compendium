@@ -83,3 +83,7 @@ export function placesInText<T extends { readonly name: string }>(
     ];
   });
 }
+
+/** What stands before a place in a list of them. Behind "north and west of Westford", a comma keeps the last one apart. */
+export const beforePlace = (names: readonly string[], at: number, isLast = at === names.length - 1): string => // prettier-ignore
+  at === 0 ? "" : !isLast ? ", " : names.slice(0, at + 1).some((name) => name.includes(" and ")) ? ", and " : " and "; // prettier-ignore

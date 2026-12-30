@@ -55,7 +55,7 @@ export function takeCondition(
     };
   }
   if (inPockets === "always") {
-    const rob = `pickpocket ${it} from ${object}, or take ${it} from ${body} if you kill ${object}.`;
+    const rob = `pickpocket ${it}${it === object ? "" : ` from ${object}`}, or take ${it} from ${body} if you kill ${object}.`;
     return {
       ...facts,
       kind: "take",

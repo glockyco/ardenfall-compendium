@@ -55,9 +55,8 @@
     },
     "quests": [],
     "tells": [],
-    "first": "Mirk is a Karu Elf in Bisawa",
-    "others": [],
-    "tellsRace": true
+    "first": "You can find Mirk in Bisawa",
+    "others": []
   },
   "race": "Karu Elf",
   "gender": "Male",
@@ -101,10 +100,10 @@
           "people": [],
           "isInPockets": false,
           "isInPocketsUnworn": false,
-          "isWorn": true,
+          "isWorn": false,
           "who": "Mirk",
           "kind": "kill",
-          "text": "Mirk wears it. Kill him and take it from his body.",
+          "text": "Mirk carries it. Kill him and take it from his body.",
           "also": "You can also kill him and take it from his body.",
           "short": "Kill them"
         },
@@ -146,8 +145,8 @@
           "isWorn": true,
           "who": "Mirk",
           "kind": "kill",
-          "text": "Mirk wears it. Kill him and take it from his body.",
-          "also": "You can also kill him and take it from his body.",
+          "text": "Mirk wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
           "short": "Kill them"
         },
         {
@@ -230,8 +229,8 @@
           "isWorn": true,
           "who": "Mirk",
           "kind": "kill",
-          "text": "Mirk wears it. Kill him and take it from his body.",
-          "also": "You can also kill him and take it from his body.",
+          "text": "Mirk wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
           "short": "Kill them"
         },
         {
@@ -272,8 +271,8 @@
           "isWorn": true,
           "who": "Mirk",
           "kind": "kill",
-          "text": "Mirk wears it. Kill him and take it from his body.",
-          "also": "You can also kill him and take it from his body.",
+          "text": "Mirk wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
           "short": "Kill them"
         },
         {
@@ -290,6 +289,233 @@
   ],
   "losses": [],
   "voice": "I spoke of monsters before, and few believed me. Now the fog's driven one onto our trade routes, and all see what I've long known.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "What do you want, outsider?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "If you're a Dwarf",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Salt of the sea - what are you? You're even more hideous than a Nayyar.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with Bisawa is Accepted or better",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "What brings you to Bisawa, [your name]?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If you're a Dwarf, when you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "The elf grimaces in disgust.",
+                  "isAct": true
+                },
+                {
+                  "text": "Oh. Its you again.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Why are you still here, outsider?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What can you tell me about this strange fog?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Zoa names the fog a spirit's curse. I say it's the Nayyar - their blustering sails scared the fish, and the fog followed close behind.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "It sits, year after year, and drags the deep up into our waters. That's what put that abomination in the pass.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're a Nayyar Elf (Sand Elf)",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Don't look at me for answers. Look to your own kind, Nayyar.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Your blustering ships emptied the reefs, and now this fog - some trick of yours - something unnatural, that's driven the sea mad.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Creatures of the deep, lured and called to shallow waters. It's the reason that hideous creature got itself wedged in the pass.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What can you tell me abut the creature stuck in the pass?",
+              "needs": []
+            }
+          ],
+          "after": "What can you tell me about this strange fog?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The deep's full of such things. You only notice now 'cause it's in your way.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I spoke of monsters before, and few believed me. Now the fog's driven one onto our trade routes, and all see what I've long known.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "A Lantern for the Sea",
+          "answers": [
+            {
+              "ask": null,
+              "when": "While you're on the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I hear you're keen to join Chasa in tossing our last food to the tide.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "day": {
     "parts": [
       {

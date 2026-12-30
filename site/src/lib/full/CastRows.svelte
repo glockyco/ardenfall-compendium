@@ -51,7 +51,7 @@
           ...(line || unconfirmed
             ? [[{ text: [line, unconfirmed && "Unconfirmed"].filter(Boolean).join(". ") }]]
             : []),
-          ...(where && !home ? [where] : []),
+          ...(where && !home ? [where.map((piece, at) => (at > 0 && piece.href ? { ...piece, text: spotName(piece.text) } : piece))] : []), // prettier-ignore
         ]}
         mark={look ? undefined : mark}
       />

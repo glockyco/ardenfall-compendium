@@ -13,7 +13,7 @@
     "tint": "#7ae9c7ff"
   },
   "easiest": {
-    "text": "A Steaming Shell Greatsword is in a chest in Bubbledew Cavern. The chest is under water, right below the Glowing Cave Jellyfish.",
+    "text": "A Steaming Shell Greatsword is in a chest in the Bubbledew Cavern. The chest is under water, right below the Glowing Cave Jellyfish.",
     "version": "Steaming Shell Greatsword",
     "kind": "container",
     "page": null,
@@ -96,8 +96,8 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "until it breaks, then it does 50% of its damage",
-            "remark": "Once it breaks, it does 50% of its damage."
+            "note": "then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
           }
         ],
         "effects": [
@@ -531,11 +531,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Locked. Opens with a lockpick (Easy).",
-              "short": "Lockpick: Easy",
+              "text": "Locked (Easy).",
+              "short": "Locked (Easy)",
               "of": "itself",
-              "where": "Locked",
-              "opens": "Opens with a lockpick (Easy).",
+              "where": "Locked (Easy)",
+              "opens": "You need a lockpick (Easy).",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -588,11 +588,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
+              "text": "Behind a locked door (Easy). Opening it is a crime. Iago's Key opens it too.",
               "short": "Behind a locked door (Easy)",
               "of": "door",
-              "where": "Behind a locked door",
-              "opens": "You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
+              "where": "Behind a locked door (Easy)",
+              "opens": "You need Iago's Key or a lockpick (Easy). Opening it is a crime.",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -600,7 +600,7 @@
             },
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
+              "text": "Owned by someone, so taking it is stealing.",
               "short": "Theft",
               "items": [],
               "factions": [],
@@ -847,8 +847,8 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "until it breaks, then it does 50% of its damage",
-            "remark": "Once it breaks, it does 50% of its damage."
+            "note": "then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
           }
         ],
         "effects": [
@@ -1333,11 +1333,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Locked. Opens with a lockpick (Easy).",
-              "short": "Lockpick: Easy",
+              "text": "Locked (Easy).",
+              "short": "Locked (Easy)",
               "of": "itself",
-              "where": "Locked",
-              "opens": "Opens with a lockpick (Easy).",
+              "where": "Locked (Easy)",
+              "opens": "You need a lockpick (Easy).",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -1390,11 +1390,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
+              "text": "Behind a locked door (Easy). Opening it is a crime. Iago's Key opens it too.",
               "short": "Behind a locked door (Easy)",
               "of": "door",
-              "where": "Behind a locked door",
-              "opens": "You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
+              "where": "Behind a locked door (Easy)",
+              "opens": "You need Iago's Key or a lockpick (Easy). Opening it is a crime.",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -1402,7 +1402,7 @@
             },
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
+              "text": "Owned by someone, so taking it is stealing.",
               "short": "Theft",
               "items": [],
               "factions": [],
@@ -1593,8 +1593,8 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "until it breaks, then it does 50% of its damage",
-            "remark": "Once it breaks, it does 50% of its damage."
+            "note": "then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
           }
         ],
         "effects": [
@@ -2028,11 +2028,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Locked. Opens with a lockpick (Easy).",
-              "short": "Lockpick: Easy",
+              "text": "Locked (Easy).",
+              "short": "Locked (Easy)",
               "of": "itself",
-              "where": "Locked",
-              "opens": "Opens with a lockpick (Easy).",
+              "where": "Locked (Easy)",
+              "opens": "You need a lockpick (Easy).",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -2085,11 +2085,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
+              "text": "Behind a locked door (Easy). Opening it is a crime. Iago's Key opens it too.",
               "short": "Behind a locked door (Easy)",
               "of": "door",
-              "where": "Behind a locked door",
-              "opens": "You need Iago's Key or a lockpick (Easy), and opening it is a crime.",
+              "where": "Behind a locked door (Easy)",
+              "opens": "You need Iago's Key or a lockpick (Easy). Opening it is a crime.",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -2097,7 +2097,7 @@
             },
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
+              "text": "Owned by someone, so taking it is stealing.",
               "short": "Theft",
               "items": [],
               "factions": [],
@@ -2308,10 +2308,10 @@
               "people": [],
               "isInPockets": false,
               "isInPocketsUnworn": false,
-              "isWorn": true,
+              "isWorn": false,
               "who": "Delver Nisa",
               "kind": "kill",
-              "text": "Delver Nisa wears it. Kill her and take it from her body.",
+              "text": "Delver Nisa carries it. Kill her and take it from her body.",
               "also": "You can also kill her and take it from her body.",
               "short": "Kill them"
             },

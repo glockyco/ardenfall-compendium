@@ -214,13 +214,13 @@ const contentsOf = (address: string, spots: readonly Spot[]): Piece[] => {
   return listOf(findsIn(({ kind, place, spots: own }) => kind === "container" && place?.address === address && own.some(isHere))); // prettier-ignore
 };
 
-/** What else opens it, such as `Or with Iago's Key`. */
+/** What else opens it, such as `Also opens with Iago's Key`. */
 function keysOf(conditions: readonly Condition[]): Piece[][] {
   const keys = conditions.flatMap(({ kind, items: own }) => (kind === "locked" ? own : []));
   if (keys.length === 0) return [];
   return [
     [
-      { text: "Or with " },
+      { text: "Also opens with " },
       ...keys.flatMap(({ name, address }, at): Piece[] => [
         ...(at === 0 ? [] : [{ text: " or " }]),
         { text: name, ...(address ? { href: itemUrl({ name, address }) } : {}) },

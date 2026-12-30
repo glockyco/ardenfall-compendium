@@ -1,5 +1,6 @@
 import {
   atPlace,
+  beforePlace,
   isPlaceName,
   placeNamed,
   placesInText,
@@ -25,7 +26,7 @@ export const splitPlace = (name: string): readonly [before: string, name: string
 ];
 /** The article of a place before a link to it: `the ` of the Wisp Field, and nothing of Westford. */
 export const theOf = (name: string) => (placeNamed(name) === `the ${name}` ? "the " : "");
-export { atPlace, isPlaceName, placeNamed as placeInText, placesInText, spotName };
+export { atPlace, beforePlace, isPlaceName, placeNamed as placeInText, placesInText, spotName };
 
 /** `2`, `2 or 3` or `2 to 4`, because nothing lies between two neighbors. */
 export const span = (from: number, to: number) =>

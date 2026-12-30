@@ -10,7 +10,7 @@
     "tint": "#ddd976ff"
   },
   "easiest": {
-    "text": "It grows in Bubbledew Cavern.",
+    "text": "It grows in the Bubbledew Cavern.",
     "version": null,
     "kind": "plant",
     "page": null,
@@ -204,15 +204,6 @@
           "price": null,
           "conditions": [
             {
-              "kind": "regrows",
-              "text": "Picked plants grow back after 4 days.",
-              "short": "Back after 4 days",
-              "items": [],
-              "factions": [],
-              "quests": [],
-              "people": []
-            },
-            {
               "kind": "way",
               "text": "Fly there from the northeast island with a Potion of Supreme Speed and 2 Potions of Standard Levitation.",
               "short": "Fly there from the northeast island with a Potion of Supreme Speed and 2 Potions of Standard Levitation",
@@ -226,6 +217,15 @@
                   "address": "potion-of-levitation"
                 }
               ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "regrows",
+              "text": "Picked plants grow back after 4 days.",
+              "short": "Back after 4 days",
+              "items": [],
               "factions": [],
               "quests": [],
               "people": []
