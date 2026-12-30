@@ -9,6 +9,7 @@ using Ardenfall.Dialog.Nodes;
 using Ardenfall.Effects;
 using Ardenfall.FoliageV2;
 using Ardenfall.Nodes;
+using Ardenfall.Questing;
 using Ardenfall.Questing.Nodes;
 using Ardenfall.RecordSystem;
 using Ardenfall.Shop;
@@ -111,6 +112,9 @@ internal static class ThisGame
         yield return new BalanceValue { Name = "AIBalance.scheduleFuzzyRange", Values = new double[] { delay.x, delay.y } };
     }
 
+    /// <summary>Whether code decides what the quest does. The graph then tells only a part of it.</summary>
+    public static bool HasScript(QuestData quest) => QuestScript.GetScriptType(quest.questID) != null;
+
     /// <summary>The parts of the window for a new level, and whether each is for attributes.</summary>
     public static IEnumerable<(bool IsAttribute, ModifyStatsUI Window)> LevelEditors(LevelUpUILayer layer)
     {
@@ -160,6 +164,9 @@ internal static class ThisGame
         graphics.FsrLevel = GraphicSettings.FSRLevel.Off;
         graphics.enableFoliageShadows = true;
     }
+
+    /// <summary>Lets the eyes reach their focus with the first frame. They turn by at most this many degrees in a second.</summary>
+    public static void LetEyesArrive(Ardenfall.Avatar.EyeMovement eyes) => eyes.saccadeSpeed = float.MaxValue;
 
     /// <summary>Takes away the clouds below a camera high above the world.</summary>
     public static void HideClouds()

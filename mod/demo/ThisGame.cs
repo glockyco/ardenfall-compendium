@@ -81,6 +81,8 @@ internal static partial class ThisGame
 
     public static IEnumerable<BalanceValue> MoreBalance() => Enumerable.Empty<BalanceValue>();
 
+    public static bool HasScript(Ardenfall.Questing.QuestData quest) => false;
+
     /// <summary>The window is for skills, in spite of the name of its field.</summary>
     public static IEnumerable<(bool IsAttribute, ModifyStatsUI Window)> LevelEditors(LevelUpUILayer layer)
     {
@@ -115,6 +117,9 @@ internal static partial class ThisGame
         graphics.renderDistance = 2000;
         graphics.distantTerrainObjectDistance = 400;
     }
+
+    /// <summary>The step of a frame ends at the whole way, so the eyes arrive with the first one.</summary>
+    public static void LetEyesArrive(Ardenfall.Avatar.EyeMovement eyes) => eyes.responsiveness = float.MaxValue;
 
     /// <summary>The Demo has no clouds between a high camera and the ground.</summary>
     public static void HideClouds() { }
