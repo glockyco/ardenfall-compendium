@@ -6,6 +6,7 @@
   import { tieMap } from "#lib/full/maptie.svelte.ts";
   import Page from "#lib/full/Page.svelte";
   import PlaceMap from "#lib/full/PlaceMap.svelte";
+  import { viewOf } from "#lib/full/photos.ts";
   import QuestShelf from "#lib/full/QuestShelf.svelte";
   import Title from "#lib/full/Title.svelte";
 
@@ -24,6 +25,10 @@
       : data.regions,
   );
   const listed = $derived(regions.flatMap(({ quests }) => quests));
+  /** A region without a quest that is left goes, when the reader has hidden the others. */
+  const shelves = $derived(
+    isShort ? regions.filter(({ quests }) => quests.some(({ id }) => !done.has(id))) : regions,
+  );
   const marked = $derived(isShort ? listed.filter(({ id }) => !done.has(id)) : listed);
 
   tieMap({ rows: () => all });
@@ -77,12 +82,16 @@
     worldMap="/map?show=quests"
   />
 {/snippet}
-<Page {above} map={questMap} label="Where the quests start" isMapKept>
-  {#each regions as region (region.id)}
-    {#if !isShort || region.quests.some(({ id }) => !done.has(id))}
-      <QuestShelf {region} {isShort} />
-    {/if}
-  {/each}
+<Page
+  {above}
+  parts={shelves.map(({ id, name, picture }) => ({ id, title: name, look: viewOf(picture) }))}
+  isHeld
+  hasJumps={false}
+  map={questMap}
+  label="Where the quests start"
+  isMapKept
+>
+  {#each shelves as region (region.id)}<QuestShelf {region} {isShort} />{/each}
 </Page>
 
 <style>

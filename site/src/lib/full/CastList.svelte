@@ -7,7 +7,7 @@
   import Filters from "./Filters.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
-  import RegionBand from "./RegionBand.svelte";
+  import { viewOf } from "./photos.ts";
   import Title from "./Title.svelte";
 
   interface Props {
@@ -97,7 +97,13 @@
   {:else}<Cards items={drawn(some)} {heading} isSlim={isPicked} />{/if}
 {/snippet}
 
-<Page>
+<Page
+  isHeld
+  hasJumps={false}
+  parts={isFew && !isRows
+    ? []
+    : shown.map(({ id, title: name, picture }) => ({ id, title: name, look: viewOf(picture) }))}
+>
   <Title name={title} />
   {@render children?.()}
   {#if chips.length > 1 && !(isFew && !isRows)}
@@ -143,14 +149,9 @@
     <div class="everyone">{@render list(cards, title, "h2")}</div>
   {:else}
     {#each shown as { id, title: name, href, picture, cards: some } (id)}
-      {#if picture}
-        <section aria-labelledby={id}>
-          <RegionBand {id} {name} {href} {picture} count={counted(some.length)} />
-          <div class="rows">{@render list(some, name, "h3")}</div>
-        </section>
-      {:else}
-        <Part {id} title={name} {href}>{@render list(some, name, "h3")}</Part>
-      {/if}
+      <Part {id} title={name} {href} {picture} note={picture && counted(some.length)}>
+        {@render list(some, name, "h3")}
+      </Part>
     {/each}
   {/if}
 </Page>
@@ -165,11 +166,5 @@
   }
   .link {
     margin-left: var(--space-2);
-  }
-  section {
-    margin-top: var(--space-5);
-  }
-  .rows {
-    margin-top: var(--space-3);
   }
 </style>

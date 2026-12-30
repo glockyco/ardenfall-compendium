@@ -116,7 +116,8 @@
   <dt><a href="#{id}" aria-current={current === id ? "true" : undefined}>{name}</a></dt>
 {/snippet}
 
-<Page {parts}>
+<!-- The line of values stays in view and leads to the parts itself. -->
+<Page {parts} isHeld={false} hasJumps>
   {#snippet above()}
     <header>
       <div class="title">

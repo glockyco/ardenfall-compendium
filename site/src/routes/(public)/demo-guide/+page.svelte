@@ -3,10 +3,8 @@
   import Head from "#lib/components/Head.svelte";
   import { titled } from "#lib/build.ts";
   import Chips from "#lib/full/Chips.svelte";
-  import { holdHeadings } from "#lib/full/held.svelte.ts";
   import { tieMap } from "#lib/full/maptie.svelte.ts";
   import Medals from "#lib/full/Medals.svelte";
-  import Overview from "#lib/full/Overview.svelte";
   import Page from "#lib/full/Page.svelte";
   import Part from "#lib/full/Part.svelte";
   import Pieces from "#lib/full/Pieces.svelte";
@@ -18,10 +16,6 @@
   import { demoRoute, reportUrl } from "#lib/site.ts";
 
   const { data } = $props();
-  holdHeadings(
-    () => data.parts.map(({ id, title: name, number }) => ({ id, name, number })),
-    "Parts of the guide",
-  );
 
   /** What has a number: a place in the world, or a stop inside a cave with the number of its part and a letter. */
   interface Station {
@@ -138,7 +132,15 @@
   {/if}
 {/snippet}
 
-<Page above={opening} map={spotMap} isMapFirst label="Map of the Demo">
+<Page
+  above={opening}
+  parts={data.parts}
+  isHeld
+  hasJumps={false}
+  map={spotMap}
+  isMapFirst
+  label="Map of the Demo"
+>
   {#each data.parts as part (part.id)}
     {@const own = part.number}
     {#snippet station()}{@render number(part.id, `${own}`)}{/snippet}
@@ -177,7 +179,6 @@
   {/each}
   <p class="basis"><a href={reportUrl}>Report a mistake</a></p>
 </Page>
-<Overview />
 
 <style>
   .scene {

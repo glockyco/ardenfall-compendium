@@ -2,6 +2,7 @@
   import type { Snippet } from "svelte";
   import MenuArt from "../components/MenuArt.svelte";
   import { heldHeadings, OVERVIEW } from "./held.svelte.ts";
+  import type { Photo } from "./photos.ts";
   import { linkOnce } from "./statlinks.ts";
 
   interface Props {
@@ -14,9 +15,13 @@
     level?: "h2" | "h3";
     /** The number of the part, as it stands on the map. */
     mark?: Snippet | undefined;
+    /** The place that the part is about. Its heading then stands before this picture. */
+    picture?: Photo | undefined;
+    /** What stands across from the heading, such as `12 quests`. */
+    note?: string | undefined;
     children: Snippet;
   }
-  const { id, title, href, level = "h2", mark, children }: Props = $props();
+  const { id, title, href, level = "h2", mark, picture, note, children }: Props = $props();
   const uid = $props.id();
   linkOnce();
   const name = $derived(id ?? uid);
@@ -31,28 +36,52 @@
   </svelte:element>
 {/snippet}
 
+{#snippet line(at: string)}
+  {#if picture}
+    <div class="view">
+      <img
+        src={picture.src}
+        srcset={picture.srcset}
+        sizes="(max-width: 62rem) 100vw, 75rem"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        style:object-position="50% {50 + 60 * (picture.sky ?? 0)}%"
+      />
+    </div>
+  {/if}
+  {#if own?.art}<span class="art"><MenuArt art={own.art} sizes="2.5rem" /></span>{/if}
+  <!-- The number follows the last word, also in the second line of a long name. -->
+  <div class="named">{@render heading(at)}{@render mark?.()}</div>
+  {#if note}<p>{note}</p>{/if}
+{/snippet}
+
 <!-- A part inside another one is no landmark. Several on a page can have the same heading. -->
 {#if held && own}
   <!-- The address leads to the part. A browser would look for a held heading where it is held. -->
   <section
     class="h2 held"
     class:long={title.length > 24}
+    class:pictured={picture}
     id={name}
     aria-labelledby="{name}-heading"
   >
     <div class="heading" class:now={held.current === id} class:past={held.past === id}>
-      {#if own.art}<span class="art"><MenuArt art={own.art} sizes="2.5rem" /></span>{/if}
-      <!-- The number follows the last word, also in the second line of a long name. -->
-      <div class="named">{@render heading(`${name}-heading`)}{@render mark?.()}</div>
-      <button type="button" popovertarget={OVERVIEW} aria-label={held.label}>
+      {@render line(`${name}-heading`)}
+      <button type="button" popovertarget={OVERVIEW} aria-label="On this page">
         <span></span>
       </button>
     </div>
     {@render children()}
   </section>
 {:else}
-  <section class={level} aria-labelledby={level === "h3" ? undefined : name}>
-    {#if mark}<div class="marked">{@render heading(name)}{@render mark()}</div>
+  <section
+    class={level}
+    class:pictured={picture}
+    aria-labelledby={level === "h3" ? undefined : name}
+  >
+    {#if picture}<div class="heading">{@render line(name)}</div>
+    {:else if mark}<div class="marked">{@render heading(name)}{@render mark()}</div>
     {:else}{@render heading(name)}{/if}
     {@render children()}
   </section>
@@ -89,32 +118,15 @@
     font: 700 var(--title-4) / 1.1 var(--display);
   }
 
-  /* The held heading. Its size never changes, so nothing moves when it stops below the header. */
-  :global(html:has(.held)) {
-    --held: calc(var(--title-part) + 1.875rem);
-    scroll-padding-top: var(--header);
-  }
-  /* What a link or the keyboard brings into view stands below the held line. The line itself is always in view. */
-  .held > :global(:not(.heading)),
-  .held > :global(:not(.heading) :is(a, button, input, select, summary, [id])) {
-    scroll-margin-top: calc(var(--held) + 0.5rem);
-  }
+  /* The line of a heading that is held or stands before a picture. */
   .heading {
-    position: sticky;
-    top: var(--header);
-    z-index: 3;
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    height: var(--held);
     /* It reaches a little beyond the text, so that nothing looks out beside it. */
-    margin: 0 -1rem var(--space-0);
-    /* The rough edge of the header hangs over it. */
-    padding: var(--space-3) var(--space-3) var(--space-1);
-    background: var(--ground);
-  }
-  .past {
-    position: static;
+    margin: 0 calc(-1 * var(--space-3)) var(--space-0);
+    padding: 0 var(--space-3);
   }
   /* The number stands in the middle of these letters, not in that of the smaller ones of a text. */
   .named {
@@ -125,6 +137,34 @@
     display: inline;
     margin-right: var(--space-2);
     font: inherit;
+  }
+  .heading > p {
+    flex: none;
+    margin-left: auto;
+    font-size: var(--text-small);
+  }
+
+  /* The held heading. Its size never changes, so nothing moves when it stops below the header. */
+  :global(html:has(.held)) {
+    --held: calc(var(--title-part) + 1.875rem);
+    scroll-padding-top: var(--header);
+  }
+  /* What a link or the keyboard brings into view stands below the held line. The line itself is always in view. */
+  .held > :global(:not(.heading)),
+  .held > :global(:not(.heading) :is(a, button, input, select, summary, [id])) {
+    scroll-margin-top: calc(var(--held) + 0.5rem);
+  }
+  .held > .heading {
+    position: sticky;
+    top: var(--header);
+    z-index: 3;
+    height: var(--held);
+    /* The rough edge of the header hangs over it. */
+    padding: var(--space-3) var(--space-3) var(--space-1);
+    background: var(--ground);
+  }
+  .held > .past {
+    position: static;
   }
   /* On a phone a long name takes two lines. */
   @media (max-width: 40rem) {
@@ -137,8 +177,81 @@
       font-size: 1.5rem;
     }
   }
+
+  /* The name of a place stands before a picture of it. While it is held, the lower part of the picture stays. */
+  .pictured {
+    --band: 9rem;
+  }
+  .pictured.held {
+    --held: 4rem;
+  }
+  .pictured > .heading {
+    isolation: isolate;
+    align-items: end;
+    height: var(--band);
+    padding: 0 calc(2 * var(--space-3)) var(--space-3);
+  }
+  .pictured.held > .heading {
+    top: calc(var(--header) + var(--held) - var(--band));
+  }
+  .pictured :global(h2 a) {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  /* All of the picture leads there. */
+  .pictured :global(h2 a::after) {
+    content: "";
+    position: absolute;
+    inset: 0 var(--space-3);
+  }
+  .held :global(.now h2 a) {
+    position: relative;
+    z-index: 1;
+  }
+  .pictured > .heading:hover :global(h2 a) {
+    color: var(--beam);
+  }
+  .view {
+    position: absolute;
+    inset: 0 var(--space-3);
+    z-index: -1;
+    overflow: hidden;
+    clip-path: var(--chipped);
+    background: var(--panel);
+  }
+  .view img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .view::after {
+    content: "";
+    position: absolute;
+    inset: 25% 0 0;
+    background: linear-gradient(to top, rgb(24 7 10 / 90%) 15%, rgb(24 7 10 / 0%));
+  }
+  /* The number of things ends at the edge until the button needs that room. */
+  .pictured.held > .heading:not(.now) > p {
+    translate: 2.375rem;
+  }
+  @media (max-width: 40rem) {
+    .pictured .named {
+      font-size: 1.5rem;
+    }
+    /* The held line has room for a single one. */
+    .pictured > .now > .named {
+      white-space: nowrap;
+    }
+    .pictured > .now > p {
+      display: none;
+    }
+    .pictured > .now > button {
+      margin-left: auto;
+    }
+  }
+
   /* The text goes below a painted edge, as it does below the header. */
-  .heading::after {
+  .held > .heading::after {
     content: "";
     position: absolute;
     inset: calc(100% - 1px) 0 auto;
@@ -149,7 +262,7 @@
     opacity: 0;
     pointer-events: none;
   }
-  .now::after {
+  .held > .now::after {
     opacity: 1;
   }
   .art {
@@ -188,7 +301,7 @@
     opacity: 1;
     pointer-events: auto;
   }
-  /* The whole line answers, because a finger goes for the name. */
+  /* The whole line answers, because a finger goes for the name. A name that leads to a page keeps doing that. */
   .now button::after {
     content: "";
     position: absolute;
@@ -234,7 +347,7 @@
     box-shadow: 0 0 0 100vmax var(--ground-deep);
     clip-path: inset(0 -100vmax -1px);
   }
-  :global(body:has(#overview:popover-open)) .now::after {
+  :global(body:has(#overview:popover-open)) .held > .now::after {
     opacity: 0;
   }
   /* Without scripts nothing says which heading is held. The browser opens the overview by itself. */
@@ -246,11 +359,11 @@
   }
   /* A low window, such as one at 400% zoom, needs its room for the text. */
   @media (max-height: 30rem) {
-    .heading {
-      position: static;
-      height: auto;
+    .held > .heading {
+      position: relative;
+      top: 0;
     }
-    .heading::after,
+    .held > .heading::after,
     .heading button {
       display: none;
     }
@@ -258,22 +371,26 @@
       --held: 0rem;
       scroll-padding-top: calc(var(--header) + 1rem);
     }
-  }
-  /* Beside the text, the map already shows where the reader is, and leads to every part. */
-  @media (min-width: 62.01rem) {
-    :global(.split) .heading {
-      position: static;
+    .held:not(.pictured) > .heading {
       height: auto;
-      margin: 0 0 var(--space-3);
-      padding: 0;
     }
-    :global(.split) .heading::after,
-    :global(.split) .heading button {
+  }
+  /* Short parts beside a map or a long list stay in view with it, and a second held line would say something else. */
+  @media (min-width: 62.01rem) {
+    :global(.split > .side) .held > .heading {
+      position: relative;
+      top: 0;
+      height: auto;
+      margin-block: 0 var(--space-3);
+      padding-block: 0;
+    }
+    :global(.split > .side) .held > .heading::after,
+    :global(.split > .side) .heading button {
       display: none;
     }
-    :global(html:has(.split .held)) {
-      --held: 0rem;
-      scroll-padding-top: calc(var(--header) + 1rem);
+    :global(.split > .side) .held,
+    :global(.split > .side) .held :global(*) {
+      scroll-margin-top: 1rem;
     }
   }
 </style>

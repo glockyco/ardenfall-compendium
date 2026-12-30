@@ -2,8 +2,6 @@
   import Head from "#lib/components/Head.svelte";
   import { game, isDemo, titled } from "#lib/build.ts";
   import MenuSuns from "#lib/components/MenuSuns.svelte";
-  import { holdHeadings } from "#lib/full/held.svelte.ts";
-  import Overview from "#lib/full/Overview.svelte";
   import DemoDrawing from "#lib/full/mechanics/DemoDrawing.svelte";
   import RuleDrawing from "#lib/full/mechanics/RuleDrawing.svelte";
   import Topic from "#lib/full/mechanics/Topic.svelte";
@@ -14,10 +12,6 @@
   import { rulesRoute } from "#lib/site.ts";
 
   const { data } = $props();
-  holdHeadings(
-    () => data.topics.map(({ id, title: name, art }) => ({ id, name, art })),
-    "All of Game Mechanics",
-  );
 </script>
 
 <Head
@@ -53,8 +47,7 @@
 >
   <Title name={title} />
 </Scene>
-<Page {below} />
-<Overview />
+<Page {below} parts={data.topics} hasJumps={false} />
 
 <style>
   .topics {
