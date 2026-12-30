@@ -39,6 +39,8 @@ The font sizes, spaces and labels differ between places that do the same job, be
 - [ ] Rewrite the sentences that the site fills in from patterns, and add a script that lists every new or changed pattern once. Read that list before each release and after each export, because good writing needs regular reading.
 - [x] Fix what the simulated players found on 30 December. Steps no longer reveal the endings, the mouse wheel no longer changes a character, lists show where to buy something and for how much, and a new table compares all creatures.
 - [ ] Say on the pages of Zoa and Chasa that they still help you if you break the beam before you ask Iago.
+- [ ] Redesign the menu. With six entries, "World" became a row of narrow slices, and lore and pictures need a place too. The entries at the top of every page may change as well.
+- [ ] Redesign the landing page together with the menu. "Quests" takes the largest tile for a single link, and people, creatures and the rules stand at the very bottom.
 - [ ] Repeat the audits with new testers, once the shared design and the new sentences are on all pages.
 
 ## 3. Add what is missing on nearly empty pages
