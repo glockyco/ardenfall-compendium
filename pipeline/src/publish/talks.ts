@@ -68,7 +68,7 @@ const PHASES: Readonly<Record<string, string>> = {
   completed: "After you complete the quest",
   succeeded: "After you complete the quest",
   failed: "If you fail the quest",
-  begun: "Once you've started the quest",
+  begun: "After you start the quest",
 };
 /** Stands in a condition for "this quest went on", until `laterIn` has sorted the lines by it. */
 const mark = (quest: string, phase: string | null = null) => `⟦${phase !== null && phase in PHASES ? phase : ""}:${quest}⟧`; // prettier-ignore
@@ -988,7 +988,12 @@ function factored(cases: readonly TalkCase[]): Beat[] {
     if (only?.kind !== "cases") return [{ when, beats: bodies[at]! }];
     return only.cases.map((one) => ({
       when:
-        when === null || one.when === null ? (when ?? one.when) : joined([when, one.when], "and"),
+        when === null || one.when === null
+          ? (when ?? one.when)
+          : joined(
+              [when, one.when].toSorted((a, b) => a.length - b.length),
+              "and",
+            ),
       beats: merged([...one.beats, ...more]),
     }));
   });

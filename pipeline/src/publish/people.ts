@@ -456,8 +456,8 @@ class CastPublisher {
       const mates = this.#homeOf(person)?.others.map(({ called }) => `The one who lives with ${called}`) ?? []; // prettier-ignore
       const traits = [
         ...place.map((where) => `The one ${where}`),
-        ...(called === null ? [] : [called]),
         ...(sex === undefined ? [] : [age === "Old" ? `Old ${sex}` : capitalized(sex)]),
+        ...(called === null ? [] : [called]),
         ...mates,
       ];
       return { person, name, gender, group, level: own?.level ?? 1, traits };

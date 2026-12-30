@@ -18,7 +18,7 @@
     const before = beats[at - 1]?.kind;
     if (beats[at]?.kind === "effects") return null;
     if (before === "replies") return "Whatever you say:";
-    return before === "cases" ? "Then, for everyone:" : null;
+    return before === "cases" ? "After any of these answers:" : null;
   };
 </script>
 
