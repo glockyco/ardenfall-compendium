@@ -26,7 +26,7 @@ import {
 } from "./documents.server.ts";
 import { pageNamed, wordsPath, wordUrl } from "./glossary.server.ts";
 import { enchantmentsPath } from "./enchantments.ts";
-import { doneBy, enchantments } from "./enchantments.server.ts";
+import { enchantments, purposeOf } from "./enchantments.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { character, demoPath, isDemo } from "#lib/build.ts";
 import { rulesRoute } from "#lib/site.ts";
@@ -44,7 +44,7 @@ import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo, viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { beforeId, CAVERN, hasIslands, ISLANDS, placeCard } from "./placeviews.server.ts";
-import { kindsWith, listUrl, typeUrl } from "./kinds.ts";
+import { HANDS, kindsWith, listUrl, slotUrl, typeUrl } from "./kinds.ts";
 import { questLook } from "./questlinks.server.ts";
 import { guideOf, type WayPart, type WayText } from "./questguides.server.ts";
 import { ruleWords } from "../guide/rulewords.ts";
@@ -62,6 +62,7 @@ import {
   described,
   early,
   fullWords,
+  handWords,
   itemWords,
   lists,
   losable,
@@ -69,6 +70,7 @@ import {
   questList,
   restWords,
   serviceWords,
+  trainerWords,
   travelList,
 } from "./searchlists.ts";
 import { servicesOf } from "./services.server.ts";
@@ -353,6 +355,9 @@ export function searchIndex(): SearchIndex {
     for (const type of kind.types.filter((one) => [...items.values()].some((item) => item.type === one))) // prettier-ignore
       entries.push([typeUrl(type), type, at(kinds, "List of items"), -1, kind.title, []]); // prettier-ignore
   }
+  const slots = new Set([...items.values()].flatMap(({ versions }) => versions.flatMap(({ facts }) => facts.slot ?? []))); // prettier-ignore
+  for (const [slot, called] of Object.entries(HANDS))
+    if (slots.has(slot)) entries.push([slotUrl(slot), `${called} weapons`, at(kinds, "List of items"), -1, "Weapons", [], `${handWords[slot]} ${itemWords["weapons"]}`]); // prettier-ignore
   // The guide and the page about the rules tell of the Demo.
   if (demoPath) {
     const { parts, scene } = demoGuide();
@@ -377,8 +382,8 @@ export function searchIndex(): SearchIndex {
   }
   /** Whoever types the whole name of one that gives an ending away has it already or read of it. */
   const secrets = achievements.filter(({ isSecret }) => isSecret).map(({ name, address }): Other => [name, address, "", "", "", "outcome"]); // prettier-ignore
-  /** Every enchantment by its name and by the word in the names of its items, with what it does. */
-  const each = enchantments.map((one): Other => [one.name, one.id, doneBy(one), `enchantment ${one.called ?? ""}`.trim()]); // prettier-ignore
+  /** Every enchantment by its name and by the word in the names of its items, with what it is for. */
+  const each = enchantments.map((one): Other => [one.name, one.id, purposeOf(one), `enchantment ${one.called ?? ""}`.trim()]); // prettier-ignore
   // The Demo has nobody who takes a player elsewhere or trains one.
   const isServed = [...people.values()].some(({ rides, teaches }) => rides.length + teaches.length > 0); // prettier-ignore
   if (!isDemo)
@@ -411,12 +416,12 @@ export function searchIndex(): SearchIndex {
     ]);
   entries.push([questList.href, questList.name, at(kinds, questList.kind), -1, "", [], questList.words]); // prettier-ignore
   for (const person of people.values()) {
-    const { name, address, services } = person;
+    const { name, address, services, teaches } = person;
     const url = castUrl({ kind: "person", name, address });
     const entry = entries.find((each) => url !== undefined && each[0] === url);
-    if (!entry || services.length === 0) continue;
+    if (!entry || services.length + teaches.length === 0) continue;
     entry[4] = [entry[4], ...servicesOf(person).map(({ brief }) => lower(brief))].join(", ");
-    entry[6] = services.map(({ kind }) => serviceWords[kind]).join(" ");
+    entry[6] = [...services.map(({ kind }) => serviceWords[kind]), ...(teaches.length > 0 ? [trainerWords] : [])].join(" "); // prettier-ignore
   }
   // Someone who heals and the potion for it come before the food.
   for (const { address, type, versions, unconfirmed } of items.values()) {

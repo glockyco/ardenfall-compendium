@@ -18,6 +18,7 @@
   import type { PlaceCard, Row } from "./rows.ts";
   import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
+  import { lower } from "./words.ts";
 
   const { data }: { data: NonNullable<PageData["listed"]> } = $props();
   const title = $derived(data.addition ? `${data.name} ${data.addition}` : data.name);
@@ -67,18 +68,20 @@
 />
 
 {#snippet kind()}
-  {#if data.region}
+  {#if data.isSaid}<!-- The sentence below says it. -->
+  {:else if data.region}
     <span>
       {data.type && data.type !== "Place" ? `${data.type} in` : "In"}
       <a href={data.region.href}>{data.region.name}</a>
     </span>
-  {:else}{data.type}{/if}
+  {:else if data.type}<span>{data.type}</span>{/if}
+  {#if data.danger}<span>Enemies of {lower(data.danger)}</span>{/if}
 {/snippet}
 {#snippet heading()}
   <Title
     name={data.name}
     addition={data.addition}
-    kind={!data.isSaid && (data.region ?? data.type) ? kind : undefined}
+    kind={data.danger || (!data.isSaid && (data.region ?? data.type)) ? kind : undefined}
   />
 {/snippet}
 {#if !data.picture}<div class="title">{@render heading()}</div>{/if}

@@ -14,7 +14,7 @@ import {
   withPlaces,
 } from "#lib/full/places.server.ts";
 import { viewFor } from "#lib/full/placepages.server.ts";
-import { CAVERN, hasIslands, ISLANDS } from "#lib/full/placeviews.server.ts";
+import { CAVERN, dangerOf, hasIslands, ISLANDS } from "#lib/full/placeviews.server.ts";
 
 export const entries = () =>
   [...placeDocuments.keys(), ...(hasIslands ? [ISLANDS, CAVERN] : [])].map((address) => ({
@@ -57,6 +57,7 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     /** What the sentence leaves open: the kind of place and the region around it. */
     isSaid,
     region: region && { name: region.name, href: placeUrl(region.address) },
+    danger: dangerOf(place),
     centre,
     opening: sentence,
     /** The places behind invisible walls that a player sees from here. */

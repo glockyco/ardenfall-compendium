@@ -17,6 +17,7 @@ import { doingOf, hoursAt, seenDoing } from "./days.server.ts";
 import {
   creatures,
   interiorMaps,
+  isSettlement,
   items,
   people,
   placeDocuments,
@@ -99,21 +100,32 @@ export function beastsIn(
     .toSorted((a, b) => b.health - a.health);
 }
 /** `Level 1 to 3`, the one thing by which a player compares places. */
-const levelsAmong = (beasts: readonly Beast[]) =>
+const levelsAmong = (enemies: readonly { from: number; to: number }[]) =>
   `Level ${range({
-    from: Math.min(...beasts.map(({ from }) => from)),
-    to: Math.max(...beasts.map(({ to }) => to)),
+    from: Math.min(...enemies.map(({ from }) => from)),
+    to: Math.max(...enemies.map(({ to }) => to)),
   })}`;
-/** The level for a card. Nothing where no creature is. */
+/** The levels of everyone who fights there: creatures, and people who attack on sight. */
+function enemiesIn(place: PlaceDocument, isHere?: (where: string | null) => boolean) {
+  const beasts = beastsIn(place, isHere).filter(({ isHarmless }) => !isHarmless);
+  const foes = place.people.filter((row) => (isHere?.(row.where) ?? !isAloft(row.where)) && isSure(row) && people.get(row.page?.address ?? "")?.fight); // prettier-ignore
+  return [...beasts, ...foes.map(({ level }) => level)];
+}
+/** How dangerous a place is, such as `Level 3 to 9`. Null where nobody fights, and for a settlement, where nobody goes to fight. */
+export function dangerOf(place: PlaceDocument): string | null {
+  const enemies = isSettlement(place) ? [] : enemiesIn(place);
+  return enemies.length === 0 ? null : levelsAmong(enemies);
+}
+/** The level for a card. Nothing where nobody fights. */
 function levelIn(
   place: PlaceDocument,
   isHere: (where: string | null) => boolean,
 ): { line?: string } {
-  const beasts = beastsIn(place, isHere);
-  return beasts.length === 0 ? {} : { line: levelsAmong(beasts) };
+  const enemies = enemiesIn(place, isHere);
+  return enemies.length === 0 ? {} : { line: levelsAmong(enemies) };
 }
 /** Whether creatures are there, and their levels. The page lists how many there are of each. */
-export const creatureFacts = (beasts: readonly Beast[]): Fact[] => [
+export const creatureFacts = (beasts: readonly { from: number; to: number }[]): Fact[] => [
   beasts.length === 0
     ? { label: "Creatures", value: "None", isNone: true }
     : { label: "Creatures", value: levelsAmong(beasts) },
