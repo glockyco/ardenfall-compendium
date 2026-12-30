@@ -319,7 +319,7 @@ export function markRows(): MarkRow[] {
   if (isDemo) {
     const { name, where, line, at } = whirlpools;
     const href = ruleUrl("whirlpools");
-    add({ kind: "whirlpools", name, where, lines: [line], ...(href ? { href } : {}), spots: outdoors(at.map(spotAt)) }); // prettier-ignore
+    add({ kind: "whirlpools", name, where, lines: [line], href, spots: outdoors(at.map(spotAt)) }); // prettier-ignore
     add({
       kind: "interiors",
       name: cavern.name,

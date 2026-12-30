@@ -4,7 +4,6 @@ import { expect, mock, test } from "bun:test";
 import { linked } from "../src/lib/full/links.ts";
 
 mock.module("#lib/build.ts", () => ({
-  rulesPath: undefined,
   character: JSON.parse(readFileSync(join(import.meta.dirname, "full/documents/character.json"), "utf8")) as unknown, // prettier-ignore
 }));
 const { lockNamed, withStats } = await import("../src/lib/full/statlinks.ts");

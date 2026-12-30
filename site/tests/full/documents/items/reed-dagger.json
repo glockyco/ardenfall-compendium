@@ -68,7 +68,14 @@
           "minimum": 0,
           "isRequired": false
         },
-        "details": [],
+        "details": [
+          {
+            "label": "Stealth attack",
+            "value": "1.4x damage",
+            "note": null,
+            "remark": null
+          }
+        ],
         "effects": [],
         "bonuses": [],
         "applies": [],

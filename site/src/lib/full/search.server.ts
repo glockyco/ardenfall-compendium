@@ -14,9 +14,10 @@ import {
   questUrl,
 } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
-import { character, demoPath, isDemo, rulesPath } from "#lib/build.ts";
+import { character, demoPath, isDemo } from "#lib/build.ts";
+import { rulesRoute } from "#lib/site.ts";
 import { title as demoTitle } from "#lib/guide/demo.ts";
-import { title as rulesTitle } from "#lib/guide/mechanics.ts";
+import { title as rulesTitle } from "#lib/guide/topics.ts";
 import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
 import { places } from "#lib/guide/places.ts";
 import { demoGuide } from "./demoguide.server.ts";
@@ -29,13 +30,14 @@ import { beforeId, CAVERN, hasIslands, ISLANDS, placeCard } from "./placeviews.s
 import { kindsWith, listUrl } from "./kinds.ts";
 import { questLook } from "./questlinks.server.ts";
 import { guideOf, type WayPart, type WayText } from "./questguides.server.ts";
-import { mechanics } from "./mechanics.server.ts";
+import { ruleWords } from "../guide/rulewords.ts";
+import { rulesPage } from "./rulespage.server.ts";
 import { asking, type Entry, type Other, type SearchIndex, small, wordsOf } from "./search.ts";
 import {
   early,
   itemWords,
   lists,
-  pageWords,
+  pageWords as demoWords,
   questList,
   restWords,
   serviceWords,
@@ -44,6 +46,8 @@ import {
 import { servicesOf } from "./services.server.ts";
 import { confirmed, easiest, easiestOf, idOf, rankOf, type Source } from "./sources.ts";
 import { isTable } from "./track.ts";
+/** What players type to find a page or a part of one. The Demo has its own rules, and so its own words for them. */
+const pageWords = isDemo ? demoWords : { ...demoWords, ...ruleWords };
 
 /** Words that stand in every text. Nobody looks for what a page says by one of them. */
 const common = new Set("about again also and are back because but don each else even every from has have here how into isn its more most not one only other out over than that the their them then there they this too two until was what when who will with you your yourself".split(" ")); // prettier-ignore
@@ -321,22 +325,20 @@ export function searchIndex(): SearchIndex {
   for (const { name, href, kind, words } of [...lists, ...(isDemo ? [early] : [])])
     if ((isServed || href !== travelList) && (achievements.length > 0 || href !== listPath)) entries.push([href, name, at(kinds, kind), -1, "", [], words]); // prettier-ignore
   // A list of the same name stands before the rule.
-  if (rulesPath) {
-    const { topics, drawings } = mechanics();
-    // Each effect has an address, as the notes do.
-    const effects = drawings.effects.flatMap((group) => group.effects.map(({ id, name, pieces }) => ({ id, title: name, pieces }))); // prettier-ignore
-    for (const { id, title, advice, lead, notes, emblem } of topics)
-      entries.push([
-        `${rulesPath}#${id}`,
-        title,
-        at(kinds, rulesTitle),
-        at(icons, emblem.picture ? viewOf(emblem.picture)! : emblem.icon!),
-        "",
-        (id === "effects" ? effects : notes).map((note): Other => [note.title, note.id, title, pageWords[`${rulesPath}#${note.id}`] ?? "", toldIn(textOf(note.pieces))]), // prettier-ignore
-        "",
-        toldIn(inAll([advice, lead])),
-      ]);
-  }
+  const { topics, effects: groups } = rulesPage;
+  // Each effect has an address, as the notes do.
+  const effects = groups.flatMap((group) => group.effects.map(({ id, name, pieces }) => ({ id, title: name, pieces }))); // prettier-ignore
+  for (const { id, title, advice, lead, notes, emblem } of topics)
+    entries.push([
+      `${rulesRoute}#${id}`,
+      title,
+      at(kinds, rulesTitle),
+      at(icons, emblem.picture ? viewOf(emblem.picture)! : emblem.icon!),
+      "",
+      (id === "effects" ? effects : notes).map((note): Other => [note.title, note.id, title, pageWords[`${rulesRoute}#${note.id}`] ?? "", toldIn(textOf(note.pieces))]), // prettier-ignore
+      "",
+      toldIn(inAll([advice, lead])),
+    ]);
   entries.push([questList.href, questList.name, at(kinds, questList.kind), -1, "", [], questList.words]); // prettier-ignore
   for (const person of people.values()) {
     const { name, address, services } = person;

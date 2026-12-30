@@ -4,11 +4,10 @@ import type {
   QuestNote,
   ServiceFact,
 } from "../../../../pipeline/src/publish/document.ts";
-import { isDemo } from "#lib/build.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { ruleLink } from "./statlinks.ts";
 import { castUrl, isGuard, isSure } from "./cast.server.ts";
-import { people, quests } from "./documents.server.ts";
+import { basics, people, quests } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { conditionText, questNamed } from "./named.server.ts";
@@ -32,10 +31,10 @@ export interface Service {
 export const withQuests = (text: string, names: readonly string[]): Piece[] =>
   linked(text, names.flatMap(questNamed));
 
-/** What a night in a rented bed does. The XP are known for the Demo alone, where sources.md names the evidence. */
+/** What a night in a rented bed does. The Demo takes XP away instead of adding them. */
 const bedLine: Piece[] = [
   {
-    text: `Sleeping here restores all of your health.${isDemo ? " You are then Well Rested for 36 minutes. During that time you only get 1% of the usual XP, for example 1 XP instead of 10 for a Hollow Horn." : ""}`,
+    text: `Sleeping here restores all of your health. ${"growth" in basics ? `You are then Well Rested and get ${basics.resting.rested.xp}% more XP for ${basics.resting.rested.minutes} minutes.` : "You are then Well Rested for 36 minutes. During that time you only get 1% of the usual XP, for example 1 XP instead of 10 for a Hollow Horn."}`,
   },
 ];
 

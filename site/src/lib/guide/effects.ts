@@ -1,6 +1,8 @@
 // The effects that a player can have without choosing them or put on an enemy, for Demo 0.0.10.91. sources.md beside
 // this file names the evidence. Potions, food and worn items explain their effects on their own pages.
 
+import type { NotePicture } from "./topics.ts";
+
 export interface Effect {
   /** Pages and the search lead to it. */
   id: string;
@@ -10,7 +12,12 @@ export interface Effect {
   /** A potion with the same effect, whose icon stands for it. Only for one that `effects.json` lacks. */
   iconOf?: string;
 }
-export const effectGroups: readonly { id: string; title: string; effects: readonly Effect[] }[] = [
+export interface EffectGroup {
+  id: string;
+  title: string;
+  effects: readonly Effect[];
+}
+export const effectGroups: readonly EffectGroup[] = [
   {
     id: "on-you",
     title: "On you",
@@ -133,3 +140,21 @@ export const effectLinks: Readonly<Record<string, string>> = {
   "Shock Bolt": "/spells/shock-bolt",
   "Shock Wave": "/spells/shock-wave",
 };
+/** Where the icons of the effects stand. */
+export const effectShots: readonly NotePicture[] = [
+  {
+    name: "effects-play",
+    caption: "While you play",
+    alt: "The icons of Bubble Dew, Wet and Speed to the left of the small map",
+  },
+  {
+    name: "effects-inventory",
+    caption: "In your inventory",
+    alt: "The name, the remaining time and the description of Wet above its icon",
+  },
+  {
+    name: "effects-enemy",
+    caption: "On an enemy",
+    alt: "The icons of Frost and Bleeding below the health bar of a Hollow Horn",
+  },
+];

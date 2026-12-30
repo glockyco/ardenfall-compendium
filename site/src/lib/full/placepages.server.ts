@@ -5,7 +5,7 @@ import { described, game, isDemo, titled } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
 import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
 import { aboutIslands, cavern, type PlaceText } from "../guide/places.ts";
-import { creation, interiorMaps, names, placeDocuments } from "./documents.server.ts";
+import { bounties, creation, interiorMaps, names, placeDocuments } from "./documents.server.ts";
 import type { Fact } from "./facts.ts";
 import { insideOf } from "./insides.server.ts";
 import { linked, textOf, type Piece } from "./links.ts";
@@ -33,7 +33,6 @@ import {
   written,
 } from "./placeviews.server.ts";
 import { locksPath } from "./statlinks.ts";
-import { rulesNumbers } from "./rules.server.ts";
 import type { GroundData, IslandsData, PlaceData, Shelf, VillageData } from "./place/views.ts";
 import type { PlaceRow, RowSpot } from "./rows.ts";
 
@@ -74,7 +73,7 @@ function village(place: PlaceDocument): VillageData {
     fine,
     worn,
     theft: textAbout(place.address)?.theft,
-    killing: rulesNumbers().bounties.kill.toLocaleString("en-US"),
+    killing: bounties.kill.toLocaleString("en-US"),
     near: nearTo(place.address),
   };
 }

@@ -1,8 +1,8 @@
 // The page "Game Mechanics" for Demo 0.0.10.91. sources.md beside this file names the evidence. Every number that the
 // documents hold comes in through `Numbers`, so a new export changes the page without a change here.
+import type { TopicText } from "./topics.ts";
 import type { BasicsDocument } from "../../../../pipeline/src/publish/document.ts";
 
-export const title = "Game Mechanics";
 /** Whom a player pays a bounty in Bisawa, or who takes them to jail. */
 export const guards: readonly string[] = ["Iago the Old", "Delver Nisa"];
 
@@ -51,22 +51,16 @@ export type TopicId =
   | "levels"
   | "night"
   | "sneaking";
-interface Topic {
-  id: TopicId;
-  title: string;
-  /** What a player should do or know first. */
-  advice: string;
-  /** What else helps to read the drawing. */
-  lead: string;
-  /** What the drawing leaves open. */
-  notes: { id: string; title: string; text: string; pictures?: readonly NotePicture[] }[];
-}
-/** A capture beside a note, by its name in `src/lib/assets`. */
-export interface NotePicture {
-  name: string;
-  alt: string;
-  caption: string;
-}
+type Topic = TopicText<TopicId>;
+
+/** How the game marks a crime. */
+export const crimeShots: readonly { name: string; alt: string }[] = [
+  { name: "crime-steal", alt: '"Steal" is written in red below a potion on a merchant\'s table' },
+  {
+    name: "crime-pickpocket",
+    alt: '"Take Selected Item" and "Pickpocket" are written in red below Iago the Old',
+  },
+];
 
 /** The names that lead to a page. A topic links each of them where it stands first. */
 export const links: Record<string, string> = {

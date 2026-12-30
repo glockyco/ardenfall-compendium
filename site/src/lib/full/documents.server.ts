@@ -5,6 +5,7 @@ import { cavernReplies } from "../guide/replies.ts";
 import { slug } from "./marks.ts";
 import type {
   BasicsDocument,
+  RulesDocument,
   CreationDocument,
   CreatureDocument,
   FactionDocument,
@@ -49,12 +50,11 @@ const questUrlAt = (address: string): string | undefined =>
   quests.has(address) ? `/quests/${address}` : undefined;
 /** Where a quest is described, by its name. Undefined for one that nobody with a page starts. */
 const questUrl = (name: string): string | undefined => questUrlAt(slug(name));
-/** The numbers of the rules. The full game has no page about them yet, and so no numbers. */
-const basics = isDemo
-  ? (JSON.parse(readFileSync(join(documents, "basics.json"), "utf8")) as BasicsDocument)
-  : null;
+/** The numbers of the rules, for the page about them. */
+const basics = JSON.parse(readFileSync(join(documents, "basics.json"), "utf8")) as
+  BasicsDocument | RulesDocument;
 /** What a crime costs. */
-const bounties = basics?.bounties ?? null;
+const { bounties } = basics;
 const factions = documentsIn<FactionDocument>("factions");
 /** What holds for the standing with every faction. */
 const standings = JSON.parse(

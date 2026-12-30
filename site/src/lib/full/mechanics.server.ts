@@ -1,27 +1,19 @@
 import { itemUrl } from "./itemlinks.server.ts";
 import { character } from "#lib/build.ts";
 import type { Facts } from "../../../../pipeline/src/publish/document.ts";
-import {
-  links,
-  type NotePicture,
-  type Numbers,
-  type TopicId,
-  topicsOf,
-} from "../guide/mechanics.ts";
-import type { Icon } from "../../../../contract/generated/snapshot.ts";
+import { links, type Numbers, type TopicId, topicsOf } from "../guide/mechanics.ts";
 import { shotWith } from "./shots.ts";
-import type { CardItem } from "./cards.ts";
-import type { MenuArt } from "../menu.ts";
-import { lookOf, pictureOf } from "./cast.server.ts";
+import { lookOf } from "./cast.server.ts";
 import { creatures, itemAt, items, states } from "./documents.server.ts";
 import { shownEffects } from "./effects.server.ts";
-import { linked, type Piece } from "./links.ts";
+import { linked } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Look, thumbOf } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import keys from "../assets/keys.svg?no-inline";
 import { picture } from "../pictures.ts";
 import { rulesNumbers, sure } from "./rules.server.ts";
+import { type Emblem, shownTopics, symbol, thing } from "./topics.server.ts";
 import { levelsOf } from "./sources.ts";
 import { weaponNotes, weaponTable } from "./weapons.server.ts";
 
@@ -62,18 +54,6 @@ const setOf = (name: string, way: string, ...addresses: string[]) => ({
   look: itemLook(addresses[0]!),
 });
 
-/** What stands for a topic at the top and in the search: an item or a symbol of the game. */
-type Emblem = Pick<CardItem, "kind" | "picture" | "isCutout" | "icon">;
-const thing = (address: string): Emblem => {
-  return { kind: "finds", picture: sure(pictureOf(address), `a picture of ${address}`), isCutout: true }; // prettier-ignore
-};
-const symbol = (icon: Icon | null | undefined, what: string): Emblem => ({
-  kind: "finds",
-  icon: iconUrl(sure(icon, `the symbol of ${what}`)),
-});
-/** The same as a small circle. */
-const artOf = ({ picture: cutout, icon }: Emblem): MenuArt =>
-  cutout ? { cutout, sun: "thing" } : { symbol: icon!, sun: "thing" };
 const EMBLEMS: Record<TopicId, () => Emblem> = {
   // The game has no symbol for its keys, so this one is drawn.
   controls: () => ({ kind: "finds", icon: keys }),
@@ -239,6 +219,7 @@ function drawings() {
     bounty: {
       ...n.bounties,
       ...n.guards,
+      refused: "The guards attack you on sight for a day.",
       below: named(
         "The guards leave you alone. You can pay off your bounty by talking to Iago the Old or Delver Nisa, the guards of Bisawa.",
       ),
@@ -247,40 +228,12 @@ function drawings() {
   };
 }
 
-export interface ShownTopic {
-  id: TopicId;
-  title: string;
-  advice: Piece[];
-  lead: Piece[];
-  notes: { id: string; title: string; pieces: Piece[]; pictures: readonly NotePicture[] }[];
-  emblem: Emblem;
-  art: MenuArt;
-}
+/** The page about the rules of the Demo. */
 export function mechanics() {
-  const topics = topicsOf(rulesNumbers()).map(
-    ({ id, title, advice, lead, notes: own }): ShownTopic => {
-      const notes = id === "weapons" ? weaponNotes() : own;
-      const left = new Map(Object.entries(links));
-      const pieces = (text: string): Piece[] => {
-        const found = linked(text, [...left].map(([name, href]) => ({ name, href }))); // prettier-ignore
-        for (const { text: name, href } of found) if (href) left.delete(name);
-        return found;
-      };
-      return {
-        id,
-        title,
-        advice: pieces(advice),
-        lead: pieces(lead),
-        notes: (notes as typeof own).map(({ id: note, title: name, text, pictures = [] }) => ({ id: note, title: name, pieces: pieces(text), pictures })), // prettier-ignore
-        emblem: EMBLEMS[id](),
-        art: artOf(EMBLEMS[id]()),
-      };
-    },
-  );
+  const texts = topicsOf(rulesNumbers());
   return {
-    topics,
+    topics: shownTopics(texts.map((topic) => (topic.id === "weapons" ? { ...topic, notes: weaponNotes() } : topic)), EMBLEMS, links), // prettier-ignore
     drawings: drawings(),
-    scene: { ...picture("rules"), width: 1920, height: 1080 },
   };
 }
 export type Drawings = ReturnType<typeof drawings>;

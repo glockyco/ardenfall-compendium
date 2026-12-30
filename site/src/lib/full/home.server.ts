@@ -1,6 +1,7 @@
 import { itemUrl } from "./itemlinks.server.ts";
 import type { PlaceDocument } from "../../../../pipeline/src/publish/document.ts";
-import { demoPath, isDemo, rulesPath } from "../build.ts";
+import { demoPath, isDemo } from "../build.ts";
+import { rulesRoute } from "../site.ts";
 import { picture } from "../pictures.ts";
 import { listPath, shownMedals } from "./achievementlinks.server.ts";
 import type { CardItem } from "./cards.ts";
@@ -142,8 +143,10 @@ export function homeDoors(): Door[] {
   const seen = (name: string, href: string, photo: Photo | undefined): Door => ({ name, href, picture: sure(photo, name) }); // prettier-ignore
   const drawn = (name: string, href: string, id: string): Door => ({ ...seen(name, href, photosOf("menu", id).cutout), isDrawn: true }); // prettier-ignore
   const character = drawn("Character", "/character", "character");
-  if (!demoPath || !rulesPath)
+  const rules = seen("Game Mechanics", rulesRoute, { ...picture("rules"), width: 1920, height: 1080 }); // prettier-ignore
+  if (!demoPath)
     return [
+      rules,
       character,
       drawn("Spells", "/spells", "spells"),
       seen("Factions", "/factions", photosOf("menu", "factions").scene),
@@ -152,6 +155,6 @@ export function homeDoors(): Door[] {
     seen("Demo guide", demoPath, { ...picture("demo-beach"), width: 2560, height: 1280 }),
     character,
     { name: "Achievements", href: listPath, medals: shownMedals() },
-    seen("Game Mechanics", rulesPath, { ...picture("rules"), width: 1920, height: 1080 }),
+    rules,
   ];
 }

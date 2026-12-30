@@ -56,6 +56,17 @@
       "most": 12
     },
     {
+      "id": "perception",
+      "name": "Perception",
+      "address": "perception",
+      "isAttribute": true,
+      "icon": null,
+      "start": 5,
+      "startAsMajor": null,
+      "from": [],
+      "most": 12
+    },
+    {
       "id": "alchemy",
       "name": "Alchemy",
       "address": "alchemy",
@@ -73,6 +84,17 @@
           "share": 0.5
         }
       ],
+      "most": 100
+    },
+    {
+      "id": "athletics",
+      "name": "Athletics",
+      "address": "athletics",
+      "isAttribute": false,
+      "icon": null,
+      "start": 3,
+      "startAsMajor": 8,
+      "from": [],
       "most": 100
     },
     {
@@ -185,6 +207,17 @@
           "share": 1
         }
       ],
+      "most": 100
+    },
+    {
+      "id": "stealth",
+      "name": "Stealth",
+      "address": "stealth",
+      "isAttribute": false,
+      "icon": null,
+      "start": 3,
+      "startAsMajor": 8,
+      "from": [],
       "most": 100
     },
     {

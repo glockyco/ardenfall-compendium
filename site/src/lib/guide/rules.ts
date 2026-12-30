@@ -1,0 +1,559 @@
+// The page "Game Mechanics" of the full game. rules-sources.md beside this file names the evidence. Every number and
+// every name of a person or an item comes in through `RuleFacts`, so new documents change the page without a change here.
+import type { RulesDocument } from "../../../../pipeline/src/publish/document.ts";
+import type { TopicText } from "./topics.ts";
+
+/** What the documents of single things say, beside the numbers of the rules. Lists of names are in words already. */
+export interface RuleFacts extends RulesDocument {
+  /** The name of an attribute or a skill, by its id. */
+  stat: (id: string) => string;
+  /** The points of a new character and those of each level. */
+  points: {
+    attributes: number;
+    /** All of them, up to the last level. */
+    allAttributes: number;
+    skills: number;
+    inOne: number;
+    inMajor: number;
+  };
+  /** Who buys stolen things, in words. */
+  fences: string;
+  /** Who trains which skill, such as `Old Ada trains Marksman for up to 50 Diyuul per point`. */
+  trainers: readonly string[];
+  /** How many times the value merchants ask for, and the share of it that they pay, before any skill. */
+  trade: { asks: number; pays: number };
+  /** Whoever always has them and asks the least. */
+  lockpicks: { seller: string; price: number };
+  /** The chance that a lock shows a new character, and the real one, in percent. */
+  lock: { shown: number; real: number };
+  /** The worst step of a reputation. */
+  refusedAt: string;
+  /** How many times the damage an unnoticed attack does. */
+  hidden: { melee: string; bow: string };
+}
+
+/** The ids of the topics. Other pages, the search and links from outside lead to them, as to those of the notes. */
+export type RuleId =
+  | "saving"
+  | "healing"
+  | "resting"
+  | "levels"
+  | "fighting"
+  | "weapons"
+  | "armor"
+  | "durability"
+  | "enchantments"
+  | "spells"
+  | "effects"
+  | "moving"
+  | "sneaking"
+  | "lockpicking"
+  | "bounty"
+  | "money"
+  | "brewing"
+  | "potions"
+  | "reputation"
+  | "travel"
+  | "controls";
+
+/** The keys that the game starts with, for keyboard and mouse and for an Xbox controller. */
+export const ruleKeys: {
+  title: string;
+  rows: [does: string, keyboard: string, controller: string | null][];
+}[] = [
+  {
+    title: "Movement",
+    rows: [
+      ["Run", "Shift", "Press the left stick"],
+      ["Jump", "Space", "X"],
+      ["Crouch", "C or Ctrl", "Press the right stick"],
+      ["Dodge", "Alt", "RB"],
+      ["Walk slowly", "X", null],
+      ["First or third person", "V", "D-pad up"],
+    ],
+  },
+  {
+    title: "Fighting and magic",
+    rows: [
+      ["Attack", "Left mouse button", "RT"],
+      ["Heavy attack", "Hold the left mouse button", "Hold RT"],
+      ["Block", "Hold the right mouse button", "Hold LT"],
+      ["Draw or put away a weapon", "R", "B"],
+      ["Use a quickslot", "1 to 9 and 0", null],
+      ["Quickslot wheel", "Hold G", "Hold Y"],
+      ["Favorites", "F", null],
+    ],
+  },
+  {
+    title: "Everything else",
+    rows: [
+      ["Talk, take or open", "E", "A"],
+      ["Carry something loose", "Hold Z", null],
+      ["Inventory", "Tab or I", "View"],
+      ["Character", "K", null],
+      ["Journal", "J or Q", "D-pad left"],
+      ["Map", "M", "D-pad right"],
+      ["Rest", "T", "D-pad down"],
+      ["Quicksave", "F5", null],
+      ["Load the newest save", "F9", null],
+      ["Menu", "Escape", "Menu"],
+      ["Photo mode", "F6", null],
+      ["Screenshot", "P", null],
+      ["Report a bug to the developers", "F8", "Press both sticks"],
+    ],
+  },
+];
+
+export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
+  const { moving, blocking, stagger, resting, saving, growth, points, crime, bounties } = n;
+  const [easy] = n.difficulties;
+  if (!easy) throw new Error("the documents name no difficulty");
+  const count = (value: number) => value.toLocaleString("en-US");
+  const many = (value: number, one: string) => `${count(value)} ${one}${value === 1 ? "" : "s"}`;
+  const fallOf = (meters: number) =>
+    moving.fall.least + (meters - moving.fall.free) * moving.fall.eachMeter;
+  const [strength, agility, endurance, intelligence, charisma, perception] = ["strength", "agility", "endurance", "intelligence", "charisma", "perception"].map(n.stat) as [string, string, string, string, string, string]; // prettier-ignore
+  const [stealth, thievery, speech, alchemy, athletics] = ["stealth", "thievery", "speech", "alchemy", "athletics"].map(n.stat) as [string, string, string, string, string]; // prettier-ignore
+  const known = n.brewing.known.map(({ item }) => item.name);
+  return [
+    {
+      id: "saving",
+      title: "Saving and dying",
+      advice: "Press F5 to save the game and F9 to load your newest save.",
+      lead: `The game also saves by itself. When you die, you load a save and only lose what you did since then.`,
+      notes: [
+        {
+          id: "cannot-save",
+          title: "No saving near enemies",
+          text: `F5 doesn't work while an enemy is within ${saving.enemies} m of you, and the game doesn't save by itself every ${saving.minutes} minutes then either. You can still save in the menu, but not during a conversation or while you rest.`,
+        },
+        {
+          id: "dying",
+          title: "Dying",
+          text: "When you die, you can load your newest save or any older one. You don't lose XP, items or Diyuul.",
+        },
+        {
+          id: "difficulty",
+          title: "Difficulty",
+          text: `You choose between ${n.difficulties.map(({ name }) => name).join(" and ")} when you create a character, and you can switch in the options at any time. On ${easy.name}, you deal ${easy.dealt - 100}% more damage and take ${100 - easy.taken}% less. You get the same XP on both.`,
+        },
+        {
+          id: "saves",
+          title: "Demo saves",
+          text: "You can't load a save from the Demo in the full game, so you start with a new character.",
+        },
+      ],
+    },
+    {
+      id: "healing",
+      title: "Healing",
+      advice: "You don't get health back over time.",
+      lead: `Drink a potion, eat something, cast a healing spell or let someone heal you. ${resting.supplies.name} heal you completely while you rest.`,
+      notes: [
+        {
+          id: "two-potions",
+          title: "Two at once",
+          text: "If you drink a second potion of the same strength while the first one still works, you get the full effect of both. Eating the same food twice only restarts it, but two different foods work at the same time.",
+        },
+      ],
+    },
+    {
+      id: "resting",
+      title: "Resting and time",
+      advice: "Press T to rest and choose an hour.",
+      lead: `If you choose "Wait", only the time passes. "Wait & Heal" uses up one ${resting.supplies.name} and restores all of your Health, Mana and Stamina, no matter how many hours you choose.`,
+      notes: [
+        {
+          id: "cannot-rest",
+          title: "No resting near enemies",
+          text: `You can't rest while an enemy is within ${saving.enemies} m of you, while you swim or in the air. You only see "Wait & Heal" after you have lost health. Potions, food and poison go on working while you rest.`,
+        },
+        {
+          id: "well-rested",
+          title: "A night in a bed",
+          text: `A night in a rented bed restores all of your health. You are then Well Rested and get ${resting.rested.xp}% more XP for ${resting.rested.minutes} minutes. The game rounds up, so you always get at least 1 XP more.`,
+        },
+        {
+          id: "day",
+          title: "Length of a day",
+          text: `A day takes about ${resting.day} minutes, and time stands still during a conversation.`,
+        },
+        {
+          id: "night",
+          title: "Light at night",
+          text: "Put a torch on a quickslot and press its number to hold it. It never burns out, but you can't hold a weapon at the same time. Enemies see you better in the light.",
+        },
+        {
+          id: "moon",
+          title: "Moon Kissed doors and chests",
+          text: "You can only see and open them from 20:00 to 4:00.",
+        },
+        {
+          id: "respawning",
+          title: "Respawning",
+          text: "Many groups of enemies come back a day after you killed them, once you have been away from the place. A chest or barrel doesn't refill after you take something from it. If you take nothing, you can find different things in it when you load the game. The page of each plant says when it grows back.",
+        },
+      ],
+    },
+    {
+      id: "levels",
+      title: "Levels",
+      advice:
+        "You get XP for killing enemies, for quests and for replies that need a certain trait, skill or attribute.",
+      lead: `The highest level is ${growth.lastLevel}. Every level gives you ${points.skills} skill points. You can put up to ${points.inOne} of them into one skill, or up to ${points.inMajor} into a major skill. You also get an attribute point at level 3 and every second level after it. At level 2 and every second level after it, each major skill rises by ${growth.majorSkill} by itself.`,
+      notes: [
+        {
+          id: "respec",
+          title: "Permanent choices",
+          text: `You can't reset your points, and you keep your race, traits and major skills for the whole game. You start with ${points.attributes} attribute points and have ${points.allAttributes} at level ${growth.lastLevel}.`,
+        },
+        {
+          id: "attributes",
+          title: "Highest attributes",
+          text: `An attribute can have up to ${growth.attribute.start} points at the start and up to ${growth.attribute.most} later. Above 10, it no longer increases your damage or the strength of your spells, but you still get more Health, Mana, Stamina and carry weight.`,
+        },
+        {
+          id: "skills",
+          title: "Items above your skill",
+          text: `You can use weapons and armor even if your skill is too low for them, but they only have ${n.belowSkill.item}% of their damage or armor and ${n.belowSkill.enchantments}% of the strength of their enchantments. You can't cast a slate if your skill is too low for it.`,
+        },
+        ...(n.trainers.length > 0
+          ? [
+              {
+                id: "training",
+                title: "Training",
+                text: `${n.trainers.join(". ")}. Nobody trains you past their own skill.`,
+              },
+            ]
+          : []),
+        {
+          id: "enemy-levels",
+          title: "Levels of enemies",
+          text: "Enemies don't level up with you. Their level depends on the place where they live.",
+        },
+        {
+          id: "replies",
+          title: "Checks in conversations",
+          text: "You get XP the first time you pass a check. If you fail one, the person likes you less, so save first.",
+        },
+      ],
+    },
+    {
+      id: "fighting",
+      title: "Fighting",
+      advice:
+        "Hold the attack button for a heavy attack, which deals more damage than a normal one.",
+      lead: "Your skills change how much damage you deal, but not whether you hit. You can't fight while you swim.",
+      notes: [
+        {
+          id: "blocking",
+          title: "Blocking and parrying",
+          text: `Hold the right mouse button with a melee weapon to block ${100 - blocking.damage}% of the damage of a hit. If you start less than ${blocking.parrySeconds} seconds before the hit, you parry it. You then take no damage and stun the attacker for ${blocking.parryStuns} seconds. If the attacker is ${blocking.above} or more levels above you, only ${blocking.chance}% of your parries work.`,
+        },
+        {
+          id: "dodging",
+          title: "Dodging",
+          text: `You can't block every attack. The page of a creature says which ones you have to dodge. Every dodge costs ${moving.dodgeStamina} Stamina.`,
+        },
+        {
+          id: "stagger",
+          title: "Staggering",
+          text: `Once your hits have taken ${stagger.health}% of an enemy's full health, your next heavy attack or arrow stuns it for ${stagger.seconds} seconds. After that, the count starts again.`,
+        },
+        {
+          id: "stamina",
+          title: "Stamina",
+          text: `You can't attack with a melee weapon when you have no Stamina left, but you can still shoot. Your Stamina starts to refill ${many(n.running.pause, "second")} after you last used it, or ${n.running.emptyPause} seconds after you ran out of it. ${agility} makes it refill faster.`,
+        },
+      ],
+    },
+    {
+      id: "weapons",
+      title: "Weapon kinds",
+      advice: "While you hold the button for a heavy attack, most weapons slow you down.",
+      lead: `Daggers and katanas follow ${agility}, greatswords and greataxes follow ${strength}, and everything that you shoot or throw follows ${perception}. Melee weapons only cause bleeding or a stun with a heavy attack.`,
+      notes: [
+        {
+          id: "bows",
+          title: "Bows",
+          text: `You need arrows, and their damage is added to that of the bow. Shortbows are faster to aim, and longbows deal more damage. An arrow in the head deals ${n.headshot} times the damage. Most bows do nothing beyond their range, which their pages show.`,
+        },
+        {
+          id: "throwing",
+          title: "Throwing weapons",
+          text: "Put them on a quickslot and press its number to throw one, even while you hold another weapon. In the head, they deal as much more damage as an arrow.",
+        },
+      ],
+    },
+    {
+      id: "armor",
+      title: "Armor",
+      advice:
+        "Armor takes a part of the damage off every hit, and more off weak hits than off strong ones.",
+      lead: `The armor of everything you wear is added up. You always take at least ${n.armor.least}% of the damage.`,
+      notes: [
+        {
+          id: "threshold",
+          title: "Physical and magic armor",
+          text: "Physical armor works against weapons, claws and teeth, and magic armor against spells. The game calls them Physical Damage Threshold and Magic Damage Threshold.",
+        },
+        {
+          id: "armor-kinds",
+          title: "Light, heavy and mage armor",
+          text: `Each kind has a skill of its own that makes it stronger. Heavy armor makes you ${100 - moving.heavyArmorSpeed}% slower, no matter how many pieces you wear. While you run with a drawn weapon, light armor costs ${n.running.light} Stamina per second and heavy armor ${n.running.heavy}.`,
+        },
+      ],
+    },
+    {
+      id: "durability",
+      title: "Durability and repair",
+      advice: "Weapons, armor, slates and staves wear out while you use them.",
+      lead: `Their pages say how many hits, shots or casts they last. After that, you can still use them, but they only have ${n.broken.item}% of their damage, armor or effect and ${n.broken.enchantments}% of the strength of their enchantments.`,
+      notes: [],
+    },
+    {
+      id: "enchantments",
+      title: "Enchantments",
+      advice: "You can't enchant items yourself.",
+      lead: "You buy or find weapons, armor and jewelry that are already enchanted, such as a dagger that also poisons. The page of an item lists all of its enchanted versions.",
+      notes: [
+        {
+          id: "enchantment-strength",
+          title: "Strength",
+          text: "An enchantment gets stronger with the skill and the attribute of its item.",
+        },
+      ],
+    },
+    {
+      id: "spells",
+      title: "Spells",
+      advice:
+        "You don't learn spells. You cast them with staves, scrolls and slates, and all of them cost Mana.",
+      lead: `You start without one, so a mage has to find or buy the first spell. Your ${intelligence} and the skill of the spell make it stronger.`,
+      notes: [
+        {
+          id: "mana",
+          title: "Mana",
+          text: `Your Mana refills by itself, except right after a cast and while you attack. ${intelligence} gives you more Mana and makes it refill faster.`,
+        },
+      ],
+    },
+    {
+      id: "effects",
+      title: "Status effects",
+      advice:
+        "Open your inventory and hover over the icon of an effect to see its name and how long it lasts.",
+      lead: "Most of them hurt you as much as they hurt your enemies.",
+      notes: [],
+    },
+    {
+      id: "moving",
+      title: "Moving",
+      advice: "Running and jumping cost no Stamina, but it doesn't refill while you run.",
+      lead: `${athletics} makes you run faster and jump higher.`,
+      notes: [
+        {
+          id: "falling",
+          title: "Falling",
+          text: `You can fall ${moving.fall.free} m without getting hurt. A deeper fall costs ${moving.fall.least} health and ${moving.fall.eachMeter} more for each further meter, for example ${fallOf(moving.fall.free + 20)} for ${moving.fall.free + 20} m. You don't get hurt when you land in water or when you fall down after flying with Levitation.`,
+        },
+        {
+          id: "breath",
+          title: "Breath",
+          text: `You can stay under water for ${many(moving.breath.seconds, "second")}, and ${many(moving.breath.eachEndurance, "second")} longer for each point in ${endurance}. After that, you lose ${moving.breath.damage} health per second. Your breath is full again as soon as you come up.`,
+        },
+        {
+          id: "weight",
+          title: "Carry weight",
+          text: `${strength} and your level decide how much you can carry. With more than that, you are Overburdened and move at ${n.overburdened}% of your speed.`,
+        },
+        {
+          id: "storage",
+          title: "Storage",
+          text: "What you put into a chest stays in it. Bisawa, Akaga and Ishgana each have a Public Storage Chest that belongs to nobody. You find in it only what you put into that one.",
+        },
+      ],
+    },
+    {
+      id: "sneaking",
+      title: "Sneaking",
+      advice:
+        "Crouch and come up from behind. Enemies can't see you there, but they can still hear your steps.",
+      lead: `They also notice you later in the dark and with more ${stealth}.`,
+      notes: [
+        {
+          id: "unnoticed",
+          title: "Attacks from hiding",
+          text: `If you attack while crouched and the enemy hasn't noticed you, you deal ${n.hidden.melee} times the damage, or ${n.hidden.bow} times the damage with an arrow.`,
+        },
+        {
+          id: "noise",
+          title: "Noise",
+          text: "Running is louder than walking, and you make no sound while you stand still. Enemies hear you much less through walls and rocks.",
+        },
+      ],
+    },
+    {
+      id: "lockpicking",
+      title: "Lockpicking",
+      advice:
+        "You need a lockpick in your inventory to try a locked door or chest. Every failed attempt breaks one.",
+      lead: `${n.lockpicks.seller} sells them for ${count(n.lockpicks.price)} Diyuul each. ${thievery} and ${perception} improve your chance. The game shows it ${n.lock.real - n.lock.shown} percentage points too low, for example ${n.lock.shown}% instead of ${n.lock.real}%.`,
+      notes: [
+        {
+          id: "owned-locks",
+          title: "Locks that belong to someone",
+          text: `Picking them is a crime, and so is opening them with a stolen key. Your bounty goes up by ${bounties.lock} for every attempt that someone sees.`,
+        },
+      ],
+    },
+    {
+      id: "bounty",
+      title: "Crime and bounty",
+      advice:
+        "An action is a crime if its text is red. If someone sees you commit a crime, you get a bounty.",
+      lead: "Without a witness, you don't get one, and it disappears if everyone who saw the crime dies. Each region has a bounty of its own.",
+      notes: [
+        {
+          id: "stolen",
+          title: "Stolen items",
+          text: `${n.fences} buy stolen or illegal items, even if nobody saw you take them. The guards take them from you when you pay your bounty or go to jail.${crime.keeps.length > 0 ? ` In ${crime.keeps.map(({ name }) => name).join(" and ")}, you can steal them back from the Confiscation Lockbox near the jail. Everywhere else, they are gone for good.` : ""}`,
+        },
+        {
+          id: "pickpocketing",
+          title: "Pickpocketing",
+          text: `Crouch behind someone who hasn't noticed you to pickpocket them. ${thievery} and ${perception} improve your chance. It is lower for heavy or valuable items and for people of a high level. You can't take what someone wears.`,
+        },
+        {
+          id: "crime-reputation",
+          title: "Reputation",
+          text: "A crime doesn't change your reputation with a faction, but the people who see it like you less.",
+        },
+      ],
+    },
+    {
+      id: "money",
+      title: "Trading",
+      advice: `Merchants charge about ${n.trade.asks} times the value of an item, and they pay you about ${Math.round(n.trade.pays * 100)}% of it.`,
+      lead: `You get better prices with more ${speech} and ${charisma}. You also pay less if the merchant likes you.`,
+      notes: [
+        {
+          id: "selling",
+          title: "Selling",
+          text: `Merchants can't pay you more Diyuul than they have. They have new money after ${many(n.merchants.money, "day")}.`,
+        },
+        {
+          id: "stock",
+          title: "New goods",
+          text: `Merchants have new goods after ${many(n.merchants.goods, "day")}. What you sold them is gone then.`,
+        },
+        {
+          id: "discounts",
+          title: "Prices after quests",
+          text: "Some merchants change their prices after a quest. Their pages say when.",
+        },
+      ],
+    },
+    {
+      id: "brewing",
+      title: "Brewing and cooking",
+      advice:
+        "You brew potions at an Alchemy Bench and make food and drinks at a Cooking Pot. You can only make what you know the recipe for.",
+      lead: `You learn a recipe by clicking it in your inventory, which uses it up. ${known.length > 0 ? `You know ${known.join(" and ")} from the start.` : ""}`,
+      notes: [
+        {
+          id: "ingredients",
+          title: "Ingredients",
+          text: "Most recipes ask for a kind of ingredient, such as Healing or Meat, and you can use any ingredient of that kind. Brewing never fails.",
+        },
+        {
+          id: "recipe-skill",
+          title: `${alchemy} for recipes`,
+          text: `Some recipes need ${alchemy}, even for food and drinks. Others give you a stronger potion if you have more of it.`,
+        },
+        ...(n.brewing.carried.length > 0
+          ? [
+              {
+                id: "anywhere",
+                title: "Brewing anywhere",
+                text: `${n.brewing.carried.map(({ craft, item }) => `With the ${item.name}, you can ${craft === "cooking" ? "cook" : "brew"} anywhere.`).join(" ")}`,
+              },
+            ]
+          : []),
+      ],
+    },
+    {
+      id: "potions",
+      title: "Potions and food",
+      advice: `The higher your ${alchemy}, the stronger your potions. Below ${alchemy} ${n.fullAlchemy}, they do less than their description says.`,
+      lead: "Food always has its full effect. How long something lasts never changes.",
+      notes: [
+        {
+          id: "stacking",
+          title: "Using something twice",
+          text: "Health, Mana, Stamina and resistance potions add their time. Speed potions and most food only restart their timer. Two different potions or foods work side by side, also a lesser and a greater potion.",
+        },
+        {
+          id: "throwing-potions",
+          title: "Throwing potions",
+          text: "A throwing potion hits everyone near the spot where it lands, including you.",
+        },
+      ],
+    },
+    {
+      id: "reputation",
+      title: "Reputation",
+      advice:
+        "Quests and what you say change how much a person or a faction likes you. You can't join a faction.",
+      lead: `The better your reputation, the lower the prices. At ${n.refusedAt}, people refuse to talk or trade with you.`,
+      notes: [
+        {
+          id: "first-impression",
+          title: "First impressions",
+          text: `With more than 5 ${charisma}, everyone likes you more from the start, and with less, they like you less. Some clothes change it too.`,
+        },
+      ],
+    },
+    {
+      id: "travel",
+      title: "Travel",
+      advice: "You can't travel by clicking on the map, but some people take you along for Diyuul.",
+      lead: "You arrive at once, and no time passes.",
+      notes: [
+        {
+          id: "mark-recall",
+          title: "Mark and Recall",
+          text: "Cast Mark where you want to come back to. When you cast Recall later, you return there. This uses up the mark, so you have to cast Mark again before the next Recall.",
+        },
+      ],
+    },
+    {
+      id: "controls",
+      title: "Controls",
+      advice: "These are the keys at the start.",
+      lead: "You can change them in the options.",
+      notes: [
+        {
+          id: "third-person",
+          title: "Third person",
+          text: "Press V to switch between first and third person. Once you draw a weapon, you always play in first person.",
+        },
+        {
+          id: "map-markers",
+          title: "Map markers",
+          text: "Click on the map to set a marker of your own and give it a name. Click the marker to delete it.",
+        },
+        {
+          id: "field-of-view",
+          title: "Field of view and brightness",
+          text: "You can change both on the Game page of the options. The brightness is called Gamma there.",
+        },
+        {
+          id: "quickslots",
+          title: "Quickslots",
+          text: "Hover over an item in your inventory and press a number to put it on that quickslot. With a controller, select the item and hold Y.",
+        },
+      ],
+    },
+  ];
+}

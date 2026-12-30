@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageData } from "../../../routes/(full)/character/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { character, game, titled } from "#lib/build.ts";
+  import { character, game, isDemo, titled } from "#lib/build.ts";
   import Banner from "../Banner.svelte";
   import ListRow from "../ListRow.svelte";
   import More from "../More.svelte";
@@ -252,7 +252,7 @@
         isShort
       />
       {#if data.note}<p class="note"><Pieces pieces={data.note} /></p>{/if}
-      {#if rule && ruleUrl(rule[0])}<p class="note">
+      {#if rule}<p class="note">
           <a href={ruleUrl(rule[0])}>{rule[1]}</a>
         </p>{/if}
     </Part>
@@ -305,22 +305,26 @@
         : undefined}
   below={isGearBeside ? undefined : using}
 >
-  {#if stat.id === "stealth" && ruleUrl("sneaking")}
+  {#if stat.id === "stealth"}
     <Part id="sneaking" title="Sneaking">
-      <Sneaking />
-      <p class="note">{kept(inFront)}</p>
+      {#if isDemo}
+        <Sneaking />
+        <p class="note">{kept(inFront)}</p>
+      {/if}
       <p class="note">
         <a href={ruleUrl("sneaking")}>How sneaking works</a>
       </p>
       <p class="note"><a href={ruleUrl("unnoticed")}>Attacks from hiding</a></p>
     </Part>
-    <Part id="quiet" title="Items and spells">
-      <Rows>
-        {#each data.quiet as { href, name, look, lines } (href)}
-          <ListRow {name} {href} look={look ?? ""} {lines} />
-        {/each}
-      </Rows>
-    </Part>
+    {#if isDemo}
+      <Part id="quiet" title="Items and spells">
+        <Rows>
+          {#each data.quiet as { href, name, look, lines } (href)}
+            <ListRow {name} {href} look={look ?? ""} {lines} />
+          {/each}
+        </Rows>
+      </Part>
+    {/if}
   {/if}
   {#if !hasMain}
     {@render bonuses()}

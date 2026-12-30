@@ -45,7 +45,7 @@ const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`);
 
 const NONE: { name: string; href: string }[] = [];
 /** Where the page about the rules explains what a kill costs. */
-const BOUNTY = ruleNamed("bounty", "bounty");
+const BOUNTY = [ruleNamed("bounty", "bounty")];
 
 /** A sentence with links to what it names, and to the keys and items that it is about without naming them. */
 function piecesOf(

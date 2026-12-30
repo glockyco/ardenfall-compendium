@@ -6,7 +6,8 @@ import type {
   PersonDocument,
   PlaceDocument,
 } from "../../../../pipeline/src/publish/document.ts";
-import { character, rulesPath } from "#lib/build.ts";
+import { character } from "#lib/build.ts";
+import { rulesRoute } from "#lib/site.ts";
 import { aboutIslands, cavern } from "../guide/places.ts";
 import { achievements } from "./achievementlinks.server.ts";
 import { isSure, lookOf } from "./cast.server.ts";
@@ -24,7 +25,6 @@ import {
   spells,
   typeOf,
 } from "./documents.server.ts";
-import { shownEffects } from "./effects.server.ts";
 import type { Fact } from "./facts.ts";
 import { aboutVersions } from "./itemabout.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
@@ -32,7 +32,7 @@ import { effectsOf } from "./factions.server.ts";
 import { kindOf } from "./kinds.ts";
 import { type Piece, textOf } from "./links.ts";
 import { noteOf } from "./lists.server.ts";
-import { mechanics } from "./mechanics.server.ts";
+import { rulesPage } from "./rulespage.server.ts";
 import { personAt } from "./people.server.ts";
 import { figureOf, viewOf } from "./photos.ts";
 import { photosOf } from "./photos.server.ts";
@@ -317,13 +317,13 @@ function creationTips(): Tips {
 function ruleTips(): Tips {
   const kind = "Game Mechanics";
   const word = (name: string, pieces: readonly Piece[], look?: TipData["look"]): TipData => ({ of: "words", name, kind, look, lines: [opened(textOf(pieces))], facts: [] }); // prettier-ignore
-  const { topics } = mechanics();
+  const { topics, effects: groups } = rulesPage;
   return Object.fromEntries([
     ...topics.flatMap(({ id, title, advice, notes, emblem }) => [
       [id, word(title, advice, emblem.picture ? viewOf(emblem.picture) : emblem.icon)] as const,
       ...notes.map((note) => [note.id, word(note.title, note.pieces)] as const),
     ]),
-    ...shownEffects().flatMap(
+    ...groups.flatMap(
       ({ title, effects }) =>
       effects.map(({ id, name, look, pieces }) => [id, { ...word(name, pieces, look), kind: `Effect ${lower(title)}` }] as const), // prettier-ignore
     ),
@@ -356,7 +356,7 @@ const pages: ReadonlyMap<string, () => Tips> = new Map<string, () => Tips>([
   // The page of all factions is in `partly`, so it always has a file.
   ["factions", () => ({})],
   ...[...factions.keys()].map((address) => [factionUrl(address).slice(1), () => ({ "": factionTip(address) })] as const), // prettier-ignore
-  ...(rulesPath ? [[rulesPath.slice(1), ruleTips] as const] : []),
+  [rulesRoute.slice(1), ruleTips],
 ]);
 export const tipPages = [...pages.keys()];
 export function tipsOf(page: string): Tips {

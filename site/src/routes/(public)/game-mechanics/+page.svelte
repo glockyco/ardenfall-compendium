@@ -1,14 +1,16 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { titled } from "#lib/build.ts";
+  import { game, isDemo, titled } from "#lib/build.ts";
   import MenuSuns from "#lib/components/MenuSuns.svelte";
   import { holdHeadings } from "#lib/full/held.svelte.ts";
   import Overview from "#lib/full/Overview.svelte";
+  import DemoDrawing from "#lib/full/mechanics/DemoDrawing.svelte";
+  import RuleDrawing from "#lib/full/mechanics/RuleDrawing.svelte";
   import Topic from "#lib/full/mechanics/Topic.svelte";
   import Page from "#lib/full/Page.svelte";
   import Scene from "#lib/full/Scene.svelte";
   import Title from "#lib/full/Title.svelte";
-  import { title } from "#lib/guide/mechanics.ts";
+  import { title } from "#lib/guide/topics.ts";
   import { rulesRoute } from "#lib/site.ts";
 
   const { data } = $props();
@@ -20,10 +22,18 @@
 
 <Head
   title={titled(`${title} and controls`)}
-  description="How to heal, block, pick locks, cast spells, get rid of a bounty and trade in the Ardenfall Demo, with all controls."
+  description="How to heal, {isDemo
+    ? 'block'
+    : 'save'}, pick locks, cast spells, get rid of a bounty and {isDemo
+    ? 'trade'
+    : 'brew'} in {game}, with all controls."
   path={rulesRoute}
 />
 
+{#snippet drawing(id: string)}
+  {#if data.demo}<DemoDrawing {id} data={data.demo} />
+  {:else if data.full}<RuleDrawing {id} data={data.full} />{/if}
+{/snippet}
 {#snippet below()}
   <div class="topics">
     <MenuSuns
@@ -32,7 +42,7 @@
       sizes="9rem"
     />
   </div>
-  {#each data.topics as topic (topic.id)}<Topic {topic} drawings={data.drawings} />{/each}
+  {#each data.topics as topic (topic.id)}<Topic {topic} {drawing} />{/each}
 {/snippet}
 
 <Scene

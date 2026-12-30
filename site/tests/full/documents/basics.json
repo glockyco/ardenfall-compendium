@@ -1,0 +1,257 @@
+{
+  "headshot": 1.7,
+  "bounties": {
+    "theftTimes": 3,
+    "theftLeast": 12,
+    "lock": 40,
+    "assault": 60,
+    "kill": 900
+  },
+  "guards": {
+    "stopAt": 400,
+    "bountyForDay": 80
+  },
+  "fullAlchemy": 44,
+  "belowSkill": {
+    "item": 45,
+    "enchantments": 35
+  },
+  "broken": {
+    "item": 55,
+    "enchantments": 25
+  },
+  "levels": [
+    {
+      "level": 1,
+      "xp": 70
+    },
+    {
+      "level": 2,
+      "xp": 95
+    },
+    {
+      "level": 3,
+      "xp": 130
+    }
+  ],
+  "moving": {
+    "runSpeed": 190,
+    "crouchSpeed": 65,
+    "heavyArmorSpeed": 88,
+    "jumpStamina": 0,
+    "dodgeStamina": 17,
+    "fall": {
+      "free": 9,
+      "least": 4,
+      "eachMeter": 3
+    },
+    "breath": {
+      "seconds": 12,
+      "eachEndurance": 2,
+      "damage": 6
+    },
+    "refill": {
+      "from": 3,
+      "to": 5
+    }
+  },
+  "saving": {
+    "minutes": 7,
+    "kept": 3,
+    "enemies": 13
+  },
+  "difficulties": [
+    {
+      "name": "Stroll",
+      "dealt": 140,
+      "taken": 80
+    },
+    {
+      "name": "March",
+      "dealt": 100,
+      "taken": 100
+    }
+  ],
+  "resting": {
+    "supplies": {
+      "name": "Camp Kettle",
+      "address": "camp-kettle"
+    },
+    "day": 31,
+    "rested": {
+      "xp": 2,
+      "minutes": 25
+    }
+  },
+  "growth": {
+    "lastLevel": 4,
+    "attribute": {
+      "start": 8,
+      "most": 12
+    },
+    "majorSkill": 1
+  },
+  "blocking": {
+    "damage": 40,
+    "parrySeconds": 0.4,
+    "parryStuns": 1.2,
+    "above": 4,
+    "chance": 20
+  },
+  "stagger": {
+    "health": 35,
+    "seconds": 3
+  },
+  "armor": {
+    "least": 15,
+    "ratings": [4, 9],
+    "hits": [
+      {
+        "hit": 12,
+        "left": [9, 6]
+      },
+      {
+        "hit": 50,
+        "left": [46, 41]
+      }
+    ]
+  },
+  "weapons": [
+    {
+      "name": "Dagger",
+      "heavy": 1.3,
+      "critical": {
+        "chance": 15,
+        "times": 1.4
+      },
+      "stealth": 1.4,
+      "bleeds": 30,
+      "stuns": 0,
+      "stamina": {
+        "attack": 6,
+        "heavy": 18,
+        "block": 5
+      },
+      "chargeSpeed": 70
+    },
+    {
+      "name": "Greataxe",
+      "heavy": 1.6,
+      "critical": {
+        "chance": 15,
+        "times": 1.4
+      },
+      "stealth": 1.4,
+      "bleeds": 0,
+      "stuns": 20,
+      "stamina": {
+        "attack": 6,
+        "heavy": 18,
+        "block": 5
+      },
+      "chargeSpeed": 70
+    }
+  ],
+  "running": {
+    "light": 4,
+    "heavy": 9,
+    "pause": 2,
+    "emptyPause": 5
+  },
+  "overburdened": 45,
+  "hearing": [
+    {
+      "isCrouched": false,
+      "stealth": 3,
+      "share": 100
+    },
+    {
+      "isCrouched": true,
+      "stealth": 3,
+      "share": 30
+    }
+  ],
+  "crime": {
+    "refusal": 70,
+    "attackAt": 4000,
+    "keeps": [
+      {
+        "kind": "place",
+        "name": "Zorbleton",
+        "address": "zorbleton"
+      }
+    ]
+  },
+  "lockpick": {
+    "name": "Bent Pin",
+    "address": "bent-pin"
+  },
+  "repair": {
+    "cost": 2,
+    "kit": {
+      "name": "Mending Paste",
+      "address": "mending-paste"
+    },
+    "uses": 4,
+    "points": 6,
+    "share": 12
+  },
+  "merchants": {
+    "goods": 1,
+    "money": 3
+  },
+  "brewing": {
+    "stations": [
+      {
+        "craft": "cooking",
+        "name": "Cooking Pot",
+        "place": {
+          "kind": "place",
+          "name": "Zorbleton",
+          "address": "zorbleton"
+        },
+        "spot": {
+          "map": "world",
+          "x": -190,
+          "y": 20,
+          "z": -1070
+        },
+        "conditions": []
+      },
+      {
+        "craft": "alchemy",
+        "name": "Alchemy Bench",
+        "place": {
+          "kind": "place",
+          "name": "Zorbleton",
+          "address": "zorbleton"
+        },
+        "spot": {
+          "map": "world",
+          "x": -185,
+          "y": 20,
+          "z": -1068
+        },
+        "conditions": []
+      }
+    ],
+    "carried": [
+      {
+        "craft": "cooking",
+        "item": {
+          "name": "Camp Kettle",
+          "address": "camp-kettle"
+        }
+      }
+    ],
+    "known": [
+      {
+        "craft": "cooking",
+        "item": {
+          "name": "Bog Broth",
+          "address": "bog-broth"
+        }
+      }
+    ]
+  }
+}

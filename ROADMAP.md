@@ -31,6 +31,7 @@ Until the game is released, the site at ardenfall.compendiums.org covers the Dem
 3. **Show the developers the full site** at a preview address that only they can open. It has to answer what a beginner asks: healing, locks, crime, light, levels, controls and the first hour, checked in the full game. The Demo's text can't be copied, because some rules differ. Mistakes reported from the preview must not go to the public list, as the link in the footer does now.
 4. **Rehearse an update** from one build of the game to the next. A patch must not make pictures outdated whose subject hasn't changed. The studio has announced one more large update before the release, so the full game has to be exported again after it. Missing for that:
    - Something that notices a new build of the Demo or the game on Steam.
+   - An export of the rules that only the game's files hold (`pipeline/src/rules/unexported.ts`), because a patch can change them unnoticed.
    - A copy of the accepted build, because Steam replaces the installed one.
    - A report when the mod meets a kind of spell or enchantment effect that it doesn't know. It passes over them silently, and `pipeline/src/update/kinds.ts` leaves spells, enchantments and effects out of the comparison.
    - A list of the values that changed, for the page that says what a patch did.
