@@ -28,7 +28,9 @@
         addEventListener("keyup", keep);
         addEventListener("click", tap);
         // When a script is missing, src/hooks.client.ts leaves the page as it came. It then becomes the page that a reader without scripts gets.
-        const settle = () => {
+        const settle = ({ reason }) => {
+          // The browser gives up the fade between two pages with a DOMException. That says nothing about the scripts.
+          if (reason instanceof DOMException) return;
           window.takeEarlyKeys();
           document.documentElement.classList.add("scriptless");
           for (const part of document.querySelectorAll("noscript"))

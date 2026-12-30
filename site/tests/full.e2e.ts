@@ -274,6 +274,28 @@ test.describe("without scripts", () => {
 
 const part = (page: Page, name: string) => page.getByRole("region", { name, exact: true });
 
+test(
+  "a fade that the browser gives up leaves the page and its search alone",
+  everywhere,
+  async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", ({ name, message }) => errors.push(`${name}: ${message}`));
+    await page.addInitScript(() => {
+      addEventListener("DOMContentLoaded", () => {
+        void Promise.reject(new DOMException("Transition was aborted", "InvalidStateError"));
+      });
+    });
+    await page.goto("/");
+    await page
+      .getByRole("main")
+      .getByRole("button", { name: /^Search/ })
+      .click();
+    await expect(page.getByRole("dialog", { name: "Search" }).getByRole("combobox")).toBeFocused();
+    await expect(page.locator("html")).not.toHaveClass("scriptless");
+    expect(errors.filter((error) => !error.includes("Transition was aborted"))).toEqual([]);
+  },
+);
+
 for (const path of ["/places/zorbleton", "/map"]) {
   // Each browser reports a script that is missing in its own way.
   test(`a missing script leaves ${path} as it came`, everywhere, async ({ browser }) => {
