@@ -99,6 +99,10 @@
     font: var(--font-tile);
     text-wrap: balance;
   }
+  /* The edge of the map would cut off a ring outside the name. */
+  :is(.town, .region):focus-visible {
+    outline-offset: -2px;
+  }
   .town {
     font: var(--font-tile);
     color: var(--paint-dawn);
