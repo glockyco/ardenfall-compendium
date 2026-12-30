@@ -37,7 +37,9 @@ The font sizes, spaces and labels differ between places that do the same job, be
 - [ ] Replace strange labels, such as "Midnight to midnight" for a person who stays in one place all day.
 - [ ] Let a check find curly quotes and the other patterns that the text rules exclude.
 - [ ] Rewrite the sentences that the site fills in from patterns, and add a script that lists every new or changed pattern once. Read that list before each release and after each export, because good writing needs regular reading.
-- [ ] Fix what the audits found, and repeat them with new testers.
+- [x] Fix what the simulated players found on 30 December. Steps no longer reveal the endings, the mouse wheel no longer changes a character, lists show where to buy something and for how much, and a new table compares all creatures.
+- [ ] Say on the pages of Zoa and Chasa that they still help you if you break the beam before you ask Iago.
+- [ ] Repeat the audits with new testers, once the shared design and the new sentences are on all pages.
 
 ## 3. Add what is missing on nearly empty pages
 
@@ -52,6 +54,7 @@ On 30 December, 7 people, 4 places and 63 items had fewer than 60 words on their
 
 - [x] Write a sentence about each place that players can see or hear of but not reach. Otherwise they keep looking for a way.
 - [ ] Add pictures to the steps of quests that have none.
+- [ ] Take pictures of the entrances of caves. Only two of them have one.
 
 ## 4. Export everything that a player can use
 
