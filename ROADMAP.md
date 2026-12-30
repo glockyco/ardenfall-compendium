@@ -18,46 +18,35 @@ Facts are generated from the game. Quest steps, decisions and short guides are w
 
 ## Before the release on 25 January 2027
 
-Until the game is released, the site at ardenfall.compendiums.org covers the Demo and is built only from the released Demo, because the studio asks testers to avoid spoilers. Once the full site is right, ask Josh Stein whether some of it may be public earlier.
+Until the game is released, ardenfall.compendiums.org only covers the Demo, because the studio asked testers not to spoil the full game. That site lives on the branch `demo` and only gets corrections. `main` only covers the full game. When the full site is ready, we ask Josh Stein whether it may go public before the release.
 
-1. **Leave the Demo behind.** `main` describes only the full game, as [`full-game-only`](openspec/changes/full-game-only/proposal.md) plans. The branch `demo` keeps the live site and takes only corrections.
-2. **Close the gaps that the Demo's site had**, for the full game:
-   - A sentence for each thing that players see and can't reach.
-   - Links from the reputation that a quest gives to the page of factions, plants on the pages of places, the field of view and the player's own map marks under Controls, and what an enchantment is.
-   - A map that glides on after a drag, for the mouse and for touch.
-   - Pictures for the steps of quests that have none.
-   - A search in the text of books, or a reason against it.
-   - Plays that show whether the slam of a greataxe hits someone whom the swing missed, and how far a dagger reaches.
-3. **Show the developers the full site** at a preview address that only they can open. It has to answer what a beginner asks: healing, locks, crime, light, levels, controls and the first hour, checked in the full game. The Demo's text can't be copied, because some rules differ. Mistakes reported from the preview must not go to the public list, as the link in the footer does now.
-4. **Rehearse an update** from one build of the game to the next. A patch must not make pictures outdated whose subject hasn't changed. The studio has announced one more large update before the release, so the full game has to be exported again after it. Missing for that:
-   - Something that notices a new build of the Demo or the game on Steam.
-   - An export of the rules that only the game's files hold (`pipeline/src/rules/unexported.ts`), because a patch can change them unnoticed.
-   - A copy of the accepted build, because Steam replaces the installed one.
-   - A report when the mod meets a kind of spell or enchantment effect that it doesn't know. It passes over them silently, and `pipeline/src/update/kinds.ts` leaves spells, enchantments and effects out of the comparison.
-   - A list of the values that changed, for the page that says what a patch did.
-   - The comparison that finds spells whose look has changed, which exists only as scripts outside of the repository.
-   - An export that refuses to run with other mods, closes the game when it is interrupted and stops when it needs too much memory, and a run for pictures that stops when it loses the game.
-5. **Rehearse the release day** with the full documents, built the way they go public. Decide where the full game's pictures and clips are stored, and try the way back to the version before.
+[The task list](openspec/changes/full-game-only/tasks.md) has everything that is left to do, in order. We play all quests before we add new kinds of pages, because a wrong step in a walkthrough harms players more than a missing page.
+
+Before the developers see the site, it has to answer the questions of someone who has just started: how to heal, how to pick locks, what happens after a crime, how to see in the dark, how to level up and which keys to press. The answers have to come from the full game, because some rules of the Demo were different.
+
+We also have to be ready for updates, because the studio plans another large one before the release. These parts are missing:
+
+- We don't notice when Steam has a new version of the game.
+- We have no list of the values that an update changed, such as prices and damage. The page about an update needs it.
+- When the comparison of two versions finds new spells, enchantments or effects, it doesn't report them (`pipeline/src/update/kinds.ts`).
+- The scripts that find spells with a new look are still in `spikes/`. They belong into the repository, so that we only film those spells again.
 
 ## On the release day
 
-- The full game takes the place of the Demo at ardenfall.compendiums.org, the one address that players are told. The Demo's pages and texts go. A page that both have keeps its address, and an address that only the Demo had leads to the nearest page.
-- The preview address closes, or serves to look at the next update.
-- A page about something unconfirmed is public with a clear mark that says what isn't known. Something proven to be out of reach stays out.
-- Every page says which version of the game it describes.
-- The date isn't a gate. If the full site isn't right by then, the Demo's stays until it is.
+- The site of the full game replaces the site of the Demo at ardenfall.compendiums.org. Pages that exist in both keep their address. Addresses that only the Demo had lead to the closest page.
+- Pages may still say "unconfirmed" where we don't know something. What players can't reach stays out.
+- If the full site isn't ready on that day, the site of the Demo stays online until it is.
 
 ## After the release
 
-- Correct the numbers on the day of a patch, and say what changed.
-- Answer what players then ask on Steam, Reddit and Discord, the most frequent questions first.
-- What works against a creature, which quests exclude each other or can be missed, where to brew and cook, and the names and words of the world.
-- Clips of the attacks of each kind of weapon, as spells have them.
-- Marks for places that a player has already found.
+- Correct the numbers on the day of an update, and tell players what changed.
+- Answer the questions that players ask on Steam, Reddit and Discord, the most frequent ones first.
+- Film the attacks of each kind of weapon, like the spells.
+- Let players mark the places on the map that they have already found.
 
 ## Questions that the site has to answer
 
-They come from the game's Steam forum. The Demo's site answers them, except what works against a Kimashi. Each one has to be answered again for the full game.
+Players asked these in the game's Steam forum. The site of the Demo answers all of them except the one about the Kimashi. The answers have to be checked again for the full game.
 
 1. How do I reach [each ending](https://steamcommunity.com/app/1154960/discussions/0/567053482373153582/) of "Between a Rock and a Hard Place"?
 2. Where is the [Vine of Chaos](https://steamcommunity.com/app/1154960/discussions/0/758430465206133731/)?

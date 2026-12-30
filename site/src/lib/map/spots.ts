@@ -67,6 +67,8 @@ interface Options extends ShownSpots {
   /** How a way out of an interior and each kind of sign looks. */
   looks: readonly MarkLook[];
   onPick: (label: string) => void;
+  /** The pin under the mouse or with the focus. */
+  onPoint: (label: string | undefined) => void;
   /** The reader has pressed on ground that the levels of an interior show differently. */
   onStack: () => void;
   /** The reader dragged in a way that moves nothing. */
@@ -207,9 +209,13 @@ export async function mountSpots(options: Options) {
     ];
   }
 
-  function mark(label: string) {
-    for (const { button, label: own } of pins)
-      button.classList.toggle("picked", labelsOf(own).includes(label));
+  /** Gives the pins of these labels a class, and takes it from all others. */
+  function tell(kind: "picked" | "pointed", labels: readonly string[]) {
+    for (const { button, label } of pins)
+      button.classList.toggle(
+        kind,
+        labelsOf(label).some((own) => labels.includes(own)),
+      );
   }
 
   const stage = mountStage({
@@ -273,6 +279,7 @@ export async function mountSpots(options: Options) {
       const before = isSameGround ? undefined : views.get(base);
       [inside, ground] = [next.inside, base];
       for (const { button } of pins) button.remove();
+      options.onPoint(undefined);
       marks = next.dots.map(({ x, y, tone }) => ({
         x,
         y,
@@ -291,8 +298,15 @@ export async function mountSpots(options: Options) {
         button.setAttribute("aria-label", `${pin.label}: ${pin.name}`);
         button.addEventListener("click", () => options.onPick(pin.label));
         button.addEventListener("focus", () => {
-          if (button.matches(":focus-visible")) stage.reveal(pin);
+          if (!button.matches(":focus-visible")) return;
+          stage.reveal(pin);
+          options.onPoint(pin.label);
         });
+        button.addEventListener("pointerenter", ({ pointerType }) => {
+          if (pointerType !== "touch") options.onPoint(pin.label);
+        });
+        for (const type of ["blur", "pointerleave"])
+          button.addEventListener(type, () => options.onPoint(undefined));
         container.append(button);
         return { ...pin, button };
       });
@@ -302,12 +316,15 @@ export async function mountSpots(options: Options) {
       else if (before) stage.jump(before);
       else stage.start();
     },
-    mark,
+    /** Marks the number that the reader has chosen, without moving the map. */
+    mark: (label: string | undefined) => tell("picked", label === undefined ? [] : [label]),
+    /** Lets the numbers of the steps stand out that the reader points at. */
+    point: (labels: readonly string[]) => tell("pointed", labels),
     /** Marks a number of the table, and moves there when it is out of sight. */
     go(label: string) {
       const pin = pins.find((candidate) => labelsOf(candidate.label).includes(label));
       if (!pin) return;
-      for (const { button } of pins) button.classList.toggle("picked", button === pin.button);
+      tell("picked", [label]);
       const { clientWidth: width, clientHeight: height } = container;
       if (!stage.sees(pin, corner({ width, height }))) stage.goTo(pin, inside ? 2 : 0.8);
     },

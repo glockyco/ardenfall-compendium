@@ -24,13 +24,13 @@
     <Opening pieces={data.intro} />
     <Facts facts={data.facts} isWide />
   {/snippet}
-  {#snippet beside(shows)}
-    <Part id="up" title="The way up"><SpotRows rows={data.marks} {shows} /></Part>
+  {#snippet beside()}
+    <Part id="up" title="The way up"><SpotRows rows={data.marks} /></Part>
     <Part id="down" title="The way down">
       {#each data.down as line, at (at)}<p><Pieces pieces={line} /></p>{/each}
     </Part>
   {/snippet}
-  {#snippet below(shows)}
+  {#snippet below()}
     {#each data.islands as { id, name, picture, alt, rows, beasts } (id)}
       <Part {id} title={name}>
         <div class="island">
@@ -43,7 +43,7 @@
             {alt}
             loading="lazy"
           />
-          <div><SpotRows rows={[...rows, ...beasts]} {shows} /></div>
+          <div><SpotRows rows={[...rows, ...beasts]} /></div>
         </div>
       </Part>
     {/each}

@@ -47,14 +47,14 @@
   worldMap={data.worldMap}
 >
   {#snippet above()}<Opening pieces={data.intro} />{/snippet}
-  {#snippet beside(shows)}
-    <Part id="quests" title="Quests"><SpotRows rows={quests} {shows} /></Part>
+  {#snippet beside()}
+    <Part id="quests" title="Quests"><SpotRows rows={quests} /></Part>
     <Part id="people" title="People and services">
       <Hours parts={data.day} bind:chosen={hour} />
-      <SpotRows rows={now.rows} {shows} />
+      <SpotRows rows={now.rows} />
     </Part>
   {/snippet}
-  {#snippet below(shows)}
+  {#snippet below()}
     <Part id="near" title="Around {data.name}"><Cards items={data.near} /></Part>
     <Part id="stealing" title="Stealing">
       <p class="note">
@@ -63,7 +63,7 @@
       </p>
       <div class="stealing">
         <div>
-          <Part level="h3" title="Houses and stalls"><SpotRows rows={data.houses} {shows} /></Part>
+          <Part level="h3" title="Houses and stalls"><SpotRows rows={data.houses} /></Part>
         </div>
         <div>
           <Part level="h3" title="Pickpocketing">
@@ -71,7 +71,7 @@
               Crouch behind someone to pickpocket them. If you fail, you get a bounty of
               {data.fine.least} to {data.fine.most}, depending on the value of the thing.
             </p>
-            <SpotRows rows={pockets} {shows} />
+            <SpotRows rows={pockets} />
             <YourCharacter stats={pocketStats} />
           </Part>
           <Part level="h3" title="Clothes and weapons">
@@ -79,7 +79,7 @@
               You only get these by killing someone. If anyone sees you, you get a bounty of
               {data.killing}.
             </p>
-            <SpotRows rows={data.worn} {shows} />
+            <SpotRows rows={data.worn} />
           </Part>
         </div>
       </div>

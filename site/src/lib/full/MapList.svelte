@@ -10,11 +10,8 @@
     isByPlace?: boolean;
     /** The marks in the order in which they come. */
     marks: readonly Mark[];
-    onselect: (mark: Mark) => void;
-    /** The row under the mouse or with the focus. */
-    onpoint: (mark: Mark | undefined) => void;
   }
-  const { within, isByPlace = false, marks, onselect, onpoint }: Props = $props();
+  const { within, isByPlace = false, marks }: Props = $props();
 
   /** So many rows are drawn at once. A reader who wants more asks for them. */
   const STEP = 80;
@@ -49,13 +46,10 @@
   {#if place && place !== within}<h3>{place}</h3>{/if}
   <Rows>
     {#each entries as own (own[0]!.id)}
-      {@const [mark] = own as [Mark]}
       <MapRow
-        {mark}
-        count={isByPlace ? 1 : own.length}
-        about={isByPlace ? { name: placeOf(mark), line: waysIn(own) } : undefined}
-        onSelect={() => onselect(mark)}
-        onPoint={(isPointed) => onpoint(isPointed ? mark : undefined)}
+        marks={own}
+        isCounted={!isByPlace}
+        about={isByPlace ? { name: placeOf(own[0]!), line: waysIn(own) } : undefined}
       />
     {/each}
   </Rows>

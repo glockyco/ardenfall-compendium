@@ -524,7 +524,8 @@ test("a number that a missing skill halves has the whole one beside it, whatever
 test("the page of a village has the chances for a thief of the pages of its people", async () => {
   const pages = await pagesOf(publicSite);
   const pockets = (path: string) => {
-    const [, list = ""] = saidIn(pages.get(path)!)
+    // The links to the parts say their names too.
+    const [, list = ""] = saidIn(pages.get(path)!.replace(/<nav[\s\S]*?<\/nav>/g, ""))
       .replaceAll("|Only here|", "|")
       .split("|Pickpocketing|")
       .slice(-2);
@@ -701,7 +702,8 @@ test("a page of many parts leads to each of them, and every link of it finds its
   for (const [path, html] of await pagesOf(fullSite)) {
     if (!/^\/(?:places|people|creatures)\/|^\/character$/.test(path)) continue;
     const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
-    const parts = [...main.matchAll(/<h2[^>]* id="([^"]+)"/g)].map(([, id]) => id!);
+    // The address of a heading that stays in view is that of its part.
+    const parts = [...main.matchAll(/<h2[^>]* id="([^"]+)"/g)].map(([, id]) => id!.replace(/-heading$/, "")); // prettier-ignore
     const [links] = /<nav[^>]*aria-label="On this page"[\s\S]*?<\/nav>/.exec(main) ?? [];
     const led = [...(links ?? "").matchAll(/href="#([^"]+)"/g)].map(([, id]) => id!);
     if (path === "/character") for (const id of led) expect(main, path).toContain(`id="${id}"`);

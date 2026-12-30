@@ -192,7 +192,8 @@
   }
   @keyframes waiting {
     to {
-      opacity: 0.45;
+      /* Fainter, nobody could read it. */
+      opacity: 0.7;
     }
   }
   figcaption {

@@ -4,8 +4,7 @@
   import { page } from "$app/state";
   import type { GroundName } from "#lib/map/place.ts";
   import { watchFolds } from "./folds.svelte.ts";
-  import { toMap } from "./mapover.ts";
-  import { toRow } from "./torow.ts";
+  import { tieMap } from "./maptie.svelte.ts";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
   import PlaceMap from "./PlaceMap.svelte";
@@ -26,8 +25,8 @@
     worldMap: string;
     /** Over the ways when there is only one version. */
     title?: string | undefined;
-    /** What a reader asks before where to get it, such as what a key opens. It gets the row on the map and `onShow`. */
-    before?: Snippet<[string | undefined, ((id: string) => void) | undefined]> | undefined;
+    /** What a reader asks before where to get it, such as what a key opens. */
+    before?: Snippet | undefined;
     /** The rows in it, which the map shows for every version. */
     uses?: readonly WayRow[];
     /** What follows below the versions, beside the map. */
@@ -59,9 +58,6 @@
   });
   const version = $derived(all.find(({ id }) => id === now) ?? all[0]!);
 
-  let map = $state<PlaceMap>();
-  let isLost = $state(false);
-  let chosen = $state<string>();
   const { isOpened } = watchFolds();
   const isOnMap = ({ spots }: { spots: readonly unknown[] }) => spots.length > 0;
   const near = $derived(version.sources.rows.filter(isOnMap));
@@ -78,11 +74,16 @@
     ...first.filter(({ isSummed }) => !isSummed || !version.sources.rest.some(({ rows }) => rows.some(isOpened))), // prettier-ignore
     ...more,
   ]);
-  const marked = $derived([...near.filter((row) => row.id === chosen && !listed.includes(row)), ...listed]); // prettier-ignore
+  const tie = tieMap({
+    rows: () => {
+      const { rows, rest, unsure } = version.sources;
+      return [...uses, ...rows, ...rest.flatMap((group) => group.rows), ...unsure.rows];
+    },
+  });
+  const marked = $derived([...near.filter((row) => row.id === tie.chosen && !listed.includes(row)), ...listed]); // prettier-ignore
   const hasMap = $derived(
     uses.some(isOnMap) || all.some(({ sources }) => sources.rows.some(isOnMap)),
   );
-  const canShow = $derived(isReady && !isLost ? show : undefined);
 
   /** Another version is no step for the way back. The page stays where it is, because the version opens in its row. */
   async function pick(id: string) {
@@ -95,54 +96,32 @@
   // What the map shows belongs to one version.
   $effect(() => {
     void version;
-    chosen = undefined;
+    tie.chosen = undefined;
   });
-
-  async function show(id: string) {
-    chosen = chosen === id ? undefined : id;
-    const row = marked.find((each) => each.id === chosen);
-    if (!row) return;
-    await toMap();
-    map?.go(row);
-  }
-  /** Someone chose a mark on the map. */
-  function choose(id: string | undefined) {
-    chosen = id;
-    void toRow(id);
-  }
 </script>
 
 {#snippet sourceMap()}
   <PlaceMap
-    bind:this={map}
-    bind:isLost
     rows={marked}
     first={listed}
     {name}
     centre={undefined}
-    chosen={marked.find(({ id }) => id === chosen)}
     {names}
     insides={version.sources.insides}
     whole="Show every source"
     {worldMap}
-    onPick={choose}
   />
 {/snippet}
 
-<Page
-  {below}
-  map={hasMap ? sourceMap : undefined}
-  label="Where to find {name}"
-  chosen={marked.find(({ id }) => id === chosen)}
->
-  {@render before?.(chosen, canShow)}
+<Page {below} map={hasMap ? sourceMap : undefined} label="Where to find {name}">
+  {@render before?.()}
   {#if all.length > 1}
     <Part id="versions" title="Versions">
-      <Versions {groups} {now} {isReady} onPick={pick} {chosen} onShow={canShow} />
+      <Versions {groups} {now} {isReady} onPick={pick} />
     </Part>
   {:else if version.sources.rows.length > 0 || version.withoutSource}
     <Part id="sources" {title}>
-      <SourceList sources={version.sources} {chosen} onShow={canShow} />
+      <SourceList sources={version.sources} />
       {#if version.withoutSource}<p>{version.withoutSource}</p>{/if}
     </Part>
   {/if}

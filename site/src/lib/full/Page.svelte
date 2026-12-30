@@ -3,14 +3,25 @@
   import { page } from "$app/state";
   import { toMap } from "./mapover.ts";
   import { toRow } from "./torow.ts";
+  import AwayLine from "./AwayLine.svelte";
   import Jumps from "./Jumps.svelte";
   import ChosenRow, { type Chosen } from "./ChosenRow.svelte";
+  import { type HeldPart, holdHeadings, MANY } from "./held.svelte.ts";
+  import { mapTie } from "./maptie.svelte.ts";
+  import Overview from "./Overview.svelte";
 
   interface Props {
     /** Across the page, before the two columns. */
     above?: Snippet | undefined;
-    /** The parts of the page in their order. With many of them, links to each stand before the columns. */
-    parts?: readonly { id: string; title: string }[];
+    /** The parts of the page in their order, for the links to them. */
+    parts?: readonly HeldPart[];
+    /**
+     * Whether the heading of each part stays below the header while a reader is in it, and leads to the others. That is
+     * for long lists and for pages with many parts.
+     */
+    isHeld?: boolean;
+    /** Whether links to the parts stand before the columns. Without a word of the page, they do when there are many. */
+    hasJumps?: boolean;
     /** What a reader came for. Without a map or a side it has the whole width. */
     children?: Snippet | undefined;
     /** The map of what the text names. */
@@ -23,8 +34,6 @@
     isMapMain?: boolean;
     /** What the map shows, for screen readers. */
     label?: string;
-    /** The row that a reader has chosen on the map, by the id of its element. */
-    chosen?: Chosen | undefined;
     /** Short parts beside a long list, below its map. */
     side?: Snippet | undefined;
     /** What only some readers want to know. It ends the wide column, and a phone shows it below the map. */
@@ -43,50 +52,28 @@
   const {
     above,
     parts = [],
+    isHeld = parts.length >= MANY,
+    hasJumps = parts.length >= MANY,
     children,
     map,
     under,
     isMapFirst = false,
     isMapMain = false,
     label = "Map",
-    chosen,
     side,
     rest,
     isMapKept = false,
     below,
   }: Props = $props();
 
+  // A reader who sees all parts at once needs no way to them.
+  const held = holdHeadings(() => (isHeld && parts.length > 1 ? parts : []));
+  const tie = mapTie<Chosen>();
   let aside = $state<HTMLElement>();
   let closer = $state<HTMLButtonElement>();
   const isOver = $derived(Boolean(map && page.state.isMapOver));
 
-  /** On a phone the map can lie screens below the list that belongs to it. A button leads there until it is in view. */
-  let isAway = $state(false);
   let root = $state<HTMLElement>();
-  $effect(() => {
-    if (!aside || !root) return;
-    let isMapSeen = true;
-    let isPageBelow = false;
-    const say = () => (isAway = isPageBelow && !isMapSeen);
-    const map = new IntersectionObserver((entries) => {
-      isMapSeen = entries.at(-1)!.isIntersecting;
-      say();
-    });
-    // Only the lowest part of the window counts, where the button stands. It must not cover the end of the site.
-    const below = new IntersectionObserver(
-      (entries) => {
-        isPageBelow = entries.at(-1)!.isIntersecting;
-        say();
-      },
-      { rootMargin: "-90% 0px 0px 0px" },
-    );
-    map.observe(aside);
-    below.observe(root);
-    return () => {
-      map.disconnect();
-      below.disconnect();
-    };
-  });
 
   /** While the map lies over the page, nothing else can be reached, and the page keeps its place. */
   $effect(() => {
@@ -106,7 +93,7 @@
   });
   /** Back to the row that the map shows, which can be another one than the reader came from. */
   async function back() {
-    const id = chosen?.id;
+    const id = tie?.chosen;
     await tick();
     requestAnimationFrame(() => void toRow(id));
   }
@@ -137,14 +124,16 @@
     {/if}
     <div class="map" id="map">{@render map!()}</div>
     {#if under}<div class="under">{@render under()}</div>{/if}
-    {#if isOver}<ChosenRow row={chosen} />{/if}
+    {#if isOver}<ChosenRow row={tie?.row} />{/if}
   </aside>
 {/snippet}
 {#snippet text()}{#if children}<div class="text">{@render children()}</div>{/if}{/snippet}
 
 <div class="page" class:split={map || side} class:rested={rest} bind:this={root}>
   <!-- Without anything in it, it takes no room. -->
-  <div class="whole top">{@render above?.()}<Jumps {parts} /></div>
+  <div class="whole top">
+    {@render above?.()}{#if hasJumps}<Jumps {parts} />{/if}
+  </div>
   {#if map && isMapMain}
     <div class="main">{@render mapped()}</div>
     <div class="side">{@render text()}</div>
@@ -163,13 +152,15 @@
   {#if rest}<div class="main"><div class="text">{@render rest()}</div></div>{/if}
   {#if below}<div class="whole">{@render below()}</div>{/if}
 </div>
-{#if isAway && !isOver}
-  <button type="button" class="to-map" onclick={() => void toMap()}>
+{#if held.parts().length > 0}<Overview />{/if}
+{#if aside && root && !isOver}
+  <!-- On a phone the map can lie screens away from the list that belongs to it. -->
+  <AwayLine target={aside} around={root} onclick={() => void toMap()}>
     <svg viewBox="0 0 20 20" aria-hidden="true">
       <path d="M2 5 7 3l6 2 5-2v12l-5 2-6-2-5 2zM7 3v12M13 5v12" />
     </svg>
     Map
-  </button>
+  </AwayLine>
 {/if}
 
 <style>
@@ -295,41 +286,6 @@
     .long .map {
       position: static;
       height: auto;
-    }
-  }
-  /* A line of its own along the edge of the window, so that it cuts off no part of a row. */
-  .to-map {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-2);
-    min-height: 2.75rem;
-    padding: 0 0 env(safe-area-inset-bottom);
-    border: 0;
-    border-top: 1px solid var(--line-control);
-    background: var(--ground-deep);
-    color: var(--ink);
-    font: inherit;
-    cursor: pointer;
-  }
-  .to-map:hover {
-    color: var(--beam);
-  }
-  .to-map svg {
-    width: 1.5rem;
-    height: 1.5rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.75;
-    stroke-linejoin: round;
-  }
-  /* Beside the text the map stays in view anyway. */
-  @media (min-width: 62.01rem) {
-    .to-map {
-      display: none;
     }
   }
   /* On a phone, over the whole page. */

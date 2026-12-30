@@ -251,10 +251,10 @@
   {/each}
 {/snippet}
 
-{#snippet usedFor(chosen?: string, onShow?: (id: string) => void)}
+{#snippet usedFor()}
   {#if uses.rows.length + uses.texts.length > 0}
     <Part id="uses" title="Used for">
-      <SourceList sources={{ ...NONE, rows: uses.rows, rest: uses.rest }} {chosen} {onShow} />
+      <SourceList sources={{ ...NONE, rows: uses.rows, rest: uses.rest }} />
       {#each uses.texts as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
     </Part>
   {/if}
@@ -396,11 +396,11 @@
     {/if}
   {/each}
 {/snippet}
-{#snippet purpose(chosen?: string, onShow?: (id: string) => void)}
+{#snippet purpose()}
   {@render texts()}
   {#if uses.isFirst}
     {@render teaches()}
-    {@render usedFor(chosen, onShow)}
+    {@render usedFor()}
   {/if}
 {/snippet}
 {#snippet compared()}

@@ -41,10 +41,39 @@ const title = (page: Page) => page.getByRole("heading", { level: 1 });
 
 mapTest("a part of the day shows its place on the map", async ({ page }) => {
   await page.goto(`/people/${trader.address}`);
-  const button = page.getByRole("button", { name: /^Show Keeps the shop.* on the map$/ });
+  const row = page.getByRole("listitem").filter({ hasText: "Keeps the shop" });
+  const button = row.getByRole("button", { name: /^Show .* on the map$/ });
   await button.click();
   await expect(button).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("region", { name: "Map" })).toBeInViewport();
+});
+
+test("the heading that stays leads to the other parts, and covers nothing there", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 640 });
+  await page.goto(`/people/${trader.address}`);
+  const parts = page.getByRole("heading", { level: 2 });
+  // Into the middle of the goods, where the heading above them has long left its place.
+  await parts.nth(1).evaluate((node) => {
+    const { top } = node.getBoundingClientRect();
+    scrollBy({ top: top - innerHeight * 0.9, behavior: "instant" });
+  });
+  await expect(parts.first()).toBeInViewport();
+  await page.getByRole("button", { name: "On this page" }).filter({ visible: true }).first().click(); // prettier-ignore
+  const links = page.locator("nav:popover-open").getByRole("link");
+  await expect(links).toHaveText(await parts.allInnerTexts());
+  const link = links.nth(2);
+  const name = (await link.innerText()).trim();
+  await link.press("Enter");
+  await expect(link).toBeHidden();
+  const heading = parts.filter({ hasText: name });
+  await expect(heading).toBeInViewport({ ratio: 1 });
+  const isFree = (part: Element) => {
+    const { x, y, width, height } = part.getBoundingClientRect();
+    return part.closest(".heading")!.contains(document.elementFromPoint(x + width / 2, y + height / 2)); // prettier-ignore
+  };
+  expect(await heading.evaluate(isFree)).toBe(true);
 });
 
 const resident = find(people, "person whom a place lists", ({ name }) =>

@@ -1,60 +1,114 @@
 <script lang="ts">
-  import KindIcon from "./KindIcon.svelte";
+  import { mapTie } from "./maptie.svelte.ts";
 
   interface Props {
-    /** The kind of the mark, or the number of the place on the map of an item. */
-    kind?: string | undefined;
-    number?: number | string | undefined;
-    unconfirmed?: boolean;
-    /** What it shows. */
-    name: string;
-    isChosen?: boolean;
-    /** Without it the mark is only a drawing, such as on a page without scripts. */
-    onShow?: (() => void) | undefined;
+    /** The id of the row that it shows. */
+    id: string;
+    /** What it shows, such as a name or `step 3`. A pin says that itself. */
+    name?: string | undefined;
+    /** The label of a spot within a text, such as `3a`. The button is then its pin, as it stands on the map. */
+    pin?: string | undefined;
   }
-  const { kind, number, unconfirmed = false, name, isChosen = false, onShow }: Props = $props();
-  const label = $derived(`Show ${number ? `${number} (${name})` : name} on the map`);
+  /**
+   * The button that shows a row on the map beside the list, or over the page on a phone. It has the same sign on every
+   * page. What has no known spot has none, and a pin is then only a label.
+   */
+  const { id, name, pin }: Props = $props();
+  const tie = mapTie();
+  const label = $derived(`Show ${pin ?? name} on the map`);
 </script>
 
-<!-- The mark as it stands on the map. Pressing it shows the place there. -->
-{#snippet mark()}
-  {#if number}<b>{number}</b>{:else if kind}<KindIcon id={kind} {unconfirmed} />{/if}
+{#snippet sign()}
+  <svg class:for-scripts={!tie?.isReady} viewBox="0 0 20 20" aria-hidden="true">
+    <path d="M2 5 7 3l6 2 5-2v12l-5 2-6-2-5 2zM7 3v12M13 5v12" />
+  </svg>
 {/snippet}
 
-{#if onShow}
-  <button type="button" title={label} aria-label={label} aria-pressed={isChosen} onclick={onShow}>
-    {@render mark()}
+{#if pin && !(tie?.has(id) && tie.isReady)}
+  <span class="pin">
+    {pin}{#if tie?.has(id)}{@render sign()}{/if}
+  </span>
+{:else if tie?.has(id)}
+  <button
+    type="button"
+    class={pin ? "pin" : "sign"}
+    class:lit={tie.isPointed([id])}
+    class:for-scripts={!tie.isReady}
+    title={label}
+    aria-label={label}
+    aria-pressed={id === tie.chosen}
+    onclick={() => tie.show(id)}
+  >
+    {#if pin}{pin}{@render sign()}{:else}{@render sign()}Map{/if}
   </button>
-{:else}<span>{@render mark()}</span>{/if}
+{/if}
 
 <style>
-  button,
-  span {
-    display: inline-grid;
-    place-items: center;
+  button {
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-linejoin: round;
+  }
+  .sign {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 2px;
     width: 2.75rem;
     height: 2.75rem;
     padding: 0;
-    border: 0;
-    /* The area for a finger is larger than the mark, which stands in the line of the text. */
-    margin: -0.625rem -0.25rem -0.625rem -0.5rem;
-    background: none;
+    color: var(--link);
+    font-size: var(--text-small);
+    line-height: 1;
+  }
+  /* Beside it stands the value of the row. */
+  .sign:focus-visible {
+    outline-offset: -3px;
+  }
+  .sign svg {
+    width: 1.375rem;
+    height: 1.375rem;
+    stroke-width: 1.75;
+  }
+  .sign:is(:hover, .lit, [aria-pressed="true"]) {
+    color: var(--beam);
+  }
+  .pin {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+    min-width: 1.9em;
+    margin-right: 0.4em;
+    padding: 0.22em 0.45em 0.26em;
+    border-radius: 1em;
+    background: var(--tone, var(--ink));
     color: var(--ink-dark);
-    vertical-align: middle;
-  }
-  button {
-    cursor: pointer;
-  }
-  b {
-    display: grid;
-    place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: 50%;
-    background: var(--ink);
     font:
-      800 1rem/1 "Alegreya Sans",
+      800 0.9375rem/1 "Alegreya Sans",
       "Alegreya Sans Fallback",
       sans-serif;
+    vertical-align: 0.12em;
+  }
+  .pin svg {
+    width: 1.05em;
+    height: 1.05em;
+    stroke-width: 2;
+  }
+  button.pin:is(:hover, .lit, [aria-pressed="true"]) {
+    background: var(--beam);
+  }
+  /* The area for a finger is larger than the pin. */
+  button.pin::after {
+    content: "";
+    position: absolute;
+    inset: -0.7rem -0.4rem;
   }
 </style>

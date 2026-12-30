@@ -44,7 +44,12 @@
 />
 
 {#snippet above()}<Title name="Achievements" />{/snippet}
-<Page {above}>
+<Page
+  {above}
+  parts={data.groups.map(({ id, heading }) => ({ id, title: heading }))}
+  isHeld
+  hasJumps={false}
+>
   {#each data.groups as { id, heading, texts, awards, quests } (id)}
     <Part {id} title={heading}>
       {#if texts.length > 0}<p class="opening"><Pieces pieces={inOne(texts)} /></p>{/if}

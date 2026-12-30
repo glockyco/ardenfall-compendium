@@ -11,15 +11,12 @@
     /** Whether scripts run. Without them all ways of all versions stand open, and a name leads to its row. */
     isReady: boolean;
     onPick: (id: string) => void;
-    /** The way that the map shows, and what the reader does with the ways. */
-    chosen: string | undefined;
-    onShow: ((id: string) => void) | undefined;
   }
   /**
    * Things that differ in a few numbers, such as the strengths of a spell. The chosen one opens and shows all ways to
    * get it. The others name only the best one.
    */
-  const { groups, now, isReady, onPick, chosen, onShow }: Props = $props();
+  const { groups, now, isReady, onPick }: Props = $props();
   const all = $derived(new Map(groups.flatMap(({ list }) => list.map((each) => [each.id, each] as const)))); // prettier-ignore
   const columns = $derived(groups[0]!.list[0]!.numbers.map(({ label }) => ({ label })));
 </script>
@@ -57,11 +54,7 @@
     <p class="way" class:other={id === now}><Pieces pieces={way} isRow /></p>
     <div class="ways" class:other={id !== now}>
       {#if page}<p><a href={page}>{all.get(id)!.name}</a></p>{/if}
-      <SourceList
-        {sources}
-        chosen={id === now ? chosen : undefined}
-        onShow={isReady && id === now ? onShow : undefined}
-      />
+      <SourceList {sources} />
       {#if withoutSource}<p>{withoutSource}</p>{/if}
     </div>
   {/snippet}

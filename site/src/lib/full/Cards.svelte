@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { CardItem } from "./cards.ts";
+  import { mapTie } from "./maptie.svelte.ts";
   import { kinds } from "./marks.ts";
   import Show from "./Show.svelte";
 
@@ -11,19 +12,9 @@
     isLarge?: boolean;
     /** The level of the names, one below the heading of the list. Those that lead to parts of the page are none. */
     heading?: "p" | "h2" | "h3" | "h4";
-    /** The id of the one that the map shows. */
-    chosen?: string | undefined;
-    /** Shows one on the map beside the cards. */
-    onShow?: ((id: string) => void) | undefined;
   }
-  const {
-    items,
-    isSlim = false,
-    isLarge = false,
-    heading = "h3",
-    chosen,
-    onShow,
-  }: Props = $props();
+  const { items, isSlim = false, isLarge = false, heading = "h3" }: Props = $props();
+  const tie = mapTie();
   /** One colour for each kind, so that a reader sees on every page what someone or something is. */
   const SUNS: Record<string, string> = { creatures: "--sun-creature", finds: "--sun-thing" };
   /**
@@ -47,7 +38,9 @@
       <li
         {id}
         class="card"
-        class:chosen={id !== undefined && id === chosen}
+        class:chosen={id !== undefined && id === tie?.chosen}
+        class:pointed={id !== undefined && tie?.isPointed([id])}
+        {@attach id !== undefined && tie?.on([id])}
         class:scene={picture && !isCutout && picture.width > picture.height}
         class:bust={picture && isCutout && !SUNS[kind]}
         class:drawn={!picture}
@@ -83,17 +76,6 @@
             </svg>
           {/if}
         </div>
-        {#if onShow && id && item.spots && item.spots.length > 0}
-          <div class="mark">
-            <Show
-              {kind}
-              {name}
-              unconfirmed={item.unconfirmed !== undefined}
-              isChosen={id === chosen}
-              onShow={() => onShow(id)}
-            />
-          </div>
-        {/if}
         {#if emblem}<img class="emblem" src={emblem} alt="" loading="lazy" />{/if}
         <div class="text">
           <svelte:element this={heading} class="name">
@@ -105,6 +87,8 @@
             {#if when}<p>{when}</p>{/if}
           </div>
         </div>
+        <!-- It lies above the link, which spans the card. -->
+        {#if id && tie?.has(id)}<div class="show"><Show {id} {name} /></div>{/if}
       </li>
     {/each}
   </ul>
@@ -185,7 +169,7 @@
     transition: filter var(--quick);
   }
   .card:has(a:hover) .figure::before,
-  .chosen .figure::before {
+  :is(.pointed, .chosen) .figure::before {
     filter: brightness(1.25);
   }
   .picture {
@@ -238,18 +222,19 @@
     object-fit: contain;
     translate: -50% 50%;
   }
-  /* It lies on the lower edge of the figure, however wide the card is, and ends above the name. */
+  /* The way to the map lies at the lower edge of the figure, however wide the card is, and ends above the name. */
   .figure,
-  .mark {
+  .show {
     grid-area: 1 / 1;
   }
-  .mark {
+  .show {
     position: relative;
     z-index: 1;
-    display: flex;
     align-self: end;
-    justify-self: start;
-    margin: 0 0 -0.375rem calc(50% - 4rem);
+    justify-self: center;
+    translate: 3.25rem 0.25rem;
+    background: var(--ground-deep);
+    clip-path: var(--chipped);
   }
   .text {
     padding: var(--space-2) var(--space-0) 0;
@@ -449,27 +434,17 @@
   ul:has(.scene) .drawn .text {
     padding: 0 var(--space-3) var(--space-3);
   }
-  ul:has(.scene) .mark {
+  ul:has(.scene) .show {
     position: absolute;
-    top: 1rem;
-    left: 1rem;
-    margin: 0;
+    top: 0.75rem;
+    right: 0.75rem;
+    translate: none;
   }
   .scene p:not(.name) {
     color: var(--ink);
   }
   .scene a:focus-visible::after {
     outline-offset: -6px;
-  }
-  .mark :global(circle) {
-    transition: fill var(--quick);
-  }
-  .mark :global(button:hover circle) {
-    fill: var(--beam);
-  }
-  .mark :global(button:hover .unconfirmed circle) {
-    fill: none;
-    stroke: var(--beam);
   }
   @media (max-width: 40rem) {
     /* Two photos stand side by side with the names below them, because a long name would cover the place. */
@@ -511,9 +486,9 @@
     .large > .card {
       aspect-ratio: 16 / 9;
     }
-    ul:has(.scene) .mark {
-      top: 0.75rem;
-      left: 0.75rem;
+    ul:has(.scene) .show {
+      top: 0.5rem;
+      right: 0.5rem;
     }
     .slim:not(:has(.scene)) {
       grid-template-columns: minmax(0, 1fr);
@@ -540,6 +515,17 @@
     }
     .slim p:not(.name) {
       text-wrap: pretty;
+    }
+    /* As in a row. */
+    .slim:not(:has(.scene)):has(.show) > .card {
+      padding-right: 3.125rem;
+    }
+    .slim:not(:has(.scene)) .show {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      translate: 0 -50%;
+      background: none;
     }
   }
 </style>

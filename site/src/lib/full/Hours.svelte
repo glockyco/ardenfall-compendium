@@ -1,5 +1,6 @@
 <script lang="ts">
   import KindIcon from "./KindIcon.svelte";
+  import { mapTie } from "./maptie.svelte.ts";
   import type { Hour } from "./rows.ts";
 
   interface Props {
@@ -11,6 +12,7 @@
   }
   /** The day as a line below a map: each part is as long as its hours and shows its place on the map. */
   const { hours, chosen, onShow }: Props = $props();
+  const tie = mapTie();
   const clock = (hour: number) => `${hour % 24}:00`;
   /** Whoever speaks to their computer says the hour that they see, also when the time begins with "Midnight". */
   const timeOf = ({ value, from }: Hour) =>
@@ -36,6 +38,8 @@
       <button
         type="button"
         class:night={from >= 24}
+        class:pointed={tie?.isPointed([id])}
+        {@attach tie?.on([id])}
         aria-pressed={id === chosen}
         aria-label="{timeOf(hour)}: {name}. Show on the map"
         title={name}
@@ -94,7 +98,7 @@
   button {
     cursor: pointer;
   }
-  button:hover {
+  button:is(:hover, .pointed) {
     color: var(--beam);
   }
   button[aria-pressed="true"] {

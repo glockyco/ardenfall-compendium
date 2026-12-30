@@ -1,9 +1,8 @@
 <script lang="ts">
-  import { onMount, type Snippet } from "svelte";
+  import type { Snippet } from "svelte";
   import Head from "#lib/components/Head.svelte";
   import type { GroundName } from "#lib/map/place.ts";
-  import { toMap } from "../mapover.ts";
-  import { toRow } from "../torow.ts";
+  import { tieMap } from "../maptie.svelte.ts";
   import Page from "../Page.svelte";
   import PlaceMap from "../PlaceMap.svelte";
   import type { Photo } from "../photos.ts";
@@ -17,11 +16,6 @@
     kind: string;
     name: string;
     spots: RowSpot[];
-  }
-  /** What a part of the page needs to show its rows on the map. */
-  export interface Shows {
-    chosen: string | undefined;
-    onShow: ((id: string) => void) | undefined;
   }
   interface Props {
     head: { title: string; description: string; path: string };
@@ -37,9 +31,9 @@
     names: GroundName[];
     worldMap: string | null;
     insides?: readonly InsideMap[];
-    above?: Snippet<[Shows]>;
-    beside: Snippet<[Shows]>;
-    below?: Snippet<[Shows]>;
+    above?: Snippet;
+    beside: Snippet;
+    below?: Snippet;
   }
   /** The scene of a place, its map with what the page lists, and the parts around it. */
   const {
@@ -58,28 +52,8 @@
     below,
   }: Props = $props();
 
-  let map = $state<PlaceMap>();
-  let chosenId = $state<string>();
-  let ready = $state(false);
-  let isLost = $state(false);
-  onMount(() => (ready = true));
-  const all = $derived([...marked, ...others]);
-  const chosen = $derived(all.find(({ id }) => id === chosenId));
-  async function show(id: string) {
-    chosenId = chosenId === id ? undefined : id;
-    if (!chosen) return;
-    await toMap();
-    map?.go(chosen);
-  }
-  function pick(id: string | undefined) {
-    chosenId = id;
-    void toRow(id);
-  }
+  tieMap({ rows: () => [...marked, ...others] });
   const hasMap = $derived(Boolean(worldMap ?? insides[0]));
-  const shows = $derived<Shows>({
-    chosen: chosenId,
-    onShow: ready && hasMap && !isLost ? show : undefined,
-  });
 </script>
 
 <Head title={head.title} description={head.description} path={head.path} />
@@ -90,34 +64,13 @@
 {#snippet placeMap()}
   <div class="column">
     <div class="map">
-      <PlaceMap
-        bind:this={map}
-        bind:isLost
-        rows={marked}
-        {first}
-        {centre}
-        {name}
-        {chosen}
-        {names}
-        {worldMap}
-        {insides}
-        onPick={pick}
-      />
+      <PlaceMap rows={marked} {first} {centre} {name} {names} {worldMap} {insides} />
     </div>
   </div>
 {/snippet}
-{#snippet top()}{@render above?.(shows)}{/snippet}
-{#snippet bottom()}{@render below?.(shows)}{/snippet}
 
-<Page
-  above={above && top}
-  map={hasMap ? placeMap : undefined}
-  isMapMain
-  label="Map of {name}"
-  chosen={chosen && { id: chosen.id, name: chosen.name }}
-  below={below && bottom}
->
-  {@render beside(shows)}
+<Page {above} map={hasMap ? placeMap : undefined} isMapMain label="Map of {name}" {below}>
+  {@render beside()}
 </Page>
 
 <style>

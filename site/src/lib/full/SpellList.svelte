@@ -3,7 +3,7 @@
   import { ruleUrl } from "./statlinks.ts";
   import { isUsableWithout, shareFor, statsOf, valueOf } from "./character/learned.svelte.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
-  import Chips from "./Chips.svelte";
+  import Jumps from "./Jumps.svelte";
   import { kindOf, listUrl } from "./kinds.ts";
   import { linked } from "./links.ts";
   import ListRow from "./ListRow.svelte";
@@ -18,6 +18,10 @@
   import { effectOf, scaleOf, sentenceFor, summonedBy } from "./versions.ts";
 
   const { schools, first }: { schools: readonly School[]; first: readonly SpellRow[] } = $props();
+  const parts = $derived([
+    ...(first.length > 0 ? [{ id: "first", title: "Your first spell" }] : []),
+    ...schools,
+  ]);
   /** A stave casts two spells, and stands once. */
   const things = $derived([...Map.groupBy(first, ({ tool }) => tool.href).values()]);
   const stats = $derived(statsOf(schools.flatMap(({ sure }) => sure.flatMap(({ casts }) => scaleOf(casts) ?? [])))); // prettier-ignore
@@ -76,9 +80,9 @@
   />
 {/snippet}
 
-<Page>
+<Page {parts} isHeld hasJumps={false}>
   <Title name="Spells" />
-  <Chips label="On this page" chips={schools.map(({ id, title }) => ({ href: `#${id}`, title }))} />
+  <Jumps {parts} />
   {#if things.length > 0}
     <Part id="first" title="Your first spell">
       <Rows>

@@ -8,12 +8,10 @@
     homes: readonly Row[];
     /** How many stand open. */
     most: number;
-    chosen: string | undefined;
-    onShow: ((id: string) => void) | undefined;
     /** Why nobody knows whether a player gets there, when the page says so already. */
     said: string | null;
   }
-  const { homes, most, chosen, onShow, said }: Props = $props();
+  const { homes, most, said }: Props = $props();
   const sure = $derived(homes.filter(({ unconfirmed }) => !unconfirmed));
   const unsure = $derived(homes.filter(({ unconfirmed }) => unconfirmed));
   /** A list that would hide only a few is shown whole. */
@@ -23,14 +21,14 @@
 {#snippet unproven()}
   {#each Map.groupBy(unsure, ({ unconfirmed }) => unconfirmed!) as [reason, rows] (reason)}
     {#if reason !== said}<p><Doubt text={reason} /></p>{/if}
-    <RowList {rows} {chosen} {onShow} />
+    <RowList {rows} />
   {/each}
 {/snippet}
 
-{#if sure.length > 0}<RowList rows={sure.slice(0, limit)} {chosen} {onShow} />{/if}
+{#if sure.length > 0}<RowList rows={sure.slice(0, limit)} />{/if}
 {#if sure.length > limit}
   <More title="{sure.length - limit} more">
-    <RowList rows={sure.slice(limit)} {chosen} {onShow} />
+    <RowList rows={sure.slice(limit)} />
   </More>
 {/if}
 {#if unsure.length > 0}
