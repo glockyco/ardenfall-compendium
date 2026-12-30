@@ -17,7 +17,7 @@ export type Other = [
   secret?: Secret | undefined,
 ];
 /**
- * An `outcome` of a quest is a result only for its exact name. What went wrong in a quest, such as "Bo is dead", takes a
+ * An `outcome` of a quest is a result only for its whole name, with or without its small words. What went wrong in a quest, such as "Bo is dead", takes a
  * second word and one of its name, because whoever types "Bo" or "dead" alone doesn't ask for it.
  */
 type Secret = "outcome" | "problem";
@@ -362,7 +362,13 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
     };
 
     // Whoever knows the name of an outcome knows the outcome.
-    for (const name of outcomes) if (wordsOf(name.text).join(" ") === all.join(" ")) add(name, 1);
+    // "salty snack" is "A Salty Snack", but "fire" alone doesn't ask for "The Fire".
+    const bare = (words: readonly string[]) => words.filter((word) => !small.has(word));
+    for (const name of outcomes) {
+      const own = wordsOf(name.text);
+      const isSame = (a: readonly string[], b: readonly string[]) => a.join(" ") === b.join(" ");
+      if (isSame(own, all) || (bare(own).length > 1 && isSame(bare(own), bare(all)))) add(name, 1);
+    }
     whole(strict, false, false);
     if (found.size === 0) {
       whole(strict, false, true);
