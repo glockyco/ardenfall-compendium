@@ -62,7 +62,7 @@
   const prices = $derived<Piece[][]>([
     [
       {
-        text: `Speech and Charisma lower these prices. They also depend on how much ${data.isMany ? "they like" : `${data.name} likes`} you, and raggy clothes make that worse.`,
+        text: `Speech and Charisma lower these prices. You also pay less if ${data.isMany ? "they like" : `${data.name} likes`} you, and more if you wear rags.`,
       },
     ],
     ...data.priceChanges,
@@ -343,9 +343,6 @@
   rest={!sells && !isBare && data.pockets.length + data.worn.length > 0 ? stolen : undefined}
   side={sells ? beside : hasDay && !isPlain ? day : undefined}
   still={data.still}
-  legend={data.day.length === 1 && data.homes.length === 1 && !data.shop
-    ? "Here day and night."
-    : undefined}
   {rows}
   {first}
   start={data.shop}

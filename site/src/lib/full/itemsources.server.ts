@@ -1,4 +1,4 @@
-import { chanceEachDay, TRY_AGAIN } from "../../../../pipeline/src/publish/daily.ts";
+import { chanceEachDay, tryAgain } from "../../../../pipeline/src/publish/daily.ts";
 import { factionOfStranger } from "../../../../pipeline/src/publish/nameless.ts";
 import type {
   CastLink,
@@ -19,7 +19,7 @@ import { valueBehind } from "./values.server.ts";
 import { joined, linked, type Piece } from "./links.ts";
 import type { RowSpot } from "./rows.ts";
 import {
-  clauseOf,
+  sinceIn,
   conditionsOf,
   isSame,
   giver,
@@ -90,13 +90,13 @@ const sayable = (source: Source): Condition[] =>
 function sentencesOf(condition: Condition, source: Source): string[] {
   // The chance of a day differs from place to place, and what to do about it doesn't.
   if (condition.kind === "appears" && condition.share !== null)
-    return [chanceEachDay(condition.share), TRY_AGAIN];
+    return [chanceEachDay(condition.share), tryAgain(source.kind === "creature")];
   // A row that names the house needs no words for its locked door.
   if (condition.kind === "locked" && condition.of === "door" && condition.opens && insideOf(source))
     return [condition.opens];
-  const move = clauseOf(condition, "after");
+  const move = sinceIn(condition, "after");
   // Above a list or beside a map, nobody would know who moves.
-  return [move === undefined ? condition.text : `${source.from} moves here after ${move}.`];
+  return [move === undefined ? condition.text : `${source.from} moves here ${move}.`];
 }
 /** What all rows of a list ask for, so that it stands once above them. A single row says it itself. */
 export function commonOf(sources: readonly Source[]): Condition[] {
@@ -147,7 +147,9 @@ export function rowOf(
   // Nobody gives what lies ready for a quest, and the condition names the quest.
   const thing = kind === "gift" ? (from === null ? "" : "Gift") : kind === "reward" ? "Reward" : someone || /^(?:lying|plant)$/.test(kind) ? "" : giver(source); // prettier-ignore
   const house = someone ? null : insideOf(source);
-  const what = house ? capitalized(`${thing} ${house}`.trim()) : thing;
+  /** Someone gives it to a player at a place, which makes one sentence. */
+  const isGiven = thing === "Gift" && someone && !house && first !== undefined && place !== null;
+  const what = house ? capitalized(`${thing} ${house}`.trim()) : isGiven ? "" : thing;
   const own = sayable(source).filter(({ text }) => !said.has(text));
   const linesFor = (conditions: readonly Condition[]) => {
     const line = joined([
@@ -174,7 +176,16 @@ export function rowOf(
     ...(unit ? { unit } : {}),
     // A row that is named after what holds it doesn't repeat it.
     ...(what && (someone || place) ? { what } : {}),
-    ...(someone && first ? { at: [first] } : {}),
+    ...(someone && first
+      ? {
+          at: isGiven
+            ? [
+                { text: `Gives it to you ${splitPlace(place.name)[0]}` },
+                { ...first, text: spotName(first.text) },
+              ]
+            : [first],
+        }
+      : {}),
     // Two guards who come and go together bring no better chance than one of them.
     ...(count > 1 &&
     chance.kind === "chance" &&
@@ -185,7 +196,7 @@ export function rowOf(
     ways,
     lines: linesFor(own),
     ...(thing === "Gift" || own.some(isTaking)
-      ? { also: { ...(what ? { what: thing === "Gift" && !house ? "Also a gift" : what } : {}), lines: linesFor(own.map(alsoOf)) } }
+      ? { also: { ...(what ? { what } : {}), lines: linesFor(own.map(alsoOf)) } }
       : {}), // prettier-ignore
     ...(source.conditions.some(({ kind: about }) => about === "theft") ? { isTheft: true } : {}),
     kind: markOf[kind],

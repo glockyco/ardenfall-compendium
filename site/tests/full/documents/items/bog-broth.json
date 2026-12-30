@@ -131,7 +131,7 @@
           "conditions": [
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
+              "text": "Owned by someone, so taking it is stealing.",
               "short": "Theft",
               "items": [],
               "factions": [],

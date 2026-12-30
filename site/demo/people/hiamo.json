@@ -56,8 +56,7 @@
     "quests": [],
     "tells": [],
     "first": "Hiamo sells armor, potions, scrolls and more in Bisawa",
-    "others": [],
-    "tellsRace": false
+    "others": []
   },
   "race": "Karu Elf",
   "gender": "Female",
@@ -1799,8 +1798,8 @@
           "isWorn": true,
           "who": "Hiamo",
           "kind": "kill",
-          "text": "Hiamo wears it. Kill her and take it from her body.",
-          "also": "You can also kill her and take it from her body.",
+          "text": "Hiamo wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
           "short": "Kill them"
         },
         {
@@ -1883,8 +1882,8 @@
           "isWorn": true,
           "who": "Hiamo",
           "kind": "kill",
-          "text": "Hiamo wears it. Kill her and take it from her body.",
-          "also": "You can also kill her and take it from her body.",
+          "text": "Hiamo wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
           "short": "Kill them"
         },
         {
@@ -1943,6 +1942,149 @@
   ],
   "losses": [],
   "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Tidings, [your name]!",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What can you tell me about the land beyond the pass?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Once through the pass, you'll emerge atop a cliff with the settlement of Akaga laid out before you.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Akaga's no village - it's a city. Markets, shops, inns - and a tower, shining green all night, far out over the sea.... unlike anything most from Bisawa have ever seen.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What can you tell me about this strange fog?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Not much, I'm afraid. Folks all say different. The fog's been here since I was small.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What can you tell me about the creature stuck in the pass?",
+              "needs": []
+            }
+          ],
+          "after": "I'd like to see what's for sale.",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I wish it would move. And the smell is horrid.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I'd like to see what's for sale.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "All right, but with the creature blocking the trade route, we don't have much to spare.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Have a look.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
   "day": {
     "parts": [
       {

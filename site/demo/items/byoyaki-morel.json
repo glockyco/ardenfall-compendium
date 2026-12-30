@@ -10,7 +10,7 @@
     "tint": "#ddd976ff"
   },
   "easiest": {
-    "text": "It grows in 2 spots in Sinang Hollow.",
+    "text": "It grows in 2 places in Sinang Hollow.",
     "version": null,
     "kind": "plant",
     "page": null,
@@ -181,15 +181,6 @@
           "price": null,
           "conditions": [
             {
-              "kind": "regrows",
-              "text": "Picked plants don't grow back.",
-              "short": "Grows once",
-              "items": [],
-              "factions": [],
-              "quests": [],
-              "people": []
-            },
-            {
               "kind": "way",
               "text": "Fly there from the northeast island with a Potion of Supreme Speed and 2 Potions of Standard Levitation.",
               "short": "Fly there from the northeast island with a Potion of Supreme Speed and 2 Potions of Standard Levitation",
@@ -203,6 +194,15 @@
                   "address": "potion-of-levitation"
                 }
               ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "regrows",
+              "text": "Picked plants don't grow back.",
+              "short": "Grows once",
+              "items": [],
               "factions": [],
               "quests": [],
               "people": []
@@ -245,18 +245,18 @@
           "price": null,
           "conditions": [
             {
-              "kind": "regrows",
-              "text": "Picked plants don't grow back.",
-              "short": "Grows once",
+              "kind": "way",
+              "text": "Unblock the vent in Bisawa and ride a bubble up.",
+              "short": "Unblock the vent in Bisawa and ride a bubble up",
               "items": [],
               "factions": [],
               "quests": [],
               "people": []
             },
             {
-              "kind": "way",
-              "text": "Unblock the vent in Bisawa and ride a bubble up.",
-              "short": "Unblock the vent in Bisawa and ride a bubble up",
+              "kind": "regrows",
+              "text": "Picked plants don't grow back.",
+              "short": "Grows once",
               "items": [],
               "factions": [],
               "quests": [],
@@ -300,15 +300,6 @@
           "price": null,
           "conditions": [
             {
-              "kind": "regrows",
-              "text": "Picked plants don't grow back.",
-              "short": "Grows once",
-              "items": [],
-              "factions": [],
-              "quests": [],
-              "people": []
-            },
-            {
               "kind": "way",
               "text": "Fly there from the northeast island with a Potion of Supreme Speed and 3 Potions of Standard Levitation.",
               "short": "Fly there from the northeast island with a Potion of Supreme Speed and 3 Potions of Standard Levitation",
@@ -322,6 +313,15 @@
                   "address": "potion-of-levitation"
                 }
               ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "regrows",
+              "text": "Picked plants don't grow back.",
+              "short": "Grows once",
+              "items": [],
               "factions": [],
               "quests": [],
               "people": []

@@ -34,6 +34,8 @@ Look at the cause first, because one wall or area can explain many lines. An are
 
 `publish.ts` refuses a build that `pipeline/src/rules/strength.ts` doesn't list. Read the methods that this file names in the code of the new build before you add it, because their rules may have changed. `publish.ts` prints how many rows of the export it left out and why. A new reason or a jump in a number points to a mistake.
 
+New rows of the game can fill our sentences in a way that nobody has seen yet. Build the site, print the patterns that the build before didn't have and read them, as `skill://site-text` describes under "Let someone else read it".
+
 ## Record a play
 
 A player counts as getting everywhere that nothing in the game closes, because the calculation knows no jumps, drops, swimming or lifts. What it leaves unconfirmed for another reason can be tried in the game, and so can a way that a reader would walk far for in vain. A thing that nobody can get to although nothing closes it has no record of its own, so find what stops the player and teach the calculation to see it. `bun run pipeline/src/play.ts <snapshot folder> <plays folder> <kind> <id> <ground | thing> <person | script> <door id | open> <way | -> <what was done>` adds a record. `ground` says that a new character got to where the row is, which also proves the ground around it. `thing` says that it was there too. It says nothing about the lock of the row itself. Name the locked door on the only way there. For any other thing, the calculation finds the doors itself. The way is the sentence that a page shows where nobody can walk, jump or swim, such as "Only by air.", with the ids of the items that it names.

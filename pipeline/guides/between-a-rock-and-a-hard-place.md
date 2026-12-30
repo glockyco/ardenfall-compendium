@@ -39,7 +39,7 @@ After every ending but A Violent End, Zoa heals you for free and Chasa lets you 
 
 1. **Talk to Iago the Old in Bisawa.** <!-- id: iago --> <!-- picture: quests/between-a-rock-and-a-hard-place/scene-iago = Iago, an old man with a white beard, kneels in front of his house beside a large yellow coral --> <!-- at: -216.7,49,-1084.9 --> When you ask him about the creature, he sends you to Yogek, a hermit who brews potions in Sinang Hollow. <!-- talk 2309 #0: Seek out Yogek, the hermit of the Sinang Hallow. --> You can talk to Iago from 6:00 to midnight. <!-- T: played at 14:00 and at 20:00 too --> He is in front of his house from 6:00 to 12:00. <!-- person Iago the Old: 6:00 to 12:00 --> <!-- T: played -->
    - **Iago's schedule** <!-- folded --> <!-- T: played -->
-     - 0:00 to 6:00: in bed in his house <!-- person Iago the Old: midnight to 6:00 -->
+     - midnight to 6:00: in bed in his house <!-- person Iago the Old: midnight to 6:00 -->
      - 6:00 to 12:00: in front of his house <!-- person Iago the Old: 6:00 to 12:00 -->
      - 12:00 to 18:00: walking through Bisawa <!-- T: played -->
      - 18:00 to 24:00: at the campfire on the beach with the other villagers <!-- person Iago the Old: 18:00 to midnight -->

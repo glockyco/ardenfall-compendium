@@ -8,7 +8,7 @@
     "tint": null
   },
   "skill": "Conjuring Magic",
-  "strength": "The duration is for a fight. Outside of fights, your creature stays 2.5 times as long. Every hit it takes shortens the time by 1 second. A summoned creature has half the health of a wild one.",
+  "strength": "The duration is for a fight. Outside of one, the creature stays 2.5 times as long. Each hit that it takes shortens its time by 1 second. A summoned creature has half the health of a wild one.",
   "castings": [
     {
       "item": {
@@ -118,7 +118,7 @@
         "recipe": null
       },
       "way": {
-        "text": "There is a 5% chance to find it in the 4 chests in Bubbledew Cavern.",
+        "text": "There is a 5% chance to find it in the 4 chests in the Bubbledew Cavern.",
         "version": null,
         "kind": "container",
         "page": null,
@@ -275,7 +275,7 @@
         "recipe": null
       },
       "way": {
-        "text": "You can find it in Katsowa Coastal Cavern.",
+        "text": "You can find it in the Katsowa Coastal Cavern.",
         "version": null,
         "kind": "lying",
         "page": null,

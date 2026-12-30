@@ -608,8 +608,9 @@ class PlacePublisher {
       const { position, lock, owners, shop } = container;
       const there = this.#there("containers", "container", container);
       if (there === null) continue;
-      const conditions = this.#behind(position);
-      if (lock !== null) conditions.push(...lockConditions(this.context, lock, null));
+      // Its own lock stands beside its name, before the doors on the way.
+      const conditions: Condition[] = lock === null ? [] : lockConditions(this.context, lock, null);
+      conditions.push(...this.#behind(position));
       if (shop !== null) conditions.push(DISPLAY);
       else if (owners.length > 0) conditions.push(theftOf(lock));
       conditions.push(...there);
@@ -710,7 +711,7 @@ function reasonOf(reach: Reach): string {
 
 const DISPLAY: Condition = {
   kind: "display",
-  text: "Shop stock, so taking it is theft.",
+  text: "Shop stock, so taking it is stealing.",
   short: "Shop goods, theft",
   ...UNNAMED,
 };
@@ -781,17 +782,13 @@ function wayInOf(ways: readonly Way[], hasDoubtful: boolean): string | null {
   return `${hasDoubtful ? "There is an entrance" : "The entrance is"} ${spots[0]}.${locked}`;
 }
 
-function lockedInSentence({ where, opens, isOpenable }: LockCondition): string {
-  const state = `It is ${uncapitalized(where)}`;
-  if (opens === null) return `${state}.`;
-  return isOpenable ? `${state} and ${uncapitalized(opens)}` : `${state}. ${opens}`;
-}
+const lockedInSentence = ({ text }: LockCondition): string => `It is ${uncapitalized(text)}`;
 
 /** How to get into an interior. It gives no number when there may be more ways. */
 function accessOf(ways: readonly Way[], hasDoubtful: boolean): string {
   const names = (some: readonly Way[]) =>
     [...new Set(some.map(({ to }) => to.name))].map((name) =>
-      atPlace(name).replace(/^(?:in|on) /, ""),
+      atPlace(name).replace(/^(?:in|on|at) /, ""),
     );
   const into = ways.filter((way) => way.in !== null);
   const only = ways.filter((way) => way.in === null);

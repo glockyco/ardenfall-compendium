@@ -1,3 +1,4 @@
+import { Wording } from "../../src/publish/wording.ts";
 import { describe, expect, test } from "bun:test";
 import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -140,12 +141,13 @@ const values: DemoValues = {
   companions: [],
   loadouts: [],
 };
-const published = () => publishItems(ruled(withDemoValues(demo(), values), AS_IN_DEMO), NO_PLAYS);
+const published = () =>
+  publishItems(ruled(withDemoValues(demo(), values), AS_IN_DEMO), NO_PLAYS, new Wording(new Map()));
 
 test("a snapshot of the Demo refuses to give what it can't until its own values are in", () => {
   const loaded = demo();
   expect(() => loaded.snapshot.shops).toThrow("no shops");
-  expect(() => publishItems(loaded, NO_PLAYS)).toThrow("snapshot has no");
+  expect(() => publishItems(loaded, NO_PLAYS, new Wording(new Map()))).toThrow("snapshot has no");
   const unknown = [...GAPS, missing("tutorials", "worksDifferently")];
   expect(() => withDemoValues(demo(unknown), values)).toThrow("tutorials");
 });
@@ -198,7 +200,7 @@ describe("the pages", () => {
   });
 
   test("the documents may be written", () => {
-    const site = publishSite(withDemoValues(demo(), values), NO_PLAYS);
+    const site = publishSite(withDemoValues(demo(), values), NO_PLAYS, new Wording(new Map()));
     expect(refusals(site)).toEqual([]);
     // The rows of the Demo have no health, so it comes from the values.
     expect(site.cast.people.map(({ forms }) => forms[0]?.health)).toEqual([242]);

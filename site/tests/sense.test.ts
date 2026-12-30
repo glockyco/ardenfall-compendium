@@ -23,7 +23,7 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
     "says always beside a condition",
     "people/bo.html",
     '<h2>For sale</h2><p>Only during the quest "Light the Lamp".</p><p>Always in stock.</p>',
-    "<h2>For sale</h2><p>Always in stock.</p><h2>Gifts</h2><p>Once you've talked to Ann.</p>",
+    "<h2>For sale</h2><p>Always in stock.</p><h2>Gifts</h2><p>Only once you've talked to Ann.</p>",
   ],
   [
     "says always beside a condition",
@@ -119,6 +119,43 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
     "items/hat.html",
     rows("Raggy Clothing:.", "Hat"),
     rows("Clothing: a hat.", "Hat"),
+  ],
+  [
+    "names a time that is no time",
+    "people/bo.html",
+    "<p>Midnight to midnight</p>",
+    "<p>10:00 to 0:30</p><p>Day and night</p>",
+  ],
+  [
+    // Screen readers read it, and nobody sees it.
+    "puts the name of a row into a sentence",
+    "items/cup.html",
+    '<button aria-label="Show Near the start of the game on the map">1</button>',
+    '<button aria-label="Map: near the start of the game">1</button>',
+  ],
+  [
+    "ends without a full stop",
+    "items/cup.html",
+    "<p>In a chest. Only at night</p>",
+    '<p>In a chest. Only at night.</p><p><a href="/places/westford">Westford</a>, in a chest</p>',
+  ],
+  [
+    "has half a sentence",
+    "creatures/wolf.html",
+    "<p>In Westford. After you kill the first group.</p>",
+    "<p>In Westford. After you kill the first group, a second one comes.</p>",
+  ],
+  [
+    "says a sentence twice",
+    "creatures/wolf.html",
+    "<p>Back after 1 day. Back after 1 day.</p>",
+    "<p>Comes back after 1 day.</p><p>Comes back after 1 day.</p>",
+  ],
+  [
+    "has an article before a name that has none",
+    "items/contract.html",
+    "<p>Bo gives you the Yugen's Contract.</p>",
+    "<p>Bo gives you Yugen's Contract.</p><blockquote>I gave you the Yugen's Contract.</blockquote>",
   ],
 ];
 

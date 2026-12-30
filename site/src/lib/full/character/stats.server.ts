@@ -25,7 +25,7 @@ import { confirmed, isCrime, rankOf, type Source } from "../sources.ts";
 import type { Piece } from "../links.ts";
 import { bowNote, wayBy, wayToItem } from "../named.server.ts";
 import { pocketOf } from "../thefts.server.ts";
-import { and } from "../words.ts";
+import { and, lower } from "../words.ts";
 import { movementOf } from "./changes.ts";
 import { isSure } from "./next.ts";
 import { startingWith } from "./starts.ts";
@@ -238,7 +238,9 @@ function openingOf(stat: CharacterStat, followers: readonly Follower[]): string 
   const derived = character.derived.filter(({ attributes }) => attributes.includes(stat.id));
   const hasMagic = kindsOf("slate", "spell").length > 0;
   const increases = [
-    ...(derived.length > 0 ? [`your ${and(derived.map(({ name }) => name))}`] : []),
+    ...(derived.length > 0
+      ? [`your ${and(derived.map(({ name }) => (name.includes(" ") ? lower(name) : name)))}`]
+      : []),
     ...(weapons.length > 0 ? [`your damage with ${and(weapons)}`] : []),
   ];
   const says = [

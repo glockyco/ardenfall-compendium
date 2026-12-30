@@ -61,12 +61,11 @@
     },
     "quests": [],
     "tells": [],
-    "first": "Two people have the name Bisawa Villager",
+    "first": "There are 2 Bisawa Villagers",
     "others": [
       "You meet them in Bisawa.",
       "One lives with Hiamo and the other with Zoa."
-    ],
-    "tellsRace": false
+    ]
   },
   "race": "Karu Elf",
   "gender": "Male",
@@ -113,8 +112,8 @@
           "isWorn": true,
           "who": "a Bisawa Villager",
           "kind": "kill",
-          "text": "A Bisawa Villager wears it. Kill him and take it from his body.",
-          "also": "You can also kill him and take it from his body.",
+          "text": "A Bisawa Villager wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
           "short": "Kill them"
         },
         {
@@ -155,8 +154,8 @@
           "isWorn": true,
           "who": "a Bisawa Villager",
           "kind": "kill",
-          "text": "A Bisawa Villager wears it. Kill her and take it from her body.",
-          "also": "You can also kill her and take it from her body.",
+          "text": "A Bisawa Villager wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
           "short": "Kill them"
         },
         {
@@ -281,8 +280,8 @@
           "isWorn": true,
           "who": "a Bisawa Villager",
           "kind": "kill",
-          "text": "They wear it. Kill them and take it from their bodies.",
-          "also": "You can also kill them and take it from their bodies.",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
           "short": "Kill them"
         },
         {
@@ -323,8 +322,8 @@
           "isWorn": true,
           "who": "a Bisawa Villager",
           "kind": "kill",
-          "text": "A Bisawa Villager wears it. Kill her and take it from her body.",
-          "also": "You can also kill her and take it from her body.",
+          "text": "A Bisawa Villager wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
           "short": "Kill them"
         },
         {
@@ -341,6 +340,410 @@
   ],
   "losses": [],
   "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "chance",
+          "cases": [
+            {
+              "when": null,
+              "beats": [
+                {
+                  "kind": "chance",
+                  "cases": [
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Saw Chasa down at the shore again, setting little boats adrift. Still hoping...",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Chasa still speaks as if her husband will walk through the fog any day.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "I have to agree with Mirk - Chasa shouldn't be sending so much valuable food out to sea when our rations run so little.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "when": null,
+              "beats": [
+                {
+                  "kind": "chance",
+                  "cases": [
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "The fog keeps what it takes. Best accept it.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "The Nayyar brought this fog, mark me.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "The spirits sent this fog - a curse...",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Zoa swears the fog is the wrath of the spirits, nothing less.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "The fog rolled in with the red sails of the Nayyar - right after their damned ships scared all the fish away.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "when": null,
+              "beats": [
+                {
+                  "kind": "chance",
+                  "cases": [
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Zoa calls the creature stuck in the pass a child of the deep, not a beast at all.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "After seeing the monster in the pass... maybe Mirk wasn't just telling fishtales.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Until we figure out a way to remove that creature from the pass, we're stuck with no trade.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Iago dreams of reopening the pass and restoring trade - but the pass is blocked by that strange creature.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "when": null,
+              "beats": [
+                {
+                  "kind": "chance",
+                  "cases": [
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Hiamo speaks of towers that shine brighter than stars.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "The nets come back empty, day after day...",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "The spirits have soured the waters against us",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "I agree with Mirk - sending food off into the tide feels so wasteful in a time such as this.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "when": null,
+                      "beats": [
+                        {
+                          "kind": "says",
+                          "lines": [
+                            {
+                              "speaker": null,
+                              "parts": [
+                                {
+                                  "text": "Zoa claims the spirits keep the fish until we repent.",
+                                  "isAct": false
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [],
+      "quests": [
+        {
+          "quest": "Between a rock and a hard place",
+          "answers": [
+            {
+              "ask": null,
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Ever since trade resumed, our foodstores are fuller than ever. Mirk has even stopped hastlling Chasa about the food she offers to the sea-spirits.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "day": null,
   "home": null,
   "closed": []

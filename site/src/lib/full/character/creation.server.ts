@@ -144,7 +144,7 @@ export function rowOf(reward: Reward): RewardRow {
     ...(instead.length > 0
       ? [
           choicesIn(
-            `Or ${and(
+            `Also works ${and(
               instead.map(({ text }) => byNeed(text)),
               "or",
             )}`,

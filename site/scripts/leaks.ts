@@ -58,7 +58,7 @@ const plain = (text: string) =>
 const starts = new Set<string>(Object.values(START_SPOT));
 const placeIn = (name: string) =>
   name.replace(
-    /^(?:Near|(?:Floating island )?(?:(?:north|south)(?:east|west)?|east|west) of) /i,
+    /^(?:Near|(?:Floating island )?(?:(?:north|south)(?:east|west)?|east|west) of) (?:the )?/i,
     "",
   );
 const isWord = (letter: string | undefined) => letter !== undefined && /[\p{L}\d]/u.test(letter);

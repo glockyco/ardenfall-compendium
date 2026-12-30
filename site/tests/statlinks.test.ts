@@ -33,6 +33,6 @@ test("no text gets lost, and a link stays as it is", () => {
 test("a lock leads to the page about locks, in the words of its text", () => {
   const linksIn = (text: string, level: string) =>
     linked(text, lockNamed(level)).flatMap(({ text: name, href }) => (href ? [name] : []));
-  expect(linksIn("Locked door, key or lockpick: Very Easy, opening is a crime", "Very Easy")).toEqual(["lockpick: Very Easy"]); // prettier-ignore
+  expect(linksIn("Locked (Very Easy). Opening it is a crime.", "Very Easy")).toEqual(["Locked (Very Easy)"]); // prettier-ignore
   expect(linksIn("Opens with Tin Key or a lockpick (Easy).", "Easy")).toEqual(["lockpick (Easy)"]);
 });

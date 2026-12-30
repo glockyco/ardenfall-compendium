@@ -1,3 +1,4 @@
+import { Wording } from "../../src/publish/wording.ts";
 import type { GameRules } from "../../src/rules/game.ts";
 import type {
   Action,
@@ -185,7 +186,7 @@ export function publish(
   members: Partial<Snapshot>,
   rules: Partial<GameRules> = {},
 ): PublishedItems {
-  return publishItems(loadedWorld(members, rules), NO_PLAYS);
+  return publishItems(loadedWorld(members, rules), NO_PLAYS, new Wording(new Map()));
 }
 
 /** What the pages of the Demo hold. */
@@ -203,7 +204,7 @@ export function publishedSite(
   members: Partial<Snapshot>,
   rules: Partial<GameRules> = {},
 ): Published {
-  return publishSite(loadedWorld(members, rules), NO_PLAYS);
+  return publishSite(loadedWorld(members, rules), NO_PLAYS, new Wording(new Map()));
 }
 
 export function publishedPlaces(

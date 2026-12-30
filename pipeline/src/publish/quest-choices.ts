@@ -1,3 +1,4 @@
+import { placeNamed } from "./at-place.ts";
 import type { Action, Check, Graph, Quest } from "../../../contract/generated/snapshot.ts";
 import { isOver, type QuestRun } from "../rules/quest-run.ts";
 import type {
@@ -655,7 +656,7 @@ export class ChoiceReader {
         ? `talk to ${someone.name}`
         : `say "${words.replaceAll('"', "'")}" to ${someone.name}`;
     }
-    return place === null ? null : `go to ${place.name}`;
+    return place === null ? null : `go to ${placeNamed(place.name)}`;
   }
 
   /** Every good end that the page shows, with the title of the option that leads there. */

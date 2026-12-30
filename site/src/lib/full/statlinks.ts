@@ -37,10 +37,12 @@ export const skillRules: Readonly<Record<string, readonly [topic: string, text: 
 export const locksPath = ruleUrl("lockpicking");
 /** The words for a lock that a text can hold, with the page that explains them. */
 export const lockNamed = (level: string): Named[] =>
-  [`lockpick (${level})`, `lockpick: ${level}`, `Lockpick: ${level}`].map((name) => ({
-    name,
-    href: locksPath,
-  }));
+  [`lockpick (${level})`, `Locked (${level})`, `locked (${level})`, `locked door (${level})`].map(
+    (name) => ({
+      name,
+      href: locksPath,
+    }),
+  );
 
 /**
  * An attribute or a skill with the value that is asked of it, such as `Speech 5`. Inside another name, such as

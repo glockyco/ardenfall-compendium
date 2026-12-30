@@ -84,7 +84,7 @@ test("the numbers of a spell stand behind what it does, and its seconds end the 
   );
   const both = ["Raises the relationship of the target by 39 for 19 seconds."];
   expect(lineFor("A target likes you more.", both)).toBe(
-    "A target likes you more, +39 relationship, for 19 s",
+    "A target likes you 39 points more for 19 s",
   );
 });
 

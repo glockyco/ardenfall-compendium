@@ -28,15 +28,15 @@ function droppedBy(address: string, name: string): Dropped | null {
 
 export const amountIn = ({ from, to }: Range) => (to > 1 ? span(from, to) : "it");
 /**
- * The same for a creature that leaves it only in some places, and for one of these: how the sentence starts and ends
- * around the name of the place. Null for one that leaves it everywhere or by chance.
+ * The same for a creature in one place: how the sentence starts and ends
+ * around the name of the place. Null for one that leaves it by chance.
  */
 export function dropHere({ page, from, count, amount, place }: Source, name: string) {
   const dropped = page && droppedBy(page.address, name);
-  if (!dropped || typeof dropped === "string" || !place) return null;
+  if (dropped === "some" || !place) return null;
   return {
     before: `${count > 1 ? "Every" : "The"} ${from} ${splitPlace(place.name)[0]}`,
-    after: ` drops ${amountIn(amount)}`,
+    after: ` drops ${amountIn(amount)}.`,
   };
 }
 /** Whether each one leaves the item, so that one sentence can stand above several creatures. */
