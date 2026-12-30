@@ -14,7 +14,7 @@ What the developers have closed stays out of pages, lists, search and map: land 
 
 A page is designed, not a dump of what the export knows. What people come for stands first and is easy to see, related facts stand together, long lists are grouped, and trivial things are one step away or left out. The page states facts and leaves the verdict to the player: no "worth buying", no best picks and no advice by level.
 
-Pictures answer a question that the text can't, such as where an icon stands on the screen or what the vines look like. Places, people and creatures open with a screenshot from the game, taken where a player meets them, and items show a render of their own model. Until a picture exists, the page does without it.
+Pictures answer a question that the text can't, such as where an icon stands on the screen or what the vines look like. Places, people and creatures open with a screenshot from the game, taken where a player meets them, and items show a render of their own model. Until a picture exists, the page does without it. A picture of the world shows exactly what a player sees there. Nobody removes fog or haze, brightens, composes, sharpens or enlarges it, because readers take it for the game.
 
 Facts are generated from the game. Quest steps, decisions and short guides are written, and each step names the game objects it relies on so that a build stops when an update changes them.
 

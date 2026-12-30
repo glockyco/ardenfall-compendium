@@ -67,7 +67,7 @@ A lot of the game is behind things that you click, open or walk into. Our export
 
 Ask for permission before starting the game, and tell the coordinator before and after.
 
-- [ ] Compare our pictures with what a player sees, before we take any others. On many daylight pictures of the full game, the sky is white and the sea is bright green, while the Demo has a blue sky at the same place and hour (`spikes/public-site/gallery/sky.jpg`). If our tool causes this, repair it and take the pictures of all places again.
+- [ ] Make our pictures show what a player sees. Our tool removed 30 to 65% of the haze from nearly all of them, could brighten dark ones, and hid the green fog at the harbor of the Demo. Take those options out, find out why the sky is white by day in the full game but never in the Demo, and compare our tool with the normal camera of the game. Then take all pictures again that differ, also those of the live Demo site.
 - [ ] Follow the walkthroughs of all 25 quests, including every ending. So far, nobody has checked them by playing the full game.
 - [ ] Answer the 22 open questions about the rules (`spikes/audit/ea-1229/RulesOpen.md`).
 - [ ] Go to the things that are still unconfirmed, to those that we only tried in the Demo and to those that no path leads to (`spikes/audit/ea-1230/PlaysToMake.md`).
