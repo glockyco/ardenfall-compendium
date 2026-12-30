@@ -45,7 +45,7 @@
     {#if stats.length > NAMED}<p>The numbers are for your character.</p>
     {:else}<p>Your character: <b><Pieces pieces={whom} /></b></p>{/if}
     <button
-      class="change"
+      class="change opens"
       class:waiting={!isReady}
       type="button"
       aria-expanded={isOpen}
@@ -103,7 +103,6 @@
 <style>
   .character {
     container-type: inline-size;
-    margin-top: var(--space-2);
   }
   .line {
     display: flex;
@@ -115,10 +114,10 @@
   .line p,
   .asked {
     color: var(--ink-soft);
+    font: var(--font-small);
   }
   b {
     color: var(--ink);
-    font-weight: 800;
   }
   .stats {
     display: grid;
@@ -138,7 +137,7 @@
   }
   .panel p {
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   button {
     min-height: 2.75rem;
@@ -146,7 +145,10 @@
     border: 0;
     background: none;
     color: var(--link);
-    font: inherit;
+    font: var(--font-small);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
     text-decoration-line: underline;
     cursor: pointer;
   }

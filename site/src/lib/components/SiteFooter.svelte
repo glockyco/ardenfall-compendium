@@ -77,7 +77,7 @@
     text-decoration-color: currentColor;
   }
   nav a {
-    font: 700 1.1875rem/1.1 var(--display);
+    font: var(--font-tile);
     text-decoration: none;
   }
   span {
@@ -90,7 +90,7 @@
   }
   p {
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   /* Too narrow for one line, they stand in two or three even ones. */
   @media (max-width: 68rem) {

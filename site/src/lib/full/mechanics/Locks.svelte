@@ -53,7 +53,7 @@
   }
   .name {
     grid-area: name;
-    font: 700 var(--title-4) / 1.2 var(--display);
+    font: var(--font-group);
   }
   .tries {
     grid-area: tries;
@@ -74,14 +74,12 @@
   }
   .value {
     grid-area: value;
-    font-size: var(--title-4);
-    font-weight: 800;
+    font: var(--font-name);
     text-align: right;
   }
   small {
     color: var(--ink-soft);
-    font-size: var(--text-small);
-    font-weight: 400;
+    font: var(--font-small);
   }
   @media (max-width: 62rem) {
     li {

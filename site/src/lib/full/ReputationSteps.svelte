@@ -47,13 +47,9 @@
   }
   h3 {
     margin-bottom: var(--space-3);
-    font-size: var(--title-3);
   }
   small {
     color: var(--ink-soft);
-    font:
-      400 var(--text-small) "Alegreya Sans",
-      "Alegreya Sans Fallback",
-      sans-serif;
+    font: var(--font-small);
   }
 </style>

@@ -52,7 +52,7 @@
     {#each own as option, at (at)}
       <li>
         <details id={option.id}>
-          <summary>
+          <summary class="opens">
             <span>
               {#if option.counted}
                 <span class="deed">{option.counted.title}</span>
@@ -165,7 +165,7 @@
   .title {
     margin-top: var(--space-3);
     color: var(--ink);
-    font-weight: 800;
+    font: var(--font-name);
   }
   ul {
     margin-top: var(--space-1);
@@ -195,8 +195,7 @@
     min-height: 2.75rem;
     padding: var(--space-0) 0;
     color: var(--link);
-    font-weight: 800;
-    line-height: 1.25;
+    font: var(--font-name);
     list-style: none;
     cursor: pointer;
     transition: color var(--quick);
@@ -206,22 +205,6 @@
   }
   summary:hover {
     color: var(--beam);
-  }
-  /* The same arrow as every other fold. */
-  summary::after {
-    content: "";
-    flex: none;
-    width: 0.6rem;
-    height: 0.6rem;
-    margin-right: var(--space-0);
-    border: solid currentColor;
-    border-width: 0 2.5px 2.5px 0;
-    rotate: 45deg;
-    translate: 0 -0.15rem;
-  }
-  [open] > summary::after {
-    rotate: 225deg;
-    translate: 0 0.15rem;
   }
   ol {
     display: grid;
@@ -236,19 +219,11 @@
   small {
     display: block;
     color: var(--ink-soft);
-    font-size: var(--text-small);
-    font-weight: 400;
+    font: var(--font-small);
   }
   details > div {
     display: grid;
     gap: var(--space-1);
     padding-bottom: var(--space-3);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    summary::after {
-      transition:
-        rotate var(--calm) var(--ease),
-        translate var(--calm) var(--ease);
-    }
   }
 </style>

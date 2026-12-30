@@ -255,7 +255,7 @@
     top: 0;
     left: 0;
     color: var(--ink-soft);
-    font: 700 0.9375rem/1 var(--display);
+    font: var(--font-map);
     white-space: nowrap;
     paint-order: stroke fill;
     -webkit-text-stroke: 4px var(--ground-deep);
@@ -274,9 +274,7 @@
     white-space: nowrap;
     background: var(--tone, var(--ink));
     color: var(--ink-dark);
-    font:
-      800 1rem/1 "Alegreya Sans",
-      sans-serif;
+    font: var(--font-pin);
     cursor: pointer;
   }
   .spots :global(.map-number.picked) {
@@ -284,7 +282,6 @@
   }
   .spots :global(.map-number:is(:hover, .pointed)) {
     box-shadow: 0 0 0 2px var(--ink);
-    scale: 1.1;
   }
   .key {
     margin-right: var(--space-3);

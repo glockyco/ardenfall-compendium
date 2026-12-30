@@ -344,16 +344,16 @@
     margin-top: var(--space-3);
   }
   .more {
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   .panel h2 {
     margin: 0 0 var(--space-0);
-    font: 700 var(--title-3) / 1.1 var(--display);
+    font: var(--font-part);
     overflow-wrap: anywhere;
   }
   .panel h3 {
     margin: var(--space-4) 0 var(--space-3);
-    font: 700 var(--title-4) / 1.1 var(--display);
+    font: var(--font-group);
   }
   .panel .kind {
     display: flex;
@@ -395,15 +395,14 @@
     background: var(--ground-deep);
     clip-path: var(--chipped);
     color: var(--ink-soft);
-    font: inherit;
-    font-size: var(--text-small);
+    font: var(--font-small);
     white-space: nowrap;
     cursor: pointer;
   }
   .ways button[aria-pressed="true"] {
     background: var(--panel-raised);
     color: var(--ink);
-    font-weight: 800;
+    font: var(--font-label);
   }
   .ways button:hover {
     color: var(--beam);
@@ -448,8 +447,7 @@
     background: var(--beam);
     clip-path: var(--chipped);
     color: var(--ink-dark);
-    font: inherit;
-    font-weight: 800;
+    font: var(--font-name);
     cursor: pointer;
   }
   .go:hover {

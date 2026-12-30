@@ -140,7 +140,7 @@
     gap: var(--space-1);
   }
   li {
-    max-width: 44rem;
+    max-width: var(--reading);
   }
   p {
     display: flex;

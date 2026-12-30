@@ -51,8 +51,7 @@
 <style>
   .lead {
     max-width: var(--reading);
-    font-size: var(--text-lead);
-    line-height: 1.4;
+    font: var(--font-lead);
   }
   .drawing:not(:empty) {
     margin-top: var(--space-3);

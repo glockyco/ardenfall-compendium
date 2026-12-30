@@ -64,8 +64,7 @@
   }
   .name {
     grid-area: name;
-    font-weight: 800;
-    line-height: 1.2;
+    font: var(--font-name);
   }
   input[type="number"] {
     grid-area: value;
@@ -76,8 +75,7 @@
     border-radius: 0;
     background: var(--ground);
     color: var(--ink);
-    font: inherit;
-    font-weight: 800;
+    font: var(--font-name);
   }
   input[type="range"] {
     grid-area: slider;
@@ -115,7 +113,7 @@
   .below {
     grid-column: 2 / -1;
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   @container (max-width: 34rem) {
     .stat {

@@ -31,6 +31,7 @@
 {#snippet below()}
   <div class="topics">
     <MenuSuns
+      isLarge
       entries={data.topics.map(({ id, short: name, art }) => ({ name, href: `#${id}`, art }))}
       most={[3, 3, 5, 7]}
       sizes="9rem"
@@ -52,7 +53,6 @@
 <style>
   .topics {
     --sun-size: clamp(5.5rem, 27vw, 6.5rem);
-    --sun-name: 700 min(var(--title-4), 4.6vw) / 1.1 var(--display);
   }
   @media (min-width: 40.01rem) {
     .topics {

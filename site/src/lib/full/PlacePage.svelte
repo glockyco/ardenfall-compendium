@@ -5,7 +5,7 @@
   import Cards from "./Cards.svelte";
   import { watchFolds } from "./folds.svelte.ts";
   import Groups from "./Groups.svelte";
-  import { linked, textOf } from "./links.ts";
+  import { textOf } from "./links.ts";
   import { tieMap } from "./maptie.svelte.ts";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
@@ -13,9 +13,7 @@
   import Pieces from "./Pieces.svelte";
   import PlaceMap from "./PlaceMap.svelte";
   import Rest from "./Rest.svelte";
-  import { figureOf, viewOf } from "./photos.ts";
   import RowList from "./RowList.svelte";
-  import type { PlaceCard, Row } from "./rows.ts";
   import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
 
@@ -41,12 +39,6 @@
 
   /** Most of it lies around an outdoor place and not in it. A region leaves what lies at its places to their pages. */
   const everything = $derived(`More in ${data.name}`);
-  /** A few people beside the map are rows, because cards need the width of the page. */
-  const rowOfCard = ({ line, names = [], ...card }: PlaceCard): Row => {
-    const { kind, picture, icon } = card;
-    const look = card.isCutout ? (/^(?:finds)$/.test(kind) ? undefined : figureOf(kind === "creatures" ? "creature" : "person", picture)) : (viewOf(picture) ?? icon); // prettier-ignore
-    return { ...card, ...(look ? { look } : {}), lines: line ? [linked(line, names)] : [] };
-  };
   const parts = $derived([
     ...data.lists,
     ...data.beside,
@@ -148,7 +140,7 @@
   {@render lists(data.lists)}
   {#each data.beside as { id, title: name, cards } (id)}
     <Part {id} title={name}>
-      <RowList rows={cards.map(rowOfCard)} />
+      <Cards items={cards} isSlim isBeside />
     </Part>
   {/each}
   {#if data.tiles.length > 0}

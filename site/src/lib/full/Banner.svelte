@@ -180,7 +180,7 @@
     height: 100%;
     object-fit: contain;
     object-position: 50% 100%;
-    filter: drop-shadow(0 0.6rem 1rem rgb(24 7 10 / 45%));
+    filter: drop-shadow(0 0.6rem 1rem color-mix(in srgb, var(--ground-deep) 45%, transparent));
   }
   /* Someone is cut at the waist, so the picture ends in the round of the sun. The head reaches over it. */
   .person .figure:not(.symbol) {
@@ -202,7 +202,8 @@
     rotate: 40deg;
     scale: 1.32;
     /* As large as here, half of the light that it needs in a row keeps its colors. */
-    filter: brightness(calc((1 + var(--lift)) / 2)) drop-shadow(0 0.6rem 1rem rgb(24 7 10 / 45%));
+    filter: brightness(calc((1 + var(--lift)) / 2))
+      drop-shadow(0 0.6rem 1rem color-mix(in srgb, var(--ground-deep) 45%, transparent));
   }
   .symbol {
     width: min(100%, 17rem);

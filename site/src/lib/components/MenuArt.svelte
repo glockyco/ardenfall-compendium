@@ -81,7 +81,7 @@
   .disc {
     border-radius: 50%;
     background: linear-gradient(
-      color-mix(in srgb, var(--sun) 78%, #ffc08a),
+      color-mix(in srgb, var(--sun) 78%, var(--paint-dawn)),
       var(--sun) 45%,
       color-mix(in srgb, var(--sun) 62%, var(--ground))
     );
@@ -94,7 +94,7 @@
   .floating {
     left: 50%;
     translate: -50% 0;
-    filter: drop-shadow(0 0.4rem 0.7rem rgb(24 7 10 / 55%));
+    filter: drop-shadow(0 0.4rem 0.7rem color-mix(in srgb, var(--ground-deep) 55%, transparent));
   }
   .standing {
     bottom: 0;

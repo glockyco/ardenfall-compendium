@@ -177,6 +177,7 @@
   .count:not(:empty) {
     margin-top: var(--space-2);
     color: var(--ink-soft);
+    font: var(--font-small);
   }
   .link {
     margin-left: var(--space-2);

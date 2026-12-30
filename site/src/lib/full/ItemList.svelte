@@ -120,7 +120,7 @@
     </label>
     <button
       type="button"
-      class="link unfold"
+      class="link unfold opens"
       aria-expanded={unfolded}
       onclick={() => (unfolded = !unfolded)}
     >
@@ -207,6 +207,7 @@
   .count {
     margin-top: var(--space-3);
     color: var(--ink-soft);
+    font: var(--font-small);
   }
   .count .link {
     margin-left: var(--space-2);

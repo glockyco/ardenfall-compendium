@@ -283,9 +283,8 @@
 
 <style>
   .lead {
-    max-width: 42rem;
+    max-width: var(--reading);
     margin-bottom: var(--space-3);
-    color: var(--ink-soft);
   }
   .skill {
     display: flex;
@@ -318,7 +317,6 @@
     border-radius: 2px;
     background: var(--ground-deep);
     color: var(--ink);
-    font: inherit;
   }
   .title {
     display: flex;
@@ -343,14 +341,11 @@
   }
   dt {
     color: var(--ink-soft);
-    font-size: var(--text-small);
-    line-height: 1.3;
+    font: var(--font-small);
   }
   dd {
     margin: 0;
-    font-size: var(--title-3);
-    font-weight: 800;
-    line-height: 1.2;
+    font: var(--font-name);
   }
   /* The part that a link names stands below the line. */
   :global(html:has(.bar)) {
@@ -368,7 +363,6 @@
     border: 0;
     background: none;
     color: var(--link);
-    font: inherit;
     text-decoration-line: underline;
     cursor: pointer;
   }
@@ -388,7 +382,7 @@
       gap: var(--space-2) var(--space-3);
     }
     dd {
-      font-size: var(--text);
+      font: var(--font-name);
     }
   }
   @media (min-width: 62.01rem) {

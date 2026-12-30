@@ -51,10 +51,9 @@
   }
   .text {
     grid-area: text;
-    line-height: 1.3;
   }
   .name {
-    font-weight: 800;
+    font: var(--font-name);
   }
   a {
     text-decoration-thickness: 1px;
@@ -62,19 +61,17 @@
   }
   .line {
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   .value {
     grid-area: value;
-    font-size: var(--title-4);
-    font-weight: 800;
+    font: var(--font-name);
     text-align: right;
     white-space: nowrap;
   }
   small {
     color: var(--ink-soft);
-    font-size: var(--text-small);
-    font-weight: 400;
+    font: var(--font-small);
   }
   .track {
     grid-area: track;

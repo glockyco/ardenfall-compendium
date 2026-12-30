@@ -85,11 +85,11 @@
     gap: var(--space-3) var(--space-5);
   }
   .crimes li {
-    line-height: 1.3;
+    font: var(--font-text);
   }
   strong {
     display: block;
-    font: 700 var(--title-3) / 1.15 var(--display);
+    font: var(--font-group);
   }
   /* The bounty grows from left to right, and from the line on the guards come. */
   .scale {
@@ -102,7 +102,7 @@
       var(--bar) calc(var(--line) * 100%)
     );
     clip-path: var(--chipped);
-    font-weight: 800;
+    font: var(--font-name);
   }
   .scale span {
     position: absolute;
@@ -128,11 +128,10 @@
   }
   h3 {
     margin-bottom: var(--space-3);
-    font-size: var(--title-4);
   }
   dl {
     margin: var(--space-1) 0 0;
-    line-height: 1.35;
+    font: var(--font-text);
   }
   dl > div {
     display: grid;
@@ -140,7 +139,7 @@
     padding-block: var(--space-1);
   }
   dt {
-    font-weight: 800;
+    font: var(--font-name);
   }
   dd {
     margin: 0;

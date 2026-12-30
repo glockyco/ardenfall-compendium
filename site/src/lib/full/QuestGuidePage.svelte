@@ -3,6 +3,7 @@
   import { onMount, tick } from "svelte";
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
+  import Cards from "./Cards.svelte";
   import Facts from "./Facts.svelte";
   import { openFold } from "./folds.ts";
   import Groups from "./Groups.svelte";
@@ -151,7 +152,7 @@
     <Part id="endings" title="Endings">
       <p class="closed">
         This quest can end in {endings.length} ways.
-        <button type="button" class="button quiet" onclick={tell}>Show the endings</button>
+        <button type="button" class="button quiet opens" onclick={tell}>Show the endings</button>
       </p>
       <div class="secret">
         <Table
@@ -183,19 +184,19 @@
 {/snippet}
 {#snippet notes()}
   {#each guide.shared as pieces, at (at)}
-    <p class="note" class:secret={endings.length > 0}><Pieces {pieces} /></p>
+    <p class:secret={endings.length > 0}><Pieces {pieces} /></p>
   {/each}
   {#if guide.when.length > 0}
-    <p class="note soft">
+    <p>
       {guide.when.join(" ")}
       {#if ready && isTold}Choose an ending to see only its steps.{/if}
     </p>
   {/if}
-  {#if data.awards}<p class="note" id="achievements"><Pieces pieces={data.awards} /></p>{/if}
+  {#if data.awards}<p id="achievements"><Pieces pieces={data.awards} /></p>{/if}
 {/snippet}
 {#snippet few()}
   {#each data.groups as { id: group, title, cards } (group)}
-    <Part id={group} {title}>{@render rows(cards)}</Part>
+    <Part id={group} {title}><Cards items={cards} isSlim isBeside /></Part>
   {/each}
   {@render others()}
 {/snippet}
@@ -272,7 +273,7 @@
       <Part id="changes" title="After the quest">
         <div class="fold">
           <More title="What changes for good">
-            {#each guide.changes as pieces, at (at)}<p class="note"><Pieces {pieces} /></p>{/each}
+            {#each guide.changes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
           </More>
         </div>
       </Part>
@@ -352,12 +353,6 @@
       display: none;
     }
   }
-  .note:not(:first-child) {
-    margin-top: var(--space-2);
-  }
-  .soft {
-    color: var(--ink-soft);
-  }
   /* The chosen ending stays in view while the reader follows it. */
   .picked {
     position: sticky;
@@ -374,7 +369,7 @@
     background: var(--lit);
   }
   .picked strong {
-    font: 700 var(--title-4) / 1.1 var(--display);
+    font: var(--font-group);
   }
   /* A step that an address names stands below it. */
   .quest:has(.picked) :global([id^="step-"]) {

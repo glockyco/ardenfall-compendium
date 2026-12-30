@@ -70,8 +70,7 @@
     background: var(--panel);
     clip-path: var(--chipped);
     color: var(--ink);
-    font-weight: 800;
-    line-height: 1.15;
+    font: var(--font-name);
     text-decoration: none;
     transition: background var(--quick);
   }
@@ -88,15 +87,13 @@
   }
   small {
     color: var(--ink-soft);
-    font-size: var(--text-small);
-    font-weight: 400;
+    font: var(--font-small);
   }
   /* Lines of about the same length, so that no chip stands alone in the last one. */
   @media (min-width: 40.01rem) {
     ul {
       display: block;
       margin-bottom: calc(-1 * var(--space-1));
-      line-height: 0;
       text-wrap: balance;
     }
     /* Firefox balances nothing with list items that are blocks. */
@@ -121,7 +118,7 @@
       scrollbar-width: none;
       /* The edge fades, so that a cut name shows that the row goes on. The last one can still leave it. */
       padding-right: calc(var(--sides) + 2rem);
-      mask-image: linear-gradient(to right, #000 calc(100% - 3.5rem), transparent);
+      mask-image: linear-gradient(to right, var(--ink) calc(100% - 3.5rem), transparent);
     }
     li {
       flex: none;

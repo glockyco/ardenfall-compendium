@@ -27,13 +27,12 @@
   .opening {
     max-width: 46rem;
     margin-top: var(--space-3);
-    font-size: var(--text-lead);
-    line-height: 1.4;
+    font: var(--font-lead);
   }
   .opening > :global(p + p) {
     margin-top: var(--space-2);
   }
   .doubt {
-    font-size: var(--text);
+    font: var(--font-text);
   }
 </style>
