@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { isDemo } from "#lib/build.ts";
   import type { ShownTopic } from "../topics.server.ts";
   import Part from "../Part.svelte";
   import Pieces from "../Pieces.svelte";
@@ -13,10 +14,12 @@
   /** One rule of the game: what to do, a drawing with the numbers, and what the drawing leaves open. */
   const { topic, drawing }: Props = $props();
   const { id, title, advice, lead, notes } = $derived(topic);
+  /** The table of the levels is long and narrow, so its notes stand beside it. */
+  const isTall = $derived(id === "levels" && !isDemo);
 </script>
 
 <Part {id} {title}>
-  <div class="topic">
+  <div class="topic" class:tall={isTall}>
     <p class="lead"><Pieces pieces={[...advice, { text: " " }, ...lead]} /></p>
     <div class="drawing">{@render drawing(id)}</div>
     {#if notes.length > 0}
@@ -64,6 +67,25 @@
     max-width: var(--reading);
     padding-bottom: var(--space-4);
     break-inside: avoid;
+  }
+  @media (min-width: 62.01rem) {
+    .tall {
+      display: grid;
+      /* As the tables of 'Tables' stand. */
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--space-5);
+    }
+    .tall .lead {
+      grid-column: 1 / -1;
+    }
+    .tall .drawing {
+      grid-column: span 7;
+    }
+    .tall .notes {
+      grid-column: span 5;
+      columns: 1;
+      margin-top: var(--space-3);
+    }
   }
   .pair {
     display: grid;

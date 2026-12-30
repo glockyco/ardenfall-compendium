@@ -4,7 +4,7 @@
   import type { RuleDrawings } from "../gamerules.server.ts";
   import { valueOf } from "../character/learned.svelte.ts";
   import YourCharacter from "../character/YourCharacter.svelte";
-  import Tables from "./Tables.svelte";
+  import Table from "../Table.svelte";
 
   /** What each level costs, and what the reader's character has there. */
   const { levels }: { levels: RuleDrawings["levels"] } = $props();
@@ -24,13 +24,9 @@
 </script>
 
 <YourCharacter {stats} />
-<Tables
-  tables={[
-    {
-      title: "Level",
-      columns: ["XP needed", ...SHOWN].map((label) => ({ label })),
-      groups: [{ id: "all-levels", rows }],
-    },
-  ]}
+<Table
+  title="Level"
+  columns={["XP needed", ...SHOWN].map((label) => ({ label }))}
+  groups={[{ id: "all-levels", rows }]}
   isShort
 />

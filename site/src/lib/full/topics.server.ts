@@ -23,6 +23,7 @@ const artOf = ({ picture: cutout, icon }: Emblem): MenuArt =>
 export interface ShownTopic {
   id: string;
   title: string;
+  short: string;
   advice: Piece[];
   lead: Piece[];
   notes: { id: string; title: string; pieces: Piece[]; pictures: readonly NotePicture[] }[];
@@ -35,7 +36,7 @@ export const shownTopics = <Id extends string>(
   emblems: Record<Id, () => Emblem>,
   links: Readonly<Record<string, string>>,
 ): ShownTopic[] =>
-  texts.map(({ id, title, advice, lead, notes }) => {
+  texts.map(({ id, title, short = title, advice, lead, notes }) => {
     const left = new Map(Object.entries(links));
     const pieces = (text: string): Piece[] => {
       const found = linked(text, [...left].map(([name, href]) => ({ name, href }))); // prettier-ignore
@@ -46,6 +47,7 @@ export const shownTopics = <Id extends string>(
     return {
       id,
       title,
+      short,
       advice: pieces(advice),
       lead: pieces(lead),
       notes: notes.map(({ id: note, title: name, text, pictures = [] }) => ({ id: note, title: name, pieces: pieces(text), pictures })), // prettier-ignore

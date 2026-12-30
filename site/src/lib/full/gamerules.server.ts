@@ -334,13 +334,15 @@ const benchTable = () => ({
       rows: [...Map.groupBy(n.brewing.stations, ({ place }) => place.address)].map(
         ([address, all]) => {
           const { name } = all[0]!.place;
-          const found = all.flatMap(({ name: bench, spot }, at): Piece[] => [
-            ...(at === 0 ? [] : [{ text: ", " }]),
-            {
-              text: bench,
-              href: spot.map === "world" ? `/map?at=${Math.round(spot.x)},${Math.round(spot.z)},1.5` : `/map?inside=${address}`, // prettier-ignore
-            },
-          ]);
+          const found = all
+            .toSorted((a, b) => a.name.localeCompare(b.name, "en"))
+            .flatMap(({ name: bench, spot }, at): Piece[] => [
+              ...(at === 0 ? [] : [{ text: ", " }]),
+              {
+                text: bench,
+                href: spot.map === "world" ? `/map?at=${Math.round(spot.x)},${Math.round(spot.z)},1.5` : `/map?inside=${address}`, // prettier-ignore
+              },
+            ]);
           const asks = [...new Map(all.flatMap(({ conditions }) => conditions.map((one) => [one.text, one] as const))).values()]; // prettier-ignore
           return row(name, [{ text: found }], {
             href: placePath(all[0]!.place),

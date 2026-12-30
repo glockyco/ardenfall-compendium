@@ -119,6 +119,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
     {
       id: "saving",
       title: "Saving and dying",
+      short: "Saving",
       advice: "Press F5 to save the game and F9 to load your newest save.",
       lead: `The game also saves by itself. When you die, you load a save and only lose what you did since then.`,
       notes: [
@@ -160,6 +161,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
     {
       id: "resting",
       title: "Resting and time",
+      short: "Resting",
       advice: "Press T to rest and choose an hour.",
       lead: `If you choose "Wait", only the time passes. "Wait & Heal" uses up one ${resting.supplies.name} and restores all of your Health, Mana and Stamina, no matter how many hours you choose.`,
       notes: [
@@ -270,6 +272,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
     {
       id: "weapons",
       title: "Weapon kinds",
+      short: "Weapons",
       advice: "While you hold the button for a heavy attack, most weapons slow you down.",
       lead: `Daggers and katanas follow ${agility}, greatswords and greataxes follow ${strength}, and everything that you shoot or throw follows ${perception}. Melee weapons only cause bleeding or a stun with a heavy attack.`,
       notes: [
@@ -307,6 +310,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
     {
       id: "durability",
       title: "Durability and repair",
+      short: "Repair",
       advice: "Weapons, armor, slates and staves wear out while you use them.",
       lead: `Their pages say how many hits, shots or casts they last. After that, you can still use them, but they only have ${n.broken.item}% of their damage, armor or effect and ${n.broken.enchantments}% of the strength of their enchantments.`,
       notes: [],
@@ -315,14 +319,8 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
       id: "enchantments",
       title: "Enchantments",
       advice: "You can't enchant items yourself.",
-      lead: "You buy or find weapons, armor and jewelry that are already enchanted, such as a dagger that also poisons. The page of an item lists all of its enchanted versions.",
-      notes: [
-        {
-          id: "enchantment-strength",
-          title: "Strength",
-          text: "An enchantment gets stronger with the skill and the attribute of its item.",
-        },
-      ],
+      lead: "You buy or find weapons, armor and jewelry that are already enchanted, such as a dagger that also poisons. The page of an item lists all of its enchanted versions. An enchantment gets stronger with the skill and the attribute of its item.",
+      notes: [],
     },
     {
       id: "spells",
@@ -410,6 +408,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
     {
       id: "bounty",
       title: "Crime and bounty",
+      short: "Crime",
       advice:
         "An action is a crime if its text is red. If someone sees you commit a crime, you get a bounty.",
       lead: "Without a witness, you don't get one, and it disappears if everyone who saw the crime dies. Each region has a bounty of its own.",
@@ -457,6 +456,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
     {
       id: "brewing",
       title: "Brewing and cooking",
+      short: "Brewing",
       advice:
         "You brew potions at an Alchemy Bench and make food and drinks at a Cooking Pot. You can only make what you know the recipe for.",
       lead: `You learn a recipe by clicking it in your inventory, which uses it up. ${known.length > 0 ? `You know ${known.join(" and ")} from the start.` : ""}`,
@@ -485,6 +485,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
     {
       id: "potions",
       title: "Potions and food",
+      short: "Potions",
       advice: `The higher your ${alchemy}, the stronger your potions. Below ${alchemy} ${n.fullAlchemy}, they do less than their description says.`,
       lead: "Food always has its full effect. How long something lasts never changes.",
       notes: [

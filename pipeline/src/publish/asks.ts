@@ -102,6 +102,9 @@ export const plainNeed = (text: string, people: readonly string[]): NeedConditio
   until: null,
 });
 
+/** A sentence as it goes on after a word. Every one of them starts with a plain word, never with a name. */
+const lowered = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+
 /** Several sets of demands, one of which is enough, such as `Needs Speech 40 or Strength 12.` */
 export function eitherOf(ways: readonly (readonly Condition[])[]): NeedCondition {
   const all = ways.flat();
@@ -124,7 +127,9 @@ export function eitherOf(ways: readonly (readonly Condition[])[]): NeedCondition
   const shorts = unique(ways.map((way) => way.map(({ short }) => short).join(", ")), (each) => each); // prettier-ignore
   return {
     kind: "needs",
-    text: isPlain ? `Needs ${listed(words, "or")}.` : texts.join(" Or: "),
+    text: isPlain
+      ? `Needs ${listed(words, "or")}.`
+      : [texts[0]!, ...texts.slice(1).map(lowered)].join(" Or "),
     short: shorts.join(" or "),
     items: all.flatMap(({ items }) => items),
     factions: all.flatMap(({ factions }) => factions),

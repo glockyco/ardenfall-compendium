@@ -10,6 +10,8 @@ export interface NotePicture {
 export interface TopicText<Id extends string = string> {
   id: Id;
   title: string;
+  /** What it is called below its symbol, where all names take one line. */
+  short?: string;
   /** What a player should do or know first. */
   advice: string;
   /** What else helps to read the drawing. */
