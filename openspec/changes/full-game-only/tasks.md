@@ -33,7 +33,7 @@ The font sizes, spaces and labels differ between places that do the same job, be
 - [ ] Give each kind of text, space and state one look, use it on every page, and let a check fail on any other.
 - [ ] Say facts of the same kind alike. In the services of Chasa, two sentences about the same quests have different sizes.
 - [ ] Give the selected step or row another colour than the one under the pointer.
-- [ ] Replace header pictures that show nothing of the person's surroundings, such as the one of Yusuf Sherin.
+- [x] Replace header pictures that show nothing of the person's surroundings, such as the one of Yusuf Sherin.
 - [ ] Replace strange labels, such as "Midnight to midnight" for a person who stays in one place all day.
 - [ ] Let a check find curly quotes and the other patterns that the text rules exclude.
 - [ ] Rewrite the sentences that the site fills in from patterns, and add a script that lists every new or changed pattern once. Read that list before each release and after each export, because good writing needs regular reading.
