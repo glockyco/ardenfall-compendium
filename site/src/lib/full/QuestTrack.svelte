@@ -428,14 +428,17 @@
     gap: 0 var(--space-3);
     align-items: start;
   }
-  .wide {
+  .below {
     grid-column: 1 / -1;
   }
-  /* The picture stands beside both. The room that it needs more than the text stays below them. */
-  .row:has(> .below:not(.wide)) {
+  /* The picture stands beside the text and what follows it. The room that it needs beyond them stays below. */
+  .row > img + .below:not(.wide) {
+    grid-column: 1;
+  }
+  .row:has(> img + .below:not(.wide)) {
     grid-template-rows: auto 1fr;
   }
-  .row:has(> .below:not(.wide)) > img {
+  .row > img:has(+ .below:not(.wide)) {
     grid-area: 1 / 2 / span 2;
   }
   .below:empty {
@@ -611,7 +614,7 @@
     .row {
       grid-template-columns: minmax(0, 1fr);
     }
-    .row:has(> .below:not(.wide)) > img {
+    .row > img:has(+ .below:not(.wide)) {
       grid-area: auto;
     }
     .row > img {

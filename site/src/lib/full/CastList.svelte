@@ -159,7 +159,9 @@
     {/if}
   </p>
   {#if isFew && !isRows}
-    <div class="everyone">{@render list(cards, title, "h2")}</div>
+    <!-- Beside another part, the cards need a heading of their own, or their names would stand as high as its. -->
+    {#if last}<Part id="all" title="All {noun[1]}">{@render list(cards, title, "h3")}</Part>
+    {:else}<div class="everyone">{@render list(cards, title, "h2")}</div>{/if}
   {:else}
     {#each shown as { id, title: name, href, picture, cards: some } (id)}
       <Part {id} title={name} {href} {picture} note={picture && counted(some.length)}>

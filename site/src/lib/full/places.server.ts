@@ -524,7 +524,7 @@ function partly(rows: readonly PlaceRow[]): Piece[][] {
       : []),
     ...[...others.values()].map((some) => [
       `${sum(some)} more${whenThere(some[0]!, sum(some) === 1)}`,
-      ...some[0]!.conditions.filter(isBound).flatMap(secretsOf),
+      ...some[0]!.conditions.filter(isBound).flatMap((one) => secretsOf(one)),
     ]),
   ].map((parts) =>
     parts.flatMap((part) => (typeof part === "string" ? linked(part, names) : part)),

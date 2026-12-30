@@ -52,6 +52,10 @@ export const kindsWith = (types: readonly string[]) =>
 export const listUrl = ({ id }: Pick<Kind, "id">) => `/items/kinds/${id}`;
 
 /** The same list with only one of its types, such as heavy armor. */
+/** The list of the weapons that take one hand or both, as `facts.ts` of the pipeline names them. */
+export const HANDS = { "One hand": "One-handed", "Both hands": "Two-handed" } as const;
+export const slotUrl = (slot: string) => `/items/kinds/weapons?slot=${encodeURIComponent(slot)}`;
+
 export const typeUrl = (type: string) =>
   `${listUrl(kindOf(type))}?type=${encodeURIComponent(type)}`;
 

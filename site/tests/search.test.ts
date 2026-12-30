@@ -24,6 +24,8 @@ const lantern = "/quests/a-lantern-for-the-sea";
 const searches: [query: string, address: string][] = [
   // Lists of things.
   ["weapon", "/items/kinds/weapons"],
+  ["two handed sword", "/items/kinds/weapons?slot=Both%20hands"],
+  ["one-handed", "/items/kinds/weapons?slot=One%20hand"],
   ["armor", "/items/kinds/armor"],
   ["bag", "/items/kinds/clothes"],
   ["food", "/items/kinds/food"],

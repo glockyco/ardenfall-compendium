@@ -12,12 +12,10 @@
     figure: Photo;
     /** Where it lives, across the whole width. Without one, only the sun stands behind the figure. */
     scene: Photo | undefined;
-    glance: readonly Fact[];
+    /** What stands on its left and on its right. */
+    glance: readonly [left: readonly Fact[], right: readonly Fact[]];
   }
   const { name, unconfirmed, figure, scene, glance }: Props = $props();
-  /** The facts stand on both sides of the figure. */
-  const middle = $derived(Math.ceil(glance.length / 2));
-  const sides = $derived([glance.slice(0, middle), glance.slice(middle)]);
 </script>
 
 <header>
@@ -40,7 +38,7 @@
       fetchpriority="high"
     />
   </div>
-  {#each sides as side, at (at)}
+  {#each glance as side, at (at)}
     <div class={at === 0 ? "left" : "right"}><Facts facts={side} isColumn /></div>
   {/each}
 </header>

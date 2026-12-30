@@ -85,6 +85,11 @@
         0 && // prettier-ignore
       (isStanding || homes.length === 0),
   );
+  /**
+   * So few goods that the column beside the map would end early. What else there is to a merchant then follows them
+   * there, and not below the map.
+   */
+  const isSmall = $derived(sells && data.stockCount <= 8);
   /** The titles of the parts, which the links to them share. */
   const titles = $derived({
     shop: "For sale",
@@ -117,7 +122,11 @@
       carries: data.worn.length > 0,
       sayings: data.sayings.length > 0,
     };
-    return (Object.keys(shown) as (keyof typeof titles)[]).filter((id) => shown[id]).map((id) => ({ id, title: titles[id] })); // prettier-ignore
+    const all = Object.keys(shown) as (keyof typeof titles)[];
+    const isBeside = (id: keyof typeof titles) => /^(?:day|prices|pockets|carries)$/.test(id);
+    // With few goods, the column beside the map holds these and the wide one everything else.
+    const order = isSmall ? [...all.filter((id) => !isBeside(id) && id !== "sayings"), ...all.filter(isBeside), "sayings" as const] : all; // prettier-ignore
+    return order.filter((id) => shown[id]).map((id) => ({ id, title: titles[id] }));
   });
   /** Only what a thief gets from them is left to tell, and it begins beside the map. */
   const isBare = $derived(isPlain && !hasDay);
@@ -326,8 +335,10 @@
 <!-- A trader is first of all a shop. What else there is to them stands below the map. -->
 {#snippet beside()}
   {@render day()}
-  {@render services()}
-  {@render others()}
+  {#if !isSmall}
+    {@render services()}
+    {@render others()}
+  {/if}
   {@render terms()}
   {@render stolen()}
 {/snippet}
@@ -372,6 +383,10 @@
         {/each}
         {@render shelves(data.stock)}
       </Part>
+      {#if isSmall}
+        {@render services()}
+        {@render others()}
+      {/if}
       {@render dialogue()}
     {:else if isBare}
       {@render stolen()}

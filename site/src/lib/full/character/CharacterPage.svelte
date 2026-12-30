@@ -37,6 +37,7 @@
   import Pieces from "../Pieces.svelte";
   import Rows from "../Rows.svelte";
   import { capitalized } from "../words.ts";
+  import NumberField from "./NumberField.svelte";
   import Pick from "./Pick.svelte";
   import Races from "./Races.svelte";
   import { higherStart, together } from "./starts.ts";
@@ -101,7 +102,7 @@
   const open = (view: View) =>
     [...Map.groupBy(view.checks.filter(({ points }) => points <= valueOf(view.stat.id)), ({ points }) => points)] // prettier-ignore
       .toSorted(([a], [b]) => a - b)
-      .map(([points, own]) => `At ${points}: ${own.map(({ thing }) => thing).join(", ")}`);
+      .flatMap(([points, own]) => own.map(({ thing }) => `At ${points}: ${thing}`));
 </script>
 
 <Head
@@ -153,18 +154,9 @@
   </Part>
   <p class="level">
     <label for="level">Your level</label>
-    <input
-      id="level"
-      type="number"
-      inputmode="numeric"
-      min="1"
-      max={character.most.level}
-      value={levelOf()}
-      onchange={(event) => {
-        setLevel(event.currentTarget.valueAsNumber);
-        event.currentTarget.value = `${levelOf()}`;
-      }}
-    />
+    <span>
+      <NumberField id="level" most={character.most.level} value={levelOf()} onSet={setLevel} />
+    </span>
   </p>
   <!-- What the choices below change stays in view. -->
   <dl class="bar" bind:this={bar}>
@@ -309,14 +301,8 @@
     gap: var(--space-2);
     margin-top: var(--space-4);
   }
-  .level input {
+  .level span {
     width: 5rem;
-    min-height: 2.75rem;
-    padding: var(--space-0) var(--space-2);
-    border: 1px solid var(--line-control);
-    border-radius: 2px;
-    background: var(--ground-deep);
-    color: var(--ink);
   }
   .title {
     display: flex;

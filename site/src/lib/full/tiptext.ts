@@ -7,6 +7,8 @@ import {
   valueOf,
 } from "./character/learned.svelte.ts";
 import { paidFor } from "./character/selling.ts";
+import { doneOn } from "./enchantments.ts";
+import { whenText } from "./effecttext.ts";
 import { isPlainWhen, overAll, phraseOf } from "./effects.ts";
 import { aboutOf, type Fact, NEEDS, scalesOf } from "./facts.ts";
 import { textOf } from "./links.ts";
@@ -114,10 +116,23 @@ function spellTip(data: Extract<TipData, { of: "spell" }>): Tip {
   };
 }
 
+function enchantmentTip(data: Extract<TipData, { of: "enchantment" }>): Tip {
+  const { when, all, lines: _, ...head } = data;
+  const does = doneOn(all, shareFor);
+  const scales = all.flat().flatMap(({ grows }) => grows?.scale ?? []);
+  return {
+    ...head,
+    lines: [when === null ? does : `${whenText(when)}: ${does}`],
+    facts: [],
+    whom: whomOf(statsOf(scales)),
+  };
+}
+
 /** A card for the reader's character, with the numbers that its page has. */
 export function tipFor(data: TipData): Tip {
   if (data.of === "item") return itemTip(data);
   if (data.of === "spell") return spellTip(data);
+  if (data.of === "enchantment") return enchantmentTip(data);
   if (data.of === "words") return data;
   return { ...data, facts: [{ label: "Your character", value: `${valueOf(data.id)}` }] };
 }

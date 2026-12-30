@@ -83,6 +83,7 @@
   "services": [],
   "rides": [],
   "quests": [],
+  "fight": null,
   "canBePickpocketed": true,
   "carries": [
     {

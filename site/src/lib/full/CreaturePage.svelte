@@ -33,7 +33,7 @@
     const place = placeAt(chosen);
     return isOne || !place
       ? glance
-      : glance.map((fact) => fact.label === "Level" ? { ...fact, value: `${typeof fact.value === "string" ? fact.value : textOf(fact.value)} (${splitPlace(place.name).join("")})` } : fact); // prettier-ignore
+      : glance.map((side) => side.map((fact) => fact.label === "Level" ? { ...fact, value: `${typeof fact.value === "string" ? fact.value : textOf(fact.value)} (${splitPlace(place.name).join("")})` } : fact)) as typeof glance; // prettier-ignore
   };
   /** Each place has two pieces: the word before it and its name. */
   const FEW = 2;
@@ -41,8 +41,9 @@
   const whichOf = ({ places }: (typeof data.drops)[number], isOther: boolean): Piece[] => {
     const count = places.length / 2;
     if (count > FEW) return [{ text: `In ${count} ${isOther ? "other " : ""}places` }];
-    const [before, ...names] = places;
-    return [{ ...before!, text: capitalized(before!.text) }, ...names];
+    // Without a word before it, the name begins the heading.
+    const at = places.findIndex(({ text }) => text !== "");
+    return places.map((piece, index) => index === at ? { ...piece, text: capitalized(piece.text) } : piece); // prettier-ignore
   };
   /** What is dropped at the place that the page shows stands open. */
   const dropsAt = (chosen: string | undefined) => {
@@ -53,11 +54,9 @@
   };
   /** The parts in their order. Where nothing drops in the chosen place, it still drops elsewhere. */
   const parts = $derived.by(() => {
-    const homes = { id: "homes", title: "Places" };
     return [
-      ...(isOne ? [] : [homes]),
+      { id: "homes", title: "Places" },
       { id: "fight", title: "Combat" },
-      ...(isOne ? [homes] : []),
       ...(data.drops.some(({ drops }) => drops.length > 0)
         ? [{ id: "drops", title: "Drops" }]
         : []),
@@ -91,7 +90,7 @@
       name={data.name}
       unconfirmed={data.unconfirmed}
       scene={data.photos.scene}
-      glance={glanceAt(chosen)}
+      glance={glanceAt(chosen).flat()}
     />
   {/if}
 {/snippet}
@@ -168,10 +167,10 @@
   below={data.sayings.length > 0 ? sayings : undefined}
 >
   {#snippet children({ chosen })}
-    {@const { advice, attacks } = viewAt(chosen)}
-    <!-- Where its level differs, the place comes first, because the numbers below follow it. -->
-    {#if !isOne}{@render places()}{/if}
-    {#if data.warnings.length + advice.length + attacks.length > 0 || data.armor}
+    {@const { advice, armor, attacks } = viewAt(chosen)}
+    <!-- The numbers below follow the place that the reader chooses. -->
+    {@render places()}
+    {#if data.warnings.length + advice.length + attacks.length > 0 || armor}
       <Part id="fight" title="Combat">
         {#each data.warnings as pieces (textOf(pieces))}<p><Pieces {pieces} /></p>{/each}
         {#if advice.length > 0}
@@ -179,7 +178,7 @@
             {#each advice as pieces, at (at)}<li><Pieces {pieces} /></li>{/each}
           </ul>
         {/if}
-        {#if data.armor}<p>{data.armor}</p>{/if}
+        {#if armor}<p>{armor}</p>{/if}
         {#if attacks.length > 0}
           <More title="Full stats">
             <Rows>
@@ -191,7 +190,6 @@
         {/if}
       </Part>
     {/if}
-    {#if isOne}{@render places()}{/if}
   {/snippet}
 </CastPage>
 

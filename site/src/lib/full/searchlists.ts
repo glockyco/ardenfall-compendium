@@ -116,12 +116,19 @@ export const questList = {
   words: "quest mission main story",
 } as const satisfies Listed;
 
+/** By the hands that a weapon takes. */
+export const handWords: Readonly<Record<string, string>> = {
+  "One hand": "one single hand handed onehanded",
+  "Both hands": "two both hand hands handed twohanded",
+};
+
 /** By what someone does for a player. */
 export const serviceWords = {
   heal: "heal healer healing health cure",
   bed: "bed bedroll sleep sleeping inn rent room",
   repair: "repair fix blacksmith smith",
 } as const;
+export const trainerWords = "trainer train training teacher teach";
 
 /** By the kind of a mark on the map. */
 export const markWords: Readonly<Record<string, string>> = {

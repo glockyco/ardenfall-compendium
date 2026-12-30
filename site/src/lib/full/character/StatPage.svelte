@@ -171,14 +171,18 @@
   {#if hasBonuses}
     <Part id="bonuses" title="Bonuses">
       <Rows>
-        {#each trainers as { address, name, look, price } (address)}
+        {#each trainers as { address, name, look, price, upTo } (address)}
           <ListRow
             {name}
             href="/people/{address}"
             {look}
-            value={price === null ? null : `${price}`}
-            unit="Diyuul"
-            lines={[[{ text: "Trains you" }]]}
+            lines={[
+              [
+                {
+                  text: `Trains ${stat.name} up to ${upTo}${price === null ? "" : `, for up to ${price} Diyuul per point`}`,
+                },
+              ],
+            ]}
           />
         {/each}
         {@render raising(raises.slice(0, FEW))}

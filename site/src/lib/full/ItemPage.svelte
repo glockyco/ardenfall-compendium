@@ -31,6 +31,7 @@
   import { bookPictureUrl, iconUrl } from "./pictures.ts";
   import Pieces from "./Pieces.svelte";
   import Recipe from "./Recipe.svelte";
+  import { paragraphsOf } from "./reading.ts";
   import Rows from "./Rows.svelte";
   import { damageOf } from "./shots.ts";
   import SourceList from "./SourceList.svelte";
@@ -371,6 +372,9 @@
   {@render brewed()}
 </Ways>
 
+{#snippet read(pages: readonly string[])}
+  {#each pages.flatMap(paragraphsOf) as text, at (at)}<p>{text}</p>{/each}
+{/snippet}
 {#snippet texts()}
   {#each item.versions as { book }, at (at)}
     {#if book && (book.pages.length > 0 || book.pictureSha256)}
@@ -385,16 +389,23 @@
               loading="lazy"
             />
           {/if}
-          {#each pages.slice(0, open) as text, at (at)}<p>{text}</p>{/each}
+          {@render read(pages.slice(0, open))}
           {#if pages.length > open}
             <More title="{pages.length - open} more {pages.length - open === 1 ? 'page' : 'pages'}">
-              {#each pages.slice(open) as text, at (at)}<p>{text}</p>{/each}
+              {@render read(pages.slice(open))}
             </More>
           {/if}
         </div>
       </Part>
     {/if}
   {/each}
+  {#if item.related.length > 0}
+    <Part title="Related books">
+      <Rows>
+        {#each item.related as { name, href, look } (href)}<ListRow {name} {href} {look} />{/each}
+      </Rows>
+    </Part>
+  {/if}
 {/snippet}
 {#snippet purpose()}
   {@render texts()}
@@ -438,6 +449,9 @@
     :global(html:not(.scriptless)) .other {
       display: none;
     }
+  }
+  .book {
+    max-width: 46rem;
   }
   .book p {
     max-width: var(--reading);

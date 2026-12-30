@@ -20,7 +20,7 @@ import type {
 import { atPlace, isPlaceName } from "./at-place.ts";
 import { closedHours } from "./closed.ts";
 import { canRun, dayOf, householdOf } from "./days.ts";
-import { armorOf, formsOf } from "./fights.ts";
+import { armorOf, enemyOf, formsOf } from "./fights.ts";
 import { doubtIn } from "./gate.ts";
 import type { PublishedItems } from "./items.ts";
 import { offersOf } from "./merchants.ts";
@@ -145,6 +145,11 @@ class CastPublisher {
       services,
       rides,
       quests,
+      fight: enemyOf(
+        this.items.context,
+        this.#contents,
+        page.appearances.filter(({ facts }) => !this.items.context.cast.isPeaceful(facts)),
+      ),
       canBePickpocketed: page.appearances.some((one) => one.facts.canBePickpocketed),
       carries: this.#listed(page, "person"),
       losses: this.#losses(page),
@@ -162,6 +167,7 @@ class CastPublisher {
       isPlaced,
       boss: page.appearances.some(({ facts }) => facts.boss),
       armor: armorOf(this.items.context.loaded, someone.forms),
+      armorAt: this.#armorAt(someone),
       drops: this.#drops(page.appearances),
       dropsAt: this.#dropsAt(page),
       rest: this.#rest(page),
@@ -201,6 +207,22 @@ class CastPublisher {
     if (!isAlike) return { does: "mixed", wakes: null, sees };
     const isOne = all.every((one) => one?.wakes === first.wakes);
     return { does: first.sleeps ? "sleeps" : "stands", wakes: isOne ? first.wakes : null, sees };
+  }
+
+  /** Empty when the armor is the same in every place. */
+  #armorAt({
+    forms,
+    places,
+  }: Pick<CreatureDocument, "forms" | "places">): CreatureDocument["armorAt"] {
+    const groups = new Map(places.map((place) => [JSON.stringify(place.forms), place.forms]));
+    const all = [...groups.values()].map((own) => ({
+      forms: own,
+      armor: armorOf(
+        this.items.context.loaded,
+        forms.filter(({ label }) => own.includes(label)),
+      ),
+    }));
+    return new Set(all.map(({ armor }) => armor)).size > 1 ? all : [];
   }
 
   /** Empty when those in every place drop the same. */
@@ -369,9 +391,14 @@ class CastPublisher {
   #teaches({ appearances }: CastPage): PersonDocument["teaches"] {
     const { context } = this.items;
     const found = new Map<string, PersonDocument["teaches"][number]>();
-    const { trainingCosts } = context.loaded.snapshot.balance;
+    const { rules, snapshot } = context.loaded;
+    const { trainingCosts } = snapshot.balance;
     const costs = trainingCosts.filter(({ isAttribute }) => !isAttribute).map(({ cost }) => cost);
     const price = costs.length === 0 ? null : Math.max(...costs);
+    const upTo = (level: number) => {
+      if (rules.skillAt === null) throw new Error("Someone trains a player, and nobody has read up to which skill."); // prettier-ignore
+      return rules.skillAt(level);
+    };
     for (const appearance of appearances) {
       const { teachesStats } = appearance.facts;
       const conditions =
@@ -381,7 +408,13 @@ class CastPublisher {
       for (const { id } of conditions === null ? [] : teachesStats) {
         const skill = shownText(context.loaded.rows.stat.get(id)?.name ?? null);
         if (skill !== null && !found.has(skill))
-          found.set(skill, { skill, price, conditions: conditions ?? [] });
+          found.set(skill, {
+            skill,
+            price,
+            // `TrainItemUI.TrainerCanTrain`
+            upTo: upTo(appearance.level),
+            conditions: conditions ?? [],
+          });
       }
     }
     return [...found.values()].sort((a, b) => a.skill.localeCompare(b.skill, "en"));
