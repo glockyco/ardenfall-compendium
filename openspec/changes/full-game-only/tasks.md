@@ -67,7 +67,8 @@ A lot of the game is behind things that you click, open or walk into. Our export
 
 Ask for permission before starting the game, and tell the coordinator before and after.
 
-- [ ] Make our pictures show what a player sees. Our tool removed 30 to 65% of the haze from nearly all of them, could brighten dark ones, and hid the green fog at the harbor of the Demo. Take those options out, find out why the sky is white by day in the full game but never in the Demo, and compare our tool with the normal camera of the game. Then take all pictures again that differ, also those of the live Demo site.
+- [ ] Find out why the sky is white by day in the full game but never in the Demo. Compare our tool with the normal camera of the game at different hours and in different weather. Then take the pictures with a wrong sky again. Less haze and more light in dark places are fine, because they help readers to see.
+- [ ] Find out what the objects "Akaga Fog" and "Tornado" in the sea near Akaga are. We hid them on the world map, although players see them.
 - [ ] Follow the walkthroughs of all 25 quests, including every ending. So far, nobody has checked them by playing the full game.
 - [ ] Answer the 22 open questions about the rules (`spikes/audit/ea-1229/RulesOpen.md`).
 - [ ] Go to the things that are still unconfirmed, to those that we only tried in the Demo and to those that no path leads to (`spikes/audit/ea-1230/PlaysToMake.md`).
