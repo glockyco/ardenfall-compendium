@@ -423,6 +423,14 @@
       padding-left: 0.125rem;
       font: var(--font-label);
     }
+    /* Six columns only fit with the lighter letters and some of the space beside the page. */
+    .short thead .number,
+    .short thead .number :global(a) {
+      font: var(--font-small);
+    }
+    .short:has(thead th:nth-child(6)) {
+      margin-inline: calc(-1 * var(--space-2));
+    }
   }
   @container table (max-width: 30em) {
     table,

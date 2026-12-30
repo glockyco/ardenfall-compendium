@@ -62,6 +62,7 @@
   <section
     class="h2 held flow"
     class:long={title.length > (own.art ? 18 : 24)}
+    class:medium={own.art && title.length > 13}
     class:pictured={picture}
     id={name}
     aria-labelledby="{name}-heading"
@@ -168,6 +169,11 @@
   /* On a phone a long name takes two lines. */
   @media (max-width: 40rem) {
     .held.long {
+      --held: calc(2 * var(--size-part) + 1.875rem);
+    }
+  }
+  @media (max-width: 23rem) {
+    .held.medium {
       --held: calc(2 * var(--size-part) + 1.875rem);
     }
   }
