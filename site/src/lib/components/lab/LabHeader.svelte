@@ -388,10 +388,10 @@
       grid-template-columns: 1fr 1fr;
     }
     .wall:not(.first) li {
-      height: 6rem;
+      height: 5.25rem;
     }
     .first li {
-      --round: 5.5rem;
+      --round: 5rem;
     }
   }
 </style>
