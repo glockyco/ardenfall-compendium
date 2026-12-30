@@ -402,6 +402,8 @@ export function questAt(address: string) {
     // One reply can do more or less before the start than during a step.
     early: quest.early.map(optionOf).map((option) => ({ ...option, id: `early-${option.id}` })),
     rewards: rewards.map(rewardOf),
+    /** Without the reputation, which takes a sentence. */
+    pay: rewards.filter(({ standing }) => standing === null).map(rewardOf),
     bargains: quest.bargains,
     changes: quest.changes.map(noteOf),
     leadsTo: quest.leadsTo.map(followOf),

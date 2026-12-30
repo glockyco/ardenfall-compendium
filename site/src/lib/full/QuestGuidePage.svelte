@@ -50,6 +50,20 @@
   /** The endings begin where the reader stands, so the page must not move under them. */
   const tell = () => (isAsked = true);
 
+  /** What the quest gives in every ending stands with the facts, because the text about the endings is closed. */
+  const reward = $derived(
+    endings.length === 0
+      ? []
+      : data.pay.flatMap(({ name, href }, at) => [
+          ...(at > 0 ? [{ text: ", " }] : []),
+          { text: name, ...(href ? { href } : {}) },
+        ]),
+  );
+  const facts = $derived([
+    ...guide.glance.map(({ label, pieces }) => ({ label: label ?? "", value: pieces })),
+    ...(reward.length > 0 ? [{ label: "Reward", value: reward }] : []),
+  ]);
+
   let map = $state<SpotMap>();
   /** The label that the map shows, such as `3` or `3a`. */
   let chosen = $state<string>();
@@ -154,10 +168,7 @@
 {#snippet kind()}{data.where ? `Quest ${data.where}` : "Quest"}{/snippet}
 {#snippet above()}
   <Opening pieces={inOne(guide.intro)} unconfirmed={data.unconfirmed} />
-  <Facts
-    facts={guide.glance.map(({ label, pieces }) => ({ label: label ?? "", value: pieces }))}
-    isWide
-  />
+  <Facts {facts} isWide />
   {#if endings.length > 0}
     <Part id="endings" title="Endings">
       <p class="closed">
@@ -192,7 +203,9 @@
   {/if}
 {/snippet}
 {#snippet notes()}
-  {#each guide.shared as pieces, at (at)}<p class="note"><Pieces {pieces} /></p>{/each}
+  {#each guide.shared as pieces, at (at)}
+    <p class="note" class:secret={endings.length > 0}><Pieces {pieces} /></p>
+  {/each}
   {#if guide.when.length > 0}
     <p class="note soft">
       {guide.when.join(" ")}

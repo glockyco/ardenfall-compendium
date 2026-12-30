@@ -18,7 +18,7 @@ export type Other = [
 ];
 /**
  * An `outcome` of a quest is a result only for its exact name. What went wrong in a quest, such as "Bo is dead", takes a
- * second word, because whoever types "Bo" or "dead" alone doesn't ask for it.
+ * second word and one of its name, because whoever types "Bo" or "dead" alone doesn't ask for it.
  */
 type Secret = "outcome" | "problem";
 /** One page: its address or null while it has none, name, kind, icon, place and further names. */
@@ -290,8 +290,10 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
       const joined = all.join("");
       const limit = isLoose ? allowed(joined.length) : 0;
       for (const name of names) {
-        if (name.secret === "outcome" || (name.secret === "problem" && counted.length < 2))
-          continue;
+        if (name.secret === "outcome") continue;
+        // One word has to stand in its name, or "quests Westford" would tell who can die in a quest there.
+        const isNamed = () => counted.some(({ fits }) => bestOf(fits, name.words) >= FITS);
+        if (name.secret === "problem" && (counted.length < 2 || !isNamed())) continue;
         if (!withText) {
           const own = score(typed, name, isSmall);
           add(name, own < 0.8 ? Math.max(own, together(joined, name.joined, limit)) : own);
