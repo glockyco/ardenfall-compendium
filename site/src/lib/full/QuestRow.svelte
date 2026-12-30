@@ -14,7 +14,7 @@
   }
   /** One quest with whoever starts it, what it asks for, what it brings and how it goes together with others. */
   const { quest, isChosen = false, onShow }: Props = $props();
-  const { id, name, href, giver, where, ask, notes, follows, pay, things } = $derived(quest);
+  const { id, name, href, giver, where, ask, notes, loss, follows, pay, things } = $derived(quest);
   const done = useDone();
 </script>
 
@@ -44,6 +44,7 @@
     </p>
     <p class="ask">{ask}</p>
     {#each notes as pieces, at (at)}<p class="note"><Pieces {pieces} /></p>{/each}
+    {#if loss}<p class="note"><Pieces pieces={loss} /></p>{/if}
   </div>
   <div class="gain">
     {#each pay as text (text)}<strong>{text}</strong>{/each}
