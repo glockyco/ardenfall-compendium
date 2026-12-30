@@ -7,20 +7,27 @@
   import Page from "#lib/full/Page.svelte";
   import PlaceMap from "#lib/full/PlaceMap.svelte";
   import { viewOf } from "#lib/full/photos.ts";
+  import ListRow from "#lib/full/ListRow.svelte";
+  import Part from "#lib/full/Part.svelte";
   import QuestShelf from "#lib/full/QuestShelf.svelte";
+  import Rows from "#lib/full/Rows.svelte";
   import Title from "#lib/full/Title.svelte";
 
   const { data } = $props();
+  const BESIDES = "Services and achievements you can lose";
   const done = useDone();
   const all = $derived(data.regions.flatMap(({ quests }) => quests));
   const count = $derived(all.filter(({ id }) => done.has(id)).length);
   let isShort = $state(false);
-  /** Whether only those show that a player can lose with a reply. */
+  /** Whether only those show that a player can lose with a reply or for another quest. */
   let isLosing = $state(false);
   const regions = $derived(
     isLosing
       ? data.regions
-          .map((region) => ({ ...region, quests: region.quests.filter(({ loss }) => loss) }))
+          .map((region) => ({
+            ...region,
+            quests: region.quests.filter(({ isAtRisk }) => isAtRisk),
+          }))
           .filter(({ quests }) => quests.length > 0)
       : data.regions,
   );
@@ -55,20 +62,19 @@
 {#snippet above()}
   <div>
     <Title name="Quests" />
-    {#if data.lost.isMostly || data.lost.byReply > 0}
+    {#if data.lost.isMostly || data.lost.atRisk > 0}
       <p class="left" id="lost">
-        {#if data.lost.isMostly}You lose most quests for good if whoever starts them dies.{/if}
-        {#if data.lost.byReply > 0}
-          A wrong reply can end at least {data.lost.byReply} of the {all.length}{data.lost.isMostly
-            ? ", too"
-            : ""}.
+        {#if data.lost.isMostly}If a quest giver dies, you usually lose the quest.{/if}
+        {#if data.lost.atRisk > 0}
+          You can {data.lost.isMostly ? "also " : ""}lose some quests if you choose a wrong reply or
+          complete another quest first.
           <button
             type="button"
             class="link"
             class:for-scripts={!ready}
             onclick={() => (isLosing = !isLosing)}
           >
-            {isLosing ? "Show all quests" : "Show only these"}
+            {isLosing ? "Show all quests" : `Show these ${data.lost.atRisk} quests`}
           </button>
         {/if}
       </p>
@@ -95,7 +101,10 @@
 {/snippet}
 <Page
   {above}
-  parts={shelves.map(({ id, name, picture }) => ({ id, title: name, look: viewOf(picture) }))}
+  parts={[
+    ...shelves.map(({ id, name, picture }) => ({ id, title: name, look: viewOf(picture) })),
+    ...(data.besides.length > 0 ? [{ id: "besides", title: BESIDES }] : []),
+  ]}
   isHeld
   hasJumps={false}
   map={questMap}
@@ -103,6 +112,15 @@
   isMapKept
 >
   {#each shelves as region (region.id)}<QuestShelf {region} {isShort} />{/each}
+  {#if data.besides.length > 0}
+    <Part id="besides" title={BESIDES}>
+      <Rows>
+        {#each data.besides as { name, href, look, lines } (href)}
+          <ListRow {name} {href} look={look ?? ""} {lines} />
+        {/each}
+      </Rows>
+    </Part>
+  {/if}
 </Page>
 
 <style>

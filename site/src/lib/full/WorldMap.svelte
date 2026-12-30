@@ -272,6 +272,7 @@
       unconfirmed: row.unconfirmed !== undefined,
       ...(["places", "interiors", "ways"].includes(row.kind) ? { name: row.name } : {}),
       ...(row.isNotable ? { label: row.name } : {}),
+      ...(row.number ? { number: row.number } : {}),
       ...(row.crime ? { isCrime: true } : {}),
       ...(height ? { height } : {}),
     };

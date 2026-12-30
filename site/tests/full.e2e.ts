@@ -75,7 +75,7 @@ mapTest(
     await frame.scrollIntoViewIfNeeded();
     const box = (await frame.boundingBox())!;
     const spot = { x: box.width / 2 - 21, y: box.height / 2 };
-    const ring = () => pixelsNear(frame, "--beam", spot);
+    const ring = () => pixelsNear(frame, "--ink", spot);
     const row = page.getByRole("listitem").filter({ has: mark });
     const ground = () => row.evaluate((node) => getComputedStyle(node, "::before").backgroundColor);
     const plain = await ground();
@@ -184,6 +184,15 @@ test("the keyboard sorts and filters a list, and the address keeps both", async 
   await page.getByLabel("Name or effect").fill("dream glaive");
   await expect(rows(page)).toHaveText(["Dream Glaive"]);
   await expect(page.getByRole("main").getByRole("status")).toContainText("1 unconfirmed item");
+});
+
+test("a filter for one way to get things shows that way in each row", async ({ page }) => {
+  const seller = draught.versions[0]!.sources.find(({ kind }) => kind === "shop")!.from!;
+  const row = page.getByRole("row", { name: draught.name });
+  await page.goto("/items/kinds/potions");
+  await expect(row).not.toContainText(seller);
+  await page.goto("/items/kinds/potions?from=From+merchants");
+  await expect(row).toContainText(seller);
 });
 
 test("a phone unfolds the filters and shows the number that the list is sorted by", async ({

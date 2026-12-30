@@ -250,6 +250,7 @@
   "opening": "The Snorfblatt lives in Zorbleton Cellar and Quaggy End.",
   "boss": false,
   "armor": "Weapon hits of 9 damage and spells of 3 damage lose half to its defense. Stronger ones lose less.",
+  "armorAt": [],
   "drops": [
     {
       "item": {

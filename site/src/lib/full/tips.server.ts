@@ -26,8 +26,8 @@ import {
   typeOf,
   words,
 } from "./documents.server.ts";
-import { enchantmentsPath } from "./enchantments.ts";
-import { doneBy, enchantments } from "./enchantments.server.ts";
+import { enchantmentsPath, textsOn } from "./enchantments.ts";
+import { enchantments } from "./enchantments.server.ts";
 import type { Fact } from "./facts.ts";
 import { aboutVersions } from "./itemabout.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
@@ -41,7 +41,7 @@ import { personAt } from "./people.server.ts";
 import { figureOf, viewOf } from "./photos.ts";
 import { photosOf } from "./photos.server.ts";
 import { iconUrl } from "./pictures.ts";
-import { beastsIn, CAVERN, hasIslands, ISLANDS, placeCard, creatureFacts } from "./placeviews.server.ts"; // prettier-ignore
+import { CAVERN, dangerOf, hasIslands, ISLANDS, placeCard } from "./placeviews.server.ts"; // prettier-ignore
 import { sceneAt } from "./quests.server.ts";
 import { isAfterQuest, servicesOf } from "./services.server.ts";
 import { confirmed, idOf, isTimed } from "./sources.ts";
@@ -194,7 +194,7 @@ function placeTip(place: PlaceDocument): TipData {
   );
   // Nobody goes to a village for a fight, but to those who help there.
   const isVillage = isSettlement(place);
-  const beasts = isVillage ? [] : beastsIn(place);
+  const danger = dangerOf(place);
   const helpers = isVillage ? place.people.flatMap(({ page }) => people.get(page?.address ?? "") ?? []) : []; // prettier-ignore
   return {
     of: "words",
@@ -204,7 +204,7 @@ function placeTip(place: PlaceDocument): TipData {
     scene: photosOf("place", address).scene,
     lines: lines(opening ?? access),
     facts: [
-      ...(beasts.length > 0 ? factsOf(creatureFacts(beasts)) : []),
+      ...(danger ? [{ label: "Enemies", value: danger }] : []),
       ...(traders.length > 0 ? [{ label: traders.length > 1 ? "Merchants" : "Merchant", value: and(traders) }] : []), // prettier-ignore
       ...helpFacts(helpers),
     ],
@@ -335,7 +335,12 @@ function ruleTips(): Tips {
 
 const plainTip = (name: string, kind: string, line: string): TipData => ({ of: "words", name, kind, lines: [line], facts: [] }); // prettier-ignore
 const enchantmentTips = (): Tips =>
-  Object.fromEntries(enchantments.map((one) => [one.id, plainTip(one.name, "Enchantment", doneBy(one))])); // prettier-ignore
+  Object.fromEntries(
+    enchantments.map(({ id, name, look, when, things }) => [
+      id,
+      { of: "enchantment", name, kind: "Enchantment", look, when, all: textsOn(things), lines: [] },
+    ]),
+  );
 /** The words that the game explains, all of them parts of one page. */
 const wordTips = (): Tips =>
   Object.fromEntries(words.map(({ name, meanings }) => [wordId(name), plainTip(name, "Word", meanings.join(" "))])); // prettier-ignore

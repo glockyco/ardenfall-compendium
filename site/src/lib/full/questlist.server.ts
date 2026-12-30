@@ -3,11 +3,15 @@ import type {
   QuestNote,
   QuestOption,
 } from "../../../../pipeline/src/publish/document.ts";
-import { faceOf, isCutout, lookOf } from "./cast.server.ts";
+import { missable } from "./achievementlinks.server.ts";
+import { castUrl, faceOf, isCutout, lookOf } from "./cast.server.ts";
 import { people, placeDocuments, placeTitle, quests } from "./documents.server.ts";
 import { onWorld } from "./insides.server.ts";
 import { itemUrl } from "./itemlinks.server.ts";
-import { linked, type Piece, textOf } from "./links.ts";
+import { piecesOf } from "./guidetext.server.ts";
+import { inOne, linked, type Piece, textOf } from "./links.ts";
+import { conditionText } from "./named.server.ts";
+import { lossesOf, servicesOf, shopLossesOf } from "./services.server.ts";
 import { placePath } from "./placelinks.ts";
 import { photosOf } from "./photos.server.ts";
 import { farOf, nearest } from "./regionorder.server.ts";
@@ -31,6 +35,8 @@ export interface QuestEntry {
   notes: Piece[][];
   /** Whether a player can lose it for good with a reply. */
   loss: Piece[] | null;
+  /** Whether a player can lose it with a reply or for another quest, or another one for it. */
+  isAtRisk: boolean;
   /** Whether it is lost once the one who starts it is dead, as most quests are. */
   endsWithGiver: boolean;
   /** Whether it stands below the quest that it follows. */
@@ -125,7 +131,9 @@ function hasWrongReply({ steps, early, guide }: QuestDocument): boolean {
 }
 function lossOf(quest: QuestDocument): Piece[] | null {
   if (!hasWrongReply(quest)) return null;
-  const more = quest.guide && quest.guide.problems.length > 0 ? `${questHref(quest.address)}#problems` : undefined; // prettier-ignore
+  // Without a text that names the reply, nothing on the page answers which one it is.
+  const reply = quest.guide?.problems.find(({ losesQuest }) => losesQuest);
+  const more = reply && `${questHref(quest.address)}#${reply.id ?? slug(reply.title?.text ?? "")}`;
   return [
     { text: "You can " },
     { text: "lose it for good", ...(more ? { href: more } : {}) },
@@ -155,6 +163,7 @@ function entryOf(quest: QuestDocument, follows: boolean): QuestEntry {
     ask: guide?.intro.map(({ text }) => text).join(" ") ?? journal ?? "",
     notes: notesOf(quest),
     loss: lossOf(quest),
+    isAtRisk: hasWrongReply(quest) || closedBy(quest).length + quest.blocks.length > 0,
     endsWithGiver: endsWithGiver(quest),
     follows,
     pay: rewards.flatMap(
@@ -227,6 +236,24 @@ export function lostOf() {
   const all = questRegions().flatMap((region) => region.quests);
   return {
     isMostly: all.filter((quest) => quest.endsWithGiver).length > all.length / 2,
-    byReply: all.filter(({ loss }) => loss).length,
+    atRisk: all.filter(({ isAtRisk }) => isAtRisk).length,
   };
+}
+/** What a quest can take from a player for good besides other quests: those who sell or do something, and achievements. */
+export function lostBesides(): { name: string; href: string; look?: Look; lines: Piece[][] }[] {
+  const merchants = [...people.values()].flatMap((person) => {
+    const href = castUrl({ kind: "person", name: person.name, address: person.address });
+    const until = person.sells.flatMap(({ conditions }) => conditions.filter((one) => one.kind === "needs" && one.until !== null)); // prettier-ignore
+    const lines = [
+      ...[...Map.groupBy(until, ({ text }) => text).values()].map(([one]) => conditionText(one!, one!.text)), // prettier-ignore
+      ...servicesOf(person).flatMap(({ loss }) => (loss ? [loss] : [])),
+      ...shopLossesOf(person),
+      ...lossesOf(person),
+    ];
+    if (!href || lines.length === 0) return [];
+    const look = figureOf("person", isCutout("person", person.address) ? faceOf("person", person.address) : undefined); // prettier-ignore
+    return [{ name: person.name, href, ...(look ? { look } : {}), lines }];
+  });
+  const awards = missable.map(({ name, entry, icon, texts }) => ({ name, href: entry, look: { src: icon, isMedal: true as const }, lines: [inOne(texts.map(piecesOf))] })); // prettier-ignore
+  return [...merchants, ...awards];
 }

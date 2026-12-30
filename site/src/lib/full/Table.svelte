@@ -5,6 +5,7 @@
   import Icon from "./Icon.svelte";
   import Pieces from "./Pieces.svelte";
   import { isStat } from "./statlinks.ts";
+  import Tag from "./Tag.svelte";
   import type { Column, Sorting, TableGroup, TableRow } from "./table.ts";
 
   interface Props {
@@ -24,6 +25,8 @@
     label?: string | undefined;
     /** Whether it stays a table in a narrow column, because it holds only short numbers. */
     isShort?: boolean;
+    /** Whether the names of the columns stay in view, because the table is longer than the window. A sorted list always keeps them. */
+    isKept?: boolean;
     /** What stands below the numbers of a row, over its whole width. */
     below?: Snippet<[row: TableRow]> | undefined;
   }
@@ -38,6 +41,7 @@
     sort,
     label,
     isShort = false,
+    isKept = false,
     below,
   }: Props = $props();
   /** Without the columns of words, which have lines of their own on a phone. */
@@ -76,12 +80,15 @@
   <Pieces pieces={typeof text === "string" ? [{ text }] : text} isRow />
 {/snippet}
 
-{#snippet head(text: string, by: Sorting | undefined, href?: string)}
+{#snippet arrow(by: Sorting)}
+  <svg viewBox="0 0 10 12" aria-hidden="true">
+    <path d={by.order === "ascending" ? "M5 2 9 9H1z" : "M5 10 1 3h8z"} />
+  </svg>
+{/snippet}
+{#snippet head(text: string, by: Sorting | undefined, href?: string, isNumber = false)}
   {#if by}
     <button type="button" disabled={!by.onSort} onclick={by.onSort}>
-      {text}<svg viewBox="0 0 10 12" aria-hidden="true">
-        <path d={by.order === "ascending" ? "M5 2 9 9H1z" : "M5 10 1 3h8z"} />
-      </svg>
+      {#if isNumber}{@render arrow(by)}{/if}{text}{#if !isNumber}{@render arrow(by)}{/if}
     </button>
   {:else}{@render named({ label: text, href })}{/if}
 {/snippet}
@@ -110,8 +117,9 @@
     aria-label={label}
     class:pictured={groups.some(({ rows }) => rows.some(({ look }) => look))}
     class:list={sort}
+    class:kept={isKept}
     class:worded={words > 1}
-    class:named={phoneWords > 1}
+    class:named={phoneWords > 1 || columns.some(({ isNamed }) => isNamed)}
     class:crowded={words > 0 && numbers >= MANY}
   >
     <thead>
@@ -121,7 +129,7 @@
         </th>
         {#each columns as { label: text, href, isText, sort: by } (text)}
           <th scope="col" class={isText ? "words" : "number"} aria-sort={by?.order}>
-            {@render head(text, by, href)}
+            {@render head(text, by, href, !isText)}
           </th>
         {/each}
       </tr>
@@ -154,10 +162,11 @@
                   </span>{/if}
                 <span>
                   {@render name(row)}{#if row.note}&nbsp;<small>{row.note}</small>{/if}
-                  {#if row.line}<span class="line">
-                      {@render said(
-                        ended(typeof row.line === "string" ? [{ text: row.line }] : row.line),
-                      )}
+                  {#if row.tag || row.line}<span class="line">
+                      {#if row.tag}<Tag text={row.tag} isCrime />{/if}
+                      {#if row.line}{@render said(
+                          ended(typeof row.line === "string" ? [{ text: row.line }] : row.line),
+                        )}{/if}
                     </span>{/if}
                 </span>
               </div>
@@ -298,9 +307,10 @@
     opacity: 0.7;
   }
   /* The head stays above the rows of a long list. */
-  .list thead th {
+  :is(.list, .kept) thead th {
     position: sticky;
-    top: var(--header);
+    /* Below the heading of its part, where that stays in view too. */
+    top: calc(var(--header) + var(--held, 0rem));
     z-index: 1;
     /* The torn edge of the menu bar reaches that far over it. */
     padding-block: var(--space-2) 0;
@@ -332,7 +342,6 @@
     color: var(--ink);
     font-weight: 800;
   }
-  /* It hangs before the name of a number, so that the head ends where the numbers do. */
   svg {
     width: 0.625rem;
     height: 0.75rem;
@@ -340,15 +349,9 @@
     fill: currentColor;
     opacity: 0;
   }
-  /* The next heading would cover it on the other side. */
-  .number button {
-    position: relative;
-  }
+  /* It hangs before the first word of a number and takes no room, so that the head ends where the numbers do. */
   .number svg {
-    position: absolute;
-    top: calc(50% - 0.375rem);
-    right: 100%;
-    margin: 0 var(--space-0) 0 0;
+    margin: 0 var(--space-0) 0 calc(-0.625rem - var(--space-0));
   }
   button:hover:not(:disabled) svg {
     opacity: 0.6;
@@ -478,6 +481,10 @@
     .words.empty {
       display: none;
     }
+    /* Its label would promise a number. The others keep their columns. */
+    .number.empty {
+      visibility: hidden;
+    }
     .look {
       margin-block: 0;
     }
@@ -494,6 +501,9 @@
       justify-items: start;
       max-width: 100%;
       padding-top: var(--space-0);
+    }
+    .number small {
+      white-space: normal;
     }
     .words {
       margin-top: var(--space-0);
@@ -526,7 +536,7 @@
   @container table (min-width: 30.01rem) and (max-width: 48.75rem) {
     .worded > table {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) repeat(var(--numbers), fit-content(5.5rem));
+      grid-template-columns: minmax(0, 1fr) repeat(var(--numbers), fit-content(4.25rem));
       column-gap: var(--space-3);
     }
     .worded > table :is(thead, tbody),
@@ -543,7 +553,7 @@
     /* All of them stay in view with the first. */
     .worded > .list thead {
       position: sticky;
-      top: var(--header);
+      top: calc(var(--header) + var(--held, 0rem));
       z-index: 1;
       padding-top: var(--space-2);
       background: var(--ground);

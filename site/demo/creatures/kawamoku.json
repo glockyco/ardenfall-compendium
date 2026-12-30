@@ -94,6 +94,7 @@
   "isPlaced": false,
   "boss": false,
   "armor": null,
+  "armorAt": [],
   "drops": [],
   "dropsAt": [],
   "rest": {

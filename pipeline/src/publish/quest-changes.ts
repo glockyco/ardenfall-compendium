@@ -446,7 +446,7 @@ export class ChangeReader {
         `${listed(names, "and")} ${known.length > 1 ? "are" : "is"} gone for good.`,
         known.map(({ page }) => page),
       ),
-      ...traders.map(({ name, page }) => note(`You can't trade with ${name} anymore.`, [page])),
+      ...traders.map(({ name, page }) => note(`You can't trade with ${name} anymore.`, [page], { kind: "service", who: name, service: "shop", isLost: true })), // prettier-ignore
     ];
   }
 

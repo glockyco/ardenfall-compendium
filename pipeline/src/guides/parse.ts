@@ -44,7 +44,7 @@ export interface GuideItem {
   readonly open: readonly string[];
   /** Whether it stays closed below the others, because only some readers need it. */
   readonly isFolded: boolean;
-  /** Whether it is something to say or do that ends the quest for good. */
+  /** Whether it is something to say or do that ends the quest for good, or an achievement that can become impossible. */
   readonly losesQuest: boolean;
   /** What the title rests on when it says something by itself. */
   readonly facts: readonly Fact[];

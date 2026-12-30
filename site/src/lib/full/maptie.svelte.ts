@@ -112,11 +112,14 @@ export class MapTie<T extends Tied> {
     const out = ({ relatedTarget }: PointerEvent) => relatedTarget === null && enter(null);
     const focus = ({ target }: FocusEvent) => {
       if (!(target instanceof Element) || !target.matches(":focus-visible")) return;
-      this.#focused = this.#rowAt(target)?.ids ?? [];
+      this.#focused = idsAt(target);
       // The mouse still lies where it was.
       if (this.#focused.length > 0) this.#hover([]);
     };
-    const blur = () => (this.#focused = []);
+    const idsAt = (target: EventTarget | null) =>
+      target instanceof Element && target.matches(":focus-visible") ? (this.#rowAt(target)?.ids ?? []) : []; // prettier-ignore
+    // A browser says so in the middle of a change of the page when that takes the row away. Nothing may change then.
+    const blur = () => queueMicrotask(() => (this.#focused = idsAt(document.activeElement)));
     /**
      * A press anywhere on a row shows it. Not one on something that answers itself or after marking words, and not one by a
      * finger, which may have missed a link.

@@ -4,7 +4,7 @@ import { aroundSpots, type Area } from "./area.ts";
 import { fitting, middle, scaleOf, type Point, type Size, type View } from "./camera.ts";
 import { drawMarks, markSize, partOf, type MarkLook } from "./atlas.ts";
 import { groundsOf, wholeOf, type Ground } from "./ground.ts";
-import { meet, visibilityAt } from "./labels.ts";
+import { placeNear, visibilityAt } from "./labels.ts";
 import {
   colourOf,
   dots,
@@ -106,13 +106,18 @@ export async function mountSpots(options: Options) {
   const edge = colour("--ground-deep");
   const fill = colour("--tone-blossom");
 
-  const named = (all: readonly GroundName[]) =>
+  /** A name with where it stood last, so that it doesn't jump while the map moves. */
+  type Named = Omit<GroundName, "name"> & {
+    element: HTMLElement;
+    shift?: [number, number] | undefined;
+  };
+  const named = (all: readonly GroundName[]): Named[] =>
     all.map(({ name, x, y, isMain }) => {
       const element = document.createElement("span");
       element.className = "map-name";
       element.textContent = name;
       container.append(element);
-      return { element, x, y, isMain };
+      return { element, x, y, ...(isMain ? { isMain } : {}) };
     });
   let names = named(inside?.names ?? options.names);
   let pins: (Numbered & { button: HTMLElement })[] = [];
@@ -161,27 +166,34 @@ export async function mountSpots(options: Options) {
       button.style.pointerEvents = shown < 0.5 ? "none" : "";
     }
     const isClose = inside !== undefined || moment.view.zoom >= home(size).zoom + CLOSER;
-    for (const { element, x, y, isMain } of names) {
-      const middle = at({ x, y });
+    // While the map moves, its edge and its buttons cut a name instead of taking it away.
+    const beyond = still ? -4 : 240;
+    const pane = {
+      left: -beyond,
+      top: -beyond,
+      right: size.width + beyond,
+      bottom: size.height + beyond,
+    };
+    for (const own of names) {
+      const { element, x, y, isMain } = own;
+      const spot = at({ x, y });
       // The name of a way out stands below its mark.
-      if (inside) middle.y += 26;
-      const [w, h] = [element.offsetWidth / 2, element.offsetHeight / 2];
-      const box = {
-        left: middle.x - w,
-        right: middle.x + w,
-        top: middle.y - h,
-        bottom: middle.y + h,
-      };
-      // While the map moves, its edge and its buttons cut a name instead of taking it away.
-      const isWhole =
-        box.left > 4 && box.right < size.width - 4 && box.top > 4 && box.bottom < size.height - 4;
-      const clear =
-        (isMain || isClose) &&
-        (isWhole || !still) &&
-        !taken.some((other) => meet(box, other, 2 * h));
+      if (inside) spot.y += 26;
+      const [width, height] = [element.offsetWidth, element.offsetHeight];
+      const isIn =
+        spot.x > pane.left && spot.y > pane.top && spot.x < pane.right && spot.y < pane.bottom;
+      const shift =
+        (isMain || isClose) && isIn
+          ? placeNear({ ...spot, width, height }, { x: 72, y: 40 }, taken, pane, still ? undefined : own.shift) // prettier-ignore
+          : undefined;
+      own.shift = shift;
+      element.style.visibility = shift ? "visible" : "hidden";
+      if (!shift) continue;
+      const middle = { x: spot.x + shift[0], y: spot.y + shift[1] };
       place(element, middle);
-      element.style.visibility = clear ? "visible" : "hidden";
-      if (clear) taken.push(box);
+      const [left, top] = [middle.x - width / 2, middle.y - height / 2];
+      // Between two names there is at least a line.
+      taken.push({ left: left - height, right: left + width + height, top: top - height, bottom: top + 2 * height }); // prettier-ignore
     }
     const ties = pins.map((pin, index): [number, number][] => {
       const { x, y } = under(free[index]!);

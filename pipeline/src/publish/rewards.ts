@@ -244,7 +244,7 @@ export function rewardsOf(site: Published): Rewards {
     ];
     // A way through a quest that no page may name says nothing.
     if (MOVES.test(kind))
-      return world.questName(story.quest) === null ? [] : plain("way", "Another option", 1);
+      return world.questName(story.quest) === null ? [] : plain("way", "Another reply", 1);
     switch (kind) {
       case "changeMoney":
         return amount !== null && amount > 0
@@ -310,10 +310,29 @@ export function rewardsOf(site: Published): Rewards {
   // Two replies to the same person can bring the same thing, one for a trait and one for a skill.
   const all = [...collected].flatMap(([choice, own]) => [...own].map(([key, reward]) => ({ choice, key, reward }))); // prettier-ignore
   for (const { choice, key, reward } of all) {
-    const others = all.filter((other) => other.choice !== choice && other.key === key && other.reward.quest === reward.quest); // prettier-ignore
-    const labels = others.map((other) => labelOf(other.choice));
+    const statsIn = (one: string) => stats.filter(({ id }) => pointsIn(one, id) !== null).map(({ id }) => id); // prettier-ignore
+    const [stat] = statsIn(choice);
+    const asked = new Set(reward.also.map(({ text }) => text));
+    const isHere = ({ places }: Found) => places.length === 0 || reward.places.some((place) => places.some(({ address }) => address === place.address)); // prettier-ignore
+    const others = all
+      .filter(
+        (other) =>
+          other.choice !== choice && other.key === key && other.reward.quest === reward.quest,
+      ) // prettier-ignore
+      // Two chests of one name can ask for different points, and each reply can ask for something more.
+      .filter(
+        (other) => isHere(other.reward) && other.reward.also.every(({ text }) => asked.has(text)),
+      ) // prettier-ignore
+      .filter((other) => stat === undefined || statsIn(other.choice)[0] !== stat);
+    // With more points in the same skill, a player has the fewer ones too.
+    const least = others.filter(({ choice: one }) => {
+      const [own] = statsIn(one);
+      return own === undefined || others.every((other) => (pointsIn(other.choice, own) ?? Infinity) >= pointsIn(one, own)!); // prettier-ignore
+    });
+    const labels = least.map((other) => labelOf(other.choice));
     for (const { text } of labels) ownWords.add(text);
-    const instead = ownFirst([...reward.instead, ...labels]);
+    // What it needs anyway is no other way to it.
+    const instead = ownFirst([...reward.instead, ...labels]).filter(({ text }) => !asked.has(text));
     collected.get(choice)!.set(key, { ...reward, instead });
   }
 

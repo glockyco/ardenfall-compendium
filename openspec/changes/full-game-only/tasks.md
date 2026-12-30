@@ -31,9 +31,9 @@ Ardenfall is released on 25 January 2027. By then, the site of the full game sho
 The font sizes, spaces and labels differ between places that do the same job, because the rules only stand in a guide and nothing checks them. Five audits of 30 December are in `spikes/audit/ea-1230/personas`.
 
 - [ ] Give each kind of text, space and state one look, use it on every page, and let a check fail on any other.
-- [ ] Say facts of the same kind alike. In the services of Chasa, two sentences about the same quests have different sizes.
+- [x] Say facts of the same kind alike. In the services of Chasa, two sentences about the same quests had different sizes.
 - [ ] Give the selected step or row another colour than the one under the pointer.
-- [ ] Replace header pictures that show nothing of the person's surroundings, such as the one of Yusuf Sherin.
+- [x] Replace header pictures that show nothing of the person's surroundings, such as the one of Yusuf Sherin.
 - [x] Replace strange labels, such as "Midnight to midnight" for a person who stays in one place all day.
 - [x] Let a check find curly quotes and the other patterns that the text rules exclude.
 - [x] Rewrite the sentences that the site fills in from patterns, and add a script that lists every new or changed pattern once. Read that list before each release and after each export, because good writing needs regular reading.
@@ -43,7 +43,10 @@ The font sizes, spaces and labels differ between places that do the same job, be
 
 On 30 December, 7 people, 4 places and 63 items had fewer than 60 words on their page.
 
-- [ ] Show what people say. We have the conversations of 144 of the 225 people with a name, but their pages show almost nothing of them. For example, Yusuf Sherin tells you that he is a surveyor, and his page doesn't mention it. In the chosen draft, every question opens its answer. Before all pages change, explain or remove the indentation of follow-up questions, and make the part look and read better.
+- [x] Show what people say. The pages of 84 people now have a part "Dialogue", in which every question opens its answer.
+- [ ] Say on the pages of Chief Renhai, Zoa and others which deed in a quest leads to which answer.
+- [ ] Let the search find a question that players can ask someone.
+- [ ] Find out who starts "Where the Wind Blows". Renhai's page says that she does, and the page of the quest names Tama.
 - [ ] Find out where the items without a known source come from. They are about two thirds of the nearly empty item pages. The cause can be missing data in our export, a mistake in our rules, or an item that the game doesn't hand out yet.
 - [ ] Look at the four places in the game and describe what is there: Arakasha Stronghold, Sari Outlook, Utsu-Ara Smithy and the Small Cavern in the Plains of Gan.
 
@@ -67,7 +70,8 @@ A lot of the game is behind things that you click, open or walk into. Our export
 
 Ask for permission before starting the game, and tell the coordinator before and after.
 
-- [ ] Compare our pictures with what a player sees, before we take any others. On many daylight pictures of the full game, the sky is white and the sea is bright green, while the Demo has a blue sky at the same place and hour (`spikes/public-site/gallery/sky.jpg`). If our tool causes this, repair it and take the pictures of all places again.
+- [ ] Find out why the sky is white by day in the full game but never in the Demo. Compare our tool with the normal camera of the game at different hours and in different weather. Then take the pictures with a wrong sky again. Less haze and more light in dark places are fine, because they help readers to see.
+- [ ] Find out what the objects "Akaga Fog" and "Tornado" in the sea near Akaga are. We hid them on the world map, although players see them.
 - [ ] Follow the walkthroughs of all 25 quests, including every ending. So far, nobody has checked them by playing the full game.
 - [ ] Answer the 22 open questions about the rules (`spikes/audit/ea-1229/RulesOpen.md`).
 - [ ] Go to the things that are still unconfirmed, to those that we only tried in the Demo and to those that no path leads to (`spikes/audit/ea-1230/PlaysToMake.md`).

@@ -3,7 +3,7 @@ import { interiorMaps, names, placeDocuments, typeOf } from "#lib/full/documents
 import { insideOf } from "#lib/full/insides.server.ts";
 import { regionOf } from "#lib/full/regions.server.ts";
 import { factionNamed } from "#lib/full/factionlinks.server.ts";
-import { photosOf } from "#lib/full/photos.server.ts";
+import { entranceOf, photosOf } from "#lib/full/photos.server.ts";
 import {
   contentOf,
   keysTo,
@@ -14,7 +14,7 @@ import {
   withPlaces,
 } from "#lib/full/places.server.ts";
 import { viewFor } from "#lib/full/placepages.server.ts";
-import { CAVERN, hasIslands, ISLANDS } from "#lib/full/placeviews.server.ts";
+import { CAVERN, dangerOf, hasIslands, ISLANDS } from "#lib/full/placeviews.server.ts";
 
 export const entries = () =>
   [...placeDocuments.keys(), ...(hasIslands ? [ISLANDS, CAVERN] : [])].map((address) => ({
@@ -57,6 +57,7 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     /** What the sentence leaves open: the kind of place and the region around it. */
     isSaid,
     region: region && { name: region.name, href: placeUrl(region.address) },
+    danger: dangerOf(place),
     centre,
     opening: sentence,
     /** The places behind invisible walls that a player sees from here. */
@@ -64,6 +65,7 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     faction: factionNamed(name),
     unconfirmed,
     picture: photosOf("place", address).scene,
+    entrance: entranceOf(address),
     ...content,
     /** The list beside the map names every entrance, so the sentence about them stands only in search results. */
     isListed: content.lists.some(({ id, rows }) => id === "entrances" && rows.length > 0), // prettier-ignore

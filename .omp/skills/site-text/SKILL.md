@@ -20,25 +20,27 @@ Write like a player who knows the game and keeps a good fan wiki, such as UESP: 
 
 Say each sentence aloud as if to someone who plays beside you. If you wouldn't say it that way, write it again. These patterns give a text away as generated:
 
-| Pattern                                | Instead of                                                                           | Write                                                                          |
-| -------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| A thing acts like a person             | Your inventory names them.                                                           | Hover over an icon in your inventory to see its name.                          |
-| It tells how the game calculates       | Every person adds up four numbers. The result decides what they ask for their goods. | Merchants charge less if they like you.                                        |
-| A heading needs the text above it      | The result, Clothes that change it                                                   | Clothes                                                                        |
-| An introduction repeats the rows below | If you're suddenly slow, you either carry too much or your Stamina ran out.          | What the rows don't say, such as where the game shows the effects.             |
-| Nobody does anything                   | Walking toward Akaga brings up the end screen.                                       | Walk toward Akaga to see the end screen.                                       |
-| A neat contrast                        | It helps most against enemies that hit often but not hard.                           | It helps most against many weak hits.                                          |
-| A word explains itself                 | Heavy Armor makes heavy armor protect you better.                                    | Heavy Armor increases the protection of heavy armor.                           |
-| A grand frame                          | However much you wear, at least 25% of the damage always gets through.               | You always take at least 25% of the damage, no matter how much armor you wear. |
-| A label says the logic                 | Rules out, Comes after, Starts with                                                  | What a player can do or get: Locks you out of, Unlocked by, Quest giver.       |
-| A statistic                            | In stock on 12% of days                                                              | 12% chance to be in stock                                                      |
-| What isn't comes first                 | Not there until you've done "Light the Lamp".                                        | Appears once you have lit the lamp.                                            |
-| A name fills a gap in a sentence       | Show Near the start of the game on the map                                           | Map: near the start of the game                                                |
-| Words point at what comes later        | 5% chance in all of them together                                                    | 5% chance to find one here                                                     |
-| The journal's words for a step         | once you complete "Talk to Renhai to begin the festivities"                          | once the festival has started                                                  |
-| Half a sentence as a fact              | Light Armor 15 with less, it gives half the armor                                    | Light Armor 15. Below that, it gives half its armor.                           |
-| Several words for one thing            | Needs skill, Skill, No requirement, No skill needed                                  | One label and one value everywhere: Needs, No skill.                           |
-| A vague rest                           | You can restore it with potions, food and a few other things.                        | Nothing, when the ways to heal stand right below.                              |
+| Pattern                                | Instead of                                                                            | Write                                                                          |
+| -------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| A thing acts like a person             | Your inventory names them.                                                            | Hover over an icon in your inventory to see its name.                          |
+| It tells how the game calculates       | Every person adds up four numbers. The result decides what they ask for their goods.  | Merchants charge less if they like you.                                        |
+| A heading needs the text above it      | The result, Clothes that change it                                                    | Clothes                                                                        |
+| An introduction repeats the rows below | If you're suddenly slow, you either carry too much or your Stamina ran out.           | What the rows don't say, such as where the game shows the effects.             |
+| Nobody does anything                   | Walking toward Akaga brings up the end screen.                                        | Walk toward Akaga to see the end screen.                                       |
+| A neat contrast                        | It helps most against enemies that hit often but not hard.                            | It helps most against many weak hits.                                          |
+| A word explains itself                 | Heavy Armor makes heavy armor protect you better.                                     | Heavy Armor increases the protection of heavy armor.                           |
+| A grand frame                          | However much you wear, at least 25% of the damage always gets through.                | You always take at least 25% of the damage, no matter how much armor you wear. |
+| A label says the logic                 | Rules out, Comes after, Starts with                                                   | What a player can do or get: Locks you out of, Unlocked by, Quest giver.       |
+| A statistic                            | In stock on 12% of days                                                               | 12% chance to be in stock                                                      |
+| What isn't comes first                 | Not there until you've done "Light the Lamp".                                         | Appears once you have lit the lamp.                                            |
+| A name fills a gap in a sentence       | Show Near the start of the game on the map                                            | Map: near the start of the game                                                |
+| Words point at what comes later        | 5% chance in all of them together                                                     | 5% chance to find one here                                                     |
+| The journal's words for a step         | once you complete "Talk to Renhai to begin the festivities"                           | once the festival has started                                                  |
+| Half a sentence as a fact              | Light Armor 15 with less, it gives half the armor                                     | Light Armor 15. Below that, it gives half its armor.                           |
+| Several words for one thing            | Needs skill, Skill, No requirement, No skill needed                                   | One label and one value everywhere: Needs, No skill.                           |
+| A sentence announces the next one      | The book tells of two fogs. The fog of the battle cleared. One morning, it came back. | The fog cleared after the battle, but one morning it came back.                |
+| Scraps of a quotation as decoration    | The fog came back, "slow and delicate".                                               | The whole sentence as a quotation, or your own words.                          |
+| A vague rest                           | You can restore it with potions, food and a few other things.                         | Nothing, when the ways to heal stand right below.                              |
 
 An introduction earns its place with something a player can use and doesn't find below it. Otherwise leave it out.
 

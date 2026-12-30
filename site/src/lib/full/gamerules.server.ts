@@ -418,7 +418,7 @@ function facts(): RuleFacts {
     fences: fences.length > 0 ? `Only ${and(fences)}` : "Few merchants",
     trainers: [...people.values()].flatMap(
       ({ name, teaches }) =>
-      teaches.map(({ skill, price }) => `${name} trains ${skill}${price === null ? "" : ` for up to ${count(price)} ${money} per point`}`), // prettier-ignore
+      teaches.map(({ skill, price, upTo }) => `${name} trains ${skill} up to ${upTo}${price === null ? "" : `. Each point costs up to ${count(price)} ${money}`}`), // prettier-ignore
     ),
     lockpicks: { seller: picks.sellers[0]!, price: picks.price },
     lock: { shown: Math.round(chance.shown * 100), real: Math.round(chance.real * 100) },

@@ -43,6 +43,9 @@ export const achievements = (told?.all ?? []).map(({ key, address, name, texts, 
   };
 }); // prettier-ignore
 
+/** Those that a quest can make impossible, with all that the list says of them. */
+export const missable = (told?.all ?? []).filter(({ isMissable }) => isMissable).map(({ address, name, texts }) => ({ name, texts, entry: `${listPath}#${address}`, icon: achievementPhoto(address, "icon").src })); // prettier-ignore
+
 /** All of them for `Medals`, which says nothing about keys. */
 export const medals = () =>
   achievements.map(({ address, name, line, href, icon, tone }): Medal => ({ address, name, line, href, icon, tone })); // prettier-ignore

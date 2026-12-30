@@ -119,13 +119,14 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
       id: "saving",
       title: "Saving and dying",
       short: "Saving",
-      advice: "Press F5 to save the game and F9 to load your newest save.",
-      lead: `The game also saves by itself. When you die, you load a save and only lose what you did since then.`,
+      advice:
+        "Press F5 to save the game and F9 to load your newest save. With a controller, save and load in the menu.",
+      lead: `The game also saves by itself every ${saving.minutes} minutes. When you die, you load a save and only lose what you did after that save.`,
       notes: [
         {
           id: "cannot-save",
           title: "No saving near enemies",
-          text: `F5 doesn't work while an enemy is within ${saving.enemies} m of you, and the game doesn't save by itself every ${saving.minutes} minutes then either. You can still save in the menu, but not during a conversation or while you rest.`,
+          text: `While an enemy is within ${saving.enemies} m of you, you can't save with F5, and the game doesn't save by itself. You can still save in the menu, unless you are in a conversation or resting.`,
         },
         {
           id: "dying",
@@ -161,7 +162,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
       id: "resting",
       title: "Resting and time",
       short: "Resting",
-      advice: "Press T to rest and choose an hour.",
+      advice: "Press T or, on a controller, D-pad down to rest, and choose for how long.",
       lead: `If you choose "Wait", only the time passes. "Wait & Heal" uses up one ${resting.supplies.name} and restores all of your Health, Mana and Stamina, no matter how many hours you choose.`,
       notes: [
         {
@@ -182,7 +183,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "night",
           title: "Light at night",
-          text: "Put a torch on a quickslot and press its number to hold it. It never burns out, but you can't hold a weapon at the same time. Enemies see you better in the light.",
+          text: "To hold a torch, put it on a quickslot and then use that quickslot. It never burns out, but you can't hold a weapon at the same time. Enemies see you better in the light.",
         },
         {
           id: "moon",
@@ -223,7 +224,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
               {
                 id: "training",
                 title: "Training",
-                text: `${n.trainers.join(". ")}. Nobody trains you past their own skill.`,
+                text: `${n.trainers.join(". ")}. There are no other trainers.`,
               },
             ]
           : []),
@@ -249,7 +250,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "blocking",
           title: "Blocking and parrying",
-          text: `Hold the right mouse button with a melee weapon to block ${100 - blocking.damage}% of the damage of a hit. If you start less than ${blocking.parrySeconds} seconds before the hit, you parry it. You then take no damage and stun the attacker for ${blocking.parryStuns} seconds. If the attacker is ${blocking.above} or more levels above you, only ${blocking.chance}% of your parries work.`,
+          text: `With a melee weapon, hold the right mouse button or, on a controller, LT to block ${100 - blocking.damage}% of the damage of a hit. If you start to block less than ${blocking.parrySeconds} seconds before the hit, you parry it. You then take no damage and stun the attacker for ${blocking.parryStuns} seconds. If the attacker is ${blocking.above} or more levels above you, only ${blocking.chance}% of your parries work.`,
         },
         {
           id: "dodging",
@@ -420,7 +421,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "stolen",
           title: "Stolen items",
-          text: `${n.fences} buy stolen or illegal items, even if nobody saw you take them. The guards take them from you when you pay your bounty or go to jail.${crime.keeps.length > 0 ? ` In ${crime.keeps.map(({ name }) => name).join(" and ")}, you can steal them back from the Confiscation Lockbox near the jail. Everywhere else, they are gone for good.` : ""}`,
+          text: `${n.fences} buy stolen or illegal items, even if nobody saw you take them. When you pay your bounty or go to jail, the guards take your stolen items, but you keep all others.${crime.keeps.length > 0 ? ` In ${crime.keeps.map(({ name }) => name).join(" and ")}, you can steal them back from the Confiscation Lockbox near the jail. Everywhere else, the stolen items are gone for good.` : ""}`,
         },
         {
           id: "pickpocketing",
@@ -545,7 +546,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "third-person",
           title: "Third person",
-          text: "Press V to switch between first and third person. Once you draw a weapon, you always play in first person.",
+          text: "Press V or, on a controller, D-pad up to switch between first and third person. Once you draw a weapon, you always play in first person.",
         },
         {
           id: "map-markers",

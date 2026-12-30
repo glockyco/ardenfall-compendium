@@ -166,6 +166,8 @@ export interface MarkRow {
   /** What tells it apart in an address. Without it, that is the name. */
   id?: string;
   name: string;
+  /** What stands in its mark in place of the sign of its kind, such as `3a` for a step of a quest. */
+  number?: string;
   /** Such as `North of Westford`. */
   where: string;
   /** The page of that place. */

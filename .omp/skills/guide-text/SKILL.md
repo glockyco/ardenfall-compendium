@@ -13,9 +13,9 @@ A written text about a quest is a Markdown file with the address of the quest as
 
 The introduction says who asks for what, and stops there. The list of quests shows it to readers who haven't started the quest, so it gives away no turn, choice or outcome. Those stand in the endings, in the points that lead to them and in folds. The page shows the headings and sentences of all steps from the start, so they say what to do and never how the quest ends, whom it is looking for or that a choice costs something. Turn such a cost into an instruction, such as "buy from her before you go back". What a quest locks a player out of stands below "At a glance", because they need it before they decide.
 
-Points below a step are ways of which one is enough, or branches of a decision when they lead to endings. Comments also set what the text doesn't say:
+Points below a step are ways of which one is enough, or branches of a decision when they lead to endings. Name a branch after what the player does, such as "Warn him", and never after its ending, because a reader can open the choices of a step without the endings. What follows from a branch stands in the table of the endings or in a fold below the branch, which waits for the endings too. When a reply ends the quest for good, a problem with `<!-- lost -->` names it, because the list of quests leads there. Comments also set what the text doesn't say:
 
-- `<!-- for: Ending | Ending -->` names the endings of a step or a branch. The steps after it belong to the same ones. A branch with the name of an ending needs none.
+- `<!-- for: Ending | Ending -->` names the endings of a step or a branch. The steps after it belong to the same ones.
 - `<!-- optional -->` marks a step that a player can leave out, and `<!-- folded -->` a point that only some readers need. It stays closed.
 - `<!-- id: mill -->` gives a step, an ending or a fold its own address on the page.
 - `<!-- picture: people/old-ada -->` chooses the picture, and `none` leaves it out. Otherwise a step has the picture of the first page that its title names. `quests/<address>/<name>` is a picture of its own in the folder `photos/quests`. Say behind `=` what it shows when the text doesn't.
@@ -53,6 +53,7 @@ The texts about achievements lie in the folder `achievements` of the guides, in 
 - `list.md` holds all of them below `## Achievements`. Each point has the name on Steam, one short sentence that says what to do, and two settings: `<!-- key: GOOSE_FOUND -->` is the key by which the game gives it, and `<!-- in: quests/lost-goose#home -->` the page and the part that explain it. Further sentences hold what else a player has to know, and a bar stands between two pages, such as two endings that give the same achievement.
 - The Demo's list is in the order in which one character can get them, and `## Way` below it leads to all of them. The list of the full game has groups instead: a point with others below it is the heading of a group.
 - `<!-- secret -->` marks one that gives away how a quest can end. The site shows it below its quest, once a reader asks for it. Mark every one that Steam hides, and also one that Steam shows although it tells an ending.
+- `<!-- lost -->` marks one that a quest can make impossible, which another sentence then says. The list of quests names it among what a player can lose.
 - An achievement without `in` has a guide of its own in a file with its address, such as `island-hopper.md`.
 - The names of achievements become links in these texts. In a text about a quest they don't, because many are plain words, so write `<!-- name: Thief achievement = achievements/thief -->` there.
 

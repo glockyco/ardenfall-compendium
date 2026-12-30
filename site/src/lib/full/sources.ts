@@ -483,7 +483,8 @@ function wayOf(first: Source, all: readonly Source[], start: (verb: string) => s
     taking && kind !== "shop" ? `${start(doing(taking))} ${victim}` : where,
     // Nobody gives what lies ready for a quest.
     kind === "gift" && from !== null ? "as a gift" : null,
-    kind === "shop" ? getting(source) : null,
+    // A list with a column for it leaves the price out.
+    kind === "shop" && source.price !== null ? getting(source) : null,
     kind === "shop" && chance.kind !== "certain" ? lower(stockOf(source)!) : null,
     kind === "shop" ? null : luck,
     ...takesOf(source),

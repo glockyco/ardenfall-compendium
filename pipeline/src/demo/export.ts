@@ -55,6 +55,7 @@ export function withDemoRules({ snapshot, rows }: LoadedSnapshot): LoadedSnapsho
       ...loaded.rules,
       // Its live site stays as it is until the full game takes its place.
       onlyProven: true,
+      skillAt: null,
       checkThreshold: (check) => threshold(check, levelCap),
       checkExperience: (check) => experience(check, levelCap),
       experienceAfter: (level) => {

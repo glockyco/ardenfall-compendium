@@ -16,17 +16,17 @@
   import Part from "./Part.svelte";
   import { figureOf, viewOf } from "./photos.ts";
   import Pieces from "./Pieces.svelte";
-  import type { WayGuide, WayPart } from "./questguides.server.ts";
+  import type { WayGuide } from "./questguides.server.ts";
   import type { QuestNeighbours } from "./questlist.server.ts";
   import type { questAt } from "./quests.server.ts";
-  import QuestTrack from "./QuestTrack.svelte";
+  import QuestTrack, { AFFECTS, type Ask, DECIDES } from "./QuestTrack.svelte";
   import Rows from "./Rows.svelte";
   import Scene from "./Scene.svelte";
   import SpotMap from "./SpotMap.svelte";
   import Table from "./Table.svelte";
   import Tick from "./Tick.svelte";
   import Title from "./Title.svelte";
-  import { idOfLabel, marksOf } from "./track.ts";
+  import { holds, idOfLabel, isOpenable, isTable, marksOf, untold } from "./track.ts";
 
   type Data = ReturnType<typeof questAt> & {
     names: { name: string; x: number; y: number }[];
@@ -52,6 +52,28 @@
   const isTold = $derived(isAsked || ending !== undefined || endings.length === 0);
   /** The endings begin where the reader stands, so the page must not move under them. */
   const tell = () => (isAsked = true);
+  function hide() {
+    isAsked = false;
+    ending = undefined;
+    // eslint-disable-next-line svelte/no-navigation-without-resolve -- the page stays the same
+    replaceState(location.pathname + location.search, {});
+  }
+  /** The steps whose choices a reader has opened, by their place in the list. */
+  let opened = $state.raw<readonly number[]>([]);
+  function ask(at: number): Ask | undefined {
+    const step = guide.steps[at]!;
+    if (step.below !== "decision") return undefined;
+    const flag = isTable(step) ? AFFECTS : DECIDES;
+    if (!isOpenable(step, endings))
+      return { flag, label: "Show the endings", isOpen: false, onPress: tell };
+    const isOpen = opened.includes(at);
+    return {
+      flag,
+      label: `${isOpen ? "Hide" : "Show"} the ${step.parts.length === 1 ? "choice" : "choices"}`,
+      isOpen,
+      onPress: () => (opened = isOpen ? opened.filter((each) => each !== at) : [...opened, at]),
+    };
+  }
 
   /** What the quest gives in every ending stands with the facts, because the text about the endings is closed. */
   const reward = $derived(
@@ -71,13 +93,16 @@
   let ready = $state(false);
   onMount(() => (ready = true));
 
-  /** With an ending, the map shows only the spots on the way to it. Without scripts it holds everything, as the text does. */
-  const plain = (part: WayPart): WayPart => part.below === "decision" ? { ...part, endings: [], parts: [], label: null } : { ...part, endings: [], parts: part.parts.map(plain) }; // prettier-ignore
-  const marks = $derived(
-    isTold || !ready
-      ? marksOf(guide.steps, ids, ending)
-      : marksOf(guide.steps.map(plain), [], undefined),
+  /** Without scripts the page holds everything. */
+  const isWhole = $derived(isTold || !ready);
+  const steps = $derived(
+    isWhole
+      ? guide.steps
+      : guide.steps.map((step, at) => untold(step, endings, opened.includes(at))),
   );
+  /** The endings that the lines and the marks tell apart. With a chosen one, the map shows only the spots on its way. */
+  const toldIds = $derived(isWhole ? ids : []);
+  const marks = $derived(marksOf(steps, toldIds, ending));
   tieMap({
     rows: () =>
       marks.pins.map(({ label, name }) => ({ id: idOfLabel(label), name: `${label}. ${name}` })),
@@ -90,11 +115,18 @@
   /** Chooses the ending that an address names, or opens what is folded there. */
   async function follow(id: string) {
     const isFolded = ending !== undefined;
-    const isHidden = document.getElementById(id)?.checkVisibility() === false;
+    const isInSight = () => document.getElementById(id)?.checkVisibility() === true;
+    const isHidden = id !== "" && !isInSight();
     ending = ids.find((each) => each === id);
     // What another ending needs only stands on the page once no ending is chosen.
-    // An address can lead to a branch, which shows only with the endings.
-    if (isHidden) isAsked = true;
+    // An address can lead to one of the choices of a step, or to what comes of it, which shows only with the endings.
+    const at = guide.steps.findIndex((step) => step.parts.some((part) => holds(part, id)));
+    if (isHidden && at >= 0) {
+      if (isOpenable(guide.steps[at]!, endings) && !opened.includes(at)) opened = [...opened, at];
+      else isAsked = true;
+      await tick();
+      if (!document.getElementById(id)) isAsked = true;
+    }
     await tick();
     openFold(id);
     if ((isFolded && ending === undefined && id) || isHidden)
@@ -151,7 +183,14 @@
     <Part id="endings" title="Endings">
       <p class="closed">
         This quest can end in {endings.length} ways.
-        <button type="button" class="button quiet" onclick={tell}>Show the endings</button>
+        <button
+          type="button"
+          class="button quiet"
+          aria-expanded={isTold}
+          onclick={isTold ? hide : tell}
+        >
+          {isTold ? "Hide the endings" : "Show the endings"}
+        </button>
       </p>
       <div class="secret">
         <Table
@@ -252,11 +291,11 @@
         </div>
       {/if}
       <QuestTrack
-        parts={guide.steps}
-        endings={ids}
+        parts={steps}
+        endings={toldIds}
         all={endings}
         {ending}
-        onTell={isTold ? undefined : tell}
+        asks={isTold ? undefined : ask}
       />
     </Part>
     {#if guide.problems.length > 0}
@@ -316,15 +355,15 @@
   .waiting :global(.tell) {
     visibility: hidden;
   }
-  .quest:not(.untold) .closed {
-    display: none;
-  }
   /*
    * How the quest ends is on the page but not in sight. Without scripts nothing could show it, so it is in sight there.
    */
   @media (scripting: enabled) {
-    :global(html:not(.scriptless)) .untold {
-      & .secret,
+    :global(html:not(.scriptless)) .untold .secret {
+      display: none;
+    }
+    /* Once they run, the steps come without all of this. */
+    :global(html:not(.scriptless)) .untold.waiting {
       & :global(.branch),
       & :global(.join),
       & :global(.splits),
@@ -346,6 +385,9 @@
         --to: 0 !important;
       }
     }
+  }
+  .closed + .secret {
+    margin-top: var(--space-3);
   }
   @media (scripting: none) {
     .closed {

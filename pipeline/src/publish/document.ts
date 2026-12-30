@@ -794,6 +794,14 @@ export interface PersonOpening {
   readonly tells: readonly string[];
 }
 
+/** What a player faces in people who attack on sight. */
+export interface Fight {
+  readonly level: Range;
+  readonly health: Range;
+  /** The most that a blow or an arrow of theirs does before armor, without enchantments. Null for who has no weapon. */
+  readonly hit: number | null;
+}
+
 export interface PersonDocument extends CastDocument {
   readonly kind: "person";
   readonly opening: PersonOpening;
@@ -815,6 +823,8 @@ export interface PersonDocument extends CastDocument {
     readonly skill: string;
     /** What the dearest point costs. Null when the game doesn't say it. */
     readonly price: number | null;
+    /** Up to which value of the skill they train someone, which is their own. */
+    readonly upTo: number;
     readonly conditions: readonly Condition[];
   }[];
   /** What else they do for a player. */
@@ -832,6 +842,8 @@ export interface PersonDocument extends CastDocument {
     readonly quest: string;
     readonly conditions: readonly Condition[];
   }[];
+  /** How strong those are who attack a player on sight. Null for who leaves a player alone. */
+  readonly fight: Fight | null;
   readonly canBePickpocketed: boolean;
   /** What a player finds on their body or in their pockets. */
   readonly carries: readonly CastItem[];
@@ -842,6 +854,8 @@ export interface PersonDocument extends CastDocument {
   }[];
   /** What they say about themselves, in their own words. Null when nothing of the kind is known. */
   readonly voice: string | null;
+  /** What they say. Several of one name on a page each have their own talk. */
+  readonly talks: readonly Talk[];
   /** What they do through the day. Null for several people on one page and for who only stands there. */
   readonly day: Day | null;
   /** Null for someone without a home that a page shows. */
@@ -849,6 +863,72 @@ export interface PersonDocument extends CastDocument {
   /** The hours from 0 to 24 in which they don't open their shop. Empty when nothing proves any. */
   readonly closed: readonly { readonly from: number; readonly to: number }[];
 }
+
+/** What someone says, in the words of the game. */
+export interface Talk {
+  /** Who of several people says it, such as `The one in Westford`. Null when the page has only one talk. */
+  readonly who: string | null;
+  /** What they say when a player first speaks to them. */
+  readonly first: readonly Beat[];
+  /** What they say instead to some, or later. */
+  readonly others: readonly { readonly when: string; readonly lines: readonly TalkLine[] }[];
+  readonly topics: readonly TalkTopic[];
+  /** What a quest changes. It can give the end of the quest away, so a page keeps it closed. */
+  readonly quests: readonly TalkLater[];
+}
+export interface TalkLater {
+  readonly quest: string;
+  readonly answers: readonly {
+    /** The question that gets another answer. Null for a greeting. */
+    readonly ask: string | null;
+    readonly when: string | null;
+    readonly beats: readonly Beat[];
+  }[];
+}
+/** Something that a player can say, with what it takes, such as `Needs the Mystic trait.` */
+export interface TalkAsk {
+  readonly text: string;
+  readonly needs: readonly string[];
+}
+export interface TalkTopic {
+  /** Several questions can lead to one answer. */
+  readonly asks: TalkAsk[];
+  /** The question that has to come first. */
+  readonly after: string | null;
+  readonly beats: readonly Beat[];
+}
+export interface TalkReply {
+  readonly asks: readonly TalkAsk[];
+  readonly beats: readonly Beat[];
+}
+/** What someone says to a player of one kind. Null for the usual one. */
+export interface TalkCase {
+  readonly when: string | null;
+  readonly beats: readonly Beat[];
+}
+export interface TalkLine {
+  /** The name of someone else who joins in. Null for the person of the page. */
+  readonly speaker: string | null;
+  readonly parts: readonly {
+    readonly text: string;
+    /** What they do while they speak. */ readonly isAct: boolean;
+  }[];
+}
+export interface TalkEffect {
+  readonly text: string;
+  readonly item: Link | null;
+  readonly quest: string | null;
+}
+/** One step of a conversation. */
+export type Beat =
+  | { readonly kind: "says"; readonly lines: readonly TalkLine[] }
+  | { readonly kind: "effects"; readonly effects: readonly TalkEffect[] }
+  | { readonly kind: "replies"; readonly replies: readonly TalkReply[] }
+  | { readonly kind: "cases"; readonly cases: readonly TalkCase[] }
+  /** One of them, by chance. */
+  | { readonly kind: "chance"; readonly cases: readonly TalkCase[] }
+  /** They go on as they do after another question. No document has it, because the rest of the answer takes its place. */
+  | { readonly kind: "asked"; readonly ask: string };
 
 export interface PersonService {
   /** To restore all health, to rent a bed, which does the same, or to repair things. */
@@ -952,6 +1032,8 @@ export interface CreatureDocument extends CastDocument {
   readonly boss: boolean;
   /** What its armor does to the hits of a player, over all its forms. Null without armor. */
   readonly armor: string | null;
+  /** The same for the forms of each place, where that isn't the same everywhere. */
+  readonly armorAt: readonly { readonly forms: readonly string[]; readonly armor: string | null }[];
   /** From the most likely to the rarest. */
   readonly drops: readonly Drop[];
   /** What those in one place drop, where that isn't the same everywhere. */
@@ -1337,6 +1419,8 @@ export interface AchievementDocument {
   readonly group: string | null;
   /** Whether it gives away how a quest can end. */
   readonly isSecret: boolean;
+  /** Whether a quest can make it impossible for a character. The texts say when. */
+  readonly isMissable: boolean;
   readonly guide: QuestGuide | null;
 }
 export interface AchievementGroup {

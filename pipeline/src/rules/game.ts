@@ -8,6 +8,7 @@ import type {
 import { checkThreshold, type PassedCheck, type StatCheck } from "./checks.ts";
 import { killBounty, type Victim } from "./crimes.ts";
 import { experienceAfter } from "./experience.ts";
+import { skillAt } from "./learned.ts";
 import { buyingPrice, newCharacter } from "./prices.ts";
 import { type Standings, standingsOf } from "./standings.ts";
 import { type StrengthRules, strengthRules } from "./strength.ts";
@@ -33,6 +34,8 @@ export interface GameRules {
   readonly stockDays: (shopId: string) => number;
   /** What someone has in a fight at a level. */
   readonly fighter: (characterId: string, facts: CharacterFacts, level: number) => Fighter;
+  /** The skill that everyone but the player has at a level. Null for a game whose rule nobody has read. */
+  readonly skillAt: ((level: number) => number) | null;
   /** The number that a stat has to reach in a conversation. */
   readonly checkThreshold: (check: StatCheck) => number;
   /** The XP that a reply gives when its check is passed for the first time. Null for a game whose rule nobody has read. */
@@ -74,6 +77,7 @@ export function rulesOf({ build, balance }: Pick<Snapshot, "build" | "balance">)
         wakingDamage: wakingBlow === null ? null : damageOf(wakingBlow.damageMultiplier),
       };
     },
+    skillAt: (level) => skillAt(balance, level),
     checkThreshold: (check) => checkThreshold(balance, check),
     checkExperience: () => null,
     experienceAfter: (level) => experienceAfter(balance, level),

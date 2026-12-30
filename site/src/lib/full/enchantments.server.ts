@@ -2,8 +2,6 @@ import type { ItemDocument, Version } from "../../../../pipeline/src/publish/doc
 import { character } from "#lib/build.ts";
 import { lookOf } from "./cast.server.ts";
 import { enchantmentGroups, items } from "./documents.server.ts";
-import { merged } from "./effects.ts";
-import { shortText, whenText } from "./effecttext.ts";
 import { type Enchantment, enchantmentId, type Purpose } from "./enchantments.ts";
 import { rowUrl } from "./itemlinks.server.ts";
 import { wayBy } from "./named.server.ts";
@@ -18,14 +16,6 @@ interface Found {
   when: string | null;
 }
 const isIn = ({ name, when }: Found) => ({ from, when: own }: Version["facts"]["effects"][number]) => from === name && own === when; // prettier-ignore
-
-/** What an enchantment does for a new character, from the weakest to the strongest of its items. */
-export function doneBy({ when, things }: Enchantment): string {
-  const known = things.filter(({ way }) => way !== null);
-  const own = known.length > 0 ? known : things;
-  const lines = own[0]!.texts.map((_, at) => merged(own.flatMap(({ texts }) => texts[at]?.text ?? []))); // prettier-ignore
-  return [when && `${whenText(when)}:`, shortText(lines.join(" "))].filter(Boolean).join(" ");
-}
 
 const sorted = new Map(enchantmentGroups.map((one, at) => [enchantmentId(one.name, one.when), { ...one, at }])); // prettier-ignore
 
@@ -112,3 +102,6 @@ export const purposes: readonly Purpose[] = [
   const looks = own.map(({ name, when }) => enchantments.find((one) => one.id === enchantmentId(name, when))?.look); // prettier-ignore
   return { id, title, look: looks.find((look) => look !== undefined) };
 });
+/** Such as `Stuns and fear`. Its numbers would be those of a new character and not of the reader's. */
+export const purposeOf = ({ purpose }: Enchantment): string =>
+  purposes.find(({ id }) => id === purpose)?.title ?? "";

@@ -14,6 +14,7 @@ const folders = {
   item: "items",
   spell: "spells",
   race: "races",
+  faction: "factions",
   kind: "kinds",
   menu: "menu",
 };
@@ -188,6 +189,9 @@ export function namedPhoto(name: string): Photo {
   if (!photo) throw new Error(`there is no picture "${name}"`);
   return photo;
 }
+/** The way into a place, seen from outside. */
+export const entranceOf = (address: string): Photo | undefined =>
+  views.get(`places/${address}/entrance`);
 /** What stands at the head of a quest, when it has a picture of its own. */
 export const questScene = (address: string): Photo | undefined => ofQuests.get(`${address}/scene`);
 
