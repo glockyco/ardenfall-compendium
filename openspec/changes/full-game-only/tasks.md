@@ -30,7 +30,7 @@ Ardenfall is released on 25 January 2027. By then, the site of the full game sho
 The font sizes, spaces and labels differ between places that do the same job, because the rules only stand in a guide and nothing checks them. Five audits of 30 December are in `spikes/audit/ea-1230/personas`.
 
 - [ ] Give each kind of text, space and state one look, use it on every page, and let a check fail on any other.
-- [ ] Say facts of the same kind alike. In the services of Chasa, two sentences about the same quests have different sizes.
+- [x] Say facts of the same kind alike. In the services of Chasa, two sentences about the same quests had different sizes.
 - [ ] Give the selected step or row another colour than the one under the pointer.
 - [ ] Replace header pictures that show nothing of the person's surroundings, such as the one of Yusuf Sherin.
 - [ ] Replace strange labels, such as "Midnight to midnight" for a person who stays in one place all day.

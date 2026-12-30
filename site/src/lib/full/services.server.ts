@@ -12,7 +12,7 @@ import { factionNamed } from "./factionlinks.server.ts";
 import { behind, linked, type Piece } from "./links.ts";
 import { conditionText, questNamed } from "./named.server.ts";
 import { money } from "./sources.ts";
-import { and, capitalized } from "./words.ts";
+import { and } from "./words.ts";
 
 /** Something that someone does for a player besides trading and traveling. */
 export interface Service {
@@ -25,6 +25,8 @@ export interface Service {
   lines: Piece[][];
   /** Those of the lines that say for whom or when they do it, and when it is free. */
   terms: Piece[][];
+  /** When a quest takes it away for good. */
+  loss?: Piece[] | undefined;
 }
 
 /** A sentence with links to the quests that it names. */
@@ -47,7 +49,10 @@ const NUMBERS = ["", "one", "two", "three", "four", "five", "six"];
 /** When someone does something, with the endings that the text only counts. */
 interface After {
   when: string;
-  secret: Piece[];
+  /** The same behind a sentence that has counted the endings with which it is free. */
+  whenNext?: string;
+  /** The endings, for a reader who asks for them. Empty when the text says all of it. */
+  endings: Piece[][];
 }
 /**
  * After which endings of a quest someone does something, or no longer does it, such as `after two of the five endings
@@ -59,60 +64,106 @@ function afterEndings(
   service: ServiceFact["service"],
   isLost: boolean,
 ): After {
-  const isIts = (one: ServiceFact) =>
-    one.who === who && one.service === service && one.isLost === isLost;
+  const endingsWith = (lost: boolean) =>
+    all.filter((one) => one.services.some((each) => each.who === who && each.service === service && each.isLost === lost)); // prettier-ignore
   const all = guide?.endings ?? [];
-  const own = all.filter((one) => one.services.some(isIts));
-  if (own.length === 0) return { when: `after some choices in "${name}"`, secret: [] };
-  const [only, ...others] = own.map((ending) => ({
-    text: ending.name,
-    href: `${questUrl(name)}#${ending.id}`,
-  }));
-  if (others.length === 0)
-    return {
-      when: `after one ending of "${name}"`,
-      secret: [behind("Show which one", [only!, { text: "." }])],
-    };
+  const own = endingsWith(isLost);
+  if (own.length === 0) return { when: `after some choices in "${name}"`, endings: [] };
+  const endings = own.map((ending): Piece[] => [
+    { text: ending.name, href: `${questUrl(name)}#${ending.id}` },
+  ]);
+  const isNext = isLost && endingsWith(false).length > 0;
   const count = NUMBERS[own.length] ?? `${own.length}`;
+  const total = NUMBERS[all.length] ?? all.length;
   return {
-    when: `after ${count} of the ${NUMBERS[all.length] ?? all.length} endings of "${name}"`,
-    secret: [behind("Show which ones", [only!, ...others.flatMap((one, at) => [{ text: at === others.length - 1 ? " and " : ", " }, one]), { text: "." }])], // prettier-ignore
+    when:
+      own.length === 1
+        ? `after one ending of "${name}"`
+        : `after ${count} of the ${total} endings of "${name}"`,
+    ...(isNext
+      ? {
+          whenNext: `after ${own.length === 1 ? "another ending" : `${count} other endings`} of "${name}"`,
+        }
+      : {}),
+    endings,
   };
 }
 const questCalled = (name: string) => [...quests.values()].find((quest) => quest.name === name);
+const listed = (parts: readonly (readonly Piece[])[]): Piece[] =>
+  parts.flatMap((part, at) => [
+    ...(at === 0 ? [] : [{ text: at === parts.length - 1 ? " and " : ", " }]),
+    ...part,
+  ]);
+/** The button at the end of what only counts some endings, for all of its sentences together. */
+function whichOnes(groups: readonly { title: string; endings: readonly Piece[][] }[]): Piece[] {
+  const own = groups.filter(({ endings }) => endings.length > 0);
+  const count = own.reduce((sum, { endings }) => sum + endings.length, 0);
+  if (count === 0) return [];
+  const pieces = own.flatMap(({ title, endings }, at): Piece[] => [
+    ...(at === 0 ? [] : [{ text: " " }]),
+    ...(own.length > 1 ? [{ text: `${title} ` }] : []),
+    ...listed(endings),
+    { text: "." },
+  ]);
+  return [behind(count === 1 ? "Show which one" : "Show which ones", pieces)];
+}
 
-/** What someone no longer does after a quest, once for each thing with all the quests that end it. */
-export function lossesOf({ name, services, sells }: PersonDocument): Piece[][] {
-  // The shop itself names the quest after which it closes.
-  const isSaidAbove = sells.some(({ conditions }) => conditions.some((one) => one.kind === "needs" && one.until !== null)); // prettier-ignore
+/** What someone no longer does. */
+const STOPS: Record<ServiceFact["service"], string> = {
+  heal: "Stops healing you",
+  bed: "Stops renting you a bed",
+  repair: "Stops repairing your things",
+  shop: "Stops trading with you",
+  training: "Stops training you",
+  travel: "Stops taking you to other places",
+};
+interface Loss extends After {
+  service: ServiceFact["service"];
+  quest: string;
+}
+/** What someone no longer does after a quest. */
+function lossesIn({ name, services }: PersonDocument): Loss[] {
   const isAbout = ({ about }: QuestNote) =>
     about?.kind === "service" &&
     about.isLost &&
     about.who === name &&
-    !(about.service === "shop" && isSaidAbove) &&
     // Another quest still brings it, and nobody has it before.
     !services.some((one) => one.kind === about.service && isAfterQuest(one));
-  const found = [...quests.values()].flatMap((quest) => {
+  return [...quests.values()].flatMap((quest) => {
     const options = quest.steps.flatMap(({ choice }) => choice?.options ?? []);
-    const say = (when: After | null, notes: readonly QuestNote[]) =>
+    const say = (when: string | null, notes: readonly QuestNote[]) =>
       [...new Map(notes.filter(isAbout).map((note) => [note.text, note])).values()].map(
-        ({ text, about }) => ({
-          after: when ?? afterEndings(quest, name, (about as ServiceFact).service, true),
-          text,
-          quest: quest.name,
-        }),
+        ({ about }): Loss => {
+          const { service } = about as ServiceFact;
+          const after = when === null ? afterEndings(quest, name, service, true) : { when, endings: [] }; // prettier-ignore
+          return { ...after, service, quest: quest.name };
+        },
       );
     return [
-      ...say({ when: `once you complete "${quest.name}"`, secret: [] }, quest.changes),
-      ...say({ when: `if "${quest.name}" fails`, secret: [] }, options.flatMap(({ fails, changes }) => (fails ? changes : []))), // prettier-ignore
+      ...say(`once you complete "${quest.name}"`, quest.changes),
+      ...say(`if "${quest.name}" fails`, options.flatMap(({ fails, changes }) => (fails ? changes : []))), // prettier-ignore
       ...say(null, options.flatMap(({ fails, changes }) => (fails ? [] : changes))), // prettier-ignore
     ];
   });
-  return [...Map.groupBy(found, ({ text }) => text)].map(([text, same]) => [
-    ...withQuests(`${capitalized(and(same.map(({ after }) => after.when), "or"))}, ${text}`, same.map(({ quest }) => quest)), // prettier-ignore
-    ...same.flatMap(({ after }) => after.secret),
-  ]);
 }
+/** The shop as a quest takes it away, for the text above it. Some shops name the quest themselves. */
+export function shopLossesOf(person: PersonDocument): Piece[][] {
+  const isSaid = person.sells.some(({ conditions }) => conditions.some((one) => one.kind === "needs" && one.until !== null)); // prettier-ignore
+  return isSaid ? [] : sentencesOf(lossesIn(person).filter(({ service }) => service === "shop"));
+}
+/** What else someone no longer does, as far as no service of theirs says it: the row of a service ends with it. */
+export const lossesOf = (person: PersonDocument): Piece[][] =>
+  sentencesOf(lossesIn(person).filter(({ service }) => service !== "shop" && !person.services.some(({ kind }) => kind === service))); // prettier-ignore
+/** Such as `Stops healing you after two of the five endings of "The Beast".` All of them are about one service. */
+const stopping = (own: readonly Loss[], whenOf = ({ when }: Loss) => when): Piece[] =>
+  withQuests(`${STOPS[own[0]!.service]} ${and(own.map(whenOf), "or")}.`, own.map(({ quest }) => quest)); // prettier-ignore
+/** The same with a button that names the endings, for a sentence that stands alone. */
+const stoppingBy = (own: readonly Loss[]): Piece[] => [
+  ...stopping(own),
+  ...whichOnes([{ title: "", endings: own.flatMap(({ endings }) => endings) }]),
+];
+const sentencesOf = (own: readonly Loss[]): Piece[][] =>
+  [...Map.groupBy(own, ({ service }) => service).values()].map(stoppingBy);
 
 export function servicesOf(person: PersonDocument): Service[] {
   const { services, teaches, gender } = person;
@@ -125,12 +176,16 @@ export function servicesOf(person: PersonDocument): Service[] {
     ...services.map((service): Service => {
       const { kind, price, free, from, upTo } = service;
       const names = free?.quests.map((quest) => quest.name) ?? [];
-      const after = (free?.quests ?? []).map(({ name, isAnyEnd }): After => isAnyEnd ? { when: `after you complete "${name}"`, secret: [] } : afterEndings(questCalled(name) ?? { name, guide: null }, person.name, kind, false)); // prettier-ignore
+      const after = (free?.quests ?? []).map(({ name, isAnyEnd }): After => isAnyEnd ? { when: `after you complete "${name}"`, endings: [] } : afterEndings(questCalled(name) ?? { name, guide: null }, person.name, kind, false)); // prettier-ignore
       const whenFree = and(after.map(({ when }) => when), "or"); // prettier-ignore
-      const secrets = after.flatMap(({ secret }) => secret);
+      const losses = lossesIn(person).filter((loss) => loss.service === kind);
+      const which = whichOnes([
+        { title: "Free after", endings: after.flatMap(({ endings }) => endings) },
+        { title: "Stops after", endings: losses.flatMap(({ endings }) => endings) },
+      ]);
       if (isAfterQuest(service)) {
         const offer = { heal: `${They} ${heal} you`, bed: `You can sleep at ${their} place`, repair: `${They} ${repair} your things` }[kind]; // prettier-ignore
-        const when = [...withQuests(`${offer} ${whenFree}.`, names), ...secrets];
+        const when = [...withQuests(`${offer} ${whenFree}.`, names), ...which];
         return {
           title: { heal: "Free healing", bed: "Free bed", repair: "Free repairs" }[kind],
           brief: `${{ heal: "Heals for free", bed: "Free bed", repair: "Repairs for free" }[kind]} after a quest`,
@@ -146,8 +201,12 @@ export function servicesOf(person: PersonDocument): Service[] {
       const terms = [
         ...(from ? [byStanding(`Only if your reputation with ${group} is ${standing}.`)] : []),
         ...(!from && upTo ? [byStanding(`Not if your reputation with ${group} is better than ${upTo}.`)] : []), // prettier-ignore
-        ...(free ? [[...withQuests(`Free ${whenFree}.`, names), ...secrets]] : []),
+        ...(free ? [withQuests(`Free ${whenFree}.`, names)] : []),
+        ...(losses.length > 0 ? [stopping(losses, ({ when, whenNext = when }) => whenNext)] : []),
       ];
+      // One button names the endings for both sentences.
+      const last = terms.at(-1);
+      if (last && which.length > 0) terms[terms.length - 1] = [...last, ...which];
       const lines = [
         ...(kind === "bed" ? [bedLine] : []),
         ...terms,
@@ -161,6 +220,7 @@ export function servicesOf(person: PersonDocument): Service[] {
         price: isPlain ? grouped(price) : null,
         lines,
         terms,
+        ...(losses.length > 0 ? { loss: stoppingBy(losses) } : {}),
       };
     }),
     ...teaches.map(({ skill, price, conditions }): Service => {

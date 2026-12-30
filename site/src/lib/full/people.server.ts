@@ -35,7 +35,7 @@ import {
   questNamed,
   secretsOf,
 } from "./named.server.ts";
-import { lossesOf, type Service, servicesOf } from "./services.server.ts";
+import { lossesOf, type Service, servicesOf, shopLossesOf } from "./services.server.ts";
 import { valueOfWare } from "./values.server.ts";
 import { viewOf, type Look } from "./photos.ts";
 import { actId } from "./acts.ts";
@@ -606,24 +606,27 @@ export function personAt(address: string) {
     /** What a thief can take instead of buying it. */
     display: person.sells.flatMap(({ conditions }) => conditions.filter(({ kind }) => kind === "display").map(({ text }) => text))[0] ?? null, // prettier-ignore
     /** What has to happen before they open their shop, as far as it is true of everything on sale. */
-    shopNotes: (person.sells[0]?.conditions ?? [])
-      .filter(
-        (condition) =>
-          // The places say on how many days someone is there.
-          !/^(?:stock|unconfirmed|appears)$/.test(condition.kind) &&
-          !isSaid(condition.text) &&
-          person.sells.every(({ conditions }) =>
-            conditions.some((other) => isSame(other, condition)),
-          ),
-      ) // prettier-ignore
-      .map(onlyWhen),
+    shopNotes: [
+      ...(person.sells[0]?.conditions ?? [])
+        .filter(
+          (condition) =>
+            // The places say on how many days someone is there.
+            !/^(?:stock|unconfirmed|appears)$/.test(condition.kind) &&
+            !isSaid(condition.text) &&
+            person.sells.every(({ conditions }) =>
+              conditions.some((other) => isSame(other, condition)),
+            ),
+        ) // prettier-ignore
+        .map(onlyWhen),
+      ...shopLossesOf(person),
+    ],
     priceChanges: person.priceChanges.map(({ text, quest }) =>
       linked(text, quest === null ? [] : questNamed(quest)),
     ),
     buys: buysOf(person),
     services: servicesOf(person)
       .filter((service) => !isBrief(service))
-      .map(({ terms: _, ...service }) => service),
+      .map(({ title, price, lines }) => ({ title, price, lines })),
     /** What a quest takes away again, unless it stands above their shop. */
     losses: lossesOf(person),
     rides: rides
