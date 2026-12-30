@@ -23,7 +23,7 @@ import type { Check } from "./next.ts";
 import { isGiverKnown, rowOf, type RewardRow } from "./creation.server.ts";
 
 /** A reply, a gap or a thing that opens with enough points. */
-export type CheckRow = RewardRow & Check;
+export type CheckRow = RewardRow & Check & { isNamed: boolean };
 /** Something behind a lock that a lockpick opens. */
 export interface LockRow {
   id: string;
@@ -131,6 +131,8 @@ export function checksOf({ id, name }: CharacterStat): CheckRow[] {
       ...row,
       id: `${points} ${row.id}`,
       points,
+      // XP from nobody the export can name tells a reader of the hints nothing to look for.
+      isNamed: reward.kind !== "experience" || reward.from !== null || reward.quest !== null,
       thing:
         isInWorld && reward.places.length > 0
           ? `${thing} ${inPlaces(reward.places.map(({ name }) => name))}`
