@@ -180,7 +180,7 @@ mapTest(
 mapTest("a phone starts with the shops too", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page);
-  await page.getByRole("button", { name: "List of the marks in view" }).click();
+  await page.getByRole("button", { name: "List what the map shows" }).click();
   await expect(panel(page).getByRole("listitem").filter({ hasText: /^\s*\S.*Sells /s })).not.toHaveCount(0); // prettier-ignore
 });
 
@@ -267,7 +267,7 @@ async function search(page: Page, text: string, result: string) {
   await page.getByRole("option").filter({ hasText: result }).first().click();
 }
 async function pickInList(page: Page, name: string | RegExp) {
-  await page.getByRole("button", { name: "List of the marks in view" }).click();
+  await page.getByRole("button", { name: "List what the map shows" }).click();
   await panel(page).getByRole("button", { name }).first().click();
 }
 
@@ -363,13 +363,13 @@ mapTest("the last thing that a reader looks for wins over a slower one", async (
 
 mapTest("the focus follows what the reader chooses", async ({ page }) => {
   await open(page, `show=places&${closer}`);
-  await page.getByRole("button", { name: "List of the marks in view" }).click();
+  await page.getByRole("button", { name: "List what the map shows" }).click();
   await way(page, `Map: ${crossing.name}`).press("Enter");
   await expect(caption(page)).toHaveText(crossing.name);
   await expect(caption(page)).toBeFocused();
   // Back to the list, and then to the map.
   await page.keyboard.press("Escape");
-  await expect(caption(page)).toHaveText("In view");
+  await expect(caption(page)).toHaveText("On this part of the map");
   await expect(caption(page)).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(map(page)).toBeFocused();
