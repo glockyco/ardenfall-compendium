@@ -35,6 +35,9 @@ export function zonesOf(
   const { snapshot, rows } = loaded;
   const firm: [string, Zone][] = [];
   const others: [string, Zone][] = [];
+  const sometimes = loaded.rules.onlyProven
+    ? unread("An area on the way can move the player elsewhere.")
+    : NOTHING;
   for (const area of snapshot.entryAreas) {
     const { id, shapes } = area;
     const acting = effectOf(area, rows, checks, presences, "enter");
@@ -43,11 +46,7 @@ export function zonesOf(
     for (const shape of shapes) {
       const block = shapeBlock(shape);
       const passing = (effect: typeof acting) =>
-        effect === null
-          ? NOTHING
-          : effect === "sometimes"
-            ? unread("An area on the way can move the player elsewhere.")
-            : cut(effect.behind, id);
+        effect === null ? NOTHING : effect === "sometimes" ? sometimes : cut(effect.behind, id);
       // Whoever is only sent away on leaving can be inside.
       const inside =
         acting === null || acting === "sometimes" ? null : { reason: acting.inside, by: id };

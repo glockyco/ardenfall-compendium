@@ -7,7 +7,13 @@ namespace ArdenfallCompendium.Reading;
 
 public sealed class SpellsReader : IReader<Spell>
 {
-    public IEnumerable<Spell> Read(ReadingRun run) =>
+    public IEnumerable<Spell> Read(ReadingRun run)
+    {
+        foreach (var row in Rows(run)) yield return row;
+        SpellActions.RequireKnown(run);
+    }
+
+    private static IEnumerable<Spell> Rows(ReadingRun run) =>
         AssetRows.Read<SpellData, Spell>(run, (spell, self) => new Spell
         {
             Id = self.Id,

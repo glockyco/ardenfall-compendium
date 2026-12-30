@@ -41,12 +41,12 @@ const WAITING: ReadonlySet<ConditionKind> = new Set([
 /**
  * How hard a way is. The first number that differs decides:
  *
- * 1. a proven way before an unconfirmed one
+ * 1. a known way before an unconfirmed one
  * 2. everything else before one that a player only gets to with the item itself
  * 3. everything else before killing someone who would leave the player alone
  * 4. a certain one before a chance, and chances by steps of a half, a quarter, a tenth and a hundredth, because a
  *    bought thing with a good chance is easier than a free one with next to none
- * 5. one that a player walks, jumps or swims to before one that takes a flight
+ * 5. one that a player surely walks to before one that takes a flight or a climb
  * 6. a legal one before theft, robbing people and opening the door of someone
  * 7. one without a fight
  * 8. one that needs nothing first, such as a key, a quest or an hour
@@ -70,7 +70,7 @@ function effortOf(
     has("itself") ? 1 : 0,
     has("kill") ? 1 : 0,
     STEPS.filter((step) => share < step).length,
-    has("way") ? 1 : 0,
+    has("way") || has("away") ? 1 : 0,
     has("theft") || isRobbery || conditions.some(isBreakIn) ? 1 : 0,
     kind === "creature" || isRobbery ? 1 : 0,
     conditions.some((condition) => WAITING.has(condition.kind)) ? 1 : 0,

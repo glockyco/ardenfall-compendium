@@ -1,6 +1,5 @@
 import type { CreatureDocument, Habitat, PlaceLink } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
-import { WAY_THERE } from "../../../../pipeline/src/reach/away.ts";
-import { faceOf, habitatsShown, isSure } from "./cast.server.ts";
+import { doubtOf, faceOf, habitatsShown, isSure } from "./cast.server.ts";
 import { namesFor } from "./castlists.server.ts";
 import { creatures, placeTitle } from "./documents.server.ts";
 import { onWorld } from "./insides.server.ts";
@@ -70,7 +69,7 @@ export function regionOf(address: string) {
     const from = Math.min(...homes.map(({ level }) => level.from));
     const to = Math.max(...homes.map(({ level }) => level.to));
     const look = figureOf("creature", faceOf("creature", creature.address));
-    const isDoubted = !homes.some(isSure);
+    const doubt = homes.some(isSure) ? undefined : doubtOf(homes[0]!.conditions);
     return [
       {
         id: `creature-${creature.address}`,
@@ -79,7 +78,7 @@ export function regionOf(address: string) {
         href: `/creatures/${creature.address}`,
         ...(look ? { look } : {}),
         // One that a player may never meet leads to where it is.
-        lines: isDoubted
+        lines: doubt
           ? [
               placesOf(
                 homes.map(({ place }) => place),
@@ -88,7 +87,7 @@ export function regionOf(address: string) {
             ]
           : [],
         value: `Level ${span(from, to)}`,
-        ...(isDoubted ? { unconfirmed: WAY_THERE } : {}),
+        ...(doubt ? { unconfirmed: doubt } : {}),
         spots: homes.flatMap(({ spots, place }) => onWorld(spots, place.address)),
         from,
       },

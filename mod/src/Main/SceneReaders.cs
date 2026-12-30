@@ -27,5 +27,20 @@ public static partial class PlacingComponents
 
 public static partial class UsableComponents
 {
-    static partial void AddOwn() => Read.Add(typeof(DestructableVines));
+    static partial void AddOwn()
+    {
+        Read.Add(typeof(DestructableVines));
+        LeftOut.Add(typeof(AlarmBell), "A gong that calls the people near it against their enemies. A player gets nothing from it.");
+    }
+}
+
+public static partial class ThingComponents
+{
+    static partial void AddOwn()
+    {
+        Names.Add(typeof(AlarmBell), "objectName");
+        Characters.Add(typeof(NPCRandomSpawner));
+        Characters.Add(typeof(RandomEncounterPoint));
+        Parts.Add(typeof(WaterVolumeChild));
+    }
 }

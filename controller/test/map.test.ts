@@ -8,7 +8,7 @@ import { PUBLIC_BUILDS } from "../../pipeline/src/snapshot/identity";
 import { captureMap, type MapCaptureOptions } from "../src/map/capture";
 import { chosenCells, parseMapPlan } from "../src/map/plan";
 import { toHostPath } from "../src/paths";
-import { deployedPlugin, FakeGame } from "./fake-game";
+import { deployedPlugin, FakeGame, FakeProcesses } from "./fake-game";
 
 const PLAN = {
   game: "demo",
@@ -91,6 +91,8 @@ describe("a capture", () => {
     more: Partial<MapCaptureOptions> = {},
   ): MapCaptureOptions => ({
     client,
+    maxMemory: 16_000,
+    processes: new FakeProcesses(client),
     url: "ws://127.0.0.1:1",
     outputBaseDir: folder,
     pluginsDir: plugin.pluginsDir,

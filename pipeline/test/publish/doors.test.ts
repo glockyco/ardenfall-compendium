@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import type { AreaShape, Door, Snapshot } from "../../../contract/generated/snapshot.ts";
 import { faction, floors, item, itemRef, quest, questObject } from "../snapshot/support.ts";
 import {
+  AS_IN_DEMO,
   action,
   at,
   container,
@@ -59,7 +60,7 @@ function corridor(own: Partial<Door>, members: Partial<Snapshot> = {}): Partial<
 }
 
 const waysTo = (address: string, members: Partial<Snapshot>) =>
-  sourcesOf(publish(members, "public"), address).map(texts);
+  sourcesOf(publish(members, AS_IN_DEMO), address).map(texts);
 
 const locked = { lock: lock({ keys: [itemRef("key")] }) };
 const byLock = "Behind a locked door. You need the Brass Key or a lockpick (Hard).";
@@ -76,7 +77,7 @@ const around = (own: Partial<Door> = {}): Partial<Snapshot> => ({
 describe("a thing behind a door", () => {
   test("names the lock and links the key, and one before the door asks for nothing", () => {
     const members = corridor(locked);
-    const [source] = sourcesOf(publish(members, "public"), "crown");
+    const [source] = sourcesOf(publish(members, AS_IN_DEMO), "crown");
     expect(source?.conditions.map(({ text }) => text)).toEqual([byLock]);
     expect(source?.conditions[0]?.items).toEqual([{ name: "Brass Key", address: "brass-key" }]);
     expect(waysTo("brass-key", members)).toEqual([[]]);
@@ -86,7 +87,7 @@ describe("a thing behind a door", () => {
 
   test("tells the crime of the door apart from a theft", () => {
     const own = { ...locked, owners: [ANN] };
-    const free = publish(corridor(own), "public");
+    const free = publish(corridor(own), AS_IN_DEMO);
     const [source] = sourcesOf(free, "crown");
     expect(source?.conditions.map(({ kind, text, short }) => [kind, text, short])).toEqual([
       ["locked", byCrime, "Behind a locked door (Hard)"],
@@ -162,7 +163,7 @@ describe("a thing behind a door", () => {
         ],
       });
       const placedItems = [placed("pick"), placed("key"), placed("crown", { position: at(80) })];
-      const published = publish({ ...members, placedItems }, "public");
+      const published = publish({ ...members, placedItems }, AS_IN_DEMO);
       const [source] = sourcesOf(published, "crown");
       return [source === undefined ? [] : texts(source), page(published, "crown").easiest?.text];
     };

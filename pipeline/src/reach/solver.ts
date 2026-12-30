@@ -1,4 +1,3 @@
-import type { Gap } from "./away.ts";
 import { type Cut, type Reach, reachable, unavailable, unconfirmed } from "./reach.ts";
 
 /** What has to hold. A fact goes by a key, such as `item brass-key`. */
@@ -21,14 +20,23 @@ export const cut = (reason: string, by: string | null): Need => ({
   cut: { reason, by },
 });
 
-/** Counts what we can't read as failed, or as passed. */
-export type Reading = "proven" | "possible";
+/**
+ * What counts as passed. `proven` takes only ground to which a way is known. `open` also takes ground that nothing
+ * known closes. `possible` takes that and every check that we can't read.
+ */
+export type Reading = "proven" | "open" | "possible";
+
+const ORDER = { proven: 0, open: 1, possible: 2 } as const satisfies Record<Reading, number>;
+
+/** Whether something that is known in one reading also holds in another one. */
+export const isIn = (known: Reading | undefined, reading: Reading): boolean =>
+  known !== undefined && ORDER[known] <= ORDER[reading];
 
 /** A fact that something outside of the rules decides, such as whether a player gets to a spot. */
 interface Given {
   readonly holds: (reading: Reading) => boolean;
   /** Why it isn't proven. */
-  readonly gap: () => Gap | string;
+  readonly gap: () => string;
   /** What stands in its way, or null when nothing known does. */
   readonly blockOf: () => Need | null;
 }
@@ -56,10 +64,13 @@ export class Solver {
   readonly #dependents = new Map<string, Rule[]>();
   readonly #given = new Map<string, Given>();
   readonly #known = new Map<string, Known>();
-  readonly #gaps = new Map<string, Gap | string | null>();
+  readonly #gaps = new Map<string, string | null>();
   #open: string[] = [];
   /** Null while facts are still being added. */
   #openings: Set<string> | null = null;
+
+  /** `sure` is the reading in which something is reachable. */
+  constructor(private readonly sure: Reading) {}
 
   /** Several rules for one fact are ways that are each enough. */
   rule(head: string, need: Need): void {
@@ -115,9 +126,9 @@ export class Solver {
     }
   }
 
-  /** The class of anything that can be said with facts, once both readings are done. */
+  /** The class of anything that can be said with facts, once all readings are done. */
   reach(need: Need): Reach {
-    if (this.holds(need, "proven"))
+    if (this.holds(need, this.sure))
       return reachable("A chain of facts leads to it from a new character.");
     if (this.holds(need, "possible")) return unconfirmed(this.#gapIn(need, Infinity) ?? NO_GAP);
     // What only needs itself has no cut of its own, and there could be a way that we don't know.
@@ -163,8 +174,7 @@ export class Solver {
   }
 
   #has(key: string, reading: Reading): boolean {
-    const known = this.#known.get(key);
-    return known !== undefined && (reading === "possible" || known.reading === "proven");
+    return isIn(this.#known.get(key)?.reading, reading);
   }
 
   #try({ head, need }: Rule, reading: Reading): void {
@@ -184,14 +194,14 @@ export class Solver {
   }
 
   /** The first thing on the way that isn't proven. It only looks at facts that came before. */
-  #gapIn(need: Need, before: number): Gap | string | null {
+  #gapIn(need: Need, before: number): string | null {
     switch (need.kind) {
       case "unread":
         return need.gap;
       case "cut":
         return null;
       case "all": {
-        const part = need.of.find((one) => !this.holds(one, "proven"));
+        const part = need.of.find((one) => !this.holds(one, this.sure));
         return part === undefined ? null : this.#gapIn(part, before);
       }
       case "any": {
@@ -206,12 +216,11 @@ export class Solver {
         if (known === undefined || known.order >= before) return null;
         const told = this.#gaps.get(need.key);
         if (told !== undefined) return told;
-        const gap =
-          known.reading === "proven"
-            ? null
-            : known.by === null
-              ? (this.#given.get(need.key)?.gap() ?? null)
-              : this.#gapIn(known.by, known.order);
+        const gap = isIn(known.reading, this.sure)
+          ? null
+          : known.by === null
+            ? (this.#given.get(need.key)?.gap() ?? null)
+            : this.#gapIn(known.by, known.order);
         this.#gaps.set(need.key, gap);
         return gap;
       }
@@ -241,7 +250,7 @@ export class Solver {
     return null;
   }
 
-  /** Whether something that nobody has cut could still make a need hold, once both readings are done. */
+  /** Whether something that nobody has cut could still make a need hold, once all readings are done. */
   #isOpen(need: Need): boolean {
     switch (need.kind) {
       case "fact":

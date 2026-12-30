@@ -10,6 +10,7 @@
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
+  import Pieces from "./Pieces.svelte";
   import PlaceMap from "./PlaceMap.svelte";
   import Rest from "./Rest.svelte";
   import { figureOf, viewOf } from "./photos.ts";
@@ -110,6 +111,7 @@
 
 {#snippet above()}
   <Opening pieces={data.isListed ? [] : data.opening} unconfirmed={data.unconfirmed}>
+    {#each data.closed as pieces (pieces)}<p><Pieces {pieces} /></p>{/each}
     {#if data.faction}
       <p><a href={data.faction.href}>Your reputation in {data.faction.name}</a></p>
     {/if}
@@ -130,7 +132,10 @@
 
 <Page
   {parts}
-  above={(data.opening.length > 0 && !data.isListed) || data.unconfirmed || data.faction
+  above={(data.opening.length > 0 && !data.isListed) ||
+  data.unconfirmed ||
+  data.closed.length > 0 ||
+  data.faction
     ? above
     : undefined}
   map={hasMap ? placeMap : undefined}

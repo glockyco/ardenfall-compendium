@@ -24,7 +24,7 @@ public sealed partial class SwitchReader
         {
             run.LeftOut(WithoutServer.Of(swapper), owner, "AnalyticConfigSceneSwapper.defaultValue");
             return Row(
-                cell, swapper, owner, placed,
+                run, cell, swapper, owner, placed,
                 new Component?[] { ServerOn.Of(swapper) }, new Component?[] { ServerOff.Of(swapper) }) is { } row
                 ? row with
                 {

@@ -300,7 +300,7 @@ describe("the first sentence of an item", () => {
       build: { productName, gameVersion, gameAssemblySha256 },
       fingerprint: playFingerprint(loaded, "placedItem", thing, front),
     };
-    const published = publishItems(loaded, "protected", fitPlays(loaded, [record]));
+    const published = publishItems(loaded, fitPlays(loaded, [record]));
     expect(page(published, "tin-cup").easiest?.text).toBe(
       "You can find it in Westford behind a locked door, but taking it is theft. You need the Brass Key or a lockpick (Hard).",
     );

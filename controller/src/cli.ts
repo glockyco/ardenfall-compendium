@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import type { PhaseEvent } from "./control-types";
-import { exportSnapshot, type SessionOptions } from "./export-orchestrator";
+import { exportSnapshot } from "./export-orchestrator";
 import { captureMap } from "./map/capture";
 import { chosenCells, parseMapPlan } from "./map/plan";
 import { subjectsOf } from "./photos/from-snapshot";
@@ -15,18 +15,23 @@ import { parseSame } from "./photos/clips";
 import { parseChosen, placePictures } from "./photos/place";
 import { candidates, chosen, parseShotList } from "./photos/shot-list";
 import { SdkControllerClient } from "./sdk-control-client";
+import type { SessionOptions } from "./session";
+import { Stopped } from "./session-end";
+
+/** An export needs about a third of this, and a day of pictures less than all of it. */
+const MAX_MEMORY_GB = 16;
 
 const USAGE = `Usage:
-  controller export  --url <ws-url> --output <dir> --plugins <dir> [--resume | --discard-unfinished] [--no-quit]
+  controller export  --url <ws-url> --output <dir> --plugins <dir> [--resume | --discard-unfinished] [--no-quit] [--max-memory <GB>]
                      [--try-cell <scene> --near=<x,y,z>]
   controller capture --url <ws-url> --output <dir> --plugins <dir> --plan <file> [--only=<x.y,x.y>]
-                     [--into <folder name>] [--stop-above <GB>] [--no-quit]
+                     [--into <folder name>] [--stop-above <GB>] [--no-quit] [--max-memory <GB>]
   controller photos  --url <ws-url> --output <dir> --plugins <dir> --list <file> (--take | --scout)
-                     [--only <name,name>] [--into <folder name>] [--stop-above <GB>] [--no-quit]
+                     [--only <name,name>] [--into <folder name>] [--stop-above <GB>] [--no-quit] [--max-memory <GB>]
   controller models  --url <ws-url> --output <dir> --plugins <dir> --snapshot <dir> --plays <dir>
-                     (--public | --protected) [--only <name,name>] [--kind <person,character,item>]
-                     [--into <folder name>] [--stop-above <GB>] [--no-quit]
-  controller shots   --snapshot <dir> --plays <dir> (--public | --protected) --look <look.json> --to <list.json>
+                     [--only <name,name>] [--kind <person,character,item>]
+                     [--into <folder name>] [--stop-above <GB>] [--no-quit] [--max-memory <GB>]
+  controller shots   --snapshot <dir> --plays <dir> --look <look.json> --to <list.json>
   controller place   (--public | --protected) [--models <run folder>]... [--photos <run folder>]...
                      [--chosen <chosen.json>] [--clips <folder>]... [--same <same.json>] --to <documents>/photos
   controller pick    --from <run folder> --to <dir> <name>...
@@ -43,7 +48,9 @@ place puts pictures where the site looks for them, as large as their budget allo
 chosen.json says for the others which shot stands where, such as "places/bisawa/scene": "bisawa". A folder of clips
 holds a still and a clip of each filmed spell. same.json names the spells whose clips may also stand for the other
 build, because they look the same there.
-pick copies pictures of a public build for the site and refuses all others.`;
+pick copies pictures of a public build for the site and refuses all others.
+A command that talks to the game closes it at the end, also after Ctrl+C. --no-quit leaves it running. Above
+--max-memory, ${MAX_MEMORY_GB} GB unless you name another number, the game is closed at once.`;
 
 async function main(argv: string[]): Promise<void> {
   const [command, ...args] = argv;
@@ -231,27 +238,20 @@ const SESSION_FLAGS = {
   output: { type: "string" },
   plugins: { type: "string" },
   "no-quit": { type: "boolean", default: false },
+  "max-memory": { type: "string", default: String(MAX_MEMORY_GB) },
 } as const;
 
 const SNAPSHOT_FLAGS = {
   snapshot: { type: "string" },
   plays: { type: "string" },
-  public: { type: "boolean", default: false },
-  protected: { type: "boolean", default: false },
 } as const;
 
-/** The snapshot, the plays and who may read the pages. */
+/** The snapshot and the plays. */
 function snapshotOf(values: {
   snapshot?: string | undefined;
   plays?: string | undefined;
-  public: boolean;
-  protected: boolean;
-}): [string, string, "public" | "protected"] {
-  return [
-    required(values.snapshot, "--snapshot"),
-    required(values.plays, "--plays"),
-    audienceOf(values),
-  ];
+}): [string, string] {
+  return [required(values.snapshot, "--snapshot"), required(values.plays, "--plays")];
 }
 
 function audienceOf(values: { public: boolean; protected: boolean }): "public" | "protected" {
@@ -264,6 +264,7 @@ interface SessionFlags {
   output?: string | undefined;
   plugins?: string | undefined;
   "no-quit": boolean;
+  "max-memory": string;
 }
 
 async function withSession(
@@ -273,6 +274,10 @@ async function withSession(
   const url = required(flags.url, "--url");
   const log = (event: PhaseEvent) => process.stdout.write(`${JSON.stringify(event)}\n`);
   const client = new SdkControllerClient(url);
+  // The first signal closes the game before the controller ends. A second one ends the controller at once.
+  const stop = new AbortController();
+  for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"] as const)
+    process.once(signal, () => stop.abort(new Stopped(signal)));
   try {
     const result = await run({
       client,
@@ -281,6 +286,8 @@ async function withSession(
       outputBaseDir: required(flags.output, "--output"),
       pluginsDir: required(flags.plugins, "--plugins"),
       noQuit: flags["no-quit"],
+      maxMemory: 1024 * number(flags["max-memory"], "--max-memory"),
+      stop: stop.signal,
     });
     log({ phase: "done", status: "completed", ...result });
   } finally {

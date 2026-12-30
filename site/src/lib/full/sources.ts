@@ -294,7 +294,7 @@ export function told(condition: Condition): string {
     kind === "needs"
   )
     return text;
-  if (/^(?:take|kill|given|bounty|appears)$/.test(kind)) return text;
+  if (/^(?:take|kill|given|bounty|appears|away)$/.test(kind)) return text;
   return short;
 }
 

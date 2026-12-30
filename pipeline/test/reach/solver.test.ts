@@ -3,7 +3,7 @@ import { any, cut, fact, NOTHING, Solver, unread, type Need } from "../../src/re
 
 /** What becomes of the first fact when the rest are its rules and those of others. */
 const reachOf = (head: string, rules: readonly (readonly [string, Need])[]) => {
-  const solver = new Solver();
+  const solver = new Solver("proven");
   for (const [key, need] of rules) solver.rule(key, need);
   solver.begin("proven");
   solver.begin("possible");
@@ -27,7 +27,7 @@ describe("what a cut rules out", () => {
   });
 
   test("a need for either of two things stays open while one of them could be", () => {
-    const solver = new Solver();
+    const solver = new Solver("proven");
     solver.rule("in", sealed);
     solver.given("key", { holds: () => false, gap: () => "Nobody found it.", blockOf: () => null });
     solver.begin("proven");

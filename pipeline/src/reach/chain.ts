@@ -329,11 +329,13 @@ export class Chain {
         readonly presentAtStart: boolean;
       }[],
     ): void => {
-      for (const row of rows)
-        solver.rule(
-          rowKey(kind, row.id),
-          all(this.spot(row.position), this.presences.of(kind, row).need),
-        );
+      for (const row of rows) {
+        const presence = this.presences.of(kind, row).need;
+        const spot = this.spot(row.position);
+        // What isn't there tells more than where it would be. The Demo's site says it the other way round.
+        const need = this.loaded.rules.onlyProven ? all(spot, presence) : all(presence, spot);
+        solver.rule(rowKey(kind, row.id), need);
+      }
     };
     add("placedItem", snapshot.placedItems);
     add("plant", snapshot.plants);

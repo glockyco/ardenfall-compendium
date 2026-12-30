@@ -18,7 +18,7 @@ import { publishPlaces } from "../../src/publish/places.ts";
 import { publishQuests, type QuestSearch } from "../../src/publish/quest-pages.ts";
 import { LIMITS } from "../../src/publish/quest-ways.ts";
 import { NO_PLAYS } from "../../src/reach/plays.ts";
-import type { Audience } from "../../src/reach/reach.ts";
+import type { GameRules } from "../../src/rules/game.ts";
 import { refusals } from "../../src/publish/refusals.ts";
 import { publishSite } from "../../src/publish/site.ts";
 import { QuestRules, QuestRun } from "../../src/rules/quest-run.ts";
@@ -32,7 +32,20 @@ import {
   questObject,
   snapshotOf,
 } from "../snapshot/support.ts";
-import { action, at, COIN, part, person, placed, PLAYER, reply, talk, WORLD } from "./support.ts";
+import {
+  AS_IN_DEMO,
+  ruled,
+  action,
+  at,
+  COIN,
+  part,
+  person,
+  placed,
+  PLAYER,
+  reply,
+  talk,
+  WORLD,
+} from "./support.ts";
 
 // The quests of Westford: Old Ada has lost her goose, and Bram the miller may have it.
 
@@ -202,12 +215,11 @@ function goose(members: Partial<Quest> = {}, extra: Partial<Snapshot> = {}): Par
 
 function documents(
   members: Partial<Snapshot>,
-  audience: Audience = "protected",
+  rules: Partial<GameRules> = {},
   search: Partial<QuestSearch> = {},
 ) {
   const items = publishItems(
-    indexSnapshot(snapshotOf({ ...WORLD, ...members })),
-    audience,
+    ruled(indexSnapshot(snapshotOf({ ...WORLD, ...members })), rules),
     NO_PLAYS,
   );
   return publishQuests(items, publishPlaces(items), search);
@@ -234,29 +246,6 @@ describe("a short quest", () => {
       ["Old Ada", "talk"],
     ]);
     expect(second?.place?.name).toBe("Westford");
-  });
-
-  test("how high something lies stands at the step that gets it, not where a player shows it", () => {
-    const high = { ...at(-30, 0), y: 30 };
-    const hasIt = check({ kind: "item", who: PLAYER, subjects: [itemRef("feather")] });
-    const members = {
-      placedItems: [placed("feather", { position: high })],
-      dialogues: [
-        conversation("with ada", [
-          { text: "I'll look for her.", when: isStarted("unstarted"), does: [setState("started")] },
-          {
-            text: "I found this feather.",
-            when: check({ kind: "all", checks: [inPhase(2), hasIt] }),
-            does: [doTask(2, 0)],
-          },
-        ]),
-      ],
-    };
-    const { steps } = page(goose({}, members));
-    expect(steps.map(({ unconfirmed }) => unconfirmed)).toEqual([
-      "About 30 m above the ground.",
-      null,
-    ]);
   });
 
   test("a stage ends with tasks that the journal never shows", () => {
@@ -1598,17 +1587,16 @@ describe("another quest", () => {
 });
 
 describe("the whole site", () => {
-  const site = () =>
-    publishSite(indexSnapshot(snapshotOf({ ...WORLD, ...goose() })), "protected", NO_PLAYS);
+  const site = () => publishSite(indexSnapshot(snapshotOf({ ...WORLD, ...goose() })), NO_PLAYS);
 
   test("a quest page holds nothing that must not be there", () => {
-    expect(refusals(site(), "protected")).toEqual([]);
+    expect(refusals(site())).toEqual([]);
   });
 
   test("a quest whose ways nobody knows for sure stops the publication by its name", () => {
     const published = site();
     const cut = new Map([["The Lost Goose", ["more than 9 states"]]]);
-    const problems = refusals({ ...published, quests: { ...published.quests, cut } }, "protected");
+    const problems = refusals({ ...published, quests: { ...published.quests, cut } });
     expect(problems.join()).toContain("The Lost Goose");
   });
 });
@@ -1622,8 +1610,8 @@ describe("what isn't certain", () => {
 
   test("a quest whose giver nobody is known to reach is marked, and the public site leaves it out", () => {
     expect(page(far()).unconfirmed).not.toBeNull();
-    expect(documents(far(), "public").documents).toEqual([]);
-    expect(documents(goose(), "public").documents).toHaveLength(1);
+    expect(documents(far(), AS_IN_DEMO).documents).toEqual([]);
+    expect(documents(goose(), AS_IN_DEMO).documents).toHaveLength(1);
   });
 
   test("a rule that nobody has read stops the quest by the name of the rule", () => {
@@ -1648,7 +1636,7 @@ describe("what isn't certain", () => {
       { ...LIMITS, talk: 0 },
       { ...LIMITS, kept: 1 },
     ]) {
-      const { documents: found, cut } = documents(goose(), "protected", { limits });
+      const { documents: found, cut } = documents(goose(), {}, { limits });
       expect(found).toEqual([]);
       expect([...cut.keys()]).toEqual(["The Lost Goose"]);
     }
@@ -1998,10 +1986,14 @@ describe("states that a search takes for one", () => {
     [false, true].map((keepsAll) => {
       // Far more than these quests need, and little enough for the memory.
       const limits = { talk: 3000, step: 3000, end: 3000, quest: 3000, kept: 10_000 };
-      const { documents: found, cut } = documents(world(dialogues, quests, members), "protected", {
-        keepsAll,
-        limits,
-      });
+      const { documents: found, cut } = documents(
+        world(dialogues, quests, members),
+        {},
+        {
+          keepsAll,
+          limits,
+        },
+      );
       // Some of the random quests can only be lost, which both searches have to find.
       const isLost = (why: readonly string[]) => why.every((one) => one.startsWith("no known way"));
       expect([...cut].filter(([, why]) => !isLost(why))).toEqual([]);

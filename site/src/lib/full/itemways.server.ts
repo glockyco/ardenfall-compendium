@@ -312,6 +312,7 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
   const names = and(kinds.length > EACH ? [...kinds.slice(0, 2), "more"] : kinds);
   const { place } = best;
   const doubt = best.conditions.find(({ kind }) => kind === "unconfirmed");
+  const height = best.conditions.find(({ kind }) => kind === "away");
   const what = holdersOf(holdersAt(open.find((source) => placeKey(source) === placeKey(best))!, sources)); // prettier-ignore
   const alike = places.filter((source) => told(source) === value).length - 1;
   const less = places.length - 1 - alike;
@@ -340,7 +341,7 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
         ...(place ? [{ text: spotName(place.name), href: placePath(place) }] : []),
         { text: after },
       ],
-      ...(doubt && !said.has(doubt.text) ? [toldOf(doubt, false)] : []),
+      ...[doubt, height].flatMap((one) => (one && !said.has(one.text) ? [toldOf(one, false)] : [])),
     ],
     ...(honest.length === 0 ? { isTheft: true } : {}),
     kind: "containers",

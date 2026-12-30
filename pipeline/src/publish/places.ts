@@ -33,6 +33,7 @@ import type {
   Way,
 } from "./document.ts";
 import { doubtIn, marksIn, together } from "./gate.ts";
+import { sharedConditions, sharedKey } from "./hints.ts";
 import { merchantsOf } from "./merchants.ts";
 import type { PublishedItems } from "./items.ts";
 import { eitherOf, needCondition } from "./asks.ts";
@@ -500,7 +501,7 @@ class PlacePublisher {
         sells: [...kinds]
           .sort(([a, x], [b, y]) => y - x || a.localeCompare(b, "en"))
           .map(([kind]) => kind),
-        conditions: first.conditions,
+        conditions: sharedConditions(same.map(({ conditions }) => conditions)),
       };
       this.#of(place.address).shops.push(row);
     }
@@ -631,7 +632,7 @@ class PlacePublisher {
       where: this.#where(place),
       count: same.length,
       spots: this.#spots(same),
-      conditions: first.conditions,
+      conditions: sharedConditions(same.map(({ conditions }) => conditions)),
     };
   }
 
@@ -643,7 +644,7 @@ class PlacePublisher {
     const groups = new Map<string, [PlaceLink, T[]]>();
     for (const one of all) {
       const place = this.#link(one.position);
-      const key = JSON.stringify([place, keyOf(one)]);
+      const key = sharedKey([place, keyOf(one)]);
       const known = groups.get(key);
       if (known === undefined) groups.set(key, [place, [one]]);
       else known[1].push(one);
@@ -703,7 +704,7 @@ function reasonOf(reach: Reach): string {
       throw new Error(`No page shows something that a player can reach. ${proof}`);
     },
     unavailable: (cut) => `cut off. ${cut.reason}`,
-    unconfirmed: ({ text }) => `unconfirmed. ${text}`,
+    unconfirmed: (gap) => `unconfirmed. ${gap}`,
   });
 }
 

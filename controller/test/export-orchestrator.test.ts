@@ -4,7 +4,8 @@ import { mkdir, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { exportSnapshot, type ExportOptions } from "../src/export-orchestrator";
-import { deployedPlugin, Disk, FakeGame } from "./fake-game";
+import { ConnectionLost, Stopped } from "../src/session-end";
+import { deployedPlugin, Disk, FakeGame, FakeProcesses } from "./fake-game";
 
 const PLUGIN = await deployedPlugin();
 const READS_AND_WALK = [
@@ -24,6 +25,9 @@ const READS_AND_WALK = [
 
 function options(game: FakeGame, changes: Partial<ExportOptions> = {}): ExportOptions {
   return {
+    maxMemory: 16_000,
+    measure: async () => ({ total: 5_000, peak: 5_000, largest: {} }),
+    processes: new FakeProcesses(game),
     client: game,
     url: "ws://127.0.0.1:18590",
     listHotReplProcesses: async () => [{ pid: 101, name: "ardenfall" }],
@@ -207,6 +211,61 @@ describe("exportSnapshot", () => {
     });
   });
 
+  describe("when something ends it from outside", () => {
+    const large = { total: 36_000, peak: 36_000, largest: { IOSurface: 30_000 } };
+    /** A walk that goes on until the export gives up. */
+    function walking(): FakeGame {
+      const running = game();
+      let rows = 0;
+      running.hanging.set("export.walk", () => ({ rows: ++rows }));
+      return running;
+    }
+    async function goesOn(disk: Disk): Promise<void> {
+      const next = game(disk);
+      await exportSnapshot(options(next, { unfinished: "resume" }));
+      expect(next.steps).not.toContain("export.read items");
+      expect(next.disk.published).toHaveLength(1);
+    }
+
+    it("closes a game that needs too much memory, also with --no-quit, and keeps the finished steps", async () => {
+      const running = game();
+      const processes = new FakeProcesses(running);
+      const failed = exportSnapshot(
+        options(running, { processes, noQuit: true, measure: async () => large }),
+      );
+      await expect(failed).rejects.toThrow(/needs 36000 MB, and the limit is 16000 MB.*--resume/);
+      expect(running.steps).not.toContain("export.discard");
+      expect(running.steps.at(-1)).toBe("game.quit");
+      expect(await processes.running()).toEqual([]);
+      expect(running.disk.unfinished).not.toBeNull();
+    });
+
+    it("closes the game after a stop signal and keeps the finished steps", async () => {
+      const running = walking();
+      const processes = new FakeProcesses(running);
+      const stop = new AbortController();
+      const failed = exportSnapshot(options(running, { processes, stop: stop.signal }));
+      setTimeout(() => stop.abort(new Stopped("SIGINT")), 20);
+      await expect(failed).rejects.toThrow("Stopped by SIGINT");
+      expect(await processes.running()).toEqual([]);
+      await goesOn(running.disk);
+    });
+
+    it("ends the processes of a game that no longer answers", async () => {
+      const running = game();
+      const processes = new FakeProcesses(running);
+      running.failures.set("export.walk", new ConnectionLost(new Error("The socket closed.")));
+      await expect(exportSnapshot(options(running, { processes }))).rejects.toThrow(
+        /connection to the game is lost.*--resume/,
+      );
+      // Nobody asks a game that is gone, and nothing discards what it has finished.
+      expect(running.steps).not.toContain("export.discard");
+      expect(running.steps).not.toContain("game.quit");
+      expect(processes.killed).toEqual([FakeProcesses.PID]);
+      await goesOn(running.disk);
+    });
+  });
+
   describe("time limits", () => {
     it("cancels a step that stops moving and waits until it let go", async () => {
       const running = game();
@@ -317,6 +376,12 @@ describe("what has to answer", () => {
     const running = game();
     running.touched = true;
     expect(await refused(running)).toBe("untouchedWorld failed");
+  });
+
+  it("names the other mods at once instead of waiting for the menu", async () => {
+    const running = game();
+    running.otherMods = "Other mods are active: someone.cheats.";
+    expect(await refused(running)).toBe("Other mods are active: someone.cheats.");
   });
 });
 

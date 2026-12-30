@@ -278,7 +278,8 @@ class QuestPublisher {
     const isOpen = steps.some(({ choice }) =>
       choice?.options.some((option) => option.ways.some((way) => way.unconfirmed !== null)),
     );
-    if ((doubt !== null || isOpen) && this.#facts.isPublic) return "with a step that isn't proven";
+    if ((doubt !== null || isOpen) && this.#facts.onlyProven)
+      return "with a step that isn't proven";
     const starts = this.#facts.givers(name);
     const [first] = starts;
     if (first === undefined) return "without a known place to start";

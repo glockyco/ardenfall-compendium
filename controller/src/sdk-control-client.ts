@@ -16,6 +16,7 @@ import type {
   JobPollResult,
 } from "./control-types";
 import { ControlCommandError, CONTROLLER_TIMEOUTS } from "./control-types";
+import { ConnectionLost } from "./session-end";
 
 type ConnectSession = (options: ConnectOptions) => Promise<Session>;
 
@@ -42,7 +43,8 @@ export class SdkControllerClient implements ControllerClient {
         );
         return;
       } catch (error) {
-        if (Date.now() >= deadline) throw wrapError(error);
+        // Nothing was connected yet that could be lost.
+        if (Date.now() >= deadline) throw error;
         if (retryIntervalMs > 0) await Bun.sleep(retryIntervalMs);
       }
     }
@@ -182,8 +184,17 @@ export class OperationTimeoutError extends Error {
   }
 }
 
+/** What HotRepl's client says once the game or its place in the session is gone. */
+const LOST = new Set(["webSocketNotOpen", "sessionEvicted"]);
+
+/** Tells a refusal of the game from a game that no longer answers. */
 function wrapError(error: unknown): unknown {
-  if (!(error instanceof HotReplError)) return error;
+  // The client has no class for a socket that closes under a request.
+  if (!(error instanceof HotReplError))
+    return error instanceof Error && error.message.startsWith("HotRepl WebSocket")
+      ? new ConnectionLost(error)
+      : error;
+  if (LOST.has(error.code)) return new ConnectionLost(error);
   return new ControlCommandError({
     kind: error.kind,
     code: error.code,

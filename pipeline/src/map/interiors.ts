@@ -30,9 +30,9 @@ const STEPS = { sizes: [0.5, 1, 2, 3, 5], most: 20 };
 export interface InteriorMap {
   /** Of the page of the interior. */
   readonly address: string;
-  /** The ground that a player gets to for certain. Null when there is none. */
+  /** The ground that a player gets to. Null when there is none. */
   readonly sure: Drawing | null;
-  /** The same with the ground to which no way is known, in stripes. Null when there is none. */
+  /** The same with the ground that is unconfirmed, in stripes. Null when there is none. */
   readonly all: Drawing | null;
 }
 
@@ -72,13 +72,12 @@ export async function publishInteriors(
   loaded: LoadedSnapshot,
   evidence: Pick<Evidence, "area">,
   documents: Documents,
-  isPublic: boolean,
   output: string,
 ): Promise<InteriorMap[]> {
   await rm(output, { recursive: true, force: true });
   await mkdir(output, { recursive: true });
   const maps: InteriorMap[] = [];
-  for (const { address, pieces, spots } of groundsOf(loaded, evidence, documents, isPublic))
+  for (const { address, pieces, spots } of groundsOf(loaded, evidence, documents))
     maps.push(await writeInterior(address, pieces, spots, output));
   await writeFile(`${output}.json`, `${JSON.stringify(maps, null, 2)}\n`);
   return maps;
@@ -91,10 +90,9 @@ interface Documents {
 
 /** The ground of each interior that has a spot in the documents and ground below it, with its spots. */
 function groundsOf(
-  { snapshot }: LoadedSnapshot,
+  { snapshot, rules }: LoadedSnapshot,
   { area }: Pick<Evidence, "area">,
   documents: Documents,
-  isPublic: boolean,
 ): { address: string; pieces: Piece[]; spots: readonly Spot[] }[] {
   const grounds: { address: string; pieces: Piece[]; spots: readonly Spot[] }[] = [];
   const inside = snapshot.maps.find(({ doorName }) => doorName === null);
@@ -109,9 +107,9 @@ function groundsOf(
         ...new Set(own.map(cellOf).flatMap((cell) => proven.get(cell) ?? [])),
       ].map((points) => ({ points, isSure: true }));
       // Ground without a known way to it shows where something stands on it. The rest can be a roof.
-      if (!isPublic)
-        for (const part of area.groundUnder(inside.id, own))
-          if (!isPlane(part)) pieces.push(...part.map((points) => ({ points, isSure: false })));
+      for (const { pieces: part, isSure } of area.groundUnder(inside.id, own))
+        if ((isSure || !rules.onlyProven) && !isPlane(part))
+          pieces.push(...part.map((points) => ({ points, isSure })));
       if (pieces.length > 0) grounds.push({ address, pieces, spots: own });
     }
   }

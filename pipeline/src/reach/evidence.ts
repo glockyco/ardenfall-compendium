@@ -1,16 +1,16 @@
 import type { Cell, Door, Place, Position } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { canBeClosed, zonesOf } from "./areas.ts";
-import { WAY_THERE } from "./away.ts";
+import { type Hint, WAY_THERE } from "./away.ts";
 import { Chain } from "./chain.ts";
 import { Checks } from "./checks.ts";
 import { itemKey, personKey, recipeKey, rowKey, type SceneKind, shopKey, spotKey } from "./keys.ts";
-import { PlayableArea, Region } from "./playable.ts";
+import { type Passage, PlayableArea, Region } from "./playable.ts";
 import type { Plays, WayThere } from "./plays.ts";
 import type { Presence } from "./presence.ts";
 import { allOf, type Reach, reachable } from "./reach.ts";
 import { type Block, boxBlock, type Point, uprightBlock } from "./shapes.ts";
-import { all, any, fact, type Need, NOTHING, type Reading, Solver, unread } from "./solver.ts";
+import { all, any, cut, fact, type Need, NOTHING, type Reading, Solver, unread } from "./solver.ts";
 
 /** Someone goes through a door here and arrives there. */
 export interface Crossing {
@@ -35,8 +35,7 @@ const BESIDE = { aside: 1.5, up: 0.5 };
  * What the export proves about where a player gets and what they can have. It is computed once for a build.
  *
  * The ground and the chain feed each other: a door opens ground, and the ground gives a key. So both grow in
- * turn until neither finds anything new, first in the reading in which only what is proven counts, and then
- * in the one in which everything counts that we can't read.
+ * turn until neither finds anything new, once in each `Reading`. In the full game, a player gets to all open ground.
  */
 export class Evidence {
   readonly checks: Checks;
@@ -47,7 +46,7 @@ export class Evidence {
   readonly #played = new Map<Position, Door>();
   /** The way that a record tells for its own spot. Null when a record says that a player just walks there. */
   readonly #told = new Map<Position, WayThere | null>();
-  readonly #solver = new Solver();
+  readonly #solver: Solver;
   /** What still holds without any move of a person, and without the moves to each spot. */
   readonly #whileKept = new Map<string, (need: Need) => boolean>();
   readonly #withoutMoves = new Map<
@@ -67,7 +66,9 @@ export class Evidence {
     { fitting }: Pick<Plays, "fitting">,
   ) {
     const { snapshot } = loaded;
-    const solver = this.#solver;
+    const isOpen = !loaded.rules.onlyProven;
+    const solver = new Solver(isOpen ? "open" : "proven");
+    this.#solver = solver;
     this.checks = new Checks(loaded);
     const outside = snapshot.maps.find(({ doorName }) => doorName !== null)?.id ?? "";
     const near = (key: string, mapId: string, blocks: readonly Block[]): Need => {
@@ -97,8 +98,10 @@ export class Evidence {
     const passages = this.#passages();
     const { presences } = this.chain;
     this.area = new PlayableArea(loaded, (need) => solver.cutOf(need), {
+      isOpen,
       passages: [
         ...passages,
+        ...this.#lost(),
         ...this.chain.landings.map(({ to, need }) => ({
           from: null,
           to,
@@ -116,16 +119,15 @@ export class Evidence {
         })),
       ],
       zones: zonesOf(loaded, this.checks, presences, (door) => this.chain.lockOf(door)),
-      walls: snapshot.barriers.flatMap((barrier) =>
-        barrier.presentAtStart && presences.of("barrier", barrier).isLasting
-          ? [
-              {
-                id: barrier.id,
-                mapId: barrier.position.map.id,
-                block: boxBlock(barrier.position, barrier),
-              },
-            ]
-          : [],
+      walls: Map.groupBy(
+        snapshot.barriers
+          .filter((row) => row.presentAtStart && presences.of("barrier", row).isLasting)
+          .map((row) => ({
+            mapId: row.position.map.id,
+            block: boxBlock(row.position, row),
+            closes: cut("It lies behind an invisible wall.", row.id),
+          })),
+        ({ mapId }) => mapId,
       ),
     });
     // The spot behind a door needs no ground of its own, because the door puts a player right there. A room without
@@ -234,6 +236,11 @@ export class Evidence {
     return reach;
   }
 
+  /** How high or how far from the next path a spot lies, where that helps to find it. */
+  hintOf(position: Position): Hint | null {
+    return this.#told.has(position) ? null : this.area.hintOf(position);
+  }
+
   /** What a page says about the only way to a spot, or null where a player walks, jumps or swims. */
   wayThereOf(position: Position): WayThere | null {
     // Ground at the foot of a wall can count as that of a chest high on it. Whoever was there knows better.
@@ -246,7 +253,7 @@ export class Evidence {
   doorsBefore(position: Position): readonly Door[] {
     const played = this.#played.get(position);
     if (played !== undefined) return [played];
-    return this.area.doorsBefore(position, (need) => this.#solver.holds(need, "proven"));
+    return this.area.doorsBefore(position, (need) => this.#solver.holds(need, this.area.sure));
   }
 
   presenceOf(
@@ -361,6 +368,10 @@ export class Evidence {
     };
     solver.begin("proven");
     settle("proven");
+    if (this.area.sure === "open") {
+      solver.begin("open");
+      settle("open");
+    }
     solver.begin("possible");
     settle("possible");
     // What is on ground of its own doesn't depend on what else a player has, so finding it once is enough.
@@ -369,6 +380,16 @@ export class Evidence {
     solver.ask("possible");
     settle("possible");
     this.area.mark((need) => solver.holds(need, "possible"));
+  }
+
+  /** The ways out of a part of the world that the build leaves out. Its doors are gone with it. */
+  #lost(): Passage[] {
+    const { portal, cell } = this.loaded.rows;
+    return this.loaded.snapshot.portals.flatMap(({ position: from, leadsTo }) => {
+      const to = portal.get(leadsTo?.id ?? "")?.position;
+      if (to === undefined || cell.get(from.cell?.id ?? "")?.inBuild !== false) return [];
+      return [{ from, to, need: NOTHING, door: null, isMove: false }];
+    });
   }
 
   /** A portal without a door is only a place to arrive at. */

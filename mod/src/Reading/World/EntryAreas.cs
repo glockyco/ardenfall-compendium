@@ -41,7 +41,8 @@ public static partial class EntryComponents
 
     static EntryComponents() => AddOwn();
 
-    private const string OwnRow = "Has a row of its own.";
+    /// <summary>Not a reason to leave a class out. Another reader reads it.</summary>
+    public const string OwnRow = "Has a row of its own.";
     private const string Surroundings = "Changes only what the player sees and hears.";
     private const string Interaction = "Acts when the player uses it, not on entry.";
     private const string Fight = "Belongs to an enemy, which fights whoever comes near.";
@@ -94,15 +95,6 @@ internal sealed partial class EntryAreaReading
 {
     private static readonly HiddenField<SpawningWhirlpool, float> WhirlpoolRadius = new("detectRadius");
     private static readonly HiddenField<DistanceTrigger, float> Distance = new("distance");
-    private static readonly HiddenField<AddStatusEffectToPlayer, List<LeveledStatusEffect>> Added = new("statusEffectsToApply");
-
-    /// <summary>Targets of an event that change only what the player sees and hears.</summary>
-    private static readonly HashSet<Type> Shows = new()
-    {
-        typeof(VFXTrigger), typeof(ArdenAudioPlayer), typeof(PlayAnimation), typeof(ParticleSystem),
-        // `SwitchReader` looks at the rows below the object.
-        typeof(GameObject),
-    };
 
     private readonly ReadingRun _run;
     private readonly CellScene _cell;
@@ -254,7 +246,7 @@ internal sealed partial class EntryAreaReading
         while (pending.Count > 0)
         {
             var call = pending.Dequeue();
-            if (Shows.Contains(call.Target.GetType())) continue;
+            if (EventTargets.OnlyShows(call.Target)) continue;
             switch (call.Target)
             {
                 case DelayTrigger delay when call.Method == nameof(DelayTrigger.Trigger):
@@ -269,7 +261,7 @@ internal sealed partial class EntryAreaReading
                     {
                         On = on,
                         Subjects = Effects(
-                            Added.Of(adder).Select(effect => effect.StatusEffect), owner, "AddStatusEffectToPlayer.statusEffectsToApply"),
+                            EventTargets.Given(adder).Select(effect => effect.StatusEffect), owner, "AddStatusEffectToPlayer.statusEffectsToApply"),
                     };
                     break;
                 default:

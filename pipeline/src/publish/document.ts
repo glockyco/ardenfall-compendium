@@ -272,6 +272,7 @@ export type Condition =
   | AppearCondition
   | SkillCondition
   | LearnCondition
+  | AwayCondition
   | UnconfirmedCondition
   | PlainCondition;
 
@@ -416,14 +417,18 @@ export interface PlainCondition extends Told {
     | "display";
 }
 
-/** We don't know whether a player gets that far. The text says why. The public site has none of these. */
+/** How high or how far from the next path something lies, such as `About 9 m above the ground.`. */
+export interface AwayCondition extends Told {
+  readonly kind: "away";
+  readonly is: "above" | "below" | "beside";
+  /** In metres. Both are the same for a single thing. */
+  readonly from: number;
+  readonly to: number;
+}
+
+/** Something speaks against it that a player can have it. The text says what. The site of the Demo has none of these. */
 export interface UnconfirmedCondition extends Told {
   readonly kind: "unconfirmed";
-  /**
-   * `way` when a player may not get there at all, `spot` when only the last metres to it are unknown, and `distance`
-   * when the text says how far it is from the ground that a player surely reaches.
-   */
-  readonly about: "way" | "spot" | "distance";
 }
 
 export type ConditionKind = Condition["kind"];
@@ -461,6 +466,16 @@ export interface PlacesDocument {
     /** Why we don't know whether a player gets there. Null when they do. */
     readonly unconfirmed: string | null;
   }[];
+}
+
+/** A place that the game names and that no player gets to. */
+export interface ClosedPlaceDocument {
+  readonly name: string;
+  readonly address: string;
+  /** Where it lies, such as `North Wood is a region east of Westford.`. Null when its land isn't in the game either. */
+  readonly opening: string | null;
+  /** The address of the closest settlement, from which players see it. Null without its land. */
+  readonly beside: string | null;
 }
 
 /** Several places can have one name, such as the stops of a caravan. */

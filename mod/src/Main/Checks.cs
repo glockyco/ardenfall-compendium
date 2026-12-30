@@ -29,6 +29,7 @@ public static partial class Checks
     /// <summary>The classes that this file reads, for the test that looks for new ones.</summary>
     internal static readonly IReadOnlyCollection<Type> Known = new[]
     {
+        typeof(CharDataCondition), typeof(CharLevelCondition),
         typeof(CharEquippedItemTagsCondition), typeof(CharFactionCondition), typeof(CharInLocationCondition),
         typeof(CharInRegionCondition), typeof(CharMatchCondition), typeof(CharPackageDialogFlagCondition),
         typeof(CharPlayerBountyCondition), typeof(CharRelationshipCondition), typeof(CharShopCondition),
@@ -47,6 +48,10 @@ public static partial class Checks
                 return Lists(CheckKind.Equipped, Hidden(c, "blacklistItemTags"), Hidden(c, "whitelistItemTags"));
             case CharFactionCondition c:
                 return Lists(CheckKind.Faction, Hidden(c, "blacklistFactions"), Hidden(c, "whitelistFactions"));
+            case CharDataCondition c:
+                return Lists(CheckKind.Character, c.filter.blacklistCharacterDatas, c.filter.whitelistCharacterDatas);
+            case CharLevelCondition c:
+                return Is(CheckKind.Level) with { Comparison = GraphReader.Comparison(c.comparisonOperator), Amount = c.level };
             case CharInLocationCondition c:
                 return Lists(CheckKind.AtPlace, Hidden(c, "blacklistLocations"), Hidden(c, "whitelistLocations"));
             case CharInRegionCondition c:

@@ -143,6 +143,18 @@ public sealed record Weapon
     /// <summary>Multiplies the stamina that a block costs, `RPGBalance.staminaMeleeBlockCost`.</summary>
     public required double? BlockStaminaMultiplier { get; init; }
 
+    /// <summary>Multiplies the stamina that a quick attack costs, `RPGBalance.staminaMeleeQuickAttackCost`.</summary>
+    public required double? QuickAttackStaminaMultiplier { get; init; }
+
+    /// <summary>Multiplies the stamina that a heavy attack costs, `RPGBalance.staminaMeleeHardAttackCost`.</summary>
+    public required double? HeavyAttackStaminaMultiplier { get; init; }
+
+    /// <summary>Multiplies the speed of someone who walks while they hold back a heavy attack or draw a bow.</summary>
+    public required double? AimingSpeedMultiplier { get; init; }
+
+    /// <summary>For how many seconds after the block goes up it parries a hit.</summary>
+    public required double? ParrySeconds { get; init; }
+
     /// <summary>The distance in metres at which a player's damage starts to fall.</summary>
     public required double? FalloffDistance { get; init; }
 

@@ -7,6 +7,7 @@ import {
   type ControllerClient,
   type JobPollResult,
 } from "../src/control-types";
+import type { GameProcesses } from "../src/game-process";
 import { OperationTimeoutError } from "../src/sdk-control-client";
 
 /** The plugins folder a deploy left behind, with the hash of the plugin in it. */
@@ -53,6 +54,8 @@ export class FakeGame implements ControllerClient {
   memory: Record<string, unknown> = {};
   state: "booting" | "menu" | "world" = "menu";
   touched = false;
+  /** What the mod says about the mods beside it. */
+  otherMods: string | null = null;
   identity: Record<string, unknown>;
   commands: Partial<Record<keyof typeof KINDS, "sync" | "job">> = { ...KINDS };
   /** Commands that throw, by name, or by name and member. */
@@ -164,10 +167,10 @@ export class FakeGame implements ControllerClient {
     const run = this.disk.unfinished;
     switch (name) {
       case "compendium.preflight": {
-        const check = (checkName: string, ok: boolean) => ({
+        const check = (checkName: string, ok: boolean, reason = `${checkName} failed`) => ({
           name: checkName,
           ok,
-          reason: ok ? null : `${checkName} failed`,
+          reason: ok ? null : reason,
         });
         const answer = {
           ...this.identity,
@@ -175,6 +178,7 @@ export class FakeGame implements ControllerClient {
             checks: [
               check("mainMenu", this.state === "menu"),
               check("untouchedWorld", !this.touched),
+              check("otherMods", this.otherMods === null, this.otherMods ?? ""),
             ],
           },
         };
@@ -246,6 +250,23 @@ export class FakeGame implements ControllerClient {
       default:
         return {};
     }
+  }
+}
+
+/** The process of a game that ends when it is asked to, or when someone ends it. */
+export class FakeProcesses implements GameProcesses {
+  static readonly PID = 4711;
+  readonly killed: number[] = [];
+
+  constructor(private readonly game: FakeGame) {}
+
+  async running(): Promise<number[]> {
+    const hasEnded = this.killed.length > 0 || this.game.log.includes("game.quit");
+    return hasEnded ? [] : [FakeProcesses.PID];
+  }
+
+  kill(pid: number): void {
+    this.killed.push(pid);
   }
 }
 

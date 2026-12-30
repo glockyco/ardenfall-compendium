@@ -11,16 +11,15 @@
 
 ## 2. The next export
 
-These need `things` in the export. Until then the list lacks what no reader of the mod reads: stove doors, training dummies, campfires, hanging frost sacks, the sign and half of the objects that open a text.
+The Demo gets no further export, because its site only gets corrections on the branch `demo`. The tasks that needed one are gone: its switches and counts, the play record of the Moon Kissed Entryway and the decisions about its new open things. These need `things` in the export. Until then the list lacks what no reader of the mod reads: stove doors, training dummies, campfires, hanging frost sacks, the sign and half of the objects that open a text.
 
-- [ ] 2.1 Report a switch of a known type that changes no row although its object holds something usable. A test in `mod-tests` covers a switch with a chest and one with only a model.
-- [ ] 2.2 Add `things` to the contract, the mod and `SnapshotMembers`, generate the contract again, and test the entry of a component with a row and of one without.
-- [ ] 2.3 Export the Demo. `switches.json` has the hours of the Moon Kissed Entryway and the quest switches of the jellyfish and the player's boat, `problems.json` names only types that someone has to decide about, and `things.json` has the counts of the audit of 28 December for each class.
-- [ ] 2.4 Delete the play record of the Entryway, which this export expires. The page of the Bubbledew Cavern still says 20:00 to 4:00.
+- [x] 2.1 Report a switch of a known type that changes no row although its object holds something usable. A test in `mod-tests` covers a switch with a chest and one with only a model.
+- [x] 2.2 Add `things` to the contract, the mod and `SnapshotMembers`, generate the contract again, and test the entry of a component with a row and of one without.
+- [ ] 2.3 Export the full game. `problems.json` names only types that someone has to decide about, `switches.json` has the switches whose object holds something usable, and `things.json` names the stoves, the training dummies, the hanging sacks and the signposts.
+- [ ] 2.4 Decide about what the full game places and nobody has judged yet: the washing basin that makes clean, the piles of rocks that a blow removes, and the signs that carry a name such as "Skull of Haste".
 
 ## 3. The verdicts with that export
 
-- [ ] 3.1 `thingsOf` starts from `things` of the export, so that a component without a row is in the list too, and takes the reason of its class from there.
-- [ ] 3.2 Write the list for the full game too, and decide about its open things.
-- [ ] 3.3 Decide about each new open thing of the Demo, and correct the pages for which a player needs it.
-- [ ] 3.4 Describe `things` in `mod/AGENTS.md`.
+- [ ] 3.1 For the full game, `thingsOf` starts from `things` of the export, so that a component without a row is in the list too, and takes the reason of its class from there.
+- [ ] 3.2 Write the list for the full game, and decide about its open things.
+- [x] 3.3 Describe `things` in `mod/AGENTS.md`.

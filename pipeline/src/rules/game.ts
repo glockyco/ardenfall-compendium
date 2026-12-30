@@ -45,6 +45,11 @@ export interface GameRules {
   /** The Mana that the tooltip of an item shows and that a player needs. Null when the cast costs as much. */
   readonly manaInTooltip: (itemId: string) => number | null;
   readonly standings: Standings;
+  /**
+   * Whether the pages hold only what a proven way leads to. The full game opens all ground that nothing named closes,
+   * because the calculation knows no jumps, drops, swimming or lifts, and it marks what stays open for another reason.
+   */
+  readonly onlyProven: boolean;
 }
 
 export function rulesOf({ build, balance }: Pick<Snapshot, "build" | "balance">): GameRules {
@@ -76,5 +81,6 @@ export function rulesOf({ build, balance }: Pick<Snapshot, "build" | "balance">)
     strength: strengthRules(build, balance),
     manaInTooltip: () => null,
     standings: standingsOf(build),
+    onlyProven: false,
   };
 }

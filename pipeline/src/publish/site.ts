@@ -1,5 +1,4 @@
 import type { Plays } from "../reach/plays.ts";
-import type { Audience } from "../reach/reach.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { gameOf } from "../snapshot/identity.ts";
 import type {
@@ -32,8 +31,8 @@ export interface Published {
   readonly achievements: AchievementsDocument | null;
 }
 
-export function publishSite(loaded: LoadedSnapshot, audience: Audience, plays: Plays): Published {
-  const items = publishItems(loaded, audience, plays);
+export function publishSite(loaded: LoadedSnapshot, plays: Plays): Published {
+  const items = publishItems(loaded, plays);
   const places = publishPlaces(items);
   const cast = publishCast(items, places);
   const factions = publishFactions(items, places, cast);

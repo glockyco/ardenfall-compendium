@@ -30,6 +30,23 @@ internal static partial class NodeTypes
         AddOwnActions();
         Passes.Add(GraphReader.ClassName(typeof(SetCharacterDialogLookAtPosition)), "gaze");
         Passes.Add(GraphReader.ClassName(typeof(PlayMusicNode)), "music");
+        AddNotYetUsed();
+    }
+
+    /// <summary>
+    /// The build 0.8.3.22 brought small tasks that people give again and again, and quests that are written as code
+    /// instead of as a graph. Only a conversation for testing uses the first, and nothing uses the second.
+    /// </summary>
+    private static void AddNotYetUsed()
+    {
+        foreach (var type in new[]
+                 {
+                     typeof(RollMiniQuestNode), typeof(HasMiniQuestNode), typeof(MiniQuestReadyNode),
+                     typeof(CompleteMiniQuestNode), typeof(MiniQuestsCompletedNode),
+                 })
+            NotYetUsed.Add(GraphReader.ClassName(type), "gives, checks or ends a mini quest");
+        foreach (var type in new[] { typeof(QuestScriptNode), typeof(QuestScriptCondition), typeof(QuestScriptAction) })
+            NotYetUsed.Add(GraphReader.ClassName(type), "calls the code of a quest");
     }
 
     private static void AddOwnConversation()

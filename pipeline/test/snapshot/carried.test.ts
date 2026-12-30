@@ -43,6 +43,7 @@ const goblin = (...items: CarriedItem[]) =>
               nearAngle: 90,
               nearDistance: 4,
             },
+            staggerSeconds: 2,
           },
         ],
         lootLists: [list("bag", [group([entry({ item: itemRef("apple"), maxCount: 2 })])])],

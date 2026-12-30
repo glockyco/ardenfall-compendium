@@ -8,6 +8,7 @@ const OWN: ReadonlySet<string> = new Set([
     "achievements",
     "basics",
     "character",
+    "closed",
     "creation",
     "effects",
     "enchantments",

@@ -3,7 +3,15 @@ import type { Snapshot } from "../../../contract/generated/snapshot.ts";
 import { refusals } from "../../src/publish/refusals.ts";
 import type { ItemDocument, QuestDocument, Uses, Version } from "../../src/publish/document.ts";
 import { item, quest } from "../snapshot/support.ts";
-import { person, placed, problemsOf, publishedSite, recipeFor, village } from "./support.ts";
+import {
+  AS_IN_DEMO,
+  person,
+  placed,
+  problemsOf,
+  publishedSite,
+  recipeFor,
+  village,
+} from "./support.ts";
 
 // Every document here is right at first, and then a test spoils one.
 
@@ -27,7 +35,7 @@ const usedIn = (quest: string | null, text: string): Uses => ({
 });
 
 test("right documents have nothing against them", () => {
-  expect(problemsOf(members, undefined, "public")).toEqual([]);
+  expect(problemsOf(members, undefined, AS_IN_DEMO)).toEqual([]);
 });
 
 describe("only declared fields", () => {
@@ -53,8 +61,8 @@ describe("only declared fields", () => {
 describe("only allowed classes", () => {
   test("the public site has nothing unconfirmed", () => {
     const spoiled = change({ unconfirmed: "Nobody knows." });
-    expect(problemsOf(members, spoiled, "public").join()).toContain("nothing unconfirmed");
-    expect(problemsOf(members, spoiled, "protected")).toEqual([]);
+    expect(problemsOf(members, spoiled, AS_IN_DEMO).join()).toContain("nothing unconfirmed");
+    expect(problemsOf(members, spoiled)).toEqual([]);
   });
 });
 
@@ -74,7 +82,7 @@ describe("names of what isn't published", () => {
     };
     for (const name of ["Ghost Lantern", "Olga", "Farwatch"]) {
       const spoiled = change({ uses: usedIn(null, `Bring it to ${name}.`) });
-      expect(problemsOf(more, spoiled, "public").join()).toContain(`it names "${name}"`);
+      expect(problemsOf(more, spoiled, AS_IN_DEMO).join()).toContain(`it names "${name}"`);
     }
   });
 
@@ -88,7 +96,7 @@ describe("names of what isn't published", () => {
 
   test("a hidden name inside the longer name of something published is fine", () => {
     const items = [cup, item("plain", { name: "Cup" })];
-    expect(problemsOf({ ...members, items }, undefined, "public")).toEqual([]);
+    expect(problemsOf({ ...members, items }, undefined, AS_IN_DEMO)).toEqual([]);
   });
 });
 
@@ -105,7 +113,7 @@ test("a page can't tell what the page of a quest keeps closed", () => {
   const found = (text: string) => {
     const spoil = change({ uses: usedIn(null, text) });
     const items = { ...site.items, documents: spoil(site.items.documents) };
-    return refusals({ ...site, items, quests }, "protected").filter((one) => one.startsWith("tin-cup")); // prettier-ignore
+    return refusals({ ...site, items, quests }).filter((one) => one.startsWith("tin-cup")); // prettier-ignore
   };
   expect(found("It takes one.")).toEqual([]);
   for (const text of ['It appears after you choose "Break the cup".', "Only if The cup breaks."])
