@@ -4,7 +4,7 @@
   import { titled } from "#lib/build.ts";
   import Chips from "#lib/full/Chips.svelte";
   import { holdHeadings } from "#lib/full/held.svelte.ts";
-  import { toMap } from "#lib/full/mapover.ts";
+  import { tieMap } from "#lib/full/maptie.svelte.ts";
   import Medals from "#lib/full/Medals.svelte";
   import Overview from "#lib/full/Overview.svelte";
   import Page from "#lib/full/Page.svelte";
@@ -41,16 +41,10 @@
   );
 
   let map = $state<SpotMap>();
-  /** The label of the station that the map shows. */
-  let chosen = $state<string>();
-  const shown = $derived(stations.find(({ label }) => label === chosen));
-  /** Whether scripts run, so that the numbers can move the map. */
-  let ready = $state(false);
-  let isLost = $state(false);
-  onMount(() => {
-    ready = true;
-    follow();
+  const tie = tieMap({
+    rows: () => stations.map(({ id, label, name }) => ({ id, name: `${label}. ${name}` })),
   });
+  onMount(follow);
   /**
    * The map marks the last station whose heading has come to the top of the window, where a link to it puts it. So a
    * link and the map always name the same one, however short its text is.
@@ -66,25 +60,19 @@
       );
     });
     // Nothing is marked until the first part is reached, and above it the first one stays.
-    const next = last ?? (chosen === undefined ? undefined : stations[0]);
-    if (!next || next.label === chosen) return;
-    chosen = next.label;
+    const next = last ?? (tie.chosen === undefined ? undefined : stations[0]);
+    if (!next || next.id === tie.chosen) return;
+    tie.chosen = next.id;
     map?.follow(next.label);
   }
 
   const pins = $derived(
     stations.map(({ label, name, spot }) => ({ label, name, ...spot, isInsideOnly: true })),
   );
-  async function show(label: string) {
-    chosen = label;
-    await toMap();
-    map?.go(label);
-  }
+  const idOf = (label: string) => stations.find((each) => each.label === label)!.id;
   function toStation(label: string) {
-    chosen = label;
-    map?.mark(label);
-    const { id } = stations.find((each) => each.label === label)!;
-    document.getElementById(id)?.scrollIntoView({ block: "start" });
+    tie.chosen = idOf(label);
+    document.getElementById(tie.chosen)?.scrollIntoView({ block: "start" });
   }
 </script>
 
@@ -99,12 +87,12 @@
 {#snippet spotMap()}
   <SpotMap
     bind:this={map}
-    bind:isLost
     href="/map"
     {pins}
     dots={[]}
     names={data.names}
     insides={data.insides}
+    {idOf}
     onPick={toStation}
   />
 {/snippet}
@@ -121,13 +109,8 @@
     />
   </div>
 {/snippet}
-{#snippet number(label: string, name: string)}
-  <Show
-    number={label}
-    {name}
-    isChosen={chosen === label}
-    onShow={ready && !isLost ? () => void show(label) : undefined}
-  />
+{#snippet number(id: string, label: string)}
+  <Show {id} pin={label} />
 {/snippet}
 {#snippet scene({
   src,
@@ -155,16 +138,10 @@
   {/if}
 {/snippet}
 
-<Page
-  above={opening}
-  map={spotMap}
-  isMapFirst
-  label="Map of the Demo"
-  chosen={shown && { id: shown.id, name: `${shown.label}. ${shown.name}` }}
->
+<Page above={opening} map={spotMap} isMapFirst label="Map of the Demo">
   {#each data.parts as part (part.id)}
     {@const own = part.number}
-    {#snippet station()}{@render number(`${own}`, part.title)}{/snippet}
+    {#snippet station()}{@render number(part.id, `${own}`)}{/snippet}
     <Part id={part.id} title={part.title} mark={own ? station : undefined}>
       {#if part.portrait}
         <img
@@ -188,7 +165,7 @@
       {/if}
       {#each part.sections as section (section.title)}
         {@const label = section.spot?.label}
-        {#snippet stop()}{@render number(label!, section.title)}{/snippet}
+        {#snippet stop()}{@render number(section.id, label!)}{/snippet}
         <Part id={section.id} title={section.title} level="h3" mark={label ? stop : undefined}>
           {#if section.picture}{@render scene(section.picture)}{/if}
           {#each section.text as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}

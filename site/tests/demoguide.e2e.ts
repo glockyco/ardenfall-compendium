@@ -26,7 +26,7 @@ mapTest("a link to a stop marks the same stop on the map", async ({ page }) => {
   const map = page.getByRole("complementary", { name: "Map of the Demo" });
   await expect(map.getByRole("button", { name: "Zoom in" })).toBeVisible();
   const stations = await page
-    .getByRole("button", { name: /^Show \d+[a-z]? \(/ })
+    .getByRole("button", { name: /^Show \d+[a-z]? on the map$/ })
     .evaluateAll((all) =>
       all.flatMap((each) => {
         const id = each.closest("section")?.querySelector("h2, h3")?.id;

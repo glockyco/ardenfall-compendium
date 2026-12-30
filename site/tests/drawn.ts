@@ -69,6 +69,14 @@ export async function expectOnCrossing(pane: Locator, colour: string, expected: 
   expect(Math.abs(line(rows) - y), "the ground, up or down").toBeLessThan(2.5);
 }
 
+/** How many pixels around a point of the pane have a colour, such as those of the ring at a mark. */
+export async function pixelsNear(pane: Locator, colour: string, { x, y }: Point): Promise<number> {
+  const fill = await colourOf(pane.page(), colour);
+  const { at } = await pixelsOf(await pane.screenshot({ scale: "css" }));
+  const reach = Array.from({ length: 60 }, (_, step) => step - 30);
+  return reach.flatMap((right) => reach.filter((down) => away(at(x + right, y + down), fill) < 40)).length; // prettier-ignore
+}
+
 /** How many pixels lie between two lines of the invented ground, which tells how close the map is. */
 export async function lineDistance(pane: Locator): Promise<number> {
   const { at, width, height } = await pixelsOf(await pane.screenshot({ scale: "css" }));

@@ -41,7 +41,8 @@ const title = (page: Page) => page.getByRole("heading", { level: 1 });
 
 mapTest("a part of the day shows its place on the map", async ({ page }) => {
   await page.goto(`/people/${trader.address}`);
-  const button = page.getByRole("button", { name: /^Show Keeps the shop.* on the map$/ });
+  const row = page.getByRole("listitem").filter({ hasText: "Keeps the shop" });
+  const button = row.getByRole("button", { name: /^Show .* on the map$/ });
   await button.click();
   await expect(button).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("region", { name: "Map" })).toBeInViewport();

@@ -75,7 +75,7 @@ interface Options {
   /** The reader has pressed on ground that the levels of an interior show differently. */
   onStack: () => void;
   /** The mark under the mouse. */
-  onPoint: (id: string | undefined, at: Point, heap?: string) => void;
+  onPoint: (mark: WorldMark | undefined, at: Point, heap?: string) => void;
   onMove: (moment: Moment) => void;
   onZoom: Parameters<typeof mountStage>[0]["onZoom"];
   onLost: () => void;
@@ -132,6 +132,8 @@ export async function mountWorld(options: Options) {
   let hits: readonly WorldMark[] | undefined;
   let selected: WorldMark | undefined;
   let pointed: WorldMark | undefined;
+  /** The marks of the row that the reader points at in a list. */
+  let lit: readonly WorldMark[] = [];
   /** The way by which the reader came into the interior. */
   let arrived: WorldMark | undefined;
   /** When its ring began to spread. */
@@ -406,7 +408,9 @@ export async function mountWorld(options: Options) {
     const ring = radius * stand.scale * 1.3 + 3;
     const front = [
       ...(own && own.id !== selected?.id && own.id !== pointed?.id ? [{ mark: own, scale: 1.3 }] : []), // prettier-ignore
-      ...(pointed && pointed !== selected ? [{ mark: pointed, scale: 1.2 }] : []),
+      ...[...new Set([...lit, ...(pointed ? [pointed] : [])])]
+        .filter(({ id }) => id !== selected?.id)
+        .map((mark) => ({ mark, scale: 1.2 })),
       ...(selected ? [{ mark: selected, scale: 1.3 }] : []),
     ];
     return [
@@ -442,7 +446,7 @@ export async function mountWorld(options: Options) {
       ),
       dots(
         "selected",
-        [...(own && own.id !== selected?.id ? [moment.under(stand.at(own))] : []), ...(chosen ? [chosen] : [])].map((at) => ({ ...at, radius: ring, fill: [0, 0, 0, 0] })), // prettier-ignore
+        [...(own && own.id !== selected?.id ? [moment.under(stand.at(own))] : []), ...lit.map((mark) => moment.under(stand.at(mark))), ...(chosen ? [chosen] : [])].map((at) => ({ ...at, radius: ring, fill: [0, 0, 0, 0] })), // prettier-ignore
         beam,
       ),
       signs(
@@ -522,7 +526,7 @@ export async function mountWorld(options: Options) {
       if (mark?.id === pointed?.id) return;
       pointed = mark;
       const heap = mark?.heap && `${mark.heap.length} ${titles.get(mark.kind)}`;
-      options.onPoint(mark?.id, mark ? standing(moment).at(mark) : { x: 0, y: 0 }, heap);
+      options.onPoint(mark, mark ? standing(moment).at(mark) : { x: 0, y: 0 }, heap);
       stage.refresh();
     },
     onLost: options.onLost,
@@ -612,9 +616,10 @@ export async function mountWorld(options: Options) {
       [traces, stops] = [next, at];
       stage.refresh();
     },
-    /** Lets a mark stand out while its row in a list has the focus or the mouse. */
-    point(mark: WorldMark | undefined) {
-      pointed = mark;
+    /** Lets marks stand out while their row in a list has the focus or the mouse. */
+    point(some: readonly WorldMark[]) {
+      if (lit.length + some.length === 0) return;
+      lit = some;
       stage.refresh();
     },
     /** Moves a mark into the middle of the part that nothing covers. */

@@ -4,8 +4,10 @@
   import Icon from "./Icon.svelte";
   import type { Find } from "./itemsources.ts";
   import type { Piece } from "./links.ts";
+  import { mapTie } from "./maptie.svelte.ts";
   import type { Look } from "./photos.ts";
   import Pieces from "./Pieces.svelte";
+  import Show from "./Show.svelte";
   import Tag from "./Tag.svelte";
 
   interface Props {
@@ -28,14 +30,14 @@
     look?: Look | undefined;
     /** For a row with several lines of its own, a heading that screen readers can jump to. */
     heading?: "h3" | "h4" | undefined;
-    /** The map shows it. */
-    isChosen?: boolean;
+    /** The ids of its marks, where a map has several for one row. */
+    marks?: readonly string[] | undefined;
+    /** What the button for the map calls it, such as `step 3`, where its name is what someone does. */
+    called?: string | undefined;
     /** What stands before the name: the mark on the map. On the picture of a place or of someone it takes a corner. */
     mark?: Snippet | undefined;
-    /** For a name that shows something here instead of leading to a page. */
+    /** For a name that shows the row on the map instead of leading to a page. It needs no other button for that. */
     onPick?: (() => void) | undefined;
-    /** Tells that the row has the mouse or the focus, or that it lost it. */
-    onPoint?: ((isPointed: boolean) => void) | undefined;
     children?: Snippet | undefined;
   }
   const {
@@ -51,43 +53,30 @@
     tags = [],
     look,
     heading,
-    isChosen = false,
+    marks = id === undefined ? [] : [id],
+    called = name,
     mark,
     onPick,
-    onPoint,
     children,
   }: Props = $props();
   const value = $derived(asks ? askedText(asks) : given);
   /** Only then may the unit stand below its value, after the name has taken all the lines it can. */
   const isChance = $derived(unit?.startsWith("chance"));
   const isLed = $derived(mark !== undefined || look !== undefined);
-
-  /**
-   * A click on a row presses the button of its mark. Not one on a link or after marking words, and not one by a
-   * finger, which may have missed a link.
-   */
-  function press(event: MouseEvent & { currentTarget: HTMLElement }) {
-    // A fold inside the row is for itself. The row can also stand in a fold.
-    const inner = (event.target as Element).closest("a, button, details");
-    if ((inner && event.currentTarget.contains(inner)) || getSelection()?.toString()) return;
-    if (matchMedia("(hover: hover)").matches)
-      event.currentTarget.querySelector<HTMLElement>(".lead button")?.click();
-  }
+  const tie = mapTie();
+  /** The mark that the map goes to. */
+  const spot = $derived(marks.find((each) => tie?.has(each)));
 </script>
 
-<!-- The keyboard has the button itself. -->
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 <li
   {id}
-  class:chosen={isChosen}
+  class:chosen={tie?.chosen !== undefined && marks.includes(tie.chosen)}
+  class:pointed={tie?.isPointed(marks)}
   class:led={isLed}
   class:rich={children}
   class:pictured={look !== undefined && mark}
-  onclick={press}
-  onpointerenter={() => onPoint?.(true)}
-  onpointerleave={() => onPoint?.(false)}
-  onfocusin={() => onPoint?.(true)}
-  onfocusout={() => onPoint?.(false)}
+  class:placed={spot}
+  {@attach tie?.on(marks)}
 >
   {#if isLed}
     <div class="lead">
@@ -108,7 +97,7 @@
             </button>{:else}{name}{/if}
           {#if many}<small>({many})</small>{/if}
         </span>
-        {#if children}{@render marks()}{/if}
+        {#if children}{@render told()}{/if}
       </svelte:element>
       {#if value}
         <p class="value">
@@ -129,11 +118,12 @@
     {/each}
     {#each lines as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
     {@render children?.()}
-    {#if !children}{@render marks()}{/if}
+    {#if !children}{@render told()}{/if}
   </div>
+  {#if spot && !onPick}<div class="show"><Show id={spot} name={called} /></div>{/if}
 </li>
 
-{#snippet marks()}
+{#snippet told()}
   {#if tags.length > 0}
     <span class="tags">
       {#each tags as { text, isCrime } (text)}<Tag {text} {isCrime} />{/each}
@@ -163,31 +153,13 @@
     grid-template-columns: 2.75rem minmax(0, 1fr);
     column-gap: var(--space-2);
   }
-  .lead :global(button) {
-    margin: calc(-1 * var(--space-2)) 0;
-  }
-  /*
-   * The mark lies in the corner of its picture and ends with it, so it can't reach the text beside it. Its button
-   * covers the whole picture. It has no position, because that would hold the outline, which runs around the row.
-   */
+  /* The mark lies in the corner of its picture and ends with it, so it can't reach the text beside it. */
   .pictured > .lead > :global(*) {
     grid-area: 1 / 1;
-  }
-  .pictured > .lead > :global(button) {
-    z-index: 1;
-    place-items: end;
-    align-self: stretch;
-    width: 2.75rem;
-    height: auto;
-    min-height: 100%;
-    margin: 0;
   }
   .pictured > .lead > :global(svg) {
     z-index: 1;
     place-self: end;
-  }
-  .pictured > .lead > :global(svg),
-  .pictured > .lead > :global(button svg) {
     width: 1.25rem;
     height: 1.25rem;
     margin: 0;
@@ -205,31 +177,28 @@
     clip-path: var(--chipped);
     transition: background var(--quick);
   }
-  li:has(.lead :global(button:focus-visible))::before {
+  .pointed::before {
     background: var(--panel);
   }
+  .chosen::before {
+    background: var(--lit);
+  }
   @media (hover: hover) {
-    li:hover:has(.lead :global(button))::before {
-      background: var(--panel);
-    }
-    li:has(.lead :global(button)) {
+    .placed {
       cursor: pointer;
     }
   }
-  li:is(.chosen, .chosen:hover:has(.lead :global(button)))::before {
-    background: var(--lit);
+  /*
+   * The way to the map stands at the right edge of every row. A row without one leaves its room empty, so that the
+   * values of a list end on one line.
+   */
+  :global(ul:has(> li > .show)) > li {
+    padding-right: 3.125rem;
   }
-  .lead :global(button:focus-visible) {
-    outline: none;
-  }
-  /* The outline runs around the whole row, which the button stands for. */
-  .lead :global(button:focus-visible)::after {
-    content: "";
+  .show {
     position: absolute;
-    inset: 0 -0.75rem;
-    pointer-events: none;
-    outline: 3px solid var(--beam);
-    outline-offset: -3px;
+    top: 0.1875rem;
+    right: 0;
   }
   .lead {
     display: grid;
@@ -258,8 +227,13 @@
   /* The price stands beside the name, and what follows has the whole width. */
   .head {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: var(--space-3);
+    gap: 0 var(--space-3);
+  }
+  /* The name takes several lines before the value has to go below it. */
+  .head > .name {
+    flex: 1 1 min-content;
   }
   .chance {
     display: grid;

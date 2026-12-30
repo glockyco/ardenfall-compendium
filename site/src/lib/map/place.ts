@@ -9,6 +9,7 @@ import {
   drawCounts,
   drawMarks,
   drawNames,
+  halved,
   markSize,
   partOf,
   type MarkLook,
@@ -16,8 +17,8 @@ import {
 import { fitting, middle, scaleOf, type Point, type Size, type View } from "./camera.ts";
 import { groundsOf, wholeOf, type Drawn, type Ground } from "./ground.ts";
 import { gathered, gatheringScale, isHeap } from "./heap.ts";
-import { placeNear, type Box } from "./labels.ts";
-import { colourOf, dots, paths, signs, type Colour, type Sign } from "./layers.ts";
+import { placeAbove, placeNear, type Box } from "./labels.ts";
+import { type Atlas, colourOf, dots, paths, signs, type Colour, type Sign } from "./layers.ts";
 import { markAt } from "./marks.ts";
 import { mountStage, type Moment } from "./stage.ts";
 import { closestOf } from "./tiles.ts";
@@ -63,8 +64,8 @@ interface Options extends Shown {
   onPick: (mark: PlaceMark | undefined) => void;
   /** The reader has pressed on ground that the levels of an interior show differently. */
   onStack: () => void;
-  /** The name of the mark under the mouse. */
-  onPoint: (name: string | undefined, at: Point) => void;
+  /** The mark under the mouse, and where it stands in the pane. */
+  onPoint: (mark: PlaceMark | undefined, at: Point) => void;
   /** How many marks of a list that has changed lie out of sight, because the map stays where the reader moved it. */
   onOutside: (count: number) => void;
   /** Whether the map draws any ground that someone keeps to or sees. */
@@ -162,8 +163,10 @@ export async function mountPlace(options: Options) {
   };
   let { lifted, picked, traces } = options;
   let pointed: PlaceMark | undefined;
+  /** The marks of the rows that the reader points at. */
+  let lit: readonly PlaceMark[] = [];
   /** The name at the chosen marks. */
-  let label: Awaited<ReturnType<typeof drawNames>> | undefined;
+  let label: { name: string; letters: Atlas } | undefined;
   /** Where each name stood last, so that it doesn't jump while the map moves. */
   const moves = new Map<string, [number, number]>();
 
@@ -343,6 +346,15 @@ export async function mountPlace(options: Options) {
     if (x > left - 6 && y < bottom + 6) return false;
     return x >= radius && y >= radius && x <= size.width - radius && y <= size.height - radius;
   };
+  /** What stands on the map for the marks of these rows. One in a heap has the place of the heap. */
+  function shownFor(some: readonly PlaceMark[], moment: Moment): PlaceMark[] {
+    if (some.length === 0) return [];
+    const { all } = standing(moment);
+    const keys = new Set(some.map(keyOf));
+    const own = all.filter((mark) => (mark.heap ?? [mark]).some((each) => keys.has(keyOf(each))));
+    const known = new Set(own.flatMap((mark) => mark.heap ?? [mark]).map(keyOf));
+    return [...own, ...some.filter((mark) => !known.has(keyOf(mark)))].filter((mark) => isWhole(mark, moment)); // prettier-ignore
+  }
   /** The list has changed while the reader had moved the map. */
   let isBehind = false;
   let outside = 0;
@@ -362,6 +374,7 @@ export async function mountPlace(options: Options) {
     /** The marks that had to leave their spots by so much that a reader could take them for another one. */
     const away = seen.filter((mark) => Math.hypot(...shiftOf(mark)) > (radius * scale) / 2);
     const ring = radius * scale * 1.2 + 3;
+    const front = shownFor(lit, moment);
     return [
       ...ground.layers(moment, lifted),
       ...layersOf(container, traces, moment),
@@ -401,10 +414,12 @@ export async function mountPlace(options: Options) {
         }),
         counts,
       ),
-      signs("pointed", pointed ? [signOf(pointed, moment, 1.2)] : [], icons),
+      ...(label
+        ? [signs("label", labelAt(topOf(picked), label, ring, moment), label.letters)]
+        : []),
       dots(
         "rings",
-        picked.map((mark) => ({
+        [...front, ...picked].map((mark) => ({
           ...moment.under(standing(moment).at(mark)),
           radius: ring,
           fill: [0, 0, 0, 0],
@@ -412,8 +427,8 @@ export async function mountPlace(options: Options) {
         beam,
       ),
       signs(
-        "picked",
-        picked.map((mark) => signOf(mark, moment, 1.2)),
+        "front",
+        [...(pointed ? [pointed] : []), ...front, ...picked].map((mark) => signOf(mark, moment, 1.2)), // prettier-ignore
         icons,
       ),
       signs(
@@ -427,19 +442,25 @@ export async function mountPlace(options: Options) {
         }),
         counts,
       ),
-      ...(label
-        ? [
-            signs(
-              "label",
-              [topOf(picked)].map((mark) => {
-                const [right, down] = shiftOf(mark);
-                return { x: mark.x, y: mark.y, part: mark.name, shift: [right, down - ring - 13] };
-              }),
-              label,
-            ),
-          ]
-        : []),
     ];
+  }
+  /** The name of the chosen mark. It leaves the map with its mark. */
+  function labelAt(
+    mark: PlaceMark,
+    { name, letters }: NonNullable<typeof label>,
+    ring: number,
+    moment: Moment,
+  ): Sign[] {
+    // prettier-ignore
+    const [spot, at] = [moment.at(mark), standing(moment).at(mark)];
+    const { width, height } = moment.size;
+    if (at.x < 0 || at.y < 0 || at.x > width || at.y > height) return [];
+    const { parts, sharpness } = letters;
+    const part = parts[name]!;
+    const size = { width: part.width / sharpness, height: part.height / sharpness };
+    const pane = { left: 6, top: 2, right: width - 6, bottom: height - 2 };
+    const { x, y } = placeAbove(at, size, ring + size.height / 2 - 2, pane, corner(moment.size));
+    return [{ x: mark.x, y: mark.y, part: name, shift: [x - spot.x, y - spot.y] }];
   }
   const found = (press: Point, moment: Moment) =>
     markAt(
@@ -477,7 +498,7 @@ export async function mountPlace(options: Options) {
       const mark = point && found(point, moment);
       const isPress = mark || (point && ground.isStack?.(moment.under(point)));
       container.style.cursor = isPress ? "pointer" : "";
-      options.onPoint(mark?.name, mark ? standing(moment).at(mark) : { x: 0, y: 0 });
+      options.onPoint(mark, mark ? standing(moment).at(mark) : { x: 0, y: 0 });
       if (mark === pointed) return;
       pointed = mark;
       stage.refresh();
@@ -504,9 +525,16 @@ export async function mountPlace(options: Options) {
     // In an interior the name would cover the ways between its marks.
     if (inside && picked.length > 1) return;
     const own = picked;
-    const letters = await drawNames([first.name], { dark, colour: css("--ink"), font: css("--display"), size: 18 }); // prettier-ignore
+    const look = { dark, colour: css("--ink"), font: css("--display"), size: 18 };
+    let { name } = first;
+    let letters = await drawNames([name], look);
+    // The edge of a narrow map would cut a long one.
+    if (letters.parts[name]!.width / letters.sharpness > container.clientWidth - 12) {
+      name = halved(name);
+      letters = await drawNames([name], look);
+    }
     if (picked !== own && picked[0]?.name !== first.name) return;
-    label = letters;
+    label = { name, letters };
     stage.refresh();
   }
   await stage.ready;
@@ -564,9 +592,17 @@ export async function mountPlace(options: Options) {
       if (before && before.spots === JSON.stringify(held)) stage.jump(before.view);
       else stage.start();
     },
+    /** Lets the marks of the rows stand out that a reader points at. */
+    point(marks: readonly PlaceMark[]) {
+      if (lit.length + marks.length === 0) return;
+      lit = marks;
+      stage.refresh();
+    },
     /** Moves to all of these spots when one of them is out of sight. */
     async frame(spots: readonly Point[]) {
       if (!(await loading)) return;
+      // A map that starts with the choice of a reader, such as over the page on a phone, has no name yet.
+      if (!label) void write();
       const { clientWidth: width, clientHeight: height } = container;
       const buttons = corner({ width, height });
       if (spots.every((spot) => stage.sees(spot, buttons))) return;

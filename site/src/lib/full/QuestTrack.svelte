@@ -1,10 +1,12 @@
 <script lang="ts">
   import { inOne } from "./links.ts";
+  import { mapTie } from "./maptie.svelte.ts";
   import More from "./More.svelte";
   import Pieces from "./Pieces.svelte";
   import QuestTrack from "./QuestTrack.svelte";
   import type { EndingRow, WayPart, WayText } from "./questguides.server.ts";
-  import { isTable, rowsOf, toneOf as nameOfTone } from "./track.ts";
+  import Show from "./Show.svelte";
+  import { idOfLabel, isTable, rowsOf, toneOf as nameOfTone } from "./track.ts";
 
   interface Props {
     parts: readonly WayPart[];
@@ -20,16 +22,15 @@
     within?: string | null;
     /** The ending that the reader has chosen. */
     ending: string | undefined;
-    /** The label that the reader has chosen on the map. */
-    chosen?: string | undefined;
-    /** The labels that the map has. */
-    shown?: ReadonlySet<string>;
-    onShow?: ((label: string) => void) | undefined;
     /** Shows the endings, which the page keeps to itself until then. */
     onTell?: (() => void) | undefined;
   }
-  const { parts, endings, all, isDecision = false, isInner = false, within = null, ending, chosen, shown = new Set(), onShow, onTell }: Props = $props(); // prettier-ignore
+  const { parts, endings, all, isDecision = false, isInner = false, within = null, ending, onTell }: Props = $props(); // prettier-ignore
 
+  const tie = mapTie();
+  /** Pointing at a step or at a part of it with a pin of its own lights the pin. */
+  const onRow = (label: string | null) => label !== null && tie?.on([idOfLabel(label)]);
+  const isLit = (label: string) => tie?.chosen === idOfLabel(label) || tie?.isPointed([idOfLabel(label)]); // prettier-ignore
   const rows = $derived(rowsOf(parts, endings, isDecision));
   const lines = $derived(Math.max(1, endings.length));
   const toneOf = (id: string | null) =>
@@ -71,25 +72,15 @@
 <!-- Such as `3a`, as on the map. -->
 {#snippet mark(part: WayPart)}
   {#if part.label}
-    {@const { label } = part}
+    {@const id = idOfLabel(part.label)}
     {@const [own, ...others] = part.endings}
     <span
       class="label"
-      id="spot-{label}"
-      class:lit={chosen === label}
+      {id}
       style:--tone={own && others.length === 0 ? toneOf(own) : undefined}
+      {@attach tie?.on([id])}
     >
-      {#if onShow && shown.has(label)}
-        <button
-          type="button"
-          aria-label="Show {label} ({part.name || 'a place'}) on the map"
-          title="Show {label} on the map"
-          aria-pressed={chosen === label}
-          onclick={() => onShow(label)}
-        >
-          {label}
-        </button>
-      {:else}{label}{/if}
+      <Show {id} pin={part.label} />
     </span>
   {/if}
 {/snippet}
@@ -128,7 +119,7 @@
   {:else if part.below === "ways"}
     <ul class="ways">
       {#each part.parts as one (one.name)}
-        <li id={one.id}>
+        <li id={one.id} {@attach onRow(one.label)}>
           <strong>{@render mark(one)}<Pieces pieces={one.title} /></strong>
           {@render picture(one)}
           {@render inside(one)}
@@ -141,7 +132,7 @@
       class="points"
       class:lettered={part.parts.some(({ label }) => label)}
     >
-      {#each part.parts as one, at (at)}<li id={one.id}>
+      {#each part.parts as one, at (at)}<li id={one.id} {@attach onRow(one.label)}>
           {@render mark(one)}
           <div>{@render inside(one)}</div>
         </li>{/each}
@@ -172,7 +163,12 @@
 <ol class="track" style:--n={lines} class:inner={isInner} class:dotted={within}>
   {#each rows as { kind, part, number, endings: own, lanes, span, isNamed }, at (at)}
     {@const step = isInner ? null : number}
-    <li class={kind} class:other={isOther(own)} id={step ? `step-${step}` : undefined}>
+    <li
+      class={kind}
+      class:other={isOther(own)}
+      id={step ? idOfLabel(step) : undefined}
+      {@attach onRow(step ?? part?.label ?? null)}
+    >
       <div class="lanes" aria-hidden={step ? undefined : true}>
         {#each lanes as { ending: id, above, below, turn }, index (id)}
           {#if above || below}
@@ -190,21 +186,11 @@
         {#if number}
           <span
             class="number"
-            class:lit={step !== null && chosen === step}
+            class:lit={step !== null && isLit(step)}
             style:--from={span[0]}
             style:--to={span[1]}
           >
-            {#if step && part && onShow && shown.has(step)}
-              <button
-                type="button"
-                aria-label="Show {step} ({part.name}) on the map"
-                title="Show {step} on the map"
-                aria-pressed={chosen === step}
-                onclick={() => onShow(step)}
-              >
-                {number}
-              </button>
-            {:else}{within ? `${within}.${number}` : number}{/if}
+            {within ? `${within}.${number}` : number}
           </span>
         {/if}
       </div>
@@ -225,9 +211,12 @@
           {/if}
           <div class="row">
             <div>
-              <svelte:element this={heading === "h3" && kind === "step" ? "h3" : "h4"}>
-                {@render mark(part)}<Pieces pieces={part.title} />
-              </svelte:element>
+              <div class="name">
+                <svelte:element this={heading === "h3" && kind === "step" ? "h3" : "h4"}>
+                  {@render mark(part)}<Pieces pieces={part.title} />
+                </svelte:element>
+                {#if step}<Show id={idOfLabel(step)} name="step {step}" />{/if}
+              </div>
               {#if part.isOptional}<small>Optional</small>{/if}
               {#if kind === "branch" && !all.some(({ name }) => name === part.name)}
                 <p class="only">Leads to {@render chips(own)}</p>
@@ -335,20 +324,11 @@
     width: max(3.1rem, var(--width));
     font-size: 0.9375rem;
   }
-  .number:is(.lit, :hover:has(button)) {
-    background: var(--beam);
+  .number {
+    transition: background var(--quick);
   }
-  .number button {
-    /* The area for a finger is larger than the number. */
-    position: absolute;
-    inset: -0.3rem;
-    padding: 0;
-    border: 0;
-    border-radius: 1.4rem;
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
+  .lit {
+    background: var(--beam);
   }
   .body {
     min-width: 0;
@@ -385,7 +365,7 @@
     font-weight: 800;
     line-height: 1.3;
   }
-  .folded .label {
+  .folded .label > :global(.pin) {
     background: none;
     box-shadow: inset 0 0 0 1px;
     color: inherit;
@@ -416,6 +396,16 @@
   h4 {
     line-height: 1.12;
   }
+  /* The way to the map stands at the end of the first line. */
+  .name {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+  .name > :global(button) {
+    flex: none;
+    margin: -0.375rem 0;
+  }
   h4 {
     font: 700 var(--title-4) / 1.12 var(--display);
   }
@@ -425,38 +415,6 @@
   small {
     color: var(--ink-soft);
     font-size: var(--text-small);
-  }
-  .label {
-    position: relative;
-    display: inline-block;
-    min-width: 1.9em;
-    margin-right: 0.4em;
-    padding: 0.22em 0.4em 0.26em;
-    border-radius: 1em;
-    background: var(--tone, var(--ink));
-    color: var(--ink-dark);
-    font:
-      800 0.9375rem/1 "Alegreya Sans",
-      sans-serif;
-    text-align: center;
-    vertical-align: 0.12em;
-  }
-  .label:is(.lit, :hover:has(button)) {
-    background: var(--beam);
-  }
-  .label button {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-  }
-  /* The area for a finger is larger than the label. */
-  .label button::after {
-    content: "";
-    position: absolute;
-    inset: -0.7rem -0.4rem;
   }
   .lettered {
     padding: 0;

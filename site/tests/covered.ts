@@ -110,6 +110,12 @@ export function marksOnTexts(): string[] {
     const [own, whole] = [shownOf(mark, row), row.getBoundingClientRect()];
     return own.right - own.left > whole.width * 0.9 && own.bottom - own.top > whole.height * 0.9;
   };
+  /** The closest part around a text that paints a ground for it within the row. */
+  const groundOf = (part: Element, row: Element): Element | undefined => {
+    for (let box: Element | null = part; box && box !== row; box = box.parentElement)
+      if (getComputedStyle(box).backgroundColor !== "rgba(0, 0, 0, 0)") return box;
+    return undefined;
+  };
   return [...document.querySelectorAll("main li")].flatMap((row) => {
     if (!row.checkVisibility()) return [];
     const marks = [...row.querySelectorAll("svg, img")].filter(
@@ -122,8 +128,11 @@ export function marksOnTexts(): string[] {
       if (!text || node.parentElement!.closest("li") !== row) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
+      const ground = groundOf(node.parentElement!, row);
       for (const line of range.getClientRects())
         for (const mark of marks) {
+          // A button on a picture has a ground of its own.
+          if (ground && !ground.contains(mark)) continue;
           const box = shownOf(mark, row);
           const across = Math.min(box.right, line.right) - Math.max(box.left, line.left);
           const down = Math.min(box.bottom, line.bottom) - Math.max(box.top, line.top);

@@ -8,18 +8,10 @@
   import Part from "./Part.svelte";
   import Pieces from "./Pieces.svelte";
   import Rows from "./Rows.svelte";
-  import Show from "./Show.svelte";
   import { linkOnce } from "./statlinks.ts";
 
-  interface Props {
-    sources: VersionSources;
-    /** The id of the row that the map shows. */
-    chosen?: string | undefined;
-    /** Shows a row on the map. */
-    onShow?: ((id: string) => void) | undefined;
-  }
   /** The ways to get a version that a player is told first, and then all others. */
-  const { sources, chosen, onShow }: Props = $props();
+  const { sources }: { sources: VersionSources } = $props();
   // A page has one for each version, and a reader opens them one at a time.
   linkOnce();
   const others = $derived(sources.rest.reduce((count, { rows }) => count + rows.length, 0));
@@ -43,18 +35,7 @@
         kind,
         unconfirmed,
       } = row}
-      {@const isUnsure = unconfirmed !== undefined}
-      {#snippet mark()}
-        {#if onShow && row.spots.length > 0}
-          <Show
-            {kind}
-            {name}
-            unconfirmed={isUnsure}
-            isChosen={id === chosen}
-            onShow={() => onShow(id)}
-          />
-        {:else}<KindIcon id={kind} unconfirmed={isUnsure} />{/if}
-      {/snippet}
+      {#snippet mark()}<KindIcon id={kind} unconfirmed={unconfirmed !== undefined} />{/snippet}
       <ListRow
         {id}
         {name}
@@ -66,7 +47,6 @@
         {finds}
         lines={linesOf(row)}
         tags={isTheft ? [{ text: "Theft", isCrime: true }] : []}
-        isChosen={id === chosen}
         look={face ? { src: face, figure: kind === "creatures" ? "creature" : "person" } : row.look}
         mark={row.look && row.spots.length === 0 ? undefined : mark}
       />

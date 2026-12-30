@@ -42,9 +42,6 @@
     /** The part of the day that the map shows, by its id. */
     hour: string | undefined;
     onHour: (id: string) => void;
-    onChoose: (mark: Mark) => void;
-    onPoint: (mark: Mark | undefined) => void;
-    onBeside: (mark: Mark) => void;
     onFollow: (lead: Lead) => void;
     onWay: (id: string) => void;
     onBack: () => void;
@@ -65,9 +62,6 @@
     far,
     hour,
     onHour,
-    onChoose,
-    onPoint,
-    onBeside,
     onFollow,
     onWay,
     onBack,
@@ -106,13 +100,7 @@
     {#if at === 1 && far.length > 0 && (near.length > 0 || listing)}
       <p class="elsewhere">Out of view</p>
     {/if}
-    <MapList
-      within={inside?.name}
-      isByPlace={found !== undefined}
-      marks={some}
-      onselect={onChoose}
-      onpoint={onPoint}
-    />
+    <MapList within={inside?.name} isByPlace={found !== undefined} marks={some} />
   {/each}
 {/snippet}
 
@@ -231,19 +219,12 @@
     {/if}
     {#if here.length > 0}
       {#if found}<h3>Also in {row.where}</h3>{/if}
-      <MapList
-        marks={here}
-        within={found ? row.where : row.name}
-        onselect={onChoose}
-        onpoint={onPoint}
-      />
+      <MapList marks={here} within={found ? row.where : row.name} />
     {/if}
     {#if others.length > 0}
       <h3>Also here</h3>
       <Rows>
-        {#each others as mark (mark.id)}
-          <MapRow {mark} onSelect={() => onBeside(mark)} />
-        {/each}
+        {#each others as mark (mark.id)}<MapRow marks={[mark]} />{/each}
       </Rows>
     {/if}
   {:else if found}

@@ -1,13 +1,11 @@
 <script lang="ts">
   import { afterNavigate } from "$app/navigation";
-  import { onMount } from "svelte";
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
   import Groups from "./Groups.svelte";
   import { textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
-  import { toMap } from "./mapover.ts";
-  import { toRow } from "./torow.ts";
+  import { tieMap } from "./maptie.svelte.ts";
   import More from "./More.svelte";
   import Page from "./Page.svelte";
   import Opening from "./Opening.svelte";
@@ -20,20 +18,21 @@
   import Rows from "./Rows.svelte";
   import Scene from "./Scene.svelte";
   import SpotMap, { markAt } from "./SpotMap.svelte";
-
   import Title from "./Title.svelte";
+  import { idOfLabel } from "./track.ts";
 
   type Data = ReturnType<typeof questAt> & { names: { name: string; x: number; y: number }[] };
   const { data }: { data: Data } = $props();
 
-  let map = $state<SpotMap>();
-  /** The number of the step that the map shows. */
-  let chosen = $state<number>();
-  const shown = $derived(data.steps.find(({ number }) => number === chosen));
-  /** Whether scripts run, so that the numbers of the steps can move the map. */
-  let ready = $state(false);
-  let isLost = $state(false);
-  onMount(() => (ready = true));
+  tieMap({
+    rows: () =>
+      data.steps.map(({ number, title, lines, spots }) => ({
+        id: idOfLabel(`${number}`),
+        name: `${number}. ${title}`,
+        lines,
+        spots,
+      })),
+  });
   /** Opens the choice that the address names, such as from home. */
   afterNavigate(({ to, shallow }) => {
     if (shallow) return;
@@ -55,17 +54,6 @@
     ),
   );
   const dots = $derived(data.steps.flatMap(({ spots }) => spots.map(markAt)));
-
-  async function show(number: number) {
-    chosen = number;
-    await toMap();
-    map?.go(`${number}`);
-  }
-  function toStep(number: number) {
-    chosen = number;
-    map?.go(`${number}`);
-    void toRow(`step-${number}`);
-  }
 </script>
 
 <Head
@@ -77,16 +65,7 @@
 />
 
 {#snippet spotMap()}
-  <SpotMap
-    bind:this={map}
-    bind:isLost
-    href={data.worldMap}
-    {pins}
-    {dots}
-    insides={data.insides}
-    names={data.names}
-    onPick={(label) => toStep(Number(label))}
-  />
+  <SpotMap href={data.worldMap} {pins} {dots} insides={data.insides} names={data.names} />
 {/snippet}
 
 {#snippet kind()}Quest{/snippet}
@@ -163,20 +142,11 @@
   {above}
   map={pins.length > 0 ? spotMap : undefined}
   label="Where the steps of {data.name} are"
-  chosen={shown && {
-    id: `step-${shown.number}`,
-    name: `${shown.number}. ${shown.title}`,
-    lines: shown.lines,
-  }}
   {below}
 >
   <Part id="steps" title="Steps">
     {#each data.shortcuts as text (text)}<p>{text}</p>{/each}
-    <QuestSteps
-      steps={data.steps}
-      {chosen}
-      onShow={ready && !isLost && pins.length > 0 ? show : undefined}
-    />
+    <QuestSteps steps={data.steps} />
   </Part>
 </Page>
 

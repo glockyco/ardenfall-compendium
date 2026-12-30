@@ -6,13 +6,11 @@
 
   interface Props {
     region: QuestRegion;
-    chosen?: string | undefined;
-    onShow?: ((id: string) => void) | undefined;
     /** Whether the reader wants to see only what is left. */
     isShort?: boolean;
   }
   /** The quests of a region below a picture of it. */
-  const { region, chosen, onShow, isShort = false }: Props = $props();
+  const { region, isShort = false }: Props = $props();
   const { id, name, href, picture, quests } = $derived(region);
   const done = useDone();
   const count = $derived(quests.filter((quest) => done.has(quest.id)).length);
@@ -32,13 +30,7 @@
         : `${quests.length} quests`}
   />
   <ul>
-    {#each shown as quest (quest.id)}
-      <QuestRow
-        {quest}
-        isChosen={quest.id === chosen}
-        onShow={onShow && (() => onShow(quest.id))}
-      />
-    {/each}
+    {#each shown as quest (quest.id)}<QuestRow {quest} />{/each}
   </ul>
 </section>
 

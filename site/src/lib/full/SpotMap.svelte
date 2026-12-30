@@ -22,6 +22,7 @@
   import Floors from "./Floors.svelte";
   import KindIcon from "./KindIcon.svelte";
   import MapFrame, { type Ground } from "./MapFrame.svelte";
+  import { mapTie } from "./maptie.svelte.ts";
   import { kinds } from "./marks.ts";
   import type { InsideMap } from "./rows.ts";
   import {
@@ -36,6 +37,7 @@
   } from "./scenes.ts";
   import Scenes from "./Scenes.svelte";
   import StillMap from "./StillMap.svelte";
+  import { idOfLabel } from "./track.ts";
 
   interface Props {
     /** The world map with the same spots. */
@@ -53,13 +55,13 @@
     isShared?: boolean;
     /** The ground without movement, for a browser that can't draw the map. */
     ground?: StillGround | undefined;
-    /** Where a pin leads there. */
-    hrefOf?: (label: string) => string;
-    onPick: (label: string) => void;
-    /** Whether the browser can't draw the map. */
-    isLost?: boolean;
+    /** The id of the row that says more about a pin. */
+    idOf?: (label: string) => string;
+    /** What a press on a pin does, where a page doesn't only go to its row. */
+    onPick?: ((label: string) => void) | undefined;
   }
-  let {
+  /** The map with the numbers of a walkthrough, which `tieMap` ties to its steps. */
+  const {
     href,
     pins,
     dots,
@@ -69,10 +71,15 @@
     names,
     isShared = false,
     ground,
-    hrefOf = (label) => `#step-${label}`,
+    idOf = idOfLabel,
     onPick,
-    isLost = $bindable(false),
   }: Props = $props();
+  const tie = mapTie()!;
+  /** Each label with the id of its row. Steps at one spot share a pin. */
+  const labels = $derived(
+    new Map(pins.flatMap(({ label }) => labelsOf(label)).map((label) => [idOf(label), label])),
+  );
+  const labelsFor = (ids: readonly string[]) => ids.flatMap((id) => labels.get(id) ?? []);
 
   let map = $state.raw<SpotMap>();
   // The reader decides which map shows from here on.
@@ -117,7 +124,8 @@
   }
   /** What the reader has asked for before the map was there. */
   let wanted = $state<string>();
-  export function go(label: string) {
+  tie.map = { go: ({ id }) => labelsFor([id]).forEach(go) };
+  function go(label: string) {
     const pin = pins.find((each) => labelsOf(each.label).includes(label));
     if (!pin) return;
     if (pin.inside !== now) enter(pin.inside);
@@ -126,20 +134,24 @@
     wanted = label;
   }
 
-  let marked = $state<string>();
-  /** Marks the spot that the text is about, without moving the map under the reader. */
-  export function mark(label: string) {
-    marked = label;
+  /** The spot that the reader has chosen or that the text is about. */
+  const marked = $derived(tie.chosen === undefined ? undefined : labels.get(tie.chosen));
+  /** A pin of several steps leads to the next of them with each press. */
+  function press(pin: string) {
+    const own = labelsOf(pin);
+    const label = own[(own.findIndex((each) => idOf(each) === tie.chosen) + 1) % own.length]!;
+    if (onPick) return onPick(label);
+    tie.pick(idOf(label));
+    go(label);
   }
 
-  /** The same for a text that leads through an interior, whose map then appears beside it. */
+  /** Shows the map of the interior through which a text leads, without moving the map under the reader. */
   export function follow(label: string) {
     const pin = pins.find((each) => each.label === label);
     if (!pin) return;
     if (pin.inside !== now) enter(pin.inside);
     const { x, y: z, height: y = 0 } = pin;
     lifted = liftedFor(inside && rangeOf(inside, { x, y, z }), lifted, floors);
-    mark(label);
   }
 
   async function mount(ground: Ground) {
@@ -150,7 +162,8 @@
       ...ground,
       ...shown,
       names,
-      onPick,
+      onPick: press,
+      onPoint: (pin) => tie.point(pin === undefined ? [] : labelsOf(pin).map(idOf)),
       onStack: () => (lifted = nextFloor(lifted, floors)),
       looks: [...doors, ...kindsOf(signs)].map(({ id, title, tone, drawing }) => ({
         id,
@@ -169,7 +182,7 @@
       () => {
         [last, isUnloaded] = [next, false];
         // The pins are new now, and none of them is marked.
-        if (marked !== undefined) map?.mark(marked);
+        map?.mark(marked);
         if (label === undefined) return;
         map?.go(label);
         wanted = undefined;
@@ -181,9 +194,8 @@
       },
     );
   });
-  $effect(() => {
-    if (marked !== undefined) map?.mark(marked);
-  });
+  $effect(() => map?.mark(marked));
+  $effect(() => map?.point(labelsFor(tie.pointed)));
 </script>
 
 {#snippet still()}
@@ -193,7 +205,7 @@
       dots={outside(dots)}
       {ways}
       {signs}
-      {hrefOf}
+      hrefOf={(label) => `#${idOf(labelsOf(label)[0]!)}`}
     />{/if}
 {/snippet}
 
@@ -201,7 +213,7 @@
   <MapFrame
     {mount}
     bind:map
-    bind:isLost
+    bind:isLost={tie.isLost}
     whole={inside ? `Show all of ${inside.name}` : "Show all numbers"}
     still={ground && still}
   >
@@ -267,7 +279,7 @@
       sans-serif;
     cursor: pointer;
   }
-  .spots :global(.map-number:is(:hover, .picked)) {
+  .spots :global(.map-number:is(:hover, .picked, .pointed)) {
     background: var(--beam);
   }
   .key {

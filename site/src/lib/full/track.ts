@@ -113,6 +113,10 @@ export function whenOf(steps: readonly WayPart[]): string[] {
 export const toneOf = (all: readonly string[], ending: string): string =>
   `--ending-${all.indexOf(ending) + 1}`;
 
+/** The id of what the walkthrough says about a pin, such as `step-3` or `spot-3a`. */
+export const idOfLabel = (label: string): string =>
+  /^\d+$/.test(label) ? `step-${label}` : `spot-${label}`;
+
 /** Where a pin or a dot lies. In an interior, its height says on which floor. */
 type At<T> = T & { height?: number; inside?: string | undefined };
 

@@ -5,6 +5,7 @@
   import { toRow } from "./torow.ts";
   import Jumps from "./Jumps.svelte";
   import ChosenRow, { type Chosen } from "./ChosenRow.svelte";
+  import { mapTie } from "./maptie.svelte.ts";
 
   interface Props {
     /** Across the page, before the two columns. */
@@ -23,8 +24,6 @@
     isMapMain?: boolean;
     /** What the map shows, for screen readers. */
     label?: string;
-    /** The row that a reader has chosen on the map, by the id of its element. */
-    chosen?: Chosen | undefined;
     /** Short parts beside a long list, below its map. */
     side?: Snippet | undefined;
     /** What only some readers want to know. It ends the wide column, and a phone shows it below the map. */
@@ -49,13 +48,13 @@
     isMapFirst = false,
     isMapMain = false,
     label = "Map",
-    chosen,
     side,
     rest,
     isMapKept = false,
     below,
   }: Props = $props();
 
+  const tie = mapTie<Chosen>();
   let aside = $state<HTMLElement>();
   let closer = $state<HTMLButtonElement>();
   const isOver = $derived(Boolean(map && page.state.isMapOver));
@@ -106,7 +105,7 @@
   });
   /** Back to the row that the map shows, which can be another one than the reader came from. */
   async function back() {
-    const id = chosen?.id;
+    const id = tie?.chosen;
     await tick();
     requestAnimationFrame(() => void toRow(id));
   }
@@ -137,7 +136,7 @@
     {/if}
     <div class="map" id="map">{@render map!()}</div>
     {#if under}<div class="under">{@render under()}</div>{/if}
-    {#if isOver}<ChosenRow row={chosen} />{/if}
+    {#if isOver}<ChosenRow row={tie?.row} />{/if}
   </aside>
 {/snippet}
 {#snippet text()}{#if children}<div class="text">{@render children()}</div>{/if}{/snippet}

@@ -3,12 +3,11 @@
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
   import { useDone } from "#lib/full/done.svelte.ts";
-  import { toMap } from "#lib/full/mapover.ts";
+  import { tieMap } from "#lib/full/maptie.svelte.ts";
   import Page from "#lib/full/Page.svelte";
   import PlaceMap from "#lib/full/PlaceMap.svelte";
   import QuestShelf from "#lib/full/QuestShelf.svelte";
   import Title from "#lib/full/Title.svelte";
-  import { toRow } from "#lib/full/torow.ts";
 
   const { data } = $props();
   const done = useDone();
@@ -27,24 +26,9 @@
   const listed = $derived(regions.flatMap(({ quests }) => quests));
   const marked = $derived(isShort ? listed.filter(({ id }) => !done.has(id)) : listed);
 
-  let map = $state<PlaceMap>();
-  let chosen = $state.raw<(typeof all)[number]>();
-  /** The map needs scripts, and so do the buttons that move it. */
+  tieMap({ rows: () => all });
   let ready = $state(false);
-  let isLost = $state(false);
   onMount(() => (ready = true));
-
-  async function show(id: string) {
-    const quest = all.find((each) => each.id === id)!;
-    chosen = chosen === quest ? undefined : quest;
-    if (!chosen) return;
-    await toMap();
-    map?.go(chosen);
-  }
-  function pick(id: string | undefined) {
-    chosen = all.find((quest) => quest.id === id);
-    void toRow(chosen?.id);
-  }
 </script>
 
 <Head
@@ -85,33 +69,18 @@
 {/snippet}
 {#snippet questMap()}
   <PlaceMap
-    bind:this={map}
-    bind:isLost
     rows={marked}
     name="Quests"
     centre={undefined}
-    {chosen}
     names={data.names}
     whole="Show all quests"
     worldMap="/map?show=quests"
-    onPick={pick}
   />
 {/snippet}
-<Page
-  {above}
-  map={questMap}
-  label="Where the quests start"
-  chosen={chosen && { id: chosen.id, name: chosen.name }}
-  isMapKept
->
+<Page {above} map={questMap} label="Where the quests start" isMapKept>
   {#each regions as region (region.id)}
     {#if !isShort || region.quests.some(({ id }) => !done.has(id))}
-      <QuestShelf
-        {region}
-        {isShort}
-        chosen={chosen?.id}
-        onShow={ready && !isLost ? show : undefined}
-      />
+      <QuestShelf {region} {isShort} />
     {/if}
   {/each}
 </Page>

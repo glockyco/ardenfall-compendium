@@ -8,6 +8,8 @@
   import { looks } from "./acts.ts";
   import Floors from "./Floors.svelte";
   import MapFrame, { type Ground } from "./MapFrame.svelte";
+  import { mapTie } from "./maptie.svelte.ts";
+  import MapTip from "./MapTip.svelte";
   import { onceEach } from "./person.ts";
   import type { InsideMap, RowSpot } from "./rows.ts";
   import {
@@ -45,8 +47,6 @@
     name: string;
     /** The middle of the place. A region and an interior have none. */
     centre: Point | undefined;
-    /** The row that the reader has chosen. */
-    chosen: Marked | undefined;
     names: GroundName[];
     /** What the button for the first view of the world says. */
     whole?: string;
@@ -60,16 +60,13 @@
     circles?: string | undefined;
     /** The ground of the same map without movement. */
     still?: StillGround | undefined;
-    onPick: (row: string | undefined) => void;
-    /** Whether the browser can't draw the map. */
-    isLost?: boolean;
   }
-  let {
+  /** The map beside the rows of a page, which `tieMap` ties to them. */
+  const {
     rows,
     first,
     name,
     centre,
-    chosen,
     names,
     whole = "Show the whole place",
     worldMap,
@@ -77,9 +74,10 @@
     legend,
     circles,
     still,
-    onPick,
-    isLost = $bindable(false),
   }: Props = $props();
+  const tie = mapTie<Marked>()!;
+  /** The row that the reader has chosen. */
+  const chosen = $derived(tie.row);
 
   let map = $state.raw<PlaceMap>();
   let pointed = $state.raw<{ name: string; at: Point }>();
@@ -185,6 +183,16 @@
   /** Every mark of a row on this map. What lies in an interior has the ways in there. */
   const allOf = (row: Marked) => [...marksOf(row), ...(inside ? [] : entrancesTo([row], false))];
   const picked = $derived(chosen ? allOf(chosen) : []);
+  const pointedRows = $derived(tie.pointed.flatMap((id) => tie.find(id) ?? []));
+  const lit = $derived(pointedRows.flatMap(allOf));
+  /** The rows of a mark. One that stands for others has all of theirs, and a way into an interior those in there. */
+  const rowsOf = ({ row, heap, into }: PlaceMark): string[] => [
+    ...new Set(
+      into
+        ? rows.filter(({ spots }) => spots.some(({ inside }) => inside === into)).map(({ id }) => id) // prettier-ignore
+        : (heap ?? [{ row }]).map((each) => each.row).filter(Boolean),
+    ),
+  ];
   const drawnFor = (row: Marked, isPicked: boolean) =>
     row.spots.some((spot) => spot.inside === now) ? tracesOf(row, isPicked) : [];
   /** The chosen one lies on top. */
@@ -234,7 +242,10 @@
       onStack: () => (lifted = nextFloor(lifted, floors)),
       onOutside: (count) => (outside = count),
       onTrace: (isDrawn) => (hasCircle = isDrawn),
-      onPoint: (name, at) => (pointed = name ? { name, at } : undefined),
+      onPoint(mark, at) {
+        pointed = mark && { name: mark.name, at };
+        tie.point(mark ? rowsOf(mark) : []);
+      },
     });
   }
   /** What the map showed last, for when the next one doesn't load. */
@@ -254,6 +265,7 @@
       },
     );
   });
+  $effect(() => map?.point(lit));
   // Without floors to choose, the ground over a mark goes only for that mark.
   $effect(() => {
     if (!chosen && floors.length === 1) lifted = 0;
@@ -261,13 +273,14 @@
 
   function enter(address: string | undefined) {
     pointed = undefined;
+    tie.point([]);
     lifted = 0;
     now = address;
   }
   function press(mark: PlaceMark | undefined) {
     if (mark?.into) return enter(mark.into);
     if (mark && !mark.row) return;
-    onPick(mark?.row);
+    tie.pick(mark?.row);
     const row = rows.find(({ id }) => id === mark?.row);
     if (row) lifted = liftedFor(mark!.range, lifted, floors);
   }
@@ -282,7 +295,7 @@
   });
 
   /** Shows the spots of a row, in the interior where they lie. */
-  export function go(row: Marked) {
+  function go(row: Marked) {
     pointed = undefined;
     // A row with spots on this map and on others stays here.
     if (!row.spots.some(({ inside }) => inside === now)) enter(row.spots[0]?.inside);
@@ -291,6 +304,7 @@
       lifted = liftedFor(own[0]?.range, lifted, floors);
     wanted = row;
   }
+  tie.map = { go };
 </script>
 
 {#snippet unmoved()}
@@ -308,16 +322,14 @@
 <MapFrame
   {mount}
   bind:map
-  bind:isLost
+  bind:isLost={tie.isLost}
   whole={inside ? `Show all of ${inside.name}` : whole}
   still={still ? unmoved : undefined}
 >
   {#snippet above()}
     {#if scenes.length > 1}<Scenes {scenes} {now} onChoose={enter} />{/if}
   {/snippet}
-  {#if pointed}
-    <p class="tip" style:left="{pointed.at.x}px" style:top="{pointed.at.y}px">{pointed.name}</p>
-  {/if}
+  {#if pointed}<MapTip {...pointed} />{/if}
   {#if floors.length > 1}
     <Floors
       count={floors.length}
@@ -340,7 +352,9 @@
       <a href="/map?inside={inside.address}{item ? `&${item}` : ''}">Large map</a>
     {:else if worldMap}<a href={worldMap}>Large map</a>{/if}
     <!-- It keeps its room, or the map would change its size, and with that its circles. -->
-    {#if circles}<span class="circles" class:unseen={!hasCircle && !isLost}>{circles}</span>{/if}
+    {#if circles}<span class="circles" class:unseen={!hasCircle && !tie.isLost}>
+        {circles}
+      </span>{/if}
     {#if inside && inside.name !== name}<a href="/places/{inside.address}">{inside.name}</a>{/if}
   {/snippet}
 </MapFrame>
@@ -377,20 +391,12 @@
   a + .circles {
     margin-left: var(--space-3);
   }
-  .tip,
   .unloaded {
     position: absolute;
+    bottom: 0;
+    left: 0;
     z-index: 2;
     padding: 0.125rem var(--space-2) var(--space-0);
     background: var(--ground-deep);
-  }
-  .tip {
-    translate: -50% calc(-100% - 1.5rem);
-    white-space: nowrap;
-    pointer-events: none;
-  }
-  .unloaded {
-    bottom: 0;
-    left: 0;
   }
 </style>
