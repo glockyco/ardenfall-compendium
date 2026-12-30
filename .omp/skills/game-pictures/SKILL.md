@@ -48,9 +48,14 @@ Ask before you start the game. `skill://live-extraction` covers installing and d
 6. `controller pick --from <run> --to <dir> <name>` copies single pictures at full size, such as for home. It takes only pictures of a public build that have no problem and are unchanged since the game took them.
 
 - `weather` is the name of an asset, or `clear` for the clear weather of the place. The mod refuses a weather that a player never has there, because some areas have one of their own, such as a forest in constant fog. `weathers` in the record names the possible ones.
-- The current game measures how bright a picture is and follows over some seconds. Its time stands still while a picture is taken, so `PhotoCamera.Adapted` lets that happen at once for each picture. Without it, the light of the first picture stays for all others, and a sky by day turns white.
+- The current game measures how bright a picture is and follows over some seconds. Its time stands still while a picture is taken, so `PhotoCamera.Adapted` lets that happen at once for each picture. Without it, the light of the first picture stays for all others. A white sky by day is no fault of the tool, because a player sees it too.
 - `PhotoCamera.cs` copies the player's own camera, so that it keeps the game's distances and smoothing.
 - A picture of the world is one shot of the game. Less haze, more light, a good hour and clear weather help to see what is there. Never join shots, calculate another light, enlarge a small shot or hide something that a player would look for.
+- A picture of a place has one subject, whole and with some air around it. A tower needs its top and its foot.
+- Take a tall subject from low down and a village or a landscape from above. From above, the camera also looks into the bright haze at the horizon, and the sky turns white.
+- Put something near into the picture that leads to the subject, such as a path, a gate or a tree. It must not cover the subject or draw more attention.
+- Try the hours from 8 to 17 for a place. Around 16 the light comes from the side and gives shape.
+- Scout six to ten views around a place, compare them side by side at the size of a phone and keep the best. The judging finds technical faults and knows nothing about composition.
 - The header of a person shows where to find them, because their face stands beside it. Take it from 9 m away outdoors or 5 m indoors, from the height of a player's eyes, and never look down by more than 12 degrees. From above, a header shows only the ground.
 - `brighten` is the most stops by which a picture gets brighter when the character in it is hard to see, or the whole place without one. With a character it stops where the rest of the picture would turn too bright.
 - `haze` is the share of the game's haze that stays. The haze also lifts dark rocks out of black, so a picture with less of it needs another hour or more `exposure`.

@@ -65,7 +65,7 @@ A lot of the game is behind things that you click, open or walk into. Our export
 - [x] Extend the mod so that it lists every such thing. The plan is in [`track-interactables`](../track-interactables/proposal.md).
 - [x] Let the mod also export the values that we copied from the game's files by hand (`pipeline/src/rules/unexported.ts`).
 - [x] Stop the export with an error when the connection to the game breaks, when other mods are active, when memory runs out or when the game has a new kind of effect. Until now, some of these went unnoticed.
-- [ ] Export version 0.8.3.22, which Steam installed on 29 December, and compare it with 0.8.3.21. This is also our rehearsal for the studio's next large update. The [roadmap](../../../ROADMAP.md) says what is still missing for updates.
+- [x] Export version 0.8.3.22, which Steam installed on 29 December, and compare it with 0.8.3.21. This is also our rehearsal for the studio's next large update. The [roadmap](../../../ROADMAP.md) says what is still missing for updates.
 - [ ] After that export, take the values from it and delete what stood in for them: `pipeline/src/rules/unexported.ts` with its use in `pipeline/src/publish/basics.ts`, and `pipeline/src/snapshot/awaited.ts` with its use in `load.ts`. The latter says which members older exports lack.
 - [x] Keep a copy of each version of the game that we export, because Steam deletes the old one. `bun run game:keep` makes it, and 0.8.3.22 is kept.
 - [ ] Read the mini quests and the quests written as code, once the game uses them. Version 0.8.3.22 has the classes and only tests of its developers.

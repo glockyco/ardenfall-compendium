@@ -400,7 +400,8 @@ public sealed partial class PhotoSession
     private IEnumerable<object?> OnMap(string id, Vector3 position, CancellationToken cancellation)
     {
         if (WorldManager.instance.currentMap.id == id) yield break;
-        // After a visit to the caves everything outside was drawn far too bright, for a reason nobody has found.
+        // After a visit to the caves everything outside was drawn far too bright. That was before `PhotoCamera.Adapted`,
+        // and nobody has tried it since.
         if (_left)
             throw new ExportRefusal("mapLeft", "The game has left its first map. Another map needs a new start of the game.");
         var map = GameWorld.Data.maps.FirstOrDefault(found => found.id == id)
