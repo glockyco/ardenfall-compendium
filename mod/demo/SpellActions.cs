@@ -51,11 +51,17 @@ internal sealed partial class SpellActions
                 };
 
             default:
-                return action;
+                return WithNameOnly(effect, action);
         }
     }
 
-    private SpellAction Own(EnchantmentEffect effect, SpellAction action) => action;
+    static partial void AddOwn()
+    {
+        OnlyNamed.Add(typeof(ProjectilePrefabSpellEffect));
+        OnlyNamed.Add(typeof(ClothingParticlesEnchantmentEffect));
+    }
+
+    private SpellAction Own(EnchantmentEffect effect, SpellAction action) => WithNameOnly(effect, action);
 
     /// <summary>In the Demo each projectile of a cast has the full damage and the full effects.</summary>
     private SpellAction Projectile(ProjectileSpellEffect projectile, SpellAction action, SpellData spell)

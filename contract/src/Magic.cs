@@ -45,7 +45,7 @@ public sealed record SpellCast
 
 /// <summary>
 /// What a spell or enchantment does. A member is null or empty where the game class has no such value. A
-/// class that the mod does not list has its name and the numbers that the tooltip shows.
+/// class that only plays a sound, or whose numbers the tooltip shows, has its name alone.
 /// </summary>
 public sealed record SpellAction
 {
