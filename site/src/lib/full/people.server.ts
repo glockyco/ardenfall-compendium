@@ -515,12 +515,13 @@ export function backdropOf({ address, places, opening }: PersonDocument) {
  */
 function glanceOf(person: PersonDocument): Fact[] {
   const { buys } = person;
-  const work = person.day?.parts.find(({ act }) => act === "shop");
   const [closed] = person.closed.length === 1 ? person.closed : [];
-  const open = closed ? { from: closed.to, to: closed.from } : work;
+  // A break splits the day of a merchant into several parts.
+  const work = person.day?.parts.filter(({ act }) => act === "shop") ?? [];
+  const open = closed ? [{ from: closed.to, to: closed.from }] : work;
   const isShop = person.sells.length > 0;
   return [
-    ...(open && isShop ? [{ label: "Open", value: `${clock(open.from)} to ${clock(open.to)}` }] : []), // prettier-ignore
+    ...(open.length > 0 && isShop ? [{ label: "Open", value: and(open.map(({ from, to }) => `${clock(from)} to ${clock(to)}`)) }] : []), // prettier-ignore
     ...servicesOf(person).filter(isBrief).map(({ title, price }) => ({ label: title, value: `${price} ${money}` })), // prettier-ignore
     ...(buys ? [{ label: "Money to buy with", value: `${grouped(buys.money)} ${money}` }] : []),
     ...factionsOf(person),

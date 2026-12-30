@@ -55,7 +55,7 @@ import {
   told,
   wares,
 } from "./sources.ts";
-import { atPlace, capitalized, clock, lower, span, splitPlace, spotName } from "./words.ts";
+import { and, atPlace, capitalized, clock, lower, span, splitPlace, spotName } from "./words.ts";
 
 export const placeUrl = (address: string) => `/places/${address}`;
 
@@ -878,7 +878,7 @@ function workersOf({ address }: PlaceDocument): { row: Row; line: string }[] {
   return [...people.values()].flatMap((person) => {
     const link: CastLink = { kind: "person", name: person.name, address: person.address };
     const href = castUrl(link);
-    const work = person.day?.parts.find(({ act, isAtHome, place }) => place?.address === address && (act === "work" || act === "shop") && !isAtHome); // prettier-ignore
+    const [work, ...later] = person.day?.parts.filter(({ act, isAtHome, place }) => place?.address === address && (act === "work" || act === "shop") && !isAtHome) ?? []; // prettier-ignore
     if (!href || !work) return [];
     const row: Row = {
       id: person.address,
@@ -890,8 +890,10 @@ function workersOf({ address }: PlaceDocument): { row: Row; line: string }[] {
       spots: work.spot ? [{ ...work.spot, ...whoOf(link) }] : [],
     };
     const isAlways = work.from === 0 && work.to === 24;
-    const when = isAlways ? "day and night" : `from ${clock(work.from)} to ${clock(work.to)}`;
-    return [{ row, line: `${work.doing} here ${when}` }];
+    // A break splits the same work into several parts.
+    const shifts = [work, ...later.filter(({ doing }) => doing === work.doing)];
+    const hours = and(shifts.map(({ from, to }) => `from ${clock(from)} to ${clock(to)}`));
+    return [{ row, line: `${work.doing} here ${isAlways ? "day and night" : hours}` }];
   });
 }
 
