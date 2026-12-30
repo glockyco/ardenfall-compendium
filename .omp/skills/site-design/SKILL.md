@@ -39,7 +39,7 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 - A row has its value at the right edge, without dots leading there. The number beside a chest is the chance of that one chest.
 - An item shows its picture or else the symbol of the game, as `lookOf` decides. A quest shows who starts it, as `questLook` decides. Figures stand free before their sun, without a box.
 - A page with a map calls [`tieMap`](../../../site/src/lib/full/maptie.svelte.ts) with all of its rows. `ListRow`, `QuestRow`, `Cards` and the steps of a walkthrough then light their marks, get lit by them and show the button "Map" by themselves. Another kind of row takes `on`, `isPointed` and `Show`, and never a state of its own.
-- One part has one design on every page of a kind, however much it holds. People, creatures and places to recognize are `Cards`, also beside a map with `isBeside`. Quests, goods and ways to get something are rows.
+- One part has one design on every page of a kind, however much it holds. People, creatures and places to recognize are `Cards`, also beside a map with `isBeside`. Quests, goods and ways to get something are rows. `mixedDesigns` in the comparison of a finished site finds a part that breaks this.
 - While a reader is in a part of a long page, its heading stays below the header and opens the list of all parts. Give a heading that a page draws itself no `position: sticky`, because two held lines would lie on each other.
 - Only `ListRow` and `Cards` put a mark on a picture. Marks covered texts wherever a page did it itself.
 - Every link to a thing shows a card on hover, made by [`tips.server.ts`](../../../site/src/lib/full/tips.server.ts). A card answers what the thing is and whether it matters now, with the values of its page. It names all of something, says that there is more or leaves it out, because a reader takes a card for the whole answer.
@@ -53,6 +53,7 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 - Take colours, spaces and times from the custom properties in [`app.css`](../../../site/src/app.css), and the look of a text from its nine roles, as the next part explains. The lint rules `site/roles` and `site/spaces` refuse anything else, and [`roles.e2e.ts`](../../../site/tests/roles.e2e.ts) measures the finished pages.
 - Give each colour one meaning. `--beam` says where a reader is or what they chose, and shows focus and the word under the pointer. `--link` is what one can click, `--ink` what one reads, `--ink-soft` a small text, and `--accent` what a character lacks or a quest decides. Bold numbers and the coloured words of a language stay as accents.
 - Choose a space by what it separates: `--space-0` between a sign and its word, `--space-1` between the facts of a row, `--space-2` between two sentences or a picture and its text, `--space-3` below every heading, `--space-5` above a group in a part, and `--space-part` between the parts of a page. `Part`, `More` and `Rows` set these for what stands in them, so a sentence or list there needs no margin. Anything else that holds sentences and lists takes the class `flow`.
+- Cut the corners of a box or picture with `--chipped`. Fields, the map with its tabs and the windows over a page keep straight ones. `app.css` gives every field its frame, so a component sets only the width.
 - Leave the look of links to `app.css`. The header keeps its size and position on every page.
 - Meet WCAG 2.2 AA from 320 to 1920 px, also for text over a picture.
 - Icons that stand together share one style. Compare a new one with its neighbours enlarged.
@@ -71,9 +72,12 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 | What a reader comes for, below the title, and words of the game       | `--font-lead`  |
 | A sentence about a whole part, a letter, a book                       | `--font-text`  |
 | The name of a row, its value, a fold, a button                        | `--font-name`  |
+| A small heading over a few rows or answers, with the class `minor`    | `--font-name`  |
 | A sentence about one row, a label, a unit, a caption, a count         | `--font-small` |
 | A tag, the chosen one of several small tabs                           | `--font-label` |
+| When or for whom the text below holds, with the class `when`          | `--font-label` |
 
+- A page to read, such as a book or a chapter of lore, uses the same roles: the lead for its first sentences, text for the rest, and `Quote` for words of the game. A caption, a credit and a date are small. A page to look at, such as a gallery, needs only the title, the parts and small captions.
 - Decide by what the text is about. A condition of one service stands in the row of that service and is small. One that holds for all of them stands below the heading as text.
 - Write `font: var(--font-…)`, and `color: var(--ink-soft)` only with the small one. Headings, buttons and body text have their role from `app.css`, so most components set none.
 - When no role fits, change the text or its place. A tenth role would look like a mistake beside the others. Letters that belong to a drawing, such as a pin or the title of home, have names of their own at the end of the list in `app.css`.
