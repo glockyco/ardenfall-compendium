@@ -1,4 +1,4 @@
-import { GuideError } from "./parse.ts";
+import { BY_HAND, GuideError } from "./parse.ts";
 
 // The files of `lore` hold one question each, with everyone in the game who answers it. A voice is a heading that leads
 // to a person or a book, a few words about them, a quotation and, if a reader needs it, a sentence of ours below it.
@@ -48,6 +48,8 @@ export interface LoreQuestionText extends LoreAnswers {
   readonly spoilers: (LoreAnswers & { readonly title: string; readonly line: number; quest: string })[]; // prettier-ignore
   readonly next: LoreSentence[];
   readonly facts: LoreFact[];
+  /** What only a person can look up, with the letter that says where. */
+  readonly byHand: LoreSentence[];
 }
 
 const COMMENT = /<!-- (.+?) -->/g;
@@ -71,7 +73,7 @@ export function postOf(file: string, line: number, quote: string, source: string
 
 export function parseLore(file: string, text: string): LoreQuestionText {
   const settings = new Map<string, string>();
-  const found: LoreQuestionText = { ...answers(), title: "", intro: [], settings, spoilers: [], next: [], facts: [] }; // prettier-ignore
+  const found: LoreQuestionText = { ...answers(), title: "", intro: [], settings, spoilers: [], next: [], facts: [], byHand: [] }; // prettier-ignore
   let part: LoreAnswers = found;
   let heading: string | null = null;
   let voice: LoreVoiceText | null = null;
@@ -94,7 +96,8 @@ export function parseLore(file: string, text: string): LoreQuestionText {
         else if (where !== undefined && value !== undefined)
           found.facts.push({ line, where, value }); // prettier-ignore
         else fail(`"${comment}" names no words to look for`);
-      } else if (kind === "post" && isQuote) post = postOf(file, line, said.slice(2), rest);
+      } else if (BY_HAND.test(comment) && !isQuote) found.byHand.push({ line, text: comment });
+      else if (kind === "post" && isQuote) post = postOf(file, line, said.slice(2), rest);
       else if (kind === "during" && voice !== null) voice.during = rest;
       else if (kind === "after" && found.spoilers.at(-1)?.title === heading)
         found.spoilers.at(-1)!.quest = rest;

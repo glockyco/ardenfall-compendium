@@ -34,19 +34,21 @@ export function checkLore(
   texts: Readonly<Record<string, string>>,
   site: Published,
   sources: GuideSources,
-): Pick<CheckedGuides, "problems"> & { readonly lore: LoreDocument | null } {
+): Pick<CheckedGuides, "problems" | "byHand"> & { readonly lore: LoreDocument | null } {
   const { [LIST]: list, ...files } = texts;
-  if (list === undefined && Object.keys(files).length === 0) return { lore: null, problems: [] };
+  if (list === undefined && Object.keys(files).length === 0)
+    return { lore: null, problems: [], byHand: [] };
   const checker = new LoreChecker(site, sources, new Set(Object.keys(files).map(addressOf)));
   const questions = Object.entries(files).flatMap(([file, text]) => checker.question(file, text));
   const lore = checker.list(list, questions);
-  return { lore, problems: checker.problems };
+  return { lore, problems: checker.problems, byHand: checker.byHand };
 }
 
 const addressOf = (file: string) => file.replace(/\.md$/, "");
 
 class LoreChecker {
   readonly problems: string[] = [];
+  readonly byHand: string[] = [];
   readonly #people: ReadonlyMap<string, PersonDocument>;
   readonly #books: ReadonlyMap<string, Link>;
 
@@ -74,6 +76,7 @@ class LoreChecker {
     const read = this.#try(at, 1, () => parseLore(at, text));
     if (read === undefined) return [];
     this.#facts(at, read);
+    this.byHand.push(...read.byHand.map((one) => `${at}, line ${one.line}: ${one.text}`));
     const { title, settings, next } = read;
     const pages = (settings.get("shown") ?? "").split(", ").filter((page) => page !== "");
     for (const page of pages) this.#page(at, 1, `/${page}`);

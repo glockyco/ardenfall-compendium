@@ -159,6 +159,7 @@ export function checkTexts(
   }
   const lore = checkLore(asked, site, sources);
   problems.push(...lore.problems);
+  byHand.push(...lore.byHand);
   return {
     guides,
     achievements: told.document,

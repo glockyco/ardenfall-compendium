@@ -1,6 +1,6 @@
 # Where does the fog come from?
 
-<!-- picture: places/akaga -->
+<!-- picture: places/akaga/fog -->
 <!-- description: A fog lies on the sea off Akaga. Some people blame the spirits, others the Sand Elves. -->
 <!-- search: mist curse akaga bisawa beacon nayyar tsubaki green -->
 <!-- shown: places/akaga, places/bisawa, places/sazziad-lighthouse, factions/bisawa -->
@@ -62,6 +62,8 @@ Memoirs of a general of the Empire, who fought the [Tsubaki](/factions/tsubaki-o
 Comes to Akaga by ship after the repair <!-- talk b976aa56 #6: I am quite overjoyed to be off that dreadful ocean -->
 
 > We were stuck on the sea for far too long, imagine my joy when that Beacon of beauty and grace shone through the fog! <!-- talk b976aa56 #6 --> <!-- during: quests/beneath-the-beacons-glow -->
+
+The fog next to the pier disappears after the repair, and the rest stays on the sea. <!-- G: the photo session of 0.8.3.22 on 30 December 2026 compared the sea before and after the quest -->
 
 ## More questions
 
