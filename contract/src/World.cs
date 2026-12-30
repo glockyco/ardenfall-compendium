@@ -750,6 +750,54 @@ public sealed record CraftingStation
 }
 
 /// <summary>
+/// One component of a scene that a player can use, hit, pick up or walk into, whether or not a reader knows what it
+/// does. The other files hold what the mod understands. This list shows what is missing there. People, creatures and
+/// the points at which they appear are not in it.
+/// </summary>
+public sealed record Thing
+{
+    /// <summary>
+    /// The id of the object and the class. An object can hold several components, and each has its own entry, so this is
+    /// not the id of a row.
+    /// </summary>
+    public required string Id { get; init; }
+
+    /// <summary>
+    /// False when the game saves no id for the object. Its id then comes from its cell, component and
+    /// position. It is the same in every export of one build, but another build can change it.
+    /// </summary>
+    public required bool HasSavedId { get; init; }
+
+    public required string GameClass { get; init; }
+
+    /// <summary>The author's name of the object, which the game never shows.</summary>
+    public required string ObjectName { get; init; }
+
+    /// <summary>
+    /// What a player reads when they look at it, such as the place on a signpost. Null when the class shows no name, or
+    /// when a row holds it.
+    /// </summary>
+    public required string? Name { get; init; }
+
+    public required Position Position { get; init; }
+
+    /// <summary>False when the object is switched off until something in the game brings it in.</summary>
+    public required bool PresentAtStart { get; init; }
+
+    /// <summary>The rows that the readers made of it. A talking object names its conversations.</summary>
+    public required IReadOnlyList<Ref> Rows { get; init; }
+
+    /// <summary>What a player gets for using it, when no row says so.</summary>
+    public required IReadOnlyList<AppliedEffect> Effects { get; init; }
+
+    /// <summary>
+    /// Why no reader reads this class. Null for a class that one reads, for one whose objects have to be judged one by
+    /// one, and for one that nobody has looked at yet, which is also a Problem.
+    /// </summary>
+    public required string? LeftOut { get; init; }
+}
+
+/// <summary>
 /// Something that people use in their routines, such as a bed, a seat, a stall or a drum. A routine names the tags
 /// that it looks for, and a person takes one of the free objects with such a tag in the area of the routine.
 /// </summary>

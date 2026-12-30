@@ -34,10 +34,11 @@ In the code:
 - **`things` holds what `LeftOut` names too.** Leaving a class out says nothing about its number. A class with one harmless object today can have forty tomorrow, one of them with a reward.
 - **An entry names its rows instead of repeating their values.** What a chest holds stays in `containers`. The publisher then takes the verdict of that row.
 - **A type that no scene has held stays out of both lists.** The Demo has no bed for the player and no ladder. The export reports the first one, and then someone decides with an example at hand.
-- **A sign to use is no exception.** `InteractableSign` has one object in the Demo, behind an invisible wall, and does nothing by itself. It stays out of the lists too, so the next export reports it. Whoever reads the Skull of Haste decides then.
-- **The full game uses the same lists.** What only that game has goes into the `AddOwn` parts, as for the other lists. Its publication writes `things.json` only with its next export, because somebody has to decide about its own zones first.
+- **A sign to use is left out by its class, with its name.** `InteractableSign` only shows a line of text when a player looks at it. In the full game, most of them are signposts. The list carries the name of each, so that somebody can still find a Skull of Haste among them.
+- **Something that breaks is judged one by one.** `SimpleDestructable` is a pot in one place and a pile of rocks that closes a passage in another, so the class has no reason for leaving it out.
+- **Only the full game gets `things`.** The Demo is no longer exported. Its publication keeps the list that it has, until the code for the Demo is removed.
 
 ## Open questions
 
-- Whether the switches that the reader now finds change a page. In the files of the Demo the rule adds the Moon Kissed Entryway, the jellyfish of the Bubbledew Cavern and the player's boat, and nothing else. The next export shows it: `switches.json` then has a row for the Entryway from 20:00 to 4:00, and its play record expires.
-- How many entries the full game has. The first export with `things` shows whether the file needs a shorter form.
+- Whether the switches that the reader now finds change a page. The next export of the full game shows it.
+- Whether `things.json` needs a shorter form. The files of the full game hold several thousand such components, and the first export shows how many of them the reader names.

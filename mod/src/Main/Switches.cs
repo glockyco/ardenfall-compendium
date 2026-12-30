@@ -29,6 +29,7 @@ public sealed partial class SwitchReader
         // The scene that the encounter draws brings its objects, and they go again when it ends.
         cell.Each(run, Kind.Switch, rows.Switches, cell.All<RandomEncounterPoint>(), (point, owner, placed) =>
             Row(
+                run,
                 cell,
                 point,
                 owner,
@@ -44,6 +45,7 @@ public sealed partial class SwitchReader
                 MoonComponentsOn.Of(swapper).Concat(MoonComponentsOff.Of(swapper)).Any(component => component != null),
                 owner, "MoonKissedSwapper.enableComponents");
             var row = Row(
+                run,
                 cell,
                 swapper,
                 owner,

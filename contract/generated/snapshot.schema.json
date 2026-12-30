@@ -6079,6 +6079,7 @@
         "plants",
         "craftingStations",
         "usableObjects",
+        "things",
         "spawners",
         "encounters",
         "quests",
@@ -6354,6 +6355,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/UsableObject"
+          }
+        },
+        "things": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Thing"
           }
         },
         "spawners": {
@@ -7558,6 +7565,74 @@
         },
         "after": {
           "type": "string"
+        }
+      }
+    },
+    "Thing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "hasSavedId",
+        "gameClass",
+        "objectName",
+        "name",
+        "position",
+        "presentAtStart",
+        "rows",
+        "effects",
+        "leftOut"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "hasSavedId": {
+          "type": "boolean"
+        },
+        "gameClass": {
+          "type": "string"
+        },
+        "objectName": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "presentAtStart": {
+          "type": "boolean"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Ref"
+          }
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AppliedEffect"
+          }
+        },
+        "leftOut": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       }
     },

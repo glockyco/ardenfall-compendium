@@ -48,8 +48,9 @@ public sealed class SceneDialogueReader : ISceneReader
             cell.AddSpeaker(talker, speaker.ObjectId);
             foreach (var graph in talker.dialogs)
             {
-                if (Dialogue(run, cell, graph, read) is { } dialogue)
-                    rows.Dialogues.Add(dialogue with { Speakers = new[] { speaker } });
+                if (Dialogue(run, cell, graph, read) is not { } dialogue) continue;
+                rows.Dialogues.Add(dialogue with { Speakers = new[] { speaker } });
+                cell.AddMade(talker, new Ref { Kind = Kind.Dialogue, Id = dialogue.Id });
             }
         }
 

@@ -1365,6 +1365,7 @@ export interface Snapshot {
   plants: readonly Plant[];
   craftingStations: readonly CraftingStation[];
   usableObjects: readonly UsableObject[];
+  things: readonly Thing[];
   spawners: readonly Spawner[];
   encounters: readonly Encounter[];
   quests: readonly Quest[];
@@ -1564,6 +1565,19 @@ export interface TextStyle {
   color: string | null;
   before: string;
   after: string;
+}
+
+export interface Thing {
+  id: string;
+  hasSavedId: boolean;
+  gameClass: string;
+  objectName: string;
+  name: string | null;
+  position: Position;
+  presentAtStart: boolean;
+  rows: readonly Ref[];
+  effects: readonly AppliedEffect[];
+  leftOut: string | null;
 }
 
 export interface TimeRange {

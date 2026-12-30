@@ -6,7 +6,7 @@ import type { Build, Snapshot } from "../../../contract/generated/snapshot.ts";
  * members to use where `rules/unexported.ts` still holds their values.
  */
 const AWAITED = {
-  Snapshot: ["worldNumbers"],
+  Snapshot: ["things", "worldNumbers"],
   Weapon: [
     "quickAttackStaminaMultiplier",
     "heavyAttackStaminaMultiplier",
