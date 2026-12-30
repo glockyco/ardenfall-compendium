@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import type { PageData } from "../../routes/(full)/people/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
   import { described, titled } from "#lib/build.ts";
@@ -25,7 +26,12 @@
   import { pocketOdds, pocketStats } from "./character/pockets.ts";
   import { tradeStats } from "./character/selling.ts";
 
-  const { data }: { data: PageData } = $props();
+  interface Props {
+    data: PageData;
+    /** What they say. */
+    dialogue?: Snippet | undefined;
+  }
+  const { data, dialogue }: Props = $props();
   /**
    * So many of each kind on sale stand open. The heading says how many there are, so a buyer sees what kinds there are
    * before all of the goods.
@@ -75,6 +81,7 @@
   /** Someone who does nothing for a player. Their day then takes the wide column, or their equipment stands open in it. */
   const isPlain = $derived(
     !sells &&
+      !dialogue &&
       data.quests.length +
         data.gifts.length +
         data.rides.length +
@@ -86,6 +93,7 @@
   /** The titles of the parts, which the links to them share. */
   const titles = $derived({
     shop: "For sale",
+    dialogue: "Dialogue",
     day: "Schedule",
     travel: "Travel",
     services: "Services",
@@ -102,6 +110,7 @@
     if (!sells) return [];
     const shown: Record<keyof typeof titles, boolean> = {
       shop: true,
+      dialogue: dialogue !== undefined,
       day: hasDay,
       travel: data.rides.length > 0,
       services: data.services.length + data.losses.length > 0,
@@ -356,6 +365,7 @@
         {/each}
         {@render shelves(data.stock)}
       </Part>
+      {@render dialogue?.()}
     {:else if isBare}
       {@render stolen()}
     {:else if isPlain}
@@ -363,6 +373,7 @@
     {:else}
       {@render others()}
       {@render services()}
+      {@render dialogue?.()}
     {/if}
   {/snippet}
 </CastPage>
