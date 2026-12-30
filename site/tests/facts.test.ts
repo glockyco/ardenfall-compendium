@@ -470,3 +470,21 @@ test("what belongs together leads to each other", () => {
         expect(page(`/places/${address}`)).toContain(`|${name}|`);
   }
 });
+
+test("a line that needs something says so, and its own answer stands under it", () => {
+  const plain = (text: string) => text.replaceAll("|", " ").replaceAll(/\s+/g, " ");
+  let needy = 0;
+  for (const { address, talks } of people)
+    for (const { topics } of talks) {
+      const told = plain(part(`/people/${address}`, "Dialogue"));
+      for (const { asks, beats } of topics) {
+        const [{ text, needs }] = asks as [(typeof asks)[number]];
+        const [beat] = beats;
+        if (beat?.kind !== "says") continue;
+        const words = beat.lines[0]!.parts.map((one) => one.text).join(" ");
+        expect(told).toContain([text, ...needs, words].join(" "));
+        needy += needs.length;
+      }
+    }
+  expect(needy).toBeGreaterThan(0);
+});

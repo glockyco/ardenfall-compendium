@@ -68,6 +68,190 @@
   "takes": [],
   "teaches": [],
   "services": [],
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Quack. Another one with dry boots.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Still dry, I see.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "How do you cross the marsh?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "With a long pole and short sentences, if the Snorf Moot lets me.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "You wouldn't manage it.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're a Marsh Elf",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "You were born with the pole in your hand.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "How deep is it?",
+              "needs": []
+            }
+          ],
+          "after": "How do you cross the marsh?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Deep enough for three carts and a wizard. Nobody has asked for them back, and I'm not going to be the first who does. The mud keeps what it likes, and it liked the wizard best of all, because his hat stood out for a week.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I hear the frogs mourning.",
+              "needs": ["Needs the Mystic trait."]
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Then you hear more than most. They mourn the third cart, which was full of flies. I had to listen to them for a whole summer, and I still hum their song when the water is low and nobody wants to cross. You may join in, if you know how a frog breathes between two verses.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "The Boat Pole",
+          "answers": [
+            {
+              "ask": "How do you cross the marsh?",
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "With the pole that you brought back.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "rides": [
     {
       "to": {

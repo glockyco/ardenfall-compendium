@@ -50,6 +50,8 @@ import type {
   StandingsDocument,
   WordDocument,
   StateDocument,
+  Beat,
+  TalkCase,
   WornStanding,
 } from "./document.ts";
 
@@ -65,6 +67,8 @@ export type TextRule =
   | "term"
   /** The game's own words, such as a book. A player who has the thing can read them in the game too. */
   | "game"
+  /** What is said in a conversation. It can't hold what the page of a quest keeps closed. */
+  | "spoken"
   /** A name or a sentence of ours. It can't name what isn't published. */
   | "ours"
   /** The same for what a reader has to ask for, because it gives a quest away. */
@@ -159,10 +163,11 @@ const value = { value: true } as const;
 const list = <S extends Shape>(shape: S) => ({ list: shape }) as const;
 const each = <S extends Shape>(shape: S) => ({ each: shape }) as const;
 const fields = <F extends Fields>(members: F) => ({ fields: members }) as const;
-const [code, term, game, ours, secret, written, doubt] = [
+const [code, term, game, spoken, ours, secret, written, doubt] = [
   text("code"),
   text("term"),
   text("game"),
+  text("spoken"),
   text("ours"),
   text("secret"),
   text("written"),
@@ -579,6 +584,53 @@ const someone = {
   unconfirmed: doubt,
 };
 
+/** A talk. What a player says next leads to further replies, so these hold themselves. */
+function beatsWith(said: ShapeOf<string>): { readonly list: ShapeOf<Beat> } {
+  const cases: { readonly list: ShapeOf<TalkCase> } = list(
+    fields({
+      when: ours,
+      get beats() {
+        return beats;
+      },
+    } as const),
+  );
+  const beats: { readonly list: ShapeOf<Beat> } = {
+    list: {
+      kinds: {
+        says: { kind: code, lines: linesWith(said) },
+        effects: {
+          kind: code,
+          effects: list(
+            fields({ text: ours, item: itemLink("gives"), quest: text("quest") } as const),
+          ),
+        },
+        replies: {
+          kind: code,
+          replies: list(
+            fields({
+              asks: asksWith(said),
+              get beats() {
+                return beats;
+              },
+            } as const),
+          ),
+        },
+        cases: { kind: code, cases },
+        chance: { kind: code, cases },
+        asked: { kind: code, ask: said },
+      },
+    },
+  };
+  return beats;
+}
+const linesWith = (said: ShapeOf<string>) =>
+  list(fields({ speaker: ours, parts: list(fields({ text: said, isAct: value } as const)) } as const)); // prettier-ignore
+const asksWith = (said: ShapeOf<string>) =>
+  list(fields({ text: said, needs: list(ours) } as const));
+const [talkLines, talkAsks, talkBeats] = [linesWith(spoken), asksWith(spoken), beatsWith(spoken)];
+/** What a quest changes waits for a press, so it can say how the quest went. */
+const laterBeats = beatsWith(game);
+
 export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
   kind: code,
   ...someone,
@@ -625,6 +677,20 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
   carries: castItems,
   losses: list(fields({ quest: text("quest"), stages: list(code) } as const)),
   voice: game,
+  talks: list(
+    fields({
+      who: ours,
+      first: talkBeats,
+      others: list(fields({ when: ours, lines: talkLines } as const)),
+      topics: list(fields({ asks: talkAsks, after: spoken, beats: talkBeats } as const)),
+      quests: list(
+        fields({
+          quest: text("quest"),
+          answers: list(fields({ ask: game, when: ours, beats: laterBeats } as const)),
+        } as const),
+      ),
+    } as const),
+  ),
   day: fields({
     parts: list(
       fields({

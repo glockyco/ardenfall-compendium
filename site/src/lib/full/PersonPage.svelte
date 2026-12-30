@@ -5,6 +5,7 @@
   import { ruleLink, ruleUrl } from "./statlinks.ts";
   import Banner from "./Banner.svelte";
   import CastPage from "./CastPage.svelte";
+  import Dialogue from "./Dialogue.svelte";
   import Doubt from "./Doubt.svelte";
   import Homes from "./Homes.svelte";
   import Hours from "./Hours.svelte";
@@ -75,7 +76,8 @@
   /** Someone who does nothing for a player. Their day then takes the wide column, or their equipment stands open in it. */
   const isPlain = $derived(
     !sells &&
-      data.quests.length +
+      data.talks.length +
+        data.quests.length +
         data.gifts.length +
         data.rides.length +
         data.services.length +
@@ -86,6 +88,7 @@
   /** The titles of the parts, which the links to them share. */
   const titles = $derived({
     shop: "For sale",
+    dialogue: "Dialogue",
     day: "Schedule",
     travel: "Travel",
     services: "Services",
@@ -102,6 +105,7 @@
     if (!sells) return [];
     const shown: Record<keyof typeof titles, boolean> = {
       shop: true,
+      dialogue: data.talks.length > 0,
       day: hasDay,
       travel: data.rides.length > 0,
       services: data.services.length + data.losses.length > 0,
@@ -168,6 +172,11 @@
       {/if}
     </Part>
   {/each}
+{/snippet}
+{#snippet dialogue()}
+  {#if data.talks.length > 0}
+    <Dialogue id="dialogue" title={titles.dialogue} talks={data.talks} />
+  {/if}
 {/snippet}
 {#snippet terms()}
   <Part id="prices" title={titles.prices}>
@@ -356,6 +365,7 @@
         {/each}
         {@render shelves(data.stock)}
       </Part>
+      {@render dialogue()}
     {:else if isBare}
       {@render stolen()}
     {:else if isPlain}
@@ -363,6 +373,7 @@
     {:else}
       {@render others()}
       {@render services()}
+      {@render dialogue()}
     {/if}
   {/snippet}
 </CastPage>
