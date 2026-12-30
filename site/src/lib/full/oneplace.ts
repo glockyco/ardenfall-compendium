@@ -8,13 +8,10 @@ const isNear = (a: RowSpot, b: RowSpot) =>
   JSON.stringify(a.inside) === JSON.stringify(b.inside) && Math.hypot(a.x - b.x, a.z - b.z) < NEAR;
 
 /** What a row says of its place, as one or more finds. */
-function findsOf(
-  { finds, what, many, value, unit, lines, isTheft }: SourceRow,
-  at: number,
-): Find[] {
+function findsOf({ finds, what, many, value, unit, lines, isTheft }: SourceRow): Find[] {
   const takes = joined(lines);
   if (finds) return finds.map((find) => ({ ...find, takes: joined([find.takes, takes]), ...(isTheft ? { isTheft } : {}) })); // prettier-ignore
-  const own = what === undefined ? `You find ${many ?? "it"} there` : `${what}${many ? `, ${many} ${at === 0 ? "in all" : "more"}` : ""}`; // prettier-ignore
+  const own = what === undefined ? `You find ${many ?? "it"} there` : `${what}${many ? ` with ${many}` : ""}`; // prettier-ignore
   return [
     {
       what: own,
@@ -44,7 +41,7 @@ function evened<T extends SourceRow>(row: T, joint: Joint | null): T {
 /** Several finds in one place, each with its own chance. */
 function placeOf<T extends SourceRow>(rows: readonly T[], joint: Joint | null): T {
   const { many: _, value: __, unit: ___, what: ____, together: _____, isTheft: ______, ...rest } = rows[0]!; // prettier-ignore
-  const own = apart(rows.flatMap(findsOf));
+  const own = apart(rows.flatMap((row) => findsOf(row)));
   // Beside a chance, what is there for sure says so, unless it asks for something first.
   const isMixed = own.some(({ value }) => value);
   const finds = own.map((find) => (isMixed && find.takes.length === 0 ? { value: "Always", ...find } : find)); // prettier-ignore

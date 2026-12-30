@@ -98,7 +98,7 @@ describe("the easiest way", () => {
         containers: [container("c", { lootLists: rolls(2) })],
       },
       "lying",
-      "You can find it in Westford, but that is stealing.",
+      "You can find it in Westford, but taking it is stealing.",
     ],
     [
       "a good chance in a shop before next to none for free",
@@ -128,7 +128,7 @@ describe("the easiest way", () => {
         containers: [container("sky", { items: [count(CUP)], position: { ...at(80), y: 60 } })],
       },
       "lying",
-      "You can find it in Westford, but that is stealing.",
+      "You can find it in Westford, but taking it is stealing.",
     ],
     [
       "a bought thing before a stolen one",
@@ -267,11 +267,11 @@ describe("the first sentence of an item", () => {
       carries: [{ item: CUP, count: 1, durability: null }],
     });
     expect(sentence({ people: [holder("a", "Ann")] })).toBe(
-      "Ann in Westford carries it and can be pickpocketed.",
+      "You can pickpocket it from Ann in Westford.",
     );
     // Several people of one name are not one person.
     expect(sentence({ people: [holder("a", "Villager"), holder("b", "Villager")] })).toBe(
-      "A Villager in Westford carries it and can be pickpocketed.",
+      "You can pickpocket it from a Villager in Westford.",
     );
   });
 
@@ -303,7 +303,7 @@ describe("the first sentence of an item", () => {
     };
     const published = publishItems(loaded, fitPlays(loaded, [record]), new Wording(new Map()));
     expect(page(published, "tin-cup").easiest?.text).toBe(
-      "You can find it in Westford behind a locked door (Hard), but that is stealing. The Brass Key opens it too.",
+      "You can find it in Westford behind a locked door (Hard), but taking it is stealing. The Brass Key opens it too.",
     );
   });
 

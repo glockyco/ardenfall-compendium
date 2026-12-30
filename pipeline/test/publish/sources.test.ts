@@ -395,7 +395,7 @@ describe("what people wear", () => {
   };
   const POCKET = "You can pickpocket it from them, or take it from their body if you kill them.";
   const WORN = "Ann wears it. Kill them and take it from their body.";
-  const MAYBE = "Kill them and take it from their body, or pickpocket it while they don't wear it."; // prettier-ignore
+  const MAYBE = "Kill them and take it from their body, or pickpocket it while they aren't wearing it."; // prettier-ignore
 
   test("can't be pickpocketed", () => {
     expect(ways(item("key", { name: "Key" }), wears("Hat", ["Head"]))).toEqual([POCKET, WORN]);
@@ -414,7 +414,7 @@ describe("what people wear", () => {
   });
 
   test("is only one of several things for the same place", () => {
-    expect(ways(wears("Cap", ["Head"]), wears("Hat", ["Head"]), wears("Boots", ["Feet"]))).toEqual([
+    expect(ways(wears("Cap", ["Head"]), wears("Hat", ["Head"]), wears("Boot", ["Feet"]))).toEqual([
       MAYBE,
       MAYBE,
       WORN,
@@ -422,7 +422,7 @@ describe("what people wear", () => {
     // A hand for each ring.
     const hands = ["Left", "Right"];
     expect(ways(wears("Ring", hands), wears("Band", hands))).toEqual([WORN, WORN]);
-    expect(ways(wears("Ring", hands), wears("Gloves", hands, true))).toEqual([MAYBE, MAYBE]);
+    expect(ways(wears("Ring", hands), wears("Glove", hands, true))).toEqual([MAYBE, MAYBE]);
   });
 });
 

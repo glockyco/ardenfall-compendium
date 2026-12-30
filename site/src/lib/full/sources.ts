@@ -15,6 +15,7 @@ import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { whoseBody } from "../../../../pipeline/src/publish/nameless.ts";
 import { needWords } from "../../../../pipeline/src/publish/need-words.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
+import { theOwn } from "../../../../pipeline/src/publish/roles.ts";
 import { withArticle } from "../../../../pipeline/src/publish/text.ts";
 import { and, atPlace, capitalized, isPlain, lower, one, several, span } from "./words.ts";
 
@@ -201,7 +202,7 @@ export const chanceOf = (share: string) =>
     : `${/^(?:8|11%|18%|over)/.test(share) ? "an" : "a"} ${share} chance`;
 /** What all of them give together, for a row that has the chance of one. `where` can leave out some, such as a theft. */
 export const togetherOf = (share: number, where = "") =>
-  `${share < LEAST ? "Less than a 1%" : capitalized(odds(share))} chance to find at least one here${where}.`;
+  `${share < LEAST ? "Less than a 1%" : capitalized(odds(share))} chance to find at least one there${where}.`;
 
 /** The value of a row and what the reader has to know to read it right. */
 export function worth(source: Source): { value: string; note: string | null } {
@@ -229,7 +230,7 @@ export const amountHere = ({
     : amount;
 
 /** The chance that at least one of several has it. */
-export const TOGETHER = "chance to find one here";
+export const TOGETHER = "chance to find one there";
 /** What stands beside the place in a row: how many there are, the price or the chance. */
 export function valueOf(source: Source): { many?: string; value?: string; unit?: string } {
   const { chance, kind, price, count, amount } = source;
@@ -358,7 +359,10 @@ export function leftOut(
   const more = (count: number, word: string) =>
     count > 0 ? [`${count} more ${word}${count === 1 ? "" : "s"}`] : [];
   const ways = new Set(confirmed(version.sources).map(goalOf)).size;
-  const besides = names.length > 0 ? [`Also ${and(names)}`] : more(found, called);
+  const besides =
+    names.length > 0
+      ? [names.length === 1 ? `Also a ${names[0]} ${called}` : `Also ${and(names)} ${called}s`]
+      : more(found, called);
   return [...besides, ...more(ways - 1, "place")].join(", ") || null;
 }
 
@@ -420,7 +424,7 @@ export function holdersOf(holders: readonly Source[]): string {
     count > 1
       ? `${count} ${name === "Body" ? "bodies" : several(name)}`
       : name.includes("'s ")
-        ? name
+        ? theOwn(name)
         : isPlain(name)
           ? one(name)
           : `the ${name}`;
@@ -434,12 +438,12 @@ function takesOf({ kind, conditions }: Source): string[] {
   const locks = conditions.filter((one) => one.kind === "locked");
   // The door comes first for whoever gets there.
   const lock = locks.find(({ of }) => of === "door") ?? locks[0];
-  const isStolen = isTheft({ conditions });
   // The chance of goods counts the days on which their merchant isn't there.
   const hours = kind === "shop" ? null : conditions.find((one) => one.kind === "appears")?.hours;
   // Several things take a player to an island, whose name says so.
   const [thing, ...others] = way?.items ?? [];
-  const locked = lock && withinLine(lock.short);
+  const isBreakIn = lock?.isCrime === true && !isTheft({ conditions });
+  const locked = lock && `${withinLine(lock.short)}${isBreakIn ? ` that ${/ doors/.test(lock.short) ? "are" : "is"} a crime to open` : ""}`; // prettier-ignore
   const given = conditions.find((condition) => condition.kind === "given");
   return [
     needs?.ask ? needWords(needs.ask) : null,
@@ -447,7 +451,6 @@ function takesOf({ kind, conditions }: Source): string[] {
     thing && others.length === 0 ? `with ${withArticle(thing.name)}` : null,
     given ? withinLine(given.short) : null,
     locked,
-    isStolen ? "stealing" : lock?.isCrime ? "a crime" : null,
   ].flatMap((text) => text ?? []);
 }
 /** What a player does to whoever has it: the words before the name. */
@@ -474,15 +477,22 @@ function wayOf(first: Source, all: readonly Source[], start: (verb: string) => s
     // It comes after every other way, so nobody sells it. The page says that a player has to kill for it.
     const isSame = from !== null && all.every(({ from: other }) => other === from);
     const isHere = all.every((other) => placeKey(other) === placeKey(source));
-    const others = isSame ? (isHere ? "" : " and elsewhere") : " and others";
+    const others = isSame ? (isHere ? "" : " and elsewhere") : " and by others";
     return [`${start(taking.isWorn ? "Worn by" : "Carried by")} ${victim}${others}`, luck]
       .filter(Boolean)
       .join(", ");
   }
+  /** Whoever wants something for it makes no gift. */
+  const isTrade = conditions.some((one) => one.kind === "needs" && one.ask?.form === "gives");
+  const isStolen = !taking && isTheft({ conditions }) && place !== null;
   return [
-    taking && kind !== "shop" ? `${start(doing(taking))} ${victim}` : where,
+    isStolen
+      ? `${start("Steal it")} ${atPlace(place.name)}`
+      : taking && kind !== "shop"
+        ? `${start(doing(taking))} ${victim}`
+        : where,
     // Nobody gives what lies ready for a quest.
-    kind === "gift" && from !== null ? "as a gift" : null,
+    kind === "gift" && from !== null && !isTrade ? "as a gift" : null,
     // A list with a column for it leaves the price out.
     kind === "shop" && source.price !== null ? getting(source) : null,
     kind === "shop" && chance.kind !== "certain" ? lower(stockOf(source)!) : null,

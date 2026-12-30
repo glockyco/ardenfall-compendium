@@ -26,20 +26,26 @@ export function takeCondition(
   owner: Owner | null,
   /** What to call whoever has it, also when several do. */
   who: string | null,
+  /** Nobody wears a weapon, and boots are several things. */
+  { isPlural: isSeveral, isWeapon }: { readonly isPlural: boolean; readonly isWeapon: boolean },
 ): TakeCondition {
+  const it = isSeveral ? "them" : "it";
   const { subject, object, possessive, isPlural } = pronounsOf(owner?.gender ?? null);
   const body = owner === null ? "their bodies" : `${possessive} body`;
-  const wear = owner === null ? "They wear it" : `${capitalized(owner.name)} wears it`;
+  const wear =
+    owner === null
+      ? `They ${isWeapon ? "carry" : "wear"} ${it}`
+      : `${capitalized(owner.name)} ${isWeapon ? "carries" : "wears"} ${it}`;
   const facts = {
     ...UNNAMED,
     isInPockets: inPockets === "always",
     isInPocketsUnworn: inPockets === "sometimes",
-    isWorn,
+    isWorn: isWorn && !isWeapon,
     who,
   };
-  const unworn = `pickpocket it while ${subject} ${isPlural ? "don't" : "doesn't"} wear it`;
+  const unworn = `pickpocket ${it} while ${subject} ${isPlural ? "aren't" : "isn't"} ${isWeapon ? "holding" : "wearing"} ${it}`;
   if (isPeaceful && inPockets !== "always") {
-    const kill = `Kill ${object} and take it from ${body}${inPockets === "sometimes" ? `, or ${unworn}` : ""}.`;
+    const kill = `Kill ${object} and take ${it} from ${body}${inPockets === "sometimes" ? `, or ${unworn}` : ""}.`;
     return {
       ...facts,
       kind: "kill",
@@ -49,7 +55,7 @@ export function takeCondition(
     };
   }
   if (inPockets === "always") {
-    const rob = `pickpocket it from ${object}, or take it from ${body} if you kill ${object}.`;
+    const rob = `pickpocket ${it} from ${object}, or take ${it} from ${body} if you kill ${object}.`;
     return {
       ...facts,
       kind: "take",
@@ -58,11 +64,11 @@ export function takeCondition(
       short: "Pickpocket or kill them",
     };
   }
-  const take = `Take it from ${body}${inPockets === "sometimes" ? `, or ${unworn}` : ""}.`;
+  const take = `Take ${it} from ${body}${inPockets === "sometimes" ? `, or ${unworn}` : ""}.`;
   return {
     ...facts,
     kind: "take",
-    text: isWorn ? `${wear}, and you can take it from ${body}.` : take,
+    text: isWorn ? `${wear}, and you can take ${it} from ${body}.` : take,
     also: alsoOf(take),
     short: "Dropped when killed",
   };

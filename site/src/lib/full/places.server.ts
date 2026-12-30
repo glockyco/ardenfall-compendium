@@ -56,12 +56,13 @@ import {
   wares,
 } from "./sources.ts";
 import {
-  and,
   atPlace,
+  and,
   capitalized,
   clock,
   lower,
   placeInText,
+  placesInText,
   span,
   splitPlace,
   spotName,
@@ -138,16 +139,14 @@ const shared = ([first, ...others]: readonly Lying[]) =>
 /** Where they are, such as `North and west of Westford`, unless one of them is in the place itself. In a sentence, it fits behind a verb. */
 function whereOf(rows: readonly Lying[], isInSentence = false): string | undefined {
   const names = [...new Set(rows.map(({ where }) => where))];
-  const [first, second] = names;
+  const [first] = names;
   if (names.includes(null) || !first) return undefined;
-  const start = (name: string) => (isInSentence ? atPlace(name) : name);
-  if (!second) return start(first);
-  const [[, side, place] = [], [, other, same] = []] = [first, second].map((name) => /^((?:North|South)?(?:east|west)?|East|West) of (.+)$/i.exec(name) ?? []); // prettier-ignore
-  // Two sides of one place name it once.
-  if (names.length === 2 && side && other && place === same) return `${isInSentence ? side.toLowerCase() : side} and ${other.toLowerCase()} of ${place}`; // prettier-ignore
-  return names.length === 2
-    ? `${start(first)} and ${isInSentence ? atPlace(second) : spotName(second)}`
-    : `${start(first)} and ${isInSentence ? "in " : ""}${names.length - 1} more places`;
+  if (names.length === 1) return isInSentence ? atPlace(first) : first;
+  const shown = names.length === 2 ? names : [first];
+  const sides = placesInText(shown.flatMap((name) => (name === null ? [] : { name })));
+  const said = and(sides.map(({ before, name }) => `${before}${name}`));
+  const where = names.length === 2 ? said : `${said} and in ${names.length - 1} more places`;
+  return isInSentence ? where : capitalized(where);
 }
 
 type Counted = Lying & { readonly count: number; readonly most?: number };
@@ -186,12 +185,7 @@ function tellOf(
     ...(locks.length > 0
       ? {
           lock: linked(
-            locks
-              .map(({ text, opens, isOpenable, isByHours, of }) =>
-                // The row already says that it is locked.
-                locks.length > 1 || of === "door" || isByHours || !isOpenable ? text : opens,
-              )
-              .join(" "),
+            locks.map(({ text }) => text).join(" "),
             locks
               .flatMap(({ items }) => items)
               .flatMap(({ name, address }) =>
@@ -995,7 +989,8 @@ function absence({ shops, people }: PlaceDocument, href: string): string {
 /** What holds for all of the rows, in a few words. */
 function sharedWords(rows: readonly Lying[]): string {
   const words = new Set((rows.length > 0 ? shared(rows) : []).filter(isTold).map(briefly));
-  return [...words].map((each, at) => (at === 0 ? each : lower(each))).join(", ");
+  const [first = "", ...others] = words;
+  return and([first, ...others.map(lower)]);
 }
 
 /** The ways out of an interior on its own map, or the ways into one on the map of the world. */

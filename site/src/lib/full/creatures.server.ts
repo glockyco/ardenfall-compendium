@@ -41,7 +41,7 @@ import type { Row } from "./rows.ts";
 import { stillOf } from "#lib/map/still.ts";
 import { ringOf } from "#lib/map/reach.ts";
 import { odds, secretIn, shareOf, thereOf, told } from "./sources.ts";
-import { and, capitalized, span, splitPlace } from "./words.ts";
+import { and, capitalized, placesInText, span } from "./words.ts";
 import { conditionText } from "./named.server.ts";
 import { wayOf } from "./ways.server.ts";
 import { placePath } from "./placelinks.ts";
@@ -697,12 +697,10 @@ export function creatureAt(address: string) {
 }
 /** Such as `in Westford and north of Eastford`, with a link for each. */
 function linksTo(homes: readonly Habitat[]): Piece[] {
-  const unique = [...new Map(homes.map(({ place }) => [placeTitle(place), place])).values()];
-  return unique.flatMap((place, at) => {
-    const [before, name] = splitPlace(placeTitle(place));
-    return [
-      { text: `${at === 0 ? "" : at === unique.length - 1 ? " and " : ", "}${before}` },
-      { text: name, href: placePath(place) },
-    ];
-  });
+  const unique = [...new Map(homes.map(({ place }) => [placeTitle(place), { ...place, name: placeTitle(place) }])).values()]; // prettier-ignore
+  const named = placesInText(unique);
+  return named.flatMap(({ before, name, place }, at) => [
+    { text: `${at === 0 ? "" : at === named.length - 1 ? " and " : ", "}${before}` },
+    { text: name, href: placePath(place) },
+  ]);
 }

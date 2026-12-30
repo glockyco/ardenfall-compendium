@@ -120,7 +120,7 @@ function growthIn(spell: SpellDocument): string | null {
   const name = summoning[0]!.summons!.page?.name ?? "creature";
   if (fixed.length === summoning.length) return `The ${name} has the same level at every skill.`;
   const but = fixed.length > 0 ? `, but not with the ${and(fixed.map(({ item }) => item.name))}` : ""; // prettier-ignore
-  return `With a higher skill the ${name} has a higher level${but}.`;
+  return `The higher your skill, the higher the level of the ${name}${but}.`;
 }
 /**
  * Says that a weaker version lasts longer than a stronger one, where its time is all that sets it apart. It would
@@ -141,7 +141,7 @@ function oddityIn(strengths: readonly (Strength & { casting: Casting })[]): stri
     },
   );
   const [first] = odd;
-  return first ? `The ${first.name} really lasts longer than the stronger versions.` : null;
+  return first ? `The ${first.name} lasts longer than the stronger versions.` : null;
 }
 
 export function spellAt(address: string) {

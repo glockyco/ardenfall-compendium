@@ -64,7 +64,11 @@
 <Head
   title={titled(title)}
   description={described(
-    `${textOf(data.opening) || `${title} is a place in ${game}.`} With a map of everything there.`,
+    [
+      // The entrance of a cave stands there without the name of the cave.
+      ...(textOf(data.opening).includes(data.name) ? [] : [`${title} is a place in ${game}.`]),
+      textOf(data.opening),
+    ].join(" "),
   )}
   path="/places/{data.address}"
 />

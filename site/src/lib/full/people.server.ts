@@ -9,6 +9,7 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { textOfOpening } from "../../../../pipeline/src/publish/openings.ts";
 import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
+import { theOwn } from "../../../../pipeline/src/publish/roles.ts";
 import { castUrl, countOf, neededFor, doubtOf, lookOf, isGuard, isSure, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
 import { homesOf, pointsOf, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
@@ -252,7 +253,7 @@ function questsOf(person: PersonDocument): QuestRole[] {
       const unique = [...new Map(rows.map((row) => [row.item.name, row])).values()];
       return unique.flatMap(({ item, count = 1 }, at) => [
         ...(at === 0 ? [] : [{ text: at === unique.length - 1 ? " and " : ", " }]),
-        ...(count === 1 && !/^The |'s? /.test(item.name) ? [{ text: "the " }] : []),
+        ...(count === 1 && theOwn(item.name) !== item.name ? [{ text: "the " }] : []),
         { text: amountOf(item.name, count), href: itemUrl(item)! },
       ]);
     };

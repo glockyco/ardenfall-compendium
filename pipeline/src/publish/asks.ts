@@ -108,7 +108,10 @@ const lowered = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 /** A way behind "or": `or once you have lit the lamp` after another time, and `or works once` it is lit after a thing. */
 const orOf = (text: string, first: string) =>
   lowered(text)
-    .replace(/^only (?=once|after|during)/, /^Only /.test(first) ? "" : "works ")
+    .replace(
+      /^(?:only|available) (?=once|after|during)/,
+      /^(?:Only|Available) /.test(first) ? "" : "works ",
+    )
     .replace(/^only /, "");
 
 /** Several sets of demands, one of which is enough, such as `Needs Speech 40 or Strength 12.` */

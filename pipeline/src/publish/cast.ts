@@ -25,7 +25,7 @@ import type { CastLink, Condition } from "./document.ts";
 import { doubtIn, together } from "./gate.ts";
 import { atPlace } from "./at-place.ts";
 import { counted, percent, shownText, slug, withArticle } from "./text.ts";
-import { chanceEachDay, TRY_AGAIN } from "./daily.ts";
+import { chanceEachDay, tryAgain } from "./daily.ts";
 import { strangerOf } from "./nameless.ts";
 import { isRole } from "./roles.ts";
 import { pronounsOf, toldGender } from "./pronouns.ts";
@@ -269,7 +269,7 @@ export class Cast {
         // `RandomEncounterPoint.Update` draws again a day later, once the player was away in between.
         const random: Condition = {
           kind: "appears",
-          text: `${chanceEachDay(share)} ${TRY_AGAIN}`,
+          text: `${chanceEachDay(share)} ${tryAgain(!figure.facts.humanoid)}`,
           short: `${share} each day`,
           ...UNNAMED,
           hours: null,
@@ -296,6 +296,15 @@ export class Cast {
             share: null,
           });
         }
+        if (isLater) {
+          const text = "Appears once you have killed the first ones here and left for a while.";
+          found.push({
+            kind: "respawn",
+            text,
+            short: "Appears once you have killed the first group",
+            ...UNNAMED,
+          });
+        }
         if (respawnTime !== null && respawns.length > 0) {
           const back = counted(Math.max(Math.round(respawnTime / DAY), 1), "day");
           found.push({
@@ -303,15 +312,6 @@ export class Cast {
             // `NPCRandomSpawner.TryRespawn` waits for the last of them, for the time and for the player to leave.
             text: `Comes back ${back} after you kill all of them here, once you've left the area.`,
             short: `Comes back after ${back}`,
-            ...UNNAMED,
-          });
-        }
-        if (isLater) {
-          const text = "Appears once you have killed the first ones here and left for a while.";
-          found.push({
-            kind: "respawn",
-            text,
-            short: "Only comes once you have killed the first group",
             ...UNNAMED,
           });
         }

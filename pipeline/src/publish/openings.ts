@@ -11,7 +11,7 @@ import type {
 } from "./document.ts";
 import { phraseOf } from "./conditions.ts";
 import { goodsOf } from "./goods.ts";
-import { atPlace, isFloating, isPlaceName } from "./at-place.ts";
+import { atPlace, isFloating, isPlaceName, placeNamed, placesInText } from "./at-place.ts";
 import { capitalized, listed, uncapitalized } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
 import { pluralOf } from "./plural.ts";
@@ -26,7 +26,8 @@ const MANY = 3;
 
 /** The spots by name, or how many there are when naming them all would fill the page. */
 function spotsOf(places: readonly Habitat[]): string {
-  const spots = [...new Set(places.map(({ place }) => atPlace(place.name)))];
+  const unique = new Map(places.map(({ place }) => [place.name, place]));
+  const spots = placesInText([...unique.values()]).map(({ before, name }) => `${before}${name}`);
   if (spots.length <= MANY) return listed(spots, "and");
   // One more name is shorter than a count that hides it.
   if (spots.length === MANY + 1) return listed(spots, "and");
@@ -125,7 +126,7 @@ export function personOpening(
   const goods = goodsOf(wares);
   // Someone whom nobody ever got to take them along carries no travelers.
   const sure = rides.filter(({ unconfirmed }) => unconfirmed === null);
-  const goals = [...new Set(sure.map(({ to }) => to.name))];
+  const goals = [...new Set(sure.map(({ to }) => placeNamed(to.name)))];
   const isRefused = sure.length > 0 && sure.every(({ conditions }) => conditions.length > 0);
   const tasks = [...new Set(quests.map(({ quest }) => `"${quest}"`))];
   const s = count > 1 ? "" : "s";
@@ -147,7 +148,7 @@ export function personOpening(
   const doing = [
     ...(sale !== null && !isLimited ? [sale] : []),
     ...does(plain),
-    ...(skills.length > 0 ? [`train${s} ${listed(skills, "and")}`] : []),
+    ...(skills.length > 0 ? [`train${s} you in ${listed(skills, "and")}`] : []),
     ...(goals.length > 0 ? [`take${s} travelers ${from}to ${listed(goals, "and")}`] : []),
     ...(tasks.length > 0 && count === 1 ? [starting] : []),
     ...(earned.length > 0 ? [listed(does(earned), "and")] : []),
@@ -172,14 +173,13 @@ export function personOpening(
     const isPartly = sale !== null && selling.length > 0 && selling.length < first.length;
     const all = [...doing, ...(isLimited ? [sale] : [])].filter((each) => !isPartly || each !== sale); // prettier-ignore
     const spots = [...new Set(quests.map((one) => atPlace(one.where)))];
-    const many = count === 2 ? "two" : count;
     return {
       ...facts(limiting, first),
       first: isRole(name)
-        ? `There are ${many} ${pluralOf(name)}`
-        : `There are ${many} people called ${name}${where}`,
+        ? `There are ${count} ${pluralOf(name)}`
+        : `There are ${count} people called ${name}`,
       others: [
-        ...(isRole(name) && where !== "" ? [`You meet them${where}.`] : []),
+        ...(where !== "" ? [`You meet them${where}.`] : []),
         ...[homesOf(housemates, count)].filter((homes) => homes !== null),
         ...(isPartly ? [`Those ${spotsOf(selling)} ${sale}${only}.`] : []),
         ...(all.length > 0 ? [`They ${listed(all, "and")}${trust}${isPartly ? "" : only}.`] : []),
@@ -202,7 +202,7 @@ export function personOpening(
   if (main === undefined)
     return {
       ...facts(told, first),
-      first: `You find ${inSentence(name)}${where}`,
+      first: `You can find ${inSentence(name)}${where}`,
       others:
         later === "" ? [] : [`${capitalized(they)} ${isPlural ? "are" : "is"} only there${later}.`],
     };

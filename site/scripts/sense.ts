@@ -1,6 +1,7 @@
 // Finds sentences on a finished page that can't both be true, that every row repeats or that broke when a name or
 // a number went in. Each sentence of a page is right by itself, so only the page as a whole shows these.
 
+import { isRole } from "../../pipeline/src/publish/roles.ts";
 import { guidePath } from "../src/lib/site.ts";
 import { type Text, textsOf } from "./texts.ts";
 
@@ -201,9 +202,8 @@ const unsaid: Record<string, (text: Text) => boolean> = {
   /** "2000 Diyuul". */
   "has a large number without a comma": has(/(?<![\d.,#:/-])[1-9]\d{3,}(?= \p{L})(?! \w+ 20\d\d)/u),
   /** "the Yugen's Contract". */
-  "has an article before a name that has none": has(
-    /\b(?:you|him|her|them) the \p{Lu}[\p{L}-]*'s \p{Lu}/u,
-  ),
+  "has an article before a name that has none": ({ text }) =>
+    [...ownWords(text).matchAll(/\b(?:you|him|her|them) the (\p{Lu}[\p{L}-]*)'s \p{Lu}/gu)].some(([, owner]) => !isRole(owner!)), // prettier-ignore
   /** What the game quotes with other marks is marked as a quotation. */
   "has curly quotes": has(/[“”‘’]/),
   /** "The studio" could be anyone. */

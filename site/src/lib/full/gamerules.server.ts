@@ -381,7 +381,7 @@ const rideTable = () => ({
         const asks = new Map(rides.flatMap(({ conditions }) => conditions.map((one) => [one.text, one] as const))); // prettier-ignore
         const to = rides.map(({ to: place, price, arrival }): Piece[] => [
           { text: place.name, href: placePath(place) },
-          { text: ` for ${count(sure(price, `what ${who} asks for a ride`))} ${money}${arrival ? ", to a place " : ""}` }, // prettier-ignore
+          { text: ` for ${count(sure(price, `what ${who} asks for a ride`))} ${money}${arrival ? ", and you arrive " : ""}` }, // prettier-ignore
           ...(arrival ? linked(atPlace(arrival.name), [{ name: atPlace(arrival.name).replace(/^in /, ""), href: placePath(arrival) }]) : []), // prettier-ignore
         ]);
         const person = people.get(page?.address ?? "");

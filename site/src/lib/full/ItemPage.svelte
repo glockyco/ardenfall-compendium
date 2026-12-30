@@ -229,6 +229,8 @@
   const isRead = $derived(
     item.versions.some(({ book }) => book && (book.pages.length > 0 || book.pictureSha256)),
   );
+  /** Whether its name says what it is, such as `Leather Backpack` or `Boots (clothing)`. */
+  const isNamed = $derived(/ \([^)]+\)$/.test(called) || called.toLowerCase().includes(item.type.toLowerCase())); // prettier-ignore
   const NONE = { notes: [], unsure: { notes: [], rows: [] }, insides: [] };
   /** The one property that all recipes use it for, so that no row has to say it. */
   const properties = $derived([...new Set(item.ingredientOf.flatMap(({ as }) => as ?? []))]);
@@ -236,8 +238,8 @@
 
 <Head
   title={titled(called)}
-  description="{called}{/ \([^)]+\)$/.test(called) ? '' : ` (${item.type})`} in {game}. {item.way ??
-    (isRead ? 'Read the text and see where to find it.' : 'What it is worth and what it does.')}"
+  description="{called}{isNamed ? '' : ` (${item.type})`} in {game}. {item.way ??
+    (isRead ? 'You can read all of its text here.' : item.worth)}"
   path="/items/{item.address}"
 />
 

@@ -33,17 +33,18 @@ function whenHere(conditions: readonly Condition[], page: CastLink | null): stri
     if (share !== null) {
       const person = page?.kind === "person" ? people.get(page.address) : undefined;
       const they = person && pronoun(person);
-      return `${chanceEachDay(share)} If ${they ? `${lower(they)} isn't` : person ? "nobody is" : "it isn't"} here, come back the next day.`; // prettier-ignore
+      return `${chanceEachDay(share)} If ${they ? `${lower(they)} isn't` : person ? "nobody is" : "it isn't"} there, come back the next day.`; // prettier-ignore
     }
     return hours === null ? text : `Here from ${hours}.`;
   }
   const asked = conditions.find(isTimed);
   if (!asked) return null;
   const { text, moment } = asked;
-  if (moment === null) return text.replace("Only ", "Only here ");
+  const appearing = text.replace(/^(?:Only|Available) /, "Appears ");
+  if (moment === null) return appearing;
   switch (moment.relation) {
     case "once":
-      return text.replace("Only ", "Only here ");
+      return appearing;
     case "after": {
       const who = page?.kind === "person" ? people.get(page.address) : undefined;
       const they = who && pronoun(who);
@@ -52,7 +53,7 @@ function whenHere(conditions: readonly Condition[], page: CastLink | null): stri
     case "until":
       return moment.clause === null
         ? "Not here at the start of the game."
-        : `Only here ${sinceMoment(moment)}.`;
+        : `Appears ${sinceMoment(moment)}.`;
     case "sale":
       return text;
   }

@@ -4,11 +4,9 @@ import { UNNAMED } from "./unnamed.ts";
 // Where to look for what lies above, below or beside the paths. Things of one place share a row although each lies
 // at a height of its own, so a row gives the range.
 
-const SHORT = { above: "up", below: "down" } as const;
-
 export function awayCondition(is: AwayCondition["is"], from: number, to = from): AwayCondition {
   const metres = from === to ? `${from} m` : `${from} to ${to} m`;
-  const short = `${metres} ${SHORT[is]}`;
+  const short = `${metres} ${is} the nearby paths`;
   return { kind: "away", text: `About ${short}.`, short, ...UNNAMED, is, from, to };
 }
 

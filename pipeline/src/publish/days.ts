@@ -301,7 +301,7 @@ function doingOf(
   // The game gives most people a home of their own.
   const isAtHome = place?.anchor === "home";
   if (gameClass === "WaypointPackage" && (waypoints?.points.length ?? 0) > 1)
-    return { act: "walk", doing: "Walks the same round", isAtHome };
+    return { act: "walk", doing: "Walks a fixed route", isAtHome };
   const named = gameClass === "ObjectInteractionPackage" ? WITH[uses[0] ?? ""] : WITHOUT[gameClass];
   const known = named ?? (activity === "Working" ? (["work", "Works"] as const) : undefined);
   if (known === undefined) throw new Error(`What does someone do with the routine ${assetName}?`);

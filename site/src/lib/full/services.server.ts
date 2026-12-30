@@ -216,7 +216,7 @@ export function servicesOf(person: PersonDocument): Service[] {
       return {
         title: { heal: "Heals you completely", bed: "Rents you a bed", repair: "Repairs your things" }[kind], // prettier-ignore
         // Whoever turns a new character away has no price to name.
-        brief: `${{ heal: "Heals", bed: "Rents a bed", repair: "Repairs" }[kind]}${from ? ` if your reputation is ${standing}` : kind === "repair" || price === null ? "" : price === 0 ? " for free" : ` for ${grouped(price)} ${money}`}${free ? ", free after a quest" : ""}`, // prettier-ignore
+        brief: `${{ heal: "Heals", bed: "Rents a bed", repair: "Repairs your things" }[kind]}${from ? ` if your reputation is ${standing}` : kind === "repair" || price === null ? "" : price === 0 ? " for free" : ` for ${grouped(price)} ${money}`}${free ? ", free after a quest" : ""}`, // prettier-ignore
         price: isPlain ? grouped(price) : null,
         lines,
         terms,
@@ -226,8 +226,8 @@ export function servicesOf(person: PersonDocument): Service[] {
     ...teaches.map(({ skill, price, upTo, conditions }): Service => {
       const cost = price === null ? [] : [[{ text: `Each point costs up to ${price} ${money}.` }]];
       return {
-        title: `Trains ${skill} up to ${upTo}`,
-        brief: `Trains ${skill} up to ${upTo}`,
+        title: `Trains you in ${skill} up to ${upTo}`,
+        brief: `Trains you in ${skill} up to ${upTo}`,
         price: null,
         lines: [
           ...cost,

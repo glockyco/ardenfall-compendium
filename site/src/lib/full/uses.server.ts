@@ -221,7 +221,10 @@ function lockRows(): UseRow[] {
           lines: [
             [
               {
-                text: `Locks: ${levels.map(([level, own]) => `${level} (${sum(own)})`).join(", ")}.${crimes.length === 0 ? "" : crimes.length === locked.length ? ` Opening ${sum(locked) === 1 ? "it" : "any of them"} is a crime.` : ` Opening ${sum(crimes) === 1 ? "one" : sum(crimes)} of them is a crime.`}`,
+                text:
+                  sum(locked) === 1
+                    ? `A lock that is ${levels[0]![0]} to pick.${crimes.length > 0 ? " Opening it is a crime." : ""}`
+                    : `Locks: ${levels.map(([level, own]) => `${level} (${sum(own)})`).join(", ")}.${crimes.length === 0 ? "" : crimes.length === locked.length ? " Opening any of them is a crime." : ` Opening ${sum(crimes) === 1 ? "one" : sum(crimes)} of them is a crime.`}`,
               },
             ],
           ],

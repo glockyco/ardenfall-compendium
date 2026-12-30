@@ -19,7 +19,7 @@ import { type Joint, together } from "./oneplace.ts";
 import { items, people } from "./documents.server.ts";
 import { pocketOf } from "./thefts.server.ts";
 import { eachValueOf, giver, holdersOf, isCostly, isKilling, isSomeone, isSteady, isTaking, isTheft, isTimed, isUnconfirmed, odds, placeKey, range, secretIn, shareOf, TOGETHER, togetherOf, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
-import { and, capitalized, isPlaceName, several, splitPlace, spotName } from "./words.ts";
+import { and, capitalized, placesInText, several, splitPlace, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
 /** So many ways stand open without a choice between them. */
@@ -138,20 +138,20 @@ function howOfAll(ways: readonly Way[], item: string): string | null {
   return amounts.size === 1 ? `Each of them drops ${[...amounts][0]}.` : null;
 }
 
-/** `Westford, Eastford and 21 more places`, with a link to each named one. Inside a sentence, it starts with `in`. */
+/** `In Westford, north and west of Eastford and in 21 more places`, with a link to each named one. One alone is only its name. */
 function placesOf(sources: readonly Source[], isStart = true): Piece[] {
   const places = [...new Map(sources.flatMap(({ place }) => (place ? [[place.name, place] as const] : []))).values()]; // prettier-ignore
+  const [only, ...others] = places;
+  if (only && others.length === 0 && isStart) return [{ text: only.name, href: placePath(only) }];
   const nearest = places.length <= EACH ? places : places.slice(0, 2);
-  // "North of Westford and Westford" would read like a slip.
-  const named = nearest.toSorted((a, b) => Number(isPlaceName(b.name)) - Number(isPlaceName(a.name))); // prettier-ignore
-  const rest = places.length - named.length;
-  return named.flatMap(({ name, address }, at) => {
+  const rest = places.length - nearest.length;
+  const named = placesInText(nearest);
+  return named.flatMap(({ before, name, place }, at): Piece[] => {
     const isLast = at === named.length - 1 && rest === 0;
     const between = at === 0 ? "" : isLast ? " and " : ", ";
-    const text = isStart && at === 0 ? name : spotName(name);
-    const before = at === 0 && !isStart ? splitPlace(name)[0] : between;
-    return [...(before ? [{ text: before }] : []), { text, href: placePath({ name, address }) }];
-  }).concat(rest > 0 ? [{ text: ` and ${rest} more places` }] : []); // prettier-ignore
+    const [lead, text] = isStart && at === 0 ? (before ? [capitalized(before), name] : ["", capitalized(name)]) : [`${between}${before}`, name]; // prettier-ignore
+    return [...(lead ? [{ text: lead }] : []), { text, href: placePath(place) }];
+  }).concat(rest > 0 ? [{ text: ` and in ${rest} more places` }] : []); // prettier-ignore
 }
 
 /** Containers of one name as one, since `Chest (2) and Chest` says less than `Chest (3)`. */

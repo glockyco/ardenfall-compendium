@@ -35,6 +35,7 @@ import {
   unique,
   withArticle,
 } from "./text.ts";
+import { theOwn } from "./roles.ts";
 import { type Ask, eitherOf, needCondition, textOf } from "./asks.ts";
 import { UNNAMED } from "./unnamed.ts";
 
@@ -90,7 +91,7 @@ export function momentCondition(
 ): MomentCondition {
   const phrase = phraseOf({ moment, during });
   const isOffer = moment === null || moment.relation === "once";
-  const text = isOffer ? `Only ${uncapitalized(phrase)}.` : `${phrase}.`;
+  const text = isOffer ? `${/^During /.test(phrase) ? "Only" : "Available"} ${uncapitalized(phrase)}.` : `${phrase}.`; // prettier-ignore
   return { ...UNNAMED, kind, text, short, quests, people, moment, during };
 }
 
@@ -563,7 +564,7 @@ export function behindDoors(context: LockContext, doors: readonly Door[]): Condi
       ...lockOf(`Behind a door that is locked from ${hours}`, null, ways),
       of: "door",
       isByHours: true,
-      short: `Locked ${hours}`,
+      short: `Behind a door that is locked from ${hours}`,
       items: [],
     })),
     ...(locked.length > 1 ? [behindSeveral(locked)] : locked.map(behindOne)),
@@ -575,8 +576,7 @@ interface ClosedDoor {
   readonly hours: TimeRange | null;
   readonly isCrime: boolean;
 }
-const keyNames = ({ keys }: WaysToOpen) =>
-  keys.map(({ name }) => (/'s |^The /.test(name) ? name : `the ${name}`));
+const keyNames = ({ keys }: WaysToOpen) => keys.map(({ name }) => theOwn(name));
 
 const levelIn = ({ level }: WaysToOpen) => (level === null ? "" : ` (${level})`);
 /** All that opens it, for a sentence that has said nothing yet: `You need the Mill Key or a lockpick (Hard).` */
@@ -737,7 +737,7 @@ export function lockConditions(
   const ways = waysToOpen(context, lock);
   if (ways === null) return [];
   const isShut = ways.keys.length + ways.others.length === 0;
-  const inside = door?.opensFromInside !== true ? [] : [isShut ? "It only opens from the inside." : "It opens from the inside too."]; // prettier-ignore
+  const inside = door?.opensFromInside !== true ? [] : [isShut ? "It only opens from the inside." : "From the inside, it opens without a key."]; // prettier-ignore
   const opens = [neededFor(ways), ...inside].join(" ");
   const textOfLock = (where: string) => [`${where}.`, ...besides(ways), ...inside].join(" ");
   if (!door?.lockedDuring) {

@@ -613,7 +613,7 @@ export class FactReader {
         add(
           "Durability",
           `${grouped(Math.round(equipment.durability / perUse))} ${wear.unit}`,
-          `until it breaks, and then it ${wear.does} ${rest} its ${wear.what}`,
+          `then only ${rest} the ${wear.what}`,
           `Once it breaks, it ${wear.does} ${rest} its ${wear.what}.`,
         );
     }

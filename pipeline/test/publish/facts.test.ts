@@ -389,7 +389,7 @@ describe("a weapon", () => {
       },
     );
     // It loses half a point with every hit. A player counts the hits and never sees the points.
-    expect(maul.details.get("Durability")).toEqual(["1,200 hits", "until it breaks, and then it does 40% of its damage"]); // prettier-ignore
+    expect(maul.details.get("Durability")).toEqual(["1,200 hits", "then only 40% of the damage"]); // prettier-ignore
     expect(maul.skill).toEqual({ name: "Mauls", minimum: 15, isRequired: false });
   });
 });

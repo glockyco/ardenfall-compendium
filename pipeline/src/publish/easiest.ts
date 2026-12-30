@@ -16,11 +16,12 @@ import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { holdersAt, wholeOf } from "./chances.ts";
 import { marksIn } from "./gate.ts";
 import { needWords } from "./need-words.ts";
-import { pluralOf } from "./plural.ts";
+import { isSeveralThings, pluralOf } from "./plural.ts";
 import { grouped } from "./numbers.ts";
 import { coinOf } from "./stories.ts";
 import { atPlace, isFloating } from "./at-place.ts";
-import { capitalized, headOf, listed, uncapitalized, withArticle } from "./text.ts";
+import { theOwn } from "./roles.ts";
+import { capitalized, listed, uncapitalized, withArticle } from "./text.ts";
 import type { World } from "./world.ts";
 
 /** Between two of these, one chance is as good as another. */
@@ -229,13 +230,8 @@ interface ItemWords {
 }
 
 function itemWords(name: string | null, itemName: string, type: string): ItemWords {
-  // Of a scroll of strong winds, the scroll counts.
-  const head = headOf(itemName);
   const isText = type === "Book" || type === "Note" || type === "Recipe";
-  const isPlural =
-    !isText &&
-    !/\blens$/i.test(head) &&
-    (/(?:[^su]|[aeiou]e)s$/i.test(head) || /(?:Teeth|Antennae)$/.test(head));
+  const isPlural = isSeveralThings(itemName, type);
   const again = isPlural ? "them" : "it";
   if (name !== null) {
     // Nobody finds "a Common Meat".
@@ -272,7 +268,7 @@ function sentence(
   const ending = main === null ? "" : inSentence(door ?? main);
   const odds = source.kind === "shop" ? oddsOf(source.chance) : null;
   const but = isStolen
-    ? ", but that is stealing"
+    ? `, but taking ${item.isPlural ? "them" : "it"} is stealing`
     : odds === null
       ? ""
       : `, with ${chanceOf(odds)} to be in stock`;
@@ -343,7 +339,7 @@ function holder({ from, count, conditions }: Source): string {
     (condition) => condition.kind === "locked" && !isBehindDoor(condition),
   );
   const words = `${isLocked ? "locked " : ""}${name}`;
-  if (/'s /.test(name) && !isLocked) return name;
+  if (/'s /.test(name) && !isLocked) return theOwn(name);
   return count === 1 && !isPlain ? `the ${words}` : withArticle(words);
 }
 
@@ -431,7 +427,7 @@ const clauses: Record<
     if (source.conditions.some((condition) => condition.kind === "kill"))
       return `You get ${object} by killing ${name}`;
     return canBeRobbed
-      ? `${capitalized(name)} carries ${object} and can be pickpocketed`
+      ? `You can pickpocket ${object} from ${name}`
       : `${capitalized(name)} drops ${object} when killed`;
   },
   creature: (source, { object }) => {

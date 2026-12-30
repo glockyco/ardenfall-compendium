@@ -799,7 +799,7 @@ describe("someone whom a quest moves", () => {
 
   test("sells at the first spot when the trade doesn't wait for it", () => {
     expect(shopsIn(null)).toEqual([["Westford", []]]);
-    expect(shopsIn(hasTalked)).toEqual([["Westford", ["Only once you talk to Trader Bo."]]]);
+    expect(shopsIn(hasTalked)).toEqual([["Westford", ["Available once you talk to Trader Bo."]]]);
   });
 });
 
@@ -1242,7 +1242,7 @@ describe("the day of a person", () => {
       waypoints: { objectId: "way", order: "Loop", points, spread: null },
     });
     expect(told(round(at()))).toEqual(["0-24 Stands in one spot, Westford"]);
-    expect(told(round(at(), at(4)))).toEqual(["0-24 Walks the same round, Westford"]);
+    expect(told(round(at(), at(4)))).toEqual(["0-24 Walks a fixed route, Westford"]);
   });
 
   describe("what stands ready for a routine", () => {
