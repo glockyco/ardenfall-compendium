@@ -194,8 +194,8 @@ test("a card stays in the window and off its link at every edge", async ({ page 
   }
 });
 
-test("a picture on home has a card that leaves all of it in view", async ({ page }) => {
-  await page.goto("/");
+test("a picture in a list has a card that leaves all of it in view", async ({ page }) => {
+  await page.goto("/creatures");
   const picture = page.locator('main li:has(a[href^="/creatures/"])').first();
   await rest(picture);
   const name = await picture.getByRole("link").innerText();

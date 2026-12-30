@@ -186,23 +186,6 @@ async function drawHarbor() {
   );
 }
 
-/** The Giant Creature without the pass around it. creature-outline.svg holds its traced outline. */
-async function drawCreature() {
-  const area = { left: 850, top: 250, width: 2650, height: 1600 };
-  const mask = await sharp(join(import.meta.dirname, "creature-outline.svg"))
-    .extractChannel("alpha")
-    .blur(1.4)
-    .toBuffer();
-  const cut = await sharp(
-    await sharp(capture("creature-three-quarter")).removeAlpha().extract(area).toBuffer(),
-  )
-    .linear(1.12, 2)
-    .joinChannel(mask)
-    .png()
-    .toBuffer();
-  await write(sharp(cut), "creature", [640, 1100, 1800], 56);
-}
-
 /** The part of a still that a scene shows. */
 interface Scene {
   name: string;
@@ -562,7 +545,6 @@ async function drawPreview() {
 const drawings = {
   map: drawMap,
   harbor: drawHarbor,
-  creature: drawCreature,
   scenes: drawScenes,
   quests: drawQuests,
   demo: drawDemoGuide,

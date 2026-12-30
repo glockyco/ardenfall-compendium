@@ -32,7 +32,7 @@ function kindArt(kind: ReturnType<typeof kindsWith>[number]): MenuArt {
     photosOf("menu", kind.id).cutout ?? photosOf("kind", kind.id).cutout ?? sampleOf(kind)?.picture;
   if (cutout) return { cutout, sun: "thing" };
   const icon = [...items.values()].find((item) => item.icon && kindOf(item.type) === kind)?.icon;
-  return icon ? { symbol: iconUrl(icon) } : { sun: "thing" };
+  return { sun: "thing", ...(icon ? { symbol: iconUrl(icon) } : {}) };
 }
 
 /** The pages of the menu in their order, each with what stands for it. */
@@ -55,7 +55,9 @@ export function menuParts(): MenuParts {
       href: "/spells",
       art: { ...painted("spells"), tone: "#1d2c4d" },
     },
-    ...(rulesPath ? [{ name: "Game Mechanics", href: rulesPath, art: painted("rules") }] : []),
+    ...(rulesPath
+      ? [{ name: "Game Mechanics", href: rulesPath, art: { ...painted("rules"), tone: "#17423f" } }]
+      : []),
   ];
   const first: MenuEntry[] = [
     ...(demoPath ? [{ name: "Demo guide", href: demoPath, art: painted("demo-guide") }] : []),
@@ -75,7 +77,7 @@ export function menuParts(): MenuParts {
         id: "items",
         name: "Items",
         entries: [
-          ...kinds.map((kind) => ({ name: kind.title, href: listUrl(kind), art: kindArt(kind) })),
+          ...kinds.map((kind) => ({ name: kind.short, href: listUrl(kind), art: kindArt(kind) })),
           { name: "All items", href: "/items", art: painted("items", "thing") },
         ],
       },

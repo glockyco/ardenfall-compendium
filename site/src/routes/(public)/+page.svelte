@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Doors from "#lib/components/Doors.svelte";
   import Head from "#lib/components/Head.svelte";
+  import HomeDoors from "#lib/components/HomeDoors.svelte";
   import HomeHero from "#lib/components/HomeHero.svelte";
-  import HomeKinds from "#lib/components/HomeKinds.svelte";
+  import HomeItems from "#lib/components/HomeItems.svelte";
   import HomeQuests from "#lib/components/HomeQuests.svelte";
   import HomeWorld from "#lib/components/HomeWorld.svelte";
   import { game, isDemo } from "#lib/build.ts";
@@ -33,40 +33,52 @@
 />
 
 <HomeHero />
-<div class="doors">
-  <div class="left">
-    <HomeQuests quests={data.quests} />
-    <Doors doors={data.doors} />
-  </div>
-  <HomeWorld world={data.world} />
+<div class="home">
+  <div class="quests"><HomeQuests givers={data.givers} /></div>
+  <div class="map"><HomeWorld world={data.world} /></div>
+  <div class="items"><HomeItems kinds={data.kinds} /></div>
+  <div class="doors"><HomeDoors doors={data.doors} /></div>
 </div>
-<HomeKinds parts={data.parts} />
 
 <style>
-  .doors,
-  .left {
+  .home {
+    /* How far the headings of the large tiles stand from their edges. */
+    --inset: var(--space-3);
     display: grid;
     gap: var(--space-2);
+    padding: 0 var(--sides) calc(var(--space-5) + var(--brush));
+  }
+  .quests {
+    grid-area: quests;
+  }
+  .map {
+    grid-area: map;
+  }
+  .items {
+    grid-area: items;
   }
   .doors {
-    padding: 0 var(--sides) var(--space-2);
+    grid-area: doors;
   }
-  /* On a phone the map comes before what fewer readers look for. */
-  @media (max-width: 62rem) {
-    .left {
-      display: contents;
-    }
-    .left > :global(ul) {
-      order: 1;
+  .home {
+    grid-template: "quests" "map" "items" "doors" / minmax(0, 1fr);
+  }
+  /* The map is as high as the world is long, and what stands beside it shares that height. */
+  @media (min-width: 48rem) {
+    .home {
+      --inset: var(--space-4);
+      grid-template:
+        "quests map" minmax(0, 1fr)
+        "doors map" auto
+        "items items" auto / minmax(0, 7fr) minmax(21.5rem, 5fr);
     }
   }
-  @media (min-width: 62.01rem) {
-    .doors {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    }
-    /* The map is as high as the world is long, and the rest shares that height. */
-    .left {
-      grid-template-rows: minmax(0, 1fr) auto;
+  @media (min-width: 75.01rem) {
+    .home {
+      grid-template:
+        "quests map" minmax(0, 1fr)
+        "items map" auto
+        "doors doors" auto / minmax(0, 7fr) minmax(0, 5fr);
     }
   }
 </style>

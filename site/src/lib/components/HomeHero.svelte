@@ -27,7 +27,7 @@
       fetchpriority="high"
     />
   </picture>
-  <div class="lead brushed">
+  <div class="lead">
     <div>
       <h1>Ardenfall <span>Compendium</span></h1>
       <p>
@@ -46,50 +46,70 @@
 </section>
 
 <style>
-  /* The quest and the first doors begin without scrolling. */
+  /* All of the harbor from the tip of the lighthouse to the pier stays free. The title begins on the water below it. */
+  .hero {
+    --seen: max(20rem, min(33.8vw, max(28rem, 72svh)));
+    --water: 16.5vw;
+    position: relative;
+    overflow: hidden;
+  }
   img {
+    position: absolute;
+    top: 0;
     width: 100%;
-    height: clamp(16rem, 100svh - 29.5rem, 46vw);
+    height: calc(var(--seen) + var(--water));
     object-fit: cover;
-    object-position: 50% 30%;
+    object-position: 60% 100%;
   }
   .lead {
+    position: relative;
     display: grid;
-    gap: var(--space-3) var(--space-6);
-    padding: var(--space-3) var(--sides) var(--space-4);
-    background: var(--ground);
+    align-content: start;
+    justify-items: center;
+    gap: var(--space-3);
+    padding: calc(var(--seen) + var(--space-2)) var(--sides) var(--space-4);
+    background: linear-gradient(
+      transparent calc(var(--seen) - 2.5rem),
+      rgb(34 12 16 / 82%) calc(var(--seen) + 1rem),
+      var(--ground) calc(var(--seen) + min(var(--water), 9rem))
+    );
+    text-align: center;
   }
   h1 {
-    font: 700 clamp(3.25rem, 5.2vw, 5.5rem) / 0.95 var(--display);
+    font: 700 clamp(3rem, 5.2vw, 5.5rem) / 0.95 var(--display);
   }
   span {
     color: #ffc9a0;
   }
   p {
     margin-top: var(--space-2);
-    text-wrap: balance;
     font-size: var(--text-lead);
-    line-height: 1.4;
+    line-height: 1.35;
+    text-wrap: balance;
   }
   .search {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
-    min-height: 3.5rem;
-    padding: 0 var(--space-3);
+    gap: var(--space-3);
+    width: min(100%, 46rem);
+    min-height: 4rem;
+    padding: 0 var(--space-4);
     border: 0;
-    background: var(--panel-raised);
+    background: var(--ink);
     clip-path: var(--chipped);
-    color: var(--ink-soft);
+    color: var(--ink-dark);
     font: inherit;
+    font-size: var(--text-lead);
+    line-height: 1.2;
     text-align: left;
     cursor: pointer;
   }
   .search:hover {
-    color: var(--beam);
+    background: var(--beam);
   }
   .search:focus-visible {
-    outline-offset: -4px;
+    outline-color: var(--ink-dark);
+    outline-offset: -7px;
   }
   /* Without scripts there is no search. */
   :global(.scriptless) .search {
@@ -102,31 +122,31 @@
   }
   svg {
     flex: none;
-    width: 1.375rem;
-    height: 1.375rem;
+    width: 1.625rem;
+    height: 1.625rem;
     fill: none;
     stroke: currentColor;
     stroke-width: 2.7;
   }
-  @media (min-width: 62.01rem) {
-    .lead {
-      grid-template-columns: minmax(0, 1fr) max-content;
-      align-items: center;
-    }
-    h1 {
-      font-size: clamp(3.25rem, 4.6vw, 5rem);
-    }
-  }
   @media (max-width: 34rem) {
-    img {
-      height: clamp(13rem, 100svh - 36rem, 90vw);
-      object-position: 60% 42%;
+    .hero {
+      --seen: 71vw;
+      --water: 30vw;
     }
     h1 {
       font-size: min(15vw, 3.5rem);
     }
     h1 span {
       display: block;
+    }
+    p {
+      font-size: 1.125rem;
+    }
+    .search {
+      gap: var(--space-2);
+      min-height: 3.5rem;
+      padding: 0 var(--space-3);
+      font-size: min(1.125rem, 4.6vw);
     }
   }
 </style>

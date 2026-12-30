@@ -1,187 +1,130 @@
 <script lang="ts">
-  import type { homeQuests } from "#lib/full/home.server.ts";
-  import { picture } from "#lib/pictures.ts";
+  import type { Photo } from "#lib/full/photos.ts";
 
-  /** The way to the quests, with one of each region and the creature that blocks the first road. */
-  const { quests }: { quests: ReturnType<typeof homeQuests> } = $props();
-  const creature = picture("creature");
+  /** The way to the quests: a group of those who start them, before the low sun. */
+  const { givers }: { givers: readonly Photo[] } = $props();
 </script>
 
-<article>
-  <h2><a href="/quests" data-no-card>Quests</a></h2>
-  <img
-    src={creature.src}
-    srcset={creature.srcset}
-    sizes="(max-width: 62rem) 90vw, 42rem"
-    width="2650"
-    height="1600"
-    alt="The Giant Creature, a horned fish with whiskers"
-    decoding="async"
-  />
-  <ul>
-    {#each quests as { name, href, face } (href)}
-      <li>
-        <a {href}>
-          <span>
-            <i>
-              {#if face}<img
-                  src={face.src}
-                  srcset={face.srcset}
-                  sizes="10rem"
-                  alt=""
-                  loading="lazy"
-                />{/if}
-            </i>
-          </span>
-          <strong>{name}</strong>
-        </a>
-      </li>
+<a href="/quests" data-no-card>
+  <h2>Quests</h2>
+  <span>
+    {#each givers as { src, srcset } (src)}
+      <img
+        {src}
+        {srcset}
+        sizes="(max-width: 48rem) 60vw, 22rem"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
     {/each}
-  </ul>
-</article>
+  </span>
+</a>
 
 <style>
-  article {
+  a {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+    display: block;
     height: 100%;
-    padding: var(--space-4) var(--space-3) var(--space-3);
+    min-height: 18rem;
     overflow: hidden;
     clip-path: var(--chipped);
-    background: linear-gradient(var(--crimson) 45%, var(--ground) 82%);
-    text-align: center;
-  }
-  /* The creature takes the room that is left, with the low sun behind it. */
-  article > img {
-    flex: 1;
-    width: 100%;
-    min-height: 0;
-    object-fit: contain;
-    background: radial-gradient(circle closest-side at 50% 46%, #cf5a30 96%, transparent 97%);
-  }
-  h2 {
-    font: 700 clamp(2.75rem, 4.4vw, 4.25rem) / 0.9 var(--display);
-  }
-  h2 a {
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--crimson) 82%, var(--accent)),
+      var(--crimson) 45%,
+      color-mix(in srgb, var(--crimson) 45%, var(--ground))
+    );
     color: var(--ink);
     text-decoration: none;
   }
-  /* All of it leads to the quests, but for the five below. */
-  h2 a::after {
+  /* The cut edge hides an outline outside, so it lies inside and over the figures. */
+  a:focus-visible {
+    outline: none;
+  }
+  a:focus-visible::after {
     content: "";
     position: absolute;
     inset: 0;
-  }
-  article:has(h2 a:hover) h2 a {
-    color: var(--beam);
-  }
-  h2 a:focus-visible {
-    outline: none;
-  }
-  h2 a:focus-visible::after {
+    z-index: 5;
     outline: 3px solid var(--beam);
     outline-offset: -6px;
   }
-  ul {
-    --medallion: clamp(4.5rem, 7vw, 6.5rem);
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--space-2);
-    pointer-events: none;
+  h2 {
+    position: absolute;
+    top: var(--inset);
+    left: var(--inset);
+    z-index: 4;
+    font: 700 var(--title-2) / 1 var(--display);
   }
-  li a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 100%;
-    color: var(--ink);
-    text-decoration: none;
-    pointer-events: auto;
+  a:hover h2 {
+    color: var(--beam);
   }
   span {
-    position: relative;
-    display: block;
-    width: var(--medallion);
-    aspect-ratio: 1;
+    position: absolute;
+    inset: 0;
+    container-type: size;
   }
   span::before {
     content: "";
     position: absolute;
-    inset: 0;
-    background: var(--tone);
-    mask: url("../assets/brush-ring.svg") 50% 50% / 100% no-repeat;
-  }
-  li:nth-child(1) {
-    --tone: var(--tone-blossom);
-  }
-  li:nth-child(2) {
-    --tone: var(--tone-flower);
-  }
-  li:nth-child(3) {
-    --tone: var(--tone-plant);
-  }
-  li:nth-child(4) {
-    --tone: var(--tone-vine);
-  }
-  li:nth-child(5) {
-    --tone: var(--tone-creature);
-  }
-  i {
-    position: absolute;
-    inset: 13%;
-    overflow: hidden;
+    bottom: -14cqh;
+    left: 50%;
+    width: min(92cqw, 100cqh);
+    aspect-ratio: 1;
     border-radius: 50%;
-    background: var(--ground-deep);
+    background: linear-gradient(#ec8a4e, #bf472a 85%);
+    translate: -50% 0;
+    transition: filter var(--calm);
   }
-  /* So small, the head tells who it is. */
-  i img {
-    width: 100%;
-    height: 100%;
-    scale: 1.45;
-    transform-origin: 50% 8%;
-    object-fit: contain;
-    object-position: 50% 100%;
+  a:hover span::before {
+    filter: brightness(1.12);
   }
-  strong {
-    margin-top: var(--space-2);
-    font: 700 clamp(1.1875rem, 1.5vw, 1.4375rem) / 1.02 var(--display);
-    text-wrap: balance;
-    transition: color var(--quick);
+  /* Three of them fill a narrow tile, and all five a wide one. */
+  img {
+    --tall: min(74cqh, 62cqw);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    max-width: none;
+    width: auto;
+    height: calc(var(--tall) * var(--size));
+    translate: calc(-50% + var(--tall) * var(--aside)) 0;
+    filter: drop-shadow(0 0 0.7rem rgb(24 7 10 / 55%));
   }
-  li a:hover strong {
-    color: var(--beam);
+  img:nth-child(1) {
+    --size: 1;
+    --aside: 0;
+    z-index: 3;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    span::before {
-      transition: rotate var(--slow) var(--ease);
+  img:nth-child(2) {
+    --size: 0.92;
+    --aside: -0.44;
+    z-index: 2;
+  }
+  img:nth-child(3) {
+    --size: 0.98;
+    --aside: 0.44;
+    z-index: 2;
+  }
+  img:nth-child(4) {
+    --size: 0.86;
+    --aside: -0.82;
+    z-index: 1;
+  }
+  img:nth-child(5) {
+    --size: 0.86;
+    --aside: 0.82;
+    z-index: 1;
+  }
+  @container (min-aspect-ratio: 13 / 10) {
+    img {
+      --tall: min(78cqh, 41cqw);
     }
-    a:hover > span::before {
-      rotate: 110deg;
-    }
   }
-  @media (max-width: 62rem) {
-    article > img {
-      flex: none;
-      height: clamp(13rem, 45vw, 22rem);
-    }
-  }
-  @media (max-width: 40rem) {
-    article {
-      padding: var(--space-3) var(--space-2);
-    }
-    /* Three and two of them, in the middle. */
-    ul {
-      --medallion: 5.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: var(--space-3) var(--space-2);
-    }
-    li {
-      width: calc((100% - 2 * var(--space-2)) / 3);
+  @container (max-aspect-ratio: 13 / 10) {
+    img:nth-child(n + 4) {
+      display: none;
     }
   }
 </style>

@@ -111,7 +111,7 @@ for (const [width, height] of [
     await page.goto("/");
     const main = page.getByRole("main");
     await expect(main.getByRole("button", { name: /^Search/ })).toBeInViewport({ ratio: 1 });
-    await expect(main.getByRole("article").getByRole("heading")).toBeInViewport({ ratio: 1 });
+    await expect(main.getByRole("heading", { name: "Quests" })).toBeInViewport({ ratio: 1 });
     // Links with the same name lead to the same page, and the keyboard reaches them in the order in which they stand.
     const links = await main.getByRole("link").all();
     const named = await Promise.all(links.map(async (link) => [(await link.textContent())!.trim(), await link.getAttribute("href")] as const)); // prettier-ignore

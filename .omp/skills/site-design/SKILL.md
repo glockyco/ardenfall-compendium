@@ -34,6 +34,8 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 - Only `ListRow` and `Cards` put a mark on a picture. Marks covered texts wherever a page did it itself.
 - Every link to a thing shows a card on hover, made by [`tips.server.ts`](../../../site/src/lib/full/tips.server.ts). A card answers what the thing is and whether it matters now, with the values of its page. It names all of something, says that there is more or leaves it out, because a reader takes a card for the whole answer.
 - A page of a quest starts without its outcomes. Mark whatever tells how it can end as `secret`, so that it waits for the button.
+- Keep the strong part of a picture free, such as the village and the lighthouse on home. Text and fades go over its empty part, such as water or sky, or below the picture. Check it in a wide, a short and a narrow window.
+- Home shows first what most players look for: search, quests, the map and the kinds of items. Every other page gets a small tile, and nothing on home is a random example. Names in tiles that stand together have the same number of lines.
 - Home and the menu name pages without saying what they contain. A page that few visitors look for belongs in the menu only.
 
 ## Style

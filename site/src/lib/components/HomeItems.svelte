@@ -1,0 +1,81 @@
+<script lang="ts">
+  import type { MenuEntry } from "../menu.ts";
+  import MenuArt from "./MenuArt.svelte";
+
+  /** All kinds of items, each with the picture and the name that it has in the menu. */
+  const { kinds }: { kinds: readonly MenuEntry[] } = $props();
+</script>
+
+<section aria-labelledby="home-items">
+  <h2 id="home-items"><a href="/items" data-no-card>Items</a></h2>
+  <ul>
+    {#each kinds as { name, href, art } (href)}
+      <li>
+        <a {href} data-no-card><i><MenuArt {art} sizes="10rem" /></i><strong>{name}</strong></a>
+      </li>
+    {/each}
+  </ul>
+</section>
+
+<style>
+  section {
+    height: 100%;
+    padding: var(--inset);
+    clip-path: var(--chipped);
+    background: linear-gradient(160deg, #4d2563, #2a1238 75%);
+  }
+  h2 {
+    margin-bottom: var(--space-4);
+    font: 700 var(--title-2) / 1 var(--display);
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  h2 a:hover,
+  a:hover strong {
+    color: var(--beam);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-2);
+  }
+  li {
+    container-type: inline-size;
+  }
+  li a {
+    display: grid;
+    gap: var(--space-2);
+    text-align: center;
+  }
+  li a:focus-visible {
+    outline-offset: 2px;
+  }
+  /* Whatever its shape, a thing is as large as its sun and in the middle of it. */
+  i {
+    --sun-thing: #8f55a3;
+    --sun-width: 88;
+    --sun-foot: 6cqh;
+    --foot: 5cqh;
+    --high: 90;
+    --broad: 96;
+    --rest: 50%;
+    position: relative;
+    height: 6.25rem;
+  }
+  i :global(.art) {
+    overflow: visible;
+    background: none;
+  }
+  strong {
+    font: 700 min(1.1875rem, 18cqi) / 1.05 var(--display);
+    white-space: nowrap;
+  }
+  @media (max-width: 40rem) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3) var(--space-1);
+    }
+  }
+</style>

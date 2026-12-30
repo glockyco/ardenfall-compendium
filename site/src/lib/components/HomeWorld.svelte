@@ -42,11 +42,13 @@
   }
   .ground {
     position: relative;
-    width: 100%;
+    container-type: inline-size;
+    width: calc(100% - 2 * var(--space-2));
+    margin: var(--space-5) 0 var(--space-3);
     aspect-ratio: var(--shape);
   }
-  /* On a tablet it doesn't fill more than a screen. */
-  @media (min-width: 34rem) and (max-width: 62rem) {
+  /* Above the size of a phone it doesn't fill more than a screen. */
+  @media (min-width: 34rem) and (max-width: 47.99rem) {
     .ground {
       width: min(100%, 44rem * var(--shape));
     }
@@ -58,9 +60,9 @@
   }
   h2 {
     position: absolute;
-    top: var(--space-3);
-    left: var(--space-3);
-    font: 700 clamp(2.25rem, 3.3vw, 3.25rem) / 0.95 var(--display);
+    top: var(--inset);
+    left: var(--inset);
+    font: 700 var(--title-2) / 1 var(--display);
   }
   h2 a {
     color: var(--ink);
@@ -81,7 +83,7 @@
     z-index: 1;
     translate: -50% -50%;
     color: var(--ink);
-    font: 700 1.5rem / 1.05 var(--display);
+    font: 700 clamp(1.125rem, 5.4cqi, 1.625rem) / 1.05 var(--display);
     text-align: center;
     text-decoration: none;
     text-shadow:
@@ -95,7 +97,7 @@
     padding: var(--space-2);
   }
   .town {
-    font-size: 1.125rem;
+    font-size: clamp(1.0625rem, 4cqi, 1.1875rem);
     color: #ffc9a0;
   }
   a:hover {

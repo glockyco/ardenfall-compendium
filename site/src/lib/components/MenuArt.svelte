@@ -58,7 +58,7 @@
   img {
     max-width: none;
     object-fit: contain;
-    object-position: 50% 100%;
+    object-position: 50% var(--rest, 100%);
   }
   .scene {
     inset: 0;

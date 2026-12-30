@@ -3,16 +3,19 @@ export interface Kind {
   /** The address of the list. */
   id: string;
   title: string;
+  /** What it is called in a tile, always in one line. */
+  short: string;
   types: readonly string[];
 }
 
 const magic = (form: string) =>
   ["Alteration", "Conjuring", "Elemental", "Psychic"].map((school) => `${school} Magic ${form}`);
-const kind = (id: string, title: string, ...types: string[]): Kind => ({ id, title, types });
+const kind = (id: string, title: string, short: string, ...types: string[]): Kind => ({ id, title, short, types }); // prettier-ignore
 
 export const kinds: readonly Kind[] = [
   kind(
     "weapons",
+    "Weapons",
     "Weapons",
     "Light Weapon",
     "Heavy Weapon",
@@ -23,22 +26,23 @@ export const kinds: readonly Kind[] = [
     "Throwing Star",
     "Throwing weapon",
   ),
-  kind("armor", "Armor", "Light Armor", "Heavy Armor", "Mage Armor"),
-  kind("clothes", "Clothing and bags", "Clothing", "Mask", "Backpack", "Pouch"),
-  kind("jewelry", "Jewelry", "Amulet", "Ring", "Earring"),
-  kind("potions", "Potions", "Potion", "Throwing potion", "Perfume"),
-  kind("food", "Food and drink", "Food", "Drink", "Tea", "Alcohol"),
+  kind("armor", "Armor", "Armor", "Light Armor", "Heavy Armor", "Mage Armor"),
+  kind("clothes", "Clothing and bags", "Clothing", "Clothing", "Mask", "Backpack", "Pouch"),
+  kind("jewelry", "Jewelry", "Jewelry", "Amulet", "Ring", "Earring"),
+  kind("potions", "Potions", "Potions", "Potion", "Throwing potion", "Perfume"),
+  kind("food", "Food and drink", "Food", "Food", "Drink", "Tea", "Alcohol"),
   kind(
     "magic",
     "Slates, scrolls and staves",
+    "Magic items",
     "Slate",
     ...["Slate", "Scroll", "Stave"].flatMap(magic),
   ),
-  kind("ingredients", "Ingredients", "Ingredient"),
-  kind("recipes", "Recipes", "Recipe"),
-  kind("books", "Books and notes", "Book", "Note"),
-  kind("keys", "Keys and quest items", "Key", "Quest item"),
-  kind("other", "Miscellaneous", "Money", "Plush", "Miscellaneous"),
+  kind("ingredients", "Ingredients", "Ingredients", "Ingredient"),
+  kind("recipes", "Recipes", "Recipes", "Recipe"),
+  kind("books", "Books and notes", "Books", "Book", "Note"),
+  kind("keys", "Keys and quest items", "Keys", "Key", "Quest item"),
+  kind("other", "Miscellaneous", "Other", "Money", "Plush", "Miscellaneous"),
 ];
 
 /** The lists that hold something, for the types that the documents have. */
