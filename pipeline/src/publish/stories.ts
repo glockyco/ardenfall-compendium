@@ -272,7 +272,6 @@ const says = (words: string, of: Demand["of"]): Words => ({
 
 /** The check for a race also asks for these. */
 const AGE_OR_SEX = new Set(["Male", "Female", "Adult", "Old"]);
-const SEXES: Readonly<Record<string, string>> = { male: "a man", female: "a woman" };
 
 /** Which standings pass, such as "Neutral or better". Null when every one does or the check names none. */
 export function standingOf(
@@ -353,10 +352,6 @@ export class CheckWording {
         if (words.length === 0) return SILENT;
         // Someone who is old and a Hill Elf at once is neither of the two alone.
         const all = check.comparison === "containsAll" ? [words.join(" ")] : words;
-        // "A woman" says more plainly what "a female character" is.
-        const sexes = words.map((word) => SEXES[word]);
-        if (sexes.every((sex) => sex !== undefined))
-          return says(listed(sexes, "or"), { kind: "race", names: all });
         return says(`${article} ${who} character`, { kind: "race", names: all });
       }
       case "money":

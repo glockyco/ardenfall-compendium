@@ -2,7 +2,7 @@
   import type { PageData } from "../../routes/(full)/places/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
   import Doubt from "./Doubt.svelte";
-  import { titled } from "#lib/build.ts";
+  import { game, titled } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
   import { useDone } from "./done.svelte.ts";
   import KindIcon from "./KindIcon.svelte";
@@ -54,9 +54,10 @@
 
 <Head
   title={titled(data.name)}
-  description="{textOf(data.opening)} You can go to {someOf(
-    data.tiles.map(({ name }) => placeInText(name)),
-  )}."
+  description={[
+    textOf(data.opening) || `${data.name} is a region in ${game}.`,
+    `You can go to ${someOf(data.tiles.map(({ name }) => placeInText(name)))}${data.tiles.length > 4 ? " places" : ""}.`,
+  ].join(" ")}
   path="/places/{data.address}"
 />
 

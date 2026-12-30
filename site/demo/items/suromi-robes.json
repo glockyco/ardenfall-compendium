@@ -71,7 +71,7 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "then only half the armor",
+            "note": "and then only half the armor",
             "remark": "Once it breaks, it gives half its armor."
           }
         ],

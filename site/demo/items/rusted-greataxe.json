@@ -91,7 +91,7 @@
           {
             "label": "Durability",
             "value": "1,000 hits",
-            "note": "then only half the damage",
+            "note": "and then only half the damage",
             "remark": "Once it breaks, it does half its damage."
           }
         ],
