@@ -1,3 +1,4 @@
+import type { ItemDocument } from "../../../../../../pipeline/src/publish/document.ts";
 import { lookOf, pictureOf } from "#lib/full/cast.server.ts";
 import { itemAt, items, names, spells } from "#lib/full/documents.server.ts";
 import { rivalsOf } from "#lib/full/compare.server.ts";
@@ -6,6 +7,7 @@ import { recipesOf } from "#lib/full/itemsources.server.ts";
 import { sourcesOf } from "#lib/full/itemways.server.ts";
 import { peopleNamed, wayTo } from "#lib/full/named.server.ts";
 import type { Look } from "#lib/full/photos.ts";
+import { isRelated } from "#lib/full/reading.ts";
 import { reachOf } from "#lib/full/reach.server.ts";
 import { castersOf } from "#lib/full/spells.server.ts";
 import { easiestVersion } from "#lib/full/sources.ts";
@@ -17,6 +19,18 @@ export const entries = () => [...items.keys()].map((address) => ({ address }));
 
 /** What leads to a place, a person, a creature or a spell. Each of them has its addresses among its own. */
 const elsewhere = new Set(["place", "page", "spells", "sources"]);
+
+const booksIn = ({ name, versions }: ItemDocument) =>
+  versions.flatMap(({ facts }) => (facts.book ? { name, pages: facts.book.pages } : []));
+/** The books that belong to this one, such as the second part of it. */
+const relatedTo = (item: ItemDocument) =>
+  [...items.values()]
+    .filter(
+      (other) =>
+        other !== item &&
+        booksIn(other).some((one) => booksIn(item).some((own) => isRelated(own, one))),
+    ) // prettier-ignore
+    .map(({ name, address }) => ({ name, href: `/items/${address}`, look: lookOf(address) }));
 
 /** The page of an item holds every source of each version. */
 export function load({ params: { address } }: { params: { address: string } }) {
@@ -80,6 +94,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
       ),
       casters: castersOf(item),
       versions,
+      related: relatedTo(item),
       ways,
     },
     first: start ? item.versions.indexOf(start) : 0,
