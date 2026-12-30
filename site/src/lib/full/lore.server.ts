@@ -70,7 +70,8 @@ function cardOf(address: string): CardItem {
 /** The part of the list that has a question. */
 function aboutOf(address: string): Named {
   const { title } = lore!.groups.find((one) => one.questions.includes(address))!;
-  return { name: title, href: `${lorePath}#${slug(title)}` };
+  // Such as `Lore of all of Ardenfall`.
+  return { name: title.replace(/^All\b/, "all"), href: `${lorePath}#${slug(title)}` };
 }
 
 export function loreAt(address: string): LoreView {

@@ -8,7 +8,7 @@ Wazumo are giant worms. On the [Hakiya Wazumo Plantation](/places/hakiya-wazumo-
 
 ### [Worm Warden Hakiya](/people/worm-warden-hakiya)
 
-Owner of the plantation <!-- talk d19edbb5 #4: warden and owner of this Wazumo plantation -->
+Owner of the [Hakiya Wazumo Plantation](/places/hakiya-wazumo-plantation) <!-- talk d19edbb5 #4: warden and owner of this Wazumo plantation -->
 
 > They're insects. Why feel pity for lowly beasts that lack our depth of feeling? [...] They hiss when the acid touches them, yes, but that's only the sound of chitin getting warped as it burns, not a scream of pain like some claim. <!-- talk d19edbb5 #20 -->
 
