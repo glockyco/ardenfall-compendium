@@ -33,7 +33,7 @@ Say each sentence aloud as if to someone who plays beside you. If you wouldn't s
 | A label says the logic                 | Rules out, Comes after, Starts with                                                  | What a player can do or get: Locks you out of, Unlocked by, Quest giver.       |
 | A statistic                            | In stock on 12% of days                                                              | 12% chance to be in stock                                                      |
 | What isn't comes first                 | Not there until you've done "Light the Lamp".                                        | Appears after you complete "Light the Lamp".                                   |
-| Half a sentence as a fact              | half armor below that                                                                | with less, it gives half the armor                                             |
+| Half a sentence as a fact              | Light Armor 15 with less, it gives half the armor                                    | Light Armor 15. Below that, it gives half its armor.                           |
 | Several words for one thing            | Needs skill, Skill, No requirement, No skill needed                                  | One label and one value everywhere: Needs, No skill.                           |
 | A vague rest                           | You can restore it with potions, food and a few other things.                        | Nothing, when the ways to heal stand right below.                              |
 
@@ -78,3 +78,11 @@ Each sentence can be right and the page still wrong. Read it from top to bottom 
 - What a person does for a player, and what a quest takes away again, stands on that person's page.
 - A heading promises what stands below it.
 - A place in a sentence goes through `atPlace`, because its name can begin with "North of".
+
+## Let someone else read it
+
+Whoever wrote a sentence no longer notices that it sounds generated. So every new or changed text gets a second reader before it is merged, also a label, a button, a description for search engines and a sentence that is filled in on many pages.
+
+1. Take the finished text from the built pages, as a player sees it, with every kind of value filled in. A sentence that reads well with one name can fail with the next.
+2. Give it to a fresh agent as a strict copy editor. It gets the text, its page and this skill, but not the reasons for the change.
+3. Rewrite whatever it stumbles over. When a pattern comes up that this skill doesn't name, add it here, and let the check of the built pages find it if a script can.
