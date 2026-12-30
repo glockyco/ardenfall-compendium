@@ -26,74 +26,94 @@
   }: Props = $props();
   /** One colour for each kind, so that a reader sees on every page what someone or something is. */
   const SUNS: Record<string, string> = { creatures: "--sun-creature", finds: "--sun-thing" };
+  /**
+   * The longest name that fits into one line. All names of a list are as large as it allows, so that they stand in one
+   * line each. A longer one takes two and doesn't make the others small.
+   */
+  const letters = $derived.by(() => {
+    const [least, most] = items.some(({ picture, isCutout }) => picture && !isCutout) ? [20, 27] : [16, 17]; // prettier-ignore
+    return Math.max(
+      least,
+      ...items.map(({ name }) => name.length).filter((length) => length <= most),
+    );
+  });
   const drawingOf = (id: string) => kinds.find((kind) => kind.id === id)!;
 </script>
 
-<ul class:slim={isSlim} class:large={isLarge}>
-  {#each items as item (item.id ?? item.href)}
-    {@const { id, name, href, line, when, picture, isCutout, icon, kind, emblem } = item}
-    <li
-      {id}
-      class="card"
-      class:chosen={id !== undefined && id === chosen}
-      class:scene={picture && !isCutout && picture.width > picture.height}
-      class:bust={picture && isCutout && !SUNS[kind]}
-      class:drawn={!picture}
-      class:ringed={!picture && !icon}
-      style:--sun="var({SUNS[kind] ?? '--sun-person'})"
-    >
-      <div class="figure sun">
-        {#if picture}
-          <img
-            class="picture"
-            class:across={picture.isAcross}
-            style:--lift={picture.lift}
-            style:--sky={picture.sky}
-            src={picture.src}
-            srcset={picture.srcset}
-            sizes={isSlim
-              ? "(max-width: 40rem) 5rem, 12rem"
-              : isCutout
-                ? "(max-width: 40rem) 42vw, 12rem"
-                : isLarge
-                  ? `(max-width: 40rem) 92vw, ${items.length < 3 ? 42 : 28}rem`
-                  : "(max-width: 40rem) 45vw, 18rem"}
-            alt=""
-            loading="lazy"
-          />
-        {:else if icon}<img src={icon} alt="" loading="lazy" />
-        {:else}
-          {@const { tone, drawing } = drawingOf(kind)}
-          <svg viewBox="0 0 16 16" aria-hidden="true" style:fill="var({tone})">
-            <path d={drawing} fill-rule="evenodd" />
-          </svg>
-        {/if}
-      </div>
-      {#if onShow && id && item.spots && item.spots.length > 0}
-        <div class="mark">
-          <Show
-            {kind}
-            {name}
-            unconfirmed={item.unconfirmed !== undefined}
-            isChosen={id === chosen}
-            onShow={() => onShow(id)}
-          />
+<div class="cards">
+  <ul class:slim={isSlim} class:large={isLarge} style:--letters={letters}>
+    {#each items as item, at (item.id ?? item.href)}
+      {@const { id, name, href, line, when, picture, isCutout, icon, kind, emblem } = item}
+      <li
+        {id}
+        class="card"
+        class:chosen={id !== undefined && id === chosen}
+        class:scene={picture && !isCutout && picture.width > picture.height}
+        class:bust={picture && isCutout && !SUNS[kind]}
+        class:drawn={!picture}
+        class:ringed={!picture && !icon}
+        style:--sun="var({SUNS[kind] ?? '--sun-person'})"
+      >
+        <div class="figure sun">
+          {#if picture}
+            <img
+              class="picture"
+              class:across={picture.isAcross}
+              style:--lift={picture.lift}
+              style:--sky={picture.sky}
+              src={picture.src}
+              srcset={picture.srcset}
+              sizes={isSlim
+                ? "(max-width: 40rem) 5rem, 12rem"
+                : isCutout
+                  ? "(max-width: 40rem) 42vw, 12rem"
+                  : isLarge
+                    ? `(max-width: 40rem) 92vw, ${items.length < 3 ? 42 : 28}rem`
+                    : at < 2
+                      ? `(max-width: 40rem) 92vw, ${items.length === 1 ? 75 : 40}rem`
+                      : "(max-width: 40rem) 45vw, 22rem"}
+              alt=""
+              loading="lazy"
+            />
+          {:else if icon}<img src={icon} alt="" loading="lazy" />
+          {:else}
+            {@const { tone, drawing } = drawingOf(kind)}
+            <svg viewBox="0 0 16 16" aria-hidden="true" style:fill="var({tone})">
+              <path d={drawing} fill-rule="evenodd" />
+            </svg>
+          {/if}
         </div>
-      {/if}
-      {#if emblem}<img class="emblem" src={emblem} alt="" loading="lazy" />{/if}
-      <div class="text">
-        <svelte:element this={heading} class="name">
-          <a {href}>{name}</a>
-        </svelte:element>
-        <!-- The whole card is the link, so its line holds none. -->
-        {#if line}<p>{line}</p>{/if}
-        {#if when}<p>{when}</p>{/if}
-      </div>
-    </li>
-  {/each}
-</ul>
+        {#if onShow && id && item.spots && item.spots.length > 0}
+          <div class="mark">
+            <Show
+              {kind}
+              {name}
+              unconfirmed={item.unconfirmed !== undefined}
+              isChosen={id === chosen}
+              onShow={() => onShow(id)}
+            />
+          </div>
+        {/if}
+        {#if emblem}<img class="emblem" src={emblem} alt="" loading="lazy" />{/if}
+        <div class="text">
+          <svelte:element this={heading} class="name">
+            <a {href}>{name}</a>
+          </svelte:element>
+          <!-- The whole card is the link, so its line holds none. -->
+          <div class="lines">
+            {#if line}<p>{line}</p>{/if}
+            {#if when}<p>{when}</p>{/if}
+          </div>
+        </div>
+      </li>
+    {/each}
+  </ul>
+</div>
 
 <style>
+  .cards {
+    container-type: inline-size;
+  }
   /* The cards of a kind are equally wide on every page, with six in the longest line. A last line that isn't full
      stays so. */
   ul {
@@ -124,11 +144,30 @@
   }
   /* The figure stands free before a painted sun, as the creature does on the poster of the quest. */
   .card {
-    container-type: inline-size;
     position: relative;
     /* Without a width, Safari makes a card as wide as the list when its button appears. */
     width: 100%;
     text-align: center;
+  }
+  /*
+   * A figure, its name and its lines stand in rows of the whole list, so that a name of two lines moves the lines of
+   * its neighbours as well. The space below a card is its own, because the rows inside it have none between them.
+   */
+  ul:not(:has(.scene)) {
+    row-gap: 0;
+    margin-bottom: calc(-1 * var(--space-4));
+  }
+  ul:not(:has(.scene)) > .card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    padding-bottom: var(--space-4);
+  }
+  ul:not(:has(.scene)) > .card > .text {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    align-content: start;
   }
   .figure {
     position: relative;
@@ -184,9 +223,6 @@
     scale: 1.1;
     transform-origin: 50% 100%;
   }
-  .bust .mark {
-    --figure: min(88cqw, 10.1rem) * 1.14;
-  }
   /* What has only the drawing of its kind gets the ring of the endings. */
   .ringed .figure::before {
     background: var(--line-control);
@@ -203,20 +239,28 @@
     translate: -50% 50%;
   }
   /* It lies on the lower edge of the figure, however wide the card is, and ends above the name. */
+  .figure,
   .mark {
-    --figure: min(100cqw, 11.5rem) * 1.08;
-    position: absolute;
-    top: calc(var(--figure) - 2.375rem);
-    left: calc(50% - 4rem);
+    grid-area: 1 / 1;
+  }
+  .mark {
+    position: relative;
     z-index: 1;
     display: flex;
+    align-self: end;
+    justify-self: start;
+    margin: 0 0 -0.375rem calc(50% - 4rem);
   }
   .text {
     padding: var(--space-2) var(--space-0) 0;
   }
   .name {
+    container-type: inline-size;
     font-size: var(--title-4);
     line-height: 1.1;
+  }
+  .name a {
+    font-size: clamp(1rem, 100cqi / (var(--letters) * 0.54), var(--title-4));
   }
   /* It looks like the headings of other cards. */
   p.name {
@@ -246,6 +290,12 @@
     outline-offset: 3px;
     border-radius: 2px;
   }
+  .lines {
+    display: contents;
+  }
+  ul:not(:has(.scene)) .lines {
+    display: block;
+  }
   p:not(.name) {
     /* The line lies above the link, which spans the card, and lets clicks through to it. */
     position: relative;
@@ -260,8 +310,57 @@
 
   /* A place has a photo, which holds the name as on the first page of the site. */
   ul:has(.scene) {
-    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 48%), 1fr));
+    --most: 4;
+    grid-template-columns: repeat(var(--most), minmax(0, 1fr));
     gap: var(--space-1);
+  }
+  /*
+   * The first one or two take the room that would stay empty in the last line. They are the towns, where most of what a
+   * player looks for is. Next to others, the wide one is as high as they are.
+   */
+  ul:not(.large):has(.scene) > .card:only-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 4;
+  }
+  @container (min-width: 58rem) {
+    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(4n + 5) {
+      grid-area: span 2 / span 2;
+      aspect-ratio: auto;
+    }
+    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(4n + 2),
+    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(4n + 2) + .card,
+    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(4n + 3) {
+      grid-column: span 2;
+      aspect-ratio: 3.03;
+    }
+  }
+  @container (min-width: 34rem) and (max-width: 57.99rem) {
+    ul:has(.scene) {
+      --most: 3;
+    }
+    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(3n + 4) {
+      grid-column: 1 / -1;
+      aspect-ratio: 4;
+    }
+    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(3n + 2) {
+      grid-column: span 2;
+      aspect-ratio: 3.03;
+    }
+  }
+  /* Beside a map, a single one is as wide as a list and needs some height. */
+  @container (max-width: 57.99rem) {
+    ul:not(.large):has(.scene) > .card:only-child {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  @container (max-width: 33.99rem) {
+    ul:has(.scene) {
+      --most: 2;
+    }
+    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(2n + 1) {
+      grid-column: 1 / -1;
+      aspect-ratio: 3.03;
+    }
   }
   .scene {
     display: grid;
@@ -351,8 +450,10 @@
     padding: 0 var(--space-3) var(--space-3);
   }
   ul:has(.scene) .mark {
+    position: absolute;
     top: 1rem;
     left: 1rem;
+    margin: 0;
   }
   .scene p:not(.name) {
     color: var(--ink);
@@ -404,6 +505,9 @@
     ul:not(.large) > .scene p:not(.name) {
       color: var(--ink-soft);
     }
+    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(2n + 1) .figure {
+      aspect-ratio: 8 / 3;
+    }
     .large > .card {
       aspect-ratio: 16 / 9;
     }
@@ -411,13 +515,16 @@
       top: 0.75rem;
       left: 0.75rem;
     }
-    .slim {
+    .slim:not(:has(.scene)) {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-2);
+      margin-bottom: 0;
     }
-    .slim .card {
-      display: grid;
+    .slim:not(:has(.scene)) > .card {
+      grid-template-rows: auto;
       grid-template-columns: 4.25rem minmax(0, 1fr);
+      grid-row: auto;
+      padding-bottom: 0;
       column-gap: var(--space-3);
       align-items: center;
       text-align: left;
@@ -426,7 +533,9 @@
     .slim .bust .figure {
       width: 4.25rem;
     }
-    .slim .text {
+    .slim:not(:has(.scene)) > .card > .text {
+      display: block;
+      grid-row: auto;
       padding: 0;
     }
     .slim p:not(.name) {

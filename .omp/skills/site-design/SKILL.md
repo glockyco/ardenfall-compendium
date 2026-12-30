@@ -21,7 +21,9 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 | Quests to choose from                                  | `QuestRow`, with `Tick` for what the reader has done    |
 | Things that differ in numbers                          | `Table`, with what they share once above it             |
 | Versions of an item or spell with the ways to get them | `Ways`                                                  |
-| The rest of a long list                                | `More`, which says only how much it holds               |
+| The rest of a long list                                | `More` with its `count`, which leaves a few rows open   |
+| Links to the parts of a page with six or more          | `parts` of `Page`, which draws them with `Jumps`        |
+| A region above what a list holds from it               | `RegionBand`                                            |
 | A crime or another word that sets a row apart          | `Tag`                                                   |
 | A row's place on the map                               | `Show`                                                  |
 
@@ -29,6 +31,8 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 
 - Answer first what a reader comes for: the goods of a merchant, how to fight a creature, where to get an item. What the map doesn't help with follows across the page.
 - A card holds the name and one line that the name and picture don't say. Prices, times and conditions stand on the page behind it.
+- `Cards` gives all names of a list one size at which they fit into one line, and lets the first photo fill the last line of a grid. Settlements come first for that.
+- A place whose name another one shares is shown by `placeTitle`, and compared by its address.
 - A row has its value at the right edge, without dots leading there. The number beside a chest is the chance of that one chest.
 - An item shows its picture or else the symbol of the game, as `lookOf` decides. A quest shows who starts it, as `questLook` decides. Figures stand free before their sun, without a box.
 - Only `ListRow` and `Cards` put a mark on a picture. Marks covered texts wherever a page did it itself.

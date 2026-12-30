@@ -303,11 +303,17 @@
     --ending-5: var(--tone-creature);
     --ending-6: var(--tone-plant);
   }
+  /* Beside a long word a narrow phone has no room for the tick, which then stands below the name. */
   .named {
     display: flex;
+    flex-wrap: wrap;
     align-items: end;
     justify-content: space-between;
-    gap: var(--space-3);
+    gap: var(--space-1) var(--space-3);
+  }
+  .named > :global(:first-child) {
+    flex: 1 1 0;
+    min-width: min-content;
   }
   .done {
     flex: none;
