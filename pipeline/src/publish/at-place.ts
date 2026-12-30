@@ -12,9 +12,11 @@ export const floatingIsland = (direction: string, name: string) =>
   `${ISLAND}${direction.toLowerCase()} of ${name}`;
 export const isFloating = (name: string) => name.startsWith(ISLAND);
 
-/** Whether it is the name of a place itself, and not of a spot near one. */
+/** Whether it is the name of a place itself, and not of a spot near one. A place can be called `Plains of Gan`. */
 export const isPlaceName = (name: string) =>
-  !isFloating(name) && name !== START_SPOT.demo && !/^(?:Near|[A-Z][a-z]+ of) /.test(name);
+  !isFloating(name) &&
+  name !== START_SPOT.demo &&
+  !/^(?:Near|(?:(?:North|South)(?:east|west)?|East|West) of) /.test(name);
 
 /** The name of a spot within a sentence: `Westford`, `north of Westford` or `the floating island north of Westford`. */
 export function spotName(name: string): string {
