@@ -16,7 +16,6 @@ import type {
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
 import type { Look, Photo } from "./photos.ts";
 import { castUrl, faceOf, lookOf, isCutout } from "./cast.server.ts";
-import { worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
 import { quests, questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
@@ -411,7 +410,7 @@ export function questAt(address: string) {
     payments: paymentsOf(quest),
     ending,
     groups: groupsOf(castOf(quest)),
-    worldMap: worldMapOf("quests", name, giver ? [giver] : []),
+    worldMap: `/map?quest=${address}`,
     unconfirmed,
   };
 }

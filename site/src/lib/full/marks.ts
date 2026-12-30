@@ -97,6 +97,14 @@ export const kinds: readonly Kind[] = [
     drawing: "M13.5 2.500C6 2 2.5 5 3 11.200L2 13.500l1.200.5 1-2.200C10 12.5 13.5 9 13.5 2.500z",
   },
   {
+    id: "benches",
+    title: "Brewing and cooking",
+    one: "Bench or pot",
+    tone: "--tone-container",
+    drawing:
+      "M2.500 6h11v1.500h-.8l-.6 4.700A2 2 0 0 1 10.100 14H5.900a2 2 0 0 1-2-1.800L3.300 7.500h-.8zM5.500 1.500h1.500v3H5.500zM9 1.500h1.500v3H9z",
+  },
+  {
     id: "containers",
     title: "Containers",
     one: "Container",
@@ -226,7 +234,7 @@ export interface Inside {
   drawings: { [G in Ground]: Omit<Drawing, "spots"> | null };
   rows: MarkRow[];
 }
-/** Where to get an item, on the world map and in each interior by its address. */
+/** Where to get an item or where the steps of a quest are, on the world map and in each interior by its address. */
 export interface ItemSpots {
   name: string;
   look?: Look;

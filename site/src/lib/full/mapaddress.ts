@@ -1,8 +1,10 @@
 import type { View } from "#lib/map/camera.ts";
 
-/** What a reader looks for on the map: the sources of an item, an interior, or the marks of one name. */
+/** What a reader looks for on the map: the sources of an item, the steps of a quest, an interior, or the marks of one name. */
 export type Wish =
   | { item: string }
+  /** The steps of a quest. */
+  | { quest: string }
   | { inside: string }
   /** The name of a region, which the map moves to. */
   | { region: string }
@@ -32,13 +34,19 @@ export function readAddress(href: string): Asked {
   const { searchParams } = new URL(href);
   const text = (name: string) => searchParams.get(name) ?? undefined;
   const numbers = text("at")?.split(",").map(Number);
-  const [within, item, marks, unsure] = [text("inside"), text("item"), text("find"), text("unconfirmed")]; // prettier-ignore
+  const [within, item, quest, marks, unsure] = [text("inside"), text("item"), text("quest"), text("find"), text("unconfirmed")]; // prettier-ignore
   return {
     within,
     floor: text("floor") === undefined ? undefined : Number(text("floor")),
     shown: text("show")?.split(","),
     unsure: unsure === undefined ? undefined : unsure === "1",
-    wish: item ? { item } : marks ? { marks, ...(within ? { within } : {}) } : undefined,
+    wish: item
+      ? { item }
+      : quest
+        ? { quest }
+        : marks
+          ? { marks, ...(within ? { within } : {}) }
+          : undefined,
     view:
       numbers?.length === 3 && numbers.every(Number.isFinite)
         ? { x: numbers[0]!, y: numbers[1]!, zoom: numbers[2]! }
@@ -47,6 +55,16 @@ export function readAddress(href: string): Asked {
     from: text("from"),
   };
 }
+
+/** What to load for a wish whose marks aren't those of the map, as it stands in the address: `item=torch`. */
+export const askedFor = (
+  wish: Wish | undefined,
+): { list: string; address: string; query: string } | undefined =>
+  wish && "item" in wish
+    ? { list: "items", address: wish.item, query: `item=${wish.item}` }
+    : wish && "quest" in wish
+      ? { list: "quests", address: wish.quest, query: `quest=${wish.quest}` }
+      : undefined;
 
 /** The query for what the map shows. Empty for the first view of the world. */
 export function addressOf({ within, floor, shown, unsure, wish, view, mark, from }: Asked): string {
@@ -58,6 +76,7 @@ export function addressOf({ within, floor, shown, unsure, wish, view, mark, from
   if (shown) parts.push(`show=${shown.join(",")}`);
   if (unsure !== undefined) parts.push(`unconfirmed=${Number(unsure)}`);
   if (wish && "item" in wish) parts.push(`item=${wish.item}`);
+  if (wish && "quest" in wish) parts.push(`quest=${wish.quest}`);
   if (wish && "marks" in wish) parts.push(`find=${wish.marks}`);
   if (view) {
     const spot = [view.x, view.y].map((metres) => Number(metres.toFixed(1)));

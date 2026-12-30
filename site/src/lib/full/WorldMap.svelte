@@ -17,7 +17,7 @@
   import MapPanel from "./MapPanel.svelte";
   import MapText from "./MapText.svelte";
   import MapSearch from "./MapSearch.svelte";
-  import { addressOf, readAddress, type Wish } from "./mapaddress.ts";
+  import { addressOf, askedFor, readAddress, type Wish } from "./mapaddress.ts";
   import type { Look } from "./photos.ts";
   import { isAllUnsure, sceneOf } from "./mapscene.ts";
   import { isSamePlace, isSameSpot, onceEach } from "./person.ts";
@@ -485,9 +485,10 @@
   }
   /**
    * Chooses a mark away from the map, and brings it into view when it isn't there. The map `jumps` there when
-   * the address asks for the mark, because the reader hasn't seen another view yet.
+   * the address asks for the mark, because the reader hasn't seen another view yet. A mark that the reader `asked` for
+   * by its name comes close, because on the map of the whole world nobody finds it.
    */
-  async function choose(mark: Mark, jumps = false) {
+  async function choose(mark: Mark, jumps = false, isAsked = false) {
     select(mark);
     write();
     await tick();
@@ -496,7 +497,7 @@
     const { left, right, top, bottom } = part;
     const { x, y } = moment.at(mark);
     const isNear = x > left + 24 && x < right - 24 && y > top + 24 && y < bottom - 24;
-    if (!isNear) world?.reach(mark, part, jumps);
+    if (!isNear || isAsked) world?.reach(mark, part, jumps);
   }
 
   /** Chooses a row of the panel. The row goes, so the focus moves to what comes in its place. */
@@ -525,11 +526,13 @@
       if (moment) world?.frame(spots, clearing(moment.size), jumps);
       return write();
     }
-    if ("item" in wish) {
+    const asked = askedFor(wish);
+    if (asked) {
+      const { list, address, query } = asked;
       let spots: ItemSpots;
       try {
-        const answer = await fetch(`/map/items/${wish.item}.json`, { signal });
-        if (!answer.ok) throw new Error(`${wish.item}: ${answer.status}`);
+        const answer = await fetch(`/map/${list}/${address}.json`, { signal });
+        if (!answer.ok) throw new Error(`${address}: ${answer.status}`);
         spots = (await answer.json()) as ItemSpots;
       } catch (error) {
         if (signal.aborted) return;
@@ -538,20 +541,20 @@
         return;
       }
       const own = inside ? spots.inside[inside.address] : spots.rows;
-      if (!own) return go(`item=${wish.item}`);
+      if (!own) return go(query);
       const [only] = own.length === 0 ? Object.keys(spots.inside) : [];
-      if (only) return go(`inside=${only}&item=${wish.item}`);
-      const all = marksOf(own).map((mark) => ({ ...mark, id: `${wish.item}/${mark.id}` }));
+      if (only) return go(`inside=${only}&${query}`);
+      const all = marksOf(own).map((mark) => ({ ...mark, id: `${address}/${mark.id}` }));
       const { name, look } = spots;
       // The page of the item shows them too, and "No known place." would contradict it.
       if (all.length > 0 && all.every((mark) => !isSure(mark))) unsure = true;
-      next = { wish, name, href: `/items/${wish.item}`, ...(look ? { look } : {}), marks: all };
+      next = { wish, name, href: `/${list}/${address}`, ...(look ? { look } : {}), marks: all };
     } else if ("inside" in wish) {
       if (wish.inside !== inside?.address) return go(`inside=${wish.inside}`);
       close();
       world?.reset();
       return write();
-    } else {
+    } else if ("marks" in wish) {
       if (wish.within !== inside?.address)
         return go(`${wish.within ? `inside=${wish.within}&` : ""}find=${wish.marks}`);
       if (!inside) await load();
@@ -564,13 +567,13 @@
       if (own.length === 1) {
         close();
         if (own[0]!.row.unconfirmed) unsure = true;
-        if (moves) await choose(own[0]!, jumps);
+        if (moves) await choose(own[0]!, jumps, true);
         else select(own[0]);
         return write();
       }
       if (own.every(({ row }) => row.unconfirmed)) unsure = true;
       next = { wish, name: own[0]!.row.name, marks: own };
-    }
+    } else return;
     select(undefined);
     listing = false;
     ways = "item" in wish ? surest(next.marks) : [];
@@ -588,7 +591,7 @@
         return x > left && x < right && y > top && y < bottom;
       };
       // Who has chosen a part of the map keeps it, as long as something is there.
-      const isEnough = moved ? spots.some(isThere) : spots.every(isThere);
+      const isEnough = moved ? spots.some(isThere) : "item" in wish && spots.every(isThere);
       if (!isEnough && spots.length > 0) world?.frame(spots, part, jumps);
     }
     write();
@@ -672,7 +675,7 @@
     clearTimeout(writing);
     if (isPast) return;
     // The marks of an item belong to the search and have no name of their own.
-    const named = selected && !(found && "item" in found.wish) ? selected.id : wanted;
+    const named = selected && !askedFor(found?.wish) ? selected.id : wanted;
     const query = addressOf({
       within: inside?.address,
       floor: floors.length > 1 ? Math.max(0, floorAt(lifted, floors)) : undefined,
@@ -796,8 +799,8 @@
     if (lead.to === "inside") {
       const from = await endOf(lead.address, lead.spot);
       // What the reader looks for is what they want to see inside.
-      const item = found && "item" in found.wish ? `&item=${found.wish.item}` : "";
-      await go(`inside=${lead.address}${from}${item}`);
+      const asked = askedFor(found?.wish);
+      await go(`inside=${lead.address}${from}${asked ? `&${asked.query}` : ""}`);
       // The button is gone, and the name of the map says where the reader is.
       return pane.focus({ preventScroll: true });
     }
