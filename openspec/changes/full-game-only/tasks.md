@@ -6,7 +6,7 @@ Ardenfall is released on 25 January 2027. By then, the site of the full game sho
 
 - [x] Write home, quests, regions, achievements and Game Mechanics for the full game.
 - [x] Add a button that shows the place of a row on the map, and keep the heading of a long page in view.
-- [ ] Show the right name on the quest map. When you point at one quest, the map still shows the name of the quest you clicked before.
+- [x] Show the right name on the quest map. When you point at one quest, the map showed the name of the quest you clicked before.
 - [ ] Treat places as reachable unless we can prove that they aren't. On 30 December, 514 of 1,188 pages called something unconfirmed. Count them again afterwards.
 - [ ] Rework the pages about factions, enchantments and the words of Ardenfall. They only listed data and didn't answer the questions that bring people there.
 - [ ] Read all new text, test everything together, show the pages and ask for permission to push `main`.
