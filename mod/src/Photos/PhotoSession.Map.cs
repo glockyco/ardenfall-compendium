@@ -56,9 +56,10 @@ public sealed partial class PhotoSession
             Freeze(false);
             try
             {
-                SetWeather(args.Weather);
+                StartWeather(MapWeather(args.Weather));
                 result.Weather = WeatherManager.instance.GetCurrentWeather().weatherData.name;
                 SetHour(args.Hour);
+                camera.Use();
                 Haze.Share = 0;
                 camera.Expose(args.Exposure);
 
@@ -136,6 +137,14 @@ public sealed partial class PhotoSession
             }
         }
     }
+
+    /// <summary>All cells of a map have the same weather, also where a player never has it.</summary>
+    private static Weather MapWeather(string name) =>
+        (name == Clear
+            ? PossibleWeathers().FirstOrDefault(found => found.weather.name.EndsWith("_clear", StringComparison.Ordinal))?.weather
+            : Weathers().FirstOrDefault(found => found.name == name))
+        ?? throw new ExportRefusal(
+            "unknownWeather", $"There is no weather '{name}'. There are {string.Join(", ", Weathers().Select(found => found.name))}.");
 
     /// <summary>Draws the parts of a cell in each of these ways.</summary>
     private static IEnumerable<object?> Parts(

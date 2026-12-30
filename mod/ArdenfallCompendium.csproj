@@ -18,4 +18,9 @@
   </ItemGroup>
 
   <Import Project="Game.targets" />
+
+  <ItemGroup>
+    <!-- How the player's eyes get used to the light. The Demo doesn't have it. -->
+    <Reference Include="OccaSoftware.AutoExposure.Runtime"><HintPath>$(GameLibs)\OccaSoftware.AutoExposure.Runtime.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
 </Project>

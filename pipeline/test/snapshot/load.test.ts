@@ -99,6 +99,31 @@ describe("indexSnapshot", () => {
     ).toContain("item a: two rows");
   });
 
+  test("takes a switch and its copy in another scene as one, unless they do different things", async () => {
+    const swap = (x: number, speaker: string): Snapshot["switches"][number] => ({
+      id: "boat",
+      hasSavedId: true,
+      gameClass: "Swapper",
+      position: {
+        map: { kind: "map", id: "map" },
+        cell: { kind: "cell", id: "cell" },
+        x,
+        y: 0,
+        z: 0,
+      },
+      presentAtStart: true,
+      when: null,
+      turnsOn: [],
+      turnsOff: [],
+      speakersOn: [],
+      speakersOff: [speaker],
+    });
+    const issues = (second: string) =>
+      issuesOf(() => indexSnapshot(snapshotOf({ switches: [swap(1, "sign"), swap(900, second)] })));
+    expect(await issues("other")).toContain("switch boat: two rows");
+    expect(await issues("sign")).not.toContain("two rows");
+  });
+
   test("refuses a check for any of its parts that has none", async () => {
     const condition = (checks: readonly Check[]) => ({
       dialogues: [

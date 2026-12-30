@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Ardenfall;
-using ArdenfallCompendium.Export;
+using ArdenfallCompendium.Reading;
 using UnityEngine;
 using UnityEngine.LowLevel;
 using UnityEngine.Rendering;
@@ -11,71 +11,78 @@ using Object = UnityEngine.Object;
 
 namespace ArdenfallCompendium.Photos;
 
-/// <summary>The game's own free camera, which draws into a texture instead of a screen.</summary>
+/// <summary>A copy of the player's own camera that stands where a shot wants it and draws into a texture.</summary>
 /// <remarks>
+/// The copy keeps the game's settings for the camera, such as how far it sees and how it smooths edges, and takes over
+/// the changes to them. The player's camera itself stays in their head, because people look for the player there.
+///
 /// Batch mode draws no camera by itself, and `Camera.Render` from a coroutine comes too early: the game queues
 /// its trees and grass in `LateUpdate`. So the camera draws right after that, from a step of its own in the
-/// engine's loop. Screen interfaces and the first-person hands belong to other cameras and never get here.
+/// engine's loop. Screen interfaces belong to other cameras and never get here.
 /// </remarks>
 public sealed class PhotoCamera
 {
     private const int SmallSide = 128;
 
     private readonly GameObject _rig;
+    private readonly CameraSettings _settings;
     private readonly Volume _exposure;
-    private readonly float _far;
-    private readonly float[] _layerDistances;
+    private readonly Volume _adapting;
+    private readonly Camera _player;
     private int _left;
 
-    public PhotoCamera()
+    public PhotoCamera(PlayerCameraController player)
     {
-        _rig = Object.Instantiate(ArdenfallGame.instance.freeCameraPrefab);
-        _rig.name = "compendium_photo_camera";
+        _player = player.FirstPersonCamera;
+        Name = _player.name;
+        _rig = new GameObject("compendium_photo_camera");
         Object.DontDestroyOnLoad(_rig);
-        Off(_rig.GetComponentInChildren<Ardenfall.FreeCamera>());
-        Off(_rig.GetComponentInChildren<DOFFocus>());
-        Off(_rig.GetComponentInChildren<CameraSettings>());
-        foreach (var kicker in _rig.GetComponentsInChildren<CameraRotateKicker>()) kicker.enabled = false;
-        foreach (var listener in _rig.GetComponentsInChildren<AudioListener>()) listener.enabled = false;
-
-        Camera = _rig.GetComponentInChildren<Camera>();
+        Camera = Object.Instantiate(_player, _rig.transform);
         Camera.transform.localPosition = Vector3.zero;
         Camera.transform.localRotation = Quaternion.identity;
-        var more = Camera.GetComponent<UniversalAdditionalCameraData>();
-        more.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
-        more.antialiasingQuality = AntialiasingQuality.High;
-        CameraManager.SetCurrentCamera(Camera);
-        _far = Camera.farClipPlane;
-        _layerDistances = Camera.layerCullDistances;
+        _settings = Camera.GetComponent<CameraSettings>();
 
-        _exposure = new GameObject("compendium_photo_exposure") { layer = LayerUtility.postProcessLayer }
-            .AddComponent<Volume>();
-        Object.DontDestroyOnLoad(_exposure.gameObject);
-        _exposure.isGlobal = true;
-        _exposure.priority = 1000;
-        _exposure.profile = ScriptableObject.CreateInstance<VolumeProfile>();
+        _exposure = OwnVolume("exposure");
         _exposure.profile.Add<ColorAdjustments>();
-        _exposure.enabled = false;
+        // On only during `Adapted`.
+        _adapting = OwnVolume("adapting");
+        ThisGame.AdaptAtOnce(_adapting.profile);
         DrawAfterLateUpdate();
     }
 
     public Camera Camera { get; }
 
+    /// <summary>The name of the camera that this one copies.</summary>
+    public string Name { get; }
+
+    /// <summary>The game loads the world, and mixes haze and light, for the place of its current camera.</summary>
+    public void Use()
+    {
+        if (CameraManager.CurrentCamera != Camera) CameraManager.SetCurrentCamera(Camera);
+        foreach (var listener in _rig.GetComponentsInChildren<AudioListener>()) listener.enabled = false;
+    }
+
+    public void LeaveToPlayer()
+    {
+        if (CameraManager.CurrentCamera != _player) CameraManager.SetCurrentCamera(_player);
+    }
+
     public void Aim(Vector3 position, Vector3 look, float fov)
     {
         _rig.transform.SetPositionAndRotation(position, Quaternion.LookRotation(look - position));
+        // The camera sets its angle in each frame, so the game has to know it.
+        _settings.EnableOverrideFOV(fov);
         Camera.fieldOfView = fov;
-        Camera.nearClipPlane = 0.05f;
-        Camera.farClipPlane = _far;
-        Camera.layerCullDistances = _layerDistances;
     }
 
     /// <summary>Looks straight down at a point, with north on top.</summary>
+    /// <remarks>The camera is for the map alone afterwards.</remarks>
     /// <param name="reach">How far above and below the point the picture goes.</param>
     public void AimDown(Vector3 point, float fov, float distance, float reach)
     {
         _rig.transform.SetPositionAndRotation(
             point + (Vector3.up * distance), Quaternion.LookRotation(Vector3.down, Vector3.forward));
+        _settings.EnableOverrideFOV(fov);
         Camera.fieldOfView = fov;
         // Never above the far one, whatever the camera did before.
         Camera.farClipPlane = distance + reach;
@@ -89,6 +96,24 @@ public sealed class PhotoCamera
         _exposure.profile.TryGet<ColorAdjustments>(out var colours);
         colours.active = true;
         colours.postExposure.Override(stops);
+    }
+
+    /// <summary>
+    /// Runs the steps as for a player whose eyes have got used to the picture. The game measures how bright a picture is
+    /// and follows within a few seconds of its time, but its time stands still while a picture is taken. So the light
+    /// would stay the one of an earlier picture.
+    /// </summary>
+    public IEnumerable<object?> Adapted(IEnumerable<object?> steps)
+    {
+        _adapting.enabled = true;
+        try
+        {
+            foreach (var step in steps) yield return step;
+        }
+        finally
+        {
+            _adapting.enabled = false;
+        }
     }
 
     public RenderTexture Open(int width, int height)
@@ -189,6 +214,18 @@ public sealed class PhotoCamera
         }
     }
 
+    /// <summary>A volume for the whole world that wins over those of the game, and that is off.</summary>
+    private static Volume OwnVolume(string name)
+    {
+        var volume = new GameObject($"compendium_photo_{name}") { layer = LayerUtility.postProcessLayer }.AddComponent<Volume>();
+        Object.DontDestroyOnLoad(volume.gameObject);
+        volume.isGlobal = true;
+        volume.priority = 1000;
+        volume.profile = ScriptableObject.CreateInstance<VolumeProfile>();
+        volume.enabled = false;
+        return volume;
+    }
+
     private static RenderTexture Half(RenderTexture target)
     {
         var half = RenderTexture.GetTemporary(target.width / 2, target.height / 2, 0, target.format, RenderTextureReadWrite.sRGB);
@@ -211,10 +248,5 @@ public sealed class PhotoCamera
         if (_left <= 0) return;
         _left--;
         Camera.Render();
-    }
-
-    private static void Off(Behaviour? part)
-    {
-        if (part != null) part.enabled = false;
     }
 }

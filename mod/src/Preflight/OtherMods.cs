@@ -14,8 +14,11 @@ namespace ArdenfallCompendium.Preflight;
 /// </summary>
 public static class OtherMods
 {
-    /// <summary>What an export needs itself. `controller/src/deploy.ts` puts both into the game.</summary>
-    private static readonly HashSet<string> Ours = new(StringComparer.Ordinal) { Plugin.Guid, "hotrepl.bepinex" };
+    /// <summary>What an export needs itself. `controller/src/deploy.ts` puts them into the game.</summary>
+    private static readonly HashSet<string> Ours = new(StringComparer.Ordinal)
+    {
+        Plugin.Guid, "hotrepl.bepinex", "hotrepl.unitycommands.bepinex",
+    };
 
     /// <summary>Why the export can't start, or null when no other mod is active.</summary>
     public static string? Refusal() => Refusal(

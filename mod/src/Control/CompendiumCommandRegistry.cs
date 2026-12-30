@@ -31,6 +31,7 @@ public sealed class CompendiumCommandRegistry : IDisposable
         var photos = new Photos.PhotoSession(startCoroutine);
         Register(new PhotosEnterCommand(photos));
         Register(new PhotosTakeCommand(photos));
+        Register(new PhotosSeeCommand(photos));
         Register(new MapCaptureCommand(photos));
         Register(new PhotosRenderCommand(new Photos.Studio(startCoroutine)));
 
