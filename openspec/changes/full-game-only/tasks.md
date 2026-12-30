@@ -22,9 +22,12 @@ Everything that is left until the release on 25 January 2027 stands here, in the
 - [ ] 2.5 Long lists on a phone: weapons and spells.
 - [ ] 2.6 Nearly empty pages: fill them, join them with another page or leave them out.
 - [ ] 2.7 The same names and pictures for the kinds of items on home and on Items.
-- [ ] 2.8 Creatures notice a player within 20 m, so a range of 100 m misleads (Coratiba, Niko).
+- [ ] 2.8 Every change of reputation on a quest page leads to the faction. "Between a rock and a hard place" still leads to the village.
 - [ ] 2.9 Go through both rounds of reports (`spikes/audit/ea-1229`, `ea-1230`) and note here what is still open.
-- [ ] 2.10 Open points of [`tooltips`](../tooltips/tasks.md).
+- [ ] 2.10 Make the text of books findable, or say here why not.
+- [ ] 2.11 Open points of [`tooltips`](../tooltips/tasks.md).
+- [ ] 2.12 Say what Zoa cures besides wounds, that nobody but a summoned creature follows a player, and what is known about playing on a Steam Deck, if the full game confirms it.
+- [ ] 2.13 Tests for the ten wrong rules that no test noticed, such as "more than" read as "at least" (`spikes/audit/audit-1228/testing.md`, part 5). Check first which of them another test catches by now.
 
 ## 3. Play the full game
 
@@ -35,19 +38,22 @@ Needs a yes before the start, and a word to the coordinator before and after.
 - [ ] 3.3 Try the places in `spikes/audit/ea-1230/PlaysToMake.md`, and what 1.4 leaves in doubt.
 - [ ] 3.4 Take the pictures in `spikes/audit/ea-1230/PicturesToTake.md` again, and those that quest steps lack.
 - [ ] 3.5 Play again what only a play of the Demo proved, or leave it out.
+- [ ] 3.6 Questions of players that only a play answers (`spikes/audit/audit-1229/questions.md`, last part): what works against a Kimashi, compass and quest markers, and how a controller puts an item on the wheel.
+- [ ] 3.7 The way past the Giant Creature by sea for "Rule Breaker": does it work in the full game, and do its whirlpools belong on the map of the achievement?
 
 ## 4. Show it to others
 
 - [ ] 4.1 Put the full site behind a password at its own address, with a way to report mistakes that isn't public.
-- [ ] 4.2 Send Josh the address after a yes, and ask whether one or two players may see it and whether some of it may be public before the release.
-- [ ] 4.3 Repair what they find.
+- [ ] 4.2 Send Josh the address after a yes, and ask whether one or two players may see it and whether some of it may be public before the release. Ask too whether the pictures from the game are fine with the studio.
+- [ ] 4.3 Ask them whether closed endings on quest pages help or annoy, because that was meant as a try.
+- [ ] 4.4 Repair what they find.
 
 ## 5. Get ready for updates
 
 - [ ] 5.1 Export the values in `pipeline/src/rules/unexported.ts` with the mod.
 - [ ] 5.2 Finish [`track-interactables`](../track-interactables/tasks.md) for the full game.
 - [ ] 5.3 Rehearse the update from 0.8.3.21 to 0.8.3.22, and close the gaps that the roadmap lists.
-- [ ] 5.4 Repair the controller's lost connection.
+- [ ] 5.4 Repair what makes an export or a run for pictures fail unnoticed: a lost connection that counts as "refused", unknown effects of spells and enchantments, other mods, and no limit for memory.
 - [ ] 5.5 Export again after the studio's last large update, and play what changed.
 
 ## 6. Take the Demo out of `main`
@@ -63,5 +69,15 @@ Needs a yes before the start, and a word to the coordinator before and after.
 
 - [ ] 7.1 A page for the first hour, once 3 has shown how it goes.
 - [ ] 7.2 Look at each kind of page at 390, 768 and 1280 px, in three browsers.
-- [ ] 7.3 Rehearse the release day and the way back.
-- [ ] 7.4 Ask for the yes, replace the Demo's site, make the repository public and correct the Steam guide and the posts.
+- [ ] 7.3 Rehearse the release day and the way back, and decide where the pictures and clips of the full game are stored.
+- [ ] 7.4 Show the version of the game on every page, such as in the footer.
+- [ ] 7.5 Ask for the yes, replace the Demo's site, make the repository public and correct the Steam guide and the posts.
+
+## Decided against
+
+So that nobody proposes these again without a new reason:
+
+- **A map that glides on after a drag.** It was tried and caused more problems than stopping at once (30 December).
+- **A search in conversations, and whole conversations on the pages of people.** Quests and skills show the replies that matter.
+- **Models to turn in 3D.** The pictures of the models replaced them.
+- **A collection of screenshots of the game's interface.** A picture is taken when a page needs it.

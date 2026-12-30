@@ -25,8 +25,7 @@ The tasks stand in one list, [`full-game-only`](openspec/changes/full-game-only/
 1. **Leave the Demo behind.** `main` describes only the full game, as [`full-game-only`](openspec/changes/full-game-only/proposal.md) plans. The branch `demo` keeps the live site and takes only corrections.
 2. **Close the gaps that the Demo's site had**, for the full game:
    - A sentence for each thing that players see and can't reach.
-   - Links from the reputation that a quest gives to the page of factions, plants on the pages of places, the field of view and the player's own map marks under Controls, and what an enchantment is.
-   - A map that glides on after a drag, for the mouse and for touch.
+   - Links from the reputation that a quest gives to the page of factions.
    - Pictures for the steps of quests that have none.
    - A search in the text of books, or a reason against it.
    - Plays that show whether the slam of a greataxe hits someone whom the swing missed, and how far a dagger reaches.
