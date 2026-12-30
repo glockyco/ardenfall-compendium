@@ -101,7 +101,7 @@
   "race": "Marsh Elf",
   "gender": "Male",
   "age": "Old",
-  "groups": [],
+  "groups": ["Snorf Moot"],
   "sells": [],
   "priceChanges": [],
   "buys": null,

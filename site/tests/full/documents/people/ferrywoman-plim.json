@@ -60,7 +60,7 @@
   "race": "Marsh Elf",
   "gender": "Female",
   "age": "Adult",
-  "groups": [],
+  "groups": ["Reed Wardens", "Snorf Moot"],
   "sells": [],
   "priceChanges": [],
   "buys": null,

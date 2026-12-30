@@ -6,10 +6,12 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ItemDocument, QuestDocument } from "../../pipeline/src/publish/document.ts";
+import type { CastData } from "../src/lib/full/castlist.ts";
 import type { Thing } from "../../pipeline/src/publish/things.ts";
 import { type Inside, type MarkRow, slug } from "../src/lib/full/marks.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
 import { isWithout, tipAt, tipIn, type Tips } from "../src/lib/full/tips.ts";
+import { pairs } from "./pairs.ts";
 import { releaseOf } from "./release.ts";
 import { disagreements, dropsOf, senseless } from "./sense.ts";
 import { untold } from "./things.ts";
@@ -72,6 +74,7 @@ async function oneWay(
   documents: string,
 ): Promise<string[]> {
   const found: string[] = [];
+  const isDemo = releaseOf(documents).game === "demo";
   for (const path of [...files].filter((each) => /^quests\/[^/]+\.html$/.test(each))) {
     const own = `/${path.slice(0, -5)}`;
     const main = (await load(path)).split("<main")[1]?.split("</main>")[0] ?? "";
@@ -82,7 +85,8 @@ async function oneWay(
     );
     // A written text names other quests in passing, such as one that a player can do first.
     const { guide } = JSON.parse(await readFile(join(documents, `${path.slice(0, -5)}.json`), "utf8")) as QuestDocument; // prettier-ignore
-    const roles = new Set(guide?.roles.map((role) => role.page));
+    // The texts of the Demo tell all roles, and the other ones only those that need more words.
+    const roles = new Set(isDemo ? guide?.roles.map((role) => role.page) : []);
     for (const page of pages) {
       if (guide !== null && page.startsWith("quests/")) continue;
       // Where the text tells the roles, everything else in it only stands along the way.
@@ -175,6 +179,10 @@ export async function compare(build: string, documents: string): Promise<string[
   if (releaseOf(documents).game === "demo") {
     const things = JSON.parse(await readFile(join(documents, "things.json"), "utf8")) as Thing[];
     found.push(...untold(things, world, insides, pages));
+  } else {
+    // The Demo has other lists, and its page about the rules has words of its own.
+    const [creatures] = (data.get("creatures.html") as Partial<CastData>[]).filter((node) => node?.shelves); // prettier-ignore
+    found.push(...pairs(pages, creatures as CastData));
   }
   return [...new Set(found)];
 }
