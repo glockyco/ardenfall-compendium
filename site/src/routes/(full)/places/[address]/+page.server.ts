@@ -15,6 +15,8 @@ import {
 import { viewFor } from "#lib/full/placepages.server.ts";
 import { CAVERN, hasIslands, ISLANDS } from "#lib/full/placeviews.server.ts";
 
+import { loreOf } from "#lib/full/lore.server.ts";
+
 export const entries = () =>
   [...placeDocuments.keys(), ...(hasIslands ? [ISLANDS, CAVERN] : [])].map((address) => ({
     address,
@@ -60,6 +62,7 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     opening: sentence,
     faction: factionNamed(name),
     unconfirmed,
+    lore: loreOf(`/places/${address}`),
     picture: photosOf("place", address).scene,
     ...content,
     /** The list beside the map names every entrance, so the sentence about them stands only in search results. */

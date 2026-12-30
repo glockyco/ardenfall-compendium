@@ -8,9 +8,11 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { itemUrl } from "./itemlinks.server.ts";
 import { people, words } from "./documents.server.ts";
-import { wordId } from "./factions.server.ts";
+import { wordUrl } from "./glossary.server.ts";
 import { linked, type Named, type Piece } from "./links.ts";
 import { onlyFirst, onlyPlaces, peopleNamed, questNamed } from "./named.server.ts";
+import { loreSaid } from "./lore.server.ts";
+import { askId } from "./talk.ts";
 import type {
   TalkBeat,
   TalkCaseView,
@@ -23,11 +25,11 @@ import type {
 // What someone says, with links to the people, places and words that they name. A name is a link where a page says it
 // first.
 
-const lore: readonly Named[] = words.flatMap(({ name, others }) =>
-  [name, ...others].map((one) => ({ name: one, href: `/factions#${wordId(name)}` })),
+const terms: readonly Named[] = words.flatMap(({ name, others }) =>
+  [name, ...others].map((one) => ({ name: one, href: wordUrl(name) })),
 );
 const named: readonly Named[] = [
-  ...lore,
+  ...terms,
   ...onlyPlaces,
   ...peopleNamed([...people.values()].map(({ name }) => name)),
 ];
@@ -38,6 +40,7 @@ export function talkAt(address: string): TalkView | null {
   const { talk, name } = person;
   const own = `/people/${address}`;
   const seen = new Set([own]);
+  const lore = loreSaid(address);
 
   const said = ({ speaker, parts }: TalkLine): TalkSpeech => ({
     speaker,
@@ -66,13 +69,14 @@ export function talkAt(address: string): TalkView | null {
         case "chance":
           return { kind: beat.kind, cases: cases(beat.cases) };
         case "asked":
-          return { kind: "asked", ask: beat.ask, href: `#${idOf(beat.ask)}` };
+          return { kind: "asked", ask: beat.ask, href: `#${askId(beat.ask)}` };
       }
     });
   const question = (topic: TalkTopic): TalkQuestion => ({
-    id: idOf(topic.asks[0]!.text),
+    id: askId(topic.asks[0]!.text),
     asks: topic.asks,
     beats: beatsOf(topic.beats),
+    lore: lore[askId(topic.asks[0]!.text)] ?? null,
     // What a player can only ask after an answer stands below that answer.
     further: talk.topics.filter(({ after }) => after === topic.asks[0]!.text).map(question),
   });
@@ -96,8 +100,6 @@ const linkTo = (item: Link | null): Named[] => {
   const href = item === null ? undefined : itemUrl(item);
   return item === null || href === undefined ? [] : [{ name: item.name, href }];
 };
-const idOf = (ask: string) =>
-  `ask-${ask.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60)}`; // prettier-ignore
 
 /** How many letters someone says. */
 const sizeOf = (talk: Talk): number =>

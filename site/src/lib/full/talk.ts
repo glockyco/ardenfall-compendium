@@ -1,4 +1,5 @@
 import type { Named, Piece } from "./links.ts";
+import type { LoreLink } from "./lore.ts";
 import type { TalkAsk } from "../../../../pipeline/src/publish/document.ts";
 
 /** Words, or what someone does while they speak. */
@@ -32,6 +33,8 @@ export interface TalkQuestion {
   id: string;
   asks: readonly TalkAsk[];
   beats: readonly TalkBeat[];
+  /** The question of the lore that it answers. */
+  lore: LoreLink | null;
   /** What a player can ask after the answer. */
   further: readonly TalkQuestion[];
 }
@@ -49,3 +52,7 @@ export interface TalkView {
 /** All questions in the order in which they stand, each after the one that leads to it. */
 export const inOrder = (questions: readonly TalkQuestion[]): TalkQuestion[] =>
   questions.flatMap((question) => [question, ...inOrder(question.further)]);
+
+/** The address of a question within the page of whoever answers it. */
+export const askId = (ask: string) =>
+  `ask-${ask.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60)}`; // prettier-ignore

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount, type Snippet } from "svelte";
   import { openFold } from "./folds.ts";
+  import LoreNote from "./LoreNote.svelte";
   import Part from "./Part.svelte";
   import type { TalkQuestion, TalkView } from "./talk.ts";
   import TalkAsks from "./TalkAsks.svelte";
@@ -24,11 +25,14 @@
 
 <svelte:window onhashchange={open} />
 
-{#snippet question({ id, asks, beats, further }: TalkQuestion)}
+{#snippet question({ id, asks, beats, lore, further }: TalkQuestion)}
   <li {id} class="fold">
     <details open={isShort}>
-      <summary><span><TalkAsks {asks} /></span></summary>
+      <summary>
+        <span><TalkAsks {asks} /></span>
+      </summary>
       <TalkBeats {beats} />
+      {#if lore}<LoreNote {...lore} />{/if}
     </details>
     {#if further.length > 0}
       <ul class="further">
@@ -47,7 +51,9 @@
 {/snippet}
 
 <Part id="dialogue" title="Dialogue">
-  {#if says.length > 0}<div class="first"><TalkBeats beats={says} /></div>{/if}
+  {#if says.length > 0}
+    <div class="first"><TalkBeats beats={says} /></div>
+  {/if}
   <ul>
     {#if replies.length > 0}
       {#snippet answers()}<TalkBeats beats={replies} />{/snippet}

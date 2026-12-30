@@ -123,10 +123,10 @@
     {#each first as entry (entry.href)}{@render link(entry)}{/each}
     {#each groups as { id, name, entries } (id)}
       <!-- A panel with a single page would only be a detour to it. -->
-      {#if entries.length === 1}{@render link(entries[0]!)}{:else}<details
-          class="group"
-          name="site"
-        >
+      {#if entries.length === 1}
+        {@render link(entries[0]!)}
+      {:else}
+        <details class="group" name="site">
           <summary
             class="page"
             class:here={holds(id === "world" ? [...entries, ...regions] : entries)}
@@ -140,19 +140,26 @@
             </div>
           {:else if id === "world"}
             <div class="drawer world">
-              <ul class="slats">{@render tiles(entries, "25rem")}</ul>
+              <ul class="slats">
+                {@render tiles(entries, "25rem")}
+              </ul>
               {@render places("20rem")}
             </div>
           {:else}
-            <ul class="drawer slats {id}">{@render tiles(entries, "30rem")}</ul>
+            <ul class="drawer slats {id}">
+              {@render tiles(entries, "30rem")}
+            </ul>
           {/if}
-        </details>{/if}
+        </details>
+      {/if}
     {/each}
     <!-- A narrow screen shows everything at once. -->
     <details class="narrow" name="site">
       <summary class="page">Menu</summary>
       <div class="drawer">
-        <ul class="first">{@render tiles(first, "45vw")}</ul>
+        <ul class="first">
+          {@render tiles(first, "45vw")}
+        </ul>
         {#each groups as { id, name, entries } (id)}
           {#if id === "items"}
             <h2>{name} <a href="/items">All items</a></h2>
@@ -171,7 +178,9 @@
         {/each}
         <ul class="rest">
           <li><a href={aboutPath}>About</a></li>
-          {#each links as { short, href } (href)}<li><a {href}>{short}</a></li>{/each}
+          {#each links as { short, href } (href)}
+            <li><a {href}>{short}</a></li>
+          {/each}
         </ul>
       </div>
     </details>
@@ -361,7 +370,7 @@
   }
   /* The longest name fits into the width of its picture. */
   .world .slats {
-    --tile-name: clamp(1.5rem, 2.1vw, 2.25rem);
+    --tile-name: clamp(1.25rem, 1.8vw, 2.25rem);
   }
   /* A strip of its landscape for each region, with the name before the darker side. */
   .regions {

@@ -13,6 +13,8 @@ import { usesOf } from "#lib/full/uses.server.ts";
 import { fightingWith } from "#lib/full/weapons.server.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 
+import { loreRead, volumesOf } from "#lib/full/lore.server.ts";
+
 export const entries = () => [...items.keys()].map((address) => ({ address }));
 
 /** What leads to a place, a person, a creature or a spell. Each of them has its addresses among its own. */
@@ -36,7 +38,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
     book: version.facts.book && { pages: version.facts.book.pages, pictureSha256: version.facts.book.pictureSha256 }, // prettier-ignore
     raises: version.facts.book?.raises ?? null,
     teaches: version.facts.teaches,
-    withoutSource: version.withoutSource,
+    withoutSource: version.facts.book && version.withoutSource === "No known source." ? "The text is in the game's files. We haven't found the book in the game yet." : version.withoutSource, // prettier-ignore
     recipes: recipesOf(version),
     sources: {
       ...sourcesOf(version, at, uses.rows, item.type === "Money"),
@@ -86,6 +88,8 @@ export function load({ params: { address } }: { params: { address: string } }) {
     /** The item itself, as it looks in the game. Several items can share one look, which has no picture. */
     render: pictureOf(address),
     looks,
+    volumes: volumesOf(address),
+    lore: item.versions.map(({ facts }) => loreRead(address, facts.book?.pages ?? [])),
     /** The creatures that an effect names. */
     called: peopleNamed([...new Set(called)]),
     names,

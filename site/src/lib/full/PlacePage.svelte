@@ -6,6 +6,7 @@
   import { watchFolds } from "./folds.svelte.ts";
   import Groups from "./Groups.svelte";
   import { linked, textOf } from "./links.ts";
+  import LoreNote from "./LoreNote.svelte";
   import { tieMap } from "./maptie.svelte.ts";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
@@ -71,7 +72,9 @@
       {data.type && data.type !== "Place" ? `${data.type} in` : "In"}
       <a href={data.region.href}>{data.region.name}</a>
     </span>
-  {:else}{data.type}{/if}
+  {:else}
+    {data.type}
+  {/if}
 {/snippet}
 {#snippet heading()}
   <Title
@@ -81,13 +84,15 @@
   />
 {/snippet}
 {#if !data.picture}<div class="title">{@render heading()}</div>{/if}
-{#if data.picture}<Scene
+{#if data.picture}
+  <Scene
     picture={data.picture}
     position="50% {50 + 100 * (data.picture.sky ?? 0)}%"
     alt={data.name}
   >
     {@render heading()}
-  </Scene>{/if}
+  </Scene>
+{/if}
 
 {#snippet lists(some: typeof data.lists)}
   {#each some as { id, title: name, rows } (id)}
@@ -114,6 +119,11 @@
       <p><a href={data.faction.href}>Your reputation in {data.faction.name}</a></p>
     {/if}
   </Opening>
+  {#if data.lore.length > 0}
+    <div class="lore">
+      {#each data.lore as one (one.href)}<LoreNote {...one} />{/each}
+    </div>
+  {/if}
 {/snippet}
 {#snippet below()}
   {@render lists(data.below)}
@@ -130,7 +140,10 @@
 
 <Page
   {parts}
-  above={(data.opening.length > 0 && !data.isListed) || data.unconfirmed || data.faction
+  above={data.lore.length > 0 ||
+  (data.opening.length > 0 && !data.isListed) ||
+  data.unconfirmed ||
+  data.faction
     ? above
     : undefined}
   map={hasMap ? placeMap : undefined}
@@ -154,6 +167,12 @@
 </Page>
 
 <style>
+  .lore {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 32rem));
+    gap: var(--space-3);
+    margin-top: var(--space-3) !important;
+  }
   .title {
     padding: var(--space-4) var(--sides) 0;
   }

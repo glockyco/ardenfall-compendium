@@ -38,6 +38,7 @@ import { textAbout } from "./houses.server.ts";
 import { contentOf } from "./places.server.ts";
 import { regionOf } from "./regions.server.ts";
 import { atPlace, capitalized, lower } from "./words.ts";
+import { lorePath, loreUrl, pictureFor, questions } from "./lore.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo, viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
@@ -384,6 +385,13 @@ export function searchIndex(): SearchIndex {
       // Whoever looks for a place or a faction wants its page.
       if (pageNamed(name) === undefined)
         entries.push([wordUrl(name), name, at(kinds, "Word"), -1, meanings[0]!, [], others.join(" ")]); // prettier-ignore
+  entries.push([lorePath, "Lore", at(kinds, "List of questions"), -1, "", [], "story history background canon"]); // prettier-ignore
+  for (const [address, question] of questions) {
+    const { title, intro, sections } = question;
+    const open = sections.filter(({ after }) => after === null);
+    const said = open.flatMap(({ title, voices, points }) => [title, ...voices.flatMap(({ name, quote }) => [name, quote]), ...points]); // prettier-ignore
+    entries.push([loreUrl(address), title, at(kinds, "Lore"), at(icons, viewOf(pictureFor(question))!), "", [], question.settings.search ?? "", toldIn(intro, ...said)]); // prettier-ignore
+  }
   const lost = lostOf();
   const own = isDemo
     ? [early]
