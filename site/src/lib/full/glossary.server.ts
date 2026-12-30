@@ -72,6 +72,23 @@ const spellings = words.flatMap(({ name, others }): Named[] =>
     [...new Set([one, lower(one)])].map((written) => ({ name: written, href: wordUrl(name) })),
   ),
 );
+/** Makes a link of the first of each word that has no page of its own, so that a reader of any text can look it up. */
+export function withWords(pieces: readonly Piece[]): Piece[] {
+  const seen = new Set<string>();
+  // In small letters some are plain English, such as "den".
+  const names = spellings.filter(
+    ({ name }) => /^\p{Lu}/u.test(name) && pageNamed(name) === undefined,
+  );
+  return pieces.flatMap((piece) => {
+    if (piece.href || piece.secret) return [piece];
+    const found = linked(
+      piece.text,
+      names.filter(({ href }) => !seen.has(href)),
+    );
+    for (const { href } of found) if (href) seen.add(href);
+    return found;
+  });
+}
 const byUrl = new Map(words.map((word) => [wordUrl(word.name), word]));
 
 /** The first one who says it, else the first book. A line without a page of either stays out. */

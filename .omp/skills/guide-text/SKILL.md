@@ -30,6 +30,12 @@ The build also stops when the page of the quest has a reward, a loss or a lastin
 
 `bun run pipeline/src/guides.ts <snapshot folder> <plays folder> <guides folder>` checks the texts without publishing. It also lists the sources with a letter, which a person has to look up again after an update.
 
+## Write about a faction
+
+`factions/<address>.md` says in a few sentences who they are and what they want. The last sentence of the first line stands on their tile, so it has to set them apart from the others.
+
+People in this game contradict each other on purpose. Before you state something as a fact, search all conversations and books for others who say something about it. State it when several say so and nobody contradicts them. Otherwise name who claims it, such as "Officer Ajashi says that ...", or leave it out.
+
 ## Sort the words and the enchantments
 
 The game puts neither into groups, so `words/list.md` and `enchantments/list.md` in the guides of the full game do. A point with others below it is the heading of a group, and `<!-- id: loud -->` gives it an address of its own. The publication stops when the game has a word or an enchantment that stands in no group, or the list one that the game lost.

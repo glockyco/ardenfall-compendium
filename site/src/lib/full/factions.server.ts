@@ -19,6 +19,7 @@ import {
   questUrl,
 } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
+import { pageNamed, withWords } from "./glossary.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
 import { inOne, linked, type Piece } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
@@ -346,15 +347,23 @@ export function reachOf({ raises }: FactionDocument): string {
 }
 
 /** What a written text says of them, and everyone in the game who says it. */
-function aboutOf({ about }: FactionDocument): { text: Piece[]; by: Piece[] } {
+function aboutOf({ name: own, about }: FactionDocument): { text: Piece[]; by: Piece[] } {
   const by = new Map(
     about.flatMap(({ people: tellers, books }) => [
       ...facesOf(tellers).map(({ name, href }) => [name, href] as const),
       ...books.map(({ name, address }) => [name, `/items/${address}`] as const),
     ]),
   );
+  // A place comes before the faction of its name, and a whole name before the word in it, such as "Otsoboro".
+  const others = [...factions.values()].flatMap(
+    ({ name, address }) =>
+    name !== own && pageNamed(name) === factionUrl(address) ? [{ name, href: factionUrl(address) }] : [], // prettier-ignore
+  );
+  const pieces = inOne(about.map(({ text }) => piecesOf(text))).flatMap((piece) =>
+    piece.href ? [piece] : linked(piece.text, others),
+  );
   return {
-    text: inOne(about.map(({ text }) => piecesOf(text))),
+    text: withWords(pieces),
     by: linked(and([...by.keys()]), [...by].map(([name, href]) => ({ name, href }))), // prettier-ignore
   };
 }
