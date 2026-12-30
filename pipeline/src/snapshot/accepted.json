@@ -35,11 +35,6 @@
     "reason": "The step names no faction, so the game changes no standing."
   },
   {
-    "rule": "problem unresolvedReference dialogue Ardenfall.Questing.Nodes.CheckQuestVariableCondition",
-    "subjects": ["a18f2eaef5d20357"],
-    "reason": "The condition names no quest, so it never holds in the game."
-  },
-  {
     "rule": "problem unresolvedReference dialogue Ardenfall.Dialog.Nodes.WeatherCheck",
     "subjects": ["0c90f2cc8caba461", "90d26b67aef5a18b", "e3cd43b8f3777490"],
     "reason": "The conversations name weathers that were deleted. The game compares with the ones that are left."
@@ -200,6 +195,31 @@
     "reason": "Two objects of a quest were copied into a test room together with their ids. Each copy has its own area, and the calculation takes the one in the cell that the quest means."
   },
   {
+    "rule": "problem duplicateIdentity none switches",
+    "subjects": ["221664d1077fe503", "966348af415bc9a5"],
+    "reason": "The same copies in the test room. Each copy of the switch asks for the same and changes the same, so the loader keeps one."
+  },
+  {
+    "rule": "problem duplicateIdentity none things",
+    "subjects": ["62339c455ab4946b", "4a66a1135e95b84b"],
+    "reason": "The same copies in the test room. Both have an entry with their own place."
+  },
+  {
+    "rule": "problem unreadNode dialogue Ardenfall.Dialog.Nodes.RollMiniQuestNode",
+    "subjects": ["2d063a66c2f7ba51"],
+    "reason": "Only a conversation with which the developers test small repeated tasks uses it, and nobody holds that conversation."
+  },
+  {
+    "rule": "problem unreadNode dialogue Ardenfall.Dialog.Nodes.MiniQuestReadyNode",
+    "subjects": ["756724039b7b274c", "8119bdfa8a783bc0"],
+    "reason": "Only a conversation with which the developers test small repeated tasks uses it, and nobody holds that conversation."
+  },
+  {
+    "rule": "problem unreadNode dialogue Ardenfall.Dialog.Nodes.CompleteMiniQuestNode",
+    "subjects": ["d77a07b50bb946a9"],
+    "reason": "Only a conversation with which the developers test small repeated tasks uses it, and nobody holds that conversation."
+  },
+  {
     "rule": "compare singleValue CraftingStation hasSavedId",
     "subjects": ["fcbcf165908dd18a"],
     "reason": "The game saves no place to brew or cook, because nothing about it changes."
@@ -268,5 +288,10 @@
     "rule": "compare singleValue Sight nearDistance",
     "subjects": ["4b227777d4dd1fc6"],
     "reason": "Every race switches to its angle for near things at the same distance."
+  },
+  {
+    "rule": "compare singleValue Race staggerSeconds",
+    "subjects": ["2497a711f79ca2f4"],
+    "reason": "All races take the time from the one that they derive from."
   }
 ]
