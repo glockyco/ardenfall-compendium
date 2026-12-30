@@ -5,13 +5,10 @@
   import regular from "#lib/fonts/alegreya-sans-regular.woff2";
   import SiteFooter from "./SiteFooter.svelte";
   import SiteHeader from "./SiteHeader.svelte";
-  import { useDraft } from "./lab/draft.svelte.ts";
-  import LabHeader from "./lab/LabHeader.svelte";
   import Tips from "#lib/full/Tips.svelte";
 
   /** What every page has around it: the styles, the header and the footer. */
   const { children } = $props();
-  const draft = useDraft();
 </script>
 
 <svelte:head>
@@ -21,10 +18,7 @@
 </svelte:head>
 
 <a class="skip" href="#main">Skip to content</a>
-{#if draft.now === "now"}<SiteHeader current={page.url.pathname} />{:else}<LabHeader
-    current={page.url.pathname}
-    draft={draft.now}
-  />{/if}
+<SiteHeader current={page.url.pathname} />
 <main id="main" tabindex="-1">{@render children()}</main>
 <!-- A page that fills the window has no end to scroll to. -->
 {#if !page.data.whole}<SiteFooter />{/if}

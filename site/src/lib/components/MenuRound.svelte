@@ -1,19 +1,19 @@
 <script lang="ts">
-  import type { MenuEntry } from "../../menu.ts";
+  import type { MenuEntry } from "../menu.ts";
 
   interface Props {
     entry: MenuEntry;
-    sizes?: string;
+    sizes: string;
     isHere?: boolean;
+    onclick?: (() => void) | undefined;
   }
   /** A page as a figure before its sun, or as a round window into a place. The name stands below. */
-  const { entry, sizes = "10rem", isHere = false }: Props = $props();
-  const { scene, cutout, sun, isStanding, isClose, tone } = $derived(entry.art);
-  const SUNS = { person: "var(--sun-person)", creature: "var(--sun-creature)", thing: "var(--sun-thing)" }; // prettier-ignore
+  const { entry, sizes, isHere = false, onclick }: Props = $props();
+  const { scene, cutout, sun, isStanding, isClose } = $derived(entry.art);
 </script>
 
-<a href={entry.href} aria-current={isHere ? "page" : undefined} data-no-card>
-  <span class="round" style:--sun={sun ? SUNS[sun] : (tone ?? "var(--panel-raised)")}>
+<a href={entry.href} aria-current={isHere ? "page" : undefined} data-no-card {onclick}>
+  <span class="round" style:--sun={sun && `var(--sun-${sun})`}>
     <i class:window={!cutout && scene}>
       {#if !cutout && scene}<img
           class:close={isClose}
@@ -28,9 +28,6 @@
     {#if cutout}<img
         class="figure"
         class:standing={isStanding}
-        class:symbols={!sun}
-        class:across={cutout.isAcross}
-        style:--lift={cutout.lift}
         src={cutout.src}
         srcset={cutout.srcset}
         {sizes}
@@ -54,7 +51,7 @@
   .round {
     position: relative;
     display: block;
-    width: var(--round, 7rem);
+    width: var(--round);
     aspect-ratio: 1;
   }
   i {
@@ -96,25 +93,10 @@
     width: 100%;
     height: 116%;
     object-position: 50% 100%;
-    clip-path: path("M0 0H1000V0H0Z");
     clip-path: inset(0 0 0 0 round 0 0 50% 50% / 0 0 44% 44%);
-  }
-  .symbols {
-    bottom: 14%;
-    width: 78%;
-    height: 72%;
-  }
-  .across {
-    width: auto;
-    height: 118%;
-    bottom: 50%;
-    translate: -50% 50%;
-    rotate: 40deg;
-    filter: brightness(var(--lift, 1));
   }
   b {
     font: var(--font-tile);
-    white-space: nowrap;
   }
   a:is(:hover, [aria-current]) b {
     color: var(--beam);

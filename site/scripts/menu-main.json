@@ -1,0 +1,33 @@
+{
+  "places": {
+    "scene": { "from": "places/golden-flower-docks/scene", "part": [0.02, 0.1, 0.96, 0.82] }
+  },
+  "people": {
+    "scene": { "from": "people/teika/scene", "part": [0.24, 0.15, 0.42, 0.44], "light": 1.2 }
+  },
+  "creatures": {
+    "scene": { "from": "creatures/fara-laiken/scene", "part": [0.18, 0.2, 0.54, 0.56] }
+  },
+  "factions": {
+    "scene": { "from": "people/officer-ajashi/scene", "part": [0.12, 0.13, 0.56, 0.62] }
+  },
+  "words": { "scene": { "from": "people/monk-koi/scene", "part": [0.1, 0, 0.8, 0.8] } },
+  "character": {
+    "scene": { "from": "people/sazziad-guard/scene", "part": [0.17, 0.24, 0.46, 0.5] }
+  },
+  "spells": { "scene": { "from": "spells/ice-spike/scene", "part": [0, 0.1, 1, 0.9] } },
+  "rules": { "scene": { "from": "people/metalsmith-kita/scene", "part": [0, 0.1, 0.8, 0.85] } },
+  "quests": { "figure": "people/chief-renhai/cutout" },
+  "items": {
+    "things": [
+      "items/shell-dagger/cutout",
+      "items/yanaki-hide-chestplate/cutout",
+      "items/potion-of-restore-mana/cutout"
+    ]
+  },
+  "jewelry": { "figure": "items/sun-kissed-amulet/cutout" },
+  "ingredients": { "figure": "items/porani-puff/cutout" },
+  "books": { "figure": "items/arohari-chronicle/cutout" },
+  "other": { "figure": "items/seashell/cutout" },
+  "weapons": { "figure": "items/wintertide/cutout" }
+}

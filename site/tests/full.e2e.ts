@@ -263,7 +263,6 @@ test.describe("on a phone", () => {
       const menu = page.getByRole("navigation", { name: "Site" });
       await menu.getByText("Menu").click();
       await expect(menu.getByRole("link", { name: "Creatures" })).toBeVisible();
-      await expect(menu.getByRole("link", { name: "Invented Fens" })).toHaveAttribute("href", "/places/invented-fens"); // prettier-ignore
       const { violations } = await new AxeBuilder({ page }).include("header").analyze();
       expect(violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html)])).toEqual([]);
       await menu.getByRole("link", { name: "Creatures" }).click();

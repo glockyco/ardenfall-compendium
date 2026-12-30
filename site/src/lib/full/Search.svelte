@@ -3,13 +3,14 @@
   import Icon from "./Icon.svelte";
   import KindIcon from "./KindIcon.svelte";
   import { FEW, grouped, searcher, type Result, type SearchIndex } from "./search.ts";
-  import Round from "../components/lab/Round.svelte";
-  import Wide from "../components/lab/Wide.svelte";
-  import type { MenuEntry } from "../menu.ts";
+  import MenuRound from "../components/MenuRound.svelte";
+  import MenuTiles from "../components/MenuTiles.svelte";
+  import type { MenuEntry, MenuParts } from "../menu.ts";
   import { demoRoute, rulesRoute } from "#lib/site.ts";
 
-  /** The parts of the site, for a reader who has typed nothing yet or found nothing. */
-  const { ways }: { ways: readonly MenuEntry[] } = $props();
+  /** Everything in the menu, for a reader who has typed nothing yet or found nothing. */
+  const { rounds, groups: pages }: { rounds: readonly MenuEntry[]; groups: MenuParts["groups"] } =
+    $props();
 
   let dialog: HTMLDialogElement;
   let list = $state<HTMLElement>();
@@ -34,6 +35,7 @@
           "List of quests": "quests",
           Quest: "quests",
         }[kind] ?? "places");
+  const close = () => dialog.close();
   const found = $derived(find?.(query, Infinity) ?? []);
   /** Whether the reader wants to see everything that fits, and not only the best. */
   let isWhole = $state(false);
@@ -265,12 +267,13 @@
     {#if !typed || (find && results.length === 0)}
       <nav aria-label="Parts of the site">
         <ul>
-          {#each ways as entry, at (entry.href)}
-            <li class:wide={at >= 3}>
-              {#if at < 3}<Round {entry} />{:else}<Wide {entry} sizes="14rem" />{/if}
-            </li>
+          {#each rounds as entry (entry.href)}
+            <li><MenuRound {entry} sizes="6rem" onclick={close} /></li>
           {/each}
         </ul>
+        {#each pages as { id, entries } (id)}
+          <MenuTiles {entries} sizes="(max-width: 48rem) 50vw, 14rem" onclick={close} />
+        {/each}
       </nav>
     {/if}
   </div>
@@ -324,7 +327,7 @@
     font: var(--font-small);
   }
   dialog {
-    width: min(42rem, 100vw - 2rem);
+    width: min(50rem, 100vw - 2rem);
     max-width: none;
     max-height: none;
     margin: 6svh auto auto;
@@ -453,14 +456,16 @@
     margin-top: var(--space-3);
     overflow-y: auto;
   }
-  nav ul {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-2);
+  nav {
+    --tile: 5.5rem;
     --round: 4.5rem;
+    display: grid;
+    gap: var(--space-2);
   }
-  nav .wide {
-    height: 5.5rem;
+  nav > ul {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
   }
   @media (max-width: 48rem) {
     .open {
@@ -473,15 +478,8 @@
     kbd {
       display: none;
     }
-    nav ul {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-    nav li {
-      grid-column: span 2;
-    }
-    nav .wide {
-      grid-column: span 3;
-      height: 5rem;
+    nav {
+      --tile: 4.5rem;
     }
     dialog {
       width: 100vw;

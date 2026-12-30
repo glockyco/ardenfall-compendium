@@ -106,4 +106,11 @@
   a:hover {
     color: var(--beam);
   }
+  /* The names stand closer on a narrow map. */
+  @media (max-width: 22.5rem) {
+    .town,
+    .region {
+      font: var(--font-label);
+    }
+  }
 </style>
