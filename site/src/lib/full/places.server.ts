@@ -1,3 +1,4 @@
+import { character } from "#lib/build.ts";
 import { itemUrl } from "./itemlinks.server.ts";
 import type {
   CastLink,
@@ -415,6 +416,11 @@ function rideRows({ address, rides }: PlaceDocument): Draft[] {
     });
 }
 
+/** What tells a version apart, such as `needs Light Armor 15`. The name of a skill keeps its capitals. */
+const apartBy = (version: string) =>
+  character.stats.some(({ name }) => version.startsWith(name))
+    ? `needs ${version}`
+    : lower(version);
 function findRow(find: PlaceFind): Draft {
   const { item, version, type, reasons, kind, chance, count, amount } = find;
   const look = lookOf(item.address);
@@ -432,7 +438,7 @@ function findRow(find: PlaceFind): Draft {
     ...(render ? { picture: render, isCutout: true } : {}),
     brief: textOf(type),
     lines: [
-      textOf(version ? `${type}, ${lower(version)}` : type),
+      textOf(version ? `${type}, ${apartBy(version)}` : type),
       ...(how ? [linked(how, find.from ? peopleNamed([find.from]) : [])] : []),
     ],
   });
@@ -669,6 +675,15 @@ const heightOf = (sentence: string) => 34 * Math.ceil(sentence.length / 36);
 const heightOfList = ({ rows }: List) =>
   rows.reduce((sum, { lines, look }) => sum + (look ? 62 : lines.length > 0 ? 51 : 30), 52);
 
+/** What is certain, by the id of its part. A place where nothing is shows what may be there. */
+function shownIn(parts: readonly Part[]): (id: string) => Row[] {
+  const isUnsure = parts
+    .filter(({ id }) => !/^(?:ways|doors|containers|plants)$/.test(id))
+    .every(({ rows }) => rows.every(({ unconfirmed }) => unconfirmed));
+  return (id) =>
+    (parts.find((part) => part.id === id)?.rows ?? []).filter(({ unconfirmed }) => isUnsure || !unconfirmed); // prettier-ignore
+}
+
 /**
  * What the page of a place shows: lists of links beside the map, those that don't fit there below it, and then the
  * people, things and creatures with their pictures. Everyone and everything stands there once.
@@ -685,12 +700,7 @@ export function contentOf(place: PlaceDocument): {
   unlisted: Row[];
 } {
   const parts = new Map(partsOf(place).map((part) => [part.id, part]));
-  /** What is certain. A place where nothing is shows what may be there. */
-  const isUnsure = [...parts.values()]
-    .filter(({ id }) => !/^(?:ways|doors|containers|plants)$/.test(id))
-    .every(({ rows }) => rows.every(({ unconfirmed }) => unconfirmed));
-  const rowsOf = (id: string): Row[] =>
-    (parts.get(id)?.rows ?? []).filter(({ unconfirmed }) => isUnsure || !unconfirmed);
+  const rowsOf = shownIn([...parts.values()]);
   const spotsOn = spotsFor(place);
 
   /** One line says what a player has to know first. The page behind the link says the rest. */
@@ -878,10 +888,11 @@ function workersOf({ address }: PlaceDocument): { row: Row; line: string }[] {
   });
 }
 
+const plainOf = (words: readonly Piece[] = []) => words.map(({ text }) => text).join("");
+const saleOf = ({ brief }: Row) => `Sells ${lower(plainOf(brief))}`;
+
 /** Everyone who does something for a player, once, and what they do here: traders, then those who take a player away, then the others. */
 function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
-  const wordsOf = (words: readonly Piece[] | undefined) =>
-    (words ?? []).map(({ text }) => text).join("");
   const found = new Map<string, { row: Row; does: string[] }>();
   const serving = new Set<string | undefined>();
   const add = (row: Row, does: string) => {
@@ -895,9 +906,9 @@ function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
     ...rowsOf("travel").filter((row) => isLeaving(place, row)),
   ])
     serving.add(row.href);
-  for (const row of rowsOf("shops")) add(row, `Sells ${lower(wordsOf(row.brief))}`);
+  for (const row of rowsOf("shops")) add(row, saleOf(row));
   for (const row of rowsOf("travel"))
-    if (isLeaving(place, row)) add(row, `Travel ${lower(wordsOf(row.brief))}`);
+    if (isLeaving(place, row)) add(row, `Travel ${lower(plainOf(row.brief))}`);
   const services = servicesIn(place.address);
   for (const row of rowsOf("people")) {
     const own = services.get(row.href ?? "") ?? [];
@@ -920,6 +931,18 @@ function peopleOf(place: PlaceDocument, rowsOf: (id: string) => Row[]) {
       when,
     };
   });
+}
+
+/** Everyone at a place who sells something or does something for a player, as its page says it, and also who has no page. */
+export function servingAt(place: PlaceDocument): { row: Row; line: string; when: string }[] {
+  const rowsOf = shownIn(partsOf(place));
+  const nameless = rowsOf("shops").filter(({ href }) => !href);
+  const whenOf = (row: Row) =>
+    sharedWords(place.shops.filter(({ merchant, sells }) => merchant === row.name && textOf(wares(sells))[0]!.text === plainOf(row.brief))); // prettier-ignore
+  return [
+    ...peopleOf(place, rowsOf).filter(({ serves }) => serves),
+    ...nameless.map((row) => ({ row, line: saleOf(row), when: whenOf(row) })),
+  ].filter(({ row }) => !row.unconfirmed);
 }
 
 /** Where someone trades who only stands here. */
@@ -945,12 +968,12 @@ function briefly(condition: Condition): string {
 function absence({ shops, people }: PlaceDocument, href: string): string {
   const own = <T extends Lying & { page: CastLink | null }>(rows: readonly T[]) =>
     rows.filter(({ page, conditions }) => castUrl(page) === href && !reasonOf(conditions));
-  for (const rows of [own(shops), own(people)]) {
-    const words = new Set((rows.length > 0 ? shared(rows) : []).filter(isTold).map(briefly));
-    if (words.size > 0)
-      return [...words].map((each, at) => (at === 0 ? each : lower(each))).join(", ");
-  }
-  return "";
+  return sharedWords(own(shops)) || sharedWords(own(people));
+}
+/** What holds for all of the rows, in a few words. */
+function sharedWords(rows: readonly Lying[]): string {
+  const words = new Set((rows.length > 0 ? shared(rows) : []).filter(isTold).map(briefly));
+  return [...words].map((each, at) => (at === 0 ? each : lower(each))).join(", ");
 }
 
 /** The ways out of an interior on its own map, or the ways into one on the map of the world. */
@@ -965,16 +988,23 @@ export function entrancesOf(place: PlaceDocument): Row[] {
   });
 }
 
-/** What the page of a place has not shown yet, for the folds at its end. */
-export function restOf(place: PlaceDocument): Part[] {
+/** Everything that the page of a place shows above its folds. */
+function shownAbove(place: PlaceDocument): Pick<Row, "kind" | "name" | "href">[] {
   const { lists, below, near, unlisted, tiles, beside, groups } = contentOf(place);
-  const shown = [
+  return [
     ...[...lists, ...below].flatMap(({ rows }) => rows),
     ...near,
     ...unlisted,
     ...tiles,
     ...[...beside, ...groups].flatMap(({ cards }) => cards),
   ];
+}
+/** What the page of a place has not shown yet, for the folds at its end. */
+export function restOf(
+  place: PlaceDocument,
+  shown: readonly Pick<Row, "kind" | "name" | "href">[] = shownAbove(place),
+): Part[] {
+  // prettier-ignore
   // Whoever has a page tells the rest there. Without one, only the same kind of row is the same thing.
   const said = new Set(shown.map(({ kind, name, href }) => href ?? `${kind} ${name}`));
   const isSaid = ({ kind, name, href }: Row) => said.has(href ?? `${kind} ${name}`);

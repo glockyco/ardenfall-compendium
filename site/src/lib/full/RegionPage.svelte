@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
   import type { PageData } from "../../routes/(full)/places/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
+  import Doubt from "./Doubt.svelte";
   import { game, titled } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
   import { useDone } from "./done.svelte.ts";
@@ -63,7 +64,7 @@
       inside.length > 0 && { id: "dungeons", title: "Dungeons and interiors" },
       helpers.length > 0 && { id: "merchants", title: "Merchants and services" },
       beasts.length > 0 && { id: "creatures", title: "Creatures" },
-      data.rest.length > 0 && { id: "more", title: `More in ${data.name}` },
+      data.rest.length > 0 && { id: "more", title: "Outside these places" },
     ].filter((part) => part !== false),
   );
   const listed = $derived(
@@ -132,10 +133,15 @@
     <Part id="merchants" title="Merchants and services">{@render rows(helpers)}</Part>
   {/if}
   {#if beasts.length > 0}
-    <Part id="creatures" title="Creatures">{@render rows(beasts)}</Part>
+    <Part id="creatures" title="Creatures">
+      {#each Map.groupBy(beasts, ({ unconfirmed }) => unconfirmed ?? "") as [reason, some] (reason)}
+        {#if reason}<p class="doubt"><Doubt text={reason} /></p>{/if}
+        {@render rows(some)}
+      {/each}
+    </Part>
   {/if}
   {#if data.rest.length > 0}
-    <Rest id="more" title="More in {data.name}" parts={data.rest} chosen={chosen?.id} {onShow} />
+    <Rest id="more" title="Outside these places" parts={data.rest} chosen={chosen?.id} {onShow} />
   {/if}
 {/snippet}
 
@@ -168,5 +174,8 @@
   .count {
     margin-bottom: var(--space-2);
     color: var(--ink-soft);
+  }
+  .doubt {
+    margin: var(--space-3) 0 var(--space-1);
   }
 </style>

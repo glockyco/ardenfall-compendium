@@ -24,11 +24,13 @@ export function load({ params: { address } }: { params: { address: string } }) {
   const written = viewFor(address);
   if (written) return { address, written };
   const isRegion = placeDocuments.get(address)?.type === "Region";
-  return { address, listed: listed(address), ...(isRegion ? { around: regionOf(address) } : {}) };
+  const around = isRegion ? regionOf(address) : null;
+  const rest = around?.rest ?? restOf(placeAt(address));
+  return { address, listed: listed(address, rest), ...(around ? { around } : {}) };
 }
 
 /** The page of a place that nobody has written about. */
-function listed(address: string) {
+function listed(address: string, rest: ReturnType<typeof restOf>) {
   const place = placeAt(address);
   const { name, addition, type, region, centre, opening, access, unconfirmed } = place;
   // The sentence about an interior already says how to get in, and the doubt that nobody knows it.
@@ -41,7 +43,6 @@ function listed(address: string) {
     ? sentence.some(({ href }) => href === placeUrl(region.address))
     : type === "Region" && opening !== null;
   const content = contentOf(place);
-  const rest = restOf(place);
   const spots = [...content.lists, ...content.below, ...rest]
     .flatMap(({ rows }) => rows)
     .concat(content.unlisted)

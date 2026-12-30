@@ -507,8 +507,15 @@ function glanceOf(person: PersonDocument): Fact[] {
     ...(open && isShop ? [{ label: "Open", value: `${clock(open.from)} to ${clock(open.to)}` }] : []), // prettier-ignore
     ...servicesOf(person).filter(isBrief).map(({ title, price }) => ({ label: title, value: `${price} ${money}` })), // prettier-ignore
     ...(buys ? [{ label: "Money to buy with", value: `${grouped(buys.money)} ${money}` }] : []),
-    ...person.groups.flatMap((group) => factionNamed(group) ?? []).slice(0, 1).map(({ name, href }) => ({ label: "Faction", value: [{ text: name, href }] })), // prettier-ignore
+    ...factionsOf(person),
   ];
+}
+/** All of them, because the page of each faction lists its people. */
+function factionsOf({ groups }: PersonDocument): Fact[] {
+  const factions = groups.flatMap((group) => factionNamed(group) ?? []);
+  if (factions.length === 0) return [];
+  const value = factions.flatMap(({ name, href }, at) => [...(at > 0 ? [{ text: at === factions.length - 1 ? " and " : ", " }] : []), { text: name, href }]); // prettier-ignore
+  return [{ label: factions.length > 1 ? "Factions" : "Faction", value }];
 }
 const isBrief = ({ price, lines }: Service) => price !== null && lines.length === 0;
 

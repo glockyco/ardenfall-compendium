@@ -37,6 +37,11 @@ export function awayLine(rows: readonly { readonly conditions: readonly Conditio
 export const isSure = ({ conditions }: { readonly conditions: readonly Condition[] }) =>
   doubtOf(conditions) === undefined;
 
+/** Where they are for certain, or where they may be when nobody knows. */
+export function habitatsShown(habitats: readonly Habitat[]): readonly Habitat[] {
+  const sure = habitats.filter(isSure);
+  return sure.length > 0 ? sure : habitats;
+}
 /** Whether nothing and nobody else has it. Several versions can have one name, and a player sees only that. */
 export function onlyWith(address: string, { item }: CastItem): boolean {
   const sources = (items.get(item.address ?? "")?.versions ?? [])

@@ -35,6 +35,8 @@ function spotsOf(places: readonly Habitat[]): string {
 export interface Services {
   /** The kinds of things that they sell, the largest choice first. */
   readonly wares: readonly string[];
+  /** The addresses of the places where they sell them. */
+  readonly shops: readonly string[];
   /** What has to happen before they sell anything, such as `During the quest "Light the Lamp".` */
   readonly limit: MomentCondition | null;
   readonly skills: readonly string[];
@@ -109,7 +111,7 @@ export function personOpening(
     /** With whom each of several people lives. */
     readonly housemates: readonly (readonly string[])[];
   },
-  { wares, limit, skills, services, faction, quests, rides }: Services,
+  { wares, shops, limit, skills, services, faction, quests, rides }: Services,
 ): PersonOpening {
   const isMoved = ({ conditions }: Habitat) => momentIn(conditions, "after") !== undefined;
   // Someone whom a quest brings to another spot is still one person.
@@ -167,7 +169,10 @@ export function personOpening(
   });
   const limiting = isLimited ? [limit] : [];
   if (count > 1) {
-    const all = [...doing, ...(isLimited ? [sale] : [])];
+    // Of those who share a name, some can have a shop and others none.
+    const selling = first.filter(({ place }) => shops.includes(place.address));
+    const isPartly = sale !== null && selling.length > 0 && selling.length < first.length;
+    const all = [...doing, ...(isLimited ? [sale] : [])].filter((each) => !isPartly || each !== sale); // prettier-ignore
     const spots = [...new Set(quests.map((one) => atPlace(one.where)))];
     const many = count === 2 ? "two" : count;
     return {
@@ -178,7 +183,8 @@ export function personOpening(
       others: [
         ...(isRole(name) && where !== "" ? [`You meet them${where}.`] : []),
         ...[homesOf(housemates, count)].filter((homes) => homes !== null),
-        ...(all.length > 0 ? [`They ${listed(all, "and")}${trust}${only}.`] : []),
+        ...(isPartly ? [`Those ${spotsOf(selling)} ${sale}${only}.`] : []),
+        ...(all.length > 0 ? [`They ${listed(all, "and")}${trust}${isPartly ? "" : only}.`] : []),
         // A name that many share says nothing about which of them has the quest.
         ...(tasks.length > 0
           ? [`One of them, ${listed(spots, "or")}, starts${starting.slice("start".length)}.`]

@@ -118,7 +118,8 @@ class CastPublisher {
         this.#toldApart(someone),
         { ...facts, race, housemates: this.#housemates(page) },
         {
-          wares: this.#wares(page),
+          wares: this.#shops(page)[0]?.sells ?? [],
+          shops: this.#shops(page).map(({ address }) => address),
           limit: limitOf(sells),
           skills: teaches.map(({ skill }) => skill),
           // What comes only with a quest stands on the page of the quest and in the part about services.
@@ -262,12 +263,12 @@ class CastPublisher {
     );
   }
 
-  /** The kinds of things that someone sells, the largest choice first. */
-  #wares({ link }: CastPage): readonly string[] {
-    return (
-      this.places.documents
-        .flatMap(({ shops }) => shops)
-        .find(({ page }) => page !== null && keyOf(page) === keyOf(link))?.sells ?? []
+  /** Where someone trades, with the kinds of things that they sell, the largest choice first. */
+  #shops({ link }: CastPage): { readonly address: string; readonly sells: readonly string[] }[] {
+    return this.places.documents.flatMap(({ address, shops }) =>
+      shops
+        .filter(({ page }) => page !== null && keyOf(page) === keyOf(link))
+        .map(({ sells }) => ({ address, sells })),
     );
   }
 
