@@ -195,6 +195,8 @@ export function peopleList(): CastData {
   // A place with a few people stands above them instead of on each of their rows.
   const homes = Map.groupBy(sorted, ({ card }) => card.where?.length === 1 ? card.where[0]!.text : ""); // prettier-ignore
   for (const [name, own] of homes) {
+    // Those in several places share none.
+    if (!name) continue;
     const href = own[0]!.card.where?.[0]?.href;
     if (href && isPlaceName(name) && own.length >= SEVERAL) for (const { card, regions: around } of own) if (around.size === 1) card.home = { name, href }; // prettier-ignore
   }
