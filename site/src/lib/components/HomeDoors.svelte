@@ -10,7 +10,7 @@
   {#each doors as { name, href, art } (href)}
     <li>
       <a {href} data-no-card>
-        <MenuArt {art} sizes="(max-width: 40rem) 34vw, 16rem" /><strong>{name}</strong>
+        <MenuArt {art} sizes="(max-width: 40rem) 30vw, 14rem" /><strong>{name}</strong>
       </a>
     </li>
   {/each}

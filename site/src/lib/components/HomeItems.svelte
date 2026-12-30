@@ -4,14 +4,20 @@
 
   /** All kinds of items, each with the picture and the name that it has in the menu. */
   const { kinds }: { kinds: readonly MenuEntry[] } = $props();
+  /** Something slim fills only a part of the width, so a small picture of it is enough. */
+  const widthOf = ({ art: { cutout } }: MenuEntry) =>
+    `${(6 * Math.min(1, cutout ? cutout.width / cutout.height : 1)).toFixed(1)}rem`;
 </script>
 
 <section aria-labelledby="home-items">
   <h2 id="home-items"><a href="/items" data-no-card>Items</a></h2>
   <ul>
-    {#each kinds as { name, href, art } (href)}
+    {#each kinds as kind (kind.href)}
+      {@const { name, href, art } = kind}
       <li>
-        <a {href} data-no-card><i><MenuArt {art} sizes="10rem" /></i><strong>{name}</strong></a>
+        <a {href} data-no-card>
+          <i><MenuArt {art} sizes={widthOf(kind)} /></i><strong>{name}</strong>
+        </a>
       </li>
     {/each}
   </ul>
