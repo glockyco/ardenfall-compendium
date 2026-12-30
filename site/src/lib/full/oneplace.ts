@@ -1,5 +1,5 @@
 import type { Find, SourceRow } from "./itemsources.ts";
-import { joined, type Piece } from "./links.ts";
+import { joined, type Piece, textOf } from "./links.ts";
 import type { RowSpot } from "./rows.ts";
 
 /** Nearer than that, two marks for one person are the same spot. In meters. */
@@ -65,21 +65,26 @@ function personOf<T extends SourceRow>(rows: readonly T[]): T {
   const [first, ...others] = rows as [T, ...T[]];
   const seen = new Set([first.at, first.ways, ...first.lines].flatMap((line = []) => line.flatMap(({ href }) => href ?? []))); // prettier-ignore
   const isNew = ({ href }: Piece) => href !== undefined && !seen.has(href);
-  const lines = others.map((row) => {
+  const where = textOf(first.at ?? []);
+  const lines = others.map((row): Piece[] => {
     const { at = [], ways = [], value, asks, unit } = row;
     const { what, lines: own } = row.also ?? row;
     const price = !value ? [] : value.endsWith("%") ? [{ text: `Also ${value} ${unit}` }] : [{ text: "Also for " }, { text: value, ...(asks ? { asks } : {}) }, { text: ` ${unit}` }]; // prettier-ignore
     // The place stands above already. In a sentence, a second link to the same page is only a name.
-    const place = at.filter((piece) => piece.href === undefined || isNew(piece));
+    const place = textOf(at) === where ? [] : at.filter((piece) => piece.href === undefined || isNew(piece)); // prettier-ignore
     const said = own.map(
       (line) =>
       line.map((piece) => (piece.href === undefined || isNew(piece) ? piece : { text: piece.text })), // prettier-ignore
     );
-    return joined(
+    const line = joined(
       [price, what ? [{ text: what }] : [], place, ...said, ways.some(isNew) ? ways : []].filter(
         (part) => part.some(({ text }) => /\p{L}/u.test(text)),
       ),
     );
+    if (row.kind !== "creatures" || price.length > 0 || line.length === 0) return line;
+    // Two of one kind in one place share the row, and one of them can come back in its own time.
+    const isSaid = first.lines.some((told) => textOf(told) === textOf(line));
+    return isSaid ? [] : [{ text: "There is another one. " }, ...line];
   });
   const spots = [...first.spots];
   for (const spot of others.flatMap((row) => row.spots))

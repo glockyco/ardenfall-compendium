@@ -37,12 +37,13 @@ const kindIn = (name: string) =>
 const withThe = (name: string) =>
   COMMON.test(kindIn(name)) && !/'s? /.test(name) ? `the ${name}` : name;
 
+/** Whether the name is a plural, such as `Sharabyu Ruins`. */
+export const isSeveral = (name: string) => /[^s]s$/.test(kindIn(name));
+
 /** The name of a spot within a sentence: `Westford`, `north of the Wisp Field` or `the floating island north of Westford`. */
 export function spotName(name: string): string {
   if (isPlaceName(name)) return name;
-  const [, beside = "", place = ""] = /^(.*(?:Near|\bof)) ([A-Z].*)$/.exec(name) ?? [];
-  const words = place === "" ? name : `${beside} ${withThe(place)}`;
-  return `${isFloating(name) ? "the " : ""}${words.charAt(0).toLowerCase()}${words.slice(1)}`;
+  return `${isFloating(name) ? "the " : ""}${name.charAt(0).toLowerCase()}${name.slice(1)}`;
 }
 /** The same with the article of a place, such as `the Wisp Field`, for a sentence that needs no word before it. */
 export const placeNamed = (name: string): string =>

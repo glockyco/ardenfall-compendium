@@ -18,7 +18,7 @@ Eman, an agent of the Empire, wants you to find a hidden shop that sells illegal
   - Eman: leaves <!-- page: Eman qul Rasharut, Magic Fence Kai-eja, Outlaw Guard Yorish, Outlaw, Outlaw Scout and Outlaw Guard Acantzi are gone for good. -->
 - **The shop stays**
   - Needs: Speech 30 <!-- talk 1772 #22: Speech 30 -->
-  - You get: nothing <!-- talk 1772 #22: Speech 30 --> <!-- D: talk 1772 #41 to #147 skip the reward -->
+  - You get: no reward <!-- talk 1772 #22: Speech 30 --> <!-- D: talk 1772 #41 to #147 skip the reward -->
   - Shop: open <!-- page: Kai-eja's trade goes on above the village. -->
   - Eman: leaves <!-- page: Eman qul Rasharut is gone for good. -->
 - **Eman walks into a trap**

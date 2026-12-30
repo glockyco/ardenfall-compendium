@@ -434,7 +434,7 @@ export interface UnconfirmedCondition extends Told {
 export type ConditionKind = Condition["kind"];
 
 export interface Place {
-  /** Such as `Westford`, `North of Westford`, `Near Old Mill Cellar` or the name of a cave. */
+  /** Such as `Westford`, `North of the Wisp Field`, `Near Old Mill Cellar` or the name of a cave. */
   readonly name: string;
   /** The page of the place. That of Westford also covers what lies north of it. */
   readonly address: string;

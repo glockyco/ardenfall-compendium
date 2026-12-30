@@ -510,7 +510,13 @@ class Finder {
         }
         const items = teachers.flatMap(({ id }) => this.context.link(id) ?? []);
         const names = items.map(({ name }) => name);
-        const how = names.length === 0 ? "in a conversation" : `from ${listed(names, "or")}`;
+        const how =
+          names.length === 0
+            ? "in a conversation"
+            : `from ${listed(
+                names.map((name) => (/'s? /.test(name) ? name : `the ${name}`)),
+                "or",
+              )}`;
         conditions.push({
           kind: "learn",
           how: recipe.knownAtStart ? null : how,
@@ -698,6 +704,7 @@ function row(place: Place | null, finds: readonly Found[], world: World, cast: C
     spots.set(JSON.stringify(spot), spot);
   }
   const page = first.page ?? null;
+  const shared = sharedConditions(finds.map(({ conditions }) => conditions));
   const count = first.position === null ? 1 : finds.reduce((sum, one) => sum + (one.count ?? 1), 0);
   const { taking, from } = first;
   const owner =
@@ -724,9 +731,11 @@ function row(place: Place | null, finds: readonly Found[], world: World, cast: C
     ),
     price: first.price ?? null,
     conditions: [
+      // Its own lock stands beside its name, before the doors on the way.
+      ...shared.filter(({ kind: what }) => what === "locked"),
       ...first.doors,
       ...(taking ? [takeCondition(taking, owner, from && cast.called(from, page))] : []),
-      ...sharedConditions(finds.map(({ conditions }) => conditions)),
+      ...shared.filter(({ kind: what }) => what !== "locked"),
     ],
     recipe: first.recipe ?? null,
   };

@@ -259,7 +259,10 @@ function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): 
     joined([
       [
         ...placesOf([way[at]!]),
-        ...(values.size > 1 && each
+        // The chance of a day says the same number.
+        ...(values.size > 1 &&
+        each &&
+        !way[at]!.conditions.some((one) => one.kind === "appears" && one.share === each)
           ? [{ text: ", " }, { text: each, ...(asks ? { asks } : {}) }, { text: ` ${unit}.` }]
           : [{ text: "." }]),
       ],

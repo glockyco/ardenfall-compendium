@@ -14,6 +14,7 @@ import { goodsOf } from "./goods.ts";
 import { atPlace, isFloating, isPlaceName } from "./at-place.ts";
 import { capitalized, listed, uncapitalized } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
+import { pluralOf } from "./plural.ts";
 import { isRole } from "./roles.ts";
 
 interface Someone {
@@ -56,8 +57,6 @@ const SERVICES: Record<PersonService["kind"], (s: string) => string> = {
   repair: (s) => `repair${s} your things`,
 };
 
-/** Several of one kind, such as `Marsh Rats` or `Fishermen`. */
-const manyOf = (name: string) => (/man$/.test(name) ? name.replace(/man$/, "men") : `${name}s`);
 const inSentence = (name: string) => (isRole(name) ? `the ${name}` : name);
 
 /** What has to have happened before the conditions of a spot hold, with the condition that says so. */
@@ -177,7 +176,7 @@ export function personOpening(
     return {
       ...facts(limiting, first),
       first: isRole(name)
-        ? `There are ${many} ${manyOf(name)}`
+        ? `There are ${many} ${pluralOf(name)}`
         : `There are ${many} people called ${name}${where}`,
       others: [
         ...(isRole(name) && where !== "" ? [`You meet them${where}.`] : []),

@@ -98,7 +98,7 @@ describe("a thing behind a door", () => {
     const owned = corridor(own, { placedItems: [placed("key", { position: at(52), owners: [ANN] })] }); // prettier-ignore
     expect(waysTo("brass-key", owned)).toEqual([
       [],
-      [byCrime, "Owned by someone, so taking it is theft."],
+      [byCrime, "Owned by someone, so taking it is stealing."],
     ]);
   });
 
@@ -119,7 +119,7 @@ describe("a thing behind a door", () => {
       return waysTo("crown", { ...members, factions: [faction("guard")] });
     };
     const guard = { kind: "faction" as const, id: "guard" };
-    const theft = "Owned by someone, so taking it is theft.";
+    const theft = "Owned by someone, so taking it is stealing.";
     expect(conditions([ANN], [ANN])).toEqual([[byCrime, theft]]);
     expect(conditions([], [ANN])).toEqual([[]]);
     // A faction also owns what stands around its houses.
@@ -145,12 +145,12 @@ describe("a thing behind a door", () => {
     });
     const members = { ...corridor(locked), placedItems: [placed("pick"), placed("key")] };
     const own = "Locked (Easy).";
-    expect(waysTo("crown", { ...members, containers: [chest] })).toEqual([[byLock, own]]);
+    expect(waysTo("crown", { ...members, containers: [chest] })).toEqual([[own, byLock]]);
     expect(page(publish({ ...members, containers: [chest] }), "crown").easiest?.text).toEndWith(
       "behind a locked door (Hard). The Brass Key opens it too. For the barrel, you need a lockpick (Easy).",
     );
     const [row] = placePage({ ...members, containers: [chest] }, "westford").containers;
-    expect(row?.conditions.map(({ text }) => text)).toEqual([byLock, own]);
+    expect(row?.conditions.map(({ text }) => text)).toEqual([own, byLock]);
   });
 
   test("of two locked doors in a row names both, and an hour comes after a lock", () => {

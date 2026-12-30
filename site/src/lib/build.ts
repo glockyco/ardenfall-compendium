@@ -27,7 +27,10 @@ export const character = __CHARACTER__;
 
 /** The game that the pages of this build describe. */
 export const game = isDemo ? "the Ardenfall Demo" : "Ardenfall";
-/** What search engines and chats show below the title: the first facts of the page. */
-export const described = (facts: string) => `${game.replace(/^the /, "")}: ${facts}`;
+/**
+ * What search engines and chats show below the title: the first facts of the page. The title names the site, but only
+ * this says that the facts are those of the Demo.
+ */
+export const described = (facts: string) => (isDemo ? `Ardenfall Demo: ${facts}` : facts);
 /** The title of a page, such as `Bisawa - Ardenfall Compendium`. */
 export const titled = (name: string) => `${name} - ${siteName}`;

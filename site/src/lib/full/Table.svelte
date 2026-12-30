@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { linesOf } from "#lib/lines.ts";
-  import { type Piece, textOf } from "./links.ts";
+  import { ended, type Piece, textOf } from "./links.ts";
   import Icon from "./Icon.svelte";
   import Pieces from "./Pieces.svelte";
   import { isStat } from "./statlinks.ts";
@@ -154,7 +154,11 @@
                   </span>{/if}
                 <span>
                   {@render name(row)}{#if row.note}&nbsp;<small>{row.note}</small>{/if}
-                  {#if row.line}<span class="line">{@render said(row.line)}</span>{/if}
+                  {#if row.line}<span class="line">
+                      {@render said(
+                        ended(typeof row.line === "string" ? [{ text: row.line }] : row.line),
+                      )}
+                    </span>{/if}
                 </span>
               </div>
             </th>

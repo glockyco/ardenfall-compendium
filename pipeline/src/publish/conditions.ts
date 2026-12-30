@@ -40,7 +40,7 @@ import { UNNAMED } from "./unnamed.ts";
 
 export const THEFT: Condition = {
   kind: "theft",
-  text: "Owned by someone, so taking it is theft.",
+  text: "Owned by someone, so taking it is stealing.",
   short: "Theft",
   ...UNNAMED,
 };

@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/places/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { described, game, titled } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
   import { watchFolds } from "./folds.svelte.ts";
   import Groups from "./Groups.svelte";
@@ -62,8 +62,9 @@
 
 <Head
   title={titled(title)}
-  description="{textOf(data.opening) ||
-    `${title} is a place in ${game}.`} With a map of everything there."
+  description={described(
+    `${textOf(data.opening) || `${title} is a place in ${game}.`} With a map of everything there.`,
+  )}
   path="/places/{data.address}"
 />
 

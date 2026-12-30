@@ -1,4 +1,10 @@
-import { atPlace, isPlaceName, spotName } from "../../../../pipeline/src/publish/at-place.ts";
+import {
+  atPlace,
+  isPlaceName,
+  placeNamed,
+  spotName,
+} from "../../../../pipeline/src/publish/at-place.ts";
+import { pluralOf } from "../../../../pipeline/src/publish/plural.ts";
 
 /** `A, B and C`. */
 export const and = (names: readonly string[], last = "and") =>
@@ -16,7 +22,9 @@ export const splitPlace = (name: string): readonly [before: string, name: string
   atPlace(name).slice(0, -spotName(name).length),
   spotName(name),
 ];
-export { atPlace, isPlaceName, spotName };
+/** The article of a place before a link to it: `the ` of the Wisp Field, and nothing of Westford. */
+export const theOf = (name: string) => (placeNamed(name) === `the ${name}` ? "the " : "");
+export { atPlace, isPlaceName, placeNamed as placeInText, spotName };
 
 /** `2`, `2 or 3` or `2 to 4`, because nothing lies between two neighbors. */
 export const span = (from: number, to: number) =>
@@ -33,10 +41,7 @@ export const isPlain = (name: string) => !/\s\p{Lu}/u.test(name);
 export const one = (name: string) =>
   isPlain(name) ? `${/^[aeiou]/i.test(name) ? "an" : "a"} ${lower(name)}` : name;
 /** `barrels` or `Dead Looters`, inside a sentence. Goods are several already. */
-export const several = (name: string) =>
-  /shelf$/.test(name)
-    ? `${lower(name).slice(0, -1)}ves`
-    : `${isPlain(name) ? lower(name) : name}${/goods$/i.test(name) ? "" : /(?:s|x|ch|sh)$/.test(name) ? "es" : "s"}`;
+export const several = (name: string) => pluralOf(isPlain(name) ? lower(name) : name);
 
 /** A text in which no line breaks between a number and its unit, or a name and its number such as `Agility 5`. */
 export const kept = (text: string) =>

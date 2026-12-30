@@ -217,9 +217,10 @@ function openingFor(person: PersonDocument): { text: string; quests: ReadonlySet
   const { first, others, quests } = person.opening;
   const names = [...questsWith(person)];
   if (countOf(person) > 1 || !/^(?:part|gift|treasure|other)$/.test(purposesOf(person)[0]!) || names.length === 0) return { text: textOfOpening(person.opening), quests: new Set(quests) }; // prettier-ignore
-  const said = ` and appears in the quest${names.length > 1 ? "s" : ""} ${and(names.map((name) => `"${name}"`))}`; // prettier-ignore
+  const [they, s] = person.gender === "Male" ? ["He", "s"] : person.gender === "Female" ? ["She", "s"] : ["They", ""]; // prettier-ignore
+  const said = `${they} appear${s} in the quest${names.length > 1 ? "s" : ""} ${and(names.map((name) => `"${name}"`))}`; // prettier-ignore
   return {
-    text: textOfOpening({ first: `${first}${said}`, others }),
+    text: textOfOpening({ first, others: [`${said}.`, ...others] }),
     quests: new Set([...quests, ...names]),
   };
 }
@@ -487,7 +488,7 @@ function movesOf(person: PersonDocument): Row[] {
       return {
         id: `move-${at}`,
         kind: "people",
-        name: clause ? `${secrets.length > 0 ? "After" : "Once"} ${clause}` : "At the start",
+        name: clause ? capitalized(clause) : "At the start",
         label: names.map(({ text }) => text).join(", "),
         lines: [names.flatMap((name, i) => [...(i === 0 ? [] : [{ text: i === names.length - 1 ? " and " : ", " }]), name]), ...(secrets.length > 0 ? [secrets] : [])], // prettier-ignore
         spots: own.flatMap(({ spots }) => spots),

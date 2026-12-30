@@ -239,7 +239,7 @@ function openingOf(stat: CharacterStat, followers: readonly Follower[]): string 
   ];
   const says = [
     ...(increases.length > 0 ? [`increases ${and(increases)}`] : []),
-    ...(armor.length > 0 ? [`increases the protection of ${and(armor)}`] : []),
+    ...(armor.length > 0 ? [`makes ${and(armor)} protect you better`] : []),
     ...(kindsOf("potion").length > 0 ? ["makes potions stronger"] : []),
     ...(hasMagic
       ? [`makes ${stat.isAttribute ? "" : `${stat.name.toLowerCase().replace(/ magic$/, "")} `}spells stronger`] // prettier-ignore

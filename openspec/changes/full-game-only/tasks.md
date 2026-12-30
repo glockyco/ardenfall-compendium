@@ -18,7 +18,7 @@ Ardenfall is released on 25 January 2027. By then, the site of the full game sho
 - [x] Remove "On Drink" and "On Consume" from recipes. Players drink the potion, not the recipe.
 - [x] Improve the search. "best sword" found a note called "Password", "house" missed the house near Akaga, and "ishgana inn" missed Yurtkeeper Nori, who rents out beds there.
 - [x] Search the text of books too, so that a player who remembers a sentence can find the book.
-- [ ] Rewrite unfinished sentences such as "Once you talk to Outlaw Guard Yorish in the quest "Disenchanted"." They are on about 80 pages.
+- [x] Rewrite unfinished sentences such as "Once you talk to Outlaw Guard Yorish in the quest "Disenchanted"." They are on about 80 pages.
 - [ ] Make it faster to find something in the long lists on a phone. The list of spells is about 12 screens long, and the list of weapons about 10.
 - [x] Use the same names and pictures for the kinds of items everywhere. Home said "Magic items", but the page Items said "Slates, scrolls and staves".
 - [ ] Link reputation with Bisawa to the faction. In "Between a rock and a hard place", it leads to the village.
@@ -34,9 +34,9 @@ The font sizes, spaces and labels differ between places that do the same job, be
 - [ ] Say facts of the same kind alike. In the services of Chasa, two sentences about the same quests have different sizes.
 - [ ] Give the selected step or row another colour than the one under the pointer.
 - [ ] Replace header pictures that show nothing of the person's surroundings, such as the one of Yusuf Sherin.
-- [ ] Replace strange labels, such as "Midnight to midnight" for a person who stays in one place all day.
-- [ ] Let a check find curly quotes and the other patterns that the text rules exclude.
-- [ ] Rewrite the sentences that the site fills in from patterns, and add a script that lists every new or changed pattern once. Read that list before each release and after each export, because good writing needs regular reading.
+- [x] Replace strange labels, such as "Midnight to midnight" for a person who stays in one place all day.
+- [x] Let a check find curly quotes and the other patterns that the text rules exclude.
+- [x] Rewrite the sentences that the site fills in from patterns, and add a script that lists every new or changed pattern once. Read that list before each release and after each export, because good writing needs regular reading.
 - [ ] Fix what the audits found, and repeat them with new testers.
 
 ## 3. Add what is missing on nearly empty pages

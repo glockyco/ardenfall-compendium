@@ -10,7 +10,7 @@ import { placeNamed, questNamed } from "./named.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { placePath } from "./placelinks.ts";
 import { placesIn, regionsInOrder } from "./regionorder.server.ts";
-import { and, isPlaceName } from "./words.ts";
+import { and, isPlaceName, placeInText } from "./words.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import { many, personAt, purposes, purposesOf, type Purpose } from "./people.server.ts";
 
@@ -121,7 +121,7 @@ export function sentenceFor(href: string, place: PlaceDocument): string | undefi
   if (purpose === "part") return `Appears in the quest "${line}".`;
   const rides = person.rides.filter(({ unconfirmed }) => !unconfirmed);
   if (purpose === "service" && rides.length > 0)
-    return `Takes you to ${and([...new Set(rides.map(({ to }) => to.name))])}.`;
+    return `Takes you to ${and([...new Set(rides.map(({ to }) => placeInText(to.name)))])}.`;
   return `${line}.`;
 }
 

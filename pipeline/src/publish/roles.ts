@@ -15,5 +15,6 @@ const ROLES = new Set(
 
 /** Whether someone is only called by what they are, such as a Dock Guard or the Keeper of Westford. */
 export function isRole(name: string): boolean {
-  return ROLES.has(headOf(name).split(" ").at(-1)?.toLowerCase() ?? "");
+  // Of the Keeper of Westford, the first word counts, and of a House of Wisdom Member the last one.
+  return [headOf(name), name].some((part) => ROLES.has(part.split(" ").at(-1)!.toLowerCase()));
 }

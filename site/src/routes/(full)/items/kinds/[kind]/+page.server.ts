@@ -10,13 +10,15 @@ import { noBrewing } from "#lib/guide/items.ts";
 const kinds = kindsWith([...items.values()].map(({ type }) => type));
 export const entries = () => kinds.map(({ id }) => ({ kind: id }));
 
-const ALL: Piece = { text: "All enchantments", href: enchantmentsPath };
+const ALL: Piece[] = [{ text: "See all enchantments", href: enchantmentsPath }, { text: "." }];
 /** What a reader has to know before the rows, or a page that says more about them. */
 const NOTES: Record<string, Piece[]> = {
   ...(isDemo ? { ingredients: [{ text: `${noBrewing}, so sell your ingredients.` }] } : {}),
-  weapons: [...(bowNote ? [...bowNote, { text: " " }] : []), ALL],
-  ...Object.fromEntries(["armor", "clothes", "jewelry"].map((id) => [id, [ALL]])),
-  ...(spells.size > 0 ? { magic: [{ text: "All spells", href: "/spells" }] } : {}),
+  weapons: [...(bowNote ? [...bowNote, { text: " " }] : []), ...ALL],
+  ...Object.fromEntries(["armor", "clothes", "jewelry"].map((id) => [id, ALL])),
+  ...(spells.size > 0
+    ? { magic: [{ text: "See all spells", href: "/spells" }, { text: "." }] }
+    : {}),
 };
 
 export function load({ params }: { params: { kind: string } }) {

@@ -13,6 +13,7 @@ import type {
   Spot,
 } from "./document.ts";
 import { lockConditions } from "./conditions.ts";
+import { pluralOf } from "./plural.ts";
 import { doubtIn, mark } from "./gate.ts";
 import type { QuestFacts } from "./quest-facts.ts";
 import { type Move, type QuestScene, QuestWays } from "./quest-ways.ts";
@@ -475,4 +476,4 @@ function joined(first: QuestStep, second: QuestStep): QuestStep {
 const distance = (a: Position, b: Position) =>
   a.map.id === b.map.id ? Math.hypot(a.x - b.x, a.z - b.z) : 1e9;
 
-export const plural = (name: string) => (name.endsWith("s") ? name : `${name}s`);
+export const plural = (name: string) => (name.endsWith("s") ? name : pluralOf(name));

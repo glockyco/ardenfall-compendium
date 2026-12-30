@@ -34,7 +34,14 @@ import { questName } from "./quests.ts";
 import { homeOf } from "./homes.ts";
 import { gameOf } from "../snapshot/identity.ts";
 import { awayCondition } from "./hints.ts";
-import { floatingIsland, START_SPOT, atPlace, placeNamed, isFloating } from "./at-place.ts";
+import {
+  floatingIsland,
+  START_SPOT,
+  atPlace,
+  placeNamed,
+  isFloating,
+  isSeveral,
+} from "./at-place.ts";
 import { shownText, slug, capitalized } from "./text.ts";
 import { type Island, islandAt, islandsOf } from "./islands.ts";
 
@@ -320,6 +327,7 @@ export class World {
     const { name, type, centre, region } = page;
     if (centre === null) return null;
     const subject = capitalized(placeNamed(name));
+    const are = isSeveral(name) ? "are" : "is";
     if (this.fromStart(centre) < AT_START) return `${subject} is where a new character starts.`;
     const town = this.#nearestTown(page, centre);
     const isInTown =
@@ -330,7 +338,7 @@ export class World {
         : `${direction(town.centre, centre).toLowerCase()} of ${placeNamed(town.name)}`;
     const passage = this.#passageTo(page);
     const through = passage === null ? "" : ` You first get there through ${placeNamed(passage)}.`;
-    if (type === "Region") return beside === null ? null : `${subject} is a region ${beside}.`;
+    if (type === "Region") return beside === null ? null : `${subject} ${are} ${beside}.`;
     if (type === "Settlement") {
       const around = region === null ? "" : ` ${atPlace(region)}`;
       const from = beside === null ? "" : region === null ? ` ${beside}` : `, ${beside}`;
@@ -338,17 +346,17 @@ export class World {
     }
     if (isInTown) {
       const isAside = Math.hypot(centre.x - town.centre.x, centre.z - town.centre.z) > MIDDLE;
-      return `${subject} is in ${isAside ? `the ${beside}` : town.name}.${through}`;
+      return `${subject} ${are} in ${isAside ? `the ${beside}` : town.name}.${through}`;
     }
     // A small world can have no town. Then the nearest place says where this one is.
     const near =
       town === undefined && passage === null ? this.#nearestPlace(page, centre) : undefined;
     if (near !== undefined)
-      return `${subject} is ${direction(near.centre, centre).toLowerCase()} of ${placeNamed(near.name)}.`;
+      return `${subject} ${are} ${direction(near.centre, centre).toLowerCase()} of ${placeNamed(near.name)}.`;
     const spot = [beside, region === null ? null : atPlace(region)].filter((part) => part !== null);
     if (spot.length === 0 && passage !== null)
       return `You first get to ${placeNamed(name)} through ${placeNamed(passage)}.`;
-    return spot.length === 0 ? null : `${subject} is ${spot.join(" ")}.${through}`;
+    return spot.length === 0 ? null : `${subject} ${are} ${spot.join(" ")}.${through}`;
   }
 
   #nearestPlace({ address }: PlacePage, centre: Point): NamedPlace | undefined {
@@ -424,7 +432,7 @@ export class World {
         ) ?? position.y - (beside?.centre.y ?? Infinity) > HIGH;
       if (beside !== undefined && isAbove)
         return outdoors(
-          floatingIsland(direction(beside.centre, island.centre), beside.name),
+          floatingIsland(direction(beside.centre, island.centre), placeNamed(beside.name)),
           beside,
         );
     }
@@ -440,7 +448,9 @@ export class World {
       if (this.fromStart(this.ground(position)) < AT_START)
         return outdoors(START_SPOT[gameOf(this.loaded.snapshot.build)], nearest.place);
       return outdoors(
-        isAtDoor ? `Near ${door.name}` : `${direction(centre, position)} of ${name}`,
+        isAtDoor
+          ? `Near ${placeNamed(door.name)}`
+          : `${direction(centre, position)} of ${placeNamed(name)}`,
         nearest.place,
       );
     }
@@ -626,26 +636,36 @@ export class World {
     }
 
     for (const [address, same] of Map.groupBy(drafts, ({ name }) => slug(name))) {
-      const differences: ((draft: Draft) => string | null)[] = [
+      /** The address of a page stays when a place gets another article. */
+      const differences: ((draft: Draft) => { address: string; words: string } | null)[] = [
         () => null,
-        ({ type, region }) => (type === "Region" ? "region" : region && `in ${region}`),
+        ({ type, region }) =>
+          type === "Region"
+            ? { address: "region", words: "region" }
+            : region === null
+              ? null
+              : { address: `in ${region}`, words: atPlace(region) },
         ({ at, name }) => {
           const nearest = at === null ? undefined : this.#nearest(at, name)[0];
           if (at === null || nearest === undefined) return null;
-          return `${direction(nearest.place.centre, at).toLowerCase()} of ${nearest.place.name}`;
+          const side = direction(nearest.place.centre, at).toLowerCase();
+          const { name: near } = nearest.place;
+          return { address: `${side} of ${near}`, words: `${side} of ${placeNamed(near)}` };
         },
       ];
       const additions = differences
         .map((read) => same.map(read))
-        .find((words) => new Set(words.map((word) => slug(word ?? ""))).size === same.length);
+        .find(
+          (words) => new Set(words.map((word) => slug(word?.address ?? ""))).size === same.length,
+        );
       if (additions === undefined) throw new Error(`Nothing tells the places ${address} apart.`);
       same.forEach(({ key, name, type, region, centre, unconfirmed }, position) => {
         const addition = additions[position] ?? null;
-        const full = addition === null ? address : `${address}-${slug(addition)}`;
+        const full = addition === null ? address : `${address}-${slug(addition.address)}`;
         this.#pages.set(key, {
           address: full,
           name,
-          addition,
+          addition: addition?.words ?? null,
           type,
           region,
           centre,

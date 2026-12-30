@@ -134,7 +134,7 @@ test("a way in a few words says who has it, where and how often, and of which ve
     [{ kind: "gift", from: "Ann", place, conditions: [trait] }, null, "Ann north of Westford, as a gift, if you have the Glue trait"],
     [{ kind: "container", from: "Chest", place, conditions: [hours, flask] }, null, "North of Westford, 8:00 to 16:00, with a Potion of Glue"],
     [{ kind: "lying", from: null, place, conditions: [door] }, null, "North of Westford, behind a locked door (Easy), a crime"],
-    [{ kind: "lying", from: null, place, conditions: [door, condition("theft", "Theft")] }, null, "North of Westford, theft behind a locked door (Easy)"],
+    [{ kind: "lying", from: null, place, conditions: [door, condition("theft", "Theft")] }, null, "North of Westford, behind a locked door (Easy), stealing"],
     [{ kind: "lying", from: null, place, conditions: [{ ...locked("Easy"), short: "Lore Magic 70", level: null }] }, null, "North of Westford, Lore Magic 70"],
   ]; // prettier-ignore
   for (const [members, version, way] of ways)
@@ -146,13 +146,13 @@ test("a way in a few words says who has it, where and how often, and of which ve
     conditions: [taken("kill")],
     count: 3,
   });
-  expect(easiest([villager])).toBe("Kill a Villager for it north of Westford");
+  expect(easiest([villager])).toBe("Carried by a Villager north of Westford");
   const bo = {
     ...villager,
     from: "Bo",
     place: { ...place, name: "Farwatch", address: "farwatch" },
   };
-  expect(easiest([villager, bo])).toBe("Kill someone for it, for example north of Westford");
+  expect(easiest([villager, bo])).toBe("Carried by a Villager north of Westford and others");
 });
 
 test("a row says how many versions and ways it leaves out", () => {

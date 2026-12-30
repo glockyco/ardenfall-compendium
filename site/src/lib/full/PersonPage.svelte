@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/people/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { titled } from "#lib/build.ts";
+  import { described, titled } from "#lib/build.ts";
   import { ruleLink, ruleUrl } from "./statlinks.ts";
   import Banner from "./Banner.svelte";
   import CastPage from "./CastPage.svelte";
@@ -119,7 +119,11 @@
   const isBare = $derived(isPlain && !hasDay);
 </script>
 
-<Head title={titled(data.name)} description={textOf(data.opening)} path="/people/{data.address}" />
+<Head
+  title={titled(data.name)}
+  description={described(textOf(data.opening))}
+  path="/people/{data.address}"
+/>
 
 <!-- `said` is the note that stands above them already, such as the days on which all versions are there. -->
 {#snippet wares(list: readonly Ware[], said: string | null = null)}

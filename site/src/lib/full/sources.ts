@@ -431,7 +431,9 @@ export function holdersOf(holders: readonly Source[]): string {
 function takesOf({ kind, conditions }: Source): string[] {
   const needs = conditions.find((one) => one.kind === "needs");
   const way = conditions.find((one) => one.kind === "way");
-  const lock = conditions.find((one) => one.kind === "locked");
+  const locks = conditions.filter((one) => one.kind === "locked");
+  // The door comes first for whoever gets there.
+  const lock = locks.find(({ of }) => of === "door") ?? locks[0];
   const isStolen = isTheft({ conditions });
   // The chance of goods counts the days on which their merchant isn't there.
   const hours = kind === "shop" ? null : conditions.find((one) => one.kind === "appears")?.hours;
@@ -467,7 +469,7 @@ function wayOf(first: Source, all: readonly Source[], start: (verb: string) => s
       ? null
       : `${valueOf(source).value} ${valueOf({ ...source, count: 1 }).unit}`;
   const taking = conditions.find(isTaking);
-  const victim = `${taking?.who ?? from}${place ? ` ${atPlace(place.name)}` : ""}`;
+  const victim = `${taking?.who ?? (source.count > 1 && from !== null ? withArticle(from) : from)}${place ? ` ${atPlace(place.name)}` : ""}`;
   if (taking?.kind === "kill") {
     // It comes after every other way, so nobody sells it. The page says that a player has to kill for it.
     const isSame = from !== null && all.every(({ from: other }) => other === from);

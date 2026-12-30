@@ -132,7 +132,7 @@ describe("containers", () => {
       [],
       ["Locked (Hard). The Brass Key opens it too."],
       ["Locked. You need the Brass Key."],
-      ["Owned by someone, so taking it is theft."],
+      ["Owned by someone, so taking it is stealing."],
     ]);
     expect(
       sourcesOf(published, "gem").map(({ conditions }) => conditions.map(({ short }) => short)),
@@ -866,7 +866,7 @@ describe("recipes", () => {
     });
     const [row] = sourcesOf(published, "soup");
     expect(row).toMatchObject({ kind: "recipe", from: "Leek Soup", place: null, spots: [] });
-    expect(texts(row ?? never())).toEqual(["You learn it from Leek Soup Recipe."]);
+    expect(texts(row ?? never())).toEqual(["You learn it from the Leek Soup Recipe."]);
     expect(page(published, "leek").uses.ingredientOf).toEqual([
       { recipe: { name: "Leek Soup", address: "leek-soup-recipe" }, count: 2, as: null },
     ]);

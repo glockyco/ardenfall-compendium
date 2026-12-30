@@ -55,7 +55,18 @@ import {
   told,
   wares,
 } from "./sources.ts";
-import { and, atPlace, capitalized, clock, lower, span, splitPlace, spotName } from "./words.ts";
+import {
+  and,
+  atPlace,
+  capitalized,
+  clock,
+  lower,
+  placeInText,
+  span,
+  splitPlace,
+  spotName,
+  theOf,
+} from "./words.ts";
 
 export const placeUrl = (address: string) => `/places/${address}`;
 
@@ -124,18 +135,19 @@ const shared = ([first, ...others]: readonly Lying[]) =>
       others.every(({ conditions }) => conditions.some((other) => isSame(other, condition))),
   );
 
-/** Where they are, unless one of them is in the place itself. */
-function whereOf(rows: readonly Lying[]): string | undefined {
+/** Where they are, such as `North and west of Westford`, unless one of them is in the place itself. In a sentence, it fits behind a verb. */
+function whereOf(rows: readonly Lying[], isInSentence = false): string | undefined {
   const names = [...new Set(rows.map(({ where }) => where))];
   const [first, second] = names;
   if (names.includes(null) || !first) return undefined;
-  if (!second) return first;
+  const start = (name: string) => (isInSentence ? atPlace(name) : name);
+  if (!second) return start(first);
   const [[, side, place] = [], [, other, same] = []] = [first, second].map((name) => /^((?:North|South)?(?:east|west)?|East|West) of (.+)$/i.exec(name) ?? []); // prettier-ignore
   // Two sides of one place name it once.
-  if (names.length === 2 && side && other && place === same) return `${side} and ${other.toLowerCase()} of ${place}`; // prettier-ignore
+  if (names.length === 2 && side && other && place === same) return `${isInSentence ? side.toLowerCase() : side} and ${other.toLowerCase()} of ${place}`; // prettier-ignore
   return names.length === 2
-    ? `${first} and ${spotName(second)}`
-    : `${first} and ${names.length - 1} more places`;
+    ? `${start(first)} and ${isInSentence ? atPlace(second) : spotName(second)}`
+    : `${start(first)} and ${isInSentence ? "in " : ""}${names.length - 1} more places`;
 }
 
 type Counted = Lying & { readonly count: number; readonly most?: number };
@@ -192,8 +204,8 @@ function tellOf(
   };
 }
 function row(kind: string, name: string, rows: readonly Lying[], more: Partial<Draft>): Draft {
-  const where = whereOf(rows);
   const stands = kind === "shops" || kind === "people";
+  const where = whereOf(rows, stands);
   const doubt = doubtOf(rows[0]!.conditions);
   const all = shared(rows);
   const tell = tellOf(kind, all);
@@ -208,7 +220,7 @@ function row(kind: string, name: string, rows: readonly Lying[], more: Partial<D
     ...more,
     lines: [
       ...(more.lines ?? []),
-      ...(where ? [textOf(stands ? `Stands ${atPlace(where)}.` : where)] : []),
+      ...(where ? [textOf(stands ? `Stands ${where}.` : where)] : []),
       ...tell.lines,
       ...awayLine(rows),
     ],
@@ -387,7 +399,9 @@ function rideRows({ address, rides }: PlaceDocument): Draft[] {
         ...linkTo(same[0]!.page),
         ...pictureOf(same[0]!.page),
         brief: same.flatMap(({ to }, index) => [
-          { text: index === 0 ? "To " : index === same.length - 1 ? " and " : ", " },
+          {
+            text: `${index === 0 ? "To " : index === same.length - 1 ? " and " : ", "}${theOf(to.name)}`,
+          },
           { text: placeTitle(to), href: placeUrl(to.address) },
         ]),
         spots: [{ ...spot, ...whoOf(same[0]!.page) }],
@@ -399,7 +413,7 @@ function rideRows({ address, rides }: PlaceDocument): Draft[] {
               ? [{ text: `. You arrive ${splitPlace(arrival.name)[0]}` }, { text: spotName(arrival.name), href: placeUrl(arrival.address) }, { text: "." }] // prettier-ignore
               : [];
             return [
-              { text: isAway ? "From " : "To " },
+              { text: `${isAway ? "From " : "To "}${theOf(other.name)}` },
               { text: placeTitle(other), href: placeUrl(other.address) },
               { text: ` for ${price} ${money}` },
               ...end,
@@ -662,7 +676,7 @@ function around({ address, type, centre: middle, places: within, ways }: PlaceDo
   return sorted.slice(0, Math.max(AROUND, own.size)).map(({ place, at, direction }) => ({
     id: `near-${place.address}`,
     ...tileOf(place),
-    lines: [textOf(place.addition === null ? direction : place.addition.endsWith(` of ${name}`) ? capitalized(place.addition) : `${direction}, ${place.addition}`)], // prettier-ignore
+    lines: [textOf(place.addition === null ? direction : place.addition.endsWith(` of ${placeInText(name)}`) ? capitalized(place.addition) : `${direction}, ${place.addition}`)], // prettier-ignore
     spots: allOf([at]).map((spot) => ({ ...spot, name: titleOf(place) })),
   }));
 }

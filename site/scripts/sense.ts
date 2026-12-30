@@ -170,7 +170,7 @@ const checks: Record<string, Check> = {
       .flatMap(
         (text) =>
           text.match(
-            /\b[Ii]n (?:(?:North|South|East|West)(?:east|west)? of|Near|Floating island) [^|.]*|\b(?<!\d[.,]?)1 (?:days|hours|points|times|chests|barrels|crates)\b|(?<!\p{Lu}[\p{L}']* )\b(\p{Lu}[\p{L}' ]+) (?:and|or) \1(?![\p{L}'])/gu,
+            /\b[Ii]n (?:(?:North|South|East|West)(?:east|west)?(?: and \w+)? of|Near|Floating island) [^|.]*|\b(?<!\d[.,]?)1 (?:days|hours|points|times|chests|barrels|crates)\b|(?<!\p{Lu}[\p{L}']* )\b(\p{Lu}[\p{L}' ]+) (?:and|or) \1(?![\p{L}'])/gu,
           ) ?? [],
       ),
 };
@@ -192,7 +192,7 @@ const unsaid: Record<string, (text: Text) => boolean> = {
   "ends without a full stop": ({ text, kind }) =>
     kind === "seen" && /\p{Ll}{2}\. \p{Lu}\p{Ll}+ .*[\p{L}\d]$/u.test(ownWords(text)),
   /** "After you kill the first group." */
-  "has half a sentence": has(/(?:^|[.!] )(?:After|Once|Until) [^,.]*\.(?: |$)/),
+  "has half a sentence": has(/(?:^|[.!] )(?:After(?! this)|Once|Until) [^,.]*\.(?: |$)/),
   /** "Back after 1 day. Back after 1 day." */
   "says a sentence twice": ({ text }) => {
     const sentences = text.split(/(?<=[.!?]) /).filter((one) => / .* /.test(one));
@@ -204,6 +204,10 @@ const unsaid: Record<string, (text: Text) => boolean> = {
   "has an article before a name that has none": has(
     /\b(?:you|him|her|them) the \p{Lu}[\p{L}-]*'s \p{Lu}/u,
   ),
+  /** What the game quotes with other marks is marked as a quotation. */
+  "has curly quotes": has(/[“”‘’]/),
+  /** "The studio" could be anyone. */
+  "calls the developers the studio": has(/\b[Tt]he studio\b/),
   /** "It changes 1 more thing." */
   "counts what it leaves out": has(/\b\d+ more things?\b/),
   /** "Aktu-Aktu's Invitation (Note)." */
