@@ -131,14 +131,19 @@
     );
     const rows = by.map((step) => columnsOf([open], (one) => shareFor(one, step))?.[0]);
     const [first] = rows;
-    if (!first || first.length === 0) return undefined;
+    // What stays the same at every skill stands with the version or at the top of the page, and a phone has no room for it here.
+    const changing = (first ?? []).flatMap(({ value }, index) => rows.some((row) => row![index]!.value !== value) ? [index] : []); // prettier-ignore
+    if (!first || changing.length === 0) return undefined;
     return {
       skill: scale.skill,
       title: open.name,
       table: {
         title: null,
-        columns: first.map(({ label }) => label.replace(/^\S+ damage over time$/, "Over time")),
-        rows: rows.map((row, at) => ({ skill: by[at]!, cells: row!.map(({ value }) => value) })),
+        columns: changing.map((index) => first[index]!.label.replace(/^\S+ damage over time$/, "Over time")), // prettier-ignore
+        rows: rows.map((row, at) => ({
+          skill: by[at]!,
+          cells: changing.map((index) => row![index]!.value),
+        })),
       },
     };
   });

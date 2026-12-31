@@ -8,12 +8,10 @@ import { statSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { chromium, type Page } from "@playwright/test";
-import { chromiumArgs } from "../playwright.config.ts";
+import { chromiumArgs, WIDER } from "../playwright.config.ts";
 import { weightFault } from "./weight.ts";
 
 const WIDTHS = [390, 320];
-/** Text of other systems is a little wider than here. GitHub's Linux found a row that only just fitted on a Mac. */
-const WIDER = "* { letter-spacing: 0.013em !important; }";
 /** Pages open at once. */
 const TABS = 4;
 const MISSING = "404.html";

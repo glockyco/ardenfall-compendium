@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { fullBuild, fullUrl } from "../playwright.config.ts";
+import { fullBuild, fullUrl, WIDER } from "../playwright.config.ts";
 import { cutRings, headingSpaces, looksOff } from "./roles.ts";
 import { mapTest, unfold } from "./support.ts";
 
@@ -49,6 +49,8 @@ for (const path of sample())
       const spaces = await page.evaluate(headingSpaces);
       expect.soft(spaces.filter(({ above = 60, below = 28 }) => above < 48 || above > 92 || below < 20 || below > 44), "around headings").toEqual([]); // prettier-ignore
       expect.soft(await page.evaluate(cutRings)).toEqual([]);
+      await page.addStyleTag({ content: WIDER });
+      expect.soft(await page.evaluate(cutRings), "with wider text").toEqual([]);
     });
 
 mapTest(

@@ -161,6 +161,13 @@
       display: none;
     }
   }
+  /* On a phone the panel reaches into the edge of the page. Its text keeps the line of the page, and its table gets room. */
+  @container (max-width: 30rem) {
+    .panel {
+      margin-inline: calc(-1 * var(--space-2));
+      padding-inline: var(--space-2);
+    }
+  }
   @container (min-width: 40rem) {
     .both {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
