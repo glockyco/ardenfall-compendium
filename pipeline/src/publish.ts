@@ -1,6 +1,7 @@
 import { uncheckedRefusal } from "./check.ts";
 import { wordingOf } from "./guides/moments.ts";
 import { mkdir, writeFile } from "node:fs/promises";
+import chosenGuesses from "../guesses.json";
 import { join } from "node:path";
 
 import { checkGuides, withGuides } from "./guides/check.ts";
@@ -11,6 +12,7 @@ import { publishRules } from "./publish/basics.ts";
 import { publishClosedPlaces } from "./publish/closed-places.ts";
 import { publishCharacter } from "./publish/character.ts";
 import { publishCreation } from "./publish/creation.ts";
+import { publishGuesses } from "./publish/guesses.ts";
 import { mapRefusals, refusals, type RuleDocuments, rulesRefusals } from "./publish/refusals.ts";
 import { replaceDocuments } from "./publish/replace.ts";
 import { staleMeetings } from "./publish/days.ts";
@@ -67,7 +69,9 @@ async function main(): Promise<number> {
     lore: site.lore,
     closed: publishClosedPlaces(site),
   };
+  const guesses = publishGuesses(chosenGuesses, places.documents);
   const problems = [
+    ...guesses.problems,
     ...refusals(site, guides?.spoken),
     ...rulesRefusals(site, rules, guides?.spoken ?? new Set()),
     ...(guides?.problems ?? []),
@@ -96,6 +100,7 @@ async function main(): Promise<number> {
       standings: factions.standings,
       achievements: site.achievements,
       places: places.index,
+      guesses: guesses.documents,
       ...rules,
     };
     for (const [name, document] of Object.entries(single))

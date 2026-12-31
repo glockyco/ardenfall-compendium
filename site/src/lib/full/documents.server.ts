@@ -11,6 +11,7 @@ import type {
   CreatureDocument,
   EnchantmentDocument,
   Group,
+  GuessDocument,
   FactionDocument,
   LoreDocument,
   ItemDocument,
@@ -31,17 +32,6 @@ function folder(variable: string): string {
   const path = process.env[variable];
   if (!path) throw new Error(`${variable} is missing. Build with "bun run build:full".`);
   return path;
-}
-
-/** A picture of the guessing game and where it was taken. */
-interface GuessDocument {
-  address: string;
-  /** The place that it shows, by its address. */
-  place: string;
-  region: string;
-  isEasy: boolean;
-  x: number;
-  y: number;
 }
 
 const documents = folder("COMPENDIUM_DOCUMENTS");
@@ -101,7 +91,7 @@ const loreFile = join(documents, "lore.json");
 const lore = existsSync(loreFile)
   ? (JSON.parse(readFileSync(loreFile, "utf8")) as LoreDocument)
   : null;
-/** The pictures of the guessing game. Only a try of it has some so far. */
+/** The pictures of the guessing game. */
 const guesses = listIn<GuessDocument>("guesses");
 /** The places that the game names and that nobody gets to. The Demo publishes none. */
 const closedPlaces = listIn<ClosedPlaceDocument>("closed");
