@@ -906,6 +906,7 @@ const guidePart: { readonly fields: FieldsOf<GuidePart> } = {
       return list(guidePart);
     },
     losesQuest: value,
+    gets: list(code),
   },
 };
 

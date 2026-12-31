@@ -37,7 +37,7 @@ At the moment, `main` can publish the preview but not the real site.
 - [ ] Correct the two endings of "An Unlikely Unlocking" whose rewards don't match the code of the game, after we have played them.
 - [ ] Correct the direction to the wagon in "Cart before the Yanaki". It stands east of the Hold, and we send readers north.
 - [ ] Show the damage from the game's inventory beside ours. The Rusted Greataxe has 11 on our page and 27 in the game, so readers will think that we are wrong.
-- [ ] Replace sentences that hide too much, such as "after a step of the quest", and those that tell nobody anything, such as "you can say something else to Metalsmith Sagyo".
+- [ ] Replace sentences that hide too much, such as "after a step of the quest".
 - [ ] Say on the pages of Zoa and Chasa that they still help you if you break the beam before you ask Iago.
 - [ ] Say that Yoichi Shuncho sells potions, and that Kiyasodan Osoga sells a house. Their pages begin with something else.
 - [ ] Link reputation with Akaga, Bisawa and the Empire to the faction. In several quests, it leads to the town or nowhere.
@@ -58,7 +58,6 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 
 - [ ] Write a few sentences about each place. 54 of 59 only say where the place lies. Begin with dungeons and places of quests, and use what our walkthroughs already know.
 - [ ] Explain how to get up to the floating islands and down again. 330 pages name one, and none says how. The Demo's site has a page for this.
-- [ ] Show on the page of a quest item the step that leads to it. The page of the Vine of Chaos doesn't say where in Sinang Hollow it grows or that a Kimashi guards it.
 - [ ] Say how strong the creatures of each region and place are.
 - [ ] Write a page for the first hour of the game, based on what we saw while playing.
 - [ ] Answer questions about the Steam Deck and the whirlpools again, as the Demo's site does.

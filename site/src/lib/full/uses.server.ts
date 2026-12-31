@@ -242,15 +242,21 @@ function questRows({
   versions,
   uses,
 }: ItemDocument): (UseRow & { isReward: boolean })[] {
+  // "Quest item." stands below the name of the item already, so a step of the quest says more.
+  const isEmpty = ({ text }: ItemDocument["uses"]["quests"][number]) => text === "Quest item." || text === `${type}.`; // prettier-ignore
   const told = new Set([
-    ...uses.quests.flatMap((use) => (isGuided(address, use) ? [] : (use.quest ?? []))),
+    ...uses.quests.flatMap((use) =>
+      isGuided(address, use) || isEmpty(use) ? [] : (use.quest ?? []),
+    ),
     ...versions.flatMap(({ sources }) =>
       sources.flatMap(({ kind, from }) => (kind === "reward" && from ? [from] : [])),
     ),
   ]);
+  const steps = questPartsAt(`/items/${address}`, told);
   const taken = uses.quests.flatMap((use, at) => {
     const { quest, text, people } = use;
     if (quest === null || isGuided(address, use)) return [];
+    if (isEmpty(use) && steps.some(({ name }) => name === quest)) return [];
     const [href, look] = [questUrl(quest), questLook(quest)];
     return [
       {
@@ -260,24 +266,21 @@ function questRows({
         name: quest,
         ...(href ? { href } : {}),
         ...(look ? { look } : {}),
-        // "Quest item." stands below the name of the item already.
-        lines: text === `${type}.` ? [] : [linked(text, peopleNamed(people))],
+        lines: isEmpty(use) ? [] : [linked(text, peopleNamed(people))],
         isReward: false,
       },
     ];
   });
-  const parts = questPartsAt(`/items/${address}`, told).map(
-    ({ name, href, look, text, pieces }, at) => ({
-      ...NOTHING,
-      id: `quest-part-${at + 1}`,
-      kind: "quests",
-      name,
-      href,
-      ...(look ? { look } : {}),
-      lines: [[...pieces]],
-      isReward: text.startsWith("A reward"),
-    }),
-  );
+  const parts = steps.map(({ name, href, look, text, pieces }, at) => ({
+    ...NOTHING,
+    id: `quest-part-${at + 1}`,
+    kind: "quests",
+    name,
+    href,
+    ...(look ? { look } : {}),
+    lines: [[...pieces]],
+    isReward: text.startsWith("A reward"),
+  }));
   return [...taken, ...parts];
 }
 

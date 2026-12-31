@@ -1,5 +1,7 @@
 # Festival of the Wandering Wind
 
+<!-- name: holy water = items/ishgana-holy-water -->
+
 <!-- name: Water = none -->
 
 Water the Ori Tree for the ceremony at the festival in Ishgana. <!-- talk 422e.9170 #1: the Ori Tree must drink of blessed water -->
@@ -12,7 +14,7 @@ Water the Ori Tree for the ceremony at the festival in Ishgana. <!-- talk 422e.9
 
 ## Way
 
-1. **Talk to Tama at the Ori Tree.** She gives you holy water. <!-- talk 422e.9170 #2: giveItem player Ishgana Holy Water 1 --> The quest starts automatically when you tell Renhai that you are ready at the end of "A Breath of Fresh Air". <!-- rule #33: setQuestState Festival of the Wandering Wind started --> <!-- at: people/shrinemaiden-tama -->
+1. **Talk to Tama at the Ori Tree.** <!-- gets: ishgana-holy-water --> She gives you holy water. <!-- talk 422e.9170 #2: giveItem player Ishgana Holy Water 1 --> The quest starts automatically when you tell Renhai that you are ready at the end of "A Breath of Fresh Air". <!-- rule #33: setQuestState Festival of the Wandering Wind started --> <!-- at: people/shrinemaiden-tama -->
 2. **Water the tree.** Pour the water the way Tama tells you to. If you just pour it on the roots, she gets angry with you. <!-- talk 6267 #2: *Just pour the water on the roots.* --> <!-- D: talk 6267 #12, her anger --> <!-- at: people/shrinemaiden-tama -->
 3. **Tell Renhai to begin.** <!-- talk 422e.4203 #19: triggerQuestEvent Festival of the Wandering Wind -->
 4. **Collect your gifts before you go.** <!-- D: State_Festival is only on until the end -->

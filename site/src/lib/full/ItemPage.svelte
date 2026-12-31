@@ -2,6 +2,7 @@
   import type { PageData } from "../../routes/(full)/items/[address]/$types.js";
   import { FULL, type Scale, skillForFull } from "../../../../pipeline/src/rules/scaling.ts";
   import Head from "#lib/components/Head.svelte";
+  import ItemSteps from "./ItemSteps.svelte";
   import { character, game, titled } from "#lib/build.ts";
   import {
     costOfLack,
@@ -381,7 +382,7 @@
   bind:now
   names={data.names}
   worldMap="/map?item={item.address}"
-  before={uses.isFirst || isRead ? purpose : undefined}
+  before={uses.isFirst || isRead || item.steps.length > 0 ? purpose : undefined}
   uses={uses.rows}
   leftOut={item.leftOut}
   below={item.rivals || item.casters.length > 0 ? compared : undefined}
@@ -437,6 +438,7 @@
   {/if}
 {/snippet}
 {#snippet purpose()}
+  {#if item.steps.length > 0}<ItemSteps steps={item.steps} />{/if}
   {@render texts()}
   {#if uses.isFirst}
     {@render teaches()}

@@ -34,6 +34,8 @@ export interface GuideItem {
   readonly alt: string | null;
   /** A way that is hard to find, as spots on the map. */
   readonly path: readonly { readonly x: number; readonly y: number }[];
+  /** The addresses of the items that a player gets there. Their pages show it. */
+  readonly gets: readonly string[];
   /** The key by which the game gives the achievement that the point tells of. */
   readonly key: string | null;
   /** The pages and the parts that explain it, such as `quests/lost-goose#home`. */
@@ -97,7 +99,7 @@ export const BY_HAND = /^[DCTGI]: /;
 const COMMENT = /<!-- (.+?) -->/g;
 /** Comments that say something about a point and not what it rests on. */
 const SETTING =
-  /<!-- (?:(for|picture|at|id|path|key|in): (.+?)|(optional|folded|secret|lost)) -->/g;
+  /<!-- (?:(for|picture|at|id|path|key|in|gets): (.+?)|(optional|folded|secret|lost)) -->/g;
 const NAMED = /^<!-- name: (.+) = (none|[a-z]+\/[a-z0-9-]+) -->$/;
 const BANNER = /^<!-- banner: ([a-z]+(?:\/[a-z0-9-]+)+) -->$/;
 
@@ -241,6 +243,7 @@ function itemOf(file: string, line: number, isNumbered: boolean, words: string):
     alt,
     at: settings.get("at") ?? null,
     id: settings.get("id") ?? null,
+    gets: settings.get("gets")?.split(" | ") ?? [],
     key: settings.get("key") ?? null,
     explained: settings.get("in")?.split(" | ") ?? [],
     isSecret: settings.has("secret"),

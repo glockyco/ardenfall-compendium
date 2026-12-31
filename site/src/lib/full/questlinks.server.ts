@@ -151,6 +151,8 @@ function partsOf(quest: QuestDocument): void {
     const told = (part: GuidePart, at: At): void => {
       for (const text of [part.title, ...part.texts])
         for (const one of text?.links ?? []) link(one, at);
+      // The documents of the Demo are older and don't have it.
+      for (const got of part.gets ?? []) add(`/items/${got}`, at);
       for (const one of part.parts) told(one, at);
       // Whom an outcome names has no part in the step.
       for (const one of part.folds) told(one, one.title?.text === "Outcome" ? null : at);
