@@ -141,7 +141,7 @@
           "count": 2,
           "amount": {
             "from": 1,
-            "to": 1
+            "to": 2
           },
           "chance": {
             "kind": "chance",

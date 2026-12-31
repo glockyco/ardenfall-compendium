@@ -1,6 +1,7 @@
 // Opens every page of finished sites, without scripts and with them, and says what a sample of each kind can't show: a
 // script that throws, a file that is missing and a page that is wider than a narrow phone. Each of them comes from what
-// a single page holds. It also weighs what a phone loads for home.
+// a single page holds. A word that breaks in the middle shows a text without room, although the page itself is no wider
+// than the window. It also weighs what a phone loads for home.
 //
 //   bun run --cwd site visit <built site ...>
 import { statSync } from "node:fs";
@@ -96,6 +97,8 @@ async function widthsOf(page: Page): Promise<string[]> {
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 800 });
     await measure(`${width} px`);
+    const words = await page.evaluate(broken);
+    if (words.length > 0) found.push(`breaks words at ${width} px: ${words.join(", ")}`);
   }
   await page.evaluate(widen, WIDER);
   await measure(`${WIDTHS.at(-1)} px with wider text`);
@@ -115,6 +118,24 @@ async function unfold() {
 }
 function widen(rule: string) {
   document.head.append(Object.assign(document.createElement("style"), { textContent: rule }));
+}
+/** Words with letters on two lines. A hyphen may end a line. */
+function broken(): string[] {
+  const texts = document.createTreeWalker(document.querySelector("main")!, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  const found = new Set<string>();
+  for (let text = texts.nextNode(); text; text = texts.nextNode()) {
+    const parent = text.parentElement!;
+    // What only screen readers get is one pixel wide.
+    if (!parent.checkVisibility() || parent.getBoundingClientRect().width <= 1) continue;
+    for (const { 0: word, index } of text.nodeValue!.matchAll(/[\p{L}\d]{3,}/gu)) {
+      range.setStart(text, index);
+      range.setEnd(text, index + word.length);
+      const lines = new Set([...range.getClientRects()].filter(({ width }) => width > 1).map(({ top }) => Math.round(top))); // prettier-ignore
+      if (lines.size > 1) found.add(`${parent.localName} "${word}"`);
+    }
+  }
+  return [...found].slice(0, 5);
 }
 function widest(): string | null {
   const { clientWidth, scrollWidth } = document.documentElement;

@@ -256,6 +256,8 @@
     scale: 1.36;
   }
   .title {
+    /* The name measures its letters by this room. */
+    container-type: inline-size;
     grid-area: title;
     padding-top: var(--space-2);
   }
@@ -306,6 +308,15 @@
     }
     .title {
       padding-top: var(--space-1);
+    }
+  }
+  @media (max-width: 22.5rem) {
+    .row {
+      --figure: 6rem;
+      column-gap: var(--space-2);
+    }
+    .figure {
+      width: 6rem;
     }
   }
 </style>

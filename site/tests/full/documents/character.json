@@ -329,6 +329,15 @@
       "share": 0.4,
       "each": 2.5,
       "round": "up"
+    },
+    {
+      "name": "Thistleproof stomping",
+      "attributes": ["strength"],
+      "add": 100,
+      "perLevel": 5,
+      "share": 0.4,
+      "each": 2,
+      "round": "whole"
     }
   ],
   "locks": {

@@ -1052,9 +1052,7 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     },
     {
       "name": "Potion of Standard Levitation",
@@ -1267,9 +1265,7 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     },
     {
       "name": "Potion of Supreme Levitation",
@@ -1459,9 +1455,7 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     }
   ],
   "uses": {
@@ -1469,5 +1463,7 @@
     "opens": [],
     "quests": []
   },
-  "unconfirmed": null
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
 }

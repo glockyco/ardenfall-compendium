@@ -244,7 +244,8 @@
   }
   .find {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    /* A long unit wraps before the words do. */
+    grid-template-columns: minmax(min-content, 1fr) fit-content(40%);
     gap: var(--space-3);
     font: var(--font-small);
   }

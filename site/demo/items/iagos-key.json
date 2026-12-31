@@ -135,9 +135,7 @@
           "name": "Gekki",
           "address": "gekki"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     }
   ],
   "uses": {
@@ -168,11 +166,12 @@
           "x": -220.9,
           "y": 37,
           "z": -1082.8
-        },
-        "unconfirmed": null
+        }
       }
     ],
     "quests": []
   },
-  "unconfirmed": null
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
 }

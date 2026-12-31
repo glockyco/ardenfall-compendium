@@ -127,8 +127,7 @@
         },
         "condition": null
       },
-      "summons": null,
-      "unconfirmed": null
+      "summons": null
     },
     {
       "item": {
@@ -236,9 +235,9 @@
         },
         "condition": null
       },
-      "summons": null,
-      "unconfirmed": null
+      "summons": null
     }
   ],
-  "unconfirmed": null
+  "obtainable": true,
+  "onlyInFiles": 0
 }

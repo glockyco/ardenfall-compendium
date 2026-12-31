@@ -60,6 +60,24 @@
         }
       ],
       "amount": 15
+    },
+    {
+      "name": "Fenland Regalia",
+      "items": [
+        {
+          "name": "Hat of the Moot",
+          "address": "hat-of-the-moot"
+        },
+        {
+          "name": "Barge Mail",
+          "address": "barge-mail"
+        },
+        {
+          "name": "Reed Dagger",
+          "address": "reed-dagger"
+        }
+      ],
+      "amount": -100
     }
   ]
 }
