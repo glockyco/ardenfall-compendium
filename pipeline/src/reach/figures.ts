@@ -112,7 +112,8 @@ export function figuresOf(loaded: LoadedSnapshot): Figure[] {
   }
 
   for (const spawner of snapshot.spawners) {
-    const { id, gameClass, position, respawnTime, respawns, additions, carries } = spawner;
+    const { id, gameClass, position, respawnTime, respawns, additions, carries, drawsItems } =
+      spawner;
     const { first, later } = charactersOf(spawner);
     for (const [isLater, present] of [
       [false, first],
@@ -131,16 +132,14 @@ export function figuresOf(loaded: LoadedSnapshot): Figure[] {
           position,
           level: levelAt(rows, spawner.level, position),
           effects: [...facts.effects, ...(additions?.effects ?? [])],
-          carries:
-            gameClass === "NPCRandomSpawner" && rules.rollsAnew
-              ? {
-                  lists: [...facts.lootLists, ...(additions?.lootLists ?? [])],
-                  always: [...facts.items, ...(additions?.items ?? [])],
-                }
-              : {
-                  items:
-                    carries ?? rules.carries(character, levelAt(rows, spawner.level, position)),
-                },
+          carries: drawsItems
+            ? {
+                lists: [...facts.lootLists, ...(additions?.lootLists ?? [])],
+                always: [...facts.items, ...(additions?.items ?? [])],
+              }
+            : {
+                items: carries ?? rules.carries(character, levelAt(rows, spawner.level, position)),
+              },
           presence,
           shop: facts.shop,
           dialogues: [...facts.dialogues, ...(additions?.dialogues ?? [])].map((ref) => ref.id),
@@ -168,10 +167,9 @@ export function figuresOf(loaded: LoadedSnapshot): Figure[] {
           position,
           level: levelAt(rows, level, position),
           effects: facts.effects,
-          carries:
-            drawsItems || rules.rollsAnew
-              ? { lists: facts.lootLists, always: facts.items }
-              : { items: rules.carries(character, levelAt(rows, level, position)) },
+          carries: drawsItems
+            ? { lists: facts.lootLists, always: facts.items }
+            : { items: rules.carries(character, levelAt(rows, level, position)) },
           presence: { chance: weight / total, least: 1, most: 1 },
           shop: shop ?? facts.shop,
           dialogues: [...facts.dialogues, ...dialogues].map((one) => one.id),

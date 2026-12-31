@@ -5,6 +5,7 @@ import type {
   Lock,
   Node,
   Participant,
+  PlacedItem,
   Position,
   Quest,
   QuestPart,
@@ -293,12 +294,14 @@ export class GuideSources {
   #near(rest: string): string[] {
     const near = spotOf(rest);
     const { snapshot } = this.#loaded;
-    const owned = (owners: readonly Ref[]) =>
-      owners.length === 0 ? "owned by nobody" : `owned by ${owners.map((one) => this.#name(one)).join(", ")}`; // prettier-ignore
+    const owned = ({ isOwned, owners }: PlacedItem) =>
+      isOwned
+        ? `owned by ${owners.map((one) => this.#name(one)).join(", ") || "someone"}`
+        : "owned by nobody";
     const lines = [
       ...snapshot.people.map((one) => [one.position, one.facts.name] as const),
       ...snapshot.placedItems.map(
-        ({ position, item, owners }) => [position, `${this.#name(item)}, ${owned(owners)}`] as const, // prettier-ignore
+        (one) => [one.position, `${this.#name(one.item)}, ${owned(one)}`] as const,
       ),
       ...snapshot.plants.map(({ position, item }) => [position, item && this.#name(item)] as const),
       ...snapshot.doors.map(
