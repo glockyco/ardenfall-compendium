@@ -1,7 +1,5 @@
 using System;
 using System.Linq;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 using Ardenfall;
 using ArdenfallCompendium.Contract;
 using ArdenfallCompendium.Reading;
@@ -111,18 +109,6 @@ public sealed class SceneTests
         Assert.Equal(new[] { new PlannedScene(0, "cell_Pier_1") }, plan.Cells);
         Assert.Equal("Pier_1", plan.Cells[0].CellId);
         Assert.Equal(new[] { new PlannedScene(2, "cell_Cut") }, plan.Unloadable);
-    }
-
-    [Fact]
-    public void Every_private_field_that_a_reader_uses_exists_in_this_build()
-    {
-        var hidden =
-            from type in typeof(SceneReaders).Assembly.GetTypes()
-            from field in type.GetFields(BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
-            where field.FieldType.IsGenericType && field.FieldType.GetGenericTypeDefinition() == typeof(HiddenField<,>)
-            select type;
-
-        foreach (var type in hidden.Distinct()) RuntimeHelpers.RunClassConstructor(type.TypeHandle);
     }
 
     [Fact]

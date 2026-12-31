@@ -14,28 +14,11 @@ public sealed class SpriteAssetExporterTests
     ];
 
     [Fact]
-    public void CropRgbaUsesRectPixelsInsteadOfWholeTexture()
+    public void ASpriteIsItsPartOfTheTextureTheRightWayUp()
     {
         var crop = SpriteAssetExporter.CropRgba(Texture, textureWidth: 2, textureHeight: 2, x: 1, y: 0, width: 1, height: 2);
 
-        // The right-hand column, top row first, because a PNG starts at the top left.
+        // The right-hand column, top row first. In the order of the source, every picture would stand upside down.
         Assert.Equal(new byte[] { 255, 255, 0, 255, 0, 255, 0, 255 }, crop);
-    }
-
-    [Fact]
-    public void CropRgbaTurnsUnityRowsTheRightWayUp()
-    {
-        // Unity reads a texture from the bottom left and a PNG starts at the top left, so a
-        // crop that keeps the source row order publishes every picture upside down. This
-        // asserts the first output row is the last source row, which is what catches it.
-        var crop = SpriteAssetExporter.CropRgba(Texture, textureWidth: 2, textureHeight: 2, x: 0, y: 0, width: 2, height: 2);
-
-        Assert.Equal(
-            new byte[]
-            {
-                0, 0, 255, 255,     255, 255, 0, 255,
-                255, 0, 0, 255,     0, 255, 0, 255,
-            },
-            crop);
     }
 }
