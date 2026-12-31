@@ -92,7 +92,7 @@ Ask for permission before starting the game, and tell the coordinator before and
 
 ## 6. Show the site to the developers
 
-- [ ] Put the full site online at its own address with a password. Its link for reporting mistakes must not lead to the public list.
+- [ ] Put the full site online at its own address with a password (approved on 31 December). Its link for reporting mistakes must not lead to the public list.
 - [ ] Ask for permission, then send Josh the address. Ask him whether we may post about the site, when it may replace the site of the Demo, and what he thinks of the hidden endings on quest pages. Some communities like to wait a while after a release before a wiki shows everything.
 - [ ] After his answer, post a short update without spoilers for players, with the new landing page and strong pictures.
 - [ ] Fix what the developers find.
