@@ -1,4 +1,3 @@
-import type { Game } from "../../../pipeline/src/snapshot/identity";
 import { onlyKeys, requireList, requireNumber, requireRecord, requireString } from "../values";
 
 /** Something above the ground that the map has to show, such as an arch or the roof of a cave. */
@@ -30,7 +29,6 @@ export interface Cell {
 }
 
 export interface MapPlan {
-  game: Game;
   look: MapLook;
   cells: Cell[];
 }
@@ -40,16 +38,13 @@ export function parseMapPlan(value: unknown): MapPlan {
   const plan = requireRecord(value, "The plan");
   onlyKeys(
     plan,
-    ["game", "map", "cells", "pixelsPerMetre", "hour", "weather", "exposure", "hide"],
+    ["map", "cells", "pixelsPerMetre", "hour", "weather", "exposure", "hide"],
     "The plan",
   );
-  if (plan.game !== "demo" && plan.game !== "main")
-    throw new Error('The plan needs "game" with "demo" or "main".');
   const [west, east, south, north] = area(plan.cells, "cells");
   const cells: Cell[] = [];
   for (let y = south; y <= north; y++) for (let x = west; x <= east; x++) cells.push({ x, y });
   return {
-    game: plan.game,
     look: {
       map: requireString(plan.map, "map"),
       pixelsPerMetre: requireNumber(plan.pixelsPerMetre, "pixelsPerMetre"),

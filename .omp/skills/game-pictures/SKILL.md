@@ -9,13 +9,13 @@ Ask before you start the game. `skill://live-extraction` covers installing and d
 
 ## Capture the map
 
-`map.capture` draws one cell of a map's grid straight from above, once with its water and once without. It works in the new game that `photos.enter` starts, so no save is read or changed. The controller goes through the cells of a plan and writes the pictures and their record, `map.json`, to `snapshots/maps/<demo|main>/<run>/`. [`demo.json`](../../../controller/maps/demo.json) is the Demo's plan. A plan for the full game never goes into Git.
+`map.capture` draws one cell of a map's grid straight from above, once with its water and once without. It works in the new game that `photos.enter` starts, so no save is read or changed. The controller goes through the cells of a plan and writes the pictures and their record, `map.json`, to `snapshots/maps/<run>/`. [`world.json`](../../../controller/maps/world.json) is the plan of the whole world.
 
 1. Start the game with `-ardenfall-photos <folder>`, as for pictures.
 2. Try one cell, look at it, and then draw the rest into the same folder:
 
    ```sh
-   bun run hotrepl:capture --plan controller/maps/demo.json --only=-3.-8 --into first --no-quit
+   bun run hotrepl:capture --plan controller/maps/world.json --only=-3.-8 --into first --no-quit
    ```
 
 3. Look at the pictures side by side. Check that north is on top, that neighbours have the same light, and that `water` in the log names the material of the sea.
@@ -30,22 +30,22 @@ Ask before you start the game. `skill://live-extraction` covers installing and d
 
 ## Take pictures
 
-`photos.enter` starts a new game from the menu, and `photos.take` takes one picture in it without a window. The controller reads a list of shots, judges each picture and keeps a record. [`demo.json`](../../../controller/photos/demo.json) is the Demo's list. A list for the full game never goes into Git, because it names places of the closed beta.
+`photos.enter` starts a new game from the menu, and `photos.take` takes one picture in it without a window. The controller reads a list of shots, judges each picture and keeps a record. [`shots.json`](../../../controller/photos/shots.json) is a short list to begin from.
 
 1. Start the game with `-ardenfall-photos <folder>`, a path as the game names it. Without the argument `photos.enter` refuses, because the new game would save beside the player's saves. With it, saves go to that folder, and settings, achievements and analytics stay untouched (`PhotoGuard.cs`).
 2. To find views, add an entry to `scouts` with a point and the angles, distances and heights to try, and run it:
 
    ```sh
    bun run controller/src/cli.ts photos --url <ws-url> --output snapshots --plugins <dir> \
-     --list controller/photos/demo.json --scout --only pass
+     --list controller/photos/shots.json --scout --only pass
    ```
 
-   The views go to `snapshots/photos/<demo|main>/<run>/`, with contact sheets of 24.
+   The views go to `snapshots/photos/<run>/`, with contact sheets of 24.
 
 3. Copy `position` and `look` of a good view from its entry in `photos.json` into `shots` and take it large with `--take`. `around` instead of `position` sets the camera around a character, wherever that has walked.
 4. Look at each picture. The judging finds pictures that are dark, flat, still loading, or whose subject is outside or hidden. For a character it counts pixels, so it notices grass and leaves. For a place it only knows what has a collider.
-5. `controller place --public --photos <run> --models <run> --chosen controller/photos/demo-chosen.json --to <documents>/photos` puts pictures where the site looks for them, and makes each one small enough for the budget of its kind in `place.ts`. Models know their pages, and the chosen file says which shot stands where. [`main-chosen.json`](../../../controller/photos/main-chosen.json) is that file for the full game. An entry can name the `run` and a part to `cut` out. A folder takes the pictures of one game only, and `--public` refuses any other than a public one. `--clips <folder>` adds filmed spells from the `clips.json` in it (`clips.ts`). `--same <file>` names the spells whose clips from the Demo may stand in the full game too, because the files of both games show the same look.
-6. `controller pick --from <run> --to <dir> <name>` copies single pictures at full size, such as for home. It takes only pictures of a public build that have no problem and are unchanged since the game took them.
+5. `controller place --photos <run> --models <run> --chosen controller/photos/chosen.json --to <documents>/photos` puts pictures where the site looks for them, and makes each one small enough for the budget of its kind in `place.ts`. Models know their pages, and the chosen file says which shot stands where. [`chosen.json`](../../../controller/photos/chosen.json) is that file. An entry can name the `run` and a part to `cut` out. `--clips <folder>` adds filmed spells from the `clips.json` in it (`clips.ts`).
+6. `controller pick --from <run> --to <dir> <name>` copies single pictures at full size, such as for home. It takes only pictures that have no problem and are unchanged since the game took them.
 
 - `weather` is the name of an asset, or `clear` for the clear weather of the place. The mod refuses a weather that a player never has there, because some areas have one of their own, such as a forest in constant fog. `weathers` in the record names the possible ones.
 - The game measures how bright a picture is and follows over some seconds. Its time stands still while a picture is taken, so `PhotoCamera.Adapted` lets that happen at once for each picture. Without it, the light of the first picture stays for all others. A white sky by day is no fault of the tool, because a player sees it too.
@@ -66,10 +66,10 @@ Ask before you start the game. `skill://live-extraction` covers installing and d
 - The game keeps some memory of what it has shown. The controller logs its footprint after each picture, and `--stop-above <GB>` ends the run with exit code 75 so that a new start can go on with `--into`.
 - The game loads the world around the camera. The player stays hidden where the game started, so people behave as if nobody were near.
 - Batch mode draws no camera by itself. `PhotoCamera` draws from a step after `LateUpdate`, because the game queues its trees there.
-- `controller shots --snapshot <folder> --plays pipeline/plays --look <look.json> --to <list.json>` writes a list with every place, creature and person that has a page. Places come as scouts with eight sides each, people where they are at the hour of the list. Someone whose routine lies far from where they start is looked for at the start, because the game loads them there. The look file holds the `defaults` and `scoutDefaults` of the list.
+- `controller shots --snapshot <folder> --plays pipeline/plays-full --look <look.json> --to <list.json>` writes a list with every place, creature and person that has a page. Places come as scouts with eight sides each, people where they are at the hour of the list. Someone whose routine lies far from where they start is looked for at the start, because the game loads them there. The look file holds the `defaults` and `scoutDefaults` of the list.
 - `--into <run>` goes on with a run and takes only the pictures that are missing or whose shot has changed.
 - The controller takes the map of the start first and asks for a new start before it would go back from the caves.
-- `hide` leaves out objects by a part of their name. The Demo's harbor has a bank of green mist, `green-fog_fog`.
+- `hide` leaves out objects by a part of their name. The harbor has a bank of green mist, `green-fog_fog`.
 
 ### Compare the pictures with a player's screen
 
@@ -87,10 +87,10 @@ The game must run with `-ardenfall-photos` and `--window`, because batch mode ha
 
 ```sh
 bun run controller/src/cli.ts models --url <ws-url> --output snapshots --plugins <dir> \
-  --snapshot <snapshot folder> --plays pipeline/plays
+  --snapshot <snapshot folder> --plays pipeline/plays-full
 ```
 
-- Everyone and everything with a page comes from the snapshot. The pictures go to `snapshots/models/<demo|main>/<run>/<person|character|item|race>/<id>.png`, with the ids of the snapshot, and `models.json` beside them names the build, the model, the clothes and the pages of each.
+- Everyone and everything with a page comes from the snapshot. The pictures go to `snapshots/models/<run>/<person|character|item|race>/<id>.png`, with the ids of the snapshot, and `models.json` beside them names the build, the model, the clothes and the pages of each.
 - The mod builds the avatar as the game's character screen does (`Studio.cs`), with the face and the clothes that the game gives this person, and holds the first idle movement of the animator.
 - `--kind race` draws the playable races: six women and six men of each, adults in the clothes of the start. The creation screen's own dice pick the face, and the number at the end of the id fixes the throw. They have no page of their own, so choose one by hand. `--only "Gnome woman 2"` draws one of them again.
 - `--angle` and `--above` move the camera for the whole run, in degrees as in `SETUP`. Use them with `--only` for something that its usual side hides, such as a creature below its load.

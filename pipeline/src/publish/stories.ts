@@ -7,7 +7,7 @@ import type {
   Quest,
 } from "../../../contract/generated/snapshot.ts";
 import { levelAt } from "../rules/levels.ts";
-import type { Standings } from "../rules/standings.ts";
+import { NEUTRAL, passesAt, STANDINGS } from "../rules/standings.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 import type { Figure } from "../reach/figures.ts";
 import type { Cast } from "./cast.ts";
@@ -262,16 +262,13 @@ const says = (words: string, of: Demand["of"]): Words => ({
 /** The check for a race also asks for these. */
 const AGE_OR_SEX = new Set(["Male", "Female", "Adult", "Old"]);
 
-/** Which standings pass, such as "Neutral or better". Null when every one does or the check names none. */
-export function standingOf(
-  { steps, passesAt }: Standings,
-  check: Pick<Check, "comparison" | "value">,
-): string | null {
-  const passing = steps.filter((_, step) => passesAt(check, step) === true);
+/** The standings that a test accepts, such as "Neutral or better". Null when it is every one or none. */
+export function standingOf(accepts: (step: number) => boolean): string | null {
+  const passing = STANDINGS.filter((_, step) => accepts(step));
   const [first] = passing;
-  if (first === undefined || passing.length === steps.length) return null;
+  if (first === undefined || passing.length === STANDINGS.length) return null;
   if (passing.length === 1) return first.name;
-  return passing.at(-1) === steps.at(-1)
+  return passing.at(-1) === STANDINGS.at(-1)
     ? `${first.name} or better`
     : `${passing.at(-1)!.name} or worse`;
 }
@@ -375,13 +372,12 @@ export class CheckWording {
   }
 
   #standing(check: Check, what: string, whose: string, faction: string | null): Words {
-    const { standings } = this.loaded.rules;
-    const { steps, neutral, passesAt } = standings;
-    if (steps.every((_, step) => passesAt(check, step) === false))
+    if (STANDINGS.every((_, step) => passesAt(check, step) === false))
       return { ...SILENT, isImpossible: true };
-    const standing = standingOf(standings, check);
+    const standing = standingOf((step) => passesAt(check, step) === true);
     if (standing === null) return SILENT;
-    const isOpen = passesAt(check, neutral) === true && passesAt(check, steps.length - 1) === true;
+    const isOpen =
+      passesAt(check, NEUTRAL) === true && passesAt(check, STANDINGS.length - 1) === true;
     return {
       ...says(`a ${what} of ${standing} ${whose}`, { kind: "standing", faction }),
       ...(isOpen ? { keeps: `your ${what} ${whose} is ${standing}` } : {}),

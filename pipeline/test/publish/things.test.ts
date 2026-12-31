@@ -7,7 +7,7 @@ import { thingsOf } from "../../src/publish/things.ts";
 import { NO_PLAYS } from "../../src/reach/plays.ts";
 import { indexSnapshot } from "../../src/snapshot/load.ts";
 import { floors, item, snapshotOf } from "../snapshot/support.ts";
-import { AS_IN_DEMO, ruled, at, container, placed, WORLD } from "./support.ts";
+import { at, container, placed, WORLD } from "./support.ts";
 
 const zone = (gameClass: string, x: number, own: Partial<EntryArea> = {}): EntryArea => ({
   id: `${gameClass} ${x}`,
@@ -26,7 +26,7 @@ function verdicts(own: Partial<Snapshot>): Record<string, string> {
   const loaded = indexSnapshot(
     snapshotOf({ ...WORLD, grounds: [floors("outside", [-10, -10, 10, 10])], ...own }),
   );
-  const items = publishItems(ruled(loaded, AS_IN_DEMO), NO_PLAYS, new Wording(new Map()));
+  const items = publishItems(loaded, NO_PLAYS, new Wording(new Map()));
   const things = thingsOf(items, publishPlaces(items));
   return Object.fromEntries(
     things.map(({ name, spot, is, why }) => [`${name} ${spot.x}`, why === null ? is : `${is}. ${why}`]), // prettier-ignore
@@ -39,7 +39,7 @@ describe("the list of things", () => {
       items: [item("ring", { name: "Ring" })],
       placedItems: [
         placed("ring", { id: "near", position: at(2) }),
-        placed("ring", { id: "far", position: at(29) }),
+        placed("ring", { id: "far", position: at(45) }),
         placed("ring", { id: "gone", position: at(28), presentAtStart: false }),
       ],
       doors: [],
@@ -50,7 +50,7 @@ describe("the list of things", () => {
     });
     expect(found).toEqual({
       "Ring 2": "shown",
-      "Ring 29": expect.stringMatching(/^open\. About 1\d m/),
+      "Ring 45": expect.stringMatching(/^open\. /),
       "Ring 28": expect.stringMatching(/^leftOut\. /),
       "Chest 4": "shown",
       "Crate 6": expect.stringContaining("holds nothing"),

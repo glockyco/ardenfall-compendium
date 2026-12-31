@@ -9,7 +9,7 @@ namespace ArdenfallCompendium.Tests.Reading.World;
 
 public sealed class CrossingFinderTests
 {
-    /// <summary>The new character of the released Demo.</summary>
+    /// <summary>A new character, with the numbers of 0.0.10.91.</summary>
     internal static readonly PlayerBody Player = new(0.3f, 1.85f, 0.3f, 45, -1, 2.754f, 5.508f, 7.218f, 16.66f, new[] { 1.156f });
 
     /// <summary>The mesh ends 0.23 metres before a solid edge.</summary>

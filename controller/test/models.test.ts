@@ -4,7 +4,6 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
-import { PUBLIC_BUILDS } from "../../pipeline/src/snapshot/identity";
 import { toHostPath } from "../src/paths";
 import { cutOut, turned, writeCutout, type Glow, type Lift } from "../src/photos/matte";
 import { createdOf } from "../src/photos/from-snapshot";
@@ -241,15 +240,9 @@ describe("a run over models", () => {
     pages: [`creature/${id}`],
     ...more,
   });
-  const demo = {
-    ...PUBLIC_BUILDS[0]!,
-    compiledAgainstSha256: PUBLIC_BUILDS[0]!.gameAssemblySha256,
-  };
-
   async function game(modelOf: (id: string) => string): Promise<[FakeGame, RenderOptions]> {
     const plugin = await deployedPlugin();
     const client = new FakeGame(plugin.sha256);
-    Object.assign(client.identity, demo);
     const [black, white] = await onBothGrounds(body);
     client.render = (model) => {
       writeFileSync(toHostPath(`${String(model.file)}-black.png`), black);
@@ -276,7 +269,6 @@ describe("a run over models", () => {
         pollIntervalMs: 0,
         measure: async () => ({ total: 2000, peak: 2100, largest: {} }),
         refusal: () => null,
-        game: "demo",
         subjects: [],
         run: "one",
       },
@@ -287,14 +279,13 @@ describe("a run over models", () => {
     const [, options] = await game((id) => (id === "wolf" ? "fur" : "scales"));
     const subjects = [subject("wolf"), subject("snake"), subject("viper")];
     const result = await renderModels({ ...options, subjects });
-    expect(result).toMatchObject({ good: 3, failed: 0, folder: join(folder, "models/demo/one") });
-    const { models, build, setup } = (await readModels(result.folder))!;
+    expect(result).toMatchObject({ good: 3, failed: 0, folder: join(folder, "models/one") });
+    const { models, setup } = (await readModels(result.folder))!;
     expect(models.map((entry) => ("file" in entry ? entry.file : null))).toEqual([
       "character/wolf.png",
       "character/snake.png",
       "character/snake.png",
     ]);
-    expect(build).toEqual(demo);
     expect(setup).toEqual(SETUP);
     expect(existsSync(join(result.folder, "character/viper.png"))).toBe(false);
     expect(existsSync(join(result.folder, "character/wolf-black.png"))).toBe(false);

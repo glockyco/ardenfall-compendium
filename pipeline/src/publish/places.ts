@@ -98,7 +98,7 @@ interface Seen {
 }
 
 export function publishPlaces(
-  published: Pick<PublishedItems, "context" | "documents" | "unproven">,
+  published: Pick<PublishedItems, "context" | "documents">,
 ): PublishedPlaces {
   return new PlacePublisher(published).publish();
 }
@@ -113,16 +113,14 @@ class PlacePublisher {
 
   private readonly context: SourceContext;
   private readonly items: readonly ItemDocument[];
-  readonly #unproven: ReadonlySet<Version>;
   /** By the address of an interior, the doors that everyone has passed who is in it. */
   readonly #passed = new Map<string, readonly Door[]>();
   /** The addresses of places where someone fights a player without a quest. */
   readonly #dangerous = new Set<string>();
 
-  constructor({ context, documents, unproven }: Parameters<typeof publishPlaces>[0]) {
+  constructor({ context, documents }: Parameters<typeof publishPlaces>[0]) {
     this.context = context;
     this.items = documents;
-    this.#unproven = unproven;
     this.#pages = new Map(context.world.pages.map((page) => [page.address, page]));
     for (const address of this.#pages.keys()) {
       this.#sections.set(address, {
@@ -206,21 +204,13 @@ class PlacePublisher {
       isDungeon: type === "Interior" && this.#dangerous.has(address),
       opening:
         type === "Interior"
-          ? wayInOf(
-              ways.filter(({ to }) => to.address !== address),
-              world.hasUnprovenWay(page),
-            )
+          ? wayInOf(ways.filter(({ to }) => to.address !== address))
           : world.openingOf(page),
       region: region === null ? null : world.region(region),
       centre,
       places,
       access:
-        type === "Interior"
-          ? accessOf(
-              ways.filter(({ to }) => to.address !== address),
-              world.hasUnprovenWay(page),
-            )
-          : null,
+        type === "Interior" ? accessOf(ways.filter(({ to }) => to.address !== address)) : null,
       ways,
       rides: sections.rides.sort((a, b) => a.price - b.price || byName(a.to, b.to)),
       doors: sections.doors.sort(
@@ -554,7 +544,7 @@ class PlacePublisher {
           if (kind === "plant") {
             this.#of(place.address).plants.push(this.#find(document, version, [source], []));
           }
-          const reasons = reasonsFor(document, version, source, this.#unproven.has(version));
+          const reasons = reasonsFor(document, version, source);
           return reasons.length === 0 ? [] : [{ source, reasons, address: place.address }];
         });
         // The sources come with the best one first, and that one stands for the others.
@@ -755,10 +745,9 @@ function either(ways: readonly (readonly Condition[])[]): Condition[] {
 }
 
 /**
- * Where the ways into an interior are, and what the only one asks for. Null when none is known. Where another
- * one may work, it doesn't speak of the only one.
+ * Where the ways into an interior are, and what the only one asks for. Null when none is known.
  */
-function wayInOf(ways: readonly Way[], hasUnproven: boolean): string | null {
+function wayInOf(ways: readonly Way[]): string | null {
   const into = ways.filter((way) => way.in !== null);
   const spots = [...new Set(into.map(({ to }) => atPlace(to.name)))];
   if (spots.length === 0) return null;
@@ -774,13 +763,13 @@ function wayInOf(ways: readonly Way[], hasUnproven: boolean): string | null {
   const lock =
     into.length > 1 ? undefined : into[0]?.in?.conditions.find(({ kind }) => kind === "locked");
   const locked = lock?.kind === "locked" ? ` ${lockedInSentence(lock)}` : "";
-  return `${hasUnproven ? "There is an entrance" : "The entrance is"} ${spots[0]}.${locked}`;
+  return `The entrance is ${spots[0]}.${locked}`;
 }
 
 const lockedInSentence = ({ text }: LockCondition): string => `It is ${uncapitalized(text)}`;
 
-/** How to get into an interior. It gives no number when there may be more ways. */
-function accessOf(ways: readonly Way[], hasUnproven: boolean): string {
+/** How to get into an interior. */
+function accessOf(ways: readonly Way[]): string {
   const names = (some: readonly Way[]) =>
     [...new Set(some.map(({ to }) => to.name))].map((name) =>
       atPlace(name).replace(/^(?:in|on|at) /, ""),
@@ -788,10 +777,6 @@ function accessOf(ways: readonly Way[], hasUnproven: boolean): string {
   const into = ways.filter((way) => way.in !== null);
   const only = ways.filter((way) => way.in === null);
   if (into.length === 0) return "No known entrance.";
-  if (hasUnproven) {
-    const known = names(into);
-    return `Known ${known.length === 1 ? "entrance" : "entrances"}: ${known.join(", ")}.`;
-  }
   const ins = `${counted(into.length, "entrance")}, from ${listed(names(into), "and")}.`;
   if (only.length === 0) return ins;
   return `${ins} ${counted(only.length, "exit-only way")}, to ${listed(names(only), "and")}.`;

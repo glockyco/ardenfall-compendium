@@ -1,18 +1,12 @@
 import { copyFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
-import { publicRefusal } from "../../../pipeline/src/snapshot/identity";
 import { readRecord, sha256 } from "./record";
 
-/**
- * Copies pictures for the public site. The record says which build a picture shows, and only a public one gets
- * through. Nothing overrides that.
- */
+/** Copies single pictures at full size. Only one without a problem that is still what the game drew gets through. */
 export async function pick(from: string, to: string, names: readonly string[]): Promise<string[]> {
   if (names.length === 0) throw new Error("Name the pictures to pick.");
   const record = await readRecord(from);
   if (record === null) throw new Error(`${from} holds no record of pictures.`);
-  const why = publicRefusal(record.build);
-  if (why !== null) throw new Error(`These pictures cannot go on the public site. ${why}`);
 
   const files: { from: string; to: string }[] = [];
   for (const name of names) {

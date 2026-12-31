@@ -1,7 +1,6 @@
 import type { Wording } from "./wording.ts";
 import type { Plays } from "../reach/plays.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
-import { gameOf } from "../snapshot/identity.ts";
 import type {
   AchievementsDocument,
   EnchantmentDocument,
@@ -48,8 +47,7 @@ export function publishSite(loaded: LoadedSnapshot, plays: Plays, wording: Wordi
     spells: publishSpells(items),
     factions,
     quests,
-    // The Demo's site has no page for them.
-    words: gameOf(loaded.snapshot.build) === "demo" ? [] : publishWords({ items, cast }),
+    words: publishWords({ items, cast }),
     enchantments: publishEnchantments(items),
     achievements: null,
     lore: null,

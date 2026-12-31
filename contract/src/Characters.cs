@@ -11,9 +11,8 @@ public sealed record Character
     public required CharacterFacts Facts { get; init; }
 
     /// <summary>
-    /// What the character carries when the game creates it without a seed of its own. In the current game it is
-    /// the same at every level. In the released Demo this is level 1, and `DemoValues.Loadouts` holds what
-    /// changes at higher levels. This holds for summons, for creatures that other creatures create, and for
+    /// What the character carries when the game creates it without a seed of its own. It is the same at
+    /// every level. This holds for summons, for creatures that other creatures create, and for
     /// spawners and encounters without `DrawsItems`. People and spawners with `Carries` have their own. Empty for
     /// a definition without a race, which the game cannot create.
     /// </summary>

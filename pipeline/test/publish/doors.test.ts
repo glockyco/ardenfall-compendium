@@ -2,7 +2,6 @@ import { describe, expect, test } from "bun:test";
 import type { AreaShape, Door, Snapshot } from "../../../contract/generated/snapshot.ts";
 import { faction, floors, item, itemRef, quest, questObject } from "../snapshot/support.ts";
 import {
-  AS_IN_DEMO,
   action,
   at,
   container,
@@ -61,7 +60,7 @@ function corridor(own: Partial<Door>, members: Partial<Snapshot> = {}): Partial<
 
 /** What each source of an item asks for. */
 const waysTo = (address: string, members: Partial<Snapshot>) =>
-  sourcesOf(publish(members, AS_IN_DEMO), address).map(({ conditions }) => conditions);
+  sourcesOf(publish(members), address).map(({ conditions }) => conditions);
 
 const locked = { lock: lock({ keys: [itemRef("key")] }) };
 const byLock = {
@@ -156,7 +155,7 @@ describe("a thing behind a door", () => {
         ],
       });
       const placedItems = [placed("pick"), placed("key"), placed("crown", { position: at(80) })];
-      const published = publish({ ...members, placedItems }, AS_IN_DEMO);
+      const published = publish({ ...members, placedItems });
       const [source] = sourcesOf(published, "crown");
       return [
         ...(source === undefined ? [] : texts(source)),

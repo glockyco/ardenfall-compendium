@@ -23,15 +23,13 @@ import { dealersIn } from "./trade.ts";
 import { liveStories, stepsOf, type Story } from "./stories.ts";
 import { capitalized, listed, shownText, slug } from "./text.ts";
 import { lockIdsOf, type UseContext, usesOf } from "./uses.ts";
-import { World, isUnproven } from "./world.ts";
+import { World } from "./world.ts";
 
 export interface PublishedItems {
   readonly evidence: Evidence;
   /** What the pages of places are built from too. */
   readonly context: SourceContext;
   readonly documents: readonly ItemDocument[];
-  /** The versions of the Demo with sources that its pages leave out, because nobody has proven a way there. */
-  readonly unproven: ReadonlySet<Version>;
   /** The page and version of each row on the pages, by its id. */
   readonly pageOf: ReadonlyMap<string, { document: ItemDocument; version: Version }>;
   /** The spells that the items on the pages cast, by their ids. */
@@ -83,35 +81,21 @@ export function publishItems(
     );
   const facts = readerWith(link);
   const fileFacts = readerWith((id) => fileLinks.get(id) ?? link(id));
-  const contextOf = (takesUnproven: boolean) => {
-    const world = new World(loaded, evidence, link, takesUnproven, wording);
-    const cast = new Cast(loaded, world);
-    const stories = liveStories(loaded, world, cast);
-    return { loaded, world, cast, stories, facts, link };
-  };
-  const itself = (itemId: string) => itemId;
-  const { onlyProven } = loaded.rules;
-  const context = contextOf(false);
-  // The rows are grouped alike, and then the pages of the Demo lose the versions that aren't proven.
-  const wider = onlyProven ? contextOf(true) : context;
-  const given = findSources({ ...wider, versionOf: itself });
-  const roles: ItemRoles = { given: new Set(given.keys()), ...mentions(loaded, wider.stories) };
+  const world = new World(loaded, evidence, link, wording);
+  const cast = new Cast(loaded, world);
+  const context = { loaded, world, cast, stories: liveStories(loaded, world, cast), facts, link };
+  const given = findSources({ ...context, versionOf: (itemId) => itemId });
+  const roles: ItemRoles = { given: new Set(given.keys()), ...mentions(loaded, context.stories) };
 
   const left = new Map<string, string[]>();
   const items = snapshot.items.filter((item) => {
-    const reach = evidence.item(item.id);
-    // The Demo groups only what it may have, so that its addresses stay as they are.
-    const isCut = onlyProven && reach.kind === "unavailable" && !isUnproven(reach);
-    const reason = leftOut(rows, item, roles) ?? (isCut ? `cut off. ${reach.cut.reason}` : null);
+    const reason = leftOut(rows, item, roles);
     if (reason !== null) left.set(reason, [...(left.get(reason) ?? []), item.assetName]);
     return reason === null;
   });
-  const proven = onlyProven ? findSources({ ...context, versionOf: itself }) : null;
-  const isObtainable = ({ id }: Item) => (proven ?? given).has(id);
+  const isObtainable = ({ id }: Item) => given.has(id);
   const unread = items
-    .filter(
-      (item) => !onlyProven && !isObtainable(item) && evidence.item(item.id).kind === "reachable",
-    ) // prettier-ignore
+    .filter((item) => !isObtainable(item) && evidence.item(item.id).kind === "reachable")
     .map(({ assetName }) => assetName);
 
   const dropped: Item[] = [];
@@ -127,15 +111,12 @@ export function publishItems(
       ]),
     (item) => identityOf(loaded, item),
   )
-    .flatMap((page): PagePart[] => {
-      const part = obtainablePart(page, isObtainable, left, onlyProven);
-      if (part !== null) {
-        const gone = page.versions.filter(({ rows }) => !rows.some(isObtainable));
-        dropped.push(...gone.flatMap(({ rows: [first] }) => first ?? []));
-        return [{ ...part, onlyInFiles: onlyProven ? 0 : gone.length, whyNot: null }];
-      }
-      // The site of the Demo stays as it is.
-      return onlyProven ? [] : [unobtainablePart(loaded, page)];
+    .map((page): PagePart => {
+      const part = obtainablePart(page, isObtainable, left);
+      if (part === null) return unobtainablePart(loaded, page);
+      const gone = page.versions.filter(({ rows }) => !rows.some(isObtainable));
+      dropped.push(...gone.flatMap(({ rows: [first] }) => first ?? []));
+      return { ...part, onlyInFiles: gone.length, whyNot: null };
     })
     .map((page) => ({ ...page, type: typeOf(page, facts) }));
 
@@ -178,24 +159,19 @@ export function publishItems(
     cast: context.cast,
     recipeLink: recipeLinks(loaded, sources, versionOf, link),
   };
-  const all = onlyProven ? findSources({ ...wider, versionOf }) : sources;
   const merchants = merchantsOf(context, stepsOf(context.stories));
-  const unproven = new Set<Version>();
   const pageOf = new Map<string, { document: ItemDocument; version: Version }>();
   const documents = pages.map((page): ItemDocument => {
     const { address, addition } = named.get(page) ?? unnamed(page);
     const versions = page.versions.map((version) => {
       const id = version.rows[0]?.id ?? "";
-      const document = versionDocument(
+      return versionDocument(
         page,
         version,
         page.isObtainable ? facts : fileFacts,
         sources.get(id) ?? [],
         (item) => (page.isObtainable ? dealersIn(loaded, merchants, item) : []),
       );
-      // Unproven ones beside proven ones only raise the count of their source.
-      if (countOf(all.get(id) ?? []) > countOf(document.sources)) unproven.add(document);
-      return document;
     });
     // A name without its strength stands for several. A single one is called what the game calls it. The address
     // stays without the strength, so that it holds when another one becomes known.
@@ -235,13 +211,12 @@ export function publishItems(
     evidence,
     context: { ...context, versionOf },
     documents,
-    unproven,
     pageOf,
     spells,
     shown,
     inFiles,
     unread,
-    dropped: onlyProven ? [] : dropped,
+    dropped,
     leftOut: left,
     missing: missingFinds(
       items
@@ -267,8 +242,6 @@ export function missingFinds(
   });
 }
 
-const countOf = (sources: readonly Source[]) => sources.reduce((sum, { count }) => sum + count, 0);
-
 /** Every name under which a player can look for a page. Piles of money have names of their own in the game. */
 const namesOf = ({ rows }: LoadedSnapshot, { versions }: GroupedPage): string[] => [
   ...new Set(
@@ -292,8 +265,6 @@ function obtainablePart(
   page: GroupedPage,
   isObtainable: (item: Item) => boolean,
   left: Map<string, string[]>,
-  /** The Demo can't call a page by something that nobody has proven. */
-  onlyProven: boolean,
 ): Omit<PagePart, "onlyInFiles" | "whyNot"> | null {
   const reason = "without a way to get it";
   const versions = page.versions.flatMap((version) => {
@@ -303,12 +274,11 @@ function obtainablePart(
       left.set(reason, [...(left.get(reason) ?? []), ...rest.map(({ assetName }) => assetName)]);
     return rows.length === 0 ? [] : [{ ...version, rows }];
   });
-  const [first] = versions;
-  return first === undefined
+  return versions.length === 0
     ? null
     : {
         ...page,
-        name: page.stem ?? (onlyProven ? first.name : page.name),
+        name: page.stem ?? page.name,
         versions,
         isObtainable: true,
       };

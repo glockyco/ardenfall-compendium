@@ -12,7 +12,6 @@ import {
   quest,
 } from "../snapshot/support.ts";
 import {
-  AS_IN_DEMO,
   action,
   at,
   container,
@@ -69,15 +68,12 @@ describe("versions", () => {
       potion("p2", "Potion of Greater Luck", "Raises Luck by 9.", [applied("luck", 9)]),
       potion("p1", "Potion of Lesser Luck", "Raises Luck by 2.", [applied("luck", 2)]),
     ];
-    const published = publish(
-      {
-        items: [great.row, small.row],
-        ...LUCK,
-        gameAnswers: [great.tooltip, small.tooltip, ...LUCK.gameAnswers],
-        placedItems: lying(small.row),
-      },
-      AS_IN_DEMO,
-    );
+    const published = publish({
+      items: [great.row, small.row],
+      ...LUCK,
+      gameAnswers: [great.tooltip, small.tooltip, ...LUCK.gameAnswers],
+      placedItems: lying(small.row),
+    });
     const { name, alsoCalled, easiest } = page(published, "potion-of-luck");
     expect([name, alsoCalled]).toEqual(["Potion of Lesser Luck", []]);
     // The sentence calls it "it", because no other version is on the page.
