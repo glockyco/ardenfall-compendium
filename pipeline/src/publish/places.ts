@@ -463,13 +463,14 @@ class PlacePublisher {
       if (merchants.some(({ shopId }) => shopId === id)) this.#show("shops", id);
       else this.#skip("shops", "no merchant whom a player can meet offers them", id);
     }
-    const sold = new Map<string, Map<string, number>>();
+    const sold = new Map<string, Map<string, { all: number; sure: number }>>();
     for (const { type, versions } of this.items) {
-      for (const { kind, from, place } of versions.flatMap(({ sources }) => sources)) {
+      for (const { kind, from, place, chance } of versions.flatMap(({ sources }) => sources)) {
         if (kind !== "shop" || place === null) continue;
         const key = `${from}\n${place.address}\n${place.name}`;
-        const kinds = sold.get(key) ?? new Map<string, number>();
-        kinds.set(wares(type), (kinds.get(wares(type)) ?? 0) + 1);
+        const kinds = sold.get(key) ?? new Map<string, { all: number; sure: number }>();
+        const { all, sure } = kinds.get(wares(type)) ?? { all: 0, sure: 0 };
+        kinds.set(wares(type), { all: all + 1, sure: sure + Number(chance.kind === "certain") });
         sold.set(key, kinds);
       }
     }
@@ -486,7 +487,12 @@ class PlacePublisher {
         where: this.#where(place),
         spots: this.#spots(same),
         sells: [...kinds]
-          .sort(([a, x], [b, y]) => y - x || a.localeCompare(b, "en"))
+          .sort(
+            ([a, x], [b, y]) =>
+              Number(isSteady(y)) - Number(isSteady(x)) ||
+              y.all - x.all ||
+              a.localeCompare(b, "en"),
+          ) // prettier-ignore
           .map(([kind]) => kind),
         conditions: sharedConditions(same.map(({ conditions }) => conditions)),
       };
@@ -783,6 +789,12 @@ function accessOf(ways: readonly Way[]): string {
   if (only.length === 0) return ins;
   return `${ins} ${counted(only.length, "exit-only way")}, to ${listed(names(only), "and")}.`;
 }
+
+/**
+ * What a player can count on tells more about a merchant than the many versions of a ring of which one is there now and
+ * then. Fewer than three things are no reason to come.
+ */
+const isSteady = ({ sure }: { readonly sure: number }): boolean => sure >= 3;
 
 /** The kinds of the item pages in the plural, with those together that a player would look for together. */
 function wares(type: string): string {

@@ -31,6 +31,12 @@ export const sameWords: ReadonlyMap<string, string> = new Map([
   ["flying", "levitation"],
   ["flight", "levitation"],
   ["enchantments", "enchantment"],
+  ["levitate", "levitation"],
+  ["lvl", "level"],
+  ["blacksmith", "metalsmith"],
+  ["smith", "metalsmith"],
+  // The potion is one of health, and its recipe is one of healing.
+  ["health", "healing"],
 ]);
 
 /** Names that hold the word for a kind of weapon at their end. "Password" and "Pickaxe" are none. */
@@ -58,7 +64,7 @@ export const lists: readonly Listed[] = [
     name: "Race",
     href: "/character#race",
     kind: "Your character",
-    words: "races playable human elf dwarf beast lizard woman man female male gender sex",
+    words: "races playable human elf dwarf orc orcs beast lizard woman man female male gender sex",
   },
   {
     name: "Attributes",
@@ -86,7 +92,7 @@ export const lists: readonly Listed[] = [
   { name: "About", href: aboutPath, kind: "About this site", words: "contact mistake error bug report kofi donate support discord" }, // prettier-ignore
 ];
 /** What About says of the full game. */
-export const described: Listed = { name: "Version of the game", href: `${aboutPath}#game`, kind: "About this site", words: "version patch update build date current data full game" }; // prettier-ignore
+export const described: Listed = { name: "Version of the game", href: `${aboutPath}#game`, kind: "About this site", words: "version patch notes update updates changelog changes changed new build date current data full game" }; // prettier-ignore
 /** The quests that a reply or a death ends. The list of the Demo has none. */
 export const losable: Listed = { name: "Quests that you can lose", href: "/quests#lost", kind: "List of quests", words: "missable miss missed lose losing lost fail failed" }; // prettier-ignore
 /** What About says of the Demo and the full game, as long as the site is about the Demo. */
@@ -148,9 +154,23 @@ export const markWords: Readonly<Record<string, string>> = {
 /** For what a player uses to rest, which its description says. */
 export const restWords = "camp camping bedroll sleep rest wait";
 
+/**
+ * What can go wrong in a quest without giving anything away, so that a reader finds it by any of its words. The others
+ * wait until the reader names whom it is about.
+ */
+export const openProblems: ReadonlySet<string> = new Set([
+  "/quests/between-a-rock-and-a-hard-place#you-are-stuck-on-the-island-above-bisawa",
+]);
+
 /** The same as `pageWords` for what only the full game has. */
 export const fullWords: Readonly<Record<string, string>> = {
-  "/places/akaga": "harbor harbour port dock docks",
+  [`${rulesRoute}#inventory-numbers`]:
+    "tooltip inventory damage armor wrong different number numbers less lower",
+  "/quests/between-a-rock-and-a-hard-place": "start beginning beginner first leave road",
+  "/quests/between-a-rock-and-a-hard-place#you-are-stuck-on-the-island-above-bisawa":
+    "get down floating flying sky islands",
+  "/quests/between-a-rock-and-a-hard-place#yogek-is-dead": "hermit alchemist died",
+  "/places/akaga": "harbor harbour port",
   "/creatures/giant-creature": "tentacle tentacles octopus kraken",
   "/people/kiyasodan-osoga": "buy player house home housing",
 };
@@ -229,7 +249,7 @@ export const pageWords: Readonly<Record<string, string>> = {
     "guide walkthrough start unlock different ending endings crushing serene violent chaotic mysterious end",
   [`${guidePath}#hermit-dead`]: "hermit alchemist died start over",
   "/quests/a-lantern-for-the-sea": "jellyfish boat",
-  "/places/katsowa-coastal-cavern": "start beginning beginner tutorial first cave",
+  "/places/katsowa-coastal-cavern": "start starting beginning beginner tutorial first cave",
   "/items/potion-of-restore-health": "heal healing",
   "/items/blossom-of-serenity": "flower",
   "/items/vine-of-chaos": "purple corrupted lands",

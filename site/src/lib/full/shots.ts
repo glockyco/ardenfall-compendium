@@ -1,6 +1,7 @@
 import type { Facts } from "../../../../pipeline/src/publish/document.ts";
 import type { Scale, Share } from "../../../../pipeline/src/rules/scaling.ts";
 import type { Piece } from "./links.ts";
+import { and, span } from "./words.ts";
 
 /** A number of the tooltip, and what it follows. */
 export interface Strength {
@@ -33,6 +34,31 @@ export function strengthsOf(facts: Facts): Strength[] {
           [heavy, scale],
         ];
   return pairs.flatMap(([number, by]) => (number ? [{ number, scale: by }] : []));
+}
+type Shown = Pick<Facts, "attribute" | "damage" | "heavyAttackDamage" | "magicArmor" | "physicalArmor" | "scale" | "shot" | "skill">; // prettier-ignore
+/**
+ * What the game's inventory says of a weapon or a piece of armor, and why our numbers are others. Null where both show
+ * the same because nothing of a character counts.
+ */
+export function inInventory(versions: readonly Shown[]): string | null {
+  const shown = versions.filter(({ scale, damage, physicalArmor, magicArmor }) => scale !== null && (damage ?? physicalArmor ?? magicArmor)); // prettier-ignore
+  const [first] = shown;
+  if (!first) return null;
+  const between = (numberOf: (facts: Shown) => number | null): string | null => {
+    const numbers = shown.flatMap((facts) => numberOf(facts) || []);
+    return numbers.length === 0 ? null : span(Math.min(...numbers), Math.max(...numbers));
+  };
+  const damage = between((facts) => facts.damage);
+  const heavy = between(({ heavyAttackDamage }) => heavyAttackDamage);
+  const physical = between(({ physicalArmor }) => physicalArmor);
+  const magic = between(({ magicArmor }) => magicArmor);
+  const said = damage
+    ? [`${damage} damage${first.shot ? " without an arrow" : ""}`, heavy && `${heavy} for a heavy attack`] // prettier-ignore
+    : [physical && `${physical} physical armor`, magic && `${magic} magic armor`];
+  const { attribute, skill } = first;
+  const own = [attribute && `your ${attribute}`, skill && `your ${skill.name} skill`];
+  const listed = (words: readonly (string | null)[]) => and(words.filter((word) => word !== null));
+  return `In the game's inventory, every character sees the same numbers: ${listed(said)}. The numbers here follow ${listed(own)}, just like the ${damage ? "damage that you deal" : "armor that you have"} in a fight.`;
 }
 /** Both numbers together for one character, so that every list and table picks the same version of an item. */
 export const strengthFor = (strengths: readonly Strength[], shareFor: (scale: Scale) => Share) =>

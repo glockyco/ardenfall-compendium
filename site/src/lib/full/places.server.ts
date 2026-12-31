@@ -235,12 +235,12 @@ function rewardsOf(quest: string): Piece[][] {
 /** The quests that only lead here. They get no mark on the map, which means that a quest starts there. */
 function errandRows({ address, quests }: PlaceDocument): Draft[] {
   const starting = new Set(quests.map(({ quest }) => quest));
-  return questPartsAt(placeUrl(address), starting).map(({ name, href, look, pieces }) => ({
+  return questPartsAt(placeUrl(address), starting).map(({ name, href, look, lines }) => ({
     kind: "quests",
     name,
     href,
     ...(look ? { look } : {}),
-    lines: [pieces],
+    lines,
     spots: [],
   }));
 }

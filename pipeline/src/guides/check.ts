@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type {
   AchievementsDocument,
   EnchantmentDocument,
+  GuidePart,
   GuideText,
   LoreDocument,
   QuestDocument,
@@ -141,6 +142,10 @@ export function checkTexts(
           `${file}: the export says "${result}", and no \`page:\` of the text rests on it`,
         );
   }
+  const got = new Set([...guides.values()].flatMap(({ steps }) => steps.flatMap(getsIn)));
+  for (const { name, address, obtainable, versions } of site.items.documents)
+    if (obtainable && versions.some(({ facts }) => facts.questItem) && !got.has(address))
+      problems.push(`no step of a quest says \`gets: ${address}\`, so the page of ${name} can't show where to get it`); // prettier-ignore
   problems.push(...site.items.context.world.moments.wording.problems());
   const { snapshot, rows } = site.items.context.loaded;
   const known = {
@@ -183,6 +188,12 @@ export function checkTexts(
     spoken,
   };
 }
+
+/** The items that a player gets in a step or in a part of it. */
+const getsIn = ({ gets, parts, folds }: GuidePart): string[] => [
+  ...gets,
+  ...[...parts, ...folds].flatMap(getsIn),
+];
 
 /** The endings of a text say how the quest itself ends, and the site names the achievement. */
 const ELSEWHERE = /^(?:The quest (?:fails|goes on|ends)|You get a Steam achievement)\.$/;
