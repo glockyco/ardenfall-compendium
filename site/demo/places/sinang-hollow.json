@@ -68,11 +68,11 @@
           "quests": [],
           "people": [],
           "kind": "later",
-          "text": "Moves here after you talk to him on the beach where you start.",
+          "text": "Moves here once you have talked to him on the beach where you start.",
           "short": "After you talk to him",
           "moment": {
             "relation": "after",
-            "clause": "you talk to him on the beach where you start",
+            "clause": "you have talked to him on the beach where you start",
             "secret": null
           },
           "during": null
@@ -385,11 +385,11 @@
           "quests": [],
           "people": [],
           "kind": "later",
-          "text": "Moves here after you talk to him on the beach where you start.",
+          "text": "Moves here once you have talked to him on the beach where you start.",
           "short": "After you talk to him",
           "moment": {
             "relation": "after",
-            "clause": "you talk to him on the beach where you start",
+            "clause": "you have talked to him on the beach where you start",
             "secret": null
           },
           "during": null
@@ -698,7 +698,7 @@
           ],
           "people": [],
           "kind": "quest",
-          "text": "During the quest \"Between a rock and a hard place\".",
+          "text": "Only during the quest \"Between a rock and a hard place\".",
           "short": "Quest: Between a rock and a hard place",
           "moment": null,
           "during": "Between a rock and a hard place"
@@ -1327,11 +1327,11 @@
           "quests": [],
           "people": [],
           "kind": "locked",
-          "text": "Locked. Opens with a lockpick (Very Easy).",
-          "short": "Lockpick: Very Easy",
+          "text": "Locked (Very Easy).",
+          "short": "Locked (Very Easy)",
           "of": "itself",
-          "where": "Locked",
-          "opens": "Opens with a lockpick (Very Easy).",
+          "where": "Locked (Very Easy)",
+          "opens": "You need a lockpick (Very Easy).",
           "isOpenable": true,
           "level": "Very Easy",
           "isByHours": false,

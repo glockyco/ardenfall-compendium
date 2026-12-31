@@ -10,7 +10,7 @@
     "tint": "#77cbe0ff"
   },
   "easiest": {
-    "text": "It grows in 2 spots in Katsowa Coastal Cavern. Dive down to it.",
+    "text": "It grows in 2 places in the Katsowa Coastal Cavern. Dive down to it.",
     "version": null,
     "kind": "plant",
     "page": null,
@@ -143,18 +143,18 @@
           "price": null,
           "conditions": [
             {
-              "kind": "regrows",
-              "text": "Picked plants grow back after 1 day.",
-              "short": "Back after 1 day",
+              "kind": "way",
+              "text": "Dive down to it.",
+              "short": "Dive down to it",
               "items": [],
               "factions": [],
               "quests": [],
               "people": []
             },
             {
-              "kind": "way",
-              "text": "Dive down to it.",
-              "short": "Dive down to it",
+              "kind": "regrows",
+              "text": "Picked plants grow back after 1 day.",
+              "short": "Back after 1 day",
               "items": [],
               "factions": [],
               "quests": [],

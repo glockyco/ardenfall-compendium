@@ -112,8 +112,8 @@
               "isWorn": true,
               "who": "Hiamo",
               "kind": "kill",
-              "text": "Hiamo wears it. Kill her and take it from her body.",
-              "also": "You can also kill her and take it from her body.",
+              "text": "Hiamo wears them. Kill her and take them from her body.",
+              "also": "You can also kill her and take them from her body.",
               "short": "Kill them"
             },
             {
@@ -170,8 +170,8 @@
               "isWorn": true,
               "who": "Iago the Old",
               "kind": "kill",
-              "text": "Iago the Old wears it. Kill him and take it from his body.",
-              "also": "You can also kill him and take it from his body.",
+              "text": "Iago the Old wears them. Kill him and take them from his body.",
+              "also": "You can also kill him and take them from his body.",
               "short": "Kill them"
             },
             {
@@ -228,8 +228,8 @@
               "isWorn": true,
               "who": "Delver Nisa",
               "kind": "kill",
-              "text": "Delver Nisa wears it. Kill her and take it from her body.",
-              "also": "You can also kill her and take it from her body.",
+              "text": "Delver Nisa wears them. Kill her and take them from her body.",
+              "also": "You can also kill her and take them from her body.",
               "short": "Kill them"
             },
             {
@@ -286,8 +286,8 @@
               "isWorn": true,
               "who": "Chasa",
               "kind": "kill",
-              "text": "Chasa wears it. Kill her and take it from her body.",
-              "also": "You can also kill her and take it from her body.",
+              "text": "Chasa wears them. Kill her and take them from her body.",
+              "also": "You can also kill her and take them from her body.",
               "short": "Kill them"
             },
             {

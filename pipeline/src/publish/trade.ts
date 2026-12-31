@@ -265,7 +265,7 @@ export function pricesOf(
         talk: null,
       }));
     const ways = world.moments.beforeTalk(only.story.graph, only.nodeId, only.action);
-    const before = until(ways, nameOf);
+    const before = until(ways, nameOf, world.moments.wording);
     if (before === null)
       return changes.map((change) => ({
         change,

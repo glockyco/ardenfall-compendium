@@ -12,7 +12,7 @@
   const done = useDone();
 </script>
 
-<label class:waiting={!done.isReady} class:named={isNamed} title="This browser remembers it">
+<label class:waiting={!done.isReady} class:named={isNamed} title="Saved in this browser">
   <input
     type="checkbox"
     checked={done.has(quest)}

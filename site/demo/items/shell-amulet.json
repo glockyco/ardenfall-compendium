@@ -10,7 +10,7 @@
     "tint": "#e9a46fff"
   },
   "easiest": {
-    "text": "You can find it in Bubbledew Cavern.",
+    "text": "You can find it in the Bubbledew Cavern.",
     "version": null,
     "kind": "lying",
     "page": null,
@@ -137,7 +137,7 @@
           "conditions": [
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
+              "text": "Owned by someone, so taking it is stealing.",
               "short": "Theft",
               "items": [],
               "factions": [],
@@ -190,11 +190,11 @@
               "quests": [],
               "people": [],
               "kind": "later",
-              "text": "Moves here after you talk to him on the beach where you start.",
+              "text": "Moves here once you have talked to him on the beach where you start.",
               "short": "After you talk to him",
               "moment": {
                 "relation": "after",
-                "clause": "you talk to him on the beach where you start",
+                "clause": "you have talked to him on the beach where you start",
                 "secret": null
               },
               "during": null
@@ -401,11 +401,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Locked. Opens with a lockpick (Very Easy).",
-              "short": "Lockpick: Very Easy",
+              "text": "Locked (Very Easy).",
+              "short": "Locked (Very Easy)",
               "of": "itself",
-              "where": "Locked",
-              "opens": "Opens with a lockpick (Very Easy).",
+              "where": "Locked (Very Easy)",
+              "opens": "You need a lockpick (Very Easy).",
               "isOpenable": true,
               "level": "Very Easy",
               "isByHours": false,
@@ -469,10 +469,10 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You need the Food Store Key or a lockpick (Very Easy).",
+              "text": "Behind a locked door (Very Easy). The Food Store Key opens it too.",
               "short": "Behind a locked door (Very Easy)",
               "of": "door",
-              "where": "Behind a locked door",
+              "where": "Behind a locked door (Very Easy)",
               "opens": "You need the Food Store Key or a lockpick (Very Easy).",
               "isOpenable": true,
               "level": "Very Easy",

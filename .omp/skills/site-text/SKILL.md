@@ -32,7 +32,10 @@ Say each sentence aloud as if to someone who plays beside you. If you wouldn't s
 | A grand frame                          | However much you wear, at least 25% of the damage always gets through.                | You always take at least 25% of the damage, no matter how much armor you wear. |
 | A label says the logic                 | Rules out, Comes after, Starts with                                                   | What a player can do or get: Locks you out of, Unlocked by, Quest giver.       |
 | A statistic                            | In stock on 12% of days                                                               | 12% chance to be in stock                                                      |
-| What isn't comes first                 | Not there until you've done "Light the Lamp".                                         | Appears after you complete "Light the Lamp".                                   |
+| What isn't comes first                 | Not there until you've done "Light the Lamp".                                         | Appears once you have lit the lamp.                                            |
+| A name fills a gap in a sentence       | Show Near the start of the game on the map                                            | Map: near the start of the game                                                |
+| Words point at what comes later        | 5% chance in all of them together                                                     | 5% chance to find one here                                                     |
+| The journal's words for a step         | once you complete "Talk to Renhai to begin the festivities"                           | once the festival has started                                                  |
 | Half a sentence as a fact              | Light Armor 15 with less, it gives half the armor                                     | Light Armor 15. Below that, it gives half its armor.                           |
 | Several words for one thing            | Needs skill, Skill, No requirement, No skill needed                                   | One label and one value everywhere: Needs, No skill.                           |
 | A sentence announces the next one      | The book tells of two fogs. The fog of the battle cleared. One morning, it came back. | The fog cleared after the battle, but one morning it came back.                |
@@ -64,8 +67,13 @@ Call a thing what the game shows on the screen, or else what most players say. W
 - Reputation is with a faction. You steal what is lying around and pickpocket a person.
 - You say a reply and get an answer. You complete a quest.
 - A dungeon is an interior with a fight. Any other is an interior.
-- The site is "fan-made", never "unofficial".
-- The game is by Spellcast Studios, or "the developers". "The studio" leaves readers wondering which one.
+- Things are at places, never at "spots". `atPlace` gives a place its article and its "in", "at" or "on".
+- A lock is "Locked (Hard)", and a second sentence says what else opens it: "The Mill Key opens it too."
+- "Stealing" is taking, and opening the lock of someone is "a crime". Only the red tag says "Theft".
+- "Midnight" is never "0:00". Someone who stays in one place needs no hours.
+- A person "likes you", and a faction has a "reputation". People "give you" something, and quests have a "reward".
+- A half is "half" and not "50%".
+- The site is "fan-made", never "unofficial". Those who make the game are "Spellcast Studios" or "the developers", never "the studio".
 
 Numbers from 1,000 take a comma, and a count stands behind the name, as in "Lockpick (5)". Rows say "+25%", "12 s" and "3 m", and sentences "for 12 seconds". Chances are whole percentages: "under 1%" in a row and "less than a 1% chance" in a sentence. Numbers about the full game come from the studio's press kit.
 
@@ -86,6 +94,6 @@ Each sentence can be right and the page still wrong. Read it from top to bottom 
 
 Whoever wrote a sentence no longer notices that it sounds generated. So every new or changed text gets a second reader before it is merged, also a label, a button, a description for search engines and a sentence that is filled in on many pages.
 
-1. Take the finished text from the built pages, as a player sees it, with every kind of value filled in. A sentence that reads well with one name can fail with the next.
+1. Take the finished text from the built pages, as a player sees it, with every kind of value filled in. A sentence that reads well with one name can fail with the next. `bun run --cwd site patterns <build> <earlier build>` prints each sentence pattern that the earlier build didn't have, with its number of pages and an example.
 2. Give it to a fresh agent as a strict copy editor. It gets the text, its page and this skill, but not the reasons for the change.
-3. Rewrite whatever it stumbles over. When a pattern comes up that this skill doesn't name, add it here, and let the check of the built pages find it if a script can.
+3. Rewrite whatever it stumbles over. When a pattern comes up that this skill doesn't name, add it here, and let the check of the built pages ([`sense.ts`](../../../site/scripts/sense.ts)) find it if a script can.

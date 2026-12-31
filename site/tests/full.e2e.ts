@@ -69,7 +69,7 @@ mapTest(
     await page.goto("/items/gander-axe");
     const map = page.getByRole("region", { name: "Map" });
     await map.getByRole("button", { name: "Zoom in" }).waitFor();
-    const mark = page.getByRole("button", { name: "Show Quaggy End on the map" });
+    const mark = page.getByRole("button", { name: "Map: Quaggy End" });
     // The only mark lies in the middle of the map, a bit left of the buttons.
     const frame = map.locator(".live");
     await frame.scrollIntoViewIfNeeded();
@@ -425,7 +425,7 @@ test("a search with many results offers all of them, and the arrows go through t
 test("a region shows its places beside the map", async ({ page }) => {
   await page.goto("/places/invented-fens");
   const places = part(page, "Places");
-  const show = places.getByRole("button", { name: "Show Zorbleton on the map" });
+  const show = places.getByRole("button", { name: "Map: Zorbleton" });
   await show.click();
   await expect(show).toHaveAttribute("aria-pressed", "true");
   await places.getByRole("link", { name: "Zorbleton" }).click();
@@ -448,8 +448,7 @@ mapTest("a phone reaches the map from every part of a long page", async ({ page 
 });
 
 const overPage = (page: Page) => page.getByRole("dialog");
-const firstMark = (page: Page) =>
-  page.getByRole("button", { name: /^Show .* on the map$/ }).first();
+const firstMark = (page: Page) => page.getByRole("button", { name: /^Map: / }).first();
 mapTest("a phone opens the map over a page, and leaves it at the row", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 640 });
   await page.goto(potion);

@@ -225,7 +225,7 @@
   {#if guide.when.length > 0}
     <p>
       {guide.when.join(" ")}
-      {#if ready && isTold}Choose an ending to see only its steps.{/if}
+      {#if ready && isTold}Select an ending to see only its steps.{/if}
     </p>
   {/if}
   {#if data.awards}<p id="achievements"><Pieces pieces={data.awards} /></p>{/if}

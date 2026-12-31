@@ -1,5 +1,6 @@
 <script lang="ts">
   import { mapTie } from "./maptie.svelte.ts";
+  import { spotName } from "./words.ts";
 
   interface Props {
     /** The id of the row that it shows. */
@@ -15,7 +16,7 @@
    */
   const { id, name, pin }: Props = $props();
   const tie = mapTie();
-  const label = $derived(`Show ${pin ?? name} on the map`);
+  const label = $derived(pin ? `Show ${pin} on the map` : `Map: ${spotName(name ?? "")}`);
 </script>
 
 {#snippet sign()}

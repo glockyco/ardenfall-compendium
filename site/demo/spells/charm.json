@@ -106,11 +106,11 @@
             "quests": [],
             "people": [],
             "kind": "later",
-            "text": "Moves here after you talk to him on the beach where you start.",
+            "text": "Moves here once you have talked to him on the beach where you start.",
             "short": "After you talk to him",
             "moment": {
               "relation": "after",
-              "clause": "you talk to him on the beach where you start",
+              "clause": "you have talked to him on the beach where you start",
               "secret": null
             },
             "during": null
@@ -119,7 +119,7 @@
         "recipe": null
       },
       "way": {
-        "text": "Gekki sells it for 62 Diyuul in Sinang Hollow after you talk to him on the beach where you start, with a 70% chance to be in stock.",
+        "text": "Gekki sells it for 62 Diyuul in Sinang Hollow once you have talked to him on the beach where you start, with a 70% chance to be in stock.",
         "version": null,
         "kind": "shop",
         "page": {
@@ -147,11 +147,11 @@
           "quests": [],
           "people": [],
           "kind": "later",
-          "text": "Moves here after you talk to him on the beach where you start.",
+          "text": "Moves here once you have talked to him on the beach where you start.",
           "short": "After you talk to him",
           "moment": {
             "relation": "after",
-            "clause": "you talk to him on the beach where you start",
+            "clause": "you have talked to him on the beach where you start",
             "secret": null
           },
           "during": null

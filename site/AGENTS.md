@@ -36,7 +36,7 @@ Read the skill for your task first:
 
 ## Tests
 
-- A check that needs no browser goes into [`built.test.ts`](tests/built.test.ts), or into [`sense.ts`](scripts/sense.ts) when the text of one page shows the fault.
+- A check that needs no browser goes into [`built.test.ts`](tests/built.test.ts), or into [`sense.ts`](scripts/sense.ts) when the text of one page shows the fault. Before a release and after a new export, read what [`patterns.ts`](scripts/patterns.ts) prints, because no check knows whether a sentence is worth reading.
 - Wait in a browser test for a state, not for a time or a quiet network. A test that moves a map takes `mapTest`.
 - Mark a test `everywhere` only for a fault that would break the site in Firefox or WebKit. Run those while the display is awake, because macOS misplaces WebKit's clicks when it sleeps.
 - [`drawn.ts`](tests/drawn.ts) judges the pixels of a map, because Firefox has painted right positions in the wrong place.

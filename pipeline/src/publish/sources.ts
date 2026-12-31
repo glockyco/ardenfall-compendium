@@ -1,3 +1,4 @@
+import { since } from "./since.ts";
 import type {
   CountedRef,
   Position,
@@ -19,7 +20,6 @@ import {
   lockConditions,
   momentCondition,
   offerConditions,
-  since,
   sinceTalk,
   until,
   wayForItself,
@@ -44,6 +44,8 @@ import { grouped } from "./numbers.ts";
 import { merchantsOf } from "./merchants.ts";
 import { type Step, type Story, stepsOf } from "./stories.ts";
 import { eitherOf } from "./asks.ts";
+import { isSeveralThings } from "./plural.ts";
+import { theOwn } from "./roles.ts";
 import { takeCondition, type Taking } from "./taking.ts";
 import { counted, listed, withArticle } from "./text.ts";
 import type { World } from "./world.ts";
@@ -119,7 +121,7 @@ class Finder {
 
   sources(): Map<string, Source[]> {
     return new Map(
-      [...this.#finds].map(([id, finds]) => [id, rowsOf(finds, this.context)] as const),
+      [...this.#finds].map(([id, finds]) => [id, rowsOf(id, finds, this.context)] as const),
     );
   }
 
@@ -510,7 +512,8 @@ class Finder {
         }
         const items = teachers.flatMap(({ id }) => this.context.link(id) ?? []);
         const names = items.map(({ name }) => name);
-        const how = names.length === 0 ? "in a conversation" : `from ${listed(names, "or")}`;
+        const how =
+          names.length === 0 ? "in a conversation" : `from ${listed(names.map(theOwn), "or")}`;
         conditions.push({
           kind: "learn",
           how: recipe.knownAtStart ? null : how,
@@ -573,7 +576,11 @@ class Finder {
       switching.flatMap(({ speakers }) => (speakers ?? []).flatMap(({ name }) => name ?? [])),
     );
     const deeds = switching.map(({ story: { graph }, nodeId, action }) =>
-      until(world.moments.beforeTalk(graph, nodeId, action), (quest) => world.questName(quest)),
+      until(
+        world.moments.beforeTalk(graph, nodeId, action),
+        (quest) => world.questName(quest),
+        world.moments.wording,
+      ),
     );
     // One conversation that asks for nothing is enough.
     const before = deeds.includes(null) ? null : deeds[0];
@@ -588,7 +595,7 @@ class Finder {
             before == null
               ? `after a conversation${partner}`
               : who === ""
-                ? since(before)
+                ? since(before.text, before.secret)
                 : sinceTalk(before, who),
           secret: before?.secret ?? null,
         },
@@ -651,9 +658,16 @@ const rewardFor = (when: RewardCondition["when"]): RewardCondition => ({
 
 /** One row for equal finds in one place, the easiest first. */
 function rowsOf(
+  itemId: string,
   finds: readonly Found[],
-  { world, cast }: Pick<SourceContext, "world" | "cast">,
+  { world, cast, link, loaded }: Pick<SourceContext, "world" | "cast" | "link" | "loaded">,
 ): Source[] {
+  const item = {
+    isPlural: isSeveralThings(link(itemId)?.name ?? "", ""),
+    isWeapon: /^(?:Melee|Bow|Arrow|Throwing|StaveSpell)ItemData$/.test(
+      loaded.rows.item.get(itemId)?.gameClass ?? "",
+    ),
+  };
   const groups = new Map<string, { place: Place | null; finds: Found[] }>();
   for (const find of finds) {
     const place = find.position === null ? null : world.place(find.position);
@@ -679,12 +693,18 @@ function rowsOf(
     else group.finds.push(find);
   }
   return byEffort(
-    mergeWays([...groups.values()].map(({ place, finds: equal }) => row(place, equal, world, cast))), // prettier-ignore
+    mergeWays([...groups.values()].map(({ place, finds: equal }) => row(place, equal, world, cast, item))), // prettier-ignore
     world,
   );
 }
 
-function row(place: Place | null, finds: readonly Found[], world: World, cast: Cast): Source {
+function row(
+  place: Place | null,
+  finds: readonly Found[],
+  world: World,
+  cast: Cast,
+  item: Parameters<typeof takeCondition>[3],
+): Source {
   const [first] = finds;
   if (first === undefined) throw new Error("A source needs a find.");
   const spots = new Map<string, Spot>();
@@ -694,6 +714,7 @@ function row(place: Place | null, finds: readonly Found[], world: World, cast: C
     spots.set(JSON.stringify(spot), spot);
   }
   const page = first.page ?? null;
+  const shared = sharedConditions(finds.map(({ conditions }) => conditions));
   const count = first.position === null ? 1 : finds.reduce((sum, one) => sum + (one.count ?? 1), 0);
   const { taking, from } = first;
   const owner =
@@ -720,9 +741,13 @@ function row(place: Place | null, finds: readonly Found[], world: World, cast: C
     ),
     price: first.price ?? null,
     conditions: [
+      // Its own lock stands beside its name, before the doors on the way.
+      ...shared.filter(({ kind: what }) => what === "locked"),
       ...first.doors,
-      ...(taking ? [takeCondition(taking, owner, from && cast.called(from, page))] : []),
-      ...sharedConditions(finds.map(({ conditions }) => conditions)),
+      ...(taking ? [takeCondition(taking, owner, from && cast.called(from, page), item)] : []),
+      ...shared.filter(({ kind: what }) => !/^(?:locked|respawn|regrows)$/.test(what)),
+      // How it comes back stands after what brings it at all.
+      ...shared.filter(({ kind: what }) => /^(?:respawn|regrows)$/.test(what)),
     ],
     recipe: first.recipe ?? null,
   };

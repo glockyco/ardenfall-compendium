@@ -118,7 +118,7 @@
         bind:this={container}
         tabindex="0"
         role="group"
-        aria-label="Movable map. The arrow keys move it, plus and minus zoom."
+        aria-label="Map. Move it with the arrow keys, and zoom with plus and minus."
       ></div>
       {@render children?.()}
       <noscript>

@@ -2,7 +2,7 @@
   import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
   import type { PageData } from "../../routes/(full)/spells/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { character, described, titled } from "#lib/build.ts";
+  import { character, game, titled } from "#lib/build.ts";
   import Banner from "./Banner.svelte";
   import CastClip from "./CastClip.svelte";
   import {
@@ -151,9 +151,7 @@
 
 <Head
   title={titled(data.name)}
-  description={described(
-    `${data.name} (${data.skill ?? "Spell"}). ${textOf(data.openings[0]!.pieces)}`,
-  )}
+  description="{data.name} ({data.skill ?? 'Spell'}) in {game}. {textOf(data.openings[0]!.pieces)}"
   path="/spells/{data.address}"
 />
 

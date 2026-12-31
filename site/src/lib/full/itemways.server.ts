@@ -19,7 +19,15 @@ import { type Joint, together } from "./oneplace.ts";
 import { items, people } from "./documents.server.ts";
 import { pocketOf } from "./thefts.server.ts";
 import { eachValueOf, giver, holdersOf, isCostly, isKilling, isSomeone, isSteady, isTaking, isTheft, isTimed, isUnconfirmed, odds, placeKey, range, secretIn, shareOf, TOGETHER, togetherOf, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
-import { and, capitalized, isPlaceName, several, splitPlace, spotName } from "./words.ts";
+import {
+  beforePlace,
+  and,
+  capitalized,
+  placesInText,
+  several,
+  splitPlace,
+  spotName,
+} from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
 /** So many ways stand open without a choice between them. */
@@ -138,20 +146,19 @@ function howOfAll(ways: readonly Way[], item: string): string | null {
   return amounts.size === 1 ? `Each of them drops ${[...amounts][0]}.` : null;
 }
 
-/** `Westford, Eastford and 21 more places`, with a link to each named one. Inside a sentence, it starts with `in`. */
+/** `In Westford, north and west of Eastford and in 21 more places`, with a link to each named one. One alone is only its name. */
 function placesOf(sources: readonly Source[], isStart = true): Piece[] {
   const places = [...new Map(sources.flatMap(({ place }) => (place ? [[place.name, place] as const] : []))).values()]; // prettier-ignore
-  const nearest = places.length <= EACH ? places : places.slice(0, 2);
-  // "North of Westford and Westford" would read like a slip.
-  const named = nearest.toSorted((a, b) => Number(isPlaceName(b.name)) - Number(isPlaceName(a.name))); // prettier-ignore
-  const rest = places.length - named.length;
-  return named.flatMap(({ name, address }, at) => {
+  const [only, ...others] = places;
+  if (only && others.length === 0 && isStart) return [{ text: only.name, href: placePath(only) }];
+  const named = placesInText(places.length <= EACH ? places : places.slice(0, 2));
+  const rest = places.length - named.reduce((sum, { count }) => sum + count, 0);
+  return named.flatMap(({ before, name, place }, at): Piece[] => {
     const isLast = at === named.length - 1 && rest === 0;
-    const between = at === 0 ? "" : isLast ? " and " : ", ";
-    const text = isStart && at === 0 ? name : spotName(name);
-    const before = at === 0 && !isStart ? splitPlace(name)[0] : between;
-    return [...(before ? [{ text: before }] : []), { text, href: placePath({ name, address }) }];
-  }).concat(rest > 0 ? [{ text: ` and ${rest} more places` }] : []); // prettier-ignore
+    const between = beforePlace(named.map((one) => one.name), at, isLast);
+    const [lead, text] = isStart && at === 0 ? (before ? [capitalized(before), name] : ["", capitalized(name)]) : [`${between}${before}`, name]; // prettier-ignore
+    return [...(lead ? [{ text: lead }] : []), { text, href: placePath(place) }];
+  }).concat(rest > 0 ? [{ text: ` and in ${rest} more places` }] : []); // prettier-ignore
 }
 
 /** Containers of one name as one, since `Chest (2) and Chest` says less than `Chest (3)`. */
@@ -259,7 +266,10 @@ function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): 
     joined([
       [
         ...placesOf([way[at]!]),
-        ...(values.size > 1 && each
+        // The chance of a day says the same number.
+        ...(values.size > 1 &&
+        each &&
+        !way[at]!.conditions.some((one) => one.kind === "appears" && one.share === each)
           ? [{ text: ", " }, { text: each, ...(asks ? { asks } : {}) }, { text: ` ${unit}.` }]
           : [{ text: "." }]),
       ],
@@ -315,21 +325,13 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
   const height = best.conditions.find(({ kind }) => kind === "away");
   const what = holdersOf(holdersAt(open.find((source) => placeKey(source) === placeKey(best))!, sources)); // prettier-ignore
   const alike = places.filter((source) => told(source) === value).length - 1;
-  const less = places.length - 1 - alike;
   // One place stands for all with its chance.
   const where =
     places.length === 1
       ? capitalized(what)
-      : `Best place${isBetterStolen ? " without stealing" : ""}: ${what}`;
+      : `The best of them${isBetterStolen ? " without stealing" : ""}: ${what}`;
   const counted = (count: number) => `${count} other place${count === 1 ? " is" : "s are"}`;
-  const after = [
-    ".",
-    ...(alike > 0
-      ? [` ${counted(alike)} just as good${less > 0 ? `, and ${less} ${less === 1 ? "is" : "are"} worse` : ""}.`]
-      : less > 0
-        ? [` ${counted(less)} worse.`]
-        : []),
-  ].join(""); // prettier-ignore
+  const after = alike > 0 ? `. ${counted(alike)} just as good.` : ".";
   return {
     id,
     name: capitalized(names),

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { placeInText } from "./words.ts";
   import { onMount, type Snippet } from "svelte";
   import { filtered, type Card, type CastData, type Shelf } from "./castlist.ts";
   import Cards from "./Cards.svelte";
@@ -141,7 +142,7 @@
             <option value="">Any</option>
             {#each regions as { address, name, places } (address)}
               <optgroup label={name}>
-                <option value={address}>All of {name}</option>
+                <option value={address}>All of {placeInText(name)}</option>
                 {#each places as each (each.address)}
                   <option value={each.address}>{each.name}</option>
                 {/each}

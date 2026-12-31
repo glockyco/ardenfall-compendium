@@ -1,5 +1,6 @@
 <script lang="ts">
   import KindIcon from "./KindIcon.svelte";
+  import { clock } from "./words.ts";
   import { mapTie } from "./maptie.svelte.ts";
   import type { Hour } from "./rows.ts";
 
@@ -13,10 +14,6 @@
   /** The day as a line below a map: each part is as long as its hours and shows its place on the map. */
   const { hours, chosen, onShow }: Props = $props();
   const tie = mapTie();
-  const clock = (hour: number) => `${hour % 24}:00`;
-  /** Whoever speaks to their computer says the hour that they see, also when the time begins with "Midnight". */
-  const timeOf = ({ value, from }: Hour) =>
-    value.startsWith(clock(from)) ? value : `${clock(from)}, ${value}`;
 </script>
 
 {#snippet part({ kind, from }: Hour)}
@@ -28,7 +25,7 @@
   role="group"
   aria-label="Hours of the day"
   style:grid-template-columns={hours
-    .map(({ from, to }) => `minmax(2.75rem, ${to - from}fr)`)
+    .map(({ from, to }) => `minmax(${from % 24 === 0 ? 4 : 2.75}rem, ${to - from}fr)`)
     .join(" ")}
   style:--start={(hours[0]!.from - 6) / 24}
 >
@@ -41,7 +38,7 @@
         class:pointed={tie?.isPointed([id])}
         {@attach tie?.on([id])}
         aria-pressed={id === chosen}
-        aria-label="{timeOf(hour)}: {name}. Show on the map"
+        aria-label="{hour.value}: {name}. Show on the map"
         title={name}
         onclick={() => onShow(id)}
       >

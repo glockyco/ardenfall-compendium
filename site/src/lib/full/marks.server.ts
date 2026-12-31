@@ -73,7 +73,7 @@ import {
   valueOf,
   wares,
 } from "./sources.ts";
-import { and, lower, spotName } from "./words.ts";
+import { and, lower, placeInText, spotName } from "./words.ts";
 
 /** Where something stands on one of the maps. */
 type Placed = Pick<MarkRow, "spots" | "ranges">;
@@ -391,7 +391,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
       name: first!.who,
       where: first!.from.name,
       lines: [
-        `Takes you to ${and(rides.map(({ to }) => to.name))}.`,
+        `Takes you to ${and(rides.map(({ to }) => placeInText(to.name)))}.`,
         ...first!.conditions.map(({ text }) => text),
       ],
       at: [first!.spot],

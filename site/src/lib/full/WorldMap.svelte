@@ -981,7 +981,7 @@
         type="button"
         class="lister"
         bind:this={lister}
-        aria-label="List of the marks in view"
+        aria-label="List what the map shows"
         aria-pressed={listing}
         onclick={() => {
           newWish();

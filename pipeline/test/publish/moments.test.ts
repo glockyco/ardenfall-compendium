@@ -1,3 +1,4 @@
+import { Wording } from "../../src/publish/wording.ts";
 import { describe, expect, test } from "bun:test";
 import type { Check, Snapshot } from "../../../contract/generated/snapshot.ts";
 import { until } from "../../src/publish/conditions.ts";
@@ -14,12 +15,14 @@ const happens = { kind: "questEvent" as const, questPart: { ...part("lamp"), eve
 const momentOf = (asked: Check, members: Partial<Snapshot>): string | null =>
   wordsOf(asked, members)?.text ?? null;
 function wordsOf(asked: Check, members: Partial<Snapshot>) {
+  const wording = new Wording(new Map());
   const moments = new Moments(
     indexSnapshot(snapshotOf({ ...WORLD, ...members })),
     (id) => (id === "chat" ? ["Old Wick"] : null),
     ({ x }) => (x < 100 ? "Westford" : "North of Eastford"),
+    wording,
   );
-  return until(moments.before(asked), (one) => one?.name ?? null);
+  return until(moments.before(asked), (one) => one?.name ?? null, wording);
 }
 const lamp = (
   nodes: Parameters<typeof talk>[1],
@@ -85,7 +88,7 @@ describe("what a player does before something changes", () => {
     const edges = [{ from: 1, to: 2, port: null }];
     const rules = lamp([{ actions: [fills] }, { actions: [light] }], edges, true);
     expect(wordsOf(isLit, { quests: [rules] })).toMatchObject({
-      text: 'one of the choices in the quest "Light the Lamp"',
+      text: 'a choice in the quest "Light the Lamp"',
       secret: 'you complete "Fill the lamp with oil"',
     });
   });
@@ -117,7 +120,7 @@ describe("what a player does before something changes", () => {
         { quest: { kind: "quest", id: "lamp" } },
       );
     expect(wordsOf(isLit, { quests: [rules], dialogues: [chat(false)] })).toMatchObject({
-      text: 'one of the choices in the quest "Light the Lamp"',
+      text: 'a choice in the quest "Light the Lamp"',
       secret: 'you tell Old Wick "Here is a match."',
     });
     // When every reply leads there, the reply doesn't matter.
@@ -166,7 +169,7 @@ describe("what a player does before something changes", () => {
     );
     const rules = lamp([{ trigger: check(happens), actions: [light] }]);
     expect(wordsOf(isLit, { quests: [rules], dialogues: [chat] })).toMatchObject({
-      text: 'one of the choices in the quest "Light the Lamp"',
+      text: 'a choice in the quest "Light the Lamp"',
       secret: 'you choose "Untie" when talking to Old Wick',
     });
   });

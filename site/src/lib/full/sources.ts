@@ -1,3 +1,4 @@
+import { sinceMoment } from "../../../../pipeline/src/publish/since.ts";
 import type {
   Condition,
   ItemDocument,
@@ -14,6 +15,7 @@ import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { whoseBody } from "../../../../pipeline/src/publish/nameless.ts";
 import { needWords } from "../../../../pipeline/src/publish/need-words.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
+import { theOwn } from "../../../../pipeline/src/publish/roles.ts";
 import { withArticle } from "../../../../pipeline/src/publish/text.ts";
 import { and, atPlace, capitalized, isPlain, lower, one, several, span } from "./words.ts";
 
@@ -56,10 +58,10 @@ export const isTaking = (one: Condition): one is TakeCondition =>
 /** Whether something is there or on offer only from some point of the game on, or only during a quest. */
 export const isTimed = (one: Condition): one is MomentCondition =>
   one.kind === "later" || one.kind === "quest";
-/** What has to have happened, if a condition says so in this way. */
-export const clauseOf = (condition: Condition, relation: Moment["relation"]): string | undefined =>
+/** Since when, such as `once you have lit the lamp`, if a condition says so in this way. */
+export const sinceIn = (condition: Condition, relation: Moment["relation"]): string | undefined =>
   isTimed(condition) && condition.moment?.relation === relation
-    ? (condition.moment.clause ?? undefined)
+    ? (sinceMoment(condition.moment) ?? undefined)
     : undefined;
 /** What a condition keeps to itself, because it would give a quest away. */
 export const secretIn = (condition: Condition): string | null =>
@@ -158,7 +160,8 @@ export const shareOf = ({ chance }: Pick<Source, "chance">) =>
 /** "4%" for equal containers, or "25% to 50%" from the worst to the best. */
 function each({ from, to }: Range): string {
   const [worst, best] = [odds(from), odds(to)];
-  return worst === best ? best : `${worst} to ${best}`;
+  if (worst === best) return best;
+  return from < LEAST ? `at most ${best}` : `${worst} to ${best}`;
 }
 
 /**
@@ -199,7 +202,7 @@ export const chanceOf = (share: string) =>
     : `${/^(?:8|11%|18%|over)/.test(share) ? "an" : "a"} ${share} chance`;
 /** What all of them give together, for a row that has the chance of one. `where` can leave out some, such as a theft. */
 export const togetherOf = (share: number, where = "") =>
-  `${share < LEAST ? "Less than a 1%" : capitalized(odds(share))} ${TOGETHER}${where}.`;
+  `${share < LEAST ? "Less than a 1%" : capitalized(odds(share))} chance to find at least one there${where}.`;
 
 /** The value of a row and what the reader has to know to read it right. */
 export function worth(source: Source): { value: string; note: string | null } {
@@ -227,7 +230,7 @@ export const amountHere = ({
     : amount;
 
 /** The chance that at least one of several has it. */
-export const TOGETHER = "chance in all of them together";
+export const TOGETHER = "chance to find one there";
 /** What stands beside the place in a row: how many there are, the price or the chance. */
 export function valueOf(source: Source): { many?: string; value?: string; unit?: string } {
   const { chance, kind, price, count, amount } = source;
@@ -285,7 +288,7 @@ export function told(condition: Condition): string {
   const { kind, text, short } = condition;
   if (
     kind === "regrows" ||
-    (condition.kind === "locked" && condition.of === "door") ||
+    kind === "locked" ||
     kind === "way" ||
     kind === "itself" ||
     kind === "later" ||
@@ -343,7 +346,7 @@ export const isSomeone = ({ kind, from }: Pick<Source, "kind" | "from">) =>
 const goalOf = (source: Source) =>
   isSomeone(source) ? source.from! : (placeKey(source) ?? giver(source));
 /**
- * What a row with a single way to one version leaves out, such as `3 more versions, 4 more places to get it`. The places are those
+ * What a row with a single way to one version leaves out, such as `3 more versions, 4 more places`. The places are those
  * of the same version. Null when nothing is left out. `called` is the word for one of the others, and `names` are what
  * they are called where a line has room for that.
  */
@@ -353,18 +356,21 @@ export function leftOut(
   { called = "version", names = [] }: { called?: string; names?: readonly string[] } = {},
 ): string | null {
   const found = others.filter(({ sources }) => confirmed(sources).length > 0).length;
-  const more = (count: number, word: string, after = "") =>
-    count > 0 ? [`${count} more ${word}${count === 1 ? "" : "s"}${after}`] : [];
+  const more = (count: number, word: string) =>
+    count > 0 ? [`${count} more ${word}${count === 1 ? "" : "s"}`] : [];
   const ways = new Set(confirmed(version.sources).map(goalOf)).size;
-  const besides = names.length > 0 ? [`Also ${and(names)}`] : more(found, called);
-  return [...besides, ...more(ways - 1, "place", " to get it")].join(", ") || null;
+  const besides =
+    names.length > 0
+      ? [names.length === 1 ? `Also a ${names[0]} ${called}` : `Also ${and(names)} ${called}s`]
+      : more(found, called);
+  return [...besides, ...more(ways - 1, "place")].join(", ") || null;
 }
 
 /** The part of an address that opens a version, such as `greater`. */
 export const idOf = ({ label, name }: Pick<Version, "label" | "name">) =>
   (label ?? name).toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-/** `lockpick: Easy`, but `Lore Magic 70`, because a skill keeps its name. */
+/** `locked (Easy)`, but `Lore Magic 70`, because a skill keeps its name. */
 const withinLine = (short: string) => (/^\p{Lu}\S*(?: \p{Lu}\S*)* \d+$/u.test(short) ? short : lower(short)); // prettier-ignore
 
 /**
@@ -418,7 +424,7 @@ export function holdersOf(holders: readonly Source[]): string {
     count > 1
       ? `${count} ${name === "Body" ? "bodies" : several(name)}`
       : name.includes("'s ")
-        ? name
+        ? theOwn(name)
         : isPlain(name)
           ? one(name)
           : `the ${name}`;
@@ -429,24 +435,22 @@ export function holdersOf(holders: readonly Source[]): string {
 function takesOf({ kind, conditions }: Source): string[] {
   const needs = conditions.find((one) => one.kind === "needs");
   const way = conditions.find((one) => one.kind === "way");
-  const lock = conditions.find((one) => one.kind === "locked");
-  const isStolen = isTheft({ conditions });
+  const locks = conditions.filter((one) => one.kind === "locked");
+  // The door comes first for whoever gets there.
+  const lock = locks.find(({ of }) => of === "door") ?? locks[0];
   // The chance of goods counts the days on which their merchant isn't there.
   const hours = kind === "shop" ? null : conditions.find((one) => one.kind === "appears")?.hours;
   // Several things take a player to an island, whose name says so.
   const [thing, ...others] = way?.items ?? [];
-  const locked = lock && withinLine(lock.short);
+  const isBreakIn = lock?.isCrime === true && !isTheft({ conditions });
+  const locked = lock && `${withinLine(lock.short)}${isBreakIn ? ` that ${/ doors/.test(lock.short) ? "are" : "is"} a crime to open` : ""}`; // prettier-ignore
   const given = conditions.find((condition) => condition.kind === "given");
   return [
     needs?.ask ? needWords(needs.ask) : null,
     hours,
     thing && others.length === 0 ? `with ${withArticle(thing.name)}` : null,
     given ? withinLine(given.short) : null,
-    isStolen
-      ? `theft${locked ? `${lock.of === "door" && !lock.isByHours ? "" : ","} ${locked}` : ""}`
-      : locked
-        ? `${locked}${lock.isCrime ? ", crime" : ""}`
-        : null,
+    locked,
   ].flatMap((text) => text ?? []);
 }
 /** What a player does to whoever has it: the words before the name. */
@@ -468,22 +472,27 @@ function wayOf(first: Source, all: readonly Source[], start: (verb: string) => s
       ? null
       : `${valueOf(source).value} ${valueOf({ ...source, count: 1 }).unit}`;
   const taking = conditions.find(isTaking);
-  const victim = `${taking?.who ?? from}${place ? ` ${atPlace(place.name)}` : ""}`;
+  const victim = `${taking?.who ?? (source.count > 1 && from !== null ? withArticle(from) : from)}${place ? ` ${atPlace(place.name)}` : ""}`;
   if (taking?.kind === "kill") {
-    // It comes after every other way, so whatever follows takes a killing too.
+    // It comes after every other way, so nobody sells it. The page says that a player has to kill for it.
     const isSame = from !== null && all.every(({ from: other }) => other === from);
-    const isOne = isSame && source.count === 1;
-    const anyone = isSame ? (taking.who ?? withArticle(from)) : "someone";
     const isHere = all.every((other) => placeKey(other) === placeKey(source));
-    const there = place ? `${isHere ? " " : ", for example "}${atPlace(place.name)}` : "";
-    return [`${start(doing(taking))} ${isOne ? victim : `${anyone} for it${there}`}`, luck]
+    const others = isSame ? (isHere ? "" : " and elsewhere") : " and by others";
+    return [`${start(taking.isWorn ? "Worn by" : "Carried by")} ${victim}${others}`, luck]
       .filter(Boolean)
       .join(", ");
   }
+  /** Whoever wants something for it makes no gift. */
+  const isTrade = conditions.some((one) => one.kind === "needs" && one.ask?.form === "gives");
+  const isStolen = !taking && isTheft({ conditions }) && place !== null;
   return [
-    taking && kind !== "shop" ? `${start(doing(taking))} ${victim}` : where,
+    isStolen
+      ? `${start("Steal it")} ${atPlace(place.name)}`
+      : taking && kind !== "shop"
+        ? `${start(doing(taking))} ${victim}`
+        : where,
     // Nobody gives what lies ready for a quest.
-    kind === "gift" && from !== null ? "as a gift" : null,
+    kind === "gift" && from !== null && !isTrade ? "as a gift" : null,
     // A list with a column for it leaves the price out.
     kind === "shop" && source.price !== null ? getting(source) : null,
     kind === "shop" && chance.kind !== "certain" ? lower(stockOf(source)!) : null,

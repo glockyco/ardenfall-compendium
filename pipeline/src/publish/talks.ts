@@ -898,7 +898,7 @@ const isSetting = ({ kind }: Action) => kind === "setGraphVariable" || kind === 
 /** A variable belongs to the conversation or to a quest, and two of them can share a name. */
 const variableOf = ({ name, questPart }: Pick<Check, "name" | "questPart">) => `${questPart?.quest.id ?? ""} ${name}`; // prettier-ignore
 
-const clock = (hour: number) => `${Math.floor(hour)}:${String(Math.round((hour % 1) * 60)).padStart(2, "0")}`; // prettier-ignore
+const clock = (hour: number) => hour % 24 === 0 ? "midnight" : `${Math.floor(hour)}:${String(Math.round((hour % 1) * 60)).padStart(2, "0")}`; // prettier-ignore
 
 /** Whether a variable with this value passes, without the negation. */
 function compares({ comparison, value, amount }: Check, has: string | null): boolean {

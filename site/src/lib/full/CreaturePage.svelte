@@ -38,8 +38,8 @@
   /** Each place has two pieces: the word before it and its name. */
   const FEW = 2;
   /** Where a group lives: `In Westford and in Eastford` or a number of places. */
-  const whichOf = ({ places }: (typeof data.drops)[number], isOther: boolean): Piece[] => {
-    const count = places.length / 2;
+  const whichOf = ({ places, names }: (typeof data.drops)[number], isOther: boolean): Piece[] => {
+    const count = names.length;
     if (count > FEW) return [{ text: `In ${count} ${isOther ? "other " : ""}places` }];
     // Without a word before it, the name begins the heading.
     const at = places.findIndex(({ text }) => text !== "");
@@ -48,7 +48,7 @@
   /** What is dropped at the place that the page shows stands open. */
   const dropsAt = (chosen: string | undefined) => {
     const place = placeAt(chosen)?.name;
-    const isHere = ({ places }: (typeof data.drops)[number]) => places.some(({ text }) => text === splitPlace(place ?? "")[1]); // prettier-ignore
+    const isHere = ({ names }: (typeof data.drops)[number]) => names.includes(splitPlace(place ?? "")[1]); // prettier-ignore
     const here = data.drops.find(isHere) ?? data.drops[0];
     return { here, others: data.drops.filter((group) => group !== here) };
   };

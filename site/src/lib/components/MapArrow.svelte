@@ -15,7 +15,7 @@
   type="button"
   style:left="{edge.x}px"
   style:top="{edge.y}px"
-  aria-label="Show {name} on the map"
+  aria-label="Map: {name}"
   {onclick}
 >
   <svg viewBox="0 0 24 24" aria-hidden="true" style:rotate="{edge.turn}rad">
