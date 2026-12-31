@@ -9,26 +9,27 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 
 ## Choose the part
 
-| For                                                    | Use                                                     |
-| ------------------------------------------------------ | ------------------------------------------------------- |
-| Columns and the place of the map                       | `Page`, with `isMapMain` where readers come for the map |
-| The top of an item, person or spell                    | `Banner`                                                |
-| The top of a creature                                  | `CreatureHero`                                          |
-| The top of a place, faction or quest                   | `Scene`                                                 |
-| A heading with its part                                | `Part`                                                  |
-| Things that have a page and a picture                  | `Cards`, with `isLarge` for fewer than four             |
-| Any other list                                         | `RowList` with `ListRow`                                |
-| Quests to choose from                                  | `QuestRow`, with `Tick` for what the reader has done    |
-| Achievements with what they ask for                    | `AwardRow`                                              |
-| Things that differ in numbers                          | `Table`, with what they share once above it             |
-| Versions of an item or spell with the ways to get them | `Ways`                                                  |
-| The rest of a long list                                | `More` with its `count`, which leaves a few rows open   |
-| Links to the parts of a page with six or more          | `parts` of `Page`, which draws them with `Jumps`        |
-| Long lists one below the other                         | `parts` and `isHeld` of `Page`, with a `Part` for each  |
-| A region above what a list holds from it               | `Part` with its `picture`                               |
-| A crime or another word that sets a row apart          | `Tag`                                                   |
-| A row's place on the map                               | `tieMap` in the page, which gives every row its button  |
-| The way back to something far above on a phone         | `AwayLine`                                              |
+| For                                                    | Use                                                      |
+| ------------------------------------------------------ | -------------------------------------------------------- |
+| Columns and the place of the map                       | `Page`, with `isMapMain` where readers come for the map  |
+| The top of an item, person or spell                    | `Banner`                                                 |
+| The top of a creature                                  | `CreatureHero`                                           |
+| The top of a place, faction or quest                   | `Scene`                                                  |
+| A heading with its part                                | `Part`                                                   |
+| Things that have a page and a picture                  | `Cards`, with `isLarge` for fewer than four              |
+| Any other list                                         | `RowList` with `ListRow`                                 |
+| Quests to choose from                                  | `QuestRow`, with `Tick` for what the reader has done     |
+| Achievements with what they ask for                    | `AwardRow`                                               |
+| Things that differ in numbers                          | `Table`, with what they share once above it              |
+| Versions of an item or spell with the ways to get them | `Ways`                                                   |
+| The rest of a long list                                | `More` with its `count`, which leaves a few rows open    |
+| Links to the parts of a page with six or more          | `parts` of `Page`, which draws them with `Jumps`         |
+| Long lists one below the other                         | `parts` and `isHeld` of `Page`, with a `Part` for each   |
+| A region above what a list holds from it               | `Part` with its `picture`                                |
+| A crime or another word that sets a row apart          | `Tag`                                                    |
+| A row's place on the map                               | `tieMap` in the page, which gives every row its button   |
+| The way back to something far above on a phone         | `AwayLine`                                               |
+| The one thing that a page is for a reader to do now    | `MainButton`, once in view and nowhere for a mere choice |
 
 ## Arrange a page
 

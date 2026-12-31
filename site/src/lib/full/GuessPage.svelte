@@ -2,13 +2,14 @@
   import { onMount, tick } from "svelte";
   import Head from "#lib/components/Head.svelte";
   import { titled } from "#lib/build.ts";
-  import { between, drawRound, FULL, metres, pointsAt, ROUND } from "#lib/guess.ts";
+  import { between, drawRound, FULL, metres, pointsAt, ROUND, sharedRound } from "#lib/guess.ts";
   import type { Point } from "#lib/map/camera.ts";
   import Cards from "./Cards.svelte";
   import Facts from "./Facts.svelte";
   import type { Fact } from "./facts.ts";
   import type { Guess, GuessPageData } from "./guesses.server.ts";
   import GuessMap from "./GuessMap.svelte";
+  import MainButton from "./MainButton.svelte";
   import { tieMap } from "./maptie.svelte.ts";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
@@ -40,6 +41,8 @@
   let best = $state(0);
   let before = $state(0);
   let map = $state<GuessMap>();
+  /** The title of the page. */
+  let head = $state<HTMLElement>();
   /** The button that goes on. */
   let main = $state<HTMLButtonElement>();
 
@@ -72,6 +75,11 @@
     isReady = true;
   });
 
+  /** What a distance brings, while the player still looks for the place. */
+  const scale: Fact[] = [25, 200, 500].map((away) => ({
+    label: away === 25 ? `Within ${metres(away)}` : `${metres(away)} away`,
+    value: `${pointsAt(away)} points`,
+  }));
   const pointsText = (points: number) => `${points} ${points === 1 ? "point" : "points"}`;
 
   const isPlaying = $derived(stage === "ask" || stage === "way" || stage === "answer");
@@ -99,9 +107,10 @@
   });
 
   function play() {
-    const asked = new URLSearchParams(location.search).get("round")?.split(".") ?? [];
-    const known = asked.flatMap((code) => data.guesses.find((guess) => guess.code === code) ?? []);
-    round = known.length === ROUND ? known : drawRound(open, read<string[]>(SEEN, []));
+    // The round of the address is the first one, and "Play again" draws a new one.
+    const named = stage === "start" ? new URLSearchParams(location.search).get("round") : null;
+    const shared = sharedRound(named, data.guesses);
+    round = shared ?? drawRound(open, read<string[]>(SEEN, []));
     tries = [];
     ask();
   }
@@ -122,6 +131,14 @@
     tries = [...tries, { guess, mark, away, points: pointsAt(away) }];
     keep(SEEN, [...read<string[]>(SEEN, []).filter((code) => code !== guess.code), guess.code]);
     stage = "way";
+    // A narrow window shows the title, the facts and all of the map instead of the picture, which travels there.
+    if (matchMedia("(max-width: 62rem)").matches) {
+      await tick();
+      head?.scrollIntoView({
+        block: "start",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    }
     await map?.travel(guess, (next) => (share = next));
     share = 1;
     stage = "answer";
@@ -177,39 +194,27 @@
     {/each}
   </div>
 {/snippet}
-{#snippet button(text: string, onclick: () => void, isShown = true)}
-  <button type="button" class="button quiet" class:hidden={!isShown} bind:this={main} {onclick}>
-    {text}
-  </button>
-{/snippet}
 
 {#if isPlaying && now}
   <div class="play">
     <div class="grid">
       <div class="shot">
         <Scene picture={now.picture} isBeside alt={isTold ? now.name : "The place to find"}>
-          <div class="named">
-            <div><Title name={isTold ? now.name : NAME} kind={count} /></div>
-            {#if stage === "ask"}{@render button("Guess", () => void tell(), mark !== undefined)}
-            {:else if isTold}
-              {@render button(tries.length < round.length ? "Next picture" : "See your score", go)}
-            {/if}
-          </div>
+          <div bind:this={head}><Title name={isTold ? now.name : NAME} kind={count} /></div>
         </Scene>
       </div>
-      <div class="told">
-        {#if stage === "ask"}
-          <Opening>
-            <p>Mark the place on the map.</p>
-          </Opening>
-        {:else}
-          <Facts {facts} isWide />
-          <p class="heard" role="status">
-            {#if isTold && latest}{now.name}, {metres(latest.away)} away, {pointsText(
-                latest.points,
-              )}{/if}
-          </p>
-        {/if}
+      <div class="told" class:scale={stage === "ask"}>
+        <Facts
+          facts={stage === "ask"
+            ? [...scale, { label: "Total so far", value: pointsText(total) }]
+            : facts}
+          isWide
+        />
+        <p class="heard" role="status">
+          {#if isTold && latest}{now.name}, {metres(latest.away)} away, {pointsText(
+              latest.points,
+            )}{/if}
+        </p>
       </div>
       <div class="map">
         <GuessMap bind:this={map} names={data.names} picture={now.picture} onMark={setMark} />
@@ -223,18 +228,24 @@
           {#if met}<Part title={met.title}><Cards items={met.cards} isSlim isBeside /></Part>{/if}
         </div>
       {/if}
+      <!-- One place for what comes next. It stays in view and covers nothing of the map. -->
+      <div class="next">
+        {#if stage === "ask" && mark}
+          <MainButton onclick={() => void tell()}>Guess</MainButton>
+        {:else if stage === "ask"}<p>Mark the place on the map.</p>
+        {:else if isTold}
+          <MainButton bind:element={main} onclick={go}>
+            {tries.length < round.length ? "Next picture" : "See your score"}
+          </MainButton>
+        {/if}
+      </div>
     </div>
   </div>
 {:else if stage === "end"}
-  <Scene picture={closest?.guess.picture}>
-    <div class="named">
-      <div>
-        <Title name="{total} of {ROUND * FULL} points">
-          {#snippet kind()}{NAME}{/snippet}
-        </Title>
-      </div>
-      {@render button("Play again", play)}
-    </div>
+  <Scene picture={closest?.guess.picture} isLow>
+    <Title name="{total} of {ROUND * FULL} points">
+      {#snippet kind()}Your score{/snippet}
+    </Title>
   </Scene>
   {#snippet endMap()}
     <PlaceMap
@@ -247,25 +258,22 @@
     />
   {/snippet}
   {#snippet score()}
-    <Opening>
-      <p>{total < best ? `Your best score is ${best} points.` : "This is your new best score."}</p>
-    </Opening>
+    {#if before > 0 && total !== before}
+      <Opening>
+        <p>
+          {total < best ? `Your best score is ${best} points.` : "This is your new best score."}
+        </p>
+      </Opening>
+    {/if}
+    <div class="begin"><MainButton onclick={play}>Play again</MainButton></div>
   {/snippet}
-  <Page
-    above={before > 0 && total !== before ? score : undefined}
-    map={endMap}
-    label="Where the pictures were taken"
-    isMapKept
-  >
+  <Page above={score} map={endMap} label="Where the pictures were taken" isMapKept>
     <Part id="guesses" title="Your guesses"><Cards items={shown} isLarge /></Part>
     <Part id="regions" title="Pictures from">{@render choice()}</Part>
   </Page>
 {:else}
-  <Scene picture={data.scene} position="50% {50 + 100 * (data.scene?.sky ?? 0)}%">
-    <div class="named">
-      <div><Title name={NAME} /></div>
-      {@render button("Play", play, isReady && open.length >= ROUND)}
-    </div>
+  <Scene picture={data.scene} position="50% {50 + 100 * (data.scene?.sky ?? 0)}%" isLow>
+    <Title name={NAME} />
   </Scene>
   {#snippet above()}
     <Opening>
@@ -274,6 +282,9 @@
         points you get.
       </p>
     </Opening>
+    <div class="begin" class:hidden={!isReady || open.length < ROUND}>
+      <MainButton onclick={play}>Play</MainButton>
+    </div>
   {/snippet}
   <Page {above}>
     <Part id="regions" title="Pictures from">{@render choice()}</Part>
@@ -281,17 +292,6 @@
 {/if}
 
 <style>
-  .named {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-3);
-  }
-  .named > :global(:first-child) {
-    flex: 1 1 0;
-    min-width: min-content;
-  }
   .hidden {
     visibility: hidden;
   }
@@ -300,6 +300,12 @@
     flex-wrap: wrap;
     gap: var(--space-2);
   }
+  .begin {
+    margin-top: var(--space-4);
+  }
+  .begin:first-child {
+    margin-top: 0;
+  }
   .play {
     container-type: inline-size;
   }
@@ -307,7 +313,6 @@
     --sides: max(var(--gutter), 50cqw - 45rem);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    padding-bottom: var(--space-6);
   }
   .told,
   .more {
@@ -327,19 +332,41 @@
     overflow: hidden;
     clip-path: inset(50%);
   }
+  .next {
+    --strip: 4.75rem;
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: grid;
+    align-items: center;
+    min-height: var(--strip);
+    padding: var(--space-2) var(--sides);
+    background: var(--ground);
+    font: var(--font-lead);
+  }
   .map {
-    /* Low enough that a phone shows all of it below the picture and the facts. */
-    height: clamp(19rem, 100svh - 56.25vw - 19.5rem, 34rem);
+    /* A phone shows all of it between the title and the strip. */
+    height: clamp(17rem, 100svh - 56.25vw - 14rem, 34rem);
+  }
+  /* The text goes below it, as it does below the line to the map on other pages. */
+  @media (max-width: 62rem) {
+    .scale {
+      display: none;
+    }
+    .next {
+      border-top: 1px solid var(--line-control);
+      background: var(--ground-deep);
+    }
+  }
+  @media (max-width: 40rem) {
+    .more {
+      padding-bottom: var(--space-5);
+    }
   }
   /* Here the title stands on the picture. */
   @media (min-width: 40.01rem) {
     .map {
-      height: clamp(20rem, 100svh - 56.25vw - 12rem, 34rem);
-    }
-  }
-  @media (max-width: 62rem) {
-    .told :global(.opening) {
-      margin-top: 0;
+      height: clamp(20rem, 100svh - 56.25vw - 9.5rem, 34rem);
     }
   }
   /* The picture ends where the map begins, and both begin below the header. */
@@ -347,6 +374,7 @@
     .grid {
       grid-template-columns: 66cqw minmax(0, 1fr);
       grid-template-rows: auto auto 1fr;
+      min-height: calc(100svh - var(--header));
     }
     .shot,
     .told,
@@ -357,11 +385,22 @@
     .more {
       padding-right: var(--space-5);
     }
-    .map {
+    .more {
+      padding-bottom: var(--space-6);
+    }
+    .map,
+    .next {
       position: sticky;
-      top: var(--header);
       grid-area: 1 / 2 / -1 / 3;
-      height: calc(100svh - var(--header));
+    }
+    .map {
+      top: var(--header);
+      height: calc(100svh - var(--header) - 5.75rem);
+    }
+    .next {
+      --strip: 5.75rem;
+      align-self: end;
+      padding: 0 var(--gutter) var(--space-3) var(--space-3);
     }
   }
 </style>

@@ -58,6 +58,7 @@ export async function mountGuess(options: Options) {
   let mark: Point | undefined;
   let truth: Truth | undefined;
   let own: HTMLElement | undefined;
+  let mine: HTMLElement | undefined;
   /** How far the picture has come, from 0 to 1. */
   let share = 0;
   let isThere = false;
@@ -86,14 +87,18 @@ export async function mountGuess(options: Options) {
       put(picture, spot);
       taken.push({ left: spot.x - width / 2, right: spot.x + width / 2, top: spot.y - height / 2, bottom: spot.y + height / 2 }); // prettier-ignore
     }
-    if (truth && own && isThere) {
-      const spot = at(truth);
-      const [width, height] = [own.offsetWidth, own.offsetHeight];
-      // The way comes from one side, so the name stands on the other.
-      const isAbove = !mark || at(mark).y > spot.y;
-      const place = placeAbove(isAbove ? spot : { x: spot.x, y: spot.y + 52 }, { width, height }, 26, pane, buttons); // prettier-ignore
-      put(own, place);
-      taken.push(around(spot, markSize / 2), { left: place.x - width / 2, right: place.x + width / 2, top: place.y - height / 2, bottom: place.y + height / 2 }); // prettier-ignore
+    if (mark && truth && isThere) {
+      const ends = [at(truth), at(mark)] as const;
+      taken.push(around(ends[0], markSize / 2));
+      for (const [i, element] of [own!, mine!].entries()) {
+        const [spot, other] = [ends[i]!, ends[1 - i]!];
+        const [width, height] = [element.offsetWidth, element.offsetHeight];
+        // The way comes from one side, so the name stands on the other.
+        const isAbove = i === 0 ? other.y > spot.y : other.y >= spot.y;
+        const place = placeAbove(isAbove ? spot : { x: spot.x, y: spot.y + 52 }, { width, height }, 26, pane, buttons); // prettier-ignore
+        put(element, place);
+        taken.push({ left: place.x - width / 2, right: place.x + width / 2, top: place.y - height / 2, bottom: place.y + height / 2 }); // prettier-ignore
+      }
     }
     const isClose = !truth && moment.view.zoom >= home(size).zoom + 0.8;
     for (const each of names) {
@@ -149,7 +154,9 @@ export async function mountGuess(options: Options) {
     clear() {
       cancelAnimationFrame(frame);
       own?.remove();
-      [mark, truth, own, share, isThere] = [undefined, undefined, undefined, 0, false];
+      mine?.remove();
+      mark = truth = own = mine = undefined;
+      [share, isThere] = [0, false];
       stage.start();
     },
     mark(spot: Point) {
@@ -161,15 +168,18 @@ export async function mountGuess(options: Options) {
       const from = mark!;
       truth = to;
       own = nameOf(to.name);
-      own.classList.add("own");
-      own.style.visibility = "hidden";
+      mine = nameOf("Your mark");
+      for (const element of [own, mine]) {
+        element.classList.add("own");
+        element.style.visibility = "hidden";
+      }
       /** The view that the way needs. The map stands still while it holds both ends. */
       const isHeld = stage.sees(from) && stage.sees(to);
       const start = stage.view();
       const land = () => {
         cancelAnimationFrame(frame);
         [share, isThere] = [1, true];
-        own!.style.visibility = "visible";
+        for (const element of [own!, mine!]) element.style.visibility = "visible";
         onStep(1);
         const { clientWidth: width, clientHeight: height } = container;
         const [a, b] = [from, to].map((spot) => toPane(start, { width, height }, spot));
@@ -212,6 +222,7 @@ export async function mountGuess(options: Options) {
       container.removeEventListener("keydown", press);
       stage.destroy();
       own?.remove();
+      mine?.remove();
       for (const { element } of names) element.remove();
     },
   };
