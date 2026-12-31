@@ -7,14 +7,14 @@ Yugen the Silk, a merchant in Akaga, wants a cloth that only the Nasuke family w
 ## At a glance
 
 - Quest giver: Yugen the Silk in Akaga <!-- page: Yugen the Silk -->
-- Needs: Speech 10 or a reputation of Accepted with Akaga <!-- talk 2857 #10: Speech 10 --> <!-- talk 2857 #10: a reputation of Accepted with Akaga --> <!-- talk 2857 #10: a reputation of Loved or better with Akaga -->
+- Needs: Speech 10 or a reputation of Accepted or better with Akaga <!-- talk 2857 #10: Speech 10 --> <!-- talk 2857 #10: a reputation of Accepted with Akaga --> <!-- talk 2857 #10: a reputation of Loved or better with Akaga -->
 
 ## Endings
 
 - **Yugen gets the cloth**
   - You get: 200 Diyuul and 100 XP, with or without a signed contract <!-- page: 200 Diyuul --> <!-- page: 100 XP -->
 - **You sell him the cloth on the spot**
-  - Needs: the cloth before you first talk to him, and a reputation of Accepted with Akaga <!-- talk 2857 #12: (Akagian Cotton) I do believe I have already obtained a sample of such a cotton. --> <!-- talk 2857 #10: a reputation of Accepted with Akaga -->
+  - Needs: the cloth before you first talk to him <!-- talk 2857 #12: (Akagian Cotton) I do believe I have already obtained a sample of such a cotton. -->
   - You get: 100 XP and 200, 250 or 700 Diyuul <!-- page: 100 XP --> <!-- page: 200 Diyuul --> <!-- page: 250 Diyuul --> <!-- page: 700 Diyuul -->
 - **You give up**
   - You get: 30 Diyuul and 50 XP, and the quest fails <!-- talk 2857 #63: setQuestState The Caravan's New Clothes failed --> <!-- page: 30 Diyuul --> <!-- page: 50 XP -->
@@ -24,11 +24,11 @@ Yugen the Silk, a merchant in Akaga, wants a cloth that only the Nasuke family w
 
 **After the quest**
 
-- Yugen and Toyoshi leave Akaga for good once you have killed the group of Beast Breakers north of Akaga and are out of the town yourself. <!-- rule #76: questVariable Unmarked Interactions of Akaga CragBandits_Dead is True --> <!-- rule #79: despawn Yugen the Silk --> <!-- rule #80: despawn Toyoshi Seiesnsui --> <!-- D: rules #74 and #75, 142 m around Akaga and 88 m around the caravan -->
+- Yugen and Toyoshi, who drives his caravan, leave Akaga for good after you kill the Beast Breakers north of the town and go away from Akaga. <!-- talk 7b17c367 #1: I drive the caravan for Yugen. --> <!-- rule #76: questVariable Unmarked Interactions of Akaga CragBandits_Dead is True --> <!-- rule #79: despawn Yugen the Silk --> <!-- rule #80: despawn Toyoshi Seiesnsui --> <!-- D: rules #74 and #75, 142 m around Akaga and 88 m around the caravan -->
 
 ## Way
 
-1. **Talk to Yugen in Akaga.** He only wants your help if you have Speech 10 or a reputation of Accepted with Akaga. <!-- talk 2857 #10: Speech 10 --> <!-- talk 2857 #10: a reputation of Accepted with Akaga --> <!-- talk 2857 #10: a reputation of Loved or better with Akaga --> He gives you a contract for the Nasuke family to sign. <!-- page: Shojiro Nasuke gives it to you at the Nasuke Homestead for Yugen's Contract. -->
+1. **Talk to Yugen in Akaga.** He only wants your help if you have Speech 10 or a reputation of Accepted or better with Akaga. <!-- talk 2857 #10: Speech 10 --> <!-- talk 2857 #10: a reputation of Accepted with Akaga --> <!-- talk 2857 #10: a reputation of Loved or better with Akaga --> He gives you a contract for the Nasuke family to sign. <!-- page: Shojiro Nasuke gives it to you at the Nasuke Homestead for Yugen's Contract. -->
    - **Bring the cloth along:** steal the cloth before you talk to Yugen for the first time. Step 2 says where it is. Then tell him that you already have it. <!-- for: You sell him the cloth on the spot --> <!-- talk 2857 #12: (Akagian Cotton) I do believe I have already obtained a sample of such a cotton. --> You get 200 Diyuul if you give it away and 250 if you ask for a little. With the Capitalist or the Aristocrat trait, you can ask for 400 and get 700. <!-- page: [Give fabric] I trust you'll put it to better use than I ever could. --> <!-- page: I don't know, let's say ... 50 Diyuul? --> <!-- page: This rare and precious commodity is yours for just 400 Diyuul. --> <!-- page: 700 Diyuul -->
 2. **Get the cloth from the Nasuke Homestead.** <!-- for: Yugen gets the cloth | You give up | You keep the cloth --> The farm is northwest of Akaga. <!-- quest: Their homestead lies just beyond the outskirts of Akaga. --> You can get the cloth in any of these ways: <!-- quest: Talk to Kioko Nasuke about Yugen's offer (optional) --> <!-- quest: Talk to Kioko's husband about Yugen's proposal (optional) --> <!-- quest: Steal a sample of Akagian Cotton for Yugen (optional) -->
    - **Steal it:** there is a piece upstairs in the farmhouse. <!-- near 3, 50, -918: Akagian Fabric, owned by Kioko Nasuke, Shojiro Nasuke --> Kioko and Shojiro are outside from 6:00 to midnight, and the door is only locked at night. <!-- person Kioko Nasuke: midnight to 6:00 --> <!-- near 1, 47, -912: Nasuke Farmhouse --> <!-- near 1, 47, -912: locked midnight to 6:00 --> <!-- picture: none -->
@@ -36,7 +36,7 @@ Yugen the Silk, a merchant in Akaga, wants a cloth that only the Nasuke family w
    - **Ask her husband Shojiro:** he listens to you once Kioko has turned you down. <!-- talk 5424 #0: but she's not cooperating. --> Agree to clear the bridge where he fishes, kill the 5 Ogobi there and go back to him. <!-- talk 5424 #8: Ogobi? I've killed more of those than I can count. --> <!-- D: the group has 5 --> To get to the bridge, turn left at the farm gate and follow the road up. <!-- talk 5424 #51: Take a left out the farm gate and follow the road up --> <!-- quest: at -59, 38, -773 --> When the Ogobi are dead, Shojiro signs the contract and gives you the cloth. <!-- talk 5424 #58: giveItem player Signed Contract 1 --> <!-- page: Akagian Fabric --> With the Capitalist trait, you don't have to kill them. <!-- talk 5424 #3: Capitalist trait --> <!-- picture: people/shojiro-nasuke -->
 3. **Go back to Yugen.** He pays you the same with or without the signed contract. <!-- talk 2857 #5: setQuestState The Caravan's New Clothes succeeded --> <!-- talk 2857 #42: setQuestState The Caravan's New Clothes succeeded -->
    - **Give him the cloth** <!-- for: Yugen gets the cloth --> <!-- talk 2857 #40: Here's the Akagian Cotton. --> <!-- talk 2857 #69: Very well. Here you are. -->
-   - **Keep the cloth:** if Kioko gave it to you for the loom, tell Yugen so and keep it. <!-- for: You keep the cloth --> <!-- talk 2857 #67: She gave me this for mending her loom. --> <!-- talk 2857 #69: No. I'll keep it, as I promised. -->
+   - **Keep the cloth:** if Kioko gave you the cloth because you repaired her loom, you can tell Yugen that you will keep it. <!-- for: You keep the cloth --> <!-- talk 2857 #67: She gave me this for mending her loom. --> <!-- talk 2857 #69: No. I'll keep it, as I promised. -->
    - **Give up:** if Kioko and Shojiro have both turned you down, you can tell Yugen that you've come back empty-handed. <!-- talk 2857 #61: I've come back empty-handed. --> If you don't want to give up, steal the cloth instead. <!-- for: You give up --> <!-- quest: Steal a sample of Akagian Cotton for Yugen (optional) -->
 
 ## If something goes wrong
@@ -44,5 +44,5 @@ Yugen the Silk, a merchant in Akaga, wants a cloth that only the Nasuke family w
 - **You told Yugen that you came back empty-handed:** <!-- lost --> the quest fails, and you can't bring him the cloth anymore. <!-- talk 2857 #61: I've come back empty-handed. --> <!-- page: The quest fails. -->
 - **You broke the loom:** you can't repair it anymore. <!-- talk 2870 #12: *A loom stands silently in the corner. It seems to be completely broken now.* --> You then need Speech 20 to convince Kioko, or you can ask Shojiro instead. <!-- talk 3047 #19: Speech 20 -->
 - **Shojiro won't deal with you:** he doesn't do business with a Nayyar Elf (Sand Elf). <!-- talk 5424 #1: not race player Sand Elf one of -->
-- **Yugen has no use for you at the start:** come back once your reputation with Akaga is Accepted. <!-- talk 2857 #53: (questState The Caravan's New Clothes is unstarted and a reputation of Accepted or better -->
+- **Yugen has no use for you at the start:** come back once your reputation with Akaga is Accepted or better. <!-- talk 2857 #53: (questState The Caravan's New Clothes is unstarted and a reputation of Accepted or better -->
 - **Kioko is dead:** you can't start or complete the quest anymore. <!-- quest: needs Kioko Nasuke BeforeQuest, DuringQuest, AfterQuest -->
