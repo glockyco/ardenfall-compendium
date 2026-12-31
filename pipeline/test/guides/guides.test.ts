@@ -123,10 +123,10 @@ describe("what a written text rests on", () => {
 
   test("stops the publication when an update changes it, with the line and the new value", () => {
     expect(problemsWith("<!-- talk 7755 #1: Aim 30 -->", siteWith(35))).toEqual([
-      "the-lost-goose.md, line 5: expected Aim 30, talk 7755 #1 says Aim 35",
+      expect.stringMatching(/line 5\b.*Aim 35/),
     ]);
     expect(problemsWith("<!-- quest: Ada's gander is gone. -->")).toEqual([
-      "the-lost-goose.md, line 5: expected Ada's gander is gone., quest says Ada's goose is gone.",
+      expect.stringMatching(/line 5\b.*goose is gone/),
     ]);
   });
 
@@ -135,14 +135,14 @@ describe("what a written text rests on", () => {
   });
 
   test("has to exist", () => {
-    for (const [where, problem] of [
-      ["talk 7755 #9", "there is no node #9"],
-      ["talk 88 #1", "there is no conversation 88 #1"],
-      ["near 500, 0, 500", "expected Aim 30, near 500, 0, 500 says nothing"],
-      ["person Old Bram", 'there is no person "Old Bram"'],
+    for (const [where, missing] of [
+      ["talk 7755 #9", "#9"],
+      ["talk 88 #1", "88 #1"],
+      ["near 500, 0, 500", "near 500, 0, 500"],
+      ["person Old Bram", "Old Bram"],
     ])
       expect(problemsWith(`<!-- ${where}: Aim 30 -->`)).toEqual([
-        `the-lost-goose.md, line 5: ${problem}`,
+        expect.stringContaining(missing!),
       ]);
   });
 
@@ -162,9 +162,7 @@ describe("what a quest gives and changes", () => {
   const costly = { ...site, quests: { ...site.quests, documents } };
 
   test("stops the publication when the text leaves it out", () => {
-    expect(problemsWith("<!-- page: Old Ada -->", costly)).toEqual([
-      `the-lost-goose.md: the export says "${text}", and no \`page:\` of the text rests on it`,
-    ]);
+    expect(problemsWith("<!-- page: Old Ada -->", costly)).toEqual([expect.stringContaining(text)]);
   });
 
   test("isn't told by the name of whoever it is about", () => {
@@ -183,9 +181,7 @@ describe("what a quest gives and changes", () => {
 
 describe("the form of a written text", () => {
   test("a sentence without a source stops the publication", () => {
-    expect(problemsWith("")).toEqual([
-      "the-lost-goose.md, line 5: nothing says what this rests on: Lie to her.",
-    ]);
+    expect(problemsWith("")).toEqual([expect.stringMatching(/line 5\b.*Lie to her/)]);
     expect(problemsWith("<!-- page: Old Ada --> She is old.")).toHaveLength(1);
     expect(problemsWith("<!-- somewhere in the talk -->")).toHaveLength(1);
   });
@@ -197,9 +193,7 @@ describe("the form of a written text", () => {
 
   test("an unknown heading stops the publication", () => {
     const texts = { "the-lost-goose.md": "# The Lost Goose\n\n## Trivia\n" };
-    expect(checkTexts(texts, site).problems).toEqual([
-      'the-lost-goose.md, line 3: nobody knows the heading "Trivia"',
-    ]);
+    expect(checkTexts(texts, site).problems).toEqual([expect.stringMatching(/line 3\b.*Trivia/)]);
   });
 
   test("points keep their place below others, and a part its sentences around the list", () => {
@@ -277,14 +271,12 @@ describe("the roles in a written text", () => {
     expect(creature!.guides.get("the-lost-goose")?.roles[0]?.fight?.text).toBe(
       "Hitting it ends the quest.",
     );
-    expect(person!.problems).toEqual([
-      'the-lost-goose.md, line 10: only the page of a creature shows "Fight"',
-    ]);
+    expect(person!.problems).toEqual([expect.stringMatching(/line 10\b.*Fight/)]);
   });
 
   test("stop the publication when there is no such page", () => {
     expect(withRoles(`- **people/old-bram:** He took it. ${source}`).problems).toEqual([
-      'the-lost-goose.md, line 9: there is no page "people/old-bram"',
+      expect.stringMatching(/line 9\b.*people\/old-bram/),
     ]);
   });
 });

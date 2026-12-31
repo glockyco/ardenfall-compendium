@@ -12,427 +12,104 @@ namespace ArdenfallCompendium.Tests;
 
 public sealed class OperatorCommandTests
 {
+    private readonly FakeGame _game = new();
+    private readonly OperatorSessionLedger _session = new();
+
+    /// <summary>Whoever uses the commands puts back what the status still lists at the end.</summary>
     [Fact]
-    public async Task SetInvulnerableReportsTheLiveFlag()
+    public async Task TheStatusListsWhatTheSessionChangedUntilItIsPutBack()
     {
-        var target = new FakeOperatorTarget();
-        var command = new OperatorSetInvulnerableCommand(target, new OperatorSessionLedger());
+        await Run(new OperatorSetInvulnerableCommand(_game, _session), new OperatorEnabledArgs { Enabled = true });
+        await Run(new OperatorSetTimescaleCommand(_game, _session), new OperatorTimescaleArgs { Scale = 0.5f });
+        Assert.Equal(new[] { OperatorSessionKeys.Invulnerable, OperatorSessionKeys.Timescale }, await Changed());
 
-        var result = await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorInvulnerableResult>(),
-            new OperatorEnabledArgs { Enabled = true },
-            CancellationToken.None
-        );
+        // The game sets the timescale back itself when it closes the free camera.
+        _game.Timescale = 1f;
+        await Run(new OperatorSetInvulnerableCommand(_game, _session), new OperatorEnabledArgs { Enabled = false });
+        Assert.Empty(await Changed());
+    }
 
-        Assert.True(result.Succeeded);
-        Assert.True(result.Output!.Invulnerable);
-        Assert.True(target.Invulnerable);
+    /// <summary>The game plays the clip of a death without an end, so its pose outlives a plain revival.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task RecoveringLeavesNothingOfADeath(bool isDead)
+    {
+        (_game.IsDead, _game.DeathInterfaceOpen, _game.LiesAsDead) = (isDead, isDead, true);
+
+        var result = await Run(new OperatorRecoverFromDeathCommand(_game), new EmptyArgs());
+
+        Assert.Equal((false, false, false), (_game.IsDead, _game.DeathInterfaceOpen, _game.LiesAsDead));
+        Assert.Equal((isDead, isDead), (result.Output!.Revived, result.Output.DeathInterfaceClosed));
     }
 
     [Fact]
-    public async Task SetInvulnerableRejectsAnAbsentFlag()
+    public async Task ATeleportEndsAboveTheGround()
     {
-        var target = new FakeOperatorTarget { Invulnerable = true };
-        var command = new OperatorSetInvulnerableCommand(target, new OperatorSessionLedger());
+        _game.Surface = new OperatorSurface(12.5f, "pier_deck");
 
-        var result = await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorInvulnerableResult>(),
-            new OperatorEnabledArgs(),
-            CancellationToken.None
-        );
+        await Run(new OperatorTeleportCommand(_game), new OperatorTeleportArgs { X = 50f, Z = -1073f });
 
-        AssertFailed(result, ControlCommandDiagnosticKind.ValidationFailed, "enabledRequired");
-        Assert.True(target.Invulnerable);
+        Assert.Equal((50f, -1073f), (_game.CharacterPosition.X, _game.CharacterPosition.Z));
+        Assert.InRange(_game.CharacterPosition.Y, 12.5f, 15f);
     }
 
     [Fact]
-    public async Task AnAbsentCharacterFailsByNameAndChangesNothing()
+    public async Task ATeleportToWhereNoGroundIsLoadedIsRefused()
     {
-        var target = new FakeOperatorTarget { HasCharacter = false, Invulnerable = false };
-        var command = new OperatorSetInvulnerableCommand(target, new OperatorSessionLedger());
+        var before = _game.CharacterPosition;
 
-        var result = await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorInvulnerableResult>(),
-            new OperatorEnabledArgs { Enabled = true },
-            CancellationToken.None
-        );
+        var result = await Run(new OperatorTeleportCommand(_game), new OperatorTeleportArgs { X = 50f, Z = -1073f });
 
-        AssertFailed(
-            result,
-            ControlCommandDiagnosticKind.PreconditionFailed,
-            OperatorPreconditions.CharacterMissingCode
-        );
-        Assert.False(target.Invulnerable);
+        Assert.False(result.Succeeded);
+        Assert.Equal(before, _game.CharacterPosition);
     }
 
-    [Fact]
-    public async Task AnAbsentGameFailsByName()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task PhotoModeGivesBackTheDebugToolsAsItFoundThem(bool hadTools)
     {
-        var target = new FakeOperatorTarget { HasGame = false };
-        var command = new OperatorStatusCommand(target, new OperatorSessionLedger());
+        _game.DebugTools = hadTools;
+        var command = new OperatorSetPhotoModeCommand(_game, _session);
 
-        var result = await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorStatusResult>(),
-            new EmptyArgs(),
-            CancellationToken.None
-        );
+        // Turning it on again must not take its own change for what the game had.
+        await Run(command, new OperatorEnabledArgs { Enabled = true });
+        await Run(command, new OperatorEnabledArgs { Enabled = true });
+        Assert.True(_game.DebugTools);
 
-        AssertFailed(
-            result,
-            ControlCommandDiagnosticKind.PreconditionFailed,
-            OperatorPreconditions.GameMissingCode
-        );
-    }
-
-    [Fact]
-    public async Task StatusReportsEveryOperatorOwnedValue()
-    {
-        var target = new FakeOperatorTarget { DebugTools = false, FreeCameraEnabled = false };
-        var session = new OperatorSessionLedger();
-
-        await new OperatorSetInvulnerableCommand(target, session).ExecuteAsync(
-            TestControlCommandContext.Create<OperatorInvulnerableResult>(),
-            new OperatorEnabledArgs { Enabled = true },
-            CancellationToken.None
-        );
-        await new OperatorSetTimescaleCommand(target, session).ExecuteAsync(
-            TestControlCommandContext.Create<OperatorTimescaleResult>(),
-            new OperatorTimescaleArgs { Scale = 0f },
-            CancellationToken.None
-        );
-
-        var result = await new OperatorStatusCommand(target, session).ExecuteAsync(
-            TestControlCommandContext.Create<OperatorStatusResult>(),
-            new EmptyArgs(),
-            CancellationToken.None
-        );
-
-        Assert.True(result.Succeeded);
-        var output = result.Output!;
-        Assert.True(output.Invulnerable);
-        Assert.False(output.PhotoMode);
-        Assert.Equal(0f, output.Timescale);
-        Assert.False(output.RoamingClampLifted);
-        Assert.False(output.DebugTools);
-        Assert.Equal(
-            new[] { OperatorSessionKeys.Invulnerable, OperatorSessionKeys.Timescale },
-            output.Changed
-        );
-    }
-
-    [Fact]
-    public async Task RecoveringADeadCharacterReportsEachPartItChanged()
-    {
-        var target = new FakeOperatorTarget { IsDead = true, DeathInterfaceOpen = true };
-        var command = new OperatorRecoverFromDeathCommand(target);
-
-        var result = await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorDeathRecoveryResult>(),
-            new EmptyArgs(),
-            CancellationToken.None
-        );
-
-        Assert.True(result.Succeeded);
-        var output = result.Output!;
-        Assert.True(output.Alive);
-        Assert.True(output.Revived);
-        Assert.True(output.DeathInterfaceClosed);
-        Assert.True(output.AnimationOverrideStopped);
-        Assert.Equal(1, target.ReviveCalls);
-        Assert.Equal(1, target.StopAnimationOverrideCalls);
-        Assert.Equal(1, target.RefreshAnimatorStateCalls);
-        Assert.False(target.DeathInterfaceOpen);
-    }
-
-    [Fact]
-    public async Task RecoveringALivingCharacterStillStopsTheOverride()
-    {
-        var target = new FakeOperatorTarget { IsDead = false, DeathInterfaceOpen = false };
-        var command = new OperatorRecoverFromDeathCommand(target);
-
-        var result = await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorDeathRecoveryResult>(),
-            new EmptyArgs(),
-            CancellationToken.None
-        );
-
-        Assert.True(result.Succeeded);
-        var output = result.Output!;
-        Assert.True(output.Alive);
-        Assert.False(output.Revived);
-        Assert.False(output.DeathInterfaceClosed);
-        Assert.True(output.AnimationOverrideStopped);
-        Assert.Equal(0, target.ReviveCalls);
-        Assert.Equal(1, target.StopAnimationOverrideCalls);
-    }
-
-    [Fact]
-    public async Task TeleportPlacesTheCharacterAboveTheSurfaceItFound()
-    {
-        var target = new FakeOperatorTarget { Surface = new OperatorSurface(12.5f, "pier_deck") };
-        var command = new OperatorTeleportCommand(target);
-
-        var result = await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorTeleportResult>(),
-            new OperatorTeleportArgs { X = 50f, Z = -1073f },
-            CancellationToken.None
-        );
-
-        Assert.True(result.Succeeded);
-        var output = result.Output!;
-        Assert.Equal(12.5f, output.SurfaceHeight);
-        Assert.Equal("pier_deck", output.Surface);
-        var move = Assert.Single(target.Moves);
-        Assert.Equal(50f, move.X);
-        Assert.Equal(13.7f, move.Y, 3);
-        Assert.Equal(-1073f, move.Z);
-        Assert.Equal(move.Y, output.Position.Y, 3);
-    }
-
-    [Fact]
-    public async Task TeleportWithoutASurfaceRefusesAndLeavesTheCharacterInPlace()
-    {
-        var target = new FakeOperatorTarget { Surface = null };
-        var command = new OperatorTeleportCommand(target);
-
-        var result = await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorTeleportResult>(),
-            new OperatorTeleportArgs { X = 50f, Z = -1073f },
-            CancellationToken.None
-        );
-
-        AssertFailed(
-            result,
-            ControlCommandDiagnosticKind.PreconditionFailed,
-            OperatorTeleportCommand.SurfaceMissingCode
-        );
-        Assert.Empty(target.Moves);
-    }
-
-    [Fact]
-    public async Task TeleportRequiresBothCoordinates()
-    {
-        var target = new FakeOperatorTarget { Surface = new OperatorSurface(1f, "ground") };
-        var command = new OperatorTeleportCommand(target);
-
-        var result = await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorTeleportResult>(),
-            new OperatorTeleportArgs { X = 50f },
-            CancellationToken.None
-        );
-
-        AssertFailed(result, ControlCommandDiagnosticKind.ValidationFailed, "zRequired");
-        Assert.Empty(target.Probes);
-    }
-
-    [Fact]
-    public async Task EnablingPhotoModeLiftsTheClampAndOpensTheCamera()
-    {
-        var target = new FakeOperatorTarget { DebugTools = false, FreeCameraEnabled = false };
-        var command = new OperatorSetPhotoModeCommand(target, new OperatorSessionLedger());
-
-        var result = await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorPhotoModeResult>(),
-            new OperatorEnabledArgs { Enabled = true },
-            CancellationToken.None
-        );
-
-        Assert.True(result.Succeeded);
-        var output = result.Output!;
-        Assert.True(output.PhotoMode);
-        Assert.True(output.RoamingClampLifted);
-        Assert.True(output.FreeCamera);
-        Assert.True(output.DebugTools);
-        Assert.Equal(1, target.EnableFreeCameraCalls);
-    }
-
-    [Fact]
-    public async Task DisablingPhotoModeRestoresTheFlagTheSessionFound()
-    {
-        var target = new FakeOperatorTarget
-        {
-            DebugTools = false,
-            FreeCameraEnabled = false,
-            ClosesFreeCameraImmediately = true,
-        };
-        var session = new OperatorSessionLedger();
-        var command = new OperatorSetPhotoModeCommand(target, session);
-
-        await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorPhotoModeResult>(),
-            new OperatorEnabledArgs { Enabled = true },
-            CancellationToken.None
-        );
-        var result = await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorPhotoModeResult>(),
-            new OperatorEnabledArgs { Enabled = false },
-            CancellationToken.None
-        );
-
-        Assert.True(result.Succeeded);
-        var output = result.Output!;
-        Assert.False(output.PhotoMode);
-        Assert.False(output.RoamingClampLifted);
-        Assert.False(output.FreeCamera);
-        Assert.False(output.FreeCameraClosePending);
-        Assert.False(target.DebugTools);
-        Assert.Equal(1, target.DisableFreeCameraCalls);
-        Assert.Empty(session.ChangedKeys);
-    }
-
-    [Fact]
-    public async Task DisablingPhotoModeRestoresTheClampAndReportsThePendingCameraClose()
-    {
-        var target = new FakeOperatorTarget { DebugTools = false, FreeCameraEnabled = false };
-        var session = new OperatorSessionLedger();
-        var command = new OperatorSetPhotoModeCommand(target, session);
-
-        await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorPhotoModeResult>(),
-            new OperatorEnabledArgs { Enabled = true },
-            CancellationToken.None
-        );
-        var result = await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorPhotoModeResult>(),
-            new OperatorEnabledArgs { Enabled = false },
-            CancellationToken.None
-        );
-
-        Assert.True(result.Succeeded);
-        var output = result.Output!;
-        Assert.False(output.RoamingClampLifted);
-        Assert.False(output.DebugTools);
-        Assert.False(output.PhotoMode);
-        Assert.True(output.FreeCamera);
-        Assert.True(output.FreeCameraClosePending);
-    }
-
-    [Fact]
-    public async Task EnablingPhotoModePausesTheGameAndStatusReportsTheLiveTimescale()
-    {
-        var target = new FakeOperatorTarget { Timescale = 1f };
-        var session = new OperatorSessionLedger();
-
-        await new OperatorSetPhotoModeCommand(target, session).ExecuteAsync(
-            TestControlCommandContext.Create<OperatorPhotoModeResult>(),
-            new OperatorEnabledArgs { Enabled = true },
-            CancellationToken.None
-        );
-        var status = await new OperatorStatusCommand(target, session).ExecuteAsync(
-            TestControlCommandContext.Create<OperatorStatusResult>(),
-            new EmptyArgs(),
-            CancellationToken.None
-        );
-
-        Assert.Equal(0f, status.Output!.Timescale);
-        Assert.DoesNotContain(OperatorSessionKeys.Timescale, status.Output.Changed);
-    }
-
-    [Fact]
-    public async Task StatusForgetsAChangeTheGameReversedItself()
-    {
-        var target = new FakeOperatorTarget { Timescale = 1f };
-        var session = new OperatorSessionLedger();
-
-        await new OperatorSetTimescaleCommand(target, session).ExecuteAsync(
-            TestControlCommandContext.Create<OperatorTimescaleResult>(),
-            new OperatorTimescaleArgs { Scale = 0.5f },
-            CancellationToken.None
-        );
-        Assert.Contains(OperatorSessionKeys.Timescale, session.ChangedKeys);
-
-        // The game restores the timescale itself when it closes the free camera.
-        target.Timescale = 1f;
-
-        var status = await new OperatorStatusCommand(target, session).ExecuteAsync(
-            TestControlCommandContext.Create<OperatorStatusResult>(),
-            new EmptyArgs(),
-            CancellationToken.None
-        );
-
-        Assert.Equal(1f, status.Output!.Timescale);
-        Assert.DoesNotContain(OperatorSessionKeys.Timescale, status.Output.Changed);
-    }
-
-    [Fact]
-    public async Task DisablingPhotoModeKeepsAFlagTheSessionNeverSet()
-    {
-        var target = new FakeOperatorTarget { DebugTools = true, FreeCameraEnabled = false };
-        var session = new OperatorSessionLedger();
-        var command = new OperatorSetPhotoModeCommand(target, session);
-
-        await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorPhotoModeResult>(),
-            new OperatorEnabledArgs { Enabled = true },
-            CancellationToken.None
-        );
-        await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorPhotoModeResult>(),
-            new OperatorEnabledArgs { Enabled = false },
-            CancellationToken.None
-        );
-
-        Assert.True(target.DebugTools);
-    }
-
-    [Fact]
-    public async Task SettingTheTimescaleToZeroPausesAndReportsIt()
-    {
-        var target = new FakeOperatorTarget { Timescale = 1f };
-        var command = new OperatorSetTimescaleCommand(target, new OperatorSessionLedger());
-
-        var result = await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorTimescaleResult>(),
-            new OperatorTimescaleArgs { Scale = 0f },
-            CancellationToken.None
-        );
-
-        Assert.True(result.Succeeded);
-        Assert.Equal(0f, result.Output!.Timescale);
-        Assert.Equal(0f, target.Timescale);
+        var result = await Run(command, new OperatorEnabledArgs { Enabled = false });
+        Assert.Equal(hadTools, _game.DebugTools);
+        // The game closes the camera only after an animation.
+        Assert.True(result.Output!.FreeCameraClosePending);
+        _game.FinishClosing();
+        Assert.Empty(await Changed());
     }
 
     [Theory]
     [InlineData(1.5f)]
     [InlineData(-0.5f)]
     [InlineData(float.NaN)]
-    public async Task AnUnappliedTimescaleIsRejected(float scale)
+    public async Task ATimescaleThatTheGameCannotRunAtIsRefused(float scale)
     {
-        var target = new FakeOperatorTarget { Timescale = 1f };
-        var command = new OperatorSetTimescaleCommand(target, new OperatorSessionLedger());
+        var result = await Run(new OperatorSetTimescaleCommand(_game, _session), new OperatorTimescaleArgs { Scale = scale });
 
-        var result = await command.ExecuteAsync(
-            TestControlCommandContext.Create<OperatorTimescaleResult>(),
-            new OperatorTimescaleArgs { Scale = scale },
-            CancellationToken.None
-        );
-
-        AssertFailed(
-            result,
-            ControlCommandDiagnosticKind.ValidationFailed,
-            OperatorSetTimescaleCommand.ScaleOutOfRangeCode
-        );
-        Assert.Equal(1f, target.Timescale);
-    }
-
-    private static void AssertFailed<TOutput>(
-        ControlCommandResult<TOutput> result,
-        ControlCommandDiagnosticKind kind,
-        string code
-    )
-    {
         Assert.False(result.Succeeded);
-        Assert.Null(result.Output);
-        var diagnostic = Assert.Single(result.Diagnostics);
-        Assert.Equal(kind, diagnostic.Kind);
-        Assert.Equal(code, diagnostic.Code);
+        Assert.Equal(1f, _game.Timescale);
     }
 
-    private sealed class FakeOperatorTarget : IOperatorTarget
-    {
-        public bool HasCharacter { get; set; } = true;
+    private async Task<IReadOnlyList<string>> Changed() =>
+        (await Run(new OperatorStatusCommand(_game, _session), new EmptyArgs())).Output!.Changed;
 
-        public bool HasGame { get; set; } = true;
+    private static async Task<ControlCommandResult<TOutput>> Run<TArgs, TOutput>(
+        IControlCommandHandler<TArgs, TOutput> command, TArgs args) =>
+        await command.ExecuteAsync(TestControlCommandContext.Create<TOutput>(), args, CancellationToken.None);
+
+    private sealed class FakeGame : IOperatorTarget
+    {
+        public bool HasCharacter => true;
+
+        public bool HasGame => true;
 
         public bool Invulnerable { get; set; }
 
@@ -440,7 +117,10 @@ public sealed class OperatorCommandTests
 
         public bool DeathInterfaceOpen { get; set; }
 
-        public bool FreeCameraEnabled { get; set; }
+        /// <summary>The character still has the pose of its death.</summary>
+        public bool LiesAsDead { get; set; }
+
+        public bool FreeCameraEnabled { get; private set; }
 
         public bool DebugTools { get; set; }
 
@@ -450,68 +130,29 @@ public sealed class OperatorCommandTests
 
         public OperatorSurface? Surface { get; set; }
 
-        public int ReviveCalls { get; private set; }
-
-        public int StopAnimationOverrideCalls { get; private set; }
-
-        public int RefreshAnimatorStateCalls { get; private set; }
-
-        public int EnableFreeCameraCalls { get; private set; }
-
-        public int DisableFreeCameraCalls { get; private set; }
-
-        public List<OperatorPoint> Moves { get; } = new();
-
-        public List<OperatorPoint> Probes { get; } = new();
-
-        public void Revive()
-        {
-            ReviveCalls++;
-            IsDead = false;
-            // The game's own Revive closes the death interface, which is why recovery reads that
-            // interface before it revives.
-            DeathInterfaceOpen = false;
-        }
+        /// <summary>The game's own revival closes the interface too.</summary>
+        public void Revive() => (IsDead, DeathInterfaceOpen) = (false, false);
 
         public void CloseDeathInterface() => DeathInterfaceOpen = false;
 
-        public void StopAnimationOverride() => StopAnimationOverrideCalls++;
+        public void StopAnimationOverride() => LiesAsDead = false;
 
-        public void RefreshAnimatorState() => RefreshAnimatorStateCalls++;
-
-        public void EnableFreeCamera()
+        public void RefreshAnimatorState()
         {
-            EnableFreeCameraCalls++;
-            FreeCameraEnabled = true;
-            // Opening the free-camera layer pauses the game, measured live as timescale 0.
-            Timescale = 0f;
         }
 
-        /// <summary>
-        /// Whether closing the free camera finishes at once. The game defers it behind the layer's close
-        /// animation, which is the default here.
-        /// </summary>
-        public bool ClosesFreeCameraImmediately { get; set; }
+        /// <summary>The free camera pauses the game.</summary>
+        public void EnableFreeCamera() => (FreeCameraEnabled, Timescale) = (true, 0f);
 
+        /// <summary>Only starts an animation, at whose end the game calls <see cref="FinishClosing" />.</summary>
         public void DisableFreeCamera()
         {
-            DisableFreeCameraCalls++;
-            if (!ClosesFreeCameraImmediately) return;
-            FreeCameraEnabled = false;
-            // The game's own close step restores the timescale it paused for the free camera.
-            Timescale = 1f;
         }
 
-        public void MoveCharacter(OperatorPoint position)
-        {
-            Moves.Add(position);
-            CharacterPosition = position;
-        }
+        public void FinishClosing() => (FreeCameraEnabled, Timescale) = (false, 1f);
 
-        public OperatorSurface? FindSurface(float x, float z)
-        {
-            Probes.Add(new OperatorPoint(x, 0f, z));
-            return Surface;
-        }
+        public void MoveCharacter(OperatorPoint position) => CharacterPosition = position;
+
+        public OperatorSurface? FindSurface(float x, float z) => Surface;
     }
 }

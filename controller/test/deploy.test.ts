@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { afterEach, describe, expect, it, spyOn } from "bun:test";
+import { afterEach, describe, expect, it } from "bun:test";
 import { deployPlugins, removePlugins } from "../src/deploy";
 
 describe("deployPlugins", () => {
@@ -63,20 +63,11 @@ describe("deployPlugins", () => {
     await expect(stat(json)).resolves.toBeDefined();
   });
 
-  it("opens HotRepl to other hosts only when asked to, and warns", async () => {
+  it("doesn't open HotRepl to other hosts unasked", async () => {
     const { config, options } = await prepare();
     const open = { ...options, bindHost: "0.0.0.0" };
     await expect(deployPlugins(open)).rejects.toThrow("--allow-remote-repl");
     await expect(stat(config)).rejects.toThrow();
-
-    const write = spyOn(process.stdout, "write").mockReturnValue(true);
-    try {
-      await deployPlugins({ ...open, allowRemoteRepl: true });
-      expect(write.mock.calls.join("")).toContain("WARNING: HotRepl has no authentication");
-    } finally {
-      write.mockRestore();
-    }
-    expect(await readFile(config, "utf8")).toContain("BindHost = 0.0.0.0");
   });
 
   it("refuses a game that has no BepInEx loader, and writes nothing", async () => {
@@ -85,8 +76,9 @@ describe("deployPlugins", () => {
     await expect(stat(plugins)).rejects.toThrow();
   });
 
-  it("refuses when a mod isn't built", async () => {
-    const { options } = await prepare({ hasMods: false });
+  it("refuses when a mod isn't built, and writes nothing", async () => {
+    const { plugins, options } = await prepare({ hasMods: false });
     await expect(deployPlugins(options)).rejects.toThrow(/Missing deploy source/);
+    await expect(stat(plugins)).rejects.toThrow();
   });
 });

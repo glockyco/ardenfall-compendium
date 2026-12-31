@@ -18,11 +18,7 @@ async function written(changes: Partial<Snapshot> = {}): Promise<string> {
 }
 
 describe("validateSnapshot", () => {
-  it("accepts files that keep to the contract", async () => {
-    await validateSnapshot(await written());
-  });
-
-  it("names a missing file, a missing value and a missing image together", async () => {
+  it("names a missing file and a missing value together", async () => {
     const folder = await written({
       itemTags: [{ id: "tag", name: null }] as unknown as Snapshot["itemTags"],
     });

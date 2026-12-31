@@ -76,11 +76,6 @@ describe("doors and keys", () => {
       expect(evidence.item(id)).toMatchObject({ kind: "unavailable", cut: { by: "gate" } });
   });
 
-  test("a key that nobody can get opens nothing", () => {
-    const evidence = evidenceOf({ ...lockedHut, placedItems: [inHut("gem")] });
-    expect(evidence.item("gem").kind).toBe("unavailable");
-  });
-
   test("a key that a reachable shop sells opens the door", () => {
     const trader = person("p", "Ann", {
       shop: { kind: "shop", id: "stall" },

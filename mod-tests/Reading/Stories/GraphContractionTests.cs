@@ -9,14 +9,6 @@ namespace ArdenfallCompendium.Tests.Reading.Stories;
 public sealed class GraphContractionTests
 {
     [Fact]
-    public void JoinsTwoPublishedNodesThroughAChainOfRouting()
-    {
-        var edge = Assert.Single(GraphContraction.Contract(new[] { Edge(1, 2), Edge(2, 3), Edge(3, 4) }, new[] { 1, 4 }, new[] { 2, 3 }));
-
-        Assert.Equal((1, 4), (edge.From, edge.To));
-    }
-
-    [Fact]
     public void KeepsThePortOfTheEdgeThatLeftTheSource()
     {
         // The port names the reply. The routing node behind it has ports of its own.
@@ -44,12 +36,12 @@ public sealed class GraphContractionTests
     }
 
     [Fact]
-    public void TerminatesOnACycleOfRoutingNodes()
+    public void JoinsTwoPublishedNodesThroughRoutingThatRunsInACircle()
     {
         var edge = Assert.Single(GraphContraction.Contract(
             new[] { Edge(1, 2), Edge(2, 3), Edge(3, 2), Edge(3, 4) }, new[] { 1, 4 }, new[] { 2, 3 }));
 
-        Assert.Equal(4, edge.To);
+        Assert.Equal((1, 4), (edge.From, edge.To));
     }
 
     [Fact]

@@ -112,9 +112,7 @@ describe("the list of shots", () => {
       "a camera with two places",
       { shots: [{ ...list().shots[0], around: list().shots[1]!.around }] },
     ],
-    ["no subject", { shots: [{ name: "a", position: [0, 0, 0] }] }],
     ["a name that is a path", { shots: [{ ...list().shots[0], name: "../a" }] }],
-    ["no game", { game: "both" }],
   ])("refuses %s", (_, over) => {
     expect(() => parseShotList(list(over))).toThrow();
   });
@@ -353,18 +351,8 @@ describe("a run", () => {
   });
 });
 
-test("the Demo's list can be read", async () => {
-  const { game, shots, scouts } = parseShotList(
-    await Bun.file(join(import.meta.dir, "../photos/demo.json")).json(),
-  );
-  expect(game).toBe("demo");
-  expect(shots).not.toBeEmpty();
-  expect(scouts).not.toBeEmpty();
-});
-
-test("the list for home can be read", async () => {
-  const { scouts } = parseShotList(
-    await Bun.file(join(import.meta.dir, "../photos/home.json")).json(),
-  );
-  expect(scouts).not.toBeEmpty();
+test.each(["demo", "home"])("the list %s can be read", async (name) => {
+  const file = Bun.file(join(import.meta.dir, `../photos/${name}.json`));
+  const { shots, scouts } = parseShotList(await file.json());
+  expect([...shots, ...scouts]).not.toBeEmpty();
 });

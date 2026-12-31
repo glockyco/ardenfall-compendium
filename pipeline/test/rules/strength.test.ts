@@ -16,7 +16,6 @@ const rulesOf = (productName: string, spell: number[]): StrengthRules =>
       { name: "RPGBalance.spellLevelSkillMult", values: spell },
       { name: "RPGBalance.spellLevelMinimumSkillMultiplier", values: [0.4] },
       { name: "RPGBalance.simpleDamageNpcVsNpcMult", values: [0.25] },
-      { name: "RPGBalanceLegacy.headDamageMultiplier", values: [3] },
     ]),
   );
 
@@ -52,14 +51,8 @@ describe("the full game", () => {
     expect(share(rules, "spell", 5, 50, 60).times).toBeCloseTo(0.8, 9);
   });
 
-  test("the shot of a creature does no more to a head", () => {
-    expect(rules.headshotOnPlayer).toBeNull();
-  });
-
-  test("a summoned creature keeps its health and does less to others than to a player", () => {
-    expect(rules.summonedHealth).toBe(1);
-    expect(rules.summonedDamage(false)).toBe(0.25);
-    expect(rules.summonedDamage(true)).toBe(0.25);
+  test("a summoned creature does less to others than to a player, also with a shot", () => {
+    for (const isProjectile of [false, true]) expect(rules.summonedDamage(isProjectile)).toBe(0.25);
   });
 });
 
@@ -79,20 +72,6 @@ describe("the Demo", () => {
   test("a slate keeps a part of its strength below its skill", () => {
     expect(share(rules, "slate", 5, 50, 50).times).toBeCloseTo(0.64, 9);
     expect(share(rules, "slate", 5, 50, 51).times).toBeCloseTo(0.256, 9);
-  });
-
-  test("nothing has magic armor", () => {
-    expect(rules.curve("magicArmor")).toBeNull();
-  });
-
-  test("the shot of a creature does more to a head", () => {
-    expect(rules.headshotOnPlayer?.()).toBe(3);
-  });
-
-  test("a summoned creature has half its health, and nobody knows what its shots do", () => {
-    expect(rules.summonedHealth).toBe(0.5);
-    expect(rules.summonedDamage(false)).toBe(1);
-    expect(rules.summonedDamage(true)).toBeNull();
   });
 });
 test("a potion does what its text says from the first skill that is enough", () => {

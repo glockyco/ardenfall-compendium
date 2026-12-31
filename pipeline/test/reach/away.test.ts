@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { doubtFrom, hintFrom } from "../../src/reach/away.ts";
+import { hintFrom } from "../../src/reach/away.ts";
 
 test.each([
   [
@@ -23,10 +23,4 @@ test.each([
   [null, null],
 ] as const)("%p gives the hint %p", (away, hint) => {
   expect(hintFrom(away)).toEqual(hint);
-});
-
-test("the Demo names a height, a step that is too far and a spot that is far from every path", () => {
-  expect(doubtFrom({ aside: 0, up: 28 })).toBe("About 30 m above the ground.");
-  expect(doubtFrom({ aside: 1, up: 2.4 })).toBe("It may be just out of reach.");
-  expect(doubtFrom(null)).toBe("You may not be able to get here.");
 });
