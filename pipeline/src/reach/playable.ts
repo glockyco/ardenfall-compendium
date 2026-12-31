@@ -79,10 +79,10 @@ const MOVED: Toll = { doors: [], effort: 1_000_000_000 };
  * Waiting for the hours of a door is easier than its lock, and any number of locks that nobody owns are easier
  * than a crime. A door that only a key opens comes last, because its key can lie behind another door on the way.
  */
-function effortOf({ lock, lockedDuring, owners }: Door): number {
+function effortOf({ lock, lockedDuring, isOwned }: Door): number {
   if (lockedDuring !== null) return 1;
   if (!lock.canBePicked) return 1_000_000;
-  return owners.length === 0 ? 100 : 10_000;
+  return isOwned ? 10_000 : 100;
 }
 
 const isHome = (owners: readonly Ref[]): boolean =>

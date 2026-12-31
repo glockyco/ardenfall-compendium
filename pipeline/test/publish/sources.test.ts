@@ -125,7 +125,7 @@ describe("containers", () => {
         locked("a", { keys: [itemRef("key_a")] }),
         locked("b", { keys: [itemRef("key_a")], canBePicked: false }),
         locked("c", { state: "Unlocked" }),
-        { ...locked("d", { state: "Unlocked" }), owners },
+        { ...locked("d", { state: "Unlocked" }), owners, isOwned: true },
       ],
     };
     const published = publish(members);
@@ -278,27 +278,22 @@ describe("people and creatures", () => {
     ]);
   });
 
-  test("a creature that comes back rolls its list each time, and one of a single spot keeps its roll", () => {
-    const chances = (gameClass: string, rules: Partial<GameRules> = {}) => {
+  test("a creature whose spawner draws items rolls its list each time, and any other keeps its roll", () => {
+    const chances = (drawsItems: boolean) => {
       const lists = facts({ name: "Imp", lootLists: [count(listRef("flip"))] });
       const members = {
         stages: [{ weight: null, during: null, size: null, spawns: [spawn(null)] }],
       };
-      const published = publish(
-        {
-          items: [gem],
-          lootLists: [coinFlip],
-          characters: [imp({ facts: lists, carries: [] })],
-          spawners: [spawner("s", { gameClass, ...members })],
-        },
-        rules,
-      );
+      const published = publish({
+        items: [gem],
+        lootLists: [coinFlip],
+        characters: [imp({ facts: lists, carries: [] })],
+        spawners: [spawner("s", { drawsItems, ...members })],
+      });
       return sourcesOf(published, "gem").map(({ chance }) => chance);
     };
-    expect(chances("NPCRandomSpawner")).toMatchObject([{ any: 0.5 }]);
-    expect(chances("LocalNPCSpawner")).toEqual([]);
-    // The game of the Demo has no such seed.
-    expect(chances("NPCRandomSpawner", { rollsAnew: false })).toEqual([]);
+    expect(chances(true)).toMatchObject([{ any: 0.5 }]);
+    expect(chances(false)).toEqual([]);
   });
 
   test("a creature of a later stage comes only after the first ones are dead", () => {
@@ -456,7 +451,7 @@ describe("what people wear", () => {
         items: hats,
         lootLists: [list("hats", [draw]), list("more", [draw])],
         characters: [character("a", { facts: facts(draws === 1 ? ann : { ...ann, lootLists: [count(listRef("hats")), count(listRef("more"))] }) })], // prettier-ignore
-        spawners: [spawner("s", { gameClass: "NPCRandomSpawner", stages: [{ weight: null, during: null, size: null, spawns: [one] }] })], // prettier-ignore
+        spawners: [spawner("s", { drawsItems: true, stages: [{ weight: null, during: null, size: null, spawns: [one] }] })], // prettier-ignore
       });
       return sourcesOf(published, "cap")[0]?.conditions[0];
     };

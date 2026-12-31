@@ -228,7 +228,9 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ]
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
     },
     {
       "name": "Oceanfrost Katana",
@@ -983,7 +985,9 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ]
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
     },
     {
       "name": "Steaming Shell Katana",
@@ -1738,7 +1742,9 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ]
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
     },
     {
       "name": "Thunder Tide Katana",
@@ -2493,7 +2499,9 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ]
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
     }
   ],
   "uses": {
@@ -2501,7 +2509,5 @@
     "opens": [],
     "quests": []
   },
-  "obtainable": true,
-  "whyNot": null,
-  "onlyInFiles": 0
+  "unconfirmed": null
 }

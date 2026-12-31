@@ -132,10 +132,10 @@ export function publishItems(
       if (part !== null) {
         const gone = page.versions.filter(({ rows }) => !rows.some(isObtainable));
         dropped.push(...gone.flatMap(({ rows: [first] }) => first ?? []));
-        return [{ ...part, onlyInFiles: onlyProven ? 0 : gone.length }];
+        return [{ ...part, onlyInFiles: onlyProven ? 0 : gone.length, whyNot: null }];
       }
       // The site of the Demo stays as it is.
-      return onlyProven ? [] : [{ ...page, onlyInFiles: 0, isObtainable: false }];
+      return onlyProven ? [] : [unobtainablePart(loaded, page)];
     })
     .map((page) => ({ ...page, type: typeOf(page, facts) }));
 
@@ -193,7 +193,8 @@ export function publishItems(
         sources.get(id) ?? [],
         (item) => (page.isObtainable ? dealersIn(loaded, merchants, item) : []),
       );
-      if ((all.get(id)?.length ?? 0) > document.sources.length) unproven.add(document);
+      // Unproven ones beside proven ones only raise the count of their source.
+      if (countOf(all.get(id) ?? []) > countOf(document.sources)) unproven.add(document);
       return document;
     });
     // A name without its strength stands for several. A single one is called what the game calls it. The address
@@ -217,7 +218,7 @@ export function publishItems(
       // A recipe names only ingredients that a player can get.
       uses: { ...used, ...(page.isObtainable ? {} : { ingredientOf: [] }) },
       obtainable: page.isObtainable,
-      whyNot: page.isObtainable ? null : whyNot(loaded, page),
+      whyNot: page.whyNot,
       onlyInFiles: page.onlyInFiles,
     };
     for (const [at, { rows: same }] of page.versions.entries()) {
@@ -266,6 +267,8 @@ export function missingFinds(
   });
 }
 
+const countOf = (sources: readonly Source[]) => sources.reduce((sum, { count }) => sum + count, 0);
+
 /** Every name under which a player can look for a page. Piles of money have names of their own in the game. */
 const namesOf = ({ rows }: LoadedSnapshot, { versions }: GroupedPage): string[] => [
   ...new Set(
@@ -280,6 +283,8 @@ interface PagePart extends GroupedPage {
   readonly isObtainable: boolean;
   /** How many versions nobody can get, on a page of something that a player can get. */
   readonly onlyInFiles: number;
+  /** What someone has to know who saw it or read about it, although nobody can get it. */
+  readonly whyNot: string | null;
 }
 
 /** The versions that a player can get, or null when that is none of them. */
@@ -289,7 +294,7 @@ function obtainablePart(
   left: Map<string, string[]>,
   /** The Demo can't call a page by something that nobody has proven. */
   onlyProven: boolean,
-): Omit<PagePart, "onlyInFiles"> | null {
+): Omit<PagePart, "onlyInFiles" | "whyNot"> | null {
   const reason = "without a way to get it";
   const versions = page.versions.flatMap((version) => {
     const rows = version.rows.filter(isObtainable);
@@ -309,9 +314,22 @@ function obtainablePart(
       };
 }
 
+/** A page of what nobody can get. It goes by the version that players come across, because they look for that one. */
+function unobtainablePart(loaded: LoadedSnapshot, page: GroupedPage): PagePart {
+  const reasons = page.versions.map((version) => [version, whyNot(loaded, version)] as const);
+  const [known, reason = null] = reasons.find(([, why]) => why !== null) ?? [];
+  const part = { ...page, isObtainable: false, onlyInFiles: 0, whyNot: reason };
+  if (known === undefined) return part;
+  return {
+    ...part,
+    name: page.stem ?? known.name,
+    versions: [known, ...page.versions.filter((version) => version !== known)],
+  };
+}
+
 /** What someone has to know who saw the thing in the game or read about it. Null when there is nothing to say. */
-function whyNot({ snapshot }: LoadedSnapshot, { versions }: GroupedPage): string | null {
-  const ids = new Set(versions.flatMap(({ rows }) => rows.map(({ id }) => id)));
+function whyNot({ snapshot }: LoadedSnapshot, { rows }: GroupedVersion): string | null {
+  const ids = new Set(rows.map(({ id }) => id));
   const { demoRewards } = snapshot.balance.characterCreation;
   if (demoRewards?.some(({ item }) => ids.has(item.ref.id)) === true)
     return "It's meant as a gift for people who played the Demo, but even they don't get it.";

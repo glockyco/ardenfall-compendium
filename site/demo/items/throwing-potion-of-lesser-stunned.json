@@ -186,7 +186,9 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ]
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
     },
     {
       "name": "Throwing Potion of Lesser Stunned",
@@ -330,7 +332,9 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ]
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
     }
   ],
   "uses": {
@@ -338,7 +342,5 @@
     "opens": [],
     "quests": []
   },
-  "obtainable": true,
-  "whyNot": null,
-  "onlyInFiles": 0
+  "unconfirmed": null
 }

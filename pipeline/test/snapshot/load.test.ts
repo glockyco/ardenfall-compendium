@@ -5,7 +5,8 @@ import { join } from "node:path";
 import type { Check, Snapshot } from "../../../contract/generated/snapshot.ts";
 import { OLDER_MOD } from "../../src/snapshot/awaited.ts";
 import { indexSnapshot, loadSnapshot, SnapshotError } from "../../src/snapshot/load.ts";
-import { check, dialogue, item, itemRef, recipe, snapshotOf } from "./support.ts";
+import { door } from "../publish/support.ts";
+import { check, dialogue, faction, item, itemRef, recipe, snapshotOf } from "./support.ts";
 
 const folders: string[] = [];
 
@@ -56,9 +57,20 @@ describe("loadSnapshot", () => {
     const complete = snapshotOf({});
     const { things: _, ...older } = complete;
     const build = { ...complete.build, modSha256: OLDER_MOD };
-    const { snapshot } = await loadSnapshot(await write({ ...older, build }));
+    const { isOwned: _owned, ...theirs } = door("theirs", {
+      owners: [{ kind: "faction", id: "guard" }],
+    });
+    const { snapshot } = await loadSnapshot(
+      await write({
+        ...older,
+        build,
+        factions: [faction("guard")],
+        doors: [{ ...theirs, position: { ...theirs.position, cell: null } }],
+      }),
+    );
     // An empty list would say that the world holds nothing to use.
     expect(() => snapshot.things).toThrow("older than the member things");
+    expect(snapshot.doors[0]?.isOwned).toBe(true);
 
     const issues = await issuesOf(async () => loadSnapshot(await write(older)));
     expect(issues).toBe("things.json is missing");

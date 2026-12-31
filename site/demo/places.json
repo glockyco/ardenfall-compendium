@@ -10,7 +10,8 @@
         "x": -229.7,
         "y": 36.1,
         "z": -1114.4
-      }
+      },
+      "unconfirmed": null
     },
     {
       "name": "Sinang Hollow",
@@ -22,7 +23,8 @@
         "x": -217.8,
         "y": 45.1,
         "z": -1002.3
-      }
+      },
+      "unconfirmed": null
     }
   ],
   "interiors": [
@@ -40,7 +42,8 @@
             "z": -974.2
           }
         }
-      ]
+      ],
+      "unconfirmed": null
     },
     {
       "name": "Katsowa Coastal Cavern",
@@ -66,7 +69,8 @@
             "z": -1086.7
           }
         }
-      ]
+      ],
+      "unconfirmed": null
     },
     {
       "name": "Underground Preservium",
@@ -82,7 +86,8 @@
             "z": -1065
           }
         }
-      ]
+      ],
+      "unconfirmed": null
     }
   ]
 }

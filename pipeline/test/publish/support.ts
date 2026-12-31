@@ -268,6 +268,7 @@ export function placed(itemId: string, members: Partial<PlacedItem> = {}): Place
     count: 1,
     durability: null,
     owners: [],
+    isOwned: (members.owners ?? []).length > 0,
     ...members,
   };
 }
@@ -288,6 +289,7 @@ export function container(id: string, members: Partial<Container> = {}): Contain
     body: null,
     shop: null,
     owners: [],
+    isOwned: (members.owners ?? []).length > 0,
     ...members,
   };
 }
@@ -360,6 +362,7 @@ export function door(id: string, members: Partial<Door> = {}): Door {
     opensFromInside: false,
     portal: null,
     owners: [],
+    isOwned: (members.owners ?? []).length > 0,
     ...members,
   };
 }
@@ -406,6 +409,7 @@ export function spawner(id: string, members: Partial<Spawner>): Spawner {
     respawnTime: null,
     additions: null,
     carries: null,
+    drawsItems: false,
     routines: null,
     ...members,
   };

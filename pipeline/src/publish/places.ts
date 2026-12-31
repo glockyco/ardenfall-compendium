@@ -601,14 +601,14 @@ class PlacePublisher {
     const { rows, snapshot } = this.context.loaded;
     const seen: Seen[] = [];
     for (const container of snapshot.containers) {
-      const { position, lock, owners, shop } = container;
+      const { position, lock, isOwned, shop } = container;
       const there = this.#there("containers", "container", container);
       if (there === null) continue;
       // Its own lock stands beside its name, before the doors on the way.
       const conditions: Condition[] = lock === null ? [] : lockConditions(this.context, lock, null);
       conditions.push(...this.#behind(position));
       if (shop !== null) conditions.push(DISPLAY);
-      else if (owners.length > 0) conditions.push(theftOf(lock));
+      else if (isOwned) conditions.push(theftOf(lock));
       conditions.push(...there);
       seen.push({ name: containerName(rows, container), position, conditions });
     }

@@ -136,7 +136,7 @@ class Finder {
   lying(): void {
     const { snapshot } = this.context.loaded;
     for (const placed of snapshot.placedItems) {
-      const { item, position, count, droppedBy, owners } = placed;
+      const { item, position, count, droppedBy, isOwned } = placed;
       const there = this.context.world.conditionsOf("placedItem", placed);
       if (there === null) continue;
       const isDropped = droppedBy !== null;
@@ -148,7 +148,7 @@ class Finder {
         position,
         odds: this.#exactly(item.id, count),
         conditions: [
-          ...(owners.length > 0 ? [THEFT] : []),
+          ...(isOwned ? [THEFT] : []),
           ...there,
           ...(isDropped
             ? [
@@ -194,13 +194,13 @@ class Finder {
   containers(): void {
     const { snapshot, rows } = this.context.loaded;
     for (const container of snapshot.containers) {
-      const { body, position, owners, lock } = container;
+      const { body, position, isOwned, lock } = container;
       const { world } = this.context;
       const there = world.conditionsOf("container", container);
       if (there === null || !world.isShown(world.chain.container(container))) continue;
       const conditions = [
         ...(lock === null ? [] : lockConditions(this.context, lock, null)),
-        ...(owners.length > 0 ? [theftOf(lock)] : []),
+        ...(isOwned ? [theftOf(lock)] : []),
         ...there,
       ];
       const from = containerName(rows, container);

@@ -160,7 +160,9 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ]
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
     },
     {
       "name": "Expensive Ring of Might",
@@ -747,7 +749,9 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ]
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
     },
     {
       "name": "Expensive Ring of Silver Tongue",
@@ -1334,7 +1338,9 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ]
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
     },
     {
       "name": "Expensive Ring of Swift Blade",
@@ -1905,7 +1911,9 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ]
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
     }
   ],
   "uses": {
@@ -1913,7 +1921,5 @@
     "opens": [],
     "quests": []
   },
-  "obtainable": true,
-  "whyNot": null,
-  "onlyInFiles": 0
+  "unconfirmed": null
 }

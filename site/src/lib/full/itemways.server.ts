@@ -13,7 +13,7 @@ import { flightFor } from "./ways.server.ts";
 import { onlyFirst } from "./named.server.ts";
 import { alsoOf, commonOf, noteOf, rowOf, toldOf } from "./itemsources.server.ts";
 import { valueBehind } from "./values.server.ts";
-import type { Find, SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
+import type { Find, Home, SourceGroup, SourceRow, VersionSources, WayRow } from "./itemsources.ts";
 import { joined, type Piece } from "./links.ts";
 import { type Joint, together } from "./oneplace.ts";
 import { items, people } from "./documents.server.ts";
@@ -254,7 +254,7 @@ function dropsRow(places: Way, id: string, said: ReadonlySet<string>, item: stri
   const isTaken = first.kind === "person" && taking !== undefined && !said.has(taking.text);
   const isTold = said.has(first.kind) || isTaken;
   const drops = isEven && (amounts[0] !== "it" || (isSure && !isTold)) ? [`Each of them drops ${amounts[0]}.`] : []; // prettier-ignore
-  const homes = way.map(({ place, count }, at) => ({
+  const each = way.map(({ place, count }, at) => ({
     name: place!.name,
     href: placePath(place!),
     count,
@@ -264,6 +264,13 @@ function dropsRow(places: Way, id: string, said: ReadonlySet<string>, item: stri
       ...rows[at]!.lines,
     ]),
   }));
+  const homes = [
+    ...Map.groupBy(each, ({ count: _, ...home }) => JSON.stringify(home)).values(),
+  ].map((same): Home => {
+    const { count: _, ...home } = same[0]!;
+    const count = same.reduce((sum, one) => sum + one.count, 0);
+    return { ...home, ...(count > 1 ? { many: `${count}` } : {}) };
+  });
   const { name, href, kind, face } = rows[0]!;
   return {
     id,
@@ -273,13 +280,8 @@ function dropsRow(places: Way, id: string, said: ReadonlySet<string>, item: stri
     ...(face ? { face } : {}),
     ...(rows.every(({ isTheft }) => isTheft) ? { isTheft: true } : {}),
     ...(isAlike && !isSure ? { value: values[0]!, unit: KILL } : {}),
-    homes: [...Map.groupBy(homes, ({ count: _, ...home }) => JSON.stringify(home)).values()].map(
-      (same) => {
-        const { count: _, ...home } = same[0]!;
-        const count = same.reduce((sum, one) => sum + one.count, 0);
-        return { ...home, ...(count > 1 ? { many: `${count}` } : {}) };
-      },
-    ),
+    // Places that ask for the same stand together, so that the list says it once for them.
+    homes: [...Map.groupBy(homes, ({ value, notes }) => JSON.stringify([value, notes])).values()].flat(), // prettier-ignore
     lines: [
       joined([
         ...(taking && isTaken ? [toldOf(taking)] : []),
@@ -288,7 +290,7 @@ function dropsRow(places: Way, id: string, said: ReadonlySet<string>, item: stri
         ...(isAlike
           ? []
           : [
-              [{ text: "The numbers are the chance of each kill." }],
+              [{ text: "The percentages are the chance per kill." }],
               ...(back
                 ? [
                     [
@@ -305,7 +307,7 @@ function dropsRow(places: Way, id: string, said: ReadonlySet<string>, item: stri
   };
 }
 /** What stands behind the chance of someone in several places. */
-const KILL = "chance of each kill";
+const KILL = "chance per kill";
 
 /** One way as a row. `said` holds the texts that stand above the list. */
 function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): WayRow {

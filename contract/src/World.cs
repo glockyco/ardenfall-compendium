@@ -599,7 +599,14 @@ public sealed record Door
     /// <summary>The portal the door uses, for one that changes the area.</summary>
     public required Ref? Portal { get; init; }
 
+    /// <summary>The people and factions that the game names as owners.</summary>
     public required IReadOnlyList<Ref> Owners { get; init; }
+
+    /// <summary>
+    /// Whether the game counts it as somebody's, so that taking or opening it is a crime. This is also true of a
+    /// thing that belongs to nobody in particular, and then <see cref="Owners"/> is empty.
+    /// </summary>
+    public required bool IsOwned { get; init; }
 }
 
 /// <summary>
@@ -694,7 +701,14 @@ public sealed record Container
     /// <summary>The shop that puts some of its stock on display here.</summary>
     public required ShopDisplay? Shop { get; init; }
 
+    /// <summary>The people and factions that the game names as owners.</summary>
     public required IReadOnlyList<Ref> Owners { get; init; }
+
+    /// <summary>
+    /// Whether the game counts it as somebody's, so that taking or opening it is a crime. This is also true of a
+    /// thing that belongs to nobody in particular, and then <see cref="Owners"/> is empty.
+    /// </summary>
+    public required bool IsOwned { get; init; }
 }
 
 /// <summary>What a body holds besides the container's own lists.</summary>
@@ -889,7 +903,14 @@ public sealed record PlacedItem
     /// <summary>The share of full durability from 0 to 1, or -1 for a ruined item. Null without durability.</summary>
     public required double? Durability { get; init; }
 
+    /// <summary>The people and factions that the game names as owners.</summary>
     public required IReadOnlyList<Ref> Owners { get; init; }
+
+    /// <summary>
+    /// Whether the game counts it as somebody's, so that taking or opening it is a crime. This is also true of a
+    /// thing that belongs to nobody in particular, and then <see cref="Owners"/> is empty.
+    /// </summary>
+    public required bool IsOwned { get; init; }
 }
 
 public sealed record Plant
@@ -957,10 +978,16 @@ public sealed record Spawner
 
     /// <summary>
     /// What the character of this spawner carries, `Additions` included. It is the same in every game, because
-    /// the spawner holds the seed of the roll. Null for a spawner without a seed, whose characters carry
-    /// `Character.Carries`.
+    /// the seed of the roll is the same. Null for a spawner with <see cref="DrawsItems"/>. Null also for one that
+    /// adds nothing, whose characters carry `Character.Carries`.
     /// </summary>
     public required IReadOnlyList<CarriedItem>? Carries { get; init; }
+
+    /// <summary>
+    /// True when the game draws a new seed for the items of each character that comes. They then roll the lists of
+    /// the character and of `Additions` anew. False when the items are the same each time.
+    /// </summary>
+    public required bool DrawsItems { get; init; }
 
     /// <summary>
     /// What the character of this spawner does. Null for a spawner whose characters follow
@@ -1083,8 +1110,8 @@ public sealed record EncounterCharacter
     public required Ref Character { get; init; }
 
     /// <summary>
-    /// True when the game draws a new seed for its items each time, which it does for a character with a point
-    /// of its own to stand on. False for one that always carries `Character.Carries`.
+    /// True when the game draws a new seed for its items each time. False for one that always carries
+    /// `Character.Carries`.
     /// </summary>
     public required bool DrawsItems { get; init; }
 

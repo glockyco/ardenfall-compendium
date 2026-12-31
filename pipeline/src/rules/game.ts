@@ -30,12 +30,6 @@ export interface GameRules {
   readonly price: (shopId: string, value: number, isItem: (id: string) => boolean) => number;
   /** What a character carries at a level, unless the row that places it says so itself. */
   readonly carries: (character: Character, level: number) => readonly CarriedItem[];
-  /**
-   * Whether creatures that come back and characters of random encounters roll their items anew each time. The game
-   * draws `CharacterInstanceData.characterSeed` in `NPCRandomSpawner.SpawnNPC` and `NPCSpawningUtility.SpawnNPCInRadius`
-   * since 0.8.3.22. Without that seed, each of a kind carries the same.
-   */
-  readonly rollsAnew: boolean;
   /** After how many days a shop has new stock. */
   readonly stockDays: (shopId: string) => number;
   /** What someone has in a fight at a level. */
@@ -65,7 +59,6 @@ export function rulesOf({ build, balance }: Pick<Snapshot, "build" | "balance">)
   return {
     price: (_, value) => buyingPrice(balance, newCharacter(balance), value),
     carries: (character) => character.carries,
-    rollsAnew: true,
     stockDays: () => 1,
     // `CharacterAIUtility.CalculateSimpleDamage`. A level changes neither health nor damage.
     fighter: (_, facts) => {

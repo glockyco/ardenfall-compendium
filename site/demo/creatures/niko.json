@@ -102,6 +102,7 @@
       "effects": []
     }
   ],
+  "unconfirmed": null,
   "opening": "The Niko lives in the Bubbledew Cavern.",
   "isPlaced": false,
   "boss": false,

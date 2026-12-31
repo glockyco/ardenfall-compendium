@@ -170,7 +170,9 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ]
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
     },
     {
       "name": "Oceanfrost Greataxe",
@@ -925,7 +927,9 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ]
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
     },
     {
       "name": "Steaming Shell Greataxe",
@@ -1680,7 +1684,9 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ]
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
     },
     {
       "name": "Thunder Tide Greataxe",
@@ -2435,7 +2441,9 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ]
+      ],
+      "withoutSource": null,
+      "unconfirmed": null
     }
   ],
   "uses": {
@@ -2443,7 +2451,5 @@
     "opens": [],
     "quests": []
   },
-  "obtainable": true,
-  "whyNot": null,
-  "onlyInFiles": 0
+  "unconfirmed": null
 }

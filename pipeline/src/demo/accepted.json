@@ -430,5 +430,10 @@
     "rule": "compare noRows craftingStations",
     "subjects": ["d381dd7c53a79f58"],
     "reason": "The Demo has the rules for brewing, but its areas hold no bench to brew at."
+  },
+  {
+    "rule": "compare singleValue Spawner drawsItems",
+    "subjects": ["fcbcf165908dd18a"],
+    "reason": "The code of the Demo draws no seed for the people of a spawner."
   }
 ]
