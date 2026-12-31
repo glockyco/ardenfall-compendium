@@ -309,6 +309,7 @@
             "spell": null,
             "quest": null,
             "achievement": null,
+            "faction": null,
             "version": null
           }
         ]
@@ -333,6 +334,7 @@
               "spell": null,
               "quest": null,
               "achievement": null,
+              "faction": null,
               "version": null
             },
             {
@@ -347,6 +349,7 @@
               "spell": null,
               "quest": null,
               "achievement": null,
+              "faction": null,
               "version": null
             }
           ]
@@ -369,6 +372,7 @@
                 "address": "the-missing-teapot"
               },
               "achievement": null,
+              "faction": null,
               "version": null
             }
           ]
@@ -514,6 +518,7 @@
             "spell": null,
             "quest": null,
             "achievement": null,
+            "faction": null,
             "version": null
           }
         ]
@@ -537,6 +542,7 @@
               "spell": null,
               "quest": null,
               "achievement": null,
+              "faction": null,
               "version": null
             }
           ]
@@ -560,6 +566,7 @@
                 "spell": null,
                 "quest": null,
                 "achievement": null,
+                "faction": null,
                 "version": null
               }
             ]
@@ -670,6 +677,7 @@
                     "spell": null,
                     "quest": null,
                     "achievement": null,
+                    "faction": null,
                     "version": null
                   }
                 ]
@@ -718,6 +726,7 @@
                     "spell": null,
                     "quest": null,
                     "achievement": null,
+                    "faction": null,
                     "version": null
                   }
                 ]
@@ -902,6 +911,7 @@
                     "spell": null,
                     "quest": null,
                     "achievement": null,
+                    "faction": null,
                     "version": null
                   }
                 ]
@@ -1178,6 +1188,7 @@
               "spell": null,
               "quest": null,
               "achievement": null,
+              "faction": null,
               "version": null
             }
           ]
@@ -1352,6 +1363,7 @@
                 "spell": null,
                 "quest": null,
                 "achievement": null,
+                "faction": null,
                 "version": null
               }
             ]
