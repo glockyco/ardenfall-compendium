@@ -750,7 +750,13 @@ class QuestReader {
         const lacks = early?.needs.some(
           ({ check, holds }) => check.kind === "item" && holds !== check.negated,
         );
-        return early?.run.stateOf(id) === move.run.stateOf(id) && lacks !== true;
+        if (early === null || lacks === true) return false;
+        const state = move.run.stateOf(id);
+        // While the quest goes on, only its phase tells whether the deed has brought it as far.
+        return (
+          early.run.stateOf(id) === state &&
+          (state !== "started" || early.run.phaseOf(id) === move.run.phaseOf(id))
+        );
       });
       // What every option allows says nothing about any of them, and nobody needs a shorter way to fail.
       return moves.map(
