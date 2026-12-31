@@ -100,47 +100,48 @@ function pick(spawns: SpawnGroup["spawns"], counts: readonly number[]): number[]
 
 /**
  * Who a spawner brings, by the id of the character: with its first group, and after the first ones are
- * dead.
+ * dead. `NPCRandomSpawner.Spawn` brings one stage after the other and draws one group each time from then on. A player
+ * meets only one of these groups at a time, so the chance is that of the best one and never their sum.
  */
 export function charactersOf({ stages, respawns }: Pick<Spawner, "stages" | "respawns">): {
   readonly first: ReadonlyMap<string, Presence>;
   readonly later: ReadonlyMap<string, Presence>;
 } {
-  const drawn = drawnGroups(respawns);
-  const [firstStage, ...laterStages] = stages;
-  return {
-    first: chances(firstStage === undefined ? drawn : [{ group: firstStage, share: 1 }]),
-    later: chances([
-      ...laterStages.map((group) => ({ group, share: 1 })),
-      ...(firstStage === undefined ? [] : drawn),
-    ]),
-  };
+  const drawn = drawnFrom(respawns);
+  const [first, ...others] = stages.map(presence);
+  if (first === undefined) return { first: drawn, later: new Map() };
+  return { first, later: joined([...others, drawn], (one, other) => Math.max(one, other)) };
 }
 
 /**
- * The groups that a draw can give. When all weights are 0, the game always takes the first one, whatever
- * the hour.
+ * Whom a draw can bring. When all weights are 0, the game always takes the first group, whatever the hour.
  */
-function drawnGroups(groups: readonly SpawnGroup[]): { group: SpawnGroup; share: number }[] {
+function drawnFrom(groups: readonly SpawnGroup[]): Map<string, Presence> {
   const total = groups.reduce((sum, { weight }) => sum + (weight ?? 0), 0);
-  if (total === 0) return groups.slice(0, 1).map((group) => ({ group, share: 1 }));
-  return groups.map((group) => ({ group, share: (group.weight ?? 0) / total }));
+  const shares = groups.map(({ weight }, at) => total === 0 ? Number(at === 0) : (weight ?? 0) / total); // prettier-ignore
+  const possible = groups.flatMap((group, at) => {
+    const share = shares[at]!;
+    if (share === 0) return [];
+    return [new Map([...presence(group)].map(([id, one]) => [id, { ...one, chance: share * one.chance }]))]; // prettier-ignore
+  });
+  // The draw takes only one of them.
+  return joined(possible, (one, other) => one + other);
 }
 
-function chances(
-  groups: readonly { readonly group: SpawnGroup; readonly share: number }[],
+/** Everyone in some groups, with the chances of each brought together by `join`. */
+function joined(
+  groups: readonly ReadonlyMap<string, Presence>[],
+  join: (one: number, other: number) => number,
 ): Map<string, Presence> {
   const found = new Map<string, Presence>();
-  for (const { group, share } of groups) {
-    if (share === 0) continue;
-    for (const [id, { chance, least, most }] of presence(group)) {
+  for (const group of groups)
+    for (const [id, { chance, least, most }] of group) {
       const known = found.get(id);
       found.set(id, {
-        chance: (known?.chance ?? 0) + share * chance,
+        chance: join(known?.chance ?? 0, chance),
         least: Math.min(known?.least ?? least, least),
         most: Math.max(known?.most ?? most, most),
       });
     }
-  }
   return found;
 }
