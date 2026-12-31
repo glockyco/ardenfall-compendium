@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
+import { type Entry, UNOBTAINABLE } from "../src/lib/full/search.ts";
 import { mapTest } from "./support.ts";
 
 /** A page with a map and with links in its texts. */
@@ -52,8 +53,8 @@ test("what a reader opens or types before the scripts have run stays", async ({ 
   };
   const field = page.getByRole("dialog", { name: "Search", includeHidden: true }).locator("input");
   const { entries } = await (await page.request.get("/search.json")).json();
-  // Both searches know the items.
-  const name: string = entries.find(([url]: [string | null]) => url?.startsWith("/items/"))[1];
+  // Both searches know the items, but the map has only those that a player can get.
+  const name: string = (entries as Entry[]).find((entry) => entry[0]?.startsWith("/items/") && entry[8] !== UNOBTAINABLE)![1]; // prettier-ignore
   const result = page.getByRole("option", { name }).first();
 
   await hold();
