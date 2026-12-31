@@ -1,16 +1,12 @@
 import type { Quest } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Ask } from "./asks.ts";
-import type { Condition } from "./document.ts";
-import { together } from "./gate.ts";
 import { needsOf, type Speaker, type Step, type Story, stepsOf } from "./stories.ts";
 
 /** A conversation that starts a quest. */
 interface Start {
   readonly speaker: Speaker;
   readonly needs: readonly Ask[];
-  /** Set when we don't know whether it ever happens. */
-  readonly marks: readonly Condition[];
 }
 
 /**
@@ -32,7 +28,7 @@ export function startsOf(loaded: LoadedSnapshot, stories: readonly Story[], ques
       questPart !== null &&
       events.has(`${questPart.quest.id} ${questPart.event}`),
   );
-  return [...starting, ...triggering].flatMap(({ story, speakers, nodeId, action, marks }) => {
+  return [...starting, ...triggering].flatMap(({ story, speakers, nodeId, action }) => {
     if (speakers === null) return [];
     const needs = needsOf(loaded, { story, nodeId, action });
     return needs === null
@@ -40,7 +36,6 @@ export function startsOf(loaded: LoadedSnapshot, stories: readonly Story[], ques
       : speakers.map((speaker) => ({
           speaker,
           needs,
-          marks: together(speaker.marks, marks),
         }));
   });
 }

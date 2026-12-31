@@ -40,8 +40,6 @@ export interface GuideItem {
   readonly explained: readonly string[];
   /** Whether it gives away how a quest can end. */
   readonly isSecret: boolean;
-  /** The tasks of the journal that nobody has confirmed. The step says so in the words of a player. */
-  readonly open: readonly string[];
   /** Whether it stays closed below the others, because only some readers need it. */
   readonly isFolded: boolean;
   /** Whether it is something to say or do that ends the quest for good, or an achievement that can become impossible. */
@@ -99,7 +97,7 @@ const BY_HAND = /^[DCTGI]: /;
 const COMMENT = /<!-- (.+?) -->/g;
 /** Comments that say something about a point and not what it rests on. */
 const SETTING =
-  /<!-- (?:(for|picture|at|id|path|key|in|open): (.+?)|(optional|folded|secret|lost)) -->/g;
+  /<!-- (?:(for|picture|at|id|path|key|in): (.+?)|(optional|folded|secret|lost)) -->/g;
 const NAMED = /^<!-- name: (.+) = (none|[a-z]+\/[a-z0-9-]+) -->$/;
 const BANNER = /^<!-- banner: ([a-z]+(?:\/[a-z0-9-]+)+) -->$/;
 
@@ -253,7 +251,6 @@ function itemOf(file: string, line: number, isNumbered: boolean, words: string):
         throw new GuideError(file, line, `"${spot}" is no spot of a path`);
       return { x, y };
     }),
-    open: settings.get("open")?.split(" | ") ?? [],
     isFolded: settings.has("folded"),
     losesQuest: settings.has("lost"),
     facts: [...own.matchAll(COMMENT)].map(([, comment]) => factOf(file, line, comment!)),

@@ -5,12 +5,12 @@ import { type Hint, WAY_THERE } from "./away.ts";
 import { Chain } from "./chain.ts";
 import { Checks } from "./checks.ts";
 import { itemKey, personKey, recipeKey, rowKey, type SceneKind, shopKey, spotKey } from "./keys.ts";
-import { type Passage, PlayableArea, Region } from "./playable.ts";
+import { NO_WAY, type Passage, PlayableArea, Region } from "./playable.ts";
 import type { Plays, WayThere } from "./plays.ts";
 import type { Presence } from "./presence.ts";
 import { allOf, type Reach, reachable } from "./reach.ts";
 import { type Block, boxBlock, type Point, uprightBlock } from "./shapes.ts";
-import { all, any, cut, fact, type Need, NOTHING, type Reading, Solver, unread } from "./solver.ts";
+import { all, any, cut, fact, type Need, NOTHING, type Reading, Solver } from "./solver.ts";
 
 /** Someone goes through a door here and arrives there. */
 export interface Crossing {
@@ -147,11 +147,10 @@ export class Evidence {
       solver.rule(spotKey(position), fact(spotKey(row.position)));
       this.#spots.set(position, reachable("It lies beside a chest that someone opened."));
     }
-    // Something that no list, shop or quest names has no way to it that we know.
     for (const { id } of snapshot.items)
-      if (!solver.isDecided(itemKey(id))) solver.rule(itemKey(id), unread(NO_SOURCE));
+      if (!solver.isDecided(itemKey(id))) solver.rule(itemKey(id), cut(NO_SOURCE, null));
     for (const key of solver.undecided())
-      if (!this.#given.has(key)) solver.rule(key, unread(NO_CAUSE));
+      if (!this.#given.has(key)) solver.rule(key, cut(NO_CAUSE, null));
     for (const [key, where] of this.#given) {
       solver.given(key, {
         holds: (reading) =>
@@ -159,7 +158,7 @@ export class Evidence {
           (reading === "possible" && this.#isMarked && this.area.blockOf(where) === null),
         gap: () => {
           const reach = where instanceof Region ? null : this.area.at(where);
-          return reach?.kind === "unconfirmed" ? reach.gap : WAY_THERE;
+          return reach?.kind === "unavailable" ? reach.cut.reason : WAY_THERE;
         },
         blockOf: () => this.area.blockOf(where),
       });
@@ -338,8 +337,11 @@ export class Evidence {
   place(place: Place, middle: Point, cell: Cell | undefined, mapId: string): Reach {
     const into = (blocks: readonly Block[]) => this.area.into({ map: mapId, cell, blocks });
     const centre = into([uprightBlock(middle, MIDDLE, MIDDLE)]);
-    if (centre.kind === "unavailable") return centre;
-    if (centre.kind === "unconfirmed" && this.area.isWalledOff(mapId, middle)) return centre;
+    if (
+      centre.kind === "unavailable" &&
+      (centre !== NO_WAY || this.area.isWalledOff(mapId, middle))
+    )
+      return centre;
     return into(blocksOf(place));
   }
 
@@ -422,8 +424,9 @@ export class Evidence {
   }
 }
 
-const NO_SOURCE = "No known source.";
-const NO_CAUSE = "Needs something that isn't known yet.";
+const NO_SOURCE = "Nothing in the game gives it.";
+/** Every step of the game that could bring something about has a rule, so what no rule names never happens. */
+const NO_CAUSE = "Nothing in the game brings about what it needs.";
 
 function blocksOf(place: Place | undefined): Block[] {
   return (place?.volumes ?? []).map(({ centerX, centerY, centerZ, sizeX, sizeZ }) =>

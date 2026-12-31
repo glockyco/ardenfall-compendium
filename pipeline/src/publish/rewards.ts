@@ -49,9 +49,10 @@ export function rewardsOf(site: Published): Rewards {
   );
 
   const published = new Map(
-    site.places.documents
-      .filter(({ unconfirmed }) => unconfirmed === null)
-      .map(({ name, address }) => [address, { kind: "place", name, address } as const]),
+    site.places.documents.map(({ name, address }) => [
+      address,
+      { kind: "place", name, address } as const,
+    ]),
   );
   const placesOf = (speakers: Step["speakers"]) => [
     ...new Set(
@@ -186,11 +187,10 @@ export function rewardsOf(site: Published): Rewards {
     return { said: then === null ? marked : `${marked}, then ${then}`, asking };
   };
   const collect = (
-    { story, speakers, marks, nodeId }: Pick<Step, "story" | "speakers" | "marks" | "nodeId">,
+    { story, speakers, nodeId }: Pick<Step, "story" | "speakers" | "nodeId">,
     asks: readonly Ask[],
     rewards: readonly Gain[],
   ) => {
-    if (marks.length > 0) return;
     const [speaker] = speakers ?? [];
     const from = speaker?.name ?? null;
     const give = ({ names, instead }: Choice, also: readonly RewardNeed[]) => {
@@ -360,7 +360,7 @@ export function rewardsOf(site: Published): Rewards {
       );
       if (starts.length === 0 || starts.includes(null)) continue;
       const ways = unique(starts.flatMap((way) => way ?? []), wordsOf); // prettier-ignore
-      const step = { story, speakers, nodeId: target.id, marks: speakers?.[0]?.marks ?? [] };
+      const step = { story, speakers, nodeId: target.id };
       collect(step, [askOf(ways, listed(ways.map(wordsOf), "or"), [])], rewardsIn(action, step));
     }
   }
@@ -368,7 +368,7 @@ export function rewardsOf(site: Published): Rewards {
   /** Every passed check of a conversation gives XP, also where the reply brings nothing else. */
   function checks(story: Story) {
     const { graph, speakers, quest } = story;
-    const heard = (speakers ?? []).filter(({ marks }) => marks.length === 0);
+    const heard = speakers ?? [];
     const [speaker] = heard;
     if (speaker === undefined) return;
     for (const { id: nodeId, replies } of graph.nodes)

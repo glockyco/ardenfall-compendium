@@ -18,6 +18,7 @@ import { type Figure, figuresOf, sceneKey } from "./figures.ts";
 import { type Holder, holdersOf } from "./holders.ts";
 import {
   itemKey,
+  memberKey,
   personKey,
   questKey,
   recipeKey,
@@ -69,7 +70,6 @@ type LeadsNowhere =
   | "changeFactionEnemy"
   | "changeHostility"
   | "changeAlly"
-  | "joinFaction"
   | "leaveFaction"
   | "takeItem"
   | "changeMoney"
@@ -125,6 +125,8 @@ export class Chain {
   readonly #keys = new Map<Action, string>();
   /** The conversations of each figure, by its key. */
   readonly #talks = new Map<string, Set<string>>();
+  /** The quests that no step ends. */
+  readonly #endless = new Set<string>();
 
   constructor(
     private readonly loaded: LoadedSnapshot,
@@ -208,9 +210,10 @@ export class Chain {
     return all(fact(key), any(...opening.map((step) => fact(step.key))));
   }
 
-  /** That a player can start a quest and end it, whether it ends well or not. */
+  /** That a player can start a quest and end it, whether it ends well or not. Some have no end at all. */
   quest({ id }: Quest): Need {
     const state = (name: "started" | "succeeded" | "failed") => fact(questKey(id, name));
+    if (this.#endless.has(id)) return state("started");
     return all(state("started"), any(state("succeeded"), state("failed")));
   }
 
@@ -433,6 +436,9 @@ export class Chain {
       this.#graph({ key: graphKey("dialogue", id), quest, graph }, start);
     }
     for (const step of this.#steps) this.#does(step);
+    for (const { id } of snapshot.factions)
+      if (!this.solver.isDecided(memberKey(id)))
+        this.solver.rule(memberKey(id), cut("Only a faction can do it that nobody can join.", id));
   }
 
   #graph(scope: Scope & { readonly graph: Graph }, start: Need): void {
@@ -545,6 +551,10 @@ export class Chain {
       case "openShop":
         for (const { id } of subjects) solver.rule(shopKey(id), done);
         return;
+      case "joinFaction":
+        if (action.who?.role === "player")
+          for (const { id } of subjects) solver.rule(memberKey(id), done);
+        return;
       default:
         // A new kind of step has to say here or above what it leads to.
         kind satisfies ReadElsewhere | LeadsNowhere;
@@ -598,7 +608,7 @@ export class Chain {
         if (position !== null && other?.ref?.kind !== "person")
           this.landings.push({ to: position, need });
     }
-    const crime = unread("The way into this prison is unconfirmed.");
+    const crime = unread("Unclear which crime leads into this prison.");
     for (const { prisons } of snapshot.crimeRegions)
       for (const { position } of prisons)
         if (position !== null) this.landings.push({ to: position, need: crime });
@@ -619,9 +629,11 @@ export class Chain {
         if (startsByItself) solver.rule(questKey(id, "started"), NOTHING);
         // The rule sets behind the scenes run without ever starting.
         else if (!solver.isDecided(questKey(id, "started")))
-          solver.rule(questKey(id, "started"), unread("No known start of the quest."));
-        if (!states.slice(1).some((state) => solver.isDecided(questKey(id, state))))
-          solver.rule(questKey(id, "succeeded"), unread("No known end of the quest."));
+          solver.rule(questKey(id, "started"), cut("Nothing starts the quest.", id));
+        if (!states.slice(1).some((state) => solver.isDecided(questKey(id, state)))) {
+          this.#endless.add(id);
+          solver.rule(questKey(id, "succeeded"), cut("Nothing ends the quest.", id));
+        }
         for (const { who, failsOnDeath } of requiredPeople)
           if (failsOnDeath) solver.rule(questKey(id, "failed"), needs.who(who));
       }

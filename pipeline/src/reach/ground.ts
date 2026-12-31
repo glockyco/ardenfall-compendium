@@ -398,18 +398,6 @@ export class Ground {
     return best;
   }
 
-  /** Whether a spot has country above it and no ground below, such as a thing under the bottom of the sea. */
-  isBuried({ x, y, z }: Point): boolean {
-    let [isBelow, isAbove] = [false, false];
-    this.#tiles.around(x, z, 0, (piece) => {
-      const point = this.#nearest(piece, x, z);
-      if (point.x !== x || point.z !== z) return;
-      if (point.y <= y + 1) isBelow = true;
-      else if ((this.#sizes[this.#parts[piece] ?? -1] ?? 0) >= COUNTRY) isAbove = true;
-    });
-    return isAbove && !isBelow;
-  }
-
   /** Some point of a part. */
   pointOf(part: Part): Point {
     return this.#point(this.#starts[this.#pieces[this.#pieceStarts[part] ?? 0] ?? 0] ?? 0);

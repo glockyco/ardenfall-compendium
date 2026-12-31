@@ -46,8 +46,12 @@ export interface ItemDocument {
   /** The plain version first, then from weak to strong. */
   readonly versions: readonly Version[];
   readonly uses: Uses;
-  /** Why we don't know whether a player can get any version of it. Null when they can. */
-  readonly unconfirmed: string | null;
+  /** Whether a player can get any of it. When nobody can, `versions` holds what the files of the game have. */
+  readonly obtainable: boolean;
+  /** Why nobody can get it, as a sentence, where that helps someone who knows it from the game. */
+  readonly whyNot: string | null;
+  /** How many versions the page leaves out, because only the files of the game have them. */
+  readonly onlyInFiles: number;
 }
 
 /** The easiest way to get the item, by the rule in `easiest.ts`. */
@@ -76,10 +80,6 @@ export interface Version {
   readonly sources: readonly Source[];
   /** The merchants who pay the full share of its value. Everyone else pays the smaller one or refuses it. */
   readonly dealers: readonly CastLink[];
-  /** Said in place of the table when there is no source. */
-  readonly withoutSource: string | null;
-  /** Why we don't know whether a player can get it. Null when one of the sources is certain to exist. */
-  readonly unconfirmed: string | null;
 }
 
 /** What the game's tooltip shows, and the numbers behind it that a player compares. */
@@ -273,7 +273,6 @@ export type Condition =
   | SkillCondition
   | LearnCondition
   | AwayCondition
-  | UnconfirmedCondition
   | PlainCondition;
 
 interface Told {
@@ -426,11 +425,6 @@ export interface AwayCondition extends Told {
   readonly to: number;
 }
 
-/** Something speaks against it that a player can have it. The text says what. The site of the Demo has none of these. */
-export interface UnconfirmedCondition extends Told {
-  readonly kind: "unconfirmed";
-}
-
 export type ConditionKind = Condition["kind"];
 
 export interface Place {
@@ -463,8 +457,6 @@ export interface PlacesDocument {
     readonly name: string;
     readonly address: string;
     readonly entrances: Place["entrances"];
-    /** Why we don't know whether a player gets there. Null when they do. */
-    readonly unconfirmed: string | null;
   }[];
 }
 
@@ -488,8 +480,6 @@ export interface OutdoorPlace {
   readonly region: string | null;
   /** Where the map of the game marks it, or its middle when the map doesn't. */
   readonly centre: Spot;
-  /** Why we don't know whether a player gets there. Null when they do. */
-  readonly unconfirmed: string | null;
 }
 
 export interface Uses {
@@ -505,8 +495,6 @@ export interface Uses {
     readonly owners: readonly CastLink[];
     readonly place: Place;
     readonly spot: Spot;
-    /** Why we don't know whether a player gets to it. Null when they do. */
-    readonly unconfirmed: string | null;
   }[];
   readonly quests: readonly {
     /** Null when the game shows no name for the quest. */
@@ -564,8 +552,6 @@ export interface PlaceDocument {
   readonly containers: readonly PlaceRow[];
   /** Said when all the lists above are empty. */
   readonly nothing: string | null;
-  /** Why we don't know whether a player gets there. Null when they do. */
-  readonly unconfirmed: string | null;
 }
 
 /** A passage to another area, or between two parts of the place. */
@@ -600,8 +586,8 @@ export interface Ride {
   readonly arrival: PlaceLink | null;
   /** What a player needs before they are taken along. */
   readonly conditions: readonly Condition[];
-  /** Why we don't know whether a player can take it. Null when they can. */
-  readonly unconfirmed: string | null;
+  /** Said in place of the conditions by someone who takes nobody along. */
+  readonly refusal: string | null;
 }
 
 /** Equal things in one place, such as three barrels. */
@@ -780,8 +766,6 @@ interface CastDocument {
   readonly places: readonly Habitat[];
   /** From the lowest level to the highest. */
   readonly forms: readonly Form[];
-  /** Why we don't know whether a player meets them. Null when they do. */
-  readonly unconfirmed: string | null;
 }
 
 /** The first sentences of the page of someone: what they do for a player and where, or who they are. */
@@ -838,7 +822,7 @@ export interface PersonDocument extends CastDocument {
     /** Where in the place it ends. Null when the name of the place says enough. */
     readonly arrival: PlaceLink | null;
     readonly conditions: readonly Condition[];
-    readonly unconfirmed: string | null;
+    readonly refusal: string | null;
   }[];
   /** The quests that start with them. */
   readonly quests: readonly {
@@ -1062,8 +1046,10 @@ export interface SpellDocument {
   readonly strength: string | null;
   /** One for each item that casts it, from weak to strong. */
   readonly castings: readonly Casting[];
-  /** Why we don't know whether a player can cast it. Null when they can. */
-  readonly unconfirmed: string | null;
+  /** Whether a player can get an item that casts it. When nobody can, `castings` holds what the files of the game have. */
+  readonly obtainable: boolean;
+  /** How many items with it the page leaves out, because only the files of the game have them. */
+  readonly onlyInFiles: number;
 }
 
 export interface SummonedForm {
@@ -1105,7 +1091,6 @@ export interface Casting {
   readonly way: Easiest | null;
   /** What it calls to the side of the player. Null for a spell that calls nobody. */
   readonly summons: Summoned | null;
-  readonly unconfirmed: string | null;
 }
 
 /** An effect that someone can have without choosing it, such as `Wet`. */
@@ -1308,8 +1293,6 @@ export interface QuestDocument {
   readonly changes: readonly QuestNote[];
   /** What the journal says at the end when every good end has it. It gives the end away. */
   readonly ending: readonly string[];
-  /** Why we don't know whether a player can start and end it. Null when they can. */
-  readonly unconfirmed: string | null;
   /** What someone wrote about the way through it. The page then shows this instead of the steps. */
   readonly guide: QuestGuide | null;
 }
@@ -1528,8 +1511,6 @@ export interface QuestStep {
   readonly note: string | null;
   /** What people give a player on the way, and what to avoid. */
   readonly hints: readonly QuestNote[];
-  /** Why we don't know whether a player gets to it. Null when they do. */
-  readonly unconfirmed: string | null;
 }
 
 export interface QuestPerson {
@@ -1619,8 +1600,6 @@ export interface QuestDeed {
   readonly conditions: readonly Condition[];
   /** Whom the player talks to, attacks or kills for it. */
   readonly pages: readonly CastLink[];
-  /** Why we don't know whether a player gets there, when the step itself has no doubt. */
-  readonly unconfirmed: string | null;
 }
 
 export interface QuestReward {
@@ -1942,7 +1921,6 @@ export interface RulesDocument extends SharedRules {
       readonly name: string;
       readonly place: PlaceLink;
       readonly spot: Spot;
-      readonly conditions: readonly Condition[];
     }[];
     /** What lets a player brew or cook anywhere. */
     readonly carried: readonly { readonly craft: Craft; readonly item: Link }[];

@@ -11,7 +11,7 @@ import type {
 } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { type Checks, readingOf } from "./checks.ts";
-import { itemKey, personKey, questKey, rowKey, unlockedKey } from "./keys.ts";
+import { itemKey, memberKey, personKey, questKey, rowKey, unlockedKey } from "./keys.ts";
 import { all, any, cut, fact, type Need, NOTHING, unread } from "./solver.ts";
 
 /** Where a check or a step stands: in the rules of a quest, in a conversation, or in a scene. */
@@ -42,7 +42,7 @@ interface Setters {
 
 export const NEVER_CREATED = "The game never creates the quest that it needs.";
 const UNREADABLE = "Needs something that isn't known yet.";
-const NOT_A_MEMBER = "Only for members of a faction, and no way to join it is known.";
+const NEVER_SET = "Nothing in the game sets the value that it waits for.";
 const COMPUTED = "Depends on an unknown number.";
 
 /** What each check of the game takes. */
@@ -153,7 +153,7 @@ export class NeedReader {
     const picks = this.loaded.snapshot.items.filter(
       ({ gameClass }) => gameClass === "LockpickItemData",
     );
-    if (picks.length === 0) return unread("Needs a lockpick. No source for one is known.");
+    if (picks.length === 0) return unread("Needs a lockpick, and the export has none.");
     return any(...picks.map(({ id }) => fact(itemKey(id))));
   }
 
@@ -234,7 +234,9 @@ export class NeedReader {
         return any(...places.map(({ objectId }) => this.#opened(objectId)));
       }
       case "faction":
-        return who?.role === "player" ? unread(NOT_A_MEMBER) : NOTHING;
+        return who?.role === "player"
+          ? any(...subjects.map(({ id }) => fact(memberKey(id))))
+          : NOTHING;
       case "program":
         return this.checks.of(check).canHold === "unknown" ? unread(UNREADABLE) : NOTHING;
       default:
@@ -315,7 +317,7 @@ export class NeedReader {
       }
     };
     if (passes(start ?? "")) return NOTHING;
-    if (setters === undefined) return unread(UNREADABLE);
+    if (setters === undefined) return cut(NEVER_SET, null);
     const ways = [...setters.values].filter(passes).map((value) => fact(`${key} = ${value}`));
     // Counting up passes every number above, but steps of three can miss a five.
     const isMet = setters.isByOne && /^\d+$/.test(wanted) && Number(wanted) > Number(start ?? 0);
@@ -326,7 +328,7 @@ export class NeedReader {
           : all(fact(`${key} counts`), unread(COMPUTED)),
       );
     if (setters.isComputed) ways.push(all(fact(`${key} is computed`), unread(COMPUTED)));
-    return ways.length === 0 ? unread(UNREADABLE) : any(...ways);
+    return ways.length === 0 ? cut(NEVER_SET, null) : any(...ways);
   }
 }
 

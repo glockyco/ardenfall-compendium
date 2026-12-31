@@ -8,12 +8,16 @@ export interface SpellPage {
   readonly address: string;
   readonly name: string;
   readonly addition: string | null;
+  /** Whether a player can get an item that casts it. */
+  readonly obtainable: boolean;
 }
 
 /** The pages of the spells that some items cast. A spell without a name gets none. */
 export function spellPages(
   { rows }: LoadedSnapshot,
   items: readonly Item[],
+  /** The ids of the items that a player can get. */
+  shown: ReadonlySet<string>,
 ): Map<string, SpellPage> {
   const casting = new Map<Spell, { readonly slot: string; readonly item: Item }[]>();
   for (const item of items) {
@@ -24,6 +28,7 @@ export function spellPages(
     }
   }
   const usesOf = (spell: Spell) => casting.get(spell) ?? [];
+  const isObtainable = (spell: Spell) => usesOf(spell).some(({ item }) => shown.has(item.id));
   const itemsOf = (spell: Spell) => usesOf(spell).map(({ item }) => shownText(item.name) ?? "");
   const named = [...casting.keys()].flatMap((spell) => {
     const name = shownText(spell.name);
@@ -50,7 +55,13 @@ export function spellPages(
     );
     if (isOneStave) {
       for (const { spell, name } of same)
-        pages.set(spell.id, { spell, address, name, addition: null });
+        pages.set(spell.id, {
+          spell,
+          address,
+          name,
+          addition: null,
+          obtainable: isObtainable(spell),
+        });
       continue;
     }
     const only = (words: readonly string[]) => (new Set(words).size === 1 ? words[0] : undefined);
@@ -81,7 +92,13 @@ export function spellPages(
     for (const [at, { spell, name }] of same.entries()) {
       const addition = additions[at] ?? null;
       const full = addition === null ? address : `${address}-${slug(addition)}`;
-      pages.set(spell.id, { spell, address: full, name, addition });
+      pages.set(spell.id, {
+        spell,
+        address: full,
+        name,
+        addition,
+        obtainable: isObtainable(spell),
+      });
     }
   }
   return pages;

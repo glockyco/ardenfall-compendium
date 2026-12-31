@@ -53,6 +53,7 @@ import {
   reply,
   spawner,
   startedQuest,
+  wholeQuest,
   stat,
   STATS,
   talk,
@@ -463,13 +464,12 @@ describe("people", () => {
     ]);
   });
 
-  test("the public site leaves out whom nobody is proven to meet", () => {
+  test("the site leaves out whom nobody can meet", () => {
     const far = { ...person("p", "Olga"), position: at(0, 0, "cellar") };
     const people = [far, person("granny", "Granny")];
     const names = (rules: Partial<GameRules>) =>
       publishedSite({ people }, rules).cast.people.map(({ name }) => name);
     expect(names(AS_IN_DEMO)).toEqual(["Granny"]);
-    expect(names({})).toEqual(["Granny", "Olga"]);
   });
 
   test("a merchant's page has the wares with their price", () => {
@@ -674,14 +674,14 @@ describe("spells", () => {
     ]);
   });
 
-  test("a spell that only an unproven item casts isn't on the public site", () => {
+  test("a spell that only an item in the files casts keeps its page and says so", () => {
     const members = {
       spells,
       items: [casting("far", "Lost Scroll", 1, "x")],
       placedItems: [placed("far", { position: at(0, 0, "cellar") })],
     };
     expect(publishedSite(members, AS_IN_DEMO).spells).toEqual([]);
-    expect(publishedSite(members).spells[0]?.unconfirmed).not.toBeNull();
+    expect(publishedSite(members).spells).toMatchObject([{ name: "Ray", obtainable: false }]);
   });
 
   test("a spell whose item doesn't name it is refused", () => {
@@ -835,7 +835,7 @@ describe("the prices of a merchant", () => {
         discount("elsewhere", 0.5),
       ],
       people: [bo],
-      quests: [startedQuest("q", { name: "The Long Night" })],
+      quests: [wholeQuest("q", { name: "The Long Night" })],
       dialogues: [
         talk("trade", [
           { actions: [action("openShop")] },

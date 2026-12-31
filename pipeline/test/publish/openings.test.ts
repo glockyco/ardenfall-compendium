@@ -34,7 +34,7 @@ describe("the first sentence of a person", () => {
   };
   const starts = (quest: string) => ({ quest, where: "Westford" });
   const to = (name: string) =>
-    ({ to: { name }, conditions: [], unconfirmed: null }) as unknown as Services["rides"][number];
+    ({ to: { name }, conditions: [], refusal: null }) as unknown as Services["rides"][number];
   const says = (services: Partial<Services>, places = ann.places) =>
     textOfOpening(personOpening({ ...ann, places }, NOBODY, { ...nothing, ...services }));
 

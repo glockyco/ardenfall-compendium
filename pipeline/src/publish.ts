@@ -124,12 +124,10 @@ async function main(): Promise<number> {
   const lines = [
     `${plays.fitting.length} play records count, ${plays.expired.length} no longer do`,
     `${documents.length} item pages with ${versions.length} versions`,
-    `${versions.filter(({ sources }) => sources.length === 0).length} versions without a source`,
-    `${documents.filter(({ unconfirmed }) => unconfirmed !== null).length} item pages unconfirmed`,
+    `${documents.filter(({ obtainable }) => !obtainable).length} item pages and ${spells.filter(({ obtainable }) => !obtainable).length} spell pages of what nobody can get`,
+    `${documents.reduce((sum, { onlyInFiles }) => sum + onlyInFiles, 0)} versions that nobody can get on other pages`,
     ...[...leftOut].map(([reason, assets]) => `${assets.length} item rows left out: ${reason}`),
-    ...missing.map(
-      ({ name, where, reason }) => `Warning: no page for ${name} in ${where}. ${reason}`,
-    ),
+    ...missing.map(({ name, where }) => `Warning: no page for ${name} in ${where}`),
     `${cast.people.length} person pages, ${cast.creatures.length} creature pages, ${spells.length} spell pages, ${factions.factions.length} factions`,
     `${quests.documents.length} quest pages`,
     guides === null
@@ -137,7 +135,6 @@ async function main(): Promise<number> {
       : `${guides.guides.size} written texts fit the export, ${guides.byHand.length} of their sources need a person`,
     ...[...quests.leftOut].map(([reason, names]) => `  ${names.length} left out: ${reason}`),
     `${places.documents.length} place pages`,
-    `${places.documents.filter(({ unconfirmed }) => unconfirmed !== null).length} of them unconfirmed`,
     ...[...places.coverage].flatMap(([kind, { total, shown, leftOut: left }]) => [
       `${shown} of ${total} ${kind} on them`,
       ...[...left].map(([reason, ids]) => `  ${ids.length} left out: ${reason}`),

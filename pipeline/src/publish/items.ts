@@ -9,7 +9,6 @@ import { Cast } from "./cast.ts";
 import type { CastLink, Facts, ItemDocument, Link, Source, Version } from "./document.ts";
 import { easiestWay } from "./easiest.ts";
 import { FactReader } from "./facts.ts";
-import { doubtIn } from "./gate.ts";
 import {
   groupItems,
   type GroupedPage,
@@ -22,7 +21,7 @@ import { type SpellPage, spellPages } from "./spell-pages.ts";
 import { merchantsOf } from "./merchants.ts";
 import { dealersIn } from "./trade.ts";
 import { liveStories, stepsOf, type Story } from "./stories.ts";
-import { capitalized, shownText, slug } from "./text.ts";
+import { capitalized, listed, shownText, slug } from "./text.ts";
 import { lockIdsOf, type UseContext, usesOf } from "./uses.ts";
 import { World } from "./world.ts";
 
@@ -31,14 +30,20 @@ export interface PublishedItems {
   /** What the pages of places are built from too. */
   readonly context: SourceContext;
   readonly documents: readonly ItemDocument[];
-  /** The versions with sources that the pages leave out, because we don't know whether a player gets there. */
-  readonly doubtful: ReadonlySet<Version>;
+  /** The versions of the Demo with sources that its pages leave out, because nobody has proven a way there. */
+  readonly unproven: ReadonlySet<Version>;
   /** The page and version of each row on the pages, by its id. */
   readonly pageOf: ReadonlyMap<string, { document: ItemDocument; version: Version }>;
   /** The spells that the items on the pages cast, by their ids. */
   readonly spells: ReadonlyMap<string, SpellPage>;
-  /** The ids of the rows on the pages. */
+  /** The ids of the rows on the pages that a player can get. */
   readonly shown: ReadonlySet<string>;
+  /** Those of the rows that only the files of the game have. They have pages of their own, and no other page may name them. */
+  readonly inFiles: ReadonlySet<string>;
+  /** The asset names of what a player can get although no page says how, because nobody taught the pages that way yet. */
+  readonly unread: readonly string[];
+  /** One row of each version that the pages leave out, because nobody can get it. */
+  readonly dropped: readonly Item[];
   /** The rows without a page, by their asset names. For the person who runs the build, never for readers. */
   readonly leftOut: ReadonlyMap<string, readonly string[]>;
   /** What lies in the world without a page, although a player can read its name there. For the same person. */
@@ -48,10 +53,7 @@ export interface PublishedItems {
 interface Missing {
   readonly name: string;
   readonly where: string;
-  readonly reason: string;
 }
-
-const NO_SOURCE = "No known source.";
 
 export function publishItems(
   loaded: LoadedSnapshot,
@@ -64,44 +66,52 @@ export function publishItems(
   // The facts name other pages, whose addresses are known only after the grouping.
   const links = new Map<string, Link>();
   const link = (itemId: string) => links.get(itemId) ?? null;
+  /** The same with what only the files of the game have, for the pages of such things. */
+  const fileLinks = new Map<string, Link>();
   // A spell gets a page once an item on a page casts it.
   let spells: ReadonlyMap<string, SpellPage> = new Map();
   const unknown = new Set<string>();
-  const facts = new FactReader(
-    loaded,
-    link,
-    (id) => {
-      const page = spells.get(id);
-      return page === undefined ? null : { name: page.name, address: page.address };
-    },
-    (item, what) => unknown.add(`${item}: ${what}`),
-  );
-  const contextOf = (withoutDoubts: boolean) => {
-    const world = new World(loaded, evidence, link, withoutDoubts, wording);
+  const readerWith = (linkOf: (itemId: string) => Link | null) =>
+    new FactReader(
+      loaded,
+      linkOf,
+      (id) => {
+        const page = spells.get(id);
+        return page === undefined ? null : { name: page.name, address: page.address };
+      },
+      (item, what) => unknown.add(`${item}: ${what}`),
+    );
+  const facts = readerWith(link);
+  const fileFacts = readerWith((id) => fileLinks.get(id) ?? link(id));
+  const contextOf = (takesUnproven: boolean) => {
+    const world = new World(loaded, evidence, link, takesUnproven, wording);
     const cast = new Cast(loaded, world);
     const stories = liveStories(loaded, world, cast);
     return { loaded, world, cast, stories, facts, link };
   };
   const itself = (itemId: string) => itemId;
   const { onlyProven } = loaded.rules;
-  const context = contextOf(onlyProven);
+  const context = contextOf(false);
   // The rows are grouped alike, and then the pages of the Demo lose the versions that aren't proven.
-  const marked = onlyProven ? contextOf(false) : context;
-  const given = findSources({ ...marked, versionOf: itself });
-  const roles: ItemRoles = { given: new Set(given.keys()), ...mentions(loaded, marked.stories) };
+  const wider = onlyProven ? contextOf(true) : context;
+  const given = findSources({ ...wider, versionOf: itself });
+  const roles: ItemRoles = { given: new Set(given.keys()), ...mentions(loaded, wider.stories) };
 
   const left = new Map<string, string[]>();
   const items = snapshot.items.filter((item) => {
-    const reach = evidence.item(item.id);
-    const reason =
-      leftOut(rows, item, roles) ??
-      (reach.kind === "unavailable" ? `cut off. ${reach.cut.reason}` : null);
+    const reason = leftOut(rows, item, roles);
     if (reason !== null) left.set(reason, [...(left.get(reason) ?? []), item.assetName]);
     return reason === null;
   });
   const proven = onlyProven ? findSources({ ...context, versionOf: itself }) : null;
-  const isShown = ({ id }: Item) => proven === null || proven.has(id);
+  const isObtainable = ({ id }: Item) => (proven ?? given).has(id);
+  const unread = items
+    .filter(
+      (item) => !onlyProven && !isObtainable(item) && evidence.item(item.id).kind === "reachable",
+    ) // prettier-ignore
+    .map(({ assetName }) => assetName);
 
+  const dropped: Item[] = [];
   const pages = groupItems(
     loaded,
     items,
@@ -114,25 +124,41 @@ export function publishItems(
       ]),
     (item) => identityOf(loaded, item),
   )
-    .flatMap((page) => shownPart(page, isShown, left) ?? [])
+    .flatMap((page): PagePart[] => {
+      const part = obtainablePart(page, isObtainable, left, onlyProven);
+      if (part !== null) {
+        const gone = page.versions.filter(({ rows }) => !rows.some(isObtainable));
+        dropped.push(...gone.flatMap(({ rows: [first] }) => first ?? []));
+        return [{ ...part, onlyInFiles: onlyProven ? 0 : gone.length }];
+      }
+      // The site of the Demo stays as it is.
+      return onlyProven ? [] : [{ ...page, onlyInFiles: 0, isObtainable: false }];
+    })
     .map((page) => ({ ...page, type: typeOf(page, facts) }));
 
   const versionIds = new Map<string, string>();
-  for (const { versions } of pages) {
+  const [shown, inFiles] = [new Set<string>(), new Set<string>()];
+  for (const { versions, isObtainable: is } of pages) {
     for (const { rows: same } of versions) {
-      for (const { id } of same) versionIds.set(id, same[0]?.id ?? id);
+      for (const { id } of same) {
+        versionIds.set(id, same[0]?.id ?? id);
+        (is ? shown : inFiles).add(id);
+      }
     }
   }
   spells = spellPages(
     loaded,
     items.filter(({ id }) => versionIds.has(id)),
+    shown,
   );
   const versionOf = (itemId: string) => versionIds.get(itemId) ?? itemId;
   const setLinks = (addresses: ReadonlyMap<GroupedPage, NamedPage>): void => {
     for (const page of pages) {
       const address = addresses.get(page)?.address ?? null;
       for (const { rows: same, name } of page.versions) {
-        for (const { id } of same) links.set(id, { name, address });
+        // No sentence sends a player to something that nobody can get.
+        for (const { id } of same)
+          (page.isObtainable ? links : fileLinks).set(id, { name, address });
       }
     }
   };
@@ -149,19 +175,22 @@ export function publishItems(
     cast: context.cast,
     recipeLink: recipeLinks(loaded, sources, versionOf, link),
   };
-  const all = onlyProven ? findSources({ ...marked, versionOf }) : sources;
+  const all = onlyProven ? findSources({ ...wider, versionOf }) : sources;
   const merchants = merchantsOf(context, stepsOf(context.stories));
-  const doubtful = new Set<Version>();
+  const unproven = new Set<Version>();
   const pageOf = new Map<string, { document: ItemDocument; version: Version }>();
   const documents = pages.map((page): ItemDocument => {
     const { address, addition } = named.get(page) ?? unnamed(page);
     const versions = page.versions.map((version) => {
       const id = version.rows[0]?.id ?? "";
-      const document = versionDocument(page, version, facts, sources.get(id) ?? [], (item) =>
-        dealersIn(loaded, merchants, item),
+      const document = versionDocument(
+        page,
+        version,
+        page.isObtainable ? facts : fileFacts,
+        sources.get(id) ?? [],
+        (item) => (page.isObtainable ? dealersIn(loaded, merchants, item) : []),
       );
-      const isLeftOut = ({ conditions }: Source) => doubtIn(conditions) !== null;
-      if (onlyProven && all.get(id)?.some(isLeftOut)) doubtful.add(document);
+      if ((all.get(id)?.length ?? 0) > document.sources.length) unproven.add(document);
       return document;
     });
     // A name without its strength stands for several. A single one is called what the game calls it. The address
@@ -182,9 +211,9 @@ export function publishItems(
         uses,
         new Set(page.versions.flatMap(({ rows: same }) => same.map(({ id }) => id))),
       ),
-      unconfirmed: versions.every(({ unconfirmed }) => unconfirmed !== null)
-        ? (versions[0]?.unconfirmed ?? null)
-        : null,
+      obtainable: page.isObtainable,
+      whyNot: page.isObtainable ? null : whyNot(loaded, page),
+      onlyInFiles: page.onlyInFiles,
     };
     for (const [at, { rows: same }] of page.versions.entries()) {
       const version = versions[at];
@@ -200,10 +229,13 @@ export function publishItems(
     evidence,
     context: { ...context, versionOf },
     documents,
-    doubtful,
+    unproven,
     pageOf,
     spells,
-    shown: new Set(versionIds.keys()),
+    shown,
+    inFiles,
+    unread,
+    dropped: onlyProven ? [] : dropped,
     leftOut: left,
     missing: missingFinds(
       items
@@ -225,8 +257,7 @@ export function missingFinds(
     const [first] = finds;
     if (name === null || first === undefined) return [];
     const places = [...new Set(finds.map(({ place }) => place?.name ?? "an unnamed place"))];
-    const reasons = finds.map(({ conditions }) => doubtIn(conditions) ?? "no doubt is known");
-    return [{ name, where: places.join(", "), reason: [...new Set(reasons)].join(" ") }];
+    return [{ name, where: places.join(", ") }];
   });
 }
 
@@ -240,22 +271,52 @@ const namesOf = ({ rows }: LoadedSnapshot, { versions }: GroupedPage): string[] 
   ),
 ];
 
-/** The versions that the pages show, or null when that is none of them. */
-function shownPart(
+interface PagePart extends GroupedPage {
+  readonly isObtainable: boolean;
+  /** How many versions nobody can get, on a page of something that a player can get. */
+  readonly onlyInFiles: number;
+}
+
+/** The versions that a player can get, or null when that is none of them. */
+function obtainablePart(
   page: GroupedPage,
-  isShown: (item: Item) => boolean,
+  isObtainable: (item: Item) => boolean,
   left: Map<string, string[]>,
-): GroupedPage | null {
-  const reason = "without a proven way to get it";
+  /** The Demo can't call a page by something that nobody has proven. */
+  onlyProven: boolean,
+): Omit<PagePart, "onlyInFiles"> | null {
+  const reason = "without a way to get it";
   const versions = page.versions.flatMap((version) => {
-    const rows = version.rows.filter(isShown);
+    const rows = version.rows.filter(isObtainable);
     const rest = version.rows.filter((item) => !rows.includes(item));
     if (rest.length > 0)
       left.set(reason, [...(left.get(reason) ?? []), ...rest.map(({ assetName }) => assetName)]);
     return rows.length === 0 ? [] : [{ ...version, rows }];
   });
   const [first] = versions;
-  return first === undefined ? null : { ...page, name: page.stem ?? first.name, versions };
+  return first === undefined
+    ? null
+    : {
+        ...page,
+        name: page.stem ?? (onlyProven ? first.name : page.name),
+        versions,
+        isObtainable: true,
+      };
+}
+
+/** What someone has to know who saw the thing in the game or read about it. Null when there is nothing to say. */
+function whyNot({ snapshot }: LoadedSnapshot, { versions }: GroupedPage): string | null {
+  const ids = new Set(versions.flatMap(({ rows }) => rows.map(({ id }) => id)));
+  const { demoRewards } = snapshot.balance.characterCreation;
+  if (demoRewards?.some(({ item }) => ids.has(item.ref.id)) === true)
+    return "The game has it as a gift for players of the Demo, but gives it to nobody.";
+  // `CharacterData.fistItem` is what someone hits with, and it never comes into their inventory.
+  const fighters = snapshot.people.flatMap(({ facts }) =>
+    facts.fists !== null && ids.has(facts.fists.id) ? (shownText(facts.name) ?? []) : [],
+  );
+  return fighters.length === 0
+    ? null
+    : `${listed([...new Set(fighters)], "and")} ${fighters.length === 1 ? "fights" : "fight"} with it, but it isn't on ${fighters.length === 1 ? "the body" : "their bodies"} after a fight.`;
 }
 
 function typeOf(page: GroupedPage, facts: FactReader): string {
@@ -274,7 +335,6 @@ function versionDocument(
   const [item] = version.rows;
   if (item === undefined) throw new Error(`${version.name} has no item.`);
   const facts = reader.facts(item);
-  const doubts = sources.map(({ conditions }) => doubtIn(conditions));
   return {
     name: version.name,
     label: labelOf(page, version, facts, reader),
@@ -282,8 +342,6 @@ function versionDocument(
     facts,
     sources,
     dealers: dealersOf(item),
-    withoutSource: sources.length > 0 ? null : "No known source.",
-    unconfirmed: doubts.includes(null) ? null : (doubts[0] ?? NO_SOURCE),
   };
 }
 
@@ -453,7 +511,7 @@ function lockWords(loaded: LoadedSnapshot, { versions }: GroupedPage, world: Wor
   const [item] = versions[0]?.rows ?? [];
   const [lockId] = item === undefined ? [] : lockIdsOf(loaded, item.id);
   const locked = loaded.rows.door.get(lockId ?? "") ?? loaded.rows.container.get(lockId ?? "");
-  return locked === undefined || world.marksAt(locked.position) === null
+  return locked === undefined || !world.isReached(locked.position)
     ? null
     : `for ${world.place(locked.position).name}`;
 }

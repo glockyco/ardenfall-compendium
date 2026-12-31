@@ -3,7 +3,7 @@ import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { type Checks, every, not, OPEN, type Outlook } from "./checks.ts";
 import { type SceneKind, switchKey } from "./keys.ts";
 import { type NeedReader, NEVER_CREATED, SCENE } from "./needs.ts";
-import { all, cut, fact, type Need, NOTHING, unread } from "./solver.ts";
+import { all, cut, fact, type Need, NOTHING } from "./solver.ts";
 
 export interface Presence {
   readonly need: Need;
@@ -11,6 +11,8 @@ export interface Presence {
   readonly broughtBy: readonly Check[] | null;
   /** Whether it is there for good, whatever happens in the game. */
   readonly isLasting: boolean;
+  /** Whether it is off and nothing in the game switches it on. */
+  readonly isNever: boolean;
 }
 
 /** What an object of a scene can stand for. */
@@ -19,8 +21,8 @@ interface Switched {
   readonly presentAtStart: boolean;
 }
 
-const THERE: Presence = { need: NOTHING, broughtBy: null, isLasting: true };
-const HIDDEN = "It may never appear in the game.";
+const THERE: Presence = { need: NOTHING, broughtBy: null, isLasting: true, isNever: false };
+const HIDDEN = "It is switched off, and nothing in the game switches it on.";
 /** The words in the list of the Demo's things, whose documents stay as they are. */
 const HIDDEN_IN_DEMO =
   "It isn't there at the start of the game, and we don't know when it appears.";
@@ -67,6 +69,7 @@ export class Presences {
         continue;
       }
       const own = this.#of("switch", by, new Set([...outer, by.id]));
+      if (own.isNever) continue;
       const { when } = by;
       const state =
         when === null
@@ -86,8 +89,8 @@ export class Presences {
     }
     if (deciding.length === 0) {
       if (presentAtStart) return THERE;
-      const need = disabled === undefined ? unread(this.#hidden) : cut(NEVER_CREATED, disabled);
-      return { need, broughtBy: [], isLasting: false };
+      const need = disabled === undefined ? cut(this.#hidden, null) : cut(NEVER_CREATED, disabled);
+      return { need, broughtBy: [], isLasting: false, isNever: true };
     }
     const { atStart, canFail } = every(deciding.map(({ outlook }) => outlook));
     const isLasting = canFail === "no";
@@ -96,6 +99,7 @@ export class Presences {
       need: all(...deciding.map(({ need }) => need)),
       broughtBy: deciding.flatMap(({ when }) => when ?? []),
       isLasting,
+      isNever: false,
     };
   }
 }

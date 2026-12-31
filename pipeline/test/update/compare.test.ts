@@ -267,7 +267,7 @@ describe("play records", () => {
     const expired = findings.find(({ rule }) => rule === "update play expired");
     expect(expired?.message).toContain("Its place, its lock or its conditions changed.");
     const [chest] = findings.filter(({ rule }) => rule.startsWith("update class container"));
-    expect(chest?.message).toContain("Reachable before. Unconfirmed now:");
+    expect(chest?.message).toContain("Reachable before. Unavailable now:");
   });
 
   test("one that contradicts what the calculation rules out", () => {

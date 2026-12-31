@@ -76,9 +76,9 @@ describe("doors and keys", () => {
       expect(evidence.item(id)).toMatchObject({ kind: "unavailable", cut: { by: "gate" } });
   });
 
-  test("a key without a known source leaves doubt behind the door", () => {
+  test("a key that nobody can get opens nothing", () => {
     const evidence = evidenceOf({ ...lockedHut, placedItems: [inHut("gem")] });
-    expect(evidence.item("gem").kind).toBe("unconfirmed");
+    expect(evidence.item("gem").kind).toBe("unavailable");
   });
 
   test("a key that a reachable shop sells opens the door", () => {
@@ -120,7 +120,7 @@ describe("doors and keys", () => {
     const here = evidenceOf(members({ placedItems: [placed("key"), gem] }));
     expect(here.item("gem").kind).toBe("reachable");
     const beyond = evidenceOf(members({ placedItems: [gem] }));
-    expect(beyond.item("gem").kind).toBe("unconfirmed");
+    expect(beyond.item("gem").kind).toBe("unavailable");
   });
 });
 
@@ -146,8 +146,7 @@ describe("circles", () => {
         }),
       ],
     };
-    // No way is known to be cut, so a way that we don't know could still lead into it.
-    expect(evidenceOf(circle).item("bread").kind).toBe("unconfirmed");
+    expect(evidenceOf(circle).item("bread").kind).toBe("unavailable");
     const fed = evidenceOf({ ...circle, placedItems: [placed("dough")] });
     expect(fed.item("bread").kind).toBe("reachable");
     expect(fed.recipe("b").kind).toBe("reachable");
@@ -187,8 +186,8 @@ describe("quests", () => {
     expect(ended.quest("q").kind).toBe("reachable");
     expect(ended.item("gem").kind).toBe("reachable");
     const endless = evidenceOf({ items, quests: [rules("q", [start], prize())] });
-    expect(endless.quest("q").kind).toBe("unconfirmed");
-    expect(endless.item("gem").kind).toBe("unconfirmed");
+    expect(endless.quest("q").kind).toBe("reachable");
+    expect(endless.item("gem").kind).toBe("unavailable");
   });
 
   test("a disabled quest gives nothing and brings nobody", () => {
@@ -227,19 +226,19 @@ describe("quests", () => {
     const off = evidenceOf(members(true));
     for (const reach of [off.quest("q"), off.item("gem")])
       expect(reach).toMatchObject({ kind: "unavailable", cut: { by: "q" } });
-    expect(off.person("p").kind).toBe("unconfirmed");
+    expect(off.person("p").kind).toBe("unavailable");
   });
 
-  test("only a kind of check that anyone can pass proves what comes after it", () => {
+  test("a check stops a player only when the export says that nobody can pass it", () => {
     const player: Participant = { role: "player", ref: null, quest: null, questObject: null, name: null }; // prettier-ignore
     const speaker: Participant = { ...player, role: "speaker" };
     const classes: [string, Partial<Check>, string][] = [
-      ["a kind that nobody has sorted", { kind: "brandNew" as CheckKind }, "unconfirmed"],
+      ["a kind that nobody has sorted", { kind: "brandNew" as CheckKind }, "reachable"],
       ["a number that grows", { kind: "level", who: player, amount: 5 }, "reachable"],
-      ["a faction of the player", { kind: "faction", who: player }, "unconfirmed"],
+      ["a faction of the player", { kind: "faction", who: player }, "unavailable"],
       ["a faction of the speaker", { kind: "faction", who: speaker }, "reachable"],
-      ["the recipes that a player knows", { kind: "recipeLearned", amount: 10 }, "unconfirmed"],
-      ["a fight nearby", { kind: "inCombat" }, "unconfirmed"],
+      ["the recipes that a player knows", { kind: "recipeLearned", amount: 10 }, "reachable"],
+      ["a fight nearby", { kind: "inCombat" }, "reachable"],
       ["no fight nearby", { kind: "inCombat", negated: true }, "reachable"],
     ];
     const found = classes.map(([name, members]) => {
@@ -311,7 +310,7 @@ describe("quests", () => {
         giving(asks, without),
         giving(asks, given),
       ]),
-    ).toEqual(cases.map(([what]) => [what, "unconfirmed", "reachable"]));
+    ).toEqual(cases.map(([what]) => [what, "unavailable", "reachable"]));
   });
 
   test("a reward comes only with its own end of the quest, and once a step has switched it on", () => {
@@ -335,13 +334,13 @@ describe("quests", () => {
         gem({ enabledAtStart: false }, won, switching),
       ],
     }).toEqual({
-      failure: ["unconfirmed", "reachable"],
-      success: ["unconfirmed", "reachable"],
+      failure: ["unavailable", "reachable"],
+      success: ["unavailable", "reachable"],
       switched: ["unavailable", "reachable"],
     });
   });
 
-  test("a step after a check that nobody can read is unconfirmed, and so is what follows", () => {
+  test("a check that nobody can read stops nothing", () => {
     const evidence = evidenceOf({
       items,
       quests: [
@@ -356,7 +355,7 @@ describe("quests", () => {
         ),
       ],
     });
-    expect(evidence.item("gem").kind).toBe("unconfirmed");
+    expect(evidence.item("gem").kind).toBe("reachable");
   });
 
   test("what a check needs is found anywhere, whatever comes first in the export", () => {
@@ -378,7 +377,7 @@ describe("quests", () => {
           last,
         ],
       }).quest("first").kind,
-    ).toBe("unconfirmed");
+    ).toBe("unavailable");
   });
 
   test("a variable counts only for a value that some step sets", () => {
@@ -403,10 +402,10 @@ describe("quests", () => {
         },
       ]);
     expect(evidenceOf({ quests: [wanting("True")] }).quest("q").kind).toBe("reachable");
-    expect(evidenceOf({ quests: [wanting("Ajar")] }).quest("q").kind).toBe("unconfirmed");
+    expect(evidenceOf({ quests: [wanting("Ajar")] }).quest("q").kind).toBe("unavailable");
   });
 
-  test("a count is reached when every step adds one, and can be missed otherwise", () => {
+  test("a count is reached", () => {
     const counting = (amount: number) => {
       const variable = { name: "hits", questPart: part("q") };
       const add = action("setQuestVariable", { ...variable, amount, operation: "Add" });
@@ -426,7 +425,7 @@ describe("quests", () => {
       }).quest("q").kind;
     };
     expect(counting(1)).toBe("reachable");
-    expect(counting(3)).toBe("unconfirmed");
+    expect(counting(3)).toBe("reachable");
   });
 
   test("what only appears once a quest succeeded waits for it", () => {

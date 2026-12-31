@@ -14,7 +14,6 @@ import type {
 } from "./document.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { holdersAt, wholeOf } from "./chances.ts";
-import { marksIn } from "./gate.ts";
 import { needWords } from "./need-words.ts";
 import { isSeveralThings, pluralOf } from "./plural.ts";
 import { grouped } from "./numbers.ts";
@@ -44,17 +43,16 @@ const WAITING: ReadonlySet<ConditionKind> = new Set([
 /**
  * How hard a way is. The first number that differs decides:
  *
- * 1. a known way before an unconfirmed one
- * 2. everything else before one that a player only gets to with the item itself
- * 3. everything else before killing someone who would leave the player alone
- * 4. a certain one before a chance, and chances by steps of a half, a quarter, a tenth and a hundredth, because a
+ * 1. everything else before one that a player only gets to with the item itself
+ * 2. everything else before killing someone who would leave the player alone
+ * 3. a certain one before a chance, and chances by steps of a half, a quarter, a tenth and a hundredth, because a
  *    bought thing with a good chance is easier than a free one with next to none
- * 5. one that a player surely walks to before one that takes a flight or a climb
- * 6. a legal one before theft, robbing people and opening the door of someone
- * 7. one without a fight
- * 8. one that needs nothing first, such as a key, a quest or an hour
- * 9. a free one before a bought one, and that before a recipe, which needs ingredients
- * 10. the one nearest to where a new character starts
+ * 4. one that a player surely walks to before one that takes a flight or a climb
+ * 5. a legal one before theft, robbing people and opening the door of someone
+ * 6. one without a fight
+ * 7. one that needs nothing first, such as a key, a quest or an hour
+ * 8. a free one before a bought one, and that before a recipe, which needs ingredients
+ * 9. the one nearest to where a new character starts
  */
 function effortOf(
   { kind, chance, conditions, price, place, spots }: Source,
@@ -69,7 +67,6 @@ function effortOf(
       ? spots
       : place.entrances.map(({ spot }) => spot);
   return [
-    marksIn(conditions).length,
     has("itself") ? 1 : 0,
     has("kill") ? 1 : 0,
     STEPS.filter((step) => share < step).length,
@@ -123,7 +120,6 @@ interface Context {
 
 /** Whether a player gets it without wronging anyone. */
 const isFair = ({ kind, conditions }: Source): boolean =>
-  marksIn(conditions).length === 0 &&
   !conditions.some(({ kind }) => kind === "theft" || kind === "kill") &&
   !conditions.some(isBreakIn) &&
   !(kind === "person" && conditions.some((one) => one.kind === "take" && one.isInPockets));

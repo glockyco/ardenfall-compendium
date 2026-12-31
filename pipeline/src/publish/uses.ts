@@ -3,7 +3,6 @@ import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { atPlace } from "./at-place.ts";
 import type { Cast } from "./cast.ts";
 import type { Link, Uses } from "./document.ts";
-import { doubtIn } from "./gate.ts";
 import { type Story, stepsOf } from "./stories.ts";
 import { listed, shownText } from "./text.ts";
 import type { World } from "./world.ts";
@@ -60,8 +59,7 @@ function locksFor(
   return [...snapshot.doors, ...snapshot.containers].flatMap((locked) => {
     const { lock, position, name, owners } = locked;
     if (!lock?.keys.some(({ id }) => itemIds.has(id))) return [];
-    const marks = world.conditionsOf("portal" in locked ? "door" : "container", locked);
-    if (marks === null) return [];
+    if (world.conditionsOf("portal" in locked ? "door" : "container", locked) === null) return [];
     const portal =
       "portal" in locked && locked.portal !== null ? rows.portal.get(locked.portal.id) : null;
     const behind = portal?.leadsTo == null ? null : rows.portal.get(portal.leadsTo.id)?.position;
@@ -78,7 +76,6 @@ function locksFor(
         // Beside a passage its own name would come first.
         place: world.place(portal?.position ?? position),
         spot: world.spot(position),
-        unconfirmed: doubtIn(marks),
       },
     ];
   });

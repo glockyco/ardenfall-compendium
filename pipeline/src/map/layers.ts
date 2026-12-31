@@ -22,10 +22,8 @@ const VOID = 4;
 /** What a metre up or down costs, compared with a metre ahead. */
 const CLIMB = 3;
 
-export interface Piece {
-  readonly points: readonly Point[];
-  readonly isSure: boolean;
-}
+/** The corners of a part of the ground. */
+export type Piece = readonly Point[];
 /** Cells of a rectangle, whose rows go from the north to the south. */
 export interface Grid {
   readonly west: number;
@@ -36,7 +34,6 @@ export interface Grid {
 /** The height of the ground in each cell, or `NONE`. */
 export interface Layer {
   readonly heights: Float32Array;
-  readonly isDoubtful: Uint8Array;
 }
 export const NONE = -Infinity;
 
@@ -164,24 +161,22 @@ function around(one: Stack, other: Stack): Stack {
 
 interface Ground {
   readonly y: number;
-  readonly isSure: boolean;
 }
 
 const flat = (cells: readonly (readonly Ground[])[]): Layer => ({
   heights: Float32Array.from(cells, ([top]) => top?.y ?? NONE),
-  isDoubtful: Uint8Array.from(cells, ([top]) => (top?.isSure === false ? 1 : 0)),
 });
 
 /** The ground in each cell from the highest. Of two that leave no room for a player, the higher one counts. */
 function columnsOf(pieces: readonly Piece[], { west, north, width, height }: Grid): Ground[][] {
   const cells = Array.from({ length: width * height }, (): Ground[] => []);
-  for (const { points, isSure } of pieces) {
+  for (const points of pieces) {
     const placed = points.map(({ x, y, z }) => ({
       x: (x - west) * CELLS,
       y,
       z: (north - z) * CELLS,
     }));
-    fill(placed, width, height, (at, y) => cells[at]!.push({ y, isSure }));
+    fill(placed, width, height, (at, y) => cells[at]!.push({ y }));
   }
   return cells.map((column) => {
     const kept: Ground[] = [];

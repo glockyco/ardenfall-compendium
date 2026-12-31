@@ -10,6 +10,8 @@ A page exists for something a player can meet, hold, learn, join, read or visit 
 
 A player gets everywhere unless something in the game [closes the way](pipeline/AGENTS.md#decide-what-can-be-reached), because the calculation knows no jumps, drops, swimming or lifts and its doubts would tell nothing about the game. It is computed again for every build.
 
+Everything is either obtainable or not. Whatever lies, stands or is given somewhere in the game counts as obtainable, as long as nothing in the data rules it out. An item or a spell that only the files of the game have, or that lies only where nobody gets to, keeps its page, because players find its name elsewhere and ask for it. The first sentence says that they can't get it in this version. The list of its kind shows it on request, the search puts it after everything else, and no other page names it or leads to it. Versions of an obtainable item that nobody can get don't stand on its page, which says how many there are.
+
 What the developers have closed stays out of pages, lists, search and map: land behind a row of invisible walls, parts of the world that the build leaves out, content that the game has disabled and pieces of a future update. A trick that leads there changes nothing. A place that a player sees or hears of and can't get to gets one sentence where they would look for it, and the search finds it.
 
 A page is designed, not a dump of what the export knows. What people come for stands first and is easy to see, related facts stand together, long lists are grouped, and trivial things are one step away or left out. The page states facts and leaves the verdict to the player: no "worth buying", no best picks and no advice by level.
@@ -35,7 +37,6 @@ We also have to be ready for updates, because the studio plans another large one
 ## On the release day
 
 - The site of the full game replaces the site of the Demo at ardenfall.compendiums.org. Pages that exist in both keep their address. Addresses that only the Demo had lead to the closest page.
-- Pages may still say "unconfirmed" where we don't know something. What players can't reach stays out.
 - If the full site isn't ready on that day, the site of the Demo stays online until it is.
 
 ## After the release

@@ -1,13 +1,13 @@
 import type { Position } from "../../../contract/generated/snapshot.ts";
 import type { SceneKind } from "../reach/keys.ts";
-import { allOf, byClass, type Reach } from "../reach/reach.ts";
+import { allOf, type Reach } from "../reach/reach.ts";
 import { Contents } from "../rules/contents.ts";
 import { containerName } from "./conditions.ts";
 import type { Spot } from "./document.ts";
-import { marksFor } from "./gate.ts";
 import type { PublishedItems } from "./items.ts";
 import type { PublishedPlaces } from "./places.ts";
 import { shownText } from "./text.ts";
+import { isUnproven } from "./world.ts";
 
 /**
  * Something in the world that a player can take, open, use or walk into, and what the documents say of it. People and
@@ -21,7 +21,7 @@ export interface Thing {
   /**
    * `shown`: a document has it. `leftOut`: no page needs it, for the reason in `why`. `open`: the documents don't tell
    * of it, so the site has to, or somebody decides why not. `compare.ts` of the site stops at any other. When it stands
-   * there and only the way to it is unconfirmed, `why` has the doubt.
+   * there and nobody has proven a way to it, `why` says so.
    */
   readonly is: "shown" | "leftOut" | "open";
   readonly why: string | null;
@@ -70,8 +70,8 @@ export function thingsOf(
 
   /** Why no page may show something, or null when one may. */
   const missingIn = (reach: Reach): string | null =>
-    marksFor(reach, world.onlyProven) === null ? reasonOf(reach) : null;
-  /** Something that stands there although no known way leads to it can still be in reach, so a person decides. */
+    reach.kind === "unavailable" ? reach.cut.reason : null;
+  /** Something that stands there although nobody has proven a way to it can still be in reach, so a person decides. */
   const judge = (
     reach: Reach,
     isThere: boolean,
@@ -82,7 +82,7 @@ export function thingsOf(
     if (needless) return leftOut(needless);
     const why = missingIn(reach);
     if (why === null) return OPEN;
-    return isThere && reach.kind === "unconfirmed" ? { is: "open", why } : leftOut(why);
+    return isThere && isUnproven(reach) ? { is: "open", why } : leftOut(why);
   };
   for (const { id, item, position, presentAtStart } of snapshot.placedItems) {
     const verdict = judge(evidence.of("placedItem", id), presentAtStart, liesAt(item.id, position));
@@ -135,7 +135,7 @@ export function thingsOf(
     const presence = missingIn(evidence.reachOf(evidence.presenceOf(kind, row).need));
     if (presence !== null) return leftOut(presence);
     const reach = evidence.at(row.position);
-    return reach.kind === "unavailable" ? leftOut(reasonOf(reach)) : OPEN;
+    return reach.kind === "unavailable" && !isUnproven(reach) ? leftOut(reach.cut.reason) : OPEN;
   };
   for (const vines of snapshot.vines)
     add("vines", "Vines", vines.position, judgeSpot("vines", vines));
@@ -172,10 +172,3 @@ export function thingsOf(
       compare(a.name, b.name),
   );
 }
-
-const reasonOf = (reach: Reach): string =>
-  byClass(reach, {
-    reachable: (proof) => proof,
-    unavailable: ({ reason }) => reason,
-    unconfirmed: (gap) => gap,
-  });

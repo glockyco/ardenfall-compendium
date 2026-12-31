@@ -67,9 +67,7 @@ class FactionPublisher {
     const name = shownText(faction.name);
     if (name === null)
       throw new Error(`The faction ${faction.id} has no name, and players see it.`);
-    const members = this.cast.people.filter(
-      ({ groups, unconfirmed }) => unconfirmed === null && groups.includes(name),
-    );
+    const members = this.cast.people.filter(({ groups }) => groups.includes(name));
     if (members.length === 0) return null;
     const effects = this.#effects(faction);
     const address = homeOf(members);
@@ -130,7 +128,7 @@ class FactionPublisher {
         for (const item of snapshot.items) {
           if (!item.tags.some((tag) => tag.id === id)) continue;
           const page = this.items.pageOf.get(item.id);
-          if (page === undefined || page.version.unconfirmed !== null) continue;
+          if (page?.document.obtainable !== true) continue;
           const { address, name } = page.document;
           pages.set(address, { name, address });
         }
@@ -181,8 +179,7 @@ class FactionPublisher {
         const ways = steps.map((_, step): AtStep => ({ asks, standings: this.#standings, step }));
         const reached = ways.map((way) => reachedAt(graph, way));
         const at = (nodeId: number): At => reached.map((nodes) => nodes.has(nodeId));
-        for (const step of story.steps)
-          if (step.marks.length === 0) add(at(step.nodeId), isPersonal, this.#gift(step));
+        for (const step of story.steps) add(at(step.nodeId), isPersonal, this.#gift(step));
         if (isPersonal) continue;
         for (const node of graph.nodes) {
           for (const reply of node.replies) {
@@ -305,7 +302,7 @@ class FactionPublisher {
   }
 
   #pageOf(speakers: Step["speakers"]): CastLink | null {
-    const names = [...new Set((speakers ?? []).flatMap(({ name, marks }) => (marks.length === 0 ? (name ?? []) : [])))]; // prettier-ignore
+    const names = [...new Set((speakers ?? []).flatMap(({ name }) => name ?? []))];
     const [name] = names;
     // What a whole crowd says belongs to nobody.
     return names.length === 1 && name !== undefined ? this.items.context.cast.linkOf(name) : null;
@@ -333,9 +330,7 @@ class FactionPublisher {
       const quest = world.questName(story.quest);
       if (story.quest !== null) {
         // What to say would give the quest away. Its own page tells which end it takes.
-        const shown = story.steps.filter(
-          ({ action, marks }) => isIt(action) && (story.speakers === null || marks.length === 0),
-        );
+        const shown = story.steps.filter(({ action }) => isIt(action));
         const byNode = Map.groupBy(shown, ({ nodeId }) => nodeId);
         const amounts = new Map([...byNode].map(([id, own]) => [id, own.reduce((sum, { action }) => sum + (action.amount ?? 0), 0)])); // prettier-ignore
         // The journal doesn't show every quest.
@@ -344,12 +339,12 @@ class FactionPublisher {
             if (total !== 0) add(total, { ...plain, quest });
         continue;
       }
-      for (const { action, nodeId, speakers, marks } of story.steps) {
+      for (const { action, nodeId, speakers } of story.steps) {
         // Some amounts come out of a variable, which only the running game knows.
         if (!isIt(action) || action.amount === null || action.amount === 0) continue;
         const reply = replyBefore(story.graph, nodeId);
         const page = this.#pageOf(speakers);
-        if (marks.length > 0 || reply === null) continue;
+        if (reply === null) continue;
         if (page !== null) add(action.amount, { ...plain, page, reply });
         const [thing, ...others] = speakers ?? [];
         if (page !== null || thing === undefined || thing.isPerson || thing.name === null) continue;

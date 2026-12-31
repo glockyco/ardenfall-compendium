@@ -8,7 +8,7 @@ Ardenfall is released on 25 January 2027. By then, the site of the full game sho
 - [x] Add a button that shows the place of a row on the map, and keep the heading of a long page in view.
 - [x] Show the right name on the quest map. When you point at one quest, the map showed the name of the quest you clicked before.
 - [x] Treat places as reachable unless we can prove that they aren't. The number of pages that call something unconfirmed went from 517 of 1,188 to 211 of 1,178. Most of these are about items without a known source.
-- [ ] Replace "unconfirmed" with two clear states. Whatever is placed in the world counts as obtainable, unless a barrier, a disabled area or something similar excludes it. Whatever has no source can't be obtained in this version, and its page says so. First search all files of the game for references that our export doesn't read, because a gap there would turn into a false claim.
+- [x] Replace "unconfirmed" with two clear states. Whatever is placed in the world counts as obtainable, unless a barrier, a disabled area or something similar excludes it. Whatever has no source can't be obtained in this version, and its page says so. First search all files of the game for references that our export doesn't read, because a gap there would turn into a false claim.
 - [x] Rework the pages about factions, enchantments and the words of Ardenfall. They only listed data and didn't answer the questions that bring people there.
 - [ ] Read all new text, test everything together, show the pages and ask for permission to push `main`.
 
@@ -54,7 +54,7 @@ On 30 December, 7 people, 4 places and 63 items had fewer than 60 words on their
 - [ ] Say on the pages of Chief Renhai, Zoa and others which deed in a quest leads to which answer.
 - [ ] Let the search find a question that players can ask someone.
 - [ ] Find out who starts "Where the Wind Blows". Renhai's page says that she does, and the page of the quest names Tama.
-- [ ] Find out where the items without a known source come from. They are about two thirds of the nearly empty item pages. The cause can be missing data in our export, a mistake in our rules, or an item that the game doesn't hand out yet.
+- [x] Find out where the items without a known source come from. They are about two thirds of the nearly empty item pages. The cause can be missing data in our export, a mistake in our rules, or an item that the game doesn't hand out yet.
 - [ ] Look at the four places in the game and describe what is there: Arakasha Stronghold, Sari Outlook, Utsu-Ara Smithy and the Small Cavern in the Plains of Gan.
 
 - [x] Write a sentence about each place that players can see or hear of but not reach. Otherwise they keep looking for a way.
@@ -84,7 +84,7 @@ Ask for permission before starting the game, and tell the coordinator before and
 - [x] Find out what the objects "Akaga Fog" and "Tornado" are. Both are switched off when a game starts and draw nothing, so the maps go on hiding them.
 - [ ] Follow the walkthroughs of all 25 quests, including every ending. So far, nobody has checked them by playing the full game.
 - [ ] Answer the 22 open questions about the rules (`spikes/audit/ea-1229/RulesOpen.md`).
-- [ ] Go to the things that are still unconfirmed, to those that we only tried in the Demo and to those that no path leads to (`spikes/audit/ea-1230/PlaysToMake.md`).
+- [ ] Go to the things that we only tried in the Demo and to those that no path leads to, and look for the Rusty Key and for the Pearl Lichen that lies 7 m below the ground near Sinang Hollow (x -232, z -1027) (`spikes/audit/ea-1230/PlaysToMake.md`).
 - [ ] Check two claims about weapons: whether the slam of a greataxe hits enemies that the swing missed, and how far a dagger reaches.
 - [ ] Find out what works against a Kimashi, whether the game has a compass and quest markers, and how to assign items with a controller. Players asked about all three.
 - [ ] Check whether you can still get past the Giant Creature by sea. If so, show the whirlpools on the page of the achievement "Rule Breaker".

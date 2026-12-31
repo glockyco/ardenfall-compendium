@@ -18,7 +18,7 @@ Read the skill for your task first:
 
 ## Publish the pages
 
-`bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <guides folder | none> <capture of the map> <output folder>` writes the documents of an accepted snapshot. `public` takes only a released build, and `protected` takes any accepted one. Both write the same pages, with a mark and the reason on what is unconfirmed. The pages of the Demo hold only what is proven (`onlyProven` in `src/rules/game.ts`), because its live site stays as it is. The output for the full game goes to `snapshots/`, never to `site/demo`.
+`bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <guides folder | none> <capture of the map> <output folder>` writes the documents of an accepted snapshot. `public` takes only a released build, and `protected` takes any accepted one. Both write the same pages. The pages of the Demo hold only what is proven (`onlyProven` in `src/rules/game.ts`), because its live site stays as it is. The output for the full game goes to `snapshots/`, never to `site/demo`.
 
 For the Demo it also writes `things.json`, which lists everything in the world that a player can take, open, use or walk into (`publish/things.ts`). No page shows this file. The build of the site stops at a thing that is `open` there and that neither a map nor a page tells of. Show it, or decide about it in `site/scripts/things.ts`.
 
@@ -39,14 +39,15 @@ A new file or folder of the output also needs an entry in the list in `replace.t
 
 Show a source only when a page may show it:
 
-- Ask `World.conditionsOf` for a row of a scene and `World.marksAt` for a bare spot. Null means that the page leaves it out. Otherwise add all the conditions that come back, because one of them can be the mark for something unconfirmed or say how high it lies.
+- Ask `World.conditionsOf` for a row of a scene and `World.isReached` for a bare spot. Null or false means that the page leaves it out. Otherwise add all the conditions that come back, because one of them can say how high it lies.
+- Take the link to an item from `PublishedItems.link`. It is null for an item that nobody can get, and the sentence then has to work without it. Only the pages of such items may name them. `refusals.ts` stops the publication when another page does.
 - Take who does something in a quest from the `speakers` of the step, because a quest can move a person, and what they ask for from `offerConditions`.
 - Read people and conversations through `Cast` and `liveStories`, because the build still holds disabled quests and conversations that nobody holds.
 - When something changes in the world, name what a player does for it, through `moments.ts`, instead of only the quest.
 
 ## Decide what can be reached
 
-A player gets to all ground and into every place that nothing named closes, because the calculation knows no jumps, drops, swimming or lifts. What walls, a missing part of the world or a lock without a key close is unavailable and stays off every page. Unconfirmed is only what something speaks against: an item that nothing gives, a check that nobody can read, a thing that is switched off or stuck under the ground. The [guide in `src/reach`](src/reach/AGENTS.md) describes the calculation.
+A player gets to all ground and into every place that nothing named closes, because the calculation knows no jumps, drops, swimming or lifts. Everything else is unavailable: what walls, a missing part of the world or a lock without a key close, an item that nothing gives, and a thing that is switched off and that nothing switches on. It stays off the map and the lists. Only an item or a spell that nobody can get has a page that says so (`obtainable` in `document.ts`). What the export can't tell counts for the player. The [guide in `src/reach`](src/reach/AGENTS.md) describes the calculation.
 
 ## Read the Demo
 

@@ -11,6 +11,8 @@ export const itemKey = (id: string) => `item ${id}`;
 export const recipeKey = (id: string) => `recipe ${id} is known`;
 export const questKey = (id: string, state: "started" | "succeeded" | "failed") =>
   `quest ${id} ${state}`;
+/** A player belongs to a faction. */
+export const memberKey = (id: string) => `member of ${id}`;
 export const switchKey = (id: string) => `switch ${id} is set`;
 export const unlockedKey = (kind: "dialogue" | "object", id: string) => `${kind} ${id} unlocks`;
 export const shopKey = (id: string) => `shop ${id} is open`;

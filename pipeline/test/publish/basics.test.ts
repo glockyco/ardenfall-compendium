@@ -16,21 +16,17 @@ const station = (name: string, x: number, own: Partial<CraftingStation> = {}): C
 });
 
 describe("where a player brews", () => {
-  test("leaves out a bench that isn't there, and marks one without a known way", () => {
+  test("leaves out a bench that isn't there", () => {
     const { stations } = brewingOf(
       publish({
         grounds: [floors("outside", [-10, -10, 10, 10])],
         craftingStations: [
           station("Copper Still", 2),
-          station("Buried Still", 5, { position: { ...at(5), y: -9 } }),
           station("Old Still", 3, { presentAtStart: false }),
         ],
       }),
     );
-    expect(stations.map(({ name, conditions }) => [name, conditions.length > 0])).toEqual([
-      ["Copper Still", false],
-      ["Buried Still", true],
-    ]);
+    expect(stations.map(({ name }) => name)).toEqual(["Copper Still"]);
   });
 
   test("names what opens a pot anywhere, and only what a new character can make", () => {

@@ -1,4 +1,4 @@
-import type { Spell } from "../../../contract/generated/snapshot.ts";
+import type { Item, Spell } from "../../../contract/generated/snapshot.ts";
 import type { Casting, SpellDocument, Summoned } from "./document.ts";
 import type { Scale } from "../rules/scaling.ts";
 import { nameOfCharacter } from "./cast.ts";
@@ -16,7 +16,12 @@ const SLOTS = [
 ] as const;
 
 /** The pages of spells. A player casts one only with an item, so each strength is that of an item. */
-export function publishSpells({ context, pageOf, spells }: PublishedItems): SpellDocument[] {
+export function publishSpells({
+  context,
+  pageOf,
+  spells,
+  dropped,
+}: PublishedItems): SpellDocument[] {
   const { snapshot, rows } = context.loaded;
   const castings = new Map<
     string,
@@ -57,7 +62,6 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
           cast.levels,
           context.facts.spellScale(item, cast),
         ),
-        unconfirmed: version.unconfirmed,
       };
       // Rows that share a version are one item to a player.
       const address = spells.get(cast.ref.id)?.address ?? "";
@@ -80,8 +84,10 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
           a.casting.item.name.localeCompare(b.casting.item.name, "en") ||
           a.slot.localeCompare(b.slot, "en"),
       );
-      const all = found.map(({ casting }) => casting);
-      const isProven = all.some(({ unconfirmed }) => unconfirmed === null);
+      const inFiles = found.map(({ casting }) => casting);
+      const gettable = inFiles.filter(({ source }) => source !== null);
+      const obtainable = gettable.length > 0;
+      const all = obtainable ? gettable : inFiles;
       return {
         kind: "spell",
         address,
@@ -93,14 +99,18 @@ export function publishSpells({ context, pageOf, spells }: PublishedItems): Spel
         // tell a witness, is never sent.
         strength: strengthOf(context, all, spell),
         castings: all,
-        // What is known of one that has a source tells more than that another has none.
-        unconfirmed: isProven
-          ? null
-          : ((all.find(({ source }) => source !== null) ?? all[0])?.unconfirmed ?? null),
+        obtainable,
+        onlyInFiles:
+          inFiles.length -
+          all.length +
+          dropped.filter((item) => pages.some((page) => casts(item, page.spell))).length,
       };
     })
     .sort((a, b) => a.address.localeCompare(b.address, "en"));
 }
+
+const casts = ({ spell }: Item, { id }: Spell) =>
+  spell?.primary?.ref.id === id || spell?.secondary?.ref.id === id;
 
 /** What raises a dead body. It gets the same timer as a summoned creature. */
 const RAISES = new Set(["RaiseDeadSpellEffect", "RaiseDeadAOESpellEffect"]);

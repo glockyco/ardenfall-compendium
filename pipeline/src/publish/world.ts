@@ -29,7 +29,6 @@ import type {
   PlacesDocument,
   Spot,
 } from "./document.ts";
-import { doubtIn, marksFor } from "./gate.ts";
 import { questName } from "./quests.ts";
 import { homeOf } from "./homes.ts";
 import { gameOf } from "../snapshot/identity.ts";
@@ -84,8 +83,6 @@ interface NamedPlace {
   /** The cell of the mark on the map. Null without a mark. */
   readonly cellId: string | null;
   readonly type: "Region" | "Settlement" | "Place" | null;
-  /** Why we don't know whether a player gets there. Null when they do. */
-  readonly unconfirmed: string | null;
 }
 
 /** A place that gets a page. */
@@ -97,13 +94,10 @@ export interface PlacePage {
   /** The name of the wide part of the world around it or its first way in. Null for such a part. */
   readonly region: string | null;
   readonly centre: Spot | null;
-  readonly unconfirmed: string | null;
 }
 
-/** A crossing that the pages show. */
-export interface ShownCrossing extends Crossing {
-  readonly marks: readonly Condition[];
-}
+/** Whether nobody has proven a way, while nothing named closes one. */
+export const isUnproven = (reach: Reach) => reach.kind === "unavailable" && reach.cut.by === null;
 
 /** A row of a scene, as far as it matters for whether a player finds it. */
 interface SceneRow {
@@ -132,7 +126,8 @@ export class World {
   readonly #pages = new Map<NamedPlace | string, PlacePage>();
   /** By the position at which the game creates someone, where they are by day. */
   readonly #byDay: ReadonlyMap<Position, Position>;
-  readonly crossings: readonly ShownCrossing[];
+  /** Those that the pages show. */
+  readonly crossings: readonly Crossing[];
   /** What a player does before something in the world changes. */
   readonly moments: Moments;
 
@@ -140,8 +135,8 @@ export class World {
     private readonly loaded: LoadedSnapshot,
     private readonly evidence: Evidence,
     private readonly itemLink: (itemId: string) => Link | null,
-    /** Whether the pages leave out what is unconfirmed. */
-    readonly onlyProven: boolean,
+    /** Whether what nobody has proven counts too, which only the pages of the Demo ask for. */
+    private readonly takesUnproven: boolean,
     wording: Wording,
   ) {
     const speakersOf = (id: string) => {
@@ -153,12 +148,9 @@ export class World {
       return [...new Set(names)];
     };
     const placeOf = (position: Position) =>
-      this.marksAt(position) === null ? null : this.place(position).name;
+      this.isReached(position) ? this.place(position).name : null;
     this.moments = new Moments(loaded, speakersOf, placeOf, wording);
-    this.crossings = evidence.crossings.flatMap((crossing) => {
-      const marks = marksFor(crossing.reach, onlyProven);
-      return marks === null ? [] : [{ ...crossing, marks }];
-    });
+    this.crossings = evidence.crossings.filter(({ reach }) => this.#counts(reach));
     for (const { from, to } of this.crossings) {
       if (to.cell === null || !this.#isWorld(from.map.id)) continue;
       const known = this.#entrances.get(to.cell.id);
@@ -176,11 +168,9 @@ export class World {
     });
     this.#places = loaded.snapshot.places
       .flatMap((row) => this.#named(row))
-      .flatMap((place) => {
-        const reach = evidence.place(place.row, place.centre, this.#cellOf(place), mapId);
-        const marks = marksFor(reach, onlyProven);
-        return marks === null ? [] : [{ ...place, unconfirmed: doubtIn(marks) }];
-      });
+      .filter((place) =>
+        this.#counts(evidence.place(place.row, place.centre, this.#cellOf(place), mapId)),
+      );
     this.#makePages();
     this.#byDay = new Map(
       loaded.snapshot.people.flatMap(({ position, routines }) => {
@@ -190,13 +180,17 @@ export class World {
     );
   }
 
-  /** Whether something may lead into or out of an interior that the pages leave out. */
-  hasDoubtfulWay(page: PlacePage): boolean {
+  #counts(reach: Reach): boolean {
+    return reach.kind === "reachable" || (this.takesUnproven && isUnproven(reach));
+  }
+
+  /** Whether something may lead into or out of an interior of the Demo that its pages leave out. */
+  hasUnprovenWay(page: PlacePage): boolean {
     const [cellId] = [...this.#pages].find(([, other]) => other === page) ?? [];
     return this.evidence.crossings.some(
       ({ from, to, reach }) =>
-        reach.kind === "unconfirmed" &&
-        marksFor(reach, this.onlyProven) === null &&
+        this.loaded.rules.onlyProven &&
+        isUnproven(reach) &&
         (from.cell?.id === cellId) !== (to.cell?.id === cellId),
     );
   }
@@ -205,9 +199,9 @@ export class World {
     return [...this.#pages.values()].sort((x, y) => x.address.localeCompare(y.address, "en"));
   }
 
-  /** What a page says about a spot, or null when it must not show it. */
-  marksAt(position: Position): readonly Condition[] | null {
-    return marksFor(this.evidence.at(position), this.onlyProven);
+  /** Whether a page may show a spot. */
+  isReached(position: Position): boolean {
+    return this.#counts(this.evidence.at(position));
   }
 
   /** How far to look up or down for something. Empty when that is no help: it is close, or the place says it already. */
@@ -226,11 +220,6 @@ export class World {
     return this.evidence.area.canWalkTo(from, area);
   }
 
-  /** What a page says about anything that a need can say, or null when it must not show it. */
-  marksOf(need: Need): readonly Condition[] | null {
-    return marksFor(this.evidence.reachOf(need), this.onlyProven);
-  }
-
   /** Whether someone does something at this spot. A quest can move a person before they do it. */
   happensAt({ origin, position }: Figure, need: Need): boolean {
     if (origin.kind !== "person") return true;
@@ -240,8 +229,9 @@ export class World {
     return spots === null ? !origin.isMoved : spots.includes(position);
   }
 
+  /** Whether a page may show anything that a need can say. */
   isShown(need: Need): boolean {
-    return this.marksOf(need) !== null;
+    return this.#counts(this.evidence.reachOf(need));
   }
 
   /** The rules that say what each thing takes. */
@@ -251,14 +241,12 @@ export class World {
 
   /** What has to happen before a row of a scene is there, or null when no page must show it. */
   conditionsOf(kind: SceneKind, row: SceneRow): readonly Condition[] | null {
-    const marks = marksFor(this.evidence.of(kind, row.id), this.onlyProven);
-    if (marks === null) return null;
+    if (!this.#counts(this.evidence.of(kind, row.id))) return null;
     const { need, broughtBy } = this.evidence.presenceOf(kind, row);
     const way = this.evidence.wayThereOf(row.position);
     const told = [
       ...(way === null ? [] : [wayCondition(way, this.itemLink)]),
       ...(kind === "door" ? [] : this.hintAt(row.position)),
-      ...marks,
     ];
     return broughtBy === null || this.evidence.reachOf(need).kind !== "reachable"
       ? told
@@ -272,9 +260,7 @@ export class World {
 
   /** The name of a quest that the journal shows and that a page may name. */
   questName(quest: Quest | null): string | null {
-    return quest === null || this.marksOf(this.chain.quest(quest)) === null
-      ? null
-      : questName(quest);
+    return quest === null || !this.isShown(this.chain.quest(quest)) ? null : questName(quest);
   }
 
   /** For the report about what the pages leave out. */
@@ -362,24 +348,14 @@ export class World {
   #nearestPlace({ address }: PlacePage, centre: Point): NamedPlace | undefined {
     const away = ({ centre: { x, z } }: NamedPlace) => Math.hypot(x - centre.x, z - centre.z);
     return this.#places
-      .filter(
-        (place) =>
-          place.type !== "Region" &&
-          place.unconfirmed === null &&
-          this.#pageOf(place).address !== address,
-      )
+      .filter((place) => place.type !== "Region" && this.#pageOf(place).address !== address)
       .toSorted((a, b) => away(a) - away(b))[0];
   }
 
   #nearestTown({ address }: PlacePage, centre: Point): NamedPlace | undefined {
     const away = ({ centre: { x, z } }: NamedPlace) => Math.hypot(x - centre.x, z - centre.z);
     return this.#places
-      .filter(
-        (place) =>
-          place.type === "Settlement" &&
-          place.unconfirmed === null &&
-          this.#pageOf(place).address !== address,
-      )
+      .filter((place) => place.type === "Settlement" && this.#pageOf(place).address !== address)
       .sort((a, b) => away(a) - away(b))[0];
   }
 
@@ -387,9 +363,9 @@ export class World {
    * The interior that a new character has to pass, for a place right behind it. Farther on, everyone has been
    * through it already.
    */
-  #passageTo({ address, unconfirmed }: PlacePage): string | null {
+  #passageTo({ address }: PlacePage): string | null {
     const known = this.#places.find((one) => this.#pageOf(one).address === address);
-    if (unconfirmed !== null || known === undefined) return null;
+    if (known === undefined) return null;
     const last = this.evidence.wayTo(known.row)?.at(-1);
     const isBehind = this.crossings.some(
       ({ from, to }) =>
@@ -465,15 +441,14 @@ export class World {
   }
 
   /** The page of a place row of the snapshot. Null when it gets none. */
-  linkOf(row: PlaceRow): { readonly link: PlaceLink; readonly unconfirmed: string | null } | null {
+  linkOf(row: PlaceRow): PlaceLink | null {
     const [place] = this.#named(row);
     const known = this.#places.find(({ row: { id } }) => id === place?.row.id);
-    if (known === undefined) return null;
-    return { link: linkTo(this.#pageOf(known)), unconfirmed: known.unconfirmed };
+    return known === undefined ? null : linkTo(this.#pageOf(known));
   }
 
   /** The game shows a place on its map or announces it. Others only drive music and events. */
-  #named(row: PlaceRow): Omit<NamedPlace, "unconfirmed">[] {
+  #named(row: PlaceRow): NamedPlace[] {
     const { placeType, volumes, position } = row;
     const name = shownText(row.name);
     if (name === null || !(row.shownOnMap || row.announcedOnEntry) || volumes.length === 0)
@@ -540,7 +515,7 @@ export class World {
         const isBuilt = cell?.inBuild !== false;
         const address = slug(name);
         const centre = worldSpot(middle);
-        const page = { address, name, addition: null, type, region: null, centre, unconfirmed: null }; // prettier-ignore
+        const page = { address, name, addition: null, type, region: null, centre };
         const town = isBuilt ? this.#nearestTown(page, middle) : undefined;
         return {
           name,
@@ -555,13 +530,13 @@ export class World {
   /** Every place that the map can name. */
   places(): PlacesDocument {
     const outdoors = this.#places.map((place) => {
-      const { name, address, region, unconfirmed } = this.#pageOf(place);
+      const { name, address, region } = this.#pageOf(place);
       const centre = worldSpot(place.centre);
-      return { name, address, isRegion: isWide(place), region, centre, unconfirmed };
+      return { name, address, isRegion: isWide(place), region, centre };
     });
-    const interiors = [...this.#pages].flatMap(([key, { name, address, type, unconfirmed }]) =>
+    const interiors = [...this.#pages].flatMap(([key, { name, address, type }]) =>
       type === "Interior" && typeof key === "string"
-        ? [{ name, address, entrances: this.#waysInto(key), unconfirmed }]
+        ? [{ name, address, entrances: this.#waysInto(key) }]
         : [],
     );
     const byName = (a: { readonly name: string }, b: { readonly name: string }) =>
@@ -579,7 +554,6 @@ export class World {
       readonly centre: Spot | null;
       /** Any spot in it or in front of it. */
       readonly at: Point | null;
-      readonly unconfirmed: string | null;
     }
     const drafts: Draft[] = this.#places.map((place) => {
       const region = isWide(place)
@@ -592,15 +566,12 @@ export class World {
         region: region === place.name ? null : region,
         centre: worldSpot(place.centre),
         at: place.centre,
-        unconfirmed: place.unconfirmed,
       };
     });
     const { snapshot, rows } = this.loaded;
     for (const cell of snapshot.cells) {
       const { id, map, name, crimeRegion } = cell;
-      const marks = marksFor(this.evidence.cell(cell), this.onlyProven);
-      if (marks === null) continue;
-      const unconfirmed = doubtIn(marks);
+      if (!this.#counts(this.evidence.cell(cell))) continue;
       const shown = shownText(name);
       if (!this.#isWorld(map.id)) {
         if (shown === null) throw new Error(`The interior ${id} has no name.`);
@@ -613,17 +584,13 @@ export class World {
           region: entrance === undefined ? null : this.#regionOf(this.#around(entrance), outside),
           centre: null,
           at: entrance ?? null,
-          unconfirmed,
         });
         continue;
       }
       const region = shownText(rows.crimeRegion.get(crimeRegion?.id ?? "")?.name ?? null);
       if (region === null) continue;
-      const known = drafts.findIndex(({ key }) => key === region);
       // One spot that a player gets to is enough for the whole region.
-      const isDoubted = known !== -1 && drafts[known]?.unconfirmed != null;
-      if (known !== -1 && (!isDoubted || unconfirmed !== null)) continue;
-      if (known !== -1) drafts.splice(known, 1);
+      if (drafts.some(({ key }) => key === region)) continue;
       drafts.push({
         key: region,
         name: region,
@@ -631,7 +598,6 @@ export class World {
         region: null,
         centre: null,
         at: null,
-        unconfirmed,
       });
     }
 
@@ -659,7 +625,7 @@ export class World {
           (words) => new Set(words.map((word) => slug(word?.address ?? ""))).size === same.length,
         );
       if (additions === undefined) throw new Error(`Nothing tells the places ${address} apart.`);
-      same.forEach(({ key, name, type, region, centre, unconfirmed }, position) => {
+      same.forEach(({ key, name, type, region, centre }, position) => {
         const addition = additions[position] ?? null;
         const full = addition === null ? address : `${address}-${slug(addition.address)}`;
         this.#pages.set(key, {
@@ -669,7 +635,6 @@ export class World {
           type,
           region,
           centre,
-          unconfirmed,
         });
       });
     }

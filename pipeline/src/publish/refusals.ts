@@ -77,11 +77,16 @@ export function refusals(
     if (!world.isShown(fact(itemKey(id))))
       problems.add(`${rows.item.get(id)?.assetName}: its class keeps it off the site`);
   }
+  for (const name of items.unread)
+    problems.add(
+      `${name}: a player can get it, and no page says how, so sources.ts has to learn it`,
+    );
   const kinds = documentsOf(published);
-  const reader = new Reader(published, kinds, problems, spoken);
+  const reader = new Reader(published, kinds, problems, spoken, false);
+  const ofFiles = new Reader(published, kinds, problems, spoken, true);
   for (const { kind, documents, fields } of kinds) {
     for (const document of documents)
-      reader.read(
+      ("obtainable" in document && document.obtainable === false ? ofFiles : reader).read(
         document,
         fields,
         kind === "item" ? document.address : `${kind} ${document.address}`,
@@ -104,14 +109,16 @@ export function refusals(
       }
     }
   }
-  for (const { address, versions } of items.documents) {
+  for (const { address, versions, obtainable } of items.documents) {
     const labels = versions.map(({ label }) => label);
     if (new Set(labels).size < labels.length)
       problems.add(`${address}: two versions have the same label`);
     if (versions.length === 0) problems.add(`${address}: no version`);
-    for (const { name, sources, withoutSource, facts } of versions) {
-      if ((sources.length === 0) !== (withoutSource !== null))
-        problems.add(`${address}: ${name} needs either sources or a word about none`);
+    for (const { name, sources, facts } of versions) {
+      if (sources.length > 0 !== obtainable)
+        problems.add(
+          `${address}: the page and its version ${name} don't agree on whether a player can get it`,
+        );
       if (facts.teaches !== null && facts.teaches.products.length === 0)
         problems.add(`${address}: the recipe makes nothing`);
     }
@@ -143,7 +150,7 @@ export function rulesRefusals(
   spoken: ReadonlySet<string>,
 ): string[] {
   const problems = new Set<string>();
-  const reader = new Reader(published, documentsOf(published), problems, spoken);
+  const reader = new Reader(published, documentsOf(published), problems, spoken, false);
   reader.read(creation, CREATION_FIELDS, "creation");
   reader.read(character, CHARACTER_FIELDS, "character");
   for (const effect of effects) reader.read(effect, STATE_FIELDS, `effects ${effect.name}`);
@@ -151,7 +158,7 @@ export function rulesRefusals(
   for (const one of enchantments ?? []) reader.read(one, ENCHANTMENT_FIELDS, `enchantments ${one.name}`); // prettier-ignore
   // Their sentences may say the names of places that have no page.
   const names = new Set((closed ?? []).map(({ name }) => name));
-  const closedReader = new Reader(published, documentsOf(published), problems, names);
+  const closedReader = new Reader(published, documentsOf(published), problems, names, false);
   for (const place of closed ?? []) closedReader.read(place, CLOSED_FIELDS, `closed ${place.name}`);
   reader.read(basics, "growth" in basics ? RULES_FIELDS : BASICS_FIELDS, "basics");
   return [...problems];
@@ -163,7 +170,7 @@ export function mapRefusals(
   { map, interiors }: { readonly map: WorldMap; readonly interiors: readonly InteriorMap[] },
 ): string[] {
   const problems = new Set<string>();
-  const reader = new Reader(published, documentsOf(published), problems, new Set());
+  const reader = new Reader(published, documentsOf(published), problems, new Set(), false);
   reader.read(map, MAP_FIELDS, "map");
   reader.readEach(interiors, INTERIOR_FIELDS, "interiors");
   return [...problems];
@@ -224,7 +231,6 @@ function untoldIn({ quests }: Published): ReadonlySet<string> {
 /** Reads a document by its declared fields. */
 class Reader {
   readonly #untold: ReadonlySet<string>;
-  readonly #onlyProven: boolean;
   readonly #hidden: HiddenNames;
   readonly #assetNames: ReadonlySet<string>;
   readonly #addresses: ReadonlyMap<DocumentKind, ReadonlySet<string>>;
@@ -234,11 +240,12 @@ class Reader {
     kinds: readonly Documents[],
     private readonly problems: Set<string>,
     spoken: ReadonlySet<string>,
+    /** Whether it reads the page of something that nobody can get. */
+    takesFiles: boolean,
   ) {
     const { items } = published;
     this.#untold = untoldIn(published);
-    this.#onlyProven = items.context.world.onlyProven;
-    this.#hidden = new HiddenNames(items, spoken);
+    this.#hidden = new HiddenNames(items, spoken, takesFiles);
     const { snapshot } = items.context.loaded;
     // Assets with a plain word for a name, such as `lockpick`, prove nothing.
     this.#assetNames = new Set(
@@ -247,7 +254,15 @@ class Reader {
         .filter((name) => /[^a-z]/i.test(name) && !/^[A-Z][A-Za-z']*(?: [A-Za-z']+)*$/.test(name)),
     );
     this.#addresses = new Map(
-      kinds.map(({ kind, documents }) => [kind, new Set(documents.map(({ address }) => address))]),
+      kinds.map(({ kind, documents }) => [
+        kind,
+        new Set(
+          documents
+            // Only the page of something that nobody can get may lead to another such thing.
+            .filter((one) => takesFiles || !("obtainable" in one) || one.obtainable === true)
+            .map(({ address }) => address),
+        ),
+      ]),
     );
   }
 
@@ -279,22 +294,16 @@ class Reader {
   ): void {
     const target = to !== "cast" ? to : kind === "creature" ? "creature" : "person";
     if (typeof address !== "string" || this.#addresses.get(target)?.has(address) !== true)
-      this.problems.add(`${path}: the link "${direction}" leads to no ${target} (${address})`);
+      this.problems.add(
+        `${path}: the link "${direction}" leads to no ${target} that a page may name (${address})`,
+      );
   }
 
   #text(text: string, rule: TextRule, path: string): void {
     const { problems } = this;
     if (rule === "code") return;
     if (text === "") problems.add(`${path}: an empty text`);
-    if (rule === "condition") {
-      if (text === "unconfirmed" && this.#onlyProven)
-        problems.add(`${path}: the site of the Demo has nothing unconfirmed`);
-      return;
-    }
-    if (rule === "doubt") {
-      if (this.#onlyProven) problems.add(`${path}: the site of the Demo has nothing unconfirmed`);
-      if (/\b(?:we|our|us)\b/i.test(text)) problems.add(`${path}: it speaks about us in "${text}"`);
-    }
+    if (rule === "condition") return;
     // A player reads a book as it is.
     const isBook = path.endsWith(".pages");
     for (const [pattern, what] of INTERNAL) {

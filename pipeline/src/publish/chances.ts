@@ -61,8 +61,7 @@ function share(chance: number): number {
   return Number(chance.toPrecision(4));
 }
 
-const has = ({ conditions }: Source, wanted: "theft" | "unconfirmed") =>
-  conditions.some(({ kind }) => kind === wanted);
+const isTheft = ({ conditions }: Source) => conditions.some(({ kind }) => kind === "theft");
 
 /**
  * All containers and bodies that a player searches together with this one, because they are in one place and may hold
@@ -75,12 +74,9 @@ export function holdersAt(source: Source, all: readonly Source[]): readonly Sour
   if (!isHolder(source) || place === null) return [source];
   const here = all.filter(
     (other) =>
-      isHolder(other) &&
-      other.place?.name === place.name &&
-      other.place.region === place.region &&
-      has(other, "unconfirmed") === has(source, "unconfirmed"),
+      isHolder(other) && other.place?.name === place.name && other.place.region === place.region,
   );
-  const honest = here.filter((other) => !has(other, "theft"));
+  const honest = here.filter((other) => !isTheft(other));
   return honest.length > 0 ? honest : here;
 }
 
