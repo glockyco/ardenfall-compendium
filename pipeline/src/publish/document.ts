@@ -762,7 +762,10 @@ export interface CastItem {
   readonly conditions: readonly Condition[];
 }
 
-/** What a creature leaves behind. The chance is that of one that carries it. */
+/**
+ * What a creature leaves behind. The chance is that of a kill, from the least to the most of those that can carry it.
+ * It is certain only when every one of them carries it for sure.
+ */
 export interface Drop extends CastItem {
   /** Whether every one of them carries it with this chance. Otherwise only some do, such as those at one place. */
   readonly isSure: boolean;

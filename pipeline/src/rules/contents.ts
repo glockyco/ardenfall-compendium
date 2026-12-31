@@ -21,6 +21,7 @@ type Amounts = ReadonlyMap<string, Amount>;
 export class Contents {
   readonly #loot: LootOdds;
   readonly #bodyLoot: LootOdds;
+  readonly #worn = new Map<string, LootOdds>();
 
   /** The second parameter gives the id under which an item counts, see `LootOptions.countsAs`. */
   constructor(
@@ -72,9 +73,41 @@ export class Contents {
     return counts;
   }
 
+  /**
+   * How many slots the things in `slots` can take that someone has at the same time. Of the things in one draw they
+   * have only one.
+   */
+  mostWorn(
+    carries: Extract<Carried, { readonly lists: unknown }>,
+    level: number,
+    slots: readonly string[],
+  ): number {
+    const key = slots.join();
+    const known = this.#worn.get(key);
+    const shared = (id: string) => sharedSlots(this.rows, id, slots);
+    const loot =
+      known ??
+      new LootOdds(this.rows.lootList, {
+        countsAs: (id) => (shared(id) > 0 ? WORN : id),
+        units: (id) => shared(id) || 1,
+      });
+    this.#worn.set(key, loot);
+    return loot.rollAll(refs(carries.lists), refs(carries.always), level).get(WORN)?.max ?? 0;
+  }
+
   ofStock({ lists, items }: ShopStock, level: number): Amounts {
     return this.#loot.rollAll(refs(lists), refs(items), level);
   }
+}
+
+/** The id under which everything counts that takes a slot. */
+const WORN = "worn";
+
+/** How many of some slots a thing takes. A ring takes only one of the two that it fits. */
+export function sharedSlots(rows: RowIndex, itemId: string, slots: readonly string[]): number {
+  const equipment = rows.item.get(itemId)?.equipment;
+  const shared = equipment?.slots.filter((slot) => slots.includes(slot)).length ?? 0;
+  return equipment?.usesAllSlots === true ? shared : Math.min(shared, 1);
 }
 
 function refs(counts: readonly CountedRef[]): { id: string; count: number }[] {
