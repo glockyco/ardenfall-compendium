@@ -6,10 +6,11 @@
   const { quote, href, title, site, date }: LorePost = $props();
 </script>
 
-<p class="quote spoken">"{typeset([{ text: quote }])[0]!.text}"</p>
+<blockquote class="spoken">"{typeset([{ text: quote }])[0]!.text}"</blockquote>
 <p class="from"><a {href}>{title}</a>, {site}, {date}</p>
 
 <style>
+  blockquote,
   p {
     max-width: var(--reading);
     margin: 0;

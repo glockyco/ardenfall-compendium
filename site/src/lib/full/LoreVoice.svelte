@@ -17,7 +17,7 @@
       <small><Pieces pieces={who} isRow /></small>
     </p>
     <!-- prettier-ignore -->
-    <p class="quote spoken">"{#each quote as { text, kind }, at (at)}{#if kind === "act"}<em>{text}</em>{:else if kind === "ours"}<span>{text}</span>{:else}{text}{/if}{/each}"</p>
+    <blockquote class="spoken">"{#each quote as { text, kind }, at (at)}{#if kind === "act"}<em>{text}</em>{:else if kind === "ours"}<span>{text}</span>{:else}{text}{/if}{/each}"</blockquote>
     {#each notes as pieces, at (at)}<p class="note"><Pieces {pieces} isRow /></p>{/each}
   </div>
 </li>
@@ -54,12 +54,12 @@
     color: var(--ink-soft);
     font: var(--font-small);
   }
-  .quote {
+  blockquote {
     margin-top: var(--space-2);
     font: var(--font-lead);
   }
   em,
-  .quote span {
+  blockquote span {
     color: var(--ink-soft);
   }
   .note {

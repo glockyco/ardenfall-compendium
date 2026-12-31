@@ -61,7 +61,13 @@
     scale: 1.1;
     transform-origin: 50% 100%;
   }
-  /* The longest word needs this room on a narrow phone. */
+  /* Beside something else, the longest word needs the room. */
+  @media (min-width: 62.01rem) {
+    .figure {
+      width: clamp(8rem, 14vw, 15rem);
+    }
+  }
+  /* The same on a narrow phone. */
   @media (max-width: 22.5rem) {
     .greeting {
       gap: var(--space-3);

@@ -41,6 +41,6 @@
 
 <style>
   .after {
-    padding-block: var(--space-3);
+    padding-top: var(--space-3);
   }
 </style>

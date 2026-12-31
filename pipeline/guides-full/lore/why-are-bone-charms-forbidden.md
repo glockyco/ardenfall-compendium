@@ -31,7 +31,7 @@ Carves in the [Yanaki Graveyard](/places/yanaki-graveyard) <!-- talk 53d20d33.14
 
 Tax collector of the [Tsubaki](/factions/tsubaki-otsoboro), asked whether bone charms are illegal <!-- talk 3c53ea74.7869 #1: make sure they understand their income is taxable under Tsubaki law -->
 
-> Technically, yes. But that law was passed by House Arakasha, and is not part of Tsubaki law. While the Empire decided to adopt it for all of Aruden [Ardenfall], we are only concerned with enforcing Tsubaki regulations here. [...] They could be selling drugs for all I care [...] <!-- talk 3c53ea74.7869 #28 --> <!-- during: quests/a-bone-to-pick -->
+> Technically, yes. But that law was passed by House Arakasha, and is not part of Tsubaki law. While the Empire decided to adopt it for all of Aruden [Ardenfall], we are only concerned with enforcing Tsubaki regulations here. <!-- talk 3c53ea74.7869 #28 --> <!-- during: quests/a-bone-to-pick -->
 
 ## Why does Officer Ajashi give you a bone charm?
 

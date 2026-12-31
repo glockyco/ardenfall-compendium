@@ -78,7 +78,7 @@
   }
   dl {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
     gap: var(--space-3) var(--space-5);
     margin: 0;
   }
@@ -107,15 +107,22 @@
     padding-block: var(--space-2);
     border-top: 1px solid var(--line);
   }
+  /* The spaces of a part begin and end at its own rows. */
+  li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  li:last-child {
+    padding-bottom: 0;
+  }
   li p {
     margin: 0;
-    color: var(--ink-soft);
   }
   li a {
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    min-height: 4rem;
+    min-height: 2.75rem;
     font: var(--font-name);
   }
   img {
@@ -125,13 +132,21 @@
     object-fit: contain;
   }
   @media (min-width: 62.01rem) {
-    .top,
-    .words {
+    .top {
       grid-template-columns: 5fr 7fr;
       align-items: start;
     }
+    /* The two columns of the page. The six words fill the wide one. */
     .words {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       align-items: center;
+    }
+    .words > :global(*) {
+      grid-row: 1;
+      grid-column: 8 / span 5;
+    }
+    .words > dl {
+      grid-column: 1 / span 7;
     }
     li {
       grid-template-columns: repeat(3, minmax(0, 1fr));
