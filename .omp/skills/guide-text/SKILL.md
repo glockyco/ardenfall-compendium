@@ -37,7 +37,13 @@ People in this game contradict each other on purpose. Before you state something
 
 ## Write about a place
 
-`places/<address>.md` says what a player sees at a place and no list on its page can say, such as a dome over ruins. The sentences stand behind the first one of the page. Most places need no such file.
+`places/<address>.md` tells somebody who stands before a place or reads its name what it is, how to get in or up, who or what is there and why a player goes there, in two to four sentences. They stand behind the sentence that says where the place is, so they don't repeat it. Names of pages become links as in a walkthrough.
+
+- Leave out what the lists and the map of the page show, and every sentence that would fit another place too. A place about which nothing is worth saying gets no file.
+- Name a quest that needs the place, but not how it can end.
+- Vary how the texts begin. A reader who opens several places notices a pattern at once.
+- Open the picture of the place before you describe how it looks, and compare the direction of a thing with the spots in the export.
+- What only the Demo or nobody has shown goes into `TASKS.md` with its spot and the question, so that the next session in the game answers it.
 
 ## Sort the words and the enchantments
 

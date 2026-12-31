@@ -206,6 +206,8 @@ class PlacePublisher {
         type === "Interior"
           ? wayInOf(ways.filter(({ to }) => to.address !== address))
           : world.openingOf(page),
+      // The written texts come in with the guides.
+      about: [],
       region: region === null ? null : world.region(region),
       centre,
       places,
