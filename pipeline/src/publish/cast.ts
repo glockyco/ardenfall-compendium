@@ -184,7 +184,7 @@ export class Cast {
     const moment = { relation: "after", clause, secret: null } as const;
     return momentCondition("later", moment, null, {
       ...UNNAMED,
-      short: `After you talk to ${them}`,
+      short: `After you talk to ${them} ${atPlace(name)}`,
     });
   }
 

@@ -5,7 +5,6 @@
   import Cards from "./Cards.svelte";
   import { watchFolds } from "./folds.svelte.ts";
   import Groups from "./Groups.svelte";
-  import { textOf } from "./links.ts";
   import LoreNotes from "./LoreNotes.svelte";
   import { tieMap } from "./maptie.svelte.ts";
   import Opening from "./Opening.svelte";
@@ -59,8 +58,8 @@
   description={described(
     [
       // The entrance of a cave stands there without the name of the cave.
-      ...(textOf(data.opening).includes(data.name) ? [] : [`${title} is a place in ${game}.`]),
-      textOf(data.opening),
+      ...(data.description.includes(data.name) ? [] : [`${title} is a place in ${game}.`]),
+      data.description,
     ].join(" "),
   )}
   path="/places/{data.address}"
@@ -112,7 +111,7 @@
 {/snippet}
 
 {#snippet opening()}
-  <Opening pieces={data.isListed ? [] : data.opening}>
+  <Opening pieces={data.opening}>
     {#each data.closed as pieces (pieces)}<p><Pieces {pieces} /></p>{/each}
     {#if data.faction}
       <p><a href={data.faction.href}>Your reputation in {data.faction.name}</a></p>
@@ -151,7 +150,7 @@
 
 <Page
   {parts}
-  above={(data.opening.length > 0 && !data.isListed) ||
+  above={data.opening.length > 0 ||
   data.closed.length > 0 ||
   data.lore.length > 0 ||
   data.faction ||

@@ -9,6 +9,7 @@ const NOTHING = {
   spell: null,
   quest: null,
   achievement: null,
+  faction: null,
   version: null,
 } as const;
 type Page = Omit<GuideLink, "text">;
@@ -27,6 +28,8 @@ export class Names {
   readonly #byName: ReadonlyMap<string, readonly Named[]>;
   /** Names without a link, which hold the name of something else, such as `Westford Millers`. */
   readonly #factions: readonly string[];
+  /** The groups by their names, and `Millers` for `Westford Millers` when no other one has that word. */
+  readonly #groups: readonly Named[];
 
   /** Only a text about achievements finds their names, because many are plain words, such as `Thief`. */
   constructor(
@@ -121,6 +124,23 @@ export class Names {
     this.#factions = factions.factions
       .map(({ name }) => name)
       .filter((name) => !this.#byName.has(name));
+    const shortOf = (name: string) => name.split(" ").slice(1).join(" ");
+    const shorts = Map.groupBy(factions.factions, ({ name }) => shortOf(name));
+    this.#groups = factions.factions.flatMap(({ name, address }) => {
+      const short = shortOf(name);
+      const names = short !== "" && shorts.get(short)!.length === 1 ? [name, short] : [name];
+      const page = { ...NOTHING, faction: { name, address } };
+      return names.map((one) => ({ name: one, path: `factions/${address}`, page, isKind: false }));
+    });
+  }
+
+  /** The groups whose opinion of a player a text tells of, such as `+30 reputation with Westford`. */
+  #standings(text: string) {
+    return this.#groups.flatMap(({ name, path, page }) =>
+      placesOf(name, text)
+        .filter(({ from }) => /\breputation\b[^.:]* with (?:the )?$/.test(text.slice(0, from)))
+        .map((spot) => ({ ...spot, path, page })),
+    );
   }
 
   /** Whether a page has this path, such as `people/old-ada`. */
@@ -139,8 +159,14 @@ export class Names {
       (a, b) => b.length - a.length,
     );
     return ({ text, mark }) => {
-      const taken = this.#factions.flatMap((name) => placesOf(name, text));
+      const standings = this.#standings(text);
+      const taken = [...standings, ...this.#factions.flatMap((name) => placesOf(name, text))];
       const links: { from: number; link: GuideLink }[] = [];
+      for (const { from, found, path, page } of standings) {
+        if (done.has(path)) continue;
+        done.add(path);
+        links.push({ from, link: { text: found, ...page } });
+      }
       for (const name of known) {
         const isKind = (this.#byName.get(name) ?? []).some((one) => one.isKind);
         const spots = placesOf(name, text, isKind).filter(

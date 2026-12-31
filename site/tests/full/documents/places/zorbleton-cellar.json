@@ -561,5 +561,24 @@
   "nothing": null,
   "address": "zorbleton-cellar",
   "name": "Zorbleton Cellar",
-  "opening": "The entrance is in Zorbleton. It is locked and opens with Gloamgate Key or a lockpick (Easy)."
+  "opening": "The entrance is in Zorbleton. It is locked and opens with Gloamgate Key or a lockpick (Easy).",
+  "about": [
+    {
+      "mark": null,
+      "text": "Old Wimble keeps his cheese down here.",
+      "links": [
+        {
+          "text": "Old Wimble",
+          "item": null,
+          "place": null,
+          "cast": { "kind": "person", "name": "Old Wimble", "address": "old-wimble" },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ]
 }

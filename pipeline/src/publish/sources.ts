@@ -1,3 +1,4 @@
+import { LOCK_LEVELS } from "./lock-levels.ts";
 import { since } from "./since.ts";
 import type {
   CountedRef,
@@ -16,7 +17,6 @@ import { CERTAIN, chanceOf, type Drawn } from "./chances.ts";
 import {
   behindDoors,
   containerName,
-  LOCK_LEVELS,
   lockConditions,
   momentCondition,
   offerConditions,

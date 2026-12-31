@@ -79,5 +79,6 @@
   "nothing": null,
   "address": "snorf-burrow",
   "name": "Snorf Burrow",
-  "opening": "The entrance is in Zorbleton Cellar."
+  "opening": "The entrance is in Zorbleton Cellar.",
+  "about": []
 }

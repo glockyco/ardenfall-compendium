@@ -10,7 +10,7 @@ import type {
   TakeCondition,
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
-import { wholeOf } from "../../../../pipeline/src/publish/chances.ts";
+import { holdersAt, partsOf, wholeOf } from "../../../../pipeline/src/publish/chances.ts";
 import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { whoseBody } from "../../../../pipeline/src/publish/nameless.ts";
 import { needWords } from "../../../../pipeline/src/publish/need-words.ts";
@@ -425,9 +425,27 @@ export function holdersOf(holders: readonly Source[]): string {
   const shown = [...boxes.slice(0, isLong ? KINDS : undefined), ...lying].map(called);
   return and(isLong ? [...shown, "more"] : shown);
 }
+/** What something depends on that isn't a thing to have, such as `during the quest "The Lamp"`. Null for all else. */
+function dependsOn(condition: Condition): string | null {
+  if (condition.kind === "reward") return condition.when === "choice" ? "depending on your choices" : null; // prettier-ignore
+  if (condition.kind === "needs") {
+    const { ask, until, short, quests, factions } = condition;
+    if (until !== null) return `until you complete the quest "${until}"`;
+    return ask === null && quests.length + factions.length > 0
+      ? `needs ${withinLine(short)}`
+      : null;
+  }
+  if (!isTimed(condition)) return null;
+  const { during, quests, short } = condition;
+  if (during !== null) return `during the quest "${during}"`;
+  const names = quests.map((name) => `"${name}"`);
+  if (names.length === 0) return withinLine(short);
+  // Either of several quests can be enough, or it can take all of them. The page of the item says which.
+  return names.length === 1 ? `needs the quest ${names[0]}` : `depends on the quests ${and(names)}`;
+}
 /** What it takes, in a few words. The page of the item says all of it. */
 function takesOf({ kind, conditions }: Source): string[] {
-  const needs = conditions.find((one) => one.kind === "needs");
+  const asks = conditions.flatMap((one) => (one.kind === "needs" && one.ask ? [needWords(one.ask)] : [])); // prettier-ignore
   const way = conditions.find((one) => one.kind === "way");
   const locks = conditions.filter((one) => one.kind === "locked");
   // The door comes first for whoever gets there.
@@ -440,12 +458,23 @@ function takesOf({ kind, conditions }: Source): string[] {
   const locked = lock && `${withinLine(lock.short)}${isBreakIn ? ` that ${/ doors/.test(lock.short) ? "are" : "is"} a crime to open` : ""}`; // prettier-ignore
   const given = conditions.find((condition) => condition.kind === "given");
   return [
-    needs?.ask ? needWords(needs.ask) : null,
+    ...asks,
+    ...conditions.map(dependsOn),
     hours,
     thing && others.length === 0 ? `with ${withArticle(thing.name)}` : null,
     given ? withinLine(given.short) : null,
     locked,
   ].flatMap((text) => text ?? []);
+}
+/** What the chance of a whole place depends on, such as `locks and the time of day`. Null when nothing differs. */
+function luckBy(first: Source, all: readonly Source[]): string | null {
+  const reasons = partsOf(holdersAt(first, all)).map(({ condition }) => {
+    if (condition.kind === "locked") return "locks";
+    if (condition.kind === "appears") return condition.hours === null ? "the day" : "the time of day"; // prettier-ignore
+    const [quest] = condition.quests;
+    return quest === undefined ? withinLine(condition.short) : `the quest "${quest}"`;
+  });
+  return reasons.length === 0 ? null : `depending on ${and([...new Set(reasons)].toSorted())}`;
 }
 /** What a player does to whoever has it: the words before the name. */
 export const doing = ({ kind, isInPockets, isInPocketsUnworn }: TakeCondition): string => {
@@ -457,14 +486,17 @@ function wayOf(first: Source, all: readonly Source[], start: (verb: string) => s
   const source = wholeOf(first, all);
   const { kind, from, place, chance, conditions } = source;
   const where =
-    isSomeone(source) && kind !== "reward"
-      ? `${from}${place ? ` ${atPlace(place.name)}` : ""}`
-      : (place?.name ?? giver(source));
+    kind === "reward" && from !== null
+      ? `Reward from "${from}"`
+      : isSomeone(source)
+        ? `${from}${place ? ` ${atPlace(place.name)}` : ""}`
+        : (place?.name ?? giver(source));
   // The chance is that of the whole place, and the page of the item names what to search there.
+  const by = luckBy(first, all);
   const luck =
     chance.kind === "certain"
       ? null
-      : `${valueOf(source).value} ${valueOf({ ...source, count: 1 }).unit}`;
+      : `${by === null || shareOf(source) < LEAST ? "" : "up to "}${valueOf(source).value} ${valueOf({ ...source, count: 1 }).unit}`;
   const taking = conditions.find(isTaking);
   const victim = `${taking?.who ?? (source.count > 1 && from !== null ? withArticle(from) : from)}${place ? ` ${atPlace(place.name)}` : ""}`;
   if (taking?.kind === "kill") {
@@ -472,13 +504,16 @@ function wayOf(first: Source, all: readonly Source[], start: (verb: string) => s
     const isSame = from !== null && all.every(({ from: other }) => other === from);
     const isHere = all.every((other) => placeKey(other) === placeKey(source));
     const others = isSame ? (isHere ? "" : " and elsewhere") : " and by others";
-    return [`${start(taking.isWorn ? "Worn by" : "Carried by")} ${victim}${others}`, luck]
-      .filter(Boolean)
-      .join(", ");
+    const holder = `${start(taking.isWorn ? "Worn by" : "Carried by")} ${victim}${others}`;
+    return [holder, luck, ...takesOf(source)].filter(Boolean).join(", ");
   }
   /** Whoever wants something for it makes no gift. */
   const isTrade = conditions.some((one) => one.kind === "needs" && one.ask?.form === "gives");
   const isStolen = !taking && isTheft({ conditions }) && place !== null;
+  const takes = takesOf(source);
+  // Where nothing else is known, the name of the quest says more than that it is for one.
+  if (kind === "gift" && from === null && place === null && takes.length > 0)
+    return start(capitalized(takes.join(", ")));
   return [
     isStolen
       ? `${start("Steal it")} ${atPlace(place.name)}`
@@ -491,7 +526,8 @@ function wayOf(first: Source, all: readonly Source[], start: (verb: string) => s
     kind === "shop" && source.price !== null ? getting(source) : null,
     kind === "shop" && chance.kind !== "certain" ? lower(stockOf(source)!) : null,
     kind === "shop" ? null : luck,
-    ...takesOf(source),
+    by,
+    ...takes,
   ]
     .filter(Boolean)
     .join(", ");

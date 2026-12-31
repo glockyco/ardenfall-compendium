@@ -117,7 +117,7 @@ export type Direction =
   | "concerns";
 
 /** `cast` leads to a person or a creature, and the link itself says to which. */
-export type Target = "item" | "place" | "cast" | "spell" | "quest" | "achievement";
+export type Target = "item" | "place" | "cast" | "spell" | "quest" | "faction" | "achievement";
 
 export type Shape =
   | { readonly text: TextRule }
@@ -430,6 +430,24 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
   onlyInFiles: value,
 };
 
+const guideText: ShapeOf<GuideText> = fields({
+  mark: written,
+  text: written,
+  links: list(
+    fields({
+      text: written,
+      item: itemLink("needs"),
+      place: placeLink("liesIn"),
+      cast: castLink("involves"),
+      spell: { link: "involves", to: "spell", fields: { name: ours, address: code } },
+      quest: { link: "dependsOn", to: "quest", fields: { name: text("quest"), address: code } },
+      achievement: { link: "leadsTo", to: "achievement", fields: { name: written, address: code } },
+      faction: { link: "concerns", to: "faction", fields: { name: text("term"), address: code } },
+      version: ours,
+    } as const),
+  ),
+} as const);
+
 export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
   kind: code,
   address: code,
@@ -438,6 +456,7 @@ export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
   type: term,
   isDungeon: value,
   opening: ours,
+  about: list(guideText),
   region: placeLink("liesIn"),
   centre: spot,
   places: list(placeLink("holds")),
@@ -867,22 +886,6 @@ const questFollow: ShapeOf<QuestFollow> = fields({
   when: ours,
 } as const);
 
-const guideText: ShapeOf<GuideText> = fields({
-  mark: written,
-  text: written,
-  links: list(
-    fields({
-      text: written,
-      item: itemLink("needs"),
-      place: placeLink("liesIn"),
-      cast: castLink("involves"),
-      spell: { link: "involves", to: "spell", fields: { name: ours, address: code } },
-      quest: { link: "dependsOn", to: "quest", fields: { name: text("quest"), address: code } },
-      achievement: { link: "leadsTo", to: "achievement", fields: { name: written, address: code } },
-      version: ours,
-    } as const),
-  ),
-} as const);
 const guideFact: ShapeOf<GuideFact> = fields({ label: written, value: guideText } as const);
 const guidePart: { readonly fields: FieldsOf<GuidePart> } = {
   fields: {

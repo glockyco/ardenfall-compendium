@@ -5,6 +5,7 @@ import type {
   AchievementsDocument,
   EnchantmentDocument,
   GuidePart,
+  GuideText,
   LoreDocument,
   QuestDocument,
   QuestGuide,
@@ -17,7 +18,7 @@ import type {
 import { checkAchievements, linksOf } from "./achievements.ts";
 import type { Published } from "../publish/site.ts";
 import { checkFactions, saidOf, withSaid } from "./factions.ts";
-import { checkPlaces, withSights } from "./places.ts";
+import { checkPlaces, withAbout } from "./places.ts";
 import { checkFacts, holds, plain } from "./facts.ts";
 import { checkLore } from "./lore.ts";
 import { checkEnchantments, checkWords, LIST } from "./lists.ts";
@@ -33,8 +34,8 @@ export interface CheckedGuides {
   readonly achievements: AchievementsDocument | null;
   /** What each faction is, by its address. */
   readonly factions: ReadonlyMap<string, readonly SaidFact[]>;
-  /** What a player sees at a place, by its address. */
-  readonly places: ReadonlyMap<string, string>;
+  /** What a player wants to know about a place, by its address. */
+  readonly places: ReadonlyMap<string, readonly GuideText[]>;
   /** Both in the order and the groups of their lists. */
   readonly words: readonly WordDocument[];
   readonly enchantments: readonly EnchantmentDocument[];
@@ -78,7 +79,7 @@ interface OtherTexts {
   readonly achievements?: Texts;
   /** Without one, the page of a faction doesn't say who they are. */
   readonly factions?: Texts;
-  /** Only places with something to see that their page can't list have one. */
+  /** Without one, the page of a place only says where it is and lists what is there. */
   readonly places?: Texts;
   /** Without a list, the words and the enchantments stand in no groups. */
   readonly words?: Texts;
@@ -159,8 +160,8 @@ export function checkTexts(
   const said = checkFactions(groups, site, sources);
   problems.push(...said.problems);
   byHand.push(...said.byHand);
-  for (const name of [...told.spoken, ...said.spoken]) spoken.add(name);
   const seen = checkPlaces(sights, site, sources);
+  for (const name of [...told.spoken, ...said.spoken, ...seen.spoken]) spoken.add(name);
   problems.push(...seen.problems);
   byHand.push(...seen.byHand);
   const lists = {
@@ -265,7 +266,7 @@ export function withGuides(
     enchantments,
     lore,
     factions: { ...site.factions, factions: withSaid(site.factions.factions, factions) },
-    places: { ...site.places, documents: withSights(site.places.documents, places) },
+    places: { ...site.places, documents: withAbout(site.places.documents, places) },
     quests: { ...site.quests, documents },
   };
 }

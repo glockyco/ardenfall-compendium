@@ -529,6 +529,8 @@ export interface PlaceDocument {
   readonly isDungeon: boolean;
   /** The first sentence of the page: where it is, by its region and the nearest town. */
   readonly opening: string | null;
+  /** What it is and how to get in or up, as someone wrote it. Empty when nobody has written about it. */
+  readonly about: readonly GuideText[];
   readonly region: PlaceLink | null;
   /** Where the map of the game marks it, or its middle. Null for an interior and for some regions. */
   readonly centre: Spot | null;
@@ -1307,6 +1309,8 @@ export interface GuideLink {
   readonly spell: SpellLink | null;
   readonly quest: QuestLink | null;
   readonly achievement: AchievementLink | null;
+  /** The group whose opinion of a player the text tells of. A village can have the name of one. */
+  readonly faction: FactionLink | null;
   /** The version of the item that the text names, by its label, such as `Supreme`. */
   readonly version: string | null;
 }
@@ -1385,6 +1389,10 @@ export interface QuestGuide {
   readonly problems: readonly GuidePart[];
 }
 
+export interface FactionLink {
+  readonly name: string;
+  readonly address: string;
+}
 export interface AchievementLink {
   readonly name: string;
   readonly address: string;
