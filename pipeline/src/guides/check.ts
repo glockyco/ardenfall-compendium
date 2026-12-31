@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type {
   AchievementsDocument,
   EnchantmentDocument,
+  LoreDocument,
   QuestDocument,
   QuestGuide,
   QuestOption,
@@ -17,6 +18,7 @@ import type { Published } from "../publish/site.ts";
 import { checkFactions, saidOf, withSaid } from "./factions.ts";
 import { checkPlaces, withSights } from "./places.ts";
 import { checkFacts, holds, plain } from "./facts.ts";
+import { checkLore } from "./lore.ts";
 import { checkEnchantments, checkWords, LIST } from "./lists.ts";
 import { Names } from "./names.ts";
 import { factsOf, type Guide, GuideError, type GuideItem, parseGuide } from "./parse.ts";
@@ -35,6 +37,8 @@ export interface CheckedGuides {
   /** Both in the order and the groups of their lists. */
   readonly words: readonly WordDocument[];
   readonly enchantments: readonly EnchantmentDocument[];
+  /** The questions about the world. Null without a text. */
+  readonly lore: LoreDocument | null;
   /** What the export says differently, each with its file and line. */
   readonly problems: readonly string[];
   /** What only a person can look up again after an update. */
@@ -55,6 +59,7 @@ export async function checkGuides(folder: string, site: Published): Promise<Chec
     places: await others("places"),
     words: await others("words"),
     enchantments: await others("enchantments"),
+    lore: await others("lore"),
   });
 }
 
@@ -77,12 +82,14 @@ interface OtherTexts {
   /** Without a list, the words and the enchantments stand in no groups. */
   readonly words?: Texts;
   readonly enchantments?: Texts;
+  /** Without them, the site has no pages about the lore. */
+  readonly lore?: Texts;
 }
 
 export function checkTexts(
   texts: Texts,
   site: Published,
-  { achievements: awards = {}, factions: groups = {}, places: sights = {}, words = {}, enchantments = {} }: OtherTexts = {}, // prettier-ignore
+  { achievements: awards = {}, factions: groups = {}, places: sights = {}, words = {}, enchantments = {}, lore: asked = {} }: OtherTexts = {}, // prettier-ignore
 ): CheckedGuides {
   const guides = new Map<string, QuestGuide>();
   const problems: string[] = [];
@@ -160,6 +167,9 @@ export function checkTexts(
     problems.push(...own);
     byHand.push(...hand);
   }
+  const lore = checkLore(asked, site, sources);
+  problems.push(...lore.problems);
+  byHand.push(...lore.byHand);
   return {
     guides,
     achievements: told.document,
@@ -167,6 +177,7 @@ export function checkTexts(
     places: seen.places,
     words: lists.words.documents,
     enchantments: lists.enchantments.documents,
+    lore: lore.lore,
     problems,
     byHand,
     spoken,
@@ -253,7 +264,8 @@ export function withGuides(
     places,
     words,
     enchantments,
-  }: Pick<CheckedGuides, "guides" | "achievements" | "factions" | "places" | "words" | "enchantments">, // prettier-ignore
+    lore,
+  }: Pick<CheckedGuides, "guides" | "achievements" | "factions" | "places" | "words" | "enchantments" | "lore">, // prettier-ignore
 ): Published {
   const documents = site.quests.documents.map((quest) => {
     const guide = guides.get(quest.address) ?? null;
@@ -265,6 +277,7 @@ export function withGuides(
     achievements,
     words,
     enchantments,
+    lore,
     factions: { ...site.factions, factions: withSaid(site.factions.factions, factions) },
     places: { ...site.places, documents: withSights(site.places.documents, places) },
     quests: { ...site.quests, documents },

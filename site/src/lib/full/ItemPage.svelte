@@ -21,9 +21,11 @@
   import { aboutOf, type Fact, NEEDS, scalesOf, skillTable } from "./facts.ts";
   import { enchantmentsPath, enchantmentUrl } from "./enchantments.ts";
   import Facts from "./Facts.svelte";
+  import type { LoreLink } from "./lore.ts";
   import { kindOf, listUrl } from "./kinds.ts";
   import { linked } from "./links.ts";
   import { ruleUrl } from "./statlinks.ts";
+  import LoreNote from "./LoreNote.svelte";
   import ListRow from "./ListRow.svelte";
   import { slug } from "./marks.ts";
   import More from "./More.svelte";
@@ -257,7 +259,9 @@
   {#if uses.rows.length + uses.texts.length > 0}
     <Part id="uses" title="Used for">
       <SourceList sources={{ ...NONE, rows: uses.rows, rest: uses.rest }} />
-      {#each uses.texts as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
+      {#each uses.texts as pieces, at (at)}
+        <p><Pieces {pieces} /></p>
+      {/each}
     </Part>
   {/if}
 {/snippet}
@@ -314,9 +318,11 @@
         <Pieces pieces={linked(text, data.called)} />
       </p>
     {/each}
-    {#if later}<p class="later">
+    {#if later}
+      <p class="later">
         <Pieces pieces={[{ text: `${later.whom}: ${later.text}` }]} />
-      </p>{/if}
+      </p>
+    {/if}
     {#if enchantments.length > 0}
       <p class="later">
         {#if enchantments.length <= FEW_ENCHANTMENTS}
@@ -327,19 +333,24 @@
               { text: one.name, href: one.href },
             ])}
           />
-        {:else}<a href={enchantmentsPath}>All enchantments</a>{/if}
+        {:else}
+          <a href={enchantmentsPath}>All enchantments</a>
+        {/if}
       </p>
     {/if}
-    {#if item.fighting}<p><Pieces pieces={item.fighting} /></p>{/if}
-    {#if item.reach}<p><Pieces pieces={item.reach} /></p>{/if}
+    {#if item.fighting}
+      <p><Pieces pieces={item.fighting} /></p>
+    {/if}
+    {#if item.reach}
+      <p><Pieces pieces={item.reach} /></p>
+    {/if}
     {#if uses.note}<p>{uses.note}</p>{/if}
     {#if properties.length > 0}
-      <p>
-        {properties.length === 1 ? "Property" : "Properties"}: <b>{and(properties)}</b>
-      </p>
+      <p>{properties.length === 1 ? "Property" : "Properties"}: <b>{and(properties)}</b></p>
     {/if}
     {#each item.versions as { raises }, at (at)}
-      {#if raises}<p>
+      {#if raises}
+        <p>
           <Pieces
             pieces={[
               {
@@ -347,7 +358,8 @@
               },
             ]}
           />
-        </p>{/if}
+        </p>
+      {/if}
     {/each}
     {#if about.description}<p class="description">{about.description}</p>{/if}
   </div>
@@ -373,8 +385,14 @@
   {@render brewed()}
 </Ways>
 
-{#snippet read(pages: readonly string[])}
-  {#each pages.flatMap(paragraphsOf) as text, at (at)}<p>{text}</p>{/each}
+{#snippet read(pages: readonly string[], first: number, lore: Record<string, LoreLink>)}
+  {#each pages as page, at (at)}
+    {#each paragraphsOf(page) as text, line (line)}
+      {@const link = lore[`${first + at}-${line}`]}
+      <p>{text}</p>
+      {#if link}<LoreNote {...link} />{/if}
+    {/each}
+  {/each}
 {/snippet}
 {#snippet texts()}
   {#each item.versions as { book }, at (at)}
@@ -390,10 +408,10 @@
               loading="lazy"
             />
           {/if}
-          {@render read(pages.slice(0, open))}
+          {@render read(pages.slice(0, open), 0, data.lore[at]!)}
           {#if pages.length > open}
             <More title="{pages.length - open} more {pages.length - open === 1 ? 'page' : 'pages'}">
-              {@render read(pages.slice(open))}
+              {@render read(pages.slice(open), open, data.lore[at]!)}
             </More>
           {/if}
         </blockquote>

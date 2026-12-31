@@ -390,6 +390,12 @@
       minmax(min(max(20rem, (100% - 0.75rem) / 3), 100%), 1fr)
     );
   }
+  /* Three with nothing but a name stay in one row, where two columns would leave the last one alone. */
+  @container (min-width: 40.4rem) and (max-width: 60.74rem) {
+    .large:has(> .scene:nth-child(3n):last-child):not(:has(.emblem)) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
   @media (min-width: 40.01rem) {
     .large > .scene:only-child {
       width: calc((100% - 0.375rem) / 2);
@@ -403,7 +409,8 @@
     margin: 0 0 var(--space-3) var(--space-3);
     object-fit: contain;
   }
-  .large > .scene {
+  /* Without an emblem the text has the whole width, or a short line would make the name small. */
+  .large > .scene:has(.emblem) {
     grid-template-columns: auto minmax(0, 1fr);
   }
   /* No position, because the link has to span the photo and not the text. */

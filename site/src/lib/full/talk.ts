@@ -1,5 +1,7 @@
 import type { TalkAsk } from "../../../../pipeline/src/publish/document.ts";
 import type { Piece } from "./links.ts";
+import type { LoreLink } from "./lore.ts";
+import { slug } from "./marks.ts";
 
 /** Words, or what someone does while they speak. */
 export interface TalkSaid {
@@ -30,6 +32,8 @@ export interface TalkQuestion {
   /** What it does to a reputation. */
   gains: readonly string[];
   beats: readonly TalkBeat[];
+  /** The question of the lore that it answers. */
+  lore?: LoreLink;
 }
 export interface TalkView {
   /** Who of several people says it. */
@@ -47,3 +51,7 @@ export interface TalkView {
   /** Whether all of it can stand open. */
   isShort: boolean;
 }
+
+/** The part of a page that holds the answer to a question, by the number of the conversation. */
+export const askId = (talk: number, ask: string) =>
+  `ask-${talk === 0 ? "" : `${talk + 1}-`}${slug(ask).slice(0, 60)}`;

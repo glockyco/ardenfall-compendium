@@ -40,6 +40,20 @@ function pagesOnly(options: Parameters<typeof adapter>[0]) {
   };
 }
 
+/**
+ * Keeps only one side of `{#if isIndexed} ... {:else} ... {/if}` before Svelte sees the page. Svelte marks every condition
+ * in the finished page, so a sentence for the preview would change the public pages too.
+ */
+const oneAudience = {
+  name: "one audience",
+  markup: ({ content }: { content: string }) => ({
+    code: content.replace(
+      /\{#if isIndexed\}((?:(?!\{[#/]if)[^])*)\{:else\}((?:(?!\{[#/]if)[^])*)\{\/if\}/g,
+      (_, open: string, closed: string) => (release.audience === "public" ? open : closed),
+    ),
+  }),
+};
+
 export default defineConfig({
   // An icon that stands twice on a page is cheaper as one file than as text in the page.
   build: {
@@ -66,6 +80,7 @@ export default defineConfig({
   server: { fs: { allow: [join(import.meta.dirname, "demo")] } },
   plugins: [
     sveltekit({
+      preprocess: oneAudience,
       // Every page is a file. An address without one gets the prerendered 404.html, which
       // `not_found_handling` in wrangler.toml serves with status 404.
       // A site without the page about the rules leaves its route out, which isn't `strict`.

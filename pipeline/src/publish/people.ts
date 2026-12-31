@@ -347,10 +347,19 @@ class CastPublisher {
         const known = found.get(page.version);
         const amount = known?.item.amount ?? { from: least, to: max };
         const chances = [...(known?.chances ?? []), chance];
+        const whole = chanceOf([{ chance: Math.min(...chances), drawn: null }]);
+        const to = chanceOf([{ chance: Math.max(...chances), drawn: null }]);
         const item: CastItem = {
           ...identity(page.document, page.version),
           amount: { from: Math.min(amount.from, least), to: Math.max(amount.to, max) },
-          chance: chanceOf([{ chance: Math.max(...chances), drawn: null }]),
+          chance:
+            whole.kind === "certain"
+              ? whole
+              : {
+                  kind: "chance",
+                  each: { from: whole.any, to: to.kind === "certain" ? 1 : to.any },
+                  any: to.kind === "certain" ? 1 : to.any,
+                },
           price: null,
           conditions: [],
         };

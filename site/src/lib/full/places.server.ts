@@ -680,8 +680,7 @@ function around({ address, type, centre: middle, places: within, ways }: PlaceDo
 const BESIDE = 700;
 /** The height of a card beside the map. */
 const CARD = 260;
-/** About how high the sentence and a list are in the column beside the map. */
-const heightOf = (sentence: string) => 34 * Math.ceil(sentence.length / 36);
+/** About how high a list is in the column beside the map. */
 const heightOfList = ({ rows }: List) =>
   rows.reduce((sum, { lines, look }) => sum + (look ? 62 : lines.length > 0 ? 51 : 30), 52);
 
@@ -751,7 +750,7 @@ export function contentOf(place: PlaceDocument): {
   /** The map of the world shows them too, and that of an interior shows none. */
   const near = /^(?:Region|Interior)$/.test(place.type ?? "") ? [] : around(place); // prettier-ignore
 
-  let room = BESIDE - heightOf(place.opening ?? place.access ?? "");
+  let room = BESIDE;
   const fits = all.findIndex((each) => (room -= heightOfList(each)) < 0);
   const lists = fits < 0 ? all : all.slice(0, fits);
 

@@ -105,14 +105,28 @@ export const plainNeed = (text: string, people: readonly string[]): NeedConditio
 /** A sentence as it goes on after a word. Every one of them starts with a plain word, never with a name. */
 const lowered = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
-/** A way behind "or": `or once you have lit the lamp` after another time, and `or works once` it is lit after a thing. */
-const orOf = (text: string, first: string) =>
+const LATER = /^(?:only|available) (?=once|after|during)/;
+
+/** A way behind "or", such as `or once you have lit the lamp` after another time. */
+const orOf = (text: string) =>
   lowered(text)
-    .replace(
-      /^(?:only|available) (?=once|after|during)/,
-      /^(?:Only|Available) /.test(first) ? "" : "works ",
-    )
+    .replace(LATER, "")
     .replace(/^only /, "");
+
+/**
+ * Ways of which one is enough. A time behind a demand gets a sentence of its own, such as `Needs Strength 9. You don't
+ * need that once you kill the Giant Creature.` It fits a gate as well as a person who gives something.
+ */
+function either(texts: readonly string[]): string {
+  const isDemand = texts[0]?.startsWith("Needs ") === true;
+  const isLater = (text: string, at: number) => isDemand && at > 0 && LATER.test(lowered(text));
+  const joined = (some: readonly string[]) => some.map((text, at) => (at === 0 ? text : orOf(text)).replace(/\.$/, "")).join(", or "); // prettier-ignore
+  const later = texts.filter(isLater);
+  const now = `${joined(texts.filter((text, at) => !isLater(text, at)))}.`;
+  return later.length === 0
+    ? now
+    : `${now} You don't need that ${joined([orOf(later[0]!), ...later.slice(1)])}.`;
+}
 
 /** Several sets of demands, one of which is enough, such as `Needs Speech 40 or Strength 12.` */
 export function eitherOf(ways: readonly (readonly Condition[])[]): NeedCondition {
@@ -138,9 +152,7 @@ export function eitherOf(ways: readonly (readonly Condition[])[]): NeedCondition
   const shorts = unique(ways.map(shortOf), (each) => each);
   return {
     kind: "needs",
-    text: isPlain
-      ? `Needs ${listed(words, "or")}.`
-      : `${texts.map((each, at) => (at === 0 ? each : orOf(each, texts[0]!)).replace(/\.$/, "")).join(", or ")}.`,
+    text: isPlain ? `Needs ${listed(words, "or")}.` : either(texts),
     short: shorts.join(" or "),
     items: all.flatMap(({ items }) => items),
     factions: all.flatMap(({ factions }) => factions),

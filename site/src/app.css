@@ -227,6 +227,12 @@ figure {
   padding: 0;
 }
 
+/* What someone says fills its lines, because evening out the last ones leaves half of them empty in a narrow column.
+   `typeset` keeps a single word out of the last line instead. */
+.spoken {
+  text-wrap: wrap;
+}
+
 ul,
 ol {
   list-style: none;

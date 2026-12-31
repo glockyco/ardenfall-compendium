@@ -1,6 +1,7 @@
 import type {
   Action,
   Check,
+  Dialogue,
   Lock,
   Node,
   Participant,
@@ -81,6 +82,22 @@ export class GuideSources {
     }
   }
 
+  /** Who says the nodes of a conversation, by name. Others can join in, and the node names them. */
+  speakersOf(where: string): string[] {
+    const [, digits = "", numbers = ""] = /^talk (\S+)((?: #\d+)+)$/.exec(where) ?? [];
+    const { graph } = this.#dialogue(digits, where);
+    const story = this.site.items.context.stories.find((one) => one.graph === graph);
+    const holders = (story?.speakers ?? []).flatMap(({ name }) => name?.trim() ?? []);
+    const nodes = graph.nodes.filter(({ id }) => numbers.split(" ").includes(`#${id}`));
+    const said = nodes.flatMap(
+      ({ speakers }) =>
+      speakers.length === 0
+        ? holders
+        : speakers.flatMap((one) => (one.role === "speaker" ? holders : (this.#who(one)?.split(", ") ?? []))), // prettier-ignore
+    );
+    return [...new Set(said)];
+  }
+
   #quest(name: string): Quest {
     const found = this.#loaded.snapshot.quests.filter((one) => !one.disabled && one.name === name);
     return only(found, `quest "${name}"`);
@@ -88,6 +105,16 @@ export class GuideSources {
 
   #talk(rest: string): string[] {
     const [, digits = "", number] = /^([\w.]+) #(\d+)$/.exec(rest) ?? [];
+    const { id, graph } = this.#dialogue(digits, `conversation ${rest}`);
+    const story = this.site.items.context.stories.find((one) => one.graph === graph);
+    const { holders } = this.site.items.context.world.chain;
+    // Nobody holds the text of a sign or of a jellyfish.
+    if (story === undefined && holders.get(id)?.some(({ figure }) => figure !== null))
+      throw new Error(`nobody whom a player can meet holds talk ${rest}`);
+    return this.#nodeLines(graph.nodes, number, story?.speakers?.[0]?.level ?? 1, null);
+  }
+
+  #dialogue(digits: string, what: string): Dialogue {
     const [first = "", second] = digits.split(".");
     const begins = (part: number, letters: string) => (id: string) =>
       id.split(".")[part]?.replace("-", "").startsWith(letters);
@@ -97,13 +124,7 @@ export class GuideSources {
     const found = own.length > 0 ? own : where(begins(0, first), begins(1, second ?? ""));
     if (found.length > 1)
       throw new Error(`these begin with ${digits}: ${found.map(({ id }) => id).join(", ")}`);
-    const { id, graph } = only(digits === "" ? [] : found, `conversation ${rest}`);
-    const story = this.site.items.context.stories.find((one) => one.graph === graph);
-    const { holders } = this.site.items.context.world.chain;
-    // Nobody holds the text of a sign or of a jellyfish.
-    if (story === undefined && holders.get(id)?.some(({ figure }) => figure !== null))
-      throw new Error(`nobody whom a player can meet holds talk ${rest}`);
-    return this.#nodeLines(graph.nodes, number, story?.speakers?.[0]?.level ?? 1, null);
+    return only(digits === "" ? [] : found, what);
   }
 
   #rule(rest: string, questName: string): string[] {

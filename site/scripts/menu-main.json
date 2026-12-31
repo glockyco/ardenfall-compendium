@@ -11,7 +11,10 @@
   "factions": {
     "scene": { "from": "people/officer-ajashi/scene", "part": [0.12, 0.13, 0.56, 0.62] }
   },
-  "words": { "scene": { "from": "people/monk-koi/scene", "part": [0.1, 0, 0.8, 0.8] } },
+  "lore": {
+    "scene": { "from": "people/pilgrim/scene", "part": [0.135, 0, 0.75, 0.63], "light": 1.35 }
+  },
+  "words": { "scene": { "from": "people/monk-koi/scene", "part": [0.04, 0, 0.8, 0.8] } },
   "character": {
     "scene": { "from": "people/sazziad-guard/scene", "part": [0.15, 0.25, 0.46, 0.5] }
   },

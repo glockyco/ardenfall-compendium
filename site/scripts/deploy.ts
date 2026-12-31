@@ -6,9 +6,9 @@
 //
 // The build compares itself with the documents in `demo`. The documents of the beta show here that nothing
 // from the beta is in it.
-import { readdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { origin } from "../src/lib/site.ts";
+import { addressOf, filesOf, missing, problemsOf } from "./files.ts";
 import { releaseOf } from "./release.ts";
 
 const flags = Bun.argv.slice(2);
@@ -33,15 +33,12 @@ const botCheck = /<script>(?:(?!<\/script>).)*cdn-cgi\/challenge-platform.*?<\/s
 
 /** What is wrong with one file of the live site. Empty when it is the file of the build. */
 async function differs(file: string): Promise<string> {
-  const missing = file === "/404.html";
-  const path = missing
-    ? "/an-address-without-a-page"
-    : file.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+  const path = addressOf(file);
   const response = await fetch(origin + path, {
     redirect: "manual",
     headers: { "Cache-Control": "no-cache" },
   });
-  const expected = missing ? 404 : 200;
+  const expected = path === missing ? 404 : 200;
   if (response.status !== expected) return `${path} answers ${response.status}`;
   const built = await Bun.file(build + file).bytes();
   // Cloudflare adds its bot check to every page. The rest has to be the build.
@@ -52,22 +49,7 @@ async function differs(file: string): Promise<string> {
 }
 
 /** What the live site gets wrong compared with the build. */
-async function differences(): Promise<string[]> {
-  const files = (await readdir(build, { recursive: true, withFileTypes: true }))
-    .filter((entry) => entry.isFile() && entry.name !== "_headers")
-    .map((entry) => join(entry.parentPath, entry.name).slice(build.length));
-  const wrong: string[] = [];
-  // A few at a time, because the site has more files than one computer can ask for at once.
-  const waiting = [...files];
-  const ask = async () => {
-    for (let file = waiting.pop(); file; file = waiting.pop())
-      wrong.push(
-        await differs(file).catch((error: unknown) => `${file} can't be read: ${String(error)}`),
-      );
-  };
-  await Promise.all(Array.from({ length: 24 }, ask));
-  return wrong.filter(Boolean);
-}
+const differences = async () => problemsOf(await filesOf(build), differs);
 
 /** Why a commit may not go live, or an empty text. */
 async function problemOf(commit: string): Promise<string> {
