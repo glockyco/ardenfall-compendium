@@ -57,7 +57,7 @@ test("the page tells no ending until a reader asks for it", async ({ page }) => 
 test("an ending can be chosen, stays in the address and can be taken back", async ({ page }) => {
   await openTold(page, path);
   const all = page.getByRole("button", { name: "All endings" });
-  await expect(page.getByText("Choose an ending")).toBeVisible();
+  await expect(page.getByText("Select an ending")).toBeVisible();
   await expect(all).toHaveCount(0);
 
   await row(page, ending.name).press("Enter");
@@ -96,7 +96,7 @@ test.describe("without scripts", () => {
     ];
     for (const name of guide.steps.flatMap(names))
       await expect(page.locator(".track").getByText(name).first()).toBeVisible();
-    await expect(page.getByText("Choose an ending")).toHaveCount(0);
+    await expect(page.getByText("Select an ending")).toHaveCount(0);
   });
 });
 

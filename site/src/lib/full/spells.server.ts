@@ -118,7 +118,8 @@ function growthIn(spell: SpellDocument): string | null {
   const levelsOf = ({ summons }: Casting) => new Set(summons!.forms.map(({ level }) => level));
   const fixed = summoning.filter((casting) => levelsOf(casting).size === 1);
   const name = summoning[0]!.summons!.page?.name ?? "creature";
-  if (fixed.length === summoning.length) return `The ${name} has the same level at every skill.`;
+  if (fixed.length === summoning.length)
+    return `The level of the ${name} doesn't depend on your skill.`;
   const but = fixed.length > 0 ? `, except with the ${and(fixed.map(({ item }) => item.name))}` : ""; // prettier-ignore
   return `The level of the ${name} rises with your skill${but}.`;
 }

@@ -79,7 +79,7 @@ A lot of the game is behind things that you click, open or walk into. Our export
 
 Ask for permission before starting the game, and tell the coordinator before and after.
 
-- [x] Find out why the sky is white by day in the full game but never in the Demo. Our tool shows what a player sees, so the white sky belongs to the game. Less haze and more light in dark places are fine, because they help readers to see.
+- [x] Find out why the sky is white by day in the full game but never in the Demo. The game itself looks like this, so no picture has to be taken again for its sky. Less haze and more light in dark places are fine, because they help readers to see.
 - [ ] Take 13 pictures of places again, because they hide or cut off what they should show. `game-pictures` says how to choose a view.
 - [x] Find out what the objects "Akaga Fog" and "Tornado" are. Both are switched off when a game starts and draw nothing, so the maps go on hiding them.
 - [ ] Follow the walkthroughs of all 25 quests, including every ending. So far, nobody has checked them by playing the full game.
@@ -93,7 +93,8 @@ Ask for permission before starting the game, and tell the coordinator before and
 ## 6. Show the site to the developers
 
 - [ ] Put the full site online at its own address with a password. Its link for reporting mistakes must not lead to the public list.
-- [ ] Ask for permission, then send Josh the address. Ask him whether the full site may go public before 25 January, and what he thinks of the hidden endings on quest pages.
+- [ ] Ask for permission, then send Josh the address. Ask him whether we may post about the site, when it may replace the site of the Demo, and what he thinks of the hidden endings on quest pages. Some communities like to wait a while after a release before a wiki shows everything.
+- [ ] After his answer, post a short update without spoilers for players, with the new landing page and strong pictures.
 - [ ] Fix what the developers find.
 
 ## 7. Add lore, a gallery and a guessing game

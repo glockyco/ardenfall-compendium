@@ -56,7 +56,7 @@
   title={titled(data.name)}
   description={[
     textOf(data.opening) || `${data.name} is a region in ${game}.`,
-    `You can go to ${someOf(data.tiles.map(({ name }) => placeInText(name)))}${data.tiles.length > 4 ? " places" : ""}.`,
+    `Places there: ${someOf(data.tiles.map(({ name }) => placeInText(name)))}.`,
   ].join(" ")}
   path="/places/{data.address}"
 />

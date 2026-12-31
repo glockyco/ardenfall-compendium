@@ -331,7 +331,7 @@ export function armorOf({ rules }: LoadedSnapshot, forms: readonly Form[]): stri
     ],
     "or",
   );
-  return `Its armor blocks half of ${hits}${varies ? ", depending on its level," : ""} and a smaller share of stronger hits.`;
+  return `Its armor blocks half of ${hits}${varies ? ", depending on its level" : ""}. It blocks a smaller share of stronger hits.`;
 }
 
 function attackRows(
