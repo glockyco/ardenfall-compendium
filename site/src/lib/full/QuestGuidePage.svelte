@@ -23,8 +23,9 @@
   import SpotMap from "./SpotMap.svelte";
   import Table from "./Table.svelte";
   import Tick from "./Tick.svelte";
-  import Title from "./Title.svelte";
+  import Title, { isLongName } from "./Title.svelte";
   import { holds, idOfLabel, isOpenable, isTable, marksOf, untold } from "./track.ts";
+  import { upper } from "./words.ts";
 
   type Data = ReturnType<typeof questAt> & {
     names: { name: string; x: number; y: number }[];
@@ -73,10 +74,21 @@
     };
   }
 
-  /** What the quest gives in every ending stands with the facts, because the text about the endings is closed. */
-  const reward = $derived(
+  const GIVES = "You get ";
+  /** The sentence about the reward, where a quest has one ending. */
+  const paid = $derived(
     endings.length === 0
-      ? []
+      ? guide.shared.find(([first]) => first?.text.startsWith(GIVES))
+      : undefined,
+  );
+  const notes = $derived(guide.shared.filter((pieces) => pieces !== paid));
+  /** What the quest gives in every ending stands with the facts, also where the text about the endings is closed. */
+  const reward = $derived<Piece[]>(
+    paid
+      ? paid.map(({ text, ...rest }, at) => {
+          const own = at === 0 ? upper(text.slice(GIVES.length)) : text;
+          return { ...rest, text: at === paid.length - 1 ? own.replace(/\.$/, "") : own };
+        })
       : data.pay.flatMap(({ name, href }, at) => [
           ...(at > 0 ? [{ text: ", " }] : []),
           { text: name, ...(href ? { href } : {}) },
@@ -212,14 +224,14 @@
           onPick={pick}
         />
       </div>
-      {@render notes()}
+      {@render told()}
     </Part>
-  {:else}
-    <div>{@render notes()}</div>
+  {:else if notes.length > 0 || guide.when.length > 0 || data.awards}
+    <div>{@render told()}</div>
   {/if}
 {/snippet}
-{#snippet notes()}
-  {#each guide.shared as pieces, at (at)}
+{#snippet told()}
+  {#each notes as pieces, at (at)}
     <p class:secret={endings.length > 0}><Pieces {pieces} /></p>
   {/each}
   {#if guide.when.length > 0}
@@ -253,8 +265,8 @@
 {/snippet}
 
 <div class="quest" class:untold={!isTold} class:waiting={!ready}>
-  <Scene picture={data.scene} position="50% {50 + 100 * (data.scene?.sky ?? 0)}%">
-    <div class="named">
+  <Scene picture={data.scene} isLow position="50% {50 + 100 * (data.scene?.sky ?? 0)}%">
+    <div class="named" class:long={isLongName(data.name)}>
       <div><Title name={data.name} {kind} /></div>
       <div class="done"><Tick quest={data.address} name={data.name} isNamed /></div>
     </div>
@@ -327,6 +339,12 @@
   }
   .done {
     flex: none;
+  }
+  /* On a phone the tick would take a line's room from a long name. */
+  @media (max-width: 40rem) {
+    .long > :global(:first-child) {
+      flex-basis: 100%;
+    }
   }
   .closed {
     display: flex;

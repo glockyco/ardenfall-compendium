@@ -45,12 +45,20 @@ export function firstScene(spots: readonly Placed[]): string | undefined {
   return all.size === 1 ? [...all][0] : undefined;
 }
 
+/** `To Westford`, or `Exit north of Westford`. A single exit is found without that, and its name would cover a small cave. */
+const exitTo = (spot: string, isOnly: boolean) =>
+  /^[a-z]/.test(spot) && !spot.startsWith("the ")
+    ? isOnly
+      ? "Exit"
+      : `Exit ${spot}`
+    : `To ${spot}`;
+
 /** The interior as the map draws it. */
 export const drawnOf = ({ area, shapes, ways }: InsideMap): Inside => ({
   area,
   shapes,
   names: ways.map(({ name, x, z }) => ({
-    name: `To ${spotName(name).replace(/^on /, "")}`,
+    name: exitTo(spotName(name).replace(/^on /, ""), ways.length === 1),
     x,
     y: z,
     isMain: true,

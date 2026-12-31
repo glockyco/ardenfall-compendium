@@ -183,19 +183,21 @@ test("a filter for one way to get things shows that way in each row", async ({ p
   await expect(row).toContainText(seller);
 });
 
-test("a phone unfolds the filters and shows the number that the list is sorted by", async ({
+test("a phone sorts a list above its rows and says there which number they show", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/items/kinds/weapons");
-  await expect(page.getByLabel("Sort by")).toBeHidden();
-  await page.getByRole("button", { name: "Filter and sort" }).press("Enter");
+  await expect(page.getByRole("columnheader", { name: "Damage", exact: true })).toBeInViewport();
   await page.getByLabel("Sort by").selectOption("Weight, lowest first");
   const [lightest] = weapons.toSorted((a, b) => a.weight - b.weight);
   await expect(rows(page).first()).toHaveText(lightest!.name);
   const row = page.getByRole("row", { name: lightest!.name });
-  await expect(row.getByText("Weight")).toBeVisible();
-  await expect(row.getByText("Damage")).toBeHidden();
+  await expect(row.getByText(`${lightest!.weight}`, { exact: true })).toBeVisible();
+  // The rows show bare numbers, so far down the list too the head has to say what they are.
+  await rows(page).last().scrollIntoViewIfNeeded();
+  await expect(page.getByRole("columnheader", { name: "Weight", exact: true })).toBeInViewport();
+  await expect(page.getByRole("columnheader", { name: "Damage", exact: true })).toBeHidden();
 });
 
 const search = (page: Page) => page.getByRole("dialog", { name: "Search" });

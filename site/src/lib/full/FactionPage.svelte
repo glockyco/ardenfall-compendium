@@ -45,7 +45,6 @@
       <p class="by">Said by <Pieces pieces={data.about.by} />.</p>
     {/if}
   </Opening>
-  <LoreNotes notes={data.lore} />
 {/snippet}
 {#snippet effects()}
   {#if data.gains.length + data.merchants.length > 0}
@@ -73,6 +72,7 @@
 {/snippet}
 {#snippet rest()}
   <Members members={data.members} />
+  <LoreNotes notes={data.lore} />
   {#if data.namedBy.length > 0}
     <Part id="read" title="Books and items that mention {data.name}">
       <Rows>
@@ -85,7 +85,7 @@
 {/snippet}
 
 <Page
-  above={data.about.text.length + data.lore.length > 0 ? top : undefined}
+  above={data.about.text.length > 0 ? top : undefined}
   side={data.gains.length + data.merchants.length + data.losses.length > 0 ? effects : undefined}
   below={rest}
 >

@@ -418,7 +418,7 @@ export function searchIndex(): SearchIndex {
   // A list of the same name stands before the rule.
   const { topics, effects: groups } = rulesPage;
   // Each effect has an address, as the notes do.
-  const effects = groups.flatMap((group) => group.effects.map(({ id, name, pieces }) => ({ id, title: name, pieces }))); // prettier-ignore
+  const effects = groups.flatMap((group) => group.effects.map(({ id, name, look, pieces }) => ({ id, title: name, look, pieces }))); // prettier-ignore
   for (const { id, title, advice, lead, notes, emblem } of topics)
     entries.push([
       `${rulesRoute}#${id}`,
@@ -426,7 +426,7 @@ export function searchIndex(): SearchIndex {
       at(kinds, rulesTitle),
       at(icons, emblem.picture ? viewOf(emblem.picture)! : emblem.icon!),
       "",
-      (id === "effects" ? effects : notes).map((note): Other => [note.title, note.id, title, pageWords[`${rulesRoute}#${note.id}`] ?? "", toldIn(textOf(note.pieces))]), // prettier-ignore
+      (id === "effects" ? effects : notes).map((note): Other => [note.title, note.id, title, pageWords[`${rulesRoute}#${note.id}`] ?? "", toldIn(textOf(note.pieces)), undefined, "look" in note ? at(icons, note.look) : undefined]), // prettier-ignore
       "",
       toldIn(inAll([advice, lead])),
     ]);
