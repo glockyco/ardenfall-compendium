@@ -51,5 +51,7 @@ function worded(name: string, value: string, when: string, otherwise: string): s
   if (when.includes("*")) return value === "old" ? otherwise : when;
   const isShort = [first, second].every((words) => words.split(" ").length <= FEW);
   if (!isShort) return `${when.trim()} / ${otherwise.trim()}`;
-  return `${first}/${second}${firstEnd || secondEnd}`;
+  // Without the spaces, `an old/a young woman` would join the wrong words.
+  const between = /\s/.test(first + second) ? " / " : "/";
+  return `${first}${between}${second}${firstEnd || secondEnd}`;
 }

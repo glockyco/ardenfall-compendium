@@ -387,7 +387,10 @@ function amongAll(source: Source, holders: readonly Source[], { object }: ItemWo
     const many = `${count} ${pluralOf(name)}`;
     return count === 1 ? `the ${name}` : at === 0 ? `the ${many}` : many;
   });
-  return `There is ${chanceOf(oddsOf(source.chance) ?? 1)} to find ${object} in ${listed(names, "and")}${at(source)}`;
+  // Whoever has no lockpick or comes at the wrong hour has a smaller chance.
+  const odds = chanceOf(oddsOf(source.chance) ?? 1);
+  const most = partsOf(holders).length > 0 && !odds.startsWith("less") ? "up to " : "";
+  return `There is ${most}${odds} to find ${object} in ${listed(names, "and")}${at(source)}`;
 }
 
 function onBody(

@@ -157,7 +157,7 @@ export function partsText(parts: readonly Part[]): string | null {
     ...parts.filter((part) => !isPicked(part)).map((part) => ({ count: part.count, asks: asksFor(part) })), // prettier-ignore
     ...(picked.length === 0
       ? []
-      : [{ count: countOf(picked), asks: `${countOf(picked) === 1 ? "is" : "are"} locked (${listed(levels, "or")})` }]), // prettier-ignore
+      : [{ count: countOf(picked), asks: `${countOf(picked) === 1 ? "is" : "are"} locked (${listed(levels, "and")})` }]), // prettier-ignore
   ];
   const clauses = all.map(
     ({ count, asks }, at) => `${NUMBERS[count] ?? count}${at === 0 ? " of them" : ""} ${asks}`,

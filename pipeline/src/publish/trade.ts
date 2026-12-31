@@ -267,7 +267,7 @@ export function pricesOf(
         when:
           during === null
             ? `after some of the conversations with ${who}`
-            : `after some choices in the quest "${during}", once you've talked to ${who} about them`,
+            : `after some choices in the quest "${during}" and another talk with ${who}`,
         quest: during,
         talk: null,
       }));

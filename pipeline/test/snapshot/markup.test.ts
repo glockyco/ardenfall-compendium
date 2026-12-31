@@ -17,10 +17,10 @@ test.each([
     "I'm a Wood Elf / I'm a Hill Elf.",
   ],
   // The writers forgot a quotation mark or a space.
-  ['Never, <player_age = old ? "old man : "kid"> ...', "Never, old man/kid ..."],
+  ['Never, <player_age = old ? "old man : "kid"> ...', "Never, old man / kid ..."],
   [
     'A moment for<player_shortrace = elf ? "an elf" : "a dwarf"> like you',
-    "A moment for an elf/a dwarf like you",
+    "A moment for an elf / a dwarf like you",
   ],
   // Neither version may lose what the other one says.
   [

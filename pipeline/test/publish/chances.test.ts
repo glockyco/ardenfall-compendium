@@ -59,7 +59,7 @@ describe("the containers of a place that ask for something", () => {
     const night = appearsAt({ from: 20, to: 4 }, "Only there");
     expect(told(chests(3, 0.2, []), chests(2, 0.2, [night]))).toMatch(/^Two .* 20:00 to 4:00\.$/);
     expect(told(chests(1, 0.2, locked("Hard")), chests(1, 0.2, locked("Easy")))).toMatch(
-      /^Two .* locked \(Easy or Hard\)\.$/,
+      /^Two .* locked \(Easy and Hard\)\.$/,
     );
   });
 

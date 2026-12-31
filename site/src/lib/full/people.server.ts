@@ -581,7 +581,7 @@ export function personAt(address: string) {
   ].flatMap((condition) => {
     const [quest] = condition.quests;
     // The sentences before it can name several quests.
-    return secretsOf(condition, quest === undefined ? undefined : `Show the step of "${quest}"`);
+    return secretsOf(condition, quest === undefined ? undefined : `Show the choice in "${quest}"`);
   });
   const each = dayOfEach(person);
   const moves = each.length > 0 ? each : movesOf(person);

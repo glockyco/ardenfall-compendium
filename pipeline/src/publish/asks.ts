@@ -161,7 +161,7 @@ export function eitherOf(ways: readonly (readonly Condition[])[]): NeedCondition
   return {
     kind: "needs",
     text: isPlain ? `Needs ${listed(words, "or")}.` : either(texts),
-    short: shorts.join(" or "),
+    short: shorts.join(", or "),
     items: all.flatMap(({ items }) => items),
     factions: all.flatMap(({ factions }) => factions),
     quests: all.flatMap(({ quests }) => quests),

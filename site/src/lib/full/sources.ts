@@ -486,15 +486,17 @@ function wayOf(first: Source, all: readonly Source[], start: (verb: string) => s
   const source = wholeOf(first, all);
   const { kind, from, place, chance, conditions } = source;
   const where =
-    isSomeone(source) && kind !== "reward"
-      ? `${from}${place ? ` ${atPlace(place.name)}` : ""}`
-      : (place?.name ?? giver(source));
+    kind === "reward" && from !== null
+      ? `Reward from "${from}"`
+      : isSomeone(source)
+        ? `${from}${place ? ` ${atPlace(place.name)}` : ""}`
+        : (place?.name ?? giver(source));
   // The chance is that of the whole place, and the page of the item names what to search there.
   const by = luckBy(first, all);
   const luck =
     chance.kind === "certain"
       ? null
-      : `${by === null ? "" : "up to "}${valueOf(source).value} ${valueOf({ ...source, count: 1 }).unit}`;
+      : `${by === null || shareOf(source) < LEAST ? "" : "up to "}${valueOf(source).value} ${valueOf({ ...source, count: 1 }).unit}`;
   const taking = conditions.find(isTaking);
   const victim = `${taking?.who ?? (source.count > 1 && from !== null ? withArticle(from) : from)}${place ? ` ${atPlace(place.name)}` : ""}`;
   if (taking?.kind === "kill") {
