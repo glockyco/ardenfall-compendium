@@ -88,3 +88,9 @@ export async function lineDistance(pane: Locator): Promise<number> {
   const lines = Array.from({ length: width }, (_, x) => x).filter((x) => share(x) > 0.3 && share(x - 1 < 0 ? 0 : x - 1) <= 0.3); // prettier-ignore
   return lines.length < 2 ? 0 : (lines.at(-1)! - lines[0]!) / (lines.length - 1);
 }
+
+/** How bright the map is at a point of the pane, which tells two grounds apart. */
+export async function brightnessAt(pane: Locator, { x, y }: Point): Promise<number> {
+  const { at } = await pixelsOf(await pane.screenshot({ scale: "css" }));
+  return Math.max(...at(x, y));
+}

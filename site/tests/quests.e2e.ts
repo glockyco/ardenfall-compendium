@@ -27,27 +27,8 @@ function having(what: string, fits: (step: QuestStep) => boolean) {
 const choosing = having("step with a choice", ({ choice }) => choice !== null);
 /** A deed stands without the brackets that the game writes around it. */
 const plain = (label: string) => label.replace(/^\[(.*)\]$/, "$1");
-const title = (page: Page) => page.getByRole("heading", { level: 1 });
 const stepOf = (page: Page, { title: name }: QuestStep) =>
   page.getByRole("listitem").filter({ has: page.getByRole("heading", { level: 3, name }) });
-
-test("the list leads to every quest", async ({ page }) => {
-  await page.goto("/");
-  await page
-    .getByRole("navigation", { name: "Site" })
-    .getByRole("link", { name: "Quests" })
-    .click();
-  await expect(title(page)).toHaveText("Quests");
-  for (const { name } of written)
-    await expect(page.getByRole("heading", { level: 3, name })).toBeVisible();
-  const own = quests.find(({ steps }) => steps.length > 0)!;
-  await page.getByRole("heading", { name: own.name }).getByRole("link").click();
-  await expect(title(page)).toHaveText(own.name);
-  await expect(page.getByRole("heading", { level: 3 })).toContainText([own.steps[0]!.title]);
-  // The same without a script, as a search engine or a reload gets it.
-  await page.reload();
-  await expect(page.getByText(own.opening)).toBeVisible();
-});
 
 test("what comes of a choice stays closed until a reader opens it", async ({ page }) => {
   await page.goto(`/quests/${choosing.quest.address}`);

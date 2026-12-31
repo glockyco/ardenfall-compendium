@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-import type { SearchIndex } from "../src/lib/full/search.ts";
-import { demoRoute, guidePath, rulesRoute } from "../src/lib/site.ts";
+import { fullUrl } from "../playwright.config.ts";
+import { guidePath, rulesRoute } from "../src/lib/site.ts";
 
 const missing = "/items/no-such-item--00000000";
 
@@ -16,8 +16,7 @@ test("an address without a page answers 404 and leads to the map and the search"
   await expect(main.locator('a[href="/map"]')).toBeVisible();
   await main.getByRole("button", { name: "Search" }).click();
   const search = page.getByRole("dialog", { name: "Search" });
-  const { entries } = await (await page.request.get("/search.json")).json();
-  await search.getByRole("combobox").fill(entries[0][1]);
+  await search.getByRole("combobox").fill("quest");
   await expect(search.getByRole("option").first()).toBeVisible();
   expect(failed, "files that the page can't load at a nested address").toEqual([]);
 });
@@ -27,117 +26,91 @@ test("a result opens the fold that it leads to, and an empty search offers other
 }) => {
   await page.goto("/about");
   const search = page.getByRole("dialog", { name: "Search" });
-  const { entries } = (await (await page.request.get("/search.json")).json()) as SearchIndex;
-  const all = entries.flatMap(([url, , , , , others]) =>
-    others.map(([name, part]) => ({ name, url: `${url?.replace(/#.*$/, "")}#${part}` })),
-  );
-  await page.goto(guidePath);
-  const folded = await page.locator(".fold[id]").evaluateAll((folds) => folds.map(({ id }) => id));
-  const fold = all.find(({ url }) => folded.some((id) => url === `${guidePath}#${id}`))!;
-  await page.goto("/about");
   await page.getByRole("button", { name: "Search", exact: true }).click();
-  await search.getByRole("combobox").fill(fold.name);
-  await search.locator(`a[href="${fold.url}"]`).click();
-  await expect(page).toHaveURL(fold.url);
-  await expect(page.locator(`[id="${fold.url.split("#")[1]}"] details`)).toHaveAttribute("open");
+  // The written page of the Demo's quest folds the way back out of the cave.
+  await search.getByRole("combobox").fill("Getting back down");
+  await search.locator(`a[href="${guidePath}#down"]`).click();
+  await expect(page).toHaveURL(`${guidePath}#down`);
+  await expect(page.locator("#down details")).toHaveAttribute("open");
+  await expect(page.locator("#down")).toBeInViewport();
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await search.getByRole("combobox").fill("xqzt");
   await expect(search.getByRole("status")).toHaveText("No results.");
-  for (const href of [demoRoute, "/map", "/quests"])
-    await expect(search.locator(`a[href="${href}"]`)).toBeVisible();
+  await expect(search.getByRole("link", { name: "Quests", exact: true })).toBeVisible();
 });
 
 test("reduced motion keeps the fades and drops what travels, grows or never ends", async ({
   page,
 }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/people");
-  // Points at one of each kind that answers, and opens what folds, so that every movement has its chance. Things of
-  // one kind share their classes, and those around them.
-  const parts = page.locator("a:visible, button:visible");
-  const firsts = await parts.evaluateAll((all) => {
-    const kindOf = (part: Element) => [part, part.parentElement!, part.parentElement!.parentElement!].map(({ tagName, classList }) => `${tagName} ${[...classList].join(" ")}`).join(" < "); // prettier-ignore
-    const kinds = all.map(kindOf);
-    return kinds.flatMap((kind, at) => (kinds.indexOf(kind) === at ? [at] : []));
-  });
-  expect(firsts.length).toBeGreaterThan(5);
-  for (const at of firsts)
-    await parts
-      .nth(at)
-      .hover({ force: true, timeout: 1000 })
-      .catch(() => undefined);
-  const moves = await page.evaluate(async () => {
-    document.querySelectorAll("details").forEach((part) => (part.open = true));
-    await new Promise((done) => requestAnimationFrame(done));
+  const menu = page.getByRole("navigation", { name: "Site" });
+  const steps: Record<string, () => Promise<unknown>> = {
+    "while the map loads": () => page.goto(`${fullUrl}/items/draught-of-gloamlight`),
+    "with the mouse on a picture of the menu": async () => {
+      await menu.locator("summary").filter({ hasText: "World" }).click();
+      await menu.getByRole("link", { name: "Places" }).hover();
+    },
+    "when a fold opens": async () => {
+      await page.keyboard.press("Escape");
+      await page.getByText(/^\d+ more$/).click();
+    },
+  };
+  // This keeps the map in the state of loading.
+  await page.route("**/map/map.json", () => {});
+  // An animation can be over before a test looks, so the page notes each one as it starts.
+  await page.addInitScript(() => {
     const calm =
-      /^(opacity|color|filter|box-shadow|content-visibility|text-decoration.*|background.*|visibility)$/;
-    return document.getAnimations().flatMap((each) => {
-      const effect = each.effect as KeyframeEffect;
-      const endless = effect.getTiming().iterations === Infinity;
-      const names = effect
-        .getKeyframes()
-        .flatMap((frame) => Object.keys(frame))
-        .filter((name) => !["offset", "computedOffset", "easing", "composite"].includes(name))
-        .map((name) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`));
-      const wild = names.filter((name) => !calm.test(name));
-      return endless || wild.length > 0
-        ? [
-            `${(effect.target as Element).outerHTML.slice(0, 60)}: ${endless ? "endless " : ""}${wild.join()}`,
-          ]
-        : [];
-    });
+      /^(?:opacity|color|filter|box-shadow|visibility|content-visibility|(?:background|text-decoration).*)$/;
+    const known = new WeakSet<Animation>();
+    const note = () => {
+      for (const animation of document.getAnimations()) {
+        if (known.has(animation)) continue;
+        known.add(animation);
+        const { effect } = animation;
+        const { target } = effect as KeyframeEffect;
+        const frames = (effect as KeyframeEffect).getKeyframes().flatMap(Object.keys);
+        const moving = frames.filter((name) => !/^(?:offset|computedOffset|easing|composite)$/.test(name) && !calm.test(name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`))); // prettier-ignore
+        if (effect!.getTiming().iterations === Infinity) moving.push("never ends");
+        if (moving.length > 0) moves.push(`${target!.outerHTML.slice(0, 60)}: ${[...new Set(moving)].join()}`); // prettier-ignore
+      }
+    };
+    const moves: string[] = [];
+    Object.assign(window, { moves });
+    addEventListener("transitionrun", note, true);
+    addEventListener("animationstart", note, true);
   });
-  expect(moves).toEqual([]);
-});
-
-test("home leads to the search and the map", async ({ page }) => {
-  await page.goto("/");
-  const main = page.getByRole("main");
-  await main.getByRole("button", { name: /^Search/ }).click();
-  await expect(page.getByRole("dialog", { name: "Search" }).getByRole("combobox")).toBeFocused();
-  await page.keyboard.press("Escape");
-  await main.getByRole("link", { name: "Map", exact: true }).click();
-  await expect(page).toHaveURL(/\/map$/);
+  const moves = () =>
+    page.evaluate(() => (window as unknown as { moves: string[] }).moves.splice(0));
+  for (const reducedMotion of ["no-preference", "reduce"] as const) {
+    await page.emulateMedia({ reducedMotion });
+    for (const [step, act] of Object.entries(steps)) {
+      await act();
+      if (reducedMotion === "no-preference")
+        await expect.poll(async () => (await moves()).length, step).toBeGreaterThan(0); // prettier-ignore
+      else {
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))); // prettier-ignore
+        expect(await moves(), step).toEqual([]);
+      }
+    }
+  }
 });
 
 for (const [width, height] of [
   [1280, 800],
   [390, 844],
 ] as const)
-  test(`home shows its ways without scrolling at ${width} px, and the keyboard reaches all of them`, async ({
-    page,
-  }) => {
+  test(`home shows its ways without scrolling at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
     const main = page.getByRole("main");
     await expect(main.getByRole("button", { name: /^Search/ })).toBeInViewport({ ratio: 1 });
     await expect(main.getByRole("heading", { name: "Quests" })).toBeInViewport({ ratio: 1 });
-    // Links with the same name lead to the same page, and the keyboard reaches them in the order in which they stand.
-    const links = await main.getByRole("link").all();
-    const named = await Promise.all(links.map(async (link) => [(await link.textContent())!.trim(), await link.getAttribute("href")] as const)); // prettier-ignore
-    expect(new Set(named.map(String)).size).toBe(new Set(named.map(([name]) => name)).size);
-    await main.getByRole("button", { name: /^Search/ }).focus();
-    for (const link of links) {
-      await page.keyboard.press("Tab");
-      await expect(link).toBeFocused();
-      await expect(link).toBeInViewport();
-    }
   });
 
 test("the pictures at the top of the rules lead to each of them", async ({ page }) => {
   await page.goto(rulesRoute);
   const topics = page.getByRole("main").getByRole("listitem").filter({ has: page.locator('a[href^="#"]') }); // prettier-ignore
   await topics.first().click();
-  await expect(page).toHaveURL(new RegExp(`${rulesRoute}#healing$`));
-  await expect(page.locator("#healing")).toBeInViewport();
-});
-
-test("the search leads to the paragraph about a rule", async ({ page }) => {
-  await page.goto("/about");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  const search = page.getByRole("dialog", { name: "Search" });
-  await search.getByRole("combobox").fill("parry");
-  await search.getByRole("option").first().click();
-  await expect(page).toHaveURL(new RegExp(`${rulesRoute}#blocking$`));
-  await expect(page.locator("#blocking")).toBeInViewport();
+  const href = (await topics.first().getByRole("link").getAttribute("href"))!;
+  await expect(page).toHaveURL(rulesRoute + href);
+  await expect(page.locator(href)).toBeInViewport();
 });

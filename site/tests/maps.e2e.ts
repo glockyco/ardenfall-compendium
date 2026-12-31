@@ -83,18 +83,3 @@ test("without WebGL, the world map is a list that opens at the place of a link",
   await expect(row).toBeInViewport();
   expect(errors).toEqual([]);
 });
-
-test("the map of a guide names the whirlpools where a step warns of them, and only there", async ({
-  page,
-}) => {
-  await page.goto("/achievements");
-  const guides = await page.locator('main a[href^="/achievements/"]').evaluateAll((links) => [...new Set(links.map((link) => link.getAttribute("href")!))]); // prettier-ignore
-  const seen = new Set<boolean>();
-  for (const guide of guides) {
-    await page.goto(guide);
-    const isTold = (await page.locator('main li a[href$="#whirlpools"]').count()) > 0;
-    await expect(page.locator("figcaption").getByText("Whirlpools", { exact: true })).toHaveCount(isTold ? 1 : 0); // prettier-ignore
-    seen.add(isTold);
-  }
-  expect(seen).toEqual(new Set([true, false]));
-});

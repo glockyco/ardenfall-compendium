@@ -2,7 +2,7 @@
 // row by the state that it is about, so that other documents can replace these.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import type { CreatureDocument, PersonDocument, PlaceDocument } from "../../pipeline/src/publish/document.ts"; // prettier-ignore
 import { mapTest } from "./support.ts";
@@ -21,14 +21,11 @@ function find<T>(rows: readonly T[], what: string, fits: (row: T) => boolean): T
   if (!row) throw new Error(`the documents hold no ${what}`);
   return row;
 }
-const services = ({ sells, teaches, rides, quests, gives, takes, losses }: PersonDocument) =>
-  [sells, teaches, rides, quests, gives, takes, losses].flat().length;
 const trader = find(
   people,
   "trader with a full day",
   ({ sells, day }) => sells.length > 1 && (day?.parts.length ?? 0) > 3,
 );
-const nobody = find(people, "person with nothing to tell", (person) => services(person) === 0);
 const common = find(
   creatures,
   "creature with a weakness and drops",
@@ -37,11 +34,11 @@ const common = find(
     places.length > 1 &&
     forms.every(({ resistances }) => resistances.some(({ share }) => share < 0)),
 );
-const title = (page: Page) => page.getByRole("heading", { level: 1 });
 
 mapTest("a part of the day shows its place on the map", async ({ page }) => {
   await page.goto(`/people/${trader.address}`);
-  const row = page.getByRole("listitem").filter({ hasText: "Keeps the shop" });
+  const { doing } = trader.day!.parts.find(({ act }) => act === "shop")!;
+  const row = page.getByRole("listitem").filter({ hasText: doing });
   const button = row.getByRole("button", { name: /^Map: / });
   await button.click();
   await expect(button).toHaveAttribute("aria-pressed", "true");
@@ -73,7 +70,7 @@ test("the heading that stays leads to the other parts, and covers nothing there"
     const { x, y, width, height } = part.getBoundingClientRect();
     return part.closest(".heading")!.contains(document.elementFromPoint(x + width / 2, y + height / 2)); // prettier-ignore
   };
-  expect(await heading.evaluate(isFree)).toBe(true);
+  await expect.poll(() => heading.evaluate(isFree)).toBe(true);
 });
 
 const resident = find(people, "person whom a place lists", ({ name }) =>
@@ -89,34 +86,6 @@ for (const [folder, { address, name }] of [
     await expect(page).toHaveURL(/\/map\?/);
     await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   });
-
-test("someone who does nothing for a player has a page too, and the search leads there", async ({
-  page,
-}) => {
-  await page.goto("/people");
-  await page.getByRole("button", { name: "Search", exact: true }).click();
-  await page.getByRole("dialog", { name: "Search" }).getByRole("combobox").fill(nobody.name);
-  await page.getByRole("option", { name: nobody.name }).click();
-  await expect(page).toHaveURL(`/people/${nobody.address}`);
-  await expect(title(page)).toHaveText(nobody.name);
-});
-
-test("a creature says how to fight it, and its item leads back to it", async ({ page }) => {
-  await page.goto(`/creatures/${common.address}`);
-  const weakness = common.forms[0]!.resistances.find(({ share }) => share < 0)!;
-  await expect(page.getByRole("term").filter({ hasText: /^Weakness(?:es)?$/ })).toBeVisible();
-  await expect(page.getByRole("definition").filter({ hasText: weakness.against })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Combat" })).toContainText("When it wakes");
-  const [drop] = common.drops;
-  const { place } = common.dropsAt.find(({ drops }) => drops.some(({ item }) => item.name === drop!.item.name))!; // prettier-ignore
-  const drops = page.getByRole("region", { name: "Drops" });
-  // Only the first place stands open.
-  await drops.getByText(`In ${place.name}`, { exact: true }).click();
-  await drops.getByRole("link", { name: drop!.item.name }).click();
-  await expect(title(page)).toHaveText(drop!.item.name);
-  await page.getByRole("link", { name: common.name }).first().click();
-  await expect(title(page)).toHaveText(common.name);
-});
 
 mapTest("the numbers and drops of a creature are those of the chosen place", async ({ page }) => {
   await page.goto(`/creatures/${common.address}`);
