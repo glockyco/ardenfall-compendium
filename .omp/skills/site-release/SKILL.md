@@ -35,7 +35,7 @@ When the check names a trace of the beta, find out how it got into `demo` or a t
 The preview at `ardenfall-preview.compendiums.org` shows the full game to people who know one shared password. [`worker.ts`](../../../site/preview/worker.ts) asks for it before every file.
 
 1. Set the password once, in `site/`: `bunx wrangler secret put PASSWORD --config preview/wrangler.toml`. Agree when it offers to create the Worker. Take a long random password from a password manager, because anyone who finds the address can try to guess it. Leave the typing to the person whose password it is, and never put it into a file or a chat.
-2. Run `bun run --cwd site deploy:preview <snapshot> <capture of the map> --dry-run` on a clean commit, with the newest accepted export of the full game.
+2. Run `bun run --cwd site deploy:preview <snapshot> <capture of the map> <photos> --dry-run` on a clean commit. The snapshot is the newest accepted export of the full game, and the map has to be from the same version. The photos are the chosen pictures of the full game, with a folder for each kind of page.
 3. Ask, then run it without `--dry-run`. At the end it asks for every file at the address without the password.
 
 A new password, set the same way, closes the preview for everyone who had the old one. `bunx wrangler delete --config preview/wrangler.toml` takes the preview down.

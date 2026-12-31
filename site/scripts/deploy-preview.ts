@@ -1,25 +1,33 @@
 // Builds the site of the full game and publishes it behind a password, for people who may see it before its release.
 //
-//   bun run --cwd site deploy:preview <snapshot> <capture of the map> --dry-run   does everything except publishing
-//   bun run --cwd site deploy:preview <snapshot> <capture of the map>             replaces the preview
+//   bun run --cwd site deploy:preview <snapshot> <capture of the map> <photos> --dry-run   does everything except publishing
+//   bun run --cwd site deploy:preview <snapshot> <capture of the map> <photos>             replaces the preview
+//
+// <photos> is the folder of the chosen pictures, with a folder for each kind of page.
 //
 // It can't touch ardenfall.compendiums.org. It takes no name and no address, reads both from
 // `preview/wrangler.toml`, and stops when that file shares one of them with `wrangler.toml` of the public site.
+import { existsSync } from "node:fs";
+import { rm, symlink } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { addressOf, filesOf, missing, problemsOf } from "./files.ts";
 import { releaseOf } from "./release.ts";
 
 const flags = Bun.argv.slice(2);
 const dryRun = flags.includes("--dry-run");
-const [snapshot, capture, ...unknown] = flags.filter((flag) => flag !== "--dry-run");
+const folders = flags.filter((flag) => flag !== "--dry-run");
+const [snapshot, capture, photos] = folders;
 if (
   !snapshot ||
   !capture ||
-  [snapshot, capture, ...unknown].some((flag) => flag.startsWith("-")) ||
-  unknown.length > 0
+  !photos ||
+  folders.length > 3 ||
+  folders.some((folder) => folder.startsWith("-"))
 )
   // prettier-ignore
-  throw new Error("usage: deploy:preview <snapshot> <capture of the map> [--dry-run]");
+  throw new Error("usage: deploy:preview <snapshot> <capture of the map> <photos> [--dry-run]");
+for (const folder of folders)
+  if (!existsSync(folder)) throw new Error(`there is no folder ${resolve(folder)}`);
 
 const site = join(import.meta.dirname, "..");
 const root = join(site, "..");
@@ -137,6 +145,9 @@ if (problem) console.warn(`This preview couldn't be published now. ${problem}`);
 await run(root, "bun", "run", "pipeline/src/publish.ts", "protected", resolve(snapshot), "pipeline/plays-full", "pipeline/guides-full", resolve(capture), documents); // prettier-ignore
 const { game, version } = releaseOf(documents);
 if (game !== "main") throw new Error(`${snapshot} is no export of the full game`);
+// A publication leaves the photos of the one before.
+await rm(join(documents, "photos"), { force: true });
+await symlink(resolve(photos), join(documents, "photos"));
 await run(site, "bun", "run", "build:full", documents, join(resolve(snapshot), "images"), build);
 const files = await filesOf(build);
 await checkLocally(files);
