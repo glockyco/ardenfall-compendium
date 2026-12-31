@@ -675,6 +675,33 @@ describe("conversations and quests", () => {
     expect(row?.conditions).toMatchObject([{ ask: { words: "Speech 40 or the Cook trait" } }]);
   });
 
+  test("an object that a quest shares with a copy in a room without an entrance still gives its item", () => {
+    const thing = (cellId: "hut" | "cellar"): Snapshot["things"][number] => ({
+      id: "jelly/Interactable",
+      hasSavedId: true,
+      gameClass: "Interactable",
+      objectName: "Jelly",
+      name: null,
+      position: at(0, 0, cellId),
+      presentAtStart: true,
+      rows: [],
+      effects: [],
+      leftOut: null,
+    });
+    const found = (things: Snapshot["things"]) => {
+      const place = { objectId: "jelly", objectName: "Jelly", who: null, position: at(0, 0, "cellar") }; // prettier-ignore
+      const jelly = questObject({ dialogues: [{ kind: "dialogue", id: "chat" }], places: [place] });
+      return sources({
+        quests: [startedQuest("lamp", { objects: [jelly] })],
+        dialogues: [talk("chat", [{ actions: [give] }])],
+        things,
+      }).map(({ place }) => place?.name);
+    };
+    expect(found([thing("cellar"), thing("hut")])).toEqual(["Old Hut"]);
+    // Nobody gets into the cellar, so the gem has no page.
+    expect(() => found([thing("cellar")])).toThrow("No page");
+  });
+
   test("a free way beside the check asks for nothing", () => {
     const [row] = chat(
       [{ replies: [reply("a", { check: persuade }), reply("b")] }, { actions: [give] }],

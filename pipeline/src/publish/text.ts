@@ -151,7 +151,6 @@ export function said(text: string): string | null {
     .replace(/[\u201c\u201d]/g, '"')
     .replace(/\u2026/g, "...")
     .replace(/[\u2013\u2014]/g, "-")
-    .replace(/<[a-z_]+ = [^>]*>/g, "")
     // The game fills these in while it runs.
     .replace(/[^.!?]*\[[a-z]+(?:[A-Z_]\w*)\][^.!?]*[.!?]*/g, "")
     // What a player does stands between stars.

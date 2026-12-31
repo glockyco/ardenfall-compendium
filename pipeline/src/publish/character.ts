@@ -4,7 +4,7 @@ import { risesOf } from "../rules/levels.ts";
 import { type Beginning, beginningOf, type CurveName, FULL, type LockLevel, type Locks } from "../rules/scaling.ts"; // prettier-ignore
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { CharacterDocument, CharacterStat, DerivedValue } from "./document.ts";
-import { LOCK_LEVELS } from "./conditions.ts";
+import { LOCK_LEVELS } from "./lock-levels.ts";
 import { shownText, slug } from "./text.ts";
 
 const CURVES: readonly CurveName[] = ["melee", "bow", "thrown", "armor", "magicArmor", "potion", "slate", "spell", "enchantment"]; // prettier-ignore

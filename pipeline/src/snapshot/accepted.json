@@ -192,7 +192,7 @@
   {
     "rule": "problem duplicateIdentity none touchAreas",
     "subjects": ["221664d1077fe503", "966348af415bc9a5"],
-    "reason": "Two objects of a quest were copied into a test room together with their ids. Each copy has its own area, and the calculation takes the one in the cell that the quest means."
+    "reason": "Two objects of a quest were copied into a test room together with their ids. Each copy has its own area, and `copies.ts` gives the quest the copy outside the test room."
   },
   {
     "rule": "problem duplicateIdentity none switches",
