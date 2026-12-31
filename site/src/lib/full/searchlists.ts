@@ -164,6 +164,8 @@ export const openProblems: ReadonlySet<string> = new Set([
 
 /** The same as `pageWords` for what only the full game has. */
 export const fullWords: Readonly<Record<string, string>> = {
+  [`${rulesRoute}#inventory-numbers`]:
+    "tooltip inventory damage armor wrong different number numbers less lower",
   "/quests/between-a-rock-and-a-hard-place": "start beginning beginner first leave road",
   "/quests/between-a-rock-and-a-hard-place#you-are-stuck-on-the-island-above-bisawa":
     "get down floating flying sky islands",
@@ -190,8 +192,6 @@ export const pageWords: Readonly<Record<string, string>> = {
   [`${rulesRoute}#healing`]: "heal health regeneration rest resting sleep red mist sparks well",
   [`${rulesRoute}#fighting`]:
     "fight combat headshot heavy damage attack unnoticed hit chance miss skill affect",
-  [`${rulesRoute}#inventory-numbers`]:
-    "tooltip inventory damage armor wrong different number numbers less lower",
   [`${rulesRoute}#sneaking`]: "sneak stealth crouch hide hidden detected noticed quiet",
   [`${rulesRoute}#unnoticed`]: "backstab sneak stealth surprise",
   [`${rulesRoute}#noise`]: "footsteps muffle loud",
