@@ -9,6 +9,7 @@ import type {
   CreationDocument,
   ItemDocument,
 } from "../../pipeline/src/publish/document.ts";
+import { expectLive } from "./support.ts";
 
 test.use({ baseURL: fullUrl });
 
@@ -169,6 +170,8 @@ test("no more traits can be chosen than the game allows", async ({ page }) => {
 
 test("a mouse wheel over a number in use moves the page and keeps the number", async ({ page }) => {
   await page.goto("/character");
+  // Without the scripts of the page, the browser changes the number itself.
+  await expectLive(page);
   for (const field of [page.getByRole("spinbutton").last(), page.locator("#level")]) {
     await field.scrollIntoViewIfNeeded();
     await field.fill("4");
