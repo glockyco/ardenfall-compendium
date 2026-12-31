@@ -190,6 +190,8 @@ export const pageWords: Readonly<Record<string, string>> = {
   [`${rulesRoute}#healing`]: "heal health regeneration rest resting sleep red mist sparks well",
   [`${rulesRoute}#fighting`]:
     "fight combat headshot heavy damage attack unnoticed hit chance miss skill affect",
+  [`${rulesRoute}#inventory-numbers`]:
+    "tooltip inventory damage armor wrong different number numbers less lower",
   [`${rulesRoute}#sneaking`]: "sneak stealth crouch hide hidden detected noticed quiet",
   [`${rulesRoute}#unnoticed`]: "backstab sneak stealth surprise",
   [`${rulesRoute}#noise`]: "footsteps muffle loud",

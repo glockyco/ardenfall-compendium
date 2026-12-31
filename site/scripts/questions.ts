@@ -43,6 +43,8 @@ const QUESTIONS: readonly (readonly [query: string, address: string])[] = [
   ["orc", "/character#race"],
   ["human", "/character#race"],
   ["changelog", "/about#game"],
+  ["inventory damage", "/game-mechanics#inventory-numbers"],
+  ["tooltip", "/game-mechanics#inventory-numbers"],
   ["fog", "/lore/where-does-the-fog-come-from"],
 ];
 

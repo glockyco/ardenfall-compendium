@@ -36,7 +36,6 @@ At the moment, `main` can publish the preview but not the real site.
 - [ ] Give the eight recipes the same numbers as the potions that they make.
 - [ ] Correct the two endings of "An Unlikely Unlocking" whose rewards don't match the code of the game, after we have played them.
 - [ ] Correct the direction to the wagon in "Cart before the Yanaki". It stands east of the Hold, and we send readers north.
-- [ ] Show the damage from the game's inventory beside ours. The Rusted Greataxe has 11 on our page and 27 in the game, so readers will think that we are wrong.
 - [ ] Replace sentences that hide too much, such as "after a step of the quest".
 - [ ] Say on the pages of Zoa and Chasa that they still help you if you break the beam before you ask Iago.
 - [ ] Link reputation with Akaga, Bisawa and the Empire to the faction. In several quests, it leads to the town or nowhere.
