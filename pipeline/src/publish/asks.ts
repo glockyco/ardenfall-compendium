@@ -147,13 +147,21 @@ export function eitherOf(ways: readonly (readonly Condition[])[]): NeedCondition
     ways.map((way) => way.map(({ text }) => text).join(" ")),
     (each) => each,
   );
-  // A skill keeps its capital behind "or", and a sentence doesn't.
-  const shortOf = (way: readonly Condition[], at: number) => way.map((one, own) => at > 0 && own === 0 && askIn(one) === null ? lowered(one.short) : one.short).join(", "); // prettier-ignore
+  // Behind "or", a skill keeps its capital, and a sentence doesn't. A quest reads as one there.
+  const shortOf = (way: readonly Condition[], at: number) =>
+    way
+      .map((one, own) => {
+        if (at === 0 || own > 0 || askIn(one) !== null) return one.short;
+        return (one.kind === "quest" || one.kind === "later") && one.quests.length > 0
+          ? `the quest${one.quests.length > 1 ? "s" : ""} ${listed(one.quests.map((name) => `"${name}"`), "and")}` // prettier-ignore
+          : lowered(one.short);
+      })
+      .join(", ");
   const shorts = unique(ways.map(shortOf), (each) => each);
   return {
     kind: "needs",
     text: isPlain ? `Needs ${listed(words, "or")}.` : either(texts),
-    short: shorts.join(" or "),
+    short: shorts.join(", or "),
     items: all.flatMap(({ items }) => items),
     factions: all.flatMap(({ factions }) => factions),
     quests: all.flatMap(({ quests }) => quests),

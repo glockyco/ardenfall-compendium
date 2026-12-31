@@ -11,6 +11,8 @@ interface Page {
   readonly isBare: boolean;
   /** Everything on it, with a bar between two elements. */
   readonly text: string;
+  /** The same with the words of the game. */
+  readonly quoted: string;
   /** The ids of its elements, in their order. */
   readonly ids: readonly string[];
   readonly parts: readonly {
@@ -36,11 +38,11 @@ const wordsOf = (html: string) =>
     .replace(/^[| ]+|[| ]+$/g, "");
 
 function read(html: string): Page {
-  const main = (/<main\b[\s\S]*<\/main>/.exec(html)?.[0] ?? "")
+  const whole = (/<main\b[\s\S]*<\/main>/.exec(html)?.[0] ?? "")
     .replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, "")
-    // The words of the game are none of ours, but something stands there.
-    .replace(/<blockquote\b[\s\S]*?<\/blockquote>/g, "<q></q>")
     .replace(/<!--[\s\S]*?-->/g, "");
+  // The words of the game are none of ours, but something stands there.
+  const main = whole.replace(/<blockquote\b[\s\S]*?<\/blockquote>/g, "<q></q>");
   const levels = [0, ...[...main.matchAll(/<h([1-6])\b/g)].map(([, level]) => Number(level))];
   const parts = main.split(/<h[1-6]\b/).map((part, at) => {
     const rows = [...part.matchAll(/<li\b[^>]*>((?:(?!<li\b)[\s\S])*?)<\/li>/g)];
@@ -59,6 +61,7 @@ function read(html: string): Page {
     name: wordsOf(/<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(main)?.[1] ?? ""),
     isBare: /<h1\b/.test(main) && wordsOf(below) === "" && !/<(?:img|canvas|input|q)\b/.test(below),
     text: wordsOf(main),
+    quoted: wordsOf(whole),
     ids: [...main.matchAll(/<[a-z][^>]*?\sid="([^"]+)"/g)].map(([, id]) => id!),
     parts,
   };
@@ -76,6 +79,10 @@ const promisesTooMuch = (row: string) => {
     cell === "Always" ? CONDITION.test(cells[at - 1] ?? "") : isAlways(cell) && CONDITION.test(row),
   );
 };
+
+/** A mark behind a space, where a word is gone. The writers of the game put one before a full stop here and there. */
+const LEFT_OUT =
+  /[^|]*(?:[\p{L}'] [,!?]|, [.!?]|, - |\b(?:an?|the|of|for|to|with|by|my|your|you're) \.)(?=\s|$)[^|]*/gu;
 
 type Check = (page: Page, path: string) => string[];
 const checks: Record<string, Check> = {
@@ -123,6 +130,9 @@ const checks: Record<string, Check> = {
     parts
       .flatMap(({ sentences, rows }) => [...sentences, ...rows])
       .filter((text) => /:\.(?: |$)/.test(text)),
+
+  /** "Greetings, !", where the game puts in a word that depends on the player. */
+  "leaves out a word": ({ quoted }) => quoted.match(LEFT_OUT) ?? [],
 
   /** A name such as "North of X", one of something or two equal names went into a sentence for others. */
   "breaks a sentence": ({ parts }) =>

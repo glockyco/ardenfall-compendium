@@ -112,6 +112,12 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
     "<p>In Westford. After you kill the first group, a second one comes.</p>",
   ],
   [
+    "leaves out a word",
+    "people/bo.html",
+    "<h2>Dialogue</h2><blockquote>Did you need something, ?</blockquote>",
+    "<h2>Dialogue</h2><blockquote>Did you need something, lad/lass?</blockquote><p>+3 reputation, -5 with Ann.</p>",
+  ],
+  [
     "says a sentence twice",
     "creatures/wolf.html",
     "<p>Back after 1 day. Back after 1 day.</p>",

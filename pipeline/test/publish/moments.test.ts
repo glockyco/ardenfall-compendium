@@ -11,24 +11,20 @@ const isLit = check({ kind: "questVariable", name: "lit", value: "True", questPa
 const light = action("setQuestVariable", { name: "lit", value: "True", questPart: part("lamp") });
 const happens = { kind: "questEvent" as const, questPart: { ...part("lamp"), event: 1 } };
 
-/** The moment of a check, in words. The conversation belongs to Old Wick. */
+/** The moment of a check, in words. Old Wick and Bo have a conversation each. */
 const momentOf = (asked: Check, members: Partial<Snapshot>): string | null =>
   wordsOf(asked, members)?.text ?? null;
 function wordsOf(asked: Check, members: Partial<Snapshot>) {
   const wording = new Wording(new Map());
   const moments = new Moments(
     indexSnapshot(snapshotOf({ ...WORLD, ...members })),
-    (id) => (id === "chat" ? ["Old Wick"] : null),
+    (id) => ({ chat: ["Old Wick"], yard: ["Bo"] })[id] ?? null,
     ({ x }) => (x < 100 ? "Westford" : "North of Eastford"),
     wording,
   );
   return until(moments.before(asked), (one) => one?.name ?? null, wording);
 }
-const lamp = (
-  nodes: Parameters<typeof talk>[1],
-  edges?: Parameters<typeof talk>[2],
-  optional = false,
-) =>
+const lamp = (nodes: Parameters<typeof talk>[1], edges?: Parameters<typeof talk>[2]) =>
   quest("lamp", {
     name: "Light the Lamp",
     phases: [
@@ -45,7 +41,7 @@ const lamp = (
             journalEntry: null,
             successJournalEntry: null,
             failureJournalEntry: null,
-            optional,
+            optional: false,
             hidden: false,
             markers: [],
           },
@@ -84,13 +80,23 @@ describe("what a player does before something changes", () => {
     expect(momentOf(isLit, { quests: [rules] })).toMatch(FILLED);
   });
 
-  test("keeps a task to itself that a player can leave out, because it decides something", () => {
-    const fills = action("setObjective", { value: "succeeded", questPart: task });
-    const edges = [{ from: 1, to: 2, port: null }];
-    const rules = lamp([{ actions: [fills] }, { actions: [light] }], edges, true);
-    expect(wordsOf(isLit, { quests: [rules] })).toMatchObject({
-      text: CHOICE,
-      secret: expect.stringContaining('"Fill the lamp with oil"'),
+  test("is told openly when each of several replies leads there, because none of them ends the quest", () => {
+    const sets = action("triggerQuestEvent", { questPart: happens.questPart });
+    const rules = lamp([{ trigger: check(happens), actions: [light] }]);
+    const chats = ["chat", "yard"].map((id) =>
+      talk(
+        id,
+        [
+          { replies: [reply("a", { text: "[Untie] Hush." }), reply("b", { text: "Goodbye." })] },
+          { actions: [sets] },
+        ],
+        [{ from: 1, to: 2, port: "a" }],
+        { quest: { kind: "quest", id: "lamp" } },
+      ),
+    );
+    expect(wordsOf(isLit, { quests: [rules], dialogues: chats })).toMatchObject({
+      text: expect.stringMatching(/"Untie".*Old Wick or Bo/),
+      secret: null,
     });
   });
 
