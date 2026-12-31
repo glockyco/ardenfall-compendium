@@ -118,7 +118,7 @@ export type Direction =
   | "concerns";
 
 /** `cast` leads to a person or a creature, and the link itself says to which. */
-export type Target = "item" | "place" | "cast" | "spell" | "quest" | "achievement";
+export type Target = "item" | "place" | "cast" | "spell" | "quest" | "faction" | "achievement";
 
 export type Shape =
   | { readonly text: TextRule }
@@ -880,6 +880,7 @@ const guideText: ShapeOf<GuideText> = fields({
       spell: { link: "involves", to: "spell", fields: { name: ours, address: code } },
       quest: { link: "dependsOn", to: "quest", fields: { name: text("quest"), address: code } },
       achievement: { link: "leadsTo", to: "achievement", fields: { name: written, address: code } },
+      faction: { link: "concerns", to: "faction", fields: { name: text("term"), address: code } },
       version: ours,
     } as const),
   ),

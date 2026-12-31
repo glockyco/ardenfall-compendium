@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { Node } from "../../../contract/generated/snapshot.ts";
 import { checkTexts } from "../../src/guides/check.ts";
-import { character, check, facts, item, quest, questObject } from "../snapshot/support.ts";
+import { character, check, faction, facts, item, quest, questObject } from "../snapshot/support.ts";
 import {
   action,
   applied,
@@ -338,6 +338,26 @@ describe("the names in a written text", () => {
         },
       ],
       [{ text: "Potion of Luck", item: { address: "potion-of-luck" }, version: null }],
+    ]);
+  });
+
+  test("lead to a faction where a text tells of its opinion, and to the village of its name elsewhere", () => {
+    const { factions } = publishedSite({
+      factions: [faction("Westford"), faction("Eastern Snorfs")],
+      people: ["Westford", "Eastern Snorfs"].map((id) =>
+        person(id, `Ann of ${id}`, { factions: [{ kind: "faction", id }] }),
+      ),
+    });
+    const text = `## Way\n\n1. **Ask in Westford.** You get +5 reputation with the Snorfs, and -3 with Westford. ${page}\n`;
+    const { guides } = checkTexts(
+      { "the-lost-goose.md": `# The Lost Goose\n\n${text}` },
+      { ...site, factions },
+    );
+    const [step] = guides.get("the-lost-goose")!.steps;
+    expect(step!.title!.links).toMatchObject([{ place: { address: "westford" }, faction: null }]);
+    expect(step!.texts.flatMap(({ links }) => links)).toMatchObject([
+      { text: "Snorfs", faction: { address: "eastern-snorfs" } },
+      { text: "Westford", place: null, faction: { address: "westford" } },
     ]);
   });
 
