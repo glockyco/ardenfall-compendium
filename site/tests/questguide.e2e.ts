@@ -213,7 +213,8 @@ test.describe("the page at the address of the old guide", () => {
   /** The still map shows its ground and every label of the walkthrough, and a pin leads to its step. */
   async function expectStill(page: Page) {
     const map = page.getByRole("region", { name: "Map", exact: true });
-    await map.scrollIntoViewIfNeeded();
+    // The still map takes the place of the one that moves once that comes near. Playwright's own scroll waits on the old one.
+    await map.evaluate((node) => node.scrollIntoView({ block: "center" }));
     await expect(map.locator("canvas")).toHaveCount(0);
     const tiles = map.locator("img");
     await expect(tiles).not.toHaveCount(0);
