@@ -16,6 +16,8 @@ const WIDTHS = [1024, 390, 320];
 /** Pages open at once. Other work on the computer may need its processor, as for the workers of the tests. */
 const TABS = Number(process.env.SITE_TEST_WORKERS ?? 4);
 const MISSING = "404.html";
+/** How long a cut-off text may take to go, in milliseconds. Only a real fault takes that long. */
+const REDRAWN = 10_000;
 
 /** Each fault with the page on which it is. */
 export async function faultsOf(folder: string): Promise<string[]> {
@@ -91,7 +93,7 @@ async function widthsOf(page: Page): Promise<string[]> {
   const measure = async (how: string) => {
     const wide = await page.evaluate(widest);
     if (wide) found.push(`is wider than the window at ${how}: ${wide}`);
-    const cut = await page.evaluate(cutOff);
+    const cut = await staysCut(page);
     if (cut.length > 0) found.push(`cuts off texts at ${how}: ${cut.join(", ")}`);
   };
   for (const width of WIDTHS) {
@@ -103,6 +105,20 @@ async function widthsOf(page: Page): Promise<string[]> {
   await page.evaluate(widen, WIDER);
   await measure(`${WIDTHS.at(-1)} px with wider text`);
   return found;
+}
+
+/**
+ * The texts that stay cut off. A map draws itself again some frames after its window changed, and until then its names
+ * and marks stand where they were.
+ */
+async function staysCut(page: Page): Promise<string[]> {
+  let cut = await page.evaluate(cutOff);
+  const end = performance.now() + REDRAWN;
+  while (cut.length > 0 && performance.now() < end) {
+    await page.waitForTimeout(100);
+    cut = await page.evaluate(cutOff);
+  }
+  return cut;
 }
 
 /** These run in the page. The first one opens what is folded and waits for the pictures further down. */
