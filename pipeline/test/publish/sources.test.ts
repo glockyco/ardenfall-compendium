@@ -34,6 +34,7 @@ import {
   PLAYER,
   publish,
   publishedPlaces,
+  publishedSite,
   recipeFor,
   reply,
   sourcesOf,
@@ -316,6 +317,32 @@ describe("people and creatures", () => {
     expect(row?.conditions).toContainEqual(
       expect.objectContaining({ text: expect.stringMatching(/killed the first ones/) }),
     );
+  });
+
+  test("a creature of two later stages gives as much as its page says, because only one stage comes at a time", () => {
+    const stage = (id: string) => ({
+      weight: null,
+      during: null,
+      size: null,
+      spawns: [{ character: { kind: "character" as const, id }, rule: null }],
+    });
+    const published = publishedSite({
+      items: [gem],
+      lootLists: [coinFlip],
+      characters: [
+        character("guard"),
+        imp({ facts: facts({ name: "Imp", lootLists: [count(listRef("flip"))] }), carries: [] }),
+      ],
+      spawners: [
+        spawner("s", {
+          drawsItems: true,
+          stages: [stage("guard"), stage("imp"), stage("guard"), stage("imp")],
+        }),
+      ],
+    });
+    const [creature] = published.cast.creatures.filter(({ address }) => address === "imp");
+    expect(creature?.drops.map(({ chance }) => chance)).toMatchObject([{ any: 0.5 }]);
+    expect(sourcesOf(published.items, "gem").map(({ chance }) => chance)).toMatchObject([{ any: 0.5 }]); // prettier-ignore
   });
 
   test("a random encounter draws its lists once, even one that it names twice", () => {

@@ -1,132 +1,132 @@
 # What is left until the release
 
-Ardenfall is released on 25 January 2027. By then, the site of the full game should be ready to replace the site of the Demo. This list has all the work until then, in the order in which it should be done.
+Ardenfall is released on 25 January 2027. By then, the site of the full game should be ready to replace the site of the Demo. This list has all the work until then, in the order in which it should be done. Six audits of 31 December are behind it (`spikes/audit/state-1231`). Finished tasks are in the history of this file.
 
-## 1. Finish the pages in progress
+When the studio publishes its next large update, section 10 comes first.
 
-- [x] Write home, quests, regions, achievements and Game Mechanics for the full game.
-- [x] Add a button that shows the place of a row on the map, and keep the heading of a long page in view.
-- [x] Show the right name on the quest map. When you point at one quest, the map showed the name of the quest you clicked before.
-- [x] Treat places as reachable unless we can prove that they aren't. The number of pages that call something unconfirmed went from 517 of 1,188 to 211 of 1,178. Most of these are about items without a known source.
-- [x] Replace "unconfirmed" with two clear states. Whatever is placed in the world counts as obtainable, unless a barrier, a disabled area or something similar excludes it. Whatever has no source can't be obtained in this version, and its page says so. First search all files of the game for references that our export doesn't read, because a gap there would turn into a false claim.
-- [x] Rework the pages about factions, enchantments and the words of Ardenfall. They only listed data and didn't answer the questions that bring people there.
-- [ ] Read all new text, test everything together, show the pages and ask for permission to push `main`.
+## 1. Publish what is already corrected
 
-## 2. Fix known problems
+- [ ] Run all checks on the current state of `main`, ask for permission and push it. The last two pushes failed on GitHub, each in one browser test.
+- [ ] Publish the preview for Josh again, after permission. It still has the broken sentence "Most everyone pay these prices" and the old directions in several walkthroughs.
 
-- [x] Show all opening hours of Yoichi Shuncho. His page said that he closes at 12:00, but he only takes a break.
-- [x] Remove "On Drink" and "On Consume" from recipes. Players drink the potion, not the recipe.
-- [x] Improve the search. "best sword" found a note called "Password", "house" missed the house near Akaga, and "ishgana inn" missed Yurtkeeper Nori, who rents out beds there.
-- [x] Search the text of books too, so that a player who remembers a sentence can find the book.
-- [x] Rewrite unfinished sentences such as "Once you talk to Outlaw Guard Yorish in the quest "Disenchanted"." They are on about 80 pages.
-- [ ] Make it faster to find something in the long lists on a phone. The list of spells is about 12 screens long, and the list of weapons about 10.
-- [x] Use the same names and pictures for the kinds of items everywhere. Home said "Magic items", but the page Items said "Slates, scrolls and staves".
-- [ ] Link reputation with Bisawa to the faction. In "Between a rock and a hard place", it leads to the village.
-- [ ] Say that Yoichi Shuncho sells potions. The page of Akaga lists him with "jewelry, recipes, slates and more", so a player who looked for potions there nearly missed him.
-- [ ] Make clear who pays the selling price. A player read "Selling price 72 Diyuul from Sazziad Merchant" as the price that the merchant asks.
-- [ ] Give "Casting spells" and "How spells work" names that tell them apart. A new visitor opened both to find out which one she needed.
-- [ ] Read the reports of the simulated players again (`spikes/audit/ea-1229` and `spikes/audit/ea-1230`), and add every problem that still exists to this list.
-- [ ] Try the tooltips with a screen reader and in the browser of the Steam overlay. The steps are in [`tooltips`](../tooltips/tasks.md).
-- [ ] Test the rules that no test covers. On 28 December, we put mistakes into the code on purpose, and ten of them went unnoticed (`spikes/audit/audit-1228/testing.md`). One of them read "more than 5" as "at least 5".
+## 2. Make sure that nothing can get lost
 
-### Make the site look and read as one
+- [ ] Wait until the first backup of the projects to Google Drive has finished, and then restore one picture from it as a test. Until then, the pictures and exports of the full game exist only on one Mac.
+- [ ] Record which steps we have played, with the version of the game. After an update, only the changed steps then have to be played again.
+- [ ] Move the scripts for exports, pictures and films that we need for every update from the ignored folder `spikes/` into the repository.
 
-The font sizes, spaces and labels differ between places that do the same job, because the rules only stand in a guide and nothing checks them. Five audits of 30 December are in `spikes/audit/ea-1230/personas`.
+## 3. Build the way to publish the full game
 
-- [ ] Give each kind of text, space and state one look, use it on every page, and let a check fail on any other.
-- [x] Say facts of the same kind alike. In the services of Chasa, two sentences about the same quests had different sizes.
-- [ ] Give the selected step or row another colour than the one under the pointer.
-- [x] Replace header pictures that show nothing of the person's surroundings, such as the one of Yusuf Sherin.
-- [x] Replace strange labels, such as "Midnight to midnight" for a person who stays in one place all day.
-- [x] Let a check find curly quotes and the other patterns that the text rules exclude.
-- [x] Rewrite the sentences that the site fills in from patterns, and add a script that lists every new or changed pattern once. Read that list before each release and after each export, because good writing needs regular reading.
-- [x] Fix what the simulated players found on 30 December. Steps no longer reveal the endings, the mouse wheel no longer changes a character, lists show where to buy something and for how much, and a new table compares all creatures.
+At the moment, `main` can publish the preview but not the real site.
+
+- [ ] Let `deploy` build and publish the full game. It refuses today, and its commands only know the Demo.
+- [ ] Decide where the published documents and pictures are stored. Without them, neither GitHub nor a second computer can build the site.
+- [ ] Decide what happens if the studio releases a build on 25 January that we haven't exported yet. The export and its checks took between 4 and 10 hours for version 0.8.3.22.
+- [ ] Accept a new name of the game. Our tools only accept "Ardenfall Alpha".
+- [ ] Lead the 35 addresses that only the Demo has to the closest page. Our Steam guide links to one of them, `/demo-guide`.
+- [ ] Compare each page of the live Demo with the full game, so that nothing else gets lost in the switch.
+- [ ] Practice the release and the way back to the old site, after permission.
+
+## 4. Correct what is wrong
+
+- [ ] Say in the search and in the lists when an item depends on a quest. 40 items leave it out. "Goldenflower Boots" says "99% chance" but not that the boots only appear after a choice in "Disenchanted".
+- [ ] Say that you can get the Glowing Cave Jellyfish. "A Lantern for the Sea" needs it, and its page says that nobody can get it.
+- [ ] Bring back the words that are missing in what people say. Khosh says "Did ye' need something, ?", because we drop words that depend on the player's race or gender.
+- [ ] Say on what a combined chance depends. "15% in the 3 chests" of the Haneyura Temple counts two chests that are only there at night.
+- [ ] Give the eight recipes the same numbers as the potions that they make.
+- [ ] Correct the two endings of "An Unlikely Unlocking" whose rewards don't match the code of the game, after we have played them.
+- [ ] Correct the direction to the wagon in "Cart before the Yanaki". It stands east of the Hold, and we send readers north.
+- [ ] Show the damage from the game's inventory beside ours. The Rusted Greataxe has 11 on our page and 27 in the game, so readers will think that we are wrong.
+- [ ] Replace sentences that hide too much, such as "after a step of the quest", and those that tell nobody anything, such as "you can say something else to Metalsmith Sagyo".
 - [ ] Say on the pages of Zoa and Chasa that they still help you if you break the beam before you ask Iago.
-- [ ] Build the new menu on the branch `menu`. World opens six equal tiles and Character four, and the regions leave the menu. The sixth tile of World is "Words" until the gallery exists, and "Pictures" after that.
-- [ ] Build the new landing page on the same branch. "Quests" lists the regions with their quests and what the reader has done, and World and Character have the same tiles as in the menu.
-- [ ] Repeat the audits with new testers, once the shared design and the new sentences are on all pages.
-
-## 3. Add what is missing on nearly empty pages
-
-On 30 December, 7 people, 4 places and 63 items had fewer than 60 words on their page.
-
-- [x] Show what people say. The pages of 84 people now have a part "Dialogue", in which every question opens its answer.
-- [ ] Say on the pages of Chief Renhai, Zoa and others which deed in a quest leads to which answer.
-- [ ] Let the search find a question that players can ask someone.
-- [ ] Find out who starts "Where the Wind Blows". Renhai's page says that she does, and the page of the quest names Tama.
-- [x] Find out where the items without a known source come from. They are about two thirds of the nearly empty item pages. The cause can be missing data in our export, a mistake in our rules, or an item that the game doesn't hand out yet.
-- [ ] Look at the four places in the game and describe what is there: Arakasha Stronghold, Sari Outlook, Utsu-Ara Smithy and the Small Cavern in the Plains of Gan.
-
-- [x] Write a sentence about each place that players can see or hear of but not reach. Otherwise they keep looking for a way.
-- [ ] Add pictures to the steps of quests that have none.
-- [ ] Take pictures of the entrances of caves. Only two of them have one.
-
-## 4. Export everything that a player can use
-
-A lot of the game is behind things that you click, open or walk into. Our export doesn't know all kinds of them yet, such as stoves, training dummies and many objects that open a text.
-
-- [x] Extend the mod so that it lists every such thing. The plan is in [`track-interactables`](../track-interactables/proposal.md).
-- [x] Let the mod also export the values that we copied from the game's files by hand (`pipeline/src/rules/unexported.ts`).
-- [x] Stop the export with an error when the connection to the game breaks, when other mods are active, when memory runs out or when the game has a new kind of effect. Until now, some of these went unnoticed.
-- [x] Export version 0.8.3.22, which Steam installed on 29 December, and compare it with 0.8.3.21. This is also our rehearsal for the studio's next large update. The [roadmap](../../../ROADMAP.md) says what is still missing for updates.
-- [x] Take the values from that export and delete `pipeline/src/rules/unexported.ts`, which stood in for them.
-- [ ] Export the Demo again with the current mod, and then delete `pipeline/src/snapshot/awaited.ts`. It says which members the older export lacks.
-- [x] Keep a copy of each version of the game that we export, because Steam deletes the old one. `bun run game:keep` makes it, and 0.8.3.22 is kept.
-- [ ] Read the mini quests and the quests written as code, once the game uses them. Version 0.8.3.22 has the classes and only tests of its developers.
-- [ ] Decide what the site should say about each thing that the new export finds.
+- [ ] Say that Yoichi Shuncho sells potions, and that Kiyasodan Osoga sells a house. Their pages begin with something else.
+- [ ] Link reputation with Akaga, Bisawa and the Empire to the faction. In several quests, it leads to the town or nowhere.
+- [ ] Name the game's version on every page.
 
 ## 5. Play the full game
 
-Ask for permission before starting the game, and tell the coordinator before and after.
+Ask the coordinator for a time before starting the game. The plan is in `spikes/session/plays-plan.md`. We have played parts of 5 of the 25 walkthroughs, and nearly every session found mistakes.
 
-- [x] Find out why the sky is white by day in the full game but never in the Demo. The game itself looks like this, so no picture has to be taken again for its sky. Less haze and more light in dark places are fine, because they help readers to see.
-- [ ] Take 13 pictures of places again, because they hide or cut off what they should show. `game-pictures` says how to choose a view.
-- [x] Find out what the objects "Akaga Fog" and "Tornado" are. Both are switched off when a game starts and draw nothing, so the maps go on hiding them.
-- [ ] Follow the walkthroughs of all 25 quests, including every ending. So far, nobody has checked them by playing the full game.
-- [ ] Answer the 22 open questions about the rules (`spikes/audit/ea-1229/RulesOpen.md`).
-- [ ] Go to the things that we only tried in the Demo and to those that no path leads to, and look for the Rusty Key and for the Pearl Lichen that lies 7 m below the ground near Sinang Hollow (x -232, z -1027) (`spikes/audit/ea-1230/PlaysToMake.md`).
-- [ ] Check two claims about weapons: whether the slam of a greataxe hits enemies that the swing missed, and how far a dagger reaches.
-- [ ] Find out what works against a Kimashi, whether the game has a compass and quest markers, and how to assign items with a controller. Players asked about all three.
-- [ ] Check whether you can still get past the Giant Creature by sea. If so, show the whirlpools on the page of the achievement "Rule Breaker".
-- [ ] Take the missing and the bad pictures again (`spikes/audit/ea-1230/PicturesToTake.md`). Take the pictures for the gallery in the same session (`spikes/public-site/gallery/shots.md`), because nearly all of ours show the day in clear weather.
+- [ ] Follow the walkthroughs of all 25 quests, including every ending.
+- [ ] Check the other walkthroughs for directions and things in buildings before playing them, because most mistakes were of that kind.
+- [ ] Answer the 22 open questions about the rules (`spikes/audit/ea-1229/RulesOpen.md`), and check the slam of a greataxe and the reach of a dagger.
+- [ ] Go to the things that no path leads to, and look for the Rusty Key and the Pearl Lichen (`spikes/audit/ea-1230/PlaysToMake.md`).
+- [ ] Find out what works against a Kimashi, whether the game has a compass and quest markers, how to assign items with a controller, and whether you can still pass the Giant Creature by sea.
+- [ ] Look at Arakasha Stronghold, Sari Outlook, Utsu-Ara Smithy and the Small Cavern in the Plains of Gan, and describe what is there.
 
-## 6. Show the site to the developers
+## 6. Answer the questions that readers have
 
-- [x] Put the full site online at its own address with a password: `ardenfall-preview.compendiums.org`. Its link for reporting mistakes must not lead to the public list.
-- [ ] Johann sends Josh the address and the password. The message asks nothing about the public release.
-- [ ] Once Johann is happy with the site, or Josh brings it up, ask Josh when it may go public.
-- [ ] Post a short update for players, without spoilers.
-- [ ] Fix what the developers find.
+- [ ] Write a few sentences about each place. 54 of 59 only say where the place lies. Begin with dungeons and places of quests, and use what our walkthroughs already know.
+- [ ] Explain how to get up to the floating islands and down again. 330 pages name one, and none says how. The Demo's site has a page for this.
+- [ ] Show on the page of a quest item the step that leads to it. The page of the Vine of Chaos doesn't say where in Sinang Hollow it grows or that a Kimashi guards it.
+- [ ] Improve the search. "khosh" shows a question about lore before the person, and "how do i get down" and "the hermit is dead" miss answers that exist. An empty search shows the menu as if it had found something.
+- [ ] Say how strong the creatures of each region and place are.
+- [ ] Write a page for the first hour of the game, based on what we saw while playing.
+- [ ] Answer questions about the Steam Deck and the whirlpools again, as the Demo's site does.
+- [ ] Decide what the site should say about the 213 things in the world that a player can use and that no page mentions. Begin with the 26 that open a text.
+- [ ] Say on the pages of Chief Renhai, Zoa and others which deed in a quest leads to which answer, and that Tama starts "Where the Wind Blows".
 
-## 7. Add lore, a gallery and a guessing game
+## 7. Improve the weakest pages
 
-All three belong into the release.
+- [ ] Give all lists of items and spells one clear row on a phone. The lists of armor and jewelry are 20 screens long.
+- [ ] Show the map of a place and the walkthrough of a quest earlier. The large picture pushes both below the first screen.
+- [ ] Move the questions about lore on the pages of towns below the quests and people. On Akaga's page, seven parts stand before the map.
+- [ ] Fill or remove the empty half beside the map on the pages of interiors and of people with little content.
+- [ ] Shorten the long lists of sources on item pages.
+- [ ] Find better pictures for the 361 items that show a shared symbol, first for quest items.
+- [ ] Separate the overview of the skills from the planner on the page Character.
+- [ ] Show no hover card in lists where it covers the rows and repeats them.
+- [ ] Show the reward at the same place on every quest page.
+- [ ] Keep the selected mark on the map when someone clicks beside it.
+- [ ] Give "Casting spells" and "How spells work" names that tell them apart, and call "Magic items" the same everywhere.
+- [ ] Repair the small flaws that `StateLook.md` lists in its finding 12.
+- [ ] Keep titles larger than the headings below them on narrow phones, and lines of text short on wide screens. The branch is `steady-widths`.
+- [ ] Read a page with a screen reader, and try the hover cards in the browser of the Steam overlay. The steps are in [`tooltips`](../tooltips/tasks.md).
 
-- [x] Build the pages about lore. Each answers one question, such as "Where does the fog come from?", with the words of everyone who has an answer (`spikes/public-site/lore`).
-- [ ] Build the gallery (`spikes/public-site/gallery`). First decide what people would do there and which features help them with it.
-- [ ] Build a game in which you guess where a picture was taken. It can be played at any time, in rounds, and not only once a day.
-- [ ] Find other pages on which a picture would help, and leave out those where it would be too much.
+## 8. Take pictures and films
 
-## 8. Remove the Demo from `main`
+- [ ] Film the spells. The Demo's site shows 15 of them with a film, and the full site only 3.
+- [ ] Take the pictures of places again that show an empty corridor or hide what they should show. `StateLook.md` names the ten worst.
+- [ ] Take pictures for steps of quests where a reader can't find something from the text and the map.
+- [ ] Take pictures of the entrances of caves.
+- [ ] Take the pictures for the gallery and the guessing game in the same sessions (`spikes/public-site/gallery/shots.md`).
 
-The branch `demo` keeps the live site, so `main` doesn't need any of this.
+## 9. Build the gallery and the guessing game
 
-- [ ] Remove the Demo guide, all texts about the Demo and every `isDemo` from the site. Tests that read the Demo's pages get invented data or the pages of the full game.
-- [ ] Remove everything for the Demo from the pipeline and the controller.
+- [ ] Get an answer to the second draft (`spikes/public-site/gallery/concept.md`).
+- [ ] Build the gallery. The tile "Language" in the menu then makes room for "Pictures".
+- [ ] Build the game in which you guess where a picture was taken.
+
+## 10. Be ready for the next update of the game
+
+- [ ] Notice when Steam has a new version of the game.
+- [ ] Write a list of the values that an update changed, such as prices and damage. The page about an update needs it.
+- [ ] Compare the code of the rules that we use between two versions with a script. That was the longest step by hand.
+- [ ] Export the game again after the studio's large update, and play what changed.
+- [ ] Read the mini quests and the quests written as code, once the game uses them.
+
+## 11. Remove the Demo from `main`
+
+The branch `demo` keeps the live site. Nothing here waits for the release, but no reader notices it either.
+
+- [ ] Remove the Demo guide, all texts about the Demo and every `isDemo` from the site. Some pages of the full game still use the Demo's texts and icons.
+- [ ] Remove everything for the Demo from the pipeline and the controller, also `awaited.ts` and `compare-demo.sh`.
 - [ ] Remove the mod for the Demo, and merge the code that was only split because there were two mods.
 - [ ] Remove the check that searches the public site for beta content, once the full game is public.
 - [ ] Update the README, the agent instructions and the skills.
 
-## 9. Release
+## 12. Before and on the release day
 
-- [ ] Write a page for the first hour of the game, based on what we saw while playing.
-- [ ] Export the game again after the studio's large update, and play what changed.
-- [ ] Show the version of the game on every page.
-- [ ] Decide where the pictures and clips of the full game are stored.
-- [ ] Look at every kind of page on a phone, a tablet and a desktop, and in Chrome, Firefox and Safari.
-- [ ] Practice the release, and also how to go back to the old site.
-- [ ] Ask for permission, then replace the Demo's site, make the repository public, and update the Steam guide and the Discord posts.
+- [ ] Read all new sentences, and look at every kind of page on a phone, a tablet and a desktop, in Chrome, Firefox and Safari.
+- [ ] Repeat the test with new simulated readers.
+- [ ] Ask Google to index the main pages, and hand in the new list of addresses.
+- [ ] Once Johann is happy with the site, or Josh brings it up, ask Josh when it may go public.
+- [ ] Post a short update for players, without spoilers.
+- [ ] Remove old branches and worktrees, and take private notes out of this list.
+- [ ] Ask for permission, then replace the Demo's site, make the repository public, protect `main`, and update the Steam guide and the Discord posts.
 
 ## Not planned
 
 - The map stops at once when you let go of it. We tried a map that keeps gliding, and it caused more problems than it solved.
+- We don't export the Demo again. Section 11 removes the code that would need it.
+- The names at the marks of the map keep their own look.

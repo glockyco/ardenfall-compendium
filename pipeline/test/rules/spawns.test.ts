@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import type { SpawnGroup } from "../../../contract/generated/snapshot.ts";
-import { presence } from "../../src/rules/spawns.ts";
+import { charactersOf, presence } from "../../src/rules/spawns.ts";
 
 const spawn = (id: string, weight: number, minCount: number, maxCount: number | null) => ({
   character: { kind: "character" as const, id },
@@ -48,4 +48,16 @@ test("a group of a random size tells the fewest and the most", () => {
   expect(present({ min: 2, max: 3 }, spawn("imp", 1, 1, null))).toEqual({
     imp: { chance: 1, least: 2, most: 3 },
   });
+});
+
+test("groups of one draw share the chance, and stages that follow each other don't add theirs", () => {
+  const group = (id: string, weight: number) => ({ weight, during: null, size: null, spawns: [{ character: { kind: "character" as const, id }, rule: null }] }); // prettier-ignore
+  const [imp, bat] = [group("imp", 1), group("bat", 1)];
+  const chancesOf = (stages: SpawnGroup[], respawns: SpawnGroup[]) => {
+    const { first, later } = charactersOf({ stages, respawns });
+    return [first, later].map((all) => Object.fromEntries([...all].map(([id, one]) => [id, one.chance]))); // prettier-ignore
+  };
+  expect(chancesOf([], [imp, imp, bat, bat])).toEqual([{ imp: 0.5, bat: 0.5 }, {}]);
+  expect(chancesOf([bat, imp, imp], [])).toEqual([{ bat: 1 }, { imp: 1 }]);
+  expect(chancesOf([bat, imp], [imp, bat])).toEqual([{ bat: 1 }, { imp: 1, bat: 0.5 }]);
 });
