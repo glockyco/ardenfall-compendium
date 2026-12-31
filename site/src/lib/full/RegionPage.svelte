@@ -6,7 +6,6 @@
   import { useDone } from "./done.svelte.ts";
   import KindIcon from "./KindIcon.svelte";
   import ListRow from "./ListRow.svelte";
-  import { textOf } from "./links.ts";
   import { tieMap } from "./maptie.svelte.ts";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
@@ -54,7 +53,7 @@
 <Head
   title={titled(data.name)}
   description={[
-    textOf(data.opening) || `${data.name} is a region in ${game}.`,
+    data.description || `${data.name} is a region in ${game}.`,
     `Places there: ${someOf(data.tiles.map(({ name }) => placeInText(name)))}.`,
   ].join(" ")}
   path="/places/{data.address}"
