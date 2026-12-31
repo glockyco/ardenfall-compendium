@@ -188,9 +188,7 @@ export class ChoiceReader {
     const byPlace = [...Map.groupBy(spots, ({ place }) => place?.name)];
     const [, [most] = []] = byPlace.toSorted(([, a], [, b]) => b.length - a.length)[0] ?? [];
     const isAnywhere = step.people.length === 0 && byPlace.length > 1 && most != null;
-    const own = isAnywhere
-      ? { ...step, place: most.place, spots: most.spots, unconfirmed: most.unconfirmed }
-      : step;
+    const own = isAnywhere ? { ...step, place: most.place, spots: most.spots } : step;
     return {
       ...own,
       // Each way says what it needs.
@@ -200,11 +198,7 @@ export class ChoiceReader {
           ...option,
           ways: option.ways.map((way) => {
             const isThere = way.place?.name === own.place?.name;
-            return {
-              ...way,
-              place: isThere ? null : way.place,
-              unconfirmed: isThere || own.unconfirmed !== null ? null : way.unconfirmed,
-            };
+            return { ...way, place: isThere ? null : way.place };
           }),
         })),
       },
@@ -316,7 +310,6 @@ export class ChoiceReader {
                   ),
                 ],
           pages: this.steps.dead(people).flatMap(({ page }) => page ?? []),
-          unconfirmed: null,
         };
       });
   }
@@ -811,8 +804,7 @@ export class ChoiceReader {
         const key = [act.scope.key, ...gains].join("\n");
         const same = found.get(key) ?? { move, from: run, ways: [], ends: new Set<string>() };
         same.ends.add(label);
-        if (act.replies.length > 0)
-          same.ways.push({ ...this.#spoken(move, 0, run), place: null, unconfirmed: null });
+        if (act.replies.length > 0) same.ways.push({ ...this.#spoken(move, 0, run), place: null });
         found.set(key, same);
       }
     // One reply with several payments stays one.
@@ -905,9 +897,9 @@ export class ChoiceReader {
     const conditions = this.facts.conditions(by.needs, (check) =>
       this.ways.standingsFor(from, by, check),
     );
-    const { place, people, unconfirmed } = this.steps.stepOf(by, from, null);
+    const { place, people } = this.steps.stepOf(by, from, null);
     const pages = people.flatMap(({ page }) => page ?? []);
-    return { kind, before: [], label, then, place, conditions, pages, unconfirmed };
+    return { kind, before: [], label, then, place, conditions, pages };
   }
 
   /** What a player says in a talk, from one of the replies on. */

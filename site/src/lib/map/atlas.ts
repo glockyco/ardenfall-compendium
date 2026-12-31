@@ -53,29 +53,25 @@ export function drawPins(
 
 /** What a mark says about its height: that other ground lies over it, or that the ground below it is taken away. */
 export type Height = "below" | "above";
+const HEIGHTS = [undefined, "below", "above"] as const;
 /** The part of the atlas for a mark. */
-export const partOf = (kind: string, isUnconfirmed: boolean, height?: Height) =>
-  [kind, isUnconfirmed ? "?" : "", height ? ` ${height}` : ""].join("");
+export const partOf = (kind: string, height?: Height) => (height ? `${kind} ${height}` : kind);
 
 /**
- * Draws the mark of each kind as `<id>`, and as `<id>?` for what is unconfirmed, with a broken outline and without a
- * filling. Both come again with an arrow down and up.
+ * Draws the mark of each kind as `<id>`, and again with an arrow down and up.
  */
 export function drawMarks(looks: readonly MarkLook[], dark: string): Atlas {
   const sharpness = 3;
   const side = markSize * sharpness;
   const image = document.createElement("canvas");
   image.width = side * looks.length;
-  image.height = side * 6;
+  image.height = side * HEIGHTS.length;
   const pen = image.getContext("2d")!;
   const parts: Atlas["parts"] = {};
   for (const [column, { id, colour, drawing }] of looks.entries()) {
-    const looks = ([undefined, "below", "above"] as const).flatMap((height) =>
-      [true, false].map((sure) => ({ sure, height })),
-    );
-    for (const [row, { sure, height }] of looks.entries()) {
+    for (const [row, height] of HEIGHTS.entries()) {
       const [x, y] = [column * side, row * side];
-      parts[partOf(id, !sure, height)] = { x, y, width: side, height: side };
+      parts[partOf(id, height)] = { x, y, width: side, height: side };
       pen.save();
       pen.translate(x + side / 2, y + side / 2);
       pen.scale(sharpness, sharpness);
@@ -86,20 +82,12 @@ export function drawMarks(looks: readonly MarkLook[], dark: string): Atlas {
       circle(markSize / 2);
       pen.fillStyle = dark;
       pen.fill();
-      if (sure) {
-        circle(markSize / 2 - 2);
-        pen.fillStyle = colour;
-        pen.fill();
-      } else {
-        circle(markSize / 2 - 3);
-        pen.setLineDash([4, 3.2]);
-        pen.lineWidth = 2;
-        pen.strokeStyle = colour;
-        pen.stroke();
-      }
+      circle(markSize / 2 - 2);
+      pen.fillStyle = colour;
+      pen.fill();
       pen.scale(1.05, 1.05);
       pen.translate(-8, -8);
-      pen.fillStyle = sure ? dark : colour;
+      pen.fillStyle = dark;
       pen.fill(new Path2D(drawing), "evenodd");
       pen.restore();
       if (height) drawArrow(pen, x, y, sharpness, height, dark);

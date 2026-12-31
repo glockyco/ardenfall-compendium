@@ -9,17 +9,14 @@ export interface Cut {
 export type Reach =
   /** A chain of facts leads to it from a new character. */
   | { readonly kind: "reachable"; readonly proof: string }
-  /** It is in the files, but every way to it is cut. */
-  | { readonly kind: "unavailable"; readonly cut: Cut }
-  /** Something speaks against it and nothing rules it out. The gap is the whole sentence. */
-  | { readonly kind: "unconfirmed"; readonly gap: string };
+  /** It is in the files, but no way leads to it. */
+  | { readonly kind: "unavailable"; readonly cut: Cut };
 
 export const reachable = (proof: string): Reach => ({ kind: "reachable", proof });
 export const unavailable = (reason: string, by: string | null): Reach => ({
   kind: "unavailable",
   cut: { reason, by },
 });
-export const unconfirmed = (gap: string): Reach => ({ kind: "unconfirmed", gap });
 
 /** Reads a class. Leaving one out is an error of the types, so nobody can forget one. */
 export function byClass<T>(
@@ -27,7 +24,6 @@ export function byClass<T>(
   readers: {
     readonly reachable: (proof: string) => T;
     readonly unavailable: (cut: Cut) => T;
-    readonly unconfirmed: (gap: string) => T;
   },
 ): T {
   switch (reach.kind) {
@@ -35,17 +31,10 @@ export function byClass<T>(
       return readers.reachable(reach.proof);
     case "unavailable":
       return readers.unavailable(reach.cut);
-    case "unconfirmed":
-      return readers.unconfirmed(reach.gap);
   }
 }
 
-const RANK = { reachable: 2, unconfirmed: 1, unavailable: 0 } as const satisfies Record<
-  Reach["kind"],
-  number
->;
-
-/** Of facts that all have to hold, the worst one decides. The first of equals gives the reason. */
+/** Of facts that all have to hold. The first that doesn't gives the reason. */
 export function allOf(first: Reach, ...others: readonly Reach[]): Reach {
-  return others.reduce((worst, next) => (RANK[next.kind] < RANK[worst.kind] ? next : worst), first);
+  return [first, ...others].find(({ kind }) => kind === "unavailable") ?? first;
 }

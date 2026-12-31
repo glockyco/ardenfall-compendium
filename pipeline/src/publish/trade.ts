@@ -6,7 +6,6 @@ import { tradeFactor } from "../rules/standings.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Cast } from "./cast.ts";
 import type { CastLink, PersonDocument, Purchases } from "./document.ts";
-import { doubtIn } from "./gate.ts";
 import type { Merchant } from "./merchants.ts";
 import { type QuestNames, sinceTalk, until } from "./conditions.ts";
 import type { StandingChanges } from "./quest-results.ts";
@@ -39,9 +38,9 @@ export function dealersIn(
 ): CastLink[] {
   // `BaseItem.AllowRemoval` keeps it with the player. Money buys things and is no goods itself.
   if (item.questItem || isMoney(item)) return [];
-  const found = merchants.flatMap(({ page, shopId, conditions }) => {
+  const found = merchants.flatMap(({ page, shopId }) => {
     const shop = rows.shop.get(shopId);
-    if (shop === undefined || page === null || doubtIn(conditions) !== null) return [];
+    if (shop === undefined || page === null) return [];
     if (item.illegal && !shop.buysIllegalItems) return [];
     return dealsIn(shop, item, (id) => rows.item.get(id)) ? [[page.address, page] as const] : [];
   });

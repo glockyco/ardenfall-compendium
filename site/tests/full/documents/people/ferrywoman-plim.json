@@ -44,7 +44,6 @@
       "effects": []
     }
   ],
-  "unconfirmed": null,
   "opening": {
     "first": "Ferrywoman Plim takes travelers from Zorbleton to Quaggy End",
     "others": [],
@@ -265,7 +264,7 @@
         "address": "quaggy-end"
       },
       "conditions": [],
-      "unconfirmed": null
+      "refusal": null
     }
   ],
   "quests": [],

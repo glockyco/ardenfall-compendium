@@ -39,7 +39,7 @@ import { type Piece, textOf } from "./links.ts";
 import { textAbout } from "./houses.server.ts";
 import { contentOf } from "./places.server.ts";
 import { regionOf } from "./regions.server.ts";
-import { atPlace, capitalized, lower } from "./words.ts";
+import { atPlace, capitalized, lower, NO_WAY } from "./words.ts";
 import { lorePath, loreUrl, pictureFor, questions } from "./lore.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo, viewOf, type Look } from "./photos.ts";
@@ -57,6 +57,7 @@ import {
   type Other,
   type SearchIndex,
   small,
+  UNOBTAINABLE,
   wordsOf,
 } from "./search.ts";
 import {
@@ -75,7 +76,7 @@ import {
   travelList,
 } from "./searchlists.ts";
 import { servicesOf } from "./services.server.ts";
-import { confirmed, easiest, easiestOf, idOf, rankOf, type Source } from "./sources.ts";
+import { easiest, easiestOf, idOf, rankOf, type Source } from "./sources.ts";
 import { isTable } from "./track.ts";
 /** What players type to find a page or a part of one. The Demo has its own rules, and so its own words for them. */
 const pageWords = isDemo ? demoWords : { ...demoWords, ...ruleWords };
@@ -172,7 +173,7 @@ const checkedIn = (isHere: (one: (typeof checked)[number]) => boolean) =>
 
 /** What a merchant always has comes first, then what surely lies somewhere, then what takes luck or a crime. */
 function effortOf({ versions }: ItemDocument): number {
-  const all = versions.map(({ sources }) => confirmed(sources));
+  const all = versions.map(({ sources }) => sources);
   const isSold = all
     .flat()
     .some(({ kind, chance }) => kind === "shop" && chance.kind === "certain");
@@ -202,8 +203,8 @@ export function searchIndex(): SearchIndex {
     const { address, name, addition, type, versions, alsoCalled } = item;
     const look = lookOf(address);
     const placeOf = (sources: readonly Source[]) =>
-      confirmed(sources).length > 0 ? easiest(confirmed(sources), null, true) : "Unconfirmed";
-    const way = easiestOf(item, true) ?? "Unconfirmed";
+      sources.length > 0 ? easiest(sources, null, true) : `${NO_WAY}.`;
+    const way = easiestOf(item, true) ?? `${NO_WAY}.`;
     const others = versions
       .filter((version) => versions.length > 1 && version.name !== name)
       .map((version): [string, string, string] => [
@@ -222,12 +223,12 @@ export function searchIndex(): SearchIndex {
       others,
       "",
       "",
-      effortOf(item),
+      item.obtainable ? effortOf(item) : UNOBTAINABLE,
       ...readIn(versions),
     ]);
   }
   for (const place of placeDocuments.values()) {
-    const { address, name, addition, type, region, ways, unconfirmed } = place;
+    const { address, name, addition, type, region, ways } = place;
     const [way] = type === "Interior" ? ways.filter(({ to }) => to.address !== address) : [];
     const around = addition
       ? capitalized(addition)
@@ -240,7 +241,7 @@ export function searchIndex(): SearchIndex {
       name,
       at(kinds, typeOf(place) ?? "Place"),
       view ? at(icons, view) : -1,
-      unconfirmed ? "Unconfirmed" : around,
+      around,
       [...spotsBefore(address, name), ...questsAt(place)],
       "",
       checkedIn(({ place: where }) => where === address),
@@ -258,7 +259,7 @@ export function searchIndex(): SearchIndex {
     entries.push([path, name, at(kinds, "Place"), view ? at(icons, view) : -1, "Bisawa", []]); // prettier-ignore
   }
   for (const someone of [...people.values(), ...creatures.values()]) {
-    const { kind, address, name, places, unconfirmed } = someone;
+    const { kind, address, name, places } = someone;
     const url = castUrl({ kind, address, name })!;
     const all = [...new Set(places.map(({ place }) => placeTitle(place)))];
     const where = all.length > 2 ? `${all.length} places` : all.join(" and ");
@@ -273,7 +274,7 @@ export function searchIndex(): SearchIndex {
       name,
       at(kinds, kind === "person" ? "Person" : "Creature"),
       figure ? at(icons, figure) : -1,
-      unconfirmed ? "Unconfirmed" : where,
+      where,
       [...called].map((other): [string, string, string] => [
         other,
         "",
@@ -284,15 +285,14 @@ export function searchIndex(): SearchIndex {
     ]);
   }
   for (const quest of quests.values()) {
-    const { name, starts, about, unconfirmed } = quest;
+    const { name, starts, about } = quest;
     const look = questLook(name);
     entries.push([
       questUrl(name) ?? null,
       name,
       at(kinds, "Quest"),
       look ? at(icons, look) : -1,
-      // One unconfirmed step doesn't change where it starts.
-      (starts[0] && placeTitle(starts[0].place)) ?? (unconfirmed ? "Unconfirmed" : ""),
+      starts[0] ? placeTitle(starts[0].place) : "",
       questParts(quest),
       "",
       toldIn(about ?? "", ...(quest.guide?.intro.map(({ text }) => text) ?? [])),
@@ -303,17 +303,17 @@ export function searchIndex(): SearchIndex {
     const look: Look = { src: icon, isMedal: true };
     entries.push([href, name, at(kinds, "Achievement"), at(icons, look), line, []]);
   }
-  for (const { address, name, addition, skill, icon, unconfirmed } of spells.values())
+  for (const { address, name, addition, skill, icon, obtainable: canGet } of spells.values())
     entries.push([
       `/spells/${address}`,
       addition ? `${name} (${addition})` : name,
       at(kinds, "Spell"),
       icon ? at(icons, iconUrl(icon)) : -1,
-      unconfirmed ? "Unconfirmed" : (skill ?? ""),
+      canGet ? (skill ?? "") : `${NO_WAY}.`,
       [],
       "",
       "",
-      Number(Boolean(unconfirmed)),
+      canGet ? 0 : UNOBTAINABLE,
     ]);
   for (const { address, name, icon, description, rewards } of creation.traits)
     entries.push([
@@ -400,7 +400,7 @@ export function searchIndex(): SearchIndex {
     entries.push([loreUrl(address), title, at(kinds, "Lore"), at(icons, viewOf(pictureFor(question))!), "", [], search, toldIn(intro?.text ?? "", ...said)]); // prettier-ignore
   }
   for (const { name } of closedPlaces)
-    entries.push([closedPath, name, at(kinds, "Place"), -1, CLOSED, []]);
+    entries.push([closedPath, name, at(kinds, "Place"), -1, CLOSED, [], "", "", UNOBTAINABLE]);
   const lost = lostOf();
   const own = isDemo
     ? [early]
@@ -432,10 +432,10 @@ export function searchIndex(): SearchIndex {
     entry[6] = [...services.map(({ kind }) => serviceWords[kind]), ...(teaches.length > 0 ? [trainerWords] : [])].join(" "); // prettier-ignore
   }
   // Someone who heals and the potion for it come before the food.
-  for (const { address, type, versions, unconfirmed } of items.values()) {
+  for (const { address, type, versions, obtainable: canGet } of items.values()) {
     const isHealing = versions.some(({ facts }) => facts.effects.some(({ text }) => /^Restores \d+ Health\b/.test(text))); // prettier-ignore
     const entry = entries.find((each) => each[0] === `/items/${address}`);
-    if (entry && isHealing && !unconfirmed && /^(?:Food|Potion)$/.test(type)) entry[6] = "heals";
+    if (entry && isHealing && canGet && /^(?:Food|Potion)$/.test(type)) entry[6] = "heals";
     if (entry && versions.some(({ facts }) => /\bwhile Resting\b/.test(facts.description ?? ""))) entry[6] = restWords; // prettier-ignore
   }
   for (const [url, words] of [pageWords, isDemo ? {} : fullWords].flatMap((all) =>

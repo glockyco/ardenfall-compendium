@@ -1,0 +1,59 @@
+{
+  "kind": "spell",
+  "address": "lampless-dusk",
+  "name": "Lampless Dusk",
+  "addition": null,
+  "icon": {
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tint": "#ffa94dff"
+  },
+  "skill": "Elemental Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Lampless Dusk",
+        "address": "slate-of-lampless-dusk"
+      },
+      "version": "Lesser",
+      "type": "Elemental Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Casts a glimmer of light.",
+          "grows": null
+        },
+        {
+          "text": "Applies 13 Fire Damage on impact.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [3.2453, 10.3774],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "manaNeeded": null,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": null,
+      "way": null,
+      "summons": null
+    }
+  ],
+  "obtainable": false,
+  "onlyInFiles": 0
+}

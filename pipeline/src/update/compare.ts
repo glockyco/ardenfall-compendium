@@ -77,7 +77,6 @@ function contradictions(
   return fitting.flatMap(({ kind, id, on, row }) =>
     byClass<Finding[]>(calculated.of(kind, id), {
       reachable: () => [],
-      unconfirmed: () => [],
       unavailable: ({ reason }) => [
         {
           rule: "update play contradicted",

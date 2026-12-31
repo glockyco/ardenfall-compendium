@@ -15,13 +15,13 @@ import { character, isDemo } from "#lib/build.ts";
 import { demoBonuses, quietSpells } from "#lib/guide/bonuses.ts";
 import { noBrewing } from "#lib/guide/items.ts";
 import { lookOf } from "../cast.server.ts";
-import { basics, itemAt, items, people, questUrlAt, spells } from "../documents.server.ts";
+import { basics, itemAt, people, questUrlAt, spells, obtainable } from "../documents.server.ts";
 import { questLook } from "../questlinks.server.ts";
 import { rulesNumbers } from "../rules.server.ts";
 import { rowOf } from "../spells.server.ts";
 import type { Look } from "../photos.ts";
 import { iconUrl } from "../pictures.ts";
-import { confirmed, isCrime, rankOf, type Source } from "../sources.ts";
+import { isCrime, rankOf, type Source } from "../sources.ts";
 import type { Piece } from "../links.ts";
 import { bowNote, wayBy, wayToItem } from "../named.server.ts";
 import { pocketOf } from "../thefts.server.ts";
@@ -184,8 +184,8 @@ const byUse = (a: Follower, b: Follower) =>
 /** An item once for each level that its versions ask for, in the best one that a player can get at that level. */
 function followersOf(item: ItemDocument, stat: CharacterStat): Follower[] {
   const own = item.versions
-    .filter(({ sources }) => confirmed(sources).length > 0)
-    .toSorted((a, b) => rankOf(confirmed(a.sources)) - rankOf(confirmed(b.sources)))
+    .filter(({ sources }) => sources.length > 0)
+    .toSorted((a, b) => rankOf(a.sources) - rankOf(b.sources))
     .flatMap((version) => followerOf(item, version, stat) ?? []);
   return [...Map.groupBy(own, ({ minimum }) => minimum).values()].map((same) =>
     same.reduce((best, each) => ((each.number ?? 0) > (best.number ?? 0) ? each : best)),
@@ -210,8 +210,8 @@ function followerOf(item: ItemDocument, version: Version, stat: CharacterStat): 
     isWeapon: damage !== null,
     growing: growingOf(version),
     scale,
-    way: wayBy(confirmed(version.sources)),
-    share: shareIn(confirmed(version.sources)),
+    way: wayBy(version.sources),
+    share: shareIn(version.sources),
   };
 }
 
@@ -282,24 +282,22 @@ function alsoOf(followers: readonly Follower[]): string[] {
 }
 
 function raisesOf(stat: CharacterStat): Raising[] {
-  const found = [...items.values()].flatMap((item): (Raising & { share: number })[] =>
-    item.unconfirmed
-      ? []
-      : item.versions.flatMap((version) => {
-          const ways = confirmed(version.sources);
-          const found = version.facts.bonuses.find((bonus) => bonus.stat === stat.id);
-          if (!found || ways.length === 0) return [];
-          return {
-            href: versionUrl(item, version),
-            name: version.name,
-            look: lookOf(item.address),
-            points: found.points,
-            scale: found.scale,
-            time: found.seconds === null || found.seconds < 0 ? "" : `For ${found.seconds} seconds`,
-            way: wayBy(ways),
-            share: shareIn(ways),
-          };
-        }),
+  const found = obtainable.items.flatMap((item): (Raising & { share: number })[] =>
+    item.versions.flatMap((version) => {
+      const ways = version.sources;
+      const found = version.facts.bonuses.find((bonus) => bonus.stat === stat.id);
+      if (!found || ways.length === 0) return [];
+      return {
+        href: versionUrl(item, version),
+        name: version.name,
+        look: lookOf(item.address),
+        points: found.points,
+        scale: found.scale,
+        time: found.seconds === null || found.seconds < 0 ? "" : `For ${found.seconds} seconds`,
+        way: wayBy(ways),
+        share: shareIn(ways),
+      };
+    }),
   );
   const most = ({ points }: Raising) => points.by.reduce((sum, each) => sum + each, 0);
   // What one wears lasts, and a potion is over after a minute.
@@ -352,7 +350,7 @@ function wareFor(): Example | null {
   const all = [...people.values()].flatMap(
     ({ name: from, address: at, sells }) =>
     sells
-      .filter(({ chance, conditions }) => chance.kind === "certain" && !conditions.some(({ kind }) => /^(?:later|quest|needs|unconfirmed)$/.test(kind)))
+      .filter(({ chance, conditions }) => chance.kind === "certain" && !conditions.some(({ kind }) => /^(?:later|quest|needs)$/.test(kind)))
       .map(({ item: { name, address }, type, value }) => ({ name, value, href: itemUrl({ name, address }), from, owner: `/people/${at}`, isWeapon: / Weapon$/.test(type) })), // prettier-ignore
   );
   const [best] = all.toSorted((a, b) => Number(b.isWeapon) - Number(a.isWeapon) || b.value - a.value); // prettier-ignore
@@ -374,7 +372,7 @@ function pocketFor(): StatView["pocket"] {
 const [ware, pocket] = [wareFor(), pocketFor()];
 
 export function statViewOf(stat: CharacterStat): StatView {
-  const followers = [...items.values()]
+  const followers = obtainable.items
     .flatMap((item) => followersOf(item, stat))
     .toSorted((a, b) => a.minimum - b.minimum || byUse(a, b));
   const hasLocks = [character.locks.skill, character.locks.attribute].includes(stat.id);

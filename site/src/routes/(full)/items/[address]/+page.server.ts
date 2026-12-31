@@ -4,9 +4,11 @@ import { lookOf, pictureOf } from "#lib/full/cast.server.ts";
 import { itemAt, items, names, spells } from "#lib/full/documents.server.ts";
 import { rivalsOf } from "#lib/full/compare.server.ts";
 import { aboutVersions } from "#lib/full/itemabout.server.ts";
+import { enchantmentId } from "#lib/full/enchantments.ts";
+import { enchantments } from "#lib/full/enchantments.server.ts";
 import { recipesOf } from "#lib/full/itemsources.server.ts";
 import { sourcesOf } from "#lib/full/itemways.server.ts";
-import { peopleNamed, wayTo } from "#lib/full/named.server.ts";
+import { onlyInFiles, peopleNamed, unobtainable, wayTo } from "#lib/full/named.server.ts";
 import type { Look } from "#lib/full/photos.ts";
 import { isRelated } from "#lib/full/reading.ts";
 import { reachOf } from "#lib/full/reach.server.ts";
@@ -16,7 +18,7 @@ import { usesOf } from "#lib/full/uses.server.ts";
 import { fightingWith } from "#lib/full/weapons.server.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 
-import { LOST, loreRead } from "#lib/full/lore.server.ts";
+import { loreRead } from "#lib/full/lore.server.ts";
 
 const worthOf = (value: number) =>
   value > 0 ? `Worth ${grouped(value)} ${money}.` : "Can't be sold.";
@@ -56,7 +58,6 @@ export function load({ params: { address } }: { params: { address: string } }) {
     book: version.facts.book && { pages: version.facts.book.pages, pictureSha256: version.facts.book.pictureSha256 }, // prettier-ignore
     raises: version.facts.book?.raises ?? null,
     teaches: version.facts.teaches,
-    withoutSource: version.facts.book && version.withoutSource === "No known source." ? LOST : version.withoutSource, // prettier-ignore
     recipes: recipesOf(version),
     sources: {
       ...sourcesOf(version, at, uses.rows, item.type === "Money"),
@@ -90,10 +91,11 @@ export function load({ params: { address } }: { params: { address: string } }) {
       icon: item.icon,
       uses,
       ingredientOf: item.uses.ingredientOf,
-      unconfirmed: item.unconfirmed,
+      unobtainable: item.obtainable ? null : unobtainable("this", item.whyNot),
+      leftOut: onlyInFiles(item.onlyInFiles, "version", "versions"),
       about: aboutVersions(item),
       fighting: fightingWith(address),
-      rivals: rivalsOf(item),
+      rivals: item.obtainable ? rivalsOf(item) : null,
       reach: reachOf(
         item.versions.map(({ name, facts }) => ({
           name,
@@ -109,6 +111,11 @@ export function load({ params: { address } }: { params: { address: string } }) {
     /** The item itself, as it looks in the game. Several items can share one look, which has no picture. */
     render: pictureOf(address),
     looks,
+    /** Those of its enchantments that the page about them has. It leaves out what only the files have. */
+    enchantments: item.versions
+      .flatMap(({ facts }) => facts.effects)
+      .flatMap(({ from, when }) => (from === null ? [] : [enchantmentId(from, when)]))
+      .filter((id) => enchantments.some((one) => one.id === id)),
     lore: item.versions.map(({ facts }) => loreRead(address, facts.book?.pages ?? [])),
     /** The creatures that an effect names. */
     called: peopleNamed([...new Set(called)]),

@@ -10,7 +10,7 @@ import type {
 import { textOfOpening } from "../../../../pipeline/src/publish/openings.ts";
 import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { theOwn } from "../../../../pipeline/src/publish/roles.ts";
-import { castUrl, countOf, neededFor, doubtOf, lookOf, isGuard, isSure, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
+import { castUrl, countOf, neededFor, lookOf, isGuard, isTaken, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
 import { homesOf, pointsOf, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
 import { dayOfEach, seenDoing } from "./days.server.ts";
@@ -21,6 +21,7 @@ import {
   placeTitle,
   worldMap,
   questUrl,
+  obtainable,
 } from "./documents.server.ts";
 import { PER_HIT } from "./effects.ts";
 import { factionNamed } from "./factionlinks.server.ts";
@@ -188,7 +189,6 @@ interface QuestRole {
   isStart: boolean;
   /** What this person does in it besides, one thing to a line. */
   lines: Piece[][];
-  unconfirmed?: string;
 }
 
 /** The quest in which someone offers something. */
@@ -240,13 +240,11 @@ function questsOf(person: PersonDocument): QuestRole[] {
   const told = rolesOf(`/people/${person.address}`);
   const roles = [...new Set([...told.keys(), ...questNames(person)])].map((name) => {
     const starts = quests.filter(({ quest }) => quest === name);
-    const sure = starts.filter(isSure);
-    const start = sure[0] ?? starts[0];
+    const [start] = starts;
     const role = told.get(name);
     /** The first sentence of the page names every quest that starts with them. */
     const isSaid = role === undefined && starts.length > 0;
-    const doubt = start && doubtOf(start.conditions);
-    const given = gives.filter((row) => isSure(row) && isDuring(row, name));
+    const given = gives.filter((row) => isDuring(row, name));
     const taken = takes.filter(({ quest }) => quest === name);
     const loss = losses.find(({ quest }) => quest === name);
     const links = (rows: readonly { item: CastItem["item"]; count?: number }[]): Piece[] => {
@@ -273,9 +271,7 @@ function questsOf(person: PersonDocument): QuestRole[] {
           ...(start && !isSaid
             ? [[{ text: `${They} ${s ? "starts" : "start"} this quest.` }]]
             : []),
-          ...(start?.conditions ?? [])
-            .filter(({ kind }) => kind !== "unconfirmed")
-            .map((condition) => conditionText(condition)),
+          ...(start?.conditions ?? []).map((condition) => conditionText(condition)),
           ...(taken.length > 0
             ? [[{ text: `Bring ${them} ` }, ...links(taken), { text: "." }]]
             : []),
@@ -295,11 +291,10 @@ function questsOf(person: PersonDocument): QuestRole[] {
       isStart: start !== undefined,
       isSaid,
       lines,
-      ...(doubt ? { unconfirmed: doubt } : {}),
     };
   });
-  // Whose only part is unconfirmed has nothing to tell a player, and a start stands in the first sentence.
-  const shown = roles.filter(({ isStart, isSaid, lines, unconfirmed }) => lines.length > 0 || (isStart && (!isSaid || unconfirmed !== undefined))); // prettier-ignore
+  // A start stands in the first sentence.
+  const shown = roles.filter(({ isStart, isSaid, lines }) => lines.length > 0 || (isStart && !isSaid)); // prettier-ignore
   const { quests: named } = openingFor(person);
   const known = new Set([...shown, ...roles.filter(({ isSaid }) => isSaid)].map(({ name }) => name)); // prettier-ignore
   return [
@@ -441,7 +436,7 @@ export const purposes = [
 export type Purpose = (typeof purposes)[number];
 export function purposesOf(person: PersonDocument): Purpose[] {
   const { sells, quests, teaches, services, gives } = person;
-  const rides = person.rides.filter(({ unconfirmed }) => !unconfirmed);
+  const rides = person.rides.filter(isTaken);
   const found: Purpose[] = [
     ...(rides.length + teaches.length > 0 ? (["service"] as const) : []),
     ...(sells.length > 0 ? (["trade"] as const) : []),
@@ -453,7 +448,7 @@ export function purposesOf(person: PersonDocument): Purpose[] {
   ];
   if (found.length > 0) return found;
   if (questNames(person).size > 0) return ["part"];
-  if (gives.some(isSure)) return ["gift"];
+  if (gives.length > 0) return ["gift"];
   // What one of a hundred bandits carries says nothing about the others.
   return countOf(person) === 1 && treasuresOf(person).length > 0 ? ["treasure"] : ["other"];
 }
@@ -469,17 +464,12 @@ function movesOf(person: PersonDocument): Row[] {
     const by = movingBy(place);
     return by && `${sinceIn(by, "until")} ${secretIn(by) ?? ""}`;
   };
-  const sure = person.places.filter(isSure);
-  const moved = [...Map.groupBy(sure, momentOf)];
+  const moved = [...Map.groupBy(person.places, momentOf)];
   if (moved.length < 2 || !moved.some(([moment]) => moment === undefined)) return homesOf(person.places, "people", linkTo(person)); // prettier-ignore
   // Who only moves within one place stays there for a reader.
   const [start] = moved.find(([moment]) => moment === undefined)![1];
-  if (sure.every(({ place }) => placeTitle(place) === placeTitle(start!.place)))
-    return homesOf(
-      [start!, ...person.places.filter((place) => !isSure(place))],
-      "people",
-      linkTo(person),
-    );
+  if (person.places.every(({ place }) => placeTitle(place) === placeTitle(start!.place)))
+    return homesOf([start!], "people", linkTo(person));
   const rows = moved
     .toSorted(([a], [b]) => Number(a !== undefined) - Number(b !== undefined))
     .map(([, places], at): Row => {
@@ -497,7 +487,7 @@ function movesOf(person: PersonDocument): Row[] {
         spots: own.flatMap(({ spots }) => spots),
       };
     });
-  return [...rows, ...homesOf(person.places.filter((place) => !isSure(place)), "people", linkTo(person))]; // prettier-ignore
+  return rows;
 }
 
 /** Where they are: their own spot, their own picture when it is wide, or else that of the place that the first sentence names. */
@@ -579,6 +569,7 @@ export function personAt(address: string) {
   const person = people.get(address);
   if (!person) throw new Error(`there is no page for a person "${address}"`);
   const { name, rides, gives, canBePickpocketed } = person;
+  const taken = rides.filter(isTaken);
   const treasures = new Set(treasuresOf(person).map(({ item }) => item.name));
   const day = hoursOf(person);
   /** The first sentence says since when they are there. */
@@ -604,7 +595,8 @@ export function personAt(address: string) {
       : moves.map((row) => ({ ...row, lines: row.lines.filter((line) => !everywhere.some((other) => wholeTextOf(other) === wholeTextOf(line))) })); // prettier-ignore
   const isUsual = ({ conditions }: PersonDocument["places"][number]) => conditions.every(({ kind }) => kind === "stock"); // prettier-ignore
   /** Where they are before any quest moves them, or as close to that as we know. */
-  const usual = [person.places.filter(isUsual), person.places.filter(isSure), person.places].find((some) => some.length > 0) ?? []; // prettier-ignore
+  const atFirst = person.places.filter(isUsual);
+  const usual = atFirst.length > 0 ? atFirst : person.places;
   const usually = homesOf(usual, "people", linkTo(person)).map((row) => ({
     ...row,
     id: `usual-${row.id}`,
@@ -635,7 +627,6 @@ export function personAt(address: string) {
     factions: person.groups.flatMap((group) => factionNamed(group) ?? []),
     voice: person.voice ?? null,
     talks: talksAt(address),
-    unconfirmed: person.unconfirmed,
     figure: photosOf("person", address).cutout,
     glance: glanceOf(person),
     /** Where they stand: their own picture when it is wide, or else that of the place. */
@@ -651,7 +642,7 @@ export function personAt(address: string) {
         .filter(
           (condition) =>
             // The places say on how many days someone is there.
-            !/^(?:stock|unconfirmed|appears)$/.test(condition.kind) &&
+            !/^(?:stock|appears)$/.test(condition.kind) &&
             !isSaid(condition.text) &&
             person.sells.every(({ conditions }) =>
               conditions.some((other) => isSame(other, condition)),
@@ -669,27 +660,23 @@ export function personAt(address: string) {
       .map(({ title, price, lines }) => ({ title, price, lines })),
     /** What a quest takes away again, unless it stands above their shop. */
     losses: lossesOf(person),
-    rides: rides
-      .map(({ to, price, arrival, unconfirmed }) => ({
+    rides: taken
+      .map(({ to, price, arrival }) => ({
         name: to.name,
         /** Where in a wide place the ride ends. */
         arrival: arrival ? [{ text: `You arrive ${splitPlace(arrival.name)[0]}` }, { text: spotName(arrival.name), href: placePath(arrival) }, { text: "." }] : null, // prettier-ignore
         href: `/places/${to.address}`,
         price,
         look: viewOf(photosOf("place", to.address).scene),
-        unconfirmed: rides.every((ride) => ride.unconfirmed === unconfirmed) ? null : unconfirmed,
       }))
       .toSorted((a, b) => a.price - b.price),
-    /** What holds for every ride: what a player needs first, or why nobody knows whether they are taken along. */
-    rideNotes: (rides[0]?.conditions ?? []).map((condition) => [...linked(told(condition), [...namedIn(condition), ...onlyPlaces]), ...secretsOf(condition)]), // prettier-ignore
-    rideDoubt: rides.every((ride) => ride.unconfirmed === rides[0]!.unconfirmed)
-      ? (rides[0]?.unconfirmed ?? null)
-      : null,
+    /** What holds for every ride: what a player needs first, or that nobody is taken along. */
+    rideNotes: rides.length > 0 && taken.length === 0 ? [[{ text: rides[0]!.refusal! }]] : (taken[0]?.conditions ?? []).map((condition) => [...linked(told(condition), [...namedIn(condition), ...onlyPlaces]), ...secretsOf(condition)]), // prettier-ignore
     quests: questsOf(person),
     /** What they give away outside of a quest. */
     gifts: [
       ...Map.groupBy(
-        gives.filter((row) => isSure(row) && !row.conditions.some(({ kind }) => kind === "quest")),
+        gives.filter((row) => !row.conditions.some(({ kind }) => kind === "quest")),
         ({ conditions }) => neededFor(conditions) ?? "",
       ),
     ].map(([needed, rows]) => ({ needed, wares: rows.map(wareOf) })),
@@ -756,13 +743,12 @@ function carriedBy(person: PersonDocument, treasures: ReadonlySet<string>) {
 
 /** What lies in their home for a player to take, as far as it opens something or belongs to a quest. */
 function thingsAt(home: NonNullable<PersonDocument["home"]>): Piece[] {
-  return [...items.values()].flatMap(({ name, address, type, versions }) =>
+  return obtainable.items.flatMap(({ name, address, type, versions }) =>
     /^(?:Key|Quest item)$/.test(type) &&
     versions.some(({ sources }) =>
       sources.some(
-        ({ kind, spots, conditions }) =>
+        ({ kind, spots }) =>
           /^(?:lying|container)$/.test(kind) &&
-          isSure({ conditions }) &&
           spots.some((spot) => spot.map === "world" && isOn(home.ground, spot)),
       ),
     )

@@ -9,7 +9,7 @@ import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
 import { isDemo } from "#lib/build.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 import { demoUses, islandFlight, noBrewing } from "../guide/items.ts";
-import { items, placeDocuments, questUrl } from "./documents.server.ts";
+import { items, placeDocuments, questUrl, obtainable } from "./documents.server.ts";
 import { spotsAt } from "./insides.server.ts";
 import type { SourceGroup, WayRow } from "./itemsources.ts";
 import { kindOf } from "./kinds.ts";
@@ -18,7 +18,7 @@ import { peopleNamed } from "./named.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { viewOf } from "./photos.ts";
 import { questLook, questPartsAt, rolesOf } from "./questlinks.server.ts";
-import { confirmed, isSteady, isUnconfirmed, levelsOf } from "./sources.ts";
+import { isSteady, levelsOf } from "./sources.ts";
 import { wayOf } from "./ways.server.ts";
 import { and, atPlace, capitalized, lower } from "./words.ts";
 import { placePath } from "./placelinks.ts";
@@ -65,9 +65,9 @@ const TREASURE = 20;
 const NAMED = 5;
 /** Whether a lock is that of a door on the way, and not that of the thing itself. */
 const isBehind = (condition: Condition) => condition.kind === "locked" && condition.of === "door";
-for (const { name, address, type, versions } of items.values())
+for (const { name, address, type, versions } of obtainable.items)
   for (const { facts, sources } of versions)
-    for (const source of confirmed(sources)) {
+    for (const source of sources) {
       const { place, conditions } = source;
       const worth = /^(?:Key|Quest item|Note)$/.test(type) ? Infinity : facts.value;
       for (const condition of conditions)
@@ -89,7 +89,7 @@ for (const { name, address, type, versions } of items.values())
 
 /** How a floating island is told from the others, such as `southwest of Bisawa`. */
 const sideOf = (name: string) => /^Floating island (.+)$/.exec(name)?.[1];
-const islands = new Set([...items.values()].flatMap(({ versions }) => versions.flatMap(({ sources }) => confirmed(sources).flatMap(({ place }) => (place && sideOf(place.name) ? place.name : []))))); // prettier-ignore
+const islands = new Set(obtainable.items.flatMap(({ versions }) => versions.flatMap(({ sources }) => sources.flatMap(({ place }) => (place && sideOf(place.name) ? place.name : []))))); // prettier-ignore
 const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six"];
 
 /** `Three of the four, southwest, south and southeast of Bisawa.` All of them lie around one place. */
@@ -158,7 +158,7 @@ export function openedBy(
 }
 
 function doorRows({ name: item, address, uses }: ItemDocument): UseRow[] {
-  return uses.opens.map(({ name, owners, place, spot, unconfirmed }, at) => {
+  return uses.opens.map(({ name, owners, place, spot }, at) => {
     const interior = interiorAt(name);
     const what = openedBy(item, { name, owners });
     const all = [...(behind.get(address) ?? [])]
@@ -180,9 +180,7 @@ function doorRows({ name: item, address, uses }: ItemDocument): UseRow[] {
       lines: [
         [{ text: place.name, href: placePath(place) }],
         ...(inside.length > 0 ? [[{ text: "Inside you find the " }, ...sentenceOf(inside)]] : []),
-        ...(unconfirmed ? [[{ text: `Unconfirmed. ${unconfirmed}` }]] : []),
       ],
-      ...(unconfirmed ? { unconfirmed } : {}),
       spots: spotsAt([spot], place.address),
     };
   });
@@ -196,9 +194,9 @@ function lockRows(): UseRow[] {
   return [...placeDocuments.values()].flatMap(
     ({ address, name, doors, containers, ways }): UseRow[] => {
       const locked = [
-        ...containers.filter((row) => !isUnconfirmed(row)),
+        ...containers,
         // Some doors have the name of what lies behind them, and two of them would make two of that.
-        ...doors.filter((row) => !isUnconfirmed(row)).map((row) => ({ ...row, name: "Door" })),
+        ...doors.map((row) => ({ ...row, name: "Door" })),
         ...ways.flatMap(({ out }) => (out ? [{ name: "Door", count: 1, conditions: out.conditions }] : [])), // prettier-ignore
       ].flatMap(({ name: what, count, conditions }) => {
         const level = levelOf(conditions);
@@ -247,7 +245,7 @@ function questRows({
   const told = new Set([
     ...uses.quests.flatMap((use) => (isGuided(address, use) ? [] : (use.quest ?? []))),
     ...versions.flatMap(({ sources }) =>
-      confirmed(sources).flatMap(({ kind, from }) => (kind === "reward" && from ? [from] : [])),
+      sources.flatMap(({ kind, from }) => (kind === "reward" && from ? [from] : [])),
     ),
   ]);
   const taken = uses.quests.flatMap((use, at) => {

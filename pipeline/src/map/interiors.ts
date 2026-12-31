@@ -27,17 +27,10 @@ const PLANE = { size: 1000, share: 0.9, height: 0.5 };
 /** The steps in height that a drawing can have, in metres, and how many of them it has at most. */
 const STEPS = { sizes: [0.5, 1, 2, 3, 5], most: 20 };
 
+/** The ground of an interior that a player gets to. Its shapes are in `<address>.json`. */
 export interface InteriorMap {
   /** Of the page of the interior. */
   readonly address: string;
-  /** The ground that a player gets to. Null when there is none. */
-  readonly sure: Drawing | null;
-  /** The same with the ground that is unconfirmed, in stripes. Null when there is none. */
-  readonly all: Drawing | null;
-}
-
-/** The shapes are in `<address>/<sure or all>.json`. */
-export interface Drawing {
   /** The rectangle around the ground, in metres. */
   readonly west: number;
   readonly east: number;
@@ -54,7 +47,8 @@ export interface Drawing {
    */
   readonly spots: Readonly<Record<string, readonly [least: number, most: number]>>;
 }
-/** What `<address>/<sure or all>.json` holds. */
+
+/** What `<address>.json` holds. */
 export interface Shapes {
   /** The heights of the lowest and the highest ground of the interior, in metres. */
   readonly low: number;
@@ -90,7 +84,7 @@ interface Documents {
 
 /** The ground of each interior that has a spot in the documents and ground below it, with its spots. */
 function groundsOf(
-  { snapshot, rules }: LoadedSnapshot,
+  { snapshot }: LoadedSnapshot,
   { area }: Pick<Evidence, "area">,
   documents: Documents,
 ): { address: string; pieces: Piece[]; spots: readonly Spot[] }[] {
@@ -105,11 +99,9 @@ function groundsOf(
     for (const [address, own] of [...spots].sort(([a], [b]) => a.localeCompare(b, "en"))) {
       const pieces: Piece[] = [
         ...new Set(own.map(cellOf).flatMap((cell) => proven.get(cell) ?? [])),
-      ].map((points) => ({ points, isSure: true }));
+      ];
       // Ground without a known way to it shows where something stands on it. The rest can be a roof.
-      for (const { pieces: part, isSure } of area.groundUnder(inside.id, own))
-        if ((isSure || !rules.onlyProven) && !isPlane(part))
-          pieces.push(...part.map((points) => ({ points, isSure })));
+      for (const part of area.groundUnder(inside.id, own)) if (!isPlane(part)) pieces.push(...part);
       if (pieces.length > 0) grounds.push({ address, pieces, spots: own });
     }
   }
@@ -180,34 +172,15 @@ function extentOf(shape: readonly (readonly Point[])[]) {
   return { west, east, south, north, low, high };
 }
 
-/** Draws one interior into the folder `<output>/<address>`. */
+/** Draws one interior into the file `<output>/<address>.json`. */
 export async function writeInterior(
   address: string,
   pieces: readonly Piece[],
   spots: readonly Spot[],
   output: string,
 ): Promise<InteriorMap> {
-  const folder = join(output, address);
-  await mkdir(folder, { recursive: true });
-  const sure = pieces.filter(({ isSure }) => isSure);
-  // Ground has the same colour in both.
-  const { low, high } = extentOf(pieces.map(({ points }) => points));
-  const draw = (some: readonly Piece[], name: string) =>
-    writeDrawing(some, spots, { low, high }, join(folder, `${name}.json`));
-  return {
-    address,
-    sure: sure.length > 0 ? await draw(sure, "sure") : null,
-    all: sure.length < pieces.length ? await draw(pieces, "all") : null,
-  };
-}
-
-async function writeDrawing(
-  pieces: readonly Piece[],
-  spots: readonly Spot[],
-  { low, high }: { readonly low: number; readonly high: number },
-  path: string,
-): Promise<Drawing> {
-  const extent = extentOf(pieces.map(({ points }) => points));
+  const extent = extentOf(pieces);
+  const { low, high } = extent;
   const [west, south] = [Math.floor(extent.west) - 1, Math.floor(extent.south) - 1];
   const [east, north] = [Math.ceil(extent.east) + 1, Math.ceil(extent.north) + 1];
   const grid: Grid = {
@@ -225,8 +198,9 @@ async function writeDrawing(
     layers: layers.map((_, number) => outlineOf(layers, number, grid, step)),
     stacks,
   };
-  await writeFile(path, `${JSON.stringify(shapes)}\n`);
+  await writeFile(join(output, `${address}.json`), `${JSON.stringify(shapes)}\n`);
   return {
+    address,
     west,
     east,
     south,

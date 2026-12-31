@@ -568,9 +568,7 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     }
   ],
   "uses": {
@@ -578,5 +576,7 @@
     "opens": [],
     "quests": []
   },
-  "unconfirmed": null
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
 }

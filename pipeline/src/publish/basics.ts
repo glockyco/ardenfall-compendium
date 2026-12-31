@@ -339,8 +339,8 @@ export function brewingOf({
   return {
     stations: snapshot.craftingStations.flatMap(({ craft, name, position, presentAtStart }) => {
       // The calculation of what can be reached follows no place for brewing, only the ground at it.
-      const conditions = presentAtStart ? world.marksAt(position) : null;
-      return conditions === null ? [] : [{ craft, name: given(shownText(name), "the name of a place for brewing"), place: world.link(position), spot: world.spot(position), conditions }]; // prettier-ignore
+      const isThere = presentAtStart && world.isReached(position);
+      return !isThere ? [] : [{ craft, name: given(shownText(name), "the name of a place for brewing"), place: world.link(position), spot: world.spot(position) }]; // prettier-ignore
     }),
     carried: snapshot.items.flatMap(({ id, equipment }) => {
       const item = pagedLink(link(id));

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { linesOf, type SourceRow, type VersionSources } from "./itemsources.ts";
   import { pocketOdds } from "./character/pockets.ts";
+  import HomeList from "./HomeList.svelte";
   import KindIcon from "./KindIcon.svelte";
   import ListRow from "./ListRow.svelte";
   import More from "./More.svelte";
@@ -30,12 +31,12 @@
         unit,
         pocket,
         finds,
+        homes,
         isTheft,
         face,
         kind,
-        unconfirmed,
       } = row}
-      {#snippet mark()}<KindIcon id={kind} unconfirmed={unconfirmed !== undefined} />{/snippet}
+      {#snippet mark()}<KindIcon id={kind} />{/snippet}
       <ListRow
         {id}
         {name}
@@ -49,7 +50,9 @@
         tags={isTheft ? [{ text: "Theft", isCrime: true }] : []}
         look={face ? { src: face, figure: kind === "creatures" ? "creature" : "person" } : row.look}
         mark={row.look && row.spots.length === 0 ? undefined : mark}
-      />
+      >
+        {#snippet below()}{#if homes}<HomeList {homes} />{/if}{/snippet}
+      </ListRow>
     {/each}
   </Rows>
 {/snippet}
@@ -80,15 +83,5 @@
       </Part>
     {/each}
     {@render flown(false)}
-  </More>
-{/if}
-{#if sources.unsure.rows.length > 0}
-  <More
-    count={sources.unsure.rows.length}
-    title="{sources.unsure.rows.length} unconfirmed"
-    isUnconfirmed
-  >
-    {@render above(sources.unsure.notes)}
-    {@render list(sources.unsure.rows)}
   </More>
 {/if}

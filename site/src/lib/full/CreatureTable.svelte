@@ -48,8 +48,6 @@
     name: row.name,
     href: `/creatures/${row.address}`,
     look: row.look ?? "",
-    note: row.isUnconfirmed ? "unconfirmed" : null,
-    isFaint: row.isUnconfirmed,
     cells: [
       row.level.text,
       row.health.text,

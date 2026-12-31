@@ -57,6 +57,14 @@ const people = documentsIn<PersonDocument>("people");
 const creatures = documentsIn<CreatureDocument>("creatures");
 const spells = documentsIn<SpellDocument>("spells");
 const quests = documentsIn<QuestDocument>("quests");
+/**
+ * Every item and spell that a player can get. All that names, counts or compares them reads these. The others have a
+ * page, a row in the list of their kind and a place at the end of the search.
+ */
+const obtainable = {
+  items: [...items.values()].filter((item) => item.obtainable),
+  spells: [...spells.values()].filter((spell) => spell.obtainable),
+};
 const questUrlAt = (address: string): string | undefined =>
   quests.has(address) ? `/quests/${address}` : undefined;
 /** Where a quest is described, by its name. Undefined for one that nobody with a page starts. */
@@ -93,8 +101,7 @@ const interiorMaps = new Map(
     (map) => [map.address, map],
   ),
 );
-const shapesPath = (address: string, ground: string) =>
-  join(documents, "interiors", address, `${ground}.json`);
+const shapesPath = (address: string) => join(documents, "interiors", `${address}.json`);
 
 const places = JSON.parse(readFileSync(join(documents, "places.json"), "utf8")) as PlacesDocument;
 
@@ -115,7 +122,6 @@ export const typeOf = ({ type, isDungeon }: PlaceDocument) => (isDungeon ? "Dung
 
 /** The names on the map. The towns come first, and a small place before the region around it. */
 const names = places.outdoors
-  .filter(({ unconfirmed }) => !unconfirmed)
   .map(({ name, address, isRegion, centre: { x, z } }) => ({
     name,
     x,
@@ -140,6 +146,7 @@ export {
   items,
   lore,
   names,
+  obtainable,
   people,
   placeDocuments,
   places,

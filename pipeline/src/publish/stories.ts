@@ -11,8 +11,6 @@ import type { Standings } from "../rules/standings.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 import type { Figure } from "../reach/figures.ts";
 import type { Cast } from "./cast.ts";
-import type { Condition } from "./document.ts";
-import { marksIn } from "./gate.ts";
 import { amountOf, grouped } from "./numbers.ts";
 import { listed, shownText, unique } from "./text.ts";
 import { type Ask, askOf, type Demand, type DemandSet, textOf, together } from "./asks.ts";
@@ -28,8 +26,6 @@ export interface Speaker {
   readonly isPerson: boolean;
   readonly position: Position;
   readonly level: number;
-  /** Set when we don't know whether a player gets to them. */
-  readonly marks: readonly Condition[];
 }
 
 /** A graph that can run in the game: a conversation that a player can have, or the rules of a quest. */
@@ -49,8 +45,6 @@ export interface Step {
   readonly action: Action;
   /** Who does it, each at the spot where they can. Null for the rules of a quest. */
   readonly speakers: readonly Speaker[] | null;
-  /** Set when we don't know whether it ever happens. */
-  readonly marks: readonly Condition[];
 }
 
 /**
@@ -83,11 +77,10 @@ function storyOf(
   for (const { id, actions, replies } of graph.nodes) {
     for (const action of [...actions, ...replies.flatMap((reply) => reply.actions)]) {
       const need = world.chain.step(action);
-      const marks = world.marksOf(need);
-      if (marks === null) continue;
+      if (!world.isShown(need)) continue;
       const doing =
         speakers?.filter(({ figure }) => figure === null || world.happensAt(figure, need)) ?? null;
-      steps.push({ story, nodeId: id, action, speakers: doing, marks });
+      steps.push({ story, nodeId: id, action, speakers: doing });
     }
   }
   return story;
@@ -110,15 +103,11 @@ function speakersByDialogue(
         // Of the spots of a person, the pages name one.
         const person = known.get(figure);
         if (person === undefined) return [];
-        const marks = marksIn(person.conditions);
-        return [
-          { name: person.name, figure, isPerson: true, position, level: person.level, marks },
-        ];
+        return [{ name: person.name, figure, isPerson: true, position, level: person.level }];
       }
-      const marks = world.marksOf(need);
-      if (marks === null) return [];
+      if (!world.isShown(need)) return [];
       const level = levelAt(rows, { fromArea: true, offset: 0, fixed: null }, position);
-      return [{ name: shownText(name), figure: null, isPerson: false, position, level, marks }];
+      return [{ name: shownText(name), figure: null, isPerson: false, position, level }];
     });
     if (found.length > 0) speakers.set(id, found);
   }

@@ -39,7 +39,6 @@ import type {
 } from "./document.ts";
 import { type FactReader, productsBySkill, worth } from "./facts.ts";
 import { byEffort } from "./easiest.ts";
-import { marksIn, together } from "./gate.ts";
 import { sharedConditions, sharedKey } from "./hints.ts";
 import { grouped } from "./numbers.ts";
 import { merchantsOf } from "./merchants.ts";
@@ -122,7 +121,10 @@ class Finder {
 
   sources(): Map<string, Source[]> {
     return new Map(
-      [...this.#finds].map(([id, finds]) => [id, rowsOf(id, finds, this.context)] as const),
+      [...this.#finds].flatMap(([id, finds]) => {
+        const known = finds.filter(({ position }) => position === null || this.context.world.hasPage(position)); // prettier-ignore
+        return known.length > 0 ? [[id, rowsOf(id, known, this.context)] as const] : [];
+      }),
     );
   }
 
@@ -195,12 +197,11 @@ class Finder {
       const { body, position, isOwned, lock } = container;
       const { world } = this.context;
       const there = world.conditionsOf("container", container);
-      const marks = world.marksOf(world.chain.container(container));
-      if (there === null || marks === null) continue;
+      if (there === null || !world.isShown(world.chain.container(container))) continue;
       const conditions = [
         ...(lock === null ? [] : lockConditions(this.context, lock, null)),
         ...(isOwned ? [theftOf(lock)] : []),
-        ...together(there, marks),
+        ...there,
       ];
       const from = containerName(rows, container);
       for (const [id, odds] of this.#contents.ofContainer(container)) {
@@ -305,7 +306,7 @@ class Finder {
           if (row === undefined) continue;
           const value = worth(row);
           const isCertain = odds.chance * chance >= CERTAIN;
-          const limits = together(enabled, conditions);
+          const limits = [...enabled, ...conditions];
           // Nothing is always in stock at a shop that isn't always there.
           const isLimited = limits.some((one) => one.kind !== "needs" || one.until !== null);
           this.#add(id, {
@@ -346,7 +347,7 @@ class Finder {
   storySteps(): void {
     const { rows } = this.context.loaded;
     const { world } = this.context;
-    for (const { story, speakers, nodeId, action, marks: doubts } of this.#steps) {
+    for (const { story, speakers, nodeId, action } of this.#steps) {
       const { kind, who, subjects, amount, value } = action;
       const isGift = kind === "giveItem" && who?.role === "player";
       const isForPerson =
@@ -375,7 +376,7 @@ class Finder {
               page: giver?.isPerson === true ? this.context.cast.linkOf(giver.name) : null,
               position: giver?.position ?? null,
               odds,
-              conditions: together(ways, giver?.marks ?? [], doubts),
+              conditions: ways,
             });
           }
           continue;
@@ -392,9 +393,8 @@ class Finder {
             const from = containerName(this.context.loaded.rows, container);
             const { position } = container;
             const there = world.conditionsOf("container", container);
-            const marks = world.marksOf(world.chain.filled(action));
-            if (there === null || marks === null) continue;
-            const all = together(conditions, there, marks);
+            if (there === null || !world.isShown(world.chain.filled(action))) continue;
+            const all = [...conditions, ...there];
             this.#add(id, { kind: "container", from, position, odds, conditions: all });
           }
           continue;
@@ -413,11 +413,7 @@ class Finder {
             position: holder.position,
             odds,
             taking: { isPeaceful: false, inPockets: "always", isWorn: false, gender: null },
-            conditions: together(
-              conditions,
-              "marks" in holder ? holder.marks : marksIn(holder.conditions),
-              doubts,
-            ),
+            conditions,
           });
         }
       }
@@ -431,8 +427,7 @@ class Finder {
       if (quest.disabled || name === null) continue;
       for (const set of quest.rewardSets) {
         const { given: when, enabledAtStart } = set;
-        const marks = world.marksOf(world.chain.reward(quest, set));
-        if (marks === null) continue;
+        if (!world.isShown(world.chain.reward(quest, set))) continue;
         const reward = rewardFor(
           when === "OnFailure"
             ? "failure"
@@ -448,7 +443,7 @@ class Finder {
               from: name,
               position: null,
               odds: this.#exactly(ref.id, count),
-              conditions: [reward, ...marks],
+              conditions: [reward],
             });
           }
         }
@@ -488,8 +483,7 @@ class Finder {
           teachesRecipe?.id === recipe.id && found.has(this.context.versionOf(id)),
       );
       if (!recipe.knownAtStart && teachers.length === 0 && !learned.has(recipe.id)) continue;
-      const marks = this.context.world.marksOf(this.context.world.chain.recipe(recipe));
-      if (marks === null) continue;
+      if (!this.context.world.isShown(this.context.world.chain.recipe(recipe))) continue;
       const facts = this.context.facts.recipe(recipe);
       for (const { itemId, skill } of productsBySkill(recipe)) {
         const version = this.context.versionOf(itemId);
@@ -530,7 +524,6 @@ class Finder {
           ...UNNAMED,
           items,
         });
-        conditions.push(...marks);
         this.#add(itemId, {
           kind: "recipe",
           from: facts.name,
@@ -567,8 +560,7 @@ class Finder {
     const { switchId, enabledAtStart } = stock;
     if (enabledAtStart) return [];
     const { world } = this.context;
-    const marks = world.marksOf(world.chain.stock(shop, stock));
-    if (marks === null) return null;
+    if (!world.isShown(world.chain.stock(shop, stock))) return null;
     const switching = this.#steps.filter(
       ({ action }) =>
         action.kind === "switchShopStock" &&
@@ -610,7 +602,6 @@ class Finder {
           people: [...new Set([...(before?.people ?? []), ...names])],
         },
       ),
-      ...marks,
     ];
   }
 
@@ -618,8 +609,7 @@ class Finder {
     const displays = this.context.loaded.snapshot.containers.filter((container) => {
       const { shop } = container;
       if (shop?.shop.id !== shopId || value > shop.maxValue) return false;
-      const there = this.context.world.conditionsOf("container", container);
-      return there !== null && marksIn(there).length === 0;
+      return this.context.world.conditionsOf("container", container) !== null;
     });
     if (displays.length === 0) return [];
     const names = [

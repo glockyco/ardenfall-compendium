@@ -4,7 +4,7 @@ import { type Finds, links, type Part, partsOf } from "../guide/demo.ts";
 import { picture } from "../pictures.ts";
 import { guidePath } from "../site.ts";
 import { hoursAt } from "./days.server.ts";
-import { itemAt, items, names, people, quests } from "./documents.server.ts";
+import { itemAt, names, people, quests, obtainable } from "./documents.server.ts";
 import { insidesOf } from "./insides.server.ts";
 import { linked, type Piece } from "./links.ts";
 import { slug } from "./marks.ts";
@@ -39,7 +39,7 @@ function lying(
 /** The damage of a new character with a weapon that no weapon of Hiamo beats, as the guide says. */
 function strongest(address: string): string {
   const damage = damageAtStart(itemAt(address).versions[0]!)!;
-  for (const { versions } of items.values())
+  for (const { versions } of obtainable.items)
     for (const version of versions)
       if (
         version.sources.some(({ kind, from }) => kind === "shop" && from === "Hiamo") &&
@@ -69,7 +69,7 @@ function checkMerchants(): void {
   const [gekki, hiamo] = ["gekki", "hiamo"].map((address) => people.get(address)?.buys);
   if (!gekki?.takesStolen || !hiamo || hiamo.takesStolen || hiamo.money <= gekki.money)
     throw new Error("the Demo guide is wrong about what Gekki and Hiamo buy");
-  for (const { type, versions } of items.values())
+  for (const { type, versions } of obtainable.items)
     for (const { name, facts, dealers } of versions) {
       if (!GEKKIS.test(type) || facts.value === 0 || facts.questItem) continue;
       const own = dealers.map(({ address }) => address);

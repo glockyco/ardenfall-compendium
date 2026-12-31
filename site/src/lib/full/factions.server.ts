@@ -7,16 +7,16 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { isRuin } from "../../../../pipeline/src/rules/standings.ts";
 import type { CardItem } from "./cards.ts";
-import { castUrl, faceOf, isCutout, isSure, lookOf } from "./cast.server.ts";
+import { castUrl, faceOf, isCutout, lookOf } from "./cast.server.ts";
 import { lineFor } from "./castlists.server.ts";
 import {
   factions,
-  items,
   people,
   placeDocuments,
   quests,
   standings,
   questUrl,
+  obtainable,
 } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { pageNamed, withWords } from "./glossary.server.ts";
@@ -190,7 +190,7 @@ function changesOf(faction: FactionDocument, isRaise: boolean, choices: string):
     if (page === null || said.has(page.address)) return [];
     said.add(page.address);
     const face = faceOf(page.kind, page.address);
-    const [spot] = people.get(page.address)?.places.filter(isSure) ?? [];
+    const [spot] = people.get(page.address)?.places ?? [];
     const lines = [
       linked(
         `${isRaise ? "Say" : "When you say"} this to ${page.name}${spot ? ` ${atPlace(spot.place.name)}` : ""}.`,
@@ -234,7 +234,7 @@ const clothesOf = (worn: readonly WornStanding[]): Change[] =>
 function countsOf({ members }: FactionDocument): Map<string, number> {
   const counts = new Map<string, number>();
   for (const { address } of members)
-    for (const { place } of people.get(address)!.places.filter(isSure))
+    for (const { place } of people.get(address)!.places)
       // Someone who only passes by is near a place and not in it.
       if (placeDocuments.get(place.address)!.name === place.name)
         counts.set(place.address, (counts.get(place.address) ?? 0) + 1);
@@ -257,8 +257,7 @@ const membersOf = ({ members, home }: FactionDocument): CardItem[] =>
   members.map((member) => {
     const { kind, address, name } = member;
     const own = people.get(address)!.places;
-    const sure = own.filter(isSure);
-    const places = [...new Set((sure.length > 0 ? sure : own).map(({ place }) => placeDocuments.get(place.address)!.name))]; // prettier-ignore
+    const places = [...new Set(own.map(({ place }) => placeDocuments.get(place.address)!.name))]; // prettier-ignore
     const href = castUrl(member)!;
     const picture = faceOf(kind, address);
     const isAway = places.length === 1 && places[0] !== home?.name;
@@ -377,9 +376,9 @@ function namedBy({
 }: FactionDocument): { name: string; href: string; look: Look | undefined; line: string }[] {
   // "Tsubaki" for "Tsubaki Otsoboro", because nobody writes the whole name.
   const word = new RegExp(`(?<!\\p{L})${name.split(" ")[0]}(?!\\p{L})`, "u");
-  const found = [...items.values()].filter(
-    ({ unconfirmed, versions }) =>
-    unconfirmed === null && versions.some(({ facts }) => [facts.description ?? "", ...(facts.book?.pages ?? [])].some((text) => word.test(text))), // prettier-ignore
+  const found = obtainable.items.filter(
+    ({ versions }) =>
+    versions.some(({ facts }) => [facts.description ?? "", ...(facts.book?.pages ?? [])].some((text) => word.test(text))), // prettier-ignore
   );
   return found
     .toSorted((a, b) => Number(b.type === "Book") - Number(a.type === "Book") || a.name.localeCompare(b.name, "en")) // prettier-ignore

@@ -18,21 +18,14 @@ import { iconUrl } from "./pictures.ts";
 
 // What the pages, the lists and the links of people and creatures share.
 
-export const doubtOf = (conditions: readonly Condition[]) =>
-  conditions.find(({ kind }) => kind === "unconfirmed")?.text;
 /** How high or how far from the paths the things of a row lie, such as "About 9 m above the ground.". */
 export function awayLine(rows: readonly { readonly conditions: readonly Condition[] }[]) {
   const all = sharedConditions(rows.map(({ conditions }) => conditions));
   return all.flatMap(({ kind, text }) => (kind === "away" ? [[{ text }]] : []));
 }
-export const isSure = ({ conditions }: { readonly conditions: readonly Condition[] }) =>
-  doubtOf(conditions) === undefined;
+/** The rides that someone takes a player on. Whoever turns everyone away says so on their own page. */
+export const isTaken = ({ refusal }: { readonly refusal: string | null }) => refusal === null;
 
-/** Where they are for certain, or where they may be when nobody knows. */
-export function habitatsShown(habitats: readonly Habitat[]): readonly Habitat[] {
-  const sure = habitats.filter(isSure);
-  return sure.length > 0 ? sure : habitats;
-}
 /** Whether nothing and nobody else has it. Several versions can have one name, and a player sees only that. */
 export function onlyWith(address: string, { item }: CastItem): boolean {
   const sources = (items.get(item.address ?? "")?.versions ?? [])

@@ -14,8 +14,6 @@ const FINE = 0.05;
 const FOOT = 2;
 /** A shorter wall below other ground tells nobody where the ground goes on, in metres. */
 const HINT = 2;
-/** Stripes over ground to which no way is known, in metres from one to the next. */
-const STRIPE = 1.6;
 
 /** Points of a line in turn, x and z, in centimetres from the south-west corner of the drawing. */
 export type Line = readonly number[];
@@ -30,9 +28,6 @@ export interface Outline {
   readonly steps: readonly { readonly from: number; readonly polygons: readonly Polygon[] }[];
   /** The low side of ledges. */
   readonly feet: readonly Polygon[];
-  /** Ground to which no way is known, and the stripes over it. */
-  readonly unsure: readonly Polygon[];
-  readonly stripes: readonly Line[];
   /** Where the ground ends, at a wall or a drop. */
   readonly rims: readonly Line[];
   /** The same below the ground of a higher layer. */
@@ -122,27 +117,10 @@ export function outlineOf(
         if (heights[at + row * width + column]! > heights[at]! + LEDGE) return true;
     return false;
   };
-  const isUnsure = (at: number) => mask[at] === 1 && layer.isDoubtful[at] === 1;
-  const stripes: Line[] = [];
-  const gap = Math.round(STRIPE * CELLS);
-  for (let across = 0; across < width + height; across += gap) {
-    let start: number | undefined;
-    for (let row = Math.max(0, across - width + 1); row <= Math.min(height, across + 1); row++) {
-      const column = across - row;
-      const is = row < height && column >= 0 && isUnsure(row * width + column);
-      if (is) start ??= row;
-      else if (start !== undefined) {
-        stripes.push([across - start, height - start, across - row, height - row].map((cell) => (cell * 100) / CELLS)); // prettier-ignore
-        start = undefined;
-      }
-    }
-  }
   return {
     ground: polygonsOf(loops),
     steps,
     feet: within(isFoot),
-    unsure: within(isUnsure),
-    stripes,
     rims,
     hidden,
   };

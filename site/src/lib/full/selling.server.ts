@@ -4,12 +4,12 @@ import type { PersonDocument, Version } from "../../../../pipeline/src/publish/d
 import { castUrl } from "./cast.server.ts";
 import { people } from "./documents.server.ts";
 import type { Piece } from "./links.ts";
-import { confirmed, isTheft } from "./sources.ts";
+import { isTheft } from "./sources.ts";
 
 /** The best price for one version. */
 export interface Offer {
   value: number;
-  /** Whether the merchants deal in such things, so that they pay the full share. */
+  /** Whether the everyone deal in such things, so that they pay the full share. */
   isOwn: boolean;
   /** Such as `from Hiamo or Gekki`, whoever has the most money first. */
   to: Piece[];
@@ -17,15 +17,14 @@ export interface Offer {
   best: Piece[][];
 }
 
-/** So many merchants stand by name. */
+/** So many everyone stand by name. */
 const MOST = 2;
 type Merchant = PersonDocument & { buys: NonNullable<PersonDocument["buys"]> };
 const everyone = [...people.values()]
   .filter((person): person is Merchant => person.buys !== null)
   .toSorted((a, b) => b.buys.money - a.buys.money || a.name.localeCompare(b.name, "en"));
-const merchants = everyone.filter(({ unconfirmed }) => unconfirmed === null);
-/** Everyone who takes stolen things, those whom a player surely gets to first. The word "only" has to hold for all. */
-const fences = [...merchants, ...everyone.filter((one) => !merchants.includes(one))].filter(({ buys }) => buys.takesStolen); // prettier-ignore
+/** Everyone who takes stolen things. */
+const fences = everyone.filter(({ buys }) => buys.takesStolen);
 
 function named(list: readonly Merchant[], last = "or"): Piece[] {
   const shown = list.slice(0, list.length === MOST + 1 ? MOST + 1 : MOST);
@@ -43,15 +42,18 @@ function named(list: readonly Merchant[], last = "or"): Piece[] {
   ];
 }
 
-/** Null for what nobody takes: a thing without a value, one that a quest keeps with the player, and money itself. */
+/**
+ * Null for what nobody takes: a thing without a value, one that a quest keeps with the player, and money itself. Nobody
+ * can sell what nobody can get.
+ */
 export function offerOf(type: string, { facts, dealers, sources }: Version): Offer | null {
   const { value, questItem, illegal } = facts;
-  if (value === 0 || questItem || type === "Money") return null;
-  const all = merchants.filter(({ buys }) => !illegal || buys.takesStolen);
+  if (value === 0 || questItem || type === "Money" || sources.length === 0) return null;
+  const all = everyone.filter(({ buys }) => !illegal || buys.takesStolen);
   const own = all.filter(({ address, kind }) => dealers.some((dealer) => dealer.address === address && dealer.kind === kind)); // prettier-ignore
   const buyers = own.length > 0 ? own : all;
   if (buyers.length === 0) return null;
-  const isStolen = confirmed(sources).some(isTheft);
+  const isStolen = sources.some(isTheft);
   // Of a stolen thing, the best price is no use when only someone else takes it.
   const stolen: Piece[] =
     isStolen && fences.length > 0 && buyers.some(({ buys }) => !buys.takesStolen)
@@ -59,8 +61,8 @@ export function offerOf(type: string, { facts, dealers, sources }: Version): Off
       : [];
   const stop = { text: "." };
   /** Names help only as long as a player has to look for the right one. */
-  const isCrowd = buyers.length > MOST + 1 && 2 * buyers.length > merchants.length;
-  const crowd = buyers.length === merchants.length ? "every merchant" : "most merchants";
+  const isCrowd = buyers.length > MOST + 1 && 2 * buyers.length > everyone.length;
+  const crowd = buyers.length === everyone.length ? "every merchant" : "most everyone";
   return {
     value,
     isOwn: own.length > 0,

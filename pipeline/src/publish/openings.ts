@@ -133,8 +133,7 @@ export function personOpening(
   const count = first.reduce((sum, { most }) => sum + most, 0);
 
   const goods = goodsOf(wares);
-  // Someone whom nobody ever got to take them along carries no travelers.
-  const sure = rides.filter(({ unconfirmed }) => unconfirmed === null);
+  const sure = rides.filter(({ refusal }) => refusal === null);
   const goals = [...new Set(sure.map(({ to }) => placeNamed(to.name)))];
   const isRefused = sure.length > 0 && sure.every(({ conditions }) => conditions.length > 0);
   const tasks = [...new Set(quests.map(({ quest }) => `"${quest}"`))];

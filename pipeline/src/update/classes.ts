@@ -138,7 +138,6 @@ export function changedClasses(before: Judged, after: Judged): Finding[] {
 function said(reach: Reach, when: "before" | "now"): string {
   return byClass(reach, {
     reachable: () => `Reachable ${when}.`,
-    unconfirmed: (gap) => `Unconfirmed ${when}: ${gap}`,
     unavailable: ({ reason }) => `Unavailable ${when}: ${reason}`,
   });
 }

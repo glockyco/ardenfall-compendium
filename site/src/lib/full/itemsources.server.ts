@@ -62,12 +62,10 @@ function piecesOf(
   return [...pieces, ...unsaid.flatMap(({ name, href }) => [{ text: " " }, { text: name, href }])];
 }
 /** What a player needs or risks. The page says once how to fly to the islands. */
-export const toldOf = (condition: Condition, isFolded: boolean) =>
+export const toldOf = (condition: Condition) =>
   (isFlight(condition) ? toFly : wayOf([condition])) ?? [
     ...piecesOf(
-      condition.kind === "unconfirmed"
-        ? `${isFolded ? "" : "Unconfirmed. "}${condition.text}`
-        : told(condition),
+      told(condition),
       condition.items,
       namedIn(condition),
       condition.kind === "bounty" ? BOUNTY : NONE,
@@ -128,12 +126,8 @@ function entrancesOf({ place }: Source): Piece[] {
   return [...named, { text: "." }];
 }
 
-/** One source as a row. `said` holds the texts that stand above its list, and in a fold of doubts the word stands there. */
-export function rowOf(
-  source: Source,
-  id: string,
-  { said, isFolded }: { readonly said: ReadonlySet<string>; readonly isFolded: boolean },
-): SourceRow {
+/** One source as a row. `said` holds the texts that stand above its list. */
+export function rowOf(source: Source, id: string, said: ReadonlySet<string>): SourceRow {
   const { place, page, from, kind, count, chance } = source;
   const first = place && { text: place.name, href: placePath(place) };
   const ways = entrancesOf(source);
@@ -154,12 +148,11 @@ export function rowOf(
   const linesFor = (conditions: readonly Condition[]) => {
     const line = joined([
       ...(note && !said.has(note) ? [[{ text: note }]] : []),
-      ...conditions.map((condition) => toldOf(condition, isFolded)),
+      ...conditions.map((condition) => toldOf(condition)),
     ]);
     return line.length > 0 ? [line] : [];
   };
   const { value, unit, many } = eachValueOf(source);
-  const doubt = source.conditions.find(({ kind: about }) => about === "unconfirmed");
   return {
     id,
     name,
@@ -201,7 +194,6 @@ export function rowOf(
     ...(source.conditions.some(({ kind: about }) => about === "theft") ? { isTheft: true } : {}),
     kind: markOf[kind],
     ...(face ? { face } : {}),
-    ...(doubt ? { unconfirmed: doubt.text } : {}),
     spots: spotsAt(source.spots.map((spot) => ({ ...spot, ...whoOf(source.page) })), place?.address ?? "").map(plainSpot), // prettier-ignore
   };
 }

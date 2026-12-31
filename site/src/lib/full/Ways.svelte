@@ -25,6 +25,8 @@
     worldMap: string;
     /** Over the ways when there is only one version. */
     title?: string | undefined;
+    /** Says how many versions the page leaves out. */
+    leftOut?: string | null;
     /** What a reader asks before where to get it, such as what a key opens. */
     before?: Snippet | undefined;
     /** The rows in it, which the map shows for every version. */
@@ -42,6 +44,7 @@
     names,
     worldMap,
     title = "Where to get it",
+    leftOut = null,
     before,
     uses = [],
     children,
@@ -65,9 +68,7 @@
   const first = $derived(near.every(({ isBulk }) => isBulk) ? near : near.filter(({ isBulk }) => !isBulk)); // prettier-ignore
   /** What a reader has unfolded. The map shows what stands open in the list. */
   const more = $derived(
-    [...version.sources.rest.flatMap(({ rows }) => rows), ...version.sources.unsure.rows].filter(
-      (row) => isOnMap(row) && isOpened(row),
-    ),
+    version.sources.rest.flatMap(({ rows }) => rows).filter((row) => isOnMap(row) && isOpened(row)),
   );
   const listed = $derived([
     ...uses.filter(isOnMap),
@@ -76,8 +77,8 @@
   ]);
   const tie = tieMap({
     rows: () => {
-      const { rows, rest, unsure } = version.sources;
-      return [...uses, ...rows, ...rest.flatMap((group) => group.rows), ...unsure.rows];
+      const { rows, rest } = version.sources;
+      return [...uses, ...rows, ...rest.flatMap((group) => group.rows)];
     },
   });
   const marked = $derived([...near.filter((row) => row.id === tie.chosen && !listed.includes(row)), ...listed]); // prettier-ignore
@@ -118,12 +119,21 @@
   {#if all.length > 1}
     <Part id="versions" title="Versions">
       <Versions {groups} {now} {isReady} onPick={pick} />
+      {#if leftOut}<p class="rest">{leftOut}</p>{/if}
     </Part>
-  {:else if version.sources.rows.length > 0 || version.withoutSource}
+  {:else if version.sources.rows.length > 0}
     <Part id="sources" {title}>
       <SourceList sources={version.sources} />
-      {#if version.withoutSource}<p>{version.withoutSource}</p>{/if}
+      {#if leftOut}<p class="rest">{leftOut}</p>{/if}
     </Part>
   {/if}
   {@render children?.()}
 </Page>
+
+<style>
+  .rest {
+    margin-top: var(--space-3);
+    color: var(--ink-soft);
+    font: var(--font-small);
+  }
+</style>

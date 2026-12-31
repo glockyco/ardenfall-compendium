@@ -13,7 +13,7 @@ const isGear = ({ damage, physicalArmor, magicArmor, manaCost }: Facts): boolean
 const isFree = ({ kind, chance, conditions }: Source): boolean =>
   /^(?:lying|container|body)$/.test(kind) &&
   chance.kind === "certain" &&
-  !conditions.some(({ kind }) => /^(?:theft|unconfirmed)$/.test(kind)) &&
+  !conditions.some(({ kind }) => kind === "theft") &&
   !conditions.some(isBehindDoor);
 
 /**
@@ -27,7 +27,7 @@ export function reasonsFor(
   { facts, sources }: Version,
   source: Source,
   /** There may be more sources that the page doesn't show, because nobody knows whether a player gets there. */
-  hasDoubtful: boolean,
+  hasUnproven: boolean,
 ): FindReason[] {
   if (source.place === null || source.kind === "shop") return [];
   const reasons: FindReason[] = [];
@@ -43,7 +43,7 @@ export function reasonsFor(
   if (isGear(facts) && source === sources[0] && isFree(source))
     reasons.push({ kind: "gear", text: "Lies here for the taking.", short: "Free" });
   const { address } = source.place;
-  const isOnly = !hasDoubtful && sources.every(({ place }) => place?.address === address);
+  const isOnly = !hasUnproven && sources.every(({ place }) => place?.address === address);
   if (isOnly && (facts.value >= KEEPSAKE || TELLING.has(type)))
     reasons.push({ kind: "only", text: "No other known source.", short: "Only here" });
   return reasons;

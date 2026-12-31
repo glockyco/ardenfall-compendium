@@ -131,9 +131,7 @@
           }
         }
       ],
-      "dealers": [],
-      "withoutSource": null,
-      "unconfirmed": null
+      "dealers": []
     }
   ],
   "uses": {
@@ -153,11 +151,12 @@
           "x": -300,
           "y": 20,
           "z": -400
-        },
-        "unconfirmed": null
+        }
       }
     ],
     "quests": []
   },
-  "unconfirmed": null
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
 }

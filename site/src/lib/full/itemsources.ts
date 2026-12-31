@@ -14,6 +14,17 @@ export interface Find {
   takes: Piece[];
   isTheft?: boolean;
 }
+/** One of several places in which someone leaves an item. */
+export interface Home {
+  name: string;
+  href: string;
+  /** How many of them live there. */
+  many?: string;
+  /** The chance of a kill there, unless it is the same everywhere. */
+  value?: string;
+  /** What a player has to know only there. */
+  notes: Piece[];
+}
 /** One source of an item as its page and the map beside it show it. */
 export interface SourceRow {
   /** Unique within its version. */
@@ -26,6 +37,8 @@ export interface SourceRow {
   many?: string;
   /** What a player can search in the place, where that is several things. They have the chances then. */
   finds?: Find[];
+  /** The places of a kind of creature or people that leaves it in several, the best one first. */
+  homes?: Home[];
   /** The price, or the chance of one of them. */
   value?: string;
   /** The values of the things that the price is for, by which it follows the reader's character. */
@@ -52,8 +65,6 @@ export interface SourceRow {
   look?: Look;
   /** The kind of its mark on the map. */
   kind: string;
-  /** Why nobody knows whether a player gets to it. */
-  unconfirmed?: string;
   spots: RowSpot[];
 }
 export interface SourceGroup {
@@ -76,8 +87,6 @@ export interface VersionSources {
   rows: WayRow[];
   /** Every other source, by the way to get it. */
   rest: SourceGroup[];
-  /** What nobody has confirmed, when there is something that is certain. */
-  unsure: Pick<SourceGroup, "notes" | "rows">;
   /** How to fly to the islands, once for all rows that ask for it, and whether one of the first rows does. */
   flight?: { pieces: Piece[]; isOpen: boolean } | undefined;
   /** The maps of the interiors in which some of them lie. */

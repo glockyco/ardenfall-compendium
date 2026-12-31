@@ -25,6 +25,8 @@ interface Page {
   }[];
 }
 
+/** How the page of something begins that nobody can get. */
+const GONE = "You can't get this";
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" };
 const wordsOf = (html: string) =>
   html
@@ -118,12 +120,12 @@ const checks: Record<string, Check> = {
         )
       : [],
 
-  /** The doubt of one way is said about all of them. */
-  "knows no source and names one": ({ parts }, path) =>
-    path.startsWith("spells/") &&
-    parts.some(({ sentences }) => sentences.some((text) => text.includes("No known source."))) &&
+  /** Something that nobody can get has no price and no chance. */
+  "can't be had and names a source": ({ parts }, path) =>
+    /^(?:items|spells)\//.test(path) &&
+    parts.some(({ sentences }) => sentences.some((text) => text.startsWith(GONE))) &&
     parts.some(({ rows }) => rows.some((row) => /\d Diyuul\b|% chance\b/.test(row)))
-      ? ["No known source."]
+      ? [GONE]
       : [],
 
   /** "Text" above a book of which the game has no text. */

@@ -58,11 +58,7 @@ export const drawnOf = ({ area, shapes, ways }: InsideMap): Inside => ({
 });
 
 /** How to read the ground of an interior, as far as it needs words. Its shades count only where floors lie over each other. */
-export const legendOf = (floors: number, hasUnsure: boolean): string =>
-  [
-    ...(floors > 1 ? ["Lighter ground is higher."] : []),
-    ...(hasUnsure ? ["The striped ground is unconfirmed."] : []),
-  ].join(" ");
+export const legendOf = (floors: number): string => (floors > 1 ? "Lighter ground is higher." : "");
 
 /** What the floors of an interior are called, from the highest. */
 export const floorNames = (count: number): string[] =>

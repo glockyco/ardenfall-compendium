@@ -40,16 +40,7 @@ test("a reader compares the versions, picks one and sees where it is", async ({ 
   await expect(source(page, "Merla Thistlewick")).toHaveCount(0);
 });
 
-test("a page opens with the first version that a player can get", async ({ page }) => {
-  await page.goto("/items/hat-of-the-moot");
-  await expect(version(page, "Greater")).toHaveAttribute("aria-current", "true");
-  await version(page, "Lesser").click();
-  await expect(page.getByText("No known source.")).toBeVisible();
-});
-
-test("the rest of the sources unfolds in place, and what is unconfirmed says why", async ({
-  page,
-}) => {
+test("the rest of the sources unfolds in place", async ({ page }) => {
   await page.goto(potion);
   // A place that always has it stays in view beside the chests, which are one row.
   await expect(source(page, "Zorbleton Cellar").first()).toBeVisible();
@@ -58,9 +49,6 @@ test("the rest of the sources unfolds in place, and what is unconfirmed says why
   const few = await rows.count();
   await page.getByText(/^\d+ more$/).click();
   await expect.poll(() => rows.count()).toBeGreaterThan(few);
-  // So few that no fold hides them.
-  await expect(waysOn(page).getByText(/^\d+ unconfirmed$/)).toBeVisible();
-  await expect(waysOn(page)).toContainText("It stands on ground that no known way leads to.");
 });
 
 mapTest(
@@ -111,11 +99,11 @@ const folder = join(import.meta.dirname, "full/documents/items");
 /** Every version of the weapons that a player can get, from the one that does the most damage for a new character. */
 const versions = readdirSync(folder)
   .map((file) => JSON.parse(readFileSync(join(folder, file), "utf8")) as ItemDocument)
-  .flatMap(({ address, unconfirmed, versions }) =>
+  .flatMap(({ address, obtainable, versions }) =>
     versions.flatMap(({ name, facts }) => {
       const damage = damageOf(facts);
       const { scale, addsToBow, weight } = facts;
-      if (damage === null || unconfirmed) return [];
+      if (damage === null || !obtainable) return [];
       return [{ name, address, weight, damage: Number(reached(damage, scale, newcomer, addsToBow)) }]; // prettier-ignore
     }),
   )
@@ -150,10 +138,10 @@ test("a list opens with the strongest things that a player can get", async ({ pa
   await page.goto("/items/kinds/weapons");
   await expect(rows(page).first()).toHaveText(weapons[0]!.name);
   await expect(rows(page)).toHaveCount(weapons.length);
-  await page.getByRole("button", { name: "Show 1 unconfirmed" }).click();
+  await page.getByRole("button", { name: "Show 1 more that you can't get" }).click();
   await expect(rows(page).last()).toHaveText("Dream Glaive");
   const row = page.getByRole("row", { name: "Dream Glaive" });
-  await expect(row).toContainText("Unconfirmed. We know no way to get it.");
+  await expect(row).toContainText("You can't get it.");
   await expect(page.getByRole("columnheader", { name: "Damage" })).toHaveAttribute(
     "aria-sort",
     "descending",
@@ -180,10 +168,10 @@ test("the keyboard sorts and filters a list, and the address keeps both", async 
   // The name of a version finds that version.
   await page.getByLabel("Name or effect").fill("hurried");
   await expect(rows(page)).toHaveText(["Hurried Moorhen Sabre"]);
-  // What only nobody has confirmed shows at once, or the list would say that it doesn't exist.
+  // The button says that the list has something of this name, but nothing that a player can get.
   await page.getByLabel("Name or effect").fill("dream glaive");
+  await page.getByRole("button", { name: "Show 1 more that you can't get" }).press("Enter");
   await expect(rows(page)).toHaveText(["Dream Glaive"]);
-  await expect(page.getByRole("main").getByRole("status")).toContainText("1 unconfirmed item");
 });
 
 test("a filter for one way to get things shows that way in each row", async ({ page }) => {
@@ -312,7 +300,6 @@ test.describe("without scripts", () => {
     await expect(page.locator("main .ways")).toHaveCount(2);
     await expect(page.locator("main .ways").last()).toBeVisible();
     await expect(page.locator("main")).toContainText("Invented Hollow 11");
-    await expect(page.locator("main")).toContainText("ground that no known way leads to");
   });
 });
 

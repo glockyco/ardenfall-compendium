@@ -133,7 +133,7 @@ describe("a ride", () => {
       [branch, { entry: false, replies: [reply("ask", { check: strong })] }, { entry: false, ...drives }], // prettier-ignore
       [edge(1, 3, "rich"), edge(1, 2, "else"), edge(2, 3, "ask")],
     );
-    expect(ride?.unconfirmed).toBeNull();
+    expect(ride?.refusal).toBeNull();
     expect(ride?.conditions).toMatchObject([{ text: "Needs 500 Pennies with you or Aim 8." }]);
   });
 
@@ -147,7 +147,7 @@ describe("a ride", () => {
   test("that nobody can get says so", () => {
     const never = check({ kind: "questState", value: "succeeded", questPart: part("lost") });
     const ride = rideWith([{ condition: never, ...drives }], []);
-    expect(ride?.unconfirmed).not.toBeNull();
+    expect(ride?.refusal).toBe("They don't take anyone along.");
   });
 });
 
@@ -466,7 +466,7 @@ test("every row is on a page or has a reason", () => {
     expect(shown + [...leftOut.values()].flat().length).toBe(total);
   }
   expect([...(coverage.get("containers")?.leftOut ?? [])]).toEqual([
-    ["unconfirmed. You may not be able to get in.", ["b"]],
+    ["cut off. You may not be able to get in.", ["b"]],
   ]);
   expect(coverage.get("shops")?.shown).toBe(0);
   expect([...(coverage.get("quests")?.leftOut.values() ?? [])]).toEqual([["q"], ["off"]]);

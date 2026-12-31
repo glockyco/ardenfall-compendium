@@ -15,7 +15,7 @@ import {
 } from "../../../../pipeline/src/rules/scaling.ts";
 import type { Numbers } from "../guide/mechanics.ts";
 import { reached } from "./character/steps.ts";
-import { creation, documentsFolder, itemAt, items, people } from "./documents.server.ts";
+import { creation, documentsFolder, itemAt, people, obtainable } from "./documents.server.ts";
 import { damageOf } from "./shots.ts";
 import { surelyIn } from "./sources.ts";
 
@@ -103,7 +103,7 @@ export function rulesNumbers(): Numbers {
     throw new Error("the page says that a potion grows with Alchemy, and it doesn't");
   const [meat, seconds] = read("meat", healing) as [string, string];
   const [anduli, same] = read("anduli", healing) as [string, string];
-  const wear = [...items.values()].flatMap(({ versions }) =>
+  const wear = obtainable.items.flatMap(({ versions }) =>
     versions.flatMap(({ facts }) =>
       facts.details.flatMap(({ label, value }) =>
         label === "Durability" ? (/^([\d,]+) /.exec(value)?.[1] ?? []) : [],

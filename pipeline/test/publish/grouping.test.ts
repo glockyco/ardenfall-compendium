@@ -150,7 +150,10 @@ describe("versions", () => {
     const far = placed("sword_iron", { position: at(600) });
     expect(wayTo({ placedItems: [glowing, far] })).toBeNull();
     const found = page(publish({ items, enchantments, placedItems: [glowing] }), "iron-sword");
-    expect(found.easiest?.text).toBe("You can find a Glowing Iron Sword in Westford.");
+    expect([found.name, found.easiest?.text]).toEqual([
+      "Glowing Iron Sword",
+      "You can find it in Westford.",
+    ]);
     const owners = [{ kind: "person" as const, id: "bo" }];
     const stolen = placed("sword_iron", { owners });
     expect(wayTo({ placedItems: [glowing, stolen], people: [person("bo", "Bo")] })).toBe(
@@ -287,14 +290,16 @@ describe("rows without a page", () => {
     ]);
   });
 
-  test("an item that only a list holds keeps its page and says that nothing gives it", () => {
+  test("an item that only a list holds keeps its page and says that nobody can get it", () => {
     const published = publish({
       items: [item("rare", { name: "Rare Thing" })],
       characters: [character("ghost", { facts: facts({ items: [count(itemRef("rare"))] }) })],
     });
-    const [version] = page(published, "rare-thing").versions;
-    expect(version?.sources).toEqual([]);
-    expect(version?.withoutSource).toContain("No known source");
+    expect(page(published, "rare-thing")).toMatchObject({
+      obtainable: false,
+      easiest: null,
+      versions: [{ sources: [], dealers: [] }],
+    });
   });
 });
 

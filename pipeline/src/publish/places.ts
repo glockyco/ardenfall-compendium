@@ -32,7 +32,6 @@ import type {
   Version,
   Way,
 } from "./document.ts";
-import { doubtIn, marksIn, together } from "./gate.ts";
 import { sharedConditions, sharedKey } from "./hints.ts";
 import { merchantsOf } from "./merchants.ts";
 import type { PublishedItems } from "./items.ts";
@@ -47,7 +46,8 @@ import { atPlace } from "./at-place.ts";
 import { pronounsOf } from "./pronouns.ts";
 import { capitalized, counted, listed, shownText, uncapitalized } from "./text.ts";
 import { versionName } from "./version-name.ts";
-import type { PlacePage, ShownCrossing, World } from "./world.ts";
+import type { PlacePage, World } from "./world.ts";
+import type { Crossing } from "../reach/evidence.ts";
 import { reasonsFor } from "./worthwhile.ts";
 import { UNNAMED } from "./unnamed.ts";
 
@@ -98,7 +98,7 @@ interface Seen {
 }
 
 export function publishPlaces(
-  published: Pick<PublishedItems, "context" | "documents" | "doubtful">,
+  published: Pick<PublishedItems, "context" | "documents" | "unproven">,
 ): PublishedPlaces {
   return new PlacePublisher(published).publish();
 }
@@ -113,16 +113,16 @@ class PlacePublisher {
 
   private readonly context: SourceContext;
   private readonly items: readonly ItemDocument[];
-  readonly #doubtful: ReadonlySet<Version>;
+  readonly #unproven: ReadonlySet<Version>;
   /** By the address of an interior, the doors that everyone has passed who is in it. */
   readonly #passed = new Map<string, readonly Door[]>();
   /** The addresses of places where someone fights a player without a quest. */
   readonly #dangerous = new Set<string>();
 
-  constructor({ context, documents, doubtful }: Parameters<typeof publishPlaces>[0]) {
+  constructor({ context, documents, unproven }: Parameters<typeof publishPlaces>[0]) {
     this.context = context;
     this.items = documents;
-    this.#doubtful = doubtful;
+    this.#unproven = unproven;
     this.#pages = new Map(context.world.pages.map((page) => [page.address, page]));
     for (const address of this.#pages.keys()) {
       this.#sections.set(address, {
@@ -188,7 +188,7 @@ class PlacePublisher {
   /** Null for a part of the world that has a name and nothing in it, not even a place. */
   #document(page: PlacePage): PlaceDocument | null {
     const { world } = this.context;
-    const { address, name, addition, type, region, centre, unconfirmed } = page;
+    const { address, name, addition, type, region, centre } = page;
     const sections = this.#of(address);
     const places = world.within(page);
     const isEmpty = Object.values(sections).every((rows) => rows.length === 0);
@@ -208,7 +208,7 @@ class PlacePublisher {
         type === "Interior"
           ? wayInOf(
               ways.filter(({ to }) => to.address !== address),
-              world.hasDoubtfulWay(page),
+              world.hasUnprovenWay(page),
             )
           : world.openingOf(page),
       region: region === null ? null : world.region(region),
@@ -218,7 +218,7 @@ class PlacePublisher {
         type === "Interior"
           ? accessOf(
               ways.filter(({ to }) => to.address !== address),
-              world.hasDoubtfulWay(page),
+              world.hasUnprovenWay(page),
             )
           : null,
       ways,
@@ -241,7 +241,6 @@ class PlacePublisher {
         (a, b) => inside(a) - inside(b) || byName(a, b) || b.count - a.count,
       ),
       nothing: isEmpty && places.length === 0 ? "No entries for this place." : null,
-      unconfirmed,
     };
   }
 
@@ -322,25 +321,23 @@ class PlacePublisher {
   }
 
   /** The doors that lie before the way in itself. Whoever comes back out has passed them already. */
-  #before({ from, to }: ShownCrossing): Condition[] {
+  #before({ from, to }: Crossing): Condition[] {
     const { world } = this.context;
     if (this.#pages.get(this.#link(to).address)?.type !== "Interior") return [];
     const [here, there] = [world.doorsBefore(from), world.doorsBefore(to)];
     return here.every((door) => there.includes(door)) ? behindDoors(this.context, here) : [];
   }
 
-  #passage(crossing: ShownCrossing): Passage {
-    const { doors, marks } = crossing;
+  #passage(crossing: Crossing): Passage {
+    const { doors } = crossing;
     const [first] = doors;
     // Two doors can use one passage, and either will do.
     const open = doors.find((door) => this.#doorConditions(door).length === 0) ?? first;
     if (open === undefined) throw new Error("A passage needs a door.");
     const conditions = this.#doorConditions(open);
-    // The door itself can say so already.
-    const more = marksIn(conditions).length > 0 ? [] : marks;
     return {
       door: shownText(open.name),
-      conditions: [...conditions, ...this.#before(crossing), ...more],
+      conditions: [...conditions, ...this.#before(crossing)],
     };
   }
 
@@ -439,20 +436,18 @@ class PlacePublisher {
         this.#skip("quests", reason, quest.id);
         continue;
       }
-      const doubts = this.context.world.marksOf(this.context.world.chain.quest(quest));
-      if (doubts === null) {
+      if (!this.context.world.isShown(this.context.world.chain.quest(quest))) {
         this.#skip("quests", reasonOf(this.context.world.questReach(quest.id)), quest.id);
         continue;
       }
       this.#show("quests", quest.id);
-      const seen = starts.map(({ speaker, needs, marks }) => ({
+      const seen = starts.map(({ speaker, needs }) => ({
         name: speaker.name,
         page: speaker.isPerson ? this.context.cast.linkOf(speaker.name) : null,
         position: speaker.position,
         needs: needs.map((ask) => needCondition(ask, "Offers it", link)),
-        marks: together(marks, doubts),
       }));
-      for (const [place, same] of this.#grouped(seen, ({ name: who, marks }) => [who, marks])) {
+      for (const [place, same] of this.#grouped(seen, ({ name: who }) => who)) {
         // One way without a demand is enough.
         const isFree = same.some(({ needs }) => needs.length === 0);
         const ways = [...new Map(same.map(({ needs }) => [JSON.stringify(needs), needs])).values()];
@@ -462,7 +457,7 @@ class PlacePublisher {
           page: same[0]?.page ?? null,
           where: this.#where(place),
           spots: this.#spots(same),
-          conditions: [...(isFree ? [] : either(ways)), ...(same[0]?.marks ?? [])],
+          conditions: isFree ? [] : either(ways),
         };
         this.#of(place.address).quests.push(row);
       }
@@ -510,21 +505,22 @@ class PlacePublisher {
   #rides(): void {
     const { loaded, stories, cast, world, link } = this.context;
     const steps = stepsOf(stories).filter(({ action }) => action.kind === "openTravel");
+    const talks = new Set(stories.filter(({ graph }) => graph.nodes.some(({ actions, replies }) => [...actions, ...replies.flatMap((reply) => reply.actions)].some(({ kind }) => kind === "openTravel"))).flatMap(({ speakers }) => (speakers ?? []).map(({ figure: who }) => who))); // prettier-ignore
     for (const appearance of cast.appearances) {
-      const { name, position, facts, conditions, figure } = appearance;
+      const { name, position, facts, figure } = appearance;
       if (facts.travelRoutes.length === 0) continue;
       const offers = steps
         .filter(({ speakers }) => speakers?.some((speaker) => speaker.figure === figure))
         .flatMap((step) => {
           const needed = offerWays(loaded, link, world, step);
-          return needed === null ? [] : [{ needed, isDoubted: step.marks.length > 0 }];
+          return needed === null ? [] : [needed];
         })
-        .sort((a, b) => Number(a.isDoubted) - Number(b.isDoubted) || a.needed.length - b.needed.length); // prettier-ignore
+        .sort((a, b) => a.length - b.length);
       const [offer] = offers;
-      if (offer === undefined) continue;
+      if (offer === undefined && !talks.has(figure)) continue;
       const from = this.#link(position);
       const { subject, isPlural } = pronounsOf(facts.gender);
-      const refusal = `${capitalized(subject)} ${isPlural ? "turn" : "turns"} every traveler away, and no way to change that is known.`; // prettier-ignore
+      const refusal = `${capitalized(subject)} ${isPlural ? "don't" : "doesn't"} take anyone along.`;
       for (const { place: ref, cost } of facts.travelRoutes) {
         const place = loaded.rows.place.get(ref.id);
         const to = place === undefined ? null : world.linkOf(place);
@@ -533,16 +529,16 @@ class PlacePublisher {
         const end = place.travelPosition === null ? null : this.#link(place.travelPosition);
         const ride: Ride = {
           from,
-          to: to.link,
+          to,
           who: facts.randomName ? strangerOf(null) : name,
           page: pageOf(this.context, appearance),
           spot: world.spot(position),
           price: cost,
-          arrival: end === null || end.name === to.link.name ? null : end,
-          conditions: offer.isDoubted ? [] : offer.needed,
-          unconfirmed: doubtIn(conditions) ?? (offer.isDoubted ? refusal : to.unconfirmed),
+          arrival: end === null || end.name === to.name ? null : end,
+          conditions: offer ?? [],
+          refusal: offer === undefined ? refusal : null,
         };
-        for (const address of new Set([from.address, to.link.address]))
+        for (const address of new Set([from.address, to.address]))
           this.#of(address).rides.push(ride);
       }
     }
@@ -558,7 +554,7 @@ class PlacePublisher {
           if (kind === "plant") {
             this.#of(place.address).plants.push(this.#find(document, version, [source], []));
           }
-          const reasons = reasonsFor(document, version, source, this.#doubtful.has(version));
+          const reasons = reasonsFor(document, version, source, this.#unproven.has(version));
           return reasons.length === 0 ? [] : [{ source, reasons, address: place.address }];
         });
         // The sources come with the best one first, and that one stands for the others.
@@ -705,7 +701,6 @@ function reasonOf(reach: Reach): string {
       throw new Error(`No page shows something that a player can reach. ${proof}`);
     },
     unavailable: (cut) => `cut off. ${cut.reason}`,
-    unconfirmed: (gap) => `unconfirmed. ${gap}`,
   });
 }
 
@@ -763,7 +758,7 @@ function either(ways: readonly (readonly Condition[])[]): Condition[] {
  * Where the ways into an interior are, and what the only one asks for. Null when none is known. Where another
  * one may work, it doesn't speak of the only one.
  */
-function wayInOf(ways: readonly Way[], hasDoubtful: boolean): string | null {
+function wayInOf(ways: readonly Way[], hasUnproven: boolean): string | null {
   const into = ways.filter((way) => way.in !== null);
   const spots = [...new Set(into.map(({ to }) => atPlace(to.name)))];
   if (spots.length === 0) return null;
@@ -779,13 +774,13 @@ function wayInOf(ways: readonly Way[], hasDoubtful: boolean): string | null {
   const lock =
     into.length > 1 ? undefined : into[0]?.in?.conditions.find(({ kind }) => kind === "locked");
   const locked = lock?.kind === "locked" ? ` ${lockedInSentence(lock)}` : "";
-  return `${hasDoubtful ? "There is an entrance" : "The entrance is"} ${spots[0]}.${locked}`;
+  return `${hasUnproven ? "There is an entrance" : "The entrance is"} ${spots[0]}.${locked}`;
 }
 
 const lockedInSentence = ({ text }: LockCondition): string => `It is ${uncapitalized(text)}`;
 
 /** How to get into an interior. It gives no number when there may be more ways. */
-function accessOf(ways: readonly Way[], hasDoubtful: boolean): string {
+function accessOf(ways: readonly Way[], hasUnproven: boolean): string {
   const names = (some: readonly Way[]) =>
     [...new Set(some.map(({ to }) => to.name))].map((name) =>
       atPlace(name).replace(/^(?:in|on|at) /, ""),
@@ -793,7 +788,7 @@ function accessOf(ways: readonly Way[], hasDoubtful: boolean): string {
   const into = ways.filter((way) => way.in !== null);
   const only = ways.filter((way) => way.in === null);
   if (into.length === 0) return "No known entrance.";
-  if (hasDoubtful) {
+  if (hasUnproven) {
     const known = names(into);
     return `Known ${known.length === 1 ? "entrance" : "entrances"}: ${known.join(", ")}.`;
   }

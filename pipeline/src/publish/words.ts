@@ -10,10 +10,8 @@ const linesOf = ({ nodes }: Graph): string[] =>
 export const saidIn = ({ context, documents }: Published["items"]): string =>
   [
     ...context.stories.flatMap(({ graph }) => linesOf(graph)),
-    ...documents.flatMap(({ versions }) =>
-      versions.flatMap(({ unconfirmed, facts }) =>
-        unconfirmed === null ? (facts.book?.pages ?? []) : [],
-      ),
+    ...documents.flatMap(({ obtainable, versions }) =>
+      obtainable ? versions.flatMap(({ facts }) => facts.book?.pages ?? []) : [],
     ),
   ].join("\n");
 

@@ -1,3 +1,4 @@
+import { unobtainable } from "./named.server.ts";
 import type {
   LoreAnswersDocument,
   LoreQuestionDocument,
@@ -61,7 +62,7 @@ function voiceOf(voice: LoreVoiceDocument): LoreVoiceView {
   const { person, book, who, quote, note, answer } = voice;
   const { name } = (person ?? book)!;
   const figure = person ? faceOf("person", person.address) : pictureOf(book!.address);
-  const isLost = book !== null && items.get(book.address!)!.versions.every(({ withoutSource }) => withoutSource !== null); // prettier-ignore
+  const isLost = book !== null && !items.get(book.address!)!.obtainable;
   return {
     name,
     href: `${pageOf(voice)}${answer ? `#${askId(answer.talk, answer.ask)}` : ""}`,
@@ -72,8 +73,8 @@ function voiceOf(voice: LoreVoiceDocument): LoreVoiceView {
     notes: [...(note ? [piecesOf(note)] : []), ...(isLost ? [[{ text: LOST }]] : [])],
   };
 }
-/** Below a book that nobody has found. */
-export const LOST = "This text is in the game's files, but we haven't found it in the game yet.";
+/** Below the words of a book that nobody can get. */
+const LOST = unobtainable("this book", "Its text is only in the game's files.");
 const answersOf = ({ exchanges, post }: LoreAnswersDocument): LoreAnswersView => ({
   exchanges: exchanges.map((voices) => voices.map(voiceOf)),
   post,

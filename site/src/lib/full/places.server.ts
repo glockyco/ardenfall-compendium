@@ -13,7 +13,7 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import {
   awayLine,
-  doubtOf,
+  isTaken,
   castUrl,
   faceOf,
   isCutout,
@@ -25,7 +25,6 @@ import { isHelpful, isTrader, lineFor, namesFor } from "./castlists.server.ts";
 import {
   interiorMaps,
   isSettlement,
-  items,
   people,
   placeDocuments,
   places,
@@ -33,6 +32,7 @@ import {
   titleOf,
   typeOf,
   questUrl,
+  obtainable,
 } from "./documents.server.ts";
 import { foundAt } from "./found.ts";
 import { linked, type Piece } from "./links.ts";
@@ -45,7 +45,6 @@ import { linksOf, wayOf } from "./ways.server.ts";
 import type { Group, List, Part, PlaceCard, Row, RowSpot } from "./rows.ts";
 import {
   sinceIn,
-  confirmed,
   isSame,
   isSteady,
   isTimed,
@@ -90,9 +89,9 @@ export const withPlaces = (
   // prettier-ignore
   linked(text, [...onlyPlaces.filter(({ href }) => href !== placeUrl(own)), ...others]);
 
-/** A place as a card. Its line says what tells it apart: the doubt about it, its namesakes or what kind of place it is. */
+/** A place as a card. Its line says what tells it apart: its namesakes or what kind of place it is. */
 export function tileOf(place: PlaceDocument) {
-  const { address, name, addition, type, unconfirmed } = place;
+  const { address, name, addition, type } = place;
   const { scene } = photosOf("place", address);
   return {
     href: placeUrl(address),
@@ -100,14 +99,12 @@ export function tileOf(place: PlaceDocument) {
     kind: type === "Interior" ? "interiors" : "places",
     ...(scene ? { picture: scene } : {}),
     // Most are just outdoors.
-    line: unconfirmed
-      ? "Unconfirmed"
-      : (addition ?? (type === "Place" ? "" : (typeOf(place) ?? ""))),
+    line: addition ?? (type === "Place" ? "" : (typeOf(place) ?? "")),
   };
 }
 /** Settlements come first, because most of what a player looks for is there. */
 const rank = (place: PlaceDocument) =>
-  place.unconfirmed ? 3 : isSettlement(place) ? 0 : place.type === "Interior" ? 2 : 1;
+  isSettlement(place) ? 0 : place.type === "Interior" ? 2 : 1;
 export const sorted = (places: readonly PlaceDocument[]) =>
   places.toSorted((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "en"));
 
@@ -122,19 +119,14 @@ interface Lying {
   readonly page?: CastLink | null;
 }
 
-/** Rows that say the same. Those that are certain stand apart from the others. */
-function* merged<T extends Lying>(rows: readonly T[], keyOf: (row: T) => string) {
-  for (const same of Map.groupBy(rows, keyOf).values())
-    for (const some of Map.groupBy(same, ({ conditions }) => doubtOf(conditions) ?? "").values())
-      yield some as [T, ...T[]];
-}
+/** Rows that say the same. */
+const merged = <T extends Lying>(rows: readonly T[], keyOf: (row: T) => string) =>
+  Map.groupBy(rows, keyOf).values() as IterableIterator<[T, ...T[]]>;
 
 /** What holds for all of the rows. */
 const shared = ([first, ...others]: readonly Lying[]) =>
-  first!.conditions.filter(
-    (condition) =>
-      condition.kind !== "unconfirmed" &&
-      others.every(({ conditions }) => conditions.some((other) => isSame(other, condition))),
+  first!.conditions.filter((condition) =>
+    others.every(({ conditions }) => conditions.some((other) => isSame(other, condition))),
   );
 
 /** Where they are, such as `North and west of Westford`, unless one of them is in the place itself. In a sentence, it fits behind a verb. */
@@ -201,7 +193,6 @@ function tellOf(
 function row(kind: string, name: string, rows: readonly Lying[], more: Partial<Draft>): Draft {
   const stands = kind === "shops" || kind === "people";
   const where = whereOf(rows, stands);
-  const doubt = doubtOf(rows[0]!.conditions);
   const all = shared(rows);
   const tell = tellOf(kind, all);
   const way = wayOf(all);
@@ -211,7 +202,6 @@ function row(kind: string, name: string, rows: readonly Lying[], more: Partial<D
     ...tell,
     spots: rows.flatMap(({ spots, page }) => spots.map((spot) => ({ ...spot, ...whoOf(page) }))),
     ...(way ? { way } : {}),
-    ...(doubt ? { unconfirmed: doubt } : {}),
     ...more,
     lines: [
       ...(more.lines ?? []),
@@ -226,9 +216,9 @@ const or = (names: string[]) =>
 
 /** What each quest gives at its end, for certain or by choice. */
 const rewards = new Map<string, Map<string, string>>();
-for (const { address, versions } of items.values())
+for (const { address, versions } of obtainable.items)
   for (const { name, sources } of versions)
-    for (const { kind, from } of confirmed(sources))
+    for (const { kind, from } of sources)
       if (kind === "reward" && from !== null)
         rewards.set(from, (rewards.get(from) ?? new Map()).set(name, itemUrl({ name, address })));
 function rewardsOf(quest: string): Piece[][] {
@@ -256,10 +246,7 @@ function errandRows({ address, quests }: PlaceDocument): Draft[] {
 }
 
 function questRows({ address, quests }: PlaceDocument): Draft[] {
-  const sure = new Set(quests.filter(({ conditions }) => !doubtOf(conditions)).map((q) => q.quest));
-  // A second way into a quest that nobody has seen tells a player nothing.
-  const told = quests.filter(({ quest, conditions }) => !doubtOf(conditions) || !sure.has(quest));
-  return [...merged(told, ({ quest }) => quest)].map((same) => {
+  return [...merged(quests, ({ quest }) => quest)].map((same) => {
     const { quest } = same[0];
     const starters = [...new Set(same.flatMap(({ from }) => from ?? []))];
     const [giver] = same.flatMap(({ page }) => page ?? []);
@@ -379,7 +366,7 @@ function wayRows({ address, name, ways, type }: PlaceDocument): Draft[] {
 function rideRows({ address, rides }: PlaceDocument): Draft[] {
   return [
     ...Map.groupBy(
-      rides,
+      rides.filter(isTaken),
       ({ from, who, spot }) => `${Number(from.address !== address)}|${who}|${spot.x}|${spot.z}`,
     ),
   ]
@@ -387,7 +374,6 @@ function rideRows({ address, rides }: PlaceDocument): Draft[] {
     .map(([, same]) => {
       const { who, spot, from } = same[0]!;
       const isAway = from.address !== address;
-      const doubt = same.every(({ unconfirmed }) => unconfirmed) && same[0]!.unconfirmed;
       return {
         kind: "travel",
         name: who,
@@ -400,7 +386,6 @@ function rideRows({ address, rides }: PlaceDocument): Draft[] {
           { text: placeTitle(to), href: placeUrl(to.address) },
         ]),
         spots: [{ ...spot, ...whoOf(same[0]!.page) }],
-        ...(doubt ? { unconfirmed: doubt } : {}),
         lines: [
           ...same.map(({ to, price, arrival }) => {
             const other = isAway ? from : to;
@@ -563,7 +548,7 @@ function doorRows({ address, doors, ways }: PlaceDocument): Draft[] {
 function placeRows({ places: within }: PlaceDocument): Draft[] {
   return within.map((link) => {
     const place = placeAt(link.address);
-    const { type, centre, unconfirmed, ways } = place;
+    const { type, centre, ways } = place;
     const isInside = type === "Interior";
     return {
       kind: isInside ? "interiors" : "places",
@@ -571,7 +556,6 @@ function placeRows({ places: within }: PlaceDocument): Draft[] {
       href: placeUrl(link.address),
       ...viewIn(link.address),
       lines: type === "Settlement" || isInside ? [textOf(typeOf(place) ?? "")] : [],
-      ...(unconfirmed ? { unconfirmed } : {}),
       spots: allOf(centre ? [centre] : ways.map(({ there }) => there)),
     };
   });
@@ -661,7 +645,7 @@ function around({ address, type, centre: middle, places: within, ways }: PlaceDo
   const sorted = [...placeDocuments.values()]
     .flatMap((place) => {
       const at = place.centre;
-      if (!at || place.address === address || place.type === "Region" || place.unconfirmed || entered.has(place.address)) return []; // prettier-ignore
+      if (!at || place.address === address || place.type === "Region" || entered.has(place.address)) return []; // prettier-ignore
       const [east, north] = [at.x - centre.x, at.z - centre.z];
       const turn = Math.round((Math.atan2(east, north) / (2 * Math.PI)) * 8);
       return [{ place, at, away: Math.hypot(east, north), direction: ROSE[(turn + 8) % 8]! }];
@@ -684,14 +668,11 @@ const CARD = 260;
 const heightOfList = ({ rows }: List) =>
   rows.reduce((sum, { lines, look }) => sum + (look ? 62 : lines.length > 0 ? 51 : 30), 52);
 
-/** What is certain, by the id of its part. A place where nothing is shows what may be there. */
-function shownIn(parts: readonly Part[]): (id: string) => Row[] {
-  const isUnsure = parts
-    .filter(({ id }) => !/^(?:ways|doors|containers|plants)$/.test(id))
-    .every(({ rows }) => rows.every(({ unconfirmed }) => unconfirmed));
-  return (id) =>
-    (parts.find((part) => part.id === id)?.rows ?? []).filter(({ unconfirmed }) => isUnsure || !unconfirmed); // prettier-ignore
-}
+/** The rows of a part, by its id. */
+const shownIn =
+  (parts: readonly Part[]) =>
+  (id: string): Row[] =>
+    parts.find((part) => part.id === id)?.rows ?? [];
 
 /**
  * What the page of a place shows: lists of links beside the map, those that don't fit there below it, and then the
@@ -714,7 +695,7 @@ export function contentOf(place: PlaceDocument): {
 
   /** One line says what a player has to know first. The page behind the link says the rest. */
   const listed = (each: Row): Row => {
-    const { id, kind, name, href, look, lines, brief, unconfirmed } = each;
+    const { id, kind, name, href, look, lines, brief } = each;
     const [line] = brief ? (brief.some(({ text }) => text) ? [brief] : []) : lines;
     return {
       id,
@@ -723,7 +704,6 @@ export function contentOf(place: PlaceDocument): {
       ...(href ? { href } : {}),
       ...(isFilling(look) ? { look: look! } : {}),
       lines: line ? [line] : [],
-      ...(unconfirmed ? { unconfirmed } : {}),
       spots: spotsOn(each),
     };
   };
@@ -756,7 +736,7 @@ export function contentOf(place: PlaceDocument): {
 
   const plain = ({ lines: [line = []] }: Row) => line.map(({ text }) => text).join("");
   const card = (each: Row, line: string, when = ""): PlaceCard[] => {
-    const { id, kind, name, href, picture, isCutout: isFigure, look, unconfirmed } = each;
+    const { id, kind, name, href, picture, isCutout: isFigure, look } = each;
     return href
       ? [
           {
@@ -769,7 +749,6 @@ export function contentOf(place: PlaceDocument): {
             ...(picture ? { picture } : {}),
             ...(isFigure ? { isCutout: isFigure } : {}),
             ...(typeof look === "string" ? { icon: look } : {}),
-            ...(unconfirmed ? { unconfirmed } : {}),
             spots: spotsOn(each),
           },
         ]
@@ -784,7 +763,7 @@ export function contentOf(place: PlaceDocument): {
       .map(({ item }) => item.name),
   );
   const best = rowsOf("only").filter(({ name }) => only.has(name));
-  // Even a key or what may not be reachable is a reason to enter a dungeon that has nothing better.
+  // Even a key is a reason to enter a dungeon that has nothing better.
   const isLast = place.type === "Interior" && best.length === 0;
   const certain = new Set(place.finds.filter(isSteady).map(({ item }) => item.name));
   const finds = isLast
@@ -799,7 +778,6 @@ export function contentOf(place: PlaceDocument): {
       .map((each): PlaceCard => ({
         ...tileOf(each),
         id: `place-${each.address}`,
-        ...(each.unconfirmed ? { unconfirmed: each.unconfirmed } : {}),
         spots: spotsOn({ spots: allOf(each.centre ? [each.centre] : each.ways.map(({ there }) => there)) }), // prettier-ignore
       }));
   // A player on the ground must not look for what is on an island above it.
@@ -811,7 +789,7 @@ export function contentOf(place: PlaceDocument): {
   const [serving = [], others = []] = [true, false].map((serves) => residents.filter((one) => one.serves === serves)); // prettier-ignore
   const isSplit = isTown && serving.length > 0;
   const arms = group("gear", "Loot", rowsOf("gear").filter(isLow).slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
-  const things = group("only", "Found only here", finds.filter(isLow).slice(0, SOME).flatMap((each) => card(each, `${plain(each)}${each.unconfirmed ? ", unconfirmed" : ""}`))); // prettier-ignore
+  const things = group("only", "Found only here", finds.filter(isLow).slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
   const animals = group("creatures", "Creatures", creatures.filter(isLow).slice(0, SOME).flatMap((each) => card(each, plain(each)))); // prettier-ignore
   const aloft = [
     ...everyone.filter(({ row }) => isAloft(row)).map(({ row, line }) => ({ row, line })),
@@ -955,7 +933,7 @@ export function servingAt(place: PlaceDocument): { row: Row; line: string; when:
   return [
     ...peopleOf(place, rowsOf).filter(({ serves }) => serves),
     ...nameless.map((row) => ({ row, line: saleOf(row), when: whenOf(row) })),
-  ].filter(({ row }) => !row.unconfirmed);
+  ];
 }
 
 /** Where someone trades who only stands here. */
@@ -985,7 +963,7 @@ function briefly(condition: Condition): string {
 /** In a few words, when a player doesn't meet someone here or can't trade with them. The shop counts first. */
 function absence({ shops, people }: PlaceDocument, href: string): string {
   const own = <T extends Lying & { page: CastLink | null }>(rows: readonly T[]) =>
-    rows.filter(({ page, conditions }) => castUrl(page) === href && !doubtOf(conditions));
+    rows.filter(({ page }) => castUrl(page) === href);
   return sharedWords(own(shops)) || sharedWords(own(people));
 }
 /** What holds for all of the rows, in a few words. */

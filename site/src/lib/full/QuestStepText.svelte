@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Doubt from "./Doubt.svelte";
   import ListRow from "./ListRow.svelte";
   import Pieces from "./Pieces.svelte";
   import QuestChoice from "./QuestChoice.svelte";
@@ -14,7 +13,6 @@
   const { step }: Props = $props();
 </script>
 
-{#if step.unconfirmed}<p><Doubt text={step.unconfirmed} /></p>{/if}
 {#each step.journal as line (line)}<Quote text={line} isSmall />{/each}
 {#each step.hints as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
 {#if step.options.length > 0}<QuestChoice options={step.options} />{/if}

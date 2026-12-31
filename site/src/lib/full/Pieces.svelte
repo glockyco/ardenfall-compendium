@@ -4,7 +4,7 @@
   import Secret from "./Secret.svelte";
   import { askedText } from "./character/selling.ts";
   import { kept } from "./words.ts";
-  import { firstInPart, withDoubt, withStats } from "./statlinks.ts";
+  import { firstInPart, withStats } from "./statlinks.ts";
 
   interface Props {
     pieces: readonly Piece[];
@@ -17,7 +17,7 @@
   const space = " ";
   const isLinked = (href: string) => href !== page.url.pathname && (isRow || isFirst(href));
   const shown = $derived(
-    withStats(withDoubt(pieces, isLinked), isLinked).map((piece) => ({
+    withStats(pieces, isLinked).map((piece) => ({
       ...piece,
       text: kept(piece.asks ? askedText(piece.asks) : piece.text),
     })),

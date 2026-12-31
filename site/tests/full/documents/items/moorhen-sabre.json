@@ -148,9 +148,7 @@
           "name": "Merla Thistlewick",
           "address": "merla-thistlewick"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     },
     {
       "name": "Hurried Moorhen Sabre",
@@ -281,9 +279,7 @@
           "name": "Merla Thistlewick",
           "address": "merla-thistlewick"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     },
     {
       "name": "Moorhen Sabre of Frostbite",
@@ -414,9 +410,7 @@
           "name": "Merla Thistlewick",
           "address": "merla-thistlewick"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     }
   ],
   "uses": {
@@ -424,5 +418,7 @@
     "opens": [],
     "quests": []
   },
-  "unconfirmed": null
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
 }

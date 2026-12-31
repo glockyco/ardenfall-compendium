@@ -64,8 +64,6 @@ export interface Row {
   crime?: string;
   /** The only way there, where nobody walks, jumps or swims. */
   way?: Piece[];
-  /** Why we don't know whether a player gets to it. */
-  unconfirmed?: string;
   /** Which of the numbers of the page hold there, by their index. */
   view?: number;
   /** Where it is, on the ground of the world or of the interior that the page is about. */

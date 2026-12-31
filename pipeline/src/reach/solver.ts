@@ -1,11 +1,11 @@
-import { type Cut, type Reach, reachable, unavailable, unconfirmed } from "./reach.ts";
+import { type Cut, type Reach, reachable, unavailable } from "./reach.ts";
 
 /** What has to hold. A fact goes by a key, such as `item brass-key`. */
 export type Need =
   | { readonly kind: "fact"; readonly key: string }
   | { readonly kind: "all"; readonly of: readonly Need[] }
   | { readonly kind: "any"; readonly of: readonly Need[] }
-  /** Nobody can tell. It passes in one reading and fails in the other. */
+  /** The export can't tell. Only the proven reading, in which nothing passes without a proof, stops there. */
   | { readonly kind: "unread"; readonly gap: string }
   /** It never holds. */
   | { readonly kind: "cut"; readonly cut: Cut };
@@ -21,8 +21,9 @@ export const cut = (reason: string, by: string | null): Need => ({
 });
 
 /**
- * What counts as passed. `proven` takes only ground to which a way is known. `open` also takes ground that nothing
- * known closes. `possible` takes that and every check that we can't read.
+ * What counts as passed. `proven` takes only ground to which a way is known and checks that we can read. `open` also
+ * takes ground that nothing known closes and every check that we can't read. `possible` finds what lies behind the
+ * things that close it.
  */
 export type Reading = "proven" | "open" | "possible";
 
@@ -120,7 +121,7 @@ export class Solver {
       case "any":
         return need.of.some((part) => this.holds(part, reading));
       case "unread":
-        return reading === "possible";
+        return reading !== "proven";
       case "cut":
         return false;
     }
@@ -130,10 +131,10 @@ export class Solver {
   reach(need: Need): Reach {
     if (this.holds(need, this.sure))
       return reachable("A chain of facts leads to it from a new character.");
-    if (this.holds(need, "possible")) return unconfirmed(this.#gapIn(need, Infinity) ?? NO_GAP);
-    // What only needs itself has no cut of its own, and there could be a way that we don't know.
+    if (this.holds(need, "possible"))
+      return unavailable(this.#gapIn(need, Infinity) ?? NO_GAP, null);
     const cut = this.#cutIn(need, new Set());
-    return cut === null ? unconfirmed(CIRCLE) : unavailable(cut.reason, cut.by);
+    return cut === null ? unavailable(CIRCLE, null) : unavailable(cut.reason, cut.by);
   }
 
   /** What rules a need out in the reading in which everything unread passes. */

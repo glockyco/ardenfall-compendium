@@ -21,7 +21,6 @@
     unit?: string;
     lines?: readonly (readonly Piece[])[];
     line?: string | undefined;
-    unconfirmed?: string;
   }
   /** What the map over a page has chosen, below the map, because its row lies behind it. */
   const { row }: { row: Chosen | undefined } = $props();
@@ -52,7 +51,7 @@
 </div>
 
 {#snippet mark()}
-  {#if row?.kind}<KindIcon id={row.kind} unconfirmed={row.unconfirmed !== undefined} />{/if}
+  {#if row?.kind}<KindIcon id={row.kind} />{/if}
 {/snippet}
 
 <style>

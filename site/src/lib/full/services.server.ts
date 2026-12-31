@@ -6,7 +6,7 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { ruleLink } from "./statlinks.ts";
-import { castUrl, isGuard, isSure } from "./cast.server.ts";
+import { castUrl, isGuard } from "./cast.server.ts";
 import { basics, people, quests, questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { behind, linked, type Piece } from "./links.ts";
@@ -229,12 +229,7 @@ export function servicesOf(person: PersonDocument): Service[] {
         title: `Trains you in ${skill} up to ${upTo}`,
         brief: `Trains you in ${skill} up to ${upTo}`,
         price: null,
-        lines: [
-          ...cost,
-          ...conditions
-            .filter(({ kind }) => kind !== "unconfirmed")
-            .map((each) => conditionText(each, each.text)),
-        ],
+        lines: [...cost, ...conditions.map((each) => conditionText(each, each.text))],
         terms: [],
       };
     }),
@@ -258,7 +253,7 @@ export function servicesOf(person: PersonDocument): Service[] {
 /** What each of the people of a place does for a player, by the address of their page, for their card there. */
 export function servicesIn(address: string): Map<string, string[]> {
   const found = [...people.values()].flatMap((person): [string, string[]][] => {
-    const isHere = person.places.some((one) => one.place.address === address && isSure(one));
+    const isHere = person.places.some((one) => one.place.address === address);
     const href = castUrl({ kind: "person", name: person.name, address: person.address });
     const does = isHere ? servicesOf(person).map(({ brief }) => brief) : [];
     return href && does.length > 0 ? [[href, does]] : [];

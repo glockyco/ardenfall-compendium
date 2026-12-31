@@ -10,7 +10,6 @@ import type {
   QuestReward,
   QuestStep,
 } from "./document.ts";
-import { doubtIn } from "./gate.ts";
 import type { Cast } from "./cast.ts";
 import type { PublishedItems } from "./items.ts";
 import type { PublishedPlaces } from "./places.ts";
@@ -212,18 +211,6 @@ interface Beside {
   readonly step: QuestStep;
 }
 
-/** Which steps of a quest are unconfirmed, in the words of the journal. Null when none is. */
-function doubtOf(steps: readonly QuestStep[]): string | null {
-  const doubted = steps.filter(({ unconfirmed }) => unconfirmed !== null);
-  if (doubted.length === 0) return null;
-  const titles = listed(doubted.map(({ title }) => `"${title}"`), "and"); // prettier-ignore
-  const reasons = [...new Set(doubted.map(({ unconfirmed }) => unconfirmed))];
-  const [reason = "", other] = reasons;
-  // Such as how high something lies. A reason that only says so again adds nothing.
-  const more = other === undefined && !/unconfirmed/.test(reason ?? "") ? ` ${reason}` : "";
-  return `The step${doubted.length > 1 ? "s" : ""} ${titles} ${doubted.length > 1 ? "are" : "is"} unconfirmed.${more}`;
-}
-
 class QuestPublisher {
   readonly cut = new Map<string, readonly string[]>();
   /** How the starts of the quests hang on each other, by the address of the quest that starts. */
@@ -247,8 +234,7 @@ class QuestPublisher {
     const name = questName(quest);
     if (name === null) return "without a name in the journal";
     if (quest.startsByItself) return "starts with the game";
-    const marks = world.marksOf(world.chain.quest(quest));
-    if (marks === null) return "cut off or without proof";
+    if (!world.isShown(world.chain.quest(quest))) return "cut off or without proof";
     const scene = sceneOf(this.#facts.context, quest, this.#facts.watching, this.keepsAll);
     const unknown = [...unknownIn(scene), ...unreadTriggers(scene)];
     if (unknown.length > 0) {
@@ -274,13 +260,6 @@ class QuestPublisher {
     const closes = this.#facts.closes(quest, ways, scene, ties);
     // Only now has every search of the page run.
     if (ways.cuts.length > 0) return this.#stop(name, ways);
-    // The step itself names the reason, such as how high something lies.
-    const doubt = doubtOf(steps) ?? doubtIn(marks);
-    const isOpen = steps.some(({ choice }) =>
-      choice?.options.some((option) => option.ways.some((way) => way.unconfirmed !== null)),
-    );
-    if ((doubt !== null || isOpen) && this.#facts.onlyProven)
-      return "with a step that isn't proven";
     const starts = this.#facts.givers(name);
     const [first] = starts;
     if (first === undefined) return "without a known place to start";
@@ -297,7 +276,6 @@ class QuestPublisher {
       blocks: [],
       steps,
       ...rest,
-      unconfirmed: doubt,
       guide: null,
     };
   }
@@ -741,7 +719,6 @@ class QuestReader {
         (spot) => JSON.stringify(spot),
       ),
       anyOf,
-      unconfirmed: anyOf.every(({ unconfirmed }) => unconfirmed !== null) ? step.unconfirmed : null,
     };
   }
 

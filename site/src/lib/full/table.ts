@@ -39,7 +39,7 @@ export interface TableRow {
   line?: string | readonly Piece[];
   /** A word that sets it apart because the law forbids it, before the line. */
   tag?: string | null;
-  /** Whether it stands back, because nobody has confirmed it. */
+  /** Whether it stands back, because nobody can get it. */
   isFaint?: boolean;
   href?: string | undefined;
   look?: Look | undefined;

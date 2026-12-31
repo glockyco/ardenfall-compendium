@@ -1,11 +1,11 @@
 import type { ItemDocument, Version } from "../../../../pipeline/src/publish/document.ts";
 import { lookOf } from "./cast.server.ts";
-import { items } from "./documents.server.ts";
+import { obtainable } from "./documents.server.ts";
 import type { Look } from "./photos.ts";
 import type { Piece } from "./links.ts";
 import { rowUrl } from "./itemlinks.server.ts";
 import { wayBy } from "./named.server.ts";
-import { confirmed, leftOut, rankOf } from "./sources.ts";
+import { leftOut, rankOf } from "./sources.ts";
 import { damageOf, type Strength, strengthsOf } from "./shots.ts";
 import { detailsOf, speedLabel } from "./weapons.server.ts";
 
@@ -47,7 +47,7 @@ const versionOf = (item: ItemDocument, version: Version): RivalVersion => {
     numbers: strengthsOf(facts),
     skill: facts.skill?.name ?? null,
     minimum: facts.skill?.minimum ?? 0,
-    way: wayBy(confirmed(version.sources)),
+    way: wayBy(version.sources),
     more: leftOut(version, item.versions.filter((each) => each !== version)), // prettier-ignore
     speed: detailsOf(item.address, facts).find(({ label }) => label === speedLabel)?.value ?? null,
     slot: damageOf(facts) === null ? null : facts.slot,
@@ -60,17 +60,16 @@ export function rivalsOf(item: ItemDocument): Rivals | null {
   if (!facts || facts.addsToBow) return null;
   const isWeapon = facts.damage !== null;
   if (!isWeapon && !(facts.physicalArmor && facts.skill)) return null;
-  const list = [...items.values()].flatMap((other) => {
-    if (other.unconfirmed) return [];
+  const list = obtainable.items.flatMap((other) => {
     const isAlike = ({ facts: own }: Version) =>
       (own.damage !== null) === isWeapon &&
       !own.addsToBow &&
       (isWeapon
         ? own.skill?.name === facts.skill?.name && own.scale?.curve === facts.scale?.curve
         : own.slot === facts.slot && Boolean(own.physicalArmor));
-    const rank = ({ sources }: Version) => rankOf(confirmed(sources));
+    const rank = ({ sources }: Version) => rankOf(sources);
     const versions = other.versions
-      .filter((version) => confirmed(version.sources).length > 0 && isAlike(version))
+      .filter((version) => version.sources.length > 0 && isAlike(version))
       .toSorted((a, b) => rank(a) - rank(b))
       .map((version) => versionOf(other, version));
     return versions.length > 0

@@ -11,6 +11,8 @@ export interface Presence {
   readonly broughtBy: readonly Check[] | null;
   /** Whether it is there for good, whatever happens in the game. */
   readonly isLasting: boolean;
+  /** Whether it is off and nothing in the game switches it on. */
+  readonly isNever: boolean;
 }
 
 /** What an object of a scene can stand for. */
@@ -19,22 +21,25 @@ interface Switched {
   readonly presentAtStart: boolean;
 }
 
-const THERE: Presence = { need: NOTHING, broughtBy: null, isLasting: true };
-const HIDDEN = "It may never appear in the game.";
-/** The words in the list of the Demo's things, whose documents stay as they are. */
+const THERE: Presence = { need: NOTHING, broughtBy: null, isLasting: true, isNever: false };
+const HIDDEN = "It is switched off, and nothing in the game switches it on.";
+/** The Demo's pages claim only what is proven, and that nothing switches it on isn't. */
 const HIDDEN_IN_DEMO =
   "It isn't there at the start of the game, and we don't know when it appears.";
 
 /** Whether the objects of the scenes are there. */
 export class Presences {
-  readonly #hidden: string;
+  /** What nothing switches on. */
+  readonly #hidden: Need;
+  readonly #isProvenOnly: boolean;
   readonly #naming = new Map<string, { readonly by: Switch; readonly turnsOn: boolean }[]>();
   constructor(
     { snapshot, rules }: LoadedSnapshot,
     private readonly checks: Checks,
     private readonly needs: NeedReader,
   ) {
-    this.#hidden = rules.onlyProven ? HIDDEN_IN_DEMO : HIDDEN;
+    this.#isProvenOnly = rules.onlyProven;
+    this.#hidden = rules.onlyProven ? unread(HIDDEN_IN_DEMO) : cut(HIDDEN, null);
     for (const by of snapshot.switches) {
       const name = (key: string, turnsOn: boolean): void => {
         this.#naming.set(key, [...(this.#naming.get(key) ?? []), { by, turnsOn }]);
@@ -67,6 +72,7 @@ export class Presences {
         continue;
       }
       const own = this.#of("switch", by, new Set([...outer, by.id]));
+      if (own.isNever) continue;
       const { when } = by;
       const state =
         when === null
@@ -86,8 +92,8 @@ export class Presences {
     }
     if (deciding.length === 0) {
       if (presentAtStart) return THERE;
-      const need = disabled === undefined ? unread(this.#hidden) : cut(NEVER_CREATED, disabled);
-      return { need, broughtBy: [], isLasting: false };
+      const need = disabled === undefined ? this.#hidden : cut(NEVER_CREATED, disabled);
+      return { need, broughtBy: [], isLasting: false, isNever: !this.#isProvenOnly };
     }
     const { atStart, canFail } = every(deciding.map(({ outlook }) => outlook));
     const isLasting = canFail === "no";
@@ -96,6 +102,7 @@ export class Presences {
       need: all(...deciding.map(({ need }) => need)),
       broughtBy: deciding.flatMap(({ when }) => when ?? []),
       isLasting,
+      isNever: false,
     };
   }
 }

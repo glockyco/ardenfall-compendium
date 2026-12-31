@@ -14,7 +14,6 @@ import type {
 } from "./document.ts";
 import { lockConditions } from "./conditions.ts";
 import { pluralOf } from "./plural.ts";
-import { doubtIn, mark } from "./gate.ts";
 import type { QuestFacts } from "./quest-facts.ts";
 import { type Move, type QuestScene, QuestWays } from "./quest-ways.ts";
 import type { Step, Story } from "./stories.ts";
@@ -180,7 +179,6 @@ export class StepReader {
         for (const item of this.#itemOf(check)) items.set(item.item.name, item);
     let people: QuestPerson[] = [];
     let positions: Position[] = [];
-    let marks: readonly Condition[] = [];
     let locks: readonly Condition[] = [];
     if (act.kind === "talk") {
       const story = this.facts.context.stories.find(({ graph }) => graph === act.scope.graph);
@@ -197,19 +195,10 @@ export class StepReader {
       const marked = this.#markers(task?.key ?? null);
       const away = ({ position }: (typeof alive)[number]) =>
         Math.min(...marked.map((mark) => distance(mark, position)));
-      const [speaker] = alive.toSorted(
-        (a, b) => (marked.length === 0 ? 0 : away(a) - away(b)) || a.marks.length - b.marks.length,
-      );
-      marks = [...(step?.marks ?? []), ...(speaker?.marks ?? [])];
+      const [speaker] = alive.toSorted((a, b) => (marked.length === 0 ? 0 : away(a) - away(b)));
       if (speaker?.isPerson === true && speaker.name !== null)
         people = [{ name: speaker.name, page: this.#cast(speaker.name), count: 1, part: "talk" }];
       if (speaker !== undefined) positions = [speaker.position];
-      // Nobody knows where the conversation is held, unless the game marks it on its own map.
-      if (story === undefined) {
-        const shown = marked.flatMap((spot) => world.marksAt(spot) ?? []);
-        const isSure = marked.some((spot) => world.marksAt(spot)?.length === 0);
-        marks = isSure ? [] : [shown[0] ?? mark("Exact spot unknown.")];
-      }
     } else if (act.kind === "death") {
       const dead = this.dead(act.people);
       people = dead.map(({ name, page, count }) => ({
@@ -228,11 +217,6 @@ export class StepReader {
         const object = this.scene.rules.object(part ?? null);
         locks = (object?.places ?? []).flatMap(({ objectId }) => this.#lockOf(objectId));
         positions = (object?.places ?? []).flatMap(({ position }) => position ?? []);
-        if (
-          trigger.kind === "item" &&
-          positions.every((position) => world.marksAt(position)?.length !== 0)
-        )
-          marks = positions.flatMap((position) => world.marksAt(position) ?? []);
         if (trigger.kind === "damaged") {
           const hit = this.dead(this.scene.rules.peopleIn(trigger.who, act.scope.quest));
           people = hit.map(({ name, page }) => ({
@@ -254,7 +238,7 @@ export class StepReader {
       const marked = this.#markers(task?.key ?? null);
       if (marked.length > 0) positions = marked;
     }
-    const shown = positions.filter((position) => world.marksAt(position) !== null);
+    const shown = positions.filter((position) => world.isReached(position));
     const [first] = shown;
     const single = [...items.values()].filter(({ count }) => count === 1);
     const found = first === undefined ? this.#spotsOf(single.map(({ item }) => item.name)) : null;
@@ -288,7 +272,6 @@ export class StepReader {
       anyOf: [],
       note: null,
       hints: [],
-      unconfirmed: doubtIn(marks) ?? found?.unconfirmed ?? null,
     };
   }
 
@@ -399,7 +382,6 @@ export class StepReader {
   #spotsOf(names: readonly string[]): {
     readonly place: PlaceLink | null;
     readonly spots: readonly Spot[];
-    readonly unconfirmed: string | null;
   } | null {
     for (const [link, id] of this.#ids)
       if (names.includes(link.name)) {
@@ -468,7 +450,6 @@ function joined(first: QuestStep, second: QuestStep): QuestStep {
     place: second_.place,
     spots: second_.spots,
     conditions: unique([...first.conditions, ...second.conditions], ({ text }) => text),
-    unconfirmed: second.unconfirmed ?? first.unconfirmed,
   };
 }
 

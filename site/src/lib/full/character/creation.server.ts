@@ -7,7 +7,7 @@ import type {
 } from "../../../../../pipeline/src/publish/document.ts";
 import { castUrl, lookOf } from "../cast.server.ts";
 import { photosOf } from "../photos.server.ts";
-import { creation, items, questUrl } from "../documents.server.ts";
+import { creation, questUrl, obtainable } from "../documents.server.ts";
 import { character } from "#lib/build.ts";
 import { behind, linked, type Piece } from "../links.ts";
 import { isInSight, questLook } from "../questlinks.server.ts";
@@ -113,7 +113,7 @@ const choicesIn = (said: string, needs: readonly RewardNeed[]): Piece[] =>
       }),
     ),
     ...creation.traits.map(({ name, address }) => ({ name, href: `/character#${address}` })),
-    ...[...items.values()].map(({ name, address }) => ({ name, href: `/items/${address}` })),
+    ...obtainable.items.map(({ name, address }) => ({ name, href: `/items/${address}` })),
   ]);
 export function rowOf(reward: Reward): RewardRow {
   const { kind, text, item, from, reply, experience, page, places, quest, also, instead } = reward;

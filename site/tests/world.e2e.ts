@@ -7,7 +7,6 @@ import sharp from "sharp";
 import { fullUrl } from "../playwright.config.ts";
 import type { PlacesDocument } from "../../pipeline/src/publish/document.ts";
 import type { WorldMap } from "../../pipeline/src/map/world.ts";
-import type { ItemSpots } from "../src/lib/full/marks.ts";
 import { mapTest } from "./support.ts";
 
 mapTest.use({ baseURL: fullUrl });
@@ -16,8 +15,7 @@ const file = join(import.meta.dirname, "full/documents/places.json");
 const places = JSON.parse(await readFile(file, "utf8")) as PlacesDocument;
 /** A place that a player gets to and whose spot lies where two lines of the grid cross. */
 const crossing = places.outdoors.find(
-  ({ isRegion, unconfirmed, centre }) =>
-    !isRegion && !unconfirmed && centre.x % 100 === 0 && centre.z % 100 === 0,
+  ({ isRegion, centre }) => !isRegion && centre.x % 100 === 0 && centre.z % 100 === 0,
 )!;
 const map = (page: Page) => page.getByRole("application", { name: /^Map/ });
 const kind = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
@@ -209,36 +207,11 @@ mapTest("a search shows where to get an item, and the address keeps it", async (
 });
 
 mapTest("the search moves the map to a region, also out of an interior", async ({ page }) => {
-  const region = places.outdoors.find(({ isRegion, unconfirmed }) => isRegion && !unconfirmed)!;
+  const region = places.outdoors.find(({ isRegion }) => isRegion)!;
   await open(page, "inside=zorbleton-cellar");
   await search(page, region.name, region.name);
   await expect(page.getByRole("application", { name: "Map of Ardenfall" })).toBeVisible();
   await expect(page).toHaveURL(/at=/);
-});
-
-mapTest("a thing with nothing but unconfirmed places shows them at once", async ({ page }) => {
-  await page.route("**/map/items/gander-axe.json", async (route) => {
-    const spots = (await (await route.fetch()).json()) as ItemSpots;
-    const rows = spots.rows.map((row) => ({ ...row, unconfirmed: "Nobody has been there." }));
-    await route.fulfill({ json: { ...spots, rows } });
-  });
-  await open(page, "item=gander-axe");
-  await expect(panel(page).getByRole("listitem")).not.toHaveCount(0);
-  await expect(panel(page)).not.toContainText("No known place.");
-});
-
-mapTest("unconfirmed marks show on demand and say why", async ({ page }) => {
-  const lost = places.outdoors.find(({ unconfirmed }) => unconfirmed)!;
-  await open(page, `show=places&at=${lost.centre.x},${lost.centre.z},1`);
-  // The view keeps to the map, so the spot isn't quite in the middle.
-  const position = await spotOf(page, lost.centre);
-  await map(page).click({ position });
-  await expect(panel(page).getByRole("heading")).toHaveCount(0);
-  await page.getByRole("button", { name: /^\??1 unconfirmed$/ }).click();
-  await expect(page).toHaveURL(/unconfirmed=1/);
-  await map(page).click({ position });
-  await expect(panel(page)).toContainText(lost.name);
-  await expect(panel(page)).toContainText(lost.unconfirmed!);
 });
 
 mapTest("the map can't be lost, and one button shows all of it", async ({ page }) => {
@@ -313,11 +286,6 @@ mapTest(
     await pickInList(page, "Snorf Burrow");
     await way(page, "Map of Snorf Burrow").click();
     await expect(inside("Snorf Burrow")).toBeVisible();
-    // Nothing in it is certain, so that shows at once and says so.
-    await expect(page.getByRole("button", { name: /1 unconfirmed$/ })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
     // Back into the cellar, where the reader has been before.
     await pickInList(page, cellar);
     await way(page, `Map of ${cellar}`).click();
@@ -436,19 +404,6 @@ mapTest("each level shows its ground, and a mark opens its level", async ({ page
   await expect(caption(page)).toHaveText("Pickle Barrel");
   await expect(levelButton(page, "Lower floor")).toHaveAttribute("aria-pressed", "true");
   await expect(panel(page)).toContainText("Lower floor");
-});
-
-mapTest("ground without a known way shows with the unconfirmed marks", async ({ page }) => {
-  // In the middle of that ground, beside the creature on it.
-  await open(page, "inside=snorf-burrow&at=114.5,6,4");
-  const striped = await middleOf(page);
-  const button = page.getByRole("button", { name: /1 unconfirmed$/ });
-  await button.click();
-  await expect.poll(() => middleOf(page)).toBeLessThan(striped - 8);
-  await button.click();
-  await expect.poll(() => middleOf(page)).toBeGreaterThan(striped - 5);
-  await search(page, "burrow snorfblatt", "Burrow Snorfblatt");
-  await expect(panel(page)).toContainText("Unconfirmed.");
 });
 
 mapTest("a passage shows its other end", async ({ page }) => {

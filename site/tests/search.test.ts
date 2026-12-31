@@ -9,6 +9,7 @@ import {
   type Result,
   searcher,
   type SearchIndex,
+  UNOBTAINABLE,
 } from "../src/lib/full/search.ts";
 import { pageWords } from "../src/lib/full/searchlists.ts";
 import { demoRoute, guidePath, rulesRoute } from "../src/lib/site.ts";
@@ -362,7 +363,7 @@ test("the quests of a town or a region are found by its name, on the part of its
 });
 
 test("all results stand by the kind of their pages, the kind of the best one first", () => {
-  const result = (url: string | null, kind: string): Result => ({ url, name: `${url}`, kind, icon: null, place: "" }); // prettier-ignore
+  const result = (url: string | null, kind: string): Result => ({ url, name: `${url}`, kind, icon: null, place: "", isObtainable: true }); // prettier-ignore
   const [snorf, list, hat, quest, blatt] = [
     result("/people/snorf", "Person"),
     result("/items/kinds/hats", "List of items"),
@@ -376,4 +377,20 @@ test("all results stand by the kind of their pages, the kind of the best one fir
     { title: "Items", results: [hat] },
     { title: "Quests", results: [quest] },
   ]);
+});
+
+test("what nobody can get comes after everything else that a query finds", () => {
+  const entry = (name: string, effort = 1): Entry => [`/items/${name}`, name, 0, -1, "", [], "", "", effort]; // prettier-ignore
+  const find = searcher({
+    kinds: ["Slate"],
+    icons: [],
+    entries: [entry("Dusk", UNOBTAINABLE), entry("Slate of Dusk", 2), entry("Duskroot")],
+  });
+  const found = find("dusk");
+  expect(found.map(({ name }) => name)).toEqual(["Slate of Dusk", "Duskroot", "Dusk"]);
+  expect(
+    grouped(found)
+      .at(-1)!
+      .results.map(({ name }) => name),
+  ).toEqual(["Dusk"]);
 });

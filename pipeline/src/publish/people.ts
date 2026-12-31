@@ -21,7 +21,6 @@ import { atPlace, isPlaceName } from "./at-place.ts";
 import { closedHours } from "./closed.ts";
 import { canRun, dayOf, householdOf } from "./days.ts";
 import { armorOf, enemyOf, formsOf } from "./fights.ts";
-import { doubtIn } from "./gate.ts";
 import type { PublishedItems } from "./items.ts";
 import { offersOf } from "./merchants.ts";
 import type { PublishedPlaces } from "./places.ts";
@@ -251,13 +250,11 @@ class CastPublisher {
   #someone(page: CastPage) {
     const { address, name } = page.link;
     const places = this.#habitats(page);
-    const isProven = places.some(({ conditions }) => doubtIn(conditions) === null);
     return {
       address,
       name,
       places,
       forms: formsOf(this.items.context, page.appearances),
-      unconfirmed: isProven ? null : doubtIn(places[0]?.conditions ?? []),
     };
   }
 
@@ -277,12 +274,8 @@ class CastPublisher {
           conditions,
         })),
     );
-    const doubts = ({ conditions }: Habitat) => (doubtIn(conditions) === null ? 0 : 1);
     return found.sort(
-      (a, b) =>
-        doubts(a) - doubts(b) ||
-        a.level.from - b.level.from ||
-        a.place.name.localeCompare(b.place.name, "en"),
+      (a, b) => a.level.from - b.level.from || a.place.name.localeCompare(b.place.name, "en"),
     );
   }
 
@@ -433,7 +426,7 @@ class CastPublisher {
     const rides = this.places.documents
       .flatMap((place) => place.rides)
       .filter(({ page }) => page !== null && keyOf(page) === keyOf(link))
-      .map(({ to, price, arrival, conditions, unconfirmed }) => ({ to, price, arrival, conditions, unconfirmed })); // prettier-ignore
+      .map(({ to, price, arrival, conditions, refusal }) => ({ to, price, arrival, conditions, refusal })); // prettier-ignore
     return [...new Map(rides.map((ride) => [JSON.stringify(ride), ride])).values()];
   }
 

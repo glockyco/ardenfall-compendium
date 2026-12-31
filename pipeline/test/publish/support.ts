@@ -311,6 +311,13 @@ export function startedQuest(id: string, members: Partial<Quest> = {}): Quest {
   return quest(id, { graph: talk("rules", [{ actions: [starting] }]).graph, ...members });
 }
 
+/** The same, and it can end well. */
+export function wholeQuest(id: string, members: Partial<Quest> = {}): Quest {
+  const step = (value: string) => action("setQuestState", { value, questPart: part(id) });
+  const actions = [step("started"), step("succeeded")];
+  return quest(id, { graph: talk("rules", [{ actions }]).graph, ...members });
+}
+
 export function sceneSwitch(id: string, members: Partial<Switch>): Switch {
   return {
     id,

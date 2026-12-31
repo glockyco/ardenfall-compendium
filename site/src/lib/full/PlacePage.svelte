@@ -112,7 +112,7 @@
 {/snippet}
 
 {#snippet opening()}
-  <Opening pieces={data.isListed ? [] : data.opening} unconfirmed={data.unconfirmed}>
+  <Opening pieces={data.isListed ? [] : data.opening}>
     {#each data.closed as pieces (pieces)}<p><Pieces {pieces} /></p>{/each}
     {#if data.faction}
       <p><a href={data.faction.href}>Your reputation in {data.faction.name}</a></p>
@@ -152,7 +152,6 @@
 <Page
   {parts}
   above={(data.opening.length > 0 && !data.isListed) ||
-  data.unconfirmed ||
   data.closed.length > 0 ||
   data.lore.length > 0 ||
   data.faction ||

@@ -40,6 +40,7 @@ import {
   startedQuest,
   talk,
   texts,
+  wholeQuest,
   WORLD,
 } from "./support.ts";
 
@@ -160,8 +161,8 @@ describe("containers", () => {
 });
 
 describe("places", () => {
-  test("an interior has the ways into it, and what no door leads to is not proven", () => {
-    const [row, lost, ...others] = sources({
+  test("an interior has the ways into it, and what no door leads to has no page", () => {
+    const [row, ...others] = sources({
       placedItems: [
         placed("gem", { position: at(3, 4, "hut") }),
         placed("gem", { position: at(0, 0, "cellar") }),
@@ -176,19 +177,18 @@ describe("places", () => {
         { place: "Westford", address: "westford", spot: { map: "world", x: 10, y: 0, z: 0 } },
       ],
     });
-    expect(texts(lost ?? never())).toEqual(["You may not be able to get in."]);
     expect(row?.spots).toEqual([{ map: "interior", x: 3, y: 0, z: 4 }]);
   });
 
-  test("a spot near a village is named by its direction, and one that nothing brings in says so", () => {
-    const [near, hidden] = sources({
+  test("a spot near a village is named by its direction, and what nothing brings in is nowhere", () => {
+    const [near, ...hidden] = sources({
       placedItems: [
         placed("gem", { position: at(0, 90) }),
         placed("gem", { presentAtStart: false }),
       ],
     });
     expect(near?.place?.name).toBe("North of Westford");
-    expect(texts(hidden ?? never())).toEqual(["It may never appear in the game."]);
+    expect(hidden).toEqual([]);
   });
 });
 
@@ -219,7 +219,6 @@ test("the map gets the places and interiors that a player can reach", () => {
     isRegion: false,
     region: null,
     centre: { map: "world", x: 0, y: 0, z: 0 },
-    unconfirmed: null,
   });
   expect(outdoors.map(({ name, centre }) => [name, centre.x])).toEqual([["Farmount", 0.5]]);
   expect(interiors).toEqual([
@@ -233,10 +232,8 @@ test("the map gets the places and interiors that a player can reach", () => {
           spot: { map: "world", x: 10, y: 0, z: 0 },
         },
       ],
-      unconfirmed: null,
     },
   ]);
-  expect(publishedPlaces(members).index.outdoors.map(({ name }) => name)).toContain("Highmoor");
 });
 
 describe("people and creatures", () => {
@@ -487,6 +484,9 @@ test("a kill names its bounty only where one counts", () => {
   expect(wayIn("west", false)[1]).toBe(bounty);
 });
 
+const gettable = (documents: readonly { address: string; obtainable: boolean }[]) =>
+  documents.flatMap(({ address, obtainable }) => (obtainable ? address : []));
+
 describe("shops", () => {
   const ware = (id: string, value: number) => item(id, { name: id, value });
   const wares = [ware("Bread", 1), ware("Cheese", 3)];
@@ -580,7 +580,7 @@ describe("shops", () => {
     });
     const published = publish({
       ...members,
-      quests: [startedQuest("q", { name: "Light the Lamp" })],
+      quests: [wholeQuest("q", { name: "Light the Lamp" })],
       dialogues: [
         talk("trade", [
           { replies: [reply("a", { condition: opens, actions: [action("openShop")] })] },
@@ -629,9 +629,8 @@ describe("shops", () => {
   });
 
   test("a merchant who never offers the shop sells nothing", () => {
-    const { documents, leftOut } = publish({ ...members, dialogues: [talk("trade", [{}])] });
-    expect(documents.map(({ address }) => address)).toEqual(["pennies"]);
-    expect([...leftOut]).toEqual([["cut off. They never offer their shop.", ["Bread", "Cheese"]]]);
+    const { documents } = publish({ ...members, dialogues: [talk("trade", [{}])] });
+    expect(gettable(documents)).toEqual([]);
   });
 
   test("stock that waits for a switch counts only when a conversation turns it on", () => {
@@ -648,7 +647,7 @@ describe("shops", () => {
       dialogues: [talk("trade", [{ replies: [reply("a", { actions })] }])],
     };
     const before = publish({ ...members, shops: [waiting] });
-    expect(before.documents.map(({ address }) => address)).toEqual(["pennies"]);
+    expect(gettable(before.documents)).toEqual([]);
     expect(texts(sourcesOf(publish(switched), "bread")[0] ?? never())).toContain(
       "For sale after a conversation with Trader Bo.",
     );
@@ -780,7 +779,7 @@ describe("conversations and quests", () => {
       sources({
         people: [{ ...giver, facts: facts({ name: "Granny" }) }],
         quests: [
-          quest("errand", {
+          wholeQuest("errand", {
             name: "The Errand",
             disabled,
             objects: [
@@ -950,22 +949,29 @@ describe("what each audience gets", () => {
     ],
   };
   const names = (rules: Partial<GameRules>) =>
-    publish(members, rules).documents.map(({ name, unconfirmed }) => [name, unconfirmed]);
+    publish(members, rules).documents.map(({ name, obtainable }) => [name, obtainable]);
 
   test("the pages of the Demo hold only what is proven", () => {
-    expect(names(AS_IN_DEMO)).toEqual([["Gem", null]]);
+    expect(names(AS_IN_DEMO)).toEqual([["Gem", true]]);
     expect(page(publish(members, AS_IN_DEMO), "gem").versions[0]?.sources).toHaveLength(1);
   });
 
-  test("a player gets to all open ground, and nothing that is cut off is on any page", () => {
+  test("a player gets to all open ground, and what is cut off counts as what nobody can get", () => {
     expect(names({})).toEqual([
-      ["Gem", null],
-      ["Pearl", null],
-      ["Rumour", "No known source."],
+      ["Gem", true],
+      ["Pearl", true],
+      ["Relic", false],
+      ["Rumour", false],
     ]);
-    expect([...publish(members).leftOut]).toEqual([
-      ["cut off. It lies behind an invisible wall.", ["relic"]],
-    ]);
+  });
+
+  test("a page leaves out the versions that nobody can get and counts them", () => {
+    const grades = ["Lesser", "Greater", "Supreme"].map(
+      (grade) =>
+      item(grade, { name: `Potion of ${grade} Luck`, value: grade.length, potion: { drinkable: true, effects: [] } as never }), // prettier-ignore
+    );
+    const luck = page(publish({ items: grades, placedItems: [placed("Greater")] }), "potion-of-luck"); // prettier-ignore
+    expect(luck).toMatchObject({ obtainable: true, onlyInFiles: 2, versions: [{ label: null }] });
   });
 });
 

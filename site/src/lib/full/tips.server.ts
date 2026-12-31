@@ -10,7 +10,7 @@ import { character } from "#lib/build.ts";
 import { rulesRoute } from "#lib/site.ts";
 import { aboutIslands, cavern } from "../guide/places.ts";
 import { achievements, listPath } from "./achievementlinks.server.ts";
-import { isSure, lookOf } from "./cast.server.ts";
+import { lookOf } from "./cast.server.ts";
 import { adviceOf, glanceOf } from "./creatures.server.ts";
 import {
   creation,
@@ -26,7 +26,7 @@ import {
   typeOf,
   words,
 } from "./documents.server.ts";
-import { enchantmentsPath, textsOn } from "./enchantments.ts";
+import { enchantmentsPath } from "./enchantments.ts";
 import { enchantments } from "./enchantments.server.ts";
 import type { Fact } from "./facts.ts";
 import { aboutVersions } from "./itemabout.server.ts";
@@ -46,13 +46,13 @@ import { iconUrl } from "./pictures.ts";
 import { CAVERN, dangerOf, hasIslands, ISLANDS, placeCard } from "./placeviews.server.ts"; // prettier-ignore
 import { sceneAt } from "./quests.server.ts";
 import { isAfterQuest, servicesOf } from "./services.server.ts";
-import { confirmed, idOf, isTimed } from "./sources.ts";
+import { idOf, isTimed } from "./sources.ts";
 import { spellTipOf } from "./spells.server.ts";
 import { rowOf as rewardRow } from "./character/creation.server.ts";
 import { statViewOf } from "./character/stats.server.ts";
 import type { TipData, TipFact, Tips } from "./tips.ts";
 import { usesOf } from "./uses.server.ts";
-import { and, capitalized, lower, someOf } from "./words.ts";
+import { and, capitalized, lower, NO_WAY, someOf } from "./words.ts";
 
 const plain = (text: string | readonly Piece[]) => (typeof text === "string" ? text : textOf(text));
 const factsOf = (facts: readonly Fact[]): TipFact[] =>
@@ -86,14 +86,11 @@ function itemTips(item: ItemDocument): Tips {
     const said = noteOf(item, own[0]!);
     const worn = said && !isTelling && kind !== "keys" ? said : "";
     const what = worn.startsWith(type) ? worn : worn && !type.includes(worn) ? `${type}, ${lower(worn)}` : type; // prettier-ignore
-    const unsure = own.every(
-      ({ sources }) => sources.length > 0 && confirmed(sources).length === 0,
-    );
     return {
       of: "item",
       note: usesOf(item).note,
       name: addition ? `${name} (${addition})` : name,
-      kind: unsure ? `${what}, unconfirmed` : what,
+      kind: item.obtainable ? what : `${what}. ${NO_WAY}.`,
       look: lookOf(address),
       type,
       about: at.map((index) => all[index]!),
@@ -184,7 +181,7 @@ function placeTip(place: PlaceDocument): TipData {
   /** Someone who isn't there from the start would otherwise be missed there. */
   const traders = [
     ...Map.groupBy(
-      shops.filter((shop) => shop.page && isSure(shop)),
+      shops.filter((shop) => shop.page),
       ({ merchant }) => merchant,
     ),
   ].map(
@@ -340,7 +337,15 @@ const enchantmentTips = (): Tips =>
   Object.fromEntries(
     enchantments.map(({ id, name, look, when, things }) => [
       id,
-      { of: "enchantment", name, kind: "Enchantment", look, when, all: textsOn(things), lines: [] },
+      {
+        of: "enchantment",
+        name,
+        kind: "Enchantment",
+        look,
+        when,
+        all: things.map(({ texts }) => texts),
+        lines: [],
+      },
     ]),
   );
 /** The words that the game explains, all of them parts of one page. */

@@ -21,7 +21,6 @@ import {
   container,
   door,
   part,
-  placed,
   portal,
   ruled,
   sceneSwitch,
@@ -29,7 +28,7 @@ import {
   village,
   WORLD,
 } from "../publish/support.ts";
-import { check, floors, item, quest, questObject, snapshotOf } from "../snapshot/support.ts";
+import { check, floors, quest, questObject, snapshotOf } from "../snapshot/support.ts";
 
 // A new character starts at the origin. The path outside leads to the east.
 
@@ -127,7 +126,7 @@ describe("walls", () => {
       { grounds, barriers: [wall(50, { presentAtStart: false })] },
     ]) {
       expect(spot(members, 80).kind).toBe("reachable");
-      expect(spot(members, 80, AS_IN_DEMO).kind).toBe("unconfirmed");
+      expect(spot(members, 80, AS_IN_DEMO).kind).toBe("unavailable");
     }
   });
 
@@ -186,7 +185,7 @@ describe("walls", () => {
     const short = wall(50, { depth: { x: 0, y: 0, z: 22 } });
     const members = { ...startingAt({ ...at(), y: 20 }), grounds: [around, hut] };
     expect(spot({ ...members, barriers: [short] }, 80).kind).toBe("unavailable");
-    expect(spot({ ...members, barriers: [short] }, 80, AS_IN_DEMO).kind).toBe("unconfirmed");
+    expect(spot({ ...members, barriers: [short] }, 80, AS_IN_DEMO).kind).toBe("unavailable");
     expect(
       spot({ ...members, barriers: [wall(50, { depth: { x: 0, y: 0, z: 200 } })] }, 80).kind,
     ).toBe("unavailable");
@@ -218,15 +217,15 @@ describe("things that stand somewhere else than where a player touches them", ()
   };
 
   test("a beam that stands at its upper end is touched at its foot", () => {
-    expect(crate([])).toBe("unconfirmed");
+    expect(crate([])).toBe("unavailable");
     expect(crate([leaning(14)])).toBe("reachable");
   });
 
   test("a thing out of reach stays there, whatever its shape", () => {
     const high = { position: { ...at(20), y: 12 }, height: { x: 0, y: 2, z: 0 } };
-    expect(crate([leaning(20, high)])).toBe("unconfirmed");
+    expect(crate([leaning(20, high)])).toBe("unavailable");
     const ball = { kind: "sphere" as const, radius: 1, width: null, height: null, depth: null };
-    expect(crate([leaning(20, { ...ball, position: { ...at(20), y: 11 } })])).toBe("unconfirmed");
+    expect(crate([leaning(20, { ...ball, position: { ...at(20), y: 11 } })])).toBe("unavailable");
     expect(crate([leaning(20, { ...ball, position: { ...at(20), y: 5 } })])).toBe("reachable");
   });
 });
@@ -272,7 +271,7 @@ describe("areas that act on whoever enters", () => {
     expect(spot(cutting, 80).kind).toBe("unavailable");
     expect(spot(doubtful, 30).kind).toBe("reachable");
     expect(spot(doubtful, 80).kind).toBe("reachable");
-    expect(spot(doubtful, 80, AS_IN_DEMO).kind).toBe("unconfirmed");
+    expect(spot(doubtful, 80, AS_IN_DEMO).kind).toBe("unavailable");
   });
 
   test("the ground over or under the area stays open", () => {
@@ -303,11 +302,11 @@ describe("ways that the export tested with the player's body", () => {
     const kind = (members: Partial<Crossing>) =>
       spot({ grounds, crossings: [crossing(members)] }, 80, AS_IN_DEMO).kind;
     expect(kind({})).toBe("reachable");
-    expect(kind({ result: "blocked", by: "a fence" })).toBe("unconfirmed");
-    expect(kind({ result: "untested", by: "water" })).toBe("unconfirmed");
-    expect(kind({ rise: -46 })).toBe("unconfirmed");
+    expect(kind({ result: "blocked", by: "a fence" })).toBe("unavailable");
+    expect(kind({ result: "untested", by: "water" })).toBe("unavailable");
+    expect(kind({ rise: -46 })).toBe("unavailable");
     const { from, to } = crossing();
-    expect(kind({ from: to, to: from })).toBe("unconfirmed");
+    expect(kind({ from: to, to: from })).toBe("unavailable");
   });
 
   test("a jump over an area that ends the game doesn't get past it", () => {
@@ -341,12 +340,12 @@ describe("ways that the export tested with the player's body", () => {
 });
 
 describe("ground of its own", () => {
-  test("a spot on it is open, and so is one beside it, but nobody knows about one far from any ground", () => {
+  test("a spot on it is open, and so is one beside it, but not one far from any ground", () => {
     const grounds = [floors("outside", [-10, -10, 40, 10], [80, -10, 100, 10]), hut];
     expect(spot({ grounds }, 90).kind).toBe("reachable");
     expect(spot({ grounds }, 60).kind).toBe("reachable");
-    expect(spot({ grounds }, 150).kind).toBe("unconfirmed");
-    expect(spot({ grounds }, 90, AS_IN_DEMO).kind).toBe("unconfirmed");
+    expect(spot({ grounds }, 150).kind).toBe("unavailable");
+    expect(spot({ grounds }, 90, AS_IN_DEMO).kind).toBe("unavailable");
   });
 
   test("a door on it opens the interior behind it", () => {
@@ -398,7 +397,7 @@ describe("interiors", () => {
     const members = { grounds: [path, floors("inside", [-10, -10, 10, 10], [30, -10, 50, 10])] };
     for (const [rules, other] of [
       [{}, "reachable"],
-      [AS_IN_DEMO, "unconfirmed"],
+      [AS_IN_DEMO, "unavailable"],
     ] as const) {
       const evidence = evidenceOf(members, rules);
       expect(evidence.at(at(5, 0, "hut")).kind).toBe("reachable");
@@ -406,8 +405,8 @@ describe("interiors", () => {
     }
   });
 
-  test("one without a way in stays unconfirmed, and one whose door the build leaves out is cut off", () => {
-    expect(evidenceOf({}).at(at(5, 0, "cellar")).kind).toBe("unconfirmed");
+  test("one without a way in is closed, and so is one whose door the build leaves out", () => {
+    expect(evidenceOf({}).at(at(5, 0, "cellar")).kind).toBe("unavailable");
     const lost = { ...at(700), cell: { kind: "cell" as const, id: "lost" } };
     const evidence = evidenceOf({
       cells: [...WORLD.cells!, { ...WORLD.cells![0]!, id: "lost", inBuild: false }],
@@ -451,8 +450,8 @@ describe("what is switched off at the start", () => {
   const chestIn = (members: Partial<Snapshot>) =>
     evidenceOf({ containers, ...members }).of("container", "chest");
 
-  test("without a cause it is unconfirmed", () => {
-    expect(chestIn({}).kind).toBe("unconfirmed");
+  test("without a cause it never appears", () => {
+    expect(chestIn({}).kind).toBe("unavailable");
   });
 
   test("a quest that can happen brings it in, and one that the game never creates doesn't", () => {
@@ -479,13 +478,14 @@ describe("what is switched off at the start", () => {
         { actions: [action("changeScene", { questPart: { ...part("q"), questObject: 3 } })] },
       ]).graph,
     });
-    expect(chestIn({ switches }).kind).toBe("unconfirmed");
+    expect(chestIn({ switches }).kind).toBe("unavailable");
     expect(chestIn({ switches, quests: [setting] }).kind).toBe("reachable");
   });
 
-  test("a check that nobody can read leaves doubt", () => {
-    const when = check({ kind: "script" });
-    expect(chestIn({ switches: [sceneSwitch("s", { when, turnsOn })] }).kind).toBe("unconfirmed");
+  test("a switch that never comes in itself decides nothing", () => {
+    const always = sceneSwitch("s", { when: check({ kind: "time" }), turnsOn });
+    const never = sceneSwitch("lost", { when: check({ kind: "never" }), turnsOn, presentAtStart: false }); // prettier-ignore
+    expect(chestIn({ switches: [always, never] }).kind).toBe("reachable");
   });
 
   test("a switch overrules what the row says about the start", () => {
@@ -498,14 +498,4 @@ describe("what is switched off at the start", () => {
       cut: { by: "s" },
     });
   });
-});
-
-test("a thing below open country is out of reach, and one that sinks into it a little is not", () => {
-  const lying = (id: string, y: number) => placed("ring", { id, position: { ...at(20), y } });
-  const evidence = evidenceOf({
-    items: [item("ring")],
-    placedItems: [lying("buried", -1.2), lying("sunk", -0.3)],
-  });
-  expect(evidence.of("placedItem", "buried").kind).toBe("unconfirmed");
-  expect(evidence.of("placedItem", "sunk").kind).toBe("reachable");
 });

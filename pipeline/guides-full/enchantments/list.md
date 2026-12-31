@@ -16,7 +16,6 @@
   - **Last Stand**
   - **Unbroken Line**
   - **Rampage**
-  - **Eruption**
   - **Retribution**
   - **Stormcharged**
 - **Attack speed**
@@ -24,15 +23,12 @@
   - **Attack Speed**
   - **Alfshir's Fury**
   - **Berserk**
-  - **Molten Fury**
 - **Fire, frost and poison**
   - **Burning**
   - **Frost**
   - **Shock**
-  - **Chain Thunder Target**
   - **Poison**
   - **Venomous**
-  - **Moonsap**
   - **Bleed Target**
   - **Serrated**
   - **Wet**
@@ -40,9 +36,6 @@
   - **Concussive**
   - **Terrifying**
   - **Forceful**
-  - **Pin Target**
-  - **Blind Target**
-  - **Weaken Target**
 - **Effects on attackers**
   - **Thorns**
   - **Magic Thorns**
@@ -71,7 +64,6 @@
   - **Enhance Stamina**
 - **Protection**
   - **Bulwark**
-  - **Physical Protection**
   - **Basalt Skin**
   - **Bounce Back**
   - **Gunozabyu's Blessing**
@@ -142,7 +134,6 @@
   - **Swift**
   - **Dunestrider**
   - **Edict of Haste**
-  - **Stately Gait**
   - **Fleetstring**
   - **Obsidian Stride**
   - **Adrenaline**

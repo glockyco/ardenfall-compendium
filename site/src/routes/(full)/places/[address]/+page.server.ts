@@ -35,13 +35,9 @@ export function load({ params: { address } }: { params: { address: string } }) {
 /** The page of a place that nobody has written about. */
 function listed(address: string, rest: ReturnType<typeof restOf>) {
   const place = placeAt(address);
-  const { name, addition, type, region, centre, opening, access, unconfirmed } = place;
-  // The sentence about an interior already says how to get in, and the doubt that nobody knows it.
-  const sentence = withPlaces(
-    opening ?? (unconfirmed ? "" : (access ?? "")),
-    address,
-    keysTo(place),
-  );
+  const { name, addition, type, region, centre, opening, access } = place;
+  // The sentence about an interior already says how to get in.
+  const sentence = withPlaces(opening ?? access ?? "", address, keysTo(place));
   const isSaid = region
     ? sentence.some(({ href }) => href === placeUrl(region.address))
     : type === "Region" && opening !== null;
@@ -65,7 +61,6 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     /** The places behind invisible walls that a player sees from here. */
     closed: closedBeside(address),
     faction: factionNamed(name),
-    unconfirmed,
     lore: loreOf(`/places/${address}`),
     picture: photosOf("place", address).scene,
     entrance: entranceOf(address),
@@ -75,7 +70,7 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     rest,
     worldMap: onWorldMap(place),
     /** The ground of an interior, which its map shows. */
-    insides: interiorMaps.has(address) ? [insideOf(address, spots, false)] : [],
+    insides: interiorMaps.has(address) ? [insideOf(address, spots)] : [],
     names,
   };
 }

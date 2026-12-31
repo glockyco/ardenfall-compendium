@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import type { ItemDocument, PersonDocument, Version } from "../../pipeline/src/publish/document.ts";
 import { waysOn } from "./support.ts";
-import { confirmed, isSteady } from "../src/lib/full/sources.ts";
+import { isSteady } from "../src/lib/full/sources.ts";
 
 const all = <T>(folder: string): T[] => {
   const path = join(import.meta.dirname, "../demo", folder);
@@ -16,7 +16,7 @@ function some<T>(what: string, rows: readonly T[], count = 1): T[] {
   if (rows.length < count) throw new Error(`the documents hold too few ${what}`);
   return rows.slice(0, count);
 }
-const knownOf = ({ sources }: Version) => confirmed(sources).filter(({ recipe }) => !recipe);
+const knownOf = ({ sources }: Version) => sources.filter(({ recipe }) => !recipe);
 /** The rows that stand open, without those of a fold. */
 const rowsOf = (page: Page) =>
   waysOn(page).getByRole("listitem").filter({ visible: true }); // prettier-ignore

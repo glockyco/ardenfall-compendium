@@ -13,7 +13,7 @@ const read = <T>(path: string) => JSON.parse(readFileSync(join(documents, path),
 const isCrossing = ({ x, z }: { x: number; z: number }) => x % 100 === 0 && z % 100 === 0;
 /** A place on a crossing of the invented ground, and an item that lies only there. */
 const place = read<PlacesDocument>("places.json").outdoors.find(
-  ({ isRegion, unconfirmed, centre }) => !isRegion && !unconfirmed && isCrossing(centre),
+  ({ isRegion, centre }) => !isRegion && isCrossing(centre),
 )!;
 const item = readdirSync(join(documents, "items"))
   .map((file) => read<ItemDocument>(`items/${file}`))

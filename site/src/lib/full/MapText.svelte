@@ -44,11 +44,9 @@
       kind: row.kind,
       name: row.name,
       ...(row.href ? { href: row.href } : {}),
-      ...(row.unconfirmed ? { unconfirmed: row.unconfirmed } : {}),
       lines: [
         ...(row.where && row.where !== row.name && row.where !== within ? [row.where] : []),
         ...row.lines,
-        ...(row.unconfirmed ? [`Unconfirmed. ${row.unconfirmed}`] : []),
       ].map((text) => [{ text }]),
       spots: [],
     }));
@@ -83,10 +81,7 @@
       marks = [...marks, ...all.filter(({ row }) => row.kind === kind && !rows.includes(row))];
     }
     const chosen = marks.find(({ id }) => id === mark)?.row;
-    const entries = entriesOf(
-      marks.filter(({ row }) => place || row === chosen || !row.unconfirmed),
-      place?.name,
-    );
+    const entries = entriesOf(marks, place?.name);
     const first = marks.find(({ row }) => row === chosen);
     return {
       ...(place ? { title: { name: place.name, href: `/places/${place.address}` } } : {}),
@@ -96,11 +91,11 @@
     };
   }
 
-  /** Without scripts nobody reads the address, so the page comes with everything that is certain. */
+  /** Without scripts nobody reads the address, so the page comes with every mark. */
   const listed = $derived<Listed | undefined>(
     import.meta.env.SSR
       ? {
-          parts: partsOf(entriesOf(marksOf(rows.filter((row) => !row.unconfirmed)))),
+          parts: partsOf(entriesOf(marksOf(rows))),
           isInside: false,
         }
       : answer,

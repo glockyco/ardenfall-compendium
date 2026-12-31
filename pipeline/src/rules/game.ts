@@ -50,7 +50,7 @@ export interface GameRules {
   readonly standings: Standings;
   /**
    * Whether the pages hold only what a proven way leads to. The full game opens all ground that nothing named closes,
-   * because the calculation knows no jumps, drops, swimming or lifts, and it marks what stays open for another reason.
+   * because the calculation knows no jumps, drops, swimming or lifts, and it lets every check pass that nobody can read.
    */
   readonly onlyProven: boolean;
 }

@@ -77,15 +77,15 @@ describe("a record that fits", () => {
   test("proves its row and the ground around it", () => {
     const loaded = ruled(world({}), AS_IN_DEMO);
     const record = played(loaded, "ground");
-    expect(classOf(loaded, [])).toBe("unconfirmed");
+    expect(classOf(loaded, [])).toBe("unavailable");
     expect(classOf(loaded, [record])).toBe("reachable");
-    expect(classOf(loaded, [], "beside")).toBe("unconfirmed");
+    expect(classOf(loaded, [], "beside")).toBe("unavailable");
     expect(classOf(loaded, [record], "beside")).toBe("reachable");
   });
 
   test("proves that a hidden thing appears only when someone found it there", () => {
     const loaded = world({ presentAtStart: false });
-    expect(classOf(loaded, [played(loaded, "ground")])).toBe("unconfirmed");
+    expect(classOf(loaded, [played(loaded, "ground")])).toBe("unavailable");
     expect(classOf(loaded, [played(loaded, "thing")])).toBe("reachable");
   });
 });
@@ -146,9 +146,9 @@ describe("a record that names the only way", () => {
     const onLedge = high.rows.placedItem.get("onLedge")!.position;
     expect(opened.of("placedItem", "onLedge").kind).toBe("reachable");
     expect(opened.wayThereOf(onLedge)).toEqual(flight);
-    expect(opened.of("placedItem", "below").kind).toBe("unconfirmed");
-    expect(opened.of("placedItem", "farther").kind).toBe("unconfirmed");
-    expect(seen.of("placedItem", "onLedge").kind).toBe("unconfirmed");
+    expect(opened.of("placedItem", "below").kind).toBe("unavailable");
+    expect(opened.of("placedItem", "farther").kind).toBe("unavailable");
+    expect(seen.of("placedItem", "onLedge").kind).toBe("unavailable");
   });
 
   test("tells it for a thing that also lies beside ground to which nobody gets", () => {

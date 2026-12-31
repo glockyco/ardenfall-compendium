@@ -21,7 +21,7 @@ const items = readdirSync(join(documents, "items")).map((file) => read<ItemDocum
 const [heavy] = items.flatMap((item) => {
   const { damage, skill } = item.versions[0]!.facts;
   const stat = stats.find(({ name, isAttribute }) => !isAttribute && name === skill?.name);
-  const isHigh = damage !== null && !item.unconfirmed && stat && skill!.minimum > stat.start;
+  const isHigh = damage !== null && item.obtainable && stat && skill!.minimum > stat.start;
   return isHigh ? [{ item, stat, minimum: skill!.minimum }] : [];
 });
 

@@ -10,7 +10,7 @@ import {
   type Shelf,
   sharedHomes,
 } from "./castlist.ts";
-import { countOf, faceOf, habitatsShown, isCutout, isGuard, isSure } from "./cast.server.ts";
+import { countOf, faceOf, isCutout, isGuard, isTaken } from "./cast.server.ts";
 import { levelText, levelsOf } from "./creatures.server.ts"; // prettier-ignore
 import { creatures, items, people, placeDocuments, placeTitle, titleOf } from "./documents.server.ts"; // prettier-ignore
 import type { Named, Piece } from "./links.ts";
@@ -48,7 +48,7 @@ const firstOf = ([first = "", ...others]: readonly string[]) =>
 /** The one thing that a player gets from someone. Their page says when, where and for how much. */
 export function lineOf(person: PersonDocument, purpose: Purpose): string {
   const { quests, teaches, services, address } = person;
-  const rides = person.rides.filter(({ unconfirmed }) => !unconfirmed);
+  const rides = person.rides.filter(isTaken);
   const page = personAt(address);
   switch (purpose) {
     case "quests":
@@ -127,14 +127,14 @@ export function sentenceFor(href: string, place: PlaceDocument): string | undefi
   const { person, purpose, line } = first;
   if (purpose === "quests") return `Starts the quest "${line}".`;
   if (purpose === "part") return `Appears in the quest "${line}".`;
-  const rides = person.rides.filter(({ unconfirmed }) => !unconfirmed);
+  const rides = person.rides.filter(isTaken);
   if (purpose === "service" && rides.length > 0)
     return `Takes you to ${and([...new Set(rides.map(({ to }) => placeInText(to.name)))])}.`;
   return `${line}.`;
 }
 
 const homesIn = (habitats: readonly Habitat[]): PlaceDocument[] => [
-  ...new Set(habitatsShown(habitats).map(({ place }) => placeDocuments.get(place.address)!)),
+  ...new Set(habitats.map(({ place }) => placeDocuments.get(place.address)!)),
 ];
 /** The addresses that a filter by place or by region finds them with. */
 const addressesOf = (homes: readonly PlaceDocument[]) =>
@@ -156,8 +156,7 @@ function regionsOf(cards: readonly Card[]): PlaceGroup[] {
 
 /** Such as `Ishgana`, or `17 places` for a crowd. */
 function whereOf(person: PersonDocument): Piece[] {
-  const sure = person.places.filter(isSure);
-  const spots = [...new Map((sure.length > 0 ? sure : person.places).map(({ place }) => [placeTitle(place), place]))]; // prettier-ignore
+  const spots = [...new Map(person.places.map(({ place }) => [placeTitle(place), place]))];
   if (spots.length > 2) return [{ text: `${spots.length} places` }];
   return spots.flatMap(([name, place], at) => [...(at > 0 ? [{ text: " and " }] : []), { text: name, href: placePath(place) }]); // prettier-ignore
 }
@@ -179,7 +178,6 @@ function personCard(person: PersonDocument): Card {
     ...(picture ? { picture, isCutout: isCutout("person", person.address) } : {}),
     ...(line ? { line } : {}),
     where: whereOf(person),
-    ...(person.unconfirmed ? { unconfirmed: person.unconfirmed } : {}),
     kinds: Object.fromEntries(purposes.filter((each) => each in titles).map((each) => [each, toldFor(person, each)])), // prettier-ignore
     places: addressesOf(homesIn(person.places)),
     ...(countOf(person) > 1 ? { isShared: true } : {}),
@@ -234,14 +232,12 @@ const bands = [
   { id: "middle", title: "Starting at level 3 to 6", to: 6 },
   { id: "late", title: "Starting at level 7 or higher", to: Infinity },
 ];
-const DOUBTED = { id: "unconfirmed", title: "Unconfirmed" };
 
 export function creatureList(): CastData {
-  const shelves = [...bands, DOUBTED].map(({ id, title }): Shelf => ({ id, title, cards: [] }));
+  const shelves = bands.map(({ id, title }): Shelf => ({ id, title, cards: [] }));
   for (const creature of creatures.values()) {
     const picture = faceOf("creature", creature.address);
-    const { unconfirmed } = creature;
-    const band = unconfirmed ? DOUBTED : bands.find(({ to }) => levelsOf(creature).from <= to)!;
+    const band = bands.find(({ to }) => levelsOf(creature).from <= to)!;
     shelves
       .find(({ id }) => id === band.id)!
       .cards.push({
@@ -249,7 +245,6 @@ export function creatureList(): CastData {
         name: creature.name,
         ...(picture ? { picture, isCutout: isCutout("creature", creature.address) } : {}),
         line: `Level ${levelText(creature)}`,
-        ...(unconfirmed ? { unconfirmed } : {}),
         kinds: { [band.id]: null },
         places: addressesOf(homesIn(creature.places)),
       });

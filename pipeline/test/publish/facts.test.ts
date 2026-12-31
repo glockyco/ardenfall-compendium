@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import type { Effect, Item, Snapshot, Weapon } from "../../../contract/generated/snapshot.ts";
 import type { Facts } from "../../src/publish/document.ts";
 import { answer, item, itemRef } from "../snapshot/support.ts";
-import { applied, effect, equipment, page, potion, problemsOf, publish, recipeFor, stat, STATS, written } from "./support.ts"; // prettier-ignore
+import { applied, effect, equipment, page, potion, placed, problemsOf, publish, recipeFor, stat, STATS, written } from "./support.ts"; // prettier-ignore
 
 function factsOf(row: Item, lines: readonly string[], members: Partial<Snapshot> = {}): Facts {
   const gameAnswers = [answer(itemRef(row.id), "tooltip", [], [...lines])];
@@ -220,6 +220,7 @@ test("a recipe names its products by skill and any item that has the property", 
   ];
   const published = publish({
     items,
+    placedItems: ["mint", "sage", "sheet"].map((id) => placed(id)),
     itemTags: [{ id: "herb", name: "Fresh", tagType: "Alchemy", reputation: [] }],
     recipes: [
       recipeFor("r", "Tea", "weak", {
@@ -324,6 +325,7 @@ describe("a weapon", () => {
     const one = item("a", { name: "Maul", weapon: weapon(members), ...row });
     const facts = factsOf(one, [], {
       items: members.kind === "bow" ? [arrow, one] : [one],
+      placedItems: members.kind === "bow" ? [placed(arrow.id)] : [],
       stats: [...STATS, might, mauls],
       effects: [wound],
       gameAnswers,
@@ -462,6 +464,6 @@ describe("what must not reach a player", () => {
     const linked = problemsOf(members, (all) =>
       all.map((document) => ({ ...document, uses: { ...document.uses, ingredientOf: [link] } })),
     );
-    expect(linked.join()).toContain("leads to no item (hat)");
+    expect(linked.join()).toContain("leads to no item that a page may name (hat)");
   });
 });

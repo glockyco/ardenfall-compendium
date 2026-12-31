@@ -54,7 +54,7 @@ function common(place: PlaceDocument, spots: readonly RowSpot[]): Omit<PlaceData
     centre: centre ? { x: centre.x, y: centre.z } : undefined,
     names,
     worldMap: onWorldMap(place),
-    insides: interiorMaps.has(address) ? [insideOf(address, spots, false)] : [],
+    insides: interiorMaps.has(address) ? [insideOf(address, spots)] : [],
   };
 }
 const spotsOf = (rows: readonly { spots: readonly RowSpot[] }[]) => rows.flatMap(({ spots }) => spots); // prettier-ignore

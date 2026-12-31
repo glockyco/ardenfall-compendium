@@ -500,9 +500,7 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     },
     {
       "name": "Metal Ring of Flame Shield",
@@ -1414,9 +1412,7 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     },
     {
       "name": "Metal Ring of Haste",
@@ -2328,9 +2324,7 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     }
   ],
   "uses": {
@@ -2338,5 +2332,7 @@
     "opens": [],
     "quests": []
   },
-  "unconfirmed": null
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
 }

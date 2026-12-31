@@ -283,12 +283,12 @@ export function householdOf(
  * to a few metres above or below the ground, so any ground of it will do.
  */
 function isOnGround(world: World, at: Position, radius: number): boolean {
-  if (world.marksAt(at) !== null) return true;
+  if (world.isReached(at)) return true;
   const aside = [-radius / 2, 0, radius / 2];
   const up = [0, 1, 2, 3].filter((height) => height < radius);
   return aside.some((x) =>
     aside.some((z) =>
-      up.some((y) => world.marksAt({ ...at, x: at.x + x, y: at.y + y, z: at.z + z }) !== null),
+      up.some((y) => world.isReached({ ...at, x: at.x + x, y: at.y + y, z: at.z + z })),
     ),
   );
 }

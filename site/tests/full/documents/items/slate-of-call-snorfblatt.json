@@ -137,9 +137,7 @@
           "name": "Merla Thistlewick",
           "address": "merla-thistlewick"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     },
     {
       "name": "Slate of Greater Call Snorfblatt",
@@ -252,9 +250,7 @@
           "name": "Merla Thistlewick",
           "address": "merla-thistlewick"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     }
   ],
   "uses": {
@@ -262,5 +258,7 @@
     "opens": [],
     "quests": []
   },
-  "unconfirmed": null
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
 }

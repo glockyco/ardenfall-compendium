@@ -5,13 +5,11 @@ import type {
   NeedCondition,
   PlainCondition,
   TakeCondition,
-  UnconfirmedCondition,
 } from "../../pipeline/src/publish/document.ts";
 import { amountHere, crimeOf, eachValueOf, easiest, holdersOf, leftOut, odds, rankOf, type Source, surelyIn, thereOf, togetherOf, valueOf, worth } from "../src/lib/full/sources.ts"; // prettier-ignore
 
 const condition = (kind: PlainCondition["kind"], short: string): PlainCondition => ({ kind, text: `${short}.`, short, items: [], factions: [], quests: [], people: [] }); // prettier-ignore
 const taken = (kind: TakeCondition["kind"], members: Partial<TakeCondition> = {}): TakeCondition => ({ ...condition("theft", "Kill them"), kind, isInPockets: false, isInPocketsUnworn: false, isWorn: false, who: null, also: "", ...members }); // prettier-ignore
-const doubt: UnconfirmedCondition = { ...condition("theft", "Unconfirmed"), kind: "unconfirmed" }; // prettier-ignore
 const locked = (level: string): LockCondition => ({ ...condition("theft", `Lockpick: ${level}`), kind: "locked", of: "itself", where: "Locked", opens: `Opens with a lockpick (${level}).`, isOpenable: true, level, isByHours: false, isCrime: false }); // prettier-ignore
 const source = (members: Partial<Source>): Source => ({
   kind: "container",
@@ -85,7 +83,6 @@ test("a sum of what a place surely holds counts loose things, containers and bod
   const others = [
     here({ chance: share(0.5) }),
     here({ conditions: [condition("theft", "Theft")] }),
-    here({ conditions: [doubt] }),
     here({ kind: "shop", price: 31 }),
     source({ place: { ...place, address: "westford" } }),
   ];
@@ -169,8 +166,6 @@ test("a row says how many versions and ways it leaves out", () => {
   const others = [version(source({ place: cellar })), version()];
   expect(leftOut(version(chest, ann), others)).toBe("1 more version, 1 more place");
   expect(leftOut(version(chest), others, { called: "item" })).toBe("1 more item");
-  const doubted = { ...ann, conditions: [doubt] };
-  expect(leftOut(version(chest, doubted))).toBeNull();
 });
 
 test("what the law forbids names the act and the price of it", () => {

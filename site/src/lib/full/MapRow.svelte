@@ -25,7 +25,7 @@
 
 {#snippet lead()}
   {#if row.number}<Pin label={row.number} />
-  {:else}<KindIcon id={row.kind} unconfirmed={row.unconfirmed !== undefined} />{/if}
+  {:else}<KindIcon id={row.kind} />{/if}
 {/snippet}
 
 <ListRow

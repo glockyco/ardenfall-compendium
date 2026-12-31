@@ -1,6 +1,7 @@
 import type { PublishedItems } from "./items.ts";
 import { itemKey, recipeKey } from "../reach/keys.ts";
 import { all, fact } from "../reach/solver.ts";
+import { isMoney } from "../rules/money.ts";
 import { shownItemName } from "../rules/names.ts";
 import { questName } from "./quests.ts";
 import { shownText } from "./text.ts";
@@ -17,7 +18,12 @@ export class HiddenNames {
   /** What only a written text may say: the words of the names of everyone whom the site has, such as `Ada`. */
   readonly #short: Set<string>;
 
-  constructor({ context, shown, documents, spells }: PublishedItems, spoken: ReadonlySet<string>) {
+  constructor(
+    { context, shown, documents, spells, inFiles }: PublishedItems,
+    spoken: ReadonlySet<string>,
+    /** Whether the names of what only the files of the game have count too, which only its own pages may say. */
+    takesFiles: boolean,
+  ) {
     this.#short = new Set(spoken);
     const { loaded, world } = context;
     const { snapshot, rows } = loaded;
@@ -28,9 +34,14 @@ export class HiddenNames {
       const words = shownText(name);
       if (words !== null) (isPublished ? this.#published : hidden).add(words);
     };
-    for (const { name, versions } of documents)
-      for (const one of [name, ...versions.map((version) => version.name)]) sort(one, true);
-    for (const item of snapshot.items) sort(shownItemName(rows, item), shown.has(item.id));
+    for (const { name, versions, obtainable } of documents)
+      if (obtainable || takesFiles)
+        for (const one of [name, ...versions.map((version) => version.name)]) sort(one, true);
+    for (const item of snapshot.items)
+      sort(
+        shownItemName(rows, item),
+        isMoney(item) || shown.has(item.id) || (takesFiles && inFiles.has(item.id)),
+      );
     for (const { facts, key } of chain.figures) {
       const isShown = world.isShown(fact(key));
       if (!facts.randomName) sort(facts.name, isShown);
@@ -64,7 +75,7 @@ export class HiddenNames {
     this.#quests = quests;
     for (const recipe of snapshot.recipes) {
       const need = all(fact(recipeKey(recipe.id)), chain.recipe(recipe));
-      sort(recipe.name, world.isShown(need));
+      sort(recipe.name, takesFiles || world.isShown(need));
     }
     for (const spell of snapshot.spells) {
       const casting = snapshot.items.filter(
@@ -77,7 +88,7 @@ export class HiddenNames {
       );
     }
     // Some pages call a spell as its items do.
-    for (const { name } of spells.values()) sort(name, true);
+    for (const { name, obtainable } of spells.values()) sort(name, obtainable || takesFiles);
     const places = new Set(world.pages.map(({ name }) => name));
     for (const { name } of [...snapshot.places, ...snapshot.cells, ...snapshot.crimeRegions])
       sort(name, places.has(shownText(name) ?? ""));

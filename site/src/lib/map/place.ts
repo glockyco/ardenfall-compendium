@@ -30,7 +30,6 @@ export interface PlaceMark extends Point {
   /** What stands at the mark when a reader points at it or chooses it. */
   name: string;
   kind: string;
-  unconfirmed: boolean;
   /** A red point on the mark says that the law forbids it. */
   isCrime?: boolean;
   /** The one person who stands there. */
@@ -252,7 +251,7 @@ export async function mountPlace(options: Options) {
       groupOf: (mark) =>
         !mark.row || mark.kind === "places" || mark.kind === "interiors" || chosen.has(keyOf(mark))
           ? undefined
-          : `${mark.kind} ${mark.unconfirmed} ${heightOf(mark)}`,
+          : `${mark.kind} ${heightOf(mark)}`,
     }).map((one) => {
       if (!isHeap(one)) return one;
       const [heap, count] = [one.all, one.all.length];
@@ -300,7 +299,7 @@ export async function mountPlace(options: Options) {
     return {
       x: mark.x,
       y: mark.y,
-      part: partOf(mark.kind, mark.unconfirmed, heightOf(mark)),
+      part: partOf(mark.kind, heightOf(mark)),
       shift: [...shiftOf(mark)],
       scale: scale * larger,
     };

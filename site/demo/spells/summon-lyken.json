@@ -171,8 +171,7 @@
             "hardestHit": 32
           }
         ]
-      },
-      "unconfirmed": null
+      }
     },
     {
       "item": {
@@ -336,9 +335,9 @@
             "hardestHit": 32
           }
         ]
-      },
-      "unconfirmed": null
+      }
     }
   ],
-  "unconfirmed": null
+  "obtainable": true,
+  "onlyInFiles": 0
 }

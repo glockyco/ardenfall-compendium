@@ -22,7 +22,6 @@ import {
   until,
 } from "./conditions.ts";
 import type { CastLink, Condition } from "./document.ts";
-import { doubtIn, together } from "./gate.ts";
 import { atPlace } from "./at-place.ts";
 import { counted, percent, shownText, slug, withArticle } from "./text.ts";
 import { chanceEachDay, tryAgain } from "./daily.ts";
@@ -93,14 +92,8 @@ export class Cast {
         others.push(appearance);
         continue;
       }
-      // Quests bring in people whose record waits in a room that nobody can enter. One proven spot is enough.
       if (origin.isMoved) moved.push(appearance);
-      const known = this.people.get(origin.id);
-      if (
-        known === undefined ||
-        (doubtIn(known.conditions) !== null && doubtIn(conditions) === null)
-      )
-        this.people.set(origin.id, appearance);
+      if (!this.people.has(origin.id)) this.people.set(origin.id, appearance);
     }
     const first = [...this.people.values()];
     const elsewhere = moved
@@ -242,8 +235,7 @@ export class Cast {
   /** Null when no page must show them. */
   #conditionsOf(figure: Figure): readonly Condition[] | null {
     const { key, origin, position } = figure;
-    const marks = this.world.marksOf(fact(key));
-    if (marks === null) return null;
+    if (!this.world.isShown(fact(key))) return null;
     const { rows } = this.loaded;
     switch (origin.kind) {
       case "person": {
@@ -251,15 +243,14 @@ export class Cast {
         // Where a quest keeps someone is a part of its story, so only the page of the quest tells it.
         if (origin.keptBy !== null) return null;
         const talk = origin.isMoved ? this.#firstTalk(id, broughtBy) : null;
-        if (talk !== null) return [talk, ...marks];
-        if (broughtBy === null) return marks;
+        if (talk !== null) return [talk];
+        if (broughtBy === null) return [];
         const deeds = this.world.moments.beforeStep(broughtBy, stepsTo(broughtBy, id, position));
         const nameOf: QuestNames = (quest) => this.world.questName(quest);
         return [
           notUntil(
             until(deeds, nameOf, this.world.moments.wording) ?? bringing([broughtBy], nameOf),
           ),
-          ...marks,
         ];
       }
       case "encounter": {
@@ -279,7 +270,7 @@ export class Cast {
           origin.checks.length === 0
             ? []
             : [laterBy(this.world.moments, origin.checks, (quest) => this.world.questName(quest))];
-        return together([random], this.world.conditionsOf("encounter", row) ?? [], needed, marks);
+        return [random, ...(this.world.conditionsOf("encounter", row) ?? []), ...needed];
       }
       case "spawner": {
         const row = rows.spawner.get(origin.id);
@@ -315,7 +306,7 @@ export class Cast {
             ...UNNAMED,
           });
         }
-        return together(found, marks);
+        return found;
       }
     }
   }

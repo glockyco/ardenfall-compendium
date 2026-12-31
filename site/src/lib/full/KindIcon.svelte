@@ -2,11 +2,11 @@
   import { looks } from "./acts.ts";
 
   /** The mark of a kind as it stands on the map, for lists and buttons. */
-  const { id, unconfirmed = false }: { id: string; unconfirmed?: boolean } = $props();
+  const { id }: { id: string } = $props();
   const kind = $derived(looks.find((each) => each.id === id)!);
 </script>
 
-<svg class:unconfirmed viewBox="0 0 24 24" aria-hidden="true" style:--tone="var({kind.tone})">
+<svg viewBox="0 0 24 24" aria-hidden="true" style:--tone="var({kind.tone})">
   <circle cx="12" cy="12" r="10.5" />
   <path d={kind.drawing} fill-rule="evenodd" transform="translate(4 4)" />
 </svg>
@@ -20,14 +20,5 @@
   }
   circle {
     fill: var(--tone);
-  }
-  .unconfirmed {
-    fill: var(--tone);
-  }
-  .unconfirmed circle {
-    fill: none;
-    stroke: var(--tone);
-    stroke-width: 1.8;
-    stroke-dasharray: 3.6 2.6;
   }
 </style>

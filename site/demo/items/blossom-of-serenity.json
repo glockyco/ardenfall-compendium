@@ -124,9 +124,7 @@
           "recipe": null
         }
       ],
-      "dealers": [],
-      "withoutSource": null,
-      "unconfirmed": null
+      "dealers": []
     }
   ],
   "uses": {
@@ -142,5 +140,7 @@
       }
     ]
   },
-  "unconfirmed": null
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
 }

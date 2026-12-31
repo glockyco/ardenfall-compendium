@@ -102,7 +102,7 @@ export function together<T extends SourceRow>(
   isByPlace = false,
 ): T[] {
   const keyOf = (row: T) =>
-    row.href === undefined ? row : `${row.href} ${row.name} ${row.unconfirmed === undefined} ${isByPlace ? (row.label ?? "") : ""}`; // prettier-ignore
+    row.href === undefined || row.homes ? row : `${row.href} ${row.name} ${isByPlace ? (row.label ?? "") : ""}`; // prettier-ignore
   return [...Map.groupBy(rows, keyOf).values()].map((own) => {
     const [first] = own as [T];
     if (isSomeone(first)) return own.length === 1 ? first : personOf(own);

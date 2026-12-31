@@ -81,9 +81,7 @@ export type TextRule =
   | "written"
   /** The name of a quest and nothing else. */
   | "quest"
-  /** Why something is unconfirmed. The site of the Demo has none. */
-  | "doubt"
-  /** The kind of a condition, of which one says that something is unconfirmed. */
+  /** The kind of a condition. */
   | "condition";
 
 /** What the page that a link stands on has to do with the page that it leads to. */
@@ -167,7 +165,7 @@ const value = { value: true } as const;
 const list = <S extends Shape>(shape: S) => ({ list: shape }) as const;
 const each = <S extends Shape>(shape: S) => ({ each: shape }) as const;
 const fields = <F extends Fields>(members: F) => ({ fields: members }) as const;
-const [code, term, game, spoken, ours, secret, written, doubt] = [
+const [code, term, game, spoken, ours, secret, written] = [
   text("code"),
   text("term"),
   text("game"),
@@ -175,7 +173,6 @@ const [code, term, game, spoken, ours, secret, written, doubt] = [
   text("ours"),
   text("secret"),
   text("written"),
-  text("doubt"),
 ];
 
 const spot: ShapeOf<Spot> = fields({ map: code, x: value, y: value, z: value });
@@ -288,7 +285,6 @@ const condition: ShapeOf<Condition> = {
     away: { ...told, is: code, from: value, to: value },
     skill: { ...told, isMet: value },
     learn: { ...told, how: ours },
-    unconfirmed: told,
   },
 };
 const recipe: ShapeOf<RecipeFacts> = fields({
@@ -416,8 +412,6 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
       } as const),
       sources: list(source),
       dealers: list(castLink("soldTo")),
-      withoutSource: ours,
-      unconfirmed: doubt,
     } as const),
   ),
   uses: fields({
@@ -428,12 +422,13 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
         owners: list(castLink("ownedBy")),
         place,
         spot,
-        unconfirmed: doubt,
       } as const),
     ),
     quests: list(fields({ quest: text("quest"), text: ours, people: list(ours) } as const)),
   } as const),
-  unconfirmed: doubt,
+  obtainable: value,
+  whyNot: ours,
+  onlyInFiles: value,
 };
 
 export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
@@ -469,7 +464,7 @@ export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
       price: value,
       arrival: placeLink("leadsTo"),
       conditions: list(condition),
-      unconfirmed: doubt,
+      refusal: ours,
     } as const),
   ),
   doors: list(fields(placeRow)),
@@ -499,7 +494,6 @@ export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
   plants: list(find),
   containers: list(fields(placeRow)),
   nothing: ours,
-  unconfirmed: doubt,
 };
 
 export const CLOSED_FIELDS: FieldsOf<ClosedPlaceDocument> = {
@@ -519,13 +513,12 @@ export const INDEX_FIELDS: FieldsOf<PlacesDocument> = {
       isRegion: value,
       region: ours,
       centre: spot,
-      unconfirmed: doubt,
     },
   } as const),
   interiors: list({
     link: "holds",
     to: "place",
-    fields: { name: ours, address: code, entrances, unconfirmed: doubt },
+    fields: { name: ours, address: code, entrances },
   } as const),
 };
 
@@ -585,7 +578,6 @@ const someone = {
   name: ours,
   places: list(habitat),
   forms: list(form),
-  unconfirmed: doubt,
 };
 
 /** A talk. What a player says next leads to further replies, so these hold themselves. */
@@ -674,7 +666,7 @@ export const PERSON_FIELDS: FieldsOf<PersonDocument> = {
       price: value,
       arrival: placeLink("leadsTo"),
       conditions: list(condition),
-      unconfirmed: doubt,
+      refusal: ours,
     } as const),
   ),
   quests: list(fields({ quest: text("quest"), conditions: list(condition) } as const)),
@@ -768,10 +760,10 @@ export const SPELL_FIELDS: FieldsOf<SpellDocument> = {
           fields({ from: value, level: value, health: value, hardestHit: value } as const),
         ),
       } as const),
-      unconfirmed: doubt,
     } as const),
   ),
-  unconfirmed: doubt,
+  obtainable: value,
+  onlyInFiles: value,
 };
 
 const serviceFact = { kind: code, who: ours, service: code, isLost: value } as const;
@@ -811,7 +803,6 @@ const questDeeds = list(
     place: placeLink("liesIn"),
     conditions: list(condition),
     pages: list(castLink("involves")),
-    unconfirmed: doubt,
   } as const),
 );
 const questOptions: ShapeOf<readonly QuestOption[]> = list(
@@ -865,7 +856,6 @@ const questStep: ShapeOf<QuestStep> = {
     },
     note: ours,
     hints: list(questNote),
-    unconfirmed: doubt,
   },
 };
 
@@ -986,7 +976,6 @@ export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
     } as const),
   ),
   ending: list(game),
-  unconfirmed: doubt,
   guide,
 };
 
@@ -1387,7 +1376,6 @@ export const RULES_FIELDS: FieldsOf<RulesDocument> = {
         name: term,
         place: placeLink("liesIn"),
         spot,
-        conditions: list(condition),
       } as const),
     ),
     carried: list(fields({ craft: code, item: itemLink("needs") } as const)),
@@ -1403,13 +1391,8 @@ export const MAP_FIELDS: FieldsOf<WorldMap> = {
   ...extent,
   tiles: list(code),
 };
-const drawing = fields({
-  ...extent,
-  floors: list(value),
-  spots: each(list(value)),
-} as const);
 export const INTERIOR_FIELDS: ShapeOf<InteriorMap> = {
   link: "concerns",
   to: "place",
-  fields: { address: code, sure: drawing, all: drawing },
+  fields: { address: code, ...extent, floors: list(value), spots: each(list(value)) },
 };

@@ -2,7 +2,7 @@ import type { AreaShape, Cell, Door, Position, Ref } from "../../../contract/gen
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { type Away, doubtFrom, FAR, type Hint, hintFrom, WAY_IN, WAY_THERE } from "./away.ts";
 import { BODY, Ground, type Part } from "./ground.ts";
-import { type Cut, type Reach, reachable, unavailable, unconfirmed } from "./reach.ts";
+import { type Cut, type Reach, reachable, unavailable } from "./reach.ts";
 import { type Land, rowsOf, type Sorted, sortGround, type Wall } from "./closed.ts";
 import { all, cut, isIn, type Need, NOTHING, type Reading } from "./solver.ts";
 import type { WayThere } from "./plays.ts";
@@ -65,12 +65,6 @@ interface Level extends Land {
 /** Whether something holds in the reading that is being followed. */
 type Holds = (need: Need) => boolean;
 type Standing = readonly [Level, Part];
-
-interface Stretch {
-  readonly pieces: readonly (readonly Point[])[];
-  /** Whether a player gets there. */
-  readonly isSure: boolean;
-}
 
 /** What the closed doors on the way to some ground ask for. */
 interface Toll {
@@ -143,7 +137,7 @@ export class PlayableArea {
   readonly #enteredCuts = new Map<string, Need>();
   readonly #waiting: Set<Passage>;
   readonly #spots = new WeakMap<Position | Region, Spot>();
-  readonly #beside = new WeakMap<Position, Need | string | null>();
+  readonly #beside = new WeakMap<Position, Need | null>();
   /** Where someone can touch what stands at a position. */
   readonly #touched: ReadonlyMap<Position, readonly AreaShape[]>;
   /** Who owns what stands at a position. */
@@ -539,21 +533,21 @@ export class PlayableArea {
     );
   }
 
-  /** What closes the ground beside a spot that has none, or why nobody can tell. Null when it is open. */
-  #besideSpot(level: Level, position: Position): Need | string | null {
+  /** What closes the ground beside a spot that has none. Null when it is open. */
+  #besideSpot(level: Level, position: Position): Need | null {
     const known = this.#beside.get(position);
     if (known !== undefined) return known;
     const { ground } = level;
     const isFar = ground.awayFrom(position, FAR, () => true) === null;
-    const doubt = isFar ? WAY_THERE : ground.isBuried(position) ? UNDER_GROUND : null;
-    const found = level.closing?.(position) ?? doubt;
+    const found =
+      level.closing?.(position) ?? (isFar ? cut("No ground lies near it.", null) : null);
     this.#beside.set(position, found);
     return found;
   }
 
   /** Whether a player gets to a spot. */
   at(position: Position): Reach {
-    const { fixed, level, parts, interior } = this.#spot(position);
+    const { fixed, level, interior } = this.#spot(position);
     if (fixed !== null) return fixed;
     if (this.reaches(position, this.sure)) {
       return reachable(
@@ -568,14 +562,10 @@ export class PlayableArea {
       const blocked = this.blockOf(position);
       if (blocked !== null) return this.#cutBy(blocked);
     }
-    if (interior !== null && !isIn(entered, this.sure)) return unconfirmed(WAY_IN);
-    if (this.sure === "open" && level !== undefined && parts.length === 0) {
-      const why = this.#besideSpot(level, position);
-      if (typeof why === "string") return unconfirmed(why);
-    }
+    if (interior !== null && !isIn(entered, this.sure)) return unavailable(WAY_IN, null);
     if (interior === null && level?.ground.isFarFrom(position, NOWHERE) === true)
       return unavailable("It hangs in the air, far from anything to stand on.", null);
-    return unconfirmed(this.sure === "open" ? WAY_THERE : doubtFrom(this.#awayFrom(position)));
+    return this.sure === "open" ? NO_WAY : unavailable(doubtFrom(this.#awayFrom(position)), null);
   }
 
   /** How far a spot is from the ground to which a certain way leads. Null when that is far or no help. */
@@ -604,7 +594,7 @@ export class PlayableArea {
       level.closing === null
         ? null
         : this.#besideSpot(level, position);
-    const by = own ?? (beside === null || typeof beside === "string" ? undefined : beside);
+    const by = own ?? beside ?? undefined;
     if (by !== undefined || interior === null || this.#entered.has(interior.id)) return by ?? null;
     return this.#enteredCuts.get(interior.id) ?? null;
   }
@@ -612,7 +602,7 @@ export class PlayableArea {
   #cutBy(need: Need): Reach {
     const by = this.cutOf(need);
     return by === null
-      ? unconfirmed("Every known way there needs something from there.")
+      ? unavailable("Every known way there needs something from there.", null)
       : unavailable(by.reason, by.by);
   }
 
@@ -638,7 +628,7 @@ export class PlayableArea {
     }
     if (isIn(way, this.sure)) return reachable("A player can walk there.");
     if (way === undefined && by !== undefined) return this.#cutBy(by);
-    return unconfirmed(WAY_THERE);
+    return NO_WAY;
   }
 
   /**
@@ -672,17 +662,14 @@ export class PlayableArea {
     if (level !== undefined) for (const spot of spots) yield* level.ground.piecesNear(spot, far);
   }
 
-  /** The ground below some spots to which no certain way leads, each connected part with its pieces. */
-  groundUnder(mapId: string, spots: readonly Point[]): Stretch[] {
+  /** The ground below some spots to which a player gets without a proven way, each connected part with its pieces. */
+  groundUnder(mapId: string, spots: readonly Point[]): (readonly (readonly Point[])[])[] {
     const level = this.#levels.get(mapId);
     if (level === undefined) return [];
     const parts = new Set(spots.flatMap((spot) => level.ground.under(spot) ?? []));
     return [...parts]
-      .filter((part) => level.ways.get(part) !== "proven")
-      .map((part) => ({
-        pieces: [...level.ground.shapeOf([part])],
-        isSure: isAt(level, part, this.sure),
-      }));
+      .filter((part) => level.ways.get(part) !== "proven" && isAt(level, part, this.sure))
+      .map((part) => [...level.ground.shapeOf([part])]);
   }
 
   /**
@@ -878,7 +865,8 @@ export function touchedAt({ snapshot }: LoadedSnapshot): Map<Position, readonly 
 
 /** From the most certain one. */
 const READINGS = ["proven", "open", "possible"] as const;
-const UNDER_GROUND = "It may be stuck under the ground.";
+/** Nothing named closes the ground, and still no way leads there. */
+export const NO_WAY = unavailable(WAY_THERE, null);
 const NOT_IN_BUILD = "This build of the game leaves the area out.";
 
 function leftOut({ id }: Cell): Reach {

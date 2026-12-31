@@ -9,8 +9,8 @@ import type { Bar } from "./bars.ts";
 import { benches, benchUrl } from "./benches.server.ts";
 import { enchantmentsPath } from "./enchantments.ts";
 import { risenBy, riseOf } from "./character/creation.server.ts";
-import { castUrl, isSure, lookOf } from "./cast.server.ts";
-import { basics, creation, itemAt, items, people, placeDocuments, spells, states, titleOf } from "./documents.server.ts"; // prettier-ignore
+import { castUrl, isTaken, lookOf } from "./cast.server.ts";
+import { basics, creation, itemAt, people, placeDocuments, states, titleOf, obtainable } from "./documents.server.ts"; // prettier-ignore
 import { withIcons } from "./effects.server.ts";
 import { factionList } from "./factions.server.ts";
 import { itemUrl } from "./itemlinks.server.ts";
@@ -23,7 +23,7 @@ import { iconUrl } from "./pictures.ts";
 import { placePath } from "./placelinks.ts";
 import { sure } from "./rules.server.ts";
 import { servicesOf } from "./services.server.ts";
-import { isUnconfirmed, levelsOf, money } from "./sources.ts";
+import { levelsOf, money } from "./sources.ts";
 import { ruleUrl } from "./statlinks.ts";
 import type { TableRow } from "./table.ts";
 import { type Emblem, shownTopics } from "./topics.server.ts";
@@ -46,7 +46,7 @@ function same(values: Iterable<string>, what: string): string {
 
 const stealthOf = (isBow: boolean) =>
   same(
-    [...items.values()].flatMap(({ versions }) =>
+    obtainable.items.flatMap(({ versions }) =>
       versions.flatMap(
         ({ facts }) =>
         facts.damage !== null && (facts.shot !== null) === isBow ? facts.details.flatMap(({ label, value }) => (label === "Stealth attack" ? value.replace(/x .*/, "") : [])) : [], // prettier-ignore
@@ -57,7 +57,7 @@ const stealthOf = (isBow: boolean) =>
 
 /** Who always has a version of an item and asks the least for it. */
 function offerOf({ sources }: Version): { price: number; sellers: string[] } | null {
-  const offers = sources.filter((source) => source.kind === "shop" && source.chance.kind === "certain" && source.price !== null && !isUnconfirmed(source)); // prettier-ignore
+  const offers = sources.filter((source) => source.kind === "shop" && source.chance.kind === "certain" && source.price !== null); // prettier-ignore
   if (offers.length === 0) return null;
   const price = Math.min(...offers.map((source) => source.price!));
   const sellers = new Set(offers.flatMap((source) => (source.price === price ? (source.from ?? []) : []))); // prettier-ignore
@@ -77,7 +77,7 @@ const sentences = (...parts: readonly (readonly Piece[])[]): Piece[] =>
 
 const HEALS = /^Restores [\d,.]+ Health over (\d+) seconds?\.$/;
 /** Everything that does nothing but heal whoever eats or drinks it. */
-const remedies = [...items.values()].flatMap((item) =>
+const remedies = obtainable.items.flatMap((item) =>
   item.versions.flatMap((version) => {
     const [effect, ...others] = version.facts.effects;
     const seconds = effect && HEALS.exec(effect.text)?.[1];
@@ -103,7 +103,7 @@ function foods(): Remedy[] {
 const faceOf = (person: PersonDocument) =>
   figureOf("person", photosOf("person", person.address).cutout) ?? "";
 const homeOf = ({ places }: PersonDocument): Named[] => {
-  const at = places.find(isSure)?.place;
+  const at = places[0]?.place;
   const place = at && placeDocuments.get(at.address);
   return place ? [{ name: titleOf(place), href: placePath(at) }] : [];
 };
@@ -300,7 +300,7 @@ function repairTable() {
   };
 }
 const spellTable = () => {
-  const asked = [...items.values()].flatMap(({ type, versions }) => (type?.endsWith(" Slate") ? versions.map(({ facts }) => facts.skill?.minimum ?? 0) : [])); // prettier-ignore
+  const asked = obtainable.items.flatMap(({ type, versions }) => (type?.endsWith(" Slate") ? versions.map(({ facts }) => facts.skill?.minimum ?? 0) : [])); // prettier-ignore
   const skill = asked.length > 0 ? `${Math.min(...asked)} to ${Math.max(...asked)}` : "Every slate";
   return {
     title: "Item",
@@ -346,11 +346,7 @@ const benchTable = () => ({
               href: benchUrl(found),
             },
           ]);
-        const asks = [...new Map(all.flatMap(({ conditions }) => conditions.map((one) => [one.text, one] as const))).values()]; // prettier-ignore
-        return row(name, [{ text: there }], {
-          href: placePath(all[0]!.place),
-          ...(asks.length > 0 ? { line: sentences(...asks.map((one) => ended(conditionText(one, one.text)))) } : {}), // prettier-ignore
-        });
+        return row(name, [{ text: there }], { href: placePath(all[0]!.place) });
       }),
     },
   ],
@@ -367,9 +363,7 @@ const rideTable = () => ({
       rows: [
         ...Map.groupBy(
           [...placeDocuments.values()].flatMap((place) =>
-            place.rides.filter(
-              ({ from, unconfirmed }) => from.address === place.address && !unconfirmed,
-            ),
+            place.rides.filter((ride) => ride.from.address === place.address && isTaken(ride)),
           ),
           ({ who, from }) => `${who} ${from.address}`,
         ).values(),
@@ -435,11 +429,11 @@ function links(said: RuleFacts): Record<string, string> {
     ...[...placeDocuments.values()].filter(({ type, addition }) => type === "Settlement" && !addition).map((place) => [place.name, placePath(place)] as const), // prettier-ignore
     ...peopleNamed([said.lockpicks.seller, ...[...people.values()].filter(({ buys, teaches }) => buys?.takesStolen || teaches.length > 0).map(({ name }) => name)]).map(linkOf), // prettier-ignore
     ...[supplies, ...n.brewing.known.map(({ item }) => item), ...n.brewing.carried.map(({ item }) => item)].map((item) => linkOf(linkOfItem(item.name, itemOf(item)))), // prettier-ignore
-    ...[...spells.values()].filter(({ name }) => ["Mark", "Recall", "Levitation"].includes(name)).map(({ name, address }) => [name, `/spells/${address}`] as const), // prettier-ignore
+    ...obtainable.spells.filter(({ name }) => ["Mark", "Recall", "Levitation"].includes(name)).map(({ name, address }) => [name, `/spells/${address}`] as const), // prettier-ignore
     ["skill points", "/character"],
     ["traits", "/character#traits"],
     ["reputation", "/factions"],
-    ...kindsWith([...items.values()].map(({ type }) => type))
+    ...kindsWith(obtainable.items.map(({ type }) => type))
       .filter(({ id }) => id === "recipes")
       .map((kind) => ["recipe", listUrl(kind)] as const),
     ["Overburdened", ruleUrl("overburdened")],
@@ -478,7 +472,7 @@ const EMBLEMS: Record<RuleId, () => Emblem> = {
 function drawings() {
   const soap = itemAt("soap");
   const reputation = factionList([]);
-  const lockLevels = new Set([...items.values()].flatMap(({ versions }) => versions.flatMap(({ sources }) => sources.flatMap(({ conditions }) => levelsOf(conditions))))); // prettier-ignore
+  const lockLevels = new Set(obtainable.items.flatMap(({ versions }) => versions.flatMap(({ sources }) => sources.flatMap(({ conditions }) => levelsOf(conditions))))); // prettier-ignore
   return {
     cures: cures(),
     beds: bedTable(),

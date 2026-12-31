@@ -16,7 +16,6 @@ import type {
   Spot,
 } from "./document.ts";
 import { easiestSource, wayOf } from "./easiest.ts";
-import { doubtIn } from "./gate.ts";
 import type { PublishedItems } from "./items.ts";
 import { oneOf } from "./numbers.ts";
 import type { PublishedPlaces } from "./places.ts";
@@ -121,11 +120,6 @@ export class QuestFacts {
     return this.items.context;
   }
 
-  /** Whether the pages leave out what is unconfirmed. */
-  get onlyProven(): boolean {
-    return this.items.context.world.onlyProven;
-  }
-
   /** Money, with every amount that it can be. */
   coins(counts: readonly number[]): QuestReward {
     const { id, name } = coinOf(this.context.loaded);
@@ -181,7 +175,6 @@ export class QuestFacts {
     readonly from: readonly CastLink[];
     readonly place: PlaceLink | null;
     readonly spots: readonly Spot[];
-    readonly unconfirmed: string | null;
   } | null {
     const { world } = this.context;
     const page = this.items.pageOf.get(itemId);
@@ -203,7 +196,7 @@ export class QuestFacts {
       { name: null, itemName: version.name, type: document.type },
       this.context,
     );
-    return { text, from: [], place, spots: source.spots, unconfirmed: doubtIn(source.conditions) };
+    return { text, from: [], place, spots: source.spots };
   }
 
   /** The nearest creatures that always leave a thing behind, for someone who needs more than lies about. */
@@ -219,11 +212,8 @@ export class QuestFacts {
       );
     const near = sources
       .filter(
-        ({ kind, page, chance, conditions }) =>
-          kind === "creature" &&
-          page !== null &&
-          chance.kind === "certain" &&
-          doubtIn(conditions) === null,
+        ({ kind, page, chance }) =>
+          kind === "creature" && page !== null && chance.kind === "certain",
       )
       .toSorted((a, b) => away(a) - away(b));
     const kinds = unique(near, ({ from }) => from ?? "");
@@ -238,7 +228,6 @@ export class QuestFacts {
       from: shown.flatMap(({ page }) => page ?? []),
       place: null,
       spots: shown.flatMap(({ spots }) => spots.slice(0, 1)),
-      unconfirmed: null,
     };
   }
 
@@ -288,11 +277,8 @@ export class QuestFacts {
         })),
     );
     const worth = ({ conditions, name: who }: QuestGiver) =>
-      (doubtIn(conditions) === null ? 0 : 10) + (who === null ? 5 : 0) + conditions.length;
-    const isSure = ({ conditions }: QuestGiver) => doubtIn(conditions) === null;
-    return found
-      .filter((one) => isSure(one) || !found.some(isSure))
-      .sort((a, b) => worth(a) - worth(b));
+      (who === null ? 5 : 0) + conditions.length;
+    return found.sort((a, b) => worth(a) - worth(b));
   }
 
   link(quest: Quest | null | undefined): QuestLink | null {

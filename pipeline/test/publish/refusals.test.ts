@@ -58,11 +58,18 @@ describe("only declared fields", () => {
   });
 });
 
-describe("only allowed classes", () => {
-  test("the public site has nothing unconfirmed", () => {
-    const spoiled = change({ unconfirmed: "Nobody knows." });
-    expect(problemsOf(members, spoiled, AS_IN_DEMO).join()).toContain("nothing unconfirmed");
-    expect(problemsOf(members, spoiled)).toEqual([]);
+describe("what nobody can get", () => {
+  const files = {
+    items: [cup, item("relic", { name: "Dusty Relic" })],
+    placedItems: [placed("cup")],
+  };
+  test("has a page, and no other page names it or leads there", () => {
+    expect(problemsOf(files)).toEqual([]);
+    const named = change({ uses: usedIn(null, "The Dusty Relic opens it.") });
+    expect(problemsOf(files, named).join()).toContain('it names "Dusty Relic"');
+    const link = { recipe: { name: "Dusty Relic", address: "dusty-relic" }, count: 1, as: null };
+    const linked = change({ uses: { ...usedIn(null, ""), ingredientOf: [link], quests: [] } });
+    expect(problemsOf(files, linked).join()).toContain("leads to no item that a page may name");
   });
 });
 

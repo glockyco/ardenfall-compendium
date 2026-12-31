@@ -12,7 +12,7 @@ const MOST = 4;
 /** Everyone whom a player can meet at a higher level. */
 function above(level: number): Piece[] {
   return [...people.values(), ...creatures.values()]
-    .filter(({ unconfirmed, forms }) => !unconfirmed && forms.some((form) => form.level > level))
+    .filter(({ forms }) => forms.some((form) => form.level > level))
     .map(({ kind, name, address }) => {
       const href = castUrl({ kind, name, address });
       return { text: kind === "creature" ? `the ${name}` : name, ...(href ? { href } : {}) };

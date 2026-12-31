@@ -2,7 +2,7 @@
 // map. Each row is one meaning, and `search.ts` lets a whole name win against them. What a page itself says needs no
 // word here, because `search.server.ts` takes that from the page.
 
-import { aboutPath, demoRoute, guidePath, rulesRoute, unconfirmedPath } from "#lib/site.ts";
+import { aboutPath, demoRoute, guidePath, rulesRoute } from "#lib/site.ts";
 import { enchantmentsPath } from "./enchantments.ts";
 import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
 
@@ -84,7 +84,6 @@ export const lists: readonly Listed[] = [
   { name: "Map", href: "/map", kind: "Map", words: "world maps" },
   { name: "Achievements", href: "/achievements", kind: "List of achievements", words: "achievement trophy trophies" }, // prettier-ignore
   { name: "About", href: aboutPath, kind: "About this site", words: "contact mistake error bug report kofi donate support discord" }, // prettier-ignore
-  { name: "Unconfirmed", href: unconfirmedPath, kind: "About this site", words: "unconfirmed unknown unsure doubt" }, // prettier-ignore
 ];
 /** What About says of the full game. */
 export const described: Listed = { name: "Version of the game", href: `${aboutPath}#game`, kind: "About this site", words: "version patch update build date current data full game" }; // prettier-ignore

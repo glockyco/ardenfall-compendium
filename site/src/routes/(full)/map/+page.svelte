@@ -12,7 +12,7 @@
   path="/map"
 />
 <h1>Map</h1>
-<WorldMap map={data.world} regions={data.regions} rows={data.rows} counts={data.counts} />
+<WorldMap map={data.world} regions={data.regions} rows={data.rows} present={data.present} />
 
 <style>
   h1 {

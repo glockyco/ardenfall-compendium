@@ -11,22 +11,14 @@ import type {
   PlaceLink,
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import {
-  awayLine,
-  doubtOf,
-  habitatsShown,
-  lookOf,
-  isSure,
-  openingOf,
-  whoOf,
-} from "./cast.server.ts";
+import { awayLine, lookOf, openingOf, whoOf } from "./cast.server.ts";
 import {
   creatures,
   interiorMaps,
-  items,
   placeDocuments,
   placeTitle,
   worldMap,
+  obtainable,
 } from "./documents.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
 import { slug } from "./marks.ts";
@@ -58,15 +50,14 @@ const range = (numbers: readonly number[]) => {
 /** The game brings in some creatures with next to no health. They would hide what the others can take. */
 const FRAIL = 10;
 const formsOf = ({ places, forms }: CreatureDocument): readonly Form[] => {
-  const met = new Set(habitatsShown(places).flatMap((home) => home.forms));
+  const met = new Set(places.flatMap((home) => home.forms));
   const own = forms.filter(({ label }) => met.has(label));
   const sturdy = own.filter(({ health }) => health >= FRAIL);
   return sturdy.length > 0 ? sturdy : own;
 };
 const hitOf = ({ damage }: AttackRow) => damage ?? 0;
-/** Where a player meets it for certain. What it is like elsewhere stands with those places on its page. */
 export const levelsOf = ({ places }: CreatureDocument) => {
-  const levels = habitatsShown(places).flatMap(({ level }) => [level.from, level.to]);
+  const levels = places.flatMap(({ level }) => [level.from, level.to]);
   return { from: least(levels), to: most(levels) };
 };
 export const levelText = (creature: CreatureDocument) => {
@@ -195,7 +186,6 @@ export interface CreatureRow {
   weakness: string;
   /** Such as `with a shot`. */
   how: string;
-  isUnconfirmed: boolean;
 }
 export function creatureRow(creature: CreatureDocument): CreatureRow {
   const forms = formsOf(creature);
@@ -211,7 +201,6 @@ export function creatureRow(creature: CreatureDocument): CreatureRow {
     damage: Math.round(damage),
     how: damage > 0 ? and(hows) : "",
     weakness: weak.map(({ against, share }) => `${against} +${percent(share)}`).join(", "),
-    isUnconfirmed: creature.unconfirmed !== null,
   };
 }
 const SHOCK = "Shock";
@@ -469,13 +458,13 @@ export function worldMapOf(
 ): string {
   const find = `find=${kind}/${slug(name)}`;
   const outside = homes.map((home) => ({ ...home, spots: home.spots.filter(({ map }) => map === "world") })).filter(({ spots }) => spots.length > 0); // prettier-ignore
-  const near = outside.find(isSure) ?? outside[0];
+  const near = outside[0];
   if (near) {
     // Creatures live all over the world, so the map shows them all. The others are to be seen from close by.
     const { x, z } = near.spots[0]!;
     return `/map?${find}${kind === "creatures" ? "" : `&at=${Math.round(x)},${Math.round(z)},0.5`}`;
   }
-  const home = homes.find(isSure) ?? homes[0];
+  const home = homes[0];
   if (!home) return "/map";
   const { address } = home.place;
   return interiorMaps.has(address)
@@ -502,7 +491,6 @@ export function homesOf(
       chance,
       shown(conditions).map((each) => [told(each), secretIn(each)]),
       wayOf(conditions),
-      doubtOf(conditions),
     ]),
   );
   const sum = (counts: readonly number[]) => counts.reduce((total, count) => total + count, 0);
@@ -513,12 +501,7 @@ export function homesOf(
       count: sum(own.map(({ count }) => count)),
       most: sum(own.map(({ most: top }) => top)),
     }))
-    .toSorted(
-      (a, b) =>
-        Number(isSure(b)) - Number(isSure(a)) ||
-        (kind === "creatures" ? a.level.from - b.level.from : 0) ||
-        b.most - a.most,
-    ) // prettier-ignore
+    .toSorted((a, b) => (kind === "creatures" ? a.level.from - b.level.from : 0) || b.most - a.most) // prettier-ignore
     .map((home, at) => {
       const { place, spots, count, most: top, level, chance, conditions } = home;
       const { lines: said, ...view } = about?.of(home) ?? { lines: [] };
@@ -528,7 +511,6 @@ export function homesOf(
       );
       // In an interior without a map, the marks stand at the ways into it.
       const isHere = spots[0]?.map === "world" || own.some(({ inside }) => inside);
-      const doubt = doubtOf(conditions);
       const way = wayOf(conditions);
       const levels = span(level.from, level.to);
       const there = thereOf([{ chance, conditions }]);
@@ -546,7 +528,6 @@ export function homesOf(
           ...awayLine([{ conditions }]),
         ],
         ...(way ? { way } : {}),
-        ...(doubt ? { unconfirmed: doubt } : {}),
         spots: own,
         ...view,
         ...(about?.notices && isHere
@@ -568,7 +549,7 @@ export function sayingsOf(name: string): Saying[] {
     "(?<!\\p{L})(?<!\\b(?!(?:The|A|An|Some|Many|Most|All|These|If|When) )\\p{Lu}\\p{L}+ )";
   const word = new RegExp(`${before}${name.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&")}s?(?!\\p{L}|(?:'s)? \\p{Lu})`, "u"); // prettier-ignore
   const found: Saying[] = [];
-  for (const { address, name: title, versions } of items.values()) {
+  for (const { address, name: title, versions } of obtainable.items) {
     const [first] = versions;
     const { description, book } = first!.facts;
     const texts = [description ?? "", ...(book?.pages ?? [])];
@@ -628,9 +609,9 @@ const viewOf = (creature: CreatureDocument): View => ({
 
 /** Its own picture of where it lives, or else that of a place. */
 export function homeScene({ address, places }: CreatureDocument): Photo | undefined {
-  // Best a place where a player meets it for certain. "South of Westford" isn't Westford, whose picture shows its houses.
+  // "South of Westford" isn't Westford, whose picture shows its houses.
   const isIn = ({ place }: Habitat) => place.name === placeDocuments.get(place.address)?.name;
-  const home = () => [...places.filter(isSure), ...places].filter(isIn).map(({ place }) => photosOf("place", place.address).scene).find(Boolean); // prettier-ignore
+  const home = () => places.filter(isIn).map(({ place }) => photosOf("place", place.address).scene).find(Boolean); // prettier-ignore
   return photosOf("creature", address).scene ?? home();
 }
 
@@ -664,8 +645,7 @@ export function creatureAt(address: string) {
     // Only one that stands looks around.
     notices: does === "stands" ? sees : null,
   });
-  const sure = creature.places.filter(isSure);
-  const groups = Map.groupBy(sure.length > 0 ? sure : creature.places, ({ place }) => JSON.stringify(dropsAt(creature, place))); // prettier-ignore
+  const groups = Map.groupBy(creature.places, ({ place }) => JSON.stringify(dropsAt(creature, place))); // prettier-ignore
   const drops = [...groups].map(([own, here]): DropGroup => ({
     places: linksTo(here),
     names: [...new Set(here.map(({ place }) => spotName(placeTitle(place))))],
@@ -679,7 +659,6 @@ export function creatureAt(address: string) {
     opening: openingOf(creature),
     /** All of them in one line, for search results. */
     numbers: numbersOf(creature),
-    unconfirmed: creature.unconfirmed,
     /** The whole creature in front of nothing. */
     figure,
     /** Where it lives, best with itself in the place. The figure hides its small copy there. */

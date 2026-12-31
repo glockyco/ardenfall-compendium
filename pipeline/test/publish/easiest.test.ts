@@ -215,11 +215,6 @@ describe("the easiest way", () => {
       text: "Bo in Westford drops it when killed.",
     });
   });
-
-  test("an unconfirmed way comes last", () => {
-    const placedItems = [placed("cup", { position: at(0, 0, "cellar") })];
-    expect(easiest({ ...sold, placedItems }).kind).toBe("shop");
-  });
 });
 
 describe("the first sentence of an item", () => {
