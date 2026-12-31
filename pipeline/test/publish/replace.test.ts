@@ -49,15 +49,13 @@ test("the old documents stay when something is wrong with the new ones", async (
     await put(folder, "items/lamp.json", '"new lamp"');
     throw new Error("The capture is of another build.");
   });
-  expect(broken).rejects.toThrow("another build");
-  await broken.catch(() => undefined);
+  await expect(broken).rejects.toThrow("another build");
   // The next publication would never take it away again.
   const strange = replaceDocuments(output, release, async (folder) => {
     await put(folder, "notes.json", "{}");
     return [];
   });
-  expect(strange).rejects.toThrow("notes.json");
-  await strange.catch(() => undefined);
+  await expect(strange).rejects.toThrow("notes.json");
   expect(await held()).toEqual(before);
   expect(await Bun.file(join(output, "release.json")).json()).toBe("old");
   expect(await readdir(above)).toEqual(["site"]);
