@@ -13,6 +13,10 @@ const AWAITED = {
     "parrySeconds",
   ],
   Race: ["staggerSeconds"],
+  Spawner: ["drawsItems"],
+  PlacedItem: ["isOwned"],
+  Container: ["isOwned"],
+  Door: ["isOwned"],
   Map: ["hearingShare", "hearingShareUnseen"],
 } as const;
 
@@ -40,13 +44,20 @@ export function withoutAwaited<S extends Schema>(schema: S): S {
   return older;
 }
 
-/** The older export, in which reading an awaited member throws. It would be `undefined` where the type says a number. */
-export function refuseAwaited(snapshot: Snapshot): Snapshot {
+/**
+ * The older export with the members that the code of the Demo settles. No spawner there draws a seed, and a thing is
+ * somebody's only through an owner with a name. Reading any other awaited member throws, because it would be
+ * `undefined` where the type says a number.
+ */
+export function withKnown(snapshot: Snapshot): Snapshot {
   const refusing = { ...snapshot };
   // The gaps of the Demo throw as well, and the copy has left them out.
   for (const [name, property] of Object.entries(Object.getOwnPropertyDescriptors(snapshot)))
     if (!property.enumerable) Object.defineProperty(refusing, name, property);
   refuse(refusing, AWAITED.Snapshot);
+  for (const spawner of snapshot.spawners) Object.assign(spawner, { drawsItems: false });
+  for (const thing of [...snapshot.placedItems, ...snapshot.containers, ...snapshot.doors])
+    Object.assign(thing, { isOwned: thing.owners.length > 0 });
   for (const { weapon } of snapshot.items) if (weapon !== null) refuse(weapon, AWAITED.Weapon);
   for (const race of snapshot.races) refuse(race, AWAITED.Race);
   for (const map of snapshot.maps) refuse(map, AWAITED.Map);

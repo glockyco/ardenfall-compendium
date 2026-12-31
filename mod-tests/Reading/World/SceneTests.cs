@@ -86,6 +86,7 @@ public sealed class SceneTests
             Item = new Ref { Kind = Kind.Item, Id = "item" },
             Count = 1,
             Durability = null,
+            IsOwned = false,
             Owners = Array.Empty<Ref>(),
             DroppedBy = null,
         });

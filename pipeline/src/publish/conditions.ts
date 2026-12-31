@@ -667,8 +667,8 @@ export const isBreakIn = (condition: Condition): boolean =>
   condition.kind === "locked" && condition.isCrime;
 
 /** `Door` reports the use of a key like that of a lockpick, to everyone who sees it. */
-export const isCrimeToOpen = ({ owners, lock }: Door): boolean =>
-  owners.length > 0 && (lock.canBePicked || lock.keys.length > 0);
+export const isCrimeToOpen = ({ isOwned, lock }: Door): boolean =>
+  isOwned && (lock.canBePicked || lock.keys.length > 0);
 
 /** Such as `22:00 to 6:30`. */
 const hoursOf = ({ from, to }: TimeRange): string => `${clock(from)} to ${clock(to)}`;

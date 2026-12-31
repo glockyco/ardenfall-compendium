@@ -33,6 +33,7 @@ public sealed class ItemSpawnerReader : ISceneReader
                     Count = spawner.stackCount,
                     Durability = Durability(spawner),
                     Owners = areas.Owners(run, spawner, spawner.owner, owner, "ItemSpawner.owner"),
+                    IsOwned = areas.IsOwned(spawner, spawner.owner),
                 };
             });
     }
@@ -75,6 +76,7 @@ public sealed class CarriedItemReader : ISceneReader
                 Count = 1,
                 Durability = ItemSpawnerReader.HasDurability(item.item) ? item.Durability : null,
                 Owners = Array.Empty<Ref>(),
+                IsOwned = false,
             };
         });
 }
