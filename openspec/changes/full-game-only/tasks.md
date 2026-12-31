@@ -94,7 +94,8 @@ Ask for permission before starting the game, and tell the coordinator before and
 
 - [ ] Put the full site online at its own address with a password (approved on 31 December). Its link for reporting mistakes must not lead to the public list.
 - [ ] Johann sends Josh the address and the password. The message asks nothing about the public release.
-- [ ] Once Johann is happy with the site, or Josh brings it up, ask Josh whether we may post about the site, when it may replace the site of the Demo, and what he thinks of the hidden endings. Then post a short update without spoilers for players.
+- [ ] Once Johann is happy with the site, or Josh brings it up, ask Josh when it may go public.
+- [ ] Post a short update for players, without spoilers.
 - [ ] Fix what the developers find.
 
 ## 7. Add lore, a gallery and a guessing game
