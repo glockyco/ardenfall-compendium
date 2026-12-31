@@ -983,6 +983,55 @@ describe("a choice", () => {
     expect(shortcuts).toEqual([expect.stringMatching(/step 1 .*Bram the Miller/)]);
   });
 
+  test("a deed that comes early skips a step only when it brings the quest as far", () => {
+    /** The quest goes on in phase 3 after Ada's, and an attack on Bram can stand in for the talk with her. */
+    const shortcutsWith = (...does: Action[]) => {
+      const rules = talk(
+        "rules",
+        [
+          { gameClass: "QuestStartFlowNode", role: "trigger", trigger: isStarted("started") },
+          flow(5),
+          flow(2),
+          flow(3),
+          { entry: false, actions: [setState("succeeded")] },
+          {
+            role: "trigger",
+            entry: true,
+            trigger: check({ kind: "item", who: PLAYER, subjects: [itemRef("feather")] }),
+          },
+          { entry: false, actions: [doTask(5, 0)] },
+          { role: "trigger", entry: true, trigger: check({ kind: "damaged", who: IS_BRAM }) },
+          { entry: false, actions: [PAY_MORE, ...does] },
+        ],
+        [
+          ...[edge(1, 2), edge(2, 3, "output"), edge(3, 4, "output"), edge(4, 5, "output")],
+          ...[edge(6, 7), edge(8, 9)],
+        ],
+      );
+      const phases = [
+        phase(2, [objective(0, "Tell Ada about it")]),
+        phase(3, [objective(0, "Bring the goose home")]),
+        phase(5, [objective(0, "Find a trace of the goose")]),
+      ];
+      const home = { text: "Here she is.", when: inPhase(3), does: [doTask(3, 0)] };
+      const { steps, shortcuts } = page(
+        goose(
+          { graph: rules.graph, phases, rewardSets: [coins(0, 40), coins(1, 60, false)] },
+          { dialogues: [conversation("with ada", [BEGIN, TELL, home])] },
+        ),
+      );
+      // Without the choice at the second step, no page would name a shortcut.
+      expect(steps.map(({ choice }) => choice?.options.length ?? 0)).toEqual([0, 2, 0]);
+      return shortcuts;
+    };
+    // The attack does both tasks, so it leads into phase 3 at any time.
+    expect(shortcutsWith(doTask(5, 0), doTask(2, 0))).toEqual([
+      expect.stringMatching(/\bstep 1 .*Bram the Miller/),
+    ]);
+    // It only does Ada's task, so the quest still waits for the trace.
+    expect(shortcutsWith(doTask(2, 0))).toEqual([]);
+  });
+
   test("a payment that someone gives only after the end stands apart, with the ends that allow it", () => {
     const members = choosing();
     const isOver = check({ kind: "questState", value: "succeeded", questPart: part(LOST) });
