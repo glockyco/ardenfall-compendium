@@ -33,7 +33,7 @@ export const kinds: readonly Kind[] = [
   kind("food", "Food and drink", "Food", "Food", "Drink", "Tea", "Alcohol"),
   kind(
     "magic",
-    "Slates, scrolls and staves",
+    "Magic items",
     "Magic items",
     "Slate",
     ...["Slate", "Scroll", "Stave"].flatMap(magic),
@@ -42,7 +42,7 @@ export const kinds: readonly Kind[] = [
   kind("recipes", "Recipes", "Recipes", "Recipe"),
   kind("books", "Books and notes", "Books", "Book", "Note"),
   kind("keys", "Keys and quest items", "Keys", "Key", "Quest item"),
-  kind("other", "Miscellaneous", "Other", "Money", "Plush", "Miscellaneous"),
+  kind("other", "Other items", "Other", "Money", "Plush", "Miscellaneous"),
 ];
 
 /** The lists that hold something, for the types that the documents have. */

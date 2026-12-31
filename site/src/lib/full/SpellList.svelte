@@ -144,11 +144,8 @@
         </p>
       </li>
     </ul>
+    <p><a href={ruleUrl("spells")}>How spells work</a></p>
   </More>
-  <p class="links">
-    <a href={listUrl(kindOf("Slate"))}>All slates, scrolls and staves</a>
-    <a href={ruleUrl("spells")}>How spells work</a>
-  </p>
   {#if stats.length > 0}<YourCharacter {stats} />{/if}
   <ListCount
     count={obtainable.length}
@@ -156,7 +153,9 @@
     unobtainable={everything.length - obtainable.length}
     bind:isAll
     {isReady}
-  />
+  >
+    <a href={listUrl(kindOf("Slate"))}>All slates, scrolls and staves</a>
+  </ListCount>
   {#each shown as { id, title, spells } (id)}
     <Part {id} {title}>{@render table(spells, title)}</Part>
   {/each}
@@ -166,11 +165,5 @@
   ul {
     display: grid;
     gap: var(--space-1);
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
-    margin-block: var(--space-3) var(--space-1);
   }
 </style>

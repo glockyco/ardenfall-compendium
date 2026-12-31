@@ -5,13 +5,19 @@
   import { askedFor, paidFor, tradeStats } from "./character/selling.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import { type Counted, countedFor, filtered, type Listing, queryOf, scalesIn, sorted } from "./listing.ts"; // prettier-ignore
-  import { linked } from "./links.ts";
+  import { linked, type Named } from "./links.ts";
   import ListCount from "./ListCount.svelte";
   import Table from "./Table.svelte";
   import type { Sorting, TableRow } from "./table.ts";
   import { NO_WAY } from "./words.ts";
 
-  const { listing, label }: { listing: Listing; label: string } = $props();
+  interface Props {
+    listing: Listing;
+    label: string;
+    /** The page that says more about all of them. */
+    more?: Named | undefined;
+  }
+  const { listing, label, more }: Props = $props();
   const { columns, filters, rows } = $derived(listing);
 
   let typed = $state("");
@@ -173,6 +179,7 @@
   isReady={ready}
 >
   {#if changed}<button type="button" class="link" onclick={clear}>Clear filters</button>{/if}
+  {#if more}<a href={more.href}>{more.name}</a>{/if}
 </ListCount>
 
 {#if stats.length > 0}<YourCharacter {stats} />{/if}
