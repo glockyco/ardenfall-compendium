@@ -66,15 +66,17 @@
     grid-template-columns: minmax(0, 1fr);
     align-content: end;
   }
+  /* Beside a large figure, a value has to hold its own. */
+  .column dd {
+    font: var(--font-group);
+  }
   dt {
     color: var(--ink-soft);
-    font-size: var(--text-small);
-    line-height: 1.3;
+    font: var(--font-small);
   }
   dd {
     margin: 0;
-    font-weight: 800;
-    line-height: 1.25;
+    font: var(--font-name);
     text-wrap: balance;
   }
   dd + dd {
@@ -84,20 +86,10 @@
     display: block;
     margin-top: 0.15rem;
     color: var(--ink-soft);
-    font:
-      400 var(--text-small) / 1.3 "Alegreya Sans",
-      "Alegreya Sans Fallback",
-      sans-serif;
+    font: var(--font-small);
   }
   .lack small {
     color: var(--accent);
-  }
-  /* Beside a creature the numbers are what a reader looks for. */
-  .column dd {
-    font: 700 clamp(1.5rem, 1.3rem + 0.7vw, 1.75rem) / 1.1 var(--display);
-  }
-  .column .none dd {
-    font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
   }
   @media (max-width: 62rem) {
     dl {

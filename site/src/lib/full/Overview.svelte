@@ -91,11 +91,10 @@
     overscroll-behavior: contain;
     background: var(--ground-deep);
     color: var(--ink);
-    box-shadow: 0 2rem 3rem #000b;
+    box-shadow: 0 2rem 3rem color-mix(in srgb, var(--ground-deep) 73%, transparent);
   }
   .suns {
     --sun-size: 4.5rem;
-    --sun-name: 800 1rem / 1.15 "Alegreya Sans", sans-serif;
   }
   ul {
     display: grid;
@@ -108,7 +107,7 @@
     gap: var(--space-2);
     min-height: 3rem;
     color: var(--ink);
-    font: 700 var(--title-4) / 1.1 var(--display);
+    font: var(--font-tile);
     text-decoration: none;
   }
   li a:is(:hover, [aria-current]) {
@@ -124,9 +123,7 @@
     border-radius: 50%;
     background: var(--ink);
     color: var(--ink-dark);
-    font:
-      800 1rem/1 "Alegreya Sans",
-      sans-serif;
+    font: var(--font-pin);
   }
   /* The room of a picture, so that all names stand in one line. */
   .empty {

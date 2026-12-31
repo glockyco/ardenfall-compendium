@@ -100,13 +100,13 @@
 <style>
   .by {
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   .merchants {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    line-height: 1.35;
+    font: var(--font-text);
   }
   .merchants + :global(ul) {
     margin-top: var(--space-4);

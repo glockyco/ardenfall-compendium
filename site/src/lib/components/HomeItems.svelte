@@ -28,11 +28,11 @@
     height: 100%;
     padding: var(--inset);
     clip-path: var(--chipped);
-    background: linear-gradient(160deg, #4d2563, #2a1238 75%);
+    background: linear-gradient(160deg, var(--paint-violet), var(--paint-violet-deep) 75%);
   }
   h2 {
     margin-bottom: var(--space-4);
-    font: 700 var(--title-2) / 1 var(--display);
+    font: var(--font-poster);
   }
   a {
     color: var(--ink);
@@ -60,7 +60,7 @@
   }
   /* Whatever its shape, a thing is as large as its sun and in the middle of it. */
   i {
-    --sun-thing: #8f55a3;
+    --sun-thing: var(--paint-violet-light);
     --sun-width: 88;
     --sun-foot: 6cqh;
     --foot: 5cqh;
@@ -75,7 +75,7 @@
     background: none;
   }
   strong {
-    font: 700 min(1.1875rem, 18cqi) / 1.05 var(--display);
+    font: var(--font-tile);
     white-space: nowrap;
   }
   @media (max-width: 40rem) {

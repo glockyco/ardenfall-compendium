@@ -67,12 +67,3 @@
     </Part>
   {/each}
 {/if}
-
-<style>
-  p {
-    max-width: 62rem;
-    margin-top: var(--space-2);
-    line-height: 1.6;
-    text-wrap: pretty;
-  }
-</style>

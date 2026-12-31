@@ -63,7 +63,6 @@
 <style>
   h3 {
     margin: var(--space-4) 0 var(--space-3);
-    font: 700 var(--title-4) / 1.1 var(--display);
   }
   .more {
     min-height: 2.75rem;
@@ -72,8 +71,7 @@
     border: 0;
     background: none;
     color: var(--link);
-    font: inherit;
-    font-weight: 800;
+    font: var(--font-name);
     cursor: pointer;
   }
   .more:hover {

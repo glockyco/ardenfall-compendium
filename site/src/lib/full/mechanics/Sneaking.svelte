@@ -17,6 +17,5 @@
 <style>
   p {
     margin-bottom: var(--space-3);
-    color: var(--ink-soft);
   }
 </style>

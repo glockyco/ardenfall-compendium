@@ -278,7 +278,6 @@
     border: 0;
     background: none;
     color: var(--ink);
-    font: inherit;
     cursor: pointer;
   }
   svg {
@@ -319,9 +318,7 @@
     padding: 0 var(--space-1);
     border: 1px solid currentColor;
     border-radius: 3px;
-    font:
-      400 1rem/1.3 "Alegreya Sans",
-      sans-serif;
+    font: var(--font-small);
   }
   dialog {
     width: min(42rem, 100vw - 2rem);
@@ -334,7 +331,7 @@
     color: var(--ink);
   }
   dialog::backdrop {
-    background: rgb(24 7 10 / 80%);
+    background: color-mix(in srgb, var(--ground-deep) 80%, transparent);
   }
   .box {
     display: flex;
@@ -351,12 +348,7 @@
     min-width: 0;
     min-height: 3.25rem;
     padding: var(--space-0) var(--space-3);
-    border: 1px solid var(--line-control);
-    border-radius: 2px;
-    background: var(--ground-deep);
-    color: var(--ink);
-    font: inherit;
-    font-size: 1.25rem;
+    font: var(--font-text);
   }
   /* The field nearly always has the focus, so its frame itself shows it. */
   input:focus-visible {
@@ -405,7 +397,7 @@
     padding: var(--space-2) var(--space-2) var(--space-1);
     background: var(--panel);
     color: var(--accent);
-    font: 700 var(--title-4) / 1.1 var(--display);
+    font: var(--font-group);
   }
   /* What the keys reach stands below the heading that stays. */
   .result {
@@ -420,7 +412,7 @@
     padding: var(--space-2) var(--space-2);
     clip-path: var(--chipped);
     color: var(--ink);
-    line-height: 1.25;
+    font: var(--font-name);
     text-decoration: none;
   }
   .result[aria-selected="true"] {
@@ -441,7 +433,7 @@
   small {
     display: block;
     color: var(--ink-soft);
-    font-size: 1rem;
+    font: var(--font-small);
   }
   p:empty {
     display: none;
@@ -460,7 +452,6 @@
     gap: var(--space-1);
   }
   nav li {
-    --tile-name: 1.3125rem;
     height: 5.5rem;
   }
   @media (max-width: 48rem) {
@@ -479,9 +470,6 @@
       margin-top: 0;
     }
 
-    nav li {
-      --tile-name: 1.1875rem;
-    }
     /* The keyboard covers the lower half. */
     .box {
       max-height: 100dvh;

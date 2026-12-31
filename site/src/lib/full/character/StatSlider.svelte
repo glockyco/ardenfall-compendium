@@ -61,8 +61,7 @@
   }
   .name {
     grid-area: name;
-    font-weight: 800;
-    line-height: 1.2;
+    font: var(--font-name);
   }
   .value {
     grid-area: value;
@@ -103,7 +102,7 @@
   .below {
     grid-column: 2 / -1;
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   @container (max-width: 34rem) {
     .stat {

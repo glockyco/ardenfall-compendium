@@ -221,16 +221,13 @@
   }
   .name {
     display: grid;
-    font-family: var(--display);
-    line-height: 1;
   }
   b {
-    font-size: 1.375rem;
+    font: var(--font-brand);
   }
   i {
     color: var(--accent);
-    font-size: 1.06rem;
-    font-style: normal;
+    font: var(--font-brand-second);
   }
   .brand:hover :is(b, i) {
     color: var(--beam);
@@ -246,18 +243,19 @@
     display: flex;
     align-items: center;
     height: 100%;
-    margin-right: var(--space-2);
-    font: 700 1.3125rem/1 var(--display);
+    margin-right: var(--space-0);
+    padding-inline: var(--space-1);
+    font: var(--font-tile);
   }
   .page:not(summary) + .page,
   details + .page,
   details {
-    margin-left: var(--space-3);
+    margin-left: var(--space-2);
   }
   .page::after {
     content: "";
     position: absolute;
-    inset: auto -0.375rem 0.75rem;
+    inset: auto 0 0.75rem;
     height: 0.375rem;
     background: var(--beam);
     clip-path: polygon(0 60%, 30% 25%, 72% 10%, 100% 35%, 66% 62%, 25% 100%);
@@ -267,6 +265,10 @@
   }
   .page:hover {
     color: var(--ink);
+  }
+  /* The word is as high as the header, so a ring around it would be cut off. */
+  .page:focus-visible {
+    outline-offset: -3px;
   }
   .page:is(:hover, [aria-current], .here)::after,
   [open] > .page::after {
@@ -342,12 +344,11 @@
     overflow: hidden auto;
     overscroll-behavior: contain;
     background: var(--ground-deep);
-    box-shadow: 0 2rem 3rem #000b;
+    box-shadow: 0 2rem 3rem color-mix(in srgb, var(--ground-deep) 73%, transparent);
   }
   .slats {
     display: flex;
     gap: var(--space-1);
-    --tile-name: 2.25rem;
   }
   .slats li {
     flex: 1;
@@ -360,9 +361,6 @@
     gap: var(--space-3);
   }
   /* The longest name fits into the width of its picture. */
-  .world .slats {
-    --tile-name: clamp(1.5rem, 2.1vw, 2.25rem);
-  }
   /* A strip of its landscape for each region, with the name before the darker side. */
   .regions {
     display: grid;
@@ -392,12 +390,17 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(90deg, var(--panel) 26%, rgb(51 21 26 / 62%) 62%, transparent);
+    background: linear-gradient(
+      90deg,
+      var(--panel) 26%,
+      color-mix(in srgb, var(--panel) 62%, transparent) 62%,
+      transparent
+    );
   }
   .regions b {
     position: relative;
     z-index: 2;
-    font: 700 1.1875rem / 1.05 var(--display);
+    font: var(--font-tile);
     text-shadow: 0 0 0.4rem var(--ground-deep);
   }
   .regions a:is(:hover, [aria-current]) b {
@@ -409,16 +412,12 @@
   .regions a:focus-visible {
     outline-offset: -4px;
   }
-  .character {
-    --tile-name: 1.75rem;
-  }
   .character li {
     height: clamp(16rem, 27vw, 22rem);
   }
   .items {
-    background: linear-gradient(#2c1733, var(--ground-deep));
+    background: linear-gradient(var(--paint-violet-shade), var(--ground-deep));
     --sun-size: 8.75rem;
-    --sun-name: 700 1.25rem / 1.1 var(--display);
   }
   .narrow {
     display: none;
@@ -426,12 +425,12 @@
   /* All pages and the search have to fit beside the name. The footer has the other sites too. */
   @media (max-width: 84rem) {
     .page {
-      font-size: 1.1875rem;
+      font: var(--font-tile);
     }
     .page:not(summary) + .page,
     details + .page,
     details {
-      margin-left: var(--space-2);
+      margin-left: var(--space-0);
     }
   }
   @media (max-width: 77rem) {
@@ -441,7 +440,7 @@
   }
   @media (max-width: 70rem) {
     .page {
-      font-size: 1.3125rem;
+      font: var(--font-tile);
     }
     nav > a.page,
     .group {
@@ -453,8 +452,6 @@
     .narrow .drawer {
       padding: var(--space-0) var(--space-2) var(--space-2);
       --sun-size: 4.5rem;
-      --sun-name: 800 1rem / 1.15 "Alegreya Sans", sans-serif;
-      --tile-name: 1.5rem;
     }
   }
   h2 {
@@ -462,13 +459,10 @@
     align-items: baseline;
     justify-content: space-between;
     padding: var(--space-3) var(--space-2) var(--space-1);
-    font-size: 1.75rem;
   }
   h2 a {
     padding-block: var(--space-2);
-    font:
-      700 1.1875rem/1.2 "Alegreya Sans",
-      sans-serif;
+    font: var(--font-text);
     color: var(--accent);
     text-decoration-line: underline;
   }
@@ -482,7 +476,6 @@
     grid-auto-rows: 7rem;
     gap: var(--space-0);
     margin-bottom: var(--space-0);
-    --tile-name: 1.25rem;
   }
   @media (max-width: 40rem) {
     /* Four names don't fit into one line. */
@@ -502,7 +495,6 @@
   /* With the regions below them, the pages of the world take no more room than one below the other. */
   .pairs {
     grid-template-columns: 1fr 1fr;
-    --tile-name: 1.3125rem;
   }
   /* Without a neighbour, a page takes the whole line. */
   .pairs > :global(:last-child:nth-child(odd)) {
@@ -520,9 +512,7 @@
       padding: 0 var(--space-2);
     }
     .narrow .regions b {
-      font:
-        800 1rem / 1.05 "Alegreya Sans",
-        sans-serif;
+      font: var(--font-label);
     }
   }
   .rest {

@@ -58,7 +58,7 @@
     background: var(--lit);
   }
   .name {
-    font: 700 var(--title-4) / 1.1 var(--display);
+    font: var(--font-group);
     text-wrap: balance;
   }
   .name a {
@@ -71,7 +71,6 @@
   p {
     margin-top: var(--space-0);
     color: var(--ink-soft);
-    font-size: var(--text-small);
-    line-height: 1.3;
+    font: var(--font-small);
   }
 </style>

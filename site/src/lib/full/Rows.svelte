@@ -5,16 +5,17 @@
   const { children }: { children: Snippet } = $props();
 </script>
 
-<ul>{@render children()}</ul>
+<div><ul>{@render children()}</ul></div>
 
 <style>
+  /* The rows have room above and below them, for the area of a chosen one. It would add to the space around the list. */
+  div {
+    display: flow-root;
+  }
   ul {
+    margin-block: calc(-1 * var(--space-0));
     display: grid;
     grid-template-columns: repeat(var(--columns, 1), minmax(0, 1fr));
     column-gap: var(--space-5);
-  }
-  /* A text above the list names all of it, so the first row stands no closer to it than to the next row. */
-  :global(p) + ul {
-    margin-top: var(--space-3);
   }
 </style>

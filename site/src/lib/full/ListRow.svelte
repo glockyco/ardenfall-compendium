@@ -141,11 +141,9 @@
     /* Two areas next to each other never touch. */
     margin-block: 1px;
     padding: var(--space-2) 0;
-    line-height: 1.3;
   }
   .name .link {
     min-height: 0;
-    font-weight: inherit;
     text-align: left;
   }
   .led {
@@ -215,7 +213,7 @@
   }
   .text > :global(p) {
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   /* The first line belongs to the name. Each fact after it stands apart, so that it can't pass for the next line of
      the one above. */
@@ -244,7 +242,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--space-3);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   .find > p:first-child {
     color: var(--ink-soft);
@@ -252,19 +250,15 @@
   .name {
     text-wrap: balance;
     color: var(--ink);
-    font:
-      800 var(--text) / 1.3 "Alegreya Sans",
-      "Alegreya Sans Fallback",
-      sans-serif;
+    font: var(--font-name);
   }
   small {
     color: var(--ink-soft);
-    font-size: 1em;
-    font-weight: 400;
+    font: var(--font-small);
   }
   .value {
     text-align: right;
-    font-weight: 800;
+    font: var(--font-name);
     white-space: nowrap;
   }
   /* A price stays in one line. Words about a chance may need two. */

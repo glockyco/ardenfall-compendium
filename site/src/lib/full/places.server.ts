@@ -679,7 +679,7 @@ function around({ address, type, centre: middle, places: within, ways }: PlaceDo
 /** The height in pixels that the text beside the map may have, so that both fit into the window of a laptop. */
 const BESIDE = 700;
 /** The height of a card beside the map. */
-const CARD = 106;
+const CARD = 260;
 /** About how high the sentence and a list are in the column beside the map. */
 const heightOf = (sentence: string) => 34 * Math.ceil(sentence.length / 36);
 const heightOfList = ({ rows }: List) =>
@@ -850,7 +850,9 @@ export function contentOf(place: PlaceDocument): {
     ...islands,
   ];
   /** The first groups stand beside the map as far as there is room, so that a small place needs no second look. */
-  const tooTall = groups.findIndex(({ cards }) => (room -= 52 + CARD * cards.length) < 0);
+  const tooTall = groups.findIndex(
+    ({ cards }) => (room -= 52 + CARD * Math.ceil(cards.length / 3)) < 0,
+  );
   const hasRoom = !isTown && place.type !== "Region" && fits < 0;
   const besides = !hasRoom ? 0 : tooTall < 0 ? groups.length : tooTall;
   return {

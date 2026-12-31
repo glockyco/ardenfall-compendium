@@ -32,6 +32,6 @@
   figcaption {
     margin-top: var(--space-1);
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
 </style>

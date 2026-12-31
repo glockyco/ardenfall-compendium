@@ -118,7 +118,7 @@
     height: 100%;
     object-fit: contain;
     object-position: 50% 100%;
-    filter: drop-shadow(0 0.5rem 0.6rem rgb(24 7 10 / 55%));
+    filter: drop-shadow(0 0.5rem 0.6rem color-mix(in srgb, var(--ground-deep) 55%, transparent));
   }
   .rewards {
     margin-top: var(--space-2);

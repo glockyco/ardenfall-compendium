@@ -48,8 +48,6 @@
   }
   h3 {
     margin-top: var(--space-2);
-    font-size: var(--title-4);
-    line-height: 1.15;
   }
   .rest {
     margin-top: var(--space-1);
@@ -61,13 +59,12 @@
     justify-content: flex-end;
     align-items: baseline;
     gap: var(--space-2);
-    line-height: 1.5;
   }
   dd {
     flex: none;
     margin: 0;
     color: var(--tone-creature);
-    font-weight: 800;
+    font: var(--font-name);
     white-space: nowrap;
   }
   dd.good {
@@ -79,8 +76,7 @@
   p,
   dt {
     color: var(--ink-soft);
-    font-size: var(--text-small);
-    line-height: 1.35;
+    font: var(--font-small);
   }
   @media (max-width: 40rem) {
     ul {

@@ -19,7 +19,11 @@
 <style>
   ul {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Three to a line, and two where the longest name would not fit into a third. */
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(max(8.5rem, (100% - 2 * var(--space-2)) / 3.001), 1fr)
+    );
     gap: var(--space-2);
   }
   li {
@@ -49,7 +53,11 @@
     content: "";
     position: absolute;
     inset: 45% 0 0;
-    background: linear-gradient(to top, rgb(24 7 10 / 88%) 22%, rgb(24 7 10 / 0%));
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--ground-deep) 88%, transparent) 22%,
+      transparent
+    );
   }
   strong {
     position: absolute;
@@ -57,9 +65,14 @@
     bottom: var(--space-2);
     left: 0;
     z-index: 1;
-    font: 700 min(1.375rem, 13.4cqi) / 1.1 var(--display);
+    font: var(--font-tile);
     text-align: center;
     white-space: nowrap;
+  }
+  @media (min-width: 70rem) {
+    strong {
+      font: var(--font-group);
+    }
   }
   a:hover strong {
     color: var(--beam);

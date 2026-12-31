@@ -21,6 +21,7 @@
   span {
     position: relative;
     display: block;
+    container-type: inline-size;
     flex: none;
     width: var(--medallion, 6rem);
     aspect-ratio: 1;
@@ -46,7 +47,7 @@
     display: grid;
     place-items: center;
     color: var(--ink-soft);
-    font: 700 calc(var(--medallion, 6rem) * 0.42) / 1 var(--display);
+    font: var(--font-seal);
   }
   img {
     position: absolute;

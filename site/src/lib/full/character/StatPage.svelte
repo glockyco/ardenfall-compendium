@@ -246,9 +246,9 @@
   {#if changes.length > 0}
     <Part id="changes" title={changed}>
       {#each together([next, starts]) as line (line)}
-        <p class="next"><Pieces pieces={linked(line, gearIn(data))} /></p>
+        <p><Pieces pieces={linked(line, gearIn(data))} /></p>
       {/each}
-      <p class="rise"><Pieces pieces={[{ text: data.rises.join(" ") }]} /></p>
+      <p><Pieces pieces={[{ text: data.rises.join(" ") }]} /></p>
       <Table
         title={stat.name}
         columns={changes.map(({ name, href }) => ({ label: name, href }))}
@@ -335,7 +335,7 @@
   {/if}
   {#if !hasMain}
     {@render bonuses()}
-    <Part id="points" title="Skill points"><p class="rise">{data.rises.join(" ")}</p></Part>
+    <Part id="points" title="Skill points"><p>{data.rises.join(" ")}</p></Part>
   {/if}
   {#if checks.length > 0}
     <Part id="checks" title="{stat.name} checks">
@@ -366,18 +366,9 @@
 </Page>
 
 <style>
-  .next {
-    margin-bottom: var(--space-1);
-    font-weight: 800;
-  }
-  .rise {
-    max-width: 42rem;
-    margin-bottom: var(--space-3);
-    color: var(--ink-soft);
-  }
   .note {
     margin-top: var(--space-2);
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
 </style>
