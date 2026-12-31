@@ -17,6 +17,7 @@ export const someOf = (names: readonly string[]) =>
   names.length <= 4 ? and(names) : `${names.slice(0, 3).join(", ")} and ${names.length - 3} more`;
 
 export const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+export const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 export const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** Where something is, in two parts for a link that begins with the name: `in ` and `Westford`. */

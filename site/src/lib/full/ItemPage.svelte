@@ -7,6 +7,7 @@
   import {
     costOfLack,
     lackOf,
+    ownSkill,
     shareFor,
     statAt,
     statsOf,
@@ -79,7 +80,8 @@
     const { facts } = item.about[index]!;
     const scale = scalesOf([item.about[index]!]).find((one) => one.minimum > 1 && lackOf(one));
     if (!scale) return {};
-    if (label === NEEDS || label === facts.skill?.name) return { isLack: true };
+    if (label === NEEDS || label === facts.skill?.name)
+      return { isLack: true, note: ownSkill(scale) };
     const now = about.versions[index]?.numbers.find((one) => one.label === label)?.value;
     const then = skilled.versions[index]?.numbers.find((one) => one.label === label)?.value;
     const isWeak = scale.curve === "enchantment" || lackingIn([item.about[index]!]).length > 0;

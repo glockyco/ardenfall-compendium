@@ -1,6 +1,6 @@
 <script lang="ts">
   import { reached } from "./character/steps.ts";
-  import { lackOf, shareFor } from "./character/learned.svelte.ts";
+  import { lackOf, ownSkill, shareFor } from "./character/learned.svelte.ts";
   import type { Rival, Rivals } from "./compare.server.ts";
   import More from "./More.svelte";
   import { strengthFor } from "./shots.ts";
@@ -57,7 +57,7 @@
               : null,
         })),
         ...(hasSpeed ? [speed ?? ""] : []),
-        { text: neededOf(rival), isLack },
+        { text: neededOf(rival), isLack, note: isLack ? ownSkill(first!.scale!) : null },
         { text: way, note: more },
       ],
     };

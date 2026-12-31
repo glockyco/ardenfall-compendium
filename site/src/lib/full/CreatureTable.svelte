@@ -15,16 +15,19 @@
     health: ({ health }, isDown) => (isDown ? health.to : health.from),
     damage: ({ damage }) => damage,
   };
-  const orders: readonly [code: string, title: string][] = [
-    ["level", "Level, lowest first"],
-    ["-level", "Level, highest first"],
-    ["health", "Health, lowest first"],
-    ["-health", "Health, highest first"],
-    ["damage", "Damage per hit, lowest first"],
-    ["-damage", "Damage per hit, highest first"],
-    ["name", "Name, A to Z"],
-    ["-name", "Name, Z to A"],
-  ];
+  const orders = (
+    [
+      ["level", "Level, lowest first"],
+      ["-level", "Level, highest first"],
+      ["health", "Health, lowest first"],
+      ["-health", "Health, highest first"],
+      ["damage", "Damage per hit, lowest first"],
+      ["-damage", "Damage per hit, highest first"],
+      ["name", "Name, A to Z"],
+      ["-name", "Name, Z to A"],
+    ] as const
+  ).map(([code, label]) => ({ code, label }));
+  const labels = { level: "Level", health: "Health", damage: PER_HIT };
   let order = $state("level");
   let isReady = $state(false);
   onMount(() => (isReady = true));
@@ -57,40 +60,17 @@
   });
 </script>
 
-<label class:for-scripts={!isReady}>
-  <span>Sort by</span>
-  <select bind:value={order}>
-    {#each orders as [code, title] (code)}<option value={code}>{title}</option>{/each}
-  </select>
-</label>
 <Table
   title="Name"
   label="Creatures"
   sort={sortingBy("name")}
+  lead={by === "name" ? "Level" : labels[by]}
+  orders={{ options: orders, value: order, onOrder: (code) => (order = code), isReady }}
   columns={[
-    { label: "Level", sort: sortingBy("level") },
-    { label: "Health", sort: sortingBy("health") },
-    { label: PER_HIT, sort: sortingBy("damage") },
+    { label: labels.level, sort: sortingBy("level") },
+    { label: labels.health, sort: sortingBy("health") },
+    { label: labels.damage, sort: sortingBy("damage") },
     { label: "Weakness", isText: true, isNamed: true },
   ]}
   groups={[{ id: "creatures", rows: sorted.map(rowOf) }]}
 />
-
-<style>
-  /* The head of the table sorts where a page has room for one. */
-  label {
-    display: none;
-  }
-  @media (max-width: 62rem) {
-    label {
-      display: grid;
-      gap: var(--space-0);
-      max-width: 24rem;
-      margin-bottom: var(--space-2);
-    }
-  }
-  span {
-    color: var(--ink-soft);
-    font: var(--font-small);
-  }
-</style>

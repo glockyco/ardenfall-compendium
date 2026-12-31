@@ -182,16 +182,20 @@ export interface CreatureRow {
   level: { text: string; from: number; to: number };
   health: { text: string; from: number; to: number };
   damage: number;
-  /** Such as `Shock +25%`, or nothing. */
+  /** Such as `Shock +25%` or `None`. */
   weakness: string;
   /** Such as `with a shot`. */
   how: string;
+}
+function weaknessOf(creature: CreatureDocument): string {
+  const said = (some: CreatureDocument["forms"][number]["resistances"]) => [...new Set(some.filter(({ share }) => share < 0).map(({ against, share }) => `${against} +${percent(share)}`))].join(", "); // prettier-ignore
+  const some = said(formsOf(creature).flatMap(({ resistances }) => resistances));
+  return said(resistancesOf(creature)) || (some ? `${some} in some forms` : "None");
 }
 export function creatureRow(creature: CreatureDocument): CreatureRow {
   const forms = formsOf(creature);
   const { damage, hows } = hardestOf(forms.flatMap(({ attacks }) => attacks.filter((attack) => !isWaking(attack)))); // prettier-ignore
   const health = forms.map((form) => form.health);
-  const weak = resistancesOf(creature).filter(({ share }) => share < 0);
   return {
     address: creature.address,
     name: creature.name,
@@ -200,7 +204,7 @@ export function creatureRow(creature: CreatureDocument): CreatureRow {
     health: { text: healthText(creature), from: least(health), to: most(health) },
     damage: Math.round(damage),
     how: damage > 0 ? and(hows) : "",
-    weakness: weak.map(({ against, share }) => `${against} +${percent(share)}`).join(", "),
+    weakness: weaknessOf(creature),
   };
 }
 const SHOCK = "Shock";

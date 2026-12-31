@@ -1,17 +1,23 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Filters from "./Filters.svelte";
-  import { lackOf, shareFor, statsOf } from "./character/learned.svelte.ts";
+  import { lackOf, ownSkill, shareFor, statsOf } from "./character/learned.svelte.ts";
   import { askedFor, paidFor, tradeStats } from "./character/selling.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import { type Counted, countedFor, filtered, type Listing, queryOf, scalesIn, sorted } from "./listing.ts"; // prettier-ignore
-  import { linked } from "./links.ts";
+  import { linked, type Named } from "./links.ts";
   import ListCount from "./ListCount.svelte";
   import Table from "./Table.svelte";
   import type { Sorting, TableRow } from "./table.ts";
   import { NO_WAY } from "./words.ts";
 
-  const { listing, label }: { listing: Listing; label: string } = $props();
+  interface Props {
+    listing: Listing;
+    label: string;
+    /** The page that says more about all of them. */
+    more?: Named | undefined;
+  }
+  const { listing, label, more }: Props = $props();
   const { columns, filters, rows } = $derived(listing);
 
   let typed = $state("");
@@ -42,8 +48,29 @@
     ...columns,
     { id: "source", label: "Where to get it" },
   ]);
-  /** A reader who sorts by a number wants to see it. */
-  const main = $derived(/^(?:name|source)$/.test(sort.by) ? listing.main : sort.by);
+  /** The number that a phone shows: the one that the reader sorts by, and else the one that players compare first. */
+  const main = $derived(
+    columns.find(({ id, isText }) => id === sort.by && !isText) ??
+      columns.find(({ id }) => id === listing.main),
+  );
+  const orders = $derived(
+    heads.flatMap(({ id, label: name }) =>
+      id === "source"
+        ? [
+            { code: id, label: "Easiest to find first" },
+            { code: `-${id}`, label: "Rarest first" },
+          ]
+        : id === "name"
+          ? [
+              { code: id, label: `${name}, A to Z` },
+              { code: `-${id}`, label: `${name}, Z to A` },
+            ]
+          : [
+              { code: `-${id}`, label: `${name}, highest first` },
+              { code: id, label: `${name}, lowest first` },
+            ],
+    ),
+  );
   /** What the numbers in view follow. A list of one kind of weapon needs only one skill. */
   const stats = $derived.by(() => {
     const items = new Set(shown.map(({ item }) => item));
@@ -102,8 +129,9 @@
     cells: [
       ...cells.map(({ text, names: called = [], asks, note: then }, at) => ({
         text: text ? linked(text, called) : listing.columns[at]!.isPartial ? "" : "None",
-        note: then,
-        isLack: asks !== undefined && lackOf(asks) !== null,
+        ...(asks !== undefined && lackOf(asks) !== null
+          ? { note: ownSkill(asks), isLack: true }
+          : { note: then }),
       })),
       {
         text: source ?? `${NO_WAY}.`,
@@ -129,7 +157,7 @@
       aria-expanded={unfolded}
       onclick={() => (unfolded = !unfolded)}
     >
-      Filter and sort{active > 0 ? ` (${active})` : ""}
+      Filters{active > 0 ? ` (${active})` : ""}
     </button>
     {#each filters as { id, label: name, options } (id)}
       <label>
@@ -140,27 +168,6 @@
         </select>
       </label>
     {/each}
-    <label class="order">
-      <span>Sort by</span>
-      <select
-        bind:value={
-          () => code, (value) => (sort = { by: value.replace(/^-/, ""), down: value[0] === "-" })
-        }
-      >
-        {#each heads as { id, label: name } (id)}
-          {#if id === "source"}
-            <option value={id}>Easiest to find first</option>
-            <option value="-{id}">Rarest first</option>
-          {:else if id !== "name"}
-            <option value="-{id}">{name}, highest first</option>
-            <option value={id}>{name}, lowest first</option>
-          {:else}
-            <option value={id}>{name}, A to Z</option>
-            <option value="-{id}">{name}, Z to A</option>
-          {/if}
-        {/each}
-      </select>
-    </label>
   </Filters>
 {/if}
 
@@ -172,6 +179,7 @@
   isReady={ready}
 >
   {#if changed}<button type="button" class="link" onclick={clear}>Clear filters</button>{/if}
+  {#if more}<a href={more.href}>{more.name}</a>{/if}
 </ListCount>
 
 {#if stats.length > 0}<YourCharacter {stats} />{/if}
@@ -181,12 +189,17 @@
       title="Name"
       {label}
       sort={sortingBy("name")}
+      lead={main?.label ?? null}
+      orders={{
+        options: orders,
+        value: code,
+        onOrder: (value) => (sort = { by: value.replace(/^-/, ""), down: value[0] === "-" }),
+        isReady: ready,
+      }}
       columns={[
         ...columns.map(({ id, label: name, isText }) => ({
           label: name,
           isText,
-          // Beside the number that a player compares, a phone has room for the price.
-          isExtra: id !== main && id !== "buys",
           sort: sortingBy(id),
         })),
         { label: "Where to get it", isText: true, sort: sortingBy("source") },
@@ -202,11 +215,6 @@
   }
   .rows {
     margin-top: var(--space-2);
-  }
-  @media (min-width: 62.001rem) {
-    .order {
-      display: none;
-    }
   }
   @media (max-width: 62rem) {
     /* The fields that it opens stand below it. */

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { linesOf } from "#lib/lines.ts";
   import Icon from "./Icon.svelte";
   import type { WornSet } from "./opinion.server.ts";
   import Points from "./Points.svelte";
@@ -7,18 +8,18 @@
   const { sets }: { sets: readonly WornSet[] } = $props();
 </script>
 
-<ul>
+<ul style:--across={linesOf(sets.length, 3).across}>
   {#each sets as { name, pieces, changes, means } (name)}
     <li>
+      <h3>{name}</h3>
+      <div>
+        {#each changes as change (change.who)}<Points {...change} />{/each}
+        {#if means}<p class="means">{means}</p>{/if}
+      </div>
       <div class="pieces">
         {#each pieces as { name: piece, href, look } (href)}
           <a {href} class="piece"><Icon {look} size={52} /><span>{piece}</span></a>
         {/each}
-      </div>
-      <div>
-        <h3>{name}</h3>
-        {#each changes as change (change.who)}<Points {...change} />{/each}
-        {#if means}<p class="means">{means}</p>{/if}
       </div>
     </li>
   {/each}
@@ -27,7 +28,7 @@
 <style>
   ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+    grid-template-columns: repeat(var(--across), minmax(0, 1fr));
     gap: var(--space-5) var(--space-6);
     margin-top: var(--space-4);
   }
@@ -59,8 +60,10 @@
       width: 5.5rem;
     }
   }
-  h3 {
-    margin-bottom: var(--space-1);
+  @media (max-width: 40rem) {
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .means {
     margin-top: var(--space-1);

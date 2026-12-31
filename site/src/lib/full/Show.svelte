@@ -40,7 +40,7 @@
     aria-pressed={id === tie.chosen}
     onclick={() => tie.show(id)}
   >
-    {#if pin}{pin}{@render sign()}{:else}{@render sign()}Map{/if}
+    {#if pin}{pin}{@render sign()}{:else}{@render sign()}<span>Map</span>{/if}
   </button>
 {/if}
 
