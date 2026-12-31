@@ -120,7 +120,12 @@
       : null,
   );
   /** A reader compares the numbers with those of the game and takes ours for wrong when nothing explains them. */
-  const inventory = $derived(inInventory(item.about.map(({ facts }) => facts)));
+  const inventory = $derived(
+    inInventory(
+      item.about.map(({ facts }) => facts),
+      (stat) => statAt(stat).name,
+    ),
+  );
   const steps = $derived.by(() => {
     if (skill === undefined) return undefined;
     const others = [statAt(skill).start, valueOf(skill), ...fullStep(full, character.most.skill)];

@@ -1309,6 +1309,8 @@ export interface GuideLink {
   readonly spell: SpellLink | null;
   readonly quest: QuestLink | null;
   readonly achievement: AchievementLink | null;
+  /** The group whose opinion of a player the text tells of. A village can have the name of one. */
+  readonly faction: FactionLink | null;
   /** The version of the item that the text names, by its label, such as `Supreme`. */
   readonly version: string | null;
 }
@@ -1387,6 +1389,10 @@ export interface QuestGuide {
   readonly problems: readonly GuidePart[];
 }
 
+export interface FactionLink {
+  readonly name: string;
+  readonly address: string;
+}
 export interface AchievementLink {
   readonly name: string;
   readonly address: string;

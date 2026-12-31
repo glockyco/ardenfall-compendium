@@ -575,6 +575,7 @@
           "spell": null,
           "quest": null,
           "achievement": null,
+          "faction": null,
           "version": null
         }
       ]
