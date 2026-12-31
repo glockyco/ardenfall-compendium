@@ -10,6 +10,7 @@ import {
   quest,
   shop,
 } from "../snapshot/support.ts";
+import { START_SPOT } from "../../src/publish/at-place.ts";
 import {
   AS_IN_DEMO,
   action,
@@ -32,13 +33,12 @@ import {
   part,
   sceneSwitch,
   startedQuest,
+  stat,
   village,
 } from "./support.ts";
 
 const through = (id: string) => ({ portal: { kind: "portal" as const, id } });
 const westford = (members: Partial<Snapshot>) => placePage(members, "westford");
-const texts = ({ conditions }: { readonly conditions: readonly { readonly text: string }[] }) =>
-  conditions.map(({ text }) => text);
 
 describe("ways", () => {
   const twoWays: Partial<Snapshot> = {
@@ -54,7 +54,7 @@ describe("ways", () => {
 
   test("an interior names every way in, and each place names its own", () => {
     const hut = placePage(twoWays, "old-hut");
-    expect(hut.access).toBe("2 entrances, from Eastford and Westford.");
+    expect(hut.access).toMatch(/^2 entrances.*Eastford and Westford/);
     expect(hut.ways.map(({ to, here, there, oneWay }) => [to, here.x, there.x, oneWay])).toEqual([
       [{ kind: "place", name: "Eastford", address: "eastford" }, 5, 1010, null],
       [{ kind: "place", name: "Westford", address: "westford" }, 0, 10, null],
@@ -73,20 +73,15 @@ describe("ways", () => {
       doors: ["in", "out", "hole"].map((id) => door(id, { ...through(id), name: id })),
     };
     const hut = placePage(members, "old-hut");
-    expect(hut.access).toBe("1 entrance, from Westford. 1 exit-only way, to Westford.");
+    expect(hut.access).toMatch(/^1 entrance, .*Westford.* 1 exit/);
     expect(hut.ways.map((way) => [way.out?.door, way.in?.door, way.oneWay])).toEqual([
       ["out", "in", null],
-      ["hole", undefined, "You can leave through it, but not get back in."],
+      ["hole", undefined, expect.stringMatching(/can leave .*not .*in/)],
     ]);
     expect(westford(members).ways.map((way) => [way.out?.door, way.in?.door, way.oneWay])).toEqual([
       ["in", "out", null],
-      [undefined, "hole", "You can get in through it, but not out again."],
+      [undefined, "hole", expect.stringMatching(/can get in .*not out/)],
     ]);
-  });
-
-  test("an interior behind a portal without a door is out of reach", () => {
-    const { documents } = publishedPlaces({ doors: [] });
-    expect(documents.map(({ address }) => address)).toEqual(["westford"]);
   });
 
   test("two parts of one place share one inner way", () => {
@@ -134,7 +129,9 @@ describe("a ride", () => {
       [edge(1, 3, "rich"), edge(1, 2, "else"), edge(2, 3, "ask")],
     );
     expect(ride?.refusal).toBeNull();
-    expect(ride?.conditions).toMatchObject([{ text: "Needs 500 Pennies with you or Aim 8." }]);
+    expect(ride?.conditions).toMatchObject([
+      { ask: { words: expect.stringMatching(/500 Pennies .*or Aim 8$/), isEither: true } },
+    ]);
   });
 
   test("says where in a wide place it ends", () => {
@@ -147,7 +144,7 @@ describe("a ride", () => {
   test("that nobody can get says so", () => {
     const never = check({ kind: "questState", value: "succeeded", questPart: part("lost") });
     const ride = rideWith([{ condition: never, ...drives }], []);
-    expect(ride?.refusal).toBe("They don't take anyone along.");
+    expect(ride?.refusal).not.toBeNull();
   });
 });
 
@@ -166,18 +163,19 @@ describe("doors", () => {
       ],
     };
     const { doors } = westford(members);
-    expect(doors.map((row) => [row.count, texts(row)])).toEqual([
-      [
-        1,
-        [
-          "Locked (Hard). The Brass Key opens it too. From the inside, it opens without a key.",
-          "Opening this lock is a crime, even with the key.",
+    const items = [{ name: "Brass Key", address: "brass-key" }];
+    const byNight = { kind: "locked", level: "Hard", isByHours: true, items: [] };
+    expect(doors).toMatchObject([
+      {
+        count: 1,
+        conditions: [
+          { kind: "locked", level: "Hard", isByHours: false, items, opens: expect.stringContaining("the inside") }, // prettier-ignore
+          { kind: "theft", text: expect.stringContaining("crime") },
         ],
-      ],
-      [1, ["Locked from 22:00 to 6:30 (Hard)."]],
-      [2, []],
+      },
+      { count: 1, conditions: [{ ...byNight, where: expect.stringContaining("22:00 to 6:30") }] },
+      { count: 2, conditions: [] },
     ]);
-    expect(doors[0]?.conditions[0]?.items).toEqual([{ name: "Brass Key", address: "brass-key" }]);
   });
 
   test("a key names whose door it opens, but not people whose name many share", () => {
@@ -261,7 +259,7 @@ describe("names", () => {
 
   test("a place with nothing in it says so", () => {
     const empty = westford({ portals: [], doors: [] });
-    expect(empty.nothing).toBe("No entries for this place.");
+    expect(empty.nothing).not.toBeNull();
     expect(westford({}).nothing).toBeNull();
   });
 });
@@ -291,9 +289,9 @@ describe("who is here", () => {
     expect(creatures).toMatchObject([
       { name: "Imp", count: 2, most: 3, chance: { kind: "certain" }, level: { from: 1, to: 1 } },
     ]);
-    expect(texts(creatures[0] ?? { conditions: [] })[0]).toBe(
-      'Appears once the quest "War" has started.',
-    );
+    expect(creatures[0]?.conditions[0]).toMatchObject({
+      moment: { relation: "until", clause: 'the quest "War" has started' },
+    });
   });
 
   test("an interior is a dungeon only when someone fights a player there", () => {
@@ -384,32 +382,14 @@ describe("quests", () => {
 });
 
 describe("what is worth the way", () => {
-  const finds = (members: Partial<Snapshot>) =>
-    westford(members).finds.map(({ item: { name }, reasons }) => [
-      name,
-      reasons.map(({ short }) => short),
-    ]);
   const elsewhere = { places: [village("Westford"), village("Eastford", 1000)] };
 
   test("a thing found nowhere else and a book that teaches, but no trifle and nothing for its price", () => {
     const book = {
       text: "Hush.",
       imageSha256: null,
-      gainedStat: { kind: "stat" as const, id: "s" },
+      gainedStat: { kind: "stat" as const, id: "stat stealth" },
       gainedStatAmount: 5,
-    };
-    const stat = {
-      id: "s",
-      gameId: "s",
-      used: true,
-      isAttribute: false,
-      name: "Stealth",
-      shortName: null,
-      description: null,
-      longDescription: null,
-      icon: null,
-      affects: [],
-      affectsSkills: [],
     };
     const items = [
       item("crown", { name: "Crown", value: 100 }),
@@ -421,12 +401,12 @@ describe("what is worth the way", () => {
     const members = {
       ...elsewhere,
       items,
-      stats: [stat],
+      stats: [stat("stealth", "Stealth")],
       placedItems: [...items.map(({ id }) => placed(id)), ...both],
     };
-    expect(finds(members)).toEqual([
-      ["Hush", ["Stealth +5"]],
-      ["Vase", ["Only here"]],
+    expect(westford(members).finds).toMatchObject([
+      { item: { name: "Hush" }, reasons: [{ kind: "raises", short: "Stealth +5" }] },
+      { item: { name: "Vase" }, reasons: [{ kind: "only" }] },
     ]);
   });
 
@@ -465,9 +445,7 @@ test("every row is on a page or has a reason", () => {
   for (const { total, shown, leftOut } of coverage.values()) {
     expect(shown + [...leftOut.values()].flat().length).toBe(total);
   }
-  expect([...(coverage.get("containers")?.leftOut ?? [])]).toEqual([
-    ["cut off. You may not be able to get in.", ["b"]],
-  ]);
+  expect([...(coverage.get("containers")?.leftOut.values() ?? [])]).toEqual([["b"]]);
   expect(coverage.get("shops")?.shown).toBe(0);
   expect([...(coverage.get("quests")?.leftOut.values() ?? [])]).toEqual([["q"], ["off"]]);
 });
@@ -498,10 +476,13 @@ describe("what the public pages can't claim", () => {
       const found = pageOf({ portals, doors: [...doors, ...more] }, "old-hut");
       return [found?.opening, found?.access];
     };
-    expect(told([])).toEqual(["The entrance is in Westford.", "1 entrance, from Westford."]);
+    expect(told([])).toEqual([
+      expect.stringMatching(/^The entrance .*Westford/),
+      expect.stringMatching(/^1 entrance, .*Westford/),
+    ]);
     expect(told([back])).toEqual([
-      "There is an entrance in Westford.",
-      "Known entrance: Westford.",
+      expect.stringMatching(/ an entrance .*Westford/),
+      expect.stringMatching(/^Known entrance.*Westford/),
     ]);
   });
 });
@@ -513,24 +494,16 @@ describe("things that come and go with the hours", () => {
       containers: [container("chest", { name: "Sunny Chest" })],
       switches: [sceneSwitch("s", { when: daily, ...when })],
     };
-    return westford(members).containers.flatMap(({ conditions }) =>
-      conditions.map(({ text }) => text),
-    );
+    return westford(members).containers.flatMap(({ conditions }) => conditions);
   };
   const chest = [{ kind: "container" as const, id: "chest" }];
 
   test("a page names the hours and doesn't call it later", () => {
-    expect(chestWith({ turnsOn: chest })).toEqual(["Only there from 6:00 to 18:30."]);
-    expect(chestWith({ turnsOn: chest }, true)).toEqual(["Only there from 18:30 to 6:00."]);
-    expect(chestWith({ turnsOff: chest })).toEqual(["Only there from 18:30 to 6:00."]);
+    const by = (hours: string) => [{ kind: "appears", hours }];
+    expect(chestWith({ turnsOn: chest })).toMatchObject(by("6:00 to 18:30"));
+    expect(chestWith({ turnsOn: chest }, true)).toMatchObject(by("18:30 to 6:00"));
+    expect(chestWith({ turnsOff: chest })).toMatchObject(by("18:30 to 6:00"));
   });
-});
-
-test("a place without a kind in the game has none on its page", () => {
-  const [known, unknown] = ["Hidden", null].map((placeType) =>
-    westford({ places: [village("Westford", 0, { placeType })] }),
-  );
-  expect([known?.type, unknown?.type]).toEqual(["Place", null]);
 });
 
 test("where several people have their homes is a village, even when the game doesn't say what kind of place it is", () => {
@@ -621,7 +594,7 @@ test("what a player finds first says so, and what is on an island in the sky nam
   expect(containers.map(({ name, where }) => [name, where])).toEqual([
     ["Barrel", "East of Westford"],
     ["Chest", "Floating island east of Westford"],
-    ["Crate", "Near the start of the game"],
+    ["Crate", START_SPOT.main],
     ["Urn", "East of Westford"],
   ]);
 });

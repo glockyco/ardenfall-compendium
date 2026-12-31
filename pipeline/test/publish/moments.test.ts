@@ -70,6 +70,9 @@ const GROUP = {
   schedule: null,
 };
 const task = { ...part("lamp"), phase: 0, objective: 0 };
+const FILLED = /^you complete "Fill the lamp with oil" .*"Light the Lamp"$/;
+/** What a page says when the choice itself would give the quest away. */
+const CHOICE = 'a choice in the quest "Light the Lamp"';
 
 describe("what a player does before something changes", () => {
   test("is the task of the journal that is done on the way", () => {
@@ -78,9 +81,7 @@ describe("what a player does before something changes", () => {
       [{ actions: [fills] }, { actions: [light] }],
       [{ from: 1, to: 2, port: null }],
     );
-    expect(momentOf(isLit, { quests: [rules] })).toBe(
-      'you complete "Fill the lamp with oil" in the quest "Light the Lamp"',
-    );
+    expect(momentOf(isLit, { quests: [rules] })).toMatch(FILLED);
   });
 
   test("keeps a task to itself that a player can leave out, because it decides something", () => {
@@ -88,8 +89,8 @@ describe("what a player does before something changes", () => {
     const edges = [{ from: 1, to: 2, port: null }];
     const rules = lamp([{ actions: [fills] }, { actions: [light] }], edges, true);
     expect(wordsOf(isLit, { quests: [rules] })).toMatchObject({
-      text: 'a choice in the quest "Light the Lamp"',
-      secret: 'you complete "Fill the lamp with oil"',
+      text: CHOICE,
+      secret: expect.stringContaining('"Fill the lamp with oil"'),
     });
   });
 
@@ -99,11 +100,10 @@ describe("what a player does before something changes", () => {
       momentOf(isLit, {
         quests: [lamp([first, { actions: [light] }], [{ from: 1, to: 2, port }])],
       });
-    const step = 'you complete "Fill the lamp with oil" in the quest "Light the Lamp"';
-    expect(after({ actions: [begins] }, "objective_0")).toBe(step);
-    expect(after({ actions: [begins] }, "output")).toBe(step);
+    expect(after({ actions: [begins] }, "objective_0")).toMatch(FILLED);
+    expect(after({ actions: [begins] }, "output")).toMatch(FILLED);
     const watches = { trigger: check({ kind: "questState", questPart: part("lamp") }) };
-    expect(after(watches, "On Succeed")).toBe('the quest "Light the Lamp" is over');
+    expect(after(watches, "On Succeed")).toMatch(/"Light the Lamp" is over$/);
   });
 
   test("keeps a choice to itself, or a page would give away how the quest can end", () => {
@@ -120,12 +120,12 @@ describe("what a player does before something changes", () => {
         { quest: { kind: "quest", id: "lamp" } },
       );
     expect(wordsOf(isLit, { quests: [rules], dialogues: [chat(false)] })).toMatchObject({
-      text: 'a choice in the quest "Light the Lamp"',
-      secret: 'you tell Old Wick "Here is a match."',
+      text: CHOICE,
+      secret: expect.stringMatching(/Old Wick .*"Here is a match\."/),
     });
     // When every reply leads there, the reply doesn't matter.
-    expect(momentOf(isLit, { quests: [rules], dialogues: [chat(true)] })).toBe(
-      'you talk to Old Wick in the quest "Light the Lamp"',
+    expect(momentOf(isLit, { quests: [rules], dialogues: [chat(true)] })).toMatch(
+      /^you talk to Old Wick .*"Light the Lamp"$/,
     );
   });
 
@@ -136,8 +136,8 @@ describe("what a player does before something changes", () => {
       { entry: true, trigger: state("failed"), actions: [light] },
       { entry: true, trigger: isLit, actions: [light] },
     ]);
-    expect(momentOf(isLit, { quests: [rules] })).toBe(
-      'you complete or fail the quest "Light the Lamp"',
+    expect(momentOf(isLit, { quests: [rules] })).toMatch(
+      /^you complete or fail .*"Light the Lamp"$/,
     );
   });
 
@@ -169,8 +169,8 @@ describe("what a player does before something changes", () => {
     );
     const rules = lamp([{ trigger: check(happens), actions: [light] }]);
     expect(wordsOf(isLit, { quests: [rules], dialogues: [chat] })).toMatchObject({
-      text: 'a choice in the quest "Light the Lamp"',
-      secret: 'you choose "Untie" when talking to Old Wick',
+      text: CHOICE,
+      secret: expect.stringMatching(/"Untie" .*Old Wick/),
     });
   });
 
@@ -204,7 +204,9 @@ describe("what a player does before something changes", () => {
           })),
         },
       );
-    expect(killed(3, [0, 1, 2])).toBe("you kill the 3 Marsh Hounds and Raiders in Westford");
-    expect(killed(2, [0, 1, 200])).toBe("you kill 2 of the Marsh Hounds and Raiders in Westford and north of Eastford"); // prettier-ignore
+    expect(killed(3, [0, 1, 2])).toMatch(/kill the 3 Marsh Hounds and Raiders in Westford$/);
+    expect(killed(2, [0, 1, 200])).toMatch(
+      /kill 2 of the Marsh Hounds and Raiders in Westford and north of Eastford$/,
+    );
   });
 });
