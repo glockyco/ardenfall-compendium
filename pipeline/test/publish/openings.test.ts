@@ -53,6 +53,7 @@ describe("the first sentence of a person", () => {
     const repair = { kind: "repair" as const, from: null };
     expect(says({ wares: ["Jewelry"], services: [repair] })).toMatch(/^Ann repairs .* in Westford and sells jewelry\.$/); // prettier-ignore
     expect(says({ wares: ["Food"], rides: [to("Farwatch")] })).toMatch(/^Ann takes .* from Westford to Farwatch and sells food\.$/); // prettier-ignore
+    expect(says({ wares: ["Food"], rides: [to("Farwatch"), to("Eastford")] })).toMatch(/ to Farwatch and Eastford, and sells food\.$/); // prettier-ignore
     expect(says({ hasHouse: true })).toMatch(/ house from Ann in Westford\.$/);
   });
 

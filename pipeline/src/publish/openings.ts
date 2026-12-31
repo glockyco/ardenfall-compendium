@@ -233,12 +233,15 @@ export function personOpening(
       : from === ""
         ? where
         : "";
+  const begin = `${main}${there}`;
+  // Behind "to Akaga and Ishgana", a comma keeps what else they do apart.
+  const all = goals.length > 1 && isDriver && others.length === 1 ? `${begin}, and ${others[0]}` : listed([begin, ...others], "and"); // prettier-ignore
   return {
     ...facts(
       [...told, ...(shop !== undefined && after !== undefined ? [after.condition] : [])],
       shop === undefined ? first : [shop],
     ),
-    first: `${known} ${listed([`${main}${there}`, ...others], "and")}${trust}${later && `, but only${later}`}`,
+    first: `${known} ${all}${trust}${later && `, but only${later}`}`,
     others: [
       ...(isRefused ? [`At first ${they} ${isPlural ? "refuse" : "refuses"}.`] : []),
       ...(isLimited
