@@ -58,8 +58,8 @@ import {
   keyFor,
   thereOf,
   isCrime,
-  isKilling,
   isSteady,
+  isTaking,
   isTheft,
   isUnconfirmed,
   odds,
@@ -566,11 +566,10 @@ export function insides(): Inside[] {
 function briefOf(source: Source): string {
   const { value, unit } = valueOf(source);
   const price = value && source.kind === "shop" ? `${value} ${unit}` : value;
-  const who = isKilling(source)
-    ? `Kill ${giver(source)}`
-    : source.kind === "person"
-      ? `Pickpocket or kill ${giver(source)}`
-      : giver(source);
+  const canRob = source.conditions.some((one) => isTaking(one) && one.isInPockets);
+  // Nobody finds in the pockets what someone wears.
+  const deed = canRob ? "Pickpocket or kill" : "Kill";
+  const who = source.kind === "person" ? `${deed} ${giver(source)}` : giver(source);
   return [who, price, isTheft(source) ? "(theft)" : ""].filter(Boolean).join(" ");
 }
 

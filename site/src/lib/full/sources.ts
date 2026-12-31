@@ -89,7 +89,9 @@ export function crimeOf({
   const theft = shortOf("theft");
   if (theft) return theft;
   const isDeadly = isKilling({ conditions });
-  if (!isDeadly && kind !== "person") return null;
+  // Whoever attacks first may be killed for what they wear.
+  const isRobbed = kind === "person" && conditions.some((one) => isTaking(one) && one.isInPockets);
+  if (!isDeadly && !isRobbed) return null;
   return [isDeadly ? `Kill ${from ?? "someone"}` : "Pickpocket or kill", shortOf("bounty")]
     .filter(Boolean)
     .join(", ");

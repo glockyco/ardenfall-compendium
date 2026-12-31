@@ -176,7 +176,12 @@ test("what the law forbids names the act and the price of it", () => {
   expect(crime({ conditions: [condition("theft", "Theft")] })).toBe("Theft");
   const killing = [taken("kill", "Only by killing"), condition("bounty", "1,000 bounty")];
   expect(crime({ kind: "person", from: "Snorri", conditions: killing })).toBe("Kill Snorri, 1,000 bounty"); // prettier-ignore
-  expect(crime({ kind: "person", from: "Snorri" })).toBe("Pickpocket or kill");
+  const pocketed = { ...taken("take", "Pickpocket or kill"), isInPockets: true };
+  expect(crime({ kind: "person", from: "Snorri", conditions: [pocketed] })).toBe(
+    "Pickpocket or kill",
+  );
+  // A bandit who attacks first wears it, and nobody has to rob him for it.
+  expect(crime({ kind: "person", from: "Snorri", conditions: [taken("take", "When killed")] })).toBeNull(); // prettier-ignore
 });
 
 test("what is sure comes before a chance, and what is free before what costs money or a bounty", () => {
