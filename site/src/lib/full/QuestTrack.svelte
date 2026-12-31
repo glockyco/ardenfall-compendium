@@ -11,7 +11,7 @@
 </script>
 
 <script lang="ts">
-  import { inOne } from "./links.ts";
+  import { inOne, textOf } from "./links.ts";
   import { mapTie } from "./maptie.svelte.ts";
   import More from "./More.svelte";
   import Pieces from "./Pieces.svelte";
@@ -67,6 +67,9 @@
     part.below === "ways" ||
     part.below === "steps" ||
     (part.below === "decision" && !isStep);
+  /** How long the text of a way is. Beside others, a long one would be a tall and narrow column. */
+  const lettersOf = ({ texts }: WayPart) =>
+    texts.reduce((sum, { pieces }) => sum + textOf(pieces).length, 0);
   const sizes = "(max-width: 40rem) 90vw, 13rem";
 </script>
 
@@ -134,12 +137,16 @@
       {/each}
     </dl>
   {:else if part.below === "ways"}
-    <ul class="ways">
+    {@const isLong = part.parts.some((one) => lettersOf(one) > 90)}
+    <ul class="ways" class:long={isLong}>
       {#each part.parts as one (one.name)}
         <li id={one.id} {@attach onRow(one.label)}>
-          <strong>{@render mark(one)}<Pieces pieces={one.title} /></strong>
-          {@render picture(one)}
-          {@render inside(one)}
+          <div>
+            <strong>{@render mark(one)}<Pieces pieces={one.title} /></strong>
+            {#if !isLong}{@render picture(one)}{/if}
+            {@render inside(one)}
+          </div>
+          {#if isLong}{@render picture(one)}{/if}
         </li>
       {/each}
     </ul>
@@ -585,6 +592,24 @@
     object-fit: cover;
     clip-path: var(--chipped);
   }
+  /* Below each other, with the picture beside the text as in a step. */
+  .ways.long {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .long > li {
+    display: flex;
+    gap: var(--space-3);
+    align-items: start;
+  }
+  .long > li > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .long > li > img {
+    flex: none;
+    width: 10rem;
+    margin: 0;
+  }
   .points {
     margin-top: var(--space-1);
     padding-left: var(--space-4);
@@ -633,6 +658,14 @@
     }
     .table > div {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .long > li {
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .long > li > img {
+      width: 100%;
+      aspect-ratio: 2 / 1;
     }
   }
 </style>
