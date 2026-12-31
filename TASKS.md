@@ -1,6 +1,6 @@
 # What is left until the release
 
-Ardenfall is released on 25 January 2027. By then, the site of the full game should be ready to replace the site of the Demo. This list has all the work until then, in the order in which it should be done. Six audits of 31 December are behind it (`spikes/audit/state-1231`). Finished tasks are in the history of this file.
+Ardenfall is released on 25 January 2027. By then, the site of the full game should be ready to replace the site of the Demo. This list has all the work until then, in the order in which it should be done. Six audits of 31 December are behind it (`spikes/audit/state-1231`). Finished tasks are in the Git history.
 
 When the studio publishes its next large update, section 10 comes first.
 
@@ -63,7 +63,7 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 - [ ] Say how strong the creatures of each region and place are.
 - [ ] Write a page for the first hour of the game, based on what we saw while playing.
 - [ ] Answer questions about the Steam Deck and the whirlpools again, as the Demo's site does.
-- [ ] Decide what the site should say about the 213 things in the world that a player can use and that no page mentions. Begin with the 26 that open a text.
+- [ ] Decide what the site should say about the 213 things in the world that a player can use and that no page mentions. Begin with the 26 that open a text. First let the pipeline write `things.json` for the full game too, so that the build stops at a new thing that nobody has decided about.
 - [ ] Say on the pages of Chief Renhai, Zoa and others which deed in a quest leads to which answer, and that Tama starts "Where the Wind Blows".
 
 ## 7. Improve the weakest pages
@@ -81,7 +81,8 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 - [ ] Give "Casting spells" and "How spells work" names that tell them apart, and call "Magic items" the same everywhere.
 - [ ] Repair the small flaws that `StateLook.md` lists in its finding 12.
 - [ ] Keep titles larger than the headings below them on narrow phones, and lines of text short on wide screens. The branch is `steady-widths`.
-- [ ] Read a page with a screen reader, and try the hover cards in the browser of the Steam overlay. The steps are in [`tooltips`](../tooltips/tasks.md).
+- [ ] Try the hover cards in the browser of Steam's overlay on Windows, because a map once crashed it.
+- [ ] Let VoiceOver in Safari read a page with thirty links that have hover cards.
 
 ## 8. Take pictures and films
 

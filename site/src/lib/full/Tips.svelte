@@ -229,6 +229,7 @@
   });
 </script>
 
+<!-- The browser of Steam's overlay is years behind. It has this kind of popover, but neither "hint" nor anchors in CSS. -->
 <div bind:this={panel} id={ID} role="tooltip" popover="manual">
   {#if Card && shown}<Card data={shown} />{/if}
 </div>
