@@ -7,6 +7,8 @@
     picture?: Photo | undefined;
     /** Whether the picture is lower, on a page whose text matters more than the place. */
     isLow?: boolean;
+    /** Whether a map stands beside it. The picture then shows all of itself and ends in the ground there. */
+    isBeside?: boolean;
     /** The part of the picture that has to stay in view, as CSS has it. */
     position?: string;
     /** What the picture shows. */
@@ -14,10 +16,17 @@
     /** The title of the page and what stands with it. */
     children: Snippet;
   }
-  const { picture, isLow = false, position = "50% 50%", alt = "", children }: Props = $props();
+  const {
+    picture,
+    isLow = false,
+    isBeside = false,
+    position = "50% 50%",
+    alt = "",
+    children,
+  }: Props = $props();
 </script>
 
-<header class:pictured={picture} class:low={isLow}>
+<header class:pictured={picture} class:low={isLow} class:beside={isBeside}>
   {#if picture}
     <div class="window">
       <img
@@ -30,6 +39,7 @@
         style:object-position={position}
         fetchpriority="high"
       />
+      {#if isBeside}<span class="edge"></span>{/if}
     </div>
   {/if}
   <div class="title">{@render children()}</div>
@@ -87,6 +97,28 @@
   .pictured .title {
     padding-bottom: calc(var(--brush) * 0.6);
   }
+  @media (min-width: 62.01rem) {
+    .beside.pictured {
+      height: auto;
+      max-height: 72svh;
+      aspect-ratio: 16 / 9;
+    }
+    /* The same brush paints over its right edge. */
+    .beside .window {
+      container-type: size;
+    }
+    .beside .edge {
+      position: absolute;
+      top: 0;
+      right: calc(var(--brush) - 1px);
+      width: 100cqh;
+      height: var(--brush);
+      background: var(--ground);
+      mask: url("../assets/brush-edge.svg") 40% 100% / auto 100% repeat-x;
+      rotate: -90deg;
+      transform-origin: 100% 0;
+    }
+  }
   /* A phone has the title below the picture, where a long name covers nothing. */
   @media (max-width: 40rem) {
     .pictured,
@@ -101,6 +133,9 @@
     }
     .low .window {
       aspect-ratio: 2;
+    }
+    .beside .window {
+      aspect-ratio: 16 / 9;
     }
     .window::before {
       content: none;

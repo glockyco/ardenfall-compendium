@@ -33,6 +33,17 @@ function folder(variable: string): string {
   return path;
 }
 
+/** A picture of the guessing game and where it was taken. */
+interface GuessDocument {
+  address: string;
+  /** The place that it shows, by its address. */
+  place: string;
+  region: string;
+  isEasy: boolean;
+  x: number;
+  y: number;
+}
+
 const documents = folder("COMPENDIUM_DOCUMENTS");
 /** The documents of one kind, by their address. */
 function documentsIn<T extends { readonly address: string }>(kind: string): Map<string, T> {
@@ -90,6 +101,8 @@ const loreFile = join(documents, "lore.json");
 const lore = existsSync(loreFile)
   ? (JSON.parse(readFileSync(loreFile, "utf8")) as LoreDocument)
   : null;
+/** The pictures of the guessing game. Only a try of it has some so far. */
+const guesses = listIn<GuessDocument>("guesses");
 /** The places that the game names and that nobody gets to. The Demo publishes none. */
 const closedPlaces = listIn<ClosedPlaceDocument>("closed");
 /** The game's own map, cut to the playable area. */
@@ -142,6 +155,7 @@ export {
   documentsIn,
   enchantmentGroups,
   factions,
+  guesses,
   interiorMaps,
   items,
   lore,
