@@ -68,7 +68,7 @@ test("compares in every weather of a place from the eyes of the player", async (
     pollIntervalMs: 0,
     measure: async () => ({ total: 5000, peak: 6000, largest: {} }),
     refusal: () => null,
-    list: parseStands({ game: "main", stands: [{ ...stand, hours: [10] }] }),
+    list: parseStands({ stands: [{ ...stand, hours: [10] }] }),
     run: "one",
   });
   expect(result).toMatchObject({ pairs: 2, unlike: 1, failed: 0 });

@@ -51,6 +51,7 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 - [ ] Check the other walkthroughs for directions and things in buildings before playing them, because most mistakes were of that kind.
 - [ ] Answer the 22 open questions about the rules (`spikes/audit/ea-1229/RulesOpen.md`), and check the slam of a greataxe and the reach of a dagger.
 - [ ] Go to the things that no path leads to, and look for the Rusty Key and the Pearl Lichen (`spikes/audit/ea-1230/PlaysToMake.md`).
+- [ ] Go to the 20 places whose way we only know from the Demo, such as the chests that you reach with a Potion of Levitation, and record each way. Our pages show these things but not how to get there (`spikes/audit/state-1231/DemoProofs.md`).
 - [ ] Find out what works against a Kimashi, whether the game has a compass and quest markers, how to assign items with a controller, and whether you can still pass the Giant Creature by sea.
 - [ ] Look at Arakasha Stronghold, Sari Outlook, Utsu-Ara Smithy and the Small Cavern in the Plains of Gan, and describe what is there.
 
@@ -111,7 +112,7 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 The branch `demo` keeps the live site, so nothing on `main` has to work for the Demo. This starts now, beside the other sections, because every leftover makes other work slower.
 
 - [ ] Remove the Demo guide, all texts about the Demo and every `isDemo` from the site. Some pages of the full game still use the Demo's texts and icons.
-- [ ] Remove everything for the Demo from the pipeline and the controller, also `awaited.ts` and `compare-demo.sh`.
+- [ ] With the next export, take `gaps` out of the contract. Only the Demo had members that it couldn't export. Then the members marked `[NullOnlyForGap]` can no longer be null, and the checks for them go. `Stacking.addedLevel` and `SpellAction.eachProjectile` go too, because they never differ in the full game.
 - [ ] Remove the check that searches the public site for beta content, once the full game is public.
 - [ ] Update the README, the agent instructions and the skills.
 

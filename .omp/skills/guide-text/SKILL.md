@@ -1,6 +1,6 @@
 ---
 name: guide-text
-description: Write or correct a walkthrough of a quest or an achievement, or a question about the lore, for the Ardenfall website, in `pipeline/guides` or `pipeline/guides-full`. Covers the form of the files, their settings and the source behind each sentence.
+description: Write or correct a walkthrough of a quest or an achievement, or a question about the lore, for the Ardenfall website, in `pipeline/guides-full`. Covers the form of the files, their settings and the source behind each sentence.
 ---
 
 # Walkthroughs
@@ -9,7 +9,7 @@ Read [`site-text`](../site-text/SKILL.md) for how the sentences have to read.
 
 ## Write about a quest
 
-A written text about a quest is a Markdown file with the address of the quest as its name. Those about the Demo belong in `pipeline/guides`, and those about the full game in `pipeline/guides-full`. `pipeline/src/guides/parse.ts` knows the headings and lists that a text may have, and stops at everything else.
+A written text about a quest is a Markdown file with the address of the quest as its name. The texts lie in `pipeline/guides-full`. `pipeline/src/guides/parse.ts` knows the headings and lists that a text may have, and stops at everything else.
 
 The introduction says who asks for what, and stops there. The list of quests shows it to readers who haven't started the quest, so it gives away no turn, choice or outcome. Those stand in the endings, in the points that lead to them and in folds. The page shows the headings and sentences of all steps from the start, so they say what to do and never how the quest ends, whom it is looking for or that a choice costs something. Turn such a cost into an instruction, such as "buy from her before you go back". What a quest locks a player out of stands below "At a glance", because they need it before they decide.
 
@@ -23,7 +23,7 @@ Points below a step are ways of which one is enough, or branches of a decision w
 - `<!-- banner: places/mill -->` on a line of its own chooses the picture at the top, where the quest's own one shows a later step.
 - `<!-- name: Mill = places/mill -->` on a line of its own says which page a name means in this text, and `none` that it means no page. `none` also lets a text say the name of something that isn't published. Names of pages become links by themselves (`pipeline/src/guides/names.ts`), and one that several pages share stops the publication until the text says which.
 
-Behind each sentence stands a comment with a place in the export and what stands there, such as `<!-- talk 7755 #1: Aim 30 -->`. `pipeline/src/guides/sources.ts` lists the kinds of places. The value is a part of one line, in the words of the pages where they have some. `publish.ts` compares them, and stops with the file, the line and what the export says instead. Read the sentence again, correct it if it is wrong, and then edit the value. What the build can't look up begins with a letter: D for the export, C for the code of the game, T for a test in the Demo, G for a test in the full game and I for what is only inferred.
+Behind each sentence stands a comment with a place in the export and what stands there, such as `<!-- talk 7755 #1: Aim 30 -->`. `pipeline/src/guides/sources.ts` lists the kinds of places. The value is a part of one line, in the words of the pages where they have some. `publish.ts` compares them, and stops with the file, the line and what the export says instead. Read the sentence again, correct it if it is wrong, and then edit the value. What the build can't look up begins with a letter: D for the export, C for the code of the game, G for a test in the game, T for one in the Demo of 2025, which has to be repeated in the full game, and I for what is only inferred.
 
 The build also stops when the page of the quest has a reward, a loss or a lasting change on which no `page:` of the text rests, because a text that leaves one out hides what an ending costs.
 
@@ -68,7 +68,7 @@ Merchants, people and things come once a player has done something in a quest. P
 The texts about achievements lie in the folder `achievements` of the guides, in the same form and with the same sources. Without that folder the site has no page about them.
 
 - `list.md` holds all of them below `## Achievements`. Each point has the name on Steam, one short sentence that says what to do, and two settings: `<!-- key: GOOSE_FOUND -->` is the key by which the game gives it, and `<!-- in: quests/lost-goose#home -->` the page and the part that explain it. Further sentences hold what else a player has to know, and a bar stands between two pages, such as two endings that give the same achievement.
-- The Demo's list is in the order in which one character can get them, and `## Way` below it leads to all of them. The list of the full game has groups instead: a point with others below it is the heading of a group.
+- A point with others below it is the heading of a group.
 - `<!-- secret -->` marks one that gives away how a quest can end. The site shows it below its quest, once a reader asks for it. Mark every one that Steam hides, and also one that Steam shows although it tells an ending.
 - `<!-- lost -->` marks one that a quest can make impossible, which another sentence then says. The list of quests names it among what a player can lose.
 - An achievement without `in` has a guide of its own in a file with its address, such as `island-hopper.md`.

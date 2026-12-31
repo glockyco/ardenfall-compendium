@@ -8,7 +8,6 @@ mod/libs/
 mod-tests/bin/
 mod-tests/obj/
 contract/generated/
-mod/demo/generated/
 snapshots/
 *.lock
 site/demo/

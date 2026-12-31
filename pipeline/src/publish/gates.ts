@@ -1,5 +1,5 @@
 import type { Check, Graph, Node } from "../../../contract/generated/snapshot.ts";
-import type { Standings } from "../rules/standings.ts";
+import { passesAt } from "../rules/standings.ts";
 
 /** Whether a check can pass and whether it can fail. Whatever isn't known can do both. */
 interface Chance {
@@ -18,7 +18,6 @@ export const asksPersonal: Asks = ({ kind, who, towards }) =>
 /** One step of the standing that `asks` tells of. */
 export interface AtStep {
   readonly asks: Asks;
-  readonly standings: Standings;
   readonly step: number;
 }
 
@@ -43,8 +42,8 @@ function chanceOf(check: Check | null, known: Known): Chance {
 }
 
 /** The nodes that a conversation can come to at one step of a standing. */
-export function reachedAt(graph: Graph, { asks, standings, step }: AtStep): Set<number> {
-  return reachedIn(graph, (check) => (asks(check) ? standings.passesAt(check, step) : undefined));
+export function reachedAt(graph: Graph, { asks, step }: AtStep): Set<number> {
+  return reachedIn(graph, (check) => (asks(check) ? passesAt(check, step) : undefined));
 }
 
 /** The nodes that a conversation can still come to once a quest has succeeded, or whatever happens for null. */

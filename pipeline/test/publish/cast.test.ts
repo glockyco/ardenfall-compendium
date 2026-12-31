@@ -36,7 +36,6 @@ import {
   shop,
 } from "../snapshot/support.ts";
 import {
-  AS_IN_DEMO,
   action,
   applied,
   at,
@@ -440,7 +439,7 @@ describe("people", () => {
 
   test("the site leaves out whom nobody can meet", () => {
     const far = { ...person("p", "Olga"), position: at(0, 0, "cellar") };
-    const { cast } = publishedSite({ people: [far, person("granny", "Granny")] }, AS_IN_DEMO);
+    const { cast } = publishedSite({ people: [far, person("granny", "Granny")] });
     expect(cast.people.map(({ name }) => name)).toEqual(["Granny"]);
   });
 
@@ -651,7 +650,6 @@ describe("spells", () => {
       items: [casting("far", "Lost Scroll", 1, "x")],
       placedItems: [placed("far", { position: at(0, 0, "cellar") })],
     };
-    expect(publishedSite(members, AS_IN_DEMO).spells).toEqual([]);
     expect(publishedSite(members).spells).toMatchObject([{ name: "Ray", obtainable: false }]);
   });
 

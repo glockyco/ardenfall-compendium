@@ -1,5 +1,5 @@
 import type { Check, Graph, Quest } from "../../../contract/generated/snapshot.ts";
-import type { Standings } from "../rules/standings.ts";
+import { NEUTRAL, STANDINGS } from "../rules/standings.ts";
 import type { PersonService } from "./document.ts";
 import { asksPersonal, reachedAt } from "./gates.ts";
 import type { Appearance } from "./cast.ts";
@@ -36,8 +36,7 @@ export function servicesOf(
     const paid = ways.find((way) => way.isPaid);
     const free = ways.find((way) => !way.isPaid);
     const { nodeId, story } = (paid ?? free)!.step;
-    const { standings } = context.loaded.rules;
-    const asked = standingFor(standings, story.graph, nodeId);
+    const asked = standingFor(story.graph, nodeId);
     const service: PersonService = {
       kind,
       price: paid === undefined ? 0 : kind === "repair" ? REPAIR_COST : priceIn(story.graph),
@@ -46,7 +45,7 @@ export function servicesOf(
     };
     if (service.free === null || asked.from === null) return service;
     // Before the quests that make it free, a player may have no way to the standing that the price asks for.
-    const { from } = standings.steps.find(({ name }) => name === asked.from)!;
+    const { from } = STANDINGS.find(({ name }) => name === asked.from)!;
     const quests = service.free.quests.filter(({ isAnyEnd }) => isAnyEnd).map(({ name }) => name);
     const isNeverPaid = mostLiked(context, appearances, new Set(quests)) < from!;
     return isNeverPaid ? { ...service, price: 0, from: null, upTo: null } : service;
@@ -54,22 +53,16 @@ export function servicesOf(
 }
 
 /** The standings at which someone does it: from which on, when a new character doesn't have it, and up to which. */
-function standingFor(
-  standings: Standings,
-  graph: Graph,
-  nodeId: number,
-): Pick<PersonService, "from" | "upTo"> {
-  const isDoneAt = (step: number) =>
-    reachedAt(graph, { asks: asksPersonal, standings, step }).has(nodeId);
-  const { steps, neutral } = standings;
-  const better = steps.map((_, step) => step).filter((step) => step >= neutral);
+function standingFor(graph: Graph, nodeId: number): Pick<PersonService, "from" | "upTo"> {
+  const isDoneAt = (step: number) => reachedAt(graph, { asks: asksPersonal, step }).has(nodeId);
+  const better = STANDINGS.map((_, step) => step).filter((step) => step >= NEUTRAL);
   const first = better.find(isDoneAt);
   if (first === undefined) return { from: null, upTo: null };
   // In one conversation, nobody has written an answer for the best standing.
   const end = better.find((step) => step > first && !isDoneAt(step));
   return {
-    from: first === neutral ? null : (steps[first]?.name ?? null),
-    upTo: end === undefined ? null : (steps[end - 1]?.name ?? null),
+    from: first === NEUTRAL ? null : (STANDINGS[first]?.name ?? null),
+    upTo: end === undefined ? null : (STANDINGS[end - 1]?.name ?? null),
   };
 }
 

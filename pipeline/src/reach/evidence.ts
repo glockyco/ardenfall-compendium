@@ -66,8 +66,7 @@ export class Evidence {
     { fitting }: Pick<Plays, "fitting">,
   ) {
     const { snapshot } = loaded;
-    const isOpen = !loaded.rules.onlyProven;
-    const solver = new Solver(isOpen ? "open" : "proven");
+    const solver = new Solver();
     this.#solver = solver;
     this.checks = new Checks(loaded);
     const outside = snapshot.maps.find(({ doorName }) => doorName !== null)?.id ?? "";
@@ -98,7 +97,6 @@ export class Evidence {
     const passages = this.#passages();
     const { presences } = this.chain;
     this.area = new PlayableArea(loaded, (need) => solver.cutOf(need), {
-      isOpen,
       passages: [
         ...passages,
         ...this.#lost(),
@@ -252,7 +250,7 @@ export class Evidence {
   doorsBefore(position: Position): readonly Door[] {
     const played = this.#played.get(position);
     if (played !== undefined) return [played];
-    return this.area.doorsBefore(position, (need) => this.#solver.holds(need, this.area.sure));
+    return this.area.doorsBefore(position, (need) => this.#solver.holds(need, "open"));
   }
 
   presenceOf(
@@ -370,10 +368,8 @@ export class Evidence {
     };
     solver.begin("proven");
     settle("proven");
-    if (this.area.sure === "open") {
-      solver.begin("open");
-      settle("open");
-    }
+    solver.begin("open");
+    settle("open");
     solver.begin("possible");
     settle("possible");
     // What is on ground of its own doesn't depend on what else a player has, so finding it once is enough.

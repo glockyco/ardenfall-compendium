@@ -5,9 +5,9 @@
 - Reachable: a chain of facts leads to it from a new character. All ground is open that nothing named closes.
 - Unavailable: something named closes every way to it, such as a row of invisible walls, an area that ends the game, a part of the world that the build leaves out, a lock without a key or a quest that the game never creates. The same holds for an item without a source, a thing that is switched off and that nothing switches on, and a check for something that never happens.
 
-A check that nobody can read passes, because a gap in the export says nothing about the game. `READINGS` in `checks.ts` sorts the kinds of checks, and one that isn't there counts as unread. The Demo is stricter and lets none of them pass.
+A check that nobody can read passes, because a gap in the export says nothing about the game. `READINGS` in `checks.ts` sorts the kinds of checks, and one that isn't there counts as unread.
 
-Ground is open by default because the mesh doesn't know jumps, drops, swimming or lifts, so a doubt about it comes from this program and not from the game. The Demo keeps the older rule that only proven ground counts, because its live site stays as it is (`onlyProven` in `src/rules/game.ts`).
+Ground is open by default because the mesh doesn't know jumps, drops, swimming or lifts, so a doubt about it comes from this program and not from the game.
 
 The ground and the chain are one calculation, because a door opens ground and the ground gives a key:
 

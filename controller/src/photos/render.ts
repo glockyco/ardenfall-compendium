@@ -1,7 +1,7 @@
 import { mkdir, readFile, rm } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { gameOf, type BuildIdentity, type Game } from "../../../pipeline/src/snapshot/identity";
+import type { BuildIdentity } from "../../../pipeline/src/snapshot/identity";
 import { ControlCommandError } from "../control-types";
 import type { JobRunner } from "../jobs";
 import { gameFolder, type GameSession, type SessionOptions, withGame } from "../session";
@@ -35,7 +35,6 @@ export interface ModelPicture extends Rendered {
 
 /** Which build the models come from and how they were drawn. It lies beside the pictures. */
 interface ModelRecord {
-  game: Game;
   build: BuildIdentity;
   setup: Setup;
   models: ModelEntry[];
@@ -44,8 +43,6 @@ interface ModelRecord {
 const MODELS = "models.json";
 
 export interface RenderOptions extends SessionOptions {
-  /** The game that the list is for. */
-  game: Game;
   subjects: readonly Subject[];
   /** The name of the folder. An existing one goes on with what it lacks. */
   run: string;
@@ -63,12 +60,9 @@ async function runModels(options: RenderOptions, { build, jobs, log, takeOver }:
   takeOver();
   const { subjects } = options;
   const setup = options.setup ?? SETUP;
-  const game = gameOf(build);
-  if (game !== options.game)
-    throw new Error(`The list is for the game "${options.game}", but "${game}" runs.`);
-  const folder = join(resolve(options.outputBaseDir), "models", game, options.run);
+  const folder = join(resolve(options.outputBaseDir), "models", options.run);
   await mkdir(folder, { recursive: true });
-  const record = await openRecord(folder, { game, build, setup, models: [] });
+  const record = await openRecord(folder, { build, setup, models: [] });
 
   let peak = 0;
   for (const subject of subjects) {

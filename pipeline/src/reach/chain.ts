@@ -335,9 +335,8 @@ export class Chain {
       for (const row of rows) {
         const presence = this.presences.of(kind, row).need;
         const spot = this.spot(row.position);
-        // What isn't there tells more than where it would be. The Demo's site says it the other way round.
-        const need = this.loaded.rules.onlyProven ? all(spot, presence) : all(presence, spot);
-        solver.rule(rowKey(kind, row.id), need);
+        // What isn't there tells more than where it would be.
+        solver.rule(rowKey(kind, row.id), all(presence, spot));
       }
     };
     add("placedItem", snapshot.placedItems);

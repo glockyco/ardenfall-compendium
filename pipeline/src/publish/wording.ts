@@ -20,7 +20,7 @@ export class Wording {
       : `${words} in the quest "${only}"`;
   }
 
-  /** What the list has to say after an update of the game. Nothing without a list, as for the Demo. */
+  /** What the list has to say after an update of the game. Nothing without a list. */
   problems(): string[] {
     if (this.said.size === 0) return [];
     const untold = [...this.#asked].filter(([clause, isTask]) => isTask && !this.said.has(clause));

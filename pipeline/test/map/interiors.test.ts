@@ -6,8 +6,7 @@ import type { Snapshot } from "../../../contract/generated/snapshot.ts";
 import { type InteriorMap, publishInteriors, type Shapes, writeInterior } from "../../src/map/interiors.ts"; // prettier-ignore
 import type { Polygon } from "../../src/map/outline.ts";
 import type { Spot } from "../../src/publish/document.ts";
-import type { GameRules } from "../../src/rules/game.ts";
-import { AS_IN_DEMO, at, container, portal, publishedSite, WORLD } from "../publish/support.ts";
+import { at, container, portal, publishedSite, WORLD } from "../publish/support.ts";
 import { floors } from "../snapshot/support.ts";
 
 const roots: string[] = [];
@@ -116,8 +115,8 @@ describe("the maps of the interiors", () => {
       container("far", { position: at(60, 20, "hut") }),
     ],
   };
-  async function mapFor(more: Partial<Snapshot> = {}, rules: Partial<GameRules> = {}) {
-    const { places, items } = publishedSite({ ...members, ...more }, rules);
+  async function mapFor(more: Partial<Snapshot> = {}) {
+    const { places, items } = publishedSite({ ...members, ...more });
     const { loaded } = items.context;
     const output = join(await folder(), "interiors");
     const documents = { places: places.documents, items: items.documents };
@@ -134,9 +133,5 @@ describe("the maps of the interiors", () => {
     const plane = floors("inside", [10, 10, 30, 30], [50, 10, 90, 50]);
     const { east } = await mapFor({ grounds: [...WORLD.grounds!.slice(0, 1), plane] });
     expect(east).toBeWithin(30, 50);
-  });
-
-  test("leave that ground out of the pages of the Demo", async () => {
-    expect((await mapFor({}, AS_IN_DEMO)).east).toBeWithin(30, 50);
   });
 });

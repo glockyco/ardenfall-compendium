@@ -9,6 +9,7 @@ import type {
   Reply,
 } from "../../../contract/generated/snapshot.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
+import { NEUTRAL, passesAt, STANDINGS } from "../rules/standings.ts";
 import type { SourceContext } from "./sources.ts";
 import type { Beat, Talk, TalkAsk, TalkCase, TalkEffect, TalkLater, TalkLine, TalkReply, TalkTopic } from "./document.ts"; // prettier-ignore
 
@@ -613,22 +614,21 @@ class Teller {
 
   /** The ways of a node that has one for each standing. */
   #byStanding(node: Node): { when: string | null; to: number[] }[] | null {
-    const { standings } = this.context.loaded.rules;
     const kinds = new Set(node.branches.map(({ condition }) => condition?.kind));
     if (kinds.size !== 1 || !kinds.has("relationship") || node.branches.length < 4) return null;
-    const atStep = standings.steps.map((_, step) => {
-      const branch = node.branches.find(({ condition }) => condition !== null && standings.passesAt(condition, step) === true); // prettier-ignore
+    const atStep = STANDINGS.map((_, step) => {
+      const branch = node.branches.find(({ condition }) => condition !== null && passesAt(condition, step) === true); // prettier-ignore
       return branch === undefined ? [] : this.#targets(node.id, branch.port);
     });
-    const usual = JSON.stringify(atStep[standings.neutral]);
-    const groups = Map.groupBy(standings.steps.map((_, step) => step), (step) => JSON.stringify(atStep[step])); // prettier-ignore
+    const usual = JSON.stringify(atStep[NEUTRAL]);
+    const groups = Map.groupBy(STANDINGS.map((_, step) => step), (step) => JSON.stringify(atStep[step])); // prettier-ignore
     return [...groups]
       .map(([to, steps]) => {
-        const names = steps.map((step) => standings.steps[step]!.name);
+        const names = steps.map((step) => STANDINGS[step]!.name);
         const range =
           steps.length === 1
             ? names[0]!
-            : steps.at(-1) === standings.steps.length - 1
+            : steps.at(-1) === STANDINGS.length - 1
               ? `${names[0]} or better`
               : steps[0] === 0
                 ? `${names.at(-1)} or worse`
@@ -843,13 +843,12 @@ class Teller {
       }
       case "relationship":
       case "factionStanding": {
-        const { standings } = loaded.rules;
         const faction = kind === "relationship" ? null : shownText(loaded.rows.faction.get(subjects[0]?.id ?? "")?.name ?? null); // prettier-ignore
         if (kind === "relationship" ? who?.role !== "speaker" : faction === null) return "unread";
-        const range = standingOf(standings, check);
-        const fails = standingOf({ ...standings, passesAt: (one, step) => standings.passesAt(one, step) === false }, check); // prettier-ignore
+        const range = standingOf((step) => passesAt(check, step) === true);
+        const fails = standingOf((step) => passesAt(check, step) === false);
         return {
-          atStart: standings.passesAt(check, standings.neutral) === true,
+          atStart: passesAt(check, NEUTRAL) === true,
           yes: range && this.#ifStanding(faction, range),
           no: fails && this.#ifStanding(faction, fails),
         };
@@ -878,8 +877,8 @@ class Teller {
       case "item": {
         const words = who?.role === "player" ? this.#wording.of(check).text : null;
         const isMissing = subjects.length > 0 && subjects.every(({ id }) => this.context.itemLink(id) === null); // prettier-ignore
-        // Nobody can show what nobody can get. The Demo leaves out things that a player may get.
-        if (words !== null && isMissing && !loaded.rules.onlyProven) return false;
+        // Nobody can show what nobody can get.
+        if (words !== null && isMissing) return false;
         return words === null
           ? "unread"
           : { atStart: false, yes: `If you have ${words}`, no: null, needs: `Needs ${words}.` };

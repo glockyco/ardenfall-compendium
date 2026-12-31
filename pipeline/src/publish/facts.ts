@@ -10,6 +10,7 @@ import type {
 } from "../../../contract/generated/snapshot.ts";
 import { balanceNumber } from "../rules/checks.ts";
 import type { Scale } from "../rules/scaling.ts";
+import { RANGED_ENCHANTMENTS } from "../rules/strength.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { bonusesOf } from "./bonuses.ts";
 import { growthsOf, grownText, isWritten, type Written, withStatNames } from "./growth.ts";
@@ -202,7 +203,7 @@ export class FactReader {
     const { rows } = this.loaded;
     const taught = item.teachesRecipe === null ? null : rows.recipe.get(item.teachesRecipe.id);
     const written = this.#tooltip(item).effects;
-    const effects = written.map((line) => this.#grown(item, this.#factored(item, line)));
+    const effects = written.map((line) => this.#grown(item, line));
     // A recipe with several products has no tooltip. The game shows this line instead.
     const described = effectText(taught?.description ?? "");
     if (effects.length === 0 && described !== null)
@@ -233,11 +234,10 @@ export class FactReader {
       addsToBow: weapon?.kind === "arrow",
       physicalArmor: armor === null ? null : rounded(armor.physicalRating),
       magicArmor: armor?.magicRating == null ? null : rounded(armor.magicRating),
-      armorNote: armor !== null && armor.physicalRating > 0 ? this.#armorNote() : null,
+      armorNote: null,
       addedMana: (armor?.addedMana ?? 0) <= 0 ? null : rounded(armor?.addedMana ?? 0),
       manaCost: spell === null ? null : Math.trunc(spell.manaCost),
-      // `SlateSpellItem.TriggerQuickUse` asks for what the tooltip shows, and `SpellInstance.TakeMana` takes the cost.
-      manaNeeded: spell === null ? null : this.loaded.rules.manaInTooltip(item.id),
+      manaNeeded: null,
       cooldown: spell === null || spell.cooldown <= 0 ? null : rounded(spell.cooldown),
       attribute: this.#attribute(item),
       skill: this.#skill(item),
@@ -322,12 +322,6 @@ export class FactReader {
     return this.loaded.rows.itemCategory.get(item.category?.id ?? "")?.name ?? null;
   }
 
-  /** In the full game a stronger hit loses a smaller part, which takes more words than a row has. */
-  #armorNote(): string | null {
-    const { armorTakes, leastDamage } = this.loaded.rules.strength;
-    return armorTakes === "points" ? `off each hit, at most ${percent(1 - leastDamage())}` : null;
-  }
-
   /**
    * Which rule the damage and the armor follow. A curve is missing for an item that asks for no skill, because the
    * game then takes its number as it is.
@@ -367,9 +361,7 @@ export class FactReader {
     const isRanged = weapon !== null && weapon.kind !== "melee";
     return {
       curve: "enchantment",
-      attribute: isRanged
-        ? this.loaded.rules.strength.rangedEnchantments
-        : this.#idOf(weapon?.attribute ?? armor?.attribute),
+      attribute: isRanged ? RANGED_ENCHANTMENTS : this.#idOf(weapon?.attribute ?? armor?.attribute),
       skill: isRanged ? "marksman" : own,
       minimum: own === null ? 0 : minimum,
     };
@@ -412,25 +404,6 @@ export class FactReader {
     return low.flatMap(({ when, text }, at) =>
       high[at] === undefined ? [] : [{ when, low: text, high: high[at].text }],
     );
-  }
-
-  /**
-   * A drink of the Demo multiplies a stat, and its tooltip gives the factor as points. `CharStatValue.RecalculateValue`
-   * stops at 0, where every factor up to 0 leads.
-   */
-  #factored({ potion, consumeEffects }: Item, line: EffectText): EffectText {
-    const { rows } = this.loaded;
-    let { text } = line;
-    for (const { effect, level } of [...(potion?.effects ?? []), ...consumeEffects])
-      for (const { stat, isFactor, amount } of rows.effect.get(effect.id)?.statChanges ?? []) {
-        const name = shownText(rows.stat.get(stat.id)?.name ?? null);
-        if (!isFactor || name === null || !text.includes(name)) continue;
-        const told = text.replace(`Reduces ${name} and `, `Reduces ${name} to 0 and `);
-        if (told === text || amount.base + amount.perLevel * level > 0)
-          throw new Error(`"${text}" has to say what is left of ${name}, and no rule words it.`);
-        text = told;
-      }
-    return { ...line, text };
   }
 
   /** What the enchantments of an item can write into its tooltip. */
@@ -489,10 +462,7 @@ export class FactReader {
     const scale: Scale = potion === null ? this.#enchantmentScale(item) : this.#potionScale(item);
     // An item that asks for neither an attribute nor a skill does what its text says for everyone.
     if (potion === null && scale.minimum === 0 && (scale.attribute === null || scale.skill === null)) return named(told); // prettier-ignore
-    const { unscaled } = this.loaded.rules.strength;
-    const numbers = growthsOf(text, lines, (sentence) => {
-      if (!unscaled.some(({ about }) => about.test(sentence))) this.onUnknown(name, sentence);
-    });
+    const numbers = growthsOf(text, lines, (sentence) => this.onUnknown(name, sentence));
     return { ...told, ...grownText(this.loaded, text, scale, numbers) };
   }
 
@@ -519,7 +489,7 @@ export class FactReader {
   }
 
   #skill({ equipment, spell, weapon, potion }: Item): Facts["skill"] {
-    const { rows, rules } = this.loaded;
+    const { rows } = this.loaded;
     // `CalculateBowDamage`, `CalculateThrowingDamage` and `CalculatePotionLevelMult` ask for these by name.
     const fixed =
       weapon?.kind === "bow" || weapon?.kind === "thrown"
@@ -541,8 +511,7 @@ export class FactReader {
     const name = shownText(stat?.name ?? null);
     if (name === null || stat?.used !== true || minimum === null) return null;
     // A scroll is a slate that asks for no level.
-    const isRequired =
-      minimum > 0 && spell?.kind === "slate" && rules.strength.curve("slate")?.tooLow === null;
+    const isRequired = minimum > 0 && spell?.kind === "slate";
     return { name, minimum, isRequired };
   }
 
@@ -620,10 +589,9 @@ export class FactReader {
     if (potion !== null && !potion.drinkable && potion.radius > 0) {
       add("Radius", `${rounded(potion.radius)} m`);
     }
-    // Without a number of uses the kit is that of the Demo, which nobody can get and which repairs by other rules.
-    if (repairKit !== null && repairKit.uses !== null) {
+    if (repairKit !== null) {
       const { uses, addedDurability, addedShare, baseMultiplier } = repairKit;
-      add("Uses", String(uses));
+      add("Uses", uses === null ? null : String(uses));
       // `RepairUILayer.KitCalculateNewDurability`. The skill of the repaired item adds a little.
       const [points, share] = [addedDurability * baseMultiplier, addedShare * baseMultiplier];
       add(

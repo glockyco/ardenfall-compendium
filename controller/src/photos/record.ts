@@ -1,6 +1,6 @@
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { BuildIdentity, Game } from "../../../pipeline/src/snapshot/identity";
+import type { BuildIdentity } from "../../../pipeline/src/snapshot/identity";
 import type { Light, Taken } from "./judge";
 import type { Shot } from "./shot-list";
 
@@ -19,7 +19,6 @@ export interface Picture {
 
 /** What a run took, from which build. It lies beside the pictures. */
 export interface PhotoRecord {
-  game: Game;
   build: BuildIdentity;
   pictures: Entry[];
 }

@@ -1,5 +1,6 @@
 import type { Check, Graph, Quest, Ref } from "../../../contract/generated/snapshot.ts";
 import { type Assumption, isStanding, keyOfStanding, type QuestRun } from "../rules/quest-run.ts";
+import { NEUTRAL, STANDINGS } from "../rules/standings.ts";
 import { eitherOf, needCondition } from "./asks.ts";
 import { appearsAt } from "./conditions.ts";
 import type {
@@ -305,12 +306,11 @@ export class QuestFacts {
   /** How good a standing has to be. Null when that of a new character will do. */
   #standing(check: Check, steps: readonly number[]): Condition | null {
     const [from] = steps;
-    const { standings } = this.context.loaded.rules;
-    if (from === undefined || steps.includes(standings.neutral)) return null;
-    const isOpen = steps.length === standings.steps.length - from;
+    if (from === undefined || steps.includes(NEUTRAL)) return null;
+    const isOpen = steps.length === STANDINGS.length - from;
     const comparison = isOpen ? "GreaterOrEqualTo" : "EqualTo";
     return this.condition({
-      check: { ...check, comparison, value: standings.steps[from]?.name ?? null },
+      check: { ...check, comparison, value: STANDINGS[from]?.name ?? null },
       holds: true,
     });
   }
@@ -336,14 +336,13 @@ export class QuestFacts {
     ways: QuestWays,
     isOwn: (need: Assumption) => boolean,
   ): Condition[] {
-    const { standings } = this.context.loaded.rules;
     const at = (step: number) =>
       ways
         .needsAt(run, move, check, step)
         .map((needs) => this.conditions(needs.filter(isOwn), () => []));
-    const others = unique(at(standings.neutral), (set) => set.map(({ text }) => text).join());
+    const others = unique(at(NEUTRAL), (set) => set.map(({ text }) => text).join());
     if (others.some((set) => set.length === 0)) return [];
-    const steps = standings.steps.flatMap((_, step) =>
+    const steps = STANDINGS.flatMap((_, step) =>
       at(step).some((set) => set.length === 0) ? [step] : [],
     );
     const good = this.#standing(check, steps);
