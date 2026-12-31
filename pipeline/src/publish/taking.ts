@@ -22,14 +22,20 @@ interface Owner {
 export function takeCondition(
   { isPeaceful, inPockets, isWorn }: Taking,
   owner: Owner | null,
+  /** Nobody wears a weapon, and boots are several things. */
+  { isPlural: isSeveral, isWeapon }: { readonly isPlural: boolean; readonly isWeapon: boolean },
 ): TakeCondition {
+  const it = isSeveral ? "them" : "it";
   const { subject, object, possessive, isPlural } = pronounsOf(owner?.gender ?? null);
   const body = owner === null ? "their bodies" : `${possessive} body`;
-  const wear = owner === null ? "They wear it" : `${capitalized(owner.name)} wears it`;
+  const wear =
+    owner === null
+      ? `They ${isWeapon ? "carry" : "wear"} ${it}`
+      : `${capitalized(owner.name)} ${isWeapon ? "carries" : "wears"} ${it}`;
   const facts = { ...UNNAMED, isInPockets: inPockets === "always", isWorn };
   if (isPeaceful && inPockets !== "always") {
-    const kill = `ou can take it from ${body} if you kill ${object}`;
-    const unworn = `pickpocket it while ${subject} ${isPlural ? "don't" : "doesn't"} wear it`;
+    const kill = `ou can take ${it} from ${body} if you kill ${object}`;
+    const unworn = `pickpocket ${it} while ${subject} ${isPlural ? "don't" : "doesn't"} ${isWeapon ? "hold" : "wear"} ${it}`;
     return {
       ...facts,
       kind: "kill",
@@ -45,17 +51,17 @@ export function takeCondition(
     return {
       ...facts,
       kind: "take",
-      text: `You can pickpocket it from ${object}, or take it from ${body} if you kill ${object}.`,
+      text: `You can pickpocket ${it} from ${object}, or take ${it} from ${body} if you kill ${object}.`,
       short: "Pickpocket or kill",
     };
   return {
     ...facts,
     kind: "take",
     text: isWorn
-      ? `${wear}, and you can take it from ${body}.`
+      ? `${wear}, and you can take ${it} from ${body}.`
       : inPockets === "never"
         ? "Dropped when killed."
-        : "Can be taken from the body, or pickpocketed if they don't wear it.",
+        : `Can be taken from the body, or pickpocketed if they don't ${isWeapon ? "hold" : "wear"} ${it}.`,
     short: "When killed",
   };
 }

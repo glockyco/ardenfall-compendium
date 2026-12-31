@@ -108,7 +108,7 @@
           "isInPockets": false,
           "isWorn": true,
           "kind": "kill",
-          "text": "Iago the Old wears it, and you can take it from his body if you kill him.",
+          "text": "Iago the Old carries it, and you can take it from his body if you kill him.",
           "short": "Only by killing"
         },
         {
@@ -186,7 +186,7 @@
           "isInPockets": false,
           "isWorn": true,
           "kind": "kill",
-          "text": "Iago the Old wears it, and you can take it from his body if you kill him.",
+          "text": "Iago the Old wears them, and you can take them from his body if you kill him.",
           "short": "Only by killing"
         },
         {
@@ -225,7 +225,7 @@
           "isInPockets": false,
           "isWorn": true,
           "kind": "kill",
-          "text": "Iago the Old wears it, and you can take it from his body if you kill him.",
+          "text": "Iago the Old wears them, and you can take them from his body if you kill him.",
           "short": "Only by killing"
         },
         {

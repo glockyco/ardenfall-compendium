@@ -733,7 +733,7 @@
           "isInPockets": false,
           "isWorn": true,
           "kind": "kill",
-          "text": "Gekki wears it, and you can take it from his body if you kill him.",
+          "text": "Gekki wears them, and you can take them from his body if you kill him.",
           "short": "Only by killing"
         }
       ]
@@ -793,7 +793,7 @@
           "isInPockets": false,
           "isWorn": true,
           "kind": "kill",
-          "text": "Gekki wears it, and you can take it from his body if you kill him.",
+          "text": "Gekki wears them, and you can take them from his body if you kill him.",
           "short": "Only by killing"
         }
       ]
@@ -823,7 +823,7 @@
           "isInPockets": false,
           "isWorn": true,
           "kind": "kill",
-          "text": "Gekki wears it, and you can take it from his body if you kill him.",
+          "text": "Gekki carries it, and you can take it from his body if you kill him.",
           "short": "Only by killing"
         }
       ]

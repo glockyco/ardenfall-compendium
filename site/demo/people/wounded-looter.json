@@ -161,7 +161,7 @@
           "isInPockets": false,
           "isWorn": true,
           "kind": "take",
-          "text": "The Wounded Looter wears it, and you can take it from his body.",
+          "text": "The Wounded Looter wears them, and you can take them from his body.",
           "short": "When killed"
         }
       ]
@@ -191,7 +191,7 @@
           "isInPockets": false,
           "isWorn": true,
           "kind": "take",
-          "text": "The Wounded Looter wears it, and you can take it from his body.",
+          "text": "The Wounded Looter wears them, and you can take them from his body.",
           "short": "When killed"
         }
       ]
@@ -221,7 +221,7 @@
           "isInPockets": false,
           "isWorn": true,
           "kind": "take",
-          "text": "The Wounded Looter wears it, and you can take it from his body.",
+          "text": "The Wounded Looter carries it, and you can take it from his body.",
           "short": "When killed"
         }
       ]

@@ -110,7 +110,7 @@
               "isInPockets": false,
               "isWorn": true,
               "kind": "kill",
-              "text": "Mirk wears it, and you can take it from his body if you kill him.",
+              "text": "Mirk wears them, and you can take them from his body if you kill him.",
               "short": "Only by killing"
             },
             {
@@ -165,7 +165,7 @@
               "isInPockets": false,
               "isWorn": true,
               "kind": "kill",
-              "text": "A Bisawa Villager wears it, and you can take it from her body if you kill her.",
+              "text": "A Bisawa Villager wears them, and you can take them from her body if you kill her.",
               "short": "Only by killing"
             },
             {
@@ -220,7 +220,7 @@
               "isInPockets": false,
               "isWorn": true,
               "kind": "kill",
-              "text": "Chasa wears it, and you can take it from her body if you kill her.",
+              "text": "Chasa wears them, and you can take them from her body if you kill her.",
               "short": "Only by killing"
             },
             {

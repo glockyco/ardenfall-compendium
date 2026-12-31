@@ -226,14 +226,19 @@ interface ItemWords {
   readonly isPlural: boolean;
 }
 
-function itemWords(name: string | null, itemName: string, type: string): ItemWords {
+/** Whether one item is several things for a reader, such as `Leather Boots`. */
+export function isSeveralThings(itemName: string): boolean {
   // Of a scroll of strong winds, the scroll counts.
   const head = headOf(itemName);
-  const isText = type === "Book" || type === "Note" || type === "Recipe";
-  const isPlural =
-    !isText &&
+  return (
     !/\blens$/i.test(head) &&
-    (/(?:[^su]|[aeiou]e)s$/i.test(head) || /(?:Teeth|Antennae)$/.test(head));
+    (/(?:[^su]|[aeiou]e)s$/i.test(head) || /(?:Teeth|Antennae)$/.test(head))
+  );
+}
+
+function itemWords(name: string | null, itemName: string, type: string): ItemWords {
+  const isText = type === "Book" || type === "Note" || type === "Recipe";
+  const isPlural = !isText && isSeveralThings(itemName);
   const again = isPlural ? "them" : "it";
   if (name !== null) {
     // Nobody finds "a Common Meat".

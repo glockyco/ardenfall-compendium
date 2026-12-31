@@ -128,8 +128,8 @@ describe("containers", () => {
     const published = publish(members);
     expect(sourcesOf(published, "gem").map(texts)).toEqual([
       [],
-      ["Locked. Opens with Brass Key or a lockpick (Hard)."],
-      ["Locked. Opens with Brass Key."],
+      ["Locked. Opens with the Brass Key or a lockpick (Hard)."],
+      ["Locked. Opens with the Brass Key."],
       ["Owned by someone, so taking it is theft."],
     ]);
     expect(
@@ -419,12 +419,12 @@ describe("what people wear", () => {
     expect(ways(wears("Cap", ["Head"]), wears("Hat", ["Head"]), wears("Boots", ["Feet"]))).toEqual([
       MAYBE,
       MAYBE,
-      WORN,
+      "Ann wears them, and you can take them from their body if you kill them.",
     ]);
     // A hand for each ring.
     const hands = ["Left", "Right"];
     expect(ways(wears("Ring", hands), wears("Band", hands))).toEqual([WORN, WORN]);
-    expect(ways(wears("Ring", hands), wears("Gloves", hands, true))).toEqual([MAYBE, MAYBE]);
+    expect(ways(wears("Ring", hands), wears("Glove", hands, true))).toEqual([MAYBE, MAYBE]);
   });
 });
 

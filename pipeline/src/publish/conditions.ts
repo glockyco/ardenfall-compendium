@@ -413,7 +413,7 @@ function behindDoor(context: LockContext, door: Door, which: string): LockCondit
   // The crime belongs to the door. Whether taking the thing is one too depends on who owns the thing.
   const isCrime = isCrimeToOpen(door);
   const where = `Behind a ${which}locked door`;
-  const names = ways.keys.map(({ name }) => (/'s |^The /.test(name) ? name : `the ${name}`));
+  const names = ways.keys.map(keyNamed);
   const all = [...names, ...ways.others];
   const opens =
     all.length === 0
@@ -501,6 +501,9 @@ function lockOf(where: string, opens: string | null, ways: WaysToOpen): LockCond
   };
 }
 
+/** `the Food Store Key`, but `Iago's Key`. */
+const keyNamed = ({ name }: Link): string => (/'s |^The /.test(name) ? name : `the ${name}`);
+
 /** What opens the lock of a thing. Nothing for one that is open. */
 export function lockConditions(
   context: LockContext,
@@ -510,7 +513,7 @@ export function lockConditions(
 ): LockCondition[] {
   const ways = waysToOpen(context, lock);
   if (ways === null) return [];
-  const all = [...ways.keys.map(({ name }) => name), ...ways.others];
+  const all = [...ways.keys.map(keyNamed), ...ways.others];
   const how = all.length === 0 ? NOTHING_OPENS : `Opens with ${listed(all, "or")}.`;
   const opens = `${how}${door?.opensFromInside ? " Opens from the inside." : ""}`;
   if (!door?.lockedDuring) return [lockOf("Locked", opens, ways)];

@@ -272,7 +272,7 @@ describe("the first sentence of a place", () => {
       ],
     };
     expect(placePage(members, "old-hut").opening).toBe(
-      "The entrance is in Westford. It is locked and opens with Brass Key or a lockpick (Hard).",
+      "The entrance is in Westford. It is locked and opens with the Brass Key or a lockpick (Hard).",
     );
   });
 });

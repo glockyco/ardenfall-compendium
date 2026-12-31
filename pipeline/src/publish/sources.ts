@@ -34,7 +34,7 @@ import type {
   Spot,
 } from "./document.ts";
 import { type FactReader, productsBySkill, worth } from "./facts.ts";
-import { byEffort } from "./easiest.ts";
+import { byEffort, isSeveralThings } from "./easiest.ts";
 import { marksIn, together } from "./gate.ts";
 import { grouped } from "./numbers.ts";
 import { merchantsOf } from "./merchants.ts";
@@ -117,7 +117,7 @@ class Finder {
 
   sources(): Map<string, Source[]> {
     return new Map(
-      [...this.#finds].map(([id, finds]) => [id, rowsOf(finds, this.context)] as const),
+      [...this.#finds].map(([id, finds]) => [id, rowsOf(id, finds, this.context)] as const),
     );
   }
 
@@ -646,9 +646,15 @@ const rewardFor = (when: RewardCondition["when"]): RewardCondition => ({
 
 /** One row for equal finds in one place, the easiest first. */
 function rowsOf(
+  itemId: string,
   finds: readonly Found[],
-  { world, cast }: Pick<SourceContext, "world" | "cast">,
+  { loaded, world, cast }: Pick<SourceContext, "loaded" | "world" | "cast">,
 ): Source[] {
+  const item = loaded.rows.item.get(itemId);
+  const thing = {
+    isPlural: isSeveralThings(item?.name ?? ""),
+    isWeapon: /^(?:Melee|Bow|Arrow|Throwing|StaveSpell)ItemData$/.test(item?.gameClass ?? ""),
+  };
   const groups = new Map<string, { place: Place | null; finds: Found[] }>();
   for (const find of finds) {
     const place = find.position === null ? null : world.place(find.position);
@@ -674,12 +680,18 @@ function rowsOf(
     else group.finds.push(find);
   }
   return byEffort(
-    mergeWays([...groups.values()].map(({ place, finds: equal }) => row(place, equal, world, cast))), // prettier-ignore
+    mergeWays([...groups.values()].map(({ place, finds: equal }) => row(place, equal, thing, world, cast))), // prettier-ignore
     world,
   );
 }
 
-function row(place: Place | null, finds: readonly Found[], world: World, cast: Cast): Source {
+function row(
+  place: Place | null,
+  finds: readonly Found[],
+  thing: Parameters<typeof takeCondition>[2],
+  world: World,
+  cast: Cast,
+): Source {
   const [first] = finds;
   if (first === undefined) throw new Error("A source needs a find.");
   const spots = new Map<string, Spot>();
@@ -716,7 +728,7 @@ function row(place: Place | null, finds: readonly Found[], world: World, cast: C
     price: first.price ?? null,
     conditions: [
       ...first.doors,
-      ...(taking ? [takeCondition(taking, owner)] : []),
+      ...(taking ? [takeCondition(taking, owner, thing)] : []),
       ...first.conditions,
     ],
     recipe: first.recipe ?? null,

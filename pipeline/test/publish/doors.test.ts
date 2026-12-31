@@ -236,7 +236,7 @@ describe("an interior behind a closed door", () => {
     expect(waysTo("crown", members)).toEqual([[byLock]]);
     const { ways, finds, containers } = placePage(members, "old-hut");
     expect(ways[0]?.in?.conditions.map(({ text }) => text)).toEqual([
-      "Locked. Opens with Brass Key or a lockpick (Hard).",
+      "Locked. Opens with the Brass Key or a lockpick (Hard).",
     ]);
     expect(finds.map(({ conditions }) => conditions)).toEqual([[]]);
     expect(containers.map(({ conditions }) => conditions)).toEqual([[]]);

@@ -107,11 +107,11 @@
             "quests": [],
             "people": [],
             "kind": "locked",
-            "text": "Locked. Opens with Food Store Key or a lockpick (Very Easy).",
+            "text": "Locked. Opens with the Food Store Key or a lockpick (Very Easy).",
             "short": "Key or lockpick: Very Easy",
             "of": "itself",
             "where": "Locked",
-            "opens": "Opens with Food Store Key or a lockpick (Very Easy).",
+            "opens": "Opens with the Food Store Key or a lockpick (Very Easy).",
             "isOpenable": true,
             "level": "Very Easy",
             "isByHours": false,
@@ -1772,7 +1772,7 @@
           "isInPockets": false,
           "isWorn": true,
           "kind": "kill",
-          "text": "Iago the Old wears it, and you can take it from his body if you kill him.",
+          "text": "Iago the Old carries it, and you can take it from his body if you kill him.",
           "short": "Only by killing"
         },
         {

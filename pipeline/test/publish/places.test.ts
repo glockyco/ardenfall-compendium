@@ -115,7 +115,7 @@ describe("doors", () => {
       [
         1,
         [
-          "Locked. Opens with Brass Key or a lockpick (Hard). Opens from the inside.",
+          "Locked. Opens with the Brass Key or a lockpick (Hard). Opens from the inside.",
           "Opening this lock is a crime, even with the key.",
         ],
       ],

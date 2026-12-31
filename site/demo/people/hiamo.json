@@ -1796,7 +1796,7 @@
           "isInPockets": false,
           "isWorn": true,
           "kind": "kill",
-          "text": "Hiamo wears it, and you can take it from her body if you kill her.",
+          "text": "Hiamo wears them, and you can take them from her body if you kill her.",
           "short": "Only by killing"
         },
         {
@@ -1874,7 +1874,7 @@
           "isInPockets": false,
           "isWorn": true,
           "kind": "kill",
-          "text": "Hiamo wears it, and you can take it from her body if you kill her.",
+          "text": "Hiamo wears them, and you can take them from her body if you kill her.",
           "short": "Only by killing"
         },
         {
