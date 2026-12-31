@@ -328,6 +328,64 @@ internal static partial class NodeTypes
             Who = g.Who(s, n.character, Name<GetTeleportPointsCharacterNode>()),
         });
         Value<GetDialogArgumentNode>((_, _, n, _) => Of(CheckKind.Other, n) with { Name = $"[{n.argumentIndex}]" });
+        Value<DumbCheck>((_, _, n, _) => Of(CheckKind.Stat, n) with
+        {
+            Who = Blank.Player,
+            Names = new[] { CoreStats.intelligence },
+            Comparison = "LessOrEqualTo",
+            Amount = n.maxIntelligence,
+        });
+        Value<HasDialogRumor>((_, _, n, _) => GraphReader.SpeakableRumour(n));
+        Value<CheckRumorNode>((g, _, n, _) => Of(CheckKind.Rumour, n) with
+        {
+            Subjects = g.Needed(n.rumor, "CheckRumorNode.rumor"),
+        });
+        Value<GetBountyNode>((g, s, n, p) => Of(CheckKind.Bounty, n) with
+        {
+            Name = p,
+            ComparedWith = g.Read(s, n, GraphReader.BountyPort).Source,
+            Subjects = GraphReader.One(g.Reference(g.Read(s, n, GraphReader.BountyPort).Fixed as UnityEngine.Object, "GetBountyNode")),
+        });
+        Value<EditorCheck>((_, _, n, _) => Of(CheckKind.Never, n));
+        Value<DebugToolCheck>((_, _, n, _) => Of(CheckKind.Program, n) with { Name = "enableDebugTools" });
+        Value<CheckRecipeUnlockedNode>((g, _, n, _) => Of(CheckKind.RecipeLearned, n) with
+        {
+            Subjects = g.Needed(n.recipe, "CheckRecipeUnlockedNode.recipe"),
+        });
+        Value<GetRecipeUnlockedCountNode>((_, _, n, _) => Of(CheckKind.RecipeLearned, n) with
+        {
+            Names = new[] { n.includePotions ? "Potions" : null, n.includeFood ? "Food" : null }.OfType<string>().ToList(),
+        });
+        Value<CharacterDataCheck>((g, s, n, _) => Of(CheckKind.Character, n) with
+        {
+            Who = g.Person(s, GraphReader.FirstOf(n)),
+            Subjects = g.References(n.filter.whitelistCharacterDatas, Name<CharacterDataCheck>()),
+            Names = g.References(n.filter.blacklistCharacterDatas, Name<CharacterDataCheck>()).Select(r => "!" + r.Id).ToList(),
+        });
+        Value<GetCharacterGroupCharacterCount>((g, _, n, p) => Of(CheckKind.CharacterGroup, n) with
+        {
+            QuestPart = g.Part(n.characterGroupObject, Name<GetCharacterGroupCharacterCount>()),
+            Name = p,
+        });
+        Value<CheckLockedNode>((g, _, n, _) => g.Locked(n, n.staticReference, "Locked"));
+        Value<CheckDoorState>((g, _, n, p) => g.Locked(n, n.staticReference, p));
+        Value<CheckContainerState>((g, _, n, p) => g.Locked(n, n.staticReference, p));
+        Value<GetGlobalValueNode>((g, s, n, _) => Of(CheckKind.GlobalVariable, n) with
+        {
+            Name = n.inputKey ? g.KeyOf(s, n) : Reading.Values.Text(n.valueId),
+        });
+        Value<GetCrimeRegionNode>((g, s, n, p) => Of(CheckKind.Other, n) with
+        {
+            Name = p,
+            Who = g.Who(s, n.referenceCharacter, Name<GetCrimeRegionNode>()),
+        });
+        Value<GetEquipmentNode>((g, s, n, p) => Of(CheckKind.Equipped, n) with
+        {
+            Name = p,
+            Who = g.Who(s, n.targetCharacter, Name<GetEquipmentNode>()),
+            Subjects = g.References(n.filter?.itemWhitelist, Name<GetEquipmentNode>()),
+        });
+        Value<FlowScriptNode>((g, s, n, p) => g.Computed(s, n, p) with { Kind = CheckKind.Script, Value = n.Code });
     }
 
     /// <summary>Nodes that compute a value from their inputs or from the running game.</summary>

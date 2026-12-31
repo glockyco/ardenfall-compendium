@@ -89,6 +89,11 @@ public static class Locks
 /// <summary>What makes a lock one that somebody has to be talked to for.</summary>
 public sealed record DialogueLock(Ardenfall.Dialog.DialogFlowGraph? Conversation)
 {
+    private static readonly HiddenField<DialogLock, Ardenfall.Dialog.DialogFlowGraph?> Talk = new("dialog");
+
     /// <summary>Null for an object without one.</summary>
-    public static DialogueLock? On(UnityEngine.Component component) => ThisGame.DialogueLock(component);
+    public static DialogueLock? On(UnityEngine.Component component) =>
+        component.GetComponent<DialogLock>() is { } found && found != null ? new DialogueLock(ConversationOf(found)) : null;
+
+    public static Ardenfall.Dialog.DialogFlowGraph? ConversationOf(DialogLock component) => Talk.Of(component);
 }

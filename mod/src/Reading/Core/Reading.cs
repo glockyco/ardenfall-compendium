@@ -178,6 +178,10 @@ public static class AssetIdentity
         (typeof(Ardenfall.Questing.QuestData), Kind.Quest),
         (typeof(Ardenfall.Dialog.DialogFlowGraph), Kind.Dialogue),
         (typeof(Ardenfall.UI.TutorialAsset), Kind.Tutorial),
+        (typeof(Ardenfall.Shop.ShopDataAsset), Kind.Shop),
+        (typeof(Ardenfall.Crime.CrimeRegionAsset), Kind.CrimeRegion),
+        (typeof(KnowledgeAsset), Kind.Knowledge),
+        (typeof(RumorData), Kind.Rumour),
     };
 
     /// <summary>
@@ -189,7 +193,7 @@ public static class AssetIdentity
     /// </remarks>
     public static Ref? Of(Object asset)
     {
-        foreach (var (type, kind) in Kinds.Concat(ThisGame.Kinds))
+        foreach (var (type, kind) in Kinds)
         {
             if (!type.IsInstanceOfType(asset)) continue;
             var table = BuiltLookupTable.Instance;
@@ -327,8 +331,8 @@ public static class Values
     public static Stacking Stacking(StatusEffectData.StackMode mode) => new()
     {
         Type = mode.type.ToString(),
-        Factor = ThisGame.StackFactor(mode),
-        AddedLevel = ThisGame.StackLevel(mode),
+        Factor = mode.stackFactor,
+        AddedLevel = null,
         MaxLevel = mode.maxLevel < 0 ? null : mode.maxLevel,
     };
 }

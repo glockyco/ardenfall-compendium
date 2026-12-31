@@ -28,8 +28,15 @@ public sealed class WorldNumbersReader : IReader<BalanceValue>
         var game = Resources.FindObjectsOfTypeAll<ArdenfallGame>().Single(found => found.gameObject.scene.IsValid());
         return ClockOf(Below<TimeManager>(game))
             .Concat(SavingOf(Below<AutoSaver>(game)))
-            .Concat(ThisGame.Difficulties(game.playerPrefab));
+            .Concat(DifficultiesOf(game.playerPrefab.GetComponent<PlayerDifficultyController>()));
     }
+
+    /// <summary>What each difficulty makes of the damage that a player does and takes and of the experience they get.</summary>
+    public static IReadOnlyList<BalanceValue> DifficultiesOf(PlayerDifficultyController controller) => BalanceNumbers.Of(
+        controller,
+        from difficulty in Enum.GetNames(typeof(GameDifficulty))
+        from what in new[] { "DamageOut", "DamageIn", "XP" }
+        select $"{difficulty.ToLowerInvariant()}{what}Multiplier");
 
     public static IReadOnlyList<BalanceValue> ClockOf(TimeManager clock) => BalanceNumbers.Of(clock, Clock);
 

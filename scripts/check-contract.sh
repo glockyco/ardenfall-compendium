@@ -4,5 +4,4 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 dotnet run --project contract/generate -- contract/generated
-dotnet run --project mod/demo/generate -- mod/demo/generated
-git diff --exit-code -- contract/generated mod/demo/generated
+git diff --exit-code -- contract/generated

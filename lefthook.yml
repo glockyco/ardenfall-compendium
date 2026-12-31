@@ -50,7 +50,7 @@ pre-push:
     - name: site
       run: scripts/hook.sh bash -c 'bun run --cwd site check && bun run --cwd site build && bun run --cwd site build:test && bun run --cwd site test:built && bun run --cwd site visit'
     - name: contract
-      glob: "{mod/demo,contract}/**/*.cs"
+      glob: "contract/**/*.cs"
       run: scripts/hook.sh scripts/check-contract.sh
     # GitHub can't build the mod, because it needs the files of the game.
     - name: mod

@@ -129,16 +129,20 @@
   <More title="Casting spells">
     <ul>
       <li>
-        <strong>Slate or scroll:</strong> select it in your inventory and press a number key. Close the
-        inventory and press the same key to cast it. A scroll can only be used once.
+        <p>
+          <strong>Slate or scroll:</strong> select it in your inventory and press a number key. Close
+          the inventory and press the same key to cast it. A scroll can only be used once.
+        </p>
       </li>
       <li>
-        <strong>Stave:</strong> equip it like a weapon. The left mouse button casts its primary spell,
-        and the right one casts its secondary spell.
+        <p>
+          <strong>Stave:</strong> equip it like a weapon. The left mouse button casts its primary spell,
+          and the right one casts its secondary spell.
+        </p>
       </li>
     </ul>
   </More>
-  <p>
+  <p class="links">
     <a href={listUrl(kindOf("Slate"))}>All slates, scrolls and staves</a>
     <a href={ruleUrl("spells")}>How spells work</a>
   </p>
@@ -160,10 +164,7 @@
     display: grid;
     gap: var(--space-1);
   }
-  li {
-    max-width: var(--reading);
-  }
-  p {
+  .links {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-4);

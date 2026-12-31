@@ -132,7 +132,7 @@ public sealed partial class PhotoSession
 
                 // The engine doesn't move the bones of someone whom no camera draws, and here none draws until the
                 // picture. The camera would aim at the pose that was drawn last.
-                foreach (var person in ThisGame.People()) AlwaysMove(person);
+                foreach (var person in People()) AlwaysMove(person);
                 if (shot.Subject.Head)
                     foreach (var step in Arrived(shot.Subject, cancellation)) yield return step;
                 else if (shot.Subject.Character != null)
@@ -140,7 +140,7 @@ public sealed partial class PhotoSession
                 who = Find(shot.Subject);
                 if (who != null) Cull(who, false);
                 if (shot.HidePeople)
-                    hidden.AddRange(ThisGame.People().Where(person => person != who && person.avatar != null));
+                    hidden.AddRange(People().Where(person => person != who && person.avatar != null));
                 foreach (var person in hidden) person.avatar.Hide();
                 Aim(camera, shot, who, first);
                 foreach (var step in Loaded(cancellation, report)) yield return step;
@@ -667,13 +667,13 @@ public sealed partial class PhotoSession
             Visible = inside.Count == 0 ? 0 : (float)free / inside.Count,
             HiddenBy = hiddenBy,
             HeadShown = who != null && shot.Subject.Head ? ShowsHead(camera, who, view.Eye, solid) : null,
-            Others = ThisGame.People()
+            Others = People()
                 .Where(person => person != null && person != who && !shot.HidePeople)
                 .Where(person => IsFree(view.Eye, person.EyePosition, solid))
                 .Sum(person => ShareOf(camera, person)),
             Clearance = Hit(view.Eye, view.Eye + ((view.Look - view.Eye).normalized * 1000), solid)?.distance,
             InsideSomething = Physics.OverlapSphere(view.Eye, 0.15f, solid, QueryTriggerInteraction.Ignore).Any(IsSeen),
-            People = ThisGame.People()
+            People = People()
                 .Where(person => person != null && Shows(camera, person.EyePosition) && !(shot.HidePeople && person != who))
                 .Where(person => IsFree(view.Eye, person.EyePosition, solid))
                 .Select(person => person.GetVisualName()).OrderBy(name => name, StringComparer.Ordinal).ToList(),
@@ -742,7 +742,9 @@ public sealed partial class PhotoSession
         // Some have a space behind it.
         person.GetVisualName().Trim() is var called && (called == name || called.EndsWith(" " + name, StringComparison.Ordinal));
 
-    private static List<CharacterBase> ByDistance(PhotoSubject subject) => ThisGame.People()
+    private static IEnumerable<CharacterBase> People() => WorldSingleton<CharacterManager>.Instance.GetAllNPCs();
+
+    private static List<CharacterBase> ByDistance(PhotoSubject subject) => People()
         .Where(person => person != null && person.avatar != null && !person.Dead)
         .OrderBy(person => Vector3.Distance(person.Transform.position, At(subject.Point))).ToList();
 
@@ -760,7 +762,7 @@ public sealed partial class PhotoSession
             "subjectMissing",
             found == null
                 ? $"Nobody called '{name}' is loaded near {place}. "
-                    + $"{ThisGame.People().Count(person => person != null && person.Dead && IsCalled(person, name))} of the name are dead. "
+                    + $"{People().Count(person => person != null && person.Dead && IsCalled(person, name))} of the name are dead. "
                     + $"{WhereIs(subject)}Nearest: {others}"
                 : $"'{name}' is at {found.Transform.position}, more than {subject.Radius} m from {place}.");
     }
@@ -952,7 +954,9 @@ public sealed partial class PhotoSession
             graphics.terrainGrassShadows = true;
             graphics.lodBias = 3;
             graphics.lightDistance = 4;
-            ThisGame.PictureSettings(game, graphics);
+            graphics.cloudQuality = GraphicSettings.CloudQuality.High;
+            graphics.FsrLevel = GraphicSettings.FSRLevel.Off;
+            graphics.enableFoliageShadows = true;
         }
 
         ArdenfallSettings.UpdateSettings(game, graphics, 0);

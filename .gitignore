@@ -35,9 +35,6 @@ mod/obj/
 contract/*/bin/
 contract/*/obj/
 mod/libs/
-mod/libs-demo/
-mod/demo/**/bin/
-mod/demo/**/obj/
 
 # Snapshots and ad-hoc
 snapshots/

@@ -142,12 +142,12 @@ public sealed class SnapshotPublisher
             .ThenBy(problem => problem.Owner?.Id, StringComparer.Ordinal)
             .ThenBy(problem => problem.Member, StringComparer.Ordinal)
             .ThenBy(problem => problem.Detail, StringComparer.Ordinal));
-        WriteOwn(nameof(Snapshot.Gaps), ThisGame.Gaps);
+        WriteOwn(nameof(Snapshot.Gaps), Array.Empty<Gap>());
         WriteOwn(nameof(Snapshot.Build), _run.Record.Build with { ExportedAt = exportedAt });
         counts[CrossingsName] = crossings;
         counts[ExportJson.Name(nameof(Snapshot.Images))] = _images.Count;
         counts[ExportJson.Name(nameof(Snapshot.Problems))] = _problems.Count;
-        counts[ExportJson.Name(nameof(Snapshot.Gaps))] = ThisGame.Gaps.Count;
+        counts[ExportJson.Name(nameof(Snapshot.Gaps))] = 0;
 
         Directory.CreateDirectory(Path.GetDirectoryName(_publishedDir)!);
         if (_crossings != null) Directory.Move(_run.StagingDir, _publishedDir);

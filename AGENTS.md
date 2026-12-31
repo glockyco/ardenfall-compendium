@@ -9,7 +9,7 @@ This repository builds a map and reference for players of Ardenfall. [`ROADMAP.m
 - `bun run test` tests the pipeline and the controller. The tests of the site read two finished builds, so run `bun run --cwd site build` and `build:test` before them, or they test an old one. `test:built` checks the files in seconds, `visit` opens every page, and `test` uses the pages in Chromium.
 - The hook before a push runs everything but `test`. GitHub runs that too, and `deploy` runs the ones for Firefox and WebKit.
 - After a change in `contract/src`, run `dotnet run --project contract/generate -- contract/generated` and commit the result. CI fails when the generated files differ.
-- Test both mods with [`scripts/test-mod.sh`](scripts/test-mod.sh). The hook before a push does it when a C# file has changed. CI can't, because the mods compile against the files of the games.
+- Test the mod with [`scripts/test-mod.sh`](scripts/test-mod.sh). The hook before a push does it when a C# file has changed. CI can't, because the mod compiles against the files of the game.
 - Keep TypeScript below 6.1, because `typescript-eslint` doesn't support later versions.
 - Run a package script that needs `.env` through `scripts/with-env.sh`. `bun run` doesn't pass `.env` to the commands in a script.
 - End a process only with [`scripts/end-process.sh`](scripts/end-process.sh) and its number, after you have read what it is. The script refuses processes that aren't of this project, and a rule stops commands that end others by a name or a computed list.

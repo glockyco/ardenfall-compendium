@@ -275,7 +275,6 @@
 
 <style>
   .lead {
-    max-width: var(--reading);
     margin-bottom: var(--space-3);
   }
   .skill {

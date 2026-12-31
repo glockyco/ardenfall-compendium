@@ -14,8 +14,7 @@ public sealed class SnapshotMembersTests
     {
         var expected = typeof(Snapshot).GetProperties()
             .Select(property => (ExportJson.Name(property.Name), RowType(property.PropertyType)));
-        // The Demo writes files of its own into a folder.
-        var listed = SnapshotMembers.All.Where(member => !member.Name.Contains('/')).Select(member => (member.Name, member.RowType));
+        var listed = SnapshotMembers.All.Select(member => (member.Name, member.RowType));
 
         Assert.Equal(expected.OrderBy(member => member.Item1), listed.OrderBy(member => member.Name));
     }

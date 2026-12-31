@@ -99,7 +99,7 @@ internal sealed partial class GraphReader
             int Id() => scope.Parent == null ? node.ID : _nextId++;
             switch (node)
             {
-                case FlowNode call when ThisGame.IsMacroCall(call):
+                case FlowNode call when call is IMacroNodeWrapper:
                     AddMacro(scope, call);
                     continue;
                 case MacroOutputNode output:
@@ -190,7 +190,7 @@ internal sealed partial class GraphReader
         {
             switch (vertex.Node)
             {
-                case FlowNode call when ThisGame.IsMacroCall(call):
+                case FlowNode call when call is IMacroNodeWrapper:
                     var macro = scope.MacroOf(call);
                     if (macro?.Find<MacroInputNode>() is { } input) LinkOutputs(vertex, macro, input, vertex.Port);
                     break;

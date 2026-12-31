@@ -17,7 +17,8 @@ internal static class Gaze
         if (EyesOf(avatar) is not { } eyes) return;
         eyes.defaultEyeMovement = still;
         eyes.targetEyeMovement = still;
-        ThisGame.LetEyesArrive(eyes);
+        // They reach their focus with the first frame. They turn by at most this many degrees in a second.
+        eyes.saccadeSpeed = float.MaxValue;
     }
 
     /// <summary>The game's own steps in their order, with the eyes at their focus afterwards.</summary>

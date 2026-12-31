@@ -29,7 +29,7 @@ namespace ArdenfallCompendium.Photos;
 /// </remarks>
 public sealed class Studio
 {
-    /// <summary>A layer without a name in both games.</summary>
+    /// <summary>A layer without a name.</summary>
     private const int Layer = 30;
 
     /// <summary>A narrow view keeps the proportions close to those of a drawing.</summary>
@@ -193,7 +193,7 @@ public sealed class Studio
             foreach (var (id, asset) in GameAssets.All<CharacterData>())
                 if (id.Id == request.Id) return (Valid(asset, request), new CharacterInstanceData());
         }
-        else if (request.Kind == "person" && ThisGame.StoredRecord(request.Id) is NPCRecord { StoredCharacterData: { } data } person)
+        else if (request.Kind == "person" && GameWorld.Data.masterRecordTable.GetStoredRecord(request.Id) is NPCRecord { StoredCharacterData: { } data } person)
         {
             return (Valid(data, request), person.CharacterInstanceData);
         }

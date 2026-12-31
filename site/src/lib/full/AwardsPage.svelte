@@ -127,7 +127,6 @@
 
 <style>
   .opening {
-    max-width: var(--reading);
     margin-bottom: var(--space-4);
   }
   ul {

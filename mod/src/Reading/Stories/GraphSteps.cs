@@ -53,7 +53,7 @@ internal sealed partial class GraphReader
         {
             Reply(
                 scope, node, "output", "output_fail", Reflected<Statement>(node, "statement")!, Opening(scope, node, "Show Topic"),
-                Reflected<bool>(node, "singleUse"), node.enableCheck ? node.check : null, ThisGame.ChangeOfRelationship(node), null),
+                Reflected<bool>(node, "singleUse"), node.enableCheck ? node.check : null, node.modifyRelationship ? node.modifyRelationshipAmount : null, null),
         },
     };
 
@@ -61,7 +61,7 @@ internal sealed partial class GraphReader
         scope, node, port, port + "_Fail", choice.statement,
         Logic.All(new[] { Truth(scope, node, port), Task(scope, choice.condition) }, ClassName(node.GetType())),
         choice.singleUse, choice.enableCheck ? choice.choiceCheck : null,
-        ThisGame.ChangeOfRelationship(choice), choice.actionTask);
+        choice.modifyRelationship ? choice.modifyRelationshipAmount : null, choice.actionTask);
 
     private Reply Reply(
         GraphScope scope, GameNode node, string port, string failurePort, Statement statement, Check? condition, bool singleUse,
@@ -156,9 +156,12 @@ internal sealed partial class GraphReader
         _ => action with { Value = value.Word ?? "" },
     };
 
+    /// <summary>The input of a node that names whom the player owes a bounty.</summary>
+    public const string BountyPort = "Crime Region";
+
     public Action Region(GraphScope scope, GameNode node, Action action)
     {
-        var region = Read(scope, node, ThisGame.BountyPort);
+        var region = Read(scope, node, BountyPort);
         return action with { Subjects = One(Reference(region.Fixed as Object, action.GameClass)), From = region.Source };
     }
 

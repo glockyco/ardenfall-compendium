@@ -22,7 +22,7 @@ public sealed class StatsReader : IReader<Stat>
             Used = used.Contains(stat),
             IsAttribute = stat.isAttribute,
             Name = Values.Text(stat.statName),
-            ShortName = Values.Text(ThisGame.ShortName(stat)),
+            ShortName = Values.Text(stat.shortStatName),
             Description = Values.Text(stat.statDescription),
             LongDescription = Values.Text(stat.longStatDescription),
             Icon = run.Icon(stat.icon, stat.iconColor),

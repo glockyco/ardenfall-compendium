@@ -48,7 +48,7 @@ Ask before you start the game. `skill://live-extraction` covers installing and d
 6. `controller pick --from <run> --to <dir> <name>` copies single pictures at full size, such as for home. It takes only pictures of a public build that have no problem and are unchanged since the game took them.
 
 - `weather` is the name of an asset, or `clear` for the clear weather of the place. The mod refuses a weather that a player never has there, because some areas have one of their own, such as a forest in constant fog. `weathers` in the record names the possible ones.
-- The current game measures how bright a picture is and follows over some seconds. Its time stands still while a picture is taken, so `PhotoCamera.Adapted` lets that happen at once for each picture. Without it, the light of the first picture stays for all others. A white sky by day is no fault of the tool, because a player sees it too.
+- The game measures how bright a picture is and follows over some seconds. Its time stands still while a picture is taken, so `PhotoCamera.Adapted` lets that happen at once for each picture. Without it, the light of the first picture stays for all others. A white sky by day is no fault of the tool, because a player sees it too.
 - `PhotoCamera.cs` copies the player's own camera, so that it keeps the game's distances and smoothing.
 - A picture of the world is one shot of the game. Less haze, more light, a good hour and clear weather help to see what is there. Never join shots, calculate another light, enlarge a small shot or hide something that a player would look for.
 - A picture of a place has one subject, whole and with some air around it. A tower needs its top and its foot.

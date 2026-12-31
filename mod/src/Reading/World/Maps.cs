@@ -74,7 +74,7 @@ public sealed class CellReader : IReader<Cell>
                     Name = PlaceNames.Of(cell),
                     Level = cell.cellSettings.level,
                     Region = cell.GetRegion() is { } region && region != null ? region.name : null,
-                    CrimeRegion = ThisGame.CrimeRegion(run, cell, owner),
+                    CrimeRegion = run.Ref(cell.cellSettings.crimeRegion, owner, "CellSettings.crimeRegion"),
                     InBuild = inBuild.Contains(cell.id),
                 });
                 if (row != null) yield return row;
@@ -116,7 +116,7 @@ public sealed class PlaceReader : IReader<Place>
             {
                 Id = owner.Id,
                 Name = Values.Text(place.locationName),
-                PlaceType = ThisGame.PlaceType(place),
+                PlaceType = place.locationType.ToString(),
                 ShownOnMap = place.showOnMap && !place.showOnMapDebugOnly,
                 AnnouncedOnEntry = place.displayOnEnterVolume,
                 Icon = run.Icon(place.icon, null),

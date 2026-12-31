@@ -13,21 +13,18 @@ public sealed class SnapshotMember
         string name,
         Type rowType,
         MemberSource source,
-        Func<ReadingRun, IEnumerable<object?>>? read = null,
-        Type? record = null,
-        string folder = "")
+        Func<ReadingRun, IEnumerable<object?>>? read = null)
     {
-        Name = folder + ExportJson.Name(name);
+        Name = ExportJson.Name(name);
         RowType = rowType;
         Source = source;
         Read = read;
-        record ??= typeof(Snapshot);
-        var type = record.GetProperty(name)?.PropertyType
-            ?? throw new ArgumentException($"{record.Name} has no member '{name}'.", nameof(name));
+        var type = typeof(Snapshot).GetProperty(name)?.PropertyType
+            ?? throw new ArgumentException($"{nameof(Snapshot)} has no member '{name}'.", nameof(name));
         IsList = type != rowType;
     }
 
-    /// <summary>The name in the schema, behind its folder when it has one.</summary>
+    /// <summary>The name in the schema.</summary>
     public string Name { get; }
 
     public Type RowType { get; }
@@ -61,16 +58,6 @@ public sealed class SnapshotMember
     public static SnapshotMember FromScenes<TRow>(string name)
         where TRow : class => new(name, typeof(TRow), MemberSource.Scenes);
 
-    /// <summary>A member that this game cannot fill. Its file stays empty, and `Snapshot.Gaps` has to name it.</summary>
-    public static SnapshotMember Gap<TRow>(string name)
-        where TRow : class => new(name, typeof(TRow), MemberSource.Gap);
-
-    /// <summary>A member of another record, whose files lie in a folder of the snapshot.</summary>
-    /// <param name="folder">With the slash at its end.</param>
-    public static SnapshotMember Beside<TRow>(Type record, string folder, string name, params IReader<TRow?>[] readers)
-        where TRow : class =>
-        new(name, typeof(TRow), MemberSource.Readers, run => readers.SelectMany(reader => reader.Read(run)), record, folder);
-
     /// <summary>What the export records about itself.</summary>
     public static SnapshotMember FromRun<TRow>(string name)
         where TRow : class => new(name, typeof(TRow), MemberSource.Run);
@@ -82,5 +69,4 @@ public enum MemberSource
     Scenes,
     WorldScene,
     Run,
-    Gap,
 }

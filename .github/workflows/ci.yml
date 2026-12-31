@@ -127,7 +127,7 @@ jobs:
         # Exact SDK versions avoid aka.ms channel redirects to private release blobs.
         with: { dotnet-version: "10.0.405" }
       - name: check the format
-        run: dotnet format whitespace . --folder --include mod/src/ mod/demo/ mod-tests/ contract/ --verify-no-changes
+        run: dotnet format whitespace . --folder --include mod/src/ mod-tests/ contract/ --verify-no-changes
       # Building the generator also builds the contract. The pipeline and the controller read the
       # generated files, and nothing else notices when they no longer match the C# records.
       - run: scripts/check-contract.sh

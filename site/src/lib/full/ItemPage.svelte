@@ -460,10 +460,10 @@
 
 <style>
   .does {
+    --reading: var(--reading-lead);
     display: grid;
     gap: var(--space-1);
     margin-top: var(--space-3);
-    max-width: 46rem;
     font: var(--font-lead);
   }
   .does:empty {
@@ -485,7 +485,6 @@
     max-width: 46rem;
   }
   .book p {
-    max-width: var(--reading);
     margin-bottom: var(--space-2);
     white-space: pre-line;
   }

@@ -70,7 +70,7 @@ public sealed record CellScenePlan(IReadOnlyList<PlannedScene> Cells, IReadOnlyL
 /// <summary>The cell scenes of the running build.</summary>
 /// <remarks>
 /// The scene table decides, not the `CellData` assets. A build can hold hundreds of cell assets whose
-/// scenes it leaves out, as the Demo does.
+/// scenes it leaves out.
 /// </remarks>
 public static class CellScenes
 {
@@ -260,7 +260,7 @@ public sealed class CellScene
     private IReadOnlyList<Position>? Waypoints(Component component)
     {
         if (component.GetComponent<WaypointComponent>() is not { } waypoints || waypoints == null) return null;
-        return ThisGame.IsPoint(waypoints)
+        return waypoints.singlePointSelf
             ? new[] { PositionOf(component) }
             : waypoints.points.Select(point => GameWorld.Position(Map, component.transform.position + point.position)).ToList();
     }
