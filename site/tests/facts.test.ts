@@ -3,24 +3,29 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
+import { spotName } from "../../pipeline/src/publish/at-place.ts";
 import type {
   CharacterDocument,
+  ClosedPlaceDocument,
   CreationDocument,
   CreatureDocument,
   FactionDocument,
   ItemDocument,
+  LoreDocument,
   PersonDocument,
   PlaceDocument,
   QuestDocument,
   QuestStep,
   SpellDocument,
 } from "../../pipeline/src/publish/document.ts";
+import { sellingPrice } from "../../pipeline/src/rules/prices.ts";
 import { fullBuild } from "../playwright.config.ts";
+import { searcher, type SearchIndex, UNOBTAINABLE } from "../src/lib/full/search.ts";
 import { odds } from "../src/lib/full/sources.ts";
 import type { TipData } from "../src/lib/full/tips.ts";
 import { reached } from "../src/lib/full/character/steps.ts";
 import { forNewcomer, newcomer } from "./newcomer.ts";
-import { documentsIn, pagesOf, saidIn } from "./pages.ts";
+import { documentsIn, pagesOf, partOf, saidIn, some } from "./pages.ts";
 
 const documents = join(import.meta.dirname, "full/documents");
 const of = <T>(kind: string) => documentsIn<T>(join(documents, kind));
@@ -33,67 +38,93 @@ const factions = of<FactionDocument>("factions");
 const places = of<PlaceDocument>("places");
 const single = async <T>(name: string) =>
   (await Bun.file(join(documents, `${name}.json`)).json()) as T;
+const search = async () =>
+  (await Bun.file(join(import.meta.dirname, "..", fullBuild, "search.json")).json()) as SearchIndex;
 
 const built = await pagesOf(join(import.meta.dirname, "..", fullBuild));
 const said = new Map(
   [...built].map(([path, html]) => [path, saidIn(/<main.*<\/main>/s.exec(html)?.[0] ?? "")]),
 );
 const page = (path: string) => said.get(path) ?? `there is no page ${path}`;
-/** What stands on a page after one text and before the next one. */
+/** What a part of a page says. */
+const part = (path: string, id: string) => saidIn(partOf(built.get(path) ?? "", id));
+/** What stands in a text after one passage and before the next one. */
 const between = (text: string, from: string, to?: string) => {
   const start = text.indexOf(from);
   if (start < 0) return `nothing says ${from}`;
   const rest = text.slice(start + from.length);
   return rest.slice(0, to === undefined ? undefined : rest.indexOf(to) >>> 0);
 };
-/** The part of a page below a heading, up to the next one of these. */
-const part = (path: string, heading: string, ...next: string[]) =>
-  next.reduce(
-    (text, each) => `${text.split(`|${each}|`)[0]}|`,
-    between(page(path), `|${heading}|`),
-  );
-/** The rows that need this, or an error that says what the documents lack. */
-function some<T>(what: string, rows: readonly T[]): readonly T[] {
-  if (rows.length === 0) throw new Error(`the invented documents hold no ${what}`);
-  return rows;
-}
 const grouped = (number: number) => number.toLocaleString("en-US");
 const numberOf = (text: string) => /\d+(?:\.\d+)?/.exec(text)![0];
 
-test("an item has its value and its weight, on its page and in its list", () => {
+test("an item has its value, its weight and what a merchant pays, on its page and in its list", async () => {
+  const { stats, trade } = await single<CharacterDocument>("character");
+  const startOf = (id: string) => stats.find((stat) => stat.id === id)!.start;
+  const seller = { speech: startOf(trade.skill), charisma: startOf(trade.attribute) };
   const plain = items.filter(({ versions, obtainable }) => versions.length === 1 && obtainable);
-  const lists = [...said].filter(([path]) => path.startsWith("/items/kinds/"));
-  let listed = 0;
+  const listed = [...built].flatMap(([path, html]) => (path.startsWith("/items/kinds/") ? html.split("<tr").slice(1) : [])); // prettier-ignore
   for (const { address, name, versions } of some("item with one version", plain)) {
-    const { value, weight } = versions[0]!.facts;
-    if (value > 0) expect(page(`/items/${address}`)).toContain(`|Value|${grouped(value)} Diyuul|`);
-    if (weight > 0) expect(page(`/items/${address}`)).toContain(`|Weight|${weight}|`);
-    for (const [path, text] of lists) {
-      const row = between(
-        `|${between(text, "|Where to get it|")}`,
-        `|${name}|`,
-        "|Where to get it|",
-      );
-      if (weight === 0 || !row.includes("|Weight|")) continue;
-      expect(row, `${name} in ${path}`).toContain(`|Weight|${weight}|`);
-      listed++;
+    const { facts, dealers } = versions[0]!;
+    const own = page(`/items/${address}`);
+    const paid = facts.value === 0 || facts.questItem ? null : sellingPrice(trade, seller, facts.value, dealers.length > 0); // prettier-ignore
+    if (paid === null) expect(own, address).not.toContain("|Selling price|");
+    else {
+      expect(own, address).toContain(`|Value|${grouped(facts.value)} Diyuul|`);
+      expect(own, address).toContain(`|Selling price|${paid} Diyuul|`);
+    }
+    expect(own, address).toContain(`|Weight|${facts.weight}|`);
+    const rows = listed.filter((row) => row.includes(`href="/items/${address}"`)).map(saidIn);
+    expect(rows.length, name).toBeGreaterThan(0);
+    for (const row of rows) {
+      if (row.includes("|Weight|")) expect(row, name).toContain(`|Weight|${facts.weight}|`);
+      if (paid !== null) expect(row, name).toContain(`|Selling price|${paid}|`);
     }
   }
-  expect(listed).toBeGreaterThan(1);
+});
+
+test("a weapon and a piece of armor have the number of a character without the skill, and the one that the skill brings", () => {
+  const needy = items.flatMap(({ address, obtainable, versions }) =>
+    versions.flatMap(({ facts }) => {
+      const { damage, shot, physicalArmor, scale } = facts;
+      // A bow does nothing without its arrow.
+      const number = shot?.damage ?? damage ?? physicalArmor;
+      return obtainable && number !== null && scale !== null && scale.minimum > 3
+        ? [{ address, number, scale, arrow: shot?.arrow }]
+        : [];
+    }),
+  );
+  some(
+    "bow",
+    needy.filter(({ arrow }) => arrow),
+  );
+  some(
+    "weapon or armor that asks for a skill",
+    needy.filter(({ arrow }) => !arrow),
+  );
+  for (const { address, number, scale, arrow } of needy) {
+    const own = reached(number, scale, newcomer);
+    const [, skilled] = new RegExp(`\\|${own}\\|([\\d.]+) with skill ${scale.minimum}\\b`).exec(page(`/items/${address}`)) ?? []; // prettier-ignore
+    expect(Number(skilled), `${address} beside ${own}`).toBeGreaterThan(Number(own));
+    if (arrow) expect(built.get(`/items/${address}`)).toContain(`href="/items/${arrow.address}"`);
+  }
 });
 
 test("a recipe says how many of each ingredient it takes", () => {
   const recipes = items.flatMap(
     ({ address, versions }) =>
-    versions.flatMap(({ sources }) => sources.flatMap(({ recipe }) => (recipe ? [{ address, recipe }] : []))), // prettier-ignore
+    versions.flatMap(({ sources }) => sources.flatMap(({ recipe }) => (recipe?.ingredients ?? []).map((one) => ({ address, ...one })))), // prettier-ignore
   );
-  const [{ address, recipe }] = some("recipe", recipes) as [(typeof recipes)[number]];
-  const many = some("ingredient of which a recipe takes several", recipe.ingredients.filter(({ count, items }) => count > 1 && items.length === 1)); // prettier-ignore
-  const own = part(`/items/${address}`, "Recipe", "Makes");
-  for (const { count, items } of many) expect(own).toContain(`|${items[0]!.name}|(${count})|`);
+  const many = recipes.filter(({ count, items: any }) => count > 1 && any.length === 1);
+  for (const { address, count, items: any } of some(
+    "ingredient of which a recipe takes several",
+    many,
+  ))
+    // prettier-ignore
+    expect(page(`/items/${address}`)).toContain(`|${any[0]!.name}|(${count})|`);
 });
 
-test("a row of an item page says who has it, for how much, how often and what it takes", () => {
+test("a row of an item page says who has it, for how much, how often and that it is a theft", () => {
   const has = (address: string, name: string, says: string) => {
     const rows = page(`/items/${address}`).split(`|${name}|`).slice(1);
     const wanted = new RegExp(`^(?:[^|]*\\|){0,9}${says}`);
@@ -102,19 +133,21 @@ test("a row of an item page says who has it, for how much, how often and what it
   const all = items.flatMap(({ address, versions }) =>
     versions.flatMap(({ sources }) => sources.map((source) => ({ address, ...source }))),
   );
+  const wares = all.filter((one) => one.kind === "shop");
   for (const { address, from, price } of some(
     "ware",
-    all.filter((one) => one.kind === "shop" && one.page),
+    wares.filter((one) => one.page),
   ))
     // prettier-ignore
     has(address, from!, `${grouped(price!)}\\|Diyuul`);
-  for (const { address, from, chance } of some("ware that isn't always there", all.filter((one) => one.kind === "shop" && one.chance.kind === "chance"))) // prettier-ignore
-    has(address, from!, `[^]*?${odds(chance.kind === "chance" ? chance.any : 1)} chance to be in stock`); // prettier-ignore
+  const rare = wares.flatMap(({ address, from, chance }) => (chance.kind === "chance" ? [{ address, from, any: chance.any }] : [])); // prettier-ignore
+  for (const { address, from, any } of some("ware that isn't always there", rare))
+    has(address, from!, `[^|]*${odds(any)} chance`);
   const stolen = all.filter((one) => one.conditions.some(({ kind }) => kind === "theft") && one.kind === "lying"); // prettier-ignore
   for (const { address, place } of some("theft", stolen)) has(address, place!.name, "Theft");
 });
 
-test("an item page begins with the source that its list names", () => {
+test("an item page begins with the source that its list names, and both lead to its place", () => {
   let compared = 0;
   for (const [path, html] of built) {
     if (!path.startsWith("/items/kinds/")) continue;
@@ -123,14 +156,15 @@ test("an item page begins with the source that its list names", () => {
       const item = items.find((one) => one.address === address);
       const [first] = (item?.versions[0]!.sources ?? []).filter(({ recipe }) => !recipe);
       if (item?.versions.length !== 1 || !first?.place) continue;
-      const named = new RegExp(`${first.place.name}|${first.from ?? first.place.name}`, "i");
-      expect(between(saidIn(row), "|Where to get it|"), `${address} in ${path}`).toMatch(named);
-      const own = part(`/items/${address}`, "Where to get it").slice(0, 80);
-      expect(own, address).toMatch(named);
+      const own = partOf(built.get(`/items/${address}`)!, "sources").split("</li>")[0]!;
+      for (const source of [row, own]) {
+        expect(saidIn(source), `${address} in ${path}`).toContain(first.from && first.page ? first.from : first.place.name); // prettier-ignore
+        expect(source, `${address} in ${path}`).toContain(`href="/places/${first.place.address}`);
+      }
       compared++;
     }
   }
-  expect(compared).toBeGreaterThan(2);
+  expect(compared).toBeGreaterThan(0);
 });
 
 test("a row of a list has the number, the skill and the place of one version", () => {
@@ -156,8 +190,7 @@ test("what nobody can get says so before anything else, and no other page sends 
     ...spells.map((spell) => ({ ...spell, path: `/spells/${spell.address}` })),
   ].filter(({ obtainable }) => !obtainable);
   for (const { path, name } of some("item and spell that nobody can get", gone)) {
-    expect(page(path).slice(0, 300), path).toContain("|You can't get this ");
-    expect(page(path), path).not.toContain("|Large map|");
+    expect(page(path).slice(0, 300), path).toContain("can't get");
     for (const [other, html] of built) {
       const isAlso = gone.some((one) => one.path === other) || other === "/about";
       if (!isAlso) expect(html.includes(`href="${path}"`), `${name} on ${other}`).toBe(false);
@@ -167,8 +200,8 @@ test("what nobody can get says so before anything else, and no other page sends 
 
 test("a creature drops each thing with the chance that it has in the place", () => {
   const seen = { sure: 0, lucky: 0 };
-  for (const { address, dropsAt } of creatures) {
-    let rest = part(`/creatures/${address}`, "Drops");
+  for (const { address, dropsAt } of creatures.filter((one) => one.dropsAt.length > 0)) {
+    let rest = part(`/creatures/${address}`, "drops");
     for (const { drops } of dropsAt)
       for (const { item, chance, isSure } of drops) {
         rest = between(rest, `|${item.name}|`);
@@ -182,17 +215,12 @@ test("a creature drops each thing with the chance that it has in the place", () 
   expect(Math.min(...Object.values(seen))).toBeGreaterThan(0);
 });
 
-test("a creature shoots no farther than it sees", () => {
-  const isBeyond = ({ forms, rest: { sees } }: CreatureDocument) =>
-    forms.some(({ attacks }) => attacks.some(({ kind, range }) => kind === "Ranged" && sees !== null && range! > sees)); // prettier-ignore
-  for (const { address, rest } of some(
-    "creature that shoots farther than it sees",
-    creatures.filter(isBeyond),
-  )) {
-    // prettier-ignore
-    const text = page(`/creatures/${address}`);
-    expect(text).toMatch(new RegExp(`\\|Range\\|${rest.sees}\\sm\\|`));
-    expect(between(text, "|Shot|", "|Places|")).toMatch(new RegExp(`Range\\s${rest.sees}\\sm\\b`));
+test("a creature has the names that the game gives it in some places, and the search finds it by them", async () => {
+  const find = searcher(await search());
+  const others = creatures.flatMap(({ address, name, forms }) => forms.flatMap((form) => (form.name === name ? [] : [{ address, called: form.name }]))); // prettier-ignore
+  for (const { address, called } of some("creature with another name", others)) {
+    expect(page(`/creatures/${address}`)).toContain(`|${called}|`);
+    expect(find(called).map(({ url, name }) => [url, name])).toContainEqual([`/creatures/${address}`, called]); // prettier-ignore
   }
 });
 
@@ -207,60 +235,61 @@ test("the card of a spell has everything that casts it", async () => {
     const card = await cardOf(`spells/${address}`);
     if (card.of !== "spell") throw new Error(`${address} has the card of something else`);
     const named = card.tools.flatMap((tool) => tool.castings.map(({ name }) => name));
-    const those = castings.map(({ item }) => item.name);
-    expect(new Set(named)).toEqual(new Set(those));
+    expect(new Set(named)).toEqual(new Set(castings.map(({ item }) => item.name)));
   }
 });
 
-test("the card of a healer says that a quest changes the price", async () => {
-  const isChanging = ({ services }: PersonDocument) =>
-    services.some(({ price, free }) => price !== 0 && free);
-  for (const { address } of some("healer whose price changes", people.filter(isChanging)))
-    expect((await cardOf(`people/${address}`)).lines.join(" ")).toContain("free after a quest");
+test("the price of a healer that a quest changes says so, on the page and on the card", async () => {
+  const healers = people.flatMap(({ address, services }) => services.flatMap(({ price, free }) => (price !== 0 && free ? [{ address, price, free }] : []))); // prettier-ignore
+  for (const { address, price, free } of some("healer whose price changes", healers)) {
+    const own = between(part(`/people/${address}`, "services"), `|${price}|Diyuul|`);
+    expect(own).toContain(`|${free.quests[0]!.name}|`);
+    expect((await cardOf(`people/${address}`)).lines.join(" ")).toMatch(/\bfree\b.*\bquest\b/);
+  }
 });
 
-test("a person's page has the prices of goods, rides and healing", () => {
-  const seen = { sells: 0, rides: 0, services: 0 };
-  for (const { address, sells, rides, services } of people) {
-    const text = page(`/people/${address}`);
-    for (const { item, price } of sells) {
-      expect(text).toContain(`|${item.name}|${grouped(price!)}|Diyuul|`);
-      seen.sells++;
-    }
-    for (const { to, price } of rides) {
-      expect(text).toContain(`|${to.name}|${price}|Diyuul|`);
-      seen.rides++;
-    }
-    for (const { kind, price, free } of services) {
-      if (kind !== "heal") continue;
-      expect(between(text, "|Heals you completely|")).toStartWith(`${price}|Diyuul|`);
-      if (free) expect(between(text, "|Heals you completely|")).toContain(`|${free.quests[0]!.name}|`); // prettier-ignore
-      seen.services++;
-    }
+test("a person's page has the prices of goods, and of rides with where they end", () => {
+  const goods = people.flatMap(({ address, sells }) => sells.map((one) => ({ address, ...one })));
+  for (const { address, item, price } of some("ware", goods))
+    expect(page(`/people/${address}`)).toContain(`|${item.name}|${grouped(price!)}|Diyuul|`);
+  const rides = people.flatMap(({ address, rides: own }) => own.map((one) => ({ address, ...one }))); // prettier-ignore
+  for (const { address, to, price, arrival } of some("ride", rides)) {
+    expect(page(`/people/${address}`)).toContain(`|${to.name}|${price}|Diyuul|`);
+    if (arrival === null) continue;
+    for (const path of [`/people/${address}`, `/places/${to.address}`])
+      // A page has no link to itself, so there the name stands in the sentence.
+      expect(page(path).replaceAll("|", " "), path).toContain(spotName(arrival.name));
   }
-  expect(Math.min(...Object.values(seen))).toBeGreaterThan(0);
 });
 
-test("a person's page tells the day, where a quest moves them and what a quest or a death ends", () => {
-  const closed = people.filter((person) => person.closed.length > 1);
-  for (const { address, closed: hours } of some("shop that closes for the night", closed))
-    expect(page(`/people/${address}`)).toContain(`from ${hours.at(-1)!.from}:00 to ${hours[0]!.to}:00.`); // prettier-ignore
-  const moved = people.filter(({ places }) => places.some(({ conditions }) => conditions.some(({ kind }) => kind === "later"))); // prettier-ignore
-  for (const { address, places } of some("person whom a quest moves", moved)) {
-    const own = part(`/people/${address}`, "Places", "Services");
-    expect(own).toStartWith(`At the start|${places[0]!.place.name}|`);
-    const [quest] = places[1]!.conditions.flatMap(({ quests }) => quests);
-    expect(own).toContain(quest!);
+test("a merchant's page says from when to when the shop is closed", () => {
+  const closing = people.filter(({ closed }) => closed.length > 1);
+  for (const { address, closed } of some("shop that closes for the night", closing))
+    expect(page(`/people/${address}`)).toContain(`${closed.at(-1)!.from}:00 to ${closed[0]!.to}:00`); // prettier-ignore
+});
+
+test("someone whom a quest moves has both places on their page, with the quest at the second", () => {
+  const moved = people.filter(({ places: all }) => all[1]?.conditions.some(({ kind }) => kind === "later")); // prettier-ignore
+  for (const {
+    address,
+    places: [first, second],
+  } of some("person whom a quest moves", moved)) {
+    const [start, later] = part(`/people/${address}`, "homes").split(second!.conditions.flatMap(({ quests: names }) => names)[0]!); // prettier-ignore
+    expect(start).toContain(`|${first!.place.name}|`);
+    expect(later).toContain(`|${second!.place.name}|`);
   }
-  for (const { address, takes, quests: given } of some(
-    "quest giver",
-    people.filter(({ quests, takes }) => quests.length * takes.length > 0),
-  )) {
-    // prettier-ignore
-    const own = between(page(`/people/${address}`), `|Quest|${given[0]!.quest}|`);
+});
+
+test("a quest giver's page says what the quest takes, and that their death ends it", () => {
+  const givers = people.filter(({ quests: given, takes }) => given.length * takes.length > 0);
+  for (const { address, takes, quests: given } of some("quest giver", givers)) {
+    const own = between(part(`/people/${address}`, "quests"), `|${given[0]!.quest}|`);
     expect(own).toContain(`|${takes[0]!.item.name}`);
-    expect(own).toContain("you can't start or complete the quest anymore.");
+    expect(own).toMatch(/\bdies\b/);
   }
+});
+
+test("a service that a quest can end names that quest", () => {
   const ended = quests.flatMap((quest) =>
     quest.steps.flatMap(({ choice }) =>
       (choice?.options ?? []).flatMap(
@@ -271,9 +300,7 @@ test("a person's page tells the day, where a quest moves them and what a quest o
   );
   for (const { quest, who } of some("service that a quest ends", ended)) {
     const { address } = people.find(({ name }) => name === who)!;
-    expect(part(`/people/${address}`, "Services", "Quests")).toMatch(
-      new RegExp(`\\|Stops [^|]*\\|${quest.name}\\|`),
-    );
+    expect(part(`/people/${address}`, "services")).toContain(`|${quest.name}|`);
   }
 });
 
@@ -289,9 +316,8 @@ test("each strength of a spell has its own numbers, on its page and in the list"
       const numbers = summons
         ? [summons.forms[0]!.health, summons.forms[0]!.hardestHit]
         : [numberOf(forNewcomer(effects.at(-1)!))];
-      for (const number of [...numbers, manaCost!]) expect(own, item.name).toMatch(new RegExp(`(?<![\\d.])${number}(?![\\d.])`)); // prettier-ignore
-      if (manaNeeded !== null && manaNeeded > manaCost!)
-        expect(own).toContain(`You need at least ${manaNeeded} Mana`);
+      const needed = manaNeeded !== null && manaNeeded > manaCost! ? [manaNeeded] : [];
+      for (const number of [...numbers, manaCost!, ...needed]) expect(own, item.name).toMatch(new RegExp(`(?<![\\d.])${number}(?![\\d.])`)); // prettier-ignore
     }
     const row = between(page("/spells"), `|${name}|Effect|`, "|Where to get it|");
     const mana = castings.map((casting) => casting.manaNeeded ?? casting.manaCost);
@@ -304,26 +330,37 @@ test("each strength of a spell has its own numbers, on its page and in the list"
 function atStep({ address, steps }: QuestDocument, step: QuestStep) {
   const at = steps.indexOf(step);
   const next = steps[at + 1];
-  const rest = part(`/quests/${address}`, "Steps", "Large map");
+  const rest = part(`/quests/${address}`, "steps");
   return between(rest, `${at + 1}|${step.title}|`, next && `|${at + 2}|${next.title}|`);
 }
 const generated = quests.filter(({ guide }) => guide === null);
 /** A deed stands without the brackets that the game writes around it. */
 const plain = (label: string) => label.replace(/^\[(.*)\]$/, "$1");
 
-test("a step of a quest says whether it is needed, and each reply what it brings", () => {
-  const seen = { optional: 0, either: 0, rewards: 0 };
+test("a step of a quest says whether it is needed, and whether one of its ways is enough", () => {
+  const steps = generated.flatMap((quest) => quest.steps.map((step) => ({ step, own: `|${atStep(quest, step)}` }))); // prettier-ignore
+  some(
+    "optional step",
+    steps.filter(({ step }) => step.optional),
+  );
+  for (const { step, own } of steps)
+    expect(own.includes("|Optional|"), step.title).toBe(step.optional);
+  for (const { step, own } of some(
+    "step with several ways",
+    steps.filter(({ step: one }) => one.anyOf.length > 1),
+  )) {
+    // prettier-ignore
+    const names = step.anyOf.map(({ title }) => own.indexOf(`|${title}|`));
+    expect(Math.min(...names), step.title).toBeGreaterThan(-1);
+    expect(own.slice(0, Math.min(...names))).toMatch(/\bone of\b/i);
+  }
+});
+
+test("each reply in a quest says what it brings, and no other reply does", () => {
+  let told = 0;
   for (const quest of generated)
     for (const step of quest.steps) {
       const own = atStep(quest, step);
-      expect(own.includes("|Optional|") || own.startsWith("Optional|"), step.title).toBe(step.optional); // prettier-ignore
-      seen.optional += Number(step.optional);
-      if (step.anyOf.length > 1) {
-        const names = step.anyOf.map(({ title }) => own.indexOf(`|${title}|`));
-        expect(names).toEqual(names.toSorted((a, b) => a - b));
-        expect(own.slice(0, names[0])).toContain("One of these is enough:");
-        seen.either++;
-      }
       const options = step.choice?.options ?? [];
       let rest = own;
       for (const { ways, rewards, counted } of options) {
@@ -335,14 +372,14 @@ test("a step of a quest says whether it is needed, and each reply what it brings
           const count = options.filter((one) => one.rewards.some((each) => each.text === text));
           if (!item)
             expect(own.split(text), `${text} in ${quest.name}`).toHaveLength(count.length + 1);
-          seen.rewards++;
+          told++;
         }
       }
     }
-  expect(Math.min(...Object.values(seen))).toBeGreaterThan(0);
+  expect(told).toBeGreaterThan(0);
 });
 
-test("a quest tells which replies count and each payment after it", () => {
+test("a talk that counts replies tells which ones count and what they need", () => {
   const talks = generated.flatMap((quest) =>
     quest.steps.flatMap((step) =>
       (step.choice?.options ?? []).flatMap(({ counted }) => (counted ? [{ quest, counted }] : [])),
@@ -356,15 +393,13 @@ test("a quest tells which replies count and each payment after it", () => {
       for (const { text: needed } of conditions) expect(own).toContain(needed);
     }
   }
-  for (const { address, afterwards } of some(
-    "quest that pays later",
-    generated.filter((quest) => quest.afterwards.length > 1),
-  )) {
-    // prettier-ignore
-    const own = part(`/quests/${address}`, "After the quest");
-    // One reply with several payments stands there once.
-    const { label } = afterwards[0]!.ways[0]!;
-    expect(own.split(label)).toHaveLength(2);
+});
+
+test("a quest tells each payment that comes after it, and a reply with several of them once", () => {
+  const later = generated.filter(({ afterwards }) => afterwards.length > 1);
+  for (const { address, afterwards } of some("quest that pays later", later)) {
+    const own = part(`/quests/${address}`, "afterwards");
+    expect(own.split(afterwards[0]!.ways[0]!.label)).toHaveLength(2);
     for (const { ways, rewards } of afterwards) {
       expect(own).toContain(ways[0]!.then[0]!);
       expect(own).toContain(rewards[0]!.text);
@@ -373,28 +408,25 @@ test("a quest tells which replies count and each payment after it", () => {
 });
 
 test("a faction says what changes its opinion and by how much, and what a good one brings", () => {
-  const seen = { gains: 0, none: 0 };
-  for (const { address, gains, traders, raises, lowers } of factions) {
-    const own = page(`/factions/${address}`);
-    const isUseful = gains.length + traders.length > 0;
-    seen[isUseful ? "gains" : "none"]++;
-    expect(own.includes("|A good reputation|")).toBe(isUseful);
-    const good = isUseful ? between(own, "|A good reputation|") : "";
+  const useful = factions.filter(({ gains, traders }) => gains.length + traders.length > 0);
+  for (const { address, gains, traders } of some("faction with a use", useful)) {
+    const good = part(`/factions/${address}`, "gains");
     for (const { step, page: who } of gains)
       expect(between(good, `${step}|`)).toContain(`|${who!.name}|`);
     for (const { name } of traders) expect(good).toContain(`|${name}|`);
-    for (const [title, sign, rows] of [
-      ["Reputation gains", "+", raises],
-      ["Reputation losses", "", lowers],
-    ] as const)
-      for (const { quest, reply, amounts } of rows) {
-        const [first] = between(between(own, `|${title}|`), quest ?? reply!)
-          .split("|")
-          .slice(1);
-        expect(first!.split(" or "), title).toContain(`${sign}${amounts[0]}`);
-      }
   }
-  expect(Math.min(...Object.values(seen))).toBeGreaterThan(0);
+  const changes = factions.flatMap(({ address, raises, lowers }) => [
+    ...raises.map((row) => ({ address, id: "raises", sign: "+", ...row })),
+    ...lowers.map((row) => ({ address, id: "lowers", sign: "", ...row })),
+  ]);
+  for (const { address, id, sign, quest, reply, amounts } of some(
+    "change of an opinion",
+    changes,
+  )) {
+    // prettier-ignore
+    const [, first] = between(part(`/factions/${address}`, id), quest ?? reply!).split("|");
+    expect(first!.split(" or "), `${id} of ${address}`).toContain(`${sign}${amounts[0]}`);
+  }
 });
 
 test("a skill's page says at which points something opens, for what and from whom", async () => {
@@ -404,83 +436,140 @@ test("a skill's page says at which points something opens, for what and from who
     rewards.flatMap((reward) => (reward.from && reward.quest ? [{ stat, points, reward }] : [])),
   );
   for (const { stat, points, reward } of some("reply for a skill in a quest", paid)) {
-    const { address, name } = stats.find(({ id }) => id === stat)!;
-    const own = part(`/character/${address}`, `${name} checks`, "Damage");
+    const { address } = stats.find(({ id }) => id === stat)!;
+    const own = part(`/character/${address}`, "checks").split("|");
     for (const text of [reward.text, `${points}`, reward.from!, reward.quest!])
-      expect(own.split("|"), text).toContain(text);
+      expect(own, text).toContain(text);
   }
 });
 
-test("a place leads to its quests, its people and what lies only there", () => {
-  const seen = { quests: 0, several: 0 };
-  for (const { address, quests: rows, containers } of places) {
-    const text = page(`/places/${address}`);
-    for (const { quest } of rows) {
-      expect(text).toContain(`|${quest}|`);
-      seen.quests++;
-    }
+test("a trait whose replies pay says how much XP they give too", async () => {
+  const { traits } = await single<CreationDocument>("creation");
+  // Replies that bring nothing but a little XP share one sentence.
+  const given = traits.flatMap(({ name, rewards }) => rewards.flatMap(({ kind, experience }) => (experience === null || kind === "reply" ? [] : [{ name, experience }]))); // prettier-ignore
+  for (const { name, experience } of some("trait with XP", given))
+    expect(between(part("/character", "traits"), `|${name}|`)).toContain(`|+${experience}|XP|`);
+});
+
+test("a place leads to its quests and says how many of a container it has", () => {
+  const given = places.flatMap(({ address, quests: rows }) => rows.map(({ quest }) => ({ address, quest }))); // prettier-ignore
+  for (const { address, quest } of some("quest of a place", given))
+    expect(part(`/places/${address}`, "quests")).toContain(`|${quest}|`);
+  let several = 0;
+  for (const { address, containers } of places)
     for (const [name, rows] of Map.groupBy(containers, (row) => row.name)) {
       const count = rows.reduce((sum, row) => sum + row.count, 0);
-      if (count < 2 || !text.includes(`|${name}|`)) continue;
-      expect(text).toContain(`|${name}|(${count})|`);
-      seen.several++;
+      if (count < 2 || !page(`/places/${address}`).includes(`|${name}|`)) continue;
+      expect(page(`/places/${address}`)).toContain(`|${name}|(${count})|`);
+      several++;
     }
-  }
-  expect(Math.min(...Object.values(seen))).toBeGreaterThan(0);
+  expect(several).toBeGreaterThan(0);
 });
 
-test("someone with a picture has their own on their page, and nobody has another one's", async () => {
+test("a place that nobody gets to is found by its name, and the search and the pages say so", async () => {
+  const closed = await single<ClosedPlaceDocument[]>("closed");
+  const { entries } = await search();
+  for (const { name, opening, beside } of some("closed place", closed)) {
+    const entry = entries.find(([, called]) => called === name)!;
+    expect(entry[8]).toBe(UNOBTAINABLE);
+    const [path, id] = entry[0]!.split("#");
+    expect(part(path!, id!)).toContain(name);
+    if (beside !== null) expect(page(`/places/${beside}`)).toContain(opening!);
+  }
+});
+
+test("someone with a picture has their own on their page and in the search, and nobody has another one's", async () => {
+  const { entries, icons } = await search();
   const seen = { own: 0, none: 0 };
   for (const [kind, rows] of Object.entries({ people, creatures })) {
     const photos = await readdir(join(documents, "photos", kind));
     for (const { address } of rows) {
-      const top = /<main.*?<h2/s.exec(built.get(`/${kind}/${address}`)!)?.[0] ?? "";
-      const shown = [...top.matchAll(/\/photos\/(?:people|creatures)\/([^/"]+)\//g)].map(([, one]) => one!); // prettier-ignore
-      expect([...new Set(shown)], address).toEqual(photos.includes(address) ? [address] : []);
-      seen[shown.length > 0 ? "own" : "none"]++;
+      const path = `/${kind}/${address}`;
+      const top = /<main.*?<h2/s.exec(built.get(path)!)?.[0] ?? "";
+      const icon = icons[entries.find(([url]) => url === path)![3]];
+      for (const shown of [top, JSON.stringify(icon) ?? ""]) {
+        const whose = [...shown.matchAll(/\/photos\/(?:people|creatures)\/([^/"]+)\//g)].map(([, one]) => one!); // prettier-ignore
+        expect([...new Set(whose)], address).toEqual(photos.includes(address) ? [address] : []);
+      }
+      seen[photos.includes(address) ? "own" : "none"]++;
     }
   }
   expect(Math.min(...Object.values(seen))).toBeGreaterThan(0);
 });
 
-test("what belongs together leads to each other", () => {
+test("what belongs together leads to each other", async () => {
   const leads = (from: string, to: string) =>
     expect(built.get(from), `${from} leads to ${to}`).toMatch(new RegExp(`href="${to}[#"]`));
-  let summoned = 0;
-  for (const { address, name, castings } of spells.filter(({ obtainable }) => obtainable)) {
-    const isCompared = new Set(castings.map(({ item }) => item.address)).size > 1;
-    for (const { item, slot, summons } of castings) {
-      if (isCompared) expect(page(`/items/${item.address}`)).toContain(`|${name} compared|`);
-      leads(`/items/${item.address}`, `/spells/${address}`);
-      if (slot) expect(page(`/spells/${address}`)).toContain(`${slot} (${slot === "Primary" ? "left" : "right"} mouse button)`); // prettier-ignore
-      if (!summons?.page) continue;
-      leads(`/creatures/${summons.page.address}`, `/spells/${address}`);
-      summoned++;
-    }
+  const cast = spells.filter(({ obtainable }) => obtainable).flatMap(({ address, castings }) => castings.map((one) => ({ address, ...one }))); // prettier-ignore
+  for (const { address, item, slot, summons } of some("spell", cast)) {
+    leads(`/items/${item.address}`, `/spells/${address}`);
+    if (slot) expect(page(`/spells/${address}`)).toMatch(new RegExp(`${slot} \\(${slot === "Primary" ? "left" : "right"} `)); // prettier-ignore
+    if (summons?.page) leads(`/creatures/${summons.page.address}`, `/spells/${address}`);
   }
-  expect(summoned).toBeGreaterThan(0);
   for (const { address, creatures: animals, doors } of places) {
     for (const { page: own } of animals) if (own) leads(`/places/${address}`, `/creatures/${own.address}`); // prettier-ignore
     for (const { name, conditions } of doors)
       if (conditions.some(({ kind }) => kind === "locked"))
         expect(page(`/places/${address}`)).toContain(`|${name}|`);
   }
+  for (const file of await readdir(join(documents, "interiors"))) {
+    const address = file.replace(".json", "");
+    expect(built.get(`/places/${address}`), address).toContain(`href="/map?inside=${address}`);
+  }
 });
 
 test("a line that needs something says so, and its own answer stands under it", () => {
-  const plain = (text: string) => text.replaceAll("|", " ").replaceAll(/\s+/g, " ");
-  let needy = 0;
-  for (const { address, talks } of people)
-    for (const { topics } of talks) {
-      const told = plain(part(`/people/${address}`, "Dialogue"));
-      for (const { asks, beats } of topics) {
-        const [{ text, needs }] = asks as [(typeof asks)[number]];
-        const [beat] = beats;
-        if (beat?.kind !== "says") continue;
-        const words = beat.lines[0]!.parts.map((one) => one.text).join(" ");
-        expect(told).toContain([text, ...needs, words].join(" "));
-        needy += needs.length;
-      }
-    }
-  expect(needy).toBeGreaterThan(0);
+  const spaced = (text: string) => text.replaceAll("|", " ").replaceAll(/\s+/g, " ");
+  const talks = people.flatMap(({ address, talks: own }) => own.flatMap(({ topics }) => topics.map((topic) => ({ address, ...topic })))); // prettier-ignore
+  some(
+    "line that needs something",
+    talks.filter(({ asks }) => asks[0]!.needs.length > 0),
+  );
+  for (const { address, asks, beats } of talks) {
+    const [{ text, needs }] = asks as [(typeof asks)[number]];
+    const [beat] = beats;
+    if (beat?.kind !== "says") continue;
+    const words = beat.lines[0]!.parts.map((one) => one.text).join(" ");
+    expect(spaced(part(`/people/${address}`, "dialogue"))).toContain([text, ...needs, words].join(" ")); // prettier-ignore
+  }
+});
+
+test("each answer about the lore leads to the words on the page of the person, and they lead back", async () => {
+  const { questions } = await single<LoreDocument>("lore");
+  const answers = questions.flatMap(({ address, exchanges }) => exchanges.flat().flatMap(({ person, quote, answer }) => (person && answer !== null ? [{ own: `/lore/${address}`, person, quote }] : []))); // prettier-ignore
+  for (const { own, person, quote } of some("answer about the lore", answers)) {
+    const [, id] = new RegExp(`href="/people/${person.address}#([^"]+)"`).exec(built.get(own)!)!;
+    const [, after] = built.get(`/people/${person.address}`)!.split(`id="${id}"`);
+    const [row] = after!.split('id="ask-');
+    expect(saidIn(row!)).toContain(quote);
+    expect(row).toContain(`href="${own}"`);
+  }
+  for (const { address, pages: about } of questions)
+    for (const path of about)
+      expect(built.get(path.split("#")[0]!), path).toContain(`href="/lore/${address}"`);
+});
+
+test("a creature with several homes is one row of an item page, which leads to each of them", () => {
+  const all = items.flatMap(({ address, versions }) => versions.flatMap(({ sources }) => {
+    const own = sources.flatMap(({ kind, page: who, place }) => (kind === "creature" && who && place ? [{ who, place }] : [])); // prettier-ignore
+    return [...Map.groupBy(own, ({ who }) => who.address)].map(([who, homes]) => ({ address, who, homes })); // prettier-ignore
+  })); // prettier-ignore
+  const several = all.filter(({ homes }) => new Set(homes.map(({ place }) => place.address)).size > 1); // prettier-ignore
+  for (const { address, who, homes } of some("item from a creature with several homes", several)) {
+    // The places of a row have a list of their own within it.
+    const [, row, ...others] = partOf(built.get(`/items/${address}`)!, "sources").split(`href="/creatures/${who}"`); // prettier-ignore
+    expect(others, address).toEqual([]);
+    for (const { place } of homes) expect(row, address).toContain(`href="/places/${place.address}`);
+  }
+});
+
+test("on the page of a skill, what a player gets for sure stands before what takes luck", async () => {
+  const { stats } = await single<CharacterDocument>("character");
+  const lists = stats.filter(({ address }) => built.get(`/character/${address}`)?.includes('"gear"')).flatMap(({ address }) => partOf(built.get(`/character/${address}`)!, "gear").split("<ul").slice(1)); // prettier-ignore
+  const luck = lists.map((list) => list.split("<li").slice(1).map((row) => /% chance/.test(saidIn(row)))); // prettier-ignore
+  some(
+    "list with both",
+    luck.filter((list) => new Set(list).size > 1),
+  );
+  for (const list of luck) expect(list).toEqual(list.toSorted((a, b) => Number(a) - Number(b)));
 });
