@@ -197,6 +197,10 @@ export function publishItems(
     // stays without the strength, so that it holds when another one becomes known.
     const [only, ...others] = versions;
     const name = only !== undefined && others.length === 0 ? only.name : page.name;
+    const used = usesOf(
+      uses,
+      new Set(page.versions.flatMap(({ rows: same }) => same.map(({ id }) => id))),
+    );
     const document: ItemDocument = {
       kind: "item",
       address,
@@ -207,10 +211,8 @@ export function publishItems(
       icon: versions[0]?.icon ?? null,
       easiest: easiestWay({ name, type: page.type }, versions, context),
       versions,
-      uses: usesOf(
-        uses,
-        new Set(page.versions.flatMap(({ rows: same }) => same.map(({ id }) => id))),
-      ),
+      // A recipe names only ingredients that a player can get.
+      uses: { ...used, ...(page.isObtainable ? {} : { ingredientOf: [] }) },
       obtainable: page.isObtainable,
       whyNot: page.isObtainable ? null : whyNot(loaded, page),
       onlyInFiles: page.onlyInFiles,
@@ -309,14 +311,14 @@ function whyNot({ snapshot }: LoadedSnapshot, { versions }: GroupedPage): string
   const ids = new Set(versions.flatMap(({ rows }) => rows.map(({ id }) => id)));
   const { demoRewards } = snapshot.balance.characterCreation;
   if (demoRewards?.some(({ item }) => ids.has(item.ref.id)) === true)
-    return "The game has it as a gift for players of the Demo, but gives it to nobody.";
+    return "It's meant as a gift for people who played the Demo, but even they don't get it.";
   // `CharacterData.fistItem` is what someone hits with, and it never comes into their inventory.
   const fighters = snapshot.people.flatMap(({ facts }) =>
     facts.fists !== null && ids.has(facts.fists.id) ? (shownText(facts.name) ?? []) : [],
   );
   return fighters.length === 0
     ? null
-    : `${listed([...new Set(fighters)], "and")} ${fighters.length === 1 ? "fights" : "fight"} with it, but it isn't on ${fighters.length === 1 ? "the body" : "their bodies"} after a fight.`;
+    : `${listed([...new Set(fighters)], "and")} ${fighters.length === 1 ? "fights" : "fight"} with it but ${fighters.length === 1 ? "doesn't" : "don't"} drop it.`;
 }
 
 function typeOf(page: GroupedPage, facts: FactReader): string {

@@ -147,7 +147,7 @@ describe("a ride", () => {
   test("that nobody can get says so", () => {
     const never = check({ kind: "questState", value: "succeeded", questPart: part("lost") });
     const ride = rideWith([{ condition: never, ...drives }], []);
-    expect(ride?.refusal).toBe("They turn every traveler away.");
+    expect(ride?.refusal).toBe("They don't take anyone along.");
   });
 });
 

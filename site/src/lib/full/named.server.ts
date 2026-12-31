@@ -81,13 +81,11 @@ export const wayTo = ({ sources }: Pick<Version, "sources">): Piece[] =>
 /** The first thing on the page of something that only the files of the game have. `why` is a sentence that helps. */
 export const unobtainable = (what: string, why: string | null = null): string =>
   `You can't get ${what} in version ${gameVersion}.${why === null ? "" : ` ${why}`}`;
-/** How many more only the files have, beside those that a player can get. `many` is what they are called. */
+/** How many more only the files have, beside those that a player can get. `one` and `many` are what they are called. */
 export const onlyInFiles = (count: number, one: string, many: string): string | null =>
   count === 0
     ? null
-    : count === 1
-      ? `One more ${one} is only in the game's files. You can't get it.`
-      : `${count} more ${many} are only in the game's files. You can't get them.`;
+    : `The game's files have ${count === 1 ? `one more ${one}` : `${count} more ${many}`} that you can't get.`;
 /** The easiest way to an item, as `easiestOf` says it. Null when nobody can get it. */
 export function wayToItem(item: ItemDocument): Piece[] | null {
   const version = easiestVersion(item);

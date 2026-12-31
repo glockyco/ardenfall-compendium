@@ -230,7 +230,7 @@ export function spellAt(address: string) {
       spell.castings.map((casting) => ({ name: casting.item.name, texts: textsOf(casting) })),
     ),
     unobtainable: spell.obtainable ? null : unobtainable("this spell"),
-    leftOut: onlyInFiles(spell.onlyInFiles, "item that casts it", "items that cast it"),
+    leftOut: onlyInFiles(spell.onlyInFiles, "item with this spell", "items with this spell"),
     parts,
     /** The creature that it summons. Its figure opens the page only when no picture of the spell shows it. */
     creature:

@@ -201,7 +201,13 @@ export class World {
 
   /** Whether a page may show a spot. */
   isReached(position: Position): boolean {
-    return this.#counts(this.evidence.at(position));
+    return this.#counts(this.evidence.at(position)) && this.#hasPage(position);
+  }
+
+  /** Whether the place of a spot can have a page. The Demo has rooms without a name behind ways that nobody proved. */
+  #hasPage({ map, cell }: Position): boolean {
+    const row = this.loaded.rows.cell.get(cell?.id ?? "");
+    return !this.takesUnproven || this.#isWorld(map.id) || shownText(row?.name ?? null) !== null;
   }
 
   /** How far to look up or down for something. Empty when that is no help: it is close, or the place says it already. */
@@ -241,7 +247,7 @@ export class World {
 
   /** What has to happen before a row of a scene is there, or null when no page must show it. */
   conditionsOf(kind: SceneKind, row: SceneRow): readonly Condition[] | null {
-    if (!this.#counts(this.evidence.of(kind, row.id))) return null;
+    if (!this.#counts(this.evidence.of(kind, row.id)) || !this.#hasPage(row.position)) return null;
     const { need, broughtBy } = this.evidence.presenceOf(kind, row);
     const way = this.evidence.wayThereOf(row.position);
     const told = [

@@ -27,7 +27,7 @@
       onclick={() => (isAll = !isAll)}
     >
       {isAll ? "Hide" : "Show"}
-      {unobtainable} that you can't get
+      {unobtainable}{isAll ? "" : " more"} that you can't get
     </button>
   {/if}
   {@render children?.()}

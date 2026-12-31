@@ -877,6 +877,9 @@ class Teller {
         return amount === null ? "unread" : { atStart: true, yes: null, no: null };
       case "item": {
         const words = who?.role === "player" ? this.#wording.of(check).text : null;
+        const isMissing = subjects.length > 0 && subjects.every(({ id }) => this.context.itemLink(id) === null); // prettier-ignore
+        // Nobody can show what nobody can get. The Demo leaves out things that a player may get.
+        if (words !== null && isMissing && !loaded.rules.onlyProven) return false;
         return words === null
           ? "unread"
           : { atStart: false, yes: `If you have ${words}`, no: null, needs: `Needs ${words}.` };

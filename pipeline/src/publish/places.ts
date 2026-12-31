@@ -520,7 +520,7 @@ class PlacePublisher {
       if (offer === undefined && !talks.has(figure)) continue;
       const from = this.#link(position);
       const { subject, isPlural } = pronounsOf(facts.gender);
-      const refusal = `${capitalized(subject)} ${isPlural ? "turn" : "turns"} every traveler away.`;
+      const refusal = `${capitalized(subject)} ${isPlural ? "don't" : "doesn't"} take anyone along.`;
       for (const { place: ref, cost } of facts.travelRoutes) {
         const place = loaded.rows.place.get(ref.id);
         const to = place === undefined ? null : world.linkOf(place);

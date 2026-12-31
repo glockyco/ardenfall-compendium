@@ -138,7 +138,7 @@ test("a list opens with the strongest things that a player can get", async ({ pa
   await page.goto("/items/kinds/weapons");
   await expect(rows(page).first()).toHaveText(weapons[0]!.name);
   await expect(rows(page)).toHaveCount(weapons.length);
-  await page.getByRole("button", { name: "Show 1 that you can't get" }).click();
+  await page.getByRole("button", { name: "Show 1 more that you can't get" }).click();
   await expect(rows(page).last()).toHaveText("Dream Glaive");
   const row = page.getByRole("row", { name: "Dream Glaive" });
   await expect(row).toContainText("You can't get it.");
@@ -170,7 +170,7 @@ test("the keyboard sorts and filters a list, and the address keeps both", async 
   await expect(rows(page)).toHaveText(["Hurried Moorhen Sabre"]);
   // The button says that the list has something of this name, but nothing that a player can get.
   await page.getByLabel("Name or effect").fill("dream glaive");
-  await page.getByRole("button", { name: "Show 1 that you can't get" }).press("Enter");
+  await page.getByRole("button", { name: "Show 1 more that you can't get" }).press("Enter");
   await expect(rows(page)).toHaveText(["Dream Glaive"]);
 });
 

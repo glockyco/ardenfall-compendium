@@ -84,7 +84,7 @@ const SECTIONS: readonly [start: string, title: string][] = [
  * nobody can get or get to stands apart from the rest of its kind.
  */
 export const grouped = (results: readonly Result[]): { title: string; results: Result[] }[] =>
-  [...Map.groupBy(results, ({ url, kind, isObtainable }) => !isObtainable ? "Not in this version" : url === null ? `${kind}s` : (SECTIONS.find(([start]) => url.startsWith(start))?.[1] ?? "Lists"))] // prettier-ignore
+  [...Map.groupBy(results, ({ url, kind, isObtainable }) => !isObtainable ? "Not available in this version" : url === null ? `${kind}s` : (SECTIONS.find(([start]) => url.startsWith(start))?.[1] ?? "Lists"))] // prettier-ignore
     .map(([title, own]) => ({ title, results: own }));
 
 /** A name with its words, each by its number in the vocabulary. */
