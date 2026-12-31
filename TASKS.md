@@ -39,7 +39,6 @@ At the moment, `main` can publish the preview but not the real site.
 - [ ] Show the damage from the game's inventory beside ours. The Rusted Greataxe has 11 on our page and 27 in the game, so readers will think that we are wrong.
 - [ ] Replace sentences that hide too much, such as "after a step of the quest".
 - [ ] Say on the pages of Zoa and Chasa that they still help you if you break the beam before you ask Iago.
-- [ ] Say that Yoichi Shuncho sells potions, and that Kiyasodan Osoga sells a house. Their pages begin with something else.
 - [ ] Link reputation with Akaga, Bisawa and the Empire to the faction. In several quests, it leads to the town or nowhere.
 - [ ] Name the game's version on every page.
 

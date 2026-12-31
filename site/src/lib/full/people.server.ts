@@ -10,6 +10,7 @@ import type {
 import { textOfOpening } from "../../../../pipeline/src/publish/openings.ts";
 import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { theOwn } from "../../../../pipeline/src/publish/roles.ts";
+import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
 import { castUrl, countOf, neededFor, lookOf, isGuard, isTaken, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
 import { homesOf, pointsOf, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
@@ -152,7 +153,7 @@ function stockOfAll({ address, sells }: PersonDocument): Shelf[] {
   const isMixed = steady.length > 0 && steady.length < usual.length;
   return [
     ...(isMixed ? [shelf(ALWAYS, steady)] : []),
-    // The first sentence of the page begins with the largest choice, too.
+    // Below what is always there, the largest choice stands first.
     ...kinds
       .map((kind) => ({
         title: kind.title,
@@ -570,6 +571,7 @@ export function personAt(address: string) {
   if (!person) throw new Error(`there is no page for a person "${address}"`);
   const { name, rides, gives, canBePickpocketed } = person;
   const taken = rides.filter(isTaken);
+  const houses = gives.filter(({ item }) => isHouseKey(item.name));
   const treasures = new Set(treasuresOf(person).map(({ item }) => item.name));
   const day = hoursOf(person);
   /** The first sentence says since when they are there. */
@@ -673,10 +675,17 @@ export function personAt(address: string) {
     /** What holds for every ride: what a player needs first, or that nobody is taken along. */
     rideNotes: rides.length > 0 && taken.length === 0 ? [[{ text: rides[0]!.refusal! }]] : (taken[0]?.conditions ?? []).map((condition) => [...linked(told(condition), [...namedIn(condition), ...onlyPlaces]), ...secretsOf(condition)]), // prettier-ignore
     quests: questsOf(person),
+    /** The keys of the houses that a player can buy, with what they need for each. */
+    houses: houses.map((row) => ({
+      needed: row.conditions
+        .filter(({ kind }) => kind === "needs")
+        .map((condition) => linked(told(condition), namedIn(condition))),
+      wares: [wareOf(row)],
+    })),
     /** What they give away outside of a quest. */
     gifts: [
       ...Map.groupBy(
-        gives.filter((row) => !row.conditions.some(({ kind }) => kind === "quest")),
+        gives.filter((row) => !row.conditions.some(({ kind }) => kind === "quest") && !houses.includes(row)), // prettier-ignore
         ({ conditions }) => neededFor(conditions) ?? "",
       ),
     ].map(([needed, rows]) => ({ needed, wares: rows.map(wareOf) })),
