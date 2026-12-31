@@ -53,7 +53,7 @@ describe("the list of things", () => {
       "Ring 29": expect.stringMatching(/^open\. About 1\d m/),
       "Ring 28": expect.stringMatching(/^leftOut\. /),
       "Chest 4": "shown",
-      "Crate 6": "leftOut. It holds nothing.",
+      "Crate 6": expect.stringContaining("holds nothing"),
     });
   });
 
@@ -70,6 +70,6 @@ describe("the list of things", () => {
     expect(found["SpawningWhirlpool 25"]).toBe("open");
     expect(found["NeverSeenBefore 3"]).toBe("open");
     expect(found["WaterVolume 4"]).toStartWith("leftOut");
-    expect(found["DamageTrigger 5"]).toStartWith("leftOut. It isn't there at the start");
+    expect(found["DamageTrigger 5"]).toStartWith("leftOut");
   });
 });

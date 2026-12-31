@@ -141,17 +141,8 @@ describe("what someone does for a player in a conversation", () => {
 
     test("is no price when nothing else makes friends", () => {
       const { services, opening } = bed();
-      expect(services).toEqual([
-        {
-          kind: "bed",
-          price: 0,
-          free: {
-            quests: [{ name: "The Long Night", isAnyEnd: true }],
-          },
-          from: null,
-          upTo: null,
-        },
-      ]);
+      const free = { quests: [{ name: "The Long Night", isAnyEnd: true }] };
+      expect(services).toEqual([{ kind: "bed", price: 0, free, from: null, upTo: null }]);
       expect(opening.first).not.toContain("bed");
     });
 
