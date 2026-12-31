@@ -168,6 +168,8 @@
   --sides: max(var(--gutter), 50% - 45rem);
   /* How wide a text can be before the eye loses its line. */
   --reading: 42rem;
+  /* The lead has larger letters, so its line is longer by as much. */
+  --reading-lead: 46rem;
   --brush: clamp(1.75rem, 4vw, 4rem);
   /* A corner cut with a knife, for buttons, labels and folded parts. */
   --chipped: polygon(
@@ -306,13 +308,12 @@ a:hover {
   color: var(--beam);
 }
 
-/*
- * The sentences, lists and tables of a part. Sentences stand closer to each other than to what they introduce, and none is
- * wider than an eye can follow.
- */
-.flow > p {
+/* No sentence is wider than an eye can follow, wherever it stands. One in a list needs a paragraph of its own for that. */
+:where(p) {
   max-width: var(--reading);
 }
+
+/* The sentences, lists and tables of a part. Sentences stand closer to each other than to what they introduce. */
 .flow > p + p {
   margin-top: var(--space-2);
 }

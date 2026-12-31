@@ -19,20 +19,21 @@
 
 <style>
   blockquote {
-    max-width: 44rem;
     margin-top: var(--space-3);
     padding-left: var(--space-3);
     border-left: 3px solid var(--accent);
   }
   p {
+    font: var(--font-text);
+    font-style: italic;
+  }
+  blockquote:not(.small) p {
+    --reading: var(--reading-lead);
     font: var(--font-lead);
     font-style: italic;
   }
   .small {
     margin-block: var(--space-2);
-  }
-  .small p {
-    font: var(--font-text);
   }
   footer {
     margin-top: var(--space-1);

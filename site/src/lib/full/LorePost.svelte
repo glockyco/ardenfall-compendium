@@ -12,7 +12,6 @@
 <style>
   blockquote,
   p {
-    max-width: var(--reading);
     margin: 0;
   }
   .from {

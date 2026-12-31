@@ -150,9 +150,6 @@
 </Page>
 
 <style>
-  p {
-    max-width: var(--reading);
-  }
   p + p {
     margin-top: var(--space-2);
   }

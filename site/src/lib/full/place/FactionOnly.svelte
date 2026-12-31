@@ -63,9 +63,6 @@
 </Page>
 
 <style>
-  p {
-    max-width: 42rem;
-  }
   .reach {
     margin-block: var(--space-3);
   }
