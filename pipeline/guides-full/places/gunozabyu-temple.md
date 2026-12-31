@@ -1,0 +1,3 @@
+# Gunozabyu Temple
+
+People from Akaga bring offerings to Gunozabyu, the Great Ogobi, at this shrine. <!-- talk a909 #2: Welcome to our sacred shrine, where we pray and give offerings to Gunozabyu, the Great Ogobi. --> Ask Shrine Maiden Noriko about him, and she tells you how he broke apart when he defended the village against raiders. <!-- talk a909 #37: Those Akagans who survived rescued what little possessions they could and took shelter under Gunozabyu's rock. --> Offerings keep disappearing, and you look for the thief in "Plates Left Bare". <!-- quest of "Plates Left Bare": The Shrine Maiden of Akaga asked me to find out who is stealing the shrine offerings. -->

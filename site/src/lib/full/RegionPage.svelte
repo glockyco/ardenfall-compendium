@@ -10,6 +10,7 @@
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
+  import Pieces from "./Pieces.svelte";
   import PlaceMap from "./PlaceMap.svelte";
   import QuestRow from "./QuestRow.svelte";
   import Rest from "./Rest.svelte";
@@ -60,7 +61,13 @@
 />
 
 <Scene picture={data.picture} position="50% {50 + 100 * (data.picture?.sky ?? 0)}%" alt={data.name}>
-  <Title name={data.name}>{#snippet kind()}Region{/snippet}</Title>
+  <Title name={data.name}>
+    {#snippet kind()}
+      <span>
+        {#if data.whereabouts.length > 0}<Pieces pieces={data.whereabouts} />{:else}Region{/if}
+      </span>
+    {/snippet}
+  </Title>
 </Scene>
 
 {#snippet above()}

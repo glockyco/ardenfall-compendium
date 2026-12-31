@@ -1,0 +1,3 @@
+# Wind Beast Remains
+
+The ribs and the horn of a wind beast lie in the grass right outside the Tsubaki Hold of Administrative Enforcement. <!-- G: the picture of the place --> <!-- talk 6971 #2: The locals call it a "wind beast". --> A scholar of the House of Wisdom studies the bones and won't let anyone take them. <!-- talk 6971 #20: The horn? No, I may need that for my tests. --> In "Horn in one's side", a Bone Charmer southwest of the Hold asks you for the horn all the same. <!-- talk 2e6c.5456 #4: A reward would be given in return for such a deed. --> <!-- near -222, 58, -814: Bone Charmer -->

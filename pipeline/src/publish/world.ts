@@ -287,43 +287,52 @@ export class World {
   }
 
   /**
-   * Where a place outdoors lies, by the region and the nearest town, which players know. Null when neither
-   * says anything.
+   * Where a place outdoors lies, by the region and the nearest town, which players know. `line` stands below the title
+   * of a page that says more about the place. Both are null when neither town nor region says anything.
    */
-  openingOf(page: PlacePage): string | null {
+  openingOf(page: PlacePage): { readonly sentence: string | null; readonly line: string | null } {
     const { name, type, centre, region } = page;
-    if (centre === null) return null;
+    const nothing = { sentence: null, line: null };
+    if (centre === null) return nothing;
     const subject = capitalized(placeNamed(name));
     const are = isSeveral(name) ? "are" : "is";
-    if (this.fromStart(centre) < AT_START) return `${subject} is where a new character starts.`;
+    if (this.fromStart(centre) < AT_START)
+      return { sentence: `${subject} is where a new character starts.`, line: null };
     const town = this.#nearestTown(page, centre);
     const isInTown =
       type !== "Settlement" && town?.boxes.some((box) => isOver(box, centre)) === true;
-    const beside =
-      town === undefined
-        ? null
-        : `${direction(town.centre, centre).toLowerCase()} of ${placeNamed(town.name)}`;
+    const from = (place: NamedPlace) =>
+      `${direction(place.centre, centre).toLowerCase()} of ${placeNamed(place.name)}`;
+    const beside = town === undefined ? null : from(town);
+    const around = region === null ? null : atPlace(region);
     const passage = this.#passageTo(page);
     const through = passage === null ? "" : ` You first get there through ${placeNamed(passage)}.`;
-    if (type === "Region") return beside === null ? null : `${subject} ${are} ${beside}.`;
+    const both = (spot: string, more = "") => ({
+      sentence: `${subject} ${are} ${spot}.${more}`,
+      line: capitalized(spot),
+    });
+    if (type === "Region")
+      return beside === null ? nothing : { ...both(beside), line: `Region ${beside}` };
     if (type === "Settlement") {
-      const around = region === null ? "" : ` ${atPlace(region)}`;
-      const from = beside === null ? "" : region === null ? ` ${beside}` : `, ${beside}`;
-      return `${subject} is a settlement${around}${from}.${through}`;
+      const spot = `settlement${[around, beside].filter((part) => part !== null).map((part, at) => (at > 0 ? `, ${part}` : ` ${part}`)).join("")}`; // prettier-ignore
+      return { sentence: `${subject} is a ${spot}.${through}`, line: capitalized(spot) };
     }
     if (isInTown) {
       const isAside = Math.hypot(centre.x - town.centre.x, centre.z - town.centre.z) > MIDDLE;
-      return `${subject} ${are} in ${isAside ? `the ${beside}` : town.name}.${through}`;
+      return both(`in ${isAside ? `the ${beside}` : town.name}`, through);
     }
     // A small world can have no town. Then the nearest place says where this one is.
     const near =
       town === undefined && passage === null ? this.#nearestPlace(page, centre) : undefined;
-    if (near !== undefined)
-      return `${subject} ${are} ${direction(near.centre, centre).toLowerCase()} of ${placeNamed(near.name)}.`;
-    const spot = [beside, region === null ? null : atPlace(region)].filter((part) => part !== null);
-    if (spot.length === 0 && passage !== null)
-      return `You first get to ${placeNamed(name)} through ${placeNamed(passage)}.`;
-    return spot.length === 0 ? null : `${subject} ${are} ${spot.join(" ")}.${through}`;
+    if (near !== undefined) return both(from(near));
+    const spot = [beside, around].filter((part) => part !== null);
+    if (spot.length > 0)
+      return { ...both(spot.join(" "), through), line: capitalized(spot.join(", ")) };
+    if (passage === null) return nothing;
+    return {
+      sentence: `You first get to ${placeNamed(name)} through ${placeNamed(passage)}.`,
+      line: null,
+    };
   }
 
   #nearestPlace({ address }: PlacePage, centre: Point): NamedPlace | undefined {
@@ -501,7 +510,7 @@ export class World {
         return {
           name,
           address,
-          opening: isBuilt ? this.openingOf(page) : null,
+          opening: isBuilt ? this.openingOf(page).sentence : null,
           beside: town === undefined ? null : this.#pageOf(town).address,
           isBuilt,
         };

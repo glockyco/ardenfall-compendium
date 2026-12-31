@@ -1,0 +1,3 @@
+# Bone Charmer Cave
+
+Dirisa of Bawasi-Maro lives near the entrance and carves bones. <!-- near 1533, 3, 3653: Dirisa of Bawasi-Maro --> She says that she has nowhere else to go. <!-- talk b416 #10: We carve where we can. Nowhere else to go. --> In "A Bone to Pick", you come to collect a tax from her. <!-- quest of "A Bone to Pick": There is one camp north of the Tsubaki Hold within a cavern --> Farther inside are the bodies of three Wisp Harvesters. <!-- D: three containers named Body of Wisp Harvester at 1585, -1, 3656 --> A letter beside them tells where in Akaga their goods were meant to go. <!-- page items/shipment-document: Deliver the shipment to the barracks in Akaga. --> <!-- page items/shipment-document: Destroy this document upon receipt -->
