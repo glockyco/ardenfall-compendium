@@ -155,6 +155,8 @@ export function lackOf(scale: Scale): "weak" | "unusable" | null {
   if (scale.skill === null || !isTooLow(scale, learnedFor(scale))) return null;
   return character.curves[scale.curve]?.tooLow === null ? "unusable" : "weak";
 }
+/** What the reader's character has of the skill that a thing asks for, beside its number. */
+export const ownSkill = (scale: Scale) => `you have ${learnedFor(scale).skill}`;
 /** Whether a too low skill only makes a thing weaker. */
 export const isUsableWithout = ({ curve }: Scale) => character.curves[curve]?.tooLow != null;
 /** What a too low skill costs, such as `Below that, it does half its damage.`. It stands at what an item asks for. */

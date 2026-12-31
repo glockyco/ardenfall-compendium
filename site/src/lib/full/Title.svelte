@@ -2,6 +2,8 @@
   /** The letters of the longest word of a name. */
   export const longestIn = (name: string) =>
     Math.max(...name.split(/[\s-]/).map(({ length }) => length));
+  /** Whether a name takes more than one line on a phone. */
+  export const isLongName = (name: string) => name.length > 16;
 </script>
 
 <script lang="ts">

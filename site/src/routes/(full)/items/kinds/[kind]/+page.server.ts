@@ -3,22 +3,27 @@ import { bowNote } from "#lib/full/named.server.ts";
 import { items, spells } from "#lib/full/documents.server.ts";
 import { enchantmentsPath } from "#lib/full/enchantments.ts";
 import { kindsWith } from "#lib/full/kinds.ts";
-import type { Piece } from "#lib/full/links.ts";
+import type { Named, Piece } from "#lib/full/links.ts";
 import { listingOf } from "#lib/full/lists.server.ts";
 import { noBrewing } from "#lib/guide/items.ts";
 
 const kinds = kindsWith([...items.values()].map(({ type }) => type));
 export const entries = () => kinds.map(({ id }) => ({ kind: id }));
 
-const ALL: Piece[] = [{ text: "See all enchantments", href: enchantmentsPath }, { text: "." }];
-/** What a reader has to know before the rows, or a page that says more about them. */
-const NOTES: Record<string, Piece[]> = {
+/** What a reader has to know before the rows. */
+const NOTES: Record<string, readonly Piece[]> = {
   ...(isDemo ? { ingredients: [{ text: `${noBrewing}, so sell your ingredients.` }] } : {}),
-  weapons: [...(bowNote ? [...bowNote, { text: " " }] : []), ...ALL],
-  ...Object.fromEntries(["armor", "clothes", "jewelry"].map((id) => [id, ALL])),
-  ...(spells.size > 0
-    ? { magic: [{ text: "See all spells", href: "/spells" }, { text: "." }] }
-    : {}),
+  weapons: bowNote ?? [],
+};
+/** The page that says more about the things of a list. */
+const MORE: Record<string, Named> = {
+  ...Object.fromEntries(
+    ["weapons", "armor", "clothes", "jewelry"].map((id) => [
+      id,
+      { name: "All enchantments", href: enchantmentsPath },
+    ]),
+  ),
+  ...(spells.size > 0 ? { magic: { name: "All spells", href: "/spells" } } : {}),
 };
 
 export function load({ params }: { params: { kind: string } }) {
@@ -29,6 +34,7 @@ export function load({ params }: { params: { kind: string } }) {
     id,
     title,
     note: NOTES[id] ?? [],
+    more: MORE[id],
     listing: listingOf(kind),
     kinds: kinds.map(({ id: other, short }) => ({ id: other, short })),
   };

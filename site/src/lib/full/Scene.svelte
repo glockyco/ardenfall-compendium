@@ -5,7 +5,7 @@
   interface Props {
     /** A wide picture from the game. Without one, the title stands on the ground. */
     picture?: Photo | undefined;
-    /** Whether the picture is lower, on a page whose text matters more than the place. */
+    /** Whether the picture is lower, on a page whose text matters more than the place, such as the steps of a quest. */
     isLow?: boolean;
     /** Whether a map stands beside it. The picture then shows all of itself and ends in the ground there. */
     isBeside?: boolean;
@@ -53,8 +53,8 @@
     position: relative;
     display: grid;
     align-items: end;
-    /* High enough to show the place, and low enough that the text below it is in view. */
-    height: clamp(16rem, 50vw, min(42rem, 76svh));
+    /* High enough to show the place, and low enough that the map or the first part below it begins in view. */
+    height: clamp(16rem, 46vw, min(42rem, 60svh));
     padding-block: 0;
   }
   .low.pictured {

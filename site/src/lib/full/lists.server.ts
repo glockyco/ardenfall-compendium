@@ -43,8 +43,6 @@ interface Plan {
   line?: (entry: Entry) => string;
   /** The pages of what the line names. */
   names?: (entry: Entry) => Named[];
-  /** Whether that line has the number that a player compares, so that a phone needs no other. */
-  isTold?: boolean;
   /** Whether the line goes on with what the item does, which no column says. */
   hasEffects?: boolean;
   columns: ColumnOf[];
@@ -191,13 +189,12 @@ const plans: Record<string, Plan> = {
     filters: [slotFilter],
   },
   jewelry: {
-    isTold: true,
     columns: [buys, sells],
     sort: { by: "name", down: false },
     byVersion: true,
   },
-  potions: { isTold: true, columns: [buys, sells], sort: { by: "name", down: false } },
-  food: { isTold: true, columns: [buys, sells], sort: { by: "name", down: false } },
+  potions: { columns: [buys, sells], sort: { by: "name", down: false } },
+  food: { columns: [buys, sells], sort: { by: "name", down: false } },
   magic: {
     line: ({ item }) => schoolOf(item.type),
     hasEffects: false,
@@ -253,7 +250,6 @@ const plans: Record<string, Plan> = {
       const start = beginningOf(item.name, pages);
       return [raises ? `Raises ${raises.name} by ${raises.by}.` : "", start && `"${start}"`].filter(Boolean).join(" "); // prettier-ignore
     },
-    isTold: true,
     columns: [buys, sells],
     sort: { by: "name", down: false },
   },
@@ -386,5 +382,8 @@ export function listingOf(kind: Kind): Listing {
       return { id, label, options: order[id]?.filter((value) => found.includes(value)) ?? found.sort() }; // prettier-ignore
     })
     .filter(({ options }) => options.length > 1);
-  return { columns, main: plan.isTold ? null : (columns[0]?.id ?? null), filters, sort, rows };
+  /** Things to buy, unless a player only finds most of them. */
+  const isBought = (at: number) => rows.filter(({ source, cells }) => source && isUsed(cells[at]!)).length * 2 >= rows.filter(({ source }) => source).length; // prettier-ignore
+  const main = columns.find(({ id, isText }, at) => !isText && id !== "weight" && (id !== "buys" || isBought(at)))?.id ?? null; // prettier-ignore
+  return { columns, main, filters, sort, rows };
 }

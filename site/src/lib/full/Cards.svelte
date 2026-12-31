@@ -42,6 +42,7 @@
         class:bust={picture && isCutout && !SUNS[kind]}
         class:drawn={!picture}
         class:ringed={!picture && !icon}
+        data-no-card={picture && !isCutout && picture.width > picture.height ? "" : undefined}
         style:--sun="var({SUNS[kind] ?? '--sun-person'})"
       >
         <div class="figure sun">
@@ -455,6 +456,28 @@
     right: 0.75rem;
     translate: none;
   }
+  /*
+   * On every picture it would be the first thing to see. With a mouse it shows once the reader is at the card, and for a
+   * finger it is small.
+   */
+  @media (hover: hover) {
+    .show {
+      opacity: 0;
+      transition: opacity var(--quick);
+    }
+    .card:is(:hover, :focus-within, .pointed, .chosen) .show {
+      opacity: 1;
+    }
+  }
+  @media (hover: none) {
+    .show :global(.sign) {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+    .show :global(.sign span) {
+      display: none;
+    }
+  }
   /* A long name may use some of the space between two cards, so that it stays in one line. */
   ul:not(:has(.scene)) .name {
     margin-inline: -0.5rem;
@@ -557,6 +580,7 @@
       padding-right: 3.125rem;
     }
     .slim:not(:has(.scene)) .show {
+      opacity: 1;
       position: absolute;
       top: 50%;
       right: 0;

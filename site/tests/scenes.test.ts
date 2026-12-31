@@ -1,5 +1,12 @@
 import { expect, test } from "bun:test";
-import { firstScene, floorAt, liftedFor, nextFloor, scenesOf } from "../src/lib/full/scenes.ts";
+import {
+  drawnOf,
+  firstScene,
+  floorAt,
+  liftedFor,
+  nextFloor,
+  scenesOf,
+} from "../src/lib/full/scenes.ts";
 
 const at = (inside?: string) => ({ x: 0, y: 0, z: 0, ...(inside ? { inside } : {}) });
 
@@ -24,6 +31,15 @@ test("a press on the ground goes down, and from the lowest level back up", () =>
   expect(nextFloor(0, [0, 2, 5])).toBe(2);
   expect(nextFloor(2, [0, 2, 5])).toBe(5);
   expect(nextFloor(5, [0, 2, 5])).toBe(0);
+});
+
+test("a way out of a cave reads as one, also when it leads to no place with a name", () => {
+  const cave = { address: "cave", name: "Cave", area: { west: 0, east: 1, south: 0, north: 1 }, shapes: "", floors: [0], ranges: {}, entrances: [] }; // prettier-ignore
+  const ways = (...names: string[]) =>
+    drawnOf({ ...cave, ways: names.map((name) => ({ name, x: 0, y: 0, z: 0 })) }).names.map(({ name }) => name); // prettier-ignore
+  expect(ways("Zorbleton")).toEqual(["To Zorbleton"]);
+  expect(ways("Southwest of Zorbleton")).toEqual(["Exit"]);
+  expect(ways("Southwest of Zorbleton", "Quaggy End")).toEqual(["Exit southwest of Zorbleton", "To Quaggy End"]); // prettier-ignore
 });
 
 test("the tab of a cave comes with its marks and stays while the cave shows", () => {
