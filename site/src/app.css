@@ -113,6 +113,10 @@
   --sans: "Alegreya Sans", "Alegreya Sans Fallback", sans-serif;
   --size-title: clamp(2.5rem, 1.9rem + 2.2vw, 3.75rem);
   --size-part: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+  /* A title with a long word gets smaller letters, but stays larger than the heading of a part on a phone. */
+  --size-title-least: 1.9rem;
+  /* How wide a letter is in the widest name, Kumakuma, as a part of its size. */
+  --letter: 0.66;
   /* One on each page. */
   --font-title: 700 var(--size-title) / 1.02 var(--display);
   /* The heading of a part. */
@@ -266,9 +270,8 @@ h3 {
 
 h1 {
   font: var(--font-title);
-  /* A long word beside a picture on a phone gets smaller letters instead of a break. The letters of the widest name,
-     Kumakuma, are 0.66em on average. */
-  font-size: min(var(--size-title), 100cqi / (var(--longest, 1) * 0.66));
+  /* A long word beside a picture on a phone gets smaller letters instead of a break. */
+  font-size: min(var(--size-title), 100cqi / (var(--longest, 1) * var(--letter)));
 }
 
 h2 {
