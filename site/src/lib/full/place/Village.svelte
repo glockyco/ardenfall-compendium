@@ -89,7 +89,6 @@
 
 <style>
   .note {
-    max-width: 42rem;
     margin-bottom: var(--space-4);
   }
   .stealing {

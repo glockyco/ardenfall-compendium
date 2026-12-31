@@ -21,9 +21,6 @@
       </a>{:else}{text}{/if}{/each}{/snippet}
 
 <style>
-  p {
-    max-width: var(--reading);
-  }
   p + p {
     margin-top: var(--space-2);
   }

@@ -22,7 +22,7 @@
 
 <style>
   .opening {
-    max-width: 46rem;
+    --reading: var(--reading-lead);
     margin-top: var(--space-3);
     font: var(--font-lead);
   }

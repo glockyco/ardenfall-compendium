@@ -82,6 +82,8 @@
     color: var(--paint-dawn);
   }
   p {
+    /* It stands in one line in the middle of a wide window. */
+    max-width: none;
     margin-top: var(--space-2);
     font: var(--font-lead);
     text-wrap: balance;
