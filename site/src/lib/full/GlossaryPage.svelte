@@ -17,7 +17,7 @@
 </script>
 
 <Head
-  title={titled("Words and languages")}
+  title={titled("Language")}
   description="What the words of {game} mean, such as viasha, Otsoboro and Zin Greshi, and who says them."
   path="/words"
 />
@@ -26,7 +26,7 @@
 {#snippet above()}
   <div class="top">
     <div>
-      <Title name="Words" kind={data.isInLore ? kind : undefined} />
+      <Title name="Language" kind={data.isInLore ? kind : undefined} />
       <Opening>
         <p>Hover over a colored word in a conversation to see what it means.</p>
       </Opening>
