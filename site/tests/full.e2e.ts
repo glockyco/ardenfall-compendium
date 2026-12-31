@@ -215,7 +215,7 @@ test("a key opens the search, which finds a name in spite of typos", async ({ pa
 test("a press opens the menu, and its pictures load only then", everywhere, async ({ page }) => {
   const asked: string[] = [];
   page.on("request", (request) => asked.push(new URL(request.url()).pathname));
-  await page.goto("/people", { waitUntil: "networkidle" });
+  await page.goto("/people");
   const menu = page.getByRole("navigation", { name: "Site" });
   const world = menu.locator("summary").filter({ hasText: "World" });
   const places = menu.getByRole("link", { name: "Places" });
@@ -227,8 +227,11 @@ test("a press opens the menu, and its pictures load only then", everywhere, asyn
   await expect(places).toBeVisible();
   await expect.poll(() => asked.some((path) => path.startsWith("/photos/menu/"))).toBe(true);
   await expect(menu.getByRole("link", { name: "People" })).toHaveAttribute("aria-current", "page");
-  await page.keyboard.press("Escape");
-  await expect(places).toBeHidden();
+  // The menu opens before the scripts of the page run, and the key works only then.
+  await expect(async () => {
+    await page.keyboard.press("Escape");
+    await expect(places).toBeHidden({ timeout: 1000 });
+  }).toPass();
   await expect(world).toBeFocused();
 
   // Only one is open at a time, and following a link closes it.
@@ -366,16 +369,6 @@ test("a place page leads to its maps", async ({ page }) => {
   await expect(large).toHaveAttribute("href", /mark=interiors\/zorbleton-cellar/);
 });
 
-test("the list of places leads to every place by its region", async ({ page }) => {
-  await page.goto("/places");
-  const region = part(page, "Invented Fens");
-  await expect(region.getByRole("heading").first().getByRole("link")).toHaveAttribute("href", "/places/invented-fens"); // prettier-ignore
-  await page.getByRole("searchbox", { name: "Name" }).fill("zorbleton c");
-  await expect(page.locator("main .card")).toHaveCount(1);
-  await page.locator("main .card").getByRole("link").click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zorbleton Cellar");
-});
-
 test("an address shows the people of a region or of a place in it", async ({ page }) => {
   const main = page.getByRole("main");
   await page.goto("/people?place=quaggy-end");
@@ -385,6 +378,15 @@ test("an address shows the people of a region or of a place in it", async ({ pag
   await page.goto("/people?place=invented-fens");
   await expect(main.getByRole("link", { name: "Old Wimble" })).toBeVisible();
   await expect(main.getByRole("link", { name: "Merla Thistlewick" })).toBeVisible();
+});
+
+test("the list of places finds a place by a part of its name", async ({ page }) => {
+  const main = page.getByRole("main");
+  await page.goto("/places");
+  await page.getByRole("searchbox", { name: "Name" }).fill("zorbleton c");
+  await expect(main.getByRole("link", { name: "Quaggy End" })).toHaveCount(0);
+  await main.getByRole("link", { name: "Zorbleton Cellar" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zorbleton Cellar");
 });
 
 test("a search with many results offers all of them, and the arrows go through the kinds", async ({

@@ -3,10 +3,10 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, type Page } from "@playwright/test";
-import sharp from "sharp";
 import { fullUrl } from "../playwright.config.ts";
 import type { PlacesDocument } from "../../pipeline/src/publish/document.ts";
 import type { WorldMap } from "../../pipeline/src/map/world.ts";
+import { brightnessAt } from "./drawn.ts";
 import { mapTest } from "./support.ts";
 
 mapTest.use({ baseURL: fullUrl });
@@ -349,18 +349,6 @@ mapTest("the focus follows what the reader chooses", async ({ page }) => {
   await expect(caption(page)).toBeFocused();
 });
 
-/** The colour of the map in the middle, where nothing lies over it. */
-async function middleOf(page: Page) {
-  const { width, height, data, channels } = await sharp(
-    await map(page).screenshot({ animations: "allow", scale: "css" }),
-  )
-    .raw()
-    .toBuffer({ resolveWithObject: true })
-    .then(({ data, info }) => ({ data, ...info }));
-  const at = (Math.floor(height / 2) * width + Math.floor(width / 2)) * channels;
-  return data[at]!;
-}
-
 mapTest("quick presses bring the map as close as slow ones", async ({ page }) => {
   const zoomIn = page.getByRole("button", { name: "Zoom in" });
   const zoom = () => Number(new URL(page.url()).searchParams.get("at")?.split(",")[2]);
@@ -386,13 +374,13 @@ mapTest("each level shows its ground, and a mark opens its level", async ({ page
   const spot = "show=ways&at=22,7,4";
   await open(page, `inside=zorbleton-cellar&${spot}`);
   await expect(levelButton(page, "Upper floor")).toHaveAttribute("aria-pressed", "true");
-  const upper = await middleOf(page);
-  await levelButton(page, "Lower floor").click();
-  await expect(page).toHaveURL(/floor=1/);
-  await expect.poll(() => middleOf(page)).toBeLessThan(upper - 40);
-  // A press on the ground that differs does the same.
   const { width, height } = (await map(page).boundingBox())!;
   const position = { x: width / 2, y: height / 2 };
+  const upper = await brightnessAt(map(page), position);
+  await levelButton(page, "Lower floor").click();
+  await expect(page).toHaveURL(/floor=1/);
+  await expect.poll(() => brightnessAt(map(page), position)).toBeLessThan(upper - 40);
+  // A press on the ground that differs does the same.
   await map(page).click({ position });
   await expect(levelButton(page, "Upper floor")).toHaveAttribute("aria-pressed", "true");
   await map(page).click({ position });

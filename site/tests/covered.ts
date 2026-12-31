@@ -39,16 +39,19 @@ function coveredTexts(): string[] {
   for (let node = texts.nextNode(); node; node = texts.nextNode()) {
     const owner = node.parentElement;
     if (!owner || !node.textContent?.trim() || owner.closest("script, style, noscript")) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    // Most texts of a long page are out of the window, and the questions below cost much more than this one.
+    const lines = [...range.getClientRects()].filter(({ top, height }) => top + height / 2 >= 0 && top + height / 2 < innerHeight); // prettier-ignore
+    if (lines.length === 0) continue;
     if (!owner.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
     // Text for screen readers is cut to a single pixel or clipped away.
     if (owner.closest(".skip") || owner.getBoundingClientRect().width < 2 || hidden(owner))
       continue;
-    const range = document.createRange();
-    range.selectNodeContents(node);
-    for (const line of range.getClientRects())
+    for (const line of lines)
       for (const across of [0.15, 0.5, 0.85]) {
         const [x, y] = [line.left + line.width * across, line.top + line.height / 2];
-        if (x < 0 || x >= innerWidth || y < 0 || y >= innerHeight || clipped(owner, x, y)) continue;
+        if (x < 0 || x >= innerWidth || clipped(owner, x, y)) continue;
         const parts = document.elementsFromPoint(x, y);
         const above = parts.slice(0, Math.max(0, parts.indexOf(owner)));
         const over: Element | undefined = above.find((part) => !owner.contains(part) && !part.contains(owner) && part.checkVisibility({ opacityProperty: true }) && paints(part)); // prettier-ignore
@@ -61,7 +64,7 @@ function coveredTexts(): string[] {
   return [...found];
 }
 
-/** Scrolls through the page from top to end and collects what is covered on the way. */
+/** Scrolls through the page from top to end and collects what is covered on the way. It ends at the top again. */
 export async function coveredAlong(page: Page): Promise<string[]> {
   const found = new Set<string>();
   const { height, total } = await page.evaluate(() => ({
@@ -80,8 +83,10 @@ export async function coveredAlong(page: Page): Promise<string[]> {
         stays = stays.intersection(new Set(await page.evaluate(coveredTexts)));
       for (const text of stays) found.add(text);
     }
-    if (top >= total - height) return [...found];
+    if (top >= total - height) break;
   }
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  return [...found];
 }
 
 /** The marks in the lists of a page that touch the text beside them. It runs in the page. */

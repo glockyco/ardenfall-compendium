@@ -1,9 +1,13 @@
 import type { Page } from "@playwright/test";
 
-/** The parts of a page that stand beside the lines of its frame, and all sizes of its headings. */
+/**
+ * The parts of a page that stand beside the lines of its frame in `Page.svelte`, and headings of parts in several sizes.
+ * Such a page looks thrown together. Home, the map and the page for a missing one have no frame.
+ */
 export const strayOf = (page: Page) =>
   page.evaluate(() => {
-    const frame = document.querySelector<HTMLElement>("main .page")!;
+    const frame = document.querySelector<HTMLElement>("main .page");
+    if (!frame) return [];
     const style = getComputedStyle(frame);
     const columns = style.gridTemplateColumns.split(" ").map(parseFloat);
     const gap = parseFloat(style.columnGap);
@@ -49,6 +53,7 @@ export const strayOf = (page: Page) =>
         if (part && !isOn(part.getBoundingClientRect().left, [lines.text]))
           stray.push(`${part.tagName} beside the figure starts at ${Math.round(part.getBoundingClientRect().left)}`); // prettier-ignore
     const headings = [...frame.querySelectorAll("h2")].filter(seen);
-    const sizes = headings.map((part) => getComputedStyle(part).fontSize);
-    return { stray, sizes: [...new Set(sizes)] };
+    const sizes = new Set(headings.map((part) => getComputedStyle(part).fontSize));
+    if (sizes.size > 1) stray.push(`headings of parts have the sizes ${[...sizes].join(" and ")}`);
+    return stray;
   });

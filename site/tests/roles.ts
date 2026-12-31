@@ -40,7 +40,7 @@ export function looksOff(): string[] {
   probe.remove();
   const reading = parseFloat(root.getPropertyValue("--reading")) * parseFloat(root.fontSize);
   const known = new Map<string, string | undefined>();
-  const isState = (one: Element) => one.closest('[aria-current], [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .chosen, .here') !== null; // prettier-ignore
+  const isState = (one: Element) => one.closest('[aria-current], [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .chosen, .picked, .here') !== null; // prettier-ignore
   for (const one of document.body.querySelectorAll<HTMLElement>("*")) {
     const text = [...one.childNodes].map((node) => (node.nodeType === Node.TEXT_NODE ? node.nodeValue! : "")).join("").trim(); // prettier-ignore
     if (one.matches("script, style, noscript, noscript *, title, svg *, option")) continue;
@@ -91,18 +91,11 @@ export function looksOff(): string[] {
   return [...faults.values()];
 }
 
-/** The space above and below the letters of a heading, and what stands above it. A space beside a picture is missing. */
-interface HeadingSpace {
-  heading: string;
-  above?: number;
-  after?: string;
-  below?: number;
-}
 /**
- * The spaces around the headings of a page, from letter to letter. Lists, tables and sentences bring margins of their
- * own, and a heading once stood at six distances from what it names.
+ * The headings that seem to belong to what stands above them or touch what they name. Lists, tables and sentences bring
+ * margins of their own, so this measures from letter to letter.
  */
-export function headingSpaces(): HeadingSpace[] {
+export function strandedHeadings(): string[] {
   const visible = (one: Element) => one.checkVisibility({ opacityProperty: true, visibilityProperty: true }); // prettier-ignore
   const holdsText = (one: Element) => [...one.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.nodeValue!.trim()); // prettier-ignore
   /** The upper edge of the capitals and the line on which the letters stand. */
@@ -141,30 +134,28 @@ export function headingSpaces(): HeadingSpace[] {
       return holdsText(one) ? [{ one, bottom: lettersOf(one)?.bottom ?? 0 }] : [];
     });
   /** From the lowest thing that a reader sees above a part in its column. */
-  const aboveOf = (heading: Element, top: number): Partial<HeadingSpace> => {
+  const aboveOf = (heading: Element, top: number): number | undefined => {
     const part = heading.closest("section.h2");
     const before = part?.previousElementSibling;
-    if (heading.localName !== "h2" || !before || !visible(before)) return {};
-    const [last] = seen.filter(({ one }) => before.contains(one)).toSorted((a, b) => b.bottom - a.bottom); // prettier-ignore
-    if (!last) return {};
-    const after = `${last.one.localName} "${last.one.textContent!.trim().slice(0, 30)}"`;
-    return { above: Math.round(top - last.bottom), after };
+    if (heading.localName !== "h2" || !before || !visible(before)) return undefined;
+    const bottoms = seen.filter(({ one }) => before.contains(one)).map(({ bottom }) => bottom);
+    return bottoms.length > 0 ? top - Math.max(...bottoms) : undefined;
   };
-  /** To the letters below it, where no picture stands between them. */
-  const belowOf = (heading: Element, bottom: number): Partial<HeadingSpace> => {
+  /** To the letters below it, unless a picture stands between them. */
+  const belowOf = (heading: Element, bottom: number): number | undefined => {
     const next = (heading.closest(".heading, .marked") ?? heading).nextElementSibling;
-    if (!next || !visible(next)) return {};
+    if (!next || !visible(next)) return undefined;
     const from = heading.getBoundingClientRect().bottom;
     const isDrawn = [...next.querySelectorAll("*"), next].filter(visible).some((one) => {
       const { top, height } = one.getBoundingClientRect();
       const painted = getComputedStyle(one, "::before");
       return top < from + 60 && ((height > 50 && one.matches("img, svg, canvas")) || (painted.content !== "none" && (painted.backgroundColor !== "rgba(0, 0, 0, 0)" || painted.backgroundImage !== "none"))); // prettier-ignore
     });
-    if (isDrawn) return {};
+    if (isDrawn) return undefined;
     const tops = [next, ...next.querySelectorAll("*")]
       .filter((one) => visible(one) && holdsText(one))
       .flatMap((one) => lettersOf(one)?.top ?? []);
-    return tops.length > 0 ? { below: Math.round(Math.min(...tops) - bottom) } : {};
+    return tops.length > 0 ? Math.min(...tops) - bottom : undefined;
   };
   // The name of a place before its picture keeps to that.
   return [
@@ -175,13 +166,9 @@ export function headingSpaces(): HeadingSpace[] {
     .flatMap((heading) => {
       const own = lettersOf(heading);
       if (!own) return [];
-      return [
-        {
-          heading: heading.textContent!.trim(),
-          ...aboveOf(heading, own.top),
-          ...belowOf(heading, own.bottom),
-        },
-      ];
+      const [above = Infinity, below] = [aboveOf(heading, own.top), belowOf(heading, own.bottom)];
+      if (below === undefined || (below > 8 && above > below * 1.5)) return [];
+      return [`"${heading.textContent!.trim()}" has ${Math.round(above)} px above and ${Math.round(below)} px below`]; // prettier-ignore
     });
 }
 

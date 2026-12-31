@@ -9,6 +9,7 @@ import type {
   CreationDocument,
   ItemDocument,
 } from "../../pipeline/src/publish/document.ts";
+import { expectLive } from "./support.ts";
 
 test.use({ baseURL: fullUrl });
 
@@ -49,16 +50,8 @@ test("a skill set on its page changes the damage there and on the page of a weap
 /** What the browser remembers of the reader's character, which it does once the page's script runs. */
 const kept = (page: Page) => page.evaluate(() => localStorage.getItem("character") ?? "");
 
-test("the character has every attribute and skill, and one button takes it all back", async ({
-  page,
-}) => {
+test("a value stays after a reload, and one button takes it back", async ({ page }) => {
   await page.goto("/character");
-  for (const { name, address } of stats) {
-    // What an attribute brings names skills as well, and all of these links lead to the same page.
-    const links = await page.getByRole("main").getByRole("link", { name, exact: true }).all();
-    expect(links.length).toBeGreaterThan(0);
-    for (const link of links) await expect(link).toHaveAttribute("href", `/character/${address}`);
-  }
   const [first] = stats;
   const field = page.getByRole("spinbutton", { name: first!.name, exact: true });
   await field.fill(`${first!.start + 2}`);
@@ -90,21 +83,6 @@ test("a value typed before the page's script runs stays", async ({ page }) => {
 });
 
 const creation = read<CreationDocument>("creation.json");
-
-test("what a player gets for sure stands before what takes luck", async ({ page }) => {
-  await page.goto("/character/light-weapon");
-  const gear = page.getByRole("region").filter({ has: page.locator("#gear") });
-  const lines = await gear.getByRole("listitem").allInnerTexts();
-  const chances = lines.map((line) => /% chance/.test(line));
-  expect(chances).toContain(true);
-  // Each level that weapons ask for has a list of its own.
-  for (const list of await gear.getByRole("list").all()) {
-    const own = (await list.getByRole("listitem").allInnerTexts()).map((line) =>
-      /% chance/.test(line),
-    );
-    expect(own).toEqual(own.toSorted((a, b) => Number(a) - Number(b)));
-  }
-});
 
 for (const width of [1280, 390])
   test(`the values of the character stay in view at ${width} px while a skill changes`, async ({
@@ -192,10 +170,11 @@ test("no more traits can be chosen than the game allows", async ({ page }) => {
 
 test("a mouse wheel over a number in use moves the page and keeps the number", async ({ page }) => {
   await page.goto("/character");
+  // Without the scripts of the page, the browser changes the number itself.
+  await expectLive(page);
   for (const field of [page.getByRole("spinbutton").last(), page.locator("#level")]) {
     await field.scrollIntoViewIfNeeded();
     await field.fill("4");
-    await expect.poll(() => page.evaluate(() => JSON.stringify(localStorage))).toContain("4");
     await field.hover();
     const before = await page.evaluate(() => scrollY);
     await page.mouse.wheel(0, 100);

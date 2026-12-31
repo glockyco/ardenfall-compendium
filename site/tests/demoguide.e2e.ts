@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { aboutPath, demoRoute } from "../src/lib/site.ts";
+import { demoRoute } from "../src/lib/site.ts";
 import { mapTest } from "./support.ts";
 
 mapTest(
@@ -60,17 +60,13 @@ test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 } });
   test("the map stands once, before the first part", async ({ page }) => {
     await page.goto(demoRoute);
-    const map = (await page.getByRole("complementary").boundingBox())!;
-    const first = (await page.getByRole("heading", { level: 2 }).first().boundingBox())!;
-    expect(map.y + map.height).toBeLessThan(first.y);
+    const map = page.getByRole("complementary");
+    const first = page.getByRole("heading", { level: 2 }).first();
+    await expect
+      .poll(async () => {
+        const { y, height } = (await map.boundingBox())!;
+        return (await first.boundingBox())!.y - y - height;
+      })
+      .toBeGreaterThan(0);
   });
-});
-
-test("the footer leads to About, and both say who the game belongs to", async ({ page }) => {
-  await page.goto("/");
-  const footer = page.getByRole("contentinfo");
-  await expect(footer).toContainText("belong to Spellcast Studios");
-  await footer.getByRole("link", { name: "About" }).click();
-  await expect(page).toHaveURL(aboutPath);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("About");
 });

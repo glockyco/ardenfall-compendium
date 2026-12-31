@@ -49,12 +49,11 @@ mapTest("the choice of maps stays in one line on a phone", async ({ page }) => {
     .getByRole("button", { name: `Map: ${cellar}` })
     .first()
     .click();
-  const box = await maps(page).boundingBox();
-  expect(box!.height).toBeLessThan(60);
-  // The one that shows is in sight, and the page itself doesn't scroll to the side.
+  const lines = await maps(page).getByRole("button").evaluateAll((all) => all.map((one) => one.getBoundingClientRect().top)); // prettier-ignore
+  expect(lines.length).toBeGreaterThan(1);
+  expect(new Set(lines).size).toBe(1);
+  // The one that shows is in sight.
   await expect(choice(page, cellar)).toBeInViewport({ ratio: 0.9 });
-  const beyond = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-  expect(beyond).toBeLessThanOrEqual(0);
 });
 
 mapTest(

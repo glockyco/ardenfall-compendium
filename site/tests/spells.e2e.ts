@@ -49,6 +49,8 @@ test("a clip loads and plays only after a press, moves nothing and gives the pic
         (each) => each.getBoundingClientRect().top,
       ),
     );
+  // The fonts of the site move the lines once they arrive.
+  await page.evaluate(() => document.fonts.ready);
   const before = await places();
   await button.click();
   await expect(page.locator("video")).toHaveCount(1);

@@ -50,7 +50,7 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 
 ## Style
 
-- Take colours, spaces and times from the custom properties in [`app.css`](../../../site/src/app.css), and the look of a text from its nine roles, as the next part explains. The lint rules `site/roles` and `site/spaces` refuse anything else, and [`roles.e2e.ts`](../../../site/tests/roles.e2e.ts) measures the finished pages.
+- Take colours, spaces and times from the custom properties in [`app.css`](../../../site/src/app.css), and the look of a text from its nine roles, as the next part explains. The lint rules `site/roles` and `site/spaces` refuse anything else, and [`look.e2e.ts`](../../../site/tests/look.e2e.ts) measures the finished pages.
 - Give each colour one meaning. `--beam` says where a reader is or what they chose, and shows focus and the word under the pointer. `--link` is what one can click, `--ink` what one reads, `--ink-soft` a small text, and `--accent` what a character lacks or a quest decides. Bold numbers and the coloured words of a language stay as accents.
 - Choose a space by what it separates: `--space-0` between a sign and its word, `--space-1` between the facts of a row, `--space-2` between two sentences or a picture and its text, `--space-3` below every heading, `--space-5` above a group in a part, and `--space-part` between the parts of a page. `Part`, `More` and `Rows` set these for what stands in them, so a sentence or list there needs no margin. Anything else that holds sentences and lists takes the class `flow`.
 - Cut the corners of a box or picture with `--chipped`. Fields, the map with its tabs and the windows over a page keep straight ones. `app.css` gives every field its frame, so a component sets only the width.

@@ -108,7 +108,6 @@
     overflow: hidden;
     border-radius: 50%;
     background: var(--sun-person);
-    transition: scale var(--calm) var(--ease);
   }
   .face img {
     width: 100%;
