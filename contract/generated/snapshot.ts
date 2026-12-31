@@ -1418,6 +1418,7 @@ export interface Spawner {
   respawnTime: number | null;
   additions: SpawnAdditions | null;
   carries: readonly CarriedItem[] | null;
+  drawsItems: boolean;
   routines: readonly Routine[] | null;
 }
 

@@ -6615,6 +6615,7 @@
         "respawnTime",
         "additions",
         "carries",
+        "drawsItems",
         "routines"
       ],
       "properties": {
@@ -6680,6 +6681,9 @@
               "type": "null"
             }
           ]
+        },
+        "drawsItems": {
+          "type": "boolean"
         },
         "routines": {
           "anyOf": [

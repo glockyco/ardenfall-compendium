@@ -13,6 +13,7 @@ const AWAITED = {
     "parrySeconds",
   ],
   Race: ["staggerSeconds"],
+  Spawner: ["drawsItems"],
   Map: ["hearingShare", "hearingShareUnseen"],
 } as const;
 
@@ -49,6 +50,7 @@ export function refuseAwaited(snapshot: Snapshot): Snapshot {
   refuse(refusing, AWAITED.Snapshot);
   for (const { weapon } of snapshot.items) if (weapon !== null) refuse(weapon, AWAITED.Weapon);
   for (const race of snapshot.races) refuse(race, AWAITED.Race);
+  for (const spawner of snapshot.spawners) refuse(spawner, AWAITED.Spawner);
   for (const map of snapshot.maps) refuse(map, AWAITED.Map);
   return refusing;
 }

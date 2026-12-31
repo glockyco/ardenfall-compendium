@@ -957,10 +957,16 @@ public sealed record Spawner
 
     /// <summary>
     /// What the character of this spawner carries, `Additions` included. It is the same in every game, because
-    /// the spawner holds the seed of the roll. Null for a spawner without a seed, whose characters carry
-    /// `Character.Carries`.
+    /// the seed of the roll is the same. Null for a spawner with <see cref="DrawsItems"/>. Null also for one that
+    /// adds nothing, whose characters carry `Character.Carries`.
     /// </summary>
     public required IReadOnlyList<CarriedItem>? Carries { get; init; }
+
+    /// <summary>
+    /// True when the game draws a new seed for the items of each character that comes. They then roll the lists of
+    /// the character and of `Additions` anew. False when the items are the same each time.
+    /// </summary>
+    public required bool DrawsItems { get; init; }
 
     /// <summary>
     /// What the character of this spawner does. Null for a spawner whose characters follow
@@ -1083,8 +1089,8 @@ public sealed record EncounterCharacter
     public required Ref Character { get; init; }
 
     /// <summary>
-    /// True when the game draws a new seed for its items each time, which it does for a character with a point
-    /// of its own to stand on. False for one that always carries `Character.Carries`.
+    /// True when the game draws a new seed for its items each time. False for one that always carries
+    /// `Character.Carries`.
     /// </summary>
     public required bool DrawsItems { get; init; }
 

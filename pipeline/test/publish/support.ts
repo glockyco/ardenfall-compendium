@@ -399,6 +399,7 @@ export function spawner(id: string, members: Partial<Spawner>): Spawner {
     respawnTime: null,
     additions: null,
     carries: null,
+    drawsItems: false,
     routines: null,
     ...members,
   };
