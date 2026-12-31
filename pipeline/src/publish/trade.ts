@@ -264,7 +264,10 @@ export function pricesOf(
     if (others.length > 0 || only === undefined)
       return changes.map((change) => ({
         change,
-        when: `after some of the conversations with ${who}${about}`,
+        when:
+          during === null
+            ? `after some of the conversations with ${who}`
+            : `after some choices in the quest "${during}", once you've talked to ${who} about them`,
         quest: during,
         talk: null,
       }));

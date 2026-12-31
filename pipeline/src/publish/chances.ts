@@ -1,5 +1,7 @@
 import type { Chance, Condition, Source } from "./document.ts";
 import { sharedConditions } from "./hints.ts";
+import { LOCK_LEVELS } from "./lock-levels.ts";
+import { sinceMoment } from "./since.ts";
 import { listed, uncapitalized } from "./text.ts";
 
 export const CERTAIN = 1 - 1e-9;
@@ -120,22 +122,46 @@ export function partsOf(holders: readonly Source[]): Part[] {
   const all = holders.flatMap(({ count }, at) => own[at]!.map((condition) => ({ condition, count }))); // prettier-ignore
   return [...Map.groupBy(all, ({ condition }) => condition.text).values()].map((same) => ({
     condition: same[0]!.condition,
-    count: same.reduce((sum, { count }) => sum + count, 0),
+    count: countOf(same),
   }));
 }
+const countOf = (parts: readonly Part[]) => parts.reduce((sum, { count }) => sum + count, 0);
 
 const NUMBERS = ["", "one", "two", "three", "four", "five", "six"];
 
+/** A lock of the thing itself that a lockpick opens at any hour. Several of them share a clause. */
+const isPicked = ({ condition: one }: Part) =>
+  one.kind === "locked" && one.of === "itself" && one.level !== null && !one.isByHours;
+
+/** What some of them ask for, behind a word such as `one` or `two`. */
+function asksFor({ condition, count }: Part): string {
+  const is = count === 1 ? "is" : "are";
+  if (condition.kind === "locked") return `${is} ${uncapitalized(condition.where)}`;
+  if (condition.kind === "appears" && condition.hours !== null)
+    return `${is} only there from ${condition.hours}`;
+  if (condition.kind === "later" || condition.kind === "quest") {
+    if (condition.during !== null) return `${is} only there during the quest "${condition.during}"`;
+    const since = condition.moment === null ? null : sinceMoment(condition.moment);
+    return since === null
+      ? `${count === 1 ? "isn't" : "aren't"} there at the start of the game`
+      : `${count === 1 ? "appears" : "appear"} ${since}`;
+  }
+  return `${count === 1 ? "has" : "have"} a condition: ${condition.text.replace(/\.$/, "")}`;
+}
+
 /** Such as `Two of them are only there from 20:00 to 4:00, and one is locked (Hard).` Null when nothing differs. */
 export function partsText(parts: readonly Part[]): string | null {
-  const clauses = parts.map(({ condition, count }, at) => {
-    const who = `${NUMBERS[count] ?? count}${at === 0 ? " of them" : ""}`;
-    const is = count === 1 ? "is" : "are";
-    if (condition.kind === "locked") return `${who} ${is} ${uncapitalized(condition.where)}`;
-    if (condition.kind === "appears" && condition.hours !== null)
-      return `${who} ${is} only there from ${condition.hours}`;
-    return `${who} ${count === 1 ? "has" : "have"} a condition: ${condition.text.replace(/\.$/, "")}`;
-  });
+  const picked = parts.filter(isPicked);
+  const levels = LOCK_LEVELS.filter((level) => picked.some(({ condition: one }) => one.kind === "locked" && one.level === level)); // prettier-ignore
+  const all = [
+    ...parts.filter((part) => !isPicked(part)).map((part) => ({ count: part.count, asks: asksFor(part) })), // prettier-ignore
+    ...(picked.length === 0
+      ? []
+      : [{ count: countOf(picked), asks: `${countOf(picked) === 1 ? "is" : "are"} locked (${listed(levels, "or")})` }]), // prettier-ignore
+  ];
+  const clauses = all.map(
+    ({ count, asks }, at) => `${NUMBERS[count] ?? count}${at === 0 ? " of them" : ""} ${asks}`,
+  );
   if (clauses.length === 0) return null;
   const text = clauses.length === 2 ? clauses.join(", and ") : listed(clauses, "and");
   return `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;

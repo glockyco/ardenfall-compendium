@@ -16,3 +16,7 @@
 - **Hidari is ready for his date** <!-- moment: you complete "Help find a way to improve Hidari's image" or "Tell Hidari what Shunisa thinks of him" in the quest "Cleaned Up" -->
 - **the crystal is in the fuel pump** <!-- moment: you complete "Place the Moon Crystal in fuel pump" in the quest "Dying Light" -->
 - **you have confronted the thief** <!-- moment: you complete "Confront Guro" in the quest "Plates Left Bare" -->
+- **you have freed the captive wizards** <!-- moment: you choose "Untie" when talking to Enchanter Kinji or Hunter Ninsei in the quest "Where the Wind Blows" --> <!-- moment: you talk to Enchanter Kinji or choose "Untie" when talking to Hunter Ninsei in the quest "Where the Wind Blows" -->
+- **you have warned Khosh and he has left the Beacon** <!-- moment: you complete "Save the beacon keeper" in the quest "Dying Light" -->
+- **you have brought Chasa the jellyfish** <!-- moment: you complete "Return to Chasa" or tell Chasa "Certainly. Here you go. [Hand it over]" in the quest "A Lantern for the Sea" -->
+- **you have dealt with the Giant Creature** <!-- moment: you complete "Find Another Way to Clear the Creature" or choose "Break the Beam" in the quest "Between a rock and a hard place" or complete it -->

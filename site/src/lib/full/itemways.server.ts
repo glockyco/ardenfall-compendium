@@ -453,7 +453,8 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
       ? capitalized(what)
       : `The best of them${isBetterStolen ? " without stealing" : ""}: ${what}`;
   const counted = (count: number) => `${count} other place${count === 1 ? " is" : "s are"}`;
-  const after = alike > 0 ? `. ${counted(alike)} just as good.` : ".";
+  // What only some of them ask for stands before the other places, or "them" would mean those.
+  const after = `.${parts === null ? "" : ` ${parts}`}${alike > 0 ? ` ${counted(alike)} just as good.` : ""}`;
   return {
     id,
     name: capitalized(names),
@@ -465,7 +466,6 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
         ...(place ? [{ text: spotName(place.name), href: placePath(place) }] : []),
         { text: after },
       ],
-      ...(parts === null ? [] : [[{ text: parts }]]),
       ...(height && !said.has(height.text) ? [toldOf(height)] : []),
     ],
     ...(honest.length === 0 ? { isTheft: true } : {}),
