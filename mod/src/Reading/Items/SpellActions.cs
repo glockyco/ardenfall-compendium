@@ -9,7 +9,7 @@ using UnityEngine;
 namespace ArdenfallCompendium.Reading;
 
 /// <summary>Reads the effects that a spell or an enchantment is made of.</summary>
-internal sealed partial class SpellActions
+internal sealed class SpellActions
 {
     private readonly ReadingRun _run;
     private readonly Ref _owner;
@@ -34,12 +34,8 @@ internal sealed partial class SpellActions
         typeof(WeaponDamageModifyEnchantmentEffect),
         typeof(WeaponModificationEnchantmentEffect),
         typeof(MeleeParticleEchantmentEffect),
+        typeof(MarkRecallSpellEffect),
     };
-
-    /// <summary>Adds the classes that only the game at hand uses.</summary>
-    static partial void AddOwn();
-
-    static SpellActions() => AddOwn();
 
     /// <summary>
     /// Stops the export when a spell or an enchantment has an effect of an unknown class. A page would otherwise
@@ -97,7 +93,7 @@ internal sealed partial class SpellActions
                 {
                     Target = ActionTarget.Target,
                     Range = Levels.Of(target.targetDistance),
-                    MaxTargetLevel = MaxTargetLevel(target),
+                    MaxTargetLevel = Levels.Of(target.maxTargetLevel),
                     Effects = Effects(target.statusEffects),
                 };
 
@@ -110,8 +106,7 @@ internal sealed partial class SpellActions
                         DamageType = DamageType(effect, "damageType"),
                         DamageForm = global::Ardenfall.DamageForm.magic.ToString(),
                         Radius = Value(effect, "areaOfEffect"),
-                    },
-                    spell);
+                    });
 
             case AOESpellEffect:
                 return action with
@@ -194,8 +189,44 @@ internal sealed partial class SpellActions
             case SubTooltipSpellEffect text:
                 return action with { Tooltip = Tooltips.Read(text.tooltip, spell.Spells) };
 
+            case StarfallLeapSpellEffect:
+                return action with
+                {
+                    Damage = Value(effect, "impactDamage"),
+                    DamageType = DamageType(effect, "impactDamageType"),
+                    // `Impact` creates its DamageContext without a form, and physical is the default.
+                    DamageForm = global::Ardenfall.DamageForm.physical.ToString(),
+                    Radius = Value(effect, "impactRadius"),
+                };
+
+            case SpawnPrefabSpellEffect when Members.Field<bool>(effect, "damageTrigger"):
+                return action with
+                {
+                    Damage = Value(effect, "triggerDamage"),
+                    Effects = Effects(Members.Field<List<SlotLeveledStatusEffect>>(effect, "triggerStatusEffects")),
+                };
+
+            case SpawnPrefabSpellEffect:
+                return Prefab(effect, action);
+
+            case FlingSpellEffect:
+                return action with { Target = ActionTarget.Self, Knockback = Value(effect, "knockbackAmount") };
+
+            case SummonCharacterSpellEffect summon:
+                return action with
+                {
+                    Lifetime = Value(effect, "lifetime"),
+                    LifetimeMultiplier = Levels.Of(summon.lifetimeMultiplier),
+                    Range = Levels.Constant(Members.Field<float>(effect, "maxTargetDistance")),
+                    Effects = Effects(summon.characterEffects).Concat(CoreEffect(effect)).ToList(),
+                    Summons = Present(summon.charactersToSpawn.Select(entry =>
+                        Creature(entry.character, entry.spellLevel, Levels.Constant(entry.level), effect))),
+                    SummonCount = Levels.Of(Members.Field<SlotLeveledInt>(effect, "spawnCount")),
+                    CompanionLimit = CompanionLimit(effect),
+                };
+
             default:
-                return Own(effect, action, spell);
+                return WithNameOnly(effect, action);
         }
     }
 
@@ -237,9 +268,51 @@ internal sealed partial class SpellActions
             case SubTooltipEnchantmentEffect text:
                 return action with { Tooltip = Tooltips.Read(_run, text.tooltip, enchantment.effects, _owner) };
 
+            case ConditionalStatusEffectEnchantmentEffect:
+                return action with
+                {
+                    Target = ActionTarget.Self,
+                    Effects = Effects(Members.Field<SlotLeveledStatusEffect?>(effect, "statusEffect")),
+                };
+
+            case TriggerOnKillEnchantmentEffect killed:
+                return action with { Target = ActionTarget.Self, Effects = Effects(killed.applyStatusEffects) };
+
+            case CanAlchemyEnchantmentEffect station:
+                return action with
+                {
+                    Crafts = new[] { (station.unlockAlchemy, Craft.Alchemy), (station.unlockCooking, Craft.Cooking) }
+                        .Where(craft => craft.Item1).Select(craft => craft.Item2).ToList(),
+                };
+
             default:
-                return Own(effect, action);
+                return WithNameOnly(effect, action);
         }
+    }
+
+    private SpellAction Projectile(ProjectileSpellEffect projectile, SpellAction action)
+    {
+        var heavy = Members.Field<float>(projectile, "hardAttackDamageMultiplier");
+        return action with
+        {
+            // `ProjectileSpellEffect.OnSpellHit` skips a factor that isn't positive.
+            HeavyDamageMultiplier = heavy > 0 ? heavy : null,
+            Projectiles = Members.Field<bool>(projectile, "enableMultiProjectile")
+                ? Levels.Of(Members.Field<SlotLeveledInt>(projectile, "multiProjectileCount"))
+                : Levels.Constant(1),
+            EachProjectile = false,
+            Effects = Effects(projectile.EffectsOnHit),
+        };
+    }
+
+    private LeveledEffect? OnCaster(SpellEffect effect) => Levels.Effect(
+        _run, Members.Field<SlotLeveledStatusEffect?>(effect, "statusEffect"), _owner, "SlotLeveledStatusEffect.statusEffect");
+
+    /// <summary>`BeginSpellCastGroup` sets no limit for a cap of 0, and only companions count.</summary>
+    private static int? CompanionLimit(object effect)
+    {
+        var cap = Members.Field<int>(effect, "companionCap");
+        return Members.Field<bool>(effect, "makeCompanion") && cap > 0 ? cap : null;
     }
 
     /// <summary>
@@ -285,7 +358,7 @@ internal sealed partial class SpellActions
         _run.LeftOut(
             prefabs.Count > 1 && Members.Field<Enum>(effect, "selectionMode").ToString() != "AllAtOnce",
             _owner, "SpawnPrefabOnSelfEffect.selectionMode");
-        var own = ThisGame.OwnDamage(effect);
+        var own = OwnDamage(effect);
         foreach (var trigger in Triggers(prefabs))
         {
             var touch = TouchOf(trigger);
@@ -307,13 +380,19 @@ internal sealed partial class SpellActions
         }
     }
 
+    /// <summary>What the effect gives its things in place of their own damage. Null when it leaves them as they are.</summary>
+    private static (LeveledFloat Damage, IReadOnlyList<LeveledLeveledStatusEffect> Effects)? OwnDamage(SpawnPrefabOnSelfEffect effect) =>
+        Members.Field<bool>(effect, "damageTrigger")
+            ? (Members.Field<LeveledFloat>(effect, "triggerDamage"), Members.Field<List<LeveledLeveledStatusEffect>>(effect, "triggerStatusEffects"))
+            : null;
+
     private static List<DamageTrigger> Triggers(IEnumerable<GameObject?> prefabs) => prefabs
         .Where(prefab => prefab != null)
         .SelectMany(prefab => prefab!.GetComponentsInChildren<DamageTrigger>(includeInactive: true)).ToList();
 
     private Touch TouchOf(DamageTrigger trigger)
     {
-        var slot = ThisGame.SlotOf(trigger);
+        var slot = Members.Field<int>(trigger, "levelSlot");
         var byLevel = trigger.applyLeveledDamage;
         return new Touch
         {

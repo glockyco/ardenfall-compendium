@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Ardenfall;
 using ArdenfallCompendium.Reading;
 using BepInEx;
 using BepInEx.Bootstrap;
@@ -24,7 +25,8 @@ public static class OtherMods
     public static string? Refusal() => Refusal(
         Chainloader.PluginInfos.Keys,
         Directory.EnumerateFiles(Paths.PatcherPluginPath, "*.dll", SearchOption.AllDirectories).Select(Path.GetFileName),
-        ThisGame.ActiveMods());
+        // The mods that the game's own mod menu has switched on. The game loads them when the main menu opens.
+        MonoBehaviourSingleton<ModManager>.Instance.Mods.Select(mod => mod.metadata.modId));
 
     /// <param name="plugins">The ids of the plugins that BepInEx has loaded.</param>
     /// <param name="patchers">The files that change the game's code before it starts.</param>

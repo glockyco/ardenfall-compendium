@@ -6,10 +6,8 @@
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <NoWarn>CS1591</NoWarn>
-    <!-- The DLLs of the game to compile against. The released Demo has a project of its own in `demo`. -->
+    <!-- The DLLs of the game to compile against. -->
     <GameLibs Condition="'$(GameLibs)' == ''">$(MSBuildThisFileDirectory)libs</GameLibs>
-    <!-- MSBuild would take a DLL that lies in the project before the one at its `HintPath`. -->
-    <DefaultItemExcludes>$(DefaultItemExcludes);demo/**;libs-demo/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -17,10 +15,49 @@
     <ProjectReference Include="../contract/src/ArdenfallCompendium.Contract.csproj" />
   </ItemGroup>
 
-  <Import Project="Game.targets" />
+  <!--
+    The export refuses a game whose Assembly-CSharp.dll differs from the one compiled against, so the
+    build writes the hash of its reference into the mod.
+  -->
+  <Target Name="EmbedGameAssemblyHash" BeforeTargets="GetAssemblyAttributes">
+    <GetFileHash Files="$(GameLibs)/Assembly-CSharp.dll" Algorithm="SHA256" HashEncoding="hex">
+      <Output TaskParameter="Hash" PropertyName="GameAssemblySha256" />
+    </GetFileHash>
+    <ItemGroup>
+      <AssemblyMetadata Include="GameAssemblySha256" Value="$(GameAssemblySha256.ToLowerInvariant())" />
+    </ItemGroup>
+  </Target>
 
   <ItemGroup>
-    <!-- How the player's eyes get used to the light. The Demo doesn't have it. -->
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">             <HintPath>$(GameLibs)\Assembly-CSharp.dll</HintPath>             <Private>false</Private> </Reference>
+    <Reference Include="UnityEngine">                 <HintPath>$(GameLibs)\UnityEngine.dll</HintPath>                 <Private>false</Private> </Reference>
+    <Reference Include="UnityEngine.CoreModule">      <HintPath>$(GameLibs)\UnityEngine.CoreModule.dll</HintPath>      <Private>false</Private> </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">     <HintPath>$(GameLibs)\UnityEngine.IMGUIModule.dll</HintPath>     <Private>false</Private> </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(GameLibs)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule">   <HintPath>$(GameLibs)\UnityEngine.PhysicsModule.dll</HintPath>   <Private>false</Private> </Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>$(GameLibs)\UnityEngine.ParticleSystemModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule">         <HintPath>$(GameLibs)\UnityEngine.UIModule.dll</HintPath>         <Private>false</Private> </Reference>
+    <Reference Include="UnityEngine.UI">               <HintPath>$(GameLibs)\UnityEngine.UI.dll</HintPath>               <Private>false</Private> </Reference>
+    <Reference Include="UnityEngine.AnimationModule"><HintPath>$(GameLibs)\UnityEngine.AnimationModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(GameLibs)\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule"><HintPath>$(GameLibs)\UnityEngine.ScreenCaptureModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.RenderPipelines.Core.Runtime"><HintPath>$(GameLibs)\Unity.RenderPipelines.Core.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.RenderPipelines.Universal.Runtime"><HintPath>$(GameLibs)\Unity.RenderPipelines.Universal.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <!-- What draws the trees. Its name can carry a version. -->
+    <Reference Include="$(GameLibs)/GPUInstancer*.dll"><Private>false</Private></Reference>
+    <Reference Include="ALINE">                        <HintPath>$(GameLibs)\ALINE.dll</HintPath>                        <Private>false</Private> </Reference>
+    <Reference Include="Sirenix.OdinInspector.Attributes"><HintPath>$(GameLibs)\Sirenix.OdinInspector.Attributes.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Sirenix.Serialization">       <HintPath>$(GameLibs)\Sirenix.Serialization.dll</HintPath>       <Private>false</Private> </Reference>
+    <Reference Include="FlowCanvas">                  <HintPath>$(GameLibs)\FlowCanvas.dll</HintPath>                  <Private>false</Private> </Reference>
+    <Reference Include="NodeCanvas">                  <HintPath>$(GameLibs)\NodeCanvas.dll</HintPath>                  <Private>false</Private> </Reference>
+    <Reference Include="ParadoxNotion">               <HintPath>$(GameLibs)\ParadoxNotion.dll</HintPath>               <Private>false</Private> </Reference>
+    <!-- How the player's eyes get used to the light. -->
     <Reference Include="OccaSoftware.AutoExposure.Runtime"><HintPath>$(GameLibs)\OccaSoftware.AutoExposure.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json">             <HintPath>$(GameLibs)\Newtonsoft.Json.dll</HintPath>             <Private>false</Private> </Reference>
+    <Reference Include="HotRepl.Core">                <HintPath>$(GameLibs)\HotRepl.Core.dll</HintPath>                <Private>false</Private> </Reference>
   </ItemGroup>
 </Project>

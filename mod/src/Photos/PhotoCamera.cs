@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Ardenfall;
 using ArdenfallCompendium.Reading;
+using OccaSoftware.AutoExposure.Runtime;
 using UnityEngine;
 using UnityEngine.LowLevel;
 using UnityEngine.Rendering;
@@ -46,7 +47,8 @@ public sealed class PhotoCamera
         _exposure.profile.Add<ColorAdjustments>();
         // On only during `Adapted`.
         _adapting = OwnVolume("adapting");
-        ThisGame.AdaptAtOnce(_adapting.profile);
+        // The game's eyes get used to a picture over some seconds, and here at once.
+        _adapting.profile.Add<AutoExposureOverride>().adaptationMode.Override(AutoExposureAdaptationMode.Instant);
         DrawAfterLateUpdate();
     }
 

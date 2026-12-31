@@ -112,7 +112,6 @@ The branch `demo` keeps the live site, so nothing on `main` has to work for the 
 
 - [ ] Remove the Demo guide, all texts about the Demo and every `isDemo` from the site. Some pages of the full game still use the Demo's texts and icons.
 - [ ] Remove everything for the Demo from the pipeline and the controller, also `awaited.ts` and `compare-demo.sh`.
-- [ ] Remove the mod for the Demo, and merge the code that was only split because there were two mods.
 - [ ] Remove the check that searches the public site for beta content, once the full game is public.
 - [ ] Update the README, the agent instructions and the skills.
 

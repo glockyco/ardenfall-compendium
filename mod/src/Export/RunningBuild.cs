@@ -16,6 +16,9 @@ namespace ArdenfallCompendium.Export;
 /// </remarks>
 public sealed class RunningBuild
 {
+    /// <summary>What the player settings call the game.</summary>
+    public const string Product = "Ardenfall Alpha";
+
     private const string CompiledAgainstKey = "GameAssemblySha256";
 
     /// <param name="buildProfile">`BuildSettingsFile.buildProfile`.</param>
@@ -54,10 +57,8 @@ public sealed class RunningBuild
     /// <summary>Why this mod may not read the build, or null when it may.</summary>
     public static string? Refusal(Build build)
     {
-        if (build.ProductName != ThisGame.Product)
-            return $"The game is \"{build.ProductName}\", and this mod reads \"{ThisGame.Product}\".";
-        if (ThisGame.Version is { } version && build.GameVersion != version)
-            return $"The game has the version {build.GameVersion}, and this mod reads {version}.";
+        if (build.ProductName != Product)
+            return $"The game is \"{build.ProductName}\", and this mod reads \"{Product}\".";
         return build.GameAssemblySha256 == build.CompiledAgainstSha256
             ? null
             : $"The mod was compiled against the assembly {build.CompiledAgainstSha256}, and the game runs {build.GameAssemblySha256}.";

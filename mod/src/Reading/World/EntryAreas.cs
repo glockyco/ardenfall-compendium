@@ -4,6 +4,7 @@ using System.Linq;
 using Ardenfall;
 using Ardenfall.Audio;
 using Ardenfall.ChemistryEngine;
+using Ardenfall.Crime;
 using Ardenfall.Item;
 using Ardenfall.Mechanics;
 using Ardenfall.UI;
@@ -20,7 +21,7 @@ namespace ArdenfallCompendium.Reading;
 /// and it has no trigger. An auto save, a jump pad and water are areas too, so that a reader need not know which
 /// types were judged harmless.
 /// </remarks>
-public static partial class EntryComponents
+public static class EntryComponents
 {
     /// <summary>The exact types that `EntryAreaReader` reads.</summary>
     public static readonly HashSet<Type> Read = new()
@@ -34,12 +35,10 @@ public static partial class EntryComponents
         typeof(PuzzleVolumeTrigger),
         typeof(DistanceTrigger),
         typeof(SpawningWhirlpool),
+        typeof(TeleportPit),
+        typeof(WaterVolumeChild),
+        typeof(PlayerEnterRumorVolume),
     };
-
-    /// <summary>Adds the types of the game at hand to both lists.</summary>
-    static partial void AddOwn();
-
-    static EntryComponents() => AddOwn();
 
     /// <summary>Not a reason to leave a class out. Another reader reads it.</summary>
     public const string OwnRow = "Has a row of its own.";
@@ -58,7 +57,13 @@ public static partial class EntryComponents
         [typeof(LocalNPCSpawner)] = OwnRow,
         [typeof(WazumoEgg)] = OwnRow,
         [typeof(Minko)] = OwnRow,
+        [typeof(DestructableVines)] = OwnRow,
+        [typeof(NPCRandomSpawner)] = OwnRow,
+        [typeof(RandomEncounterPoint)] = OwnRow,
+        [typeof(RegionVolume)] = OwnRow,
         [typeof(OwnedStaticsVolume)] = "Gives owners and keys to the rows inside, which name them.",
+        [typeof(InteriorVolume)] = "Tells the game that someone is in a building. In 0.8.3.22 only a developer's text asks for it.",
+        [typeof(CrimeDetectionVolume)] = "Watches for stolen goods, not for the player.",
         [typeof(AmbienceVolume)] = Surroundings,
         [typeof(ArdenAudioSphere)] = Surroundings,
         [typeof(ArdenAudioVolume)] = Surroundings,
@@ -72,6 +77,7 @@ public static partial class EntryComponents
         [typeof(SimpleParticleCulling)] = Surroundings,
         [typeof(GameObjectCuller)] = Surroundings,
         [typeof(SimpleDialogInteractable)] = Interaction,
+        [typeof(DialogLock)] = Interaction,
         [typeof(AddStatusEffectToPlayer)] = "Acts when an event calls it. `EntryAreaReader` follows the events of an area.",
         [typeof(SimpleDestructable)] = "Acts when something breaks it.",
         [typeof(SpawnOnHit)] = "Acts when it falls on something.",
@@ -79,6 +85,8 @@ public static partial class EntryComponents
         [typeof(ElementReactorChild)] = Elements,
         [typeof(SimpleElementReactor)] = Elements,
         [typeof(GreedBossController)] = Fight,
+        [typeof(TowerShooter)] = Fight,
+        [typeof(BalanceTestVolumeV2)] = "Asks a developer which enemies to create in a test area.",
         // It appears in whichever scene first asks for the camera, until one stays from the world's own scene.
         [typeof(CameraManager)] = "The game makes it itself. No scene holds one.",
     };
@@ -91,10 +99,16 @@ public sealed class EntryAreaReader : ISceneReader
 }
 
 /// <summary>The entry areas of one scene.</summary>
-internal sealed partial class EntryAreaReading
+internal sealed class EntryAreaReading
 {
     private static readonly HiddenField<SpawningWhirlpool, float> WhirlpoolRadius = new("detectRadius");
     private static readonly HiddenField<DistanceTrigger, float> Distance = new("distance");
+    private static readonly HiddenField<TeleportPit, bool> ShowsMessage = new("enableMessage");
+    private static readonly HiddenField<TeleportPit, string> Message = new("message");
+    private static readonly HiddenField<TeleportPit, bool> SparesFlying = new("ignoreIfLevitating");
+    private static readonly HiddenField<TeleportPit, UnityEvent> PitMessage = new("onMessageAppear");
+    private static readonly HiddenField<TeleportPit, UnityEvent> PitTeleport = new("onTeleport");
+    private static readonly HiddenField<WaterVolume, LeveledStatusEffect?> WaterEffect = new("statusEffect");
 
     private readonly ReadingRun _run;
     private readonly CellScene _cell;
@@ -107,12 +121,38 @@ internal sealed partial class EntryAreaReading
         _rows = rows;
     }
 
-    /// <summary>Reads the components that only the game at hand has.</summary>
-    partial void ReadOwn();
-
     public void Read()
     {
-        ReadOwn();
+        Each<TeleportPit>((pit, owner) =>
+        {
+            var when = SparesFlying.Of(pit)
+                ? Blank.Check(CheckKind.Other, typeof(TeleportPit).FullName!) with
+                {
+                    Who = Blank.Player,
+                    Name = nameof(PlayerCharacter.IsLevitating),
+                    Negated = true,
+                }
+                : null;
+            // The game takes the first checkpoint until the player came by another one.
+            var move = Effect(EntryEffectKind.MovesPlayer, pit) with
+            {
+                Targets = pit.GetComponentsInChildren<TeleportPitCheckpoint>(includeInactive: true)
+                    .Select(_cell.PositionOf).ToList(),
+            };
+            if (move.Targets.Count == 0) throw new InvalidOperationException("The area has no place to put the player.");
+            var effects = new List<EntryEffect> { move };
+            if (ShowsMessage.Of(pit)) effects.Insert(0, Effect(EntryEffectKind.ShowsMessage, pit) with { Text = Message.Of(pit) });
+            effects.AddRange(Events(PitMessage.Of(pit), EntryMoment.Enter, owner));
+            effects.AddRange(Events(PitTeleport.Of(pit), EntryMoment.Enter, owner));
+            return (Triggers(pit), effects.Select(effect => effect with { When = when }));
+        });
+
+        Each<PlayerEnterRumorVolume>((volume, owner) => (
+            // `VolumeVisual.PointInOABB` tests against a cube of one metre in the object's own space.
+            new[] { Shapes.Box(_cell, volume.transform, Vector3.zero, Vector3.one, AreaShapeKind.Box) },
+            _run.Ref(volume.rumor, owner, "PlayerEnterRumorVolume.rumor") is { } rumour
+                ? One(Effect(EntryEffectKind.StartsRumour, volume) with { Subjects = new[] { rumour } })
+                : Array.Empty<EntryEffect>()));
 
         Each<SavePoint>((point, _) => (Triggers(point), One(Effect(EntryEffectKind.SavesGame, point))));
 
@@ -171,7 +211,7 @@ internal sealed partial class EntryAreaReading
         Each<WaterVolume>((water, owner) =>
         {
             var swim = Effect(EntryEffectKind.Swims, water);
-            var added = _run.Ref(EffectOf(water), owner, "WaterVolume.statusEffect");
+            var added = _run.Ref(WaterEffect.Of(water)?.StatusEffect, owner, "WaterVolume.statusEffect");
             var surfaces = water.GetComponentsInChildren<Collider>(includeInactive: true);
             // `WaterVolume.IsPointInWater` needs one, so this water is only a picture.
             if (surfaces.Length == 0) return (Array.Empty<AreaShape>(), Array.Empty<EntryEffect>());

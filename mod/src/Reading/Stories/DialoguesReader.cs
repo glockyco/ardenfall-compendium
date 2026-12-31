@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Ardenfall;
 using Ardenfall.Dialog;
+using Ardenfall.Nodes;
 using ArdenfallCompendium.Contract;
 
 namespace ArdenfallCompendium.Reading;
@@ -54,7 +55,7 @@ public sealed class SceneDialogueReader : ISceneReader
             }
         }
 
-        foreach (var graph in ThisGame.DialoguesOf(cell).Distinct())
+        foreach (var graph in Attached(cell).Distinct())
         {
             if (Dialogue(run, cell, graph, read) is { } dialogue) rows.Dialogues.Add(dialogue);
         }
@@ -67,4 +68,14 @@ public sealed class SceneDialogueReader : ISceneReader
         if (!read.TryGetValue(id.Id, out var dialogue)) read.Add(id.Id, dialogue = DialoguesReader.Of(run, id, graph!));
         return dialogue;
     }
+
+    /// <summary>The conversations that doors, containers, spawners and encounters of an area bring along.</summary>
+    private static IEnumerable<DialogFlowGraph?> Attached(CellScene cell) =>
+        cell.All<DialogLock>().Select(DialogueLock.ConversationOf)
+            .Concat(cell.All<LocalNPCSpawner>().SelectMany(spawner => Of(spawner.npcSpawnerOverride?.characterGraphs)))
+            .Concat(cell.All<RandomEncounterPoint>().SelectMany(point => point.scenes)
+                .SelectMany(scene => scene.characters).SelectMany(character => Of(character.characterGraphs)));
+
+    private static IEnumerable<DialogFlowGraph?> Of(IEnumerable<CharacterGraphContainer?>? graphs) =>
+        graphs?.Select(container => container?.graph).OfType<DialogFlowGraph>() ?? Enumerable.Empty<DialogFlowGraph?>();
 }

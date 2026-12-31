@@ -13,7 +13,7 @@ namespace ArdenfallCompendium.Export.Answers;
 /// The name and tooltip of each item that has a name, as `ItemInfoListUI.SetBasicStuff` and
 /// `UpdateStatValues` fill them for an item in no inventory.
 /// </summary>
-public sealed partial class ItemAnswers : IReader<GameAnswer>
+public sealed class ItemAnswers : IReader<GameAnswer>
 {
     public IEnumerable<GameAnswer> Read(ReadingRun run)
     {
@@ -52,10 +52,21 @@ public sealed partial class ItemAnswers : IReader<GameAnswer>
             .Append("Weight: " + item.GetFullItemWeight().ToString(CultureInfo.InvariantCulture))
             .Append("Value: " + item.GetFullItemMoneyValue().ToString(CultureInfo.InvariantCulture))
             .ToList();
+
+    /// <summary>
+    /// False for a stave that is only a template, and for a recipe with several products, whose tooltip depends
+    /// on the Alchemy of the player.
+    /// </summary>
+    private static bool HasTooltip(ItemData item) => item switch
+    {
+        StaveSpellItemData stave => stave.spellData.Get()?.spellData != null,
+        PotionRecipeItemData recipe => recipe.recipe.Get() is { Mode: PotionRecipeMode.SingleItem },
+        _ => true,
+    };
 }
 
 /// <summary>The tooltips of spells, enchantments and effects at a low and a high level.</summary>
-public sealed partial class MagicAnswers : IReader<GameAnswer>
+public sealed class MagicAnswers : IReader<GameAnswer>
 {
     private static readonly float[] LevelsAsked = { 1f, 10f };
 
@@ -91,5 +102,22 @@ public sealed partial class MagicAnswers : IReader<GameAnswer>
                     is { } answer) yield return answer;
             }
         }
+    }
+
+    private static GameAnswer? Ask(ReadingRun run, Ref id, SpellData spell, float level) => Ask(
+        run, id, level, "SpellData.GetTooltip", levels => spell.GetTooltip(SpellData.SpellInputMode.Primary, levels));
+
+    private static GameAnswer? Ask(ReadingRun run, Ref id, EnchantmentData enchantment, float level) => Ask(
+        run, id, level, "EnchantmentData.GetTooltip", levels => enchantment.GetTooltip(levels, null));
+
+    /// <summary>The same level in all four slots, handed over as already scaled.</summary>
+    private static GameAnswer? Ask(
+        ReadingRun run, Ref about, float level, string member, Func<SpellLevelSet, string> tooltip)
+    {
+        var levels = new SpellLevels(level, level, level, level);
+        var inputs = Enumerable.Range(1, 4).Select(slot => Asking.Input("level" + slot, level)).ToList();
+        return Asking.Ask(
+            run, about, GameQuestion.Tooltip, inputs, member,
+            () => Asking.Lines(tooltip(new SpellLevelSet(levels, levels))).ToList());
     }
 }
