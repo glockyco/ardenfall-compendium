@@ -3,7 +3,7 @@
     "scene": { "from": "places/golden-flower-docks/scene", "part": [0.02, 0.1, 0.96, 0.82] }
   },
   "people": {
-    "scene": { "from": "people/teika/scene", "part": [0.24, 0.15, 0.42, 0.44], "light": 1.2 }
+    "scene": { "from": "people/iago-the-old/scene", "part": [0.277, 0.235, 0.36, 0.36] }
   },
   "creatures": {
     "scene": { "from": "creatures/fara-laiken/scene", "part": [0.14, 0.3, 0.5, 0.52] }
@@ -14,7 +14,13 @@
   "lore": {
     "scene": { "from": "people/pilgrim/scene", "part": [0.135, 0, 0.75, 0.63], "light": 1.35 }
   },
-  "words": { "scene": { "from": "people/monk-koi/scene", "part": [0.04, 0, 0.8, 0.8] } },
+  "words": {
+    "scene": {
+      "from": "people/technician-sukaru/scene",
+      "part": [0.27, 0.19, 0.44, 0.44],
+      "light": 1.25
+    }
+  },
   "character": {
     "scene": { "from": "people/sazziad-guard/scene", "part": [0.15, 0.25, 0.46, 0.5] }
   },
