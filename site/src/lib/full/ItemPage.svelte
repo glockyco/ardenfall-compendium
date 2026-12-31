@@ -379,6 +379,7 @@
   {groups}
   {start}
   bind:now
+  title={item.steps.length > 0 ? "Sources" : undefined}
   names={data.names}
   worldMap="/map?item={item.address}"
   before={uses.isFirst || isRead || item.steps.length > 0 ? purpose : undefined}
