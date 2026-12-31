@@ -55,10 +55,10 @@
       ? "You don't need any skill for it."
       : `You need ${school} ${skill}${isUsableWithout(scale) ? " for its full effect" : ""}.`;
   };
-  /** Some spells work the same at every skill, but still ask for one. */
-  const isLacking = (school: string | null, skill: number | null) => {
+  /** What the character has of a skill that is too low. Some spells work the same at every skill, but still ask for one. */
+  const lackingIn = (school: string | null, skill: number | null) => {
     const own = character.stats.find(({ name }) => name === school);
-    return skill !== null && own !== undefined && valueOf(own.id) < skill;
+    return skill !== null && own !== undefined && valueOf(own.id) < skill ? `you have ${valueOf(own.id)}` : null; // prettier-ignore
   };
   function rowOf({
     href,
@@ -74,6 +74,7 @@
     school,
     isObtainable,
   }: SpellRow): TableRow {
+    const lacks = lackingIn(school, skill);
     return {
       id: href.replace("/spells/", "spell-"),
       name,
@@ -83,7 +84,7 @@
       cells: [
         { text: linked(effectOf(casts, line, shareFor).text, summonedBy(casts)) },
         `${mana.spent}`,
-        { text: skill === null ? "No skill" : `${skill}`, isLack: isLacking(school, skill) },
+        { text: skill === null ? "No skill" : `${skill}`, note: lacks, isLack: lacks !== null },
         isObtainable
           ? { text: [{ text: tool.name, href: tool.href }, { text: ": " }, ...way], note: more }
           : `${NO_WAY}.`,
@@ -95,6 +96,8 @@
 {#snippet table(rows: readonly SpellRow[], label: string)}
   <Table
     title="Spell"
+    lead="Mana"
+    isKept
     {label}
     {columns}
     groups={[{ id: `${label}-list`, rows: rows.map(rowOf) }]}

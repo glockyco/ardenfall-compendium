@@ -21,6 +21,7 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 | Quests to choose from                                  | `QuestRow`, with `Tick` for what the reader has done    |
 | Achievements with what they ask for                    | `AwardRow`                                              |
 | Things that differ in numbers                          | `Table`, with what they share once above it             |
+| A long list of things with numbers                     | `Table` with `lead`, the one number that a phone shows  |
 | Versions of an item or spell with the ways to get them | `Ways`                                                  |
 | The rest of a long list                                | `More` with its `count`, which leaves a few rows open   |
 | Links to the parts of a page with six or more          | `parts` of `Page`, which draws them with `Jumps`        |
