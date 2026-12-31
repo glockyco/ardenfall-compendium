@@ -5,7 +5,7 @@
   import type { ItemStep, WayText } from "./questguides.server.ts";
 
   /** The steps of the walkthroughs that lead to an item. The page of the item otherwise only knows the spot. */
-  const { steps }: { steps: readonly ItemStep[] } = $props();
+  const { steps, item }: { steps: readonly ItemStep[]; item: string } = $props();
 </script>
 
 {#snippet said(texts: readonly WayText[])}
@@ -23,7 +23,7 @@
     <div class="step">
       <div class="flow">
         <!-- The text of a step goes on from its title, such as "His camp" after "Go to Hermit Yogek". -->
-        <h3>{name}</h3>
+        {#if name !== item}<h3>{name}</h3>{/if}
         {@render said(texts)}
         {#if ways.length > 0}
           <ul>
@@ -66,6 +66,9 @@
     flex: 1;
     min-width: 0;
     max-width: var(--reading);
+  }
+  h3 {
+    margin-bottom: var(--space-2);
   }
   ul {
     display: grid;

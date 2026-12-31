@@ -437,7 +437,7 @@
   {/if}
 {/snippet}
 {#snippet purpose()}
-  {#if item.steps.length > 0}<ItemSteps steps={item.steps} />{/if}
+  {#if item.steps.length > 0}<ItemSteps steps={item.steps} item={item.name} />{/if}
   {@render texts()}
   {#if uses.isFirst}
     {@render teaches()}
