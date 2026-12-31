@@ -1,7 +1,7 @@
 // Opens every page of finished sites, without scripts and with them, and says what a sample of each kind can't show: a
 // script that throws, a file that is missing and a page that is wider than the window. Each of them comes from what
 // a single page holds. A word that breaks in the middle shows a text without room, although the page itself is no wider
-// than the window. It also weighs what a phone loads for home.
+// than the window. The same goes for a text that something around it cuts off. It also weighs what a phone loads for home.
 //
 //   bun run --cwd site visit <built site ...>
 import { statSync } from "node:fs";
@@ -91,6 +91,8 @@ async function widthsOf(page: Page): Promise<string[]> {
   const measure = async (how: string) => {
     const wide = await page.evaluate(widest);
     if (wide) found.push(`is wider than the window at ${how}: ${wide}`);
+    const cut = await page.evaluate(cutOff);
+    if (cut.length > 0) found.push(`cuts off texts at ${how}: ${cut.join(", ")}`);
   };
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 800 });
@@ -107,6 +109,9 @@ async function widthsOf(page: Page): Promise<string[]> {
 async function unfold() {
   for (const fold of document.querySelectorAll<HTMLDetailsElement>("main details"))
     fold.open = true;
+  // The sliders of the reader's character, with the table of what a skill changes.
+  const sliders = 'main .character [aria-expanded="false"]';
+  for (const button of document.querySelectorAll<HTMLElement>(sliders)) button.click();
   await Promise.all(
     [...document.images].map((image) => {
       image.loading = "eager";
@@ -131,6 +136,35 @@ function broken(): string[] {
       range.setEnd(text, index + word.length);
       const lines = new Set([...range.getClientRects()].filter(({ width }) => width > 1).map(({ top }) => Math.round(top))); // prettier-ignore
       if (lines.size > 1) found.add(`${parent.localName} "${word}"`);
+    }
+  }
+  return [...found].slice(0, 5);
+}
+/**
+ * Texts that reach beyond something that hides what it has no room for, such as a fold or a panel. The page gets no wider
+ * by them, and a reader can't scroll there.
+ */
+function cutOff(): string[] {
+  const found = new Set<string>();
+  const range = document.createRange();
+  for (const one of document.querySelectorAll("main *")) {
+    const holdsText = [...one.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.nodeValue!.trim()); // prettier-ignore
+    if (!holdsText || !one.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue; // prettier-ignore
+    range.selectNodeContents(one);
+    const { left, right } = range.getBoundingClientRect();
+    for (let around: Element | null = one; around; around = around.parentElement) {
+      const box = around.getBoundingClientRect();
+      // What only screen readers get is one pixel wide.
+      if (box.width <= 1) break;
+      const [own, fold] = [getComputedStyle(around), getComputedStyle(around, "::details-content")];
+      const { overflowX, overflowClipMargin } = around.localName === "details" ? fold : own;
+      if (/auto|scroll/.test(overflowX)) break;
+      if (overflowX === "visible" && own.clipPath === "none") continue;
+      const room = 1 + (overflowX === "clip" ? parseFloat(overflowClipMargin) || 0 : 0);
+      if (left < box.left - room || right > box.right + room) {
+        found.add(`${one.localName} "${one.textContent.trim().slice(0, 50)}"`);
+        break;
+      }
     }
   }
   return [...found].slice(0, 5);
