@@ -599,7 +599,14 @@ public sealed record Door
     /// <summary>The portal the door uses, for one that changes the area.</summary>
     public required Ref? Portal { get; init; }
 
+    /// <summary>The people and factions that the game names as owners.</summary>
     public required IReadOnlyList<Ref> Owners { get; init; }
+
+    /// <summary>
+    /// Whether the game counts it as somebody's, so that taking or opening it is a crime. This is also true of a
+    /// thing that belongs to nobody in particular, and then <see cref="Owners"/> is empty.
+    /// </summary>
+    public required bool IsOwned { get; init; }
 }
 
 /// <summary>
@@ -694,7 +701,14 @@ public sealed record Container
     /// <summary>The shop that puts some of its stock on display here.</summary>
     public required ShopDisplay? Shop { get; init; }
 
+    /// <summary>The people and factions that the game names as owners.</summary>
     public required IReadOnlyList<Ref> Owners { get; init; }
+
+    /// <summary>
+    /// Whether the game counts it as somebody's, so that taking or opening it is a crime. This is also true of a
+    /// thing that belongs to nobody in particular, and then <see cref="Owners"/> is empty.
+    /// </summary>
+    public required bool IsOwned { get; init; }
 }
 
 /// <summary>What a body holds besides the container's own lists.</summary>
@@ -889,7 +903,14 @@ public sealed record PlacedItem
     /// <summary>The share of full durability from 0 to 1, or -1 for a ruined item. Null without durability.</summary>
     public required double? Durability { get; init; }
 
+    /// <summary>The people and factions that the game names as owners.</summary>
     public required IReadOnlyList<Ref> Owners { get; init; }
+
+    /// <summary>
+    /// Whether the game counts it as somebody's, so that taking or opening it is a crime. This is also true of a
+    /// thing that belongs to nobody in particular, and then <see cref="Owners"/> is empty.
+    /// </summary>
+    public required bool IsOwned { get; init; }
 }
 
 public sealed record Plant

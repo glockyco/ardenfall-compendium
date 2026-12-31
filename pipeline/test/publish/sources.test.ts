@@ -124,7 +124,7 @@ describe("containers", () => {
         locked("a", { keys: [itemRef("key_a")] }),
         locked("b", { keys: [itemRef("key_a")], canBePicked: false }),
         locked("c", { state: "Unlocked" }),
-        { ...locked("d", { state: "Unlocked" }), owners },
+        { ...locked("d", { state: "Unlocked" }), owners, isOwned: true },
       ],
     };
     const published = publish(members);

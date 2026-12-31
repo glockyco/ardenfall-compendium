@@ -44,6 +44,18 @@ public sealed partial class OwnedAreas
         return owners.Distinct().ToList();
     }
 
+    /// <summary>
+    /// Whether the object is somebody's by the rule of `OwnedObject.IsIlligal`, which counts owners and never asks
+    /// whether they exist.
+    /// </summary>
+    public bool IsOwned(Component component, OwnedObject? owned) =>
+        HasOwner(owned)
+        || Around(component).Any(entry => GivesOwners(ExceptionFor(entry.Area, component)) && HasOwner(entry.Gift.Owners));
+
+    public static bool HasOwner(OwnedObject? owned) =>
+        owned != null
+        && (ThisGame.HasNamelessOwner(owned) || owned.factionOwners?.Count > 0 || owned.characterOwners?.Count > 0);
+
     /// <summary>The keys that the areas around a locked door or container add to its own.</summary>
     public IEnumerable<ItemData> Keys(Component component) =>
         from entry in Around(component)

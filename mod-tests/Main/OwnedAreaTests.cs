@@ -28,4 +28,13 @@ public sealed class OwnedAreaTests
         Assert.Same(owners, gift?.Owners);
         Assert.Empty(gift!.Keys);
     }
+
+    [Fact]
+    public void A_thing_is_owned_with_a_named_owner_or_with_the_mark_alone()
+    {
+        Assert.False(OwnedAreas.HasOwner(new OwnedObject()));
+        Assert.True(OwnedAreas.HasOwner(new OwnedObject { isOwnedGeneric = true }));
+        Assert.True(OwnedAreas.HasOwner(
+            new OwnedObject { factionOwners = new List<Faction> { GameObjects.Alive<Faction>() } }));
+    }
 }

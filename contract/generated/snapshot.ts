@@ -394,6 +394,7 @@ export interface Container {
   body: Body | null;
   shop: ShopDisplay | null;
   owners: readonly Ref[];
+  isOwned: boolean;
 }
 
 export interface CountedRef {
@@ -465,6 +466,7 @@ export interface Door {
   opensFromInside: boolean;
   portal: Ref | null;
   owners: readonly Ref[];
+  isOwned: boolean;
 }
 
 export interface DurabilityRange {
@@ -973,6 +975,7 @@ export interface PlacedItem {
   count: number;
   durability: number | null;
   owners: readonly Ref[];
+  isOwned: boolean;
 }
 
 export interface Plant {

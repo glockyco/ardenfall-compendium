@@ -1531,7 +1531,8 @@
         "items",
         "body",
         "shop",
-        "owners"
+        "owners",
+        "isOwned"
       ],
       "properties": {
         "id": {
@@ -1619,6 +1620,9 @@
           "items": {
             "$ref": "#/$defs/Ref"
           }
+        },
+        "isOwned": {
+          "type": "boolean"
         }
       }
     },
@@ -1848,7 +1852,8 @@
         "lockedDuring",
         "opensFromInside",
         "portal",
-        "owners"
+        "owners",
+        "isOwned"
       ],
       "properties": {
         "id": {
@@ -1904,6 +1909,9 @@
           "items": {
             "$ref": "#/$defs/Ref"
           }
+        },
+        "isOwned": {
+          "type": "boolean"
         }
       }
     },
@@ -4154,7 +4162,8 @@
         "droppedBy",
         "count",
         "durability",
-        "owners"
+        "owners",
+        "isOwned"
       ],
       "properties": {
         "id": {
@@ -4200,6 +4209,9 @@
           "items": {
             "$ref": "#/$defs/Ref"
           }
+        },
+        "isOwned": {
+          "type": "boolean"
         }
       }
     },
