@@ -20,8 +20,12 @@ const bo = (): NonNullable<Snapshot["people"]>[number] => {
   const plain = person("bo", "Bo");
   return { ...plain, facts: { ...plain.facts, dialogues: [{ kind: "dialogue", id: "talk" }] } };
 };
+/** What the replies bring besides the XP of their checks. */
 const openingsOf = (members: Partial<Snapshot>) =>
-  publishCreation(publishedSite({ items: [COIN], ...members })).openings;
+  publishCreation(publishedSite({ items: [COIN], ...members })).openings.flatMap((opening) => {
+    const rewards = opening.rewards.filter(({ kind }) => kind !== "reply");
+    return rewards.length > 0 ? [{ ...opening, rewards }] : [];
+  });
 
 describe("what the points of an attribute or a skill open", () => {
   const pays = { actions: [action("changeMoney", { who: PLAYER, amount: 30 })] };
@@ -277,14 +281,36 @@ describe("what the points of an attribute or a skill open", () => {
       const nodes = [{ replies: [asked("Hello, [npc]."), reply("no")] }, { lines: ["Oh."] }];
       const talks = [talk("talk", nodes, [edge(1, 2, "Hello, [npc].")])];
       expect(rewardsOf({ people: [bo()], dialogues: talks })).toMatchObject([
-        { kind: "reply", text: "10 XP", experience: 10, from: "Bo", reply: '"Hello, Bo."' },
+        {
+          kind: "reply",
+          text: "10 XP",
+          experience: { from: 10, to: 10 },
+          from: "Bo",
+          reply: '"Hello, Bo."',
+        },
+      ]);
+    });
+
+    test("people of different levels give different XP for the same reply", () => {
+      const talks = [talk("talk", [{ replies: [asked("Hello."), reply("no")] }])];
+      const guard = (id: string, level: number) => {
+        const plain = bo();
+        return {
+          ...plain,
+          id,
+          facts: { ...plain.facts, id, level: { fromArea: false, offset: 0, fixed: level } },
+        };
+      };
+      const people = [guard("one", 3), guard("two", 1)];
+      expect(rewardsOf({ people, dialogues: talks })).toMatchObject([
+        { kind: "reply", text: "10 to 30 XP", experience: { from: 10, to: 30 } },
       ]);
     });
 
     test("a reply with a reward says both in one row", () => {
       const talks = [talk("talk", [{ replies: [asked("Pay me."), reply("no")] }, pays], [edge(1, 2, "Pay me.")])]; // prettier-ignore
       expect(rewardsOf({ people: [bo()], dialogues: talks })).toMatchObject([
-        { kind: "money", text: "30 Pennies", experience: 10 },
+        { kind: "money", text: "30 Pennies", experience: { from: 10, to: 10 } },
       ]);
     });
 

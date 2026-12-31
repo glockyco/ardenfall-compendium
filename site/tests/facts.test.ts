@@ -4,6 +4,7 @@ import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
 import { spotName } from "../../pipeline/src/publish/at-place.ts";
+import { spanOf } from "../../pipeline/src/publish/numbers.ts";
 import type {
   CharacterDocument,
   ClosedPlaceDocument,
@@ -447,7 +448,9 @@ test("a trait whose replies pay says how much XP they give too", async () => {
   // Replies that bring nothing but a little XP share one sentence.
   const given = traits.flatMap(({ name, rewards }) => rewards.flatMap(({ kind, experience }) => (experience === null || kind === "reply" ? [] : [{ name, experience }]))); // prettier-ignore
   for (const { name, experience } of some("trait with XP", given))
-    expect(between(part("/character", "traits"), `|${name}|`)).toContain(`|+${experience}|XP|`);
+    expect(between(part("/character", "traits"), `|${name}|`)).toContain(
+      `|+${spanOf(experience)}|XP|`,
+    );
 });
 
 test("a place leads to its quests and says how many of a container it has", () => {

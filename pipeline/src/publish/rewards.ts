@@ -1,6 +1,6 @@
 import type { Action, Check, Graph, Reply } from "../../../contract/generated/snapshot.ts";
 import type { CastLink, Reward, RewardNeed, StatOpening } from "./document.ts";
-import { amountOf, grouped } from "./numbers.ts";
+import { amountOf, grouped, spanOf } from "./numbers.ts";
 import { paidBy } from "../rules/quest-rewards.ts";
 import { choiceOf } from "./races.ts";
 import type { Published } from "./site.ts";
@@ -375,9 +375,6 @@ export function rewardsOf(site: Published): Rewards {
       for (const reply of replies) {
         const { check } = reply;
         if (check === null || (check.kind !== "stat" && check.kind !== "trait" && check.kind !== "race")) continue; // prettier-ignore
-        const amounts = unique(heard.flatMap(({ level }) => experienceOf(check, level) ?? []), String); // prettier-ignore
-        const [experience, other] = amounts;
-        if (experience === undefined) continue;
         const text = spoken(reply.text, speaker.name, graph);
         const wording = new CheckWording(loaded, speaker.level);
         const asked = wording.ask(check);
@@ -385,8 +382,8 @@ export function rewardsOf(site: Published): Rewards {
         if (text === null || asked === null || before === null) continue;
         const opened = reply.condition && wording.ask(reply.condition);
         const also = opened ? [...before, opened] : before;
-        if (other !== undefined)
-          throw new Error(`The XP for ${text} differs between those who hear it.`);
+        const amounts = heard.map(({ level }) => experienceOf(check, level));
+        const experience = { from: Math.min(...amounts), to: Math.max(...amounts) };
         for (const way of asked.ways) {
           const stat = statIn(way);
           for (const choice of stat === null ? madeIn(way) : [stat]) {
@@ -399,7 +396,7 @@ export function rewardsOf(site: Published): Rewards {
             // The game holds the same reply for several courses of one conversation.
             own.set(`reply ${said} ${from}`, {
               kind: "reply",
-              text: `${experience} XP`,
+              text: `${spanOf(experience)} XP`,
               item: null,
               from,
               reply: said,
@@ -411,14 +408,14 @@ export function rewardsOf(site: Published): Rewards {
               spot: null,
               also: unique(also.map(needIn), ({ text: words }) => words),
               instead: [],
-              size: experience,
+              size: experience.to,
             });
             collected.set(choice, own);
           }
         }
       }
   }
-  function experienceOf({ kind, value, subjects }: Check, level: number): number | null {
+  function experienceOf({ kind, value, subjects }: Check, level: number): number {
     if (kind !== "stat") return loaded.rules.checkExperience({ level, stat: null });
     const difficulty = value?.toLowerCase();
     const stat = rows.stat.get(subjects[0]?.id ?? "");

@@ -1111,7 +1111,7 @@ const reward: ShapeOf<Reward> = fields({
   item: itemLink("gives"),
   from: ours,
   reply: game,
-  experience: value,
+  experience: range,
   page: castLink("from"),
   places: list(placeLink("liesIn")),
   quest: text("quest"),

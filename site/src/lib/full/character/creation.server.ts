@@ -1,6 +1,7 @@
 import { itemUrl } from "../itemlinks.server.ts";
 import type {
   CharacterStat,
+  Range,
   Reward,
   RewardNeed,
   TraitChoice,
@@ -70,7 +71,7 @@ export interface RewardRow {
   look: Look | undefined;
   lines: Piece[][];
   /** The XP that the reply itself gives. */
-  experience: number | null;
+  experience: Range | null;
 }
 /** Whether a page can name who gives something. A quest can keep them back, as they can be its answer. */
 export const isGiverKnown = ({ quest, page }: Reward): boolean =>

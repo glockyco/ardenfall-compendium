@@ -1,3 +1,4 @@
+import { spanOf } from "../../../../../pipeline/src/publish/numbers.ts";
 import { theOwn } from "../../../../../pipeline/src/publish/roles.ts";
 import { itemUrl } from "../itemlinks.server.ts";
 import type {
@@ -144,7 +145,7 @@ export function checksOf({ id, name }: CharacterStat): CheckRow[] {
       lines: [
         ...(isThing ? behind(reward) : []),
         ...lines,
-        ...(reward.experience === null ? [] : [[{ text: `+${reward.experience} XP` }]]),
+        ...(reward.experience === null ? [] : [[{ text: `+${spanOf(reward.experience)} XP` }]]),
       ],
     };
   });

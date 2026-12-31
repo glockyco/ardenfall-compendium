@@ -1167,8 +1167,11 @@ export interface Reward {
   readonly from: string | null;
   /** The replies that lead to it, in the words of the game, such as `(Brute) "Hand it over."`. */
   readonly reply: string | null;
-  /** The XP that the check of the reply gives, once. Null when it has none or nobody knows. */
-  readonly experience: number | null;
+  /**
+   * The XP that the check of the reply gives, once. It follows the level of who hears it, so it is a range when several
+   * can. Null when the reply has no check.
+   */
+  readonly experience: Range | null;
   readonly page: CastLink | null;
   /** For a shortcut or an object, the places that have one. None leads from one place to another. */
   readonly places: readonly PlaceLink[];
