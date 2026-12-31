@@ -36,11 +36,16 @@ export type Entry = [
   words?: string,
   /** The words of its own text, which count only when no name and no word of the same meaning fits. */
   text?: string,
-  /** How hard it is to get, from 0 for what a merchant always has. Of equal results the easiest comes first. */
+  /**
+   * How hard it is to get, from 0 for what a merchant always has. Of equal results the easiest comes first, and
+   * `UNOBTAINABLE` after everything else.
+   */
   effort?: number,
   /** The words of a book, for a reader who remembers a passage. */
   read?: string,
 ];
+/** The effort for what nobody can get. */
+export const UNOBTAINABLE = -1;
 /** What search.json holds. People, creatures and quests become entries with kinds of their own. */
 export interface SearchIndex {
   kinds: string[];
@@ -53,7 +58,12 @@ export interface Result {
   kind: string;
   icon: Look | null;
   place: string;
+  isObtainable: boolean;
 }
+
+/** What stands below the name of a result. */
+export const lineOf = ({ kind, place, isObtainable }: Result): string =>
+  isObtainable ? [kind, place].filter(Boolean).join(", ") : `${kind}. ${place}`;
 
 /** The kinds of pages by their address, each with the heading of its results. */
 const SECTIONS: readonly [start: string, title: string][] = [
@@ -69,9 +79,12 @@ const SECTIONS: readonly [start: string, title: string][] = [
   ["/character", "Character"],
   ["/game-mechanics", "Game Mechanics"],
 ];
-/** Many results by the kind of their pages. The kind with the best result comes first, and each keeps its order. */
+/**
+ * Many results by the kind of their pages. The kind with the best result comes first, and each keeps its order. What
+ * nobody can get or get to stands apart from the rest of its kind.
+ */
 export const grouped = (results: readonly Result[]): { title: string; results: Result[] }[] =>
-  [...Map.groupBy(results, ({ url, kind }) => url === null ? `${kind}s` : (SECTIONS.find(([start]) => url.startsWith(start))?.[1] ?? "Lists"))] // prettier-ignore
+  [...Map.groupBy(results, ({ url, kind, isObtainable }) => !isObtainable ? "Not in this version" : url === null ? `${kind}s` : (SECTIONS.find(([start]) => url.startsWith(start))?.[1] ?? "Lists"))] // prettier-ignore
     .map(([title, own]) => ({ title, results: own }));
 
 /** A name with its words, each by its number in the vocabulary. */
@@ -253,6 +266,7 @@ function together(joined: string, name: string, limit: number): number {
   return begun <= limit ? 0.6 - 0.1 * begun : 0;
 }
 
+const isLast = ({ entry }: Name): boolean => entry[8] === UNOBTAINABLE;
 const isQuest = ({ entry }: Name): boolean => entry[0]?.startsWith("/quests/") === true;
 
 /** Prepares an index once for all queries of a visit. */
@@ -278,7 +292,7 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
     meant: numbersOf(words),
     kind: part === "" ? numbersOf(kinds[entry[2]] ?? "") : [],
     told: numbersOf(told),
-    around: numbersOf(place),
+    around: entry[8] === UNOBTAINABLE ? [] : numbersOf(place),
     secret,
   });
   const names = entries.flatMap((entry) => [
@@ -474,6 +488,7 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
     const others = remembered.filter(({ entry }) => !found.has(entry));
     if (isRemembered) best.unshift(...others);
     else best.push(...others);
+    best.sort((a, b) => Number(isLast(a)) - Number(isLast(b)));
     // A guide can ask for one version of a potion, and the place of the item itself is that of another.
     const [first] = best;
     const versions = first?.part === "" && first.entry[0]?.startsWith("/items/") ? first.entry[5].filter(([, part]) => part !== "") : []; // prettier-ignore
@@ -492,6 +507,7 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
         kind: kinds[entry[2]] ?? "",
         icon: icons[entry[3]] ?? null,
         place,
+        isObtainable: entry[8] !== UNOBTAINABLE,
       }))
       .filter(({ url, name }) => !seen.has(`${url} ${name}`) && seen.add(`${url} ${name}`))
       .slice(0, most);

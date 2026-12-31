@@ -32,7 +32,6 @@
     name: string;
     /** What its marks are called, where that isn't the name of the row. */
     label?: string;
-    unconfirmed?: string;
     crime?: string;
     spots: readonly Pick<RowSpot, "x" | "y" | "z" | "inside" | "name" | "who">[];
     reaches?: readonly Reach[];
@@ -118,7 +117,6 @@
           // The map says already which interior it shows, so a mark in it has the name of what is there.
           name: called === inside?.name ? name : called,
           kind: row.kind,
-          unconfirmed: row.unconfirmed !== undefined,
           x: spot.x,
           y: spot.z,
           ...(row.crime ? { isCrime: true } : {}),
@@ -137,7 +135,6 @@
         row: "",
         name,
         kind: "interiors",
-        unconfirmed: own.every(({ unconfirmed }) => unconfirmed !== undefined),
         x,
         y: z,
         into: address,
@@ -162,9 +159,7 @@
   );
 
   /** The place itself lies below what is there. */
-  const own = $derived(
-    centre && !inside ? [{ ...centre, row: "", name, kind: "places", unconfirmed: false }] : [],
-  );
+  const own = $derived(centre && !inside ? [{ ...centre, row: "", name, kind: "places" }] : []);
   const shownOf = (some: readonly Marked[]) => [
     ...own,
     ...(inside ? [] : entrancesTo(some, true)),
@@ -346,7 +341,7 @@
   {#snippet links()}
     {#if legend}<p>{legend}</p>{/if}
     {#if inside}
-      {@const depth = legendOf(floors.length, inside.shapes.endsWith("/all.json"))}
+      {@const depth = legendOf(floors.length)}
       {@const item = worldMap?.match(/item=[^&]+/)?.[0]}
       {#if depth}<p>{depth}</p>{/if}
       <a href="/map?inside={inside.address}{item ? `&${item}` : ''}">Large map</a>

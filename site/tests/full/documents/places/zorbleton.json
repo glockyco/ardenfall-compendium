@@ -95,12 +95,12 @@
         "address": "quaggy-end"
       },
       "conditions": [],
-      "unconfirmed": null,
       "page": {
         "kind": "person",
         "name": "Ferrywoman Plim",
         "address": "ferrywoman-plim"
-      }
+      },
+      "refusal": null
     }
   ],
   "doors": [],
@@ -460,7 +460,6 @@
     }
   ],
   "nothing": null,
-  "unconfirmed": null,
   "address": "zorbleton",
   "name": "Zorbleton",
   "opening": "Zorbleton is a settlement in Invented Fens. You first get there through Zorbleton Cellar."

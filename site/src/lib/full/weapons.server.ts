@@ -1,7 +1,7 @@
 import { isDemo } from "#lib/build.ts";
 import type { Facts } from "../../../../pipeline/src/publish/document.ts";
 import { type WeaponKind, weaponKinds, type WeaponNumbers, weaponTexts } from "../guide/weapons.ts";
-import { itemAt, items } from "./documents.server.ts";
+import { itemAt, obtainable } from "./documents.server.ts";
 import type { Piece } from "./links.ts";
 import { ruleUrl } from "./statlinks.ts";
 
@@ -9,7 +9,7 @@ const kinds = new Map(
   weaponKinds.flatMap((kind) => kind.weapons.map((address) => [address, kind] as const)),
 );
 if (isDemo) {
-  const armed = [...items.values()].filter(({ versions }) => versions.some(({ facts }) => facts.damage !== null && !facts.addsToBow)); // prettier-ignore
+  const armed = obtainable.items.filter(({ versions }) => versions.some(({ facts }) => facts.damage !== null && !facts.addsToBow)); // prettier-ignore
   const lost = armed.filter(({ address }) => !kinds.has(address)).map(({ name }) => name);
   if (lost.length > 0) throw new Error(`guide/weapons.ts has no kind for ${lost.join(", ")}`);
 }

@@ -6,7 +6,7 @@ import type {
   SpellDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import type { GrownText } from "../../../../pipeline/src/rules/scaling.ts";
-import { items, spells } from "./documents.server.ts";
+import { items, obtainable, spells } from "./documents.server.ts";
 import { marked, merged, shared, shortly } from "./effects.ts";
 import { manaOf } from "./facts.ts";
 import type { VersionSources } from "./itemsources.ts";
@@ -21,10 +21,10 @@ import { type Casts, columnsOf } from "./versions.ts";
 import { lookOf } from "./cast.server.ts";
 import type { Look } from "./photos.ts";
 import { and } from "./words.ts";
-import { confirmed, idOf, leftOut, rankOf } from "./sources.ts";
+import { idOf, leftOut, rankOf } from "./sources.ts";
 import { isSameForAll } from "./needs.ts";
 import { reachOf } from "./reach.server.ts";
-import { placeNamed, wayBy, wayTo } from "./named.server.ts";
+import { onlyInFiles, placeNamed, unobtainable, wayBy, wayTo } from "./named.server.ts";
 
 /** The things that cast spells, in the order in which a page shows them, with what sets each apart. */
 const tools = [
@@ -39,12 +39,6 @@ const toolOf = ({ type }: Casting) => tools.find(({ word }) => type.endsWith(wor
 const titleOf = ({ name, addition }: Pick<SpellDocument, "name" | "addition">) =>
   addition ? `${name} (${addition})` : name;
 const schoolId = (skill: string | null) => (skill ?? "other").toLowerCase().replaceAll(/[^a-z]+/g, "-"); // prettier-ignore
-
-/** Those that a player can get. A spell without any shows what is known of the others. */
-const shownOf = ({ castings }: SpellDocument) => {
-  const sure = castings.filter(({ unconfirmed }) => unconfirmed === null);
-  return sure.length > 0 ? sure : castings;
-};
 
 /** The version of an item that casts it. */
 const versionOf = ({ item }: Casting) =>
@@ -106,14 +100,13 @@ export interface Strength {
 interface ToolPart {
   id: ToolId;
   title: string;
-  sure: Strength[];
-  unsure: Strength[];
+  list: Strength[];
 }
 
 const uniqueOf = (all: readonly Casting[]) => [...new Map(all.map((each) => [each.item.name, each])).values()]; // prettier-ignore
 /** With which versions the creature that comes gets better with the skill. The table shows one version at a time. */
 function growthIn(spell: SpellDocument): string | null {
-  const summoning = uniqueOf(shownOf(spell).filter(({ summons }) => summons));
+  const summoning = uniqueOf(spell.castings.filter(({ summons }) => summons));
   if (summoning.length === 0) return null;
   const levelsOf = ({ summons }: Casting) => new Set(summons!.forms.map(({ level }) => level));
   const fixed = summoning.filter((casting) => levelsOf(casting).size === 1);
@@ -128,8 +121,7 @@ function growthIn(spell: SpellDocument): string | null {
  * otherwise look like a mistake of the page.
  */
 function oddityIn(strengths: readonly (Strength & { casting: Casting })[]): string | null {
-  const known = strengths.filter(({ casting }) => casting.unconfirmed === null);
-  const odd = [...Map.groupBy(known, ({ casting }) => toolOf(casting).id).values()].flatMap(
+  const odd = [...Map.groupBy(strengths, ({ casting }) => toolOf(casting).id).values()].flatMap(
     (own) => {
       const sorted = own.toSorted(
         (a, b) => STRENGTHS.indexOf(a.short) - STRENGTHS.indexOf(b.short),
@@ -156,12 +148,10 @@ export function spellAt(address: string) {
     const everywhere = textsOf(own[0]).filter((text) =>
       own.every((each) => textsOf(each).includes(text)),
     );
-    // Over the strengths that a player can get, as in the list of all spells.
-    const shown = shownOf({ ...spell, castings: own });
-    const common = shared(shown.map(textsOf));
+    const common = shared(own.map(textsOf));
     return {
       attack,
-      opening: (common.length > 0 ? common : mergedOf(shown)).join(" "),
+      opening: (common.length > 0 ? common : mergedOf(own)).join(" "),
       /** What sets a version apart from the others. */
       own: new Map(own.map((each) => [each, each.effects.filter(({ text }) => !everywhere.includes(text))])), // prettier-ignore
     };
@@ -198,14 +188,12 @@ export function spellAt(address: string) {
   const parts = tools.flatMap(({ id, title }): ToolPart[] => {
     const rows = strengths.filter(({ casting }) => toolOf(casting).id === id);
     if (rows.length === 0) return [];
-    const plain = (isSure: boolean) =>
-      rows
-        .filter(({ casting }) => (casting.unconfirmed === null) === isSure)
-        .toSorted((a, b) => STRENGTHS.indexOf(a.short) - STRENGTHS.indexOf(b.short))
-        .map(({ casting: _, ...row }) => row);
-    return [{ id, title, sure: plain(true), unsure: plain(false) }];
+    const list = rows
+      .toSorted((a, b) => STRENGTHS.indexOf(a.short) - STRENGTHS.indexOf(b.short))
+      .map(({ casting: _, ...row }) => row);
+    return [{ id, title, list }];
   });
-  const called = shownOf(spell).flatMap(({ summons }) => summons ?? []);
+  const called = spell.castings.flatMap(({ summons }) => summons ?? []);
   const page = called[0]?.page;
   const href = page ? `/creatures/${page.address}` : undefined;
   const links =
@@ -239,9 +227,10 @@ export function spellAt(address: string) {
     /** Whether the opening holds the numbers already. */
     isTold: told !== null,
     reach: reachOf(
-      shownOf(spell).map((casting) => ({ name: casting.item.name, texts: textsOf(casting) })),
+      spell.castings.map((casting) => ({ name: casting.item.name, texts: textsOf(casting) })),
     ),
-    unconfirmed: spell.unconfirmed,
+    unobtainable: spell.obtainable ? null : unobtainable("this spell"),
+    leftOut: onlyInFiles(spell.onlyInFiles, "item that casts it", "items that cast it"),
     parts,
     /** The creature that it summons. Its figure opens the page only when no picture of the spell shows it. */
     creature:
@@ -269,15 +258,13 @@ function textFor([first]: readonly Casting[]): string {
 }
 /** Its first sentence, for a list. */
 export const lineOf = (spell: SpellDocument) => {
-  const { castings } = attacksOf(shownOf(spell))[0]!;
+  const { castings } = attacksOf(spell.castings)[0]!;
   const text = textFor(castings) || shortly(mergedOf(castings));
   return text.split(/(?<=\.)\s+/)[0]!;
 };
 const others = ({ skill, address }: SpellDocument) =>
-  [...spells.values()]
-    .filter(
-      (other) => other.skill === skill && other.address !== address && other.unconfirmed === null,
-    ) // prettier-ignore
+  obtainable.spells
+    .filter((other) => other.skill === skill && other.address !== address)
     .toSorted((a, b) => titleOf(a).localeCompare(titleOf(b), "en"))
     .map((other) => ({
       name: titleOf(other),
@@ -300,27 +287,27 @@ export interface SpellRow {
   mana: ReturnType<typeof manaOf>;
   skill: number | null;
   school: string | null;
+  isObtainable: boolean;
 }
 export interface School {
   id: string;
   title: string;
-  sure: SpellRow[];
-  unsure: SpellRow[];
+  spells: SpellRow[];
 }
-const sourcesFor = (casting: Casting) => confirmed(versionOf(casting)?.sources ?? []);
+const sourcesFor = (casting: Casting) => versionOf(casting)?.sources ?? [];
 /** A scroll works once, so it comes after a thing that stays and is as sure to be found. */
 const easeOf = (casting: Casting) => rankOf(sourcesFor(casting)) + (casting.type.endsWith("Scroll") ? 0.01 : 0); // prettier-ignore
 
 /** What a player gets first of all that casts it. */
 const easiestOf = (spell: SpellDocument): Casting =>
-  shownOf(spell).toSorted((a, b) => easeOf(a) - easeOf(b))[0]!;
+  spell.castings.toSorted((a, b) => easeOf(a) - easeOf(b))[0]!;
 
 export function rowOf(spell: SpellDocument): SpellRow {
   const casting = easiestOf(spell);
   const { item, summons } = casting;
   // Both attacks of a stave can be the same spell.
   const own = spell.castings.filter((other) => other.item.name === item.name);
-  const others = [...Map.groupBy(shownOf(spell), (one) => one.item.name)].flatMap(
+  const others = [...Map.groupBy(spell.castings, (one) => one.item.name)].flatMap(
     ([name, [one]]) => (name === item.name ? [] : (versionOf(one!) ?? [])),
   );
   return {
@@ -335,13 +322,14 @@ export function rowOf(spell: SpellDocument): SpellRow {
     mana: manaOf(casting),
     skill: skillOf(casting),
     school: spell.skill,
+    isObtainable: spell.obtainable,
   };
 }
 
 /** What the card of a spell shows: everything that casts it, by kind, and not only what is easiest to get. */
 export function spellTipOf(spell: SpellDocument) {
   const { skill: school } = spell;
-  const own = [...Map.groupBy(shownOf(spell), ({ item }) => item.name).values()];
+  const own = [...Map.groupBy(spell.castings, ({ item }) => item.name).values()];
   return {
     name: titleOf(spell),
     look: iconOfSpell(spell),
@@ -367,16 +355,15 @@ export function spellTipOf(spell: SpellDocument) {
   };
 }
 
-/** The spells of each kind of magic by name, with those that nobody is known to get at the end. */
+/** The spells of each kind of magic by name, with those that nobody can get at the end. */
 export function schools(): School[] {
-  const all = [...spells.values()].toSorted((a, b) => titleOf(a).localeCompare(titleOf(b), "en"));
+  const all = [...spells.values()].toSorted((a, b) => Number(b.obtainable) - Number(a.obtainable) || titleOf(a).localeCompare(titleOf(b), "en")); // prettier-ignore
   return [...Map.groupBy(all, ({ skill }) => skill)]
     .toSorted(([a], [b]) => (a ?? "~").localeCompare(b ?? "~", "en"))
     .map(([skill, own]) => ({
       id: schoolId(skill),
       title: skill ?? "Other spells",
-      sure: own.filter(({ unconfirmed }) => unconfirmed === null).map(rowOf),
-      unsure: own.filter(({ unconfirmed }) => unconfirmed !== null).map(rowOf),
+      spells: own.map(rowOf),
     }));
 }
 
@@ -391,22 +378,20 @@ function firstCave(place: Place): Piece[] {
  * that takes something first. Each stands once with all its spells.
  */
 export function firstSpells(): SpellRow[] {
-  return [...spells.values()]
-    .filter(({ unconfirmed }) => unconfirmed === null)
-    .flatMap((spell) => {
-      const casting = easiestOf(spell);
-      const sources = confirmed(sourcesFor(casting));
-      const [source] = sources;
-      if (!/(?:Slate|Stave)$/.test(casting.type) || !source) return [];
-      if (rankOf([source]) !== 0 || source.conditions.length > 0) return [];
-      const row = rowOf(spell);
-      const { kind, from, place } = source;
-      if (!place || !(kind === "lying" || (kind === "container" && from))) return row;
-      const [first, ...others] = firstCave(place);
-      const { text } = first!;
-      const start = kind === "lying" ? text.charAt(0).toUpperCase() + text.slice(1) : `In a ${from!.toLowerCase()} ${text}`; // prettier-ignore
-      return { ...row, way: [{ ...first!, text: start }, ...others] };
-    });
+  return obtainable.spells.flatMap((spell) => {
+    const casting = easiestOf(spell);
+    const sources = sourcesFor(casting);
+    const [source] = sources;
+    if (!/(?:Slate|Stave)$/.test(casting.type) || !source) return [];
+    if (rankOf([source]) !== 0 || source.conditions.length > 0) return [];
+    const row = rowOf(spell);
+    const { kind, from, place } = source;
+    if (!place || !(kind === "lying" || (kind === "container" && from))) return row;
+    const [first, ...others] = firstCave(place);
+    const { text } = first!;
+    const start = kind === "lying" ? text.charAt(0).toUpperCase() + text.slice(1) : `In a ${from!.toLowerCase()} ${text}`; // prettier-ignore
+    return { ...row, way: [{ ...first!, text: start }, ...others] };
+  });
 }
 
 /** What a slate, a scroll or a stave casts, with the attack of the left mouse button first. */
@@ -436,9 +421,9 @@ export interface Caster {
 }
 /** Everything that casts the same as an item, by spell. Null where nothing else does. */
 export function castersOf({ address }: ItemDocument): { spell: string; list: Caster[] }[] {
-  return [...spells.values()].flatMap((spell) => {
-    const things = Map.groupBy(shownOf(spell), ({ item }) => `${item.address} ${item.name}`);
-    const others = shownOf(spell).filter(({ item }) => item.address !== address);
+  return obtainable.spells.flatMap((spell) => {
+    const things = Map.groupBy(spell.castings, ({ item }) => `${item.address} ${item.name}`);
+    const others = spell.castings.filter(({ item }) => item.address !== address);
     // Its own strengths stand among its versions already.
     if (others.length === 0 || !spell.castings.some(({ item }) => item.address === address)) return []; // prettier-ignore
     const list = [...things.values()].map((own): Caster => {
@@ -464,6 +449,6 @@ export function castersOf({ address }: ItemDocument): { spell: string; list: Cas
 
 /** The spells that call a creature, for its page. */
 export const callersOf = (address: string) =>
-  [...spells.values()]
+  obtainable.spells
     .filter(({ castings }) => castings.some(({ summons }) => summons?.page?.address === address))
-    .map((spell) => ({ name: titleOf(spell), href: `/spells/${spell.address}`, ...(spell.unconfirmed ? { unconfirmed: spell.unconfirmed } : {}) })); // prettier-ignore
+    .map((spell) => ({ name: titleOf(spell), href: `/spells/${spell.address}` })); // prettier-ignore

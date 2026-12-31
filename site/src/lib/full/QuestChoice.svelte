@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Doubt from "./Doubt.svelte";
   import { textOf } from "./links.ts";
   import FoldRow from "./FoldRow.svelte";
   import ListRow from "./ListRow.svelte";
@@ -56,13 +55,12 @@
           {#if option.counted}
             <span class="deed">{option.counted.title}</span>
           {:else}
-            {#each option.deeds as { label, then, needs, unconfirmed } ([label, ...then].join())}
+            {#each option.deeds as { label, then, needs } ([label, ...then].join())}
               <span class="deed">
                 {label}
                 {#each needs as pieces, index (index)}
                   <small class:linked={pieces.some(({ href }) => href)}>{textOf(pieces)}</small>
                 {/each}
-                {#if unconfirmed}<small><Doubt text={unconfirmed} isPlain /></small>{/if}
               </span>
             {/each}
           {/if}

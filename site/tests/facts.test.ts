@@ -13,11 +13,10 @@ import type {
   PlaceDocument,
   QuestDocument,
   QuestStep,
-  Source,
   SpellDocument,
 } from "../../pipeline/src/publish/document.ts";
 import { fullBuild } from "../playwright.config.ts";
-import { confirmed, odds } from "../src/lib/full/sources.ts";
+import { odds } from "../src/lib/full/sources.ts";
 import type { TipData } from "../src/lib/full/tips.ts";
 import { reached } from "../src/lib/full/character/steps.ts";
 import { forNewcomer, newcomer } from "./newcomer.ts";
@@ -62,7 +61,7 @@ const grouped = (number: number) => number.toLocaleString("en-US");
 const numberOf = (text: string) => /\d+(?:\.\d+)?/.exec(text)![0];
 
 test("an item has its value and its weight, on its page and in its list", () => {
-  const plain = items.filter(({ versions, unconfirmed }) => versions.length === 1 && !unconfirmed);
+  const plain = items.filter(({ versions, obtainable }) => versions.length === 1 && obtainable);
   const lists = [...said].filter(([path]) => path.startsWith("/items/kinds/"));
   let listed = 0;
   for (const { address, name, versions } of some("item with one version", plain)) {
@@ -103,10 +102,9 @@ test("a row of an item page says who has it, for how much, how often and what it
   const all = items.flatMap(({ address, versions }) =>
     versions.flatMap(({ sources }) => sources.map((source) => ({ address, ...source }))),
   );
-  const isPlain = ({ conditions }: Source) => !conditions.some(({ kind }) => kind === "unconfirmed"); // prettier-ignore
   for (const { address, from, price } of some(
     "ware",
-    all.filter((one) => one.kind === "shop" && one.page && isPlain(one)),
+    all.filter((one) => one.kind === "shop" && one.page),
   ))
     // prettier-ignore
     has(address, from!, `${grouped(price!)}\\|Diyuul`);
@@ -123,7 +121,7 @@ test("an item page begins with the source that its list names", () => {
     for (const row of html.split("<tr").slice(1)) {
       const address = /href="\/items\/([^"#/]+)/.exec(row)?.[1];
       const item = items.find((one) => one.address === address);
-      const [first] = confirmed(item?.versions[0]!.sources ?? []).filter(({ recipe }) => !recipe);
+      const [first] = (item?.versions[0]!.sources ?? []).filter(({ recipe }) => !recipe);
       if (item?.versions.length !== 1 || !first?.place) continue;
       const named = new RegExp(`${first.place.name}|${first.from ?? first.place.name}`, "i");
       expect(between(saidIn(row), "|Where to get it|"), `${address} in ${path}`).toMatch(named);
@@ -152,22 +150,19 @@ test("a row of a list has the number, the skill and the place of one version", (
   }
 });
 
-test("something without a source says so, and something unconfirmed says why", () => {
-  const lost = items.filter(({ versions }) => versions.every(({ sources }) => sources.length === 0)); // prettier-ignore
-  for (const { address } of some("item without a source", lost)) {
-    expect(page(`/items/${address}`)).toContain("|No known source.|");
-    expect(page(`/items/${address}`)).not.toContain("|Large map|");
-  }
-  const doubted = { creatures, people, places, quests, spells };
-  let told = 0;
-  for (const [kind, rows] of Object.entries(doubted))
-    for (const { address, unconfirmed } of rows) {
-      if (unconfirmed === null) continue;
-      // At the top, and not only at a row further down.
-      expect(page(`/${kind}/${address}`).slice(0, 400)).toContain(`|${unconfirmed}|`);
-      told++;
+test("what nobody can get says so before anything else, and no other page sends a reader to it", () => {
+  const gone = [
+    ...items.map((item) => ({ ...item, path: `/items/${item.address}` })),
+    ...spells.map((spell) => ({ ...spell, path: `/spells/${spell.address}` })),
+  ].filter(({ obtainable }) => !obtainable);
+  for (const { path, name } of some("item and spell that nobody can get", gone)) {
+    expect(page(path).slice(0, 300), path).toContain("|You can't get this ");
+    expect(page(path), path).not.toContain("|Large map|");
+    for (const [other, html] of built) {
+      const isAlso = gone.some((one) => one.path === other) || other === "/about";
+      if (!isAlso) expect(html.includes(`href="${path}"`), `${name} on ${other}`).toBe(false);
     }
-  expect(told).toBeGreaterThan(2);
+  }
 });
 
 test("a creature drops each thing with the chance that it has in the place", () => {
@@ -209,11 +204,10 @@ const cardOf = async (path: string) =>
 
 test("the card of a spell has everything that casts it", async () => {
   for (const { address, castings } of spells) {
-    const sure = castings.filter(({ unconfirmed }) => unconfirmed === null);
     const card = await cardOf(`spells/${address}`);
     if (card.of !== "spell") throw new Error(`${address} has the card of something else`);
     const named = card.tools.flatMap((tool) => tool.castings.map(({ name }) => name));
-    const those = (sure.length > 0 ? sure : castings).map(({ item }) => item.name);
+    const those = castings.map(({ item }) => item.name);
     expect(new Set(named)).toEqual(new Set(those));
   }
 });

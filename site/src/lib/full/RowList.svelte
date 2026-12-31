@@ -11,8 +11,8 @@
 </script>
 
 <Rows>
-  {#each sorted as { id, kind, name, href, look, many, lines, lock, way, crime, unconfirmed } (id)}
-    {#snippet mark()}<KindIcon id={kind} unconfirmed={unconfirmed !== undefined} />{/snippet}
+  {#each sorted as { id, kind, name, href, look, many, lines, lock, way, crime } (id)}
+    {#snippet mark()}<KindIcon id={kind} />{/snippet}
     <ListRow
       {id}
       {name}

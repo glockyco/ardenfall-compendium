@@ -29,8 +29,8 @@
   import Ways from "./Ways.svelte";
 
   const { data }: { data: PageData } = $props();
-  const all = $derived(data.parts.flatMap(({ sure, unsure }) => [...sure, ...unsure]));
-  const start = $derived((data.parts.find(({ sure }) => sure.length > 0)?.sure[0] ?? all[0]!).id);
+  const all = $derived(data.parts.flatMap(({ list }) => list));
+  const start = $derived(all[0]!.id);
   let now = $state("");
   const open = $derived(all.find(({ id }) => id === now) ?? all[0]!);
 
@@ -78,20 +78,14 @@
       sources,
     };
   }
-  const groupsOf = (which: "sure" | "unsure"): VersionGroup[] =>
-    data.parts.flatMap(({ id, title, [which]: list }) =>
-      list.length === 0
-        ? []
-        : [
-            {
-              id: which === "sure" ? id : `${id}-unconfirmed`,
-              title: which === "sure" ? title : `${title}, unconfirmed`,
-              ...(id === "scrolls" ? { note: "Needs no skill, but can only be used once" } : {}),
-              list: list.map(viewOf),
-            },
-          ],
-    );
-  const groups = $derived([...groupsOf("sure"), ...groupsOf("unsure")]);
+  const groups = $derived(
+    data.parts.map(({ id, title, list }): VersionGroup => ({
+      id,
+      title,
+      ...(id === "scrolls" ? { note: "Needs no skill, but can only be used once" } : {}),
+      list: list.map(viewOf),
+    })),
+  );
 
   /** Nothing to choose between, so its numbers and what casts it stand at the top. */
   const only = $derived(all.length === 1 ? all[0]! : undefined);
@@ -186,7 +180,8 @@
   {what}
   {after}
 >
-  <Opening unconfirmed={data.unconfirmed}>
+  <Opening>
+    {#if data.unobtainable}<p>{data.unobtainable}</p>{/if}
     {#each data.openings as { button, pieces } (button)}
       <p>
         {#if button}<b>{button}:</b>{/if}
@@ -206,6 +201,7 @@
   names={data.names}
   worldMap="/map?item={open.item}"
   title={only ? `Where to get the ${only.name}` : undefined}
+  leftOut={data.leftOut}
   below={data.others.length > 0 ? others : undefined}
 />
 

@@ -27,17 +27,7 @@
       "chance": {
         "kind": "certain"
       },
-      "conditions": [
-        {
-          "kind": "unconfirmed",
-          "text": "No known way to this ground.",
-          "short": "Unconfirmed",
-          "items": [],
-          "factions": [],
-          "quests": [],
-          "people": []
-        }
-      ]
+      "conditions": []
     }
   ],
   "forms": [
@@ -111,7 +101,6 @@
       "effects": []
     }
   ],
-  "unconfirmed": "No known way to this ground.",
   "opening": "The Burrow Snorfblatt lives in Snorf Burrow.",
   "boss": false,
   "armor": null,

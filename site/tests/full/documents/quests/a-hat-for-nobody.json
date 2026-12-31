@@ -66,8 +66,7 @@
       "instead": [],
       "anyOf": [],
       "note": null,
-      "hints": [],
-      "unconfirmed": "May need a jump, climb, swim or drop."
+      "hints": []
     }
   ],
   "shortcuts": [],
@@ -77,6 +76,5 @@
   "changes": [],
   "early": [],
   "ending": [],
-  "unconfirmed": "May need a jump, climb, swim or drop.",
   "guide": null
 }

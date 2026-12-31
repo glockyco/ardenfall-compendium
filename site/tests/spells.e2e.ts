@@ -18,10 +18,8 @@ function find(what: string, fits: (spell: SpellDocument) => boolean): SpellDocum
   return spell;
 }
 const several = find(
-  "spell with proven and unproven strengths",
-  ({ castings }) =>
-    castings.some(({ unconfirmed }) => unconfirmed === null) &&
-    castings.some(({ unconfirmed }) => unconfirmed !== null),
+  "spell with several things that cast it",
+  ({ castings }) => new Set(castings.map(({ item }) => item.name)).size > 1,
 );
 /** A strength with its numbers and all ways to get it. */
 const strength = (page: Page, name: string) =>
@@ -63,8 +61,8 @@ test("a clip loads and plays only after a press, moves nothing and gives the pic
 test("the numbers follow the character that the reader sets", async ({ page }) => {
   await page.goto(`/spells/${several.address}`);
   const growing = several.castings.find(
-    ({ effects, minimumSkill, unconfirmed }) =>
-      unconfirmed === null && minimumSkill !== null && effects.some(({ grows }) => grows !== null),
+    ({ effects, minimumSkill }) =>
+      minimumSkill !== null && effects.some(({ grows }) => grows !== null),
   )!;
   const own = strength(page, growing.item.name);
   const before = await own.getByRole("cell").first().innerText();

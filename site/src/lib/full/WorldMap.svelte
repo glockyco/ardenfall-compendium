@@ -21,7 +21,7 @@
   import MapTip from "./MapTip.svelte";
   import { addressOf, askedFor, readAddress, type Wish } from "./mapaddress.ts";
   import type { Look } from "./photos.ts";
-  import { isAllUnsure, sceneOf } from "./mapscene.ts";
+  import { sceneOf } from "./mapscene.ts";
   import { isSamePlace, isSameSpot, onceEach } from "./person.ts";
   import { looks } from "./acts.ts";
   import { tracesOf } from "./traces.ts";
@@ -31,7 +31,6 @@
     marksOf,
     sharedBy,
     slug,
-    type Ground,
     type Inside,
     type ItemSpots,
     type Lead,
@@ -45,9 +44,10 @@
     regions: Region[];
     /** The rows that the page comes with. `marks.json` holds the others. */
     rows: MarkRow[];
-    counts: { id: string; sure: number; unsure: number }[];
+    /** The kinds that have a mark on the map of the world. */
+    present: readonly string[];
   }
-  const { map, regions, rows, counts }: Props = $props();
+  const { map, regions, rows, present }: Props = $props();
 
   const side = $derived(map.tileSize / 2 ** map.minZoom);
   const coarse = $derived(
@@ -67,7 +67,7 @@
     new Map<string, readonly Point[]>([
       ...regions.map(({ name, x, y }) => [name, [{ x, y }]] as const),
       // A floating island says there what it is above, and has no page of its own.
-      ...Map.groupBy(rows.filter(({ kind, id, where, unconfirmed }) => kind === "places" && id && where && !unconfirmed), ({ where }) => where)
+      ...Map.groupBy(rows.filter(({ kind, id, where }) => kind === "places" && id && where), ({ where }) => where)
         .entries()
         .map(([name, own]) => [name, own.flatMap(({ spots }) => spots.map(([x, y]) => ({ x, y })))] as const), // prettier-ignore
     ]),
@@ -80,8 +80,6 @@
   /** Marks keep their names in the address when the rest comes, because the first rows stay first. */
   const worldMarks = $derived(marksOf([...rows, ...(rest ?? [])]));
   let insides = $state.raw<Inside[]>();
-  /** Whether the unconfirmed marks show. */
-  let unsure = $state(false);
   /** The interior that the map shows in place of the world. */
   let inside = $state.raw<Inside>();
   /** The way by which the reader came into it. Undefined for who opened it by its name. */
@@ -89,12 +87,9 @@
   /** How many of its highest layers are gone. */
   let lifted = $state(0);
   const marks = $derived(inside ? marksOf(inside.rows) : worldMarks);
-  /** The ground without a known way shows and hides with what stands on it. */
-  const ground = $derived<Ground>(unsure && inside?.drawings.all ? "all" : "sure");
   /** The floors that a reader can choose, each as the number of layers that it takes away. */
-  const floors = $derived(inside?.drawings[ground]?.floors ?? [0]);
-  const heightOf = ({ ranges }: Mark): Height | undefined => {
-    const range = ranges?.[ground];
+  const floors = $derived(inside?.floors ?? [0]);
+  const heightOf = ({ range }: Mark): Height | undefined => {
     return !range
       ? undefined
       : lifted < range[0]
@@ -105,21 +100,12 @@
   };
   /** Shows the ground of a mark. Without floors to choose, what lies over it goes only as long as it is chosen. */
   const lift = (mark: Mark | undefined) => {
-    if (mark) lifted = liftedFor(mark.ranges?.[ground], lifted, floors);
+    if (mark) lifted = liftedFor(mark.range, lifted, floors);
     else if (floors.length === 1) lifted = 0;
   };
 
-  const isSure = ({ row }: Mark) => row.unconfirmed === undefined;
-  const shownCounts = $derived(
-    inside
-      ? kinds.map(({ id }) => {
-          const own = marks.filter(({ row }) => row.kind === id);
-          const sure = own.filter(isSure).length;
-          return { id, sure, unsure: own.length - sure };
-        })
-      : counts,
-  );
-  const countOf = (id: string) => shownCounts.find((count) => count.id === id)!;
+  /** The kinds that have a mark on the map that shows. */
+  const onMap = $derived(new Set(inside ? marks.map(({ row }) => row.kind) : present));
 
   let shown = $state.raw<string[]>([]);
   let selected = $state.raw<Mark>();
@@ -158,21 +144,14 @@
   let pointed = $state.raw<{ name: string; at: Point }>();
   let arrow = $state.raw<Edge>();
 
-  /** The most important kind lies on top, and what is certain above what isn't. Other floors lie below. */
+  /** The most important kind lies on top, and other floors lie below. */
   const order = new Map(kinds.map(({ id }, index) => [id, index]));
-  const rank = (mark: Mark) =>
-    order.get(mark.row.kind)! +
-    (isSure(mark) ? 0 : kinds.length) +
-    (heightOf(mark) ? 2 * kinds.length : 0);
+  const rank = (mark: Mark) => order.get(mark.row.kind)! + (heightOf(mark) ? kinds.length : 0);
   const visible = $derived(
-    marks
-      .filter((mark) => shown.includes(mark.row.kind) && (unsure || isSure(mark)))
-      .sort((a, b) => rank(b) - rank(a)),
+    marks.filter((mark) => shown.includes(mark.row.kind)).sort((a, b) => rank(b) - rank(a)),
   );
   const hits = $derived(
-    found?.marks
-      .filter((mark) => unsure || isSure(mark))
-      .filter(({ row }) => ways.length === 0 || ways.includes(row.kind)),
+    found?.marks.filter(({ row }) => ways.length === 0 || ways.includes(row.kind)),
   );
   /** What a press can mean. */
   const reachable = $derived(hits ?? visible);
@@ -191,16 +170,9 @@
     const own = new Set(drawn);
     return some.filter((mark) => own.has(mark)).map(worldMark);
   };
-  const unsureCount = $derived(
-    found
-      ? found.marks.filter((mark) => !isSure(mark)).length
-      : shown.reduce((sum, id) => sum + countOf(id).unsure, 0),
-  );
   const foundWays = $derived(
     found
-      ? kinds
-          .map(({ id }) => id)
-          .filter((id) => found!.marks.some((m) => m.row.kind === id && (unsure || isSure(m))))
+      ? kinds.map(({ id }) => id).filter((id) => found!.marks.some((m) => m.row.kind === id))
       : [],
   );
 
@@ -258,7 +230,7 @@
       }));
   }
   $effect(() => {
-    if (!inside && (unsure || shown.some((id) => !ready.includes(id)))) void load();
+    if (!inside && shown.some((id) => !ready.includes(id))) void load();
   });
 
   const worldMark = (mark: Mark): WorldMark => {
@@ -269,7 +241,6 @@
       x,
       y,
       kind: row.kind,
-      unconfirmed: row.unconfirmed !== undefined,
       ...(["places", "interiors", "ways"].includes(row.kind) ? { name: row.name } : {}),
       ...(row.isNotable ? { label: row.name } : {}),
       ...(row.number ? { number: row.number } : {}),
@@ -277,7 +248,7 @@
       ...(height ? { height } : {}),
     };
   };
-  $effect(() => world?.stand(ground, lifted));
+  $effect(() => world?.stand(lifted));
   $effect(() => world?.show(hits ? visible.map(worldMark) : drawnOf(visible)));
   $effect(() => world?.find(hits && drawnOf(hits)));
   $effect(() => world?.select(selected && worldMark(selected)));
@@ -396,7 +367,7 @@
   });
   /** The floor of a mark that another one hides. */
   const levelOf = (mark: Mark | undefined) => {
-    const range = mark?.ranges?.[ground];
+    const range = mark?.range;
     if (!range || floors.length === 1) return undefined;
     return floorNames(floors.length)[floorAt(range[1], floors)];
   };
@@ -418,7 +389,6 @@
       (mark) =>
         (mark.row.isServing ||
           ["quests", "shops", "travel", "interiors"].includes(mark.row.kind)) &&
-        isSure(mark) &&
         (mark.row.where === name || mark.row.where.endsWith(` of ${name}`)),
     );
     // What is in the place itself comes first, because it has no heading. A quest that several people start stands
@@ -563,8 +533,6 @@
       if (only) return go(`inside=${only}&${query}`);
       const all = marksOf(own).map((mark) => ({ ...mark, id: `${address}/${mark.id}` }));
       const { name, look } = spots;
-      // The page of the item shows them too, and "No known place." would contradict it.
-      if (all.length > 0 && all.every((mark) => !isSure(mark))) unsure = true;
       next = { wish, name, href: `/${list}/${address}`, ...(look ? { look } : {}), marks: all };
     } else if ("inside" in wish) {
       if (wish.inside !== inside?.address) return go(`inside=${wish.inside}`);
@@ -583,12 +551,10 @@
       // A single one needs no list.
       if (own.length === 1) {
         close();
-        if (own[0]!.row.unconfirmed) unsure = true;
         if (moves) await choose(own[0]!, jumps, true);
         else select(own[0]);
         return write();
       }
-      if (own.every(({ row }) => row.unconfirmed)) unsure = true;
       next = { wish, name: own[0]!.row.name, marks: own };
     } else return;
     select(undefined);
@@ -602,7 +568,7 @@
       const { at, size } = moment;
       const part = clearing(size, true);
       const { left, right, top, bottom } = part;
-      const spots = (hits ?? next.marks).filter(isSure);
+      const spots = hits ?? next.marks;
       const isThere = (mark: Mark) => {
         const { x, y } = at(mark);
         return x > left && x < right && y > top && y < bottom;
@@ -616,9 +582,8 @@
 
   /** Without the containers, when something else gives an item each time. Most of them hold it by luck. */
   function surest(marks: readonly Mark[]): string[] {
-    const sure = marks.filter(isSure);
-    if (!sure.some(({ row }) => row.kind !== "containers" && row.isSteady)) return [];
-    return [...new Set(sure.map(({ row }) => row.kind))].filter((id) => id !== "containers");
+    if (!marks.some(({ row }) => row.kind !== "containers" && row.isSteady)) return [];
+    return [...new Set(marks.map(({ row }) => row.kind))].filter((id) => id !== "containers");
   }
 
   /** What the map shows before a reader chooses. An interior has room for everything, and a phone for the least. */
@@ -637,15 +602,6 @@
     touched = next.length > 0;
     shown = touched ? next : atFirst();
     if (selected && !found && !shown.includes(selected.row.kind)) select(undefined);
-    write();
-  }
-  /** Shows or hides what is unconfirmed. */
-  function doubt() {
-    unsure = !unsure;
-    // The other ground can have other floors.
-    if (selected?.row.unconfirmed) select(undefined);
-    lifted = floors[Math.max(0, floorAt(lifted, floors))]!;
-    lift(selected);
     write();
   }
   function climb(at: number) {
@@ -697,7 +653,6 @@
       within: inside?.address,
       floor: floors.length > 1 ? Math.max(0, floorAt(lifted, floors)) : undefined,
       shown: touched ? shown : undefined,
-      unsure: unsure === isAllUnsure(inside) ? undefined : unsure,
       wish: found?.wish,
       view: moved ? world?.view() : undefined,
       mark: named,
@@ -750,11 +705,9 @@
     const arrival = marks.find(({ id, row }) => id === asked.from && row.kind === "ways");
     entry = next && arrival;
     touched = chosen !== undefined;
-    const isThere = (id: string) => countOf(id).sure + countOf(id).unsure > 0;
     shown = chosen
-      ? kinds.map(({ id }) => id).filter((id) => chosen.includes(id) && isThere(id))
+      ? kinds.map(({ id }) => id).filter((id) => chosen.includes(id) && onMap.has(id))
       : atFirst();
-    unsure = asked.unsure ?? (isAllUnsure(next) || entry?.row.unconfirmed !== undefined);
     lifted = floors[asked.floor ?? 0] ?? 0;
     if (entry && asked.floor === undefined) lift(entry);
     moved = view !== undefined;
@@ -957,13 +910,10 @@
         {/if}
       </div>
       <MapKinds
-        kinds={kinds.filter(({ id }) => countOf(id).sure + countOf(id).unsure > 0)}
+        kinds={kinds.filter(({ id }) => onMap.has(id))}
         {shown}
         isChosen={touched}
-        doubts={unsureCount}
-        {unsure}
         onToggle={toggle}
-        onDoubt={doubt}
         onWhole={() => {
           if (!moved && !isOpen) world?.reset();
         }}
@@ -1038,7 +988,7 @@
     {#if unloaded || !inside}
       <p class="legend" bind:this={legend}>
         {#if unloaded}<span role="status">Some marks didn't load.</span>{/if}
-        {inside ? legendOf(floors.length, ground === "all") : "Map: Spellcast Studios"}
+        {inside ? legendOf(floors.length) : "Map: Spellcast Studios"}
       </p>
     {/if}
   </div>

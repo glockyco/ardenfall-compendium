@@ -6,9 +6,10 @@
   import YourCharacter from "./character/YourCharacter.svelte";
   import { type Counted, countedFor, filtered, type Listing, queryOf, scalesIn, sorted } from "./listing.ts"; // prettier-ignore
   import { linked } from "./links.ts";
+  import ListCount from "./ListCount.svelte";
   import Table from "./Table.svelte";
   import type { Sorting, TableRow } from "./table.ts";
-  import { UNCONFIRMED_HINT } from "./words.ts";
+  import { NO_WAY } from "./words.ts";
 
   const { listing, label }: { listing: Listing; label: string } = $props();
   const { columns, filters, rows } = $derived(listing);
@@ -21,8 +22,8 @@
   /** Whether a phone shows the filters, which take half of its screen. */
   let unfolded = $state(false);
   const active = $derived(Object.values(picked).filter(Boolean).length);
-  /** Whether the list shows what nobody has confirmed yet. */
-  let unsure = $state(false);
+  /** Whether the list shows what nobody can get, too. */
+  let isAll = $state(false);
   /** Without scripts the list stands in its first order and shows no controls. */
   let ready = $state(false);
 
@@ -33,11 +34,8 @@
     ),
   );
   const found = $derived(sorted(filtered(counted, picked, typed), columns, sort));
-  const sure = $derived(found.filter(({ source }) => source));
-  const unconfirmed = $derived(found.length - sure.length);
-  /** Without them the list would say that something doesn't exist which only nobody has confirmed. */
-  const isOnlyUnsure = $derived(sure.length === 0);
-  const shown = $derived(unsure || isOnlyUnsure || !ready ? found : sure);
+  const obtainable = $derived(found.filter(({ source }) => source));
+  const shown = $derived(isAll ? found : obtainable);
   const changed = $derived(typed !== "" || Object.values(picked).some(Boolean));
   const heads = $derived([
     { id: "name", label: "Name" },
@@ -48,7 +46,7 @@
   const main = $derived(/^(?:name|source)$/.test(sort.by) ? listing.main : sort.by);
   /** What the numbers in view follow. A list of one kind of weapon needs only one skill. */
   const stats = $derived.by(() => {
-    const items = new Set((unsure || isOnlyUnsure ? found : sure).map(({ item }) => item));
+    const items = new Set(shown.map(({ item }) => item));
     const isSold = columns.some(({ id }) => /^(?:buys|sells)$/.test(id));
     return [...new Set([...statsOf(rows.filter(({ item }) => items.has(item)).flatMap(scalesIn)), ...(isSold ? tradeStats : [])])]; // prettier-ignore
   });
@@ -92,7 +90,6 @@
     source,
     danger,
     more,
-    unconfirmed,
     tag,
   }: Counted): TableRow => ({
     id: href.replace(/^.*\//, "").replace("#", "-"),
@@ -109,7 +106,7 @@
         isLack: asks !== undefined && lackOf(asks) !== null,
       })),
       {
-        text: source ?? `Unconfirmed. ${unconfirmed ?? ""}`,
+        text: source ?? `${NO_WAY}.`,
         note: [danger, more].filter(Boolean).join(". "),
       },
     ],
@@ -167,25 +164,15 @@
   </Filters>
 {/if}
 
-<p class="count" role="status">
-  {#if found.length === 0}No matches
-  {:else if isOnlyUnsure}{unconfirmed} unconfirmed {unconfirmed === 1 ? "item" : "items"}
-  {:else}{sure.length} {sure.length === 1 ? "item" : "items"}
-  {/if}
-  {#if unconfirmed > 0 && !isOnlyUnsure}
-    <button
-      type="button"
-      class="link"
-      class:for-scripts={!ready}
-      title={UNCONFIRMED_HINT}
-      onclick={() => (unsure = !unsure)}
-    >
-      {unsure ? "Hide" : "Show"}
-      {unconfirmed} unconfirmed
-    </button>
-  {/if}
+<ListCount
+  count={obtainable.length}
+  word="item"
+  unobtainable={found.length - obtainable.length}
+  bind:isAll
+  isReady={ready}
+>
   {#if changed}<button type="button" class="link" onclick={clear}>Clear filters</button>{/if}
-</p>
+</ListCount>
 
 {#if stats.length > 0}<YourCharacter {stats} />{/if}
 {#if shown.length > 0}
@@ -212,14 +199,6 @@
 <style>
   .unfold {
     display: none;
-  }
-  .count {
-    margin-top: var(--space-3);
-    color: var(--ink-soft);
-    font: var(--font-small);
-  }
-  .count .link {
-    margin-left: var(--space-2);
   }
   .rows {
     margin-top: var(--space-2);

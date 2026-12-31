@@ -73,7 +73,7 @@ export interface Row {
   cells: (Cell | Growing | Casting | Sale | Asked)[];
   /** The numbers of a weapon or a piece of armor. Empty for everything else. */
   strengths: Strength[];
-  /** The first source in a few words. Null when no source is confirmed. */
+  /** The first source in a few words. Null when nobody can get it. */
   source: Piece[] | null;
   /** How strong the creatures are there, such as `Creatures of level 9 to 11`. Null where nobody attacks. */
   danger: string | null;
@@ -85,8 +85,6 @@ export interface Row {
   ways: Record<string, Pick<Row, "source" | "rank" | "danger">>;
   /** What sets it apart before anything else, such as that the law forbids it. */
   tag: string | null;
-  /** Why nobody can say that a player gets it. Null when a source is confirmed. */
-  unconfirmed: string | null;
   /** The value of each filter that finds the row. */
   picks: Record<string, string[]>;
   /** More words that the name filter finds. */
@@ -197,8 +195,8 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
 export function sorted(rows: readonly Counted[], columns: readonly Column[], { by, down }: Sort) {
   const at = columns.findIndex(({ id }) => id === by);
   const compare = (a: Counted, b: Counted): number => {
-    const doubt = Number(!a.source) - Number(!b.source);
-    if (doubt !== 0) return doubt;
+    const missing = Number(!a.source) - Number(!b.source);
+    if (missing !== 0) return missing;
     if (by === "source") return (a.rank - b.rank) * (down ? -1 : 1);
     if (at < 0) return 0;
     const [x, y] = [a.cells[at]!, b.cells[at]!];

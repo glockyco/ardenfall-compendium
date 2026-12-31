@@ -80,9 +80,6 @@
       .map((one): Shown => ({ one, things: one.things.filter((thing) => type === "" || thing.type === type) })) // prettier-ignore
       .filter(({ one, things }) => things.length > 0 && typed.toLowerCase().split(/\s+/).every((word) => wordsOf(one).includes(word))), // prettier-ignore
   );
-  const isSure = ({ things }: Shown) => things.some(({ way }) => way !== null);
-  const sure = $derived(found.filter(isSure));
-  const unsure = $derived(found.filter((each) => !isSure(each)));
   const isNarrowed = $derived(purpose !== "" || type !== "" || typed !== "");
   const stats = $derived(
     statsOf(found.flatMap(({ things }) => things.flatMap(({ texts }) => texts.flatMap(({ grows }) => grows?.scale ?? [])))), // prettier-ignore
@@ -93,7 +90,7 @@
       .map((each) => ({
         ...each,
         id: partOf(each.id),
-        own: sure.filter(({ one }) => one.purpose === each.id),
+        own: found.filter(({ one }) => one.purpose === each.id),
       })) // prettier-ignore
       .filter(({ own }) => own.length > 0),
   );
@@ -167,12 +164,12 @@
   <p class="count" role="status">
     {found.length === 0
       ? "No matches"
-      : `${sure.length} ${sure.length === 1 ? "enchantment" : "enchantments"}`}
+      : `${found.length} ${found.length === 1 ? "enchantment" : "enchantments"}`}
     {#if isNarrowed}<button type="button" class="link" onclick={clear}>Clear filters</button>{/if}
   </p>
   {#if stats.length > 0}<YourCharacter {stats} />{/if}
 
-  {#if purposes.length === 0}{@render list(sure)}{/if}
+  {#if purposes.length === 0}{@render list(found)}{/if}
   {#each groups as { id, title, own } (id)}
     {@const first = isNarrowed || own.length <= FIRST + 1 ? own.length : FIRST}
     <Part {id} {title}>
@@ -182,13 +179,6 @@
       {/if}
     </Part>
   {/each}
-  {#if unsure.length > 0}
-    <div class="unsure">
-      <More count={unsure.length} title="{unsure.length} unconfirmed" isUnconfirmed>
-        {@render list(unsure)}
-      </More>
-    </div>
-  {/if}
   <p class="below">
     If your skill is too low for an item, its enchantments only have {below}% of their strength.
   </p>
@@ -206,8 +196,5 @@
   .below {
     max-width: var(--reading);
     margin-top: var(--space-3);
-  }
-  .unsure {
-    margin-top: var(--space-4);
   }
 </style>

@@ -11,7 +11,7 @@ import { isDemo } from "#lib/build.ts";
 import { guidePath } from "#lib/site.ts";
 import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
 import { aboutIslands, cavern, endings, islands, order, type PlaceText } from "../guide/places.ts"; // prettier-ignore
-import { castUrl, faceOf, isCutout, isSure, lookOf } from "./cast.server.ts";
+import { castUrl, faceOf, isCutout, lookOf } from "./cast.server.ts";
 import type { CardItem } from "./cards.ts";
 import { doingOf, hoursAt, seenDoing } from "./days.server.ts";
 import {
@@ -22,6 +22,7 @@ import {
   people,
   placeDocuments,
   questUrl,
+  obtainable,
 } from "./documents.server.ts";
 import type { Fact } from "./facts.ts";
 import { linked, type Piece } from "./links.ts";
@@ -58,7 +59,7 @@ export const written = (text: string, own?: string): Piece[] =>
   linked(text, [
     ...namesHere.filter(({ href }) => href !== own),
     ...questNames(),
-    ...[...items.values()].filter(({ name }) => text.includes(name)).map(({ name, address }) => ({ name, href: `/items/${address}` })), // prettier-ignore
+    ...obtainable.items.filter(({ name }) => text.includes(name)).map(({ name, address }) => ({ name, href: `/items/${address}` })), // prettier-ignore
   ]);
 const isAloft = (where: string | null) => isFloating(where ?? "");
 
@@ -79,7 +80,7 @@ export function beastsIn(
   place: PlaceDocument,
   isHere = (where: string | null) => !isAloft(where),
 ): Beast[] {
-  const rows = place.creatures.filter((row) => isHere(row.where) && row.page && isSure(row) && !/^Tamed? /.test(row.name)); // prettier-ignore
+  const rows = place.creatures.filter((row) => isHere(row.where) && row.page && !/^Tamed? /.test(row.name)); // prettier-ignore
   return [...Map.groupBy(rows, ({ page }) => page!.address)]
     .map(([address, same]) => {
       const [from, to] = [Math.min(...same.map(({ level }) => level.from)), Math.max(...same.map(({ level }) => level.to))]; // prettier-ignore
@@ -108,7 +109,7 @@ const levelsAmong = (enemies: readonly { from: number; to: number }[]) =>
 /** The levels of everyone who fights there: creatures, and people who attack on sight. */
 function enemiesIn(place: PlaceDocument, isHere?: (where: string | null) => boolean) {
   const beasts = beastsIn(place, isHere).filter(({ isHarmless }) => !isHarmless);
-  const foes = place.people.filter((row) => (isHere?.(row.where) ?? !isAloft(row.where)) && isSure(row) && people.get(row.page?.address ?? "")?.fight); // prettier-ignore
+  const foes = place.people.filter((row) => (isHere?.(row.where) ?? !isAloft(row.where)) && people.get(row.page?.address ?? "")?.fight); // prettier-ignore
   return [...beasts, ...foes.map(({ level }) => level)];
 }
 /** How dangerous a place is, such as `Level 3 to 9`. Null where nobody fights, and for a settlement, where nobody goes to fight. */
@@ -283,7 +284,7 @@ export interface DayPart {
 function bySpot(address: string): RowSpot[] {
   const person = people.get(address);
   const part = person?.day?.parts.find(({ from, to }) => from <= 9 && to > 9);
-  const spots = part?.spot ? [part.spot] : (person?.places.filter(isSure).flatMap((home) => home.spots) ?? []); // prettier-ignore
+  const spots = part?.spot ? [part.spot] : (person?.places.flatMap((home) => home.spots) ?? []); // prettier-ignore
   return spots.map((spot) => ({ ...spot, who: address }));
 }
 /** Such as `Kneels in front of his house`: by day, or all day long. */
@@ -294,7 +295,6 @@ export function startsIn(place: PlaceDocument): PlaceRow[] {
   const said = textAbout(place.address)?.quests ?? {};
   const rank = Object.keys(said);
   return place.quests
-    .filter(isSure)
     .toSorted((a, b) => rank.indexOf(a.quest) - rank.indexOf(b.quest))
     .map(({ quest, from, page }): PlaceRow => {
       const href = questUrl(quest);
@@ -317,7 +317,7 @@ interface Offer extends PlaceRow {
   who: string | null;
 }
 function offersIn(place: PlaceDocument): Offer[] {
-  const shops = place.shops.filter(isSure).map(({ merchant, page, sells, conditions }): Offer => {
+  const shops = place.shops.map(({ merchant, page, sells, conditions }): Offer => {
     const own = page && personOf(page.address);
     const hours = page && hoursAt(page.address);
     const pays = own?.person.buys;
@@ -340,7 +340,7 @@ function offersIn(place: PlaceDocument): Offer[] {
       spots: page && hours ? bySpot(page.address) : place.shops.find((shop) => shop.merchant === merchant)!.spots.map((spot) => ({ ...spot })), // prettier-ignore
     };
   });
-  const services = place.people.filter(isSure).flatMap(({ page }): Offer[] => {
+  const services = place.people.flatMap(({ page }): Offer[] => {
     if (!page) return [];
     const { person, href, look } = personOf(page.address);
     return servicesOf(person).map(({ title, price, terms }, at) => {

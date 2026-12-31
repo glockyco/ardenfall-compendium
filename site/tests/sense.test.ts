@@ -60,10 +60,10 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
     rows("Chest a<p>Back after 1 day.</p>", "Chest b<p>Back after 1 day.</p>", "Chest c"),
   ],
   [
-    "knows no source and names one",
+    "can't be had and names a source",
     "spells/light.html",
-    `<p>Unconfirmed. No known source.</p>${rows("Bo <b>62</b> Diyuul")}`,
-    `<p>Unconfirmed. No known source.</p>${rows("Light costs 5 mana")}`,
+    `<p>You can't get this in version 1.</p>${rows("Bo <b>62</b> Diyuul")}`,
+    `<p>You can't get this in version 1.</p>${rows("Light costs 5 mana")}`,
   ],
   [
     "breaks a sentence",

@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/places/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import Doubt from "./Doubt.svelte";
   import { game, titled } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
   import { useDone } from "./done.svelte.ts";
@@ -66,7 +65,7 @@
 </Scene>
 
 {#snippet above()}
-  <Opening pieces={data.opening} unconfirmed={data.unconfirmed} />
+  <Opening pieces={data.opening} />
 {/snippet}
 {#snippet regionMap()}
   <PlaceMap
@@ -103,10 +102,7 @@
   {/if}
   {#if beasts.length > 0}
     <Part id="creatures" title="Creatures">
-      {#each Map.groupBy(beasts, ({ unconfirmed }) => unconfirmed ?? "") as [reason, some] (reason)}
-        {#if reason}<p class="doubt"><Doubt text={reason} /></p>{/if}
-        <Cards items={some} isSlim />
-      {/each}
+      <Cards items={beasts} isSlim />
     </Part>
   {/if}
   {#if data.rest.length > 0}
@@ -116,7 +112,7 @@
 
 <Page
   {parts}
-  above={data.opening.length > 0 || data.unconfirmed ? above : undefined}
+  above={data.opening.length > 0 ? above : undefined}
   map={regionMap}
   label="Map of {data.name}"
   isMapKept
@@ -136,8 +132,5 @@
   .count {
     color: var(--ink-soft);
     font: var(--font-small);
-  }
-  .doubt {
-    margin-top: var(--space-3);
   }
 </style>

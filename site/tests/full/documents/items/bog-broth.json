@@ -143,9 +143,7 @@
           "page": null
         }
       ],
-      "dealers": [],
-      "withoutSource": "No known source.",
-      "unconfirmed": "We know no way to get it."
+      "dealers": []
     }
   ],
   "uses": {
@@ -153,5 +151,7 @@
     "opens": [],
     "quests": []
   },
-  "unconfirmed": "We know no way to get it."
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
 }

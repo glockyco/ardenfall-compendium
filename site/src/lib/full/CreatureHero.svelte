@@ -2,12 +2,10 @@
   import type { Fact } from "./facts.ts";
   import Facts from "./Facts.svelte";
   import type { Photo } from "./photos.ts";
-  import Opening from "./Opening.svelte";
   import Title from "./Title.svelte";
 
   interface Props {
     name: string;
-    unconfirmed: string | null;
     /** The whole creature in front of nothing. */
     figure: Photo;
     /** Where it lives, across the whole width. Without one, only the sun stands behind the figure. */
@@ -15,7 +13,7 @@
     /** What stands on its left and on its right. */
     glance: readonly [left: readonly Fact[], right: readonly Fact[]];
   }
-  const { name, unconfirmed, figure, scene, glance }: Props = $props();
+  const { name, figure, scene, glance }: Props = $props();
 </script>
 
 <header>
@@ -24,7 +22,6 @@
   </div>
   <div class="title">
     <Title {name} />
-    <Opening {unconfirmed} />
   </div>
   <div class="figure sun">
     <img

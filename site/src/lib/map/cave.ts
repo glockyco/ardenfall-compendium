@@ -13,8 +13,6 @@ interface Part {
 }
 interface Sheet {
   parts: Part[];
-  unsure: Part[];
-  stripes: Spot[][];
   feet: Part[];
   rims: Spot[][];
   hidden: Spot[][];
@@ -50,7 +48,7 @@ export async function loadCave(url: string, { west, south }: Area, ring: Colour)
     ]);
   const partsOf = (polygons: readonly Polygon[], colour: Colour): Part[] =>
     polygons.map((polygon) => ({ rings: polygon.map(pathOf), colour }));
-  const sheets = layers.map(({ ground, steps, feet, unsure, stripes, rims, hidden }): Sheet => {
+  const sheets = layers.map(({ ground, steps, feet, rims, hidden }): Sheet => {
     const colourAt = (y: number): Colour => {
       const share = Math.max(0, Math.min(1, (y - low) / (high - low || 1)));
       const [red, green, blue] = LOW.map((from, at) => from + (HIGH[at]! - from) * share);
@@ -66,8 +64,6 @@ export async function loadCave(url: string, { west, south }: Area, ring: Colour)
         ...partsOf(ground, colourAt(height(Math.floor((steps.length - 1) / 2)))),
         ...steps.flatMap(({ polygons }, at) => partsOf(polygons, colourAt(height(at)))),
       ],
-      unsure: partsOf(unsure, [24, 7, 10, 115]),
-      stripes: stripes.map(pathOf),
       feet: partsOf(feet, [42, 16, 20, 140]),
       rims: rims.map(pathOf),
       hidden: hidden.map(pathOf).flatMap(dashesOf),
@@ -102,8 +98,6 @@ export async function loadCave(url: string, { west, south }: Area, ring: Colour)
           : [
               lines(`${id} shade`, sheet.rims, SHADE, 1.4, 4),
               areas(`${id} ground`, sheet.parts),
-              areas(`${id} unsure`, sheet.unsure),
-              lines(`${id} stripes`, sheet.stripes, [24, 7, 10, 130], 0.5),
               areas(`${id} feet`, sheet.feet),
               lines(`${id} rims`, sheet.rims, RIM, 0.16, 1.25),
             ],

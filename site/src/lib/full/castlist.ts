@@ -17,8 +17,6 @@ export interface Card {
   where?: Piece[];
   /** The place in which several of the list are, so that it stands once above them. */
   home?: Named;
-  /** Why nobody knows whether a player gets there. */
-  unconfirmed?: string;
   /** Each choice above the list that keeps it, with the line that it shows then, or null for its own. */
   kinds?: Record<string, string | null>;
   /** The addresses of the places where they are and of the regions around those. */

@@ -24,15 +24,7 @@ import {
   type Row,
   type Sale,
 } from "./listing.ts";
-import {
-  confirmed,
-  leftOut,
-  range,
-  rankOf,
-  type Source,
-  ways,
-  waysOf as waysTo,
-} from "./sources.ts";
+import { leftOut, range, rankOf, type Source, ways, waysOf as waysTo } from "./sources.ts";
 import { placeNamed, questNamed, wayBy } from "./named.server.ts";
 import { isSameForAll } from "./needs.ts";
 import { offerOf } from "./selling.server.ts";
@@ -106,9 +98,7 @@ const buys: ColumnOf = {
   label: "Buying price",
   isPartial: true,
   cell: ({ version }) => ({
-    asked: confirmed(version.sources).some(({ kind }) => kind === "shop")
-      ? version.facts.value
-      : null,
+    asked: version.sources.some(({ kind }) => kind === "shop") ? version.facts.value : null,
   }),
 };
 /** What it brings for the room that it takes. */
@@ -302,7 +292,7 @@ const effectsOf = ({ facts }: Version): Row["effects"] =>
 
 /** Such as `Lesser` and `Supreme`, because a guide asks for one of them by name. Nothing where the others have names of their own. */
 function gradesOf(others: readonly Version[]): string[] {
-  const known = others.filter(({ sources }) => confirmed(sources).length > 0);
+  const known = others.filter(({ sources }) => sources.length > 0);
   const isStrength = ({ label, name }: Version) => label !== null && label !== name && name.includes(label); // prettier-ignore
   return known.every(isStrength) ? known.map(({ label }) => label!) : [];
 }
@@ -329,7 +319,7 @@ function rowOf(entry: Entry, plan: Plan): Row {
   const { item, version } = entry;
   const many = item.versions.length > 1;
   const name = many ? version.name : item.name;
-  const sources = confirmed(version.sources);
+  const sources = version.sources;
   const href = rowUrl(item, version);
   const others = plan.byVersion ? [] : item.versions.filter((each) => each !== version);
   return {
@@ -355,11 +345,10 @@ function rowOf(entry: Entry, plan: Plan): Row {
         ]),
     ),
     tag: version.facts.illegal ? "Illegal" : null,
-    unconfirmed: sources.length > 0 ? null : (version.unconfirmed ?? version.withoutSource),
     picks: {
       type: [item.type],
       // Every way to get it, in the words of the filter.
-      from: waysTo(sources.length > 0 ? sources : version.sources).map(({ title }) => title),
+      from: waysTo(sources).map(({ title }) => title),
       ...Object.fromEntries((plan.filters ?? []).map(({ id, of }) => [id, of(entry)])),
     },
     words: version.facts.enchantments.join(" "),

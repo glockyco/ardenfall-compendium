@@ -10,8 +10,7 @@
         "y": 20,
         "z": -1080
       },
-      "address": "zorbleton",
-      "unconfirmed": null
+      "address": "zorbleton"
     },
     {
       "name": "Quaggy End",
@@ -23,8 +22,7 @@
         "y": 20,
         "z": -400
       },
-      "address": "quaggy-end",
-      "unconfirmed": null
+      "address": "quaggy-end"
     },
     {
       "name": "Invented Fens",
@@ -36,8 +34,7 @@
         "y": 20,
         "z": -700
       },
-      "address": "invented-fens",
-      "unconfirmed": null
+      "address": "invented-fens"
     },
     {
       "name": "Sunken Gribble",
@@ -49,16 +46,14 @@
         "y": 20,
         "z": -260
       },
-      "address": "sunken-gribble",
-      "unconfirmed": "You may need to jump, climb, swim or drop down to get there."
+      "address": "sunken-gribble"
     }
   ],
   "interiors": [
     {
       "name": "Snorf Burrow",
       "entrances": [],
-      "address": "snorf-burrow",
-      "unconfirmed": null
+      "address": "snorf-burrow"
     },
     {
       "name": "Zorbleton Cellar",
@@ -84,8 +79,7 @@
           "address": "invented-fens"
         }
       ],
-      "address": "zorbleton-cellar",
-      "unconfirmed": null
+      "address": "zorbleton-cellar"
     }
   ]
 }

@@ -4,7 +4,7 @@ import type { Facts } from "../../../../pipeline/src/publish/document.ts";
 import { links, type Numbers, type TopicId, topicsOf } from "../guide/mechanics.ts";
 import { shotWith } from "./shots.ts";
 import { lookOf } from "./cast.server.ts";
-import { creatures, itemAt, items, states } from "./documents.server.ts";
+import { creatures, itemAt, states, obtainable } from "./documents.server.ts";
 import { shownEffects } from "./effects.server.ts";
 import { linked } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
@@ -213,7 +213,7 @@ function drawings() {
       speed: { ...wayTo("potion-of-speed"), seconds: sure(factsOf("potion-of-speed").applies[0]?.seconds, "how long Speed lasts") }, // prettier-ignore
     },
     locks: {
-      levels: ["Very Easy", "Easy"].filter((name) => [...items.values()].some(({ versions }) => versions.some(({ sources }) => sources.some(({ conditions }) => levelsOf(conditions).includes(name))))), // prettier-ignore
+      levels: ["Very Easy", "Easy"].filter((name) => obtainable.items.some(({ versions }) => versions.some(({ sources }) => sources.some(({ conditions }) => levelsOf(conditions).includes(name))))), // prettier-ignore
       icon: iconUrl(sure(itemAt("lockpick").icon, "how a lockpick looks")),
     },
     bounty: {

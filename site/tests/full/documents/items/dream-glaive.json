@@ -60,9 +60,7 @@
         "spells": []
       },
       "sources": [],
-      "dealers": [],
-      "withoutSource": "No known source.",
-      "unconfirmed": "We know no way to get it."
+      "dealers": []
     }
   ],
   "uses": {
@@ -70,5 +68,7 @@
     "opens": [],
     "quests": []
   },
-  "unconfirmed": "We know no way to get it."
+  "obtainable": false,
+  "whyNot": "Merla Thistlewick fights with it, but you can't take it from her body.",
+  "onlyInFiles": 0
 }

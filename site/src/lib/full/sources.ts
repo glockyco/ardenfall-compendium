@@ -17,7 +17,7 @@ import { needWords } from "../../../../pipeline/src/publish/need-words.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { theOwn } from "../../../../pipeline/src/publish/roles.ts";
 import { withArticle } from "../../../../pipeline/src/publish/text.ts";
-import { and, atPlace, capitalized, isPlain, lower, one, several, span } from "./words.ts";
+import { and, atPlace, capitalized, isPlain, lower, NO_WAY, one, several, span } from "./words.ts";
 
 export type { Source, Version } from "../../../../pipeline/src/publish/document.ts";
 
@@ -36,12 +36,6 @@ export const markOf: Record<Source["kind"], string> = {
   recipe: "finds",
   start: "finds",
 };
-
-/** Whether we don't know that a player gets to it. Such a source stands apart from the others. */
-export const isUnconfirmed = ({ conditions }: Pick<Source, "conditions">) =>
-  conditions.some(({ kind }) => kind === "unconfirmed");
-export const confirmed = (sources: readonly Source[]) =>
-  sources.filter((source) => !isUnconfirmed(source));
 
 /** How hard the locks of the thing itself are that a lockpick opens. A door on the way has its own row. */
 export const levelsOf = (conditions: readonly Condition[]): string[] =>
@@ -84,7 +78,7 @@ export const isCostly = (source: Pick<Source, "conditions" | "kind">) =>
   isCrime(source) || source.kind === "person";
 /** How many of an item a player may take in a place for certain: what lies around, in containers and on bodies. */
 export const surelyIn = (sources: readonly Source[], address: string): number =>
-  confirmed(sources)
+  sources
     .filter(
       (source) =>
         /^(?:lying|container|body)$/.test(source.kind) &&
@@ -355,10 +349,10 @@ export function leftOut(
   others: readonly Pick<Version, "sources">[] = [],
   { called = "version", names = [] }: { called?: string; names?: readonly string[] } = {},
 ): string | null {
-  const found = others.filter(({ sources }) => confirmed(sources).length > 0).length;
+  const found = others.filter(({ sources }) => sources.length > 0).length;
   const more = (count: number, word: string) =>
     count > 0 ? [`${count} more ${word}${count === 1 ? "" : "s"}`] : [];
-  const ways = new Set(confirmed(version.sources).map(goalOf)).size;
+  const ways = new Set(version.sources.map(goalOf)).size;
   const besides =
     names.length > 0
       ? [names.length === 1 ? `Also a ${names[0]} ${called}` : `Also ${and(names)} ${called}s`]
@@ -382,7 +376,7 @@ export function easiestVersion({
   easiest: way,
   versions,
 }: ItemDocument): Version | undefined {
-  const proven = versions.filter(({ sources }) => confirmed(sources).length > 0);
+  const proven = versions.filter(({ sources }) => sources.length > 0);
   const isIt = ({ name: own, sources: [first] }: Version) =>
     own === (way?.version ?? name) &&
     first?.kind === way?.kind &&
@@ -401,7 +395,7 @@ export function easiest(
   isInside = false,
 ): string {
   const [source] = sources;
-  if (!source) return "No known source";
+  if (!source) return NO_WAY;
   const way = source.recipe
     ? `${source.recipe.craft} recipe`
     : wayOf(source, sources, isInside ? lower : (verb) => verb);
@@ -509,5 +503,5 @@ export const easiestLabel = (item: ItemDocument, version: Version): string | nul
 export function easiestOf(item: ItemDocument, isInside = false): string | null {
   const version = easiestVersion(item);
   if (!version) return null;
-  return easiest(confirmed(version.sources), easiestLabel(item, version), isInside);
+  return easiest(version.sources, easiestLabel(item, version), isInside);
 }

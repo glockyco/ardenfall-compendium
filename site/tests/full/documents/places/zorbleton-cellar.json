@@ -322,17 +322,7 @@
           "z": 19
         }
       ],
-      "conditions": [
-        {
-          "kind": "unconfirmed",
-          "text": "About 12 m above the ground.",
-          "short": "12 m up",
-          "items": [],
-          "factions": [],
-          "quests": [],
-          "people": []
-        }
-      ]
+      "conditions": []
     }
   ],
   "quests": [],
@@ -476,17 +466,7 @@
           "z": 5
         }
       ],
-      "conditions": [
-        {
-          "kind": "unconfirmed",
-          "text": "You may not be able to get here.",
-          "short": "Unconfirmed",
-          "items": [],
-          "factions": [],
-          "quests": [],
-          "people": []
-        }
-      ],
+      "conditions": [],
       "more": 0,
       "reasons": [
         {
@@ -537,17 +517,7 @@
           "z": 6
         }
       ],
-      "conditions": [
-        {
-          "kind": "unconfirmed",
-          "text": "You may not be able to get here.",
-          "short": "Unconfirmed",
-          "items": [],
-          "factions": [],
-          "quests": [],
-          "people": []
-        }
-      ],
+      "conditions": [],
       "more": 0,
       "reasons": []
     }
@@ -571,17 +541,7 @@
           "z": 20
         }
       ],
-      "conditions": [
-        {
-          "kind": "unconfirmed",
-          "text": "You may not be able to get here.",
-          "short": "Unconfirmed",
-          "items": [],
-          "factions": [],
-          "quests": [],
-          "people": []
-        }
-      ]
+      "conditions": []
     },
     {
       "name": "Pickle Barrel",
@@ -599,7 +559,6 @@
     }
   ],
   "nothing": null,
-  "unconfirmed": null,
   "address": "zorbleton-cellar",
   "name": "Zorbleton Cellar",
   "opening": "The entrance is in Zorbleton. It is locked and opens with Gloamgate Key or a lockpick (Easy)."

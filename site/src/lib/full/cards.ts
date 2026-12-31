@@ -24,8 +24,6 @@ export interface CardItem {
   emblem?: string;
   /** The kind of its mark on the map. It gives the sun behind the figure its colour. */
   kind: string;
-  /** Why we don't know whether a player gets to it. */
-  unconfirmed?: string;
   /** Where the map beside the cards shows it. */
   spots?: readonly unknown[];
 }

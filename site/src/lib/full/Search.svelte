@@ -2,7 +2,7 @@
   import { onMount } from "svelte";
   import Icon from "./Icon.svelte";
   import KindIcon from "./KindIcon.svelte";
-  import { FEW, grouped, searcher, type Result, type SearchIndex } from "./search.ts";
+  import { FEW, grouped, lineOf, searcher, type Result, type SearchIndex } from "./search.ts";
   import MenuRound from "../components/MenuRound.svelte";
   import MenuTiles from "../components/MenuTiles.svelte";
   import type { MenuEntry, MenuParts } from "../menu.ts";
@@ -138,7 +138,7 @@
 </script>
 
 {#snippet option(result: Result, index: number)}
-  {@const { url, name, kind, icon, place } = result}
+  {@const { url, name, icon } = result}
   <li role="presentation">
     <!-- The field keeps the focus. -->
     <svelte:element
@@ -157,7 +157,7 @@
         {#if icon}<Icon look={icon} size={32} />{:else}<KindIcon id={markOf(result)} />{/if}
       </span>
       <span>
-        <strong>{name}</strong><small>{[kind, place].filter(Boolean).join(", ")}</small>
+        <strong>{name}</strong><small>{lineOf(result)}</small>
       </span>
     </svelte:element>
   </li>

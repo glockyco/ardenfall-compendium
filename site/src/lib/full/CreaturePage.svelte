@@ -19,7 +19,7 @@
 
   const { data }: { data: PageData } = $props();
   const MOST = 5;
-  const first = $derived(data.homes.filter(({ unconfirmed }) => !unconfirmed));
+  const first = $derived(data.homes);
   /**
    * The place whose numbers the page shows: the one that the reader chose, or else the first that needs no
    * special way, with the weakest.
@@ -80,18 +80,12 @@
   {#if data.figure}
     <CreatureHero
       name={data.name}
-      unconfirmed={data.unconfirmed}
       figure={data.figure}
       scene={data.scene}
       glance={glanceAt(chosen)}
     />
   {:else}
-    <Banner
-      name={data.name}
-      unconfirmed={data.unconfirmed}
-      scene={data.photos.scene}
-      glance={glanceAt(chosen).flat()}
-    />
+    <Banner name={data.name} scene={data.photos.scene} glance={glanceAt(chosen).flat()} />
   {/if}
 {/snippet}
 
@@ -104,7 +98,7 @@
 {/snippet}
 {#snippet places()}
   <Part id="homes" title="Places">
-    <Homes homes={data.homes} most={MOST} said={data.unconfirmed} />
+    <Homes homes={data.homes} most={MOST} />
   </Part>
 {/snippet}
 
@@ -137,13 +131,7 @@
   {#if data.callers.length > 0}
     <Part id="callers" title="Summoned by">
       <Rows>
-        {#each data.callers as { name, href, unconfirmed } (href)}
-          <ListRow
-            {name}
-            {href}
-            lines={unconfirmed ? [[{ text: `Unconfirmed. ${unconfirmed}` }]] : []}
-          />
-        {/each}
+        {#each data.callers as { name, href } (href)}<ListRow {name} {href} />{/each}
       </Rows>
     </Part>
   {/if}

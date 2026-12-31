@@ -7,7 +7,7 @@
   import { kinds, marksOf, slug, type Inside, type Mark } from "./marks.ts";
   import { spotName } from "./words.ts";
   import { markWords } from "./searchlists.ts";
-  import { FEW, searcher, type Entry, type SearchIndex } from "./search.ts";
+  import { FEW, searcher, type Entry, type SearchIndex, UNOBTAINABLE } from "./search.ts";
 
   interface Props {
     /** All marks of the world, once they are there. */
@@ -57,7 +57,7 @@
     if (!index) return undefined;
     const types = [...index.kinds, ...kinds.map(({ one }) => one), REGION];
     // A list of items has no marks of its own.
-    const items = index.entries.filter(([url]) => /^\/items\/[^/]+$/.test(url ?? "") && url !== enchantmentsPath); // prettier-ignore
+    const items = index.entries.filter((entry) => /^\/items\/[^/]+$/.test(entry[0] ?? "") && entry[0] !== enchantmentsPath && entry[8] !== UNOBTAINABLE); // prettier-ignore
     const pages = new Map(index.entries.map((entry) => [entry[0], entry]));
     /** The search of the item shows these, with every other way to get it. */
     const isItem = ({ row }: Mark) => /^(?:finds|plants)$/.test(row.kind) && pages.has(row.href ?? null); // prettier-ignore

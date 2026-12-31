@@ -131,9 +131,7 @@
           "page": null
         }
       ],
-      "dealers": [],
-      "withoutSource": null,
-      "unconfirmed": null
+      "dealers": []
     }
   ],
   "uses": {
@@ -141,5 +139,7 @@
     "opens": [],
     "quests": []
   },
-  "unconfirmed": null
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
 }

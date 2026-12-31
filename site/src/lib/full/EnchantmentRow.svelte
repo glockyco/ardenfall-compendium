@@ -2,7 +2,7 @@
   import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
   import { lackOf, shareFor, statAt } from "./character/learned.svelte.ts";
   import { shortText, whenText } from "./effecttext.ts";
-  import { doneOn, type Enchanted, type Enchantment, textsOn } from "./enchantments.ts";
+  import { doneOn, type Enchanted, type Enchantment } from "./enchantments.ts";
   import type { Piece } from "./links.ts";
   import ListRow from "./ListRow.svelte";
   import More from "./More.svelte";
@@ -19,7 +19,12 @@
   const doneBy = ({ texts }: Enchanted, by = shareFor) =>
     sentencesOf(texts.map((text) => textAt(text, by)).join(" "));
   /** What it does on all of them, from the weakest to the strongest. */
-  const does = $derived(doneOn(textsOn(things), shareFor));
+  const does = $derived(
+    doneOn(
+      things.map(({ texts }) => texts),
+      shareFor,
+    ),
+  );
   /** The numbers stand out, because they are what a reader compares. */
   const parts = $derived(does.split(/([+-]?\d+(?:\.\d+)?%?(?: to \d+(?:\.\d+)?%?)?(?: s\b)?)/));
   /** What stands above all of the things already, because it is the same on each. */
@@ -65,7 +70,7 @@
             name={thing.name}
             href={thing.href}
             look={thing.look ?? ""}
-            lines={[...strengthOf(thing), thing.way ?? [{ text: "Unconfirmed." }]]}
+            lines={[...strengthOf(thing), thing.way]}
           />
         {/each}
       </Rows>

@@ -22,11 +22,10 @@
   const isTold = ({ line }: Card) => isWhole || line !== undefined;
   /** Such as `Ann in Westford, Ben north of Eastford`. */
   const others = (some: readonly Card[]): Piece[] =>
-    some.flatMap(({ name, href, where = [], home, unconfirmed }, at) => [
+    some.flatMap(({ name, href, where = [], home }, at) => [
       { text: at === 0 ? "" : ", " },
       { text: name, href },
       ...(home ? [] : where.flatMap(({ text, href: to }) => to ? [{ text: ` ${splitPlace(text)[0]}` }, { text: spotName(text), href: to }] : [{ text: /\d/.test(text) ? ` (${text})` : text }])), // prettier-ignore
-      ...(unconfirmed ? [{ text: " (unconfirmed)" }] : []),
     ]);
 </script>
 
@@ -41,16 +40,14 @@
 {/snippet}
 {#snippet rows(some: readonly Card[])}
   <Rows>
-    {#each some as { name, href, picture, isCutout, line, where, home, unconfirmed } (href)}
+    {#each some as { name, href, picture, isCutout, line, where, home } (href)}
       {@const look = figureOf("person", isCutout ? picture : undefined)}
       <ListRow
         {name}
         {href}
         {look}
         lines={[
-          ...(line || unconfirmed
-            ? [[{ text: [line, unconfirmed && "Unconfirmed"].filter(Boolean).join(". ") }]]
-            : []),
+          ...(line ? [[{ text: line }]] : []),
           ...(where && !home ? [where.map((piece, at) => (at > 0 && piece.href ? { ...piece, text: spotName(piece.text) } : piece))] : []), // prettier-ignore
         ]}
         mark={look ? undefined : mark}

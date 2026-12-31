@@ -1,6 +1,6 @@
 // What stands on the world map and on those of the interiors. The kinds come in the order of their importance, and a more important mark
 // lies on top of the others.
-import type { Drawing } from "../../../../pipeline/src/map/interiors.ts";
+import type { Area } from "#lib/map/area.ts";
 import type { Look } from "./photos.ts";
 import type { Hour } from "./rows.ts";
 
@@ -200,8 +200,6 @@ export interface MarkRow {
   holdsAt?: number[];
   /** What a player has to do for it that the law forbids, such as `Kill Zoa, 1,000 bounty`. */
   crime?: string;
-  /** Why we don't know whether a player gets there. */
-  unconfirmed?: string;
   /** In a few words who or what gives the item that the reader looks for, such as `Crate 30%`. */
   brief?: string;
   /** How often it does, from 0 to 1. */
@@ -210,16 +208,11 @@ export interface MarkRow {
   isSteady?: true;
   spots: [x: number, y: number][];
   /** What has to be gone to show each spot. Without it, all of them always show. */
-  ranges?: (Ranges | null)[];
+  ranges?: (Range | null)[];
   leads?: Lead;
 }
-/** What an interior shows: the ground that a player gets to for certain, or all of it. */
-export type Ground = "sure" | "all";
-/**
- * How many of the highest layers have to be gone at least and at most to show a spot. A ground isn't here when it
- * always shows it.
- */
-export type Ranges = { [G in Ground]?: readonly [least: number, most: number] };
+/** How many of the highest layers of an interior have to be gone at least and at most to show a spot. */
+export type Range = readonly [least: number, most: number];
 /** Where a mark leads: into an interior, out to the world, or to another spot on the same map. */
 export type Lead =
   /** The spot is that of the other end in there, where only one is meant. */
@@ -232,8 +225,10 @@ export interface Inside {
   name: string;
   /** Where its first entrance lies. */
   where: string;
-  unconfirmed?: string;
-  drawings: { [G in Ground]: Omit<Drawing, "spots"> | null };
+  /** The rectangle around its ground. */
+  area: Area;
+  /** The floors that a reader can choose, each as the number of layers that it takes away. */
+  floors: readonly number[];
   rows: MarkRow[];
 }
 /** Where to get an item or where the steps of a quest are, on the world map and in each interior by its address. */
@@ -256,7 +251,7 @@ export interface Mark {
   row: MarkRow;
   x: number;
   y: number;
-  ranges?: Ranges;
+  range?: Range;
   holds?: Holds;
 }
 
@@ -275,14 +270,14 @@ export function marksOf(rows: readonly MarkRow[]): Mark[] {
       const name = `${row.kind}/${row.id ?? slug(row.name)}`;
       const number = (used.get(name) ?? 0) + 1;
       used.set(name, number);
-      const ranges = row.ranges?.[at];
+      const range = row.ranges?.[at];
       const holds = row.holds?.[row.holdsAt?.[at] ?? 0];
       return {
         id: number === 1 ? name : `${name}/${number}`,
         row,
         x,
         y,
-        ...(ranges ? { ranges } : {}),
+        ...(range ? { range } : {}),
         ...(holds ? { holds } : {}),
       };
     }),
@@ -292,4 +287,4 @@ export function marksOf(rows: readonly MarkRow[]): Mark[] {
 export const placeOf = ({ row }: Mark) => row.where || row.name;
 /** What the marks in one row of a list share: the place, or the thing itself. */
 export const sharedBy = (mark: Mark, isByPlace: boolean): string | MarkRow =>
-  isByPlace ? `${placeOf(mark)}|${mark.row.unconfirmed ?? ""}` : mark.row;
+  isByPlace ? placeOf(mark) : mark.row;

@@ -49,13 +49,14 @@
   onPick={isReady ? onPick : undefined}
 >
   {#snippet below({ id })}
-    {@const { texts, way, sources, withoutSource, page } = all.get(id)!}
+    {@const { texts, way, sources, page } = all.get(id)!}
     {#each texts as text, at (at)}{@render said(text)}{/each}
-    <p class="way" class:other={id === now}><Pieces pieces={way} isRow /></p>
+    {#if way.length > 0}
+      <p class="way" class:other={id === now}><Pieces pieces={way} isRow /></p>
+    {/if}
     <div class="ways" class:other={id !== now}>
       {#if page}<p><a href={page}>{all.get(id)!.name}</a></p>{/if}
       <SourceList {sources} />
-      {#if withoutSource}<p>{withoutSource}</p>{/if}
     </div>
   {/snippet}
 </Table>

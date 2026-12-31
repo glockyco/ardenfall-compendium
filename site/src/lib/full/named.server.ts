@@ -1,3 +1,4 @@
+import { gameVersion } from "#lib/build.ts";
 import type {
   Condition,
   ItemDocument,
@@ -5,19 +6,11 @@ import type {
   Version,
 } from "../../../../pipeline/src/publish/document.ts";
 import { castUrl } from "./cast.server.ts";
-import { creatures, items, people, placeDocuments, questUrl } from "./documents.server.ts";
+import { creatures, people, placeDocuments, questUrl, obtainable } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { behind, linked, type Named, type Piece } from "./links.ts";
 import { lockNamed } from "./statlinks.ts";
-import {
-  confirmed,
-  easiest,
-  easiestLabel,
-  easiestVersion,
-  secretIn,
-  type Source,
-  told,
-} from "./sources.ts";
+import { easiest, easiestLabel, easiestVersion, secretIn, type Source, told } from "./sources.ts";
 import { linksOf } from "./ways.server.ts";
 import { capitalized, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
@@ -46,7 +39,7 @@ export const placeNamed = ({ name, address }: Pick<PlaceLink, "name" | "address"
 export const onlyPlaces: readonly Named[] = [...Map.groupBy(placeDocuments.values(), ({ name }) => name).values()].flatMap((same) => (same.length === 1 ? [{ name: same[0]!.name, href: placePath(same[0]!) }] : [])); // prettier-ignore
 
 /** Stands once where the damage of bows stands beside that of other weapons. */
-const shot = [...items.values()].flatMap(({ versions }) => versions.flatMap(({ facts }) => facts.shot ?? []))[0]; // prettier-ignore
+const shot = obtainable.items.flatMap(({ versions }) => versions.flatMap(({ facts }) => facts.shot ?? []))[0]; // prettier-ignore
 export const bowNote: Piece[] | null = shot ? [{ text: "Bow damage includes a " }, { text: shot.arrow.name, href: `/items/${shot.arrow.address}` }, { text: "." }] : null; // prettier-ignore
 
 /** The quests, people, factions and locks that the text of a condition names. */
@@ -69,7 +62,7 @@ export const conditionText = (condition: Condition, text = told(condition)): Pie
   ...secretsOf(condition),
 ];
 
-/** The first of some confirmed sources in a few words, as `easiest` says it, with links to who has it and where. */
+/** The first of some sources in a few words, as `easiest` says it, with links to who has it and where. */
 export function wayBy(sources: readonly Source[], version: string | null = null): Piece[] {
   const text = easiest(sources, version);
   const [source] = sources;
@@ -82,15 +75,23 @@ export function wayBy(sources: readonly Source[], version: string | null = null)
     ),
   ]);
 }
-/** The way to a version. */
-export function wayTo({ sources: all }: Pick<Version, "sources">): Piece[] {
-  const sources = confirmed(all);
-  return sources.length === 0 && all.length > 0 ? [{ text: "Unconfirmed" }] : wayBy(sources);
-}
-/** The easiest way to an item, as `easiestOf` says it. Null without a proven source. */
+/** The way to a version. Empty for one that nobody can get, because its page says that first. */
+export const wayTo = ({ sources }: Pick<Version, "sources">): Piece[] =>
+  sources.length === 0 ? [] : wayBy(sources);
+/** The first thing on the page of something that only the files of the game have. `why` is a sentence that helps. */
+export const unobtainable = (what: string, why: string | null = null): string =>
+  `You can't get ${what} in version ${gameVersion}.${why === null ? "" : ` ${why}`}`;
+/** How many more only the files have, beside those that a player can get. `many` is what they are called. */
+export const onlyInFiles = (count: number, one: string, many: string): string | null =>
+  count === 0
+    ? null
+    : count === 1
+      ? `One more ${one} is only in the game's files. You can't get it.`
+      : `${count} more ${many} are only in the game's files. You can't get them.`;
+/** The easiest way to an item, as `easiestOf` says it. Null when nobody can get it. */
 export function wayToItem(item: ItemDocument): Piece[] | null {
   const version = easiestVersion(item);
-  return version ? wayBy(confirmed(version.sources), easiestLabel(item, version)) : null;
+  return version ? wayBy(version.sources, easiestLabel(item, version)) : null;
 }
 
 /** Leaves each page a link only where it stands first. `seen` holds those that are links already. */

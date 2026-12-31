@@ -75,7 +75,7 @@
 
 {#snippet kind()}Quest{/snippet}
 {#snippet above()}
-  <Opening pieces={data.opening} unconfirmed={data.unconfirmed}>
+  <Opening pieces={data.opening}>
     {#if data.about}<Quote text={data.about} />{/if}
     {#if notes.length > 0}
       <div class="notes">

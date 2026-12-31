@@ -9,16 +9,11 @@
     shown: readonly string[];
     /** Whether the reader has chosen them. Else the map shows them by itself, and a press chooses the first one. */
     isChosen: boolean;
-    /** How many unconfirmed marks the shown kinds have. */
-    doubts: number;
-    /** Whether they show. */
-    unsure: boolean;
     onToggle: (id: string) => void;
-    onDoubt: () => void;
     /** The reader has opened or closed the second row, which the map has to leave free. */
     onWhole: () => void;
   }
-  const { kinds, shown, isChosen, doubts, unsure, onToggle, onDoubt, onWhole }: Props = $props();
+  const { kinds, shown, isChosen, onToggle, onWhole }: Props = $props();
 
   /** Whether a screen with too little room shows the kinds that few readers ask for. */
   let isWhole = $state(false);
@@ -49,11 +44,6 @@
   {#if kinds.some(isRare)}
     <button type="button" class="rest opens" aria-expanded={isWhole} onclick={unfold}>
       {isWhole ? "Less" : "More"}
-    </button>
-  {/if}
-  {#if doubts > 0}
-    <button type="button" aria-pressed={unsure} onclick={onDoubt}>
-      <span class="question" aria-hidden="true">?</span>{doubts} unconfirmed
     </button>
   {/if}
 </div>
@@ -107,15 +97,6 @@
     padding-left: var(--space-3);
     color: var(--link);
     font: var(--font-label);
-  }
-  .question {
-    display: grid;
-    place-items: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    border: 2px dashed currentColor;
-    border-radius: 50%;
-    font: var(--font-pin);
   }
   @media (min-width: 60.01rem) and (max-width: 123rem) {
     .rest {

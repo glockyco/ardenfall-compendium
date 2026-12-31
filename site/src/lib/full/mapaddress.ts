@@ -19,8 +19,6 @@ interface Asked {
   floor: number | undefined;
   /** The kinds of marks, once the reader has chosen some. */
   shown: string[] | undefined;
-  /** Whether unconfirmed marks show, when that isn't what the map does by itself. */
-  unsure: boolean | undefined;
   /** What the reader looks for. */
   wish: Wish | undefined;
   /** The part of the map, once the reader has moved it. */
@@ -34,12 +32,11 @@ export function readAddress(href: string): Asked {
   const { searchParams } = new URL(href);
   const text = (name: string) => searchParams.get(name) ?? undefined;
   const numbers = text("at")?.split(",").map(Number);
-  const [within, item, quest, marks, unsure] = [text("inside"), text("item"), text("quest"), text("find"), text("unconfirmed")]; // prettier-ignore
+  const [within, item, quest, marks] = [text("inside"), text("item"), text("quest"), text("find")];
   return {
     within,
     floor: text("floor") === undefined ? undefined : Number(text("floor")),
     shown: text("show")?.split(","),
-    unsure: unsure === undefined ? undefined : unsure === "1",
     wish: item
       ? { item }
       : quest
@@ -67,14 +64,13 @@ export const askedFor = (
       : undefined;
 
 /** The query for what the map shows. Empty for the first view of the world. */
-export function addressOf({ within, floor, shown, unsure, wish, view, mark, from }: Asked): string {
+export function addressOf({ within, floor, shown, wish, view, mark, from }: Asked): string {
   const parts: string[] = [];
   if (within) parts.push(`inside=${within}`);
   if (from) parts.push(`from=${from}`);
   // The way in can lie on a lower floor, which the map then shows by itself.
   if (floor !== undefined && (floor > 0 || from)) parts.push(`floor=${floor}`);
   if (shown) parts.push(`show=${shown.join(",")}`);
-  if (unsure !== undefined) parts.push(`unconfirmed=${Number(unsure)}`);
   if (wish && "item" in wish) parts.push(`item=${wish.item}`);
   if (wish && "quest" in wish) parts.push(`quest=${wish.quest}`);
   if (wish && "marks" in wish) parts.push(`find=${wish.marks}`);

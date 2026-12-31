@@ -1121,17 +1121,7 @@
             "any": 0.105
           },
           "price": null,
-          "conditions": [
-            {
-              "kind": "unconfirmed",
-              "short": "Unconfirmed",
-              "text": "It stands on ground that no known way leads to.",
-              "items": [],
-              "factions": [],
-              "quests": [],
-              "people": []
-            }
-          ],
+          "conditions": [],
           "recipe": null,
           "page": null
         }
@@ -1142,9 +1132,7 @@
           "name": "Merla Thistlewick",
           "address": "merla-thistlewick"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     },
     {
       "name": "Greater Draught of Gloamlight",
@@ -1257,9 +1245,7 @@
           "name": "Merla Thistlewick",
           "address": "merla-thistlewick"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     }
   ],
   "uses": {
@@ -1267,5 +1253,7 @@
     "opens": [],
     "quests": []
   },
-  "unconfirmed": null
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
 }

@@ -6,7 +6,6 @@
   import Banner from "./Banner.svelte";
   import CastPage from "./CastPage.svelte";
   import Dialogue from "./Dialogue.svelte";
-  import Doubt from "./Doubt.svelte";
   import Homes from "./Homes.svelte";
   import Hours from "./Hours.svelte";
   import { linked, type Piece, textOf } from "./links.ts";
@@ -46,8 +45,7 @@
   /** The day names its place. Only a home that adds something stands below it. */
   const homes = $derived(
     data.homes.filter(
-      ({ lines, unconfirmed, href }) =>
-        !isOnePlace || unconfirmed || lines.length > 0 || href !== data.homes[0]?.href,
+      ({ lines, href }) => !isOnePlace || lines.length > 0 || href !== data.homes[0]?.href,
     ),
   );
   /** Said once when it holds for everything on sale. */
@@ -199,7 +197,6 @@
   <Banner
     name={data.name}
     opening={data.opening}
-    unconfirmed={data.unconfirmed}
     figure={data.figure}
     scene={data.backdrop}
     glance={data.glance}
@@ -224,22 +221,18 @@
   {/if}
 {/snippet}
 {#snippet services()}
-  {#if data.rides.length > 0}
+  {#if data.rides.length + data.rideNotes.length > 0}
     <Part id="travel" title={titles.travel}>
       {#each data.rideNotes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
-      {#if data.rideDoubt}<p><Doubt text={data.rideDoubt} /></p>{/if}
       <Rows>
-        {#each data.rides as { name, href, price, arrival, look, unconfirmed } (name)}
+        {#each data.rides as { name, href, price, arrival, look } (name)}
           <ListRow
             {name}
             {href}
             {look}
             value={`${price}`}
             unit={money}
-            lines={[
-              ...(arrival ? [arrival] : []),
-              ...(unconfirmed ? [[{ text: `Unconfirmed. ${unconfirmed}` }]] : []),
-            ]}
+            lines={arrival ? [arrival] : []}
           />
         {/each}
       </Rows>
@@ -267,13 +260,8 @@
   {#if data.quests.length > 0}
     <Part id="quests" title={titles.quests}>
       <Rows>
-        {#each data.quests as { name, href, look, lines, unconfirmed } (name)}
-          <ListRow
-            {name}
-            {href}
-            {look}
-            lines={unconfirmed ? [...lines, [{ text: `Unconfirmed. ${unconfirmed}` }]] : lines}
-          />
+        {#each data.quests as { name, href, look, lines } (name)}
+          <ListRow {name} {href} {look} {lines} />
         {/each}
       </Rows>
     </Part>
@@ -289,7 +277,7 @@
   {#if !isStanding && homes.length > 0}
     <Part id="homes" title={titles.homes}>
       {#each data.homeNotes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
-      <Homes {homes} most={6} said={data.unconfirmed} />
+      <Homes {homes} most={6} />
     </Part>
   {/if}
 {/snippet}

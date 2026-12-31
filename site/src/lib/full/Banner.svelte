@@ -15,7 +15,6 @@
   interface Props {
     name: string;
     opening?: readonly Piece[];
-    unconfirmed?: string | null | undefined;
     figure?: Photo | undefined;
     /** Whose sun it is. */
     kind?: "person" | "creature" | "thing";
@@ -45,7 +44,6 @@
   const {
     name,
     opening = [],
-    unconfirmed,
     figure,
     kind = "person",
     icon,
@@ -98,7 +96,7 @@
     {/if}
     <div class="title"><Title {name} kind={what} /></div>
     <div class="text">
-      {#if opening.length > 0 || unconfirmed}<Opening pieces={opening} {unconfirmed} />{/if}
+      {#if opening.length > 0}<Opening pieces={opening} />{/if}
       {@render children?.()}
       {#if glance.length > 0}<Facts facts={glance} />{/if}
       {@render after?.()}

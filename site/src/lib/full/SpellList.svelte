@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import { character } from "#lib/build.ts";
   import { ruleUrl } from "./statlinks.ts";
   import { isUsableWithout, shareFor, statsOf, valueOf } from "./character/learned.svelte.ts";
@@ -6,6 +7,7 @@
   import Jumps from "./Jumps.svelte";
   import { kindOf, listUrl } from "./kinds.ts";
   import { linked } from "./links.ts";
+  import ListCount from "./ListCount.svelte";
   import ListRow from "./ListRow.svelte";
   import More from "./More.svelte";
   import Page from "./Page.svelte";
@@ -16,15 +18,30 @@
   import type { TableRow } from "./table.ts";
   import Title from "./Title.svelte";
   import { effectOf, scaleOf, sentenceFor, summonedBy } from "./versions.ts";
+  import { NO_WAY } from "./words.ts";
 
   const { schools, first }: { schools: readonly School[]; first: readonly SpellRow[] } = $props();
+  /** Whether the list shows what nobody can get, too. */
+  let isAll = $state(false);
+  let isReady = $state(false);
+  onMount(() => (isReady = true));
+  const everything = $derived(schools.flatMap(({ spells }) => spells));
+  const obtainable = $derived(everything.filter(({ isObtainable }) => isObtainable));
+  const shown = $derived(
+    schools
+      .map((school) => ({
+        ...school,
+        spells: school.spells.filter(({ isObtainable }) => isAll || isObtainable),
+      }))
+      .filter(({ spells }) => spells.length > 0),
+  );
   const parts = $derived([
     ...(first.length > 0 ? [{ id: "first", title: "Your first spell" }] : []),
-    ...schools,
+    ...shown,
   ]);
   /** A stave casts two spells, and stands once. */
   const things = $derived([...Map.groupBy(first, ({ tool }) => tool.href).values()]);
-  const stats = $derived(statsOf(schools.flatMap(({ sure }) => sure.flatMap(({ casts }) => scaleOf(casts) ?? [])))); // prettier-ignore
+  const stats = $derived(statsOf(shown.flatMap(({ spells }) => spells.flatMap(({ casts }) => scaleOf(casts) ?? [])))); // prettier-ignore
 
   const columns = [
     { label: "Effect", isText: true },
@@ -55,17 +72,21 @@
     mana,
     skill,
     school,
+    isObtainable,
   }: SpellRow): TableRow {
     return {
       id: href.replace("/spells/", "spell-"),
       name,
       href,
       look,
+      isFaint: !isObtainable,
       cells: [
         { text: linked(effectOf(casts, line, shareFor).text, summonedBy(casts)) },
         `${mana.spent}`,
         { text: skill === null ? "No skill" : `${skill}`, isLack: isLacking(school, skill) },
-        { text: [{ text: tool.name, href: tool.href }, { text: ": " }, ...way], note: more },
+        isObtainable
+          ? { text: [{ text: tool.name, href: tool.href }, { text: ": " }, ...way], note: more }
+          : `${NO_WAY}.`,
       ],
     };
   }
@@ -122,15 +143,15 @@
     <a href={ruleUrl("spells")}>How spells work</a>
   </p>
   {#if stats.length > 0}<YourCharacter {stats} />{/if}
-  {#each schools as { id, title, sure, unsure } (id)}
-    <Part {id} {title}>
-      {@render table(sure, title)}
-      {#if unsure.length > 0}
-        <More count={unsure.length} title="{unsure.length} unconfirmed" isUnconfirmed>
-          {@render table(unsure, `${title}, unconfirmed`)}
-        </More>
-      {/if}
-    </Part>
+  <ListCount
+    count={obtainable.length}
+    word="spell"
+    unobtainable={everything.length - obtainable.length}
+    bind:isAll
+    {isReady}
+  />
+  {#each shown as { id, title, spells } (id)}
+    <Part {id} {title}>{@render table(spells, title)}</Part>
   {/each}
 </Page>
 

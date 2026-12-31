@@ -32,57 +32,6 @@
   },
   "versions": [
     {
-      "name": "Lesser Hat of the Moot",
-      "label": "Lesser",
-      "icon": {
-        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        "tint": "#7ae9c7ff"
-      },
-      "facts": {
-        "description": null,
-        "slot": null,
-        "twoHanded": false,
-        "value": 10,
-        "weight": 0.2,
-        "damage": null,
-        "shot": null,
-        "heavyAttackDamage": null,
-        "scale": null,
-        "magicScale": null,
-        "addsToBow": false,
-        "physicalArmor": null,
-        "magicArmor": null,
-        "armorNote": null,
-        "addedMana": null,
-        "manaCost": null,
-        "manaNeeded": null,
-        "cooldown": null,
-        "attribute": null,
-        "skill": null,
-        "details": [],
-        "effects": [
-          {
-            "when": "On Drink",
-            "from": null,
-            "text": "Restores 80 Glow over 5 seconds.",
-            "grows": null
-          }
-        ],
-        "bonuses": [],
-        "applies": [],
-        "enchantments": [],
-        "questItem": false,
-        "illegal": false,
-        "book": null,
-        "teaches": null,
-        "spells": []
-      },
-      "sources": [],
-      "dealers": [],
-      "withoutSource": "No known source.",
-      "unconfirmed": "We know no way to get it."
-    },
-    {
       "name": "Greater Hat of the Moot",
       "label": "Greater",
       "icon": {
@@ -165,9 +114,7 @@
           "page": null
         }
       ],
-      "dealers": [],
-      "withoutSource": null,
-      "unconfirmed": null
+      "dealers": []
     }
   ],
   "uses": {
@@ -175,5 +122,7 @@
     "opens": [],
     "quests": []
   },
-  "unconfirmed": null
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 1
 }

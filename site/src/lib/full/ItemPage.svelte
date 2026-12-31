@@ -88,7 +88,7 @@
     {
       id: "all",
       notes: about.notes.map(({ label, text }) => ({ when: label, text })),
-      list: item.versions.map(({ name, sources, withoutSource }, index) => {
+      list: item.versions.map(({ name, sources }, index) => {
         const row = about.versions[index];
         return {
           id: ids[index]!,
@@ -101,7 +101,6 @@
           numbers: (row?.numbers ?? []).map((one) => ({ ...one, ...lackIn(index, one.label) })),
           way: item.ways[index]!,
           sources,
-          withoutSource,
         };
       }),
     },
@@ -231,7 +230,7 @@
   );
   /** Whether its name says what it is, such as `Leather Backpack` or `Boots (clothing)`. */
   const isNamed = $derived(/ \([^)]+\)$/.test(called) || called.toLowerCase().includes(item.type.toLowerCase())); // prettier-ignore
-  const NONE = { notes: [], unsure: { notes: [], rows: [] }, insides: [] };
+  const NONE = { notes: [], insides: [] };
   /** The one property that all recipes use it for, so that no row has to say it. */
   const properties = $derived([...new Set(item.ingredientOf.flatMap(({ as }) => as ?? []))]);
 </script>
@@ -308,6 +307,7 @@
   {after}
 >
   <div class="does">
+    {#if item.unobtainable}<p>{item.unobtainable}</p>{/if}
     {#each about.lines as { when, text }, index (index)}
       <p>
         {#if when}<b>{when}:</b>{/if}
@@ -362,6 +362,7 @@
   worldMap="/map?item={item.address}"
   before={uses.isFirst || isRead ? purpose : undefined}
   uses={uses.rows}
+  leftOut={item.leftOut}
   below={item.rivals || item.casters.length > 0 ? compared : undefined}
 >
   {#each recipes as { facts, learned } (facts.name)}

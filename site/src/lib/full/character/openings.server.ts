@@ -11,13 +11,13 @@ import type {
 import type { LockLevel } from "../../../../../pipeline/src/rules/scaling.ts";
 import { character } from "#lib/build.ts";
 import { lookOf } from "../cast.server.ts";
-import { creation, items, placeDocuments } from "../documents.server.ts";
+import { creation, placeDocuments, obtainable } from "../documents.server.ts";
 import type { Piece } from "../links.ts";
 import type { Look } from "../photos.ts";
 import { viewOf } from "../photos.ts";
 import { photosOf, questPhoto } from "../photos.server.ts";
 import { quests, questUrlAt } from "../documents.server.ts";
-import { confirmed, getting, isSteady, isUnconfirmed, levelsOf, type Source } from "../sources.ts";
+import { getting, isSteady, levelsOf, type Source } from "../sources.ts";
 import { and, atPlace, span } from "../words.ts";
 import { houseAt } from "../houses.server.ts";
 import type { Check } from "./next.ts";
@@ -161,8 +161,8 @@ function behind({ text, spot, places }: Reward): Piece[][] {
   const isNear = ({ map, x, y, z }: Spot) =>
     map === spot.map && Math.hypot(x - spot.x, y - spot.y, z - spot.z) < NEAR;
   return places.flatMap(({ address }) =>
-    (placeDocuments.get(address)?.containers ?? []).flatMap(({ name, spots, conditions }) => {
-      const own = isUnconfirmed({ conditions }) ? undefined : spots.find(isNear);
+    (placeDocuments.get(address)?.containers ?? []).flatMap(({ name, spots }) => {
+      const own = spots.find(isNear);
       const contents = own ? contentsOf(address, [own]) : [];
       return contents.length === 0 ? [] : [[{ text: `${name} beside it: ` }, ...contents]];
     }),
@@ -186,10 +186,10 @@ interface Find {
 /** What some of the sources give, the surest first and of that the rarest. */
 function findsIn(isMeant: (source: Source) => boolean): Find[] {
   const share = ({ source: { chance } }: Find) => (chance.kind === "certain" ? 1 : chance.any);
-  return [...items.values()]
+  return obtainable.items
     .flatMap((item) =>
       item.versions.flatMap(({ name, sources }) => {
-        const own = confirmed(sources);
+        const own = sources;
         const source = own.find(isMeant);
         return source
           ? [{ name, href: itemUrl({ name, address: item.address }), source, ways: own.length }]
@@ -247,7 +247,7 @@ function locksIn(place: PlaceDocument): LockRow[] {
     isContainer: boolean,
   ) =>
     all.flatMap((row, at): LockRow[] => {
-      const level = isUnconfirmed(row) ? undefined : levelsOf(row.conditions)[0];
+      const level = levelsOf(row.conditions)[0];
       if (level === undefined) return [];
       const contents = isContainer ? contentsOf(address, row.spots) : [];
       const [first] = contents.flatMap(({ href }) => /^\/items\/(.+)$/.exec(href ?? "")?.[1] ?? []);
@@ -270,7 +270,7 @@ function locksIn(place: PlaceDocument): LockRow[] {
       ];
     });
   const passages = place.ways.flatMap(({ to, out }): LockRow[] => {
-    const level = out && !isUnconfirmed(out) ? levelsOf(out.conditions)[0] : undefined;
+    const level = out ? levelsOf(out.conditions)[0] : undefined;
     if (level === undefined) return [];
     return [
       {
@@ -292,7 +292,6 @@ function locksIn(place: PlaceDocument): LockRow[] {
 
 /** Everything that a lockpick opens. What holds something for sure comes first, and what is a crime last. */
 export const locks: readonly LockRow[] = [...placeDocuments.values()]
-  .filter(({ unconfirmed }) => unconfirmed === null)
   .flatMap(locksIn)
   .toSorted(
     (a, b) =>

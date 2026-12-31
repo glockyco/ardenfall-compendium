@@ -70,7 +70,6 @@ interface QuestDeed {
   then: string[];
   /** Where it is, when that is elsewhere than the step, and what it needs. */
   needs: Piece[][];
-  unconfirmed?: string;
 }
 export interface QuestOption {
   /** Its address on the page. */
@@ -114,7 +113,6 @@ export interface QuestStep {
   note: string | null;
   /** What people give on the way, and what to avoid. */
   hints: Piece[][];
-  unconfirmed?: string;
 }
 /** A step of the page itself, with its number and its spots on the map. */
 export interface NumberedStep extends QuestStep {
@@ -182,7 +180,6 @@ const stepOf = (step: Step): QuestStep => ({
   anyOf: step.anyOf.map(stepOf),
   note: step.note,
   hints: step.hints.map(noteOf),
-  ...(step.unconfirmed === null ? {} : { unconfirmed: step.unconfirmed }),
 });
 
 /** A quotation that ends a sentence brings its full stop along. */
@@ -202,7 +199,7 @@ const LABELS: Record<Deed["kind"], (label: string) => string> = {
   kill: (label) => `Kill ${label}`,
   do: (label) => label,
 };
-const deedOf = ({ kind, before, label, then, place, conditions, unconfirmed }: Deed): QuestDeed => {
+const deedOf = ({ kind, before, label, then, place, conditions }: Deed): QuestDeed => {
   const own = LABELS[kind](label);
   return {
     label: own,
@@ -214,7 +211,6 @@ const deedOf = ({ kind, before, label, then, place, conditions, unconfirmed }: D
       ...(place === null ? [] : linesOf({ people: [], items: [], place, conditions: [] })),
       ...conditions.map(needOf),
     ],
-    ...(unconfirmed === null ? {} : { unconfirmed }),
   };
 };
 const idOf = ({ counted, ways }: Option) => slug(counted?.title ?? ways[0]?.label ?? "");
@@ -373,8 +369,7 @@ const groupsOf = (cards: readonly PlaceCard[]): Group[] =>
 export function questAt(address: string) {
   const quest = quests.get(address);
   if (!quest) throw new Error(`there is no page for a quest "${address}"`);
-  const { name, opening, about, starts, needs, closes, steps, rewards, ending, unconfirmed } =
-    quest;
+  const { name, opening, about, starts, needs, closes, steps, rewards, ending } = quest;
   const [giver] = starts;
   const scene = sceneAt(quest);
   const cast = castOf(quest);
@@ -416,7 +411,6 @@ export function questAt(address: string) {
     /** Whom the page names only where a reader asks for more. */
     others: cast.filter(({ page }) => !isInSight(address, page)).map(({ card }) => card),
     worldMap: `/map?quest=${address}`,
-    unconfirmed,
   };
 }
 /** The names on the map of a quest: besides the towns, those of the places that its steps name stand there at once. */

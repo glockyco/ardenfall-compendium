@@ -52,8 +52,6 @@ export interface SourceRow {
   look?: Look;
   /** The kind of its mark on the map. */
   kind: string;
-  /** Why nobody knows whether a player gets to it. */
-  unconfirmed?: string;
   spots: RowSpot[];
 }
 export interface SourceGroup {
@@ -76,8 +74,6 @@ export interface VersionSources {
   rows: WayRow[];
   /** Every other source, by the way to get it. */
   rest: SourceGroup[];
-  /** What nobody has confirmed, when there is something that is certain. */
-  unsure: Pick<SourceGroup, "notes" | "rows">;
   /** How to fly to the islands, once for all rows that ask for it, and whether one of the first rows does. */
   flight?: { pieces: Piece[]; isOpen: boolean } | undefined;
   /** The maps of the interiors in which some of them lie. */

@@ -6,7 +6,7 @@ import { rivalsOf } from "#lib/full/compare.server.ts";
 import { aboutVersions } from "#lib/full/itemabout.server.ts";
 import { recipesOf } from "#lib/full/itemsources.server.ts";
 import { sourcesOf } from "#lib/full/itemways.server.ts";
-import { peopleNamed, wayTo } from "#lib/full/named.server.ts";
+import { onlyInFiles, peopleNamed, unobtainable, wayTo } from "#lib/full/named.server.ts";
 import type { Look } from "#lib/full/photos.ts";
 import { isRelated } from "#lib/full/reading.ts";
 import { reachOf } from "#lib/full/reach.server.ts";
@@ -54,7 +54,6 @@ export function load({ params: { address } }: { params: { address: string } }) {
     book: version.facts.book && { pages: version.facts.book.pages, pictureSha256: version.facts.book.pictureSha256 }, // prettier-ignore
     raises: version.facts.book?.raises ?? null,
     teaches: version.facts.teaches,
-    withoutSource: version.withoutSource,
     recipes: recipesOf(version),
     sources: {
       ...sourcesOf(version, at, uses.rows, item.type === "Money"),
@@ -88,10 +87,11 @@ export function load({ params: { address } }: { params: { address: string } }) {
       icon: item.icon,
       uses,
       ingredientOf: item.uses.ingredientOf,
-      unconfirmed: item.unconfirmed,
+      unobtainable: item.obtainable ? null : unobtainable("this", item.whyNot),
+      leftOut: onlyInFiles(item.onlyInFiles, "version", "versions"),
       about: aboutVersions(item),
       fighting: fightingWith(address),
-      rivals: rivalsOf(item),
+      rivals: item.obtainable ? rivalsOf(item) : null,
       reach: reachOf(
         item.versions.map(({ name, facts }) => ({
           name,

@@ -75,7 +75,7 @@
         <KindIcon id={kind} />
       </span>
     {/each}
-    {#each marks as { row, name, kind, unconfirmed, x, y }, index (index)}
+    {#each marks as { row, name, kind, x, y }, index (index)}
       <a
         class="mark"
         href={hrefOf(row)}
@@ -83,7 +83,7 @@
         style:left="{right(x)}%"
         style:top="{down(y)}%"
       >
-        <KindIcon id={kind} {unconfirmed} />
+        <KindIcon id={kind} />
       </a>
     {/each}
     {#each pins as { label, name, tone }, index (label)}

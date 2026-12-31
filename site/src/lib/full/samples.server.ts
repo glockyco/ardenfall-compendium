@@ -1,10 +1,9 @@
 import type { ItemDocument } from "../../../../pipeline/src/publish/document.ts";
-import { items } from "./documents.server.ts";
+import { obtainable } from "./documents.server.ts";
 import { recipesOf } from "./itemsources.server.ts";
 import { kindOf, type Kind } from "./kinds.ts";
 import { photosOf } from "./photos.server.ts";
 import { isLong, type Photo } from "./photos.ts";
-import { confirmed } from "./sources.ts";
 
 /** What stands for a kind, if there is one: what a reader expects first under its title. */
 const typical: Record<string, (item: ItemDocument) => boolean> = {
@@ -16,12 +15,12 @@ const typical: Record<string, (item: ItemDocument) => boolean> = {
   keys: ({ type }) => type === "Key",
 };
 const waysTo = ({ versions }: ItemDocument) =>
-  versions.reduce((sum, { sources }) => sum + confirmed(sources).length, 0);
+  versions.reduce((sum, { sources }) => sum + sources.length, 0);
 
 /** The one of a kind that players come across most often, with its picture. */
 export function sampleOf(kind: Kind): { item: ItemDocument; picture: Photo } | undefined {
   const isTypical = typical[kind.id] ?? (() => true);
-  return [...items.values()]
+  return obtainable.items
     .filter(({ type }) => kindOf(type) === kind)
     .flatMap((item) => {
       const picture = photosOf("item", item.address).cutout;

@@ -7,10 +7,10 @@ import type {
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { lookOf } from "./cast.server.ts";
-import { items } from "./documents.server.ts";
+import { obtainable } from "./documents.server.ts";
 import type { Piece } from "./links.ts";
 import type { Look } from "./photos.ts";
-import { isSteady, isUnconfirmed } from "./sources.ts";
+import { isSteady } from "./sources.ts";
 
 /** One kind of thing that a player finds in a stash each time. */
 interface Thing {
@@ -59,10 +59,9 @@ const WORN = /^(?:Amulet|Ring|Backpack|Mask|Earring)$/;
 
 /** Everything that a player finds each time, by the address of its place. */
 const found = new Map<string, Stash[]>();
-for (const { address, type, versions } of items.values())
+for (const { address, type, versions } of obtainable.items)
   for (const { name, facts, sources } of versions) {
-    const sure = sources.filter((source) => !isUnconfirmed(source));
-    for (const source of sure) {
+    for (const source of sources) {
       const { kind, place, from: giver, page, amount, conditions, spots } = source;
       if (!place?.address || !isSteady(source) || /^(?:shop|reward|gift|recipe|start|plant|minko)$/.test(kind)) continue; // prettier-ignore
       const look = lookOf(address);
@@ -76,7 +75,7 @@ for (const { address, type, versions } of items.values())
         value: facts.value,
         ...(look ? { look } : {}),
         ...(effect ? { does: effect.text } : {}),
-        isOnly: sure.length === 1 && source.count === 1,
+        isOnly: sources.length === 1 && source.count === 1,
         conditions,
       };
       const own = found.get(place.address) ?? found.set(place.address, []).get(place.address)!;

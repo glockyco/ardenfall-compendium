@@ -1,7 +1,7 @@
 import type { CastItem, Source } from "../../../../pipeline/src/publish/document.ts";
-import { items } from "./documents.server.ts";
+import { items, obtainable } from "./documents.server.ts";
 
-const versions = [...items.values()].flatMap(({ versions }) => versions);
+const versions = obtainable.items.flatMap(({ versions }) => versions);
 const bySource = new Map(versions.flatMap(({ facts, sources }) => sources.map((source) => [source, facts.value] as const))); // prettier-ignore
 
 /** What the thing behind a source is worth, from which the price of each merchant follows. Empty without a price. */

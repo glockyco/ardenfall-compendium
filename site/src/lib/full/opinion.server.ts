@@ -3,7 +3,7 @@ import type { GrownText } from "../../../../pipeline/src/rules/scaling.ts";
 import { opinionFactor } from "../../../../pipeline/src/rules/prices.ts";
 import { character } from "#lib/build.ts";
 import { lookOf } from "./cast.server.ts";
-import { basics, factions, items, quests, questUrl, standings } from "./documents.server.ts"; // prettier-ignore
+import { basics, factions, quests, questUrl, standings, obtainable } from "./documents.server.ts"; // prettier-ignore
 import { likedFor } from "./liking.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { signed } from "./factions.server.ts";
@@ -13,7 +13,6 @@ import type { Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { ruleLink } from "./statlinks.ts";
 import { wayTo } from "./named.server.ts";
-import { confirmed } from "./sources.ts";
 import { rivalsOf } from "./questlist.server.ts";
 
 /** One of the numbers that make up what a person thinks of the player. */
@@ -90,11 +89,11 @@ function setsOf(): WornSet[] {
 /** Every item that a player can get and that makes people like them, from the weakest to the strongest. */
 function likings(): Liking[] {
   const strength = ({ effect }: Liking) => likedFor(effect.text)!.points;
-  return [...items.values()]
+  return obtainable.items
     .flatMap((item) =>
       item.versions.flatMap((version): Liking[] => {
         const effect = version.facts.effects.find(({ text }) => likedFor(text) !== null);
-        if (!effect || confirmed(version.sources).length === 0) return [];
+        if (!effect || version.sources.length === 0) return [];
         const [level] = version.facts.effects.flatMap(({ text }) => /\bup to Level (\d+)/.exec(text)?.[1] ?? []); // prettier-ignore
         const { text, grows } = effect;
         return [{ name: version.name, href: rowUrl(item, version), look: lookOf(item.address), effect: { text, grows }, ...(level ? { level } : {}), way: wayTo(version) }]; // prettier-ignore

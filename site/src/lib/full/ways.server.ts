@@ -4,9 +4,9 @@ import { isDemo } from "#lib/build.ts";
 import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
 import { islandFlight } from "#lib/guide/items.ts";
 import { guidePath } from "#lib/site.ts";
-import { items } from "./documents.server.ts";
+import { items, obtainable } from "./documents.server.ts";
 import { linked, type Piece } from "./links.ts";
-import { confirmed, isKilling, isSteady } from "./sources.ts";
+import { isKilling, isSteady } from "./sources.ts";
 import { atPlace, span } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
@@ -36,7 +36,7 @@ export const linksOf = (some: Condition["items"]) =>
 /** The creatures that always drop an item, where nobody needs that item to get there. */
 function droppersOf({ name, address }: Link): Source[] {
   const version = items.get(address ?? "")?.versions.find((each) => each.name === name);
-  return confirmed(version?.sources ?? []).filter(
+  return (version?.sources ?? []).filter(
     (source) =>
       source.kind === "creature" &&
       isSteady(source) &&
@@ -82,7 +82,7 @@ export function wayOf(conditions: readonly Condition[]): Piece[] | undefined {
 
 /** The texts of the flights to the islands, which take something. A bubble goes to the nearest one. */
 const flights = new Set(
-  [...items.values()].flatMap(({ versions }) =>
+  obtainable.items.flatMap(({ versions }) =>
     versions.flatMap(({ sources }) =>
       sources.flatMap(({ place, conditions }) =>
         place && placePath(place).startsWith(`${islandsPath}#`)

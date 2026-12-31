@@ -1,15 +1,11 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import { unconfirmedPath } from "#lib/site.ts";
   import Icon from "./Icon.svelte";
   import type { Look } from "./photos.ts";
-  import { UNCONFIRMED_HINT } from "./words.ts";
 
   interface Props {
-    /** Such as `16 more` or `3 unconfirmed`. */
+    /** Such as `16 more`. */
     title: string;
-    /** Whether it holds what nobody has confirmed. The word then leads to what it means. */
-    isUnconfirmed?: boolean;
     open?: boolean;
     /** How many rows it holds, where it holds rows. One or two stand open, because a fold is as high as they are. */
     count?: number | undefined;
@@ -19,19 +15,11 @@
     looks?: readonly Look[];
     children: Snippet;
   }
-  const {
-    title,
-    isUnconfirmed = false,
-    open = false,
-    count,
-    isLine = false,
-    looks = [],
-    children,
-  }: Props = $props();
+  const { title, open = false, count, isLine = false, looks = [], children }: Props = $props();
 </script>
 
 {#snippet inside()}
-  <summary class="opens" title={isUnconfirmed ? UNCONFIRMED_HINT : undefined}>
+  <summary class="opens">
     {#if looks.length > 0}
       <span class="looks">
         {#each looks as look, at (at)}<Icon {look} size={22} />{/each}
@@ -39,21 +27,13 @@
     {/if}{title}
   </summary>
   <div class="flow">
-    <!-- A summary opens the fold, so its own words can't be a link. -->
-    {#if isUnconfirmed}<p class="why">
-        <a href={unconfirmedPath}>What "unconfirmed" means</a>
-      </p>{/if}
     {@render children()}
   </div>
 {/snippet}
 
 <!-- With `open` as a value, Svelte would undo what the reader did before the scripts ran. -->
 {#if count !== undefined && count < 3}
-  <!-- What nobody has confirmed gets no mark on the map before a reader asks for it. -->
-  <div class="few flow" data-open={isUnconfirmed ? undefined : ""}>
-    {#if isUnconfirmed}<p><a href={unconfirmedPath} title={UNCONFIRMED_HINT}>{title}</a></p>{/if}
-    {@render children()}
-  </div>
+  <div class="flow" data-open>{@render children()}</div>
 {:else if open}
   <details open class:line={isLine} class:pictured={looks.length > 0}>
     {@render inside()}
@@ -113,16 +93,5 @@
   }
   details > div {
     padding: var(--space-1) 0 var(--space-2);
-  }
-  .why {
-    font: var(--font-small);
-  }
-  .few a {
-    color: inherit;
-  }
-  .few > p {
-    margin-top: var(--space-2);
-    color: var(--ink-soft);
-    font: var(--font-name);
   }
 </style>

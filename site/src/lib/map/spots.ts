@@ -211,10 +211,10 @@ export async function mountSpots(options: Options) {
       dots("ways", along.dots),
       icons(
         "doors",
-        (inside?.names ?? []).map(({ x, y }) => ({ x, y, part: partOf("ways", false) })),
+        (inside?.names ?? []).map(({ x, y }) => ({ x, y, part: partOf("ways") })),
         drawn,
       ),
-      icons("signs", signs.map(({ kind, x, y }) => ({ x, y, part: partOf(kind, false) })), drawn), // prettier-ignore
+      icons("signs", signs.map(({ kind, x, y }) => ({ x, y, part: partOf(kind) })), drawn), // prettier-ignore
       // A pin fades at the edge, and its tie goes with it.
       paths("ties", ties, (_, { index }) => [red, green, blue, 255 * seen[index]!], 2),
       dots("spots", marks, edge),

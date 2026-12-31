@@ -142,98 +142,7 @@
           "name": "Merla Thistlewick",
           "address": "merla-thistlewick"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
-    },
-    {
-      "name": "Slate of Greater Glimmerbolt",
-      "label": "Greater",
-      "icon": {
-        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        "tint": "#ffa94dff"
-      },
-      "facts": {
-        "description": null,
-        "slot": null,
-        "twoHanded": false,
-        "value": 60,
-        "weight": 1,
-        "damage": null,
-        "shot": null,
-        "heavyAttackDamage": null,
-        "scale": null,
-        "magicScale": null,
-        "addsToBow": false,
-        "physicalArmor": null,
-        "magicArmor": null,
-        "armorNote": null,
-        "addedMana": null,
-        "manaCost": 150,
-        "manaNeeded": null,
-        "cooldown": 4,
-        "attribute": "Intelligence",
-        "skill": {
-          "name": "Elemental Magic",
-          "minimum": 40,
-          "isRequired": true
-        },
-        "details": [],
-        "effects": [
-          {
-            "when": null,
-            "from": null,
-            "text": "Casts a glimmer of light.",
-            "grows": null
-          },
-          {
-            "when": null,
-            "from": null,
-            "text": "Applies 30 Fire Damage on impact.",
-            "grows": {
-              "scale": {
-                "curve": "slate",
-                "attribute": "intelligence",
-                "skill": "elemental_magic",
-                "minimum": 40
-              },
-              "numbers": [
-                {
-                  "by": [3.4103, 21.7949],
-                  "among": null,
-                  "isInverse": false,
-                  "least": null,
-                  "most": null,
-                  "round": null
-                }
-              ]
-            }
-          }
-        ],
-        "bonuses": [],
-        "applies": [],
-        "enchantments": [],
-        "questItem": false,
-        "illegal": false,
-        "book": null,
-        "teaches": null,
-        "spells": [
-          {
-            "name": "Glimmerbolt",
-            "address": "glimmerbolt"
-          }
-        ]
-      },
-      "sources": [],
-      "dealers": [
-        {
-          "kind": "person",
-          "name": "Merla Thistlewick",
-          "address": "merla-thistlewick"
-        }
-      ],
-      "withoutSource": "No known source.",
-      "unconfirmed": "No known source."
+      ]
     }
   ],
   "uses": {
@@ -241,5 +150,7 @@
     "opens": [],
     "quests": []
   },
-  "unconfirmed": null
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 1
 }

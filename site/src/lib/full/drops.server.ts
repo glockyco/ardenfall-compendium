@@ -1,6 +1,6 @@
 import type { Range, Source } from "../../../../pipeline/src/publish/document.ts";
 import { creatures, items } from "./documents.server.ts";
-import { confirmed, isSteady, isUnconfirmed } from "./sources.ts";
+import { isSteady } from "./sources.ts";
 import { and, atPlace, several, span, splitPlace } from "./words.ts";
 
 /** Whether a creature leaves an item: every one of them, those in some places, or some without a pattern. */
@@ -15,11 +15,10 @@ function droppedBy(address: string, name: string): Dropped | null {
   if (drops.some(isAlways)) return "every";
   const versions = items.get(drops[0]!.item.address ?? "")?.versions ?? [];
   const { sources } = versions.find((version) => version.name === name) ?? versions[0]!;
-  const own = confirmed(sources).filter((source) => source.kind === "creature" && source.page?.address === address && isSteady(source)); // prettier-ignore
+  const own = sources.filter((source) => source.kind === "creature" && source.page?.address === address && isSteady(source)); // prettier-ignore
   const places = [...new Set(own.map(({ place }) => place!.name))];
-  const homes = new Set(creature.places.filter((home) => !isUnconfirmed(home)).map(({ place }) => place.name)); // prettier-ignore
+  const homes = new Set(creature.places.map(({ place }) => place.name)); // prettier-ignore
   if (places.length > 0 && places.length < homes.size) return { places, of: homes.size };
-  // One without the drop can live only where the way is unconfirmed, and its own page leaves that place's drops out.
   const isEvery = [...homes].every(
     (home) =>
     creature.dropsAt.some(({ place, drops: here }) => place.name === home && here.some((drop) => isAlways(drop) && drop.item.name === name)), // prettier-ignore
@@ -50,7 +49,7 @@ const FEW = 3;
 /** `Every Javak in Westford drops it, and so do 2 of the 3 in Eastford`. Counts leave no room for a wrong guess. */
 function someOf(address: string, name: string, from: string, what: string): string {
   const creature = creatures.get(address)!;
-  const homes = new Set(creature.places.filter((home) => !isUnconfirmed(home)).map(({ place }) => place.name)); // prettier-ignore
+  const homes = new Set(creature.places.map(({ place }) => place.name)); // prettier-ignore
   const all = creature.dropsAt.filter(({ place }) => homes.has(place.name)).flatMap(({ place, count, drops }) => {
     const drop = drops.find(({ item }) => item.name === name);
     return drop ? [{ where: atPlace(place.name), count, ...drop }] : [];

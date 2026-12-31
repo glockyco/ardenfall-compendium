@@ -3,7 +3,7 @@ import { rulesRoute } from "../site.ts";
 import type { MenuArt, MenuEntry, MenuParts } from "../menu.ts";
 import { picture } from "../pictures.ts";
 import { achievements, listPath, shownMedals } from "./achievementlinks.server.ts";
-import { items } from "./documents.server.ts";
+import { obtainable } from "./documents.server.ts";
 import { greeting, wordsPath } from "./glossary.server.ts";
 import { kindOf, kindsWith, listUrl } from "./kinds.ts";
 import { photosOf } from "./photos.server.ts";
@@ -30,7 +30,7 @@ function painted(id: string, sun?: MenuArt["sun"], isStanding?: true): MenuArt {
 function kindArt(kind: ReturnType<typeof kindsWith>[number]): MenuArt {
   const cutout = kindPicture(kind);
   if (cutout) return { cutout, sun: "thing" };
-  const icon = [...items.values()].find((item) => item.icon && kindOf(item.type) === kind)?.icon;
+  const icon = obtainable.items.find((item) => item.icon && kindOf(item.type) === kind)?.icon;
   return { sun: "thing", ...(icon ? { symbol: iconUrl(icon) } : {}) };
 }
 
@@ -42,7 +42,7 @@ function wordsArt({ scene, figure }: NonNullable<typeof greeting>): MenuArt {
 
 /** The pages of the menu in their order, each with what stands for it. */
 export function menuParts(): MenuParts {
-  const kinds = kindsWith([...items.values()].map(({ type }) => type));
+  const kinds = kindsWith(obtainable.items.map(({ type }) => type));
   const world: MenuEntry[] = [
     { name: "Places", href: "/places", art: painted("places") },
     { name: "People", href: "/people", art: painted("people", "person", true) },

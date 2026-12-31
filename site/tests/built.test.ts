@@ -650,7 +650,7 @@ const itemsOf = async (folder: string) =>
 test("merchants pay the most only where another one pays less", async () => {
   const seen = { same: 0, most: 0 };
   const people = await Promise.all((await readdir(join(demo, "people"))).map(async (file) => JSON.parse(await readFile(join(demo, "people", file), "utf8")) as PersonDocument)); // prettier-ignore
-  const merchants = people.filter(({ buys, unconfirmed }) => buys !== null && unconfirmed === null);
+  const merchants = people.filter(({ buys }) => buys !== null);
   for (const { address, versions } of await itemsOf(demo)) {
     const page = readable(await readFile(join(publicSite, `items/${address}.html`), "utf8"));
     const isMost = / pays? the most for it/.test(page);
@@ -736,7 +736,7 @@ test("a page of many parts leads to each of them, and every link of it finds its
 });
 
 test("no fold hides less than it takes to open it", async () => {
-  const tiny = /<summary[^>]*>\s*(?:[12] (?:more|unconfirmed)|Show all [12]|[^<]*\([12]\))\s*<\/summary>/; // prettier-ignore
+  const tiny = /<summary[^>]*>\s*(?:[12] more|Show all [12]|[^<]*\([12]\))\s*<\/summary>/; // prettier-ignore
   for (const site of [publicSite, fullSite])
     for (const [path, html] of await pagesOf(site))
       expect(tiny.exec(html.replace(/<!--.*?-->/gs, ""))?.[0], path).toBeUndefined();

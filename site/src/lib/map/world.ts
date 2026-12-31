@@ -1,7 +1,7 @@
 // The map of the whole world: the game's own picture, the names of its places and thousands of marks. The same
 // stage shows an interior in its place, so that a phone never holds two.
 import type { WorldMap } from "../../../../pipeline/src/map/world.ts";
-import { around, aroundSpots, type Area } from "./area.ts";
+import { aroundSpots, type Area } from "./area.ts";
 import { parting } from "./apart.ts";
 import {
   countPart,
@@ -29,7 +29,6 @@ import { layersOf, type Trace } from "./traces.ts";
 export interface WorldMark extends Point {
   id: string;
   kind: string;
-  unconfirmed: boolean;
   /** A red point on the mark says that the law forbids it. */
   isCrime?: boolean;
   /** Written beside the mark where there is room. */
@@ -44,17 +43,12 @@ export interface WorldMark extends Point {
   heap?: readonly WorldMark[];
 }
 
-/** An interior. It shows one of its grounds at a time. */
-export interface Scene {
-  /** By their names. */
-  grounds: Record<string, Ground>;
-  /** Every name that a mark in it can have. */
-  names: string[];
-}
-
-interface Ground extends Drawn {
+/** An interior. */
+export interface Scene extends Drawn {
   /** The rectangle around the ground and everything that is there, some of it beyond the known ground. */
   whole: Area;
+  /** Every name that a mark in it can have. */
+  names: string[];
 }
 
 interface Options {
@@ -119,9 +113,8 @@ export async function mountWorld(options: Options) {
 
   /** The names beside the marks. */
   let small = outside;
-  let scene: Record<string, Ground & { cave: Awaited<ReturnType<typeof groundFor>> }> | undefined;
-  /** The ground of the interior that shows. */
-  let ground = "";
+  /** The interior that shows in place of the world. */
+  let scene: (Scene & { cave: Awaited<ReturnType<typeof groundFor>> }) | undefined;
   /** How many of its highest layers are gone. */
   let lifted = 0;
   /** Counts the changes between the world and the interiors, because pictures can come late. */
@@ -159,9 +152,9 @@ export async function mountWorld(options: Options) {
 
   /** An interior is small, so it can come closer. */
   const closest = () => (scene ? 5.2 : closestOf(map));
-  const within = (): Area => (scene ? around(Object.values(scene).map(({ whole }) => whole)) : map);
+  const within = (): Area => scene?.whole ?? map;
   const home = (size: Size): View => {
-    const shown = scene?.[ground]?.whole ?? within();
+    const shown = within();
     // Half a mark reaches beyond its spot.
     const margin = scene ? 44 : 24;
     const views = options.rooms().map(({ left, right, top, bottom }): View => {
@@ -177,7 +170,7 @@ export async function mountWorld(options: Options) {
     return views.reduce((a, b) => (b.zoom > a.zoom ? b : a));
   };
   const titleOf = ({ name, label, heap }: WorldMark) => name ?? (heap ? undefined : label);
-  const groupOf = ({ kind, unconfirmed, height }: WorldMark) => partOf(kind, unconfirmed, height);
+  const groupOf = ({ kind, height }: WorldMark) => partOf(kind, height);
   const signOf = (mark: WorldMark): Sign => ({
     x: mark.x,
     y: mark.y,
@@ -423,7 +416,7 @@ export async function mountWorld(options: Options) {
       ...(selected ? [{ mark: selected, scale: 1.3 }] : []),
     ];
     return [
-      ...(scene ? (scene[ground]?.cave.layers(moment, lifted) ?? []) : land.layers(moment, 0)),
+      ...(scene ? scene.cave.layers(moment, lifted) : land.layers(moment, 0)),
       ...layersOf(container, traces, moment),
       signs("regions", layers.get(large)!, large),
       ...(hits || !stand.isParted
@@ -469,7 +462,7 @@ export async function mountWorld(options: Options) {
       ),
       signs(
         "stops",
-        stops.map(({ x, y, kind }) => ({ x, y, part: partOf(kind, false) })),
+        stops.map(({ x, y, kind }) => ({ x, y, part: partOf(kind) })),
         icons,
       ),
       dots(
@@ -515,7 +508,7 @@ export async function mountWorld(options: Options) {
   const found = (press: Point, moment: Moment) =>
     markAt(standing(moment).all, press, standing(moment).at, radius);
   const isStack = (press: Point, moment: Moment) =>
-    scene?.[ground]?.cave.isStack?.(moment.under(press)) ?? false;
+    scene?.cave.isStack?.(moment.under(press)) ?? false;
   const stage = mountStage({
     container,
     get within() {
@@ -576,17 +569,13 @@ export async function mountWorld(options: Options) {
     /** Shows an interior, or the world again, without any marks. False when another call came later. */
     async enter(next: Scene | undefined): Promise<boolean> {
       const turn = ++turns;
-      const [grounds, words] = await Promise.all([
-        Promise.all(
-          Object.entries(next?.grounds ?? {}).map(async ([name, own]) => {
-            return [name, { ...own, cave: await groundFor(own) }] as const;
-          }),
-        ),
+      const [cave, words] = await Promise.all([
+        next && groundFor(next),
         next ? drawNames(next.names, { ...look, size: 18 }) : outside,
       ]);
       if (turn !== turns) return false;
       small = words;
-      scene = next && Object.fromEntries(grounds);
+      scene = next && cave && { ...next, cave };
       [marks, hits, selected, pointed, arrived] = [[], undefined, undefined, undefined, undefined];
       enterSide = undefined;
       groups = new Map();
@@ -595,9 +584,9 @@ export async function mountWorld(options: Options) {
       sides = new Map();
       return true;
     },
-    /** Shows one of the grounds without as many of its highest layers. */
-    stand(on: string, without: number) {
-      [ground, lifted] = [on, without];
+    /** Shows an interior without as many of its highest layers. */
+    stand(without: number) {
+      lifted = without;
       stage.refresh();
     },
     /** The view of the whole map. */

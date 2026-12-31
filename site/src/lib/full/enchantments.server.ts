@@ -1,12 +1,12 @@
 import type { ItemDocument, Version } from "../../../../pipeline/src/publish/document.ts";
 import { character } from "#lib/build.ts";
 import { lookOf } from "./cast.server.ts";
-import { enchantmentGroups, items } from "./documents.server.ts";
+import { enchantmentGroups, obtainable } from "./documents.server.ts";
 import { type Enchantment, enchantmentId, type Purpose } from "./enchantments.ts";
 import { rowUrl } from "./itemlinks.server.ts";
 import { wayBy } from "./named.server.ts";
 import { iconUrl } from "./pictures.ts";
-import { confirmed, rankOf } from "./sources.ts";
+import { rankOf } from "./sources.ts";
 import { and, several } from "./words.ts";
 
 interface Found {
@@ -44,7 +44,7 @@ const onTypes = (types: readonly string[]) => `on ${and(types.map((type) => seve
 
 const found = [
   ...Map.groupBy(
-    [...items.values()].flatMap((item) =>
+    obtainable.items.flatMap((item) =>
       item.versions.flatMap(
         (version): Found[] =>
         [...new Map(version.facts.effects.flatMap(({ from, when }) => (from === null ? [] : [[enchantmentId(from, when), { item, version, name: from, when }] as const]))).values()], // prettier-ignore
@@ -71,7 +71,7 @@ const own = found
       types,
       things: own
         .map((one) => {
-          const sources = confirmed(one.version.sources);
+          const sources = one.version.sources;
           return { one, sources, rank: rankOf(sources) };
         })
         .toSorted((a, b) => a.rank - b.rank || a.one.item.name.localeCompare(b.one.item.name, "en"))
@@ -81,7 +81,7 @@ const own = found
           look: lookOf(one.item.address),
           type: one.item.type,
           texts: one.version.facts.effects.filter(isIn(one)).map(({ text, grows }) => ({ text, grows })), // prettier-ignore
-          way: sources.length > 0 ? wayBy(sources) : null,
+          way: wayBy(sources),
         })),
     };
   })

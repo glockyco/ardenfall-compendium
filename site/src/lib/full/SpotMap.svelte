@@ -233,7 +233,7 @@
         <span class="key"><KindIcon {id} />{title}</span>
       {/each}
       {#if inside}
-        {@const legend = legendOf(inside.floors.length, inside.shapes.endsWith("/all.json"))}
+        {@const legend = legendOf(inside.floors.length)}
         {#if legend}<p>{legend}</p>{/if}
         {@const asked = /(?:quest|item)=[^&]+/.exec(href)?.[0]}
         <a href="/map?inside={inside.address}{asked ? `&${asked}` : ''}">Large map</a>

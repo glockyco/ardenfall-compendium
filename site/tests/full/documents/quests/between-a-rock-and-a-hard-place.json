@@ -82,8 +82,7 @@
       "instead": [],
       "anyOf": [],
       "note": null,
-      "hints": [],
-      "unconfirmed": null
+      "hints": []
     },
     {
       "title": "Return to Ferrywoman Plim",
@@ -131,8 +130,7 @@
                   "address": "snorf-burrow"
                 },
                 "conditions": [],
-                "pages": [],
-                "unconfirmed": null
+                "pages": []
               }
             ],
             "ends": false,
@@ -155,8 +153,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
-                "pages": [],
-                "unconfirmed": null
+                "pages": []
               }
             ],
             "ends": false,
@@ -179,8 +176,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
-                "pages": [],
-                "unconfirmed": null
+                "pages": []
               }
             ],
             "ends": false,
@@ -203,8 +199,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
-                "pages": [],
-                "unconfirmed": null
+                "pages": []
               }
             ],
             "ends": false,
@@ -259,8 +254,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
-                "pages": [],
-                "unconfirmed": null
+                "pages": []
               }
             ],
             "ends": false,
@@ -279,8 +273,7 @@
       "instead": [],
       "anyOf": [],
       "note": null,
-      "hints": [],
-      "unconfirmed": null
+      "hints": []
     }
   ],
   "shortcuts": [],
@@ -296,7 +289,6 @@
   "changes": [],
   "early": [],
   "ending": ["The ferry runs again."],
-  "unconfirmed": null,
   "guide": {
     "banner": null,
     "roles": [],

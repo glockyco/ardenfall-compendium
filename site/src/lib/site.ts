@@ -9,8 +9,6 @@ export const guidePath = "/quests/between-a-rock-and-a-hard-place";
  */
 export const rulesRoute = pages[1];
 export const aboutPath = pages[2];
-/** Where a reader learns what "unconfirmed" means. */
-export const unconfirmedPath = `${aboutPath}#unconfirmed`;
 /** The way through the whole Demo. Pages link to it by `demoPath` in `build.ts`. */
 export const demoRoute = pages[3];
 /** The pages that tell of the Demo alone. */

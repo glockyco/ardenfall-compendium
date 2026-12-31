@@ -63,17 +63,7 @@
           "z": 8
         }
       ],
-      "conditions": [
-        {
-          "kind": "unconfirmed",
-          "text": "About 12 m above the ground.",
-          "short": "12 m up",
-          "items": [],
-          "factions": [],
-          "quests": [],
-          "people": []
-        }
-      ],
+      "conditions": [],
       "page": {
         "kind": "creature",
         "name": "Burrow Snorfblatt",
@@ -87,7 +77,6 @@
   "plants": [],
   "containers": [],
   "nothing": null,
-  "unconfirmed": null,
   "address": "snorf-burrow",
   "name": "Snorf Burrow",
   "opening": "The entrance is in Zorbleton Cellar."

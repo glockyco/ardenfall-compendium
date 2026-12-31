@@ -1,0 +1,45 @@
+<script lang="ts">
+  import type { Snippet } from "svelte";
+
+  interface Props {
+    /** How many of them a player can get. */
+    count: number;
+    /** What one of them is called, such as `item`. */
+    word: string;
+    /** How many more only the files of the game have. */
+    unobtainable: number;
+    /** Whether the list shows those too. */
+    isAll: boolean;
+    isReady: boolean;
+    children?: Snippet;
+  }
+  /** How long a list is, with the button for what nobody can get. The list leaves that out by itself. */
+  let { count, word, unobtainable, isAll = $bindable(), isReady, children }: Props = $props();
+</script>
+
+<p role="status">
+  {count === 0 ? "No matches" : `${count} ${word}${count === 1 ? "" : "s"}`}
+  {#if unobtainable > 0}
+    <button
+      type="button"
+      class="link"
+      class:for-scripts={!isReady}
+      onclick={() => (isAll = !isAll)}
+    >
+      {isAll ? "Hide" : "Show"}
+      {unobtainable} that you can't get
+    </button>
+  {/if}
+  {@render children?.()}
+</p>
+
+<style>
+  p {
+    margin-top: var(--space-3);
+    color: var(--ink-soft);
+    font: var(--font-small);
+  }
+  p :global(.link) {
+    margin-left: var(--space-2);
+  }
+</style>

@@ -19,8 +19,6 @@ export interface VersionView {
   /** Where to get it in a few words. */
   way: readonly Piece[];
   sources: VersionSources;
-  /** Why no source is known. */
-  withoutSource?: string | null;
   /** The page of the thing itself, when this one is about something else. */
   page?: string;
 }

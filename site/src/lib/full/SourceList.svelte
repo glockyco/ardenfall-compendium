@@ -20,22 +20,8 @@
 {#snippet list(rows: readonly SourceRow[])}
   <Rows>
     {#each rows as row (row.id)}
-      {@const {
-        id,
-        name,
-        href,
-        many,
-        value,
-        asks,
-        unit,
-        pocket,
-        finds,
-        isTheft,
-        face,
-        kind,
-        unconfirmed,
-      } = row}
-      {#snippet mark()}<KindIcon id={kind} unconfirmed={unconfirmed !== undefined} />{/snippet}
+      {@const { id, name, href, many, value, asks, unit, pocket, finds, isTheft, face, kind } = row}
+      {#snippet mark()}<KindIcon id={kind} />{/snippet}
       <ListRow
         {id}
         {name}
@@ -80,15 +66,5 @@
       </Part>
     {/each}
     {@render flown(false)}
-  </More>
-{/if}
-{#if sources.unsure.rows.length > 0}
-  <More
-    count={sources.unsure.rows.length}
-    title="{sources.unsure.rows.length} unconfirmed"
-    isUnconfirmed
-  >
-    {@render above(sources.unsure.notes)}
-    {@render list(sources.unsure.rows)}
   </More>
 {/if}

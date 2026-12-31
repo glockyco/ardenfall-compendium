@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { unconfirmedPath } from "#lib/site.ts";
   import Hours from "./Hours.svelte";
   import Icon from "./Icon.svelte";
   import KindIcon from "./KindIcon.svelte";
@@ -11,7 +10,6 @@
   import Pin from "./Pin.svelte";
   import Rows from "./Rows.svelte";
   import Tag from "./Tag.svelte";
-  import { UNCONFIRMED_HINT } from "./words.ts";
 
   /** What the reader has looked for. */
   interface Found {
@@ -106,11 +104,11 @@
 {/snippet}
 
 <!-- Every picture has its room before it is there. What has none shows its mark in the ring of the cards. -->
-{#snippet figure(look: Look | undefined, kind: string, unconfirmed: boolean, number?: string)}
+{#snippet figure(look: Look | undefined, kind: string, number?: string)}
   <div class="figure" class:drawn={!look || typeof look === "string"}>
     {#if look}<Icon {look} size={56} />
     {:else if number}<Pin label={number} />
-    {:else}<KindIcon id={kind} {unconfirmed} />{/if}
+    {:else}<KindIcon id={kind} />{/if}
   </div>
 {/snippet}
 
@@ -152,10 +150,10 @@
           <div class="view" style:--sky={row.view.sky}>
             {#key row.view.src}<img src={row.view.src} alt="" />{/key}
           </div>
-        {:else}{@render figure(row.look, row.kind, row.unconfirmed !== undefined, row.number)}{/if}
+        {:else}{@render figure(row.look, row.kind, row.number)}{/if}
         <div>
           <p class="kind">
-            <KindIcon id={row.kind} unconfirmed={row.unconfirmed !== undefined} />
+            <KindIcon id={row.kind} />
             {found?.name ?? (row.type || kindOf(row.kind).one)}
           </p>
           <h2 tabindex="-1" bind:this={heading}>
@@ -180,12 +178,6 @@
           <Hours hours={row.hours} chosen={hour} onShow={onHour} />
           {#if part}<p><strong>{part.value}</strong><br />{part.name}</p>{/if}
         </div>
-      {/if}
-      {#if row.unconfirmed}
-        <p class="doubt">
-          <a href={unconfirmedPath} title={UNCONFIRMED_HINT}>Unconfirmed</a>.
-          {row.unconfirmed}
-        </p>
       {/if}
       {#if row.leads}
         {@const { leads } = row}
@@ -231,7 +223,7 @@
     {/if}
   {:else if found}
     <div class="lead">
-      {#if found.look}{@render figure(found.look, "finds", false)}{/if}
+      {#if found.look}{@render figure(found.look, "finds")}{/if}
       <h2 tabindex="-1" bind:this={heading}>
         {#if found.href}<a href={found.href}>{found.name}</a>{:else}{found.name}{/if}
       </h2>
@@ -372,13 +364,6 @@
     padding-top: var(--space-2);
     border-top: 1px solid var(--line);
     color: var(--ink-soft);
-  }
-  .panel .doubt {
-    margin-top: var(--space-2);
-    color: var(--ink-soft);
-  }
-  .doubt a {
-    color: var(--ink);
   }
   .ways {
     display: flex;

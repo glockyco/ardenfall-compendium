@@ -113,8 +113,7 @@
           "pages": [],
           "about": null
         }
-      ],
-      "unconfirmed": null
+      ]
     },
     {
       "title": "Find something that calms a snorfblatt",
@@ -162,8 +161,7 @@
           "instead": [],
           "anyOf": [],
           "note": null,
-          "hints": [],
-          "unconfirmed": null
+          "hints": []
         },
         {
           "title": "Pick some quibblewort",
@@ -198,13 +196,11 @@
           "instead": [],
           "anyOf": [],
           "note": null,
-          "hints": [],
-          "unconfirmed": null
+          "hints": []
         }
       ],
       "note": null,
-      "hints": [],
-      "unconfirmed": null
+      "hints": []
     },
     {
       "title": "Ask Merla about the humming",
@@ -241,8 +237,7 @@
       "instead": [],
       "anyOf": [],
       "note": null,
-      "hints": [],
-      "unconfirmed": null
+      "hints": []
     },
     {
       "title": "Tell Old Wimble what hums",
@@ -286,8 +281,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
-                "pages": [],
-                "unconfirmed": null
+                "pages": []
               },
               {
                 "kind": "say",
@@ -312,8 +306,7 @@
                     }
                   }
                 ],
-                "pages": [],
-                "unconfirmed": null
+                "pages": []
               }
             ],
             "ends": true,
@@ -355,8 +348,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
-                "pages": [],
-                "unconfirmed": null
+                "pages": []
               }
             ],
             "ends": false,
@@ -421,8 +413,7 @@
                 "instead": [],
                 "anyOf": [],
                 "note": null,
-                "hints": [],
-                "unconfirmed": null
+                "hints": []
               }
             ],
             "rewards": [
@@ -455,8 +446,7 @@
                     "name": "Snorfblatt",
                     "address": "snorfblatt"
                   }
-                ],
-                "unconfirmed": null
+                ]
               }
             ],
             "ends": true,
@@ -482,8 +472,7 @@
       "instead": [],
       "anyOf": [],
       "note": null,
-      "hints": [],
-      "unconfirmed": null
+      "hints": []
     }
   ],
   "shortcuts": ["You can skip step 2 for \"Look at this hair.\"."],
@@ -548,8 +537,7 @@
               }
             }
           ],
-          "pages": [],
-          "unconfirmed": null
+          "pages": []
         }
       ],
       "after": ["It was only the wind."],
@@ -626,8 +614,7 @@
               }
             }
           ],
-          "pages": [],
-          "unconfirmed": null
+          "pages": []
         }
       ],
       "after": ["It was only the wind."],
@@ -664,8 +651,7 @@
           "then": [],
           "place": null,
           "conditions": [],
-          "pages": [],
-          "unconfirmed": null
+          "pages": []
         }
       ],
       "ends": false,
@@ -687,6 +673,5 @@
     }
   ],
   "ending": [],
-  "unconfirmed": null,
   "guide": null
 }

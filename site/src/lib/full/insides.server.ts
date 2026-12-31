@@ -29,9 +29,7 @@ export function onDrawing<T extends Spot>(address: string, spot: T): T {
 /** Whether the map of an interior reaches as far as a spot. */
 export function isDrawn(address: string, { x, z }: Spot): boolean {
   const map = interiorMaps.get(address);
-  return [map?.sure, map?.all].some(
-    (area) => area && x > area.west && x < area.east && z > area.south && z < area.north,
-  );
+  return map !== undefined && x > map.west && x < map.east && z > map.south && z < map.north;
 }
 
 /** Where something of a place lies on the world map, which is where a player gets in when it lies in an interior. */
@@ -51,32 +49,16 @@ export function spotsAt(spots: readonly (Spot & RowSpot)[], address: string): Ro
 }
 
 /** The maps of the interiors in which some of these rows lie, the one with the most spots first. */
-export function insidesOf(
-  rows: readonly { readonly spots: readonly RowSpot[]; readonly unconfirmed?: string }[],
-): InsideMap[] {
-  const found = new Map<string, { spots: RowSpot[]; isDoubted: boolean }>();
-  for (const { spots, unconfirmed } of rows)
-    for (const spot of spots) {
-      if (!spot.inside) continue;
-      const known = found.get(spot.inside) ?? { spots: [], isDoubted: false };
-      known.spots.push(spot);
-      if (unconfirmed) known.isDoubted = true;
-      found.set(spot.inside, known);
-    }
-  return [...found]
-    .toSorted(([, a], [, b]) => b.spots.length - a.spots.length)
-    .map(([address, { spots, isDoubted }]) => insideOf(address, spots, isDoubted));
+export function insidesOf(rows: readonly { readonly spots: readonly RowSpot[] }[]): InsideMap[] {
+  const inside = rows.flatMap(({ spots }) => spots).filter((spot) => spot.inside !== undefined);
+  return [...Map.groupBy(inside, (spot) => spot.inside!)]
+    .toSorted(([, a], [, b]) => b.length - a.length)
+    .map(([address, spots]) => insideOf(address, spots));
 }
 
-/** The map of an interior beside a page. What is unconfirmed can lie on ground to which no way is known. */
-export function insideOf(
-  address: string,
-  spots: readonly RowSpot[],
-  isDoubted: boolean,
-): InsideMap {
-  const { sure, all } = interiorMaps.get(address)!;
-  const drawing = (isDoubted ? all : null) ?? sure ?? all!;
-  const ground = drawing === all ? "all" : "sure";
+/** The map of an interior beside a page. */
+export function insideOf(address: string, spots: readonly RowSpot[]): InsideMap {
+  const drawing = interiorMaps.get(address)!;
   const { west, east, south, north, floors } = drawing;
   const { name, ways } = placeDocuments.get(address)!;
   const out = ways.filter(({ to }) => to.address !== address);
@@ -85,7 +67,7 @@ export function insideOf(
     address,
     name,
     area: { west, east, south, north },
-    shapes: `/map/interiors/${address}/${ground}.json`,
+    shapes: `/map/interiors/${address}.json`,
     floors,
     ranges: Object.fromEntries(Object.entries(drawing.spots).filter(([key]) => keys.has(key))),
     entrances: entrancesOf(address).map(({ x, z }) => ({ x, z })),
