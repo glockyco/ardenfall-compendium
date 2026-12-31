@@ -1,7 +1,7 @@
 import { mkdir } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { join, resolve } from "node:path";
-import { gameOf, type BuildIdentity, type Game } from "../../../pipeline/src/snapshot/identity";
+import type { BuildIdentity } from "../../../pipeline/src/snapshot/identity";
 import { ControlCommandError } from "../control-types";
 import type { JobRunner } from "../jobs";
 import { gameFolder, type GameSession, type SessionOptions, withGame } from "../session";
@@ -13,8 +13,6 @@ import { drawSheets } from "./sheet";
 import type { Shot } from "./shot-list";
 
 export interface PhotoOptions extends SessionOptions {
-  /** The game that the list is for. */
-  game: Game;
   shots: readonly Shot[];
   /** The name of the folder. An existing one goes on with the pictures that it lacks. */
   run: string;
@@ -55,9 +53,6 @@ async function runShots(
 ): Promise<PhotoRun> {
   takeOver();
   const { shots } = options;
-  const game = gameOf(build);
-  if (game !== options.game)
-    throw new Error(`The list is for the game "${options.game}", but "${game}" runs.`);
   let peak = 0;
   const measure = async (after: string) => {
     const footprint = await (options.measure ?? gameFootprint)();
@@ -66,9 +61,9 @@ async function runShots(
     return footprint.total;
   };
 
-  const folder = join(resolve(options.outputBaseDir), "photos", game, options.run);
+  const folder = join(resolve(options.outputBaseDir), "photos", options.run);
   await mkdir(folder, { recursive: true });
-  const record = await openRecord(folder, game, build);
+  const record = await openRecord(folder, build);
   const failedBefore = (shot: Shot) =>
     record.pictures.some((entry) => "failure" in entry && isDeepStrictEqual(entry.shot, shot));
   // One that failed before comes last, or it could use up each new start of the game.
@@ -165,9 +160,9 @@ async function take(
   };
 }
 
-async function openRecord(folder: string, game: Game, build: BuildIdentity): Promise<PhotoRecord> {
+async function openRecord(folder: string, build: BuildIdentity): Promise<PhotoRecord> {
   const found = await readRecord(folder);
-  if (found === null) return { game, build, pictures: [] };
+  if (found === null) return { build, pictures: [] };
   if (!isDeepStrictEqual(found.build, build))
     throw new Error(`${folder} holds pictures of another build. Take a new folder.`);
   return found;

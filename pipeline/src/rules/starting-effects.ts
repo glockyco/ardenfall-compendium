@@ -50,7 +50,7 @@ const APART: ReadonlySet<string> = new Set([
  * because every number of the page could be wrong.
  */
 export function dealtWith(
-  { rows, rules }: Pick<LoadedSnapshot, "rows" | "rules">,
+  { rows }: Pick<LoadedSnapshot, "rows">,
   effects: readonly AppliedEffect[],
 ): (attack: Pick<Attack, "damageType">) => number {
   const shares = strongest(effects).map(({ effect: { id }, level, lifetime }) => {
@@ -69,8 +69,6 @@ export function dealtWith(
     for (const kind of effect.actionClasses)
       if (kind !== "ModStatEffect" && !APART.has(kind))
         throw refuse(`Nobody has read what its ${kind} does to a hit.`);
-    if (effect.statChanges.some(({ stat }) => rules.strength.hitsFollow.includes(stat.id)))
-      throw refuse("It changes an attribute that the damage of a creature follows.");
     return () => 1;
   });
   return (attack) => shares.reduce((left, share) => left * share(attack), 1);

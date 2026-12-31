@@ -1,4 +1,3 @@
-import type { Game } from "../../../pipeline/src/snapshot/identity";
 import {
   onlyKeys,
   requireList,
@@ -74,7 +73,6 @@ interface Scout {
 }
 
 interface ShotList {
-  game: Game;
   shots: Shot[];
   scouts: Scout[];
 }
@@ -101,9 +99,7 @@ const SHARED = [
 /** Reads a list and refuses whatever it doesn't know, because a misspelled setting would go unnoticed. */
 export function parseShotList(value: unknown): ShotList {
   const list = requireRecord(value, "The list");
-  onlyKeys(list, ["game", "defaults", "scoutDefaults", "shots", "scouts"], "The list");
-  if (list.game !== "demo" && list.game !== "main")
-    throw new Error('The list needs "game" with "demo" or "main".');
+  onlyKeys(list, ["defaults", "scoutDefaults", "shots", "scouts"], "The list");
   const defaults = requireRecord(list.defaults, "defaults");
   onlyKeys(defaults, SHARED, "defaults");
   const scoutDefaults = requireRecord(list.scoutDefaults, "scoutDefaults");
@@ -115,7 +111,7 @@ export function parseShotList(value: unknown): ShotList {
   const names = [...shots.map(({ name }) => name), ...scouts.map((entry) => entry.shot.name)];
   const twice = names.find((name, index) => names.indexOf(name) !== index);
   if (twice !== undefined) throw new Error(`The list has "${twice}" twice.`);
-  return { game: list.game, shots, scouts };
+  return { shots, scouts };
 }
 
 /** The views of a scout, one shot each. */

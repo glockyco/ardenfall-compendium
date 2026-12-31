@@ -9,10 +9,8 @@ import { seenFrom, SETUP } from "./photos/models";
 import { renderModels } from "./photos/render";
 import { compareWithPlayer, parseStands } from "./photos/compare";
 import { takePhotos } from "./photos/run";
-import { gameOf } from "../../pipeline/src/snapshot/identity";
 import { shotsOf, type Look } from "./photos/shots-from-snapshot";
 import { pick } from "./photos/pick";
-import { parseSame } from "./photos/clips";
 import { parseChosen, placePictures } from "./photos/place";
 import { candidates, chosen, parseShotList } from "./photos/shot-list";
 import { SdkControllerClient } from "./sdk-control-client";
@@ -35,8 +33,8 @@ const USAGE = `Usage:
                      [--only <name,name>] [--kind <person,character,item>]
                      [--into <folder name>] [--stop-above <GB>] [--no-quit] [--max-memory <GB>]
   controller shots   --snapshot <dir> --plays <dir> --look <look.json> --to <list.json>
-  controller place   (--public | --protected) [--models <run folder>]... [--photos <run folder>]...
-                     [--chosen <chosen.json>] [--clips <folder>]... [--same <same.json>] --to <documents>/photos
+  controller place   [--models <run folder>]... [--photos <run folder>]...
+                     [--chosen <chosen.json>] [--clips <folder>]... --to <documents>/photos
   controller pick    --from <run folder> --to <dir> <name>...
 A negative number needs the equals sign.
 --try-cell tests the crossings in one cell before the walk and lists the spots near a point. The export ends
@@ -52,9 +50,8 @@ models draws the people, creatures and items that have a page, each alone and tr
 shots writes a list for photos that shows every place, creature and person with a page.
 place puts pictures where the site looks for them, as large as their budget allows. Models know their pages, and
 chosen.json says for the others which shot stands where, such as "places/bisawa/scene": "bisawa". A folder of clips
-holds a still and a clip of each filmed spell. same.json names the spells whose clips may also stand for the other
-build, because they look the same there.
-pick copies pictures of a public build for the site and refuses all others.
+holds a still and a clip of each filmed spell.
+pick copies single pictures at full size.
 A command that talks to the game closes it at the end, also after Ctrl+C. --no-quit leaves it running. Above
 --max-memory, ${MAX_MEMORY_GB} GB unless you name another number, the game is closed at once.`;
 
@@ -134,7 +131,6 @@ async function main(argv: string[]): Promise<void> {
     await withSession(values, async (session) => {
       const result = await takePhotos({
         ...session,
-        game: list.game,
         shots,
         run: values.into ?? `${values.scout ? "scout" : "take"}-${stamp()}`,
         ...(stopAbove === undefined ? {} : { stopAbove: 1024 * number(stopAbove, "--stop-above") }),
@@ -178,7 +174,7 @@ async function main(argv: string[]): Promise<void> {
         "stop-above": { type: "string" },
       },
     });
-    const { build, subjects } = await subjectsOf(...snapshotOf(values));
+    const subjects = await subjectsOf(...snapshotOf(values));
     const names = values.only?.split(",");
     const kinds = values.kind?.split(",");
     const chosen = subjects.filter(
@@ -189,7 +185,6 @@ async function main(argv: string[]): Promise<void> {
     await withSession(values, async (session) => {
       const result = await renderModels({
         ...session,
-        game: gameOf(build),
         subjects: chosen,
         setup: seenFrom(SETUP, {
           ...(values.angle === undefined ? {} : { angle: number(values.angle, "--angle") }),
@@ -207,24 +202,20 @@ async function main(argv: string[]): Promise<void> {
       options: { ...SNAPSHOT_FLAGS, look: { type: "string" }, to: { type: "string" } },
     });
     const look = JSON.parse(await readFile(required(values.look, "--look"), "utf8")) as Look;
-    const { list } = await shotsOf(...snapshotOf(values), look);
+    const list = await shotsOf(...snapshotOf(values), look);
     await writeFile(required(values.to, "--to"), `${JSON.stringify(list, null, 2)}\n`);
   } else if (command === "place") {
     const { values } = parseArgs({
       args,
       options: {
-        public: { type: "boolean", default: false },
-        protected: { type: "boolean", default: false },
         models: { type: "string", multiple: true, default: [] },
         photos: { type: "string", multiple: true, default: [] },
         chosen: { type: "string" },
         clips: { type: "string", multiple: true, default: [] },
-        same: { type: "string" },
         to: { type: "string" },
       },
     });
     const placed = await placePictures({
-      audience: audienceOf(values),
       models: values.models,
       photos: values.photos,
       chosen:
@@ -232,10 +223,6 @@ async function main(argv: string[]): Promise<void> {
           ? {}
           : parseChosen(JSON.parse(await readFile(values.chosen, "utf8"))),
       clips: values.clips,
-      same:
-        values.same === undefined
-          ? undefined
-          : parseSame(JSON.parse(await readFile(values.same, "utf8"))),
       to: required(values.to, "--to"),
     });
     for (const { name, width, kilobytes } of placed)
@@ -280,11 +267,6 @@ function snapshotOf(values: {
   plays?: string | undefined;
 }): [string, string] {
   return [required(values.snapshot, "--snapshot"), required(values.plays, "--plays")];
-}
-
-function audienceOf(values: { public: boolean; protected: boolean }): "public" | "protected" {
-  if (values.public === values.protected) throw new Error("Give either --public or --protected.");
-  return values.public ? "public" : "protected";
 }
 
 interface SessionFlags {

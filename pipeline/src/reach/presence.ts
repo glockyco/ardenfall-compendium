@@ -3,7 +3,7 @@ import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { type Checks, every, not, OPEN, type Outlook } from "./checks.ts";
 import { type SceneKind, switchKey } from "./keys.ts";
 import { type NeedReader, NEVER_CREATED, SCENE } from "./needs.ts";
-import { all, cut, fact, type Need, NOTHING, unread } from "./solver.ts";
+import { all, cut, fact, type Need, NOTHING } from "./solver.ts";
 
 export interface Presence {
   readonly need: Need;
@@ -22,24 +22,17 @@ interface Switched {
 }
 
 const THERE: Presence = { need: NOTHING, broughtBy: null, isLasting: true, isNever: false };
-const HIDDEN = "It is switched off, and nothing in the game switches it on.";
-/** The Demo's pages claim only what is proven, and that nothing switches it on isn't. */
-const HIDDEN_IN_DEMO =
-  "It isn't there at the start of the game, and we don't know when it appears.";
+/** Of what nothing switches on. */
+const HIDDEN = cut("It is switched off, and nothing in the game switches it on.", null);
 
 /** Whether the objects of the scenes are there. */
 export class Presences {
-  /** What nothing switches on. */
-  readonly #hidden: Need;
-  readonly #isProvenOnly: boolean;
   readonly #naming = new Map<string, { readonly by: Switch; readonly turnsOn: boolean }[]>();
   constructor(
-    { snapshot, rules }: LoadedSnapshot,
+    { snapshot }: LoadedSnapshot,
     private readonly checks: Checks,
     private readonly needs: NeedReader,
   ) {
-    this.#isProvenOnly = rules.onlyProven;
-    this.#hidden = rules.onlyProven ? unread(HIDDEN_IN_DEMO) : cut(HIDDEN, null);
     for (const by of snapshot.switches) {
       const name = (key: string, turnsOn: boolean): void => {
         this.#naming.set(key, [...(this.#naming.get(key) ?? []), { by, turnsOn }]);
@@ -92,8 +85,8 @@ export class Presences {
     }
     if (deciding.length === 0) {
       if (presentAtStart) return THERE;
-      const need = disabled === undefined ? this.#hidden : cut(NEVER_CREATED, disabled);
-      return { need, broughtBy: [], isLasting: false, isNever: !this.#isProvenOnly };
+      const need = disabled === undefined ? HIDDEN : cut(NEVER_CREATED, disabled);
+      return { need, broughtBy: [], isLasting: false, isNever: true };
     }
     const { atStart, canFail } = every(deciding.map(({ outlook }) => outlook));
     const isLasting = canFail === "no";

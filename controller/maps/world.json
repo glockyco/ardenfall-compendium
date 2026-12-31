@@ -1,0 +1,100 @@
+{
+  "map": "overworld",
+  "cells": [-5, 1, -9, 1],
+  "pixelsPerMetre": 12,
+  "hour": 13,
+  "weather": "clear",
+  "exposure": 0,
+  "hide": [
+    { "name": "pre_env_green-fog" },
+    { "name": "tornado" },
+    { "name": "Tornado" },
+    { "name": "Akaga Fog" },
+    { "name": "Petals" },
+    { "name": "MegaMode" },
+    { "name": "BuffSphere" },
+    { "name": "pre_env_coral-tree" },
+    { "name": "pre_eng_invisible-wall" },
+    { "name": "pre_env_rock-arches", "landmark": true },
+    {
+      "name": "pre_env_rockpile_045",
+      "within": [-225.5, -221.5, -1061.0, -1057.0],
+      "landmark": true
+    },
+    {
+      "name": "pre_env_rockpile_046",
+      "within": [-262.0, -258.0, -1078.5, -1074.5],
+      "landmark": true
+    },
+    {
+      "name": "pre_env_rockpile_047",
+      "within": [-295.0, -291.0, -1090.5, -1086.5],
+      "landmark": true
+    },
+    {
+      "name": "pre_env_rockpile_047",
+      "within": [-264.0, -260.0, -1061.5, -1057.5],
+      "landmark": true
+    },
+    {
+      "name": "pre_env_rockpile_047",
+      "within": [-275.0, -271.0, -1072.5, -1068.5],
+      "landmark": true
+    },
+    {
+      "name": "pre_env_rockpile_048",
+      "within": [-284.5, -280.5, -1076.5, -1072.5],
+      "landmark": true
+    },
+    {
+      "name": "pre_env_rockpile_049",
+      "within": [-273.0, -269.0, -1125.5, -1121.5],
+      "landmark": true
+    },
+    {
+      "name": "pre_env_rockpile_050",
+      "within": [-235.0, -231.0, -1091.0, -1087.0],
+      "landmark": true
+    },
+    {
+      "name": "pre_env_rockpile_050",
+      "within": [-294.5, -290.5, -1106.0, -1102.0],
+      "landmark": true
+    },
+    {
+      "name": "pre_env_rockpile_051",
+      "within": [-258.5, -254.5, -1108.5, -1104.5],
+      "landmark": true
+    },
+    {
+      "name": "pre_env_rockpile_051",
+      "within": [-305.5, -301.5, -1131.0, -1127.0],
+      "landmark": true
+    },
+    {
+      "name": "pre_env_rockpile_052",
+      "within": [-214.5, -210.5, -1077.0, -1073.0],
+      "landmark": true
+    },
+    {
+      "name": "pre_env_rockpile_052",
+      "within": [-235.0, -231.0, -1105.5, -1101.5],
+      "landmark": true
+    },
+    {
+      "name": "pre_env_rockpile_053",
+      "within": [-276.0, -272.0, -1099.5, -1095.5],
+      "landmark": true
+    },
+    {
+      "name": "pre_env_rockpile_055",
+      "within": [-236.0, -232.0, -1061.0, -1057.0],
+      "landmark": true
+    },
+    {
+      "name": "pre_env_rockpile_055",
+      "within": [-236.5, -232.5, -1068.5, -1064.5],
+      "landmark": true
+    }
+  ]
+}

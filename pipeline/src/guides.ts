@@ -1,9 +1,8 @@
 import { checkGuides } from "./guides/check.ts";
 import { wordingOf } from "./guides/moments.ts";
-import { openExport } from "./open.ts";
 import { publishSite } from "./publish/site.ts";
 import { fitPlays, playsOf } from "./reach/plays.ts";
-import { SnapshotError } from "./snapshot/load.ts";
+import { loadSnapshot, SnapshotError } from "./snapshot/load.ts";
 
 const USAGE =
   "usage: bun run pipeline/src/guides.ts <snapshot folder> <plays folder> <guides folder>";
@@ -20,9 +19,8 @@ async function main(): Promise<number> {
     console.error(USAGE);
     return 2;
   }
-  const { loaded } = await openExport(folder);
+  const loaded = await loadSnapshot(folder);
   const plays = fitPlays(loaded, await playsOf(loaded.snapshot.build.productName, playsFolder));
-  // The Demo has no values beyond what its own pages show.
   const site = publishSite(loaded, plays, await wordingOf(guidesFolder));
   const { guides, problems, byHand } = await checkGuides(guidesFolder, site);
   process.stdout.write(

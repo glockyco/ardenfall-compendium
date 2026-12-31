@@ -1,0 +1,100 @@
+{
+  "defaults": {
+    "map": "overworld",
+    "fov": 56,
+    "hour": 10,
+    "weather": "weather_coast_clear",
+    "width": 3840,
+    "height": 2160,
+    "haze": 0.7,
+    "exposure": 0,
+    "settle": 4,
+    "hidePeople": false,
+    "dark": false,
+    "samples": 4,
+    "hide": [],
+    "brighten": 0
+  },
+  "scoutDefaults": {
+    "width": 640,
+    "height": 360,
+    "settle": 2,
+    "samples": 1
+  },
+  "shots": [
+    {
+      "name": "bisawa",
+      "position": [-227, 41.5, -1097],
+      "fov": 56,
+      "hour": 10,
+      "subject": {
+        "point": [-205, 33.6, -1116],
+        "radius": 8
+      }
+    },
+    {
+      "name": "bisawa-stilt-house",
+      "position": [-262, 34.8, -1150],
+      "look": [-225, 37, -1125],
+      "fov": 58,
+      "hour": 9,
+      "subject": {
+        "point": [-240.2, 36.1, -1135.3],
+        "radius": 5
+      }
+    }
+  ],
+  "scouts": [
+    {
+      "name": "harbor",
+      "angles": [195, 205, 215, 225, 235],
+      "distances": [90, 120, 150],
+      "heights": [-5, 8],
+      "fov": 60,
+      "tilt": 6,
+      "hour": 10,
+      "subject": {
+        "point": [51, 42, -1071],
+        "radius": 8
+      }
+    },
+    {
+      "name": "harbor-evening",
+      "angles": [205, 215, 225],
+      "distances": [100, 130],
+      "heights": [-5],
+      "fov": 60,
+      "tilt": 6,
+      "hour": 16.8,
+      "subject": {
+        "point": [51, 42, -1071],
+        "radius": 8
+      }
+    },
+    {
+      "name": "harbor-dew",
+      "angles": [205, 215, 225],
+      "distances": [100, 130],
+      "heights": [-5],
+      "fov": 60,
+      "tilt": 6,
+      "hour": 16.8,
+      "weather": "weather_coast_bubble-dew",
+      "subject": {
+        "point": [51, 42, -1071],
+        "radius": 8
+      }
+    },
+    {
+      "name": "pass",
+      "angles": [0, 45, 90, 135, 180, 225, 270, 315],
+      "distances": [20, 35],
+      "heights": [3, 14],
+      "aboveGround": 1.6,
+      "subject": {
+        "point": [-100, 47, -1076],
+        "radius": 5
+      }
+    }
+  ]
+}

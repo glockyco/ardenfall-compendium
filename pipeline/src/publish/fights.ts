@@ -8,7 +8,7 @@ import type {
   WakingBlow,
 } from "../../../contract/generated/snapshot.ts";
 import type { Contents } from "../rules/contents.ts";
-import type { Fighter } from "../rules/game.ts";
+import { type Fighter, fighterOf } from "../rules/game.ts";
 import { attributeAt } from "../rules/learned.ts";
 import { shareOf } from "../rules/scaling.ts";
 import { dealtWith, nameWith, strengthens } from "../rules/starting-effects.ts";
@@ -147,11 +147,11 @@ function toldApart(form: Form, same: readonly Form[]): string {
 function formOf(context: FightContext, appearance: Appearance): Form {
   const { loaded } = context;
   const { name, facts, level, figure } = appearance;
-  const { characterId, effects } = figure;
-  const { rows, rules } = loaded;
+  const { effects } = figure;
+  const { rows } = loaded;
   const { health, physicalArmor, magicArmor, damage, wakingDamage } = hitting(
     loaded,
-    rules.fighter(characterId, facts, level),
+    fighterOf(facts),
     effects,
   );
   const attacks = facts.attacks.filter((attack) => isUsed(context, appearance, attack));
@@ -214,13 +214,13 @@ function isUsed(
   );
 }
 
-/** How strong people are who attack a player on sight. Null without any, and where nobody has read how they learn. */
+/** How strong people are who attack a player on sight. Null without any. */
 export function enemyOf(
   context: FightContext,
   contents: Pick<Contents, "ofPerson">,
   appearances: readonly Appearance[],
 ): Fight | null {
-  if (appearances.length === 0 || context.loaded.rules.skillAt === null) return null;
+  if (appearances.length === 0) return null;
   const between = (values: readonly number[]) => ({ from: Math.min(...values), to: Math.max(...values) }); // prettier-ignore
   const forms = formsOf(context, appearances);
   const hits = appearances.flatMap((one) => hardestHit(context.loaded, contents, one) ?? []);
@@ -247,14 +247,13 @@ function hardestHit(
       : [];
   });
   const arrows = own.flatMap(({ weapon }) => (weapon.kind === "arrow" ? weapon.damage : []));
-  const skill = rules.skillAt?.(level);
-  if (skill === undefined) return null;
+  const skill = rules.skillAt(level);
   const hits = own.flatMap(({ weapon, minimum }) => {
     const { kind, damage, heavyAttackMultiplier } = weapon;
     if (kind === "arrow" || (kind === "bow" && arrows.length === 0)) return [];
     const curve = rules.strength.curve(kind);
     const attribute = rows.stat.get(weapon.attribute?.id ?? "")?.gameId;
-    if (curve === null || attribute === undefined)
+    if (attribute === undefined)
       throw new Error("The export doesn't say what the damage of a weapon follows.");
     const whole = kind === "bow" ? damage + Math.max(...arrows) : damage * (heavyAttackMultiplier ?? 1); // prettier-ignore
     const { times, plus } = shareOf(curve, { attribute, skill: "", minimum }, { attribute: attributeAt(rows, facts, attribute, level), skill }); // prettier-ignore
@@ -266,35 +265,26 @@ function hardestHit(
 /** What a character is like when a spell calls it to fight for the player. */
 export function summonedAt(
   loaded: LoadedSnapshot,
-  characterId: string,
   facts: CharacterFacts,
   level: number,
 ): SummonedForm {
-  const { rules } = loaded;
-  const { health, damage } = hitting(
-    loaded,
-    rules.fighter(characterId, facts, level),
-    facts.effects,
-  );
-  const { summonedHealth, summonedDamage } = rules.strength;
+  const { health, damage } = hitting(loaded, fighterOf(facts), facts.effects);
   const hits = facts.attacks.flatMap((attack) => {
     const kind = kindOf(attack);
     const onPlayer = kind === null ? null : damage(attack);
-    if (onPlayer === null || onPlayer <= 0) return [];
-    const share = summonedDamage(kind === "Ranged");
-    return [share === null ? null : onPlayer * share];
+    return onPlayer === null || onPlayer <= 0
+      ? []
+      : [onPlayer * loaded.rules.strength.summonedDamage()];
   });
-  const known = hits.filter((hit) => hit !== null);
   return {
     level,
-    health: Math.max(1, Math.round(health * summonedHealth)),
-    hardestHit:
-      known.length === 0 || known.length < hits.length ? null : Math.round(Math.max(...known)),
+    health: Math.max(1, Math.round(health)),
+    hardestHit: hits.length === 0 ? null : Math.round(Math.max(...hits)),
   };
 }
 
 /** What the armor of someone does to the hits of a player, over all forms. Null without any. */
-export function armorOf({ rules }: LoadedSnapshot, forms: readonly Form[]): string | null {
+export function armorOf(forms: readonly Form[]): string | null {
   const between = (ratings: readonly number[]) => {
     // A form without armor of a kind says nothing about the others.
     const worn = ratings.filter((rating) => Math.round(rating) > 0);
@@ -307,20 +297,6 @@ export function armorOf({ rules }: LoadedSnapshot, forms: readonly Form[]): stri
   const [weapons, spells] = [between(body), between(mind)];
   const has = (rating: string) => rating !== "0";
   if (!has(weapons) && !has(spells)) return null;
-  if (rules.strength.armorTakes === "points") {
-    const most = percent(1 - rules.strength.leastDamage());
-    const taken =
-      weapons === spells
-        ? `${weapons} off each of your hits`
-        : listed(
-            [
-              ...(has(weapons) ? [`${weapons} off each hit with a weapon`] : []),
-              ...(has(spells) ? [`${spells} off each spell`] : []),
-            ],
-            "and",
-          );
-    return `Its armor takes ${taken}, but never more than ${most} of one.`;
-  }
   // The share that a hit loses depends on its strength alone, and a hit as strong as the rating loses half.
   const varies = [weapons, spells].some((rating) => rating.includes(" to "));
   const hits = listed(
@@ -341,7 +317,6 @@ function attackRows(
   damageOf: (attack: Attack) => number | null,
   level: number,
 ): AttackRow[] {
-  const { headshotOnPlayer } = loaded.rules.strength;
   const found = new Map<string, AttackRow>();
   for (const attack of attacks) {
     const { damageType, damageForm, hits, range, block, canParry } = attack;
@@ -358,10 +333,7 @@ function attackRows(
     const row: AttackRow = {
       kind,
       damage: hurts ? rounded(damage) : null,
-      headDamage:
-        hurts && kind === "Ranged" && headshotOnPlayer !== null
-          ? rounded(damage * headshotOnPlayer())
-          : null,
+      headDamage: null,
       damageType: damageType === "Normal" ? null : shownText(damageType),
       isMagic: damageForm === "magic",
       hits: strikes === null ? null : { from: strikes, to: strikes },

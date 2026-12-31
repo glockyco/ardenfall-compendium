@@ -12,7 +12,6 @@ import {
 } from "../snapshot/support.ts";
 import { START_SPOT } from "../../src/publish/at-place.ts";
 import {
-  AS_IN_DEMO,
   action,
   at,
   COIN,
@@ -441,50 +440,13 @@ test("every row is on a page or has a reason", () => {
     shops: [shop("closed", {})],
     quests: [quest("q", { name: "Light the Lamp" }), quest("off", { disabled: true })],
   };
-  const { coverage } = publishedPlaces(members, AS_IN_DEMO);
+  const { coverage } = publishedPlaces(members);
   for (const { total, shown, leftOut } of coverage.values()) {
     expect(shown + [...leftOut.values()].flat().length).toBe(total);
   }
   expect([...(coverage.get("containers")?.leftOut.values() ?? [])]).toEqual([["b"]]);
   expect(coverage.get("shops")?.shown).toBe(0);
   expect([...(coverage.get("quests")?.leftOut.values() ?? [])]).toEqual([["q"], ["off"]]);
-});
-
-describe("what the public pages can't claim", () => {
-  const hidden = { presentAtStart: false };
-  const pageOf = (members: Partial<Snapshot>, address: string) =>
-    publishedPlaces(members, AS_IN_DEMO).documents.find((document) => document.address === address);
-
-  test("that a find is nowhere else, when it may be in a place that we left out", () => {
-    const items = [item("vase", { name: "Vase", value: 50 })];
-    const reasons = (placedItems: Snapshot["placedItems"]) =>
-      pageOf({ items, placedItems }, "westford")?.finds.flatMap((find) => find.reasons);
-    expect(reasons([placed("vase")])?.map(({ kind }) => kind)).toEqual(["only"]);
-    const other = placed("vase", { ...hidden, position: at(0, 0, "hut") });
-    expect(reasons([placed("vase"), other]) ?? []).toEqual([]);
-  });
-
-  test("that there is one way in, when another one may work", () => {
-    const back = door("back", { ...through("back"), ...hidden });
-    const portals = [
-      portal("in", at(10), "out"),
-      portal("out", at(0, 0, "hut"), "in"),
-      portal("back", at(20), "out"),
-    ];
-    const doors = [door("gate", through("in")), door("hatch", through("out"))];
-    const told = (more: Snapshot["doors"]) => {
-      const found = pageOf({ portals, doors: [...doors, ...more] }, "old-hut");
-      return [found?.opening, found?.access];
-    };
-    expect(told([])).toEqual([
-      expect.stringMatching(/^The entrance .*Westford/),
-      expect.stringMatching(/^1 entrance, .*Westford/),
-    ]);
-    expect(told([back])).toEqual([
-      expect.stringMatching(/ an entrance .*Westford/),
-      expect.stringMatching(/^Known entrance.*Westford/),
-    ]);
-  });
 });
 
 describe("things that come and go with the hours", () => {

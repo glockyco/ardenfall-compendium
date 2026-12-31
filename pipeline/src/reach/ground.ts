@@ -7,7 +7,8 @@ import type {
 import type { Away } from "./away.ts";
 import { area, type Block, cutAt, isBetween, type Point, surfaceOf, touch } from "./shapes.ts";
 
-// The numbers of the player are those of the released Demo 0.0.10.91, apart from what is marked as an estimate.
+// The numbers of the player were measured in 0.0.10.91, apart from what is marked as an estimate. The balance and the
+// code of a jump, a fall and the speed are the same in 0.8.3.22.
 
 /** The mesh keeps this much room above the ground for whoever walks there, in metres. */
 export const BODY = 1.8;
@@ -25,7 +26,7 @@ const FLOOR = 4;
 /** A larger one is no shelf or roof but open country or the bottom of the sea. In square metres. */
 const COUNTRY = 400;
 /**
- * The limits of a jump, in metres and seconds. They were measured in the Demo with a new character on boxes
+ * The limits of a jump, in metres and seconds. They were measured with a new character on boxes
  * in the air: 1.9 up, 2.8 across from a stand and 5.2 with a sprint of 5.5 m/s, while the feet rise 1.63. A
  * drop below 10 costs no health, and a deeper one costs (drop - 10) * 2 + 5.
  *

@@ -33,7 +33,6 @@ import {
   snapshotOf,
 } from "../snapshot/support.ts";
 import {
-  AS_IN_DEMO,
   ruled,
   action,
   at,
@@ -1520,17 +1519,6 @@ describe("the whole site", () => {
 });
 
 describe("what isn't certain", () => {
-  const far = () =>
-    goose(
-      {},
-      { people: [{ ...ADA, position: at(20_000, 0) }, BRAM], placedItems: [placed("feather")] },
-    );
-
-  test("the site of the Demo leaves out a quest whose giver nobody is known to reach", () => {
-    expect(documents(far(), AS_IN_DEMO).documents).toEqual([]);
-    expect(documents(goose(), AS_IN_DEMO).documents).toHaveLength(1);
-  });
-
   test("a rule that nobody has read stops the quest by the name of the rule", () => {
     const members = goose();
     const [first] = members.dialogues ?? [];

@@ -27,7 +27,7 @@ public enum CrossingMoves
 /// <summary>The ways that a new character's speed and jump allow at a spot.</summary>
 /// <remarks>
 /// The player steers in the air as fast as on the ground, so a jump can go up first and across later. The
-/// limits lie a little below those measured in the released Demo: 1.9 up, 2.8 across from a stand and 5.2 out
+/// limits lie a little below those measured in 0.0.10.91, whose jump and speed are those of 0.8.3.22: 1.9 up, 2.8 across from a stand and 5.2 out
 /// of a sprint.
 /// </remarks>
 public static class CrossingPaths

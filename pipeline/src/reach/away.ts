@@ -30,22 +30,6 @@ export function hintFrom(away: Away | null): Hint | null {
   return aside >= LEAST ? { is: "beside", metres: rounded(aside) } : null;
 }
 
-/** Why it isn't proven that a player gets to a spot. */
-export function doubtFrom(away: Away | null): string {
-  if (away === null || away.aside > FAR) return "You may not be able to get here.";
-  const hint = hintFrom(away);
-  return hint === null
-    ? "It may be just out of reach."
-    : `About ${hint.metres} m ${WHERE[hint.is]}.`;
-}
-
-/** What stands behind the number of a hint. */
-export const WHERE: Readonly<Record<Hint["is"], string>> = {
-  above: "above the ground",
-  below: "below the nearest path",
-  beside: "from the nearest path",
-};
-
 /** Fives above 20. */
 const rounded = (length: number): number =>
   length > 20 ? Math.round(length / 5) * 5 : Math.round(length);

@@ -24,7 +24,7 @@ Read the skill for your task first:
 - Fix the wording of a document in `pipeline/src/publish`. The site shows it as it is. To decide something, read the facts beside a text and never search the text with a pattern.
 - A number that depends on an attribute or a skill has its formula in the documents. Calculate it with [`scaling.ts`](../pipeline/src/rules/scaling.ts), for the reader's character, on every page and in every list.
 - A list and a page that give the same number take it from the same function.
-- Written texts are in [`src/lib/guide`](src/lib/guide) and [`pipeline/guides`](../pipeline/guides). A number that the documents hold comes in through a parameter and never stands in the text. [`sources.md`](src/lib/guide/sources.md) names the evidence for the rest, so change both together. When no source settles a fact, play it in the Demo first or leave it out.
+- Written texts are in [`src/lib/guide`](src/lib/guide) and [`pipeline/guides-full`](../pipeline/guides-full). A number that the documents hold comes in through a parameter and never stands in the text. [`sources.md`](src/lib/guide/sources.md) names the evidence for the rest, so change both together. When no source settles a fact, play it first or leave it out.
 
 ## Links and pages
 
