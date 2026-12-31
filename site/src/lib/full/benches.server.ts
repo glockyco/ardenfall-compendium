@@ -7,7 +7,7 @@ interface Bench extends Station {
   readonly id: string;
 }
 const stations = "brewing" in basics ? basics.brewing.stations : [];
-/** Where a player can brew and cook, each with a mark of its own. The Demo has none. */
+/** Where a player can brew and cook, each with a mark of its own. */
 export const benches: readonly Bench[] = [
   ...Map.groupBy(stations, ({ place }) => place.address),
 ].flatMap(([address, own]) => own.map((one, at) => ({ ...one, id: `${address}-${at + 1}` })));

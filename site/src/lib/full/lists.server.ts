@@ -1,5 +1,5 @@
 import type { Facts, ItemDocument, Version } from "../../../../pipeline/src/publish/document.ts";
-import { character, isDemo } from "#lib/build.ts";
+import { character } from "#lib/build.ts";
 import type { Scale } from "../../../../pipeline/src/rules/scaling.ts";
 import { damageOf, strengthsOf } from "./shots.ts";
 import { amountOf } from "../../../../pipeline/src/publish/numbers.ts";
@@ -8,9 +8,9 @@ import { scaleIn } from "./character/steps.ts";
 import { lookOf } from "./cast.server.ts";
 import { rowUrl } from "./itemlinks.server.ts";
 import { isSettlement, items, placeDocuments, spells } from "./documents.server.ts";
-import { beastsIn } from "./placeviews.server.ts";
+import { beastsIn } from "./danger.server.ts";
 import { effectsIn, isPlainWhen } from "./effects.ts";
-import { manaOf } from "./facts.ts";
+import { SPEED } from "./facts.ts";
 import { kindOf, type Kind } from "./kinds.ts";
 import {
   type Asked,
@@ -32,7 +32,6 @@ import { castsOf, lineOf } from "./spells.server.ts";
 import { interiorAt, openedBy } from "./uses.server.ts";
 import { beginningOf } from "./reading.ts";
 import { linksOf } from "./ways.server.ts";
-import { detailsOf, speedLabel } from "./weapons.server.ts";
 import { and, placeInText } from "./words.ts";
 import type { Named } from "./links.ts";
 
@@ -79,7 +78,7 @@ const growing = (
   isStrength: true,
   cell: ({ version: { facts } }) => {
     const number = of(facts);
-    return { grows: number ? { number, scale: by(facts), isAdded: facts.addsToBow } : null };
+    return { grows: number ? { number, scale: by(facts) } : null };
   },
 });
 
@@ -138,21 +137,21 @@ const effect: ColumnOf = {
     return casts ? { casts, does: spell ? lineOf(spell) : "" } : { text: "" };
   },
 };
-/** What a cast spends. The page of the item says where a player has to have more. */
+/** What a cast spends. */
 const mana: ColumnOf = {
   id: "mana",
   label: "Mana",
-  cell: ({ version: { facts } }) => cellOf(facts.manaCost === null ? null : manaOf(facts).spent),
+  cell: ({ version: { facts } }) => cellOf(facts.manaCost),
 };
 
-/** How fast a weapon is, in percent of the game's own measure where nobody has counted its attacks. */
+/** How fast a weapon is, in percent of the game's own measure. */
 const speed: ColumnOf = {
   id: "speed",
-  label: speedLabel,
+  label: SPEED,
   isPartial: true,
-  cell: ({ item: { address }, version }) => {
-    const found = detailsOf(address, version.facts).find(({ label }) => label === speedLabel);
-    return cellOf(found && Number.parseFloat(found.value), isDemo ? "" : "%");
+  cell: ({ version }) => {
+    const found = version.facts.details.find(({ label }) => label === SPEED);
+    return cellOf(found && Number.parseFloat(found.value), "%");
   },
 };
 
@@ -309,7 +308,7 @@ function dangerAt(source: Source | undefined): string | null {
   )
     return null;
   const isThere = (where: string | null) => (where ?? place.name) === source.place!.name;
-  const beasts = beastsIn(place, isThere).filter(({ isHarmless }) => !isHarmless);
+  const beasts = beastsIn(place, isThere);
   if (beasts.length === 0) return null;
   const [from, to] = [Math.min(...beasts.map((each) => each.from)), Math.max(...beasts.map((each) => each.to))]; // prettier-ignore
   return `Creatures of level ${range({ from, to })}`;
@@ -362,7 +361,7 @@ export function listingOf(kind: Kind): Listing {
     .filter(({ type }) => kindOf(type) === kind)
     .flatMap((item) => item.versions.map((version): Entry => ({ item, version })));
   const full = entries.map((entry) => rowOf(entry, plan));
-  // The Demo has nothing for some columns, such as recipes or magic armor.
+  // A column in which no row says anything goes.
   const isUsed = (cell: Row["cells"][number]) => ("grows" in cell ? cell.grows !== null : "asked" in cell ? cell.asked !== null : "offer" in cell ? cell.offer !== null : "casts" in cell || cell.text !== ""); // prettier-ignore
   const used = plan.columns.map((_, at) => full.some(({ cells }) => isUsed(cells[at]!)));
   const rows = full.map((row) => ({ ...row, cells: row.cells.filter((_, at) => used[at]) }));

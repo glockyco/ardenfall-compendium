@@ -1,25 +1,18 @@
 export const origin = "https://ardenfall.compendiums.org";
 export const siteName = "Ardenfall Compendium";
 /** The pages that need no documents. `indexed.server.ts` adds the others for the sitemap. */
-export const pages = ["/", "/game-mechanics", "/about", "/demo-guide"] as const;
-/** The quest that home shows with its endings. */
-export const guidePath = "/quests/between-a-rock-and-a-hard-place";
+export const pages = ["/", "/game-mechanics", "/about"] as const;
 /**
  * What the game never explains, such as what a crime costs. Links to a part of it take `ruleUrl` in `statlinks.ts`.
  */
 export const rulesRoute = pages[1];
 export const aboutPath = pages[2];
-/** The way through the whole Demo. Pages link to it by `demoPath` in `build.ts`. */
-export const demoRoute = pages[3];
-/** The pages that tell of the Demo alone. */
-export const demoPages: readonly string[] = [demoRoute];
 
 export const reportUrl =
   "https://github.com/glockyco/ardenfall-compendium-feedback/issues/new?template=mistake.yml";
 export const supportUrl = "https://ko-fi.com/wowmuch";
 /** Leads to a chat with wow_much on Discord. */
 export const contactUrl = "https://ancient-kingdoms.compendiums.org/contact";
-export const demoUrl = "https://store.steampowered.com/app/1837770/Ardenfall_Demo/";
 export const gameUrl = "https://store.steampowered.com/app/1154960/Ardenfall/";
 /** Our guide in the hub of the game. A comment on it reaches wow_much too. */
 export const guideUrl = "https://steamcommunity.com/sharedfiles/filedetails/?id=3865831848";

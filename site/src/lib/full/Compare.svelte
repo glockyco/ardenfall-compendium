@@ -3,6 +3,7 @@
   import { lackOf, shareFor } from "./character/learned.svelte.ts";
   import type { Rival, Rivals } from "./compare.server.ts";
   import More from "./More.svelte";
+  import { SPEED } from "./facts.ts";
   import { strengthFor } from "./shots.ts";
   import Table from "./Table.svelte";
   import type { TableRow } from "./table.ts";
@@ -30,7 +31,7 @@
   const hasSpeed = $derived(new Set(shown.map(({ speed }) => speed)).size > 1);
   const columns = $derived([
     ...rivals.columns.map((label) => ({ label })),
-    ...(hasSpeed ? [{ label: rivals.speedLabel }] : []),
+    ...(hasSpeed ? [{ label: SPEED }] : []),
     { label: "Needs" },
     { label: "Where to get it", isText: true },
   ]);

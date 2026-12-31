@@ -6,13 +6,9 @@ import type {
   PlaceDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
-import { isDemo } from "#lib/build.ts";
-import { islandsPath } from "#lib/guide/islands.ts";
-import { demoUses, islandFlight, noBrewing } from "../guide/items.ts";
-import { items, placeDocuments, questUrl, obtainable } from "./documents.server.ts";
+import { placeDocuments, questUrl, obtainable } from "./documents.server.ts";
 import { spotsAt } from "./insides.server.ts";
 import type { SourceGroup, WayRow } from "./itemsources.ts";
-import { kindOf } from "./kinds.ts";
 import { linked, type Piece } from "./links.ts";
 import { peopleNamed } from "./named.server.ts";
 import { photosOf } from "./photos.server.ts";
@@ -20,7 +16,7 @@ import { viewOf } from "./photos.ts";
 import { questLook, questPartsAt, rolesOf } from "./questlinks.server.ts";
 import { isSteady, levelsOf } from "./sources.ts";
 import { wayOf } from "./ways.server.ts";
-import { and, atPlace, capitalized, lower } from "./words.ts";
+import { and, atPlace } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
 /** One thing that an item is for, as a row that the map beside it can show. */
@@ -28,8 +24,6 @@ type UseRow = WayRow;
 interface ItemUses {
   /** What a fold holds, because it would push the sources away. */
   rest: SourceGroup[];
-  /** What a player has to know before anything else, such as that nobody needs it. */
-  note: string | null;
   rows: UseRow[];
   /** What a quest without a name does with it. */
   texts: Piece[][];
@@ -87,48 +81,19 @@ for (const { name, address, type, versions } of obtainable.items)
         }
     }
 
-/** How a floating island is told from the others, such as `southwest of Bisawa`. */
-const sideOf = (name: string) => /^Floating island (.+)$/.exec(name)?.[1];
-const islands = new Set(obtainable.items.flatMap(({ versions }) => versions.flatMap(({ sources }) => sources.flatMap(({ place }) => (place && sideOf(place.name) ? place.name : []))))); // prettier-ignore
-const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six"];
-
-/** `Three of the four, southwest, south and southeast of Bisawa.` All of them lie around one place. */
-function islandsOf(places: ReadonlySet<string>): string {
-  const sides = [...places].map((name) => sideOf(name)!.split(" of "));
-  const [[, around] = []] = sides;
-  const where = `${and(sides.map(([side]) => side!))} of ${around}`;
-  return places.size < islands.size ? `${WORDS[places.size]} of the ${lower(WORDS[islands.size]!)}: ${where}.` : `${capitalized(where)}.`; // prettier-ignore
-}
-
 /** Where the item takes a player who can't walk there, and who has what else the way asks for. */
 function flightRows(address: string): UseRow[] {
   const all = [...(flights.get(address)?.values() ?? [])];
-  const isIsland = ({ places }: Flight) => isDemo && [...places].every(sideOf);
-  const [toIslands, others] = [all.filter(isIsland), all.filter((flight) => !isIsland(flight))];
-  // One flight goes to all islands in a row.
-  const [first] = toIslands;
-  const tour: Flight[] = first
-    ? [{ way: { ...first.way, text: islandFlight }, places: new Set(toIslands.flatMap(({ places }) => [...places])) }] // prettier-ignore
-    : [];
-  return [...tour, ...others].map((flight, at) => {
-    const { way, places } = flight;
-    const isIslands = isIsland(flight);
-    // The page is about this one, so it is no link here.
-    const pieces = wayOf([way])!.map(({ text, href }) => (href?.split("#")[0] === `/items/${address}` || !href ? { text } : { text, href })); // prettier-ignore
-    return {
-      ...NOTHING,
-      id: `flight-${at + 1}`,
-      kind: "ways",
-      name: isIslands ? "Floating islands" : andMore([...places]),
-      ...(isIslands
-        ? {
-            href: islandsPath,
-            look: viewOf(photosOf("place", "floating-islands").scene)!,
-          }
-        : {}),
-      lines: [...(isIslands ? [[{ text: islandsOf(places) }]] : []), pieces],
-    };
-  });
+  return all.map(({ way, places }, at) => ({
+    ...NOTHING,
+    id: `flight-${at + 1}`,
+    kind: "ways",
+    name: andMore([...places]),
+    lines: [
+      // The page is about this one, so it is no link here.
+      wayOf([way])!.map(({ text, href }) => (href?.split("#")[0] === `/items/${address}` || !href ? { text } : { text, href })), // prettier-ignore
+    ],
+  }));
 }
 
 /** The interior behind a door that has its name. */
@@ -281,10 +246,6 @@ function questRows({
   return [...taken, ...parts];
 }
 
-if (isDemo)
-  for (const address of Object.keys(demoUses))
-    if (!items.has(address)) throw new Error(`guide/items.ts names ${address}, which has no page`);
-
 const isLockpick = ({ address }: ItemDocument) => address === "lockpick";
 
 export function usesOf(item: ItemDocument): ItemUses {
@@ -297,10 +258,7 @@ export function usesOf(item: ItemDocument): ItemUses {
     ...quests.map(({ isReward: _, ...row }) => row),
   ];
   const isAsked = rows.length > quests.length || quests.some(({ isReward }) => !isReward);
-  const own = isDemo ? demoUses[item.address] : undefined;
-  const isIngredient = kindOf(item.type).id === "ingredients" && item.uses.ingredientOf.length === 0; // prettier-ignore
   return {
-    note: own ?? (isDemo && isIngredient ? `${noBrewing}${isAsked ? "" : ", so you can only sell it"}.` : null), // prettier-ignore
     rows,
     rest: locks.length > MOST ? [{ id: "locks", title: "Locks", notes: [], rows: locks.slice(MOST) }] : [], // prettier-ignore
     texts: item.uses.quests.filter((use) => !isGuided(item.address, use)).flatMap(({ quest, text, people }) => (quest === null ? [linked(text, peopleNamed(people))] : [])), // prettier-ignore

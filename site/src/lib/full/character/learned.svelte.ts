@@ -4,7 +4,6 @@ import {
   isTooLow,
   type Learned,
   type Scale,
-  type Share,
   shareOf,
 } from "../../../../../pipeline/src/rules/scaling.ts";
 import { character } from "#lib/build.ts";
@@ -144,7 +143,7 @@ export const learnedFor = ({ attribute, skill }: Scale, other?: number): Learned
   attribute: attribute === null ? 0 : valueOf(attribute),
   skill: other ?? (skill === null ? 0 : valueOf(skill)),
 });
-export function shareFor(scale: Scale, skill?: number): Share {
+export function shareFor(scale: Scale, skill?: number): number {
   const curve = character.curves[scale.curve];
   if (!curve) throw new Error(`the game has no rule for ${scale.curve}`);
   return shareOf(curve, scale, learnedFor(scale, skill));
@@ -155,8 +154,6 @@ export function lackOf(scale: Scale): "weak" | "unusable" | null {
   if (scale.skill === null || !isTooLow(scale, learnedFor(scale))) return null;
   return character.curves[scale.curve]?.tooLow === null ? "unusable" : "weak";
 }
-/** Whether a too low skill only makes a thing weaker. */
-export const isUsableWithout = ({ curve }: Scale) => character.curves[curve]?.tooLow != null;
 /** What a too low skill costs, such as `Below that, it does half its damage.`. It stands at what an item asks for. */
 export function costOfLack({ curve }: Scale): string {
   const left = character.curves[curve]?.tooLow;
@@ -169,10 +166,9 @@ export function costOfLack({ curve }: Scale): string {
 /** The creature that the reader's spell calls. The strongest one within reach comes. */
 export function formOf(
   { scale, forms }: Summoned,
-  shareAt: (scale: Scale) => Share,
+  shareAt: (scale: Scale) => number,
 ): Summoned["forms"][number] {
-  const { times } = shareAt(scale);
-  return forms.findLast(({ from }) => from <= times) ?? forms[0]!;
+  return forms.findLast(({ from }) => from <= shareAt(scale)) ?? forms[0]!;
 }
 /** The stats that a number follows, the attribute first. */
 export function statsOf(scales: readonly Scale[]): string[] {

@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { Piece } from "../links.ts";
   import Pieces from "../Pieces.svelte";
-  import Shot from "./Shot.svelte";
 
   interface Props {
     data: {
@@ -15,9 +14,8 @@
       /** What happens to someone who neither pays nor goes to jail. */
       refused: string;
     };
-    shots?: readonly { name: string; alt: string }[];
   }
-  const { data, shots = [] }: Props = $props();
+  const { data }: Props = $props();
   const crimes = $derived([
     { at: data.lock, name: "Picking someone's lock, each try", value: `${data.lock}` },
     { at: data.assault, name: "Hurting someone", value: `${data.assault}` },
@@ -27,13 +25,6 @@
   const line = $derived(data.stopAt / data.kill);
 </script>
 
-{#if shots.length > 0}
-  <div class="shots">
-    {#each shots as shot (shot.name)}
-      <Shot {...shot} width={1000} height={800} sizes="(max-width: 40rem) 100vw, 24rem" />
-    {/each}
-  </div>
-{/if}
 <ul class="crimes">
   {#each crimes as { name, value } (name)}
     <li><strong>{value}</strong> {name}</li>
@@ -72,13 +63,6 @@
 </ul>
 
 <style>
-  .shots {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
-    max-width: 49rem;
-    gap: var(--space-3);
-    margin-bottom: var(--space-4);
-  }
   .crimes {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

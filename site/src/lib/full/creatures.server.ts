@@ -23,9 +23,7 @@ import {
 import { insidesOf, spotsAt } from "./insides.server.ts";
 import { slug } from "./marks.ts";
 import { linked, type Piece } from "./links.ts";
-import { effectGroups } from "../guide/effects.ts";
 import { ruleNamed, ruleUrl } from "./statlinks.ts";
-import { isDemo } from "#lib/build.ts";
 import { figureOf, type Look, type Photo } from "./photos.ts";
 import { photosOf, veiled } from "./photos.server.ts";
 import { fightsAt, questPartsAt } from "./questlinks.server.ts";
@@ -88,8 +86,8 @@ interface Glance {
   isNone?: boolean;
 }
 
-/** Which hits count as Magic or as an element. The page about the Demo doesn't say it. */
-const KINDS_OF_DAMAGE = isDemo ? {} : { href: ruleUrl("damage-kinds") };
+/** Which hits count as Magic or as an element. */
+const KINDS_OF_DAMAGE = ruleUrl("damage-kinds");
 const HOWS: Record<AttackRow["kind"], string> = {
   Melee: "in melee",
   Ranged: "with a shot",
@@ -146,7 +144,7 @@ function glanceSides(creature: CreatureDocument): [left: Glance[], right: Glance
             {
               label: weak.length > 1 ? "Weaknesses" : "Weakness",
               value: against(weak).replaceAll(/ (\d)/g, " +$1"),
-              ...KINDS_OF_DAMAGE,
+              href: KINDS_OF_DAMAGE,
             },
           ]
         : []),
@@ -155,7 +153,7 @@ function glanceSides(creature: CreatureDocument): [left: Glance[], right: Glance
             {
               label: "Immune to",
               value: and(immune.map(({ against: what }) => what)),
-              ...KINDS_OF_DAMAGE,
+              href: KINDS_OF_DAMAGE,
             },
           ]
         : []),
@@ -164,7 +162,7 @@ function glanceSides(creature: CreatureDocument): [left: Glance[], right: Glance
             {
               label: partly.length > 1 ? "Resistances" : "Resistance",
               value: against(partly),
-              ...KINDS_OF_DAMAGE,
+              href: KINDS_OF_DAMAGE,
             },
           ]
         : []),
@@ -203,19 +201,11 @@ export function creatureRow(creature: CreatureDocument): CreatureRow {
     weakness: weak.map(({ against, share }) => `${against} +${percent(share)}`).join(", "),
   };
 }
-const SHOCK = "Shock";
-/** Whether a creature deals Shock damage to a player. In the Demo, none does. */
-const hasShock = [...creatures.values()].some(({ forms }) =>
-  forms.some(
-    ({ attacks }) =>
-    attacks.some(({ damageType, applies }) => damageType === SHOCK || applies.some(({ effect }) => effect === SHOCK)), // prettier-ignore
-  ),
-);
-/** The effects that a player can have, with their rows on the page about the rules. */
-const onYou = effectGroups.filter(({ id }) => id === "on-you").flatMap(({ effects }) => effects.flatMap(({ id, name }) => ruleNamed(name, id))); // prettier-ignore
+/** The effect that the advice names, with its row on the page about the rules. */
+const onYou = [ruleNamed("Wet", "wet")];
 /** What an effect of the game does to a player, where its name doesn't say it. */
 const EFFECTS: Readonly<Record<string, string>> = {
-  Wet: `Its attacks make you Wet, which puts out fire on you${hasShock ? " but increases the Shock Damage you take" : ""}.`,
+  Wet: "Its attacks make you Wet, which puts out fire on you but increases the Shock Damage you take.",
 };
 /**
  * What to know for a fight against it. How it behaves comes from the game's code: `IdleStackAIState` lets a creature
@@ -341,7 +331,6 @@ function attacksOf(creature: CreatureDocument): Attack[] {
     .map((same) => {
       const [first] = same as [AttackRow, ...AttackRow[]];
       const damages = same.flatMap(({ damage }) => damage ?? []);
-      const heads = same.flatMap(({ headDamage }) => headDamage ?? []);
       const hits = most([1, ...same.map((row) => row.hits?.to ?? 1)]);
       const reach = most([0, ...same.map((row) => rangeOf(row, creature.rest) ?? 0)]);
       const stops = [
@@ -353,7 +342,6 @@ function attacksOf(creature: CreatureDocument): Attack[] {
         return `${doneTo(effect)}${seconds ? ` for ${range(all)} s` : ""}`;
       });
       const notes = [
-        ...(heads.length > 0 ? [`${range(heads)} if it hits your head`] : []),
         ...(volleyOf(same) ? [capitalized(volleyOf(same)!.text)] : []),
         ...(hits > 1 ? [`Up to ${hits} hits in a row`] : []),
         ...(reach > 0 ? [first.kind === "Waking" || first.kind === "Area" ? `Hits everyone within ${whole(reach)} m` : `Range ${whole(reach)} m`] : []),

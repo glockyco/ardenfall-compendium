@@ -1,11 +1,9 @@
-import { isDemo } from "#lib/build.ts";
 import { bowNote } from "#lib/full/named.server.ts";
 import { items, spells } from "#lib/full/documents.server.ts";
 import { enchantmentsPath } from "#lib/full/enchantments.ts";
 import { kindsWith } from "#lib/full/kinds.ts";
 import type { Piece } from "#lib/full/links.ts";
 import { listingOf } from "#lib/full/lists.server.ts";
-import { noBrewing } from "#lib/guide/items.ts";
 
 const kinds = kindsWith([...items.values()].map(({ type }) => type));
 export const entries = () => kinds.map(({ id }) => ({ kind: id }));
@@ -13,7 +11,6 @@ export const entries = () => kinds.map(({ id }) => ({ kind: id }));
 const ALL: Piece[] = [{ text: "See all enchantments", href: enchantmentsPath }, { text: "." }];
 /** What a reader has to know before the rows, or a page that says more about them. */
 const NOTES: Record<string, Piece[]> = {
-  ...(isDemo ? { ingredients: [{ text: `${noBrewing}, so sell your ingredients.` }] } : {}),
   weapons: [...(bowNote ? [...bowNote, { text: " " }] : []), ...ALL],
   ...Object.fromEntries(["armor", "clothes", "jewelry"].map((id) => [id, ALL])),
   ...(spells.size > 0

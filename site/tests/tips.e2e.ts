@@ -3,10 +3,11 @@ import { join } from "node:path";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import type { ItemDocument } from "../../pipeline/src/publish/document.ts";
 import { fullUrl } from "../playwright.config.ts";
-import { guidePath } from "../src/lib/site.ts";
 import { forNewcomer } from "./newcomer.ts";
 import { everywhere } from "./support.ts";
 
+/** A page with links to things in its texts. */
+const path = `${fullUrl}/quests/between-a-rock-and-a-hard-place`;
 const card = (page: Page) => page.getByRole("tooltip");
 /** The links in the texts of a page that lead to a thing and stand open. */
 const links = (page: Page) =>
@@ -45,7 +46,7 @@ test(
   everywhere,
   async ({ page }) => {
     await page.clock.install();
-    await page.goto(guidePath);
+    await page.goto(path);
     const link = links(page).first();
     await rest(link);
     await stopClock(page);
@@ -64,7 +65,7 @@ test(
 
 test("a mouse that only crosses a link opens nothing", async ({ page }) => {
   await page.clock.install();
-  await page.goto(guidePath);
+  await page.goto(path);
   const link = links(page).first();
   // Its card is loaded now, so nothing but the short stay keeps it closed.
   await rest(link);
@@ -88,7 +89,7 @@ test("Escape closes a card alone, and it stays closed until the mouse comes back
   page,
 }) => {
   await page.clock.install();
-  await page.goto(guidePath);
+  await page.goto(path);
   const link = links(page).first();
   await rest(link);
   await page.keyboard.press("Escape");
@@ -103,7 +104,7 @@ test("Escape closes a card alone, and it stays closed until the mouse comes back
 test("the keyboard opens a card and leaves it, also when the page scrolls to the link", async ({
   page,
 }) => {
-  await page.goto(guidePath);
+  await page.goto(path);
   // The page listens once a card has opened. Before that, it would look for the focus only at its start.
   await rest(links(page).first());
   await page.mouse.move(2, 300);

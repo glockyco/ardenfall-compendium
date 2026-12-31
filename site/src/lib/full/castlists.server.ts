@@ -10,7 +10,7 @@ import {
   type Shelf,
   sharedHomes,
 } from "./castlist.ts";
-import { countOf, faceOf, isCutout, isGuard, isTaken } from "./cast.server.ts";
+import { countOf, faceOf, isCutout, isTaken } from "./cast.server.ts";
 import { levelText, levelsOf } from "./creatures.server.ts"; // prettier-ignore
 import { creatures, items, people, placeDocuments, placeTitle, titleOf } from "./documents.server.ts"; // prettier-ignore
 import type { Named, Piece } from "./links.ts";
@@ -46,7 +46,7 @@ const firstOf = ([first = "", ...others]: readonly string[]) =>
   others.length > 0 ? `${first} and ${NUMBERS[others.length] ?? others.length} more` : first;
 
 /** The one thing that a player gets from someone. Their page says when, where and for how much. */
-export function lineOf(person: PersonDocument, purpose: Purpose): string {
+function lineOf(person: PersonDocument, purpose: Purpose): string {
   const { quests, teaches, services, address } = person;
   const rides = person.rides.filter(isTaken);
   const page = personAt(address);
@@ -58,7 +58,7 @@ export function lineOf(person: PersonDocument, purpose: Purpose): string {
     case "service":
       if (rides.length > 0) return `Travel to ${firstOf([...new Set(rides.map(({ to }) => to.name))])}`; // prettier-ignore
       if (teaches.length > 0) return `Trains ${firstOf(teaches.map(({ skill }) => skill))}`;
-      return isGuard(person) ? "Lets you pay off a bounty" : SERVICES[services[0]!.kind];
+      return SERVICES[services[0]!.kind];
     case "part": {
       // The page leaves out a quest that its first sentence names already.
       const quest = page.quests[0] ?? questPartsAt(`/people/${address}`, new Set())[0];

@@ -1,4 +1,3 @@
-import { icons } from "#lib/guide/icons.ts";
 import { achievements } from "./achievementlinks.server.ts";
 import type {
   CastLink,
@@ -201,9 +200,7 @@ function endingsOf(
     rows: endings.map(({ id, name, facts }) => ({
       id,
       name,
-      icon:
-        achievements.find(({ about }) => about.includes(`/quests/${address}#${id}`))?.icon ??
-        icons[id],
+      icon: achievements.find(({ about }) => about.includes(`/quests/${address}#${id}`))?.icon,
       cells: columns.map((column) => {
         const fact = facts.find(({ label }) => (label ?? "") === column);
         return fact === undefined ? null : piecesOf(fact.value);

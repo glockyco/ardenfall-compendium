@@ -51,14 +51,8 @@ async function main(): Promise<number> {
     build: { productName, gameVersion, gameAssemblySha256 },
     fingerprint: playFingerprint(loaded, kind, row, door),
   };
-  // The whole folder is read first, so that a broken file is noticed before one is added.
-  const other = (await readPlays(playsFolder)).find(
-    ({ build }) => build.productName !== productName,
-  );
-  if (other !== undefined)
-    throw new Error(
-      `${playsFolder} holds the plays of "${other.build.productName}", not of "${productName}".`,
-    );
+  // So that a broken file is noticed before one is added.
+  await readPlays(playsFolder);
   const file = Bun.file(join(playsFolder, `${on}.json`));
   const known = (await file.exists()) ? ((await file.json()) as PlayRecord[]) : [];
   await file.write(`${JSON.stringify([...known, record], null, 2)}\n`);

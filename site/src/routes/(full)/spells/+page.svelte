@@ -11,4 +11,4 @@
   description="The spells of {game}: what they do and where to get a staff, scroll or slate for them."
   path="/spells"
 />
-<SpellList schools={data.schools} first={data.first} />
+<SpellList schools={data.schools} />

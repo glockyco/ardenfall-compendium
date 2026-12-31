@@ -1,4 +1,4 @@
-import type { GrownText, Scale, Share } from "../../../../pipeline/src/rules/scaling.ts";
+import type { GrownText, Scale } from "../../../../pipeline/src/rules/scaling.ts";
 import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
 import { reached, scaleIn } from "./character/steps.ts";
 import { linesOf } from "./effects.ts";
@@ -23,7 +23,7 @@ export interface Cell {
 }
 /** A number of the tooltip that follows the reader's character. Null where the item has none. */
 export interface Growing {
-  grows: { number: number; scale: Scale | null; isAdded: boolean } | null;
+  grows: { number: number; scale: Scale | null } | null;
 }
 /** What the reader's character does with a slate, a scroll or a stave. */
 export interface Casting {
@@ -119,12 +119,12 @@ export interface Listing {
 function onceLearned({ cells }: Row, asks: Scale, shareFor: ShareFor): string | null {
   const grows = cells.find((cell) => "grows" in cell)?.grows;
   if (!grows) return null;
-  const { number, scale, isAdded } = grows;
-  const at = (skill?: number) => reached(number, scale, (one) => shareFor(one, skill), isAdded);
+  const { number, scale } = grows;
+  const at = (skill?: number) => reached(number, scale, (one) => shareFor(one, skill));
   return at() === at(asks.minimum) ? null : `${at(asks.minimum)} with skill ${asks.minimum}`;
 }
 /** The part of a number that a character reaches, or that they would reach with a skill at another level. */
-type ShareFor = (scale: Scale, skill?: number) => Share;
+type ShareFor = (scale: Scale, skill?: number) => number;
 
 /** `isLow` tells whether the character lacks what a scale asks for. */
 export function countedFor(
@@ -149,10 +149,7 @@ export function countedFor(
     cells: cells.map((cell, at) =>
       "grows" in cell
         ? {
-            ...cellOf(
-              cell.grows &&
-                Number(reached(cell.grows.number, cell.grows.scale, shareFor, cell.grows.isAdded)),
-            ),
+            ...cellOf(cell.grows && Number(reached(cell.grows.number, cell.grows.scale, shareFor))),
             note: lacking && at === main ? onceLearned(row, lacking, shareFor) : null,
           }
         : "casts" in cell
@@ -167,7 +164,7 @@ export function countedFor(
 }
 function castOf(
   { casts, does }: { casts: Casts; does: string },
-  shareFor: (scale: Scale) => Share,
+  shareFor: (scale: Scale) => number,
 ): Cell {
   const { text, damage } = effectOf(casts, does, shareFor);
   return { text, names: summonedBy(casts), number: damage };

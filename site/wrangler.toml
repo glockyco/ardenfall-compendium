@@ -1,12 +1,11 @@
-name = "ardenfall-compendium-site"
+# Serves a finished site on this computer as Cloudflare does, for `preview` and the tests. It has no address, so a
+# `wrangler deploy` without another configuration shows nothing to anyone. `live/wrangler.toml` and
+# `preview/wrangler.toml` belong to the published sites.
+name = "ardenfall-compendium-local"
 compatibility_date = "2026-05-07"
 workers_dev = false
+preview_urls = false
 
-[[routes]]
-pattern = "ardenfall.compendiums.org"
-custom_domain = true
-
-# Files only. There is no `main`, so no code runs for a request.
 [assets]
 directory = "build"
 not_found_handling = "404-page"

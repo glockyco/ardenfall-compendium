@@ -28,8 +28,6 @@
     map?: Snippet | undefined;
     /** What belongs to the map and lies below it, also while the map covers a phone. */
     under?: Snippet | undefined;
-    /** Whether the map belongs to everything on the page. On a phone it then stands once, before the text. */
-    isMapFirst?: boolean;
     /** Whether readers come for the map, as on the page of a place. It then has the wide column, and the text the other. */
     isMapMain?: boolean;
     /** What the map shows, for screen readers. */
@@ -57,7 +55,6 @@
     children,
     map,
     under,
-    isMapFirst = false,
     isMapMain = false,
     label = "Map",
     side,
@@ -137,9 +134,6 @@
   {#if map && isMapMain}
     <div class="main">{@render mapped()}</div>
     <div class="side">{@render text()}</div>
-  {:else if map && isMapFirst}
-    <div class="side">{@render mapped()}</div>
-    <div class="main">{@render text()}</div>
   {:else}
     <div class="main">{@render text()}</div>
     {#if map || side}

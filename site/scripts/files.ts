@@ -10,25 +10,28 @@ export const addressOf = (file: string) =>
 
 /** Every file that Cloudflare serves from a build, such as `/map.html`. */
 export async function filesOf(build: string): Promise<string[]> {
-  return (await readdir(build, { recursive: true, withFileTypes: true }))
-    .filter((entry) => entry.isFile() && entry.name !== "_headers")
-    .map((entry) => join(entry.parentPath, entry.name).slice(build.length));
+  return (
+    (await readdir(build, { recursive: true, withFileTypes: true }))
+      // Cloudflare reads these and answers with none of them.
+      .filter((entry) => entry.isFile() && !/^_(?:headers|redirects)$/.test(entry.name))
+      .map((entry) => join(entry.parentPath, entry.name).slice(build.length))
+  );
 }
 
-/** What a check finds wrong with the files. It returns an empty text for a file that is right. */
+/** The files with which a check finds something wrong, each with what it says. It returns an empty text for a right one. */
 export async function problemsOf(
   files: readonly string[],
   check: (file: string) => Promise<string>,
-): Promise<string[]> {
-  const wrong: string[] = [];
+): Promise<Map<string, string>> {
+  const wrong = new Map<string, string>();
   // A few at a time, because the site has more files than one computer can ask for at once.
-  const waiting = [...files];
+  const left = files.values();
   const ask = async () => {
-    for (let file = waiting.pop(); file; file = waiting.pop())
-      wrong.push(
-        await check(file).catch((error: unknown) => `${file} can't be read: ${String(error)}`),
-      );
+    for (const file of left) {
+      const problem = await check(file).catch((error: unknown) => `${file} can't be read: ${String(error)}`); // prettier-ignore
+      if (problem) wrong.set(file, problem);
+    }
   };
   await Promise.all(Array.from({ length: 24 }, ask));
-  return wrong.filter(Boolean);
+  return wrong;
 }

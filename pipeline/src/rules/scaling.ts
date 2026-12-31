@@ -5,14 +5,12 @@
  */
 type Range = readonly [low: number, high: number];
 
-/** How a game turns an attribute and a skill into a share of a number. */
+/** How the game turns an attribute and a skill into a share of a number, which is the sum of both. */
 export interface Curve {
   /** The share over an attribute from 0 to 10. Null when no attribute counts. */
   readonly attribute: Range | null;
   /** The share over a skill from 0 to 100. */
   readonly skill: Range;
-  /** `bow` multiplies with the share of the attribute and adds that of the skill as points. */
-  readonly together: "times" | "plus" | "bow";
   /** What is left when the skill is too low for the item. Null when it can't be used then. */
   readonly tooLow: number | null;
 }
@@ -31,12 +29,6 @@ export interface Learned {
   readonly attribute: number;
   readonly skill: number;
 }
-/** What a number is multiplied with, and what comes on top. */
-export interface Share {
-  readonly times: number;
-  readonly plus: number;
-}
-
 /** Which curve and which stats of the character a number follows. The stats go by their ids in the game's code. */
 export interface Scale {
   readonly curve: CurveName;
@@ -45,7 +37,7 @@ export interface Scale {
   /** The skill that the item asks for. */
   readonly minimum: number;
 }
-/** A number that follows the character: `by[0] + by[1] * times + by[2] * times ** 2 + plus`. */
+/** A number that follows the character: `by[0] + by[1] * share + by[2] * share ** 2`. */
 export interface Growth {
   readonly by: readonly number[];
   /** The projectiles that share it, in the same form. The game rounds them to a number from 1. Null for a whole. */
@@ -81,32 +73,23 @@ export function shareOf(
   curve: Curve,
   scale: Pick<Scale, "attribute" | "skill" | "minimum">,
   asked: Learned,
-): Share {
+): number {
   // Who can't use an item yet reads what it does with the lowest skill that is enough.
   const canNot = curve.tooLow === null && isTooLow(scale, asked);
   const learned = canNot ? { ...asked, skill: scale.minimum } : asked;
   const left = isTooLow(scale, learned) ? (curve.tooLow ?? 1) : 1;
   // `EquipItem.CalculateBaseEnchantmentLevel` leaves an enchantment alone when its item lacks one of the two.
-  if (scale.skill === null || (curve.attribute !== null && scale.attribute === null))
-    return { times: left, plus: 0 };
+  if (scale.skill === null || (curve.attribute !== null && scale.attribute === null)) return left;
   const skill = between(curve.skill, learned.skill / FULL.skill);
   const attribute =
-    curve.attribute === null ? null : between(curve.attribute, learned.attribute / FULL.attribute);
-  if (attribute !== null && curve.together === "bow")
-    return { times: attribute * left, plus: skill * left };
-  const share =
-    (attribute === null
-      ? skill
-      : curve.together === "plus"
-        ? attribute + skill
-        : attribute * skill) * left;
-  return { times: share, plus: 0 };
+    curve.attribute === null ? 0 : between(curve.attribute, learned.attribute / FULL.attribute);
+  return (attribute + skill) * left;
 }
 
 /** The first skill with which an item does what the game's tooltip says. Null when no skill is enough. */
 export function skillForFull(curve: Curve, attribute: number): number | null {
   const at = (skill: number) =>
-    shareOf(curve, { attribute: "", skill: "", minimum: 0 }, { attribute, skill }).times;
+    shareOf(curve, { attribute: "", skill: "", minimum: 0 }, { attribute, skill });
   for (let skill = 1; skill <= 100; skill++) if (at(skill) >= 1 - 1e-4) return skill;
   return null;
 }
@@ -116,11 +99,11 @@ const REST = 1e-4;
 
 export function grownTo(
   { by, among, least, most, round, isInverse }: Growth,
-  { times, plus }: Share,
+  asked: number,
 ): number {
-  const share = isInverse ? 1 / times : times;
+  const share = isInverse ? 1 / asked : asked;
   const at = (powers: readonly number[]) => powers.reduce((sum, each, power) => sum + each * share ** power, 0); // prettier-ignore
-  const exact = at(by) / (among === null ? 1 : Math.max(1, Math.round(at(among)))) + plus;
+  const exact = at(by) / (among === null ? 1 : Math.max(1, Math.round(at(among))));
   const value = Math.min(Math.max(exact, least ?? -Infinity), most ?? Infinity);
   return round === "up" ? Math.ceil(value - REST) : round === "whole" ? Math.round(value) : value;
 }
@@ -142,7 +125,7 @@ export interface GrownText {
 const NUMBER = /\d+(?:\.\d+)?/g;
 
 /** Writes the numbers of a text again, for the share that the character has. */
-export function textAt({ text, grows }: GrownText, shareFor: (scale: Scale) => Share): string {
+export function textAt({ text, grows }: GrownText, shareFor: (scale: Scale) => number): string {
   if (grows === null) return text;
   const share = shareFor(grows.scale);
   let index = 0;
@@ -216,8 +199,7 @@ export interface LockLevel {
 }
 export interface Locks {
   readonly skill: string;
-  /** Null when no attribute helps. */
-  readonly attribute: string | null;
+  readonly attribute: string;
   readonly most: number;
   readonly levels: readonly LockLevel[];
   /** The game rounds a chance down to a multiple of it. */
@@ -244,8 +226,6 @@ export function lockChance(
 export interface Pockets {
   readonly skill: string;
   readonly attribute: string;
-  /** Whether the attribute makes it easier. In one of the games it makes it harder. */
-  readonly helps: boolean;
   readonly add: number;
   /** The first number stands alone, and the second one is for each point, Diyuul or unit of weight. */
   readonly target: Range;
@@ -256,15 +236,14 @@ export interface Pockets {
 }
 /** `GetPickpocketChance`, from 0 to 1, for one thing. */
 export function pocketChance(
-  { helps, add, target, weight, value, bySkill, byAttribute }: Pockets,
+  { add, target, weight, value, bySkill, byAttribute }: Pockets,
   item: { readonly level: number; readonly weight: number; readonly value: number },
   skill: number,
   attribute: number,
 ): number {
   const at = ([own, each]: Range, points: number) => own + each * points;
   const risk = (add + at(target, item.level)) * at(weight, item.weight) * at(value, item.value);
-  const own = at(byAttribute, attribute);
-  const skilled = helps ? at(bySkill, skill) * own : at(bySkill, skill) / own;
+  const skilled = at(bySkill, skill) * at(byAttribute, attribute);
   return Math.min(Math.max(1 - risk / skilled, 0), 1);
 }
 

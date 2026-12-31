@@ -383,10 +383,8 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
         addsToBow: value,
         physicalArmor: value,
         magicArmor: value,
-        armorNote: ours,
         addedMana: value,
         manaCost: value,
-        manaNeeded: value,
         cooldown: value,
         attribute: term,
         skill: fields({ name: term, minimum: value, isRequired: value } as const),
@@ -543,7 +541,6 @@ const form: ShapeOf<Form> = fields({
     fields({
       kind: term,
       damage: value,
-      headDamage: value,
       damageType: term,
       isMagic: value,
       hits: range,
@@ -746,7 +743,6 @@ export const SPELL_FIELDS: FieldsOf<SpellDocument> = {
       slot: term,
       effects: list(fields({ text: game, grows } as const)),
       manaCost: value,
-      manaNeeded: value,
       cooldown: value,
       minimumSkill: value,
       source,
@@ -930,13 +926,10 @@ export const ACHIEVEMENT_FIELDS: FieldsOf<AchievementDocument> = {
   group: code,
   isSecret: value,
   isMissable: value,
-  guide,
 };
-/** What stands around the list of the achievements. */
-export const ROUTE_FIELDS = {
-  intro: list(guideText),
+/** The groups in which the achievements stand. */
+export const GROUPS_FIELDS = {
   groups: list(fields({ id: code, heading: written, texts: list(guideText) } as const)),
-  steps: list(guidePart),
 } as const;
 
 export const QUEST_FIELDS: FieldsOf<QuestDocument> = {
@@ -1177,7 +1170,6 @@ export const CREATION_FIELDS: FieldsOf<CreationDocument> = {
 const curve: ShapeOf<Curve> = fields({
   attribute: list(value),
   skill: list(value),
-  together: code,
   tooLow: value,
 });
 const mixed = {
@@ -1230,7 +1222,6 @@ export const CHARACTER_FIELDS: FieldsOf<CharacterDocument> = {
   pockets: fields({
     skill: code,
     attribute: code,
-    helps: value,
     add: value,
     target: list(value),
     weight: list(value),

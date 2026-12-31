@@ -1,5 +1,5 @@
-// What the files of both finished sites have to hold, whatever browser opens them. `bun run build` makes the public
-// site and `bun run build:test` the full one from the invented documents in tests/full. `facts.test.ts` compares the
+// What the files of the finished sites have to hold, whatever browser opens them. `bun run build` makes the site of the
+// game and `bun run build:test` the ones from the invented documents in tests/full. `facts.test.ts` compares the
 // facts on the pages with those documents.
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -13,20 +13,19 @@ import type {
   LoreDocument,
   QuestDocument,
 } from "../../pipeline/src/publish/document.ts";
-import { ACCEPTED_BUILD } from "../../pipeline/src/snapshot/identity.ts";
 import { fullBuild, releasedBuild } from "../playwright.config.ts";
 import { compare } from "../scripts/compare.ts";
-import { leaks } from "../scripts/leaks.ts";
-import { publicProblem } from "../scripts/release.ts";
+import { gameData, misfits } from "../scripts/gamedata.ts";
+import { strayRedirects } from "../scripts/redirects.ts";
+import { releaseOf } from "../scripts/release.ts";
 import type { MarkRow } from "../src/lib/full/marks.ts";
 import { searcher, type SearchIndex, wordsOf } from "../src/lib/full/search.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
-import { guidePath, origin } from "../src/lib/site.ts";
+import { origin } from "../src/lib/site.ts";
 import { documentsIn, pagesOf, saidIn, some } from "./pages.ts";
 
 const site = join(import.meta.dirname, "..");
 const documents = join(site, "tests/full/documents");
-const demo = join(site, "demo");
 const publicSite = join(site, "build");
 const fullSite = join(site, fullBuild);
 const kinds = ["items", "places", "people", "creatures", "spells", "factions", "quests"];
@@ -48,119 +47,41 @@ async function write(folder: string, files: Record<string, unknown>) {
     await writeFile(join(folder, path), typeof content === "string" ? content : JSON.stringify(content)); // prettier-ignore
   }
 }
-/** The documents of an unreleased game with one thing of each kind. */
-const release = { audience: "protected", game: "main", build: ACCEPTED_BUILD };
-const unreleased = {
-  "release.json": release,
-  "items/mirkas-key.json": { name: "Mirka's Key", iconSha256: "ab".repeat(32) },
-  "places/flumpton.json": { name: "Flumpton" },
-  "people/odo-quill.json": { name: "Odo Quill" },
-  "creatures/mudgrub.json": { name: "Mudgrub" },
-  "spells/glimmerfall.json": { name: "Glimmerfall" },
-  "factions/wibble-guild.json": { name: "Wibble Guild" },
-  "quests/a-goose-too-far.json": { name: "A Goose Too Far" },
-  // Our own words for a spot are no trace, but the place in them is one.
-  "spots.json": [{ name: "South of Westford" }, { name: "East of Flumpton" }],
-};
-
-test("the public site takes no documents of a protected site or of an unreleased game", () =>
+test("a release holds what its documents name and its pages show, and nothing else", () =>
   withFolder(async (folder) => {
-    const released = await json<object>(demo, "release.json");
-    await write(folder, { "release.json": released });
-    expect(publicProblem(folder)).toBeNull();
-    await write(folder, { "release.json": { ...released, audience: "protected" } });
-    expect(publicProblem(folder)).not.toBeNull();
-    await write(folder, { "release.json": { ...released, build: "unreleased" } });
-    expect(publicProblem(folder)).not.toBeNull();
-  }));
-
-test("the check for leaks refuses documents that can't show every leak", () =>
-  withFolder(async (folder) => {
-    const [beta, build, shown] = ["beta", "build", "shown"].map((name) => join(folder, name)) as [string, string, string]; // prettier-ignore
-    await write(beta, unreleased);
-    await write(build, { "index.html": "" });
-    await write(shown, { "places/westford.json": { name: "Westford" } });
-    const check = () => leaks(build, beta, shown, []);
-    expect(await check()).toEqual([]);
-    await write(beta, { "release.json": { ...release, build: "another" } });
-    await expect(check()).rejects.toThrow("another build");
-    await write(beta, { "release.json": { ...release, audience: "public" } });
-    await expect(check()).rejects.toThrow("public");
-    await write(beta, { "release.json": release });
-    await rm(join(beta, "quests"), { recursive: true });
-    await expect(check()).rejects.toThrow("no quests");
-  }));
-
-test("the check for leaks finds every name, link, page and picture that only the unreleased game has", () =>
-  withFolder(async (folder) => {
-    const [beta, build, shown] = ["beta", "build", "shown"].map((name) => join(folder, name)) as [string, string, string]; // prettier-ignore
-    await write(beta, unreleased);
-    await write(shown, { "places/westford.json": { name: "Westford" } });
-    await write(build, {
-      "index.html": "South of Westford",
-      // A name of one word can be part of a program.
-      "app.js": "const Mudgrub = 1;",
+    const [data, build] = [join(folder, "data"), join(folder, "build")];
+    await write(data, {
+      "items/hat.json": { icon: { sha256: "aa" }, facts: { book: { pictureSha256: "bb" } } },
+      "images/aa.png": "",
+      "images/cc.png": "",
+      "photos/items/hat/cutout.webp": "",
+      "photos/places/westford/mill-2.webp": "",
+      "photos/spells/glow/cast.webm": "",
+      "photos/items/shoe/cutout.webp": "",
     });
-    const check = (words: string[] = []) => leaks(build, beta, shown, words);
-    expect(await check()).toEqual([]);
-
     await write(build, {
-      "told.html": '<a href="/creatures/mudgrub">It</a> has Mirka&#39;s Key, East of Flumpton.',
-      "search.json": ["Mudgrub", "Glimmerfall", "Odo Quill"],
-      "app.js": 'const name = "Wibble Guild";',
-      "sitemap.xml": "<loc>https://example.org/quests/a-goose-too-far</loc>",
-      "people/odo-quill.html": "",
-      "previews/items/mirkas-key.jpg": "",
-      [`pictures/${"ab".repeat(10)}-0123abcd.webp`]: "",
+      "photos/items/hat/cutout-320.avif": "",
+      "photos/places/westford/mill-2-640.avif": "",
+      "photos/spells/glow/cast.webm": "",
     });
-    const found = await check();
-    for (const [path, trace] of [
-      ["/told.html", "/creatures/mudgrub"],
-      ["/told.html", "Mirka's Key"],
-      ["/told.html", "East of Flumpton"],
-      ["/search.json", "Mudgrub"],
-      ["/search.json", "Glimmerfall"],
-      ["/search.json", "Odo Quill"],
-      ["/app.js", "Wibble Guild"],
-      ["/sitemap.xml", "/quests/a-goose-too-far"],
-      ["/people/odo-quill.html", ""],
-      ["/previews/items/mirkas-key.jpg", ""],
-      [`/pictures/${"ab".repeat(10)}-0123abcd.webp`, ""],
-    ] as const)
-      expect(found.some((one) => one.startsWith(`${path} `) && one.endsWith(trace)), `${path} ${trace}`).toBe(true); // prettier-ignore
-
-    // Somebody can allow a name as a word of our own text, for as long as it stands there.
-    expect(await check(["Mudgrub"])).not.toContain("/search.json names Mudgrub");
-    expect((await check(["Westford"])).join("\n")).toContain("allows Westford");
+    const found = await misfits(data, build);
+    expect(found.map((one) => one.split(" ")[0]).toSorted()).toEqual([
+      "images/bb.png",
+      "images/cc.png",
+      "photos/items/shoe/cutout.webp",
+    ]);
   }));
 
-test("the check for leaks knows the files of a finished site", () =>
-  withFolder(async (folder) => {
-    const [beta, shown] = [join(folder, "beta"), join(folder, "shown")];
-    await cp(documents, beta, { recursive: true });
-    await mkdir(shown);
-    await write(beta, { "release.json": { ...(await json<object>(beta, "release.json")), build: ACCEPTED_BUILD } }); // prettier-ignore
-    // This build has the pictures for links too, which a protected site leaves out.
-    const found = await leaks(join(site, releasedBuild), beta, shown, []);
-    for (const kind of kinds)
-      for (const { address, name } of documentsIn<{ address: string; name: string }>(
-        join(documents, kind),
-      )) {
-        // prettier-ignore
-        const page = `/${kind}/${address}`;
-        expect(
-          found.some((one) => one.startsWith(`${page}.html is about`)),
-          page,
-        ).toBe(true);
-        expect(found).toContain(`${page}.html names ${name}`);
-        expect(
-          found.some((one) => one.endsWith(` leads to ${page}`)),
-          page,
-        ).toBe(true);
-      }
-    expect(found.some((one) => one.startsWith("/pictures/"))).toBe(true);
-    expect(found.some((one) => one.startsWith("/photos/"))).toBe(true);
-    expect(found.some((one) => one.startsWith("/previews/"))).toBe(true);
+test("an old address leads to a page, for now, and never away from one", () =>
+  withFolder(async (build) => {
+    await write(build, {
+      "items.html": "",
+      _redirects: "# Old\n/items/hat /items 302\n/items/shoe /shoes 302\n/items /items 302\n/hat /items 301\n", // prettier-ignore
+    });
+    const found = await strayRedirects(build);
+    expect(found).toHaveLength(3);
+    for (const [at, address] of ["/items/shoe", "/items,", "/hat"].entries())
+      expect(found[at]).toContain(address);
   }));
 
 // Each build runs the comparison. This plants one fault for each thing that it looks for.
@@ -191,16 +112,16 @@ test("the comparison finds what a reader would stumble over", () =>
     const [card] = await readdir(join(build, "tips/creatures"));
     await writeFile(join(build, "tips/creatures", card!), "{}");
     const creature = `/creatures/${card!.replace(".json", "")}`;
-    await change("spells.html", inMain(`<a href="${creature}">1</a><a href="/tips/factions.json">2</a>`)); // prettier-ignore
+    await change("spells.html", inMain(`<a href="${creature}">1</a><a href="/tips/character.json">2</a>`)); // prettier-ignore
     // The same people as pictures on one page of a kind and as a list on another.
     const cast = (row: string) => inMain(`<section class="h2"><h2>Crew</h2><ul>${row}</ul></section>`); // prettier-ignore
     const link = '<a href="/people/old-wimble">Old Wimble</a>';
     await change("places/zorbleton.html", cast(`<li class="card">${link}</li>`));
     await change("places/snorf-burrow.html", cast(`<li><div class="head">${link}</div></li>`));
-    const found = (await compare(build, documents)).join("\n");
+    const found = (await compare(build, documents, false)).join("\n");
     for (const fault of [
       `spells.html has no card for its link to ${creature}`,
-      "spells.html has no card for its link to /tips/factions.json",
+      "spells.html has no card for its link to /tips/character.json",
       "places/quaggy-end.html wasn't built",
       "search.json leads to /places/quaggy-end",
       "map.html leads to /places/quaggy-end",
@@ -216,7 +137,7 @@ test("the comparison finds what a reader would stumble over", () =>
       expect(found).toContain(fault);
   }));
 
-test("every page of the full site keeps search engines away", async () => {
+test("every page of the preview behind a password keeps search engines away", async () => {
   const pages = await pagesOf(fullSite);
   some("page", [...pages]);
   const open = [...pages].filter(([, text]) => !text.includes('<meta name="robots" content="noindex"')); // prettier-ignore
@@ -227,7 +148,7 @@ test("every page of the full site keeps search engines away", async () => {
   );
 });
 
-test("the full game can go public: search engines find it, and it doesn't call itself the Demo", async () => {
+test("search engines find every page that is for everyone", async () => {
   const released = join(site, releasedBuild);
   const pages = await pagesOf(released);
   const sitemap = await readFile(join(released, "sitemap.xml"), "utf8");
@@ -236,9 +157,6 @@ test("the full game can go public: search engines find it, and it doesn't call i
   const hidden = [...pages].filter(([, text]) => text.includes('<meta name="robots"'));
   expect(hidden.map(([address]) => address)).toEqual(["/404"]);
   expect(await readFile(join(released, "_headers"), "utf8")).not.toContain("noindex");
-  // The rules may say that a save of the Demo doesn't load.
-  const ofDemo = [...pages].filter(([address, text]) => /<title>[^<]*Demo|<meta name="description" content="[^"]*Demo/.test(text) || (address !== "/game-mechanics" && /\bDemo\b/.test(saidIn(text)))); // prettier-ignore
-  expect(ofDemo.map(([address]) => address)).toEqual([]);
 });
 
 /** The pages of the public site that search engines may show. */
@@ -288,8 +206,8 @@ test("every drawing of an item stands out from the page", async () => {
 });
 
 test.each([
-  ["public", publicSite, demo],
-  ["full", fullSite, documents],
+  ["real", publicSite, gameData],
+  ["invented", fullSite, documents],
 ])("every page of a kind on the %s site stands in the list of its kind", async (_, build, from) => {
   const pages = await pagesOf(build);
   const goods = [...pages].flatMap(([path, html]) => (path.startsWith("/items/kinds/") ? [html] : [])); // prettier-ignore
@@ -402,30 +320,13 @@ test("no page, card or result of the search tells how a quest ends before a read
     expect(tells(find(word, 99).map(({ name }) => name).join()), word).toEqual([]); // prettier-ignore
 });
 
-test("the footer says who the game belongs to", async () => {
+test("the footer says who the game belongs to and which version its data is from", async () => {
+  const { version } = releaseOf(gameData);
   // Only the map leaves the footer out, because it fills the window.
   for (const [address, html] of await openPages())
-    if (address !== "/map") expect(html, address).toMatch(/<footer[^]*Spellcast Studios/);
-});
-
-test("the guide of the Demo has every part to which links from outside lead", async () => {
-  const html = (await pagesOf(publicSite)).get(guidePath)!;
-  const anchors = "steps iago yogek plant creature endings serene-end mysterious-end chaotic-end crushing-end violent-end vent cave climb store down gold hermit-dead achievements".split(" "); // prettier-ignore
-  expect(anchors.filter((id) => !html.includes(`id="${id}"`))).toEqual([]);
-});
-
-test("the map of an achievement names the whirlpools where a step warns of them, and only there", async () => {
-  const guides = [...(await pagesOf(publicSite))].filter(([path]) => path.startsWith("/achievements/")); // prettier-ignore
-  const warns = (html: string) => /<main[^]*#whirlpools"/.test(html);
-  some(
-    "warning of whirlpools",
-    guides.filter(([, html]) => warns(html)),
-  );
-  for (const [path, html] of guides) {
-    const legends = [...html.matchAll(/<figcaption[^]*?<\/figcaption>/g)].map(([text]) => saidIn(text)); // prettier-ignore
-    expect(
-      legends.some((text) => text.includes("|Whirlpools|")),
-      path,
-    ).toBe(warns(html));
-  }
+    if (address !== "/map") {
+      const [footer = ""] = /<footer[^]*/.exec(html) ?? [];
+      expect(footer, address).toContain("Spellcast Studios");
+      expect(footer, address).toContain(version);
+    }
 });

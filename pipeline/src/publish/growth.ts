@@ -6,7 +6,6 @@ import {
   isDuration,
   type Learned,
   type Scale,
-  type Share,
   shareOf,
   textAt,
 } from "../rules/scaling.ts";
@@ -16,11 +15,11 @@ import { capitalized } from "./text.ts";
 export const NUMBER = /\d+(?:\.\d+)?/g;
 
 /** What a new character makes of a number. All attributes and all skills of one are alike. */
-function startShare({ snapshot: { balance }, rules }: LoadedSnapshot, scale: Scale): Share {
+function startShare({ snapshot: { balance }, rules }: LoadedSnapshot, scale: Scale): number {
   const { charisma, speech } = newCharacter(balance);
   return shareFor(rules, scale, { attribute: charisma, skill: speech });
 }
-function shareFor({ strength }: LoadedSnapshot["rules"], scale: Scale, learned: Learned): Share {
+function shareFor({ strength }: LoadedSnapshot["rules"], scale: Scale, learned: Learned): number {
   const curve = strength.curve(scale.curve);
   if (curve === null) throw new Error(`This game has no rule for ${scale.curve}.`);
   return shareOf(curve, scale, learned);

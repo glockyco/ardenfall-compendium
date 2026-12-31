@@ -1,21 +1,14 @@
-import { demoPath } from "../build.ts";
 import { rulesRoute } from "../site.ts";
 import type { MenuArt, MenuEntry, MenuParts } from "../menu.ts";
 import { picture } from "../pictures.ts";
-import { achievements, listPath, shownMedals } from "./achievementlinks.server.ts";
+import { listPath, shownMedals } from "./achievementlinks.server.ts";
 import { obtainable } from "./documents.server.ts";
 import { greeting, wordsPath } from "./glossary.server.ts";
 import { kindOf, kindsWith, listUrl } from "./kinds.ts";
-import { lorePath, questions } from "./lore.server.ts";
+import { lorePath } from "./lore.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { iconUrl } from "./pictures.ts";
 import { kindPicture } from "./samples.server.ts";
-
-const routes = Object.keys(import.meta.glob("/src/routes/**/+page.svelte")).map((file) =>
-  file.replace(/^\/src\/routes|\/\([^)]+\)|\/\+page\.svelte$/g, ""),
-);
-/** A page that isn't built yet stays out of the menu. */
-const hasPage = ({ href }: MenuEntry) => routes.includes(href);
 
 /** The pictures of a page, chosen by eye with `scripts/menu-pictures.ts`. Only a figure has a sun behind it. */
 function painted(id: string, sun?: MenuArt["sun"], isStanding?: true): MenuArt {
@@ -49,7 +42,7 @@ export function menuParts(): MenuParts {
     { name: "People", href: "/people", art: painted("people", "person", true) },
     { name: "Creatures", href: "/creatures", art: painted("creatures", "creature") },
     { name: "Factions", href: "/factions", art: painted("factions", undefined, true) },
-    ...(questions.size > 0 ? [{ name: "Lore", href: lorePath, art: painted("lore") }] : []),
+    { name: "Lore", href: lorePath, art: painted("lore") },
     ...(greeting ? [{ name: "Language", href: wordsPath, art: wordsArt(greeting) }] : []),
   ];
   const character: MenuEntry[] = [
@@ -68,10 +61,9 @@ export function menuParts(): MenuParts {
       href: rulesRoute,
       art: { ...painted("rules"), tone: "#17423f" },
     },
-    ...(achievements.length > 0 ? [{ name: "Achievements", href: listPath, art: { medals: shownMedals() } }] : []), // prettier-ignore
+    { name: "Achievements", href: listPath, art: { medals: shownMedals() } },
   ];
   const first: MenuEntry[] = [
-    ...(demoPath ? [{ name: "Demo guide", href: demoPath, art: painted("demo-guide") }] : []),
     { name: "Quests", href: "/quests", art: painted("quests", "person", true) },
     {
       name: "Map",
@@ -80,7 +72,7 @@ export function menuParts(): MenuParts {
     },
   ];
   return {
-    first: first.filter(hasPage),
+    first,
     groups: [
       { id: "world", name: "World", entries: world },
       {
@@ -91,7 +83,7 @@ export function menuParts(): MenuParts {
           { name: "All items", href: "/items", art: painted("items", "thing") },
         ],
       },
-      { id: "character", name: "Character", entries: character.filter(hasPage) },
+      { id: "character", name: "Character", entries: character },
     ],
   };
 }

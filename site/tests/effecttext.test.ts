@@ -15,7 +15,7 @@ function* effectsIn(value: unknown): Generator<string> {
 const numbersOf = (text: string) => new Set((text.match(/\d+(?:\.\d+)?/g) ?? []).filter((one) => one !== "1")); // prettier-ignore
 
 test("our words for an effect keep every number of the game and add none", () => {
-  const folders = ["../demo", "full/documents"].flatMap((folder) => ["items", "spells"].map((kind) => join(import.meta.dirname, folder, kind))); // prettier-ignore
+  const folders = ["../game-data", "full/documents"].flatMap((folder) => ["items", "spells"].map((kind) => join(import.meta.dirname, folder, kind))); // prettier-ignore
   const effects = new Set(folders.flatMap((folder) => [...effectsIn(documentsIn(folder))]));
   for (const effect of some("effect", [...effects]))
     expect(numbersOf(shortText(effect)), effect).toEqual(numbersOf(effect));

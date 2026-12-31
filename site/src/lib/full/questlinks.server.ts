@@ -1,4 +1,3 @@
-import { isDemo } from "#lib/build.ts";
 import { itemUrl } from "./itemlinks.server.ts";
 import type {
   CastLink,
@@ -201,14 +200,10 @@ export const isInSight = (quest: string, page: CastLink): boolean =>
 const isAddressInSight = (quest: string, href: string | undefined): boolean =>
   inSight.get(quest)?.has(href) ?? true;
 
-/**
- * What the written text of a quest says of a page. Undefined when it says nothing, so that the quest does. The texts of
- * the Demo tell all roles, and there a page without one has no part.
- */
-function roleIn({ guide }: QuestDocument, href: string): Piece[] | null | undefined {
+/** What the written text of a quest says of a page. Undefined when it says nothing, so that the quest does. */
+function roleIn({ guide }: QuestDocument, href: string): Piece[] | undefined {
   const role = guide?.roles.find(({ page }) => `/${page}` === href);
-  if (role) return piecesOf(role.text);
-  return isDemo && guide !== null && guide.roles.length > 0 ? null : undefined;
+  return role && piecesOf(role.text);
 }
 
 /** The quests in whose texts a page has a role, with that role. */
@@ -229,8 +224,7 @@ export const fightsAt = (href: string): Piece[][] =>
   );
 
 /**
- * The quests that lead to a page, by the name of the quest, without those that the page tells of already. Where the
- * text of a quest tells the roles, whoever has none only stands in its way and needs no row.
+ * The quests that lead to a page, by the name of the quest, without those that the page tells of already.
  */
 export function questPartsAt(href: string, known: ReadonlySet<string>): QuestPart[] {
   return [...(parts.get(href) ?? [])]
@@ -238,7 +232,6 @@ export function questPartsAt(href: string, known: ReadonlySet<string>): QuestPar
       const quest = quests.get(address)!;
       const { name } = quest;
       const role = roleIn(quest, href);
-      if (role === null && !isReward) return [];
       const url = questUrlAt(address);
       // The step would say on the page of a thief that the quest looks for one.
       const isKept = /^\/(?:people|creatures)\//.test(href) && !isAddressInSight(address, href);
@@ -246,7 +239,7 @@ export function questPartsAt(href: string, known: ReadonlySet<string>): QuestPar
       const [first] = steps;
       const text = role
         ? textOf(role)
-        : first === undefined || role === null
+        : first === undefined
           ? isReward
             ? "A reward of the quest"
             : PART

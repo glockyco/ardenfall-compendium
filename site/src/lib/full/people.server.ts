@@ -10,10 +10,9 @@ import type {
 import { textOfOpening } from "../../../../pipeline/src/publish/openings.ts";
 import { amountOf, grouped } from "../../../../pipeline/src/publish/numbers.ts";
 import { theOwn } from "../../../../pipeline/src/publish/roles.ts";
-import { castUrl, countOf, neededFor, lookOf, isGuard, isTaken, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
+import { castUrl, countOf, neededFor, lookOf, isTaken, onlyWith, openingOf, treasuresOf } from "./cast.server.ts"; // prettier-ignore
 import { homesOf, pointsOf, sayingsOf, worldMapOf } from "./creatures.server.ts";
 import { insidesOf, spotsAt } from "./insides.server.ts";
-import { dayOfEach, seenDoing } from "./days.server.ts";
 import {
   items,
   people,
@@ -361,14 +360,13 @@ export function hoursOf(person: PersonDocument): Hour[] {
   const only = day.parts.every(({ place }) => place?.address === first.place?.address);
   // The day of a reader begins when most people get up.
   return joined
-    .map((part) => ({ ...part, seen: seenDoing(person.address, part.from) }))
     .map((part) =>
       joined.length > 1 && part.from < 6
         ? { ...part, from: part.from + 24, to: part.to + 24 }
         : part,
     ) // prettier-ignore
     .toSorted((a, b) => a.from - b.from)
-    .map(({ from, to, act, doing, seen, place, spot, ground, round }, at) => {
+    .map(({ from, to, act, doing, place, spot, ground, round }, at) => {
       const isMapped = place !== null && spot !== null;
       const spots = isMapped ? spotsAt([spot], place.address) : [];
       // In an interior without a map, the mark stands at the way into it.
@@ -377,8 +375,8 @@ export function hoursOf(person: PersonDocument): Hour[] {
       return {
         id: `hour-${at}`,
         kind: actId(act),
-        name: seen ?? (isOutside(person, spot, act) ? `${doing} outside the house` : doing),
-        label: joined.length === 1 ? person.name : `${seen ?? doing}, ${value}`,
+        name: isOutside(person, spot, act) ? `${doing} outside the house` : doing,
+        label: joined.length === 1 ? person.name : `${doing}, ${value}`,
         value: value.replace(/^m/, "M"),
         from,
         to,
@@ -442,9 +440,7 @@ export function purposesOf(person: PersonDocument): Purpose[] {
     ...(sells.length > 0 ? (["trade"] as const) : []),
     ...(quests.length > 0 ? (["quests"] as const) : []),
     // A quest says more about someone than that they also heal.
-    ...((services.length > 0 || isGuard(person)) && rides.length + teaches.length === 0
-      ? (["service"] as const)
-      : []),
+    ...(services.length > 0 && rides.length + teaches.length === 0 ? (["service"] as const) : []),
   ];
   if (found.length > 0) return found;
   if (questNames(person).size > 0) return ["part"];
@@ -583,8 +579,7 @@ export function personAt(address: string) {
     // The sentences before it can name several quests.
     return secretsOf(condition, quest === undefined ? undefined : `Show the step of "${quest}"`);
   });
-  const each = dayOfEach(person);
-  const moves = each.length > 0 ? each : movesOf(person);
+  const moves = movesOf(person);
   const [only, ...others] = moves;
   // Beside other places, the row has to keep what tells it apart.
   /** What is true of all their places. It stands once above them, unless the first sentence says it. */
@@ -682,8 +677,6 @@ export function personAt(address: string) {
     ].map(([needed, rows]) => ({ needed, wares: rows.map(wareOf) })),
     day,
     isMany: countOf(person) > 1,
-    /** Whether the rows of the places tell what each of several people does through the day. */
-    isDayOfEach: each.length > 0,
     gender: person.gender,
     canBePickpocketed,
     ...carriedBy(person, treasures),

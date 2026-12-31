@@ -241,55 +241,46 @@
     "melee": {
       "attribute": [0.1, 0.4],
       "skill": [0.3, 0.9],
-      "together": "plus",
       "tooLow": 0.4
     },
     "bow": {
       "attribute": [0.1, 0.4],
       "skill": [0.3, 0.9],
-      "together": "plus",
       "tooLow": 0.4
     },
     "thrown": {
       "attribute": [0.1, 0.4],
       "skill": [0.3, 0.9],
-      "together": "plus",
       "tooLow": 0.4
     },
     "armor": {
       "attribute": null,
       "skill": [0.3, 0.9],
-      "together": "plus",
       "tooLow": 0.4
     },
     "magicArmor": {
       "attribute": null,
       "skill": [0.3, 0.9],
-      "together": "plus",
       "tooLow": 0.4
     },
     "potion": {
       "attribute": null,
       "skill": [0.485, 1.485],
-      "together": "plus",
       "tooLow": 0.4
     },
     "slate": {
       "attribute": [0.2, 0.8],
       "skill": [0.4, 1.2],
-      "together": "plus",
       "tooLow": null
     },
     "spell": {
       "attribute": [0.2, 0.8],
       "skill": [0.4, 1.2],
-      "together": "plus",
       "tooLow": 0.4
     },
     "enchantment": {
       "attribute": [0.1, 0.4],
       "skill": [0.3, 0.9],
-      "together": "plus",
       "tooLow": 0.4
     }
   },
@@ -342,7 +333,7 @@
   ],
   "locks": {
     "skill": "thievery",
-    "attribute": null,
+    "attribute": "perception",
     "most": 10,
     "levels": [
       {
@@ -377,8 +368,7 @@
   },
   "pockets": {
     "skill": "thievery",
-    "attribute": "agility",
-    "helps": false,
+    "attribute": "perception",
     "add": -0.04,
     "target": [0.5, 1],
     "weight": [0.05, 0.01],

@@ -5,7 +5,7 @@
   import HomeQuests from "#lib/components/HomeQuests.svelte";
   import HomeWorld from "#lib/components/HomeWorld.svelte";
   import MenuTiles from "#lib/components/MenuTiles.svelte";
-  import { game, isDemo } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import { origin, siteName } from "#lib/site.ts";
 
   const { data } = $props();
@@ -27,9 +27,7 @@
 
 <Head
   title="{siteName} - Wiki & Interactive Map"
-  description="A fan-made wiki and interactive map for {isDemo
-    ? game
-    : 'Ardenfall'}. Look up items, creatures and quests, or plan your character."
+  description="A fan-made wiki and interactive map for {game}. Look up items, creatures and quests, or plan your character."
   path="/"
 />
 

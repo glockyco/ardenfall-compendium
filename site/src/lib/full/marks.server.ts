@@ -10,9 +10,6 @@ import type {
   Source,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
-import { isDemo } from "#lib/build.ts";
-import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
-import { cavern, whirlpools } from "#lib/guide/places.ts";
 import { benches } from "./benches.server.ts";
 import { castUrl, isTaken, lookOf, whoOf } from "./cast.server.ts";
 import { sentenceFor } from "./castlists.server.ts";
@@ -42,7 +39,6 @@ import {
   type Region,
 } from "./marks.ts";
 import { foundHere } from "./found.ts";
-import { textAbout } from "./houses.server.ts";
 import { isDrawn, onDrawing, onWorld } from "./insides.server.ts";
 import { beforeMove, getHere, homeBehind, needs } from "./panel.server.ts";
 import { photosOf } from "./photos.server.ts";
@@ -52,9 +48,7 @@ import { questAt } from "./quests.server.ts";
 import type { WayPart } from "./questguides.server.ts";
 import { idOfLabel, isOpenable } from "./track.ts";
 import type { RowSpot } from "./rows.ts";
-import { CAVERN, hasIslands, islandsView, spotAt } from "./placeviews.server.ts";
 import { servicesIn } from "./services.server.ts";
-import { ruleUrl } from "./statlinks.ts";
 import {
   markOf,
   crimeOf,
@@ -302,31 +296,6 @@ export function markRows(): MarkRow[] {
       ...leadInto(address),
       spots: outdoors(entrances.map(({ spot }) => spot)),
     });
-  if (hasIslands)
-    for (const { id, name, spot, up, picture, centre } of islandsView())
-      add({
-        kind: "places",
-        name,
-        where: spot.replace(/^Floating island ./, (start) => start.at(-1)!.toUpperCase()),
-        lines: [up],
-        href: `${islandsPath}#${id}`,
-        ...viewIn(picture),
-        spots: outdoors([centre]),
-      });
-  if (isDemo) {
-    const { name, where, line, at } = whirlpools;
-    const href = ruleUrl("whirlpools");
-    add({ kind: "whirlpools", name, where, lines: [line], href, spots: outdoors(at.map(spotAt)) }); // prettier-ignore
-    add({
-      kind: "interiors",
-      name: cavern.name,
-      where: cavern.loot.where,
-      lines: [cavern.dive],
-      href: cavernPath,
-      ...viewOver(CAVERN),
-      spots: outdoors([spotAt(cavern.steps[0].at)]),
-    });
-  }
   for (const place of placeDocuments.values())
     rows.push(...rowsOf(place, (spots) => ({ spots: outdoors(spots) })));
   return rows;
@@ -338,7 +307,7 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
   const add = (row: Omit<MarkRow, keyof Placed> & { at: readonly Spot[] }) => {
     const { at: spots, ...rest } = row;
     const own = placed(spots);
-    if (own.spots.length > 0) rows.push({ ...rest, whereHref: placePath({ name: rest.where, address: place.address }), ...own }); // prettier-ignore
+    if (own.spots.length > 0) rows.push({ ...rest, whereHref: placePath(place), ...own }); // prettier-ignore
   };
   const at = (where: string | null) => where ?? place.name;
   const isHere = ({ map }: Spot) => map === (place.type === "Interior" ? "interior" : "world");
@@ -467,13 +436,6 @@ function rowsOf(place: PlaceDocument, placed: (spots: readonly Spot[]) => Placed
         ...forbidden({ kind: "door", from: null, conditions }),
       });
     }
-  const { vines = [], helps } = textAbout(place.address) ?? {};
-  const map = place.type === "Interior" ? "interior" : "world";
-  const spotsOf = (all: readonly [x: number, y: number, z: number][]) => all.map(([x, y, z]): Spot => ({ map, x, y, z })); // prettier-ignore
-  for (const { name, line, at: own } of vines)
-    add({ kind: "doors", name, where: place.name, lines: [line], type: "Blocked way", at: spotsOf(own) }); // prettier-ignore
-  for (const { name, line, at: own, isSpark } of helps?.rows ?? [])
-    if (isSpark) add({ kind: "sparks", name, where: place.name, lines: [line], at: spotsOf(own) });
   return rows;
 }
 

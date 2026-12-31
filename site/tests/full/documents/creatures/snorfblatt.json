@@ -91,7 +91,6 @@
         {
           "kind": "Waking",
           "damage": 16,
-          "headDamage": null,
           "damageType": null,
           "isMagic": false,
           "hits": {
@@ -109,7 +108,6 @@
         {
           "kind": "Charge",
           "damage": 12,
-          "headDamage": null,
           "damageType": null,
           "isMagic": false,
           "hits": {
@@ -127,7 +125,6 @@
         {
           "kind": "Melee",
           "damage": 8,
-          "headDamage": null,
           "damageType": null,
           "isMagic": false,
           "hits": {
@@ -174,7 +171,6 @@
         {
           "kind": "Waking",
           "damage": 24,
-          "headDamage": null,
           "damageType": null,
           "isMagic": false,
           "hits": {
@@ -192,7 +188,6 @@
         {
           "kind": "Charge",
           "damage": 16,
-          "headDamage": null,
           "damageType": null,
           "isMagic": false,
           "hits": {
@@ -210,7 +205,6 @@
         {
           "kind": "Melee",
           "damage": 12,
-          "headDamage": null,
           "damageType": null,
           "isMagic": false,
           "hits": {

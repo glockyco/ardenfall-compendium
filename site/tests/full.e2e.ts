@@ -102,9 +102,9 @@ const versions = readdirSync(folder)
   .flatMap(({ address, obtainable, versions }) =>
     versions.flatMap(({ name, facts }) => {
       const damage = damageOf(facts);
-      const { scale, addsToBow, weight } = facts;
+      const { scale, weight } = facts;
       if (damage === null || !obtainable) return [];
-      return [{ name, address, weight, damage: Number(reached(damage, scale, newcomer, addsToBow)) }]; // prettier-ignore
+      return [{ name, address, weight, damage: Number(reached(damage, scale, newcomer)) }]; // prettier-ignore
     }),
   )
   .toSorted((a, b) => b.damage - a.damage);

@@ -1,5 +1,4 @@
-// The effects that a player can get without choosing them, for the full game. rules-sources.md beside this file names
-// the evidence. Potions, food and worn items explain their effects on their own pages.
+// The effects that a player can get without choosing them. rules-sources.md beside this file names the evidence. Potions, food and worn items explain their effects on their own pages.
 import type { RulesDocument } from "../../../../pipeline/src/publish/document.ts";
 import type { EffectGroup } from "./effects.ts";
 

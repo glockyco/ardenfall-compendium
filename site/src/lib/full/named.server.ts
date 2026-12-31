@@ -1,16 +1,11 @@
 import { gameVersion } from "#lib/build.ts";
-import type {
-  Condition,
-  ItemDocument,
-  PlaceLink,
-  Version,
-} from "../../../../pipeline/src/publish/document.ts";
+import type { Condition, PlaceLink, Version } from "../../../../pipeline/src/publish/document.ts";
 import { castUrl } from "./cast.server.ts";
 import { creatures, people, placeDocuments, questUrl, obtainable } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { behind, linked, type Named, type Piece } from "./links.ts";
 import { lockNamed } from "./statlinks.ts";
-import { easiest, easiestLabel, easiestVersion, secretIn, type Source, told } from "./sources.ts";
+import { easiest, secretIn, type Source, told } from "./sources.ts";
 import { linksOf } from "./ways.server.ts";
 import { capitalized, spotName } from "./words.ts";
 import { placePath } from "./placelinks.ts";
@@ -32,7 +27,7 @@ export const questNamed = (name: string): Named[] => to(name, questUrl(name));
 export const placeNamed = ({ name, address }: Pick<PlaceLink, "name" | "address">): Named[] =>
   [...new Set([name, spotName(name)])].map((each) => ({
     name: each,
-    href: placePath({ name, address }),
+    href: placePath({ address }),
   }));
 
 /** The places whose name no other one has, so that a text can link them. */
@@ -86,12 +81,6 @@ export const onlyInFiles = (count: number, one: string, many: string): string | 
   count === 0
     ? null
     : `The game's files have ${count === 1 ? `one more ${one}` : `${count} more ${many}`} that you can't get.`;
-/** The easiest way to an item, as `easiestOf` says it. Null when nobody can get it. */
-export function wayToItem(item: ItemDocument): Piece[] | null {
-  const version = easiestVersion(item);
-  return version ? wayBy(version.sources, easiestLabel(item, version)) : null;
-}
-
 /** Leaves each page a link only where it stands first. `seen` holds those that are links already. */
 export const onlyFirst = (pieces: readonly Piece[], seen: Set<string>): Piece[] =>
   pieces.map((piece) => {

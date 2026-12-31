@@ -1,22 +1,13 @@
 <script lang="ts">
-  import type { NotePicture } from "#lib/guide/topics.ts";
   import type { ShownEffects } from "../effects.server.ts";
   import Icon from "../Icon.svelte";
   import Part from "../Part.svelte";
   import Pieces from "../Pieces.svelte";
-  import Shot from "./Shot.svelte";
 
   /** The effects on the player beside those on enemies. Each has an address, so that texts and the search lead to it. */
-  const { groups, shots = [] }: { groups: ShownEffects; shots?: readonly NotePicture[] } = $props();
+  const { groups }: { groups: ShownEffects } = $props();
 </script>
 
-{#if shots.length > 0}
-  <div class="shots">
-    {#each shots as shot (shot.name)}
-      <Shot {...shot} width={960} height={480} sizes="(max-width: 40rem) 100vw, 32rem" />
-    {/each}
-  </div>
-{/if}
 <div class="groups">
   {#each groups as { id: group, title, effects } (group)}
     <Part id={group} {title} level="h3">
@@ -36,28 +27,6 @@
 </div>
 
 <style>
-  .shots {
-    display: grid;
-    gap: var(--space-3);
-  }
-  /* The one with text gets the whole width, and the icons on the other two stay large enough to be told apart. */
-  @media (min-width: 40.01rem) {
-    .shots {
-      grid-template-columns: 1fr 1fr;
-      align-items: start;
-    }
-    .shots > :global(:nth-child(2)) {
-      grid-area: 2 / 1 / 3 / 3;
-    }
-  }
-  @media (min-width: 62.01rem) {
-    .shots {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .shots > :global(:nth-child(2)) {
-      grid-area: auto;
-    }
-  }
   /* The headings belong to the rows, so they stand farther from the introduction. */
   .groups {
     display: grid;

@@ -7,8 +7,6 @@ import type {
   PersonDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import { sharedConditions } from "../../../../pipeline/src/publish/hints.ts";
-import { isDemo } from "#lib/build.ts";
-import { guards } from "#lib/guide/mechanics.ts";
 import { items, people, placeDocuments, titleOf } from "./documents.server.ts";
 import { kindOf } from "./kinds.ts";
 import { linked, type Piece } from "./links.ts";
@@ -49,9 +47,6 @@ export function countOf({ places }: PersonDocument): number {
   );
   return atStart.length === 0 ? 1 : atStart.reduce((sum, { most }) => sum + most, 0);
 }
-
-/** Whether they take a player's bounty. The documents don't say it, only our rules of the Demo. */
-export const isGuard = ({ name }: PersonDocument) => isDemo && guards.includes(name);
 
 /** The page of someone. Undefined for a person who has no document. */
 export function castUrl(page: CastLink | null): string | undefined {

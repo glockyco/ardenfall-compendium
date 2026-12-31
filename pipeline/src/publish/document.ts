@@ -107,13 +107,9 @@ export interface Facts {
   /** Its part of the armor that all worn pieces make together. */
   readonly physicalArmor: number | null;
   readonly magicArmor: number | null;
-  /** What the armor does to a hit, such as `off each hit, at most 80%`. Null when it takes a page to explain. */
-  readonly armorNote: string | null;
   readonly addedMana: number | null;
   /** What a cast uses. */
   readonly manaCost: number | null;
-  /** What a player has to have for a cast, where that isn't the cost. */
-  readonly manaNeeded: number | null;
   /** In seconds. */
   readonly cooldown: number | null;
   /** The attribute that its damage or its spells depend on, such as `Agility`. */
@@ -713,8 +709,6 @@ export interface AttackRow {
   readonly kind: "Melee" | "Ranged" | "Charge" | "Leap" | "Teleport" | "Area" | "Waking";
   /** Of one hit, before armour. Null for an attack that only moves or applies something. */
   readonly damage: number | null;
-  /** The same for a shot that hits the head. */
-  readonly headDamage: number | null;
   /** Such as `Fire`. Null for plain damage. */
   readonly damageType: string | null;
   readonly isMagic: boolean;
@@ -1080,7 +1074,6 @@ export interface Casting {
   readonly effects: readonly GrownText[];
   /** With this item, as in its facts. */
   readonly manaCost: number;
-  readonly manaNeeded: number | null;
   /** In seconds. */
   readonly cooldown: number | null;
   /** The level of the skill that the item asks for. Null when it asks for none. */
@@ -1398,16 +1391,15 @@ export interface AchievementDocument {
   readonly texts: readonly GuideText[];
   /**
    * The pages and the parts of them that explain it, such as `quests/lost-goose#home`. Several endings of a quest can
-   * give the same one. Empty with a guide.
+   * give the same one.
    */
   readonly explained: readonly string[];
-  /** The id of its group. Null in a list without groups. */
-  readonly group: string | null;
+  /** The id of its group. */
+  readonly group: string;
   /** Whether it gives away how a quest can end. */
   readonly isSecret: boolean;
   /** Whether a quest can make it impossible for a character. The texts say when. */
   readonly isMissable: boolean;
-  readonly guide: QuestGuide | null;
 }
 export interface AchievementGroup {
   readonly id: string;
@@ -1417,12 +1409,9 @@ export interface AchievementGroup {
   readonly texts: readonly GuideText[];
 }
 export interface AchievementsDocument {
-  readonly intro: readonly GuideText[];
   readonly groups: readonly AchievementGroup[];
   /** In the order of the list. */
   readonly all: readonly AchievementDocument[];
-  /** The way to all of them with one character. Empty when nobody has written it. */
-  readonly steps: readonly GuidePart[];
 }
 
 export interface QuestLink {
@@ -1796,8 +1785,8 @@ export interface WornStanding {
   readonly amount: number;
 }
 
-/** The numbers of the rules that both games have. Shares are percentages. */
-interface SharedRules {
+/** The numbers and names on the page about the rules. Shares and speeds are in percent. */
+export interface RulesDocument {
   /** How many times the damage a headshot does. */
   readonly headshot: number;
   readonly bounties: {
@@ -1842,36 +1831,6 @@ interface SharedRules {
       readonly damage: number;
     };
   };
-}
-
-/** The numbers on the page about the rules of the Demo. */
-export interface BasicsDocument extends SharedRules {
-  /** What is left of some hits with this much armor. */
-  readonly armor: {
-    readonly rating: number;
-    /** What gets through any armor. */
-    readonly least: number;
-    readonly hits: readonly { readonly hit: number; readonly left: number }[];
-  };
-  /** What is left of a number for a new character, a trained one and the best. */
-  readonly strengths: readonly {
-    readonly attribute: number;
-    readonly skill: number;
-    readonly melee: number;
-    readonly thrown: number;
-    readonly bow: number;
-    readonly armor: number;
-    readonly potion: number;
-    readonly spell: number;
-  }[];
-  /** After how many days a merchant has money again. */
-  readonly merchantDays: number;
-  /** At level 1. */
-  readonly carries: readonly { readonly endurance: number; readonly weight: number }[];
-}
-
-/** The numbers and names on the page about the rules of the full game. Shares and speeds are in percent. */
-export interface RulesDocument extends SharedRules {
   readonly saving: {
     /** The minutes between two automatic saves. */
     readonly minutes: number;

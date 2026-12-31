@@ -1,13 +1,12 @@
 <script lang="ts">
   import type { PageData } from "../../../routes/(full)/character/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { character, game, isDemo, titled } from "#lib/build.ts";
+  import { character, game, titled } from "#lib/build.ts";
   import Banner from "../Banner.svelte";
   import ListRow from "../ListRow.svelte";
   import More from "../More.svelte";
   import Page from "../Page.svelte";
   import Part from "../Part.svelte";
-  import Sneaking from "../mechanics/Sneaking.svelte";
   import { reached } from "./steps.ts";
   import { iconUrl } from "../pictures.ts";
   import Rows from "../Rows.svelte";
@@ -33,14 +32,13 @@
     valueOf,
   } from "./learned.svelte.ts";
   import { gearIn, isSure, nextOf } from "./next.ts";
-  import { inFront } from "#lib/guide/mechanics.ts";
   import { ruleUrl, skillRules } from "../statlinks.ts";
   import { linked } from "../links.ts";
   import Pieces from "../Pieces.svelte";
   import { higherStart, together } from "./starts.ts";
   import type { Follower } from "./stats.server.ts";
   import { lockChance } from "../../../../../pipeline/src/rules/scaling.ts";
-  import { and, kept } from "../words.ts";
+  import { and } from "../words.ts";
   import { grownTo } from "../../../../../pipeline/src/rules/scaling.ts";
   import YourCharacter from "./YourCharacter.svelte";
 
@@ -135,7 +133,7 @@
   function chanceOf(name: string): string {
     const { attribute, skill } = character.locks;
     const level = locks.find((each) => each.name === name)!;
-    const { real } = lockChance(character.locks, level, valueOf(skill), attribute === null ? 0 : valueOf(attribute)); // prettier-ignore
+    const { real } = lockChance(character.locks, level, valueOf(skill), valueOf(attribute));
     return `${Math.round(real * 100)}%`;
   }
   const hasBonuses = $derived(raises.length > 0 || trainers.length > 0);
@@ -201,7 +199,7 @@
       {name}
       {href}
       look={look ?? ""}
-      value="+{grownTo(points, scale ? shareFor(scale) : { times: 1, plus: 0 })}"
+      value="+{grownTo(points, scale ? shareFor(scale) : 1)}"
       lines={[...(time ? [[{ text: time }]] : []), way]}
     />
   {/each}
@@ -314,24 +312,11 @@
 >
   {#if stat.id === "stealth"}
     <Part id="sneaking" title="Sneaking">
-      {#if isDemo}
-        <Sneaking />
-        <p class="note">{kept(inFront)}</p>
-      {/if}
       <p class="note">
         <a href={ruleUrl("sneaking")}>How sneaking works</a>
       </p>
       <p class="note"><a href={ruleUrl("unnoticed")}>Attacks from hiding</a></p>
     </Part>
-    {#if isDemo}
-      <Part id="quiet" title="Items and spells">
-        <Rows>
-          {#each data.quiet as { href, name, look, lines } (href)}
-            <ListRow {name} {href} look={look ?? ""} {lines} />
-          {/each}
-        </Rows>
-      </Part>
-    {/if}
   {/if}
   {#if !hasMain}
     {@render bonuses()}

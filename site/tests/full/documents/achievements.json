@@ -1,5 +1,4 @@
 {
-  "intro": [],
   "groups": [
     {
       "id": "levels",
@@ -44,8 +43,7 @@
       "explained": ["game-mechanics#levels"],
       "group": "levels",
       "isSecret": false,
-      "isMissable": false,
-      "guide": null
+      "isMissable": false
     },
     {
       "kind": "achievement",
@@ -67,8 +65,7 @@
       "explained": ["game-mechanics#levels"],
       "group": "levels",
       "isSecret": false,
-      "isMissable": false,
-      "guide": null
+      "isMissable": false
     },
     {
       "kind": "achievement",
@@ -100,8 +97,7 @@
       "explained": ["places/zorbleton"],
       "group": "deeds",
       "isSecret": false,
-      "isMissable": false,
-      "guide": null
+      "isMissable": false
     },
     {
       "kind": "achievement",
@@ -138,8 +134,7 @@
       "explained": ["people/old-wimble"],
       "group": "deeds",
       "isSecret": false,
-      "isMissable": false,
-      "guide": null
+      "isMissable": false
     },
     {
       "kind": "achievement",
@@ -159,8 +154,7 @@
       ],
       "group": "quests",
       "isSecret": true,
-      "isMissable": false,
-      "guide": null
+      "isMissable": false
     },
     {
       "kind": "achievement",
@@ -177,8 +171,7 @@
       "explained": ["quests/between-a-rock-and-a-hard-place#chaotic-end"],
       "group": "quests",
       "isSecret": true,
-      "isMissable": false,
-      "guide": null
+      "isMissable": false
     },
     {
       "kind": "achievement",
@@ -195,9 +188,7 @@
       "explained": ["quests/the-boat-pole"],
       "group": "quests",
       "isSecret": true,
-      "isMissable": false,
-      "guide": null
+      "isMissable": false
     }
-  ],
-  "steps": []
+  ]
 }

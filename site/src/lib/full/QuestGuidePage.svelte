@@ -305,7 +305,6 @@
 
 <style>
   .quest {
-    /* The guide of the Demo gives the plants the same colors. */
     --ending-1: var(--tone-blossom);
     --ending-2: var(--tone-flower);
     --ending-3: var(--tone-vine);

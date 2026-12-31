@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
-import { guidePath, rulesRoute } from "../src/lib/site.ts";
+import { rulesRoute } from "../src/lib/site.ts";
 
 const missing = "/items/no-such-item--00000000";
 
@@ -24,15 +24,14 @@ test("an address without a page answers 404 and leads to the map and the search"
 test("a result opens the fold that it leads to, and an empty search offers other ways", async ({
   page,
 }) => {
-  await page.goto("/about");
+  await page.goto(`${fullUrl}/about`);
   const search = page.getByRole("dialog", { name: "Search" });
   await page.getByRole("button", { name: "Search", exact: true }).click();
-  // The written page of the Demo's quest folds the way back out of the cave.
-  await search.getByRole("combobox").fill("Getting back down");
-  await search.locator(`a[href="${guidePath}#down"]`).click();
-  await expect(page).toHaveURL(`${guidePath}#down`);
-  await expect(page.locator("#down details")).toHaveAttribute("open");
-  await expect(page.locator("#down")).toBeInViewport();
+  await search.getByRole("combobox").fill("Plim forgot the way");
+  await search.locator('a[href$="#forgot"]').click();
+  await expect(page).toHaveURL(/#forgot$/);
+  await expect(page.locator("#forgot details").first()).toHaveAttribute("open");
+  await expect(page.locator("#forgot")).toBeInViewport();
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await search.getByRole("combobox").fill("xqzt");
   await expect(search.getByRole("status")).toHaveText("No results.");

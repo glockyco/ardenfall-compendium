@@ -1,9 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { guidePath } from "../src/lib/site.ts";
+import { fullUrl } from "../playwright.config.ts";
 import { mapTest } from "./support.ts";
 
+/** A page with a map and with links in its texts. */
+const path = `${fullUrl}/quests/between-a-rock-and-a-hard-place`;
+
 mapTest("one finger scrolls the page over the map and two fingers zoom it", async ({ page }) => {
-  await page.goto(guidePath);
+  await page.goto(path);
   const map = page.locator("#map");
   await map.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
   await expect(page.getByRole("button", { name: "Zoom in" })).toBeVisible();
@@ -94,9 +97,9 @@ test("what a reader opens or types before the scripts have run stays", async ({ 
 });
 
 test("a tap follows a link at once instead of opening its card", async ({ page }) => {
-  await page.goto(guidePath);
+  await page.goto(path);
   const link = page.locator('main p a[href^="/people/"]').filter({ visible: true }).first();
   const href = (await link.getAttribute("href"))!;
   await link.tap();
-  await expect(page).toHaveURL(href);
+  await expect(page).toHaveURL(fullUrl + href);
 });

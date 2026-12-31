@@ -67,11 +67,10 @@ Merchants, people and things come once a player has done something in a quest. P
 
 The texts about achievements lie in the folder `achievements` of the guides, in the same form and with the same sources. Without that folder the site has no page about them.
 
-- `list.md` holds all of them below `## Achievements`. Each point has the name on Steam, one short sentence that says what to do, and two settings: `<!-- key: GOOSE_FOUND -->` is the key by which the game gives it, and `<!-- in: quests/lost-goose#home -->` the page and the part that explain it. Further sentences hold what else a player has to know, and a bar stands between two pages, such as two endings that give the same achievement.
-- A point with others below it is the heading of a group.
+- `list.md` is the only file. It holds all of them below `## Achievements`. Each point has the name on Steam, one short sentence that says what to do, and two settings: `<!-- key: GOOSE_FOUND -->` is the key by which the game gives it, and `<!-- in: quests/lost-goose#home -->` the page and the part that explain it. Further sentences hold what else a player has to know, and a bar stands between two pages, such as two endings that give the same achievement.
+- Every achievement stands below a point that is the heading of its group.
 - `<!-- secret -->` marks one that gives away how a quest can end. The site shows it below its quest, once a reader asks for it. Mark every one that Steam hides, and also one that Steam shows although it tells an ending.
 - `<!-- lost -->` marks one that a quest can make impossible, which another sentence then says. The list of quests names it among what a player can lose.
-- An achievement without `in` has a guide of its own in a file with its address, such as `island-hopper.md`.
 - The names of achievements become links in these texts. In a text about a quest they don't, because many are plain words, so write `<!-- name: Thief achievement = achievements/thief -->` there.
 
 After a publication, `bun run --cwd site achievements <Steam app> <documents>` takes the icons from Steam. It stops when Steam has other achievements than the list, or hides one that isn't marked as secret. Before the release, Steam names the achievements of the full game to nobody. Then give the file `appcache/stats/UserGameStatsSchema_1154960.bin` from the folder of Steam as a third argument, which holds them once somebody has started the game. The rules of the quest "achivements" can hold more keys than Steam, such as those of the Demo, and nobody gets an achievement for those.

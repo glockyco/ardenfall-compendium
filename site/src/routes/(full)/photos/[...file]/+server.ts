@@ -8,7 +8,7 @@ import { searchIndex } from "#lib/full/search.server.ts";
 export const prerender = true;
 export const entries = () =>
   [
-    // The guide to the Demo also shows pictures of the site itself, which are no photos.
+    // Some results show an icon of the game, which is no photo.
     ...searchIndex().icons.flatMap((icon) => typeof icon !== "string" && photoFiles.has(icon.src) ? [icon.src] : []), // prettier-ignore
     ...[...photoFiles].flatMap(([url, { width }]) => (width === undefined ? [url] : [])),
   ].map((url) => ({ file: url.replace("/photos/", "") }));

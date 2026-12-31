@@ -1,7 +1,6 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { isDemo } from "#lib/build.ts";
-  import { aboutPath, discordUrl, demoUrl, gameUrl, siteName, supportUrl } from "#lib/site.ts";
+  import { aboutPath, discordUrl, gameUrl, siteName, supportUrl } from "#lib/site.ts";
   import Search from "#lib/full/Search.svelte";
   import type { MenuEntry } from "../menu.ts";
   import Mark from "./Mark.svelte";
@@ -13,7 +12,7 @@
   const { current }: { current: string } = $props();
 
   const outside = [
-    { name: "Steam", href: isDemo ? demoUrl : gameUrl },
+    { name: "Steam", href: gameUrl },
     { name: "Discord", href: discordUrl },
     { name: "Ko-fi", href: supportUrl },
   ];
