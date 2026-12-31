@@ -1,0 +1,3 @@
+# Wazumo Ruin
+
+Wazumo have dug holes through this ruin and laid eggs between its columns. <!-- G: the picture of the place --> <!-- page places/wazumo-ruin: Wazumo Larvae --> Larvae hatch from the eggs when you come close. <!-- page places/wazumo-ruin: Hatches nearby --> You need Agility 7 or Athletics 10 to crawl through the holes to the other halls. <!-- talk 6c2a #18: Agility 7 --> <!-- talk 6c2a #17: Athletics 10 --> The skeleton of a mage is on a ledge in one of these halls, beside a robe and a cup of tea. <!-- near -2824, 7, 3173: Mage Skeleton --> <!-- near -2824, 7, 3173: Dawn Bristle Robes --> <!-- near -2824, 7, 3173: Sunran Morning Tea -->

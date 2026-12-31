@@ -1,0 +1,3 @@
+# Korsa Niru Temple Ruins
+
+A large gang of outlaws camps around the tower of this ruined temple. <!-- page places/korsa-niru-temple-ruins: Outlaw --> <!-- G: the picture of the place --> The black ball above the tower looks like the Watchful Eye in the Tsubaki Hold of Administrative Enforcement. <!-- G: the picture of the place --> <!-- D: a TowerShooter at -452, 79, 73, the same object as in the Tsubaki Hold --> To get into the tower, you need a key. <!-- near -459, 35, 78: can't be picked --> The Outlaw Leader has it, and her camp is northeast of here, by the Wisp Field. <!-- page people/outlaw-leader: Mage Tower Key --> <!-- near -404, 50, 120: Outlaw Leader -->
