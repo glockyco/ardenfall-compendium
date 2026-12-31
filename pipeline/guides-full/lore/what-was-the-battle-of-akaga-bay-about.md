@@ -4,7 +4,7 @@
 <!-- search: war empire sazziad tsubaki treaty invasion conquest port navy ships harun -->
 <!-- shown: places/golden-flower-docks, factions/tsubaki-otsoboro, factions/sazziad-empire -->
 
-The [Sazziad Empire](/factions/sazziad-empire) defeated the [Tsubaki](/factions/tsubaki-otsoboro) in the bay of [Akaga](/places/akaga) and built its port there. <!-- talk 01d1a0d5 #32: After House Tsubaki lost the Battle of Akaga Bay --> <!-- talk 01d1a0d5 #34: the Nayyar started building their port over the bones of our loved ones -->
+The [Sazziad Empire](/factions/sazziad-empire) defeated the [Tsubaki](/factions/tsubaki-otsoboro) in the bay of [Akaga](/places/akaga) and built its port there. <!-- talk 01d1a0d5 #34: After House Tsubaki lost the Battle of Akaga Bay --> <!-- talk 01d1a0d5 #36: the Nayyar started building their port over the bones of our loved ones -->
 
 ### [The Wall of Islands](/items/the-wall-of-islands)
 
@@ -14,9 +14,9 @@ Memoirs of a general of the Empire, about the start of the war <!-- page items/t
 
 ### [Kiyonori Takeo](/people/kiyonori-takeo)
 
-Lost his only child in the battle <!-- talk 01d1a0d5 #40: I lost my only child, outsider -->
+Lost his only child in the battle <!-- talk 01d1a0d5 #42: I lost my only child, outsider -->
 
-> It was about whatever wars are always about, outsider. Lords wanting more than they had, and common folk paying for it. [...] We hid in Ogobi Rock while ships burned outside. When the rubble was moved, it was not the Tsubaki standing there in green. It was the Sazziad, in their pretentious gold. <!-- talk 01d1a0d5 #34 -->
+> It was about whatever wars are always about, outsider. Lords wanting more than they had, and common folk paying for it. [...] We hid in Ogobi Rock while ships burned outside. When the rubble was moved, it was not the Tsubaki standing there in green. It was the Sazziad, in their pretentious gold. <!-- talk 01d1a0d5 #36 -->
 
 ---
 

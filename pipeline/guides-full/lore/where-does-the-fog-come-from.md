@@ -12,7 +12,7 @@ Merchant in [Bisawa](/places/bisawa) <!-- page people/hiamo: Hiamo sells potions
 
 > Folks all say different. The fog's been here since I was small. <!-- talk bd84774a #49 -->
 
-She is an adult, so the fog is probably older than the Empire's port in Akaga, which was built only about ten years ago. <!-- page people/hiamo: Adult --> <!-- talk e4838c10 #13: Must've been about a decade now -->
+She is an adult, so the fog is probably older than the Empire's port in Akaga, which was built only about ten years ago. <!-- page people/hiamo: Adult --> <!-- talk e4838c10 #16: Must've been about a decade now -->
 
 ---
 
@@ -38,7 +38,7 @@ Smith in [Akaga](/places/akaga), arguing with a guard of the Empire <!-- page pe
 
 ### [Port Guard Zeregh](/people/port-guard-zeregh)
 
-Guards the port and its lighthouse, the [Beacon](/places/sazziad-lighthouse), for the [Sazziad Empire](/factions/sazziad-empire) <!-- talk e4838c10 #21: I guard this port for the civilizing hand of the Sazziad Empire -->
+Guards the port and its lighthouse, the [Beacon](/places/sazziad-lighthouse), for the [Sazziad Empire](/factions/sazziad-empire) <!-- talk e4838c10 #23: I guard this port for the civilizing hand of the Sazziad Empire -->
 
 > Oh, how backwards you simple folk have it! It is the Beacon, our great technology, that has repelled the fog from the bay. <!-- talk 2348e173.6163 #57 --> <!-- during: places/akaga -->
 

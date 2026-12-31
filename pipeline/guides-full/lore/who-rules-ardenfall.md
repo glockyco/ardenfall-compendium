@@ -7,7 +7,7 @@
 
 ### [Tsubaki Blademaster Kenza](/people/tsubaki-blademaster-kenza)
 
-Guards [Akaga](/places/akaga) for the [Tsubaki](/factions/tsubaki-otsoboro) <!-- talk e8cdb25c #25: sent a handful of castle guards along with him to maintain order -->
+Guards [Akaga](/places/akaga) for the [Tsubaki](/factions/tsubaki-otsoboro) <!-- talk e8cdb25c #25: sent a handful of castle guards with him to keep order -->
 
 > Aruden [Ardenfall] is divided into four regions, each ruled by an Otsoboro [a clan of lords]. You have Tsubaki in the south, Arakasha and Shinwa in the north, and Kitaru in the west. <!-- talk e8cdb25c #31 -->
 
@@ -31,7 +31,7 @@ Forced to work on a farm in the lands of the Arakasha <!-- talk 46b774f9 #12: We
 
 Agent of the [Sazziad Empire](/factions/sazziad-empire) <!-- page quests/disenchanted: Eman qul Rasharut, an agent of the Sazziad Empire -->
 
-> Ardenfall has not yet fully bent the knee to Imperial rule, though much of the province yields in part - granting compliance in exchange for promised defenses and privileges. <!-- talk 6e2ac9d1.1772 #112 --> <!-- during: quests/disenchanted -->
+> Ardenfall has not yet fully bent the knee to Imperial rule, though much of the province yields in part - granting compliance in exchange for promised defenses and privileges. <!-- talk 6e2ac9d1.1772 #113 --> <!-- during: quests/disenchanted -->
 
 In a [treaty](/items/navarakanlu-land-rights-treaty), the Tsubaki gave the Empire a strip of their land for excavations. Anyone who breaks the treaty, even one of the Tsubaki, is judged by the Empire's law. <!-- page items/navarakanlu-land-rights-treaty: Breaking of any terms listed therein shall be met with appropriate consequences under Imperial Sazziad law, regardless of which side committed the violation [...] shall be managed directly by the Sazziad Empire -->
 
