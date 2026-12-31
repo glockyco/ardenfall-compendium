@@ -22,7 +22,8 @@
   {#each steps as { quest, number, href, name, texts, ways, picture } (href)}
     <div class="step">
       <div class="flow">
-        {#if steps.length > 1}<h3>{name}</h3>{/if}
+        <!-- The text of a step goes on from its title, such as "His camp" after "Go to Hermit Yogek". -->
+        <h3>{name}</h3>
         {@render said(texts)}
         {#if ways.length > 0}
           <ul>
