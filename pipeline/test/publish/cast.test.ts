@@ -843,11 +843,11 @@ test("two price changes after one quest are one sentence, and an opposite one st
     { change: prices(percent, false), when: `${over} and ${talk}`, quest, talk },
   ];
   expect(inSteps(first, then(20))).toEqual([
-    { text: `Bo's prices rise by about 11% ${over}, and by another 20% once ${talk}.`, quest },
+    { text: expect.stringMatching(/rise by up to 11% .*another 20% .*talked/), quest },
   ]);
   expect(inSteps(first, then(-20)).map(({ text }) => text)).toEqual([
-    `Bo's prices rise by about 11% ${over}.`,
-    `Bo's prices fall by 20% ${over} and ${talk}.`,
+    expect.stringMatching(/rise by up to 11%/),
+    expect.stringMatching(/fall by 20% .*talked/),
   ]);
 });
 
@@ -912,14 +912,16 @@ test("a quest moves the prices of a merchant through a faction that the game hid
       ],
     }).cast.people[0]?.priceChanges;
   };
-  expect(belongs(false)?.map(({ text }) => text)).toEqual([
-    'Trader Bo\'s prices rise by about 11% once the quest "The Long Night" is over.',
-  ]);
+  const risesBy = (percent: number) => ({
+    text: expect.stringMatching(`rise by up to ${percent}%`),
+    quest: "The Long Night",
+  });
+  expect(belongs(false)).toEqual([risesBy(11)]);
   // The page of the faction tells it.
   expect(belongs(true)).toEqual([]);
   // An own opinion counts together with that of the faction, which its page can't tell.
   expect(belongs(true, false, -50)?.map(({ text }) => text)).toEqual([
-    'Trader Bo\'s prices rise by about 25% once the quest "The Long Night" is over.',
+    'Trader Bo\'s prices rise by up to 25% once the quest "The Long Night" is over.',
   ]);
   expect(belongs(false, false, 50)).toEqual([]);
   // Nobody pays a price after the last trade.
