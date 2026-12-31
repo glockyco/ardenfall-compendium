@@ -7,7 +7,7 @@ import {
   type MapCapture,
   readCapture,
 } from "../../../pipeline/src/map/capture";
-import { gameOf, type BuildIdentity } from "../../../pipeline/src/snapshot/identity";
+import type { BuildIdentity } from "../../../pipeline/src/snapshot/identity";
 import type { JobRunner } from "../jobs";
 import { gameFootprint } from "../photos/memory";
 import { sha256, writeRecord } from "../photos/record";
@@ -38,10 +38,7 @@ export function captureMap(options: MapCaptureOptions) {
 async function runCapture(options: MapCaptureOptions, { build, jobs, log, takeOver }: GameSession) {
   takeOver();
   const { plan } = options;
-  const game = gameOf(build);
-  if (game !== plan.game)
-    throw new Error(`The plan is for the game "${plan.game}", but "${game}" runs.`);
-  const folder = join(resolve(options.outputBaseDir), "maps", game, options.run);
+  const folder = join(resolve(options.outputBaseDir), "maps", options.run);
   await mkdir(folder, { recursive: true });
   let record = await openRecord(folder, build, plan.look);
   const isLeft = (cell: Cell) =>

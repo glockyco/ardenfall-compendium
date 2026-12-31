@@ -3,10 +3,8 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Check, Snapshot } from "../../../contract/generated/snapshot.ts";
-import { OLDER_MOD } from "../../src/snapshot/awaited.ts";
 import { indexSnapshot, loadSnapshot, SnapshotError } from "../../src/snapshot/load.ts";
-import { door } from "../publish/support.ts";
-import { check, dialogue, faction, item, itemRef, recipe, snapshotOf } from "./support.ts";
+import { check, dialogue, item, itemRef, recipe, snapshotOf } from "./support.ts";
 
 const folders: string[] = [];
 
@@ -51,29 +49,6 @@ describe("loadSnapshot", () => {
     expect(issues).toContain("shops.json is missing");
     expect(issues).toContain("leftovers.json");
     expect(issues).toContain("items/0/value");
-  });
-
-  test("reads an export that was accepted before the contract grew, and refuses what it lacks", async () => {
-    const complete = snapshotOf({});
-    const { things: _, ...older } = complete;
-    const build = { ...complete.build, modSha256: OLDER_MOD };
-    const { isOwned: _owned, ...theirs } = door("theirs", {
-      owners: [{ kind: "faction", id: "guard" }],
-    });
-    const { snapshot } = await loadSnapshot(
-      await write({
-        ...older,
-        build,
-        factions: [faction("guard")],
-        doors: [{ ...theirs, position: { ...theirs.position, cell: null } }],
-      }),
-    );
-    // An empty list would say that the world holds nothing to use.
-    expect(() => snapshot.things).toThrow("older than the member things");
-    expect(snapshot.doors[0]?.isOwned).toBe(true);
-
-    const issues = await issuesOf(async () => loadSnapshot(await write(older)));
-    expect(issues).toBe("things.json is missing");
   });
 
   test("names an image whose file is missing", async () => {

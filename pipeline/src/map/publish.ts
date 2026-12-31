@@ -28,9 +28,7 @@ export async function publishMap(
   const work = await mkdtemp(join(tmpdir(), "map-"));
   try {
     const proven = playableShape(loaded, evidence, []);
-    const outside = loaded.rules.onlyProven
-      ? []
-      : spots.filter((spot) => spot.map === "world" && !isOn(proven, spot));
+    const outside = spots.filter((spot) => spot.map === "world" && !isOn(proven, spot));
     const shape =
       outside.length === 0
         ? proven

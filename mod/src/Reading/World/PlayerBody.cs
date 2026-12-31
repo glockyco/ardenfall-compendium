@@ -26,11 +26,11 @@ public sealed record PlayerBody(
     float Gravity,
     IReadOnlyList<float> SwimHeights)
 {
-    // The character that the jumps were measured with in the released Demo. Any other new one is hardly slower.
+    // The character that the jumps were measured with in 0.0.10.91. Any other new one is hardly slower.
     private const int Agility = 4;
     private const int Athletics = 7;
 
-    /// <summary>How high the feet rise in a jump. In the released Demo it was measured as 1.63.</summary>
+    /// <summary>How high the feet rise in a jump. It was measured as 1.63 in 0.0.10.91.</summary>
     public float JumpHeight => JumpSpeed * JumpSpeed / (2 * Gravity);
 
     /// <summary>The highest ledge that a jump gets onto, where the controller climbs the last bit.</summary>

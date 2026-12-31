@@ -18,7 +18,6 @@ import {
   shop,
 } from "../snapshot/support.ts";
 import {
-  AS_IN_DEMO,
   action,
   at,
   BALANCE,
@@ -219,7 +218,7 @@ test("the map gets the places and interiors that a player can reach", () => {
       ],
     })),
   };
-  const { outdoors, interiors } = publishedPlaces(members, AS_IN_DEMO).index;
+  const { outdoors, interiors } = publishedPlaces(members).index;
   expect(village).toEqual({
     name: "Westford",
     address: "westford",
@@ -886,11 +885,6 @@ describe("what each audience gets", () => {
   };
   const names = (rules: Partial<GameRules>) =>
     publish(members, rules).documents.map(({ name, obtainable }) => [name, obtainable]);
-
-  test("the pages of the Demo hold only what is proven", () => {
-    expect(names(AS_IN_DEMO)).toEqual([["Gem", true]]);
-    expect(page(publish(members, AS_IN_DEMO), "gem").versions[0]?.sources).toHaveLength(1);
-  });
 
   test("a player gets to all open ground, and what is cut off counts as what nobody can get", () => {
     expect(names({})).toEqual([

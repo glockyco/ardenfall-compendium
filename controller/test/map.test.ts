@@ -4,14 +4,12 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { readCapture } from "../../pipeline/src/map/capture";
-import { PUBLIC_BUILDS } from "../../pipeline/src/snapshot/identity";
 import { captureMap, type MapCaptureOptions } from "../src/map/capture";
 import { chosenCells, parseMapPlan } from "../src/map/plan";
 import { toHostPath } from "../src/paths";
 import { deployedPlugin, FakeGame, FakeProcesses } from "./fake-game";
 
 const PLAN = {
-  game: "demo",
   map: "overworld",
   cells: [-2, -1, -9, -8],
   pixelsPerMetre: 12,
@@ -59,7 +57,6 @@ describe("a capture", () => {
   /** A game whose cell -1.-9 lies outside of the world. */
   function game() {
     const fake = new FakeGame(plugin.sha256);
-    Object.assign(fake.identity, PUBLIC_BUILDS[0]);
     const asked: Record<string, unknown>[] = [];
     fake.capture = (cell) => {
       asked.push(cell);
@@ -138,10 +135,5 @@ describe("a capture", () => {
     await captureMap(options(game().fake, "three"));
     const plan = parseMapPlan({ ...PLAN, hour: 9 });
     await expect(captureMap(options(game().fake, "three", { plan }))).rejects.toThrow("settings");
-  });
-
-  test("refuses the other game", async () => {
-    const plan = { ...parseMapPlan(PLAN), game: "main" as const };
-    await expect(captureMap(options(game().fake, "four", { plan }))).rejects.toThrow('"demo" runs');
   });
 });

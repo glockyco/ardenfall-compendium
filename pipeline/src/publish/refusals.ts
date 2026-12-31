@@ -3,7 +3,6 @@ import { fact } from "../reach/solver.ts";
 import type { InteriorMap } from "../map/interiors.ts";
 import type { WorldMap } from "../map/world.ts";
 import type {
-  BasicsDocument,
   CharacterDocument,
   CreationDocument,
   EnchantmentDocument,
@@ -18,7 +17,6 @@ import type {
 } from "./document.ts";
 import {
   ACHIEVEMENT_FIELDS,
-  BASICS_FIELDS,
   CHARACTER_FIELDS,
   CREATION_FIELDS,
   CREATURE_FIELDS,
@@ -137,14 +135,12 @@ export interface RuleDocuments {
   readonly creation: CreationDocument;
   readonly character: CharacterDocument;
   readonly effects: readonly StateDocument[];
-  readonly basics: BasicsDocument | RulesDocument;
-  /** Null for the Demo, whose site has no page for them. */
-  readonly words: readonly WordDocument[] | null;
-  readonly enchantments: readonly EnchantmentDocument[] | null;
+  readonly basics: RulesDocument;
+  readonly words: readonly WordDocument[];
+  readonly enchantments: readonly EnchantmentDocument[];
   /** Null without a written text. */
   readonly lore: LoreDocument | null;
-  /** Null for the Demo. */
-  readonly closed: readonly ClosedPlaceDocument[] | null;
+  readonly closed: readonly ClosedPlaceDocument[];
 }
 
 /** Why the documents about the rules must not be written. */
@@ -158,16 +154,16 @@ export function rulesRefusals(
   reader.read(creation, CREATION_FIELDS, "creation");
   reader.read(character, CHARACTER_FIELDS, "character");
   for (const effect of effects) reader.read(effect, STATE_FIELDS, `effects ${effect.name}`);
-  for (const word of words ?? []) reader.read(word, WORD_FIELDS, `words ${word.name}`);
-  for (const one of enchantments ?? []) reader.read(one, ENCHANTMENT_FIELDS, `enchantments ${one.name}`); // prettier-ignore
+  for (const word of words) reader.read(word, WORD_FIELDS, `words ${word.name}`);
+  for (const one of enchantments) reader.read(one, ENCHANTMENT_FIELDS, `enchantments ${one.name}`); // prettier-ignore
   // The answers quote books that only the files have, and the page says so below the words.
   const quoting = new Reader(published, documentsOf(published), problems, spoken, true);
   if (lore !== null) quoting.read(lore, LORE_FIELDS, "lore");
   // Their sentences may say the names of places that have no page.
-  const names = new Set((closed ?? []).map(({ name }) => name));
+  const names = new Set(closed.map(({ name }) => name));
   const closedReader = new Reader(published, documentsOf(published), problems, names, false);
-  for (const place of closed ?? []) closedReader.read(place, CLOSED_FIELDS, `closed ${place.name}`);
-  reader.read(basics, "growth" in basics ? RULES_FIELDS : BASICS_FIELDS, "basics");
+  for (const place of closed) closedReader.read(place, CLOSED_FIELDS, `closed ${place.name}`);
+  reader.read(basics, RULES_FIELDS, "basics");
   return [...problems];
 }
 

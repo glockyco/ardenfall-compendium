@@ -62,7 +62,7 @@ export const sceneKey = (encounterId: string, scene: number) =>
 
 /** Everyone whom the export puts somewhere, whether or not a player ever gets there. */
 export function figuresOf(loaded: LoadedSnapshot): Figure[] {
-  const { snapshot, rows, rules } = loaded;
+  const { snapshot, rows } = loaded;
   const figures: Figure[] = [];
   const placements = placementsOf(loaded);
   const brought = new Map<string, { quest: Quest; position: Position }[]>();
@@ -138,7 +138,7 @@ export function figuresOf(loaded: LoadedSnapshot): Figure[] {
                 always: [...facts.items, ...(additions?.items ?? [])],
               }
             : {
-                items: carries ?? rules.carries(character, levelAt(rows, spawner.level, position)),
+                items: carries ?? character.carries,
               },
           presence,
           shop: facts.shop,
@@ -169,7 +169,7 @@ export function figuresOf(loaded: LoadedSnapshot): Figure[] {
           effects: facts.effects,
           carries: drawsItems
             ? { lists: facts.lootLists, always: facts.items }
-            : { items: rules.carries(character, levelAt(rows, level, position)) },
+            : { items: character.carries },
           presence: { chance: weight / total, least: 1, most: 1 },
           shop: shop ?? facts.shop,
           dialogues: [...facts.dialogues, ...dialogues].map((one) => one.id),

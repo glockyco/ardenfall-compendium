@@ -1,5 +1,4 @@
 import type { PlaceDocument, Spot } from "../../../pipeline/src/publish/document";
-import { gameOf, type BuildIdentity } from "../../../pipeline/src/snapshot/identity";
 import { isRecord } from "../values";
 import { siteOf } from "./from-snapshot";
 import { parseShotList } from "./shot-list";
@@ -16,15 +15,15 @@ const HOURS = [12, 14, 9, 16, 8];
 const ALL_AROUND = [0, 45, 90, 135, 180, 225, 270, 315];
 
 /**
- * A list for the game that shows every place, creature and person with a page. Places come as scouts, because
+ * A list that shows every place, creature and person with a page. Places come as scouts, because
  * only eyes can tell the best of several sides.
  */
 export async function shotsOf(
   snapshot: string,
   plays: string,
   { defaults, scoutDefaults }: Look,
-): Promise<{ build: BuildIdentity; list: unknown }> {
-  const { build, site } = await siteOf(snapshot, plays);
+): Promise<unknown> {
+  const { site } = await siteOf(snapshot, plays);
   const { world, cast } = site.items.context;
   const hour = Number(defaults.hour);
   const scouts = site.places.documents.flatMap((place) => {
@@ -95,14 +94,13 @@ export async function shotsOf(
   // What the game draws after the caves is too bright, so they come last.
   const isInside = ({ map }: { map: string }) => Number(map === MAPS.interior);
   const list = {
-    game: gameOf(build),
     defaults,
     scoutDefaults,
     shots: shots.toSorted((a, b) => isInside(a) - isInside(b)),
     scouts: scouts.toSorted((a, b) => isInside(a) - isInside(b)),
   };
   parseShotList(JSON.parse(JSON.stringify(list)));
-  return { build, list };
+  return list;
 }
 
 /** The mark on the map floats above its place, so the middle of what stands around it counts. */

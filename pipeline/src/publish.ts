@@ -1,7 +1,5 @@
-import { basicsOf } from "./demo/basics.ts";
 import { uncheckedRefusal } from "./check.ts";
 import { wordingOf } from "./guides/moments.ts";
-import { openExport } from "./open.ts";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -23,7 +21,7 @@ import { publishSite } from "./publish/site.ts";
 import { type Thing, thingsOf } from "./publish/things.ts";
 import { rulesRefusal } from "./rules/strength.ts";
 import { fingerprint, gameOf, publicRefusal } from "./snapshot/identity.ts";
-import { SnapshotError } from "./snapshot/load.ts";
+import { loadSnapshot, SnapshotError } from "./snapshot/load.ts";
 
 const USAGE =
   "usage: bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <guides folder | none> <capture of the map> <output folder>";
@@ -43,13 +41,12 @@ async function main(): Promise<number> {
     console.error(USAGE);
     return 2;
   }
-  const opened = await openExport(folder);
-  const { loaded } = opened;
+  const loaded = await loadSnapshot(folder);
   const { build } = loaded.snapshot;
   const refusal =
     (audience === "public" ? publicRefusal(build) : null) ??
     rulesRefusal(build) ??
-    uncheckedRefusal(opened);
+    uncheckedRefusal(loaded);
   if (refusal !== null) {
     console.error(`${refusal} Nothing was written.`);
     return 1;
@@ -64,11 +61,11 @@ async function main(): Promise<number> {
     creation: publishCreation(site),
     character: publishCharacter(loaded),
     effects: publishStates(loaded),
-    basics: gameOf(build) === "demo" ? basicsOf(loaded) : publishRules(site),
-    words: gameOf(build) === "demo" ? null : site.words,
-    enchantments: gameOf(build) === "demo" ? null : site.enchantments,
+    basics: publishRules(site),
+    words: site.words,
+    enchantments: site.enchantments,
     lore: site.lore,
-    closed: gameOf(build) === "demo" ? null : publishClosedPlaces(site),
+    closed: publishClosedPlaces(site),
   };
   const problems = [
     ...refusals(site, guides?.spoken),
@@ -78,8 +75,6 @@ async function main(): Promise<number> {
   ];
   if (problems.length > 0) return refuse(problems);
 
-  // The full game gets the list with its next export, because some of its zones need a decision first.
-  const things = gameOf(build) === "demo" ? thingsOf(items, places) : null;
   const drawn: string[] = [];
   const record = {
     audience,
@@ -105,7 +100,6 @@ async function main(): Promise<number> {
     };
     for (const [name, document] of Object.entries(single))
       if (document !== null) await writeJson(join(into, `${name}.json`), document);
-    if (things !== null) await writeFile(join(into, "things.json"), linesOf(things));
     const map = await publishMap(loaded, items.evidence, spotsOf(places), capture, into);
     const interiors = await publishInteriors(
       loaded,
@@ -140,7 +134,7 @@ async function main(): Promise<number> {
       `${shown} of ${total} ${kind} on them`,
       ...[...left].map(([reason, ids]) => `  ${ids.length} left out: ${reason}`),
     ]),
-    ...(things === null ? [] : countsOf(things)),
+    ...countsOf(thingsOf(items, places)),
     ...drawn,
   ];
   process.stdout.write(`${lines.join("\n")}\n`);
@@ -153,10 +147,6 @@ const spotsOf = ({ documents }: PublishedPlaces): Spot[] =>
     ({ people, creatures, quests, shops, finds, plants, containers }) =>
     [people, creatures, quests, shops, finds, plants, containers].flat().flatMap(({ spots }) => spots), // prettier-ignore
   );
-
-/** One line for each, so that a comparison of two versions names the things. */
-const linesOf = (things: readonly Thing[]): string =>
-  `[\n${things.map((thing) => `  ${JSON.stringify(thing)}`).join(",\n")}\n]\n`;
 
 function countsOf(things: readonly Thing[]): string[] {
   const kinds = Map.groupBy(things, ({ kind, is, why }) => `${kind} ${is}${why ? `: ${why}` : ""}`);

@@ -81,8 +81,8 @@ public sealed record SpellAction
     public required LeveledValue? Projectiles { get; init; }
 
     /// <summary>
-    /// False when the projectiles share the damage and the levels of the effects equally, as in the current
-    /// game. True when each of them has the whole of both, as in the released Demo. Null without projectiles.
+    /// False when the projectiles share the damage and the levels of the effects equally, as they do in
+    /// this game. Null without projectiles.
     /// </summary>
     public required bool? EachProjectile { get; init; }
 

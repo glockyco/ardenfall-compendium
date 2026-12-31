@@ -5,7 +5,6 @@ import type { Curve, Scale } from "../rules/scaling.ts";
 import type {
   ClosedPlaceDocument,
   AchievementDocument,
-  BasicsDocument,
   CastItem,
   CastLink,
   Chance,
@@ -1259,7 +1258,7 @@ export const CHARACTER_FIELDS: FieldsOf<CharacterDocument> = {
   most: fields({ level: value, skill: value } as const),
 };
 
-const sharedRules = {
+export const RULES_FIELDS: FieldsOf<RulesDocument> = {
   headshot: value,
   bounties: fields({
     theftTimes: value,
@@ -1283,31 +1282,6 @@ const sharedRules = {
     fall: fields({ free: value, least: value, eachMeter: value } as const),
     breath: fields({ seconds: value, eachEndurance: value, damage: value } as const),
   } as const),
-} as const;
-export const BASICS_FIELDS: FieldsOf<BasicsDocument> = {
-  ...sharedRules,
-  armor: fields({
-    rating: value,
-    least: value,
-    hits: list(fields({ hit: value, left: value } as const)),
-  } as const),
-  strengths: list(
-    fields({
-      attribute: value,
-      skill: value,
-      melee: value,
-      thrown: value,
-      bow: value,
-      armor: value,
-      potion: value,
-      spell: value,
-    } as const),
-  ),
-  merchantDays: value,
-  carries: list(fields({ endurance: value, weight: value } as const)),
-};
-export const RULES_FIELDS: FieldsOf<RulesDocument> = {
-  ...sharedRules,
   saving: fields({ minutes: value, kept: value, enemies: value } as const),
   difficulties: list(fields({ name: term, dealt: value, taken: value } as const)),
   resting: fields({

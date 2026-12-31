@@ -28,14 +28,14 @@ export interface LevelTurns {
 }
 /**
  * `LevelUpUILayer.ShowNextLevel` opens the window for skills with every new level, and the one for attributes after it
- * when the level before was an even one. The Demo has only the first window.
+ * when the level before was an even one.
  */
 export const turnsOf = (isAttribute: boolean): LevelTurns =>
   isAttribute ? { first: 3, each: 2 } : { first: 2, each: 1 };
 
 /**
  * How many points of a level one skill takes at most, and one that the player made a major skill. `ModifyStatsUI`
- * asks for these numbers when its window has `enableSkillUpgradeMaxDelta`, and that of a new level has it in both games.
+ * asks for these numbers when its window has `enableSkillUpgradeMaxDelta`, as that of a new level does.
  */
 export const risesOf = (balance: Balance): { readonly skill: number; readonly major: number } => ({
   skill: balanceNumber(balance, "RPGBalanceLegacy.levelUpSkillMaxDelta"),

@@ -1,11 +1,11 @@
 # Pipeline guide
 
-The pipeline reads the snapshot that the mod exports and writes the documents that the website shows. `src/snapshot/` checks a snapshot, `src/rules/` holds the rules of the game, `src/reach/` decides what a player can get to, `src/publish/` words the pages, `src/map/` draws the maps and `src/demo/` holds what only the Demo needs. The comments at the top of the files explain how each part works.
+The pipeline reads the snapshot that the mod exports and writes the documents that the website shows. `src/snapshot/` checks a snapshot, `src/rules/` holds the rules of the game, `src/reach/` decides what a player can get to, `src/publish/` words the pages and `src/map/` draws the maps. The comments at the top of the files explain how each part works.
 
 Read the skill for your task first:
 
 - A new snapshot, an update of the game or a record of something tried in it: [`snapshot-update`](../.omp/skills/snapshot-update/SKILL.md)
-- A walkthrough in `pipeline/guides` or `pipeline/guides-full`: [`guide-text`](../.omp/skills/guide-text/SKILL.md)
+- A walkthrough in `pipeline/guides-full`: [`guide-text`](../.omp/skills/guide-text/SKILL.md)
 - Any sentence that a page shows: [`site-text`](../.omp/skills/site-text/SKILL.md)
 
 ## Change the pipeline
@@ -18,13 +18,11 @@ Read the skill for your task first:
 
 ## Publish the pages
 
-`bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <guides folder | none> <capture of the map> <output folder>` writes the documents of an accepted snapshot. `public` takes only a released build, and `protected` takes any accepted one. Both write the same pages. The pages of the Demo hold only what is proven (`onlyProven` in `src/rules/game.ts`), because its live site stays as it is. The output for the full game goes to `snapshots/`, never to `site/demo`.
-
-For the Demo it also writes `things.json`, which lists everything in the world that a player can take, open, use or walk into (`publish/things.ts`). No page shows this file. The build of the site stops at a thing that is `open` there and that neither a map nor a page tells of. Show it, or decide about it in `site/scripts/things.ts`.
+`bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <guides folder | none> <capture of the map> <output folder>` writes the documents of an accepted snapshot. `public` takes only a released build, and `protected` takes any accepted one. Both write the same pages. The output goes to `snapshots/`. The command also prints how many things in the world a player can take, open, use or walk into, and how many of them are `open`, which means that no document tells of them (`publish/things.ts`).
 
 When the search through a quest stops at one of its `LIMITS`, find out why the quest has so many states before you raise the limit.
 
-[`compare-demo.sh`](../scripts/compare-demo.sh) publishes the Demo again and names each document that differs from `site/demo`. Run it with `scripts/with-env.sh` after a change of a rule. A difference that nobody meant is a fault, and one that is meant belongs into the same commit.
+After a change of a rule, publish into two folders, with the code before and after it, and compare them with `diff -r`. A difference that nobody meant is a fault.
 
 ## Add a fact to a page
 
@@ -48,7 +46,3 @@ Show a source only when a page may show it:
 ## Decide what can be reached
 
 A player gets to all ground and into every place that nothing named closes, because the calculation knows no jumps, drops, swimming or lifts. Everything else is unavailable: what walls, a missing part of the world or a lock without a key close, an item that nothing gives, and a thing that is switched off and that nothing switches on. It stays off the map and the lists. Only an item or a spell that nobody can get has a page that says so (`obtainable` in `document.ts`). What the export can't tell counts for the player. The [guide in `src/reach`](src/reach/AGENTS.md) describes the calculation.
-
-## Read the Demo
-
-The Demo decides some things by other rules, so its snapshot has gaps, and reading a member with a gap throws. Open a snapshot through `openExport` in `src/open.ts`, which fills them from the Demo's own values. A new gap needs an answer in `src/demo/export.ts` first. Rules that differ belong in `GameRules` (`src/rules/game.ts`) or `src/rules/strength.ts`. Keep everything else that only the Demo needs in `src/demo/`, because that folder goes away when the full game is out.

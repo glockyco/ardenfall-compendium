@@ -2,7 +2,7 @@ import { isMoney, unitsOf } from "../rules/money.ts";
 import type { Action, Node, Quest, RewardSet } from "../../../contract/generated/snapshot.ts";
 import { paidBy } from "../rules/quest-rewards.ts";
 import type { QuestRun } from "../rules/quest-run.ts";
-import { isRuin } from "../rules/standings.ts";
+import { isRuin, STANDINGS } from "../rules/standings.ts";
 import type { CastLink, Link, QuestNote, QuestReward } from "./document.ts";
 import { amountOf, grouped, oneOf } from "./numbers.ts";
 import { note, type QuestFacts } from "./quest-facts.ts";
@@ -214,7 +214,6 @@ export class ResultReader {
       rate(row?.shownToPlayer === true ? shownText(row.name) : null, by);
     }
     for (const [id, by] of people) rate(this.facts.nameOf(id), by);
-    const { steps } = context.loaded.rules.standings;
     const gains: QuestReward[] = [
       ...this.pay([{ coins, experience }]),
       ...[...items.values()].map(({ link, count }) => ({
@@ -227,8 +226,8 @@ export class ResultReader {
           ? []
           : [
               {
-                text: isRuin(steps, by)
-                  ? `Reputation with ${name} down to ${steps[0]!.name}`
+                text: isRuin(STANDINGS, by)
+                  ? `Reputation with ${name} down to ${STANDINGS[0]!.name}`
                   : `${by > 0 ? "+" : ""}${grouped(by)} reputation with ${name}`,
                 item: null,
                 standing: { faction: name, by },

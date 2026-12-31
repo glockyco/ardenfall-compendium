@@ -1,10 +1,9 @@
 import { expect, test } from "bun:test";
 import { standingOf } from "../../src/publish/stories.ts";
-import { standingsOf } from "../../src/rules/standings.ts";
-import { PRODUCT_NAME } from "../../src/snapshot/identity.ts";
+import { passesAt } from "../../src/rules/standings.ts";
 
-const standings = standingsOf({ productName: PRODUCT_NAME });
-const passing = (comparison: string, value: string) => standingOf(standings, { comparison, value });
+const passing = (comparison: string, value: string) =>
+  standingOf((step) => passesAt({ comparison, value }, step) === true);
 
 test("a check of a standing says which standings pass", () => {
   expect(passing("GreaterOrEqualTo", "Disliked")).toBe("Disliked or better");

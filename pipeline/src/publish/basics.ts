@@ -2,7 +2,6 @@ import type { Action, Balance, Item } from "../../../contract/generated/snapshot
 import { balanceNumber } from "../rules/checks.ts";
 import { FULL, skillForFull } from "../rules/scaling.ts";
 import { FAILED_CHECK } from "../rules/standings.ts";
-import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Link, RulesDocument } from "./document.ts";
 import type { Published } from "./site.ts";
 import { shownText } from "./text.ts";
@@ -42,43 +41,6 @@ function same<T>(values: readonly T[], what: string): T {
 }
 
 const pagedLink = (found: Link | null): Link | null => (found?.address == null ? null : found);
-
-/** The rules that both games have, for the levels that a player reaches. */
-export function sharedRules(
-  { snapshot: { balance }, rules }: LoadedSnapshot,
-  levels: readonly number[],
-) {
-  const number = (name: string) => balanceNumber(balance, `RPGBalance.${name}`);
-  const old = (name: string) => balanceNumber(balance, `RPGBalanceLegacy.${name}`);
-  const one = (...names: string[]) => same(names.map(number), names.join(", "));
-  const potion = rules.strength.curve("potion");
-  return {
-    headshot: old("headDamageMultiplier"),
-    bounties: {
-      theftTimes: one("stealItemCrimeMod.bounty.multiplier", "ownedStealItemCrimeMod.bounty.multiplier"), // prettier-ignore
-      theftLeast: one("stealItemCrimeMod.bounty.minimum", "ownedStealItemCrimeMod.bounty.minimum"),
-      lock: one("lockpickOwnedCrimeMod.bounty", "lockpickNotOwnedCrimeMod.bounty"),
-      assault: one("damageCrimeMod.bounty", "weakDamageCrimeMod.bounty", "seeDamageCrimeMod.bounty"), // prettier-ignore
-      kill: number("seeKillCrimeMod.bounty"),
-    },
-    guards: {
-      stopAt: number("guardApprehendBounty"),
-      // `SendToPrisonNode`
-      bountyForDay: old("bountyMinPrisonTime") / old("bountyPrisonTime"),
-    },
-    fullAlchemy: given(potion && skillForFull(potion, FULL.attribute), "with which Alchemy a potion has its full strength"), // prettier-ignore
-    belowSkill: {
-      item: whole(one("meleeDamageMinimumSkillMultiplier", "bowDamageMinimumSkillMultiplier", "throwingDamageMinimumSkillMultiplier", "armorRatingMinimumSkillMultiplier", "spellLevelMinimumSkillMultiplier")), // prettier-ignore
-      enchantments: whole(number("itemEnchantmentMinimumSkillMultiplier")),
-    },
-    broken: {
-      item: whole(one("meleeDamageNoDurabilityMultiplier", "bowDamageNoDurabilityMultiplier", "armorRatingNoDurabilityMultiplier", "spellLevelNoDurabilityMultiplier")), // prettier-ignore
-      enchantments: whole(number("itemEnchantmentNoDurabilityMultiplier")),
-    },
-    levels: levels.map((level) => ({ level, xp: rules.experienceAfter(level) })),
-    moving: movingOf(number, old),
-  };
-}
 
 function movingOf(
   number: (name: string) => number,
@@ -157,18 +119,15 @@ const DIFFICULTIES = [
   ["Balanced", "normal"],
 ] as const;
 
-/** The numbers and names on the page about the rules of the full game. */
+/** The numbers and names on the page about the rules of the game. */
 export function publishRules({ items }: Published): RulesDocument {
   const { loaded, world, link } = items.context;
   const { snapshot, rows, rules } = loaded;
   const { balance } = snapshot;
   const number = (name: string) => balanceNumber(balance, `RPGBalance.${name}`);
   const old = (name: string) => balanceNumber(balance, `RPGBalanceLegacy.${name}`);
+  const one = (...names: string[]) => same(names.map(number), names.join(", "));
   const ofWorld = (name: string) => balanceNumber({ values: snapshot.worldNumbers }, name);
-  const shared = sharedRules(
-    loaded,
-    Array.from({ length: number("levelCap") - 1 }, (_, index) => index + 1),
-  );
   const paged = (id: string) => pagedLink(link(id));
   /** The one item with a page that fits. */
   const itemWith = (fits: (item: Item) => boolean, what: string): Link =>
@@ -203,9 +162,34 @@ export function publishRules({ items }: Published): RulesDocument {
     number(`staminaMelee${what}Cost`),
   ) as [number, number, number];
   const { strength } = rules;
-  const stockDays = new Set(snapshot.shops.map(({ id }) => rules.stockDays(id)));
   return {
-    ...shared,
+    headshot: old("headDamageMultiplier"),
+    bounties: {
+      theftTimes: one("stealItemCrimeMod.bounty.multiplier", "ownedStealItemCrimeMod.bounty.multiplier"), // prettier-ignore
+      theftLeast: one("stealItemCrimeMod.bounty.minimum", "ownedStealItemCrimeMod.bounty.minimum"),
+      lock: one("lockpickOwnedCrimeMod.bounty", "lockpickNotOwnedCrimeMod.bounty"),
+      assault: one("damageCrimeMod.bounty", "weakDamageCrimeMod.bounty", "seeDamageCrimeMod.bounty"), // prettier-ignore
+      kill: number("seeKillCrimeMod.bounty"),
+    },
+    guards: {
+      stopAt: number("guardApprehendBounty"),
+      // `SendToPrisonNode`
+      bountyForDay: old("bountyMinPrisonTime") / old("bountyPrisonTime"),
+    },
+    fullAlchemy: given(skillForFull(strength.curve("potion"), FULL.attribute), "with which Alchemy a potion has its full strength"), // prettier-ignore
+    belowSkill: {
+      item: whole(one("meleeDamageMinimumSkillMultiplier", "bowDamageMinimumSkillMultiplier", "throwingDamageMinimumSkillMultiplier", "armorRatingMinimumSkillMultiplier", "spellLevelMinimumSkillMultiplier")), // prettier-ignore
+      enchantments: whole(number("itemEnchantmentMinimumSkillMultiplier")),
+    },
+    broken: {
+      item: whole(one("meleeDamageNoDurabilityMultiplier", "bowDamageNoDurabilityMultiplier", "armorRatingNoDurabilityMultiplier", "spellLevelNoDurabilityMultiplier")), // prettier-ignore
+      enchantments: whole(number("itemEnchantmentNoDurabilityMultiplier")),
+    },
+    levels: Array.from({ length: number("levelCap") - 1 }, (_, at) => at + 1).map((level) => ({
+      level,
+      xp: rules.experienceAfter(level),
+    })),
+    moving: movingOf(number, old),
     saving: {
       minutes: ofWorld("AutoSaver.autoSaveTime") / 60,
       // The newest one and the older ones, for each kind of save.
@@ -304,7 +288,7 @@ export function publishRules({ items }: Published): RulesDocument {
       share: whole(kit.addedShare),
     },
     merchants: {
-      goods: same([...stockDays], "new goods"),
+      goods: 1,
       money: number("defaultShopGoldRefreshTime") / DAY,
     },
     brewing: brewingOf(items),

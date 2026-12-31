@@ -1,10 +1,9 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { existsSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
-import { PUBLIC_BUILDS } from "../../pipeline/src/snapshot/identity";
 import { toHostPath } from "../src/paths";
 import { measureLight, problems, type Taken } from "../src/photos/judge";
 import { parseFootprint } from "../src/photos/memory";
@@ -34,7 +33,6 @@ const HOUSE = { point: [1, 2, 3], radius: 4 };
 
 function list(over: Record<string, unknown> = {}) {
   return {
-    game: "demo",
     defaults: DEFAULTS,
     scoutDefaults: { width: 80 },
     shots: [
@@ -185,10 +183,6 @@ describe("a run", () => {
   let folder: string;
   let plugin: Awaited<ReturnType<typeof deployedPlugin>>;
   const shots = parseShotList(list()).shots;
-  const demo = {
-    ...PUBLIC_BUILDS[0]!,
-    compiledAgainstSha256: PUBLIC_BUILDS[0]!.gameAssemblySha256,
-  };
 
   beforeAll(async () => {
     folder = await mkdtemp(join(tmpdir(), "photos-"));
@@ -205,9 +199,8 @@ describe("a run", () => {
       .toBuffer();
   }
 
-  async function game(build: object = demo): Promise<FakeGame> {
+  async function game(): Promise<FakeGame> {
     const fake = new FakeGame(plugin.sha256);
-    Object.assign(fake.identity, build);
     const bytes = await pictureBytes();
     fake.photograph = (shot) => {
       writeFileSync(toHostPath(String(shot.file)), bytes);
@@ -231,7 +224,6 @@ describe("a run", () => {
     pollIntervalMs: 0,
     measure: async () => ({ total: 5000, peak: 6000, largest: {} }),
     refusal: () => null,
-    game: "demo",
     shots,
     run,
     ...more,
@@ -240,7 +232,7 @@ describe("a run", () => {
   test("takes the shots, records them and quits", async () => {
     const fake = await game();
     const result = await takePhotos(options(fake, "one"));
-    expect(result).toMatchObject({ good: 2, failed: 0, folder: join(folder, "photos/demo/one") });
+    expect(result).toMatchObject({ good: 2, failed: 0, folder: join(folder, "photos/one") });
     expect(await readdir(result.folder)).toEqual(
       expect.arrayContaining(["house.png", "cook.png", "photos.json", "sheet-1.jpg"]),
     );
@@ -322,21 +314,10 @@ describe("a run", () => {
       return photograph(shot);
     };
     await expect(takePhotos(options(fake, "three"))).rejects.toThrow("gone");
-    expect((await readRecord(join(folder, "photos/demo/three")))!.pictures).toHaveLength(1);
+    expect((await readRecord(join(folder, "photos/three")))!.pictures).toHaveLength(1);
   });
 
-  test("the other game gets a folder of its own, and none of its pictures can be picked", async () => {
-    const other = { productName: "Ardenfall Alpha", gameVersion: "1.0" };
-    await expect(takePhotos(options(await game(other), "four"))).rejects.toThrow('"main" runs');
-
-    const { folder: from } = await takePhotos(options(await game(other), "four", { game: "main" }));
-    expect(from).toBe(join(folder, "photos/main/four"));
-    const to = join(folder, "site");
-    await expect(pick(from, to, ["house"])).rejects.toThrow("public");
-    expect(existsSync(to)).toBe(false);
-  });
-
-  test("picks an unchanged picture of the public build and refuses a changed one", async () => {
+  test("picks an unchanged picture and refuses a changed one", async () => {
     const { folder: from } = await takePhotos(options(await game(), "five"));
     const to = join(folder, "picked");
     expect(await pick(from, to, ["house"])).toEqual([join(to, "house.png")]);
@@ -351,8 +332,9 @@ describe("a run", () => {
   });
 });
 
-test.each(["demo", "home"])("the list %s can be read", async (name) => {
-  const file = Bun.file(join(import.meta.dir, `../photos/${name}.json`));
-  const { shots, scouts } = parseShotList(await file.json());
+test("the committed list can be read", async () => {
+  const { shots, scouts } = parseShotList(
+    await Bun.file(join(import.meta.dir, "../photos/shots.json")).json(),
+  );
   expect([...shots, ...scouts]).not.toBeEmpty();
 });

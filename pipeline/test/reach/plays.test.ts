@@ -11,20 +11,8 @@ import {
   playsOf,
   readPlays,
 } from "../../src/reach/plays.ts";
-import { DEMO_PRODUCT_NAME, PUBLIC_BUILDS } from "../../src/snapshot/identity.ts";
 import { indexSnapshot, type LoadedSnapshot } from "../../src/snapshot/load.ts";
-import {
-  AS_IN_DEMO,
-  ruled,
-  at,
-  container,
-  door,
-  lock,
-  part,
-  placed,
-  sceneSwitch,
-  WORLD,
-} from "../publish/support.ts";
+import { at, container, door, lock, part, placed, sceneSwitch, WORLD } from "../publish/support.ts";
 import { check, floors, item, quest, snapshotOf } from "../snapshot/support.ts";
 
 // A chest on an island, to which no ground leads from where a new character starts.
@@ -74,12 +62,16 @@ const classOf = (loaded: LoadedSnapshot, records: readonly PlayRecord[], id = "c
 
 describe("a record that fits", () => {
   test("proves its row and the ground around it", () => {
-    const loaded = ruled(world({}), AS_IN_DEMO);
+    const loaded = world({});
     const record = played(loaded, "ground");
-    expect(classOf(loaded, [])).toBe("unavailable");
-    expect(classOf(loaded, [record])).toBe("reachable");
-    expect(classOf(loaded, [], "beside")).toBe("unavailable");
-    expect(classOf(loaded, [record], "beside")).toBe("reachable");
+    const provenBy = (records: readonly PlayRecord[]) => {
+      const { area } = new Evidence(loaded, fitPlays(loaded, records));
+      return ["chest", "beside"].map((id) =>
+        area.reaches(loaded.rows.container.get(id)!.position, "proven"),
+      );
+    };
+    expect(provenBy([])).toEqual([false, false]);
+    expect(provenBy([record])).toEqual([true, true]);
   });
 
   test("proves that a hidden thing appears only when someone found it there", () => {
@@ -238,13 +230,6 @@ describe("the files", () => {
     const own = await written([record]);
     expect(await playsOf(record.build.productName, own)).toEqual([record]);
     await expect(playsOf("Another Game", own)).rejects.toThrow("pipeline/plays-full");
-    await expect(playsOf(DEMO_PRODUCT_NAME, own)).rejects.toThrow("pipeline/plays");
     await expect(playsOf("Another Game", join(own, "missing"))).rejects.toThrow("missing");
-  });
-
-  test("the folder of the Demo holds only records of public builds", async () => {
-    const records = await readPlays(join(import.meta.dir, "../../plays"));
-    expect(records).not.toBeEmpty();
-    for (const { build } of records) expect(PUBLIC_BUILDS).toContainEqual(build);
   });
 });

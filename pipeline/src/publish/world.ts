@@ -31,7 +31,6 @@ import type {
 } from "./document.ts";
 import { questName } from "./quests.ts";
 import { homeOf } from "./homes.ts";
-import { gameOf } from "../snapshot/identity.ts";
 import { awayCondition } from "./hints.ts";
 import {
   floatingIsland,
@@ -96,8 +95,7 @@ export interface PlacePage {
   readonly centre: Spot | null;
 }
 
-/** Whether nobody has proven a way, while nothing named closes one. */
-export const isUnproven = (reach: Reach) => reach.kind === "unavailable" && reach.cut.by === null;
+const isReachable = (reach: Reach): boolean => reach.kind === "reachable";
 
 /** A row of a scene, as far as it matters for whether a player finds it. */
 interface SceneRow {
@@ -135,8 +133,6 @@ export class World {
     private readonly loaded: LoadedSnapshot,
     private readonly evidence: Evidence,
     private readonly itemLink: (itemId: string) => Link | null,
-    /** Whether what nobody has proven counts too, which only the pages of the Demo ask for. */
-    private readonly takesUnproven: boolean,
     wording: Wording,
   ) {
     const speakersOf = (id: string) => {
@@ -150,7 +146,7 @@ export class World {
     const placeOf = (position: Position) =>
       this.isReached(position) ? this.place(position).name : null;
     this.moments = new Moments(loaded, speakersOf, placeOf, wording);
-    this.crossings = evidence.crossings.filter(({ reach }) => this.#counts(reach));
+    this.crossings = evidence.crossings.filter(({ reach }) => isReachable(reach));
     for (const { from, to } of this.crossings) {
       if (to.cell === null || !this.#isWorld(from.map.id)) continue;
       const known = this.#entrances.get(to.cell.id);
@@ -169,7 +165,7 @@ export class World {
     this.#places = loaded.snapshot.places
       .flatMap((row) => this.#named(row))
       .filter((place) =>
-        this.#counts(evidence.place(place.row, place.centre, this.#cellOf(place), mapId)),
+        isReachable(evidence.place(place.row, place.centre, this.#cellOf(place), mapId)),
       );
     this.#makePages();
     this.#byDay = new Map(
@@ -180,34 +176,13 @@ export class World {
     );
   }
 
-  #counts(reach: Reach): boolean {
-    return reach.kind === "reachable" || (this.takesUnproven && isUnproven(reach));
-  }
-
-  /** Whether something may lead into or out of an interior of the Demo that its pages leave out. */
-  hasUnprovenWay(page: PlacePage): boolean {
-    const [cellId] = [...this.#pages].find(([, other]) => other === page) ?? [];
-    return this.evidence.crossings.some(
-      ({ from, to, reach }) =>
-        this.loaded.rules.onlyProven &&
-        isUnproven(reach) &&
-        (from.cell?.id === cellId) !== (to.cell?.id === cellId),
-    );
-  }
-
   get pages(): PlacePage[] {
     return [...this.#pages.values()].sort((x, y) => x.address.localeCompare(y.address, "en"));
   }
 
   /** Whether a page may show a spot. */
   isReached(position: Position): boolean {
-    return this.#counts(this.evidence.at(position)) && this.hasPage(position);
-  }
-
-  /** Whether the place of a spot can have a page. The Demo has rooms without a name behind ways that nobody proved. */
-  hasPage({ map, cell }: Position): boolean {
-    const row = this.loaded.rows.cell.get(cell?.id ?? "");
-    return !this.takesUnproven || this.#isWorld(map.id) || shownText(row?.name ?? null) !== null;
+    return isReachable(this.evidence.at(position));
   }
 
   /** How far to look up or down for something. Empty when that is no help: it is close, or the place says it already. */
@@ -237,7 +212,7 @@ export class World {
 
   /** Whether a page may show anything that a need can say. */
   isShown(need: Need): boolean {
-    return this.#counts(this.evidence.reachOf(need));
+    return isReachable(this.evidence.reachOf(need));
   }
 
   /** The rules that say what each thing takes. */
@@ -247,7 +222,7 @@ export class World {
 
   /** What has to happen before a row of a scene is there, or null when no page must show it. */
   conditionsOf(kind: SceneKind, row: SceneRow): readonly Condition[] | null {
-    if (!this.#counts(this.evidence.of(kind, row.id)) || !this.hasPage(row.position)) return null;
+    if (!isReachable(this.evidence.of(kind, row.id))) return null;
     const { need, broughtBy } = this.evidence.presenceOf(kind, row);
     const way = this.evidence.wayThereOf(row.position);
     const told = [
@@ -428,7 +403,7 @@ export class World {
       const { centre, name } = nearest.place;
       // Every player knows this spot, and nobody knows yet where the nearest place is.
       if (this.fromStart(this.ground(position)) < AT_START)
-        return outdoors(START_SPOT[gameOf(this.loaded.snapshot.build)], nearest.place);
+        return outdoors(START_SPOT.main, nearest.place);
       return outdoors(
         isAtDoor
           ? `Near ${placeNamed(door.name)}`
@@ -577,7 +552,7 @@ export class World {
     const { snapshot, rows } = this.loaded;
     for (const cell of snapshot.cells) {
       const { id, map, name, crimeRegion } = cell;
-      if (!this.#counts(this.evidence.cell(cell))) continue;
+      if (!isReachable(this.evidence.cell(cell))) continue;
       const shown = shownText(name);
       if (!this.#isWorld(map.id)) {
         if (shown === null) throw new Error(`The interior ${id} has no name.`);

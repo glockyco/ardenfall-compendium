@@ -168,7 +168,7 @@ class CastPublisher {
       opening: creatureOpening(this.#toldApart(someone), isPlaced),
       isPlaced,
       boss: page.appearances.some(({ facts }) => facts.boss),
-      armor: armorOf(this.items.context.loaded, someone.forms),
+      armor: armorOf(someone.forms),
       armorAt: this.#armorAt(someone),
       drops: this.#drops(page.appearances),
       dropsAt: this.#dropsAt(page),
@@ -219,10 +219,7 @@ class CastPublisher {
     const groups = new Map(places.map((place) => [JSON.stringify(place.forms), place.forms]));
     const all = [...groups.values()].map((own) => ({
       forms: own,
-      armor: armorOf(
-        this.items.context.loaded,
-        forms.filter(({ label }) => own.includes(label)),
-      ),
+      armor: armorOf(forms.filter(({ label }) => own.includes(label))),
     }));
     return new Set(all.map(({ armor }) => armor)).size > 1 ? all : [];
   }
@@ -400,10 +397,6 @@ class CastPublisher {
     const { trainingCosts } = snapshot.balance;
     const costs = trainingCosts.filter(({ isAttribute }) => !isAttribute).map(({ cost }) => cost);
     const price = costs.length === 0 ? null : Math.max(...costs);
-    const upTo = (level: number) => {
-      if (rules.skillAt === null) throw new Error("Someone trains a player, and nobody has read up to which skill."); // prettier-ignore
-      return rules.skillAt(level);
-    };
     for (const appearance of appearances) {
       const { teachesStats } = appearance.facts;
       const conditions =
@@ -417,7 +410,7 @@ class CastPublisher {
             skill,
             price,
             // `TrainItemUI.TrainerCanTrain`
-            upTo: upTo(appearance.level),
+            upTo: rules.skillAt(appearance.level),
             conditions: conditions ?? [],
           });
       }
