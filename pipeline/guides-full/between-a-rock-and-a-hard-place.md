@@ -19,11 +19,11 @@ A giant creature is stuck in the pass and blocks the only road out of Bisawa. <!
   - Bisawa: a free bed <!-- page: Chasa lets you sleep for free. -->
 - **A Chaotic End** <!-- id: chaotic-end --> <!-- T: the name of its achievement in the Demo, as in site/src/lib/guide/content.ts -->
   - Creature: explodes <!-- page: Viscera and bone fragments litter the beach, all that remains of the poor beast. -->
-  - Reputation: -50, and Hiamo raises her prices by about 10% <!-- page: -50 reputation with Bisawa --> <!-- page: Hiamo's prices rise by about 10%. --> <!-- rule #119: changeFactionStanding player Bisawa High -50 -->
+  - Reputation: -50, and Hiamo raises her prices by up to 10% <!-- page: -50 reputation with Bisawa --> <!-- page: Hiamo's prices rise by up to 10%. --> <!-- rule #119: changeFactionStanding player Bisawa High -50 -->
   - Bisawa: no healing and no bed <!-- page: Zoa no longer heals you. --> <!-- page: Chasa no longer has a bed for you. -->
 - **A Crushing End** <!-- id: crushing-end --> <!-- T: the name of its achievement in the Demo, as in site/src/lib/guide/content.ts -->
   - Creature: crashes into the food store <!-- page: I have successfully moved the beast by collapsing the food store underneath it. -->
-  - Reputation: -50, and Hiamo raises her prices by about 10% <!-- page: -50 reputation with Bisawa --> <!-- page: Hiamo's prices rise by about 10%. --> <!-- rule #134: changeFactionStanding player Bisawa High -50 -->
+  - Reputation: -50, and Hiamo raises her prices by up to 10% <!-- page: -50 reputation with Bisawa --> <!-- page: Hiamo's prices rise by up to 10%. --> <!-- rule #134: changeFactionStanding player Bisawa High -50 -->
   - Bisawa: no healing, no bed, and Mirk attacks you <!-- page: Zoa no longer heals you. --> <!-- page: Chasa no longer has a bed for you. --> <!-- page: Mirk attacks you when you talk to him. -->
 - **A Violent End** <!-- id: violent-end --> <!-- T: the name of its achievement in the Demo, as in site/src/lib/guide/content.ts -->
   - Creature: destroys Bisawa <!-- page: The village of Bisawa was in its destructive path. -->

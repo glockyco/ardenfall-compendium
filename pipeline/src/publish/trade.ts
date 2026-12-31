@@ -104,9 +104,14 @@ interface PriceChange {
 
 export const wayOfPrices = ({ percent }: PriceChange) => (percent < 0 ? "fall" : "rise");
 
-/** `rise by about 10%`, and `rise by another 10%` for what comes on top of an earlier change. */
+/**
+ * `rise by up to 10%`, and `rise by another 10%` for what comes on top of an earlier change. What a loss of standing
+ * costs depends on Charisma, and the number is that of someone whom merchants don't like for it.
+ */
 export function pricesMove(change: PriceChange, isMore = false): string {
-  return `${wayOfPrices(change)} by ${isMore ? "another " : ""}${change.isAbout ? "about " : ""}${Math.abs(change.percent)}%`;
+  const way = wayOfPrices(change);
+  const about = !change.isAbout ? "" : way === "rise" ? "up to " : "about ";
+  return `${way} by ${about}${isMore ? "another " : ""}${Math.abs(change.percent)}%`;
 }
 
 /** A sentence without its end, such as `Bo's prices fall by 20%`. */
@@ -123,7 +128,7 @@ export function tradeText(change: TradeChange, isMore = false): string {
 const NOTICED = 5;
 
 /**
- * What a change of a standing does to prices, such as `Bo's prices rise by about 10%`. It counts from Neutral,
+ * What a change of a standing does to prices, such as `Bo's prices rise by up to 10%`. It counts from Neutral,
  * where a new character stands, because a point above it weighs less than one below.
  */
 function pricesAfter({ snapshot }: LoadedSnapshot, by: number, who: Trader): PriceChange[] {

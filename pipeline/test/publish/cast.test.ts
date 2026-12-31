@@ -857,10 +857,10 @@ test("two price changes after one quest are one sentence, and an opposite one st
     { change: prices(percent, false), when: `${over} and ${talk}`, quest, talk },
   ];
   expect(inSteps(first, then(20))).toEqual([
-    { text: expect.stringMatching(/rise by about 11% .*another 20% .*talked/), quest },
+    { text: expect.stringMatching(/rise by up to 11% .*another 20% .*talked/), quest },
   ]);
   expect(inSteps(first, then(-20)).map(({ text }) => text)).toEqual([
-    expect.stringMatching(/rise by about 11%/),
+    expect.stringMatching(/rise by up to 11%/),
     expect.stringMatching(/fall by 20% .*talked/),
   ]);
 });
@@ -927,7 +927,7 @@ test("a quest moves the prices of a merchant through a faction that the game hid
     }).cast.people[0]?.priceChanges;
   };
   const risesBy = (percent: number) => ({
-    text: expect.stringMatching(`rise by about ${percent}%`),
+    text: expect.stringMatching(`rise by up to ${percent}%`),
     quest: "The Long Night",
   });
   expect(belongs(false)).toEqual([risesBy(11)]);
