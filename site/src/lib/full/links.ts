@@ -53,7 +53,8 @@ export function linked(text: string, links: readonly Named[]): Piece[] {
   return pieces;
 }
 
-const FIXED = "\u00a0";
+/** A space at which no line ends. */
+export const FIXED = "\u00a0";
 /** So many letters of the last two words stay together. A longer pair would leave a gap in the line before. */
 const PAIR = 18;
 /** What someone says, with each dash at the end of its line and no short word alone in the last one. */

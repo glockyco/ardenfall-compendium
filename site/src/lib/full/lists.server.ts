@@ -34,7 +34,7 @@ import { beginningOf } from "./reading.ts";
 import { linksOf } from "./ways.server.ts";
 import { detailsOf, speedLabel } from "./weapons.server.ts";
 import { and, placeInText } from "./words.ts";
-import type { Named } from "./links.ts";
+import { FIXED, type Named } from "./links.ts";
 
 type Entry = { item: ItemDocument; version: Version };
 type ColumnOf = Column & { cell: (entry: Entry) => Cell | Growing | Casting | Sale | Asked };
@@ -294,7 +294,7 @@ function gradesOf(others: readonly Version[]): string[] {
 }
 
 /** The first way in a few words. The price has a column of its own. */
-const wayWithin = (sources: readonly Source[]) => wayBy(sources.map((source) => ({ ...source, price: null }))); // prettier-ignore
+const wayWithin = (sources: readonly Source[]) => wayBy(sources.map((source) => ({ ...source, price: null })), null, true); // prettier-ignore
 /** How strong the creatures are where something lies. Those of a town belong to its people. */
 function dangerAt(source: Source | undefined): string | null {
   const place = source?.place && placeDocuments.get(source.place.address);
@@ -308,7 +308,7 @@ function dangerAt(source: Source | undefined): string | null {
   const beasts = beastsIn(place, isThere).filter(({ isHarmless }) => !isHarmless);
   if (beasts.length === 0) return null;
   const [from, to] = [Math.min(...beasts.map((each) => each.from)), Math.max(...beasts.map((each) => each.to))]; // prettier-ignore
-  return `Creatures of level ${range({ from, to })}`;
+  return `Creatures of level ${range({ from, to })}`.replace(/(?<=level.*) | (?=\d)/g, FIXED);
 }
 
 function rowOf(entry: Entry, plan: Plan): Row {
