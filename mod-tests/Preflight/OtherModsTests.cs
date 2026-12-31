@@ -6,7 +6,7 @@ namespace ArdenfallCompendium.Tests.Preflight;
 
 public sealed class OtherModsTests
 {
-    private static readonly string[] Ours = { Plugin.Guid, "hotrepl.bepinex" };
+    private static readonly string[] Ours = { Plugin.Guid, "hotrepl.bepinex", "hotrepl.unitycommands.bepinex" };
 
     [Fact]
     public void Our_own_plugins_are_no_other_mod() =>

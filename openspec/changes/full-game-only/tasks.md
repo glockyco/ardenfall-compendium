@@ -22,6 +22,9 @@ Ardenfall is released on 25 January 2027. By then, the site of the full game sho
 - [ ] Make it faster to find something in the long lists on a phone. The list of spells is about 12 screens long, and the list of weapons about 10.
 - [x] Use the same names and pictures for the kinds of items everywhere. Home said "Magic items", but the page Items said "Slates, scrolls and staves".
 - [ ] Link reputation with Bisawa to the faction. In "Between a rock and a hard place", it leads to the village.
+- [ ] Say that Yoichi Shuncho sells potions. The page of Akaga lists him with "jewelry, recipes, slates and more", so a player who looked for potions there nearly missed him.
+- [ ] Make clear who pays the selling price. A player read "Selling price 72 Diyuul from Sazziad Merchant" as the price that the merchant asks.
+- [ ] Give "Casting spells" and "How spells work" names that tell them apart. A new visitor opened both to find out which one she needed.
 - [ ] Read the reports of the simulated players again (`spikes/audit/ea-1229` and `spikes/audit/ea-1230`), and add every problem that still exists to this list.
 - [ ] Try the tooltips with a screen reader and in the browser of the Steam overlay. The steps are in [`tooltips`](../tooltips/tasks.md).
 - [ ] Test the rules that no test covers. On 28 December, we put mistakes into the code on purpose, and ten of them went unnoticed (`spikes/audit/audit-1228/testing.md`). One of them read "more than 5" as "at least 5".
@@ -39,6 +42,8 @@ The font sizes, spaces and labels differ between places that do the same job, be
 - [ ] Rewrite the sentences that the site fills in from patterns, and add a script that lists every new or changed pattern once. Read that list before each release and after each export, because good writing needs regular reading.
 - [x] Fix what the simulated players found on 30 December. Steps no longer reveal the endings, the mouse wheel no longer changes a character, lists show where to buy something and for how much, and a new table compares all creatures.
 - [ ] Say on the pages of Zoa and Chasa that they still help you if you break the beam before you ask Iago.
+- [ ] Build the new menu on the branch `menu`. World opens six equal tiles and Character four, and the regions leave the menu. The sixth tile of World is "Words" until the gallery exists, and "Pictures" after that.
+- [ ] Build the new landing page on the same branch. "Quests" lists the regions with their quests and what the reader has done, and World and Character have the same tiles as in the menu.
 - [ ] Repeat the audits with new testers, once the shared design and the new sentences are on all pages.
 
 ## 3. Add what is missing on nearly empty pages
@@ -63,7 +68,7 @@ A lot of the game is behind things that you click, open or walk into. Our export
 - [x] Extend the mod so that it lists every such thing. The plan is in [`track-interactables`](../track-interactables/proposal.md).
 - [x] Let the mod also export the values that we copied from the game's files by hand (`pipeline/src/rules/unexported.ts`).
 - [x] Stop the export with an error when the connection to the game breaks, when other mods are active, when memory runs out or when the game has a new kind of effect. Until now, some of these went unnoticed.
-- [ ] Export version 0.8.3.22, which Steam installed on 29 December, and compare it with 0.8.3.21. This is also our rehearsal for the studio's next large update. The [roadmap](../../../ROADMAP.md) says what is still missing for updates.
+- [x] Export version 0.8.3.22, which Steam installed on 29 December, and compare it with 0.8.3.21. This is also our rehearsal for the studio's next large update. The [roadmap](../../../ROADMAP.md) says what is still missing for updates.
 - [ ] After that export, take the values from it and delete what stood in for them: `pipeline/src/rules/unexported.ts` with its use in `pipeline/src/publish/basics.ts`, and `pipeline/src/snapshot/awaited.ts` with its use in `load.ts`. The latter says which members older exports lack.
 - [x] Keep a copy of each version of the game that we export, because Steam deletes the old one. `bun run game:keep` makes it, and 0.8.3.22 is kept.
 - [ ] Read the mini quests and the quests written as code, once the game uses them. Version 0.8.3.22 has the classes and only tests of its developers.
@@ -73,8 +78,8 @@ A lot of the game is behind things that you click, open or walk into. Our export
 
 Ask for permission before starting the game, and tell the coordinator before and after.
 
-- [ ] Find out why the sky is white by day in the full game but never in the Demo. Compare our tool with the normal camera of the game at different hours and in different weather. Then take the pictures with a wrong sky again. Less haze and more light in dark places are fine, because they help readers to see.
-- [ ] Find out what the objects "Akaga Fog" and "Tornado" in the sea near Akaga are. We hid them on the world map, although players see them.
+- [x] Find out why the sky is white by day in the full game but never in the Demo. The game itself looks like this, so no picture has to be taken again for its sky. Less haze and more light in dark places are fine, because they help readers to see.
+- [x] Find out what the objects "Akaga Fog" and "Tornado" are. Both are switched off when a game starts and draw nothing, so the maps go on hiding them.
 - [ ] Follow the walkthroughs of all 25 quests, including every ending. So far, nobody has checked them by playing the full game.
 - [ ] Answer the 22 open questions about the rules (`spikes/audit/ea-1229/RulesOpen.md`).
 - [ ] Go to the things that are still unconfirmed, to those that we only tried in the Demo and to those that no path leads to (`spikes/audit/ea-1230/PlaysToMake.md`).
@@ -86,7 +91,8 @@ Ask for permission before starting the game, and tell the coordinator before and
 ## 6. Show the site to the developers
 
 - [ ] Put the full site online at its own address with a password. Its link for reporting mistakes must not lead to the public list.
-- [ ] Ask for permission, then send Josh the address. Ask him whether the full site may go public before 25 January, and what he thinks of the hidden endings on quest pages.
+- [ ] Ask for permission, then send Josh the address. Ask him whether we may post about the site, when it may replace the site of the Demo, and what he thinks of the hidden endings on quest pages. Some communities like to wait a while after a release before a wiki shows everything.
+- [ ] After his answer, post a short update without spoilers for players, with the new landing page and strong pictures.
 - [ ] Fix what the developers find.
 
 ## 7. Add lore, a gallery and a guessing game

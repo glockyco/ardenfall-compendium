@@ -47,8 +47,15 @@ Ask before you start the game. `skill://live-extraction` covers installing and d
 5. `controller place --public --photos <run> --models <run> --chosen controller/photos/demo-chosen.json --to <documents>/photos` puts pictures where the site looks for them, and makes each one small enough for the budget of its kind in `place.ts`. Models know their pages, and the chosen file says which shot stands where. [`main-chosen.json`](../../../controller/photos/main-chosen.json) is that file for the full game. An entry can name the `run` and a part to `cut` out. A folder takes the pictures of one build only, and `--public` refuses any other than a public one. `--clips <folder>` adds filmed spells from the `clips.json` in it (`clips.ts`). `--same <file>` names the spells whose clips from the Demo may stand in the full game too, because the files of both games show the same look.
 6. `controller pick --from <run> --to <dir> <name>` copies single pictures at full size, such as for home. It takes only pictures of a public build that have no problem and are unchanged since the game took them.
 
-- `weather` is the name of an asset, or `clear` for the clear weather of the region that the camera is in.
+- `weather` is the name of an asset, or `clear` for the clear weather of the place. The mod refuses a weather that a player never has there, because some areas have one of their own, such as a forest in constant fog. `weathers` in the record names the possible ones.
+- The current game measures how bright a picture is and follows over some seconds. Its time stands still while a picture is taken, so `PhotoCamera.Adapted` lets that happen at once for each picture. Without it, the light of the first picture stays for all others. A white sky by day is no fault of the tool, because a player sees it too.
+- `PhotoCamera.cs` copies the player's own camera, so that it keeps the game's distances and smoothing.
 - A picture of the world is one shot of the game. Less haze, more light, a good hour and clear weather help to see what is there. Never join shots, calculate another light, enlarge a small shot or hide something that a player would look for.
+- A picture of a place has one subject, whole and with some air around it. A tower needs its top and its foot.
+- Take a tall subject from low down and a village or a landscape from above. From above, the camera also looks into the bright haze at the horizon, and the sky turns white.
+- Put something near into the picture that leads to the subject, such as a path, a gate or a tree. It must not cover the subject or draw more attention.
+- Try the hours from 8 to 17 for a place. Around 16 the light comes from the side and gives shape.
+- Scout six to ten views around a place, compare them side by side at the size of a phone and keep the best. The judging finds technical faults and knows nothing about composition.
 - The header of a person shows where to find them, because their face stands beside it. Take it from 9 m away outdoors or 5 m indoors, from the height of a player's eyes, and never look down by more than 12 degrees. From above, a header shows only the ground.
 - `brighten` is the most stops by which a picture gets brighter when the character in it is hard to see, or the whole place without one. With a character it stops where the rest of the picture would turn too bright.
 - `haze` is the share of the game's haze that stays. The haze also lifts dark rocks out of black, so a picture with less of it needs another hour or more `exposure`.
@@ -61,8 +68,18 @@ Ask before you start the game. `skill://live-extraction` covers installing and d
 - Batch mode draws no camera by itself. `PhotoCamera` draws from a step after `LateUpdate`, because the game queues its trees there.
 - `controller shots --snapshot <folder> --plays pipeline/plays --look <look.json> --to <list.json>` writes a list with every place, creature and person that has a page. Places come as scouts with eight sides each, people where they are at the hour of the list. Someone whose routine lies far from where they start is looked for at the start, because the game loads them there. The look file holds the `defaults` and `scoutDefaults` of the list.
 - `--into <run>` goes on with a run and takes only the pictures that are missing or whose shot has changed.
-- After a visit to the caves the game draws everything outside almost white. The controller therefore takes the map of the start first and asks for a new start before it would go back.
+- The controller takes the map of the start first and asks for a new start before it would go back from the caves.
 - `hide` leaves out objects by a part of their name. The Demo's harbor has a bank of green mist, `green-fog_fog`.
+
+### Compare the pictures with a player's screen
+
+After a change to the picture code or an update of the game, check that the tool sees what a player sees:
+
+```sh
+bun run controller/src/cli.ts compare --url <ws-url> --output snapshots --plugins <dir> --list <stands.json>
+```
+
+The game must run with `-ardenfall-photos` and `--window`, because batch mode has no screen. A stand names a point above the ground, the direction, the hours and, if not all, the weathers. The player really stands there and the engine copies its own screen. Then the tool takes a picture from the same eyes, without any help such as less haze. `comparison.json` holds the difference of each pair and `alike`, and a file `-pair.jpg` shows both, with the player's screen on the left. Look at the pairs too.
 
 ### Draw models alone
 
