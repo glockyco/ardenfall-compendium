@@ -10,7 +10,7 @@
     isSlim?: boolean;
     /** Whether a few photos take the room of many, up to three to a line and one below the other on a phone. */
     isLarge?: boolean;
-    /** Whether they stand in the column beside a map, three to a line. */
+    /** Whether they stand in the column beside a map, up to three to a line. */
     isBeside?: boolean;
     /** The level of the names, one below the heading of the list. Those that lead to parts of the page are none. */
     heading?: "p" | "h2" | "h3" | "h4";
@@ -119,7 +119,7 @@
   /* Below the map of a narrow window they have the whole width, as all others do. */
   @media (min-width: 62.01rem) {
     .beside {
-      --cards: 3;
+      --most: 3;
       --between: var(--space-3);
     }
   }
