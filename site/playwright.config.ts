@@ -24,6 +24,9 @@ const drawsInSoftware = Boolean(process.env.CI);
 export const chromiumArgs = process.platform === "darwin" ? ["--use-angle=metal"] : [];
 const launchOptions = { args: chromiumArgs };
 
+/** Text of other systems is a little wider than here. GitHub's Linux found a row that only just fitted on a Mac. */
+export const WIDER = "* { letter-spacing: 0.013em !important; }";
+
 export default defineConfig({
   testDir: "tests",
   // `bun test` at the root doesn't pick these names up.
