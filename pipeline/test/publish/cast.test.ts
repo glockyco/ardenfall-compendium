@@ -540,7 +540,7 @@ describe("spells", () => {
       health: null,
     });
     const beast = (id: string, health: number) =>
-      character(id, { facts: { ...facts({ name: "Moor Hound" }), humanoid: false, maxHealth: health, simpleDamage: 5 } }); // prettier-ignore
+      character(id, { facts: { ...facts({ name: "Moor Hound" }), humanoid: false, maxHealth: health, simpleDamage: 5, attacks: [attack("SimpleDamageAttack")] } }); // prettier-ignore
     const calling: Spell = {
       ...spell("call", "Call Hound"),
       skill: { kind: "stat", id: "stat calling" },
@@ -568,25 +568,26 @@ describe("spells", () => {
       ],
       placedItems: [placed("weak"), placed("strong")],
     }).spells;
+    // A hit of 5 does three times as much to another creature.
     // The weak spell reaches the hound at three times its strength, and the strong one at a little less than its own.
     expect(
       page?.castings.map(({ summons }) => [
         summons?.count,
-        summons?.forms.map(({ from, level, health }) => [from.toFixed(2), level, health]),
+        summons?.forms.map(({ from, level, health, hardestHit }) => [from.toFixed(2), level, health, hardestHit]), // prettier-ignore
       ]),
     ).toEqual([
       [
         2,
         [
-          ["0.00", 1, 20],
-          ["3.00", 5, 50],
+          ["0.00", 1, 20, 15],
+          ["3.00", 5, 50, 15],
         ],
       ],
       [
         7,
         [
-          ["0.00", 1, 20],
-          ["0.86", 5, 50],
+          ["0.00", 1, 20, 15],
+          ["0.86", 5, 50, 15],
         ],
       ],
     ]);

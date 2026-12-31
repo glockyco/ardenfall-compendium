@@ -76,6 +76,7 @@ export const BALANCE = balance([
   { name: "RPGBalance.spellLevelAttrMult", values: [0.5, 1.5] },
   { name: "RPGBalance.spellLevelSkillMult", values: [0.5, 1.5] },
   { name: "RPGBalance.maxDamageThresholdMult", values: [0.2] },
+  { name: "RPGBalance.simpleDamageNpcVsNpcMult", values: [3] },
   // A new character makes half of a potion and of an enchantment here.
   { name: "RPGBalance.potionLevelSkillMult", values: [0.495, 0.995] },
   { name: "RPGBalance.potionLevelMinimumSkillMultiplier", values: [0.5] },
