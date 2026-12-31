@@ -48,6 +48,10 @@
   const count = $derived(columns.filter(({ isText, isExtra }) => !isText && !isExtra).length);
   /** With more numbers than that, the names need the room of the columns sooner. */
   const MANY = 5;
+  /** Short numbers in that many columns touch each other on a phone. Turned, the rows are the columns, so they have to be few. */
+  const isTurning = $derived(
+    isShort && count >= MANY && groups.reduce((sum, { rows }) => sum + rows.length, 0) <= MANY,
+  );
   /** What is longer than "Heavy Armor 100" is a sentence and breaks into lines. */
   const LONGEST = 16;
   /** Several columns of words share the room beside the name, and so does one beside many numbers. */
@@ -103,8 +107,10 @@
 <div
   class={isShort ? "short" : "wide"}
   class:many={count > MANY}
+  class:turning={isTurning}
   class:worded={words > 0 && columns.length > 3}
   style:--words={words}
+  style:--lines={columns.length + 1}
   style:--numbers={numbers}
   style:--tablet={linesOf(Math.max(1, numbers), 5).across}
   style:--phone={linesOf(Math.max(1, count), 3).across}
@@ -411,6 +417,9 @@
   .wide.worded {
     --counted: 1.625rem;
   }
+  .turning {
+    container: turning / inline-size;
+  }
   .short .number {
     width: auto;
     padding-left: var(--space-2);
@@ -430,8 +439,54 @@
     .short thead .number :global(a) {
       font: var(--font-small);
     }
-    .short:has(thead th:nth-child(6)) {
+    .short:not(.turning):has(thead th:nth-child(6)) {
       margin-inline: calc(-1 * var(--space-2));
+    }
+  }
+  /* On a phone the names of the columns stand at the left, and each row becomes a column of numbers. */
+  @container turning (max-width: 24rem) {
+    table {
+      display: grid;
+      grid-template: repeat(var(--lines), auto) / minmax(min-content, 1fr);
+      grid-auto-columns: auto;
+      grid-auto-flow: column;
+    }
+    :is(thead, tbody),
+    tr {
+      display: grid;
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+      border: 0;
+    }
+    .short.turning tr > :is(th, td) {
+      --between: var(--space-2);
+
+      width: auto;
+      padding: var(--space-1) 0 var(--space-1) var(--between);
+      align-content: center;
+    }
+    .short.turning thead tr > th {
+      padding-left: 0;
+      text-align: left;
+    }
+    .turning tbody tr > th {
+      text-align: right;
+    }
+    .turning tr > :not(:first-child) {
+      border-top: 1px solid var(--line);
+    }
+    /* Such as "start" below its number. */
+    .turning th > div {
+      display: block;
+    }
+    .turning th small {
+      display: block;
+      margin: 0;
+    }
+  }
+  @container turning (max-width: 20rem) {
+    .short.turning tr > :is(th, td) {
+      --between: var(--space-1);
     }
   }
   @container table (max-width: 30em) {

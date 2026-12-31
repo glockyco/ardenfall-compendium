@@ -104,7 +104,9 @@
     gap: 0 var(--space-2);
     min-height: 2.75rem;
   }
+  /* On a phone the button stands below, and the text keeps its space from what is above both. */
   .line p {
+    padding-block: var(--space-2);
     color: var(--ink-soft);
     font: var(--font-small);
   }

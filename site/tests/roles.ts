@@ -14,6 +14,10 @@ export function looksOff(): string[] {
   /** The size, weight, height of the line and font. A slant is free, because it marks what someone else said. */
   const lookOf = ({ fontSize, fontWeight, lineHeight, fontFamily }: CSSStyleDeclaration) =>
     [parseFloat(fontSize), fontWeight, (parseFloat(lineHeight) / parseFloat(fontSize)).toFixed(2), fontFamily].join(" "); // prettier-ignore
+  const sizeOf = (name: string) => {
+    probe.style.font = `var(${name})`;
+    return parseFloat(getComputedStyle(probe).fontSize);
+  };
   const paint = (name: string) => {
     probe.style.color = `var(${name})`;
     return getComputedStyle(probe).color;
@@ -31,6 +35,7 @@ export function looksOff(): string[] {
   };
   document.body.append(probe);
   const [soft, beam] = [paint("--ink-soft"), paint("--beam")];
+  const [titleSize, partSize] = [sizeOf("--font-title"), sizeOf("--font-part")];
   probe.removeAttribute("style");
   probe.remove();
   const reading = parseFloat(root.getPropertyValue("--reading")) * parseFloat(root.fontSize);
@@ -57,7 +62,9 @@ export function looksOff(): string[] {
     if (!known.has(own)) known.set(own, roleIn(one.parentElement!, own));
     // A word in bold belongs to the sentence around it.
     const role = known.get(own) ?? (one.matches("b, strong, b *, strong *") ? roleIn(one.parentElement!, own.replace(" 800 ", " 400 ")) : undefined); // prettier-ignore
-    if (role === undefined) add(`has no role (${own})`);
+    // A title with a long word gets smaller letters on a phone, but stays larger than the heading of a part.
+    const isFitted = one.matches("h1") && parseFloat(style.fontSize) >= partSize && roleIn(one.parentElement!, own.replace(/^\S+/, `${titleSize}`)) !== undefined; // prettier-ignore
+    if (role === undefined && !isFitted) add(`has no role (${own})`);
     if (style.color === soft && /--font-(?:text|lead)/.test(role ?? "") && one.matches("p, li, dd"))
       add("is a sentence in the grey of small texts");
     const lines = document.createRange();
