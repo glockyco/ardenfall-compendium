@@ -36,6 +36,10 @@ The build also stops when the page of the quest has a reward, a loss or a lastin
 
 People in this game contradict each other on purpose. Before you state something as a fact, search all conversations and books for others who say something about it. State it when several say so and nobody contradicts them. Otherwise name who claims it, such as "Officer Ajashi says that ...", or leave it out.
 
+## Write about a place
+
+`places/<address>.md` says what a player sees at a place and no list on its page can say, such as a dome over ruins. The sentences stand behind the first one of the page. Most places need no such file.
+
 ## Sort the words and the enchantments
 
 The game puts neither into groups, so `words/list.md` and `enchantments/list.md` in the guides of the full game do. A point with others below it is the heading of a group, and `<!-- id: loud -->` gives it an address of its own. The publication stops when the game has a word or an enchantment that stands in no group, or the list one that the game lost.

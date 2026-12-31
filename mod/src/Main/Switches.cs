@@ -36,7 +36,10 @@ public sealed partial class SwitchReader
                 placed,
                 point.scenes.SelectMany(scene => scene.sceneObjects)
                     .Where(brought => brought != null).Select(brought => brought.transform),
-                Enumerable.Empty<Component?>()));
+                Enumerable.Empty<Component?>()) is { } row
+                // What it brings can hold the only collider below it, but nobody has to touch the encounter itself.
+                ? row with { TurnsOn = row.TurnsOn.Where(brought => brought.Id != owner.Id).ToList() }
+                : null);
 
         // All of them share the hours of the master data.
         cell.Each(run, Kind.Switch, rows.Switches, cell.All<MoonKissedSwapper>(), (swapper, owner, placed) =>

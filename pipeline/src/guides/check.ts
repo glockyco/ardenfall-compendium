@@ -15,6 +15,7 @@ import type {
 import { checkAchievements, linksOf } from "./achievements.ts";
 import type { Published } from "../publish/site.ts";
 import { checkFactions, saidOf, withSaid } from "./factions.ts";
+import { checkPlaces, withSights } from "./places.ts";
 import { checkFacts, holds, plain } from "./facts.ts";
 import { checkEnchantments, checkWords, LIST } from "./lists.ts";
 import { Names } from "./names.ts";
@@ -29,6 +30,8 @@ export interface CheckedGuides {
   readonly achievements: AchievementsDocument | null;
   /** What each faction is, by its address. */
   readonly factions: ReadonlyMap<string, readonly SaidFact[]>;
+  /** What a player sees at a place, by its address. */
+  readonly places: ReadonlyMap<string, string>;
   /** Both in the order and the groups of their lists. */
   readonly words: readonly WordDocument[];
   readonly enchantments: readonly EnchantmentDocument[];
@@ -49,6 +52,7 @@ export async function checkGuides(folder: string, site: Published): Promise<Chec
   return checkTexts(texts, site, {
     achievements: await others("achievements"),
     factions: await others("factions"),
+    places: await others("places"),
     words: await others("words"),
     enchantments: await others("enchantments"),
   });
@@ -68,6 +72,8 @@ interface OtherTexts {
   readonly achievements?: Texts;
   /** Without one, the page of a faction doesn't say who they are. */
   readonly factions?: Texts;
+  /** Only places with something to see that their page can't list have one. */
+  readonly places?: Texts;
   /** Without a list, the words and the enchantments stand in no groups. */
   readonly words?: Texts;
   readonly enchantments?: Texts;
@@ -76,7 +82,7 @@ interface OtherTexts {
 export function checkTexts(
   texts: Texts,
   site: Published,
-  { achievements: awards = {}, factions: groups = {}, words = {}, enchantments = {} }: OtherTexts = {}, // prettier-ignore
+  { achievements: awards = {}, factions: groups = {}, places: sights = {}, words = {}, enchantments = {} }: OtherTexts = {}, // prettier-ignore
 ): CheckedGuides {
   const guides = new Map<string, QuestGuide>();
   const problems: string[] = [];
@@ -134,7 +140,7 @@ export function checkTexts(
     people: site.cast.people,
     traits: snapshot.balance.characterCreation.traitChoices.flatMap(({ id }) => rows.trait.get(id)?.name ?? []), // prettier-ignore
   };
-  for (const [file, text] of [texts, awards, groups].flatMap((all) => Object.entries(all)))
+  for (const [file, text] of [texts, awards, groups, sights].flatMap((all) => Object.entries(all)))
     problems.push(...slipsIn(file, text, known));
   const told = checkAchievements(awards, site, sources, guides);
   problems.push(...told.problems);
@@ -143,6 +149,9 @@ export function checkTexts(
   problems.push(...said.problems);
   byHand.push(...said.byHand);
   for (const name of [...told.spoken, ...said.spoken]) spoken.add(name);
+  const seen = checkPlaces(sights, site, sources);
+  problems.push(...seen.problems);
+  byHand.push(...seen.byHand);
   const lists = {
     words: checkWords(words[LIST], site, sources, (at, passage) => saidOf(at, passage, { mark: null, text: passage.text, links: [] }, site)), // prettier-ignore
     enchantments: checkEnchantments(enchantments[LIST], site, sources),
@@ -155,6 +164,7 @@ export function checkTexts(
     guides,
     achievements: told.document,
     factions: said.factions,
+    places: seen.places,
     words: lists.words.documents,
     enchantments: lists.enchantments.documents,
     problems,
@@ -240,9 +250,10 @@ export function withGuides(
     guides,
     achievements,
     factions,
+    places,
     words,
     enchantments,
-  }: Pick<CheckedGuides, "guides" | "achievements" | "factions" | "words" | "enchantments">,
+  }: Pick<CheckedGuides, "guides" | "achievements" | "factions" | "places" | "words" | "enchantments">, // prettier-ignore
 ): Published {
   const documents = site.quests.documents.map((quest) => {
     const guide = guides.get(quest.address) ?? null;
@@ -255,6 +266,7 @@ export function withGuides(
     words,
     enchantments,
     factions: { ...site.factions, factions: withSaid(site.factions.factions, factions) },
+    places: { ...site.places, documents: withSights(site.places.documents, places) },
     quests: { ...site.quests, documents },
   };
 }

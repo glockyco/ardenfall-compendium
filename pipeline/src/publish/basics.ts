@@ -2,7 +2,6 @@ import type { Action, Balance, Item } from "../../../contract/generated/snapshot
 import { balanceNumber } from "../rules/checks.ts";
 import { FULL, skillForFull } from "../rules/scaling.ts";
 import { FAILED_CHECK } from "../rules/standings.ts";
-import { UNEXPORTED } from "../rules/unexported.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import type { Link, RulesDocument } from "./document.ts";
 import type { Published } from "./site.ts";
@@ -121,17 +120,26 @@ function movingOf(
 }
 
 /** `TimeManager`: how many minutes a day of the game takes. The code cuts two numbers to whole ones on the way. */
-function minutesOfDay(): number {
-  const { minutes, nightFrom, nightTo, nightSpeed } = UNEXPORTED.clock;
-  const night = (24 - nightFrom + nightTo) / 24;
+function minutesOfDay(world: (name: string) => number): number {
+  const minutes = world("TimeManager.minutesToOneWorldDay");
+  const nightSpeed = world("TimeManager.nightTimeSpeed");
+  const night =
+    (DAY - world("TimeManager.nightTimeStart") + world("TimeManager.nightTimeEnd")) / DAY;
   const planned = Math.trunc(minutes * (1 - night) + (minutes * night) / nightSpeed);
   const perSecond = Math.trunc(DAY / (planned * 60));
   return Math.round((DAY * (1 - night + night / nightSpeed)) / perSecond / 60);
 }
 
 /** `CharacterStatsController.GetMoveSoundIntensity` and `NPCSensors.OnAISoundDetect`. */
-function hearing(): RulesDocument["hearing"] {
-  const { base, byStealth, crouch, crouchByStealth, run, threshold } = UNEXPORTED.hearing;
+function hearing(balance: Balance): RulesDocument["hearing"] {
+  const [base, byStealth, crouch, crouchByStealth, run, threshold] = [
+    "MoveBaseMult",
+    "MoveStealthMult",
+    "MoveCrouchMult",
+    "MoveCrouchStealthMult",
+    "MoveRunMult",
+    "StrengthThreshold",
+  ].map((name) => balanceNumber(balance, `AIBalance.aiSound${name}`)) as [number, number, number, number, number, number]; // prettier-ignore
   const share = (isCrouched: boolean, stealth: number) => {
     const quiet = stealth * byStealth * (isCrouched ? 1 + crouchByStealth * stealth : 1);
     const strength = ((isCrouched ? crouch : run) * base) / Math.max(1, quiet);
@@ -143,6 +151,12 @@ function hearing(): RulesDocument["hearing"] {
   );
 }
 
+/** What a player does and takes in each difficulty of `OptionsGamePanel`, in percent. */
+const DIFFICULTIES = [
+  ["Exploration", "easy"],
+  ["Balanced", "normal"],
+] as const;
+
 /** The numbers and names on the page about the rules of the full game. */
 export function publishRules({ items }: Published): RulesDocument {
   const { loaded, world, link } = items.context;
@@ -150,6 +164,7 @@ export function publishRules({ items }: Published): RulesDocument {
   const { balance } = snapshot;
   const number = (name: string) => balanceNumber(balance, `RPGBalance.${name}`);
   const old = (name: string) => balanceNumber(balance, `RPGBalanceLegacy.${name}`);
+  const ofWorld = (name: string) => balanceNumber({ values: snapshot.worldNumbers }, name);
   const shared = sharedRules(
     loaded,
     Array.from({ length: number("levelCap") - 1 }, (_, index) => index + 1),
@@ -191,11 +206,20 @@ export function publishRules({ items }: Published): RulesDocument {
   const stockDays = new Set(snapshot.shops.map(({ id }) => rules.stockDays(id)));
   return {
     ...shared,
-    saving: { ...UNEXPORTED.saving, enemies: old("restEnemyDistance") },
-    difficulties: UNEXPORTED.difficulties,
+    saving: {
+      minutes: ofWorld("AutoSaver.autoSaveTime") / 60,
+      // The newest one and the older ones, for each kind of save.
+      kept: 1 + balanceNumber(balance, "GlobalSaveManager.backupCount"),
+      enemies: old("restEnemyDistance"),
+    },
+    difficulties: DIFFICULTIES.map(([name, own]) => ({
+      name,
+      dealt: whole(ofWorld(`PlayerDifficultyController.${own}DamageOutMultiplier`)),
+      taken: whole(ofWorld(`PlayerDifficultyController.${own}DamageInMultiplier`)),
+    })),
     resting: {
       supplies: given(paged(SUPPLIES), "what heals someone who rests"),
-      day: minutesOfDay(),
+      day: minutesOfDay(ofWorld),
       rested: {
         xp: whole(strengthOf(WELL_RESTED, night.level) - 1),
         minutes: night.seconds / 60,
@@ -208,13 +232,21 @@ export function publishRules({ items }: Published): RulesDocument {
     },
     blocking: {
       damage: whole(old("blockDamageMult")),
-      parrySeconds: UNEXPORTED.parrySeconds,
+      parrySeconds: tenths(
+        same(
+          KINDS.map(([, kind, id]) => given(rows.item.get(id)?.weapon?.parrySeconds, `how long a parry with a ${kind} takes`)), // prettier-ignore
+          "the time of a parry",
+        ),
+      ),
       parryStuns: old("parryStunTime"),
       above: number("skullEnemyLvlDifference"),
       chance: whole(number("skullEnemyParryChanceMult")),
     },
     // `CharacterStatsController.DamagePoint`
-    stagger: { health: whole(number("staggerHealthPerc")), seconds: UNEXPORTED.staggerSeconds },
+    stagger: {
+      health: whole(number("staggerHealthPerc")),
+      seconds: tenths(same(snapshot.races.map(({ staggerSeconds }) => given(staggerSeconds, "how long a race staggers")), "the time of a stagger")), // prettier-ignore
+    },
     armor: {
       least: whole(strength.leastDamage()),
       ratings: RATINGS,
@@ -226,7 +258,6 @@ export function publishRules({ items }: Published): RulesDocument {
     weapons: KINDS.map(([name, kind, id]) => {
       const weapon = given(rows.item.get(id)?.weapon, `what a ${kind} does`);
       const of = (value: number | null) => given(value, `every number of a ${kind}`);
-      const own = UNEXPORTED.weapons[kind];
       return {
         name,
         heavy: tenths(of(weapon.heavyAttackMultiplier)),
@@ -238,11 +269,11 @@ export function publishRules({ items }: Published): RulesDocument {
         bleeds: whole(of(weapon.bleedChance)),
         stuns: whole(of(weapon.stunChance)),
         stamina: {
-          attack: Math.round(quick * own.attack),
-          heavy: Math.round(hard * own.heavy),
+          attack: Math.round(quick * of(weapon.quickAttackStaminaMultiplier)),
+          heavy: Math.round(hard * of(weapon.heavyAttackStaminaMultiplier)),
           block: Math.round(block * of(weapon.blockStaminaMultiplier)),
         },
-        chargeSpeed: own.chargeSpeed,
+        chargeSpeed: whole(of(weapon.aimingSpeedMultiplier)),
       };
     }),
     running: {
@@ -252,7 +283,7 @@ export function publishRules({ items }: Published): RulesDocument {
       emptyPause: number("staminaPauseOnEmptyTime"),
     },
     overburdened: whole(1 - strengthOf(OVERBURDENED, 1)),
-    hearing: hearing(),
+    hearing: hearing(balance),
     crime: {
       refusal: number("refuseJailBounty"),
       attackAt: number("guardAttackOnSightBounty"),

@@ -20,6 +20,7 @@ import {
   lockConditions,
   momentCondition,
   offerConditions,
+  offerWays,
   sinceTalk,
   until,
   wayForItself,
@@ -356,7 +357,7 @@ class Finder {
         action,
       });
       if (offer === null) continue;
-      const { needs, asks, when: conditions } = offer;
+      const { needs, when: conditions } = offer;
       const count = Math.abs(amount ?? 1);
       for (const { id } of subjects) {
         // Some conversations hand back what they asked for.
@@ -364,6 +365,7 @@ class Finder {
         const odds = this.#exactly(id, count);
         if (isGift) {
           const givers = speakers ?? [];
+          const ways = offerWays(this.context.loaded, this.context.link, world, { story, nodeId, action }) ?? []; // prettier-ignore
           for (const giver of givers.length > 0 ? givers : [null]) {
             this.#add(id, {
               kind: "gift",
@@ -371,7 +373,7 @@ class Finder {
               page: giver?.isPerson === true ? this.context.cast.linkOf(giver.name) : null,
               position: giver?.position ?? null,
               odds,
-              conditions: together(asks, conditions, giver?.marks ?? [], doubts),
+              conditions: together(ways, giver?.marks ?? [], doubts),
             });
           }
           continue;

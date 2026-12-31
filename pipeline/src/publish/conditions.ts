@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { since, sinceMoment } from "./since.ts";
 import type { Wording } from "./wording.ts";
 import type {
@@ -460,7 +461,12 @@ export function offerWays(
   if (first === undefined) return null;
   if (ways.some(({ length }) => length === 0)) return [];
   const own = [...new Map(ways.map((way) => [JSON.stringify(way), way])).values()];
-  return own.length === 1 ? first : [eitherOf(own)];
+  if (own.length === 1) return first;
+  const isShared = (one: Condition) =>
+    own.every((way) => way.some((other) => isDeepStrictEqual(one, other)));
+  const shared = first.filter(isShared);
+  const rest = own.map((way) => way.filter((one) => !isShared(one)));
+  return rest.some(({ length }) => length === 0) ? shared : [eitherOf(rest), ...shared];
 }
 
 /** A conversation without the replies that nobody ever gets to say. */
