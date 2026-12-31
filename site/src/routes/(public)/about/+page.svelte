@@ -160,15 +160,14 @@
     display: grid;
     justify-items: start;
     gap: var(--space-4) var(--space-5);
-    font-size: var(--text-lead);
-    line-height: 1.45;
+    font: var(--font-lead);
   }
   .hello img {
     width: 12rem;
     height: 12rem;
   }
   .greeting {
-    font: 700 var(--title-part) / 1.1 var(--display);
+    font: var(--font-part);
   }
   .greeting + p {
     margin-top: var(--space-3);
@@ -189,7 +188,12 @@
     color: var(--beam);
   }
   .holds b {
-    font: 700 var(--title-4) / 1.1 var(--display);
+    font: var(--font-tile);
+  }
+  @media (min-width: 70rem) {
+    .holds b {
+      font: var(--font-group);
+    }
   }
   .tile {
     position: relative;
@@ -222,11 +226,10 @@
     max-width: none;
     margin-top: var(--space-4);
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   h3 {
     margin-bottom: var(--space-1);
-    font: 700 var(--title-4) / 1.1 var(--display);
   }
   @media (min-width: 40.01rem) {
     .holds {

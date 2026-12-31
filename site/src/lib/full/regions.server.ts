@@ -1,13 +1,14 @@
 import type { CreatureDocument, Habitat, PlaceLink } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
-import { doubtOf, faceOf, habitatsShown, isSure } from "./cast.server.ts";
+import { doubtOf, faceOf, habitatsShown, isCutout, isSure } from "./cast.server.ts";
 import { namesFor } from "./castlists.server.ts";
 import { creatures, placeTitle } from "./documents.server.ts";
 import { onWorld } from "./insides.server.ts";
-import { linked, type Piece } from "./links.ts";
+import { linked, type Piece, textOf } from "./links.ts";
 import { figureOf } from "./photos.ts";
 import { placePath } from "./placelinks.ts";
 import { placeAt, restOf, servingAt } from "./places.server.ts";
 import { questRegions } from "./questlist.server.ts";
+import type { CardItem } from "./cards.ts";
 import type { PlaceRow } from "./rows.ts";
 import { isPlaceName, lower, span } from "./words.ts";
 
@@ -62,13 +63,13 @@ export function regionOf(address: string) {
   const region = placeAt(address);
   const own = [region, ...region.places.map((place) => placeAt(place.address))];
   const isHere = ({ place }: Habitat) => own.some((one) => one.address === place.address);
-  const beastOf = (creature: CreatureDocument): (PlaceRow & { from: number })[] => {
+  const beastOf = (creature: CreatureDocument): (PlaceRow & CardItem & { from: number })[] => {
     // By the same rule as the list of creatures, so that both name the same ones here.
     const homes = habitatsShown(creature.places).filter(isHere);
     if (homes.length === 0) return [];
     const from = Math.min(...homes.map(({ level }) => level.from));
     const to = Math.max(...homes.map(({ level }) => level.to));
-    const look = figureOf("creature", faceOf("creature", creature.address));
+    const picture = faceOf("creature", creature.address);
     const doubt = homes.some(isSure) ? undefined : doubtOf(homes[0]!.conditions);
     return [
       {
@@ -76,17 +77,21 @@ export function regionOf(address: string) {
         kind: "creatures",
         name: creature.name,
         href: `/creatures/${creature.address}`,
-        ...(look ? { look } : {}),
-        // One that a player may never meet leads to where it is.
-        lines: doubt
-          ? [
-              placesOf(
-                homes.map(({ place }) => place),
-                ({ name }) => name,
+        line: `Level ${span(from, to)}`,
+        ...(picture ? { picture } : {}),
+        isCutout: isCutout("creature", creature.address),
+        lines: [],
+        // One that a player may never meet says where it is.
+        ...(doubt
+          ? {
+              when: textOf(
+                placesOf(
+                  homes.map(({ place }) => place),
+                  ({ name }) => name,
+                ),
               ),
-            ]
-          : [],
-        value: `Level ${span(from, to)}`,
+            }
+          : {}),
         ...(doubt ? { unconfirmed: doubt } : {}),
         spots: homes.flatMap(({ spots, place }) => onWorld(spots, place.address)),
         from,

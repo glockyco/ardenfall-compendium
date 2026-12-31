@@ -77,9 +77,9 @@
     --words: calc(50% - 17rem);
     --middle: calc(var(--veil) * var(--veil) * 1.4);
     --fall: calc(var(--veil) - var(--middle));
-    --dark: rgb(34 12 16 / var(--veil));
-    --dim: rgb(34 12 16 / calc(var(--middle) + var(--fall) * 0.85));
-    --faint: rgb(34 12 16 / calc(var(--middle) + var(--fall) * 0.15));
+    --dark: rgb(from var(--ground) r g b / var(--veil));
+    --dim: rgb(from var(--ground) r g b / calc(var(--middle) + var(--fall) * 0.85));
+    --faint: rgb(from var(--ground) r g b / calc(var(--middle) + var(--fall) * 0.15));
     content: "";
     position: absolute;
     inset: 0;
@@ -90,12 +90,12 @@
         var(--dark) var(--words),
         var(--dim) calc(var(--words) + 4.5rem),
         var(--faint) calc(var(--words) + 12.5rem),
-        rgb(34 12 16 / var(--middle)) 50%,
+        rgb(from var(--ground) r g b / var(--middle)) 50%,
         var(--faint) calc(100% - var(--words) - 12.5rem),
         var(--dim) calc(100% - var(--words) - 4.5rem),
         var(--dark) calc(100% - var(--words))
       ),
-      rgb(44 16 48 / 20%);
+      color-mix(in srgb, var(--paint-violet-shade) 20%, transparent);
   }
   .empty::before {
     content: none;
@@ -125,7 +125,7 @@
   }
   .figure::before {
     width: min(100%, 29rem);
-    box-shadow: 0 0 5rem 1rem rgb(214 110 58 / 40%);
+    box-shadow: 0 0 5rem 1rem color-mix(in srgb, var(--bar) 40%, transparent);
   }
   /* It reaches over the edge of the sun. */
   .figure img {
@@ -133,7 +133,8 @@
     width: auto;
     height: auto;
     max-height: 37rem;
-    filter: brightness(var(--lift)) drop-shadow(0 0.6rem 1rem rgb(24 7 10 / 50%));
+    filter: brightness(var(--lift))
+      drop-shadow(0 0.6rem 1rem color-mix(in srgb, var(--ground-deep) 50%, transparent));
   }
   .left,
   .right {
@@ -168,7 +169,7 @@
       inset: 0;
     }
     .backdrop::before {
-      background: rgb(44 16 48 / 20%);
+      background: color-mix(in srgb, var(--paint-violet-shade) 20%, transparent);
     }
     .figure {
       margin: var(--space-4) 0 calc(var(--brush) + var(--space-1));

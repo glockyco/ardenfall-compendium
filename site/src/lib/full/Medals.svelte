@@ -43,7 +43,7 @@
   }
   .name {
     margin-top: var(--space-2);
-    font: 700 var(--title-4) / 1.1 var(--display);
+    font: var(--font-tile);
     text-wrap: balance;
     transition: color var(--quick);
   }
@@ -53,8 +53,7 @@
   .line {
     margin-top: 0.2rem;
     color: var(--ink-soft);
-    font-size: var(--text-small);
-    line-height: 1.3;
+    font: var(--font-small);
     text-wrap: balance;
   }
   .small {
@@ -65,7 +64,6 @@
   }
   .small .name {
     margin-top: var(--space-0);
-    font-size: 1.1875rem;
   }
   a[aria-current] {
     color: var(--beam);

@@ -70,21 +70,20 @@
     padding: calc(var(--seen) + var(--space-2)) var(--sides) var(--space-4);
     background: linear-gradient(
       transparent calc(var(--seen) - 2.5rem),
-      rgb(34 12 16 / 82%) calc(var(--seen) + 1rem),
+      color-mix(in srgb, var(--ground) 82%, transparent) calc(var(--seen) + 1rem),
       var(--ground) calc(var(--seen) + min(var(--water), 9rem))
     );
     text-align: center;
   }
   h1 {
-    font: 700 clamp(3rem, 5.2vw, 5.5rem) / 0.95 var(--display);
+    font: var(--font-home);
   }
   span {
-    color: #ffc9a0;
+    color: var(--paint-dawn);
   }
   p {
     margin-top: var(--space-2);
-    font-size: var(--text-lead);
-    line-height: 1.35;
+    font: var(--font-lead);
     text-wrap: balance;
   }
   .search {
@@ -98,9 +97,7 @@
     background: var(--ink);
     clip-path: var(--chipped);
     color: var(--ink-dark);
-    font: inherit;
-    font-size: var(--text-lead);
-    line-height: 1.2;
+    font: var(--font-lead);
     text-align: left;
     cursor: pointer;
   }
@@ -134,19 +131,19 @@
       --water: 30vw;
     }
     h1 {
-      font-size: min(15vw, 3.5rem);
+      font: var(--font-home);
     }
     h1 span {
       display: block;
     }
     p {
-      font-size: 1.125rem;
+      font: var(--font-lead);
     }
     .search {
       gap: var(--space-2);
       min-height: 3.5rem;
       padding: 0 var(--space-3);
-      font-size: min(1.125rem, 4.6vw);
+      font: var(--font-lead);
     }
   }
 </style>

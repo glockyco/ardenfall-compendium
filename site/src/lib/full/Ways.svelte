@@ -127,10 +127,3 @@
   {/if}
   {@render children?.()}
 </Page>
-
-<style>
-  p {
-    margin-bottom: var(--space-2);
-    color: var(--ink-soft);
-  }
-</style>

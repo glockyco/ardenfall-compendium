@@ -55,7 +55,7 @@
     top: var(--inset);
     left: var(--inset);
     z-index: 4;
-    font: 700 var(--title-2) / 1 var(--display);
+    font: var(--font-poster);
   }
   a:hover h2 {
     color: var(--beam);
@@ -73,7 +73,7 @@
     width: min(92cqw, 100cqh);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: linear-gradient(#ec8a4e, #bf472a 85%);
+    background: linear-gradient(var(--paint-dusk), var(--paint-dusk-deep) 85%);
     translate: -50% 0;
     transition: filter var(--calm);
   }
@@ -90,7 +90,7 @@
     width: auto;
     height: calc(var(--tall) * var(--size));
     translate: calc(-50% + var(--tall) * var(--aside)) 0;
-    filter: drop-shadow(0 0 0.7rem rgb(24 7 10 / 55%));
+    filter: drop-shadow(0 0 0.7rem color-mix(in srgb, var(--ground-deep) 55%, transparent));
   }
   img:nth-child(1) {
     --size: 1;

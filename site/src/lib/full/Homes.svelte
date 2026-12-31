@@ -41,9 +41,3 @@
     </More>
   {:else}{@render unproven()}{/if}
 {/if}
-
-<style>
-  p {
-    margin: var(--space-2) 0 var(--space-1);
-  }
-</style>

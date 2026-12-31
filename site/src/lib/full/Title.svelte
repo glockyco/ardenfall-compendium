@@ -24,7 +24,6 @@
 
 <style>
   h1 {
-    font-size: var(--title-page);
     overflow-wrap: break-word;
   }
   img {
@@ -38,7 +37,7 @@
   small {
     display: block;
     margin-top: var(--space-0);
-    font-size: var(--title-3);
+    font: var(--font-group);
   }
   .kind {
     display: flex;
@@ -47,5 +46,6 @@
     gap: var(--space-1) var(--space-2);
     margin-top: var(--space-1);
     color: var(--ink-soft);
+    font: var(--font-small);
   }
 </style>

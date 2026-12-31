@@ -53,12 +53,12 @@
     grid-column: 1 / -1;
   }
   .name {
-    font: 700 var(--title-4) / 1.1 var(--display);
+    font: var(--font-group);
   }
   .note {
     margin-top: var(--space-1);
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   .name a {
     text-decoration-thickness: 1px;

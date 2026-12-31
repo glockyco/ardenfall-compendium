@@ -84,7 +84,7 @@
     max-width: var(--reading);
   }
   .name {
-    font-weight: 800;
+    font: var(--font-name);
   }
   /* The rows look alike, so the one that a link leads to stands out. */
   li:target::before {

@@ -61,17 +61,10 @@
   }
   form :global(label > span) {
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   form :global(:is(input, select)) {
     width: 100%;
-    min-height: 2.75rem;
-    padding: var(--space-0) var(--space-2);
-    border: 1px solid var(--line-control);
-    border-radius: 2px;
-    background: var(--ground-deep);
-    color: var(--ink);
-    font: inherit;
   }
   @media (max-width: 62rem) {
     form > :global(label) {

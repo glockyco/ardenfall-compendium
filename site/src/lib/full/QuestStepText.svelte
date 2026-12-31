@@ -23,17 +23,19 @@
 {#if step.instead.length > 0}{@render others("You can do this instead:", step.instead)}{/if}
 
 {#snippet others(text: string, steps: readonly QuestStep[])}
-  <p>{text}</p>
-  <Rows>
-    {#each steps as other, at (at)}
-      <ListRow
-        name={other.title}
-        lines={other.lines}
-        tags={other.isOptional ? [{ text: "Optional" }] : []}
-        heading="h4"
-      >
-        <QuestStepText step={other} />
-      </ListRow>
-    {/each}
-  </Rows>
+  <div class="flow">
+    <p>{text}</p>
+    <Rows>
+      {#each steps as other, at (at)}
+        <ListRow
+          name={other.title}
+          lines={other.lines}
+          tags={other.isOptional ? [{ text: "Optional" }] : []}
+          heading="h4"
+        >
+          <QuestStepText step={other} />
+        </ListRow>
+      {/each}
+    </Rows>
+  </div>
 {/snippet}

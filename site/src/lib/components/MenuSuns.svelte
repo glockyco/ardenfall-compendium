@@ -11,9 +11,11 @@
     most: readonly [number, number, number, number];
     /** The width of a picture, for the browser's choice of its size. */
     sizes?: string;
+    /** Whether the names stand like headings where there is room, because the list is what the page begins with. */
+    isLarge?: boolean;
   }
   /** Things before their suns, spread evenly over the lines. They lead to a page or to a part of one. */
-  const { entries, at, most, sizes = "9rem" }: Props = $props();
+  const { entries, at, most, sizes = "9rem", isLarge = false }: Props = $props();
   const NAMES = ["tiny", "phone", "tablet", "wide"];
   const widths = $derived(
     most.map((many, i) => ({ name: NAMES[i]!, ...linesOf(entries.length, many) })),
@@ -24,7 +26,7 @@
     widths.flatMap(({ name, shorter }) => (shorter.has(index) ? `--at-${name}: 2` : [])).join("; ");
 </script>
 
-<ul style={across}>
+<ul style={across} class:large={isLarge}>
   {#each entries as { name, href, art }, index (href)}
     <li style={beginning(index) || undefined}>
       <a {href} aria-current={href === at ? "page" : undefined}>
@@ -98,8 +100,13 @@
     /* Something that lies across its sun may reach the name, which stays readable before it. */
     position: relative;
     z-index: 1;
-    font: var(--sun-name);
+    font: var(--font-tile);
     text-wrap: balance;
+  }
+  @media (min-width: 40.01rem) {
+    .large b {
+      font: var(--font-group);
+    }
   }
   a:hover b,
   a[aria-current] b {

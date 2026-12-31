@@ -60,8 +60,9 @@
 {#if held && own}
   <!-- The address leads to the part. A browser would look for a held heading where it is held. -->
   <section
-    class="h2 held"
-    class:long={title.length > 24}
+    class="h2 held flow"
+    class:long={title.length > (own.art ? 18 : 24)}
+    class:medium={own.art && title.length > 13}
     class:pictured={picture}
     id={name}
     aria-labelledby="{name}-heading"
@@ -76,7 +77,7 @@
   </section>
 {:else}
   <section
-    class={level}
+    class="{level} flow"
     class:pictured={picture}
     aria-labelledby={level === "h3" ? undefined : name}
   >
@@ -92,30 +93,30 @@
   .h2:not(:first-child) {
     margin-top: var(--space-part);
   }
+  /* A held heading has room above it. */
+  .held:not(:first-child) {
+    margin-top: calc(var(--space-part) - var(--space-3));
+  }
   .marked {
     display: flex;
     align-items: center;
     gap: var(--space-2);
     margin-bottom: var(--space-3);
   }
-  .h2 .marked > :global(h2) {
+  .marked > :global(:is(h2, h3)) {
     margin: 0;
   }
-  .h2 > :global(h2),
-  .marked > :global(h2) {
+  .h2 > :global(h2) {
     margin-bottom: var(--space-3);
-    font-size: var(--title-part);
-    line-height: 1;
   }
   .h3:not(:first-child) {
-    margin-top: var(--space-4);
+    margin-top: var(--space-5);
   }
   :global(h2) + .h3:not(:first-child) {
     margin-top: 0;
   }
   .h3 > :global(h3) {
-    margin: 0 0 var(--space-3);
-    font: 700 var(--title-4) / 1.1 var(--display);
+    margin-bottom: var(--space-3);
   }
 
   /* The line of a heading that is held or stands before a picture. */
@@ -130,23 +131,22 @@
   }
   /* The number stands in the middle of these letters, not in that of the smaller ones of a text. */
   .named {
-    font: 700 var(--title-part) / 1 var(--display);
+    font: var(--font-part);
     text-wrap: balance;
   }
   .named > :global(h2) {
     display: inline;
     margin-right: var(--space-2);
-    font: inherit;
   }
   .heading > p {
     flex: none;
     margin-left: auto;
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
 
   /* The held heading. Its size never changes, so nothing moves when it stops below the header. */
   :global(html:has(.held)) {
-    --held: calc(var(--title-part) + 1.875rem);
+    --held: calc(var(--size-part) + 1.875rem);
     scroll-padding-top: var(--header);
   }
   /* What a link or the keyboard brings into view stands below the held line. The line itself is always in view. */
@@ -169,12 +169,12 @@
   /* On a phone a long name takes two lines. */
   @media (max-width: 40rem) {
     .held.long {
-      --held: calc(2 * var(--title-part) + 1.875rem);
+      --held: calc(2 * var(--size-part) + 1.875rem);
     }
   }
   @media (max-width: 23rem) {
-    .named {
-      font-size: 1.5rem;
+    .held.medium {
+      --held: calc(2 * var(--size-part) + 1.875rem);
     }
   }
 
@@ -228,7 +228,11 @@
     content: "";
     position: absolute;
     inset: 25% 0 0;
-    background: linear-gradient(to top, rgb(24 7 10 / 90%) 15%, rgb(24 7 10 / 0%));
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--ground-deep) 90%, transparent) 15%,
+      transparent
+    );
   }
   /* The number of things ends at the edge until the button needs that room. */
   .pictured.held > .heading:not(.now) > p {
@@ -236,9 +240,6 @@
   }
   /* All headings of a page have one size, also those without a picture. */
   @media (max-width: 40rem) {
-    :global(html:has(.h2.pictured)) .named {
-      font-size: 1.5rem;
-    }
     /* The held line has room for a single one. */
     .pictured > .now :global(h2) {
       margin-right: 0;
@@ -249,11 +250,6 @@
     }
     .pictured > .now > button {
       margin-left: auto;
-    }
-  }
-  @media (max-width: 23rem) {
-    :global(html:has(.h2.pictured)) .named {
-      font-size: 1.375rem;
     }
   }
 
@@ -384,6 +380,9 @@
   }
   /* Short parts beside a map or a long list stay in view with it, and a second held line would say something else. */
   @media (min-width: 62.01rem) {
+    :global(.split > .side) .held:not(:first-child) {
+      margin-top: var(--space-part);
+    }
     :global(.split > .side) .held > .heading {
       position: relative;
       top: 0;

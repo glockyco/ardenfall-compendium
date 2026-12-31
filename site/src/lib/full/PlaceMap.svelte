@@ -373,9 +373,7 @@
     background: var(--panel-raised);
     clip-path: var(--chipped);
     color: var(--ink);
-    font: inherit;
-    font-size: var(--text-small);
-    font-weight: 800;
+    font: var(--font-label);
     cursor: pointer;
   }
   .outside:hover {

@@ -38,8 +38,7 @@
     border: 0;
     background: none;
     color: var(--link);
-    font: inherit;
-    font-size: var(--text-small);
+    font: var(--font-small);
     white-space: nowrap;
     cursor: pointer;
   }
@@ -54,7 +53,7 @@
   }
   [aria-pressed="true"] {
     color: var(--ink);
-    font-weight: 800;
+    font: var(--font-label);
   }
   [aria-pressed="true"] svg {
     border-color: var(--beam);
