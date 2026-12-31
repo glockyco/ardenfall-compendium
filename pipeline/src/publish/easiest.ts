@@ -13,7 +13,7 @@ import type {
   Version,
 } from "./document.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
-import { holdersAt, wholeOf } from "./chances.ts";
+import { holdersAt, partsOf, partsText, wholeOf } from "./chances.ts";
 import { needWords } from "./need-words.ts";
 import { isSeveralThings, pluralOf } from "./plural.ts";
 import { grouped } from "./numbers.ts";
@@ -291,7 +291,8 @@ function sentence(
     .join("");
   // Whoever steals knows that already.
   const after = isStolen ? told.replaceAll(/ Opening (?:it|them) is a crime\./g, "") : told;
-  return `${said}${ending}${but}.${after}`;
+  const parts = partsText(partsOf(holders));
+  return `${said}${ending}${but}.${parts === null ? "" : ` ${parts}`}${after}`;
 }
 
 /** The condition as the end of a sentence. Empty for one that needs a sentence of its own. */

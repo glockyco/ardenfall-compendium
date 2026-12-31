@@ -99,7 +99,10 @@ test("a way in a few words has the chance of everything that a player searches i
     held("Chest", 1, 0.9, { place: elsewhere }),
     held("Guard", 1, 0.5, { kind: "body" }),
   ];
-  expect(easiest(all)).toMatch(/^Old Cellar\b.*\b80%/);
+  // The crates need a lockpick, so 80% is the most, and locks that hardly change the chance aren't worth a word.
+  expect(easiest(all)).toMatch(/^Old Cellar\b.*\bup to 80%.*locks/);
+  const rare = held("Chest", 1, 0.001, { conditions: [locked("Hard")] });
+  expect(easiest([all[4]!, rare])).not.toMatch(/up to|locks/);
   const holders = holdersOf([all[0]!, all[1]!, { ...all[4]!, from: "Body of Bo" }]);
   for (const said of [/6 crates/, /2 barrels/, /a body/]) expect(holders).toMatch(said);
   expect(holdersOf([{ ...all[4]!, from: "Glue Skeleton" }])).toContain("Glue Skeleton");

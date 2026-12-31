@@ -1,5 +1,6 @@
-import type { Chance, Source } from "./document.ts";
+import type { Chance, Condition, Source } from "./document.ts";
 import { sharedConditions } from "./hints.ts";
+import { listed, uncapitalized } from "./text.ts";
 
 export const CERTAIN = 1 - 1e-9;
 
@@ -94,9 +95,55 @@ export function chanceIn(holders: readonly Pick<Source, "chance">[]): Chance {
   };
 }
 
+/** What only some of the holders of a place ask for, such as a lock, with how many of them do. */
+export interface Part {
+  readonly condition: Condition;
+  readonly count: number;
+}
+
+/**
+ * What the chance of several holders together depends on. Empty when those that ask for nothing give the same chance in
+ * whole percent, because then a player loses nothing by leaving the others alone.
+ */
+export function partsOf(holders: readonly Source[]): Part[] {
+  const isShared = ({ text }: Condition) =>
+    holders.every(({ conditions }) => conditions.some((other) => other.text === text));
+  const own = holders.map(({ conditions }) =>
+    conditions.filter((one) => one.kind !== "away" && !isShared(one)),
+  );
+  const free = holders.filter((_, at) => own[at]!.length === 0);
+  const percent = (some: readonly Source[]) => {
+    const chance = chanceIn(some);
+    return chance.kind === "certain" ? 100 : Math.round(chance.any * 100);
+  };
+  if (free.length > 0 && percent(free) === percent(holders)) return [];
+  const all = holders.flatMap(({ count }, at) => own[at]!.map((condition) => ({ condition, count }))); // prettier-ignore
+  return [...Map.groupBy(all, ({ condition }) => condition.text).values()].map((same) => ({
+    condition: same[0]!.condition,
+    count: same.reduce((sum, { count }) => sum + count, 0),
+  }));
+}
+
+const NUMBERS = ["", "one", "two", "three", "four", "five", "six"];
+
+/** Such as `Two of them are only there from 20:00 to 4:00, and one is locked (Hard).` Null when nothing differs. */
+export function partsText(parts: readonly Part[]): string | null {
+  const clauses = parts.map(({ condition, count }, at) => {
+    const who = `${NUMBERS[count] ?? count}${at === 0 ? " of them" : ""}`;
+    const is = count === 1 ? "is" : "are";
+    if (condition.kind === "locked") return `${who} ${is} ${uncapitalized(condition.where)}`;
+    if (condition.kind === "appears" && condition.hours !== null)
+      return `${who} ${is} only there from ${condition.hours}`;
+    return `${who} ${count === 1 ? "has" : "have"} a condition: ${condition.text.replace(/\.$/, "")}`;
+  });
+  if (clauses.length === 0) return null;
+  const text = clauses.length === 2 ? clauses.join(", and ") : listed(clauses, "and");
+  return `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
+}
+
 /**
  * All that a player searches together with a source, as one source. A condition of only some of them falls away, because
- * a lock of one chest doesn't hold for the others. How high they lie becomes a range.
+ * a lock of one chest doesn't hold for the others, and `partsOf` has it. How high they lie becomes a range.
  */
 export function wholeOf(source: Source, all: readonly Source[]): Source {
   const holders = holdersAt(source, all);
