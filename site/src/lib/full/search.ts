@@ -262,6 +262,8 @@ function together(joined: string, name: string, limit: number): number {
   const whole = typos(joined, name, limit);
   if (whole <= limit) return 0.95 - 0.1 * whole;
   if (name.startsWith(joined)) return 0.75;
+  // As in `fitLoosely`, the start of a longer name with a typo fits too much for a short word.
+  if (joined.length < 6) return 0;
   const begun = typos(joined, name, limit, true);
   return begun <= limit ? 0.6 - 0.1 * begun : 0;
 }

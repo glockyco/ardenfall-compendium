@@ -78,7 +78,7 @@ test("a name is found in spite of a typo and of the words around it", () => {
 });
 
 test("a word that something has is no typo of another one, and a word that nothing has finds nothing", () => {
-  const names = namesAmong("Boat", "Bolt", "Bottle", "A Crushing Press");
+  const names = namesAmong("Boat", "Bolt", "Bottle", "Crushing Press");
   expect(names("boat")).toEqual(["Boat"]);
   expect(names("crash")).toEqual([]);
   // The typo in one word doesn't loosen the other one.
