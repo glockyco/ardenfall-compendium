@@ -11,6 +11,7 @@ import { sourcesOf } from "#lib/full/itemways.server.ts";
 import { onlyInFiles, peopleNamed, unobtainable, wayTo } from "#lib/full/named.server.ts";
 import type { Look } from "#lib/full/photos.ts";
 import { isRelated } from "#lib/full/reading.ts";
+import { stepsThatGet } from "#lib/full/questguides.server.ts";
 import { reachOf } from "#lib/full/reach.server.ts";
 import { castersOf } from "#lib/full/spells.server.ts";
 import { easiestVersion, money } from "#lib/full/sources.ts";
@@ -90,6 +91,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
       worth: worthOf(item.versions[0]!.facts.value),
       icon: item.icon,
       uses,
+      steps: stepsThatGet(address),
       ingredientOf: item.uses.ingredientOf,
       unobtainable: item.obtainable ? null : unobtainable("this", item.whyNot),
       leftOut: onlyInFiles(item.onlyInFiles, "version", "versions"),

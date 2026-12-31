@@ -768,7 +768,7 @@ describe("what an item is for in stories", () => {
       uses(/use 2 of them at the old altar in Westford/),
     );
     expect(usesIn([{ replies: [reply("a", { condition: notices })] }])).toEqual(
-      uses(/have it with you.* say .*Granny/),
+      uses(/for a reply to Granny/),
     );
   });
 });

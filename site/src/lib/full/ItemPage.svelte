@@ -2,6 +2,7 @@
   import type { PageData } from "../../routes/(full)/items/[address]/$types.js";
   import { FULL, type Scale, skillForFull } from "../../../../pipeline/src/rules/scaling.ts";
   import Head from "#lib/components/Head.svelte";
+  import ItemSteps from "./ItemSteps.svelte";
   import { character, game, titled } from "#lib/build.ts";
   import {
     costOfLack,
@@ -36,7 +37,7 @@
   import Recipe from "./Recipe.svelte";
   import { paragraphsOf } from "./reading.ts";
   import Rows from "./Rows.svelte";
-  import { damageOf } from "./shots.ts";
+  import { damageOf, inInventory } from "./shots.ts";
   import SourceList from "./SourceList.svelte";
   import Tag from "./Tag.svelte";
   import type { VersionGroup } from "./versiongroups.ts";
@@ -120,19 +121,17 @@
       ? skillForFull(potion, FULL.attribute)
       : null,
   );
+  /** A reader compares the numbers with those of the game and takes ours for wrong when nothing explains them. */
+  const inventory = $derived(inInventory(item.about.map(({ facts }) => facts)));
   const steps = $derived.by(() => {
     if (skill === undefined) return undefined;
     const others = [statAt(skill).start, valueOf(skill), ...fullStep(full, character.most.skill)];
     const table = skillTable(item.about, at, stepsOf(scales, others, character.most.skill), shareFor); // prettier-ignore
     if (!table) return undefined;
-    const { damage, shot, physicalArmor } = item.about[0]!.facts;
-    const own = damage ?? physicalArmor;
     const note =
       full !== null
         ? `The game's tooltip shows the numbers for ${statAt(skill).name} ${full}${full > character.most.skill ? ", which is out of reach here" : ""}.`
-        : own
-          ? `The game's tooltip says ${own} for everyone${shot ? ", without an arrow" : ""}.`
-          : undefined;
+        : undefined;
     // Without a title of its own the table is about the open version.
     const title = table.title ?? (item.about.length > 1 ? item.about[at]!.name : "At higher skill");
     return { skill, title, table, note };
@@ -307,6 +306,7 @@
   {#if about.isQuestItem}<Tag text="Quest item" />{/if}
 {/snippet}
 {#snippet after()}
+  {#if inventory}<p class="inventory">{inventory}</p>{/if}
   {#if about.more.length > 0}
     <More title="More stats"><Facts facts={explained(about.more)} /></More>
   {/if}
@@ -381,9 +381,10 @@
   {groups}
   {start}
   bind:now
+  title={item.steps.length > 0 ? "Sources" : undefined}
   names={data.names}
   worldMap="/map?item={item.address}"
-  before={uses.isFirst || isRead ? purpose : undefined}
+  before={uses.isFirst || isRead || item.steps.length > 0 ? purpose : undefined}
   uses={uses.rows}
   leftOut={item.leftOut}
   below={item.rivals || item.casters.length > 0 ? compared : undefined}
@@ -439,6 +440,7 @@
   {/if}
 {/snippet}
 {#snippet purpose()}
+  {#if item.steps.length > 0}<ItemSteps steps={item.steps} item={item.name} />{/if}
   {@render texts()}
   {#if uses.isFirst}
     {@render teaches()}
@@ -470,6 +472,12 @@
     display: none;
   }
   .later {
+    color: var(--ink-soft);
+    font: var(--font-small);
+  }
+  .inventory {
+    margin-top: var(--space-3);
+    max-width: var(--reading);
     color: var(--ink-soft);
     font: var(--font-small);
   }
