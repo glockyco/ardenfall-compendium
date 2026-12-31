@@ -22,7 +22,7 @@ import { joined, type Piece } from "./links.ts";
 import { type Joint, together } from "./oneplace.ts";
 import { people } from "./documents.server.ts";
 import { pocketOf } from "./thefts.server.ts";
-import { eachOdds, eachValueOf, giver, holdersOf, isCostly, isKilling, isSomeone, isSteady, isTaking, isTheft, isTimed, odds, placeKey, range, secretIn, shareOf, TOGETHER, togetherOf, told as sayTold, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
+import { eachOdds, eachValueOf, giver, holdersOf, isCostly, isKilling, isSomeone, isSteady, isTaking, isTheft, isTimed, KILL, odds, placeKey, range, secretIn, shareOf, TOGETHER, togetherOf, told as sayTold, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
 import {
   beforePlace,
   and,
@@ -298,9 +298,6 @@ function dropsRow(places: Way, id: string, said: ReadonlySet<string>, item: stri
     spots: rows.flatMap(spotsOf),
   };
 }
-/** What stands behind the chance of someone in several places. */
-const KILL = "chance per kill";
-
 /** One way as a row. `said` holds the texts that stand above the list. */
 function rowFor(way: Way, id: string, said: ReadonlySet<string>, item: string): WayRow {
   const [first, ...others] = way;

@@ -208,6 +208,15 @@ test("all results stand by the kind of their pages, the kind of the best one fir
   ]);
 });
 
+test("a page with exactly the typed name is found, however much else holds the word", () => {
+  const entry = (name: string, effort = 1): Entry => [`/items/${name}`, name, 0, -1, "", [], "", "", effort]; // prettier-ignore
+  const others = Array.from({ length: 12 }, (_, at) => entry(`Dusk Hat ${at}`));
+  const search = searcher({ kinds: ["Item"], icons: [], entries: [entry("Dusk", UNOBTAINABLE), ...others] }); // prettier-ignore
+  const found = search("dusk", 8);
+  expect(found).toHaveLength(8);
+  expect(found.at(-1)?.name).toBe("Dusk");
+});
+
 test("what nobody can get comes after everything else that a query finds", () => {
   const entry = (name: string, effort = 1): Entry => [`/items/${name}`, name, 0, -1, "", [], "", "", effort]; // prettier-ignore
   const search = searcher({

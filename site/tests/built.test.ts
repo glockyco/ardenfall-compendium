@@ -223,13 +223,14 @@ test.each([
   expect(missing).toEqual([]);
 });
 
-test("each mark of a place on the map has a name of its own", async () => {
+test("no place has two marks on the map", async () => {
   const html = await readFile(join(publicSite, "map.html"), "utf8");
   // The page brings its first marks along in the script that starts it.
   const [, data = ""] = /^\s*data: (\[.*\]),$/m.exec(html) ?? [];
   const nodes = new Function(`return ${data}`)() as ({ data: { rows?: MarkRow[] } } | null)[];
-  const names = nodes.flatMap((node) => node?.data.rows ?? []).filter(({ kind }) => kind === "places").map(({ name }) => name); // prettier-ignore
-  expect(some("place", names).filter((name, at) => names.indexOf(name) !== at)).toEqual([]);
+  // Two places can share a name, such as the stops of a caravan, but each has a page of its own.
+  const own = nodes.flatMap((node) => node?.data.rows ?? []).filter(({ kind }) => kind === "places").map(({ name, href }) => `${name} ${href}`); // prettier-ignore
+  expect(some("place", own).filter((one, at) => own.indexOf(one) !== at)).toEqual([]);
 });
 
 test("a list and the page of an item give one chance for a place", async () => {

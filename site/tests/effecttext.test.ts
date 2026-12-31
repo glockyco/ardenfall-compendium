@@ -11,8 +11,8 @@ function* effectsIn(value: unknown): Generator<string> {
   if ("grows" in value && "text" in value) yield (value as GrownText).text;
   for (const each of Object.values(value)) yield* effectsIn(each);
 }
-/** What the game spreads over one second happens at once for a player. */
-const numbersOf = (text: string) => new Set((text.match(/\d+(?:\.\d+)?/g) ?? []).filter((one) => one !== "1")); // prettier-ignore
+/** What the game spreads over one second happens at once for a player, and nobody sees a tenth of an orb. */
+const numbersOf = (text: string) => new Set((text.replace(/^Summons 0\.\d+/, "").match(/\d+(?:\.\d+)?/g) ?? []).filter((one) => one !== "1")); // prettier-ignore
 
 test("our words for an effect keep every number of the game and add none", () => {
   const folders = ["../game-data", "full/documents"].flatMap((folder) => ["items", "spells"].map((kind) => join(import.meta.dirname, folder, kind))); // prettier-ignore

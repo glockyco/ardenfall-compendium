@@ -38,7 +38,7 @@ export type Entry = [
   text?: string,
   /**
    * How hard it is to get, from 0 for what a merchant always has. Of equal results the easiest comes first, and
-   * `UNOBTAINABLE` after everything else.
+   * `UNOBTAINABLE` after everything else. A page with exactly the name that a reader types never falls off the end.
    */
   effort?: number,
   /** The words of a book, for a reader who remembers a passage. */
@@ -516,7 +516,9 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
       );
     /** An ending of a quest can be an achievement with an entry of its own. */
     const seen = new Set<string>();
-    return best
+    const typedName = all.join("");
+    const asIs = new Set(best.filter(({ part, joined }) => part === "" && joined === typedName).map(({ entry }) => entry[0])); // prettier-ignore
+    const results = best
       .map(({ entry, text, part, place }) => ({
         url: entry[0] && part ? `${entry[0].replace(/#.*$/, "")}#${part}` : entry[0],
         name: text,
@@ -525,7 +527,8 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
         place,
         isObtainable: entry[8] !== UNOBTAINABLE,
       }))
-      .filter(({ url, name }) => !seen.has(`${url} ${name}`) && seen.add(`${url} ${name}`))
-      .slice(0, most);
+      .filter(({ url, name }) => !seen.has(`${url} ${name}`) && seen.add(`${url} ${name}`));
+    const late = results.slice(most).filter(({ url }) => asIs.has(url));
+    return [...results.slice(0, Math.max(0, most - late.length)), ...late].slice(0, most);
   };
 }

@@ -225,6 +225,8 @@ export const amountHere = ({
 
 /** The chance that at least one of several has it. */
 export const TOGETHER = "chance to find one there";
+/** What stands behind the chance of someone in several places. */
+export const KILL = "chance per kill";
 /** What stands beside the place in a row: how many there are, the price or the chance. */
 export function valueOf(source: Source): { many?: string; value?: string; unit?: string } {
   const { chance, kind, price, count, amount } = source;
@@ -505,7 +507,10 @@ function wayOf(first: Source, all: readonly Source[], start: (verb: string) => s
     const isHere = all.every((other) => placeKey(other) === placeKey(source));
     const others = isSame ? (isHere ? "" : " and elsewhere") : " and by others";
     const holder = `${start(taking.isWorn ? "Worn by" : "Carried by")} ${victim}${others}`;
-    return [holder, luck, ...takesOf(source)].filter(Boolean).join(", ");
+    // Nobody kills the same person in all of their places, so the page counts each of them by itself.
+    const isApart = isSame && !isHere && chance.kind === "chance" && chance.each.from === chance.each.to; // prettier-ignore
+    const own = isApart ? `${odds(chance.each.from)} ${KILL}` : luck;
+    return [holder, own, ...takesOf(source)].filter(Boolean).join(", ");
   }
   /** Whoever wants something for it makes no gift. */
   const isTrade = conditions.some((one) => one.kind === "needs" && one.ask?.form === "gives");
