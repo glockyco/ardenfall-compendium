@@ -188,7 +188,7 @@ test("a phone sorts a list above its rows and says there which number they show"
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/items/kinds/weapons");
-  await expect(page.getByRole("columnheader", { name: "Damage" })).toBeInViewport();
+  await expect(page.getByRole("columnheader", { name: "Damage", exact: true })).toBeInViewport();
   await page.getByLabel("Sort by").selectOption("Weight, lowest first");
   const [lightest] = weapons.toSorted((a, b) => a.weight - b.weight);
   await expect(rows(page).first()).toHaveText(lightest!.name);
@@ -196,8 +196,8 @@ test("a phone sorts a list above its rows and says there which number they show"
   await expect(row.getByText(`${lightest!.weight}`, { exact: true })).toBeVisible();
   // The rows show bare numbers, so far down the list too the head has to say what they are.
   await rows(page).last().scrollIntoViewIfNeeded();
-  await expect(page.getByRole("columnheader", { name: "Weight" })).toBeInViewport();
-  await expect(page.getByRole("columnheader", { name: "Damage" })).toBeHidden();
+  await expect(page.getByRole("columnheader", { name: "Weight", exact: true })).toBeInViewport();
+  await expect(page.getByRole("columnheader", { name: "Damage", exact: true })).toBeHidden();
 });
 
 const search = (page: Page) => page.getByRole("dialog", { name: "Search" });

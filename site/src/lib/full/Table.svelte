@@ -826,16 +826,18 @@
       top: calc(var(--header) + var(--held, 0rem));
       z-index: 1;
       display: block;
-      /* The rough edge of the header hangs over it. */
-      padding-block: var(--space-3) var(--space-1);
+      padding-block: 0 var(--space-1);
       background: var(--ground);
+    }
+    /* The rough edge of the header hangs over the field. */
+    .led > table > thead:has(select) {
+      padding-top: var(--space-3);
     }
     .led > table > thead > tr {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-3);
-      min-height: 2.75rem;
     }
     .led > table > thead th {
       position: static;
