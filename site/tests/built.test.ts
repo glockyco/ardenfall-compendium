@@ -10,6 +10,7 @@ import type {
   AchievementsDocument,
   CreationDocument,
   CreatureDocument,
+  GuidePart,
   LoreDocument,
   QuestDocument,
 } from "../../pipeline/src/publish/document.ts";
@@ -22,7 +23,7 @@ import type { MarkRow } from "../src/lib/full/marks.ts";
 import { searcher, type SearchIndex, wordsOf } from "../src/lib/full/search.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
 import { guidePath, origin } from "../src/lib/site.ts";
-import { documentsIn, pagesOf, saidIn, some } from "./pages.ts";
+import { documentsIn, pagesOf, partOf, saidIn, some } from "./pages.ts";
 
 const site = join(import.meta.dirname, "..");
 const documents = join(site, "tests/full/documents");
@@ -329,6 +330,18 @@ test("a list and the page of an item give one chance for a place", async () => {
     }
   }
   expect(told).toBeGreaterThan(0);
+});
+
+test("the page of an item that a quest gives leads to the step that gets it", async () => {
+  const pages = await pagesOf(fullSite);
+  const gotIn = (part: GuidePart): string[] => [...part.gets, ...[...part.parts, ...part.folds].flatMap(gotIn)]; // prettier-ignore
+  const got = documentsIn<QuestDocument>(join(documents, "quests")).flatMap(({ address, guide }) =>
+    (guide?.steps ?? []).flatMap(gotIn).map((item) => ({ address, item })),
+  );
+  for (const { address, item } of some("step that gets an item", got)) {
+    const [, id] = new RegExp(`href="/quests/${address}#([^"]+)">Step `).exec(partOf(pages.get(`/items/${item}`)!, "way")) ?? []; // prettier-ignore
+    expect(pages.get(`/quests/${address}`), item).toContain(`id="${id}"`);
+  }
 });
 
 test("the links at the top of a long page lead to each of its parts", async () => {

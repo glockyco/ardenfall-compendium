@@ -1359,6 +1359,8 @@ export interface GuidePart {
   readonly folds: readonly GuidePart[];
   /** Whether it is something to say or do that ends the quest for good. */
   readonly losesQuest: boolean;
+  /** The items that a player gets there, by their addresses. Their pages show the step. */
+  readonly gets: readonly string[];
 }
 /** What someone or something has to do with a quest, for their own page. */
 export interface GuideRole {
