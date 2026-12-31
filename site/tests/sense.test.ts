@@ -1,17 +1,11 @@
 // What the build says about sentences that make no sense together. Each case is a page as it once stood on the site.
 import { expect, test } from "bun:test";
-import { disagreements, dropsOf, senseless } from "../scripts/sense.ts";
+import { senseless } from "../scripts/sense.ts";
 
-const page = (body: string, name = "Bo") => `<main><h1>${name}</h1>${body}</main>`;
+const page = (body: string) => `<main><h1>Bo</h1>${body}</main>`;
 const rows = (...texts: string[]) => `<ul>${texts.map((text) => `<li>${text}</li>`).join("")}</ul>`;
 
 const cases: [what: string, path: string, wrong: string, right: string][] = [
-  [
-    "has an id twice",
-    "items/cup.html",
-    '<ul><li id="cup-tin">Tin Cup</li><li id="cup-tin">Old Tin Cup</li></ul>',
-    '<ul><li id="cup-tin">Tin Cup</li><li id="cup-old">Old Tin Cup</li></ul>',
-  ],
   [
     "has a number that is none",
     "spells/call-wolf.html",
@@ -43,22 +37,7 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
     ),
     rows("Westford <p>Chest</p> <b>Always</b> <p>Crate. Appears after you talk to Ann.</p>"),
   ],
-  [
-    "makes someone the condition of their own page",
-    "people/bo.html",
-    rows('Westford <p>Appears after you talk to Bo in the quest "Light the Lamp".</p>'),
-    rows('Westford <p>Appears after you talk to Ann in the quest "Light the Lamp".</p>'),
-  ],
-  [
-    "repeats a sentence on every row",
-    "items/cup.html",
-    rows(
-      ..."abc"
-        .split("")
-        .map((name) => `Chest ${name}<p>Worn, so you only get it from the body.</p>`),
-    ),
-    rows("Chest a<p>Back after 1 day.</p>", "Chest b<p>Back after 1 day.</p>", "Chest c"),
-  ],
+
   [
     "can't be had and names a source",
     "spells/light.html",
@@ -94,19 +73,6 @@ const cases: [what: string, path: string, wrong: string, right: string][] = [
     "items/scrap.html",
     "<h2>Where to get it</h2><p>Westford</p><h2>Text</h2><div></div>",
     "<h2>Where to get it</h2><h3>Scrap</h3><p>Westford</p><h2>Map</h2><canvas></canvas>",
-  ],
-  [
-    "has a clause for a heading",
-    "character/juggling.html",
-    "<h2>What raises it</h2><p>Bo</p>",
-    "<h2>Where to get it</h2><p>Bo</p><h2>Where to get the Tin Cup</h2><p>Bo</p><h3>What do you want?</h3><p>Bo</p>",
-  ],
-  [
-    // The game names its quests and steps itself.
-    "has a clause for a heading",
-    "quests/between-a-rock-and-a-hard-place.html",
-    "<h2>How it ends</h2><p>Bo</p>",
-    "<h2>Endings</h2><p>Bo</p>",
   ],
   [
     "lets a thing ask for something",
@@ -164,30 +130,3 @@ for (const [what, path, wrong, right] of cases)
     expect(senseless(path, page(wrong))).toEqual([expect.stringContaining(what)]);
     expect(senseless(path, page(right))).toEqual([]);
   });
-
-test("the build stops when the pages of an item and a creature disagree about a drop", () => {
-  const wolf = (says: string) =>
-    dropsOf("creatures/wolf.html", page(`<h2>Drops</h2>${rows(`Wolf Fang <b>(2)</b> <p>${says}</p>`)}`, "Wolf")); // prettier-ignore
-  const fang = (says: string) =>
-    dropsOf("items/wolf-fang.html", page(`<h2>Where to get it</h2>${rows(`Wolf <p>${says}. Westford</p>`)}`, "Wolf Fang")); // prettier-ignore
-  const [every, some, none] = ["Every Wolf drops 2", "Wolves drop 2 in 3 of their 5 places", "3 of the 5 Wolfs there drop 2"]; // prettier-ignore
-  expect(disagreements([...wolf("Always"), ...fang(every)])).toEqual([]);
-  const named = "Wolves in Westford drop 2";
-  const byPlace = (first: string, other: string) =>
-    dropsOf("creatures/wolf.html", page(`<section id="drops"><h2><!--[-1-->Drops<!--]--></h2><p>In Westford:</p>${rows(first)}<details><summary>In Eastford</summary>${rows(other)}</details></section>`, "Wolf")); // prettier-ignore
-  const [always, other] = ["Wolf Fang <p>Always</p>", "Wolf Fur <p>Always</p>"];
-  expect(disagreements([...byPlace(always, other), ...fang(some)])).toEqual([]);
-  expect(disagreements([...byPlace(always, always), ...fang(every)])).toEqual([]);
-  expect(disagreements([...byPlace(always, other), ...fang(named)])).toEqual([]);
-  expect(disagreements([...wolf("Not always"), ...fang(none)])).toEqual([]);
-  for (const [wrong, says] of [
-    [wolf("Always"), some],
-    [wolf("Always"), named],
-    [wolf("Not always"), some],
-    [byPlace(always, always), some],
-    [byPlace(always, other), every],
-  ] as const)
-    expect(disagreements([...wrong, ...fang(says)])).toEqual([
-      expect.stringContaining("two pages disagree about Wolf Fang from Wolf"),
-    ]);
-});

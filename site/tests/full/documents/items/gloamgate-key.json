@@ -138,19 +138,30 @@
     "ingredientOf": [],
     "opens": [
       {
-        "name": "Chest",
+        "name": "Pantry Door",
         "owners": [],
         "place": {
-          "name": "Quaggy End",
-          "region": "Invented Fens",
-          "entrances": [],
-          "address": "quaggy-end"
+          "name": "Zorbleton Cellar",
+          "region": null,
+          "entrances": [
+            {
+              "place": "Zorbleton",
+              "spot": {
+                "map": "world",
+                "x": -200,
+                "y": 20,
+                "z": -1080
+              },
+              "address": "zorbleton"
+            }
+          ],
+          "address": "zorbleton-cellar"
         },
         "spot": {
-          "map": "world",
-          "x": -300,
+          "map": "interior",
+          "x": 10,
           "y": 20,
-          "z": -400
+          "z": 20
         }
       }
     ],

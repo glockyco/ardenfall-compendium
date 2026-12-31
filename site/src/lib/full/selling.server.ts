@@ -9,7 +9,7 @@ import { isTheft } from "./sources.ts";
 /** The best price for one version. */
 export interface Offer {
   value: number;
-  /** Whether the everyone deal in such things, so that they pay the full share. */
+  /** Whether the merchants deal in such things, so that they pay the full share. */
   isOwn: boolean;
   /** Such as `from Hiamo or Gekki`, whoever has the most money first. */
   to: Piece[];
@@ -17,7 +17,7 @@ export interface Offer {
   best: Piece[][];
 }
 
-/** So many everyone stand by name. */
+/** So many merchants stand by name. */
 const MOST = 2;
 type Merchant = PersonDocument & { buys: NonNullable<PersonDocument["buys"]> };
 const everyone = [...people.values()]
@@ -62,7 +62,7 @@ export function offerOf(type: string, { facts, dealers, sources }: Version): Off
   const stop = { text: "." };
   /** Names help only as long as a player has to look for the right one. */
   const isCrowd = buyers.length > MOST + 1 && 2 * buyers.length > everyone.length;
-  const crowd = buyers.length === everyone.length ? "every merchant" : "most everyone";
+  const crowd = buyers.length === everyone.length ? "every merchant" : "most merchants";
   return {
     value,
     isOwn: own.length > 0,

@@ -157,7 +157,29 @@
             "any": 0.478
           },
           "price": null,
-          "conditions": [],
+          "conditions": [
+            {
+              "kind": "locked",
+              "text": "Behind a locked door (Easy). The Gloamgate Key opens it too.",
+              "short": "Behind a locked door (Easy)",
+              "items": [
+                {
+                  "name": "Gloamgate Key",
+                  "address": "gloamgate-key"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "of": "door",
+              "where": "Behind a locked door (Easy)",
+              "opens": "You need the Gloamgate Key or a lockpick (Easy).",
+              "isOpenable": true,
+              "level": "Easy",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
           "recipe": null,
           "page": null
         }
