@@ -55,6 +55,8 @@ export function withDemoRules({ snapshot, rows }: LoadedSnapshot): LoadedSnapsho
       ...loaded.rules,
       // Its live site stays as it is until the full game takes its place.
       onlyProven: true,
+      // Its build 22145060 draws no seed for whoever it spawns.
+      rollsAnew: false,
       skillAt: null,
       checkThreshold: (check) => threshold(check, levelCap),
       checkExperience: (check) => experience(check, levelCap),
