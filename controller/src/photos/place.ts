@@ -68,7 +68,7 @@ export interface Chosen {
   cut?: Cut;
 }
 type Cut = readonly [left: number, top: number, width: number, height: number];
-/** Where a chosen picture can stand. `entrance` shows the way into a place from outside. */
+/** Where a chosen picture can stand. `entrance` shows an interior or a place under a dome from outside. */
 const CHOSEN =
   /^(?:(?:people|creatures|places|items|quests|factions)\/[a-z0-9-]+\/scene|people\/[a-z0-9-]+\/spot|places\/[a-z0-9-]+\/entrance)$/;
 

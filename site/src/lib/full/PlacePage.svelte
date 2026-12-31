@@ -127,7 +127,7 @@
       sizes="(max-width: 62rem) 100vw, 36rem"
       width={data.entrance.width}
       height={data.entrance.height}
-      alt="The entrance of {data.name} from outside"
+      alt="{data.type === 'Interior' ? `The entrance of ${data.name}` : data.name} from outside"
       loading="lazy"
     />
   {/if}
