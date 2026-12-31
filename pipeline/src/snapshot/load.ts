@@ -6,7 +6,7 @@ import schema from "../../../contract/generated/snapshot.schema.json";
 import { gapIssues, isGap, refuseGaps } from "../../../contract/gaps.ts";
 import type { Kind, Ref, Snapshot, Switch } from "../../../contract/generated/snapshot.ts";
 import { type GameRules, rulesOf } from "../rules/game.ts";
-import { isOlder, refuseAwaited, withoutAwaited } from "./awaited.ts";
+import { isOlder, withKnown, withoutAwaited } from "./awaited.ts";
 
 export type Member = keyof Snapshot;
 
@@ -140,7 +140,7 @@ export async function loadSnapshot(folder: string): Promise<LoadedSnapshot> {
 
   // Every member passed its schema.
   const indexed = indexSnapshot(Object.fromEntries(members) as unknown as Snapshot);
-  const loaded = older ? { ...indexed, snapshot: refuseAwaited(indexed.snapshot) } : indexed;
+  const loaded = older ? { ...indexed, snapshot: withKnown(indexed.snapshot) } : indexed;
   const missingImages = await Promise.all(
     loaded.snapshot.images.map(async (image) => {
       const file = await stat(join(folder, image.path)).catch(() => null);

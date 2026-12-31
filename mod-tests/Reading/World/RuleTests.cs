@@ -53,21 +53,10 @@ public sealed class RuleTests
     }
 
     [Theory]
-    [InlineData(true, true, true, false)]
-    [InlineData(false, false, false, true)]
-    public void An_exception_in_an_owned_area_works_as_the_game_reads_it(
-        bool noOwnership, bool noKey, bool givesOwners, bool givesKeys)
-    {
-        var exception = new OwnedStaticsVolume.IgnoredStaticObject
-        {
-            doNotApplyOwnership = noOwnership,
-            doNotApplyKey = noKey,
-        };
-
-        Assert.Equal(givesOwners, OwnedAreas.GivesOwners(exception));
-        Assert.Equal(givesKeys, OwnedAreas.GivesKeys(exception));
-        Assert.True(OwnedAreas.GivesOwners(null) && OwnedAreas.GivesKeys(null));
-    }
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public void An_exception_in_an_owned_area_gets_the_keys_unless_it_is_marked(bool noKey, bool givesKeys) =>
+        Assert.Equal(givesKeys, OwnedAreas.GivesKeys(new OwnedStaticsVolume.IgnoredStaticObject { doNotApplyKey = noKey }));
 
     private static Door NamedDoor(string custom)
     {

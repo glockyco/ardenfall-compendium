@@ -25,6 +25,7 @@ public sealed class DoorReader : ISceneReader
                 ? Portals.Ref(run, door.recordReference, owner, "Door.recordReference")
                 : null,
             Owners = areas.Owners(run, door, door.owner, owner, "Door.owner"),
+            IsOwned = areas.IsOwned(door, door.owner),
         });
     }
 

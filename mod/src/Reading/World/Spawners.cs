@@ -33,6 +33,7 @@ public sealed class RandomSpawnerReader : ISceneReader
                         : null,
                     Additions = null,
                     Carries = null,
+                    DrawsItems = GameCode.DrawsSeed(typeof(NPCRandomSpawner)),
                     Routines = null,
                 };
             });
@@ -81,6 +82,8 @@ public sealed class LocalSpawnerReader : ISceneReader
                         run, spawner.characterDataAsset, spawner.instanceData,
                         changes.itemLists.Select(list => new CountedItemListAsset { list = list, count = 1 }),
                         changes.additionalItems, changes.level.GetValue(spawner.transform.position, cell.Map), owner),
+                    // `LocalNPCSpawner.instanceData` holds the seed that its author saved.
+                    DrawsItems = false,
                     Routines = RoutineReader.Read(
                         run, spawner.characterDataAsset, Packages(changes),
                         new Whereabouts(cell.Map, spawner.transform.position, Home: null), changes.idleRadius, owner),
@@ -133,9 +136,12 @@ public sealed class RuntimeSpawnerReader : ISceneReader
                     JoinsFactions = Array.Empty<Ref>(),
                     Dialogues = Array.Empty<Ref>(),
                 },
-                Carries = Carried.At(
-                    run, spawner.characterData, new CharacterInstanceData(), spawner.itemLists, spawner.additionalItems,
-                    spawner.level.GetValue(spawner.transform.position, cell.Map), owner),
+                Carries = GameCode.DrawsSeed(typeof(RuntimeNPCSpawner))
+                    ? null
+                    : Carried.At(
+                        run, spawner.characterData, new CharacterInstanceData(), spawner.itemLists,
+                        spawner.additionalItems, spawner.level.GetValue(spawner.transform.position, cell.Map), owner),
+                DrawsItems = GameCode.DrawsSeed(typeof(RuntimeNPCSpawner)),
                 Routines = null,
             });
 }
@@ -160,6 +166,7 @@ public sealed class EggReader : ISceneReader
             RespawnTime = null,
             Additions = null,
             Carries = null,
+            DrawsItems = GameCode.DrawsSeed(typeof(WazumoEgg)),
             Routines = null,
         });
 }

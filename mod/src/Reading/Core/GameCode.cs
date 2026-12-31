@@ -9,8 +9,9 @@ using UnityEngine;
 namespace ArdenfallCompendium.Reading;
 
 /// <summary>
-/// What the code of a component type touches. The checks for new types ask here, because a type that watches
-/// the player or switches objects has neither a common parent nor a common field.
+/// What the code of a type of the game touches. The checks for new types ask here, because a type that watches
+/// the player or switches objects has neither a common parent nor a common field. The readers of spawners ask
+/// here, because only the code says whether a character gets a new seed.
 /// </summary>
 public static class GameCode
 {
@@ -26,18 +27,34 @@ public static class GameCode
 
     private static readonly Dictionary<Type, bool> Watches = new();
     private static readonly Dictionary<Type, bool> Switches = new();
+    private static readonly Dictionary<Type, bool> Seeds = new();
 
     /// <summary>
     /// True for a type that has a trigger callback, is a volume, or asks for the player or the camera.
     /// </summary>
     public static bool WatchesPlayer(Type component) => Known(Watches, component, type =>
         typeof(VolumeVisual.IVolumeVisual).IsAssignableFrom(type)
-        || Methods(type).Any(method => Callbacks.Contains(method.Name) || Uses(method).Any(IsPlayer)));
+        || Methods(type).Any(method => Callbacks.Contains(method.Name) || Uses(method).Any(use => IsPlayer(use.Member))));
 
     /// <summary>True for a type that calls `GameObject.SetActive`.</summary>
     public static bool SwitchesObjects(Type component) => Known(Switches, component, type =>
-        Methods(type).SelectMany(Uses).Any(member =>
-            member.DeclaringType == typeof(GameObject) && member.Name == nameof(GameObject.SetActive)));
+        Methods(type).SelectMany(Uses).Any(use =>
+            use.Member.DeclaringType == typeof(GameObject) && use.Member.Name == nameof(GameObject.SetActive)));
+
+    /// <summary>
+    /// True for a type that draws a random seed for the characters that it creates. Without one the seed is 0, and
+    /// the items of a character are the same each time.
+    /// </summary>
+    public static bool DrawsSeed(Type creator) => Known(Seeds, creator, type => Methods(type).Any(method =>
+        Uses(method).Any(IsSeedStored) && Uses(method).Any(IsRandomNumber)));
+
+    private static bool IsSeedStored((OpCode Code, MemberInfo Member) use) =>
+        use.Code == OpCodes.Stfld
+        && use.Member.DeclaringType == typeof(CharacterInstanceData)
+        && use.Member.Name == nameof(CharacterInstanceData.characterSeed);
+
+    private static bool IsRandomNumber((OpCode Code, MemberInfo Member) use) =>
+        use.Member.DeclaringType == typeof(UnityEngine.Random);
 
     private static bool IsPlayer(MemberInfo member) =>
         (member.DeclaringType == typeof(PlayerCharacter) && member.Name == nameof(PlayerCharacter.instance))
@@ -61,8 +78,8 @@ public static class GameCode
 
     private static bool IsMadeByCompiler(Type type) => type.Name.StartsWith("<", StringComparison.Ordinal);
 
-    /// <summary>The methods and fields that the code of a method names.</summary>
-    private static IEnumerable<MemberInfo> Uses(MethodBase method)
+    /// <summary>The methods and fields that the code of a method names, each with what the code does there.</summary>
+    private static IEnumerable<(OpCode Code, MemberInfo Member)> Uses(MethodBase method)
     {
         var code = Found(method.GetMethodBody)?.GetILAsByteArray();
         if (code == null) yield break;
@@ -73,7 +90,7 @@ public static class GameCode
             at += wide ? 2 : 1;
             if (operation.OperandType is OperandType.InlineMethod or OperandType.InlineField or OperandType.InlineTok
                 && Resolve(method, BitConverter.ToInt32(code, at)) is { } member)
-                yield return member;
+                yield return (operation, member);
             at += operation.OperandType switch
             {
                 OperandType.InlineNone => 0,

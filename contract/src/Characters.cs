@@ -13,9 +13,9 @@ public sealed record Character
     /// <summary>
     /// What the character carries when the game creates it without a seed of its own. In the current game it is
     /// the same at every level. In the released Demo this is level 1, and `DemoValues.Loadouts` holds what
-    /// changes at higher levels. This holds for random spawners, eggs, summons, creatures that quests or other
-    /// creatures create, and encounters without `EncounterCharacter.DrawsItems`. People and spawners with
-    /// `Carries` have their own. Empty for a definition without a race, which the game cannot create.
+    /// changes at higher levels. This holds for summons, for creatures that other creatures create, and for
+    /// spawners and encounters without `DrawsItems`. People and spawners with `Carries` have their own. Empty for
+    /// a definition without a race, which the game cannot create.
     /// </summary>
     /// <remarks>
     /// `CharacterData.GenerateItemList` rolls the lists of the character with the seed 0 there, so each roll
