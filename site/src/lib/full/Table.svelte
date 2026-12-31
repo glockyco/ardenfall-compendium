@@ -431,7 +431,7 @@
   }
   @container (max-width: 20rem) {
     .short .number {
-      padding-left: 0.125rem;
+      padding-left: 0.1875rem;
       font: var(--font-label);
     }
     /* Six columns only fit with the lighter letters and some of the space beside the page. */
