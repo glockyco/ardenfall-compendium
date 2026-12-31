@@ -256,7 +256,6 @@ const condition: ShapeOf<Condition> = {
       of: code,
       where: ours,
       opens: ours,
-      isOpenable: value,
       level: term,
       isByHours: value,
       isCrime: value,

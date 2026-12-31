@@ -6,9 +6,6 @@ import { isKilling, isSteady } from "./sources.ts";
 import { atPlace, span } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
-/** The name that a new player has for a place, before they know its real one. */
-const known = new Map([["katsowa-coastal-cavern", "the first cave"]]);
-
 /** What the text of a condition names and has a page. */
 export const linksOf = (some: Condition["items"]) =>
   some.flatMap(({ name, address }) =>
@@ -27,7 +24,7 @@ function droppersOf({ name, address }: Link): Source[] {
   );
 }
 
-/** The creature that has everything the way asks for, such as `The Lantern Crab in the first cave drops 4 of each.` */
+/** The creature that has everything the way asks for, such as `The Lantern Crab at Old Pond drops 4 of each.` */
 function giverOf(needed: Condition["items"]): Piece[] {
   const [first, ...others] = needed.map(droppersOf);
   for (const source of first ?? []) {
@@ -38,13 +35,12 @@ function giverOf(needed: Condition["items"]): Piece[] {
       other.amount.from === amount.from &&
       other.amount.to === amount.to;
     if (!from || !page || !place || !others.every((some) => some.some(isSame))) continue;
-    const usual = known.get(place.address);
     const count = span(amount.from, amount.to);
     return [
       { text: " The " },
       { text: from, href: `/creatures/${page.address}` },
-      { text: usual ? " in " : " " },
-      { text: usual ?? atPlace(place.name), href: placePath(place) },
+      { text: " " },
+      { text: atPlace(place.name), href: placePath(place) },
       { text: ` drops ${count}${needed.length > 1 ? " of each" : ""}.` },
     ];
   }

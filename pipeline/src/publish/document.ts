@@ -294,8 +294,6 @@ export interface LockCondition extends Told {
   readonly where: string;
   /** The rest, such as `You need a lockpick (Hard).`. Null for doors on the way when `where` says it all. */
   readonly opens: string | null;
-  /** Whether anything opens it. */
-  readonly isOpenable: boolean;
   /** How hard it is to pick, such as `Hard`. Null when no lockpick opens it. */
   readonly level: string | null;
   /** Whether it is closed only at some hours. */

@@ -146,7 +146,6 @@
               "of": "door",
               "where": "Behind a locked door (Easy)",
               "opens": "You need the Gloamgate Key or a lockpick (Easy).",
-              "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
               "isCrime": false
