@@ -538,6 +538,7 @@ test("each answer about the lore leads to the words on the page of the person, a
   const { questions } = await single<LoreDocument>("lore");
   const answers = questions.flatMap(({ address, exchanges }) => exchanges.flat().flatMap(({ person, quote, answer }) => (person && answer !== null ? [{ own: `/lore/${address}`, person, quote }] : []))); // prettier-ignore
   for (const { own, person, quote } of some("answer about the lore", answers)) {
+    expect(page(own)).toContain(quote);
     const [, id] = new RegExp(`href="/people/${person.address}#([^"]+)"`).exec(built.get(own)!)!;
     const [, after] = built.get(`/people/${person.address}`)!.split(`id="${id}"`);
     const [row] = after!.split('id="ask-');
@@ -572,4 +573,34 @@ test("on the page of a skill, what a player gets for sure stands before what tak
     luck.filter((list) => new Set(list).size > 1),
   );
   for (const list of luck) expect(list).toEqual(list.toSorted((a, b) => Number(a) - Number(b)));
+});
+
+test("the page of a key names what surely lies behind its door, and promises nothing that has a chance", () => {
+  const behind = items.flatMap(({ address, versions }) =>
+    versions.flatMap(({ sources }) =>
+      sources.flatMap(
+        ({ chance, conditions }) =>
+        conditions.flatMap((one) => one.kind === "locked" && one.of === "door" ? one.items.map((key) => ({ address, key: key.address!, isSure: chance.kind === "certain" })) : []), // prettier-ignore
+      ),
+    ),
+  );
+  some(
+    "thing that surely lies behind a door",
+    behind.filter(({ isSure }) => isSure),
+  );
+  some(
+    "thing that can lie behind a door",
+    behind.filter(({ isSure }) => !isSure),
+  );
+  for (const { address, key, isSure } of behind)
+    expect(partOf(built.get(`/items/${key}`)!, "uses").includes(`href="/items/${address}"`), `${address} behind the door of ${key}`).toBe(isSure); // prettier-ignore
+});
+
+test("a creature's page names its weaknesses, and how close a player gets before it wakes", () => {
+  const weak = creatures.flatMap(({ address, forms }) => forms[0]!.resistances.flatMap(({ against, share }) => (share < 0 ? [{ address, against, share }] : []))); // prettier-ignore
+  for (const { address, against, share } of some("weakness", weak))
+    expect(page(`/creatures/${address}`)).toMatch(new RegExp(`\\|Weakness(?:es)?\\|[^|]*\\b${against} \\+${-100 * share}%`)); // prettier-ignore
+  const sleeping = creatures.flatMap(({ address, rest }) => (rest.does === "sleeps" && rest.wakes !== null ? [{ address, wakes: rest.wakes }] : [])); // prettier-ignore
+  for (const { address, wakes } of some("sleeping creature", sleeping))
+    expect(part(`/creatures/${address}`, "fight")).toMatch(new RegExp(`sleeps\\b[^.]*\\b${wakes} m\\b`)); // prettier-ignore
 });
