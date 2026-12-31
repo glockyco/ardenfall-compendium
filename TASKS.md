@@ -1,6 +1,6 @@
 # What is left until the release
 
-Ardenfall is released on 25 January 2027. By then, the site of the full game should be ready to replace the site of the Demo. This list has all the work until then, in the order in which it should be done. Six audits of 31 December are behind it (`spikes/audit/state-1231`). Finished tasks are in the history of this file.
+Ardenfall is released on 25 January 2027. By then, the site of the full game should be ready to replace the site of the Demo. This list has all the work until then, in the order in which it should be done. Six audits of 31 December are behind it (`spikes/audit/state-1231`). Finished tasks are in the Git history.
 
 When the studio publishes its next large update, section 10 comes first.
 
@@ -20,8 +20,8 @@ When the studio publishes its next large update, section 10 comes first.
 At the moment, `main` can publish the preview but not the real site.
 
 - [ ] Let `deploy` build and publish the full game. It refuses today, and its commands only know the Demo.
-- [ ] Decide where the published documents and pictures are stored. Without them, neither GitHub nor a second computer can build the site.
-- [ ] Decide what happens if the studio releases a build on 25 January that we haven't exported yet. The export and its checks took between 4 and 10 hours for version 0.8.3.22.
+- [ ] Store the published documents and pictures where GitHub and a second computer can get them, once the place is decided.
+- [ ] Prepare the release day: the site goes online with the last version that we have checked, and each page names it. The new version follows as soon as it is exported and compared.
 - [ ] Accept a new name of the game. Our tools only accept "Ardenfall Alpha".
 - [ ] Lead the 35 addresses that only the Demo has to the closest page. Our Steam guide links to one of them, `/demo-guide`.
 - [ ] Compare each page of the live Demo with the full game, so that nothing else gets lost in the switch.
@@ -63,7 +63,7 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 - [ ] Say how strong the creatures of each region and place are.
 - [ ] Write a page for the first hour of the game, based on what we saw while playing.
 - [ ] Answer questions about the Steam Deck and the whirlpools again, as the Demo's site does.
-- [ ] Decide what the site should say about the 213 things in the world that a player can use and that no page mentions. Begin with the 26 that open a text.
+- [ ] Decide what the site should say about the 213 things in the world that a player can use and that no page mentions. Begin with the 26 that open a text. First let the pipeline write `things.json` for the full game too, so that the build stops at a new thing that nobody has decided about.
 - [ ] Say on the pages of Chief Renhai, Zoa and others which deed in a quest leads to which answer, and that Tama starts "Where the Wind Blows".
 
 ## 7. Improve the weakest pages
@@ -81,7 +81,8 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 - [ ] Give "Casting spells" and "How spells work" names that tell them apart, and call "Magic items" the same everywhere.
 - [ ] Repair the small flaws that `StateLook.md` lists in its finding 12.
 - [ ] Keep titles larger than the headings below them on narrow phones, and lines of text short on wide screens. The branch is `steady-widths`.
-- [ ] Read a page with a screen reader, and try the hover cards in the browser of the Steam overlay. The steps are in [`tooltips`](../tooltips/tasks.md).
+- [ ] Try the hover cards in the browser of Steam's overlay on Windows, because a map once crashed it.
+- [ ] Let VoiceOver in Safari read a page with thirty links that have hover cards.
 
 ## 8. Take pictures and films
 
@@ -93,21 +94,21 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 
 ## 9. Build the gallery and the guessing game
 
-- [ ] Get an answer to the second draft (`spikes/public-site/gallery/concept.md`).
+- [ ] Give the game more character. The page after a guess is bland, with a half empty lower part. The rest of the draft is approved (`spikes/public-site/gallery/concept.md`).
 - [ ] Build the gallery. The tile "Language" in the menu then makes room for "Pictures".
 - [ ] Build the game in which you guess where a picture was taken.
 
 ## 10. Be ready for the next update of the game
 
 - [ ] Notice when Steam has a new version of the game.
-- [ ] Write a list of the values that an update changed, such as prices and damage. The page about an update needs it.
-- [ ] Compare the code of the rules that we use between two versions with a script. That was the longest step by hand.
+- [ ] Set up Diffodil. A trial with the last update took under a minute. It named each changed value of the items and the places in our code that depend on a changed rule.
+- [ ] Make the page about an update from the list of changed values that Diffodil writes.
 - [ ] Export the game again after the studio's large update, and play what changed.
 - [ ] Read the mini quests and the quests written as code, once the game uses them.
 
 ## 11. Remove the Demo from `main`
 
-The branch `demo` keeps the live site. Nothing here waits for the release, but no reader notices it either.
+The branch `demo` keeps the live site, so nothing on `main` has to work for the Demo. This starts now, beside the other sections, because every leftover makes other work slower.
 
 - [ ] Remove the Demo guide, all texts about the Demo and every `isDemo` from the site. Some pages of the full game still use the Demo's texts and icons.
 - [ ] Remove everything for the Demo from the pipeline and the controller, also `awaited.ts` and `compare-demo.sh`.

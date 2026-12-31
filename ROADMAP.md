@@ -2,7 +2,7 @@
 
 A player arrives with a question and leaves with the answer, the place on the map, and what it costs or changes.
 
-Unfinished parts stay out of the menu, and a change removes what it replaces. A larger piece of work gets a proposal and a task list in `openspec/changes/`.
+Unfinished parts stay out of the menu, and a change removes what it replaces.
 
 ## What gets a page
 
@@ -24,7 +24,7 @@ Facts are generated from the game. Quest steps, decisions and short guides are w
 
 Until the game is released, ardenfall.compendiums.org only covers the Demo, because the studio asked testers not to spoil the full game. That site lives on the branch `demo` and only gets corrections. `main` only covers the full game. When the full site is ready, we ask Josh Stein whether it may go public before the release.
 
-[The task list](openspec/changes/full-game-only/tasks.md) has everything that is left to do, in order. We play all quests before we add new kinds of pages, because a wrong step in a walkthrough harms players more than a missing page.
+[The task list](TASKS.md) has everything that is left to do, in order. We play all quests before we add new kinds of pages, because a wrong step in a walkthrough harms players more than a missing page.
 
 Before the developers see the site, it has to answer the questions of someone who has just started: how to heal, how to pick locks, what happens after a crime, how to see in the dark, how to level up and which keys to press. The answers have to come from the full game, because some rules of the Demo were different.
 

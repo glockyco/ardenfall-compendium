@@ -1,9 +1,0 @@
-schema: plan
-
-context: |
-  Ardenfall Compendium is a map, reference pages and written guides for players of the game Ardenfall, built from the game's own data.
-  Name the reader before the mechanism. A proposal says which question a player can answer once the work is done.
-  ROADMAP.md sets the order of the work and what gets a page. AGENTS.md covers setup, checks and approvals.
-  contract/ describes the exported data, mod/ reads it from the running game, controller/ drives an export, pipeline/ checks a snapshot, writes the documents of every page and turns map captures into tiles, and site/ holds the website.
-  Base a claim about the game on the running game or a recording of the same build.
-  The repository becomes public with the release of the game, with its history. It may hold facts from the beta, but the public site and public posts may not until the game is released.
