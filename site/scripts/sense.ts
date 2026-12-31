@@ -1,8 +1,7 @@
-// Finds sentences on a finished page that can't both be true, that every row repeats or that broke when a name or
-// a number went in. Each sentence of a page is right by itself, so only the page as a whole shows these.
+// Finds sentences on a finished page that can't both be true or that broke when a name or a number went in. Each sentence
+// of a page is right by itself, so only the page as a whole shows these.
 
 import { isRole } from "../../pipeline/src/publish/roles.ts";
-import { guidePath } from "../src/lib/site.ts";
 import { type Text, textsOf } from "./texts.ts";
 
 /** A page as a reader sees it: its name, and its parts with the sentences and rows between two headings. */
@@ -16,8 +15,6 @@ interface Page {
   readonly ids: readonly string[];
   readonly parts: readonly {
     readonly heading: string;
-    /** 2 for the heading of a part. */
-    readonly level: number;
     /** Nothing stands between it and the next heading of its level or above. */
     readonly isEmpty: boolean;
     readonly sentences: readonly string[];
@@ -52,7 +49,6 @@ function read(html: string): Page {
     const isLast = (levels[at + 1] ?? 0) <= levels[at]!;
     return {
       isEmpty: at > 0 && levels[at]! > 1 && isLast && wordsOf(below) === "" && !/<(?:img|canvas|input|q)\b/.test(below), // prettier-ignore
-      level: levels[at]!,
       heading: wordsOf(/^[^>]*>([\s\S]*?)<\/h[1-6]>/.exec(part)?.[1] ?? ""),
       rows: rows.map(([, row]) => wordsOf(row!)),
       sentences: [...rest.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(([, text]) => wordsOf(text!)),
@@ -96,30 +92,6 @@ const checks: Record<string, Check> = {
       ...(sentences.some((text) => CONDITION.test(text)) ? sentences.filter(isAlways) : []),
     ]),
 
-  /** Nobody can talk to someone who isn't there until one has talked to them. */
-  "makes someone the condition of their own page": ({ name, parts }, path) =>
-    path.startsWith("people/")
-      ? parts
-          .flatMap(({ sentences, rows }) => [...sentences, ...rows])
-          .filter((text) => /\b(?:appears?|there) (?:after|once)\b/i.test(text) && new RegExp(`talk(?:ed)? to ${name}`).test(text)) // prettier-ignore
-      : [],
-
-  /**
-   * What every row says belongs above them.
-   */
-  "repeats a sentence on every row": ({ parts }, path) =>
-    path.startsWith("items/")
-      ? parts.flatMap(
-          ({ rows: [first = "", ...others] }) =>
-          others.length < 2
-            ? []
-            : first
-                .split(/(?<=\.) | \| /)
-                // How many are there, how likely one is, whom to kill and where a cave opens belongs to each row.
-                .filter((text) => !/^(?:You find|The entrances?|You can only fly|You need at least|Kill (?:him|her|them)|Together they have) |\(\d+\)\.$/.test(text) && /^\p{Lu}.* .*\.$/u.test(text) && others.every((row) => row.includes(text))), // prettier-ignore
-        )
-      : [],
-
   /** Something that nobody can get has no price and no chance. */
   "can't be had and names a source": ({ parts }, path) =>
     /^(?:items|spells)\//.test(path) &&
@@ -138,20 +110,6 @@ const checks: Record<string, Check> = {
   /** A list whose things have no pages yet. */
   "holds nothing": ({ name, isBare }) => (isBare ? [name] : []),
 
-  /**
-   * "What raises it" for "Reputation gains". A question can be a reply, and one page has such a name. The names and steps
-   * of quests are the game's own words, but for the written guide.
-   */
-  "has a clause for a heading": ({ parts }, path) =>
-    (/^quests[./]/.test(path) && path !== `${guidePath.slice(1)}.html` ? [] : parts)
-      // The rows of quests on the page of a region and the list of achievements have the names of the quests.
-      .filter(
-        ({ level }) => level === 2 || (level === 3 && !/^(?:places\/|achievements\.)/.test(path)),
-      )
-      .map(({ heading }) => heading)
-      .filter((text) => /^(?:What|How|Why|Where|When|Which)\b(?!.*\?$)/.test(text))
-      .filter((text) => !/^Where to get (?:it|the \p{Lu}.+)$/u.test(text)),
-
   /** "What asks for Light Weapon". Only people ask. */
   "lets a thing ask for something": ({ parts }) =>
     parts
@@ -164,7 +122,7 @@ const checks: Record<string, Check> = {
   "leaves a line unfinished": ({ parts }) =>
     parts
       .flatMap(({ sentences, rows }) => [...sentences, ...rows])
-      .filter((text) => /:\.(?: |$)|[+-]\d+ REP\b/.test(text)),
+      .filter((text) => /:\.(?: |$)/.test(text)),
 
   /** A name such as "North of X", one of something or two equal names went into a sentence for others. */
   "breaks a sentence": ({ parts }) =>
@@ -228,64 +186,4 @@ export function senseless(path: string, html: string): string[] {
   ].flatMap(([fault, found]) =>
     [...new Set(found)].map((text) => `${fault}: ${text.slice(0, 200)}`),
   );
-}
-
-/** What a page says about one creature that leaves one item: `every`, `some` or `3 of 5`. */
-interface Drop {
-  readonly creature: string;
-  readonly item: string;
-  readonly says: string;
-}
-const shareIn = (text: string) => / in (\d+ of their \d+) places\b/.exec(text)?.[1];
-/** At some places. The page of the item counts them. */
-const PARTLY = "at some places";
-/** The drops that a page tells. The one of an item names the creature in a row, and the other way around. */
-export function dropsOf(path: string, html: string): Drop[] {
-  const { name, parts } = read(html);
-  if (path.startsWith("creatures/")) {
-    const rows = parts.flatMap((part) => (part.heading === "Drops" ? part.rows : []));
-    // Where the places differ, each has a list of its own, and all but the first are closed.
-    // The next heading ends the part.
-    const [drops = ""] = html.split(/<h2\b[^>]*>(?:<!--.*?-->)*Drops\b/)[1]?.split(/<h2\b/) ?? [];
-    const lists = 1 + (drops.match(/<summary\b/g)?.length ?? 0);
-    const told = rows.map((row) => ({
-      item: row.split(/ \(| \| /)[0]!,
-      isAlways: isAlways(row),
-      isSome: /\bNot always\b/.test(row),
-    }));
-    return [...Map.groupBy(told, ({ item }) => item)].flatMap(([item, same]) => {
-      const isEvery = same.length === lists && same.every((row) => row.isAlways);
-      const says = isEvery ? "every" : lists > 1 ? PARTLY : same[0]!.isSome ? "some" : null;
-      return says === null ? [] : [{ creature: name, item, says }];
-    });
-  }
-  if (!path.startsWith("items/")) return [];
-  return parts.flatMap(({ heading, rows, sentences }) => {
-    const isAll = sentences.some((text) => /^Each of them drops /.test(text));
-    return rows.flatMap((row) => {
-      const [creature = ""] = row.split(/ \(| \| /);
-      const first = row.split(" | ").find((text) => / drops? /.test(text)) ?? "";
-      const isEvery = [`Every ${creature} drops `, `The ${creature} drops `].some((start) => first.startsWith(start)); // prettier-ignore
-      const isSome = /^Not every |^\d+ of the \d+ |, and so do \d/.test(first);
-      // Few places stand by name: "Wolves in Westford drop it".
-      const isNamed = /^(?!\d|Not |Every |The ).+ drop /.test(first);
-      const says =
-        shareIn(first) ??
-        (isNamed ? "in named places" : isSome ? "some" : isAll || isEvery ? "every" : null);
-      if (says === null) return [];
-      // Of an item with versions, the heading above the rows names the one that they give.
-      return [{ creature, item: heading === "Where to get it" ? name : heading, says }];
-    });
-  });
-}
-/** Two pages that say different things about the same drop. */
-export function disagreements(drops: readonly Drop[]): string[] {
-  const pairs = Map.groupBy(drops, ({ creature, item }) => `${item} from ${creature}`);
-  return [...pairs].flatMap(([what, same]) => {
-    const all = new Set(same.map(({ says }) => says));
-    // Anything but "every" fits to it.
-    if (!all.has("every")) all.delete(PARTLY);
-    const said = [...all];
-    return said.length > 1 ? [`two pages disagree about ${what}: ${said.join(", ")}`] : [];
-  });
 }

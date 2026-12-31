@@ -102,6 +102,146 @@
           "conditions": [],
           "recipe": null,
           "page": null
+        },
+        {
+          "kind": "creature",
+          "from": "Snorfblatt",
+          "place": {
+            "name": "Quaggy End",
+            "region": "Invented Fens",
+            "entrances": [],
+            "address": "quaggy-end"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -320,
+              "y": 20,
+              "z": -1140
+            },
+            {
+              "map": "world",
+              "x": -300,
+              "y": 20,
+              "z": -1120
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3,
+              "to": 0.3
+            },
+            "any": 0.51
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Take it from their bodies.",
+              "short": "Dropped when killed",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false,
+              "isInPocketsUnworn": false,
+              "who": "a Snorfblatt",
+              "also": "You can also take it from their bodies."
+            }
+          ],
+          "recipe": null,
+          "page": {
+            "kind": "creature",
+            "name": "Snorfblatt",
+            "address": "snorfblatt"
+          }
+        },
+        {
+          "kind": "creature",
+          "from": "Snorfblatt",
+          "place": {
+            "name": "Zorbleton Cellar",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Zorbleton",
+                "spot": {
+                  "map": "world",
+                  "x": -200,
+                  "y": 20,
+                  "z": -1080
+                },
+                "address": "zorbleton"
+              }
+            ],
+            "address": "zorbleton-cellar"
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 4,
+              "y": 20,
+              "z": 6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3,
+              "to": 0.3
+            },
+            "any": 0.3
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "take",
+              "text": "Take it from their bodies.",
+              "short": "Dropped when killed",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isWorn": false,
+              "isInPocketsUnworn": false,
+              "who": "a Snorfblatt",
+              "also": "You can also take it from their bodies."
+            },
+            {
+              "kind": "later",
+              "text": "Appears after a choice in the quest \"Between a rock and a hard place\".",
+              "short": "Quest: Between a rock and a hard place",
+              "items": [],
+              "factions": [],
+              "quests": ["Between a rock and a hard place"],
+              "people": ["Merla Thistlewick"],
+              "moment": {
+                "relation": "until",
+                "clause": "a choice in the quest \"Between a rock and a hard place\"",
+                "secret": "you choose \"Throw the bell back\" when talking to Merla Thistlewick"
+              },
+              "during": null
+            }
+          ],
+          "recipe": null,
+          "page": {
+            "kind": "creature",
+            "name": "Snorfblatt",
+            "address": "snorfblatt"
+          }
         }
       ],
       "dealers": []

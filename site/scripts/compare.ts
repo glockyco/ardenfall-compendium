@@ -5,7 +5,11 @@
 //   bun run --cwd site compare <documents> [build]
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { ItemDocument, QuestDocument } from "../../pipeline/src/publish/document.ts";
+import type {
+  CreatureDocument,
+  ItemDocument,
+  QuestDocument,
+} from "../../pipeline/src/publish/document.ts";
 import type { CastData } from "../src/lib/full/castlist.ts";
 import type { Thing } from "../../pipeline/src/publish/things.ts";
 import { type Inside, type MarkRow, slug } from "../src/lib/full/marks.ts";
@@ -13,9 +17,9 @@ import type { SearchIndex } from "../src/lib/full/search.ts";
 import { guideUrl, reportUrl } from "../src/lib/site.ts";
 import { isWithout, tipAt, tipIn, type Tips } from "../src/lib/full/tips.ts";
 import { mixedDesigns } from "./designs.ts";
-import { pairs } from "./pairs.ts";
+import { drops, pairs } from "./pairs.ts";
 import { releaseOf } from "./release.ts";
-import { disagreements, dropsOf, senseless } from "./sense.ts";
+import { senseless } from "./sense.ts";
 import { untold } from "./things.ts";
 
 const site = join(import.meta.dirname, "..");
@@ -39,6 +43,12 @@ async function pagesFor(documents: string): Promise<string[]> {
     }),
   );
   return pages.flat();
+}
+
+/** Every document of a kind. */
+async function all<T>(documents: string, kind: string): Promise<T[]> {
+  const files = await readdir(join(documents, kind));
+  return Promise.all(files.map(async (file) => JSON.parse(await readFile(join(documents, kind, file), "utf8")) as T)); // prettier-ignore
 }
 
 /** What a page brings along in the script that starts it. */
@@ -180,17 +190,15 @@ export async function compare(build: string, documents: string): Promise<string[
     for (const [path, html] of pages)
       for (const url of [reportUrl, guideUrl])
         if (html.includes(url.replaceAll("&", "&amp;"))) found.push(`${path} leads to ${url}, which is public`); // prettier-ignore
-  found.push(...disagreements([...pages].flatMap(([path, html]) => dropsOf(path, html))));
+  found.push(...drops(await all<ItemDocument>(documents, "items"), await all<CreatureDocument>(documents, "creatures"))); // prettier-ignore
   found.push(...mixedDesigns(pages));
   found.push(...(await oneWay(files, async (path) => pages.get(path)!, documents)));
+  const [creatures] = (data.get("creatures.html") as Partial<CastData>[]).filter((node) => node?.shelves); // prettier-ignore
+  found.push(...pairs(pages, creatures as CastData));
   // The full game gets this list with its next export.
   if (releaseOf(documents).game === "demo") {
     const things = JSON.parse(await readFile(join(documents, "things.json"), "utf8")) as Thing[];
     found.push(...untold(things, world, insides, pages));
-  } else {
-    // The Demo has other lists, and its page about the rules has words of its own.
-    const [creatures] = (data.get("creatures.html") as Partial<CastData>[]).filter((node) => node?.shelves); // prettier-ignore
-    found.push(...pairs(pages, creatures as CastData));
   }
   return [...new Set(found)];
 }
