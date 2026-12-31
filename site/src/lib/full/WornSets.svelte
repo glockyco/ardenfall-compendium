@@ -27,7 +27,7 @@
 <style>
   ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
     gap: var(--space-5) var(--space-6);
     margin-top: var(--space-4);
   }
@@ -38,16 +38,26 @@
   }
   .pieces {
     display: flex;
-    gap: var(--space-3);
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-2);
   }
   .piece {
     display: grid;
     justify-items: center;
     align-content: start;
     gap: var(--space-1);
-    width: 6.5rem;
+    width: 6rem;
     font: var(--font-small);
     text-align: center;
+  }
+  /* Three stand beside each other on the narrowest phone too. */
+  @media (max-width: 22.5rem) {
+    .pieces {
+      gap: var(--space-1);
+    }
+    .piece {
+      width: 5.5rem;
+    }
   }
   h3 {
     margin-bottom: var(--space-1);
