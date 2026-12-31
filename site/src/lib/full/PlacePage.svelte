@@ -111,26 +111,30 @@
   />
 {/snippet}
 
-{#snippet above()}
+{#snippet opening()}
   <Opening pieces={data.isListed ? [] : data.opening} unconfirmed={data.unconfirmed}>
     {#each data.closed as pieces (pieces)}<p><Pieces {pieces} /></p>{/each}
     {#if data.faction}
       <p><a href={data.faction.href}>Your reputation in {data.faction.name}</a></p>
     {/if}
   </Opening>
-  <LoreNotes notes={data.lore} />
+{/snippet}
+{#snippet above()}
   {#if data.entrance}
-    <img
-      class="entrance"
-      src={data.entrance.src}
-      srcset={data.entrance.srcset}
-      sizes="(max-width: 62rem) 100vw, 36rem"
-      width={data.entrance.width}
-      height={data.entrance.height}
-      alt="The entrance of {data.name} from outside"
-      loading="lazy"
-    />
-  {/if}
+    <div class="outside">
+      {@render opening()}
+      <img
+        src={data.entrance.src}
+        srcset={data.entrance.srcset}
+        sizes="(max-width: 62rem) 100vw, 30rem"
+        width={data.entrance.width}
+        height={data.entrance.height}
+        alt="{data.type === 'Interior' ? `The entrance of ${data.name}` : data.name} from outside"
+        loading="lazy"
+      />
+    </div>
+  {:else}{@render opening()}{/if}
+  <LoreNotes notes={data.lore} />
 {/snippet}
 {#snippet below()}
   {@render lists(data.below)}
@@ -179,11 +183,33 @@
   .title {
     padding: var(--space-4) var(--sides) 0;
   }
-  .entrance {
+  .outside > :global(.opening) {
+    margin-top: 0;
+  }
+  .outside img {
     display: block;
-    width: min(100%, 36rem);
+    width: 100%;
     height: auto;
-    margin-top: var(--space-3);
     clip-path: var(--chipped);
+  }
+  @media (max-width: 62rem) {
+    .outside > :global(.opening) {
+      margin-bottom: var(--space-3);
+    }
+  }
+  /* The picture stands beside the sentences in the narrow column of the page, or half of the page would stay empty. */
+  @media (min-width: 62.01rem) {
+    .outside {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--space-5);
+      align-items: start;
+    }
+    .outside > :global(.opening) {
+      grid-column: 1 / span 7;
+    }
+    .outside img {
+      grid-column: 8 / span 5;
+    }
   }
 </style>

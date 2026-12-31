@@ -753,16 +753,17 @@
     "run": "run-20261227-000213"
   },
   "places/caravan-merchant/scene": {
-    "shot": "place-caravan-merchant",
-    "run": "run-20261224-places"
+    "shot": "place-caravan-merchant-22",
+    "run": "run-20261231-places",
+    "cut": [200, 585, 2800, 1575]
   },
   "places/chasm/scene": {
     "shot": "inside-chasm-6",
     "run": "run-20261224-places"
   },
   "places/falanas-maro-settlement/scene": {
-    "shot": "place-falanas-maro-settlement",
-    "run": "run-20261224-places"
+    "shot": "place-falanas-maro-22",
+    "run": "run-20261231-places"
   },
   "places/golden-flower-docks/scene": {
     "shot": "place-golden-flower-docks",
@@ -777,8 +778,9 @@
     "run": "run-20261224-places"
   },
   "places/haneyura-temple-of-the-flower/scene": {
-    "shot": "place-haneyura-temple-of-the-flower",
-    "run": "run-20261224-places"
+    "shot": "place-haneyura-b-22",
+    "run": "run-20261231-finals",
+    "cut": [0, 0, 3840, 1862]
   },
   "places/ishgana/scene": {
     "shot": "header-ishgana-1",
@@ -801,8 +803,8 @@
     "run": "run-20261224-places"
   },
   "places/korsa-niru-temple-ruins/scene": {
-    "shot": "place-korsa-niru-temple-ruins",
-    "run": "run-20261224-places"
+    "shot": "place-korsa-22",
+    "run": "run-20261231-finals"
   },
   "places/lost-vein/scene": {
     "shot": "place-lost-vein",
@@ -845,9 +847,18 @@
     "shot": "place-sazziad-lighthouse",
     "run": "run-20261224-places"
   },
+  "places/sharabyu-ruins/entrance": {
+    "shot": "place-sharabyu-far-22",
+    "run": "run-20261231-finals"
+  },
   "places/sharabyu-ruins/scene": {
     "shot": "place-sharabyu-ruins",
-    "run": "run-20261224-places"
+    "run": "run-20261224-places",
+    "cut": [480, 270, 3360, 1890]
+  },
+  "places/shattered-sanctum/entrance": {
+    "shot": "place-sanctum-22",
+    "run": "run-20261231-finals"
   },
   "places/shattered-sanctum/scene": {
     "shot": "retake-shattered-sanctum-4",
@@ -870,8 +881,8 @@
     "run": "run-20261224-places"
   },
   "places/small-cavern-in-arawasi-crags/scene": {
-    "shot": "place-small-cavern-in-arawasi-crags",
-    "run": "run-20261224-places"
+    "shot": "place-cavern-22",
+    "run": "run-20261231-finals"
   },
   "places/small-cavern-in-plains-of-gan/scene": {
     "shot": "header-small-cavern-gan-2",
@@ -942,12 +953,12 @@
     "run": "run-20261224-places"
   },
   "places/yakuvaru/scene": {
-    "shot": "region-yakuvaru-2",
-    "run": "run-20261225-212433"
+    "shot": "place-yakuvaru-22",
+    "run": "run-20261231-finals"
   },
   "places/yanaki-graveyard/scene": {
-    "shot": "retake-yanaki-graveyard-2",
-    "run": "run-20261225-212433"
+    "shot": "place-graveyard-a-22",
+    "run": "run-20261231-finals"
   },
   "quests/a-bone-to-pick/scene": {
     "shot": "person-tsubaki-clerk-aratsa",

@@ -46,3 +46,8 @@ Yugen the Silk, a merchant in Akaga, wants a cloth that only the Nasuke family w
 - **Shojiro won't deal with you:** he doesn't do business with a Nayyar Elf (Sand Elf). <!-- talk 5424 #1: not race player Sand Elf one of -->
 - **Yugen has no use for you at the start:** come back once your reputation with Akaga is Accepted or better. <!-- talk 2857 #53: (questState The Caravan's New Clothes is unstarted and a reputation of Accepted or better -->
 - **Kioko is dead:** you can't start or complete the quest anymore. <!-- quest: needs Kioko Nasuke BeforeQuest, DuringQuest, AfterQuest -->
+
+## Roles
+
+- **people/yugen-the-silk:** After the quest, he leaves Akaga for good once you have killed the Beast Breakers north of the town and gone away from Akaga. You can't buy from him anymore then. <!-- rule #76: questVariable Unmarked Interactions of Akaga CragBandits_Dead is True --> <!-- rule #79: despawn Yugen the Silk --> <!-- D: rules #74 and #75, 142 m around Akaga and 88 m around the caravan -->
+- **people/toyoshi-seiesnsui:** He drives Yugen's caravan. After the quest, both of them leave Akaga for good once you have killed the Beast Breakers north of the town and gone away from Akaga. <!-- talk 7b17c367 #1: I drive the caravan for Yugen. --> <!-- rule #76: questVariable Unmarked Interactions of Akaga CragBandits_Dead is True --> <!-- rule #80: despawn Toyoshi Seiesnsui --> <!-- D: rules #74 and #75, 142 m around Akaga and 88 m around the caravan -->
