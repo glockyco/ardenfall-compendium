@@ -94,7 +94,7 @@
   }
   .quote p {
     margin: 0;
-    font: var(--font-group);
+    font: var(--font-part);
   }
   .quote .by {
     margin-top: var(--space-2);
