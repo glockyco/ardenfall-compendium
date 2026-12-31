@@ -23,7 +23,7 @@ import { dealersIn } from "./trade.ts";
 import { liveStories, stepsOf, type Story } from "./stories.ts";
 import { capitalized, listed, shownText, slug } from "./text.ts";
 import { lockIdsOf, type UseContext, usesOf } from "./uses.ts";
-import { World } from "./world.ts";
+import { World, isUnproven } from "./world.ts";
 
 export interface PublishedItems {
   readonly evidence: Evidence;
@@ -99,7 +99,10 @@ export function publishItems(
 
   const left = new Map<string, string[]>();
   const items = snapshot.items.filter((item) => {
-    const reason = leftOut(rows, item, roles);
+    const reach = evidence.item(item.id);
+    // The Demo groups only what it may have, so that its addresses stay as they are.
+    const isCut = onlyProven && reach.kind === "unavailable" && !isUnproven(reach);
+    const reason = leftOut(rows, item, roles) ?? (isCut ? `cut off. ${reach.cut.reason}` : null);
     if (reason !== null) left.set(reason, [...(left.get(reason) ?? []), item.assetName]);
     return reason === null;
   });
@@ -300,8 +303,7 @@ function obtainablePart(
     ? null
     : {
         ...page,
-        // The addresses of the Demo stay as they are.
-        name: onlyProven ? first.name : (page.stem ?? page.name),
+        name: page.stem ?? (onlyProven ? first.name : page.name),
         versions,
         isObtainable: true,
       };
