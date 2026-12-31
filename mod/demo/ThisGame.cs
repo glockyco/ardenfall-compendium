@@ -132,6 +132,9 @@ internal static partial class ThisGame
     /// <summary>The Demo draws every picture with the same exposure.</summary>
     public static void AdaptAtOnce(UnityEngine.Rendering.VolumeProfile profile) { }
 
+    /// <summary>In the Demo a thing without a named owner is free to take.</summary>
+    public static bool HasNamelessOwner(OwnedObject owned) => false;
+
     /// <summary>The Demo has no clouds between a high camera and the ground.</summary>
     public static void HideClouds() { }
 }

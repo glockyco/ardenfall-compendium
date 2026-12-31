@@ -68,6 +68,7 @@ public static class GameWorld
     {
         var owners = new List<Ref>();
         if (owned == null) return owners;
+        run.LeftOut(ThisGame.HasNamelessOwner(owned), owner, member + ".isOwnedGeneric");
         owners.AddRange(run.Refs(owned.factionOwners, owner, member + ".factionOwners"));
         if (owned.characterOwners == null) return owners;
         foreach (var reference in owned.characterOwners)
