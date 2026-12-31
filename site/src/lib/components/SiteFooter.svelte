@@ -1,14 +1,15 @@
 <script lang="ts">
-  import { isDemo } from "#lib/build.ts";
+  import { isDemo, isIndexed } from "#lib/build.ts";
   import { compendiumMark } from "#lib/pictures.ts";
   import Mark from "./Mark.svelte";
-  import { aboutPath, compendiums, demoUrl, discordUrl, gameUrl, guideUrl, reportUrl, siteName, supportUrl } from "#lib/site.ts"; // prettier-ignore
+  import { aboutPath, compendiums, contactUrl, demoUrl, discordUrl, gameUrl, guideUrl, reportUrl, siteName, supportUrl } from "#lib/site.ts"; // prettier-ignore
 
   const links = [
     { name: "About", href: aboutPath },
-    { name: "Report a mistake", href: reportUrl },
+    { name: "Report a mistake", href: isIndexed ? reportUrl : contactUrl },
     { name: "Ko-fi", href: supportUrl },
-    { name: "Steam guide", href: guideUrl },
+    // It is public, like the list for mistakes, so the preview doesn't lead there.
+    ...(isIndexed ? [{ name: "Steam guide", href: guideUrl }] : []),
     isDemo
       ? { name: "Demo on Steam", href: demoUrl }
       : { name: "Ardenfall on Steam", href: gameUrl },

@@ -23,7 +23,7 @@ node_modules
 # SvelteKit
 .svelte-kit/
 site/build/
-site/.wrangler/
+.wrangler/
 site/test-results/
 
 # Releases built before the rebuild
