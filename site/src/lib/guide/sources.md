@@ -1,6 +1,6 @@
 # Sources of the guide
 
-Facts in [content.ts](content.ts), [mechanics.ts](mechanics.ts) and [the text about the quest](../../../../pipeline/guides/between-a-rock-and-a-hard-place.md), and where they come from. "Played" means that a scripted character did it in the running Demo 0.0.10.91, and "read" that a probe asked the running game for a value. The outputs are quoted in `spikes/demo-scout/evidence.md`, which Git ignores. For the fights and falls it was level 1 with 150 health and could die. Coordinates are x, height and z.
+Facts in [content.ts](content.ts), [mechanics.ts](mechanics.ts) and the text about the quest, and where they come from. "Played" means that a scripted character did it in the running Demo 0.0.10.91, and "read" that a probe asked the running game for a value. The outputs are quoted in `spikes/demo-scout/evidence.md`, which Git ignores. For the fights and falls it was level 1 with 150 health and could die. Coordinates are x, height and z.
 
 The database is `data.sqlite` of the last Demo release, `pipeline/artifacts/releases/0.0.10.91-20260911-1742153217290`. Git ignores it. The Steam topics are under `https://steamcommunity.com/app/1154960/discussions/0/`.
 
@@ -114,7 +114,7 @@ The guide's pictures are our own captures of the running Demo. `spikes/demo-scou
 
 ## Game Mechanics
 
-[mechanics.ts](mechanics.ts) holds the text, and [effects.ts](effects.ts) that of the status effects. The numbers come from `basics.json`, from the documents of single things and, for the reader's character, from `character.json`, through [mechanics.server.ts](../full/mechanics.server.ts). `basics.json` is written by [basics.ts](../../../../pipeline/src/demo/basics.ts), which names the method of the game behind each formula. "Code" means that a sentence rests on the decompiled Demo and nobody has played it.
+[mechanics.ts](mechanics.ts) holds the text, and [effects.ts](effects.ts) that of the status effects. The numbers come from `basics.json`, from the documents of single things and, for the reader's character, from `character.json`, through [mechanics.server.ts](../full/mechanics.server.ts). `basics.json` is written by `pipeline/src/demo/basics.ts` of the branch `demo`, which names the method of the game behind each formula. "Code" means that a sentence rests on the decompiled Demo and nobody has played it.
 
 | Fact                                                                                  | Source                                                                                                                                                                                                                                                                                                                                                                                  |
 | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

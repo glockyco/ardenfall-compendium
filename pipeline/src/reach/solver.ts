@@ -70,9 +70,6 @@ export class Solver {
   /** Null while facts are still being added. */
   #openings: Set<string> | null = null;
 
-  /** `sure` is the reading in which something is reachable. */
-  constructor(private readonly sure: Reading) {}
-
   /** Several rules for one fact are ways that are each enough. */
   rule(head: string, need: Need): void {
     const rule = { head, need };
@@ -129,7 +126,7 @@ export class Solver {
 
   /** The class of anything that can be said with facts, once all readings are done. */
   reach(need: Need): Reach {
-    if (this.holds(need, this.sure))
+    if (this.holds(need, "open"))
       return reachable("A chain of facts leads to it from a new character.");
     if (this.holds(need, "possible"))
       return unavailable(this.#gapIn(need, Infinity) ?? NO_GAP, null);
@@ -202,7 +199,7 @@ export class Solver {
       case "cut":
         return null;
       case "all": {
-        const part = need.of.find((one) => !this.holds(one, this.sure));
+        const part = need.of.find((one) => !this.holds(one, "open"));
         return part === undefined ? null : this.#gapIn(part, before);
       }
       case "any": {
@@ -217,7 +214,7 @@ export class Solver {
         if (known === undefined || known.order >= before) return null;
         const told = this.#gaps.get(need.key);
         if (told !== undefined) return told;
-        const gap = isIn(known.reading, this.sure)
+        const gap = isIn(known.reading, "open")
           ? null
           : known.by === null
             ? (this.#given.get(need.key)?.gap() ?? null)

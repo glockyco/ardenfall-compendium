@@ -1,16 +1,15 @@
 import { parseArgs } from "node:util";
 import { passes, report } from "./check.ts";
-import { openExport } from "./open.ts";
 import { playsOf } from "./reach/plays.ts";
 import { judge } from "./snapshot/findings.ts";
-import { SnapshotError } from "./snapshot/load.ts";
+import { loadSnapshot, SnapshotError } from "./snapshot/load.ts";
 import { readDecisions } from "./update/decisions.ts";
 import { compareExports } from "./update/compare.ts";
 
 const USAGE = `usage: bun run pipeline/src/update.ts <snapshot folder> --previous <folder> --plays <folder> --decisions <file>
 
   --previous   the last accepted snapshot
-  --plays      the play records of this game
+  --plays      the play records
   --decisions  what was decided about this update, in the format of accepted.json`;
 
 async function main(): Promise<number> {
@@ -35,9 +34,9 @@ async function main(): Promise<number> {
     return 2;
   }
   const decided = await readDecisions(decisions);
-  const { loaded } = await openExport(folder);
+  const loaded = await loadSnapshot(folder);
   const findings = compareExports(
-    (await openExport(previous)).loaded,
+    await loadSnapshot(previous),
     loaded,
     await playsOf(loaded.snapshot.build.productName, plays),
   );

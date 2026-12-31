@@ -53,10 +53,10 @@ test("a merchant pays a share of the value, and less of it for what they don't d
   expect(shares).toEqual([0.1875, 0.09375]);
 });
 
-test("what one gets is what the merchants of the Demo paid when it was played", () => {
-  const demo = { add: 0.8, perSkill: 0.005, perAttribute: 0.03, share: 0.4, pays: 0.3, paysOther: 0.5 }; // prettier-ignore
+test("what one gets is a share of the value in whole coins", () => {
+  const rule = { add: 0.8, perSkill: 0.005, perAttribute: 0.03, share: 0.4, pays: 0.3, paysOther: 0.5 }; // prettier-ignore
   const paid = (isOwn: boolean, ...values: number[]) =>
-    values.map((value) => sellingPrice(demo, { speech: 3, charisma: 5 }, value, isOwn));
+    values.map((value) => sellingPrice(rule, { speech: 3, charisma: 5 }, value, isOwn));
   expect(paid(true, 500, 200, 100, 50, 30)).toEqual([144, 58, 29, 14, 9]);
   expect(paid(false, 500, 200, 100, 50, 30)).toEqual([72, 29, 14, 7, 4]);
 });

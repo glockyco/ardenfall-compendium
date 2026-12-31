@@ -5,14 +5,18 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { capturedPictures, MAP_RECORD, type MapCapture } from "../../src/map/capture.ts";
-import { PUBLIC_BUILDS } from "../../src/snapshot/identity.ts";
 
 const roots: string[] = [];
 afterEach(async () => {
   for (const root of roots.splice(0)) await rm(root, { recursive: true, force: true });
 });
 
-const BUILD = { ...PUBLIC_BUILDS[0]!, compiledAgainstSha256: "same" };
+const BUILD = {
+  productName: "Ardenfall",
+  gameVersion: "1.0",
+  gameAssemblySha256: "same",
+  compiledAgainstSha256: "same",
+};
 /** Shows the metres from -10 to 10 on both axes. */
 const SHAPE = {
   west: -10,

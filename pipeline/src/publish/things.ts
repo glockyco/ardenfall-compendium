@@ -7,7 +7,6 @@ import type { Spot } from "./document.ts";
 import type { PublishedItems } from "./items.ts";
 import type { PublishedPlaces } from "./places.ts";
 import { shownText } from "./text.ts";
-import { isUnproven } from "./world.ts";
 
 /**
  * Something in the world that a player can take, open, use or walk into, and what the documents say of it. People and
@@ -35,6 +34,9 @@ const ZONES: Readonly<Record<string, string>> = {
   WaterVolume: "Water, which the map draws.",
   SavePoint: "It only saves the game.",
 };
+
+/** Whether nobody has proven a way, while nothing named closes one. */
+const isUnproven = (reach: Reach) => reach.kind === "unavailable" && reach.cut.by === null;
 
 type Verdict = Pick<Thing, "is" | "why">;
 const SHOWN: Verdict = { is: "shown", why: null };

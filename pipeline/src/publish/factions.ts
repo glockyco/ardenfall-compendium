@@ -1,6 +1,6 @@
 import type { Action, Check, Faction, Graph, Reply } from "../../../contract/generated/snapshot.ts";
 import { paidBy } from "../rules/quest-rewards.ts";
-import { type Standings, tradeFactor } from "../rules/standings.ts";
+import { NEUTRAL, STANDINGS, tradeFactor } from "../rules/standings.ts";
 import type {
   CastLink,
   ChangedStanding,
@@ -46,12 +46,11 @@ export function publishFactions(
 
 /** What happens at a step, before it is known at which one. */
 type What = Omit<StandingEffect, "step" | "isPersonal">;
-/** The steps at which something happens, by their place in `Standings.steps`. */
+/** The steps at which something happens, by their place in `STANDINGS`. */
 type At = readonly boolean[];
 
 class FactionPublisher {
   readonly #wording: CheckWording;
-  readonly #standings: Standings;
 
   constructor(
     private readonly items: PublishedItems,
@@ -59,7 +58,6 @@ class FactionPublisher {
     private readonly cast: PublishedCast,
   ) {
     this.#wording = new CheckWording(items.context.loaded, 1);
-    this.#standings = items.context.loaded.rules.standings;
   }
 
   /** Null for a faction whose members nobody meets. */
@@ -91,12 +89,11 @@ class FactionPublisher {
 
   standings(): StandingsDocument {
     const { balance } = this.items.context.loaded.snapshot;
-    const { steps, neutral } = this.#standings;
     return {
-      steps: steps.map(({ name, from }, at) => {
+      steps: STANDINGS.map(({ name, from }, at) => {
         // Each step starts at the number that is nearest to Neutral.
-        const edge = at < neutral ? (steps[at + 1]?.from ?? 0) - 1 : at === neutral ? 0 : from!;
-        const end = at < neutral ? from : (steps[at + 1]?.from ?? BEST + 1) - 1;
+        const edge = at < NEUTRAL ? (STANDINGS[at + 1]?.from ?? 0) - 1 : at === NEUTRAL ? 0 : from!;
+        const end = at < NEUTRAL ? from : (STANDINGS[at + 1]?.from ?? BEST + 1) - 1;
         const pricesAt = (standing: number) => share(1 / tradeFactor(balance, standing));
         return { name, from, edge, prices: pricesAt(edge), pricesAtEnd: end && pricesAt(end) };
       }),
@@ -146,18 +143,17 @@ class FactionPublisher {
   /** What a player gets or loses at a step, from every conversation that asks for the standing. */
   #effects(faction: Faction): { readonly isGain: boolean; readonly effect: StandingEffect }[] {
     const { stories, cast } = this.items.context;
-    const { steps, neutral } = this.#standings;
     const found = new Map<string, { isGain: boolean; at: number; effect: StandingEffect }>();
     /** Of two texts for one key the shorter one stays. */
     const add = (at: At, isPersonal: boolean, what: What | null, key = what?.text): void => {
       const first = at.indexOf(true);
       // A new character gets what is there at Neutral, so only its end is worth a word.
-      const isGain = !at[neutral] && first > neutral && at.lastIndexOf(true) === at.length - 1;
-      const isLoss = at[neutral] === true && first > 0;
+      const isGain = !at[NEUTRAL] && first > NEUTRAL && at.lastIndexOf(true) === at.length - 1;
+      const isLoss = at[NEUTRAL] === true && first > 0;
       if (what === null || key === undefined || (!isGain && !isLoss)) return;
       const known = found.get(key);
       if (known !== undefined && known.effect.text.length <= what.text.length) return;
-      const step = steps[isGain ? first : first - 1]!.name;
+      const step = STANDINGS[isGain ? first : first - 1]!.name;
       found.set(key, { isGain, at: first, effect: { ...what, step, isPersonal } });
     };
     for (const story of stories) {
@@ -176,7 +172,7 @@ class FactionPublisher {
       ] as const) {
         // prettier-ignore
         if (isPersonal && !isMember) continue;
-        const ways = steps.map((_, step): AtStep => ({ asks, standings: this.#standings, step }));
+        const ways = STANDINGS.map((_, step): AtStep => ({ asks, step }));
         const reached = ways.map((way) => reachedAt(graph, way));
         const at = (nodeId: number): At => reached.map((nodes) => nodes.has(nodeId));
         for (const step of story.steps) add(at(step.nodeId), isPersonal, this.#gift(step));
@@ -193,7 +189,7 @@ class FactionPublisher {
           }
           const question = askedBefore(graph, node.id);
           // Who sells or gives nothing any more says so too, and that has a line of its own.
-          if (node.role === "speech" && question !== null && !at(node.id)[neutral])
+          if (node.role === "speech" && question !== null && !at(node.id)[NEUTRAL])
             add(at(node.id), false, this.#told(story, question), `answer: ${node.lines.join()}`);
         }
       }

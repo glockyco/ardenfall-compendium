@@ -1,11 +1,16 @@
 import { parseArgs } from "node:util";
-import { type OpenedExport, openExport } from "./open.ts";
 import { checkAnswers } from "./snapshot/answers.ts";
 import { checkCarried } from "./snapshot/carried.ts";
 import { type Baseline, compareSnapshots, readBaseline } from "./snapshot/compare.ts";
-import { type Finding, judge, subjectHash, type Verdict } from "./snapshot/findings.ts";
+import {
+  ACCEPTED_FINDINGS,
+  type Finding,
+  judge,
+  subjectHash,
+  type Verdict,
+} from "./snapshot/findings.ts";
 import { buildRefusal } from "./snapshot/identity.ts";
-import { SnapshotError } from "./snapshot/load.ts";
+import { type LoadedSnapshot, loadSnapshot, SnapshotError } from "./snapshot/load.ts";
 import { checkProblems } from "./snapshot/problems.ts";
 
 const USAGE = `usage: bun run pipeline/src/check.ts <snapshot folder> (--previous <folder> | --first)
@@ -13,22 +18,16 @@ const USAGE = `usage: bun run pipeline/src/check.ts <snapshot folder> (--previou
   --previous  the last accepted snapshot to compare with
   --first     there is no accepted snapshot yet`;
 
-/**
- * Runs every gate over an export, apart from the check of its build. The last snapshot is read as it was
- * written, so the comparison needs the rows as the mod exported them.
- */
-export function checkSnapshot(
-  { exported, ruled, accepted }: OpenedExport,
-  previous: Baseline | null,
-): Verdict {
+/** Runs every gate over an export, apart from the check of its build. */
+export function checkSnapshot(loaded: LoadedSnapshot, previous: Baseline | null): Verdict {
   return judge(
     [
-      ...checkProblems(ruled.snapshot),
-      ...compareSnapshots(exported, previous),
-      ...checkAnswers(ruled),
-      ...checkCarried(ruled),
+      ...checkProblems(loaded.snapshot),
+      ...compareSnapshots(loaded.snapshot, previous),
+      ...checkAnswers(loaded),
+      ...checkCarried(loaded),
     ],
-    accepted,
+    ACCEPTED_FINDINGS,
   );
 }
 
@@ -37,8 +36,8 @@ export function passes(verdict: Verdict): boolean {
 }
 
 /** Why nobody may read this export as pages, with what the check found. Null for one that passes. */
-export function uncheckedRefusal(opened: OpenedExport): string | null {
-  const verdict = checkSnapshot(opened, null);
+export function uncheckedRefusal(loaded: LoadedSnapshot): string | null {
+  const verdict = checkSnapshot(loaded, null);
   return passes(verdict) ? null : `${report(verdict)}\nThis export doesn't pass its check.`;
 }
 
@@ -81,10 +80,10 @@ async function main(): Promise<number> {
     console.error(USAGE);
     return 2;
   }
-  const opened = await openExport(folder);
-  const refusal = buildRefusal(opened.exported.build);
+  const loaded = await loadSnapshot(folder);
+  const refusal = buildRefusal(loaded.snapshot.build);
   const previous = values.previous === undefined ? null : await readBaseline(values.previous);
-  const verdict = checkSnapshot(opened, previous);
+  const verdict = checkSnapshot(loaded, previous);
   if (refusal !== null) process.stdout.write(`${refusal}\n`);
   process.stdout.write(`${report(verdict)}\n`);
   return refusal === null && passes(verdict) ? 0 : 1;

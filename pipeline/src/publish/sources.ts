@@ -119,12 +119,7 @@ class Finder {
   }
 
   sources(): Map<string, Source[]> {
-    return new Map(
-      [...this.#finds].flatMap(([id, finds]) => {
-        const known = finds.filter(({ position }) => position === null || this.context.world.hasPage(position)); // prettier-ignore
-        return known.length > 0 ? [[id, rowsOf(id, known, this.context)] as const] : [];
-      }),
-    );
+    return new Map([...this.#finds].map(([id, finds]) => [id, rowsOf(id, finds, this.context)]));
   }
 
   /** So many things that are there for certain. */
@@ -287,15 +282,12 @@ class Finder {
 
   shops(): void {
     const { rows, rules } = this.context.loaded;
-    const { versionOf } = this.context;
     for (const { merchant, page, position, chance, drawn, shopId, conditions } of merchantsOf(
       this.context,
       this.#steps,
     )) {
       const shop = rows.shop.get(shopId);
       if (shop === undefined) continue;
-      const days = rules.stockDays(shopId);
-      const every = days === 1 ? "every day" : `every ${days} days`;
       for (const stock of shop.stock) {
         const enabled = this.#stockCondition(stock, shop);
         if (enabled === null) continue;
@@ -317,19 +309,15 @@ class Finder {
             odds: { ...odds, chance: odds.chance * chance },
             drawn,
             ofDraw: chance,
-            price: rules.price(shopId, value, (other) => versionOf(other) === id),
+            price: rules.price(value),
             conditions: [
               ...(isLimited
                 ? []
                 : [
                     {
                       kind: "stock" as const,
-                      text: isCertain ? "Always in stock." : `The stock changes ${every}.`,
-                      short: isCertain
-                        ? "Always in stock"
-                        : days === 1
-                          ? "New stock daily"
-                          : `New stock ${every}`,
+                      text: isCertain ? "Always in stock." : "The stock changes every day.",
+                      short: isCertain ? "Always in stock" : "New stock daily",
                       ...UNNAMED,
                     },
                   ]),

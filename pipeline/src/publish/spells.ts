@@ -7,7 +7,7 @@ import { summonedAt } from "./fights.ts";
 import type { PublishedItems } from "./items.ts";
 import { scaledLevels, summonTime, valueAt } from "./spell-numbers.ts";
 import type { SpellPage } from "./spell-pages.ts";
-import { percent, shownText } from "./text.ts";
+import { shownText } from "./text.ts";
 import { versionName } from "./version-name.ts";
 
 const SLOTS = [
@@ -123,18 +123,12 @@ function strengthOf(
   const sentences: string[] = [];
   if (casts.some(({ action: { gameClass } }) => RAISES.has(gameClass)))
     sentences.push(summonTime(loaded, "the raised body"));
-  if (castings.some(({ summons }) => summons !== null)) {
-    const { summonedHealth } = loaded.rules.strength;
+  if (castings.some(({ summons }) => summons !== null))
     sentences.push(summonTime(loaded, "the creature"));
-    if (summonedHealth !== 1)
-      sentences.push(
-        `A summoned creature has ${summonedHealth === 0.5 ? "half" : percent(summonedHealth)} the health of a wild one.`,
-      );
-  }
   return sentences.length === 0 ? null : sentences.join(" ");
 }
 
-/** No share of a level goes beyond it in either game. The steps are finer than any point of a skill. */
+/** No share of a level goes beyond it. The steps are finer than any point of a skill. */
 const MOST_SHARE = 3;
 const STEPS = 3000;
 
@@ -188,7 +182,7 @@ function summonedBy(
           link.name === name &&
           appearances.some((one) => one.facts.race?.id === facts.race?.id),
       )?.link ?? null;
-    forms.push({ from, ...summonedAt(loaded, row.id, facts, level) });
+    forms.push({ from, ...summonedAt(loaded, facts, level) });
   }
   return forms.length === 0
     ? null

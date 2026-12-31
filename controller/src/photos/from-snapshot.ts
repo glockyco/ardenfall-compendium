@@ -1,21 +1,20 @@
 import { join } from "node:path";
-import { openExport } from "../../../pipeline/src/open";
 import { publishSite } from "../../../pipeline/src/publish/site";
 import { fitPlays, readPlays } from "../../../pipeline/src/reach/plays";
 import { Wording } from "../../../pipeline/src/publish/wording";
-import type { BuildIdentity } from "../../../pipeline/src/snapshot/identity";
+import { loadSnapshot } from "../../../pipeline/src/snapshot/load";
 import type { PlayableRace } from "../../../contract/generated/snapshot";
 import type { Subject } from "./models";
 
 /** What the website would say about a snapshot. */
 export async function siteOf(snapshot: string, plays: string) {
-  const { loaded } = await openExport(snapshot);
+  const loaded = await loadSnapshot(snapshot);
   const site = publishSite(
     loaded,
     fitPlays(loaded, await readPlays(plays)),
     new Wording(new Map()),
   );
-  return { build: loaded.snapshot.build, races: loaded.snapshot.playableRaces, site };
+  return { races: loaded.snapshot.playableRaces, site };
 }
 
 /** How many faces to choose from for a man and a woman of each playable race. */
@@ -39,11 +38,8 @@ export function createdOf(races: readonly Pick<PlayableRace, "id" | "name">[]): 
 }
 
 /** Everyone and everything with a page, with each look that the page can mean, and faces for the playable races. */
-export async function subjectsOf(
-  snapshot: string,
-  plays: string,
-): Promise<{ build: BuildIdentity; subjects: Subject[] }> {
-  const { build, races, site } = await siteOf(snapshot, plays);
+export async function subjectsOf(snapshot: string, plays: string): Promise<Subject[]> {
+  const { races, site } = await siteOf(snapshot, plays);
   const found = new Map<string, Subject>();
   for (const { link, appearances } of site.items.context.cast.pages) {
     for (const { figure, level } of appearances) {
@@ -79,5 +75,5 @@ export async function subjectsOf(
       pages: [`item/${document.address}`],
     });
   }
-  return { build, subjects: [...found.values(), ...createdOf(races)] };
+  return [...found.values(), ...createdOf(races)];
 }

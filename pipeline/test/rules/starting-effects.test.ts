@@ -33,20 +33,12 @@ const loaded = indexSnapshot(
       effect(ELECTRIFIED, ["DamageTypeModifyEffect"]),
       effect("Itch", ["ScaleDamageEffect"]),
       effect("Thorns", ["TriggerOnDamageEffect", "MaterialOverrideEffect"]),
-      effect("Brawn", ["ModStatEffect"], [raises("stat alchemy")]),
       effect("Song", ["ModStatEffect"], [raises("stat marksman")]),
     ],
   }),
 );
-const left = (
-  effects: AppliedEffect[],
-  damageType: string | null = null,
-  hitsFollow = ["stat alchemy"],
-) =>
-  dealtWith(
-    { ...loaded, rules: { ...loaded.rules, strength: { ...loaded.rules.strength, hitsFollow } } },
-    effects,
-  )({ damageType });
+const left = (effects: AppliedEffect[], damageType: string | null = null) =>
+  dealtWith(loaded, effects)({ damageType });
 
 describe("the hits of someone with an effect from the start", () => {
   test("get weaker with its level, and two effects work together", () => {
@@ -68,13 +60,10 @@ describe("the hits of someone with an effect from the start", () => {
 
   test("stay as they are when the effect does something else", () => {
     expect(left([starts("Thorns", 5), starts("Song", 5)])).toBe(1);
-    // In the full game, the hits of a creature follow no attribute.
-    expect(left([starts("Brawn", 5)], null, [])).toBe(1);
   });
 
   test("stop the publication when no rule says what becomes of them", () => {
     expect(() => left([starts("Itch", 5)])).toThrow("ScaleDamageEffect");
-    expect(() => left([starts("Brawn", 5)])).toThrow("attribute");
     expect(() => left([starts(WEAKENED, 40, 30)])).toThrow("It ends");
     expect(() => left([starts("nowhere", 1)])).toThrow("no effect nowhere");
   });

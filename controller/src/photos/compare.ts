@@ -1,7 +1,7 @@
 import { mkdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import sharp from "sharp";
-import { gameOf, type BuildIdentity, type Game } from "../../../pipeline/src/snapshot/identity";
+import type { BuildIdentity } from "../../../pipeline/src/snapshot/identity";
 import { ControlCommandError } from "../control-types";
 import { gameFolder, type GameSession, type SessionOptions, withGame } from "../session";
 import {
@@ -32,19 +32,15 @@ export interface Stand {
 }
 
 export interface StandList {
-  game: Game;
   stands: Stand[];
 }
 
 export function parseStands(value: unknown): StandList {
   const list = requireRecord(value, "The list");
-  onlyKeys(list, ["game", "stands"], "The list");
-  if (list.game !== "demo" && list.game !== "main")
-    throw new Error('The list needs "game" with "demo" or "main".');
+  onlyKeys(list, ["stands"], "The list");
   const numbers = (found: unknown, label: string) =>
     requireList(found, label).map((entry) => requireNumber(entry, label));
   return {
-    game: list.game,
     stands: requireList(list.stands, "stands").map((entry) => {
       const given = requireRecord(entry, "A stand");
       const name = requireString(given.name, "The name of a stand");
@@ -132,7 +128,6 @@ interface Pair extends Difference {
 }
 
 interface Comparison {
-  game: Game;
   build: BuildIdentity;
   pairs: Pair[];
   failures: { name: string; hour: number; weather: string; failure: string }[];
@@ -162,12 +157,9 @@ export function compareWithPlayer(options: CompareOptions) {
 
 async function runComparison(options: CompareOptions, { build, jobs, log, takeOver }: GameSession) {
   takeOver();
-  const game = gameOf(build);
-  if (game !== options.list.game)
-    throw new Error(`The list is for the game "${options.list.game}", but "${game}" runs.`);
-  const folder = join(resolve(options.outputBaseDir), "photos", game, options.run);
+  const folder = join(resolve(options.outputBaseDir), "photos", options.run);
   await mkdir(folder, { recursive: true });
-  const record = await openComparison(folder, game, build);
+  const record = await openComparison(folder, build);
   await jobs.run("photos.enter", {});
   let peak = 0;
   let left = 0;
@@ -272,17 +264,13 @@ async function sideBySide(one: string, other: string, to: string): Promise<void>
     .toFile(to);
 }
 
-async function openComparison(
-  folder: string,
-  game: Game,
-  build: BuildIdentity,
-): Promise<Comparison> {
+async function openComparison(folder: string, build: BuildIdentity): Promise<Comparison> {
   let text: string;
   try {
     text = await readFile(join(folder, COMPARISON), "utf8");
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-    return { game, build, pairs: [], failures: [] };
+    return { build, pairs: [], failures: [] };
   }
   const found = JSON.parse(text) as Comparison;
   if (JSON.stringify(found.build) !== JSON.stringify(build))

@@ -201,9 +201,6 @@ export function publish(
   return publishItems(loadedWorld(members, rules), NO_PLAYS, new Wording(new Map()));
 }
 
-/** What the pages of the Demo hold. */
-export const AS_IN_DEMO: Partial<GameRules> = { onlyProven: true };
-
 export const ruled = (loaded: LoadedSnapshot, rules: Partial<GameRules>): LoadedSnapshot => ({
   ...loaded,
   rules: { ...loaded.rules, ...rules },

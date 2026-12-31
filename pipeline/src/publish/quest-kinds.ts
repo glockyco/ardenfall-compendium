@@ -163,7 +163,7 @@ const CHECKS: Record<CheckKind, Handling> = {
 
 /** The steps and checks without a kind of their own that somebody has read in the rules of the game. */
 const KNOWN_OTHERS = new Set([
-  // Ends the released demo, and takes a thing out of the world.
+  // Ends the Demo, and takes a thing out of the world.
   "Ardenfall.UI.DemoTriggerEndMessage",
   "Destroy",
   // Whether a pause of a scene is longer than nothing, and whether its people and things are there yet.

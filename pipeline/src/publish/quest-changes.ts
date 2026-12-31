@@ -1,3 +1,4 @@
+import { STANDINGS } from "../rules/standings.ts";
 import { atPlace } from "./at-place.ts";
 import type { Action, Check, Node, Quest } from "../../../contract/generated/snapshot.ts";
 import type { QuestRun, RunScope } from "../rules/quest-run.ts";
@@ -404,7 +405,7 @@ export class ChangeReader {
       ),
     );
     // At the worst step, people do more than ask for more money.
-    const least = loaded.rules.standings.steps[1]?.from ?? 0;
+    const least = STANDINGS[1]?.from ?? 0;
     const changes = pricesAfterStanding(loaded, cast, standingBy(moves, this.#quest), least).filter(
       ({ who }) =>
         !gone.has(who.name) &&

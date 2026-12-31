@@ -3,15 +3,7 @@ import type { Snapshot } from "../../../contract/generated/snapshot.ts";
 import { refusals } from "../../src/publish/refusals.ts";
 import type { ItemDocument, QuestDocument, Uses, Version } from "../../src/publish/document.ts";
 import { item, quest } from "../snapshot/support.ts";
-import {
-  AS_IN_DEMO,
-  person,
-  placed,
-  problemsOf,
-  publishedSite,
-  recipeFor,
-  village,
-} from "./support.ts";
+import { person, placed, problemsOf, publishedSite, recipeFor, village } from "./support.ts";
 
 // Every document here is right at first, and then a test spoils one.
 
@@ -35,7 +27,7 @@ const usedIn = (quest: string | null, text: string): Uses => ({
 });
 
 test("right documents have nothing against them", () => {
-  expect(problemsOf(members, undefined, AS_IN_DEMO)).toEqual([]);
+  expect(problemsOf(members)).toEqual([]);
 });
 
 test("a member that nobody declared stops the build, at any depth", () => {
@@ -79,7 +71,7 @@ describe("names of what isn't published", () => {
     };
     for (const name of ["Ghost Lantern", "Olga", "Farwatch"]) {
       const spoiled = change({ uses: usedIn(null, `Bring it to ${name}.`) });
-      expect(problemsOf(more, spoiled, AS_IN_DEMO).join()).toContain(`it names "${name}"`);
+      expect(problemsOf(more, spoiled).join()).toContain(`it names "${name}"`);
     }
   });
 
@@ -93,7 +85,7 @@ describe("names of what isn't published", () => {
 
   test("a hidden name inside the longer name of something published is fine", () => {
     const items = [cup, item("plain", { name: "Cup" })];
-    expect(problemsOf({ ...members, items }, undefined, AS_IN_DEMO)).toEqual([]);
+    expect(problemsOf({ ...members, items })).toEqual([]);
   });
 });
 
