@@ -25,7 +25,6 @@ import {
   until,
   wayForItself,
   THEFT,
-  theftOf,
 } from "./conditions.ts";
 import type {
   CastLink,
@@ -200,7 +199,7 @@ class Finder {
       if (there === null || !world.isShown(world.chain.container(container))) continue;
       const conditions = [
         ...(lock === null ? [] : lockConditions(this.context, lock, null)),
-        ...(isOwned ? [theftOf(lock)] : []),
+        ...(isOwned ? [THEFT] : []),
         ...there,
       ];
       const from = containerName(rows, container);

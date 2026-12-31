@@ -10,7 +10,7 @@ import {
   isCrimeToOpen,
   lockConditions,
   offerWays,
-  theftOf,
+  THEFT,
 } from "./conditions.ts";
 import type {
   Condition,
@@ -608,7 +608,7 @@ class PlacePublisher {
       const conditions: Condition[] = lock === null ? [] : lockConditions(this.context, lock, null);
       conditions.push(...this.#behind(position));
       if (shop !== null) conditions.push(DISPLAY);
-      else if (isOwned) conditions.push(theftOf(lock));
+      else if (isOwned) conditions.push(THEFT);
       conditions.push(...there);
       seen.push({ name: containerName(rows, container), position, conditions });
     }

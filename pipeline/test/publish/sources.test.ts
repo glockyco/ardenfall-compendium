@@ -133,7 +133,7 @@ describe("containers", () => {
       [],
       ["Locked (Hard). The Brass Key opens it too."],
       ["Locked. You need the Brass Key."],
-      ["Owned by someone, so taking it is stealing."],
+      ["Theft."],
     ]);
     expect(
       sourcesOf(published, "gem").map(({ conditions }) => conditions.map(({ short }) => short)),

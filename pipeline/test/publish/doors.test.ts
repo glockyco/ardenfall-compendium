@@ -96,10 +96,7 @@ describe("a thing behind a door", () => {
     ]);
     expect(page(free, "crown").easiest?.text).toEndWith(byCrime.replace("Behind", "behind"));
     const owned = corridor(own, { placedItems: [placed("key", { position: at(52), owners: [ANN] })] }); // prettier-ignore
-    expect(waysTo("brass-key", owned)).toEqual([
-      [],
-      [byCrime, "Owned by someone, so taking it is stealing."],
-    ]);
+    expect(waysTo("brass-key", owned)).toEqual([[], [byCrime, "Theft."]]);
   });
 
   test("of the people whose door it is lies in their home, even when an arm reaches it from outside", () => {
@@ -119,7 +116,7 @@ describe("a thing behind a door", () => {
       return waysTo("crown", { ...members, factions: [faction("guard")] });
     };
     const guard = { kind: "faction" as const, id: "guard" };
-    const theft = "Owned by someone, so taking it is stealing.";
+    const theft = "Theft.";
     expect(conditions([ANN], [ANN])).toEqual([[byCrime, theft]]);
     expect(conditions([], [ANN])).toEqual([[]]);
     // A faction also owns what stands around its houses.
