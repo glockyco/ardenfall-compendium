@@ -1058,7 +1058,7 @@
     /* Where the search and the panel start. */
     --start: var(--edge);
     /* Below the bar, and below the name of an interior. */
-    --panel-top: 4rem;
+    --panel-top: 4.5rem;
     --buttons-top: 1rem;
     --button: calc(2.75rem + 2px);
     position: relative;
@@ -1068,7 +1068,7 @@
     background: var(--ground-deep);
   }
   .within {
-    --panel-top: 7.25rem;
+    --panel-top: 7.75rem;
   }
   .pane {
     position: absolute;
@@ -1100,7 +1100,8 @@
   /* Between its buttons the bar lets the map have the mouse. */
   .bar {
     position: absolute;
-    top: var(--edge);
+    /* The painted edge of the header lies over the first strip of the map. */
+    top: 1.125rem;
     left: var(--start);
     z-index: 4;
     display: flex;
@@ -1187,12 +1188,12 @@
   }
   @media (max-width: 60rem) {
     .world {
-      --panel-top: 7.25rem;
-      --buttons-top: 7.25rem;
+      --panel-top: 7.75rem;
+      --buttons-top: 7.75rem;
     }
     .within {
-      --panel-top: 10.5rem;
-      --buttons-top: 10.5rem;
+      --panel-top: 11rem;
+      --buttons-top: 11rem;
     }
     .bar {
       right: 0;

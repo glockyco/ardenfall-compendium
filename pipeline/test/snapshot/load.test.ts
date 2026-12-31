@@ -3,6 +3,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Check, Snapshot } from "../../../contract/generated/snapshot.ts";
+import { OLDER_MOD } from "../../src/snapshot/awaited.ts";
 import { indexSnapshot, loadSnapshot, SnapshotError } from "../../src/snapshot/load.ts";
 import { check, dialogue, item, itemRef, recipe, snapshotOf } from "./support.ts";
 
@@ -54,8 +55,7 @@ describe("loadSnapshot", () => {
   test("reads an export that was accepted before the contract grew, and refuses what it lacks", async () => {
     const complete = snapshotOf({});
     const { things: _, ...older } = complete;
-    const accepted = "670d61ef30a5ae034fb36b9c6f43cbaf9feef2a5a49fe7274269892137bf476d";
-    const build = { ...complete.build, modSha256: accepted };
+    const build = { ...complete.build, modSha256: OLDER_MOD };
     const { snapshot } = await loadSnapshot(await write({ ...older, build }));
     // An empty list would say that the world holds nothing to use.
     expect(() => snapshot.things).toThrow("older than the member things");

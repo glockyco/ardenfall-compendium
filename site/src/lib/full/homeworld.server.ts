@@ -1,20 +1,17 @@
 import { placeDocuments, places, worldMap } from "./documents.server.ts";
 import { regions } from "./marks.server.ts";
 import { placePath } from "./placelinks.ts";
-
-/** The level of the map with about one pixel for each metre, which is sharp in the width of a column. */
-const LEVEL = 0;
+import { worldPicture } from "./worldpicture.server.ts";
 
 /**
- * The whole world for home, as one picture of tiles with the names of the regions and towns on it. Everything stands in
+ * The whole world for home, as one picture with the names of the regions and towns on it. Everything stands in
  * shares of the width and height, so that it keeps its place at every size.
  */
 export function homeWorld() {
-  const { west, east, south, north, tileSize, tiles } = worldMap;
+  const { west, east, south, north } = worldMap;
   const [width, height] = [east - west, north - south];
   const right = (x: number) => ((x - west) / width) * 100;
   const down = (y: number) => ((north - y) / height) * 100;
-  const size = tileSize / 2 ** LEVEL;
   const named = (name: string, address: string, x: number, y: number) => ({ name, href: placePath({ name, address }), right: right(x), down: down(y) }); // prettier-ignore
   const towns = places.outdoors
     .filter(({ address }) => placeDocuments.get(address)?.type === "Settlement")
@@ -32,18 +29,7 @@ export function homeWorld() {
     shown.push(room(middle!) >= 1 ? middle! : spots.toSorted((a, b) => room(b) - room(a))[0]!);
   }
   return {
-    shape: width / height,
-    tiles: tiles.flatMap((tile) => {
-      const [level, column, row] = tile.split("/").map(Number) as [number, number, number];
-      if (level !== LEVEL) return [];
-      return {
-        src: `/tiles/${tile}.webp`,
-        right: right(column * size),
-        down: down((row + 1) * size),
-        width: (size / width) * 100,
-        height: (size / height) * 100,
-      };
-    }),
+    picture: worldPicture,
     regions: shown.slice(towns.length),
     towns,
   };

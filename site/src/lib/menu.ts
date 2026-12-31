@@ -27,7 +27,5 @@ export interface MenuEntry {
 export interface MenuParts {
   /** They stand in the bar itself. */
   first: MenuEntry[];
-  /** The regions, from the start of the game outward. They stand beside the pages of the world. */
-  regions: { name: string; href: string; scene?: Photo }[];
   groups: { id: "world" | "items" | "character"; name: string; entries: MenuEntry[] }[];
 }

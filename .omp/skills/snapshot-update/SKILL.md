@@ -30,6 +30,8 @@ Run `bun run pipeline/src/update.ts <folder> --previous <last accepted folder> -
 - a play record that no longer fits, or that contradicts the calculation
 - a quote that a person's page newly opens with, because the pipeline picks it by its words
 
+The developers write what they changed in the channels `#announcements` and `#changelog` of the Discord server of the closed alpha and in `#beta-changelog` of the public one. Read them in the signed-in browser and compare them with the findings. What only one side names can be a gap in the export. Not every version has a note.
+
 Look at the cause first, because one wall or area can explain many lines. An area that opens or closes between two exports shows up as places, people and things that change to or from "It lies behind an invisible wall." or "This build of the game leaves the area out.". Then add the rule, the printed hash and the reason to the decisions file, in the format of `accepted.json`. A line that changes needs a new decision. The file starts as `[]` and belongs to this one update. Lines and reasons name things from the export, so keep the file out of Git unless both exports are public builds.
 
 `publish.ts` refuses a build that `pipeline/src/rules/strength.ts` doesn't list. Read the methods that this file names in the code of the new build before you add it, because their rules may have changed. `publish.ts` prints how many rows of the export it left out and why. A new reason or a jump in a number points to a mistake.

@@ -15,8 +15,6 @@ import {
   placeDocuments,
   quests,
   spells,
-  tilePath,
-  worldMap,
 } from "./documents.server.ts";
 import { drawn } from "./drawings.server.ts";
 import { pictureFor, questions } from "./lore.server.ts";
@@ -27,6 +25,7 @@ import { photoFiles, photosOf } from "./photos.server.ts";
 import { hasSharedScene, sceneAt } from "./quests.server.ts";
 import { iconUrl } from "./pictures.ts";
 import { placeCard } from "./placeviews.server.ts";
+import { worldLayers } from "./worldpicture.server.ts";
 
 const [WIDTH, HEIGHT] = [1200, 630];
 
@@ -245,28 +244,6 @@ async function medalLayers(medals: readonly string[]): Promise<OverlayOptions[]>
   return [layers[0]!, layers[2]!, layers[1]!];
 }
 
-/** The whole world map. */
-async function mapLayers(): Promise<OverlayOptions[]> {
-  const { west, east, south, north, tileSize, minZoom, maxZoom, tiles } = worldMap;
-  const scale = Math.min(WIDTH / (east - west), HEIGHT / (north - south));
-  const zoom = Math.min(maxZoom, Math.max(minZoom, Math.ceil(Math.log2(scale))));
-  const side = (tileSize / 2 ** zoom) * scale;
-  const spots = tiles.flatMap((tile) => {
-    const [level, x, y] = tile.split("/").map(Number) as [number, number, number];
-    const left = Math.round(WIDTH / 2 - ((west + east) / 2) * scale + x * side);
-    const top = Math.round(HEIGHT / 2 + ((south + north) / 2) * scale - (y + 1) * side);
-    const isSeen = left < WIDTH && top < HEIGHT && left + side > 0 && top + side > 0;
-    return level === zoom && isSeen ? [{ tile, left, top }] : [];
-  });
-  return Promise.all(
-    spots.map(async ({ tile, left, top }) => ({
-      input: await layer(sharp(tilePath(tile)).resize(Math.ceil(side), Math.ceil(side))),
-      left,
-      top,
-    })),
-  );
-}
-
 /** Draws the preview of a page. */
 export async function drawPreview(path: string): Promise<Buffer> {
   const shown = shownOn(path);
@@ -274,7 +251,7 @@ export async function drawPreview(path: string): Promise<Buffer> {
   const { art } = shown;
   const jpeg = (input: Buffer, layers: OverlayOptions[]) =>
     sharp(input).composite(layers).flatten({ background: rgb(ground) }).jpeg({ quality: 82, mozjpeg: true }).toBuffer(); // prettier-ignore
-  if (art === "map") return jpeg(backLayer(SEA), await mapLayers());
+  if (art === "map") return jpeg(backLayer(SEA), await worldLayers(WIDTH, HEIGHT));
   const { scene, cutout, sun, symbol, medals, tone } = art;
   const layers: OverlayOptions[] = sun ? [sunLayer(sun)] : [];
   if (cutout) layers.push(await cutoutLayer(cutout, art));
