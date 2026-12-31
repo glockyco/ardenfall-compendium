@@ -4,6 +4,8 @@ import { lookOf, pictureOf } from "#lib/full/cast.server.ts";
 import { itemAt, items, names, spells } from "#lib/full/documents.server.ts";
 import { rivalsOf } from "#lib/full/compare.server.ts";
 import { aboutVersions } from "#lib/full/itemabout.server.ts";
+import { enchantmentId } from "#lib/full/enchantments.ts";
+import { enchantments } from "#lib/full/enchantments.server.ts";
 import { recipesOf } from "#lib/full/itemsources.server.ts";
 import { sourcesOf } from "#lib/full/itemways.server.ts";
 import { onlyInFiles, peopleNamed, unobtainable, wayTo } from "#lib/full/named.server.ts";
@@ -107,6 +109,11 @@ export function load({ params: { address } }: { params: { address: string } }) {
     /** The item itself, as it looks in the game. Several items can share one look, which has no picture. */
     render: pictureOf(address),
     looks,
+    /** Those of its enchantments that the page about them has. It leaves out what only the files have. */
+    enchantments: item.versions
+      .flatMap(({ facts }) => facts.effects)
+      .flatMap(({ from, when }) => (from === null ? [] : [enchantmentId(from, when)]))
+      .filter((id) => enchantments.some((one) => one.id === id)),
     /** The creatures that an effect names. */
     called: peopleNamed([...new Set(called)]),
     names,

@@ -18,11 +18,12 @@ import { joined, type Piece } from "./links.ts";
 import { type Joint, together } from "./oneplace.ts";
 import { items, people } from "./documents.server.ts";
 import { pocketOf } from "./thefts.server.ts";
-import { eachOdds, eachValueOf, giver, holdersOf, isCostly, isKilling, isSomeone, isSteady, isTaking, isTheft, isTimed, odds, placeKey, range, secretIn, shareOf, TOGETHER, togetherOf, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
+import { eachOdds, eachValueOf, giver, holdersOf, isCostly, isKilling, isSomeone, isSteady, isTaking, isTheft, isTimed, odds, placeKey, range, secretIn, shareOf, TOGETHER, togetherOf, told as sayTold, type WayGroup, waysOf } from "./sources.ts"; // prettier-ignore
 import {
   beforePlace,
   and,
   capitalized,
+  lower,
   placesInText,
   several,
   splitPlace,
@@ -223,6 +224,16 @@ function takingOf(way: Way): Condition | undefined {
     )
   ];
 }
+/** When all that leave it by chance come back, and none of the others does. */
+function returnOf(way: Way): Condition | undefined {
+  const isBack = ({ kind }: Condition) => kind === "respawn";
+  const [lucky = [], sure = []] = [false, true].map((isSure) =>
+    way.filter(({ chance }) => (chance.kind === "certain") === isSure),
+  );
+  const back = lucky[0]?.conditions.find(isBack);
+  const isShared = lucky.every(({ conditions }) => conditions.some(({ text }) => text === back?.text)); // prettier-ignore
+  return isShared && sure.length > 0 && !sure.some(({ conditions }) => conditions.some(isBack)) ? back : undefined; // prettier-ignore
+}
 /** All places where someone leaves it, as one row with a line for each of them. What they share stands above the lines. */
 function dropsRow(places: Way, id: string, said: ReadonlySet<string>, item: string): SourceRow {
   const rankOf = (source: Source) => (carriersAt(source, item) === null ? shareOf(oneOf(source)) : 0.99); // prettier-ignore
@@ -231,6 +242,8 @@ function dropsRow(places: Way, id: string, said: ReadonlySet<string>, item: stri
   const taking = takingOf(way);
   const shared = commonOf(way).filter(({ text }) => !said.has(text) && text !== taking?.text);
   const own = new Set([...said, ...shared.map(({ text }) => text), ...way.map((source) => noteOf(source) ?? "")]); // prettier-ignore
+  const back = returnOf(way);
+  if (back) own.add(back.text);
   if (taking) for (const { conditions } of way) own.add(conditions.find(isTaking)!.text);
   const rows = way.map((source) => rowOf(source, id, own));
   const values = way.map((source) => chanceOf(source, item));
@@ -272,7 +285,20 @@ function dropsRow(places: Way, id: string, said: ReadonlySet<string>, item: stri
         ...(taking && isTaken ? [toldOf(taking)] : []),
         ...drops.map((text) => [{ text }]),
         ...shared.filter((one) => one.kind !== "theft").map((one) => toldOf(one)),
-        ...(isAlike ? [] : [[{ text: "The numbers are the chance of each kill." }]]),
+        ...(isAlike
+          ? []
+          : [
+              [{ text: "The numbers are the chance of each kill." }],
+              ...(back
+                ? [
+                    [
+                      {
+                        text: `Those with a chance ${lower(sayTold(back)).replace(/^comes/, "come")}`,
+                      },
+                    ],
+                  ]
+                : []),
+            ]),
       ]),
     ].filter(({ length }) => length > 0),
     spots: rows.flatMap(spotsOf),

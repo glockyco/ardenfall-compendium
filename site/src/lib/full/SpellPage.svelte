@@ -26,6 +26,7 @@
   import type { Strength } from "./spells.server.ts";
   import type { VersionGroup, VersionView } from "./versiongroups.ts";
   import { attackFact, columnsOf, hitsOf, scaleOf } from "./versions.ts";
+  import Unobtainable from "./Unobtainable.svelte";
   import Ways from "./Ways.svelte";
 
   const { data }: { data: PageData } = $props();
@@ -181,7 +182,7 @@
   {after}
 >
   <Opening>
-    {#if data.unobtainable}<p>{data.unobtainable}</p>{/if}
+    {#if data.unobtainable}<Unobtainable text={data.unobtainable} />{/if}
     {#each data.openings as { button, pieces } (button)}
       <p>
         {#if button}<b>{button}:</b>{/if}

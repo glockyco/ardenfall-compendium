@@ -15,10 +15,11 @@
   }
   /** How long a list is, with the button for what nobody can get. The list leaves that out by itself. */
   let { count, word, unobtainable, isAll = $bindable(), isReady, children }: Props = $props();
+  const shown = $derived(isAll ? count + unobtainable : count);
 </script>
 
 <p role="status">
-  {count === 0 ? "No matches" : `${count} ${word}${count === 1 ? "" : "s"}`}
+  {shown === 0 ? "No matches" : `${shown} ${word}${shown === 1 ? "" : "s"}`}
   {#if unobtainable > 0}
     <button
       type="button"

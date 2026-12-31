@@ -19,7 +19,7 @@
   import Casters from "./Casters.svelte";
   import Compare from "./Compare.svelte";
   import { aboutOf, type Fact, NEEDS, scalesOf, skillTable } from "./facts.ts";
-  import { enchantmentsPath, enchantmentUrl } from "./enchantments.ts";
+  import { enchantmentId, enchantmentsPath, enchantmentUrl } from "./enchantments.ts";
   import Facts from "./Facts.svelte";
   import { kindOf, listUrl } from "./kinds.ts";
   import { linked } from "./links.ts";
@@ -37,8 +37,9 @@
   import SourceList from "./SourceList.svelte";
   import Tag from "./Tag.svelte";
   import type { VersionGroup } from "./versiongroups.ts";
+  import Unobtainable from "./Unobtainable.svelte";
   import Ways from "./Ways.svelte";
-  import { and } from "./words.ts";
+  import { and, lower } from "./words.ts";
 
   const { data }: { data: PageData } = $props();
   const item = $derived(data.item);
@@ -194,8 +195,18 @@
     const isOne = lacking.every(({ minimum }) => minimum === first.minimum);
     return {
       whom: isOne ? whomFor(first) : "With the skill that each version needs",
-      text: lines.map(({ when, text }) => (when ? `${when}: ${text}` : text)).join(" "),
+      lines,
+      isSaid: lines.length === 1 && about.lines.length === 1,
     };
+  });
+  /** `With Heavy Weapon 20, you take 5 Health from the enemy.` When it happens stands above it already, if that is one line. */
+  const laterText = $derived.by(() => {
+    if (!later) return "";
+    const { whom, lines, isSaid } = later;
+    const told = lines.map(({ when, text }) => (when && !isSaid ? `${when}: ${text}` : text));
+    const goesOn = /^You /.test(told[0]!) || (!isSaid && lines[0]!.when);
+    const first = goesOn ? `, ${lower(told[0]!)}` : `: ${told[0]}`;
+    return [`${whom}${first}`, ...told.slice(1)].join(" ");
   });
   /** The enchantments of all versions. A page with many of them names none. */
   const enchantments = $derived([
@@ -203,7 +214,7 @@
       item.about.flatMap(({ facts }) =>
         facts.effects.flatMap(
           ({ from, when }) =>
-          from === null ? [] : [[`${from} ${when}`, { name: from, href: enchantmentUrl(from, when) }] as const], // prettier-ignore
+          from === null ? [] : [[`${from} ${when}`, { name: from, ...(data.enchantments.includes(enchantmentId(from, when)) ? { href: enchantmentUrl(from, when) } : {}) }] as const], // prettier-ignore
         ),
       ),
     ).values(),
@@ -307,7 +318,7 @@
   {after}
 >
   <div class="does">
-    {#if item.unobtainable}<p>{item.unobtainable}</p>{/if}
+    {#if item.unobtainable}<Unobtainable text={item.unobtainable} />{/if}
     {#each about.lines as { when, text }, index (index)}
       <p>
         {#if when}<b>{when}:</b>{/if}
@@ -315,7 +326,7 @@
       </p>
     {/each}
     {#if later}<p class="later">
-        <Pieces pieces={[{ text: `${later.whom}: ${later.text}` }]} />
+        <Pieces pieces={[{ text: laterText }]} />
       </p>{/if}
     {#if enchantments.length > 0}
       <p class="later">
@@ -324,7 +335,7 @@
           <Pieces
             pieces={enchantments.flatMap((one, at) => [
               ...(at > 0 ? [{ text: ", " }] : []),
-              { text: one.name, href: one.href },
+              { text: one.name, ...("href" in one ? { href: one.href } : {}) },
             ])}
           />
         {:else}<a href={enchantmentsPath}>All enchantments</a>{/if}
