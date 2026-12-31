@@ -17,7 +17,7 @@ const AWAITED = {
 } as const;
 
 /** The mod that wrote the accepted export of the Demo. Any other export has to be complete. */
-const OLDER_MOD = "48d7e71c03b5622a17202bb0b75f21e8045dcd7b4508a996c39ba091e5ddc779";
+export const OLDER_MOD = "48d7e71c03b5622a17202bb0b75f21e8045dcd7b4508a996c39ba091e5ddc779";
 
 /** Whether the export was accepted before the contract had the awaited members. */
 export function isOlder(build: unknown): boolean {
