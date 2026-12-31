@@ -12,6 +12,7 @@ This repository builds a map and reference for players of Ardenfall. [`ROADMAP.m
 - Test both mods with [`scripts/test-mod.sh`](scripts/test-mod.sh). The hook before a push does it when a C# file has changed. CI can't, because the mods compile against the files of the games.
 - Keep TypeScript below 6.1, because `typescript-eslint` doesn't support later versions.
 - Run a package script that needs `.env` through `scripts/with-env.sh`. `bun run` doesn't pass `.env` to the commands in a script.
+- End a process only with [`scripts/end-process.sh`](scripts/end-process.sh) and its number, after you have read what it is. The script refuses processes that aren't of this project, and a rule stops commands that end others by a name or a computed list.
 
 ## Branches
 
