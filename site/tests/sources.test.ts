@@ -2,6 +2,7 @@
 import { expect, test } from "bun:test";
 import type {
   LockCondition,
+  MomentCondition,
   NeedCondition,
   PlainCondition,
   TakeCondition,
@@ -142,6 +143,29 @@ test("a way in a few words says who has it, where and how often, and of which ve
   expect(easiest([villager])).toContain("a Villager");
   const other = { ...villager, from: "Bo", place: { ...place, name: "Farwatch", address: "farwatch" } }; // prettier-ignore
   expect(easiest([villager, other])).toContain("others");
+});
+
+test("a way in a few words names the quest, the reputation or the price that it depends on", () => {
+  const place = { name: "Westford", address: "westford", region: null, entrances: [] };
+  const bo = { from: "Bo", place } as const;
+  const later = (quests: string[], during: string | null, short = "Later"): MomentCondition => ({ ...condition("theft", short), kind: during === null ? "later" : "quest", quests, during, moment: { relation: "until", clause: "you have lit it", secret: null } }); // prettier-ignore
+  const needs = (members: Partial<NeedCondition>): NeedCondition => ({ ...condition("theft", "Loved in Westford"), kind: "needs", ask: null, until: null, ...members }); // prettier-ignore
+  const price = needs({ ask: { form: "gives", words: "900 Diyuul", isEither: false } });
+  const ways: [members: Partial<Source>, says: RegExp[], not?: RegExp][] = [
+    [{ ...bo, kind: "lying", from: null, conditions: [later(["The Lamp"], null)] }, [/^Westford\b/, /"The Lamp"/]], // prettier-ignore
+    [{ ...bo, kind: "gift", conditions: [later(["The Lamp"], "The Lamp")] }, [/\bBo\b/, /"The Lamp"/]], // prettier-ignore
+    [{ ...bo, kind: "gift", conditions: [later([], null, "After you talk to him")] }, [/after you talk to him/]], // prettier-ignore
+    // Both demands count, and nobody gives for free what costs money.
+    [{ ...bo, kind: "gift", conditions: [needs({ factions: ["Westford"] }), price] }, [/900 Diyuul/, /loved in westford/i], /gift/], // prettier-ignore
+    [{ ...bo, kind: "shop", price: 62, conditions: [needs({ until: "The Lamp" })] }, [/62 Diyuul/, /"The Lamp"/]], // prettier-ignore
+    [{ ...bo, kind: "person", conditions: [taken("kill"), later(["The Lamp"], null)] }, [/"The Lamp"/]], // prettier-ignore
+    [{ kind: "gift", from: null, conditions: [later(["The Lamp"], "The Lamp")] }, [/"The Lamp"/]],
+  ];
+  for (const [members, says, not] of ways) {
+    const way = easiest([source(members)]);
+    for (const said of says) expect(way).toMatch(said);
+    if (not) expect(way).not.toMatch(not);
+  }
 });
 
 test("a row says how many versions and ways it leaves out", () => {

@@ -235,9 +235,12 @@ export function needsOf(
   const keeps = keepsMoney(loaded, graph);
   const isMoney = ({ ways }: Ask) =>
     ways.length === 1 && ways[0]!.length === 1 && ways[0]![0]!.of.kind === "money";
-  const said = asks.map((ask) =>
-    keeps && isMoney(ask) ? { ...ask, words: `${ask.words} with you`, isKept: true } : ask,
-  );
+  const said = asks.map((ask): Ask => {
+    if (!isMoney(ask)) return ask;
+    return keeps
+      ? { ...ask, words: `${ask.words} with you`, isKept: true }
+      : { ...ask, form: "gives" };
+  });
   return unique(said, textOf);
 }
 

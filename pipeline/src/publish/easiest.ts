@@ -200,11 +200,21 @@ function mainCondition({ kind: way, conditions }: Source): Condition | null {
     if (way === "shop" && kind === "appears") continue;
     const all = conditions.filter((condition) => condition.kind === kind && !isMet(condition));
     // A lock asks for more than the right hour.
-    const found = all.find((condition) => !isOnlyByHours(condition)) ?? all[0];
+    // What a player has or pays ends the sentence, and other needs take one of their own.
+    const found =
+      all.find((one) => (one.kind === "needs" ? one.ask !== null : !isOnlyByHours(one))) ?? all[0];
     if (found !== undefined) return found;
   }
   return null;
 }
+
+/** What has to happen or hold besides the condition that the sentence names first. */
+const besides = ({ kind: way, conditions }: Source, main: Condition | null): Condition[] =>
+  conditions.filter(
+    (one) =>
+      one !== main &&
+      (/^(?:needs|quest|later)$/.test(one.kind) || (one.kind === "appears" && way !== "shop")),
+  );
 
 /** Whether nobody has to open the lock on the way who comes at the right hour. */
 const isOnlyByHours = (condition: Condition): boolean =>
@@ -276,7 +286,9 @@ function sentence(
       : main === null || isSaid
         ? []
         : [main];
-  const told = untold.map((condition) => afterwards(condition, source, doors.length > 0)).join("");
+  const told = [...untold, ...besides(source, main)]
+    .map((condition) => afterwards(condition, source, doors.length > 0))
+    .join("");
   // Whoever steals knows that already.
   const after = isStolen ? told.replaceAll(/ Opening (?:it|them) is a crime\./g, "") : told;
   return `${said}${ending}${but}.${after}`;
