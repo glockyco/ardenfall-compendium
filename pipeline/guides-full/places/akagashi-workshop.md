@@ -1,0 +1,3 @@
+# Akagashi Workshop
+
+Metalsmith Sagyo makes weapons from metal and shells at this forge. <!-- talk 0de3 #2: Weapons and armor, forged from metals and shells --> <!-- near 16, 33, -1060: Metalsmith Sagyo --> His fire holds the power of Gunozabyu, the Great Ogobi, he says, but the light of the Beacon drives that power out. <!-- talk 0de3 #7: The Beacon blinds my eyes, and weighs down my heart. The forge of Gunozabyu is destined to fall silent. --> <!-- talk 0de3 #26: Gunozabyu's power reaches my forge once more --> In "Dying Light", he asks you to help him against the Beacon. <!-- page people/metalsmith-sagyo: Dying Light -->
