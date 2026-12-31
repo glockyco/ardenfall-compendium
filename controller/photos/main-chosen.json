@@ -754,7 +754,8 @@
   },
   "places/caravan-merchant/scene": {
     "shot": "place-caravan-merchant-22",
-    "run": "run-20261231-places"
+    "run": "run-20261231-places",
+    "cut": [200, 585, 2800, 1575]
   },
   "places/chasm/scene": {
     "shot": "inside-chasm-6",
@@ -778,7 +779,8 @@
   },
   "places/haneyura-temple-of-the-flower/scene": {
     "shot": "place-haneyura-b-22",
-    "run": "run-20261231-finals"
+    "run": "run-20261231-finals",
+    "cut": [0, 0, 3840, 1862]
   },
   "places/ishgana/scene": {
     "shot": "header-ishgana-1",
