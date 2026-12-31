@@ -11,10 +11,12 @@
     kind?: Snippet | undefined;
   }
   const { name, addition = null, emblem, kind }: Props = $props();
+  /** The letters of its longest word, by which `app.css` fits the name into its room. */
+  const longest = $derived(Math.max(...name.split(/[\s-]/).map(({ length }) => length)));
 </script>
 
 <!-- The title stands at the same spot of every page, so nothing comes before it. -->
-<h1>
+<h1 style:--longest={longest}>
   {name}{#if addition}&nbsp;<small>{addition}</small>{/if}{#if emblem}<img
       src={emblem}
       alt=""
