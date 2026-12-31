@@ -16,9 +16,7 @@
     padding: 0.05rem var(--space-2) 0.15rem;
     background: var(--panel-raised);
     color: var(--ink);
-    font-size: var(--text-small);
-    font-weight: 800;
-    line-height: 1.3;
+    font: var(--font-label);
     text-decoration: none;
   }
   .crime {

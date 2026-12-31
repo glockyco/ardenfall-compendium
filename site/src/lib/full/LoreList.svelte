@@ -83,11 +83,10 @@
     margin: 0;
   }
   dt {
-    font: 700 var(--title-3) / 1.1 var(--display);
+    font: var(--font-group);
   }
   dd {
     margin: 0;
-    line-height: 1.3;
   }
   .top {
     display: grid;
@@ -95,13 +94,12 @@
   }
   .quote p {
     margin: 0;
-    font: 700 var(--title-3) / 1.3 var(--display);
+    font: var(--font-group);
   }
   .quote .by {
     margin-top: var(--space-2);
     color: var(--ink-soft);
-    font: inherit;
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   li {
     display: grid;
@@ -118,7 +116,7 @@
     align-items: center;
     gap: var(--space-3);
     min-height: 4rem;
-    font-weight: 800;
+    font: var(--font-name);
   }
   img {
     flex: none;

@@ -47,7 +47,7 @@
     </button>
   {/each}
   {#if kinds.some(isRare)}
-    <button type="button" class="rest" aria-expanded={isWhole} onclick={unfold}>
+    <button type="button" class="rest opens" aria-expanded={isWhole} onclick={unfold}>
       {isWhole ? "Less" : "More"}
     </button>
   {/if}
@@ -79,8 +79,7 @@
     background: var(--ground-deep);
     clip-path: var(--chipped);
     color: var(--ink-soft);
-    font: inherit;
-    font-size: var(--text-small);
+    font: var(--font-small);
     white-space: nowrap;
     cursor: pointer;
     transition:
@@ -90,7 +89,7 @@
   [aria-pressed="true"] {
     background: var(--panel-raised);
     color: var(--ink);
-    font-weight: 800;
+    font: var(--font-label);
   }
   .off :global(svg) {
     opacity: 0.45;
@@ -107,20 +106,7 @@
     gap: var(--space-2);
     padding-left: var(--space-3);
     color: var(--link);
-    font-weight: 800;
-  }
-  .rest::after {
-    content: "";
-    width: 0.6rem;
-    height: 0.6rem;
-    border: solid currentColor;
-    border-width: 0 2.5px 2.5px 0;
-    rotate: 45deg;
-    translate: 0 -0.15rem;
-  }
-  .rest[aria-expanded="true"]::after {
-    rotate: 225deg;
-    translate: 0 0.15rem;
+    font: var(--font-label);
   }
   .question {
     display: grid;
@@ -129,8 +115,7 @@
     height: 1.5rem;
     border: 2px dashed currentColor;
     border-radius: 50%;
-    font-weight: 800;
-    line-height: 1;
+    font: var(--font-pin);
   }
   @media (min-width: 60.01rem) and (max-width: 123rem) {
     .rest {

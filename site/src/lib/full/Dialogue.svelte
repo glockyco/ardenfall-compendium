@@ -69,38 +69,21 @@
 {/snippet}
 
 {#snippet heading(text: string, who: string | null)}
-  <svelte:element this={who ? "h4" : "h3"} class="heading">{text}</svelte:element>
+  <svelte:element this={who ? "h4" : "h3"} class="minor">{text}</svelte:element>
 {/snippet}
 
 <style>
-  /* As the headings between the choices of a quest. */
-  .heading {
-    margin-top: var(--space-3);
-    margin-bottom: var(--space-1);
-    color: var(--ink);
-    font:
-      800 var(--text) / 1.3 "Alegreya Sans",
-      "Alegreya Sans Fallback",
-      sans-serif;
-  }
-  .heading:first-child {
-    margin-top: 0;
-  }
   .greeting + .greeting {
-    margin-top: var(--space-2);
+    margin-top: var(--space-3);
   }
   .soft {
     color: var(--ink-soft);
+    font: var(--font-small);
   }
-  .when {
-    color: var(--ink-soft);
-    font-size: var(--text-small);
-    font-weight: 800;
-  }
-  .greeting > * + .when {
-    margin-top: var(--space-2);
+  .ask + :global(.when) {
+    margin-top: var(--space-1);
   }
   .ask {
-    font-weight: 800;
+    font: var(--font-name);
   }
 </style>

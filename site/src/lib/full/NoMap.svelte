@@ -22,6 +22,6 @@
   }
   p + p {
     margin-top: var(--space-1);
-    font-size: 1rem;
+    font: var(--font-small);
   }
 </style>

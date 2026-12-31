@@ -211,6 +211,7 @@
 
 <style>
   .note {
-    font-size: var(--text);
+    max-width: var(--reading);
+    font: var(--font-text);
   }
 </style>

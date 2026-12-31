@@ -34,8 +34,7 @@
     border: 0;
     background: var(--panel-raised);
     color: var(--ink);
-    font: inherit;
-    font-size: var(--text-small);
+    font: var(--font-small);
     white-space: nowrap;
     cursor: pointer;
   }
@@ -48,7 +47,7 @@
   h2 {
     margin: 0;
     padding: 0.125rem var(--space-2) var(--space-0);
-    font: 700 1.25rem/1.1 var(--display);
+    font: var(--font-group);
   }
   svg {
     width: 1.25rem;

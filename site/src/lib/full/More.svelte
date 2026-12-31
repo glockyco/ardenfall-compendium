@@ -34,14 +34,14 @@
 </script>
 
 {#snippet inside()}
-  <summary title={isUnconfirmed ? UNCONFIRMED_HINT : undefined}>
+  <summary class="opens" title={isUnconfirmed ? UNCONFIRMED_HINT : undefined}>
     {#if looks.length > 0}
       <span class="looks">
         {#each looks as look, at (at)}<Icon {look} size={22} />{/each}
       </span>
     {/if}{#if note}<span>{title}<small>{note}</small></span>{:else}{title}{/if}
   </summary>
-  <div>
+  <div class="flow">
     <!-- A summary opens the fold, so its own words can't be a link. -->
     {#if isUnconfirmed}<p class="why">
         <a href={unconfirmedPath}>What "unconfirmed" means</a>
@@ -53,7 +53,7 @@
 <!-- With `open` as a value, Svelte would undo what the reader did before the scripts ran. -->
 {#if count !== undefined && count < 3}
   <!-- What nobody has confirmed gets no mark on the map before a reader asks for it. -->
-  <div class="few" data-open={isUnconfirmed ? undefined : ""}>
+  <div class="few flow" data-open={isUnconfirmed ? undefined : ""}>
     {#if isUnconfirmed}<p><a href={unconfirmedPath} title={UNCONFIRMED_HINT}>{title}</a></p>{/if}
     {@render children()}
   </div>
@@ -79,7 +79,7 @@
     width: fit-content;
     min-height: 2.75rem;
     color: var(--link);
-    font-weight: 800;
+    font: var(--font-name);
     list-style: none;
     cursor: pointer;
     transition: color var(--quick);
@@ -92,9 +92,7 @@
     color: var(--ink-soft);
     min-height: 0;
     padding-block: var(--space-2);
-    font-size: var(--text-small);
-    font-weight: 400;
-    line-height: 1.3;
+    font: var(--font-small);
   }
   /* Its pictures are as high as the area for a finger, so they need the room. */
   .line.pictured {
@@ -113,8 +111,7 @@
   summary small {
     display: block;
     color: var(--ink-soft);
-    font-size: var(--text-small);
-    font-weight: 400;
+    font: var(--font-small);
   }
   /* The arrow belongs to the title and not between it and the line below. */
   summary:has(small) {
@@ -129,25 +126,11 @@
   summary:hover {
     color: var(--beam);
   }
-  summary::after {
-    content: "";
-    flex: none;
-    width: 0.6rem;
-    height: 0.6rem;
-    border: solid currentColor;
-    border-width: 0 2.5px 2.5px 0;
-    rotate: 45deg;
-    translate: 0 -0.15rem;
-  }
-  [open] > summary::after {
-    rotate: 225deg;
-    translate: 0 0.15rem;
-  }
   details > div {
     padding: var(--space-1) 0 var(--space-2);
   }
   .why {
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   .few a {
     color: inherit;
@@ -155,13 +138,6 @@
   .few > p {
     margin-top: var(--space-2);
     color: var(--ink-soft);
-    font-weight: 800;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    summary::after {
-      transition:
-        rotate var(--calm) var(--ease),
-        translate var(--calm) var(--ease);
-    }
+    font: var(--font-name);
   }
 </style>

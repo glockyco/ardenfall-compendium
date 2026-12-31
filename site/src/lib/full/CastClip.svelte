@@ -98,8 +98,7 @@
     padding: var(--space-1) var(--space-3) var(--space-2);
     border: 0;
     background: none;
-    font: inherit;
-    font-weight: 800;
+    font: var(--font-name);
     cursor: pointer;
   }
   /* On a phone the word would cover whoever casts the spell. `aria-label` still says it. */

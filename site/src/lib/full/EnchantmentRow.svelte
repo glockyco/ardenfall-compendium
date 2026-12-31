@@ -75,14 +75,13 @@
 
 <style>
   .does {
-    line-height: 1.35;
+    font: var(--font-text);
   }
   .does + p {
     margin-top: var(--space-0);
   }
   b {
     color: var(--tone-blossom);
-    font-weight: 800;
     white-space: nowrap;
   }
   /* The column of one enchantment is too narrow for several of its items beside each other. */

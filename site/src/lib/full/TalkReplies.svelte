@@ -33,7 +33,7 @@
 
 <style>
   ul {
-    margin-top: var(--space-1);
+    margin-top: var(--space-2);
   }
   span {
     display: block;

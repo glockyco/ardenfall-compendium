@@ -39,10 +39,9 @@
   }
   p {
     margin: 0;
-    line-height: 1.3;
   }
   a {
-    font-weight: 800;
+    font: var(--font-name);
   }
   /* The whole note is the link. */
   a::after {
@@ -53,6 +52,6 @@
   small {
     display: block;
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
 </style>

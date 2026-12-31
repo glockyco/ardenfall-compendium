@@ -42,8 +42,12 @@
     z-index: 2;
     width: 100%;
     padding: 3.5rem var(--space-3) var(--space-3);
-    background: linear-gradient(transparent, rgb(24 7 10 / 82%) 52%, rgb(24 7 10 / 94%));
-    font: 700 var(--tile-name) / 1.05 var(--display);
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--ground-deep) 82%, transparent) 52%,
+      color-mix(in srgb, var(--ground-deep) 94%, transparent)
+    );
+    font: var(--font-group);
   }
   .band {
     align-items: center;
@@ -63,14 +67,14 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(90deg, #2b1116 38%, transparent 62%);
+    background: linear-gradient(90deg, var(--paint-shade) 38%, transparent 62%);
   }
   @media (max-width: 40rem) {
     .band > :global(.art) {
       left: 47%;
     }
     .band::before {
-      background: linear-gradient(90deg, #2b1116 46%, transparent 68%);
+      background: linear-gradient(90deg, var(--paint-shade) 46%, transparent 68%);
     }
   }
   .tile:hover b,

@@ -94,13 +94,10 @@
     margin: 0;
   }
   dt {
-    font: 700 var(--title-3) / 1.1 var(--display);
+    font: var(--font-group);
   }
   dt small {
-    font:
-      800 var(--text-small) "Alegreya Sans",
-      "Alegreya Sans Fallback",
-      sans-serif;
+    font: var(--font-label);
   }
   dd {
     margin: 0;
@@ -121,7 +118,7 @@
     margin-bottom: var(--space-0);
   }
   .meaning {
-    line-height: 1.3;
+    font: var(--font-text);
   }
   .scene + dt {
     margin-top: var(--space-2);
@@ -130,7 +127,7 @@
     margin: var(--space-2) 0 0;
     align-items: center;
     color: var(--ink-soft);
-    line-height: 1.3;
+    font: var(--font-small);
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: var(--space-2);

@@ -3,24 +3,22 @@
   import { onMount, tick } from "svelte";
   import Head from "#lib/components/Head.svelte";
   import { game, titled } from "#lib/build.ts";
+  import Cards from "./Cards.svelte";
   import Facts from "./Facts.svelte";
   import { openFold } from "./folds.ts";
   import Groups from "./Groups.svelte";
   import { inOne, type Piece, textOf } from "./links.ts";
-  import ListRow from "./ListRow.svelte";
   import { tieMap } from "./maptie.svelte.ts";
   import More from "./More.svelte";
   import MoreQuests from "./MoreQuests.svelte";
   import Page from "./Page.svelte";
   import Opening from "./Opening.svelte";
   import Part from "./Part.svelte";
-  import { figureOf, viewOf } from "./photos.ts";
   import Pieces from "./Pieces.svelte";
   import type { WayGuide } from "./questguides.server.ts";
   import type { QuestNeighbours } from "./questlist.server.ts";
   import type { questAt } from "./quests.server.ts";
   import QuestTrack, { AFFECTS, type Ask, DECIDES } from "./QuestTrack.svelte";
-  import Rows from "./Rows.svelte";
   import Scene from "./Scene.svelte";
   import SpotMap from "./SpotMap.svelte";
   import Table from "./Table.svelte";
@@ -185,7 +183,7 @@
         This quest can end in {endings.length} ways.
         <button
           type="button"
-          class="button quiet"
+          class="button quiet opens"
           aria-expanded={isTold}
           onclick={isTold ? hide : tell}
         >
@@ -222,48 +220,34 @@
 {/snippet}
 {#snippet notes()}
   {#each guide.shared as pieces, at (at)}
-    <p class="note" class:secret={endings.length > 0}><Pieces {pieces} /></p>
+    <p class:secret={endings.length > 0}><Pieces {pieces} /></p>
   {/each}
   {#if guide.when.length > 0}
-    <p class="note soft">
+    <p>
       {guide.when.join(" ")}
       {#if ready && isTold}Select an ending to see only its steps.{/if}
     </p>
   {/if}
-  {#if data.awards}<p class="note" id="achievements"><Pieces pieces={data.awards} /></p>{/if}
+  {#if data.awards}<p id="achievements"><Pieces pieces={data.awards} /></p>{/if}
 {/snippet}
 {#snippet few()}
   {#each data.groups as { id: group, title, cards } (group)}
-    <Part id={group} {title}>{@render rows(cards)}</Part>
+    <Part id={group} {title}><Cards items={cards} isSlim isBeside /></Part>
   {/each}
-  {@render others()}
+  {@render others(true)}
 {/snippet}
 {#snippet below()}
   {#if count > 3}
     <Groups groups={data.groups} />
-    {@render others()}
+    {@render others(false)}
   {/if}
   {#if data.near}<MoreQuests near={data.near} />{/if}
 {/snippet}
-{#snippet rows(cards: Data["others"])}
-  <Rows>
-    {#each cards as { id, name, href, line, picture, isCutout, kind } (id)}
-      <ListRow
-        {name}
-        {href}
-        look={isCutout
-          ? figureOf(kind === "creatures" ? "creature" : "person", picture)
-          : (viewOf(picture) ?? "")}
-        lines={line ? [[{ text: line }]] : []}
-      />
-    {/each}
-  </Rows>
-{/snippet}
 <!-- One of them can be the answer to what the quest asks. -->
-{#snippet others()}
+{#snippet others(isBeside: boolean)}
   {#if data.others.length > 0}
     <div class="fold">
-      <More title="Show who else takes part">{@render rows(data.others)}</More>
+      <More title="Show who else takes part"><Cards items={data.others} isSlim {isBeside} /></More>
     </div>
   {/if}
 {/snippet}
@@ -311,7 +295,7 @@
       <Part id="changes" title="After the quest">
         <div class="fold">
           <More title="What changes for good">
-            {#each guide.changes as pieces, at (at)}<p class="note"><Pieces {pieces} /></p>{/each}
+            {#each guide.changes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
           </More>
         </div>
       </Part>
@@ -394,12 +378,6 @@
       display: none;
     }
   }
-  .note:not(:first-child) {
-    margin-top: var(--space-2);
-  }
-  .soft {
-    color: var(--ink-soft);
-  }
   /* The chosen ending stays in view while the reader follows it. */
   .picked {
     position: sticky;
@@ -416,7 +394,7 @@
     background: var(--lit);
   }
   .picked strong {
-    font: 700 var(--title-4) / 1.1 var(--display);
+    font: var(--font-group);
   }
   /* A step that an address names stands below it. */
   .quest:has(.picked) :global([id^="step-"]) {

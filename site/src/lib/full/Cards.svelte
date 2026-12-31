@@ -10,29 +10,26 @@
     isSlim?: boolean;
     /** Whether a few photos take the room of many, up to three to a line and one below the other on a phone. */
     isLarge?: boolean;
+    /** Whether they stand in the column beside a map, three to a line. */
+    isBeside?: boolean;
     /** The level of the names, one below the heading of the list. Those that lead to parts of the page are none. */
     heading?: "p" | "h2" | "h3" | "h4";
   }
-  const { items, isSlim = false, isLarge = false, heading = "h3" }: Props = $props();
+  const {
+    items,
+    isSlim = false,
+    isLarge = false,
+    isBeside = false,
+    heading = "h3",
+  }: Props = $props();
   const tie = mapTie();
   /** One colour for each kind, so that a reader sees on every page what someone or something is. */
   const SUNS: Record<string, string> = { creatures: "--sun-creature", finds: "--sun-thing" };
-  /**
-   * The longest name that fits into one line. All names of a list are as large as it allows, so that they stand in one
-   * line each. A longer one takes two and doesn't make the others small.
-   */
-  const letters = $derived.by(() => {
-    const [least, most] = items.some(({ picture, isCutout }) => picture && !isCutout) ? [20, 27] : [16, 17]; // prettier-ignore
-    return Math.max(
-      least,
-      ...items.map(({ name }) => name.length).filter((length) => length <= most),
-    );
-  });
   const drawingOf = (id: string) => kinds.find((kind) => kind.id === id)!;
 </script>
 
 <div class="cards">
-  <ul class:slim={isSlim} class:large={isLarge} style:--letters={letters}>
+  <ul class:slim={isSlim} class:large={isLarge} class:beside={isBeside}>
     {#each items as item, at (item.id ?? item.href)}
       {@const { id, name, href, line, when, picture, isCutout, icon, kind, emblem } = item}
       <li
@@ -82,10 +79,8 @@
             <a {href}>{name}</a>
           </svelte:element>
           <!-- The whole card is the link, so its line holds none. -->
-          <div class="lines">
-            {#if line}<p>{line}</p>{/if}
-            {#if when}<p>{when}</p>{/if}
-          </div>
+          {#if line}<p>{line}</p>{/if}
+          {#if when}<p>{when}</p>{/if}
         </div>
         <!-- It lies above the link, which spans the card. -->
         {#if id && tie?.has(id)}<div class="show"><Show {id} {name} /></div>{/if}
@@ -121,6 +116,13 @@
     );
     gap: var(--space-4) var(--gap, var(--between, var(--space-5)));
   }
+  /* Below the map of a narrow window they have the whole width, as all others do. */
+  @media (min-width: 62.01rem) {
+    .beside {
+      --cards: 3;
+      --between: var(--space-3);
+    }
+  }
   @media (max-width: 62rem) {
     ul {
       --between: 1.25rem;
@@ -129,13 +131,14 @@
   /* The figure stands free before a painted sun, as the creature does on the poster of the quest. */
   .card {
     position: relative;
+    isolation: isolate;
     /* Without a width, Safari makes a card as wide as the list when its button appears. */
     width: 100%;
     text-align: center;
   }
   /*
-   * A figure, its name and its lines stand in rows of the whole list, so that a name of two lines moves the lines of
-   * its neighbours as well. The space below a card is its own, because the rows inside it have none between them.
+   * The figures of a line end at one height, so the names begin at one. A name and its facts stay together, however many
+   * lines the names beside it have. The space below a card is its own, because the rows inside it have none between them.
    */
   ul:not(:has(.scene)) {
     row-gap: 0;
@@ -144,14 +147,8 @@
   ul:not(:has(.scene)) > .card {
     display: grid;
     grid-template-rows: subgrid;
-    grid-row: span 3;
-    padding-bottom: var(--space-4);
-  }
-  ul:not(:has(.scene)) > .card > .text {
-    display: grid;
-    grid-template-rows: subgrid;
     grid-row: span 2;
-    align-content: start;
+    padding-bottom: var(--space-4);
   }
   .figure {
     position: relative;
@@ -168,9 +165,24 @@
     translate: -50% 0;
     transition: filter var(--quick);
   }
-  .card:has(a:hover) .figure::before,
-  :is(.pointed, .chosen) .figure::before {
+  .card:has(a:hover) .figure::before {
     filter: brightness(1.25);
+  }
+  /* The same areas as those of a row. */
+  .card:not(.scene)::before {
+    content: "";
+    position: absolute;
+    inset: -0.5rem -0.5rem calc(var(--space-4) - var(--space-2));
+    z-index: -1;
+    background: var(--area, transparent);
+    clip-path: var(--chipped);
+    transition: background var(--quick);
+  }
+  .card.pointed {
+    --area: var(--panel);
+  }
+  .card.chosen {
+    --area: var(--lit);
   }
   .picture {
     position: absolute;
@@ -179,7 +191,7 @@
     height: 93%;
     object-fit: contain;
     object-position: 50% 100%;
-    filter: drop-shadow(0 0.5rem 0.6rem rgb(24 7 10 / 55%));
+    filter: drop-shadow(0 0.5rem 0.6rem color-mix(in srgb, var(--ground-deep) 55%, transparent));
   }
   /* As in a row, something slim lies across its sun. */
   .picture.across {
@@ -189,7 +201,8 @@
     max-width: none;
     translate: -50% -48%;
     rotate: 40deg;
-    filter: brightness(var(--lift)) drop-shadow(0 0.5rem 0.6rem rgb(24 7 10 / 55%));
+    filter: brightness(var(--lift))
+      drop-shadow(0 0.5rem 0.6rem color-mix(in srgb, var(--ground-deep) 55%, transparent));
   }
   /* Someone is cut at the waist, so the picture ends in the round of the sun. The head reaches over it. */
   .bust .figure {
@@ -237,20 +250,11 @@
     clip-path: var(--chipped);
   }
   .text {
-    padding: var(--space-2) var(--space-0) 0;
+    padding: var(--space-2) 0 0;
   }
   .name {
     container-type: inline-size;
-    font-size: var(--title-4);
-    line-height: 1.1;
-  }
-  .name a {
-    font-size: clamp(1rem, 100cqi / (var(--letters) * 0.54), var(--title-4));
-  }
-  /* It looks like the headings of other cards. */
-  p.name {
-    font-family: var(--display);
-    font-weight: 700;
+    font: var(--font-tile);
   }
   /* As high as a finger or a pointer needs. */
   a {
@@ -258,9 +262,6 @@
     padding-block: 0.125rem;
     color: var(--ink);
     text-decoration: none;
-  }
-  .chosen .name a {
-    color: var(--beam);
   }
   a::after {
     content: "";
@@ -278,12 +279,6 @@
     outline-offset: 3px;
     border-radius: 2px;
   }
-  .lines {
-    display: contents;
-  }
-  ul:not(:has(.scene)) .lines {
-    display: block;
-  }
   p:not(.name) {
     /* The line lies above the link, which spans the card, and lets clicks through to it. */
     position: relative;
@@ -291,8 +286,7 @@
     margin-top: 0.075rem;
     pointer-events: none;
     color: var(--ink-soft);
-    font-size: var(--text-small);
-    line-height: 1.3;
+    font: var(--font-small);
     text-wrap: balance;
   }
 
@@ -371,7 +365,11 @@
     width: 100%;
     aspect-ratio: auto;
     border-radius: 0;
-    background: linear-gradient(to top, rgb(24 7 10 / 88%) 25%, rgb(24 7 10 / 0%));
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--area, var(--ground-deep)) 88%, transparent) 25%,
+      transparent
+    );
     translate: none;
   }
   /* An empty sky stands out over the upper edge, so that the place fills the tile. */
@@ -450,6 +448,15 @@
     right: 0.75rem;
     translate: none;
   }
+  /* A long name may use some of the space between two cards, so that it stays in one line. */
+  ul:not(:has(.scene)) .name {
+    margin-inline: -0.5rem;
+  }
+  /* On a photo it stands like a heading. */
+  .scene .name,
+  ul:has(.scene) .drawn .name {
+    font: var(--font-group);
+  }
   .scene p:not(.name) {
     color: var(--ink);
   }
@@ -457,6 +464,9 @@
     outline-offset: -6px;
   }
   @media (max-width: 40rem) {
+    ul:not(.large):has(.scene) .name {
+      font: var(--font-tile);
+    }
     /* Two photos stand side by side with the names below them, because a long name would cover the place. */
     ul:not(.large):has(.scene) {
       gap: var(--space-3) var(--space-2);
@@ -519,12 +529,21 @@
       width: 4.25rem;
     }
     .slim:not(:has(.scene)) > .card > .text {
-      display: block;
-      grid-row: auto;
       padding: 0;
     }
     .slim p:not(.name) {
       text-wrap: pretty;
+    }
+    /* Beside its picture a card is a row, and its name looks like that of one. */
+    .slim:not(:has(.scene)) .name {
+      margin-inline: 0;
+      font: var(--font-name);
+    }
+    .slim:not(:has(.scene)) .name a:not(:hover) {
+      color: var(--link);
+    }
+    .slim:not(:has(.scene)) .name a {
+      text-decoration-line: underline;
     }
     /* As in a row. */
     .slim:not(:has(.scene)):has(.show) > .card {

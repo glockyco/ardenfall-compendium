@@ -48,7 +48,6 @@
   button {
     border: 0;
     background: none;
-    font: inherit;
     cursor: pointer;
   }
   svg {
@@ -57,31 +56,42 @@
     stroke-linejoin: round;
   }
   .sign {
+    position: relative;
+    isolation: isolate;
     display: grid;
     justify-items: center;
     align-content: center;
-    gap: 2px;
     width: 2.75rem;
     height: 2.75rem;
     padding: 0;
     color: var(--link);
-    font-size: var(--text-small);
-    line-height: 1;
-  }
-  /* Beside it stands the value of the row. */
-  .sign:focus-visible {
-    outline-offset: -3px;
+    font: var(--font-small);
   }
   .sign svg {
-    width: 1.375rem;
-    height: 1.375rem;
+    width: 1.25rem;
+    height: 1.25rem;
     stroke-width: 1.75;
   }
+  /* An outline says what a press would choose, and a filled sign what the map shows. */
   .sign:is(:hover, .pointed) {
+    outline: 1px solid var(--line-control);
+    outline-offset: -1px;
     color: var(--ink);
   }
+  .sign:focus-visible {
+    outline: 3px solid var(--beam);
+    outline-offset: -3px;
+  }
   .sign[aria-pressed="true"] {
-    color: var(--beam);
+    color: var(--ink-dark);
+  }
+  .sign[aria-pressed="true"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--beam);
+    clip-path: var(--chipped);
   }
   .pin {
     position: relative;
@@ -95,10 +105,7 @@
     border-radius: 1em;
     background: var(--tone, var(--ink));
     color: var(--ink-dark);
-    font:
-      800 0.9375rem/1 "Alegreya Sans",
-      "Alegreya Sans Fallback",
-      sans-serif;
+    font: var(--font-pin);
     vertical-align: 0.12em;
   }
   .pin svg {

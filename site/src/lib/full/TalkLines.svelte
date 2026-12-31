@@ -23,10 +23,9 @@
 <style>
   p {
     max-width: var(--reading);
-    line-height: 1.45;
   }
   p + p {
-    margin-top: var(--space-1);
+    margin-top: var(--space-2);
   }
   /* The game shows it between stars, in another color. */
   em {

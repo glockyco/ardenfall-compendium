@@ -65,15 +65,14 @@
     border: 0;
     background: var(--panel);
     color: var(--ink-soft);
-    font: inherit;
-    font-size: var(--text-small);
+    font: var(--font-small);
     white-space: nowrap;
     cursor: pointer;
   }
   [aria-pressed="true"] {
     background: var(--panel-raised);
     color: var(--ink);
-    font-weight: 800;
+    font: var(--font-label);
   }
   button:hover {
     color: var(--beam);
@@ -95,13 +94,6 @@
   select {
     flex: 1;
     min-width: 0;
-    min-height: 2.75rem;
-    padding: var(--space-0) var(--space-2);
-    border: 1px solid var(--line-control);
-    border-radius: 2px;
-    background: var(--ground-deep);
-    color: var(--ink);
-    font: inherit;
   }
   @media (max-width: 40rem) {
     .menu {

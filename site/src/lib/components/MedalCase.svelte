@@ -19,9 +19,13 @@
     justify-content: center;
     padding-bottom: 12%;
     background:
-      radial-gradient(circle at 50% 44%, #f0a24a 0 24%, transparent 24.4%),
-      radial-gradient(circle at 50% 44%, transparent 34%, #2b1116 88%),
-      repeating-conic-gradient(from 6deg at 50% 44%, #a8482a 0 12deg, #8a3524 12deg 24deg);
+      radial-gradient(circle at 50% 44%, var(--paint-gold) 0 24%, transparent 24.4%),
+      radial-gradient(circle at 50% 44%, transparent 34%, var(--paint-shade) 88%),
+      repeating-conic-gradient(
+        from 6deg at 50% 44%,
+        var(--paint-ray) 0 12deg,
+        var(--paint-ray-deep) 12deg 24deg
+      );
   }
   .case::before {
     content: "";
@@ -31,15 +35,15 @@
     width: calc(min(52cqh, 42cqw) * 1.25);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: #f0a24a;
+    background: var(--paint-gold);
     translate: -50% -50%;
   }
   .case > :global(span) {
     --medallion: min(52cqh, 42cqw);
-    --line-control: #ffcf82;
+    --line-control: var(--paint-gold-light);
     border-radius: 50%;
-    background: radial-gradient(circle closest-side, #171013 88%, transparent 90%);
-    filter: drop-shadow(0 0.4rem 0.7rem rgb(24 7 10 / 60%));
+    background: radial-gradient(circle closest-side, var(--paint-coin) 88%, transparent 90%);
+    filter: drop-shadow(0 0.4rem 0.7rem color-mix(in srgb, var(--ground-deep) 60%, transparent));
   }
   .case > :global(:nth-child(2)) {
     z-index: 1;

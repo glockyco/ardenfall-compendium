@@ -25,15 +25,14 @@
     border-left: 3px solid var(--accent);
   }
   p {
-    font-size: var(--text-lead);
+    font: var(--font-lead);
     font-style: italic;
-    line-height: 1.4;
   }
   .small {
     margin-block: var(--space-2);
   }
   .small p {
-    font-size: var(--text);
+    font: var(--font-text);
   }
   footer {
     margin-top: var(--space-1);

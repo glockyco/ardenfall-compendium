@@ -21,12 +21,12 @@
     display: flex;
     align-items: center;
     gap: var(--space-1);
-    line-height: 1.3;
+    font: var(--font-text);
   }
   b {
     min-width: 3.25rem;
     color: var(--tone-creature);
-    font: 700 var(--title-4) / 1 var(--display);
+    font: var(--font-name);
   }
   .good b {
     color: var(--tone-plant);

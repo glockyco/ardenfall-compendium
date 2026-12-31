@@ -39,7 +39,6 @@
     border: 0;
     background: var(--panel);
     color: var(--ink-soft);
-    font: inherit;
     cursor: pointer;
   }
   button:hover {
@@ -49,7 +48,7 @@
     background: var(--panel-raised);
     box-shadow: inset 0 -4px var(--beam);
     color: var(--ink);
-    font-weight: 800;
+    font: var(--font-label);
   }
   button:focus-visible {
     outline-offset: -3px;

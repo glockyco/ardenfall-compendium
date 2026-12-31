@@ -61,6 +61,15 @@
     scale: 1.1;
     transform-origin: 50% 100%;
   }
+  /* The longest word needs this room on a narrow phone. */
+  @media (max-width: 22.5rem) {
+    .greeting {
+      gap: var(--space-3);
+    }
+    .figure {
+      width: 7rem;
+    }
+  }
   /* Each word stands above what it means, as in a textbook. */
   .greeting blockquote {
     display: flex;
@@ -70,7 +79,7 @@
   }
   blockquote > a {
     color: var(--ink);
-    font: 700 var(--title-2) / 1 var(--display);
+    font: var(--font-poster);
     text-decoration: none;
   }
   blockquote > a:hover {
@@ -80,13 +89,10 @@
     display: block;
     margin-top: var(--space-1);
     color: var(--tone-plant);
-    font:
-      400 var(--text-lead) / 1.2 "Alegreya Sans",
-      "Alegreya Sans Fallback",
-      sans-serif;
+    font: var(--font-lead);
   }
   .by {
     margin-top: var(--space-3);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
 </style>

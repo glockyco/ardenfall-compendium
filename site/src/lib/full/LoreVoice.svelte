@@ -46,21 +46,17 @@
   p {
     margin: 0;
   }
-  .who {
-    line-height: 1.25;
-  }
   .who a {
-    font-weight: 800;
+    font: var(--font-name);
   }
   small {
     display: block;
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   .quote {
     margin-top: var(--space-2);
-    font-size: var(--text-lead);
-    line-height: 1.4;
+    font: var(--font-lead);
   }
   em,
   .quote span {
@@ -69,6 +65,6 @@
   .note {
     margin-top: var(--space-2);
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
 </style>

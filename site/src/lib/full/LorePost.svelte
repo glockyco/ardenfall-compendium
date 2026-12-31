@@ -17,6 +17,6 @@
   .from {
     margin-top: var(--space-2);
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
 </style>

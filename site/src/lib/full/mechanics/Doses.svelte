@@ -57,10 +57,9 @@
   }
   .text {
     grid-area: text;
-    line-height: 1.3;
   }
   .name {
-    font-weight: 800;
+    font: var(--font-name);
   }
   a {
     text-decoration-thickness: 1px;
@@ -69,15 +68,14 @@
   .line,
   .others {
     color: var(--ink-soft);
-    font-size: var(--text-small);
+    font: var(--font-small);
   }
   .others {
     grid-area: others;
   }
   .value {
     grid-area: value;
-    font-size: var(--title-4);
-    font-weight: 800;
+    font: var(--font-name);
     text-align: right;
   }
   .lanes {
@@ -92,10 +90,7 @@
     background: var(--bar);
     clip-path: var(--chipped);
     color: var(--ink-dark);
-    font-style: normal;
-    font-size: var(--text-small);
-    font-weight: 800;
-    line-height: 1.4;
+    font: var(--font-label);
   }
   /* Both start at the same moment, so the first one is lost. */
   .lanes:not(.added) i {

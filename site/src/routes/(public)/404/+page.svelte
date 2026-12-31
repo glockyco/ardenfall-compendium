@@ -43,7 +43,7 @@
     display: grid;
     align-items: end;
     min-height: clamp(36rem, calc(100svh - var(--header)), 58rem);
-    background: #26337a;
+    background: var(--paint-sea);
   }
   .window {
     position: absolute;
@@ -68,15 +68,19 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgb(13 14 46 / 92%) 25%, rgb(13 14 46 / 0%) 75%);
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--paint-sea-deep) 92%, transparent) 25%,
+      transparent 75%
+    );
   }
   .text {
     position: relative;
     padding: 14rem var(--sides) calc(var(--brush) + var(--space-5));
   }
   .code {
-    color: var(--beam);
-    font: 700 clamp(6rem, 17vw, 13rem) / 0.8 var(--display);
+    color: var(--paint-gold-light);
+    font: var(--font-code);
   }
   h1 {
     margin: var(--space-3) 0 var(--space-4);
@@ -84,8 +88,7 @@
   button {
     border: 0;
     background: none;
-    font: inherit;
-    font-weight: 800;
+    font: var(--font-name);
     cursor: pointer;
   }
   /* Without scripts there is no search. */
@@ -103,7 +106,11 @@
       --lamp: 0.65;
     }
     .window::after {
-      background: linear-gradient(to top, rgb(13 14 46 / 94%) 45%, rgb(13 14 46 / 0%) 80%);
+      background: linear-gradient(
+        to top,
+        color-mix(in srgb, var(--paint-sea-deep) 94%, transparent) 45%,
+        transparent 80%
+      );
     }
   }
 </style>
