@@ -338,24 +338,6 @@
       "share": 0.4,
       "each": 2,
       "round": "whole"
-    },
-    {
-      "name": "Bogs",
-      "attributes": ["heavy_weapon"],
-      "add": 1000,
-      "perLevel": 5,
-      "share": 0.4,
-      "each": 2,
-      "round": "whole"
-    },
-    {
-      "name": "Muds",
-      "attributes": ["heavy_weapon"],
-      "add": 1500,
-      "perLevel": 5,
-      "share": 0.4,
-      "each": 2,
-      "round": "whole"
     }
   ],
   "locks": {
