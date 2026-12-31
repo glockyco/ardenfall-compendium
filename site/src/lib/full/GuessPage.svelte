@@ -72,6 +72,8 @@
     isReady = true;
   });
 
+  const pointsText = (points: number) => `${points} ${points === 1 ? "point" : "points"}`;
+
   const isPlaying = $derived(stage === "ask" || stage === "way" || stage === "answer");
   const latest = $derived(stage === "ask" ? undefined : tries.at(-1));
   /** The picture that the page shows. */
@@ -88,8 +90,11 @@
     return [
       { label: "Distance", value: metres(away) },
       { label: "Points", value: `${points} of ${FULL}` },
-      { label: "Near your mark", value: [{ text: nearest!.name, href: nearest!.href }] },
-      { label: "This round", value: `${total - latest.points + points} points` },
+      {
+        label: "Your mark",
+        value: [{ text: "Near " }, { text: nearest!.name, href: nearest!.href }],
+      },
+      { label: "Total so far", value: pointsText(total - latest.points + points) },
     ];
   });
 
@@ -140,7 +145,7 @@
           name: guess.name,
           href: `/places/${guess.place}`,
           picture: guess.picture,
-          line: `${metres(away)} away, ${points} ${points === 1 ? "point" : "points"}`,
+          line: `${metres(away)} away, ${pointsText(points)}`,
           spots: [{ x: guess.x, y: 0, z: guess.y }],
           round: [
             { x: guess.x, z: guess.y },
@@ -187,7 +192,7 @@
             <div><Title name={isTold ? now.name : NAME} kind={count} /></div>
             {#if stage === "ask"}{@render button("Guess", () => void tell(), mark !== undefined)}
             {:else if isTold}
-              {@render button(tries.length < round.length ? "Next picture" : "Result", go)}
+              {@render button(tries.length < round.length ? "Next picture" : "See your score", go)}
             {/if}
           </div>
         </Scene>
@@ -195,12 +200,14 @@
       <div class="told">
         {#if stage === "ask"}
           <Opening>
-            <p>Mark the spot on the map where you think this picture was taken.</p>
+            <p>Mark the place on the map.</p>
           </Opening>
         {:else}
           <Facts {facts} isWide />
           <p class="heard" role="status">
-            {#if isTold && latest}{now.name}, {metres(latest.away)} away, {latest.points} points{/if}
+            {#if isTold && latest}{now.name}, {metres(latest.away)} away, {pointsText(
+                latest.points,
+              )}{/if}
           </p>
         {/if}
       </div>
@@ -250,8 +257,8 @@
     label="Where the pictures were taken"
     isMapKept
   >
-    <Part id="pictures" title="Pictures"><Cards items={shown} isLarge /></Part>
-    <Part id="regions" title="Regions">{@render choice()}</Part>
+    <Part id="guesses" title="Your guesses"><Cards items={shown} isLarge /></Part>
+    <Part id="regions" title="Pictures from">{@render choice()}</Part>
   </Page>
 {:else}
   <Scene picture={data.scene} position="50% {50 + 100 * (data.scene?.sky ?? 0)}%">
@@ -263,13 +270,13 @@
   {#snippet above()}
     <Opening>
       <p>
-        Mark on the map where each of the five pictures was taken. The closer you are, the more
+        Mark on the map where each of the five pictures was taken. The closer your mark is, the more
         points you get.
       </p>
     </Opening>
   {/snippet}
   <Page {above}>
-    <Part id="regions" title="Regions">{@render choice()}</Part>
+    <Part id="regions" title="Pictures from">{@render choice()}</Part>
   </Page>
 {/if}
 
@@ -324,6 +331,12 @@
     /* Low enough that a phone shows all of it below the picture and the facts. */
     height: clamp(20rem, 100svh - 56.25vw - 17rem, 34rem);
   }
+  /* Here the title stands on the picture. */
+  @media (min-width: 40.01rem) {
+    .map {
+      height: clamp(20rem, 100svh - 56.25vw - 12rem, 34rem);
+    }
+  }
   @media (max-width: 62rem) {
     .told :global(.opening) {
       margin-top: 0;
@@ -349,7 +362,6 @@
       top: var(--header);
       grid-area: 1 / 2 / -1 / 3;
       height: calc(100svh - var(--header));
-      padding-right: calc(var(--sides) - 1rem);
     }
   }
 </style>
