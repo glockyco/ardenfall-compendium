@@ -3,6 +3,8 @@
   import { game, titled } from "#lib/build.ts";
   import Face from "./Face.svelte";
   import type { Glossary } from "./glossary.server.ts";
+  import Greeting from "./Greeting.svelte";
+  import LoreNote from "./LoreNote.svelte";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
@@ -12,11 +14,6 @@
   /** A small dictionary: each word with what it means and a line in which someone says it. */
   const { data }: { data: Glossary } = $props();
   const { greeting, groups } = $derived(data);
-  /** The comma or the full stop that belongs to a word of the greeting. */
-  const after = (at: number) => {
-    const next = greeting?.words[at + 1];
-    return next && !next.href ? next.text.trimEnd() : "";
-  };
 </script>
 
 <Head
@@ -25,36 +22,16 @@
   path="/words"
 />
 
+{#snippet kind()}<span>Part of the <a href="/lore">lore of Ardenfall</a></span>{/snippet}
 {#snippet above()}
   <div class="top">
     <div>
-      <Title name="Words" />
+      <Title name="Words" kind={data.isInLore ? kind : undefined} />
       <Opening>
         <p>Hover over a colored word in a conversation to see what it means.</p>
       </Opening>
     </div>
-    {#if greeting}
-      <div class="greeting">
-        {#if greeting.figure}
-          <div class="figure sun">
-            <img
-              src={greeting.figure.src}
-              srcset={greeting.figure.srcset}
-              sizes="(max-width: 40rem) 8rem, 15rem"
-              alt=""
-            />
-          </div>
-        {/if}
-        <div>
-          <blockquote>
-            {#each greeting.words as { text, meaning, href }, at (at)}
-              {#if href}<a {href}>{text}{after(at)}<small>{meaning}</small></a>{/if}
-            {/each}
-          </blockquote>
-          <p class="by"><a href={greeting.by.href}>{greeting.by.name}</a></p>
-        </div>
-      </div>
-    {/if}
+    {#if greeting}<Greeting {greeting} />{/if}
   </div>
 {/snippet}
 
@@ -62,7 +39,7 @@
   {#each groups as { id, title, words } (id)}
     <Part {id} {title}>
       <dl class:views={words.some(({ scene }) => scene)}>
-        {#each words as { id: own, name, href, language, meaning, scene, emblem, quotes } (own)}
+        {#each words as { id: own, name, href, language, meaning, scene, emblem, quotes, lore } (own)}
           <div id={own} class:pictured={scene}>
             {#if scene}
               <img
@@ -90,6 +67,7 @@
                   </p>
                 </blockquote>
               {/each}
+              {#each lore as one (one.href)}<LoreNote {...one} />{/each}
             </dd>
           </div>
         {/each}
@@ -108,69 +86,6 @@
       grid-template-columns: 5fr 7fr;
       align-items: start;
     }
-  }
-  .greeting {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    margin: 0;
-  }
-  .figure {
-    --sun: var(--sun-person);
-    position: relative;
-    flex: none;
-    width: clamp(8rem, 20vw, 15rem);
-    aspect-ratio: 1 / 1.1;
-    overflow: hidden;
-    border-radius: 0 0 999px 999px;
-  }
-  .figure::before {
-    bottom: 0;
-    left: 0;
-    width: 100%;
-  }
-  .figure img {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: 50% 100%;
-    scale: 1.1;
-    transform-origin: 50% 100%;
-  }
-  /* The longest word needs this room on a narrow phone. */
-  @media (max-width: 22.5rem) {
-    .greeting {
-      gap: var(--space-3);
-    }
-    .figure {
-      width: 7rem;
-    }
-  }
-  /* Each word stands above what it means, as in a textbook. */
-  .greeting blockquote {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-4);
-    margin: 0;
-  }
-  blockquote > a {
-    color: var(--ink);
-    font: var(--font-poster);
-    text-decoration: none;
-  }
-  blockquote > a:hover {
-    color: var(--beam);
-  }
-  blockquote > a small {
-    display: block;
-    margin-top: var(--space-1);
-    color: var(--tone-plant);
-    font: var(--font-lead);
-  }
-  .by {
-    margin-top: var(--space-3);
-    font: var(--font-small);
   }
   dl {
     display: grid;

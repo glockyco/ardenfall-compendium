@@ -16,9 +16,11 @@ import { factions, people, words } from "./documents.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { pageNamed, wordUrl } from "./glossary.server.ts";
 import { itemUrl } from "./itemlinks.server.ts";
-import { linked, type Named, type Piece } from "./links.ts";
-import { slug } from "./marks.ts";
+import { linked, type Named, type Piece, typeset } from "./links.ts";
+import type { LoreLink } from "./lore.ts";
+import { loreSaid } from "./lore.server.ts";
 import { onlyFirst, onlyPlaces, peopleNamed, questNamed } from "./named.server.ts";
+import { askId } from "./talk.ts";
 import type { TalkBeat, TalkCaseView, TalkQuestion, TalkSpeech, TalkView } from "./talk.ts";
 import { lower } from "./words.ts";
 
@@ -46,17 +48,23 @@ const named: readonly Named[] = [...groups, ...peopleNamed(persons.map(({ name }
 const SHORT = 700;
 
 export function talksAt(address: string): TalkView[] {
+  const said = loreSaid(address);
   return (people.get(address)?.talks ?? []).map((talk, at) =>
-    viewOf(talk, `/people/${address}`, at === 0 ? "ask" : `ask-${at + 1}`),
+    viewOf(talk, `/people/${address}`, (ask) => askId(at, ask), said),
   );
 }
 
-function viewOf(talk: Talk, home: string, start: string): TalkView {
+function viewOf(
+  talk: Talk,
+  home: string,
+  idOf: (ask: string) => string,
+  loreAt: ReadonlyMap<string, LoreLink>,
+): TalkView {
   /** A link stands once in each answer, because a reader opens one without the others. */
   const anew = () => new Set([home]);
   const said = ({ speaker, parts }: TalkLine, seen: Set<string>): TalkSpeech => ({
     speaker,
-    parts: parts.map(({ text, isAct }) => ({ pieces: onlyFirst(linked(text, named).map(asPerson), seen), isAct })), // prettier-ignore
+    parts: parts.map(({ text, isAct }) => ({ pieces: typeset(onlyFirst(linked(text, named).map(asPerson), seen)), isAct })), // prettier-ignore
   });
   const cases = (all: readonly TalkCase[], seen: Set<string>): TalkCaseView[] =>
     all.map(({ when, beats }) => ({ when, beats: beatsOf(beats, seen) }));
@@ -96,8 +104,11 @@ function viewOf(talk: Talk, home: string, start: string): TalkView {
     const { asks, gains, beats } = reply(topic);
     const further = talk.topics.filter(({ after }) => after === topic.asks[0]!.text).map(question);
     const last = beats.at(-1);
+    const id = idOf(topic.asks[0]!.text);
+    const lore = loreAt.get(id);
     return {
-      id: `${start}-${slug(topic.asks[0]!.text).slice(0, 60)}`,
+      id,
+      ...(lore ? { lore } : {}),
       asks,
       gains,
       // Whether the game lists it at once or keeps it for the next round, a player can say it after this answer.

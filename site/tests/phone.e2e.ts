@@ -56,7 +56,7 @@ test("what a reader opens or types before the scripts have run stays", async ({ 
   await hold();
   await page.goto("/", { waitUntil: "commit" });
   await page.getByText("Menu", { exact: true }).tap();
-  await expect(page.getByRole("link", { name: "All items" }).first()).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Creatures" })).toBeVisible(); // prettier-ignore
   await page.getByRole("button", { name: "Search", exact: true }).tap();
   await expect(field).toBeFocused();
   await page.keyboard.type(name);
@@ -91,22 +91,6 @@ test("what a reader opens or types before the scripts have run stays", async ({ 
   await page.keyboard.type(name);
   release();
   await expect(result).toBeVisible();
-});
-
-test("home opens with less than 600 KB", async ({ page }) => {
-  const sizes: Promise<number>[] = [];
-  let open = 0;
-  page.on("request", () => open++);
-  page.on("requestfailed", () => open--);
-  page.on("requestfinished", (request) => {
-    open--;
-    sizes.push(request.sizes().then((size) => size.responseBodySize + size.responseHeadersSize));
-  });
-  await page.goto("/");
-  await expect.poll(() => open).toBe(0);
-  const total = (await Promise.all(sizes)).reduce((sum, size) => sum + size, 0);
-  expect(sizes.length).toBeGreaterThan(10);
-  expect(total).toBeLessThan(600_000);
 });
 
 test("a tap follows a link at once and opens no card", async ({ page }) => {

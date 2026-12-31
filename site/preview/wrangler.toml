@@ -1,0 +1,32 @@
+# The site of the full game behind one password, until it is public. `scripts/deploy-preview.ts` publishes it.
+name = "ardenfall-compendium-preview"
+main = "worker.ts"
+compatibility_date = "2026-05-07"
+# The password holds at these addresses too, but nobody needs them.
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "ardenfall-preview.compendiums.org"
+custom_domain = true
+
+[assets]
+directory = "../.svelte-kit/preview"
+binding = "ASSETS"
+not_found_handling = "404-page"
+# Without this, Cloudflare serves every file without asking for the password.
+run_worker_first = true
+
+# A deployment fails while the Worker has no password.
+[secrets]
+required = ["PASSWORD"]
+
+# How often one address may try a password within a minute.
+[[ratelimits]]
+name = "ATTEMPTS"
+namespace_id = "4601"
+simple = { limit = 10, period = 60 }
+
+# The page that asks for the password holds its styles, fonts and pictures, because every other file needs the password.
+[build]
+command = "bun build --compile --target=browser --minify preview/password.html --outfile .svelte-kit/password.txt"

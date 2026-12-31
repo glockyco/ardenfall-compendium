@@ -12,6 +12,7 @@ import type {
   EnchantmentDocument,
   Group,
   FactionDocument,
+  LoreDocument,
   ItemDocument,
   PersonDocument,
   PlaceDocument,
@@ -76,6 +77,11 @@ const states = new Map((JSON.parse(readFileSync(join(documents, "effects.json"),
 const words = listIn<WordDocument>("words");
 /** What sorts the enchantments by what they do for a player. The Demo has too few to need it. */
 const enchantmentGroups = listIn<EnchantmentDocument & { group: Group }>("enchantments");
+/** The questions about the world. The Demo publishes none. */
+const loreFile = join(documents, "lore.json");
+const lore = existsSync(loreFile)
+  ? (JSON.parse(readFileSync(loreFile, "utf8")) as LoreDocument)
+  : null;
 /** The places that the game names and that nobody gets to. The Demo publishes none. */
 const closedPlaces = listIn<ClosedPlaceDocument>("closed");
 /** The game's own map, cut to the playable area. */
@@ -132,6 +138,7 @@ export {
   factions,
   interiorMaps,
   items,
+  lore,
   names,
   people,
   placeDocuments,

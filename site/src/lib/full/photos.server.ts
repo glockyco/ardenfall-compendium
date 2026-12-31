@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { lstatSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import { photosFolder } from "./documents.server.ts";
@@ -21,8 +21,11 @@ const folders = {
 export type PhotoKind = keyof typeof folders;
 
 const widths = [160, 320, 480, 640, 1120, 1920];
+/** A folder that isn't there has no pictures. One whose link leads nowhere has lost them, and reading it fails. */
 const under = (folder: string) =>
-  existsSync(folder) ? readdirSync(folder).filter((name) => !name.startsWith(".")) : [];
+  lstatSync(folder, { throwIfNoEntry: false })
+    ? readdirSync(folder).filter((name) => !name.startsWith("."))
+    : [];
 
 /** Each file of the site with its source, and the width of a picture. A clip has none. */
 export const photoFiles = new Map<string, { source: string; width?: number }>();

@@ -84,4 +84,10 @@
       gap: var(--space-3) var(--space-1);
     }
   }
+  /* Two long names beside each other would touch. */
+  @media (max-width: 22.5rem) {
+    strong {
+      font: var(--font-label);
+    }
+  }
 </style>

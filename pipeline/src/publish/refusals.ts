@@ -7,6 +7,7 @@ import type {
   CharacterDocument,
   CreationDocument,
   EnchantmentDocument,
+  LoreDocument,
   ItemDocument,
   RecipeFacts,
   RulesDocument,
@@ -23,6 +24,7 @@ import {
   CREATURE_FIELDS,
   type Direction,
   ENCHANTMENT_FIELDS,
+  LORE_FIELDS,
   FACTION_FIELDS,
   type Fields,
   INDEX_FIELDS,
@@ -132,14 +134,16 @@ export interface RuleDocuments {
   /** Null for the Demo, whose site has no page for them. */
   readonly words: readonly WordDocument[] | null;
   readonly enchantments: readonly EnchantmentDocument[] | null;
-  /** The same. */
+  /** Null without a written text. */
+  readonly lore: LoreDocument | null;
+  /** Null for the Demo. */
   readonly closed: readonly ClosedPlaceDocument[] | null;
 }
 
 /** Why the documents about the rules must not be written. */
 export function rulesRefusals(
   published: Published,
-  { creation, character, effects, basics, words, enchantments, closed }: RuleDocuments,
+  { creation, character, effects, basics, words, enchantments, lore, closed }: RuleDocuments,
   spoken: ReadonlySet<string>,
 ): string[] {
   const problems = new Set<string>();
@@ -149,6 +153,7 @@ export function rulesRefusals(
   for (const effect of effects) reader.read(effect, STATE_FIELDS, `effects ${effect.name}`);
   for (const word of words ?? []) reader.read(word, WORD_FIELDS, `words ${word.name}`);
   for (const one of enchantments ?? []) reader.read(one, ENCHANTMENT_FIELDS, `enchantments ${one.name}`); // prettier-ignore
+  if (lore !== null) reader.read(lore, LORE_FIELDS, "lore");
   // Their sentences may say the names of places that have no page.
   const names = new Set((closed ?? []).map(({ name }) => name));
   const closedReader = new Reader(published, documentsOf(published), problems, names);

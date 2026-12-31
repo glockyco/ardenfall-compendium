@@ -36,6 +36,8 @@ const framed = [
     "/places",
     "/factions",
     "/words",
+    "/lore",
+    "/lore/how-deep-is-the-marsh",
     "/items/enchantments",
     "/items/moorhen-sabre",
     "/items/kinds/weapons",

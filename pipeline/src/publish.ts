@@ -67,6 +67,7 @@ async function main(): Promise<number> {
     basics: gameOf(build) === "demo" ? basicsOf(loaded) : publishRules(site),
     words: gameOf(build) === "demo" ? null : site.words,
     enchantments: gameOf(build) === "demo" ? null : site.enchantments,
+    lore: site.lore,
     closed: gameOf(build) === "demo" ? null : publishClosedPlaces(site),
   };
   const problems = [
