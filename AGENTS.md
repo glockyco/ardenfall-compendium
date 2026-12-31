@@ -21,6 +21,7 @@ This repository builds a map and reference for players of Ardenfall. [`ROADMAP.m
 - Base a claim about the game on the running game or a recording of the same build. Decompiled code shows how something works, not which values the game holds. `skill://live-extraction` covers exports and probes.
 - Export from the accepted build of the main game or from the released Demo. The controller and `bun run snapshot:check` refuse everything else. The roadmap says what the public site may show from the Demo [before the game's release](ROADMAP.md#before-the-release-on-25-january-2027).
 - The repository is private until the release of the game and becomes public then, with its history. Until then, keep everything learned from the closed beta or Alpha builds out of tracked files, commit messages and pull requests. Players report mistakes in `glockyco/ardenfall-compendium-feedback`, which is public. Facts from the released Demo are fine. Put the rest in `spikes/`, which Git ignores.
+- This branch holds the site of the Demo. Three things that it needs aren't in Git: the export `snapshots/snapshots/0.0.10.91-20261227-000851332`, the capture of the map `snapshots/maps/demo/third` and the Demo's libraries in `mod/libs-demo`. The first two lie in the main checkout, so name them in `.env`. Never delete them while this site is live.
 
 ## Tests
 
