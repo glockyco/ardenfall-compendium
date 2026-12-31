@@ -329,7 +329,7 @@
   }
   .map {
     /* Low enough that a phone shows all of it below the picture and the facts. */
-    height: clamp(20rem, 100svh - 56.25vw - 17rem, 34rem);
+    height: clamp(19rem, 100svh - 56.25vw - 19.5rem, 34rem);
   }
   /* Here the title stands on the picture. */
   @media (min-width: 40.01rem) {
