@@ -444,6 +444,7 @@ describe("what is switched off at the start", () => {
       body: null,
       shop: null,
       owners: [],
+      isOwned: false,
     },
   ];
   const during = check({ kind: "questState", value: "started", questPart: part("q") });

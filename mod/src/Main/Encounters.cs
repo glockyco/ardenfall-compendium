@@ -59,8 +59,10 @@ public sealed class EncounterReader : ISceneReader
         {
             Character = run.Ref(character.characterData, owner, "EncounterCharacter.characterData")
                 ?? throw new UnresolvedException("A character of the encounter does not exist."),
-            // `RandomEncounterPoint.SpawnCharacter` forgets the seed that it has drawn when there is no point.
-            DrawsItems = character.spawnPoint != null,
+            // `RandomEncounterPoint.SpawnCharacter` hands its own seed on only to a character with a point. Any other
+            // comes from `NPCSpawningUtility.SpawnNPCInRadius`, which decides about the seed itself.
+            DrawsItems = GameCode.DrawsSeed(
+                character.spawnPoint != null ? typeof(RandomEncounterPoint) : typeof(NPCSpawningUtility)),
             Shop = run.Ref(character.shop, owner, "EncounterCharacter.shop"),
             Dialogues = Spawns.Dialogues(run, character.characterGraphs, owner, "EncounterCharacter.characterGraphs"),
             // `RandomEncounterPoint.StartScene` lets nobody follow without a leader, and a leader never follows itself.

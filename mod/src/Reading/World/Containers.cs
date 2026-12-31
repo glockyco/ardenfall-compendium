@@ -38,6 +38,7 @@ public sealed class StaticContainerReader : ISceneReader
                 Body = null,
                 Shop = ShopDisplays.Of(run, container, owner),
                 Owners = areas.Owners(run, container, container.owner, owner, "Container.owner"),
+                IsOwned = areas.IsOwned(container, container.owner),
             });
     }
 }
@@ -73,6 +74,7 @@ public sealed class CacheReader : ISceneReader
                 Body = null,
                 Shop = null,
                 Owners = Array.Empty<Ref>(),
+                IsOwned = false,
             });
 }
 
@@ -125,6 +127,7 @@ public sealed class BodyReader : ISceneReader
                     },
                     Shop = null,
                     Owners = Array.Empty<Ref>(),
+                    IsOwned = false,
                 };
             });
 }

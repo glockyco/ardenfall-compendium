@@ -51,6 +51,7 @@ public sealed class BreakableReader : ISceneReader
                 Body = null,
                 Shop = null,
                 Owners = Array.Empty<Ref>(),
+                IsOwned = false,
             });
     }
 }

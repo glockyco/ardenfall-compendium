@@ -293,5 +293,10 @@
     "rule": "compare singleValue Race staggerSeconds",
     "subjects": ["2497a711f79ca2f4"],
     "reason": "All races take the time from the one that they derive from."
+  },
+  {
+    "rule": "compare singleValue EncounterCharacter drawsItems",
+    "subjects": ["b5bea41b6c623f7c"],
+    "reason": "Since version 0.8.3.22 the code draws a new seed for everyone in a random encounter, with or without a point of their own."
   }
 ]

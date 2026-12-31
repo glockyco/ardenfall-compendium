@@ -195,6 +195,9 @@ internal static class ThisGame
         if (VolumetricCloudRenderer.Instance is { } clouds && clouds != null) clouds.enabled = false;
     }
 
+    /// <summary>Whether the thing belongs to nobody in particular and still isn't free to take.</summary>
+    public static bool HasNamelessOwner(OwnedObject owned) => owned.isOwnedGeneric;
+
     private static IEnumerable<DialogFlowGraph?> Dialogues(IEnumerable<CharacterGraphContainer?>? graphs) =>
         graphs?.Select(container => container?.graph).OfType<DialogFlowGraph>() ?? Enumerable.Empty<DialogFlowGraph?>();
 }

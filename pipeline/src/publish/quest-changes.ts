@@ -252,7 +252,7 @@ export class ChangeReader {
     const { context } = this.facts;
     const lying = new Set(
       context.loaded.snapshot.placedItems
-        .filter(({ owners }) => owners.length > 0)
+        .filter(({ isOwned }) => isOwned)
         .map(({ item }) => item.id),
     );
     const trigger = act.kind === "trigger" ? act.node.trigger : null;
