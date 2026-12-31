@@ -15,7 +15,7 @@ The Demo gets no further export, because its site only gets corrections on the b
 
 - [x] 2.1 Report a switch of a known type that changes no row although its object holds something usable. A test in `mod-tests` covers a switch with a chest and one with only a model.
 - [x] 2.2 Add `things` to the contract, the mod and `SnapshotMembers`, generate the contract again, and test the entry of a component with a row and of one without.
-- [ ] 2.3 Export the full game. `problems.json` names only types that someone has to decide about, `switches.json` has the switches whose object holds something usable, and `things.json` names the stoves, the training dummies, the hanging sacks and the signposts.
+- [x] 2.3 Export the full game. `problems.json` names only types that someone has to decide about, `switches.json` has the switches whose object holds something usable, and `things.json` names the stoves, the training dummies, the hanging sacks and the signposts.
 - [ ] 2.4 Decide about what the full game places and nobody has judged yet: the washing basin that makes clean, the piles of rocks that a blow removes, and the signs that carry a name such as "Skull of Haste".
 
 ## 3. The verdicts with that export

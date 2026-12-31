@@ -28,11 +28,7 @@ Until the game is released, ardenfall.compendiums.org only covers the Demo, beca
 
 Before the developers see the site, it has to answer the questions of someone who has just started: how to heal, how to pick locks, what happens after a crime, how to see in the dark, how to level up and which keys to press. The answers have to come from the full game, because some rules of the Demo were different.
 
-We also have to be ready for updates, because the studio plans another large one before the release. These parts are missing:
-
-- We don't notice when Steam has a new version of the game.
-- We have no list of the values that an update changed, such as prices and damage. The page about an update needs it.
-- The scripts that find spells with a new look are still in `spikes/`. They belong into the repository, so that we only film those spells again.
+We also have to be ready for updates, because the studio plans another large one before the release. The task list names what is missing for that.
 
 ## On the release day
 
