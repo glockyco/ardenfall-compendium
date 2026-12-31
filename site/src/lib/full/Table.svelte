@@ -192,7 +192,8 @@
           style:--tone={row.tone}
         >
           <tr>
-            <th scope="row">
+            <!-- In a list, the row says itself what a card would, and the card would cover the rows around it. -->
+            <th scope="row" data-no-card={isLed ? "" : undefined}>
               <div>
                 {#if row.look !== undefined}<span class="look">
                     <Icon look={row.look} size={28} />

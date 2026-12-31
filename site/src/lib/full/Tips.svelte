@@ -11,7 +11,9 @@
   const ID = "tip";
   /** How long the mouse has to rest on a link, in milliseconds. Whoever crosses it on the way asks for nothing. */
   const REST = 150;
-  /** The same while a card is open or has just gone, for a reader who compares the things of a list. */
+  /** The same in a table, where a reader goes down the rows with the mouse on their names. */
+  const ROWS = 300;
+  /** Outside a table, while a card is open or has just gone, for a reader who compares the things of a list. */
   const NEXT = 50;
   /** So far the mouse may move and still counts as resting, in pixels. */
   const STILL = 3;
@@ -49,12 +51,12 @@
       leaving = undefined;
     }
 
-    /** The link with a card at an element. Those to the page itself have none, nor those that already show it all. */
+    /** The link with a card at an element. Those to the page itself have none, nor those in a `data-no-card`, which already show it all. */
     function linkAt(target: EventTarget | null): HTMLAnchorElement | undefined {
       const link = target instanceof Element ? target.closest<HTMLAnchorElement>("a[href]") : null;
       if (!link || link.origin !== location.origin || link.pathname === location.pathname)
         return undefined;
-      if (link.hasAttribute("data-no-card")) return undefined;
+      if (link.closest("[data-no-card]")) return undefined;
       return tipAt(new URL(link.href)) ? link : undefined;
     }
 
@@ -117,7 +119,7 @@
       clearTimeout(resting);
       next = link;
       const isNext = open !== undefined || performance.now() - closed < WARM;
-      resting = setTimeout(() => void show(link), isNext ? NEXT : REST);
+      resting = setTimeout(() => void show(link), link.closest("tr") ? ROWS : isNext ? NEXT : REST);
     }
 
     function move({ target, clientX: x, clientY: y, pointerType }: PointerEvent) {
