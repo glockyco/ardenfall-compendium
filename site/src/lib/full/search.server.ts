@@ -68,6 +68,7 @@ import {
   itemWords,
   lists,
   losable,
+  openProblems,
   pageWords as demoWords,
   questList,
   restWords,
@@ -79,12 +80,17 @@ import { servicesOf } from "./services.server.ts";
 import { easiest, easiestOf, idOf, rankOf, type Source } from "./sources.ts";
 import { isTable } from "./track.ts";
 /** What players type to find a page or a part of one. The Demo has its own rules, and so its own words for them. */
-const pageWords = isDemo ? demoWords : { ...demoWords, ...ruleWords };
+const pageWords: Record<string, string> = isDemo
+  ? { ...demoWords }
+  : { ...demoWords, ...ruleWords };
+if (!isDemo)
+  for (const [address, said] of Object.entries(fullWords))
+    pageWords[address] = [pageWords[address], said].filter(Boolean).join(" ");
 /** By which players look for someone whose name they don't know: what they wear, and that they trade. */
 const seenOn = ({ carries, sells }: PersonDocument) =>
   toldIn(
     ...carries.filter(({ type }) => /^(?:Clothing|Mask|.+ Armor)$/.test(type)).map(({ item }) => item.name), // prettier-ignore
-    ...(sells.length > 0 ? ["merchant"] : []),
+    ...(sells.length > 0 ? ["merchant", "shop", ...sells.map(({ type }) => type)] : []),
   );
 
 /** The words of a text that a search can look for, each once. */
@@ -155,8 +161,10 @@ function questParts(quest: Quest): Other[] {
   };
   for (const [at, step] of guide.steps.entries())
     walk(step, step.id ?? `step-${at + 1}`, placeOf(at));
-  for (const { id, name: title, texts } of guide.problems)
-    parts.push([title, id ?? "problems", name, pageWords[`${questUrl(name)}#${id}`] ?? "", toldIn(saidIn(texts)), "problem"]); // prettier-ignore
+  for (const { id, name: title, texts } of guide.problems) {
+    const address = `${questUrl(name)}#${id}`;
+    parts.push([title, id ?? "problems", name, pageWords[address] ?? "", toldIn(saidIn(texts)), openProblems.has(address) ? undefined : "problem"]); // prettier-ignore
+  }
   for (const { id, name: title } of guide.endings.rows)
     parts.push([title, id, name, "", "", "outcome"]);
   return parts;
@@ -438,9 +446,7 @@ export function searchIndex(): SearchIndex {
     if (entry && isHealing && canGet && /^(?:Food|Potion)$/.test(type)) entry[6] = "heals";
     if (entry && versions.some(({ facts }) => /\bwhile Resting\b/.test(facts.description ?? ""))) entry[6] = restWords; // prettier-ignore
   }
-  for (const [url, words] of [pageWords, isDemo ? {} : fullWords].flatMap((all) =>
-    Object.entries(all),
-  )) {
+  for (const [url, words] of Object.entries(pageWords)) {
     // prettier-ignore
     // A quest without a page of its own shares the address of whoever starts it.
     const entry = entries.find((each) => each[0] === url);

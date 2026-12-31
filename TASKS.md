@@ -59,7 +59,6 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 - [ ] Write a few sentences about each place. 54 of 59 only say where the place lies. Begin with dungeons and places of quests, and use what our walkthroughs already know.
 - [ ] Explain how to get up to the floating islands and down again. 330 pages name one, and none says how. The Demo's site has a page for this.
 - [ ] Show on the page of a quest item the step that leads to it. The page of the Vine of Chaos doesn't say where in Sinang Hollow it grows or that a Kimashi guards it.
-- [ ] Improve the search. "khosh" shows a question about lore before the person, and "how do i get down" and "the hermit is dead" miss answers that exist. An empty search shows the menu as if it had found something.
 - [ ] Say how strong the creatures of each region and place are.
 - [ ] Write a page for the first hour of the game, based on what we saw while playing.
 - [ ] Answer questions about the Steam Deck and the whirlpools again, as the Demo's site does.
