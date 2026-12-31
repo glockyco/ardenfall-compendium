@@ -13,8 +13,8 @@ import { weightFault } from "./weight.ts";
 
 /** Two phones, and the narrowest window in which the columns stand beside each other. */
 const WIDTHS = [1024, 390, 320];
-/** Pages open at once. */
-const TABS = 4;
+/** Pages open at once. Other work on the computer may need its processor, as for the workers of the tests. */
+const TABS = Number(process.env.SITE_TEST_WORKERS ?? 4);
 const MISSING = "404.html";
 
 /** Each fault with the page on which it is. */
