@@ -8,14 +8,11 @@ namespace ArdenfallCompendium.Export;
 
 /// <summary>
 /// Every member of <see cref="Snapshot"/> and what feeds it. A new kind needs its record, its reader and
-/// one line here, or in `Own` when the released Demo has no such thing.
+/// one line here.
 /// </summary>
-public static partial class SnapshotMembers
+public static class SnapshotMembers
 {
-    public static readonly IReadOnlyList<SnapshotMember> All = Shared().Concat(Own())
-        .Append(SnapshotMember.From(nameof(Snapshot.GameAnswers), SharedAnswers().Concat(OwnAnswers()).ToArray())).ToList();
-
-    private static IEnumerable<SnapshotMember> Shared() => new[]
+    public static readonly IReadOnlyList<SnapshotMember> All = new[]
     {
         SnapshotMember.FromRun<Build>(nameof(Snapshot.Build)),
         SnapshotMember.FromRun<Problem>(nameof(Snapshot.Problems)),
@@ -74,15 +71,20 @@ public static partial class SnapshotMembers
         SnapshotMember.From(nameof(Snapshot.TextMarks), new TextMarksReader()),
 
         SnapshotMember.FromRun<Image>(nameof(Snapshot.Images)),
-    };
 
-    private static IEnumerable<IReader<GameAnswer?>> SharedAnswers() => new IReader<GameAnswer?>[]
-    {
-        new ItemAnswers(),
-        new MagicAnswers(),
-        new CheckThresholdAnswers(),
-        new BookAnswers(),
-        new LootRollAnswers(),
+        SnapshotMember.From(nameof(Snapshot.Shops), new ShopsReader()),
+        SnapshotMember.FromScenes<RegionArea>(nameof(Snapshot.RegionAreas)),
+        SnapshotMember.From(nameof(Snapshot.CrimeRegions), new CrimeRegionReader()),
+        SnapshotMember.FromScenes<Vines>(nameof(Snapshot.Vines)),
+        SnapshotMember.FromScenes<Encounter>(nameof(Snapshot.Encounters)),
+        SnapshotMember.From(nameof(Snapshot.Knowledge), new KnowledgeReader()),
+        SnapshotMember.From(nameof(Snapshot.Rumours), new RumoursReader()),
+        // The recipes a player knows at the start lie in the PotionRecipeManager of the world scene and nowhere else.
+        SnapshotMember.FromWorldScene(nameof(Snapshot.Recipes), new RecipesReader()),
+
+        SnapshotMember.From(
+            nameof(Snapshot.GameAnswers), new ItemAnswers(), new MagicAnswers(), new CheckThresholdAnswers(), new BookAnswers(),
+            new LootRollAnswers(), new RecipeNameAnswers(), new ShopStockAnswers()),
     };
 
     /// <summary>What the walk asks in each cell. The checks that end the list look at the rows of all others.</summary>

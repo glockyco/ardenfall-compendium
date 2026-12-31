@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Copies game DLLs and the HotRepl.Core compile reference into mod/libs/, or into another folder.
-# Usage: copy-libs.sh [ardenfall-managed-dir] [hotrepl-core-output-dir] [destination]
+# Copies game DLLs and the HotRepl.Core compile reference into mod/libs/.
+# Usage: copy-libs.sh [ardenfall-managed-dir] [hotrepl-core-output-dir]
 set -euo pipefail
 
 SRC=${1:-"$HOME/Library/Application Support/CrossOver/Bottles/Steam/drive_c/Program Files (x86)/Steam/steamapps/common/Ardenfall/Ardenfall_Data/Managed"}
 HOTREPL_OUT=${2:-"$HOME/Projects/HotRepl/src/HotRepl.Core/bin/Debug/netstandard2.1"}
-DEST=${3:-"$(dirname "$0")/../libs"}
+DEST="$(dirname "$0")/../libs"
 
 required_managed_dlls=(
   Assembly-CSharp.dll
@@ -31,13 +31,14 @@ required_managed_dlls=(
   ParadoxNotion.dll
   # The game loads its own copy, and a method that only a newer version has fails at run time.
   Newtonsoft.Json.dll
+  # How the player's eyes get used to the light.
+  OccaSoftware.AutoExposure.Runtime.dll
   # ItemSpawner derives from MonoBehaviourGizmos, which lives here.
   ALINE.dll
 )
 
-# What draws the trees, of which each game has its own version, under its own name. And how the eyes get used to the
-# light, which the Demo doesn't have.
-for dll in "$SRC"/GPUInstancer*.dll "$SRC"/OccaSoftware.AutoExposure.Runtime.dll; do
+# What draws the trees. Its name can carry a version.
+for dll in "$SRC"/GPUInstancer*.dll; do
   [[ ! -e "$dll" ]] || required_managed_dlls+=("$(basename "$dll")")
 done
 

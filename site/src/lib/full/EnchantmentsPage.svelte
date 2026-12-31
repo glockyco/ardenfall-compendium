@@ -194,7 +194,6 @@
     margin-left: var(--space-2);
   }
   .below {
-    max-width: var(--reading);
     margin-top: var(--space-3);
   }
 </style>

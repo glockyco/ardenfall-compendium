@@ -87,18 +87,19 @@ public sealed class ThingIds
 }
 
 /// <summary>Which component types have an entry in the list of things.</summary>
-public static partial class ThingComponents
+public static class ThingComponents
 {
     /// <summary>Points at which people and creatures appear. The coverage of the places counts them.</summary>
     private static readonly HashSet<Type> Characters = new()
     {
-        typeof(LocalNPCSpawner), typeof(RuntimeNPCSpawner), typeof(WazumoEgg),
+        typeof(LocalNPCSpawner), typeof(RuntimeNPCSpawner), typeof(NPCRandomSpawner), typeof(RandomEncounterPoint), typeof(WazumoEgg),
     };
 
     /// <summary>Types that only pass a contact on to the component that has the entry.</summary>
     private static readonly HashSet<Type> Parts = new()
     {
         typeof(DamageTriggerChild), typeof(ElementReactorChild), typeof(CharacterBodyPart), typeof(CreatureBodyPart),
+        typeof(WaterVolumeChild),
     };
 
     /// <summary>
@@ -113,13 +114,9 @@ public static partial class ThingComponents
         [typeof(AnimatedOpen)] = "objectName",
         [typeof(AnimatedInteractable)] = "objectName",
         [typeof(EventInteractable)] = "objectName",
+        [typeof(AlarmBell)] = "objectName",
         [typeof(InteractableSign)] = nameof(InteractableSign.locationText),
     };
-
-    /// <summary>Adds the types of the game at hand to the lists above.</summary>
-    static partial void AddOwn();
-
-    static ThingComponents() => AddOwn();
 
     public static bool IsThing(Type component) =>
         !Characters.Contains(component) && !Parts.Contains(component)

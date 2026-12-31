@@ -28,7 +28,7 @@ public sealed class ItemTagsReader : IReader<ItemTag>
         {
             Id = self.Id,
             Name = Values.Text(tag.tagName),
-            TagType = ThisGame.TagType(tag),
+            TagType = tag.tagType.ToString(),
             Reputation = Reputation(run, tag as FactionItemTag, self),
         });
 

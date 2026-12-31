@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Ardenfall;
+using Ardenfall.Effects;
 using Ardenfall.FoliageV2;
 using Ardenfall.Sky;
 using ArdenfallCompendium.Control.Args;
@@ -22,7 +23,7 @@ public sealed partial class PhotoSession
 {
     /// <summary>
     /// Effects that depend on the distance of the camera or on what else is in the picture. Neighbouring parts
-    /// would differ. The names are those of the classes, because each game brings its own.
+    /// would differ. The names are those of the classes.
     /// </summary>
     private static readonly HashSet<string> Uneven = new(StringComparer.Ordinal)
     {
@@ -89,9 +90,10 @@ public sealed partial class PhotoSession
                 HideSigns();
                 // Trees hide the paths below them.
                 foreach (var trees in Object.FindObjectsOfType<FoliageTreeRenderer>()) trees.SetActiveCells(Array.Empty<CellData>(), null);
-                people.AddRange(ThisGame.People().Where(person => person.avatar != null));
+                people.AddRange(People().Where(person => person.avatar != null));
                 foreach (var person in people) person.avatar.Hide();
-                ThisGame.HideClouds();
+                // They lie below a camera high above the world.
+                if (VolumetricCloudRenderer.Instance is { } clouds && clouds != null) clouds.enabled = false;
                 // The best mesh of everything, without a blend between two.
                 QualitySettings.lodBias = 100;
                 effects.AddRange(Object.FindObjectsOfType<Volume>()

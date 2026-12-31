@@ -20,7 +20,7 @@ using static ArdenfallCompendium.Tests.Reading.Stories.GameGraphs;
 
 namespace ArdenfallCompendium.Tests.Reading.Stories;
 
-public sealed partial class GraphReaderTests
+public sealed class GraphReaderTests
 {
     private static MultipleChoiceFlowNode Choice(params Choice[] choices)
     {
@@ -242,7 +242,7 @@ public sealed partial class GraphReaderTests
         var reader = new GraphReader(run, new Ref { Kind = Kind.Dialogue, Id = "dialogue" });
 
         var people = new[] { "known", "gone" }
-            .Select(id => reader.Person(new Ardenfall.RecordSystem.RecordReference(RecordIdOf(id)), "who"));
+            .Select(id => reader.Person(new Ardenfall.RecordSystem.RecordReference(new Ardenfall.RecordSystem.RecordID(id)), "who"));
 
         Assert.Equal(new[] { "known", null }, people.Select(person => person.Ref?.Id));
         Assert.Contains("gone", Assert.Single(run.Problems).Detail);

@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Ardenfall;
+using Ardenfall.AI;
 using Ardenfall.FoliageV2;
 using UnityEngine;
 
@@ -38,7 +40,8 @@ public sealed record PlayerBody(
     {
         var controller = prefab.GetComponent<CharacterController>();
         var player = prefab.GetComponent<PlayerCharacter>();
-        var (slopeLimit, stepOffset) = ThisGame.Walking(player, controller);
+        // `CharControllerNavigator.Init` overrides the numbers of the controller.
+        var navigator = Members.Field<CharControllerNavigator>(player, "navigatorAsset");
         var layers = 0;
         for (var layer = 0; layer < 32; layer++)
         {
@@ -51,8 +54,8 @@ public sealed record PlayerBody(
         return new PlayerBody(
             controller.radius,
             controller.height,
-            stepOffset,
-            slopeLimit,
+            navigator.controllerStepOffset,
+            Math.Min(navigator.controllerSlopeLimit, navigator.minSlideAngle),
             layers,
             speed * RPGBalance.Instance.runSpeedMultiplier,
             speed * RPGBalance.Instance.sprintSpeedMultiplier,

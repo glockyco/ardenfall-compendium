@@ -23,7 +23,7 @@ public sealed class ItemsReader : IReader<Contract.Item>
     }
 }
 
-internal sealed partial class ItemReading
+internal sealed class ItemReading
 {
     private readonly ReadingRun _run;
     private readonly ILookup<string, StatType> _stats;
@@ -64,8 +64,8 @@ internal sealed partial class ItemReading
             QuestItem = _data.questItem.Get(),
             Illegal = _data.isIllegal.Get(),
             NotLootableChance = _data.notLootableChance.Get(),
-            Equipment = IsEquipment() ? Equipment((EquipItemData)_data, (EquipItem)_instance) : null,
-            Weapon = IsEquipment() ? Weapon() : null,
+            Equipment = _data is EquipItemData equipment ? Equipment(equipment, (EquipItem)_instance) : null,
+            Weapon = _data is EquipItemData ? Weapon() : null,
             Armor = _data is ArmorItemData armor ? Armor(armor) : null,
             Spell = Spell(),
             Potion = _data is ThrowingPotionData potion ? Potion(potion) : null,
@@ -84,7 +84,7 @@ internal sealed partial class ItemReading
     private Color? IconTint() => _data switch
     {
         SlateSpellItemData slate when !HasSpell(slate.spellData) => null,
-        _ when IsStaveWithoutSpell() => null,
+        StaveSpellItemData stave when !HasSpell(stave.spellData) => null,
         _ => _instance.GetIconColor(),
     };
 
@@ -105,9 +105,13 @@ internal sealed partial class ItemReading
             Durability = Durability(),
             Enchantments = Enchantments(data.enchantments.Get(), "EquipItemData.enchantments"),
             BuiltInEnchantments = Enchantments(data.builtInEnchantments.Get(), "EquipItemData.builtInEnchantments"),
-            EnchantedCost = EnchantedCost(data),
+            EnchantedCost = data.enchantedCost.Get(),
         };
     }
+
+    /// <summary>`StaveSpellItem.GetMinimumStat` falls back to the skill of the spell.</summary>
+    private StatType? SkillOfStave() =>
+        _data is StaveSpellItemData stave && HasSpell(stave.spellData) ? stave.spellData.Get().spellData.statType : null;
 
     private int? Durability() =>
         _instance is IItemDurability durable && DurabilityUtility.HasDurability(durable.MaxDurability)
@@ -124,7 +128,7 @@ internal sealed partial class ItemReading
             {
                 Enchantment = new LeveledRef { Ref = reference, Levels = Levels.Of(enchantment) },
                 Hidden = enchantment.hidden,
-                ChangesName = ChangesName(enchantment),
+                ChangesName = enchantment.modifyName,
             });
         }
 
@@ -155,8 +159,8 @@ internal sealed partial class ItemReading
             BleedMultiplier = melee.bleedMultiplier.Get(),
             BleedEffect = Bleed(melee.bleedStatusEffect.Get()),
             PierceChance = melee.pierceChance.Get(),
-            PiercePercent = PiercePercent(melee),
-            StaggerMultiplier = StaggerMultiplier(melee),
+            PiercePercent = melee.piercePercent.Get(),
+            StaggerMultiplier = melee.staggerMult.Get(),
             Knockback = melee.knockbackStrength.Get(),
             HeavyKnockback = melee.knockbackStrengthHard.Get(),
             SpeedMultiplier = melee.animationSpeedMultiplier.Get(),
@@ -187,7 +191,7 @@ internal sealed partial class ItemReading
             BleedEffect = Bleed(bow.bleedStatusEffect.Get()),
             PierceChance = null,
             PiercePercent = null,
-            StaggerMultiplier = StaggerMultiplier(bow),
+            StaggerMultiplier = bow.staggerMult.Get(),
             Knockback = null,
             HeavyKnockback = null,
             SpeedMultiplier = bow.animationSpeedMultiplier.Get(),
@@ -247,8 +251,8 @@ internal sealed partial class ItemReading
             BleedChance = thrown.bleedChance.Get(),
             BleedMultiplier = thrown.bleedMultiplier.Get(),
             BleedEffect = Bleed(thrown.bleedStatusEffect.Get()),
-            PierceChance = PierceChance(thrown),
-            PiercePercent = PiercePercent(thrown),
+            PierceChance = thrown.pierceChance.Get(),
+            PiercePercent = thrown.piercePercent.Get(),
             StaggerMultiplier = null,
             Knockback = thrown.missileSettings.Get()?.knockbackForce,
             HeavyKnockback = null,
@@ -272,21 +276,61 @@ internal sealed partial class ItemReading
         Values.Applied(_run, effect, _self, "bleedStatusEffect");
 
     /// <summary>The attribute that the code of bows, arrows and thrown weapons names by its id.</summary>
-    private Ref? FixedAttribute()
-    {
-        return _run.Ref(_stats[DamageAttributeId((EquipItem)_instance)].First(), _self, "EquipItem.ItemAttributeId");
-    }
+    private Ref? FixedAttribute() =>
+        _run.Ref(_stats[((EquipItem)_instance).ItemAttributeId].First(), _self, "EquipItem.ItemAttributeId");
 
     // The assets hold percentages here, and `AttackTrigger` drops an item only where its model stays.
     private static double Recover(Parameter<bool> modelStays, Parameter<float> percent) =>
         modelStays.Get() ? percent.Get() / 100f : 0;
+
+    private Armor Armor(ArmorItemData armor) => new()
+    {
+        PhysicalRating = armor.armorRating.Get(),
+        MagicRating = armor.magicArmorRating.Get(),
+        AddedMana = armor.addMaxMana.Get(),
+        Attribute = _run.Ref(armor.attribute.Get(), _self, "ArmorItemData.attribute"),
+    };
+
+    private SpellItem? Spell()
+    {
+        switch (_data)
+        {
+            case SlateSpellItemData slate:
+                _run.LeftOut(Durability() != null, _self, "SlateSpellItemData.durabilityMax");
+                return new SpellItem
+                {
+                    Kind = SpellItemKind.Slate,
+                    Primary = Levels.Ref(_run, slate.spellData.Get(), _self, "SlateSpellItemData.spellData"),
+                    Secondary = null,
+                    ManaCost = slate.manaCost.Get(),
+                    Cooldown = slate.cooldown.Get(),
+                    SlateType = slate.spellItemType.Get().ToString(),
+                    // `SlateSpellItem.GetMinimumStat` asks only for slates.
+                    MinimumSkill = slate.spellItemType.Get() == SpellItemType.Slate ? slate.minimumSkill.Get() : null,
+                };
+            case StaveSpellItemData stave:
+                return new SpellItem
+                {
+                    Kind = SpellItemKind.Stave,
+                    Primary = Levels.Ref(_run, stave.spellData.Get(), _self, "StaveSpellItemData.spellData"),
+                    Secondary = Levels.Ref(
+                        _run, stave.secondarySpellData.Get(), _self, "StaveSpellItemData.secondarySpellData"),
+                    ManaCost = stave.manaCost.Get(),
+                    Cooldown = stave.cooldown.Get(),
+                    SlateType = null,
+                    MinimumSkill = null,
+                };
+            default:
+                return null;
+        }
+    }
 
     private Potion Potion(ThrowingPotionData potion) => new()
     {
         Drinkable = potion.isDrinkingPotion.Get(),
         Effects = Values.Applied(_run, potion.areaOfEffect.Get(), _self, "ThrowingPotionData.areaOfEffect"),
         Radius = potion.areaOfEffectRange.Get(),
-        Element = Element(potion),
+        Element = potion.areaOfEffectElement.Get() is { } element && element != null ? element.name : null,
     };
 
     private Book Book(NoteItemData note)
@@ -299,7 +343,7 @@ internal sealed partial class ItemReading
             Text = Values.Text(BookText.Build(file == null ? null : file.text, note.noteContents.Get())),
             // `BookNoteStyle` never draws the image.
             ImageSha256 = window != null && window.GetComponent<PageNoteStyle>() != null
-                ? _run.ImageSha256(Picture(note))
+                ? _run.ImageSha256(note.image.Get())
                 : null,
             GainedStat = _run.Ref(stat, _self, "NoteItemData.gainStat"),
             GainedStatAmount = stat == null ? null : note.gainStatCount.Get(),
@@ -312,6 +356,6 @@ internal sealed partial class ItemReading
         AddedShare = kit.repairPercentageAmount.Get(),
         BaseMultiplier = kit.repairSkillAddAmount.Get(),
         SkillMultiplier = kit.repairSkillMultAmount.Get(),
-        Uses = Uses(kit),
+        Uses = kit.uses.Get(),
     };
 }

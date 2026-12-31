@@ -8,8 +8,7 @@ namespace ArdenfallCompendium.Reading;
 /// <summary>Reads the solid walls that end the ground a player may walk on.</summary>
 /// <remarks>
 /// The game draws nothing there but a shimmer near the player, and the shader for it is what sets these walls
-/// apart. Colliders that nothing draws don't, because most houses, fences and rocks have some. In the Demo each
-/// wall stands on a second box of the same size that nothing draws.
+/// apart. Colliders that nothing draws don't, because most houses, fences and rocks have some.
 /// </remarks>
 public sealed class BarrierReader : ISceneReader
 {

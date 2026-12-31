@@ -410,14 +410,14 @@ internal sealed partial class GraphReader
         };
     }
 
-    /// <summary>The game writes the same comparisons in two enums. The names are texts, because the Demo has fewer.</summary>
-    public static string Comparison(ComparisonOperator comparison) => comparison.ToString() switch
+    /// <summary>The game writes the same comparisons in two enums.</summary>
+    public static string Comparison(ComparisonOperator comparison) => comparison switch
     {
-        "GreaterThanOrEqual" => nameof(CompareMethod.GreaterOrEqualTo),
-        "GreaterThan" => nameof(CompareMethod.GreaterThan),
-        "LessThanOrEqual" => nameof(CompareMethod.LessOrEqualTo),
-        "LessThan" => nameof(CompareMethod.LessThan),
-        "Equal" => nameof(CompareMethod.EqualTo),
+        ComparisonOperator.GreaterThanOrEqual => nameof(CompareMethod.GreaterOrEqualTo),
+        ComparisonOperator.GreaterThan => nameof(CompareMethod.GreaterThan),
+        ComparisonOperator.LessThanOrEqual => nameof(CompareMethod.LessOrEqualTo),
+        ComparisonOperator.LessThan => nameof(CompareMethod.LessThan),
+        ComparisonOperator.Equal => nameof(CompareMethod.EqualTo),
         var other => throw new InvalidOperationException($"No reader knows the comparison '{other}'."),
     };
 

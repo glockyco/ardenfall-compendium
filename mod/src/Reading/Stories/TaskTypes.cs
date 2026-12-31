@@ -105,7 +105,8 @@ internal static class TaskTypes
         If<CheckQuestState>((g, s, t, name) => g.QuestIs(name, g.Part(s, t.quest, name), t.stage.ToString()));
         If<CheckQuestPhase>((g, s, t, name) =>
             g.Phases(s, name, new[] { t.phase }, t.checkQuestState ? t.questState.ToString() : null, negated: false));
-        If<CheckQuestObjective>((g, _, t, name) => ThisGame.Objective(g, name, t));
+        If<CheckQuestObjective>((g, _, t, name) => g.Objective(
+            name, t.objectiveReference, t.state.ToString(), t.useStateEvenIfNotCurrentPhase, t.useStateEvenIfHidden));
         If<CheckQuestVariableCondition>((g, s, t, name) =>
         {
             (QuestPart, string?, Type?) variable;

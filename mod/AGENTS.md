@@ -1,6 +1,6 @@
 # Mod guide
 
-The BepInEx 5 plugin reads the running game and writes a snapshot. [`contract/src`](../contract/src) describes every row of that snapshot once, as C# records. `src/Reading/` holds the readers that fill them, one folder per part of the game, with shared code in `Core`. `src/Export/` runs them step by step and publishes the result. `src/Control/` holds the commands that the controller calls. `demo/` builds the same exporter for the released Demo. For maps, photos and models, read [`game-pictures`](../.omp/skills/game-pictures/SKILL.md).
+The BepInEx 5 plugin reads the running game and writes a snapshot. [`contract/src`](../contract/src) describes every row of that snapshot once, as C# records. `src/Reading/` holds the readers that fill them, one folder per part of the game, with shared code in `Core`. `src/Export/` runs them step by step and publishes the result. `src/Control/` holds the commands that the controller calls. For maps, photos and models, read [`game-pictures`](../.omp/skills/game-pictures/SKILL.md).
 
 ## Read the game
 
@@ -26,7 +26,7 @@ The BepInEx 5 plugin reads the running game and writes a snapshot. [`contract/sr
 
 The export runs in the main menu and reads no save. [`export-orchestrator.ts`](../controller/src/export-orchestrator.ts) drives it: `export.begin`, `export.read` for each member, `export.walk` over the cell scenes, `export.read` for what lies in the world scene, `export.crossings` over the cell scenes again, `export.finish`.
 
-- To add a kind, add its member to `Snapshot`, its reader and one line in `SnapshotMembers`. When the Demo lacks it, the reader and the line go into `src/Main/`. A test compares that list with the contract. What a scene reader finds goes into the list of `SceneRows` with the member's name.
+- To add a kind, add its member to `Snapshot`, its reader and one line in `SnapshotMembers`. A test compares that list with the contract. What a scene reader finds goes into the list of `SceneRows` with the member's name.
 - In the menu `ArdenfallGame.instance`, `PlayerCharacter.instance` and most `WorldSingleton`s don't exist, and asking a `WorldSingleton` for its `Instance` creates an empty one. Use `GameWorld` for maps, cells and records.
 - The game runs on one thread, and HotRepl answers between frames. Yield each row as soon as you have it, so that the export can spread the work over frames. The printed `longestHoldMs` says how long a step kept the game from drawing.
 - Each step writes one file when it is complete, and that file says that the step is done. `export.finish` checks that none is missing, joins them in a staging folder and renames it. Whatever reads the export must never see half of it.
@@ -38,21 +38,11 @@ The export runs in the main menu and reads no save. [`export-orchestrator.ts`](.
 - To compare the facts with the game, add a question to `src/Export/Answers/`. Ask only what changes nothing: no equipping, no opening of windows, no picking up. Draw random numbers inside `Asking.Drawing`.
 - Two exports of one build are equal apart from the time in `build.json`. When a value differs, it comes from something the game made up at load, and that is a defect of its reader.
 
-## Export the Demo
-
-The released Demo is an older game with other rules, and the public site shows it until the full game is out. `demo/ArdenfallCompendium.Demo.csproj` compiles `src/` without `src/Main/` against the Demo's assemblies.
-
-- `src/Main/` holds what only the current game has. `demo/` holds the Demo's side of it under the same class names: a `partial` class for a part of a reader, and `ThisGame` for a single member. When a change in `src/` stops one of the two projects from compiling, move the part that differs into these two places. Never use `#if`.
-- Before you share a reader, compare the code of the game's class in both games. A field can keep its name and work in another way.
-- A member that the Demo cannot fill is a `Gap` in `demo/Gaps.cs`. Its file stays empty, or the member is null in every row, and a reader of the snapshot refuses it. Mark a contract member that is null for no other reason with `NullOnlyForGap`, and the check of the current game's snapshot fails when it is null there.
-- Where the Demo works by other rules, `demo/Values/` exports results instead of rules into the folder `demo` of the snapshot. `demo/Records.cs` describes them and says what to delete when the full game is out. After a change there, run `dotnet run --project mod/demo/generate -- mod/demo/generated`.
-- `scripts/with-env.sh mod/demo/copy-libs.sh` fills `mod/libs-demo/` from the installed Demo.
-- After a change in `src/`, run `scripts/test-mod.sh`. It builds both projects and runs the tests in `mod-tests/` against the classes of each game. Tests that only the current game can pass lie in `mod-tests/Main/`.
-- Each mod refuses every game but its own by product, assembly and, for the Demo, version.
-
 ## Build with HotRepl
 
 - `bun run hotrepl:setup` builds HotRepl, copies the game's and HotRepl's assemblies into `mod/libs/`, builds the mod and deploys both. It writes into the game installation, so ask first. To build without deploying, run `hotrepl:build`, `mod:copy-libs` and `mod:build`.
 - `mod/libs/` is for compiling only and stays out of Git. The game loads plugins from its `BepInEx/plugins/`, where `hotrepl:deploy` puts every DLL from `HOTREPL_BEPINEX_OUT`.
 - Register commands in `CompendiumCommandRegistry`, which hands them to HotRepl's `GlobalControlCommandRegistry`.
+- After a change in `src/`, run `scripts/test-mod.sh`. It builds the mod and runs the tests in `mod-tests/` against the classes of the game.
+- The mod refuses every game but its own, by the name of the product and by the assembly.
 - Keep the project on `netstandard2.1`, like the HotRepl build it compiles against.

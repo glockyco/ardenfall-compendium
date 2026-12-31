@@ -491,5 +491,95 @@ internal static partial class NodeTypes
             From = g.Read(s, n, "Tag").Source,
             Value = "Remove",
         });
+        Act<SetFactionEnemyNode>((g, s, n) => Do(ActionKind.ChangeFactionEnemy, n) with
+        {
+            Who = g.Who(s, n.sourceCharacter, Name<SetFactionEnemyNode>()),
+            Subjects = g.Needed(n.targetFaction, "SetFactionEnemyNode.targetFaction"),
+            Value = n.isEnemy.ToString(),
+        });
+        Act<SetFactionIsEnemyNode>((g, s, n) => Do(ActionKind.ChangeFactionEnemy, n) with
+        {
+            Who = g.Who(s, n.sourceCharacter, Name<SetFactionIsEnemyNode>()),
+            Subjects = g.Needed(GraphReader.Read(n.faction).Fixed as Object, "SetFactionIsEnemyNode.faction"),
+            From = GraphReader.Read(n.faction).Source,
+            Value = n.isEnemy.ToString(),
+        });
+        Act<KnockbackNode>((g, s, n) => Do(ActionKind.Other, n) with
+        {
+            Name = "Knockback",
+            Who = g.Who(s, GraphReader.Reflected<CharacterGraphRef>(n, "character")!, Name<KnockbackNode>()),
+            Amount = GraphValue.NumberOf(n.force),
+        });
+        Act<LockDoorNode>((g, _, n) => Do(ActionKind.ChangeLock, n) with
+        {
+            QuestPart = g.Part(n.staticReference, Name<LockDoorNode>()),
+            Value = n.lockMode.ToString(),
+        });
+        Act<UnlockDialogLockNode>((_, _, n) => Do(ActionKind.ChangeLock, n) with { Who = Blank.Speaker, Value = "Unlock" });
+        Act<TradeListEnabledNode>((g, _, n) => Do(ActionKind.SwitchShopStock, n) with
+        {
+            Who = n.customShopAsset == null ? Blank.Speaker : null,
+            Subjects = GraphReader.One(g.Reference(n.customShopAsset, "TradeListEnabledNode.customShopAsset")),
+            Name = Reading.Values.Text(n.tradeListId),
+            Value = n.enableTradeList.ToString(),
+        });
+        Act<ClearBountyNode>((g, s, n) => g.Region(s, n, Do(ActionKind.ChangeBounty, n) with { Value = "Clear" }));
+        Act<OnJailRefuse>((g, s, n) => g.Region(s, n, Do(ActionKind.ChangeBounty, n) with
+        {
+            Value = "RefuseJail",
+            Who = Blank.Player,
+            Towards = g.Person(s, GraphReader.Input(n, "Witness")),
+        }));
+        Act<UnlockRecipeNode>((g, _, n) => Do(ActionKind.LearnRecipe, n) with
+        {
+            Subjects = g.Needed(n.recipe, "UnlockRecipeNode.recipe"),
+        });
+        Act<UnlockKnowledgeNode>((g, _, n) => Do(ActionKind.UnlockKnowledge, n) with
+        {
+            Subjects = g.Needed(n.knowledge, "UnlockKnowledgeNode.knowledge"),
+        });
+        Act<SetRumorActiveNode>((g, _, n) => Do(ActionKind.SwitchRumour, n) with
+        {
+            Subjects = g.Needed(n.rumor, "SetRumorActiveNode.rumor"),
+            Value = n.active.ToString(),
+        });
+        Act<SetGlobalValueNode>((g, s, n) => g.Fill(
+            Do(ActionKind.SetGlobalVariable, n) with
+            {
+                Name = n.inputKey ? g.KeyOf(s, n) : Reading.Values.Text(n.valueId),
+                Operation = "Set",
+            },
+            g.Read(s, n, "value")));
+        Act<RemoveStolenGoods>((g, s, n) => g.Region(s, n, Do(ActionKind.TakeItem, n) with { Who = Blank.Player, Value = "StolenGoods" }));
+        Act<MerchantDialogFlowNode>((g, _, n) => Do(ActionKind.OpenShop, n) with
+        {
+            // Without a shop of its own the node opens the speaker's.
+            Who = Blank.Speaker,
+            Subjects = GraphReader.One(g.Reference(n.shop, "MerchantDialogFlowNode.shop")),
+        });
+        Acts<AddItemsToContainerNode>((g, _, n) =>
+        {
+            var part = g.Part(n.staticReference, Name<AddItemsToContainerNode>());
+            if (n.isListAsset)
+                return new[]
+                {
+                    // The game draws from the list when the node runs.
+                    Do(ActionKind.ChangeContainer, n) with
+                    {
+                        QuestPart = part,
+                        Subjects = g.Needed(n.itemList, "AddItemsToContainerNode.itemList"),
+                        Value = n.removeItems ? "Remove" : "Add",
+                    },
+                };
+            return n.items.Where(item => item.item != null).Select(item => Do(ActionKind.ChangeContainer, n) with
+            {
+                QuestPart = part,
+                Subjects = GraphReader.One(g.Reference(item.item, "AddItemsToContainerNode.items")),
+                Value = n.removeItems ? "Remove" : "Add",
+                Amount = n.removeItems ? -item.count : item.count,
+            });
+        });
+        Acts<FlowScriptNode>(
+            (_, _, n) => new[] { Do(ActionKind.Script, n) with { Value = n.Code } }, GraphReader.HasFlow);
     }
 }

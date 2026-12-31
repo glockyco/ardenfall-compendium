@@ -13,7 +13,7 @@ public sealed class LevelPointsReader : IReader<LevelPoints>
     public IEnumerable<LevelPoints> Read(ReadingRun run)
     {
         var rows = Resources.FindObjectsOfTypeAll<LevelUpUILayer>()
-            .SelectMany(ThisGame.LevelEditors)
+            .SelectMany(Editors)
             .Select(editor => new LevelPoints
             {
                 IsAttribute = editor.IsAttribute,
@@ -25,5 +25,12 @@ public sealed class LevelPointsReader : IReader<LevelPoints>
         if (rows.GroupBy(row => row.IsAttribute).Any(same => same.Count() > 1))
             throw new InvalidOperationException("Two windows for a new level give different points.");
         return rows;
+    }
+
+    /// <summary>The parts of the window for a new level, and whether each is for attributes.</summary>
+    private static IEnumerable<(bool IsAttribute, ModifyStatsUI Window)> Editors(LevelUpUILayer layer)
+    {
+        yield return (false, Members.Field<ModifyStatsUI>(layer, "skillsUpgrader"));
+        yield return (true, Members.Field<ModifyStatsUI>(layer, "attributeUpgrader"));
     }
 }

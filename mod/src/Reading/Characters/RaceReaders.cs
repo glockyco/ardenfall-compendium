@@ -32,7 +32,7 @@ public sealed class RacesReader : IReader<Race>
                 NearAngle = race.closeViewAngle.Get(),
                 NearDistance = race.closeViewAngleDistance.Get(),
             },
-            StaggerSeconds = ThisGame.StaggerSeconds(race),
+            StaggerSeconds = race.staggerTime.Get(),
         });
 }
 

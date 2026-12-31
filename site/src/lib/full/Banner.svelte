@@ -5,7 +5,7 @@
   import type { Piece } from "./links.ts";
   import Opening from "./Opening.svelte";
   import type { Photo } from "./photos.ts";
-  import Title from "./Title.svelte";
+  import Title, { longestIn } from "./Title.svelte";
 
   /**
    * The opening of a page about someone or something: a picture across the whole width, and before it the figure in the
@@ -94,7 +94,7 @@
         <img src={icon} alt="" />
       </div>
     {/if}
-    <div class="title"><Title {name} kind={what} /></div>
+    <div class="title" style:--longest={longestIn(name)}><Title {name} kind={what} /></div>
     <div class="text">
       {#if opening.length > 0}<Opening pieces={opening} />{/if}
       {@render children?.()}
@@ -274,7 +274,10 @@
       padding-top: 0;
     }
   }
-  /* Beside the face stands only the name. What a reader has to read takes the whole width. */
+  /*
+   * Beside the face stands only the name, and what a reader has to read takes the whole width. A name with a long word
+   * goes below the face when it would get smaller there than the headings of the parts.
+   */
   @media (max-width: 62rem) {
     .scene {
       height: 13rem;
@@ -284,39 +287,35 @@
       aspect-ratio: 2;
     }
     .row {
-      --figure: 7.5rem;
-      grid-template: "figure title" auto "text text" auto / var(--figure) minmax(0, 1fr);
+      display: flex;
+      flex-wrap: wrap;
       column-gap: var(--space-3);
     }
-    .row:not(:has(.figure)) {
-      --figure: 0;
-      column-gap: 0;
-    }
     .figure {
-      width: 7.5rem;
+      flex: 0 0 7.5rem;
       margin-top: -3.25rem;
     }
     .symbol {
-      width: 6rem;
+      flex-basis: 6rem;
       margin-top: -1.5rem;
     }
     .tall .symbol {
       margin-top: -0.75rem;
     }
-    .row:has(.symbol) {
-      --figure: 6rem;
-    }
     .title {
+      flex: 1 1 calc(var(--longest) * var(--letter) * var(--size-title-least));
       padding-top: var(--space-1);
+    }
+    .text {
+      flex-basis: 100%;
     }
   }
   @media (max-width: 22.5rem) {
     .row {
-      --figure: 6rem;
       column-gap: var(--space-2);
     }
     .figure {
-      width: 6rem;
+      flex-basis: 6rem;
     }
   }
 </style>

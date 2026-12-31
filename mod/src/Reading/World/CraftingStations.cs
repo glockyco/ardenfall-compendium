@@ -8,7 +8,7 @@ namespace ArdenfallCompendium.Reading;
 /// Only `AlchemyInteractive.OnInteract` opens the list of recipes with a button to brew. The journal opens it without
 /// one unless an enchantment allows it.
 /// </remarks>
-public sealed partial class CraftingStationReader : ISceneReader
+public sealed class CraftingStationReader : ISceneReader
 {
     public void Read(ReadingRun run, CellScene cell, SceneRows rows) =>
         cell.Each(
@@ -23,6 +23,6 @@ public sealed partial class CraftingStationReader : ISceneReader
                 Position = placed.Position,
                 PresentAtStart = placed.PresentAtStart,
                 Name = Values.Text(station.alchemyName),
-                Craft = CraftOf(station),
+                Craft = station.isCooking ? Craft.Cooking : Craft.Alchemy,
             });
 }

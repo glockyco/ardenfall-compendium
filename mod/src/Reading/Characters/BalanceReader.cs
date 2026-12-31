@@ -11,7 +11,7 @@ using UnityEngine;
 
 namespace ArdenfallCompendium.Reading;
 
-public sealed partial class BalanceReader : IReader<Balance>
+public sealed class BalanceReader : IReader<Balance>
 {
     // Both hold prices, which the training costs answer level by level.
     private static readonly string[] TrainingCurves =
@@ -34,7 +34,7 @@ public sealed partial class BalanceReader : IReader<Balance>
         {
             // The game reads its formulas' numbers from both assets, in spite of the second one's name.
             Values = Numbers(run, RPGBalance.Instance).Concat(Numbers(run, RPGBalanceLegacy.Instance))
-                .Concat(BalanceNumbers.Of(AIBalance.Instance, Hearing)).Append(Backups()).Concat(ThisGame.MoreBalance()).ToList(),
+                .Concat(BalanceNumbers.Of(AIBalance.Instance, Hearing)).Append(Backups()).Append(ScheduleDelay()).ToList(),
             TrainingCosts = TrainingCosts(),
             CharacterCreation = Creation(run),
         };
@@ -54,6 +54,13 @@ public sealed partial class BalanceReader : IReader<Balance>
         var count = typeof(GlobalSaveManager).GetField(field, BindingFlags.Static | BindingFlags.NonPublic)
             ?? throw new MissingFieldException(nameof(GlobalSaveManager), field);
         return new BalanceValue { Name = $"{nameof(GlobalSaveManager)}.{field}", Values = new double[] { (int)count.GetValue(null) } };
+    }
+
+    /// <summary>By how much people come late or early to what their day holds.</summary>
+    private static BalanceValue ScheduleDelay()
+    {
+        var delay = AIBalance.Instance.scheduleFuzzyRange;
+        return new BalanceValue { Name = "AIBalance.scheduleFuzzyRange", Values = new double[] { delay.x, delay.y } };
     }
 
     /// <summary>`TrainLayerUI.GetTrainingCost`.</summary>
@@ -78,7 +85,7 @@ public sealed partial class BalanceReader : IReader<Balance>
         // The settings belong to no row of their own.
         var owner = new Ref { Kind = Kind.PlayableRace, Id = nameof(CharacterCreator) };
         var layer = CreationScreen.Layer();
-        return Own(run, layer, owner, new CharacterCreation
+        return new CharacterCreation
         {
             // `ArdenfallGame.playerRecordReference` names the one player record of the world, and a new game
             // spawns the player at its transform.
@@ -91,10 +98,31 @@ public sealed partial class BalanceReader : IReader<Balance>
             TraitChoices = run.Refs(
                 CharacterRows.Private<List<TraitType>>(layer.traitsTab, "allTraits"),
                 owner, "TraitsCharacterCreationUI.allTraits"),
-            StartingItems = null,
-            DemoRewardsEnabled = null,
-            DemoRewards = null,
-        });
+            StartingItems = Reading.Values.Counted(
+                run, CreationScreen.Creator().StartingGear, owner, "CharacterCreator.startingGear"),
+            DemoRewardsEnabled = BuildProfiles.GetBuildProfile().enableDemoRewards,
+            DemoRewards = DemoRewards(run, layer, owner),
+        };
+    }
+
+    private static IReadOnlyList<DemoReward> DemoRewards(ReadingRun run, CharacterCreateUILayer layer, Ref owner)
+    {
+        var rewards = new List<DemoReward>();
+        // The class of the entries is private.
+        foreach (var entry in CharacterRows.Private<IEnumerable>(layer, "demoRewards"))
+        {
+            var reward = CharacterRows.Private<Ardenfall.Item.CountedItemData>(entry, "reward");
+            if (run.Ref(reward.item, owner, "CharacterCreateUILayer.demoRewards") is { } item)
+            {
+                rewards.Add(new DemoReward
+                {
+                    Mark = CharacterRows.Private<string>(entry, "cloudKey"),
+                    Item = new CountedRef { Ref = item, Count = reward.count },
+                });
+            }
+        }
+
+        return rewards;
     }
 
     private static int Points(object editor) => CharacterRows.Private<int>(editor, "startingPoints");

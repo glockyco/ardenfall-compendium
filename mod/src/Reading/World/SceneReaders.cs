@@ -6,14 +6,15 @@ using Ardenfall.Avatar;
 using Ardenfall.Creature;
 using Ardenfall.Item;
 using Ardenfall.RecordSystem;
+using Ardenfall.Shop;
 using ArdenfallCompendium.Contract;
 using UnityEngine;
 
 namespace ArdenfallCompendium.Reading;
 
-public static partial class SceneReaders
+public static class SceneReaders
 {
-    /// <summary>The readers of a cell scene, in order. `Own` holds those that only the game at hand has.</summary>
+    /// <summary>The readers of a cell scene, in order.</summary>
     /// <remarks>`SwitchReader` names the rows of all readers before it, and the checks look at every row.</remarks>
     public static IReadOnlyList<ISceneReader> Create() => new ISceneReader[]
     {
@@ -30,8 +31,9 @@ public static partial class SceneReaders
         new LocalSpawnerReader(),
         new RuntimeSpawnerReader(),
         new EggReader(),
-    }.Concat(Own()).Concat(new ISceneReader[]
-    {
+        new RegionAreaReader(),
+        new VinesReader(),
+        new EncounterReader(),
         new BarrierReader(),
         new FloatingIslandReader(),
         new BubbleLiftReader(),
@@ -41,7 +43,7 @@ public static partial class SceneReaders
         new DuplicateCheck(),
         new ThingReader(),
         new UnreadComponentCheck(),
-    }).ToList();
+    };
 }
 
 /// <summary>
@@ -117,7 +119,7 @@ public sealed class UnreadComponentCheck : ISceneReader
 }
 
 /// <summary>Which component types can place an item, container, plant, person, creature or encounter.</summary>
-public static partial class PlacingComponents
+public static class PlacingComponents
 {
     /// <summary>The exact types that a scene reader reads. A new subclass can change what its parent does.</summary>
     public static readonly HashSet<Type> Read = new()
@@ -134,6 +136,8 @@ public static partial class PlacingComponents
         typeof(LocalNPCSpawner),
         typeof(RuntimeNPCSpawner),
         typeof(WazumoEgg),
+        typeof(ShopContainer),
+        typeof(RandomEncounterPoint),
     };
 
     /// <summary>The types that hold game data and place nothing of their own, with the reason.</summary>
@@ -145,6 +149,7 @@ public static partial class PlacingComponents
         [typeof(Game.Scripts.Internal.AI.NPCTeleportPoint)] = "Marks the record of a point that people move to.",
         [typeof(SpawningContainer)] = "Shows the content of a container that has its own row.",
         [typeof(CombatInteractable)] = "Filters the weapons that trigger it.",
+        [typeof(BalanceTestVolumeV2)] = "Asks a developer which enemies to create in a test area.",
     };
 
     /// <summary>
@@ -175,12 +180,8 @@ public static partial class PlacingComponents
         typeof(CharacterData),
         typeof(CreatureData),
         typeof(NPCRandomSpawnerGroupPreset),
+        typeof(ShopDataAsset),
     };
-
-    /// <summary>Adds the types of the game at hand to the lists above.</summary>
-    static partial void AddOwn();
-
-    static PlacingComponents() => AddOwn();
 
     /// <summary>
     /// True when a field that Unity saves can lead to an item, list, character or shop, or when the component
@@ -206,7 +207,7 @@ public static partial class PlacingComponents
 /// ladder, the anvil, the seat with several poses, the object that casts a spell, the switch of a puzzle, the end of the
 /// Demo and the part of a boss that takes the hits.
 /// </remarks>
-public static partial class UsableComponents
+public static class UsableComponents
 {
     /// <summary>
     /// The exact types that a scene reader reads. A new subclass can do something else. A `SimpleDestructable` that
@@ -225,6 +226,7 @@ public static partial class UsableComponents
         typeof(SimpleDialogInteractable),
         typeof(SimpleDestructable),
         typeof(Minko),
+        typeof(DestructableVines),
     };
 
     private const string Moves = "Only moves when a player uses or hits it.";
@@ -241,15 +243,11 @@ public static partial class UsableComponents
         [typeof(SimpleEffectableComponent)] = "Lets the attacks of a boss name their source. An effect on it does nothing.",
         [typeof(CharacterBodyPart)] = "Passes a hit on to the character it belongs to.",
         [typeof(CreatureBodyPart)] = "Passes a hit on to the creature it belongs to.",
+        [typeof(AlarmBell)] = "A gong that calls the people near it against their enemies. A player gets nothing from it.",
         [typeof(ItemPickup)] = MadeInPlay,
         [typeof(Projectile)] = MadeInPlay,
         [typeof(WazumoBomb)] = MadeInPlay,
     };
-
-    /// <summary>Adds the types of the game at hand to the lists above.</summary>
-    static partial void AddOwn();
-
-    static UsableComponents() => AddOwn();
 
     public static bool IsUsable(Type component) =>
         typeof(IInteractable).IsAssignableFrom(component) || typeof(IDamagable).IsAssignableFrom(component)
