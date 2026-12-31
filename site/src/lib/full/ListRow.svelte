@@ -39,6 +39,8 @@
     /** For a name that shows the row on the map instead of leading to a page. It needs no other button for that. */
     onPick?: (() => void) | undefined;
     children?: Snippet | undefined;
+    /** What belongs to the row and stands below its lines, such as a list of places. */
+    below?: Snippet | undefined;
   }
   const {
     id,
@@ -58,6 +60,7 @@
     mark,
     onPick,
     children,
+    below,
   }: Props = $props();
   const value = $derived(asks ? askedText(asks) : given);
   /** Only then may the unit stand below its value, after the name has taken all the lines it can. */
@@ -119,6 +122,7 @@
     {#each lines as pieces, at (at)}<p><Pieces pieces={ended(pieces)} /></p>{/each}
     {@render children?.()}
     {#if !children}{@render told()}{/if}
+    {@render below?.()}
   </div>
   {#if spot && !onPick}<div class="show"><Show id={spot} name={called} /></div>{/if}
 </li>

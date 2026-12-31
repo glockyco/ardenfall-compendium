@@ -26,6 +26,15 @@ function droppedBy(address: string, name: string): Dropped | null {
   return homes.size > 0 && isEvery ? "every" : "some";
 }
 
+/** `2 of 3` where only some of those in a place leave it each time. */
+export function carriersAt({ page, place, chance }: Source, name: string): string | null {
+  if (chance.kind !== "certain") return null;
+  const here = creatures.get(page?.address ?? "")?.dropsAt.find((one) => one.place.name === place?.name); // prettier-ignore
+  const drop = here?.drops.find(({ item }) => item.name === name);
+  const isSome = here && drop?.chance.kind === "certain" && Number.isInteger(drop.carriers) && drop.carriers < here.count; // prettier-ignore
+  return isSome ? `${drop.carriers} of ${here.count}` : null;
+}
+
 export const amountIn = ({ from, to }: Range) => (to > 1 ? span(from, to) : "it");
 /**
  * The same for a creature in one place: how the sentence starts and ends
