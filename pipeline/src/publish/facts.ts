@@ -201,8 +201,7 @@ export class FactReader {
     const { equipment, weapon, armor, spell } = item;
     const { rows } = this.loaded;
     const taught = item.teachesRecipe === null ? null : rows.recipe.get(item.teachesRecipe.id);
-    const written = this.#tooltip(item).effects;
-    const effects = written.map((line) => this.#grown(item, this.#factored(item, line)));
+    const effects = this.#effects(taught == null ? item : this.#madeBy(item, taught));
     // A recipe with several products has no tooltip. The game shows this line instead.
     const described = effectText(taught?.description ?? "");
     if (effects.length === 0 && described !== null)
@@ -261,6 +260,23 @@ export class FactReader {
       teaches: taught == null ? null : this.recipe(taught),
       spells: this.#spells(item),
     };
+  }
+
+  /** What an item does, with the numbers of a new character. */
+  #effects(item: Item): EffectText[] {
+    const { effects } = this.#tooltip(item);
+    return effects.map((line) => this.#grown(item, this.#factored(item, line)));
+  }
+
+  /**
+   * The item whose tooltip says what a recipe is good for. The game repeats that of a single product on the recipe, but
+   * without the skill, so the recipe would promise other numbers than its potion.
+   */
+  #madeBy(sheet: Item, { products }: Recipe): Item {
+    const [only] = products;
+    const made = this.loaded.rows.item.get(only?.item.id ?? "");
+    if (products.length !== 1 || made === undefined) return sheet;
+    return this.#tooltip(sheet).effects.length === 0 ? sheet : made;
   }
 
   /** Both attacks of a stave can belong to one spell. */
