@@ -29,7 +29,7 @@ function whereabouts(serving: readonly Serving[]): Piece[][] {
       same.map(({ place }) => place),
       placeTitle,
     ),
-    ...(when ? [{ text: `. ${when}` }] : []),
+    ...(when ? [{ text: `, ${lower(when)}` }] : []),
   ]);
 }
 /** Everyone who sells something or does something for a player, as the pages of these places say it. */

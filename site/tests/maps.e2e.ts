@@ -63,14 +63,14 @@ async function openWithout(page: Page, address: string) {
   await page.goto(address);
   return errors;
 }
-const sentence = "This map needs WebGL, which isn't available in your browser.";
+const sentence = "Your browser can't show this map.";
 
 test("without WebGL, an item page says so and has no buttons for a map", async ({ page }) => {
   const errors = await openWithout(page, `${fullUrl}/items/${item.address}`);
   await page.getByRole("heading", { name: "Where to get it" }).scrollIntoViewIfNeeded();
   await expect(page.getByText(sentence)).toBeVisible();
   await expect(page.getByRole("link", { name: "Large map" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /on the map$/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Map: / })).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 

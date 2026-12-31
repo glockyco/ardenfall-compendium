@@ -105,8 +105,8 @@
       </li>
     </ul>
     <p class="credit">
-      Most pictures are screenshots and item models from the game. A few are from the studio's press
-      kit and trailer.
+      Most pictures are screenshots and item models from the game. A few are from the press kit and
+      the trailer of Spellcast Studios.
     </p>
   </Part>
   <Part id="project" title="About the site">

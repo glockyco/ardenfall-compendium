@@ -79,7 +79,7 @@
         const place = within
           ? within.name
           : same.length > 1
-            ? `${same.length} spots`
+            ? `${same.length} places`
             : row.where === row.name
               ? ""
               : row.where;

@@ -42,6 +42,10 @@ The game puts neither into groups, so `words/list.md` and `enchantments/list.md`
 
 A word can have a line of the game behind its name, which the page puts into quotation marks. It has to be the whole value of its `talk` or `page` comment, and a second comment names the page of whoever says it. For a word that the game explains twice, `<!-- word Reinuku: ... -->` picks the meaning.
 
+## Word the steps of quests elsewhere
+
+Merchants, people and things come once a player has done something in a quest. Pages say what has happened in the world, such as "once you have repaired the Beacon", because nobody remembers the names in the journal. `moments/list.md` has these words. A point's bold text is what a player says, in a form that fits behind "once", and each `<!-- moment: ... -->` is a clause of the journal for which it stands. The pages add the name of the quest. The publication stops for a clause without words and for one that no page needs anymore. Name no ending and nobody whom the quest hides.
+
 ## Write about an achievement
 
 The texts about achievements lie in the folder `achievements` of the guides, in the same form and with the same sources. Without that folder the site has no page about them.

@@ -10,7 +10,7 @@
     "tint": "#ddd976ff"
   },
   "easiest": {
-    "text": "You can find it in 4 spots in Katsowa Coastal Cavern.",
+    "text": "You can find it in 4 places in the Katsowa Coastal Cavern.",
     "version": null,
     "kind": "lying",
     "page": null,
@@ -173,11 +173,11 @@
               "quests": [],
               "people": [],
               "kind": "later",
-              "text": "Moves here after you talk to him on the beach where you start.",
+              "text": "Moves here once you have talked to him on the beach where you start.",
               "short": "After you talk to him",
               "moment": {
                 "relation": "after",
-                "clause": "you talk to him on the beach where you start",
+                "clause": "you have talked to him on the beach where you start",
                 "secret": null
               },
               "during": null
@@ -242,11 +242,11 @@
               "quests": [],
               "people": [],
               "kind": "locked",
-              "text": "Behind a locked door. You need Hiamo's Key or a lockpick (Easy), and opening it is a crime.",
+              "text": "Behind a locked door (Easy). Opening it is a crime. Hiamo's Key opens it too.",
               "short": "Behind a locked door (Easy)",
               "of": "door",
-              "where": "Behind a locked door",
-              "opens": "You need Hiamo's Key or a lockpick (Easy), and opening it is a crime.",
+              "where": "Behind a locked door (Easy)",
+              "opens": "You need Hiamo's Key or a lockpick (Easy). Opening it is a crime.",
               "isOpenable": true,
               "level": "Easy",
               "isByHours": false,
@@ -254,7 +254,7 @@
             },
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
+              "text": "Owned by someone, so taking it is stealing.",
               "short": "Theft",
               "items": [],
               "factions": [],

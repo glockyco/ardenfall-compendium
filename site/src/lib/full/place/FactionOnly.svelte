@@ -1,6 +1,6 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { described, game, titled } from "#lib/build.ts";
+  import { game, titled } from "#lib/build.ts";
   import ChangeRows from "../ChangeRows.svelte";
   import type { OneFaction } from "../onefaction.server.ts";
   import ListRow from "../ListRow.svelte";
@@ -21,9 +21,7 @@
 
 <Head
   title={titled("Factions")}
-  description={described(
-    `${data.name} is the only faction. Your reputation with it changes prices and whether its people help you.`,
-  )}
+  description="{data.name} is the only faction in {game}. Your reputation with it changes prices and whether its people help you."
   path="/factions"
 />
 <Scene picture={data.scene?.picture} alt={data.scene?.place ?? ""}>

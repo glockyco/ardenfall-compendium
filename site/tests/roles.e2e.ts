@@ -35,19 +35,21 @@ function sample(): string[] {
   return taken;
 }
 
+// Each width has a page of its own. A second visit would begin where the first one had scrolled to.
 for (const path of sample())
-  test(`${path} keeps to the roles`, async ({ page }) => {
-    test.slow();
-    for (const width of [390, 1280]) {
+  for (const width of [390, 1280])
+    test(`${path} keeps to the roles at ${width} px`, async ({ page }) => {
+      test.slow();
       await page.setViewportSize({ width, height: 900 });
       await page.goto(fullUrl + path);
+      // Before the scripts run, a press on the sliders would be lost and their button leaves a gap.
+      await expect(page.locator("main .waiting")).toHaveCount(0);
       await unfold(page);
-      expect.soft(await page.evaluate(looksOff), `at ${width} px`).toEqual([]);
+      expect.soft(await page.evaluate(looksOff)).toEqual([]);
       const spaces = await page.evaluate(headingSpaces);
-      expect.soft(spaces.filter(({ above = 60, below = 28 }) => above < 48 || above > 92 || below < 20 || below > 44), `around headings at ${width} px`).toEqual([]); // prettier-ignore
-      expect.soft(await page.evaluate(cutRings), `at ${width} px`).toEqual([]);
-    }
-  });
+      expect.soft(spaces.filter(({ above = 60, below = 28 }) => above < 48 || above > 92 || below < 20 || below > 44), "around headings").toEqual([]); // prettier-ignore
+      expect.soft(await page.evaluate(cutRings)).toEqual([]);
+    });
 
 mapTest(
   "a chosen row, card or step never looks like the one under the pointer",

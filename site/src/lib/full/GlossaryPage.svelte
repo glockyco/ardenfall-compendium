@@ -138,6 +138,15 @@
     scale: 1.1;
     transform-origin: 50% 100%;
   }
+  /* The longest word needs this room on a narrow phone. */
+  @media (max-width: 22.5rem) {
+    .greeting {
+      gap: var(--space-3);
+    }
+    .figure {
+      width: 7rem;
+    }
+  }
   /* Each word stands above what it means, as in a textbook. */
   .greeting blockquote {
     display: flex;

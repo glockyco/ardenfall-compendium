@@ -1,3 +1,4 @@
+import { Wording } from "../../src/publish/wording.ts";
 import { describe, expect, test } from "bun:test";
 import type {
   Action,
@@ -221,6 +222,7 @@ function documents(
   const items = publishItems(
     ruled(indexSnapshot(snapshotOf({ ...WORLD, ...members })), rules),
     NO_PLAYS,
+    new Wording(new Map()),
   );
   return publishQuests(items, publishPlaces(items), search);
 }
@@ -1520,7 +1522,7 @@ describe("another quest", () => {
       ],
     };
     expect(wordsOf(page(all).closes)).toContain(
-      'You can only complete this quest or "Grain for Bram", not both.',
+      'You can complete either this quest or "Grain for Bram", but not both.',
     );
     const rival = page(all, "grain-for-bram");
     expect(rival.blocks).toEqual([
@@ -1587,7 +1589,12 @@ describe("another quest", () => {
 });
 
 describe("the whole site", () => {
-  const site = () => publishSite(indexSnapshot(snapshotOf({ ...WORLD, ...goose() })), NO_PLAYS);
+  const site = () =>
+    publishSite(
+      indexSnapshot(snapshotOf({ ...WORLD, ...goose() })),
+      NO_PLAYS,
+      new Wording(new Map()),
+    );
 
   test("a quest page holds nothing that must not be there", () => {
     expect(refusals(site())).toEqual([]);

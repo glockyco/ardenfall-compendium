@@ -55,9 +55,8 @@
     },
     "quests": [],
     "tells": [],
-    "first": "Delver Nisa is an old Karu Elf in Bisawa",
-    "others": [],
-    "tellsRace": true
+    "first": "You can find Delver Nisa in Bisawa",
+    "others": []
   },
   "race": "Karu Elf",
   "gender": "Female",
@@ -188,8 +187,8 @@
           "isWorn": true,
           "who": "Delver Nisa",
           "kind": "kill",
-          "text": "Delver Nisa wears it. Kill her and take it from her body.",
-          "also": "You can also kill her and take it from her body.",
+          "text": "Delver Nisa wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
           "short": "Kill them"
         },
         {
@@ -227,10 +226,10 @@
           "people": [],
           "isInPockets": false,
           "isInPocketsUnworn": false,
-          "isWorn": true,
+          "isWorn": false,
           "who": "Delver Nisa",
           "kind": "kill",
-          "text": "Delver Nisa wears it. Kill her and take it from her body.",
+          "text": "Delver Nisa carries it. Kill her and take it from her body.",
           "also": "You can also kill her and take it from her body.",
           "short": "Kill them"
         },
@@ -356,8 +355,8 @@
           "isWorn": true,
           "who": "Delver Nisa",
           "kind": "kill",
-          "text": "Delver Nisa wears it. Kill her and take it from her body.",
-          "also": "You can also kill her and take it from her body.",
+          "text": "Delver Nisa wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
           "short": "Kill them"
         },
         {
@@ -416,6 +415,431 @@
   ],
   "losses": [],
   "voice": "I will not ask how you arrived to our little village. Frankly, I do not care.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "You. Outsider.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "I will not ask how you arrived to our little village. Frankly, I do not care.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "I'll be keeping my eye on you. If I see the mere glint of your sword, you'll lose your head.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "replies",
+          "replies": [
+            {
+              "asks": [
+                {
+                  "text": "Why, I would never dare touch an innocent life! I'm sure you can extend such kindness to me, yes?",
+                  "needs": [
+                    "Needs Charisma 5."
+                  ]
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Her eyes soften ever so slightly",
+                          "isAct": true
+                        },
+                        {
+                          "text": "Hm. For now, I will leave you alone. But I'm always watching.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "asks": [
+                {
+                  "text": "I am simply passing through.",
+                  "needs": []
+                }
+              ],
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "She nods curtly",
+                          "isAct": true
+                        },
+                        {
+                          "text": "Then be on your way.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "If your reputation with Bisawa is Disliked or worse",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "And what do you want?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Aren't you a bit... seasoned to be guarding this village?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "cases",
+              "cases": [
+                {
+                  "when": null,
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The elf scowls.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "The years of experience have only sharpened my blade, outsider.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I may be unable to swim in the frigid waters of caverns, but I am more than able to kill beast - and man.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're old",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The elf scowls.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Who are you to say this to me? You're looking well on in years and you seem quite capable.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The years of experience have only sharpened my blade, outsider.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I may be unable to swim in the frigid waters of caverns, but I am more than able to kill beast - and man.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If your reputation with Bisawa is Disliked or worse",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The elf glares at you.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "I am young enough to defend my people. That is enough.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're old and your reputation with Bisawa is Disliked or worse",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The elf glares at you.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Who are you to say this to me? You're looking well on in years and you seem quite capable.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I am young enough to defend my people. That is enough.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If your reputation with Bisawa is Honored",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The elf glares for a moment, then sighs.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Aye. The stars continue to fly, and I am still here, my blade at the ready.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I miss the days I was able to delve into the deepest caverns. They were practically my home. I would draw maps of the complex caves, and explore every cranny.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "But eventually my eyes grew weak, my body less adaptive to the dark waters. I left that life a long time ago.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "She turns, ensuring you see her blade on her back.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Do not let this idle talk fool you into thinking we are friends. I still do not trust outsiders such as you.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "when": "If you're old and your reputation with Bisawa is Honored",
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Nissa laughs.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Who are you to say this to me? You're looking well on in years and you still managed to survive the fridgid waters of the bay and free the creature from the pass.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The elf glares for a moment, then sighs.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Aye. The stars continue to fly, and I am still here, my blade at the ready.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I miss the days I was able to delve into the deepest caverns. They were practically my home. I would draw maps of the complex caves, and explore every cranny.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "But eventually my eyes grew weak, my body less adaptive to the dark waters. I left that life a long time ago.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "She turns, ensuring you see her blade on her back.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Do not let this idle talk fool you into thinking we are friends. I still do not trust outsiders such as you.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "A Lantern for the Sea",
+          "answers": [
+            {
+              "ask": null,
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "You. Outsider. Chasa told me about your aid.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "She nods slightly.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "Her life has been difficult. She needed cheering up, and quite frankly I lack the ability to help much. But your actions helped her more than you know. I thank you.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "day": {
     "parts": [
       {

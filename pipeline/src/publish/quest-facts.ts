@@ -516,7 +516,7 @@ export class QuestFacts {
     const [first] = asked.flat();
     if (first === undefined || asked.some((one) => one.length === 0)) return null;
     return {
-      text: `As ${who} you have to ${doing(first.step, first.link)} first.`,
+      text: `As ${who}, you have to ${doing(first.step, first.link)} first.`,
       tie: { quest: first.link, opens: true, from: first.step, who },
     };
   }
@@ -596,7 +596,7 @@ export class QuestFacts {
       if (isOurs && link !== null)
         others.set(link.address, {
           text: rivals.has(story.quest?.id ?? "")
-            ? `You can only complete this quest or "${link.name}", not both.`
+            ? `You can complete either this quest or "${link.name}", but not both.`
             : `The quest "${link.name}" can lock you out of this one.`,
           quest: link,
           pages: [],

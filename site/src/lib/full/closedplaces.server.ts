@@ -13,7 +13,10 @@ export const CLOSED = "You can't get there in this version.";
 export const closedRows = (): Row[] =>
   closedPlaces.map(({ name, address, opening }) => {
     const meaning = words.find((word) => word.name === name)?.meanings[0];
-    const text = opening === null ? meaning : capitalized(opening.replace(`${name} is `, ""));
+    const text =
+      opening === null
+        ? meaning
+        : capitalized(opening.slice(opening.indexOf(" is ") + " is ".length));
     return { id: address, kind: "places", name, lines: text ? [[{ text }]] : [], spots: [] };
   });
 

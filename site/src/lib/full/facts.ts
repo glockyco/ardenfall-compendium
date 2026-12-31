@@ -134,7 +134,7 @@ function numbersOf(
       ...(remark === null ? {} : { remark: [[{ text: remark }]] }),
     });
   // What a theft costs and how hard it is to pickpocket follow the value.
-  if (facts.value > 0 && type !== "Money") list.push({ label: "Value", value: `${facts.value} ${money}`, isMinor: true }); // prettier-ignore
+  if (facts.value > 0 && type !== "Money") list.push({ label: "Value", value: `${grouped(facts.value)} ${money}`, isMinor: true }); // prettier-ignore
   if (facts.weight > 0) list.push({ label: "Weight", value: `${facts.weight}`, isMinor: true });
   return list;
 }
@@ -173,7 +173,7 @@ const isSame = (values: readonly unknown[]) =>
 
 /** Such as "Increases Speed." Null when a number stays that belongs to the sentence. */
 function withoutNumbers(text: string): string | null {
-  const rest = text.replace(/(?: (?:by|for|over))? [+-]?\d+(?:\.\d+)?%?(?: to [+-]?\d+(?:\.\d+)?%?)?(?: seconds?\b)?/g, ""); // prettier-ignore
+  const rest = text.replace(/(?: (?:by|for|over|up to Level))? [+-]?\d+(?:\.\d+)?%?(?: to [+-]?\d+(?:\.\d+)?%?)?(?: seconds?\b)?/g, "").replace(/ on the target on Touch\b/, " on a target close to you"); // prettier-ignore
   return /\d/.test(rest) ? null : rest;
 }
 

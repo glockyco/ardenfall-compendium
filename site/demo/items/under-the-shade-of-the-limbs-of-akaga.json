@@ -10,7 +10,7 @@
     "tint": "#92e96fff"
   },
   "easiest": {
-    "text": "Gekki sells it for 156 Diyuul in Sinang Hollow after you talk to him on the beach where you start.",
+    "text": "Gekki sells it for 156 Diyuul in Sinang Hollow once you have talked to him on the beach where you start.",
     "version": null,
     "kind": "shop",
     "page": {
@@ -33,11 +33,11 @@
       "quests": [],
       "people": [],
       "kind": "later",
-      "text": "Moves here after you talk to him on the beach where you start.",
+      "text": "Moves here once you have talked to him on the beach where you start.",
       "short": "After you talk to him",
       "moment": {
         "relation": "after",
-        "clause": "you talk to him on the beach where you start",
+        "clause": "you have talked to him on the beach where you start",
         "secret": null
       },
       "during": null
@@ -129,11 +129,11 @@
               "quests": [],
               "people": [],
               "kind": "later",
-              "text": "Moves here after you talk to him on the beach where you start.",
+              "text": "Moves here once you have talked to him on the beach where you start.",
               "short": "After you talk to him",
               "moment": {
                 "relation": "after",
-                "clause": "you talk to him on the beach where you start",
+                "clause": "you have talked to him on the beach where you start",
                 "secret": null
               },
               "during": null

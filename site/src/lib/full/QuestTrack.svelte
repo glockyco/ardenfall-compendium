@@ -238,7 +238,7 @@
             </div>
             {@render picture(part)}
             <div
-              class="below"
+              class="under"
               class:wide={isWide(part, kind === "step")}
               class:splits={kind === "step" && part.below === "decision"}
             >
@@ -380,6 +380,13 @@
     min-width: 0;
     padding: 0 0 var(--space-4) var(--space-2);
   }
+  /* Below the last step or branch the next part of the page brings its own space. */
+  .track:not(.inner) > li:last-child > .body {
+    padding-bottom: 0;
+  }
+  .track:not(.inner) > .step:last-child > .body::before {
+    bottom: calc(-1 * var(--space-2));
+  }
   .branch > .body {
     padding: 0 0 var(--space-3);
   }
@@ -428,20 +435,20 @@
     gap: 0 var(--space-3);
     align-items: start;
   }
-  .below {
+  .under {
     grid-column: 1 / -1;
   }
   /* The picture stands beside the text and what follows it. The room that it needs beyond them stays below. */
-  .row > img + .below:not(.wide) {
+  .row > img + .under:not(.wide) {
     grid-column: 1;
   }
-  .row:has(> img + .below:not(.wide)) {
+  .row:has(> img + .under:not(.wide)) {
     grid-template-rows: auto 1fr;
   }
-  .row > img:has(+ .below:not(.wide)) {
+  .row > img:has(+ .under:not(.wide)) {
     grid-area: 1 / 2 / span 2;
   }
-  .below:empty {
+  .under:empty {
     display: none;
   }
   .row > img {
@@ -616,7 +623,7 @@
     .row {
       grid-template-columns: minmax(0, 1fr);
     }
-    .row > img:has(+ .below:not(.wide)) {
+    .row > img:has(+ .under:not(.wide)) {
       grid-area: auto;
     }
     .row > img {

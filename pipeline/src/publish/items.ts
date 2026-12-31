@@ -1,3 +1,4 @@
+import type { Wording } from "./wording.ts";
 import type { Check, Item, Reply } from "../../../contract/generated/snapshot.ts";
 import { Evidence } from "../reach/evidence.ts";
 import type { Plays } from "../reach/plays.ts";
@@ -52,7 +53,11 @@ interface Missing {
 
 const NO_SOURCE = "No known source.";
 
-export function publishItems(loaded: LoadedSnapshot, plays: Plays): PublishedItems {
+export function publishItems(
+  loaded: LoadedSnapshot,
+  plays: Plays,
+  wording: Wording,
+): PublishedItems {
   const { snapshot, rows } = loaded;
   const evidence = new Evidence(loaded, plays);
 
@@ -72,7 +77,7 @@ export function publishItems(loaded: LoadedSnapshot, plays: Plays): PublishedIte
     (item, what) => unknown.add(`${item}: ${what}`),
   );
   const contextOf = (withoutDoubts: boolean) => {
-    const world = new World(loaded, evidence, link, withoutDoubts);
+    const world = new World(loaded, evidence, link, withoutDoubts, wording);
     const cast = new Cast(loaded, world);
     const stories = liveStories(loaded, world, cast);
     return { loaded, world, cast, stories, facts, link };

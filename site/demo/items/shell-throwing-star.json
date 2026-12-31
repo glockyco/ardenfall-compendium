@@ -10,7 +10,7 @@
     "tint": "#7ae9c7ff"
   },
   "easiest": {
-    "text": "You can find it in 3 spots in Bisawa, but taking it is theft.",
+    "text": "You can find it in 3 places in Bisawa, but taking it is stealing.",
     "version": null,
     "kind": "lying",
     "page": null,
@@ -25,7 +25,7 @@
     },
     "condition": {
       "kind": "theft",
-      "text": "Owned by someone, so taking it is theft.",
+      "text": "Owned by someone, so taking it is stealing.",
       "short": "Theft",
       "items": [],
       "factions": [],
@@ -99,7 +99,7 @@
           {
             "label": "Chance to pick it up again",
             "value": "20%",
-            "note": "not from a dead enemy",
+            "note": "never from a dead enemy",
             "remark": null
           }
         ],
@@ -156,7 +156,7 @@
           "conditions": [
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is theft.",
+              "text": "Owned by someone, so taking it is stealing.",
               "short": "Theft",
               "items": [],
               "factions": [],

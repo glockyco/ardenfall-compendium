@@ -1,4 +1,5 @@
 import type { ItemDocument } from "../../../../../../pipeline/src/publish/document.ts";
+import { grouped } from "../../../../../../pipeline/src/publish/numbers.ts";
 import { lookOf, pictureOf } from "#lib/full/cast.server.ts";
 import { itemAt, items, names, spells } from "#lib/full/documents.server.ts";
 import { rivalsOf } from "#lib/full/compare.server.ts";
@@ -10,10 +11,13 @@ import type { Look } from "#lib/full/photos.ts";
 import { isRelated } from "#lib/full/reading.ts";
 import { reachOf } from "#lib/full/reach.server.ts";
 import { castersOf } from "#lib/full/spells.server.ts";
-import { easiestVersion } from "#lib/full/sources.ts";
+import { easiestVersion, money } from "#lib/full/sources.ts";
 import { usesOf } from "#lib/full/uses.server.ts";
 import { fightingWith } from "#lib/full/weapons.server.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
+
+const worthOf = (value: number) =>
+  value > 0 ? `Worth ${grouped(value)} ${money}.` : "Can't be sold.";
 
 export const entries = () => [...items.keys()].map((address) => ({ address }));
 
@@ -79,6 +83,8 @@ export function load({ params: { address } }: { params: { address: string } }) {
       addition: item.addition,
       type: item.type,
       way: item.easiest?.text,
+      /** What search engines show when nobody knows where to get it. */
+      worth: worthOf(item.versions[0]!.facts.value),
       icon: item.icon,
       uses,
       ingredientOf: item.uses.ingredientOf,

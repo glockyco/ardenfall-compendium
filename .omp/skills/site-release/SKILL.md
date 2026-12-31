@@ -21,8 +21,9 @@ The pictures in `demo/photos/quests` come from `bun run --cwd site pictures <cap
 
 1. Publish the newest snapshot of the beta as `protected`. The check for traces can only find names that these documents hold, so they need every kind of page.
 2. Wait until `CI Success` has passed for the newest commit of `main` on GitHub.
-3. Run `bun run --cwd site deploy <documents of the beta> --dry-run`, which does everything except publishing.
-4. Ask, then run it without `--dry-run`.
+3. Read every sentence pattern that the last release didn't have, as `skill://site-text` describes under "Let someone else read it": `bun run --cwd site patterns <build> <build of the last release>`.
+4. Run `bun run --cwd site deploy <documents of the beta> --dry-run`, which does everything except publishing.
+5. Ask, then run it without `--dry-run`.
 
 When the check names a trace of the beta, find out how it got into `demo` or a text and remove it there. Never deploy past the check. `bun run --cwd site leaks <documents of the beta>` runs it alone.
 

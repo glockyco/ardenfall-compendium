@@ -110,13 +110,30 @@ export function headingSpaces(): HeadingSpace[] {
   };
   // What is fixed to the window lies over any of it.
   const fixed = [...document.querySelectorAll("main *")].filter((one) => getComputedStyle(one).position === "fixed"); // prettier-ignore
+  /** Where something ends for the eye. A face is larger than the circle that cuts it. */
+  const endOf = (one: Element): number => {
+    let { bottom } = one.getBoundingClientRect();
+    for (
+      let around = one.parentElement;
+      around && around !== document.body;
+      around = around.parentElement
+    )
+      if (getComputedStyle(around).overflowY !== "visible")
+        bottom = Math.min(bottom, around.getBoundingClientRect().bottom);
+    return bottom;
+  };
+  /** Whether the eye sees the lower edge of its box: a picture, a control, a panel or a line below a list. */
+  const hasEdge = (one: Element) => {
+    const { backgroundColor, borderBottomWidth } = getComputedStyle(one);
+    return one.matches("img, canvas, input, .button") || backgroundColor !== "rgba(0, 0, 0, 0)" || borderBottomWidth !== "0px"; // prettier-ignore
+  };
   const seen = [...document.querySelectorAll("main *")]
     .filter((one) => visible(one) && !fixed.some((other) => other.contains(one)))
     .flatMap((one) => {
-      if (!one.matches("img, canvas, .button")) return holdsText(one) ? [{ one, bottom: lettersOf(one)?.bottom ?? 0 }] : []; // prettier-ignore
-      return [{ one, bottom: one.getBoundingClientRect().bottom }];
+      if (hasEdge(one)) return [{ one, bottom: endOf(one) }];
+      return holdsText(one) ? [{ one, bottom: lettersOf(one)?.bottom ?? 0 }] : [];
     });
-  /** From the letters of the lowest thing above a part in its column. */
+  /** From the lowest thing that a reader sees above a part in its column. */
   const aboveOf = (heading: Element, top: number): Partial<HeadingSpace> => {
     const part = heading.closest("section.h2");
     const before = part?.previousElementSibling;

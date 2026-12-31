@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { linesOf } from "#lib/lines.ts";
-  import { type Piece, textOf } from "./links.ts";
+  import { ended, type Piece, textOf } from "./links.ts";
   import Icon from "./Icon.svelte";
   import Pieces from "./Pieces.svelte";
   import { isStat } from "./statlinks.ts";
@@ -164,7 +164,9 @@
                   {@render name(row)}{#if row.note}&nbsp;<small>{row.note}</small>{/if}
                   {#if row.tag || row.line}<span class="line">
                       {#if row.tag}<Tag text={row.tag} isCrime />{/if}
-                      {#if row.line}{@render said(row.line)}{/if}
+                      {#if row.line}{@render said(
+                          ended(typeof row.line === "string" ? [{ text: row.line }] : row.line),
+                        )}{/if}
                     </span>{/if}
                 </span>
               </div>
@@ -422,6 +424,14 @@
     .short .number {
       padding-left: 0.125rem;
       font: var(--font-label);
+    }
+    /* Six columns only fit with the lighter letters and some of the space beside the page. */
+    .short thead .number,
+    .short thead .number :global(a) {
+      font: var(--font-small);
+    }
+    .short:has(thead th:nth-child(6)) {
+      margin-inline: calc(-1 * var(--space-2));
     }
   }
   @container table (max-width: 30em) {

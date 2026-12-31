@@ -20,7 +20,7 @@ import { viewOf } from "./photos.ts";
 import { questLook, questPartsAt, rolesOf } from "./questlinks.server.ts";
 import { confirmed, isSteady, isUnconfirmed, levelsOf } from "./sources.ts";
 import { wayOf } from "./ways.server.ts";
-import { and, atPlace, capitalized, isPlain, lower, one, several } from "./words.ts";
+import { and, atPlace, capitalized, lower } from "./words.ts";
 import { placePath } from "./placelinks.ts";
 
 /** One thing that an item is for, as a row that the map beside it can show. */
@@ -190,9 +190,6 @@ function doorRows({ name: item, address, uses }: ItemDocument): UseRow[] {
 
 /** From the easiest lock to the hardest. */
 const LEVELS = ["Very Easy", "Easy", "Medium", "Hard", "Very Hard"];
-/** `a chest`, `the Seaworn Chest` or `Gekki's Cache`. A name in the plural that ends in "goods" takes no article. */
-const named = (what: string) =>
-  isPlain(what) || /'s |goods$/i.test(what) ? one(what) : `the ${what}`;
 /** Every lock that a lockpick opens, by its place, with how hard it is. */
 function lockRows(): UseRow[] {
   const levelOf = (conditions: readonly Condition[]) => levelsOf(conditions)[0];
@@ -209,19 +206,9 @@ function lockRows(): UseRow[] {
         return level === undefined ? [] : [{ what, count, level, isCrime }]; // prettier-ignore
       });
       if (locked.length === 0) return [];
-      const countedIn = (own: typeof locked) =>
-        [...Map.groupBy(own, ({ what }) => what)].map(([what, same]) => {
-          const count = sum(same);
-          return count > 1 ? `${count} ${several(what)}` : named(what);
-        });
       const levels = [...Map.groupBy(locked, ({ level }) => level)].toSorted(([a], [b]) => LEVELS.indexOf(a) - LEVELS.indexOf(b)); // prettier-ignore
       const crimes = locked.filter(({ isCrime }) => isCrime);
       const sum = (own: typeof locked) => own.reduce((total, { count }) => total + count, 0);
-      const crimesIn = () =>
-        [...Map.groupBy(crimes, ({ what }) => what)].map(([what, same]) => {
-          const [some, all] = [sum(same), sum(locked.filter((each) => each.what === what))];
-          return `${some < all ? `${some} of ` : ""}${all > 1 ? `the ${several(what)}` : isPlain(what) ? `the ${lower(what)}` : named(what)}`;
-        });
       const look = viewOf(photosOf("place", address).scene);
       return [
         {
@@ -234,7 +221,7 @@ function lockRows(): UseRow[] {
           lines: [
             [
               {
-                text: `You can open ${levels.map(([level, own], at) => `${at === 0 ? "" : at === levels.length - 1 ? ", and " : ", "}${and(countedIn(own))} (${level})`).join("")}.${crimes.length === 0 ? "" : crimes.length === locked.length ? (sum(locked) === 1 ? " That is a crime." : " Opening any of them is a crime.") : ` ${capitalized(and(crimesIn()))} belong${sum(crimes) === 1 ? "s" : ""} to someone, and opening ${sum(crimes) === 1 ? "it" : "them"} is a crime.`}`,
+                text: `Locks: ${levels.map(([level, own]) => `${level} (${sum(own)})`).join(", ")}.${crimes.length === 0 ? "" : crimes.length === locked.length ? ` Opening ${sum(locked) === 1 ? "it" : "any of them"} is a crime.` : ` Opening ${sum(crimes) === 1 ? "one" : sum(crimes)} of them is a crime.`}`,
               },
             ],
           ],
