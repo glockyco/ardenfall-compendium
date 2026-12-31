@@ -52,7 +52,7 @@ describe("the containers of a place that ask for something", () => {
       count,
       chance: { kind: "chance", each: { from: any, to: any }, any },
       conditions,
-    }) as Source;
+    }) as unknown as Source;
   const told = (...some: Source[]) => partsText(partsOf(some));
 
   test("are told with what they ask for, and their locks together", () => {
