@@ -5,7 +5,18 @@ import type { CharacterDocument, RulesDocument } from "../../src/publish/documen
 import { rulesRefusals } from "../../src/publish/refusals.ts";
 import type { GameRules } from "../../src/rules/game.ts";
 import { character, check, item, itemRef, quest } from "../snapshot/support.ts";
-import { action, at, COIN, person, placed, PLAYER, publishedSite, reply, talk } from "./support.ts";
+import {
+  action,
+  at,
+  cell,
+  COIN,
+  person,
+  placed,
+  PLAYER,
+  publishedSite,
+  reply,
+  talk,
+} from "./support.ts";
 
 const edge = (from: number, to: number, port: string | null = null) => ({ from, to, port });
 const asks = (gameId: string, amount: number): Check =>
@@ -101,6 +112,31 @@ describe("what the points of an attribute or a skill open", () => {
         points: 5,
         rewards: [{ kind: "object", text: "Dry Well", places: [{ name: "Westford" }] }],
       },
+    ]);
+  });
+
+  test("two things with one conversation ask for the points of their own place", () => {
+    const medium = check({ ...asks("marksman", 0), value: "Medium" });
+    const spots = [at(), at(0, 0, "hut")];
+    const speakers = spots.map((position, index) => ({ objectId: `well ${index}`, objectName: "Dry Well", position, presentAtStart: true })); // prettier-ignore
+    const well = talk(
+      "well",
+      [
+        { replies: [reply("smash", { check: medium }), reply("leave")] },
+        { actions: [action("changeScene", { value: "True" })] },
+      ],
+      [edge(1, 2, "smash")],
+      { speakers },
+    );
+    const cells = [cell("field", "outside", null), { ...cell("hut", "inside", "Old Hut"), level: 20 }]; // prettier-ignore
+    expect(openingsOf({ dialogues: [well], cells })).toMatchObject([
+      { points: 10, rewards: [{ places: [{ name: "Westford" }], experience: { from: 15, to: 15 } }] }, // prettier-ignore
+      { points: 60, rewards: [{ places: [{ name: "Old Hut" }], experience: { from: 90, to: 90 } }] }, // prettier-ignore
+    ]);
+    // Each of them can also have a conversation of its own, which holds the same reply.
+    const own = speakers.map((speaker, index) => ({ ...well, id: `well ${index}`, speakers: [speaker] })); // prettier-ignore
+    expect(openingsOf({ dialogues: own })).toMatchObject([
+      { points: 10, rewards: [{ kind: "object", places: [{ name: "Westford" }, { name: "Old Hut" }] }] }, // prettier-ignore
     ]);
   });
 

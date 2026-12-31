@@ -124,8 +124,9 @@ export function rowOf(reward: Reward): RewardRow {
   const isWay = kind === "way" && quest !== null;
   /** Something in the world that lets a player through. Each place has one of its own. */
   const isThing = kind === "shortcut" || kind === "object" || kind === "lock";
-  // A reply without a reward stands under the name of whoever or whatever hears it.
+  // A reply without a reward stands under the name of whoever or whatever hears it, or else of its quest or its place.
   const isReply = kind === "reply" && from !== null;
+  const isNameless = kind === "reply" && from === null;
   const at = places.flatMap(({ name, address }, index): Piece[] => {
     const before = index === 0 ? "" : index === places.length - 1 ? " and " : ", ";
     const one = places.length === 1 ? "In " : index === 0 ? "One in " : "one in ";
@@ -145,7 +146,9 @@ export function rowOf(reward: Reward): RewardRow {
     ...(isThing && at.length > 0 ? [at] : []),
     ...(isKnown && whom.length > 0 ? [whom] : []),
     ...(said.length > 0 ? [said] : []),
-    ...(isWay || quest === null ? [] : [[{ text: quest, ...(url ? { href: url } : {}) }]]),
+    ...(isWay || isNameless || quest === null
+      ? []
+      : [[{ text: quest, ...(url ? { href: url } : {}) }]]),
     ...(also.length > 0
       ? [
           choicesIn(
@@ -160,8 +163,8 @@ export function rowOf(reward: Reward): RewardRow {
   ];
   return {
     id: `${text} ${from} ${quest} ${reply}`,
-    name: isWay ? quest : kind === "shortcut" || isReply ? (from ?? text) : text,
-    href: isWay ? url : isReply ? (who ?? (places[0] && placePath(places[0]))) : item ? itemUrl(item) : undefined, // prettier-ignore
+    name: isWay ? quest : isNameless ? (quest ?? places[0]?.name ?? text) : kind === "shortcut" || isReply ? (from ?? text) : text, // prettier-ignore
+    href: isWay || (isNameless && quest !== null) ? url : isNameless ? places[0] && placePath(places[0]) : isReply ? (who ?? (places[0] && placePath(places[0]))) : item ? itemUrl(item) : undefined, // prettier-ignore
     look: lookFor(reward),
     lines,
     experience,
