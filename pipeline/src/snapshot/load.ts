@@ -7,6 +7,7 @@ import { gapIssues, isGap, refuseGaps } from "../../../contract/gaps.ts";
 import type { Kind, Ref, Snapshot, Switch } from "../../../contract/generated/snapshot.ts";
 import { type GameRules, rulesOf } from "../rules/game.ts";
 import { isOlder, withKnown, withoutAwaited } from "./awaited.ts";
+import { withoutStrays } from "./copies.ts";
 
 export type Member = keyof Snapshot;
 
@@ -161,7 +162,8 @@ function isCopy(one: Switch, other: Switch): boolean {
 }
 
 /** Indexes the rows and checks that ids are unique and that every reference has its row. */
-export function indexSnapshot(snapshot: Snapshot): LoadedSnapshot {
+export function indexSnapshot(exported: Snapshot): LoadedSnapshot {
+  const snapshot = withoutStrays(exported);
   const issues: string[] = [];
   const index = {} as Record<Kind, Map<string, unknown>>;
   for (const kind of KINDS) {
