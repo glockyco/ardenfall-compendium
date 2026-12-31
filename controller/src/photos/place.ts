@@ -1,6 +1,5 @@
 import { copyFile, mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
-import { isDeepStrictEqual } from "node:util";
 import sharp from "sharp";
 import {
   fingerprint,
@@ -36,7 +35,7 @@ export const BUDGETS: Record<Slot | "item", { width: number; kilobytes: number }
 const SERVED = { quality: 80 };
 /** The most that a press on the button loads. The site serves a clip as it is. */
 export const CLIP_KILOBYTES = 650;
-/** Names the build whose pictures a folder holds. The site skips names with a dot in front. */
+/** Names the build of the last pictures that came into a folder. The site skips names with a dot in front. */
 const OWNER = ".build.json";
 
 export interface PlaceOptions {
@@ -181,7 +180,7 @@ export async function placePictures(options: PlaceOptions) {
   // Clips of the other game may lie among the pictures of this one only where both look the same.
   const home = builds[0] ?? (await ownerOf(options.to)) ?? strangers[0]?.build;
   for (const { address, build } of strangers) {
-    if (home === undefined || isDeepStrictEqual(build, home)) continue;
+    if (home === undefined || isSameGame(build, home)) continue;
     const pair = [fingerprint(build), fingerprint(home)];
     const isSame = options.same?.spells.includes(address) && pair.every((each) => options.same!.builds.includes(each)); // prettier-ignore
     if (!isSame) throw new Error(`Nobody has said that ${address} looks the same in both builds.`);
@@ -213,18 +212,22 @@ async function ownerOf(to: string): Promise<BuildIdentity | null> {
   }
 }
 
-/** The folder belongs to one build, so that pictures of one game never lie among those of the other. */
+/**
+ * The folder belongs to one game, so that pictures of the Demo never lie among those of the full game. An update of a
+ * game changes few places, so pictures of its older versions stay until someone takes them again.
+ */
 async function own(to: string, builds: readonly BuildIdentity[]): Promise<void> {
-  const [first] = builds;
-  if (first === undefined) throw new Error("Name a run of models or pictures.");
-  const path = join(to, OWNER);
+  const last = builds.at(-1);
+  if (last === undefined) throw new Error("Name a run of models or pictures.");
   const before = await ownerOf(to);
-  const other = [before ?? first, ...builds].find((build) => !isDeepStrictEqual(build, first));
-  if (other !== undefined || (before !== null && !isDeepStrictEqual(before, first)))
-    throw new Error(`${to} would hold pictures of two builds. Take a folder for each.`);
+  if ([...(before === null ? [] : [before]), ...builds].some((build) => !isSameGame(build, last)))
+    throw new Error(`${to} would hold pictures of two games. Take a folder for each.`);
   await mkdir(to, { recursive: true });
-  await writeFile(path, `${JSON.stringify(first, null, 2)}\n`);
+  await writeFile(join(to, OWNER), `${JSON.stringify(last, null, 2)}\n`);
 }
+
+const isSameGame = (one: BuildIdentity, other: BuildIdentity) =>
+  one.productName === other.productName;
 
 /** Makes a picture smaller until what the site serves of it keeps to the budget. */
 async function within(

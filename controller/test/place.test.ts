@@ -45,7 +45,10 @@ async function run(
     sha256: await sha256(join(from, "item/a.png")),
     problems,
   };
-  await writeFile(join(from, "models.json"), JSON.stringify({ build: { game }, models: [model] }));
+  await writeFile(
+    join(from, "models.json"),
+    JSON.stringify({ build: { productName: game }, models: [model] }),
+  );
   return from;
 }
 
@@ -113,11 +116,11 @@ test("the public site refuses another build, and nothing overrides that", async 
   expect(await place({ models, refusal, audience: "protected" })).toHaveLength(1);
 });
 
-test("a folder never holds the pictures of two builds", async () => {
+test("a folder never holds the pictures of two games", async () => {
   const [demo, main] = [await run("demo", ["item/cup"]), await run("main", ["item/bowl"])];
-  expect(place({ models: [demo, main] })).rejects.toThrow("two builds");
+  expect(place({ models: [demo, main] })).rejects.toThrow("two games");
   await place({ models: [demo] });
-  expect(place({ models: [main] })).rejects.toThrow("two builds");
+  expect(place({ models: [main] })).rejects.toThrow("two games");
 });
 
 test("a shot that no run has is a mistake in the choice", async () => {

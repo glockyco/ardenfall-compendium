@@ -4,26 +4,26 @@
 
 - **Greetings**
   - **Konawai** Konawai, viasha. <!-- page people/yugen-the-silk: Yugen the Silk --> <!-- talk ce3fbc7f #16: Konawai, viasha. -->
-  - **Vali** Vali, stranger. <!-- page people/metalsmith-sagyo: Metalsmith Sagyo --> <!-- talk f5dca230.76299 #189: Vali, stranger. -->
+  - **Vali** Vali, stranger. <!-- page people/metalsmith-sagyo: Metalsmith Sagyo --> <!-- talk f5dca230.76299 #190: Vali, stranger. -->
   - **Anza viaru** Anza viaru, viasha! <!-- page people/nanami-osoga: Nanami Osoga --> <!-- talk ff39ee29 #10: Anza viaru, viasha! -->
   - **Anzetoru** Anzetoru. <!-- page people/ogobi-farmer: Ogobi Farmer --> <!-- talk e82a9739 #1: Anzetoru. -->
-  - **Zin Greshi** Zin Greshi, viasha! <!-- page people/jazemae-shuncho: Jazemae Shuncho --> <!-- talk ec50db61 #6: Zin Greshi, viasha! -->
+  - **Zin Greshi** Zin Greshi, viasha! <!-- page people/jazemae-shuncho: Jazemae Shuncho --> <!-- talk ec50db61 #7: Zin Greshi, viasha! -->
 - **Strangers and friends**
   - **Viasha** Viasha! The Ori's burning bright again - and so is my flyer! Ha! <!-- page people/flyer-mochihiro: Flyer Mochihiro --> <!-- talk 0d14e1d5 #28: Viasha! The Ori's burning bright again - and so is my flyer! Ha! -->
   - **Ameki** Greetings, Ameki. <!-- page people/teabrewer-meiji: Teabrewer Meiji --> <!-- talk d79119d5 #4: Greetings, Ameki. -->
 - **Insults**
   - **Iramata** Or perhaps a Iramata looking for trouble? <!-- page people/hutsa: Hutsa --> <!-- talk 295e69c3 #19: Or perhaps a Iramata looking for trouble? -->
   - **Sazzi** I'd hurry on back to the desert if I were you, Sazzi. <!-- page people/shojiro-nasuke: Shojiro Nasuke --> <!-- talk a0b0e26d #16: I'd hurry on back to the desert if I were you, Sazzi. -->
-  - **Sky-worshippers** Sky-worshippers and dwarves, the lot of them. <!-- page people/ein-yoshihaida: Ein Yoshihaida --> <!-- talk 17f452ad #38: Sky-worshippers and dwarves, the lot of them. -->
+  - **Sky-worshippers** Sky-worshippers and dwarves, the lot of them. <!-- page people/ein-yoshihaida: Ein Yoshihaida --> <!-- talk 17f452ad #40: Sky-worshippers and dwarves, the lot of them. -->
   - **Gunka** I can't get this disgusting Gunka out of my mouth. <!-- page people/hutsa: Hutsa --> <!-- talk 295e69c3 #14: I can't get this disgusting Gunka out of my mouth. -->
 - **Numbers and measures**
   - **Sare**
   - **Aio**
   - **Nujatski**
-  - **Diyuul** A bed costs 50 Diyuul. <!-- page people/yurtkeeper-nori: Yurtkeeper Nori --> <!-- talk a52449df #65: A bed costs 50 Diyuul. -->
+  - **Diyuul** A bed costs 50 Diyuul. <!-- page people/yurtkeeper-nori: Yurtkeeper Nori --> <!-- talk a52449df #67: A bed costs 50 Diyuul. -->
 - **Food, drink and shelter** <!-- id: daily-life -->
   - **Ganura** The beast's droppings also ensure our Ganura is of the highest quality. <!-- page people/ogobi-farmer: Ogobi Farmer --> <!-- talk e82a9739 #9: The beast's droppings also ensure our Ganura is of the highest quality. -->
-  - **Arani** Here, take an Arani, on me. <!-- page people/ein-yoshihaida: Ein Yoshihaida --> <!-- talk 17f452ad #30: Here, take an Arani, on me. -->
+  - **Arani** Here, take an Arani, on me. <!-- page people/ein-yoshihaida: Ein Yoshihaida --> <!-- talk 17f452ad #32: Here, take an Arani, on me. -->
   - **Den**
   - **Anza**
 - **Peoples and powers**
@@ -36,12 +36,12 @@
   - **House of Wisdom** The natural philosophers at the House of Wisdom agree that insects have no conscious thought, as they lack brains. <!-- page people/worm-warden-hakiya: Worm Warden Hakiya --> <!-- talk d19edbb5 #20: The natural philosophers at the House of Wisdom agree that insects have no conscious thought, as they lack brains. -->
   - **Tsukasa** <!-- word Tsukasa: An ancient Karu empire that ruled Ardenfall centuries ago. --> It was forged by the ancient Tsukasa, but not all that is forged is a mere tool. <!-- page people/handler-hara: Handler Hara --> <!-- talk 425f6de6 #7: It was forged by the ancient Tsukasa, but not all that is forged is a mere tool. -->
 - **Places**
-  - **Akaga** It's still a more relaxing life than Garkai, but before they turned it into a bustling port, Akaga was a true paradise. <!-- page people/masetake-sako: Masetake Sako --> <!-- talk 58109057 #11: It's still a more relaxing life than Garkai, but before they turned it into a bustling port, Akaga was a true paradise. -->
+  - **Akaga** It's still a more relaxing life than Garkai, but before they turned it into a bustling port, Akaga was a true paradise. <!-- page people/masetake-sako: Masetake Sako --> <!-- talk 58109057 #13: It's still a more relaxing life than Garkai, but before they turned it into a bustling port, Akaga was a true paradise. -->
   - **Ishgana** Ishgana's folk are peace-minded, ever welcoming - lately though, a fiendish Blood Cult stalks our land, and trust grows thin. <!-- page people/watcher-keitaro: Watcher Keitaro --> <!-- talk d6e70426 #70: Ishgana's folk are peace-minded, ever welcoming - lately though, a fiendish Blood Cult stalks our land, and trust grows thin. -->
   - **Aruden** <!-- word Aruden: The ancient Karuian name of Ardenfall. --> Aruden is elven land. <!-- page people/shrine-maiden-noriko: Shrine Maiden Noriko --> <!-- talk a9093502 #23: Aruden is elven land. -->
-  - **Garkai** The calming sounds of crickets in the evening, the calls of the lake birds ... for all its dangers, Garkai still keeps my heart enwrapped in its branches. <!-- page people/enakashu-sako: Enakashu Sako --> <!-- talk f875a78f #19: The calming sounds of crickets in the evening, the calls of the lake birds ... for all its dangers, Garkai still keeps my heart enwrapped in its branches. -->
-  - **Saeaqan** I hail from Saeaqan. <!-- page people/jazemae-shuncho: Jazemae Shuncho --> <!-- talk ec50db61 #23: I hail from Saeaqan. -->
+  - **Garkai** The calming sounds of crickets in the evening, the calls of the lake birds ... for all its dangers, Garkai still keeps my heart enwrapped in its branches. <!-- page people/enakashu-sako: Enakashu Sako --> <!-- talk f875a78f #20: The calming sounds of crickets in the evening, the calls of the lake birds ... for all its dangers, Garkai still keeps my heart enwrapped in its branches. -->
+  - **Saeaqan** I hail from Saeaqan. <!-- page people/jazemae-shuncho: Jazemae Shuncho --> <!-- talk ec50db61 #25: I hail from Saeaqan. -->
 - **Beliefs**
   - **Reinuku** <!-- word Reinuku: The primary religion of Karu Elves in Ardenfall. --> The Reinuku faith understands the world in threes: fire, earth, water; action, belief, mind; hands, feet, eyes. <!-- page items/observations-of-the-reinoku-faith: The Reinuku faith understands the world in threes: fire, earth, water; action, belief, mind; hands, feet, eyes. -->
-  - **Gunozabyu** Truly, Gunozabyu has smiled upon me. <!-- page people/yoichi-shuncho: Yoichi Shuncho --> <!-- talk 50752f29 #26: Truly, Gunozabyu has smiled upon me. -->
+  - **Gunozabyu** Truly, Gunozabyu has smiled upon me. <!-- page people/yoichi-shuncho: Yoichi Shuncho --> <!-- talk 50752f29 #43: Truly, Gunozabyu has smiled upon me. -->
   - **Blood Cultists** By a Blood Cult - beasts in human skin. <!-- page people/watcher-tetsuya: Watcher Tetsuya --> <!-- talk 88d6244d #26: By a Blood Cult - beasts in human skin. -->

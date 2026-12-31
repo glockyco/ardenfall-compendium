@@ -917,8 +917,8 @@
     "run": "run-20261224-places"
   },
   "places/utsu-ara-watchtower/scene": {
-    "shot": "place-utsu-ara-watchtower",
-    "run": "run-20261224-places"
+    "shot": "place-utsu-ara-watchtower-2",
+    "run": "run-20261230-v22"
   },
   "places/wahasi-forest/scene": {
     "shot": "region-wahasi-forest-3",
