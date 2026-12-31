@@ -43,11 +43,20 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 - [ ] Go to the things that no path leads to, and look for the Rusty Key and the Pearl Lichen (`spikes/audit/ea-1230/PlaysToMake.md`).
 - [ ] Go to the 20 places whose way we only know from the Demo, such as the chests that you reach with a Potion of Levitation, and record each way. Our pages show these things but not how to get there (`spikes/audit/state-1231/DemoProofs.md`).
 - [ ] Find out what works against a Kimashi, whether the game has a compass and quest markers, how to assign items with a controller, and whether you can still pass the Giant Creature by sea.
-- [ ] Look at Arakasha Stronghold, Sari Outlook, Utsu-Ara Smithy and the Small Cavern in the Plains of Gan, and describe what is there.
+- [ ] Look at Arakasha Stronghold and Utsu-Ara Smithy, and describe what is there.
+- [ ] Answer what the texts about places couldn't say. The spots are x, height and z:
+  - Small Cavern southwest of Ishgana: does the heap of bones outside (-430, 41, -588) talk and sell spells of necromancy, and does the man inside (-2919, 52, 3650) admit that the voice is his? The export has both talks, but nothing that starts their quest, so our page only shows a nameless stranger.
+  - Sari Outlook: where in Akaga does the way up to (-19, 52, -1097) begin?
+  - Itsaru Burrow: do the vines at (2746, 75, 3960) and (2723, 75, 3938) close a nest, and what does it take to cross the loose ground at (2722, 77, 4019) to the reinforced chest?
+  - Haneyura Temple of the Flower: how do you get to the bandit at (-143, 73, -123), who isn't in the tower?
+  - Katsowa Coastal Cavern: do the red sparks at (2602, 34, -782) heal, and is the Raider's Cache (2618, 22, -871) beside a statue, as in the Demo?
+  - Tsubaki Hold: does the Watchful Eye (-163, 60, -701) shoot at a player who commits a crime there?
 
 ## 6. Answer the questions that readers have
 
-- [ ] Write a few sentences about each place. 54 of 59 only say where the place lies. Begin with dungeons and places of quests, and use what our walkthroughs already know.
+- [ ] Write a few sentences about each place in `pipeline/guides-full/places`. 12 have some. Begin with dungeons and places of quests, and use what our walkthroughs already know.
+- [ ] Take over what only the Demo's site tells about its places, once somebody has seen it in the full game (`site/src/lib/guide/places.ts` on the branch `demo`): the way into the Strange Cavern, the places of some 30 chests in words, the houses of Bisawa with their owners, and the Small Gap in the Bubbledew Cavern.
+- [ ] Say in which order a new player gets to the first places, such as on the page for the first hour.
 - [ ] Explain how to get up to the floating islands and down again. 330 pages name one, and none says how. The Demo's site has a page for this.
 - [ ] Say how strong the creatures of each region and place are.
 - [ ] Write a page for the first hour of the game, based on what we saw while playing.

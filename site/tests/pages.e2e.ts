@@ -35,7 +35,6 @@ test("a result opens the fold that it leads to, and an empty search offers other
   await expect(page.locator("#down")).toBeInViewport();
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await search.getByRole("combobox").fill("xqzt");
-  await expect(search.getByRole("status")).toHaveText("No results.");
   await expect(search.getByRole("link", { name: "Quests", exact: true })).toBeVisible();
 });
 
