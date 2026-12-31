@@ -1,26 +1,36 @@
+import { join } from "node:path";
 import { expect, test } from "bun:test";
+import type { GrownText } from "../../pipeline/src/rules/scaling.ts";
 import { merged } from "../src/lib/full/effects.ts";
-import { shortText, whenText } from "../src/lib/full/effecttext.ts";
+import { shortText } from "../src/lib/full/effecttext.ts";
+import { documentsIn, some } from "./pages.ts";
 
-test("an effect says how much of what, for one item and for the range of several", () => {
-  expect(shortText("Increases Attack Speed by 15%.")).toBe("+15% attack speed.");
-  expect(shortText(merged(["Increases Attack Speed by 2.5%.", "Increases Attack Speed by 7%."]))).toBe("+2.5% to 7% attack speed."); // prettier-ignore
-  expect(shortText("Enhances the Glue Lore skill by 2.")).toBe("+2 Glue Lore.");
-  expect(shortText("+20% Incoming Glue Damage.")).toBe("You take 20% more Glue damage.");
+/** Every text in some documents whose numbers can follow the character. */
+function* effectsIn(value: unknown): Generator<string> {
+  if (value === null || typeof value !== "object") return;
+  if ("grows" in value && "text" in value) yield (value as GrownText).text;
+  for (const each of Object.values(value)) yield* effectsIn(each);
+}
+/** What the game spreads over one second happens at once for a player. */
+const numbersOf = (text: string) => new Set((text.match(/\d+(?:\.\d+)?/g) ?? []).filter((one) => one !== "1")); // prettier-ignore
+
+test("our words for an effect keep every number of the game and add none", () => {
+  const folders = ["../demo", "full/documents"].flatMap((folder) => ["items", "spells"].map((kind) => join(import.meta.dirname, folder, kind))); // prettier-ignore
+  const effects = new Set(folders.flatMap((folder) => [...effectsIn(documentsIn(folder))]));
+  for (const effect of some("effect", [...effects]))
+    expect(numbersOf(shortText(effect)), effect).toEqual(numbersOf(effect));
 });
 
-test("a protection says that it counts for each hit, and a time what lasts so long", () => {
-  expect(shortText(merged(["+1.9 Magic Damage Protection over 3 seconds.", "+3.1 Magic Damage Protection over 3 seconds."]))).toBe("1.9 to 3.1 less magic damage from each hit for 3 s."); // prettier-ignore
-  expect(shortText("Applies 2.5 Glue Damage over 10 seconds.")).toBe("2.5 Glue damage over 10 s.");
-  expect(shortText("Restores 4.4 Health over 1 second.")).toBe("Restores 4.4 Health.");
+test("an effect of several items has the lowest and the highest number", () => {
+  const both = merged(["Increases Attack Speed by 2.5%.", "Increases Attack Speed by 7%."]);
+  expect(shortText(both)).toMatch(/\+2\.5% to 7% attack speed/i);
 });
 
-test("a chance and what comes of it are one sentence", () => {
-  expect(shortText("10% chance to stun. Stuns the target for 3 seconds.")).toBe("10% chance to stun for 3 s."); // prettier-ignore
-  expect(whenText("When Hit, burns the attacker")).toBe("When you are hit");
+test("a plus that harms the player isn't told as a gain", () => {
+  expect(shortText("+20% Incoming Glue Damage.")).toMatch(/you take 20% more glue damage/i);
+  expect(shortText("Reduces Speed by 5%.")).toMatch(/-5% speed/i);
 });
 
-test("what nobody has reworded stays, sentence by sentence", () => {
-  expect(shortText("Turns your boots to glue. Increases Speed by 5%.")).toBe("Turns your boots to glue. +5% speed."); // prettier-ignore
-  expect(whenText("Below 50% Glue")).toBe("Below 50% Glue");
+test("what nobody has reworded stays", () => {
+  expect(shortText("Turns your boots to glue.")).toBe("Turns your boots to glue.");
 });

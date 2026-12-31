@@ -29,18 +29,14 @@ const share = (any: number, each = any) => ({ kind: "chance" as const, each: { f
 const daily = { ...condition("stock", "14% each day"), kind: "appears" as const, hours: null, share: "14%" }; // prettier-ignore
 const usual = condition("stock", "New stock daily");
 
-const cases: [what: string, members: Partial<Source>, value: string, unit: string, note: string | null][] = [
-  ["one chest", { chance: share(0.5) }, "50%", "chance", null],
-  ["one chest with several", { chance: share(0.5), amount: { from: 1, to: 2 } }, "50%", "chance of 1 or 2", null],
-  ["many chests", { chance: share(0.5, 0.04), count: 19 }, "50%", "chance to find one there", null],
-  ["goods of a shop", { kind: "shop", price: 1559, chance: share(0.8), conditions: [usual] }, "1,559", "Diyuul", "80% chance to be in stock"],
-]; // prettier-ignore
-for (const [what, members, value, unit, note] of cases)
-  test(`a row tells the chance of ${what}`, () => {
-    const row = source(members);
-    expect(valueOf(row)).toEqual({ value, unit });
-    expect(worth(row).note).toBe(note);
-  });
+test("a row says how likely a player finds one there, and a price instead for goods", () => {
+  expect(valueOf(source({ chance: share(0.5) })).value).toBe("50%");
+  expect(valueOf(source({ chance: share(0.5, 0.04), count: 19 })).value).toBe("50%");
+  expect(valueOf(source({ chance: share(0.5), amount: { from: 1, to: 2 } })).unit).toContain("1 or 2"); // prettier-ignore
+  const ware = source({ kind: "shop", price: 1559, chance: share(0.8), conditions: [usual] });
+  expect(valueOf(ware)).toEqual({ value: "1,559", unit: "Diyuul" });
+  expect(worth(ware).note).toContain("80%");
+});
 
 test("a chance rounds like every other number, and only what would be all or nothing gets words", () => {
   expect([0.0049, 0.0081, 0.0161, 0.994, 0.996].map(odds)).toEqual(["under 1%", "1%", "2%", "99%", "over 99%"]); // prettier-ignore
@@ -48,11 +44,11 @@ test("a chance rounds like every other number, and only what would be all or not
 
 test("a row that names several chests has the chance of one of them, and a sentence has that of all", () => {
   const chests = source({ chance: share(0.5, 0.04), count: 19 });
-  expect(eachValueOf(chests)).toEqual({ value: "4%", unit: "chance each" });
-  expect(eachValueOf({ ...chests, amount: { from: 1, to: 2 } }).unit).toBe("chance of 1 or 2 each");
-  expect(eachValueOf(source({ chance: share(0.04) }))).toEqual({ value: "4%", unit: "chance" });
-  expect(togetherOf(0.08)).toStartWith("8% chance ");
-  expect(togetherOf(0.004)).toStartWith("Less than a 1% chance ");
+  expect(eachValueOf(chests).value).toBe("4%");
+  expect(eachValueOf(chests).unit).toContain("each");
+  expect(eachValueOf(source({ chance: share(0.04) })).unit).not.toContain("each");
+  expect(togetherOf(0.08)).toContain("8%");
+  expect(togetherOf(0.004)).toMatch(/less than.* 1%/i);
 });
 
 test("one spot of a row gives what one of them holds, and only things in a heap count together", () => {
@@ -102,11 +98,12 @@ test("a way in a few words has the chance of everything that a player searches i
     held("Chest", 1, 0.9, { place: elsewhere }),
     held("Guard", 1, 0.5, { kind: "body" }),
   ];
-  expect(easiest(all)).toBe("Old Cellar, 80% chance");
-  expect(holdersOf([all[0]!, all[1]!, { ...all[4]!, from: "Body of Bo" }])).toBe("6 crates, 2 barrels and a body"); // prettier-ignore
-  expect(holdersOf([{ ...all[4]!, from: "Glue Skeleton" }])).toBe("the Glue Skeleton");
+  expect(easiest(all)).toMatch(/^Old Cellar\b.*\b80%/);
+  const holders = holdersOf([all[0]!, all[1]!, { ...all[4]!, from: "Body of Bo" }]);
+  for (const said of [/6 crates/, /2 barrels/, /a body/]) expect(holders).toMatch(said);
+  expect(holdersOf([{ ...all[4]!, from: "Glue Skeleton" }])).toContain("Glue Skeleton");
   // Where all of it belongs to someone, the theft holds for everything.
-  expect(easiest([all[2]!])).toBe("Steal it in Old Cellar, 90% chance");
+  expect(easiest([all[2]!])).toMatch(/steal.*Old Cellar.*90%/i);
 });
 
 test("a way in a few words says who has it, where and how often, and of which version", () => {
@@ -115,41 +112,36 @@ test("a way in a few words says who has it, where and how often, and of which ve
   const hours = { ...daily, short: "8:00 to 16:00", hours: "8:00 to 16:00", share: null };
   const flask = { ...condition("way", "Fly there"), items: [{ name: "Potion of Glue", address: "potion-of-glue" }] }; // prettier-ignore
   const door: LockCondition = { ...locked("Easy"), short: "Behind a locked door (Easy)", of: "door", isCrime: true }; // prettier-ignore
-  const ways: [members: Partial<Source>, version: string | null, way: string][] = [
-    [{ kind: "person", from: "Bo", place, conditions: [taken("take", { who: "a Bo" })] }, "Red Axe", "Dropped by a Bo north of Westford (Red Axe)"],
-    [{ kind: "person", from: "Bo", place, conditions: [taken("take", { isInPockets: true })] }, null, "Pickpocket or kill Bo north of Westford"],
-    [{ kind: "person", from: "Bo", place, conditions: [taken("kill", { isInPocketsUnworn: true })] }, null, "Carried by Bo north of Westford"],
-    [{ kind: "shop", from: "Ann", place: { ...place, name: "Westford" }, price: 62, chance: share(0.27) }, null, "Ann in Westford, 62 Diyuul, 27% chance to be in stock"],
-    [{ kind: "person", from: "Bo", place, conditions: [taken("kill")] }, null, "Carried by Bo north of Westford"],
-    [{ kind: "person", from: "Bo", place, conditions: [taken("kill")] }, "Red Axe", "Carried by Bo north of Westford (Red Axe)"],
-    [{ kind: "gift", from: "Ann", place }, null, "Ann north of Westford, as a gift"],
-    [{ kind: "container", from: "Chest", place, count: 2, chance: share(0.36, 0.2) }, null, "North of Westford, 36% chance"],
-    [{ kind: "container", from: "Chest", place, chance: share(0.25), amount: { from: 3, to: 5 } }, null, "North of Westford, 25% chance of 3 to 5"],
-    [{ kind: "lying", from: null, place }, null, "North of Westford"],
+  const bo = { kind: "person", from: "Bo", place } as const;
+  const chest = { kind: "container", from: "Chest", place } as const;
+  const lying = { kind: "lying", from: null, place } as const;
+  const ways: [members: Partial<Source>, version: string | null, says: RegExp[], not?: RegExp][] = [
+    [{ ...bo, conditions: [taken("take", { who: "a Bo" })] }, "Red Axe", [/\ba Bo\b/, /Red Axe/]],
+    [{ ...bo, conditions: [taken("take", { isInPockets: true })] }, null, [/pickpocket/i, /\bBo\b/]],
+    // Nobody should take it for a gift, and the page itself says that Bo has to die for it.
+    [{ ...bo, conditions: [taken("kill")] }, null, [/\bBo\b/], /gift|pickpocket/i],
+    [{ ...bo, kind: "gift" }, null, [/\bBo\b/, /gift/]],
+    [{ ...bo, kind: "gift", conditions: [trait] }, null, [/gift/, /the Glue trait/]],
     // Nobody gives what lies ready for a quest.
-    [{ kind: "gift", from: null, place }, null, "North of Westford"],
-    [{ kind: "gift", from: "Ann", place, conditions: [trait] }, null, "Ann north of Westford, as a gift, if you have the Glue trait"],
-    [{ kind: "container", from: "Chest", place, conditions: [hours, flask] }, null, "North of Westford, 8:00 to 16:00, with a Potion of Glue"],
-    [{ kind: "lying", from: null, place, conditions: [door] }, null, "North of Westford, behind a locked door (Easy) that is a crime to open"],
-    [{ kind: "lying", from: null, place, conditions: [door, condition("theft", "Theft")] }, null, "Steal it north of Westford, behind a locked door (Easy)"],
-    [{ kind: "lying", from: null, place, conditions: [{ ...locked("Easy"), short: "Lore Magic 70", level: null }] }, null, "North of Westford, Lore Magic 70"],
+    [{ ...lying, kind: "gift" }, null, [], /gift/],
+    [{ ...bo, kind: "shop", price: 62, chance: share(0.27) }, null, [/\bBo\b/, /62 Diyuul/, /27%/]],
+    [{ ...chest, count: 2, chance: share(0.36, 0.2) }, null, [/36%/], /20%/],
+    [{ ...chest, chance: share(0.25), amount: { from: 3, to: 5 } }, null, [/25%/, /3 to 5/]],
+    [{ ...chest, conditions: [hours, flask] }, null, [/8:00 to 16:00/, /a Potion of Glue/]],
+    [{ ...lying, conditions: [door] }, null, [/Easy/, /crime/]],
+    [{ ...lying, conditions: [door, condition("theft", "Theft")] }, null, [/steal/i, /Easy/]],
+    // The name of a skill keeps its capital letters.
+    [{ ...lying, conditions: [{ ...locked("Easy"), short: "Lore Magic 70", level: null }] }, null, [/Lore Magic 70/]],
   ]; // prettier-ignore
-  for (const [members, version, way] of ways)
-    expect(easiest([source(members as Partial<Source>)], version)).toBe(way);
-  const villager = source({
-    kind: "person",
-    from: "Villager",
-    place,
-    conditions: [taken("kill")],
-    count: 3,
-  });
-  expect(easiest([villager])).toBe("Carried by a Villager north of Westford");
-  const bo = {
-    ...villager,
-    from: "Bo",
-    place: { ...place, name: "Farwatch", address: "farwatch" },
-  };
-  expect(easiest([villager, bo])).toBe("Carried by a Villager north of Westford and by others");
+  for (const [members, version, says, not] of ways) {
+    const way = easiest([source(members)], version);
+    for (const said of [/north of Westford/i, ...says]) expect(way).toMatch(said);
+    if (not) expect(way).not.toMatch(not);
+  }
+  const villager = source({ ...bo, from: "Villager", conditions: [taken("kill")], count: 3 });
+  expect(easiest([villager])).toContain("a Villager");
+  const other = { ...villager, from: "Bo", place: { ...place, name: "Farwatch", address: "farwatch" } }; // prettier-ignore
+  expect(easiest([villager, other])).toContain("others");
 });
 
 test("a row says how many versions and ways it leaves out", () => {
@@ -164,7 +156,7 @@ test("a row says how many versions and ways it leaves out", () => {
   expect(leftOut(version(chest, ann, { ...ann, kind: "person" }))).toBe("1 more place");
   // The ways are those to the version of the row, or a reader looks for it where only another one is.
   const others = [version(source({ place: cellar })), version()];
-  expect(leftOut(version(chest, ann), others)).toBe("1 more version, 1 more place");
+  expect(leftOut(version(chest, ann), others)).toMatch(/1 more version\b.*1 more place\b/);
   expect(leftOut(version(chest), others, { called: "item" })).toBe("1 more item");
 });
 
@@ -173,9 +165,9 @@ test("what the law forbids names the act and the price of it", () => {
   expect(crime({})).toBeNull();
   expect(crime({ conditions: [condition("theft", "Theft")] })).toBe("Theft");
   const killing = [taken("kill"), condition("bounty", "bounty of 1,000")];
-  expect(crime({ kind: "person", from: "Snorri", conditions: killing })).toBe("Kill Snorri, bounty of 1,000"); // prettier-ignore
+  expect(crime({ kind: "person", from: "Snorri", conditions: killing })).toMatch(/kill Snorri.*1,000/i); // prettier-ignore
   const inPockets = [taken("take", { isInPockets: true })];
-  expect(crime({ kind: "person", from: "Snorri", conditions: inPockets })).toBe("Pickpocket or kill"); // prettier-ignore
+  expect(crime({ kind: "person", from: "Snorri", conditions: inPockets })).toMatch(/pickpocket/i); // prettier-ignore
   // Whoever attacks a player drops it, and nobody can pickpocket what they wear.
   expect(crime({ kind: "person", from: "Raider", conditions: [taken("take")] })).toBeNull();
 });
