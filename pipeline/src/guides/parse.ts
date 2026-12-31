@@ -93,7 +93,7 @@ const CHANGES = "After the quest";
  * Sources that only a person can look up: the export where it can't be named (D), the code of the game (C), a test
  * in the Demo (T) or in the full game (G), and what is only inferred (I).
  */
-const BY_HAND = /^[DCTGI]: /;
+export const BY_HAND = /^[DCTGI]: /;
 const COMMENT = /<!-- (.+?) -->/g;
 /** Comments that say something about a point and not what it rests on. */
 const SETTING =

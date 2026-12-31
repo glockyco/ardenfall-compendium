@@ -16,6 +16,8 @@ import {
 import { viewFor } from "#lib/full/placepages.server.ts";
 import { CAVERN, dangerOf, hasIslands, ISLANDS } from "#lib/full/placeviews.server.ts";
 
+import { loreOf } from "#lib/full/lore.server.ts";
+
 export const entries = () =>
   [...placeDocuments.keys(), ...(hasIslands ? [ISLANDS, CAVERN] : [])].map((address) => ({
     address,
@@ -59,6 +61,7 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     /** The places behind invisible walls that a player sees from here. */
     closed: closedBeside(address),
     faction: factionNamed(name),
+    lore: loreOf(`/places/${address}`),
     picture: photosOf("place", address).scene,
     entrance: entranceOf(address),
     ...content,

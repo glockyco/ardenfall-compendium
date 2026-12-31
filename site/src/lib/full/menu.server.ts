@@ -6,6 +6,7 @@ import { achievements, listPath, shownMedals } from "./achievementlinks.server.t
 import { obtainable } from "./documents.server.ts";
 import { greeting, wordsPath } from "./glossary.server.ts";
 import { kindOf, kindsWith, listUrl } from "./kinds.ts";
+import { lorePath, questions } from "./lore.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { iconUrl } from "./pictures.ts";
 import { kindPicture } from "./samples.server.ts";
@@ -48,6 +49,7 @@ export function menuParts(): MenuParts {
     { name: "People", href: "/people", art: painted("people", "person", true) },
     { name: "Creatures", href: "/creatures", art: painted("creatures", "creature") },
     { name: "Factions", href: "/factions", art: painted("factions", undefined, true) },
+    ...(questions.size > 0 ? [{ name: "Lore", href: lorePath, art: painted("lore") }] : []),
     ...(greeting ? [{ name: "Words", href: wordsPath, art: wordsArt(greeting) }] : []),
   ];
   const character: MenuEntry[] = [

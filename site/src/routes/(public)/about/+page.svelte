@@ -1,6 +1,6 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { dataDay, gameVersion, isDemo, titled } from "#lib/build.ts";
+  import { dataDay, gameVersion, isDemo, isIndexed, titled } from "#lib/build.ts";
   import MenuArt from "#lib/components/MenuArt.svelte";
   import { cavernPath } from "#lib/guide/islands.ts";
   import Page from "#lib/full/Page.svelte";
@@ -123,11 +123,20 @@
       </li>
       <li id="mistakes">
         <h3>Questions and mistakes</h3>
-        <p>
+        {#if isIndexed}
+          <!-- prettier-ignore -->
+          <p>
           Message <a href={contactUrl}>wow_much on Discord</a>, comment on the
           <a href={guideUrl}>Steam guide</a> or <a href={reportUrl}>report a mistake on GitHub</a>.
           Please tell me the page and what you&nbsp;saw.
         </p>
+        {:else}
+          <!-- The Steam guide and the list on GitHub are public. -->
+          <p>
+            Message me on <a href={contactUrl}>Discord</a>, where I'm wow_much. Please tell me the
+            page and what you&nbsp;saw.
+          </p>
+        {/if}
       </li>
       <li id="rights">
         <h3>Fan-made project</h3>

@@ -49,6 +49,10 @@ import type {
   StandingEffect,
   StandingsDocument,
   WordDocument,
+  LoreAnswersDocument,
+  LoreDocument,
+  LoreText,
+  LorePost,
   StateDocument,
   Beat,
   TalkCase,
@@ -1039,6 +1043,56 @@ export const WORD_FIELDS: FieldsOf<WordDocument> = {
       books: list(itemLink("from")),
     } as const),
   ),
+};
+
+const loreText: ShapeOf<LoreText> = fields({
+  text: written,
+  links: list(fields({ text: written, href: code } as const)),
+} as const);
+const lorePost: ShapeOf<LorePost> = fields({
+  quote: game,
+  href: code,
+  title: game,
+  site: term,
+  date: term,
+});
+const loreAnswers: FieldsOf<LoreAnswersDocument> = {
+  exchanges: list(
+    list(
+      fields({
+        person: castLink("from"),
+        book: itemLink("from"),
+        who: loreText,
+        quote: game,
+        note: loreText,
+        answer: fields({ talk: value, ask: spoken } as const),
+      } as const),
+    ),
+  ),
+  post: lorePost,
+};
+export const LORE_FIELDS: FieldsOf<LoreDocument> = {
+  description: written,
+  post: lorePost,
+  groups: list(fields({ title: written, questions: list(code) } as const)),
+  books: list(fields({ text: written, books: list(itemLink("concerns")) } as const)),
+  questions: list({
+    anchor: true,
+    fields: {
+      address: code,
+      title: written,
+      intro: loreText,
+      description: written,
+      // Words such as "canon", which no reader sees.
+      search: code,
+      picture: code,
+      focus: value,
+      pages: list(code),
+      ...loreAnswers,
+      spoilers: list(fields({ title: written, quest: text("quest"), ...loreAnswers } as const)),
+      next: list(code),
+    },
+  } as const),
 };
 
 export const ENCHANTMENT_FIELDS: FieldsOf<EnchantmentDocument> = {

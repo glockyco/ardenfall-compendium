@@ -10,6 +10,7 @@ import type { CastData } from "../src/lib/full/castlist.ts";
 import type { Thing } from "../../pipeline/src/publish/things.ts";
 import { type Inside, type MarkRow, slug } from "../src/lib/full/marks.ts";
 import type { SearchIndex } from "../src/lib/full/search.ts";
+import { guideUrl, reportUrl } from "../src/lib/site.ts";
 import { isWithout, tipAt, tipIn, type Tips } from "../src/lib/full/tips.ts";
 import { mixedDesigns } from "./designs.ts";
 import { pairs } from "./pairs.ts";
@@ -174,6 +175,11 @@ export async function compare(build: string, documents: string): Promise<string[
 
   for (const [path, html] of pages) for (const fault of senseless(path, html)) found.push(`${path} ${fault}`); // prettier-ignore
   for (const [path, html] of pages) found.push(...withoutTip(path, html, data));
+  // What someone reports about a site behind a password must not end up where everyone reads it.
+  if (releaseOf(documents).audience === "protected")
+    for (const [path, html] of pages)
+      for (const url of [reportUrl, guideUrl])
+        if (html.includes(url.replaceAll("&", "&amp;"))) found.push(`${path} leads to ${url}, which is public`); // prettier-ignore
   found.push(...disagreements([...pages].flatMap(([path, html]) => dropsOf(path, html))));
   found.push(...mixedDesigns(pages));
   found.push(...(await oneWay(files, async (path) => pages.get(path)!, documents)));

@@ -101,7 +101,7 @@ Ask for permission before starting the game, and tell the coordinator before and
 
 All three belong into the release.
 
-- [ ] Build the pages about lore. Each answers one question, such as "Where does the fog come from?", with the words of everyone who has an answer (`spikes/public-site/lore`). Improve the sample first: its top picture shows no fog, and one of its sentences is awkward.
+- [x] Build the pages about lore. Each answers one question, such as "Where does the fog come from?", with the words of everyone who has an answer (`spikes/public-site/lore`).
 - [ ] Build the gallery (`spikes/public-site/gallery`). First decide what people would do there and which features help them with it.
 - [ ] Build a game in which you guess where a picture was taken. It can be played at any time, in rounds, and not only once a day.
 - [ ] Find other pages on which a picture would help, and leave out those where it would be too much.

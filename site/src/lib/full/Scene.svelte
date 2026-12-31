@@ -48,7 +48,8 @@
     padding-block: 0;
   }
   .low.pictured {
-    height: clamp(14rem, 28vw, 24rem);
+    /* It grows with the width of the picture, or a wide screen would cut the heads off the people in it. */
+    height: clamp(14rem, 34vw, 68svh);
   }
   .window {
     position: absolute;

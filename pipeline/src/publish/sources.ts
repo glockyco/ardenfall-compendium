@@ -121,7 +121,10 @@ class Finder {
 
   sources(): Map<string, Source[]> {
     return new Map(
-      [...this.#finds].map(([id, finds]) => [id, rowsOf(id, finds, this.context)] as const),
+      [...this.#finds].flatMap(([id, finds]) => {
+        const known = finds.filter(({ position }) => position === null || this.context.world.hasPage(position)); // prettier-ignore
+        return known.length > 0 ? [[id, rowsOf(id, known, this.context)] as const] : [];
+      }),
     );
   }
 

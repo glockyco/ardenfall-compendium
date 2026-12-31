@@ -36,6 +36,8 @@ import { wordId, wordsPath } from "./glossary.server.ts";
 import { kindOf } from "./kinds.ts";
 import { type Piece, textOf } from "./links.ts";
 import { noteOf } from "./lists.server.ts";
+import { saidBy } from "./lore.ts";
+import { linkOf, pictureFor, questions } from "./lore.server.ts";
 import { rulesPage } from "./rulespage.server.ts";
 import { personAt } from "./people.server.ts";
 import { figureOf, viewOf } from "./photos.ts";
@@ -359,6 +361,20 @@ const statTip = (stat: (typeof character.stats)[number]): TipData => ({
   lines: lines(statViewOf(stat).opening),
 });
 
+/** The question alone doesn't say that its page holds the words of other people. */
+function loreTip(address: string): TipData {
+  const question = questions.get(address)!;
+  const who = saidBy(linkOf(question));
+  return {
+    of: "words",
+    name: question.title,
+    kind: "Lore",
+    scene: pictureFor(question),
+    lines: who ? [`What ${who}.`] : [],
+    facts: [],
+  };
+}
+
 /** All cards, by the page that they are about. */
 const pages: ReadonlyMap<string, () => Tips> = new Map<string, () => Tips>([
   ...[...items.keys()].map((address) => [`items/${address}`, () => itemTips(itemAt(address))] as const), // prettier-ignore
@@ -375,6 +391,7 @@ const pages: ReadonlyMap<string, () => Tips> = new Map<string, () => Tips>([
   ["character", creationTips],
   // The page of all factions is in `partly`, so it always has a file. The only one of a game has its card there.
   ["factions", () => ({})],
+  ...[...questions.keys()].map((address) => [`lore/${address}`, () => ({ "": loreTip(address) })] as const), // prettier-ignore
   ...(words.length > 0 ? [[wordsPath.slice(1), wordTips] as const] : []),
   [enchantmentsPath.slice(1), enchantmentTips],
   ...[...factions.keys()].map((address) => [factionUrl(address).slice(1), () => ({ "": factionTip(address) })] as const), // prettier-ignore

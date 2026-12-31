@@ -3,12 +3,18 @@
   import type { Photo } from "./photos.ts";
 
   /** The small round face of someone whose name stands beside it. */
-  const { picture }: { picture?: Photo | undefined } = $props();
+  const { picture, isLarge = false }: { picture?: Photo | undefined; isLarge?: boolean } = $props();
 </script>
 
-<span>
+<span class:large={isLarge}>
   {#if picture}
-    <img src={picture.src} srcset={picture.srcset} sizes="2.75rem" alt="" loading="lazy" />
+    <img
+      src={picture.src}
+      srcset={picture.srcset}
+      sizes={isLarge ? "7rem" : "2.75rem"}
+      alt=""
+      loading="lazy"
+    />
   {:else}<KindIcon id="people" />{/if}
 </span>
 
@@ -22,6 +28,15 @@
     overflow: hidden;
     border-radius: 50%;
     background: var(--sun-person);
+  }
+  /* Beside what they say. */
+  .large {
+    width: clamp(4rem, 10vw, 7rem);
+    height: clamp(4rem, 10vw, 7rem);
+  }
+  .large > :global(svg) {
+    width: 60%;
+    height: 60%;
   }
   img {
     width: 100%;

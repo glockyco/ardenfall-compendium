@@ -16,6 +16,7 @@ import { enchantmentsPath } from "./enchantments.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { wordsPath } from "./glossary.server.ts";
 import { kindsWith, listUrl } from "./kinds.ts";
+import { lorePath, loreUrl, questions } from "./lore.server.ts";
 import { hasIslands } from "./placeviews.server.ts";
 
 /** Every page that search engines may index, for the sitemap. The complete lists behind a page aren't in it. */
@@ -40,6 +41,7 @@ export const indexed: string[] = [
   "/factions",
   ...[...factions.keys()].map(factionUrl).filter((path) => path !== "/factions"),
   ...(words.length > 0 ? [wordsPath] : []),
+  ...(questions.size > 0 ? [lorePath, ...[...questions.keys()].map(loreUrl)] : []),
   "/spells",
   ...[...spells.keys()].map((address) => `/spells/${address}`),
   "/character",

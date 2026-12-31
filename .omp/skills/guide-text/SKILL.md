@@ -1,6 +1,6 @@
 ---
 name: guide-text
-description: Write or correct a walkthrough of a quest or an achievement for the Ardenfall website, in `pipeline/guides` or `pipeline/guides-full`. Covers the form of the files, their settings and the source behind each sentence.
+description: Write or correct a walkthrough of a quest or an achievement, or a question about the lore, for the Ardenfall website, in `pipeline/guides` or `pipeline/guides-full`. Covers the form of the files, their settings and the source behind each sentence.
 ---
 
 # Walkthroughs
@@ -44,6 +44,20 @@ People in this game contradict each other on purpose. Before you state something
 The game puts neither into groups, so `words/list.md` and `enchantments/list.md` in the guides of the full game do. A point with others below it is the heading of a group, and `<!-- id: loud -->` gives it an address of its own. The publication stops when the game has a word or an enchantment that stands in no group, or the list one that the game lost.
 
 A word can have a line of the game behind its name, which the page puts into quotation marks. It has to be the whole value of its `talk` or `page` comment, and a second comment names the page of whoever says it. For a word that the game explains twice, `<!-- word Reinuku: ... -->` picks the meaning.
+
+## Write a question about the lore
+
+Each file in `lore` asks one question that several people or books of the game answer differently, such as "Where does the fog come from?". Leave out a question that a quest settles. The quotations carry the page. A heading or a sentence of ours that sums them up claims more than the speakers do, so add one only when a reader can't follow without it.
+
+- A voice is a heading that links to the page of a person or a book, a few words on who they are, and one quotation with its source. A sentence below the quotation says what a reader has to know besides.
+- `---` begins a new exchange. Two voices without it between them stand side by side, so they have to speak about the same thing.
+- `[...]` marks a cut. Read the whole answer before you cut, because the sentence that you leave out can hold the doubt, the irony or the fact that changes its meaning. Another word between brackets is ours and explains a name, and what someone does while they speak stands between underscores.
+- `<!-- during: quests/lost-goose -->` behind a quotation names the quest or the place where it is heard, when the page of the person doesn't hold it.
+- `## From the developers` quotes a public post of Spellcast Studios. The build can't compare it with its source. Never quote players.
+- Any other heading is a fold for what a quest reveals, with `<!-- after: The Lost Goose -->` below it. Word it as a question that gives no answer away.
+- `<!-- picture: places/westford -->` is the picture at the head, and `<!-- focus: 40 -->` the height of the part in view, from 0 to 100. The title covers the lower left, so choose a picture whose subject stands above or beside it, and look at it on a phone, a tablet and wide screens.
+- `<!-- shown: places/westford, words#word-honka -->` names the pages that lead to the question. Those of the people and books in it do so by themselves.
+- `list.md` sorts the questions and names books that belong together. The publication stops when it lacks a question.
 
 ## Word the steps of quests elsewhere
 

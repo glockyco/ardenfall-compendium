@@ -13,9 +13,19 @@
     isLine?: boolean;
     /** What some of its rows are about, so that a reader sees it before they open the fold. */
     looks?: readonly Look[];
+    /** What stands behind the title, such as the quest that the fold gives away. */
+    note?: string;
     children: Snippet;
   }
-  const { title, open = false, count, isLine = false, looks = [], children }: Props = $props();
+  const {
+    title,
+    open = false,
+    count,
+    isLine = false,
+    looks = [],
+    note,
+    children,
+  }: Props = $props();
 </script>
 
 {#snippet inside()}
@@ -24,7 +34,7 @@
       <span class="looks">
         {#each looks as look, at (at)}<Icon {look} size={22} />{/each}
       </span>
-    {/if}{title}
+    {/if}{#if note}<span>{title}<small>{note}</small></span>{:else}{title}{/if}
   </summary>
   <div class="flow">
     {@render children()}
@@ -84,6 +94,18 @@
   /* They overlap a little, as the things of one pile. */
   .looks > :global(* + *) {
     margin-left: -0.375rem;
+  }
+  summary small {
+    display: block;
+    color: var(--ink-soft);
+    font: var(--font-small);
+  }
+  /* The arrow belongs to the title and not between it and the line below. */
+  summary:has(small) {
+    align-items: start;
+  }
+  summary:has(small)::after {
+    margin-top: var(--space-2);
   }
   summary::-webkit-details-marker {
     display: none;

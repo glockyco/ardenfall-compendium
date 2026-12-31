@@ -33,11 +33,12 @@ export function beginningOf(name: string, pages: readonly string[]): string {
 
 /** A shorter line is one of a poem, a list or an address, and stays with the lines around it. */
 const LINE = 70;
-/** The paragraphs of a page. The game only breaks the line between two of them. */
+/** The paragraphs of a page with plain quotes. The game only breaks the line between two of them. */
 export function paragraphsOf(page: string): string[] {
   const found: string[][] = [];
   let isOpen = false;
-  for (const line of page.split("\n").map((each) => each.trim())) {
+  const plainly = page.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
+  for (const line of plainly.split("\n").map((each) => each.trim())) {
     const isShort = line.length < LINE;
     if (line !== "" && isShort && isOpen) found.at(-1)!.push(line);
     else if (line !== "") found.push([line]);

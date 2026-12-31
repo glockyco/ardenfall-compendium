@@ -18,6 +18,8 @@ import { usesOf } from "#lib/full/uses.server.ts";
 import { fightingWith } from "#lib/full/weapons.server.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 
+import { loreRead } from "#lib/full/lore.server.ts";
+
 const worthOf = (value: number) =>
   value > 0 ? `Worth ${grouped(value)} ${money}.` : "Can't be sold.";
 
@@ -114,6 +116,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
       .flatMap(({ facts }) => facts.effects)
       .flatMap(({ from, when }) => (from === null ? [] : [enchantmentId(from, when)]))
       .filter((id) => enchantments.some((one) => one.id === id)),
+    lore: item.versions.map(({ facts }) => loreRead(address, facts.book?.pages ?? [])),
     /** The creatures that an effect names. */
     called: peopleNamed([...new Set(called)]),
     names,

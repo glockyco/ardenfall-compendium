@@ -6,7 +6,27 @@
   "alsoCalled": [],
   "type": "Ingredient",
   "icon": null,
-  "easiest": null,
+  "easiest": {
+    "text": "There is a 48% chance to find it in a crate in Quaggy End.",
+    "version": null,
+    "kind": "container",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Quaggy End",
+      "address": "quaggy-end"
+    },
+    "price": null,
+    "chance": {
+      "kind": "chance",
+      "each": {
+        "from": 0.263,
+        "to": 0.478
+      },
+      "any": 0.478
+    },
+    "condition": null
+  },
   "versions": [
     {
       "name": "Quibblewort",
@@ -47,7 +67,43 @@
         "teaches": null,
         "spells": []
       },
-      "sources": [],
+      "sources": [
+        {
+          "kind": "container",
+          "from": "Crate",
+          "place": {
+            "name": "Quaggy End",
+            "region": "Invented Fens",
+            "entrances": [],
+            "address": "quaggy-end"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -305,
+              "y": 20,
+              "z": -405
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.263,
+              "to": 0.478
+            },
+            "any": 0.478
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null,
+          "page": null
+        }
+      ],
       "dealers": []
     }
   ],
@@ -65,7 +121,7 @@
     "opens": [],
     "quests": []
   },
-  "obtainable": false,
+  "obtainable": true,
   "whyNot": null,
   "onlyInFiles": 0
 }

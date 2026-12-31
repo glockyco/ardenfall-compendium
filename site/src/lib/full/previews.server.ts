@@ -17,6 +17,7 @@ import {
   spells,
 } from "./documents.server.ts";
 import { drawn } from "./drawings.server.ts";
+import { pictureFor, questions } from "./lore.server.ts";
 import { menuParts } from "./menu.server.ts";
 import { backdropOf } from "./people.server.ts";
 import type { Photo } from "./photos.ts";
@@ -100,6 +101,10 @@ const kinds: Record<string, (address: string) => Preview | undefined> = {
   character(address) {
     const stat = character.stats.find((each) => each.address === address);
     return stat && { name: stat.name, art: iconOf(stat.icon) };
+  },
+  lore(address) {
+    const question = questions.get(address);
+    return question && { name: question.title, art: { scene: pictureFor(question) } };
   },
   achievements(address) {
     const { name, scene } = achievementPage(address);

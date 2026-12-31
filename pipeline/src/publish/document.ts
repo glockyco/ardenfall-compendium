@@ -1658,6 +1658,75 @@ export interface WordDocument {
   readonly quotes: readonly Quotation[];
 }
 
+/** Sentences of ours. The links stand in the text in their order. */
+export interface LoreText {
+  readonly text: string;
+  readonly links: readonly { readonly text: string; readonly href: string }[];
+}
+/** What a person or a book says about a question. One of the two is null. */
+export interface LoreVoiceDocument {
+  readonly person: CastLink | null;
+  readonly book: Link | null;
+  /** Who they are, in a few words. */
+  readonly who: LoreText;
+  /**
+   * `[...]` marks a cut, other words in brackets are ours, and what someone does while they speak stands between
+   * stars, as the game has it.
+   */
+  readonly quote: string;
+  /** What a reader has to know besides. */
+  readonly note: LoreText | null;
+  /** The conversation on their page, by its number from 0, and the question that they answer with it. */
+  readonly answer: { readonly talk: number; readonly ask: string } | null;
+}
+/** A public post of the developers. */
+export interface LorePost {
+  readonly quote: string;
+  readonly href: string;
+  readonly title: string;
+  readonly site: string;
+  readonly date: string;
+}
+export interface LoreAnswersDocument {
+  /** One voice alone, or two that answer each other. */
+  readonly exchanges: readonly (readonly LoreVoiceDocument[])[];
+  readonly post: LorePost | null;
+}
+/** A question about the world, with everyone who answers it. */
+export interface LoreQuestionDocument extends LoreAnswersDocument {
+  readonly address: string;
+  readonly title: string;
+  readonly intro: LoreText | null;
+  /** For search engines. */
+  readonly description: string;
+  /** What a player may type besides the words of the title. */
+  readonly search: string;
+  /** Whose scene it shows, such as `places/westford`. */
+  readonly picture: string;
+  /**
+   * Which part of the picture stays in view at the head of the page, from 0 for the upper edge to 100 for the lower
+   * one, so that the title covers nothing that matters. Null leaves it to the site.
+   */
+  readonly focus: number | null;
+  /** The pages of what it is about, which lead to it. */
+  readonly pages: readonly string[];
+  /** What a quest reveals, below a question that gives nothing away. */
+  readonly spoilers: readonly (LoreAnswersDocument & {
+    readonly title: string;
+    readonly quest: string;
+  })[];
+  /** The addresses of the questions that follow from it. */
+  readonly next: readonly string[];
+}
+export interface LoreDocument {
+  readonly description: string;
+  readonly post: LorePost;
+  readonly groups: readonly { readonly title: string; readonly questions: readonly string[] }[];
+  /** Books that belong together, with what they are about. */
+  readonly books: readonly { readonly text: string; readonly books: readonly Link[] }[];
+  readonly questions: readonly LoreQuestionDocument[];
+}
+
 /** A heading of ours under which a list puts several things. */
 export interface Group {
   readonly id: string;
