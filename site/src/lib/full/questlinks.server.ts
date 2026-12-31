@@ -16,7 +16,7 @@ import type {
 import { castUrl } from "./cast.server.ts";
 import { items, quests, questUrlAt } from "./documents.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
-import { linked, type Piece, textOf } from "./links.ts";
+import { linked, type Piece } from "./links.ts";
 import { slug } from "./marks.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Look, viewOf } from "./photos.ts";
@@ -45,22 +45,28 @@ interface Named {
 interface QuestPart {
   name: string;
   href: string;
-  /** Such as `Step 3: Find the well`, or what the written text says of its role. An ending stays untold. */
-  text: string;
-  /** What the text names. */
-  named: Named[];
-  /** The same with links. */
-  pieces: Piece[];
+  /**
+   * Such as `Step 3: Find the well`, or what the written text says of its role, with links. Empty when the quest only
+   * names it, because the name of the quest says that already. An ending stays untold.
+   */
+  lines: Piece[][];
+  /** Whether that is all there is to it. */
+  isReward: boolean;
   look?: Look;
 }
 
-/** What is said of a part when no single step says more. */
-export const PART = "Appears in the quest";
 /** So many numbers still say something. */
 const MOST_STEPS = 4;
 
+/** Where a quest names something: in a step of its page, in the answer to a problem or only somewhere else. */
+type At = readonly [number, string] | { readonly problem: string } | null;
+interface NamedAt {
+  numbers: Map<number, string>;
+  problem: string | null;
+  isReward: boolean;
+}
 /** The parts by the address of the page that a quest leads to. */
-const parts = new Map<string, Map<string, { numbers: Map<number, string>; isReward: boolean }>>();
+const parts = new Map<string, Map<string, NamedAt>>();
 
 /** Everyone and everything with a page in a quest, by its address. */
 const namesIn = new Map<string, Named[]>();
@@ -70,20 +76,20 @@ function partsOf(quest: QuestDocument): void {
   const name = (name: string, href: string | undefined) => {
     if (href) names.set(name, { name, href });
   };
-  const add = (
-    href: string | null | undefined,
-    step: readonly [number, string] | null,
-    isReward = false,
-  ): void => {
+  const add = (href: string | null | undefined, step: At, isReward = false): void => {
     if (href == null) return;
-    const own = parts.get(href) ?? new Map<string, { numbers: Map<number, string>; isReward: boolean }>(); // prettier-ignore
-    const part = own.get(quest.address) ?? { numbers: new Map<number, string>(), isReward: false };
-    if (step !== null) part.numbers.set(...step);
+    const own = parts.get(href) ?? new Map<string, NamedAt>();
+    const part = own.get(quest.address) ?? {
+      numbers: new Map<number, string>(),
+      problem: null,
+      isReward: false,
+    };
+    if (step !== null && "problem" in step) part.problem ??= step.problem;
+    else if (step !== null) part.numbers.set(...step);
     part.isReward ||= isReward;
     own.set(quest.address, part);
     parts.set(href, own);
   };
-  type At = readonly [number, string] | null;
   const cast = (page: CastLink | null, at: At) => {
     if (page) name(page.name, castUrl(page));
     add(castUrl(page), at);
@@ -151,6 +157,8 @@ function partsOf(quest: QuestDocument): void {
     const told = (part: GuidePart, at: At): void => {
       for (const text of [part.title, ...part.texts])
         for (const one of text?.links ?? []) link(one, at);
+      // The documents of the Demo are older and don't have it.
+      for (const got of part.gets ?? []) add(`/items/${got}`, at);
       for (const one of part.parts) told(one, at);
       // Whom an outcome names has no part in the step.
       for (const one of part.folds) told(one, one.title?.text === "Outcome" ? null : at);
@@ -164,7 +172,7 @@ function partsOf(quest: QuestDocument): void {
     ])
       for (const one of text.links) link(one, null);
     for (const [index, step] of guide.steps.entries()) told(step, [index + 1, step.title!.text]);
-    for (const problem of guide.problems) told(problem, null);
+    for (const problem of guide.problems) told(problem, { problem: problem.title!.text });
   }
   options(quest.early, null);
   notes([...quest.needs, ...quest.closes, ...quest.changes]);
@@ -234,7 +242,7 @@ export const fightsAt = (href: string): Piece[][] =>
  */
 export function questPartsAt(href: string, known: ReadonlySet<string>): QuestPart[] {
   return [...(parts.get(href) ?? [])]
-    .flatMap(([address, { numbers, isReward }]) => {
+    .flatMap(([address, { numbers, problem, isReward }]) => {
       const quest = quests.get(address)!;
       const { name } = quest;
       const role = roleIn(quest, href);
@@ -243,18 +251,7 @@ export function questPartsAt(href: string, known: ReadonlySet<string>): QuestPar
       // The step would say on the page of a thief that the quest looks for one.
       const isKept = /^\/(?:people|creatures)\//.test(href) && !isAddressInSight(address, href);
       const steps = isKept ? [] : [...numbers].toSorted(([a], [b]) => a - b);
-      const [first] = steps;
-      const text = role
-        ? textOf(role)
-        : first === undefined || role === null
-          ? isReward
-            ? "A reward of the quest"
-            : PART
-          : steps.length === 1
-            ? `Step ${first[0]}: ${first[1]}`
-            : steps.length > MOST_STEPS
-              ? PART
-              : `Steps ${listed(steps.map(([number]) => `${number}`))}`;
+      const text = steps.length > 0 && role !== null ? inSteps(steps) : isReward ? "A reward of the quest" : isKept ? null : problem; // prettier-ignore
       const look = questLook(name, href);
       return known.has(name) || !url || url.startsWith(`${href}#`)
         ? []
@@ -262,13 +259,19 @@ export function questPartsAt(href: string, known: ReadonlySet<string>): QuestPar
             {
               name,
               href: url,
-              text,
-              named: namesIn.get(address)!,
-              pieces: role ?? linked(text, namesIn.get(address)!),
+              lines: role ? [role] : text === null ? [] : [linked(text, namesIn.get(address)!)],
+              isReward: !role && steps.length === 0 && isReward,
               ...(look ? { look } : {}),
             },
           ];
     })
     .toSorted((a, b) => a.name.localeCompare(b.name, "en"));
+}
+function inSteps(steps: readonly (readonly [number, string])[]): string {
+  const [[number, title]] = steps as [[number, string]];
+  if (steps.length === 1) return `Step ${number}: ${title}`;
+  return steps.length > MOST_STEPS
+    ? `In ${steps.length} steps of the quest`
+    : `Steps ${listed(steps.map(([each]) => `${each}`))}`;
 }
 const listed = (all: readonly string[]) => `${all.slice(0, -1).join(", ")} and ${all.at(-1)}`;

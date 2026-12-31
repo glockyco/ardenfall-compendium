@@ -179,6 +179,26 @@ describe("what a quest gives and changes", () => {
   });
 });
 
+describe("the step that gets a quest item", () => {
+  const documents = site.items.documents.map((one) => ({
+    ...one,
+    versions: one.versions.map((own) => ({ ...own, facts: { ...own.facts, questItem: true } })),
+  }));
+  const needed = { ...site, items: { ...site.items, documents } };
+  const step = (setting: string) => checkTexts({ "the-lost-goose.md": `# The Lost Goose\n\n## Way\n\n1. **Go to the pond.** ${setting} Look down. <!-- page: Old Ada -->\n` }, needed); // prettier-ignore
+
+  test("stands in the document, and its text names an item that exists", () => {
+    const { guides, problems } = step("<!-- gets: goose-feather -->");
+    expect(problems).toEqual([]);
+    expect(guides.get("the-lost-goose")?.steps[0]?.gets).toEqual(["goose-feather"]);
+    expect(step("<!-- gets: gander-feather -->").problems[0]).toMatch(/line 5\b.*gander-feather/);
+  });
+
+  test("stops the publication when no text says it", () => {
+    expect(step("").problems).toEqual([expect.stringContaining("Goose Feather")]);
+  });
+});
+
 describe("the form of a written text", () => {
   test("a sentence without a source stops the publication", () => {
     expect(problemsWith("")).toEqual([expect.stringMatching(/line 5\b.*Lie to her/)]);

@@ -59,6 +59,8 @@ export interface Services {
   /** The quests that start with them, and where. */
   readonly quests: readonly { readonly quest: string; readonly where: string }[];
   readonly rides: PersonDocument["rides"];
+  /** Whether a player can buy a house from them. */
+  readonly hasHouse: boolean;
 }
 
 const SERVICES: Record<PersonService["kind"], (s: string) => string> = {
@@ -118,7 +120,7 @@ export function personOpening(
     /** With whom each of several people lives. */
     readonly housemates: readonly (readonly string[])[];
   },
-  { wares, shops, limit, skills, services, faction, quests, rides }: Services,
+  { wares, shops, limit, skills, services, faction, quests, rides, hasHouse }: Services,
 ): PersonOpening {
   const isMoved = ({ conditions }: Habitat) => momentIn(conditions, "after") !== undefined;
   // Someone whom a quest brings to another spot is still one person.
@@ -139,7 +141,8 @@ export function personOpening(
   const tasks = [...new Set(quests.map(({ quest }) => `"${quest}"`))];
   const s = count > 1 ? "" : "s";
   // "To Farwatch in Westford" would read as if the one lay in the other.
-  const isDriver = goals.length > 0 && goods === "" && skills.length === 0;
+  const [plain, earned] = [services.filter(({ from }) => from === null), services.filter(({ from }) => from !== null)]; // prettier-ignore
+  const isDriver = goals.length > 0 && plain.length === 0 && skills.length === 0;
   const from =
     isDriver && /^ (?:in|at|on) /.test(where) ? `from ${where.replace(/^ \w+ /, "")} ` : "";
   const sale = goods === "" ? null : `sell${s} ${goods}`;
@@ -151,13 +154,13 @@ export function personOpening(
     (limit.moment?.relation !== "until" || limit.text !== bringing?.condition.text);
   const starting = `start${s} the quest${tasks.length > 1 ? "s" : ""} ${listed(tasks, "and")}`;
   const { subject: they, object: them, isPlural } = pronounsOf(count > 1 ? null : gender);
-  const [plain, earned] = [services.filter(({ from }) => from === null), services.filter(({ from }) => from !== null)]; // prettier-ignore
   const does = (some: typeof services) => some.map(({ kind }) => SERVICES[kind](s));
+  // Few people help a player and many trade, so that comes behind it.
   const doing = [
-    ...(sale !== null && !isLimited ? [sale] : []),
     ...does(plain),
     ...(skills.length > 0 ? [`train${s} you in ${listed(skills, "and")}`] : []),
     ...(goals.length > 0 ? [`take${s} travelers ${from}to ${listed(goals, "and")}`] : []),
+    ...(sale !== null && !isLimited ? [sale] : []),
     ...(tasks.length > 0 && count === 1 ? [starting] : []),
     ...(earned.length > 0 ? [listed(does(earned), "and")] : []),
   ];
@@ -199,6 +202,13 @@ export function personOpening(
     };
   }
   const known = isRole(name) ? `The ${name}` : name;
+  if (hasHouse)
+    return {
+      ...facts([], first),
+      // "Sells you a house in Westford" would say where the house is.
+      first: `You can buy a house from ${inSentence(name)}${where}`,
+      others: doing.length > 0 ? [`${capitalized(they)} also ${listed(doing, "and")}.`] : [],
+    };
   const [main, ...others] = doing;
   if (main === undefined && sale !== null)
     return {
@@ -223,12 +233,15 @@ export function personOpening(
       : from === ""
         ? where
         : "";
+  const begin = `${main}${there}`;
+  // Behind "to Akaga and Ishgana", a comma keeps what else they do apart.
+  const all = goals.length > 1 && isDriver && others.length === 1 ? `${begin}, and ${others[0]}` : listed([begin, ...others], "and"); // prettier-ignore
   return {
     ...facts(
       [...told, ...(shop !== undefined && after !== undefined ? [after.condition] : [])],
       shop === undefined ? first : [shop],
     ),
-    first: `${known} ${listed([`${main}${there}`, ...others], "and")}${trust}${later && `, but only${later}`}`,
+    first: `${known} ${all}${trust}${later && `, but only${later}`}`,
     others: [
       ...(isRefused ? [`At first ${they} ${isPlural ? "refuse" : "refuses"}.`] : []),
       ...(isLimited

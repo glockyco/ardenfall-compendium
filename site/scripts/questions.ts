@@ -1,0 +1,84 @@
+// What players typed into the search of the full game or asked on Steam, with the page or the part that answers it. The
+// words that lead there are written by hand in `searchlists.ts` and `rulewords.ts`, so an update of the game or a
+// new name can break them. `build:full` stops then. The rules of the search have their own tests with invented entries.
+//
+//   bun run --cwd site questions <build>
+import { join } from "node:path";
+import { searcher, type SearchIndex, wordsOf } from "../src/lib/full/search.ts";
+import { fullWords, openProblems } from "../src/lib/full/searchlists.ts";
+
+const firstQuest = "/quests/between-a-rock-and-a-hard-place";
+const stuck = `${firstQuest}#you-are-stuck-on-the-island-above-bisawa`;
+/** Each has to stand among the first four results. */
+const QUESTIONS: readonly (readonly [query: string, address: string])[] = [
+  ["how do i heal", "/people/zoa"],
+  ["too dark", "/game-mechanics#night"],
+  ["first spell", "/spells"],
+  ["what to do first", firstQuest],
+  ["beginner guide", firstQuest],
+  ["how do i get down", stuck],
+  ["stuck on island", stuck],
+  ["floating island", stuck],
+  ["the hermit is dead", `${firstQuest}#yogek-is-dead`],
+  ["serene end", `${firstQuest}#serene-end`],
+  ["first cave", "/places/katsowa-coastal-cavern"],
+  ["starting cave", "/places/katsowa-coastal-cavern"],
+  ["temple of the flower", "/places/haneyura-temple-of-the-flower"],
+  ["ishgana inn", "/people/yurtkeeper-nori"],
+  ["replacement lens", "/quests/beneath-the-beacons-glow#get-the-beacon-lens"],
+  ["health potion recipe", "/items/simple-potion-of-healing-recipe"],
+  ["blacksmith", "/people/metalsmith-sagyo"],
+  ["repair", "/people/artisan-ayarva"],
+  ["buy a house", "/people/kiyasodan-osoga"],
+  ["house", "/people/kiyasodan-osoga"],
+  ["guards attack me", "/game-mechanics#bounty"],
+  ["i stole something", "/game-mechanics#bounty"],
+  ["sell stolen goods", "/game-mechanics#stolen"],
+  ["make money", "/game-mechanics#money"],
+  ["fast travel", "/game-mechanics#travel"],
+  ["levitate", "/spells/levitation"],
+  ["lvl up", "/game-mechanics#levels"],
+  ["respec", "/game-mechanics#respec"],
+  ["demo save", "/game-mechanics#saves"],
+  ["orc", "/character#race"],
+  ["human", "/character#race"],
+  ["changelog", "/about#game"],
+  ["inventory damage", "/game-mechanics#inventory-numbers"],
+  ["tooltip", "/game-mechanics#inventory-numbers"],
+  ["fog", "/lore/where-does-the-fog-come-from"],
+];
+
+/** What the search of a finished full site no longer answers, a sentence for each. */
+export function unanswered(index: SearchIndex): string[] {
+  const find = searcher(index);
+  const known = new Set(index.entries.flatMap(([url, , , , , others]) => [url, ...others.map(([, part]) => `${url?.replace(/#.*$/, "")}#${part}`)])); // prettier-ignore
+  const gone = [...Object.keys(fullWords), ...openProblems]
+    .filter((address) => !known.has(address))
+    .map((address) => `searchlists.ts has words for ${address}, which is gone`);
+  const missed = QUESTIONS.filter(
+    ([query, address]) => !find(query, 4).some(({ url }) => url === address),
+  ) // prettier-ignore
+    .map(([query, address]) => `"${query}" doesn't lead to ${address}`);
+  // The questions about lore hold the names of whoever answers them.
+  const behind = index.entries
+    .filter(([url]) => /^\/(?:people|places|creatures)\//.test(url ?? ""))
+    .flatMap(([url, name]) =>
+      wordsOf(name)
+        .filter((word) => word.length > 3)
+        .flatMap((word) => {
+          const found = find(word, Infinity).map((result) => result.url);
+          const at = found.indexOf(url);
+          const lore = found.findIndex((one) => one?.startsWith("/lore/"));
+          return at >= 0 && lore >= 0 && lore < at ? [`"${word}" finds ${found[lore]} before ${name}`] : []; // prettier-ignore
+        }),
+    );
+  return [...gone, ...missed, ...behind];
+}
+
+if (import.meta.main) {
+  const [build, ...rest] = Bun.argv.slice(2);
+  if (!build || rest.length > 0) throw new Error("usage: questions <build>");
+  const lost = unanswered(await Bun.file(join(build, "search.json")).json());
+  console.log(lost.join("\n") || "Every question has its answer.");
+  if (lost.length > 0) process.exit(1);
+}

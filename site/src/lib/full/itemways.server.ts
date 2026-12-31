@@ -451,10 +451,10 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
   const where =
     places.length === 1
       ? capitalized(what)
-      : `The best of them${isBetterStolen ? " without stealing" : ""}: ${what}`;
-  const counted = (count: number) => `${count} other place${count === 1 ? " is" : "s are"}`;
+      : `The best chance${isBetterStolen ? " without stealing" : ""}: ${what}`;
+  const others = alike === 1 ? "1 other place has" : `${alike} other places have`;
   // What only some of them ask for stands before the other places, or "them" would mean those.
-  const after = `.${parts === null ? "" : ` ${parts}`}${alike > 0 ? ` ${counted(alike)} just as good.` : ""}`;
+  const after = `.${parts === null ? "" : ` ${parts}`}${alike > 0 ? ` ${others} the same chance.` : ""}`;
   return {
     id,
     name: capitalized(names),

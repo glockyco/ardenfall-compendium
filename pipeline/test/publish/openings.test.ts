@@ -28,6 +28,7 @@ const NOTHING: Services = {
   faction: null,
   quests: [],
   rides: [],
+  hasHouse: false,
 };
 
 describe("the first sentence of a person", () => {
@@ -46,6 +47,14 @@ describe("the first sentence of a person", () => {
       /^Ann trains .*Alchemy in Westford .*to Farwatch and Old Mill\.$/,
     );
     expect(says({ rides: [to("Farwatch")] })).toMatch(/from Westford to Farwatch\.$/);
+  });
+
+  test("begins with what few people do, and only then with goods", () => {
+    const repair = { kind: "repair" as const, from: null };
+    expect(says({ wares: ["Jewelry"], services: [repair] })).toMatch(/^Ann repairs .* in Westford and sells jewelry\.$/); // prettier-ignore
+    expect(says({ wares: ["Food"], rides: [to("Farwatch")] })).toMatch(/^Ann takes .* from Westford to Farwatch and sells food\.$/); // prettier-ignore
+    expect(says({ wares: ["Food"], rides: [to("Farwatch"), to("Eastford")] })).toMatch(/ to Farwatch and Eastford, and sells food\.$/); // prettier-ignore
+    expect(says({ hasHouse: true })).toMatch(/ house from Ann in Westford\.$/);
   });
 
   test("someone who moves to a shop trades there", () => {

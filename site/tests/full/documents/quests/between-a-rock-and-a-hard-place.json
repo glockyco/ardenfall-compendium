@@ -620,10 +620,12 @@
             "alt": null,
             "path": [],
             "folds": [],
-            "losesQuest": false
+            "losesQuest": false,
+            "gets": []
           }
         ],
-        "losesQuest": false
+        "losesQuest": false,
+        "gets": []
       },
       {
         "title": {
@@ -693,7 +695,8 @@
             "alt": null,
             "path": [],
             "folds": [],
-            "losesQuest": false
+            "losesQuest": false,
+            "gets": []
           },
           {
             "title": {
@@ -742,7 +745,8 @@
             "alt": null,
             "path": [],
             "folds": [],
-            "losesQuest": false
+            "losesQuest": false,
+            "gets": []
           },
           {
             "title": {
@@ -775,14 +779,16 @@
             "alt": null,
             "path": [],
             "folds": [],
-            "losesQuest": false
+            "losesQuest": false,
+            "gets": []
           }
         ],
         "id": null,
         "alt": null,
         "path": [],
         "folds": [],
-        "losesQuest": false
+        "losesQuest": false,
+        "gets": []
       },
       {
         "title": {
@@ -836,7 +842,8 @@
             "alt": null,
             "path": [],
             "folds": [],
-            "losesQuest": false
+            "losesQuest": false,
+            "gets": []
           },
           {
             "title": {
@@ -857,14 +864,16 @@
             "alt": null,
             "path": [],
             "folds": [],
-            "losesQuest": false
+            "losesQuest": false,
+            "gets": []
           }
         ],
         "id": null,
         "alt": null,
         "path": [],
         "folds": [],
-        "losesQuest": false
+        "losesQuest": false,
+        "gets": []
       },
       {
         "title": {
@@ -955,7 +964,8 @@
                 "alt": null,
                 "path": [],
                 "folds": [],
-                "losesQuest": false
+                "losesQuest": false,
+                "gets": []
               },
               {
                 "title": {
@@ -997,7 +1007,8 @@
                     "alt": null,
                     "path": [],
                     "folds": [],
-                    "losesQuest": false
+                    "losesQuest": false,
+                    "gets": []
                   },
                   {
                     "title": {
@@ -1024,7 +1035,8 @@
                     "alt": null,
                     "path": [],
                     "folds": [],
-                    "losesQuest": false
+                    "losesQuest": false,
+                    "gets": []
                   },
                   {
                     "title": {
@@ -1051,14 +1063,16 @@
                     "alt": null,
                     "path": [],
                     "folds": [],
-                    "losesQuest": false
+                    "losesQuest": false,
+                    "gets": []
                   }
                 ],
                 "id": null,
                 "alt": null,
                 "path": [],
                 "folds": [],
-                "losesQuest": false
+                "losesQuest": false,
+                "gets": []
               },
               {
                 "title": {
@@ -1085,14 +1099,16 @@
                 "alt": null,
                 "path": [],
                 "folds": [],
-                "losesQuest": false
+                "losesQuest": false,
+                "gets": []
               }
             ],
             "id": null,
             "alt": null,
             "path": [],
             "folds": [],
-            "losesQuest": false
+            "losesQuest": false,
+            "gets": ["hat-of-the-moot"]
           },
           {
             "title": {
@@ -1135,14 +1151,16 @@
               }
             ],
             "folds": [],
-            "losesQuest": false
+            "losesQuest": false,
+            "gets": []
           }
         ],
         "id": null,
         "alt": null,
         "path": [],
         "folds": [],
-        "losesQuest": false
+        "losesQuest": false,
+        "gets": []
       },
       {
         "title": {
@@ -1169,7 +1187,8 @@
         "alt": null,
         "path": [],
         "folds": [],
-        "losesQuest": false
+        "losesQuest": false,
+        "gets": []
       },
       {
         "title": {
@@ -1245,7 +1264,8 @@
                 "alt": null,
                 "path": [],
                 "folds": [],
-                "losesQuest": false
+                "losesQuest": false,
+                "gets": []
               },
               {
                 "title": null,
@@ -1268,14 +1288,16 @@
                 "alt": null,
                 "path": [],
                 "folds": [],
-                "losesQuest": false
+                "losesQuest": false,
+                "gets": []
               }
             ],
             "id": null,
             "alt": null,
             "path": [],
             "folds": [],
-            "losesQuest": false
+            "losesQuest": false,
+            "gets": []
           },
           {
             "title": {
@@ -1302,7 +1324,8 @@
             "alt": null,
             "path": [],
             "folds": [],
-            "losesQuest": false
+            "losesQuest": false,
+            "gets": []
           },
           {
             "title": {
@@ -1329,14 +1352,16 @@
             "alt": null,
             "path": [],
             "folds": [],
-            "losesQuest": false
+            "losesQuest": false,
+            "gets": []
           }
         ],
         "id": null,
         "alt": null,
         "path": [],
         "folds": [],
-        "losesQuest": false
+        "losesQuest": false,
+        "gets": []
       },
       {
         "title": {
@@ -1379,7 +1404,8 @@
         "alt": null,
         "path": [],
         "folds": [],
-        "losesQuest": false
+        "losesQuest": false,
+        "gets": []
       }
     ],
     "problems": [
@@ -1408,7 +1434,8 @@
         "alt": null,
         "path": [],
         "folds": [],
-        "losesQuest": false
+        "losesQuest": false,
+        "gets": []
       }
     ]
   }

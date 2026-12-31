@@ -25,7 +25,7 @@ You always get 50 Diyuul, 100 XP and +30 reputation with Akaga and with Shrine M
 ## Way
 
 1. **Ask Noriko whether you can help.** She is at the Gunozabyu Temple from 6:00 to midnight. <!-- talk 6385 #0: Is there anything I can help you with? --> <!-- person Shrine Maiden Noriko: Working 6:00 to midnight --> As a Nayyar Elf (Sand Elf), you have to complete "Dying Light" first and tell her about it. <!-- G: played in 0.8.3.22 --> <!-- page: As a Nayyar Elf (Sand Elf), you have to complete the quest "Dying Light" first. -->
-2. **Find out who takes the offerings.** <!-- picture: people/nanami-osoga --> <!-- at: step Find the missing offerings --> Ask Nanami Osoga in Akaga whether she saw anything, or look for the offerings yourself. <!-- G: played in 0.8.3.22 --> <!-- page: Nanami Osoga -->
+2. **Find out who takes the offerings.** <!-- gets: shrine-offering --> <!-- picture: people/nanami-osoga --> <!-- at: step Find the missing offerings --> Ask Nanami Osoga in Akaga whether she saw anything, or look for the offerings yourself. <!-- G: played in 0.8.3.22 --> <!-- page: Nanami Osoga -->
    - **Where the offerings are:** in the basket by Guro's home. <!-- G: played in 0.8.3.22 --> <!-- near 47, 38, -1039: Basket --> <!-- folded -->
 3. **Confront the thief.** He is at home all day, and he admits the theft at once. <!-- G: played in 0.8.3.22 --> <!-- person Guro: Working 6:00 to midnight --> <!-- talk 4623 #0: I found shrine offerings in your basket. --> <!-- talk 4623 #31: I thought some kind soul had left it for the likes of me. --> <!-- picture: none --> <!-- at: people/guro -->
    - **Who the thief is:** Guro, who lives in Akaga. <!-- page: Guro --> <!-- folded -->

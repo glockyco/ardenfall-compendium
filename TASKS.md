@@ -31,10 +31,7 @@ At the moment, `main` can publish the preview but not the real site.
 
 - [ ] Correct the two endings of "An Unlikely Unlocking" whose rewards don't match the code of the game, after we have played them.
 - [ ] Correct the direction to the wagon in "Cart before the Yanaki". It stands east of the Hold, and we send readers north.
-- [ ] Show the damage from the game's inventory beside ours. The Rusted Greataxe has 11 on our page and 27 in the game, so readers will think that we are wrong.
-- [ ] Replace sentences that tell nobody anything, such as "you can say something else to Metalsmith Sagyo".
 - [ ] Say on the pages of Zoa and Chasa that they still help you if you break the beam before you ask Iago.
-- [ ] Say that Yoichi Shuncho sells potions, and that Kiyasodan Osoga sells a house. Their pages begin with something else.
 - [ ] Name the game's version on every page.
 
 ## 5. Play the full game
@@ -53,8 +50,6 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 
 - [ ] Write a few sentences about each place. 54 of 59 only say where the place lies. Begin with dungeons and places of quests, and use what our walkthroughs already know.
 - [ ] Explain how to get up to the floating islands and down again. 330 pages name one, and none says how. The Demo's site has a page for this.
-- [ ] Show on the page of a quest item the step that leads to it. The page of the Vine of Chaos doesn't say where in Sinang Hollow it grows or that a Kimashi guards it.
-- [ ] Improve the search. "khosh" shows a question about lore before the person, and "how do i get down" and "the hermit is dead" miss answers that exist. An empty search shows the menu as if it had found something.
 - [ ] Say how strong the creatures of each region and place are.
 - [ ] Write a page for the first hour of the game, based on what we saw while playing.
 - [ ] Answer questions about the Steam Deck and the whirlpools again, as the Demo's site does.
@@ -77,7 +72,7 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 - [ ] Move the questions about lore on the pages of towns below the quests and people. On Akaga's page, seven parts stand before the map.
 - [ ] Fill or remove the empty half beside the map on the pages of interiors and of people with little content.
 - [ ] Shorten the long lists of sources on item pages.
-- [ ] Find better pictures for the 361 items that show a shared symbol, first for quest items.
+- [ ] Find better pictures for the 361 items that show a shared symbol, first for quest items. The Vine of Chaos shows the three dots that the game uses for 72 items, and only the picture of its step shows where it grows.
 - [ ] Separate the overview of the skills from the planner on the page Character.
 - [ ] Show no hover card in lists where it covers the rows and repeats them.
 - [ ] Show the reward at the same place on every quest page.

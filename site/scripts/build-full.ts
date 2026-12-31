@@ -10,6 +10,7 @@ import { existsSync } from "node:fs";
 import { appendFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { compare } from "./compare.ts";
+import { unanswered } from "./questions.ts";
 import { releaseOf } from "./release.ts";
 
 const [documents, images, output = join(import.meta.dirname, "../../snapshots/site"), ...rest] =
@@ -43,5 +44,14 @@ const found = await compare(target, resolve(documents));
 if (found.length > 0) {
   console.error(found.slice(0, 60).join("\n"));
   console.error(`${found.length} differences between the site and ${documents}`);
+  process.exit(1);
+}
+
+// The documents of the tests lie in this folder, and their invented names answer no question of a player.
+const isInvented = resolve(documents).startsWith(join(site, "/"));
+const lost = isInvented ? [] : unanswered(await Bun.file(join(target, "search.json")).json());
+if (lost.length > 0) {
+  console.error(lost.join("\n"));
+  console.error(`${lost.length} words of players no longer lead to their answer`);
   process.exit(1);
 }
