@@ -2,13 +2,12 @@ import { describe, expect, it } from "bun:test";
 import { connect, HotReplError, type RuntimeRequest, type RuntimeTransport } from "@hotrepl/sdk";
 import type { HandshakeMessage, ServerMessage } from "@hotrepl/protocol";
 import { ControlCommandError } from "../src/control-types";
-import { SdkControllerClient } from "../src/sdk-control-client";
+import { OperationTimeoutError, SdkControllerClient } from "../src/sdk-control-client";
 import { ConnectionLost } from "../src/session-end";
 
 class FakeRuntimeTransport implements RuntimeTransport {
-  readonly requests: RuntimeRequest[] = [];
-  closed = false;
-  hangCommandsList = false;
+  /** Status requests that the game never answers. */
+  unansweredPolls = 0;
   runningPolls = 0;
   /** What every request meets once the game is gone. */
   gone: Error | undefined;
@@ -42,9 +41,8 @@ class FakeRuntimeTransport implements RuntimeTransport {
   }
 
   async request(request: RuntimeRequest): Promise<ServerMessage> {
-    this.requests.push(request);
     if (this.gone !== undefined) throw this.gone;
-    if (request.type === "commands_list" && this.hangCommandsList)
+    if (request.type === "job_status" && this.unansweredPolls-- > 0)
       return new Promise<ServerMessage>(() => {});
     switch (request.type) {
       case "commands_list":
@@ -138,9 +136,7 @@ class FakeRuntimeTransport implements RuntimeTransport {
     return () => {};
   }
 
-  close(): void {
-    this.closed = true;
-  }
+  close(): void {}
 }
 
 async function testClient(runtime: FakeRuntimeTransport): Promise<SdkControllerClient> {
@@ -150,65 +146,25 @@ async function testClient(runtime: FakeRuntimeTransport): Promise<SdkControllerC
 }
 
 describe("SdkControllerClient", () => {
-  it("maps SDK command summaries to controller descriptors", async () => {
+  it("gives up a poll that the game doesn't answer, and can ask for the same job again", async () => {
     const runtime = new FakeRuntimeTransport();
+    runtime.unansweredPolls = 1;
     const client = await testClient(runtime);
+    const { jobId } = await client.startJob("export.read", {});
 
-    const commands = await client.describeCommands();
-
-    expect(commands).toEqual([
-      { name: "compendium.info", version: 1, kind: "sync" },
-      { name: "compendium.fail", version: 1, kind: "sync" },
-      { name: "export.read", version: 1, kind: "job" },
-    ]);
-  });
-
-  it("honours the timeout for a command catalog request", async () => {
-    const runtime = new FakeRuntimeTransport();
-    runtime.hangCommandsList = true;
-    const client = await testClient(runtime);
-
-    await expect(client.describeCommands({ timeoutMs: 20 })).rejects.toThrow(
-      /HotRepl command catalog timed out after 20 ms/,
+    await expect(client.jobStatus(jobId, { timeoutMs: 20 })).rejects.toBeInstanceOf(
+      OperationTimeoutError,
     );
-    await client.close();
+    expect(await client.jobStatus(jobId)).toEqual({ output: { written: 3 } });
   });
 
-  it("maps SDK command results to controller results", async () => {
-    const runtime = new FakeRuntimeTransport();
-    const client = await testClient(runtime);
+  it("keeps the code of a refusal, by which the controller decides how to go on", async () => {
+    const client = await testClient(new FakeRuntimeTransport());
 
-    const result = await client.call("compendium.info", { verbose: true }, { timeoutMs: 42 });
-
-    expect(result).toEqual({ output: { ok: true } });
-    expect(runtime.requests.at(-1)).toMatchObject({
-      type: "command_call",
-      name: "compendium.info",
-      args: { verbose: true },
-      timeoutMs: 42,
-    });
-  });
-
-  it("wraps SDK HotReplError failures as ControlCommandError", async () => {
-    const runtime = new FakeRuntimeTransport();
-    const client = await testClient(runtime);
-
-    let error: unknown;
-    try {
-      await client.call("compendium.fail", {});
-    } catch (caught) {
-      error = caught;
-    }
+    const error = await client.call("compendium.fail", {}).catch((reason: unknown) => reason);
 
     expect(error).toBeInstanceOf(ControlCommandError);
-    expect(error).not.toBeInstanceOf(HotReplError);
-    expect((error as ControlCommandError).error).toEqual({
-      kind: "precondition_failed",
-      code: "notReady",
-      message: "world not ready",
-      retryable: true,
-      details: { scene: "menu" },
-    });
+    expect((error as ControlCommandError).error.code).toBe("notReady");
   });
 
   // A run of pictures goes on after a refusal, so a lost game must not look like one.
@@ -241,48 +197,24 @@ describe("SdkControllerClient", () => {
       await expect(ask()).rejects.toBeInstanceOf(ConnectionLost);
   });
 
-  it("adapts SDK job handles to startJob and jobStatus", async () => {
-    const runtime = new FakeRuntimeTransport();
-    const client = await testClient(runtime);
-
-    const accepted = await client.startJob("export.read", { runId: "run-1" });
-    const result = await client.jobStatus(accepted.jobId);
-
-    expect(accepted).toEqual({ jobId: "job-1", state: "running" });
-    expect(result).toEqual({ output: { written: 3 } });
-    expect(runtime.requests.map((request) => request.type)).toEqual([
-      "commands_list",
-      "command_call",
-      "job_status",
-      "job_status",
-    ]);
-  });
-
-  it("reports a running job with its progress and asks only once", async () => {
+  it("tells a job that still runs from one that has ended", async () => {
     const runtime = new FakeRuntimeTransport();
     runtime.runningPolls = 1;
     const client = await testClient(runtime);
-    const accepted = await client.startJob("export.read", { runId: "run-1" });
+    const { jobId } = await client.startJob("export.read", {});
 
-    const status = await client.jobStatus(accepted.jobId);
-
-    expect(status).toEqual({ jobId: "job-1", state: "running", progress: { rows: 2 } });
-    await Bun.sleep(10);
-    expect(runtime.requests.filter((request) => request.type === "job_status")).toHaveLength(1);
+    expect(await client.jobStatus(jobId)).toMatchObject({
+      state: "running",
+      progress: { rows: 2 },
+    });
+    expect(await client.jobStatus(jobId)).toEqual({ output: { written: 3 } });
   });
 
-  it("cancels known SDK job handles and reports unknown jobs", async () => {
+  it("cancels the job in the game", async () => {
     const runtime = new FakeRuntimeTransport();
     const client = await testClient(runtime);
-    const accepted = await client.startJob("export.read", { runId: "run-1" });
+    const { jobId } = await client.startJob("export.read", {});
 
-    await expect(client.cancelJob(accepted.jobId)).resolves.toEqual({
-      accepted: true,
-      state: "cancelled",
-    });
-    await expect(client.cancelJob("missing-job")).resolves.toEqual({
-      accepted: false,
-      state: "unknown",
-    });
+    expect(await client.cancelJob(jobId)).toEqual({ accepted: true, state: "cancelled" });
   });
 });

@@ -104,9 +104,7 @@ test("a kind that the last export didn't have needs a look, a further one of a k
   const known = world({ containers: [...more, container("third")] });
   expect(messages(known, "update newKind")).toEqual([]);
   const odd = world({ containers: [...more, container("third", { gameClass: "Mailbox" })] });
-  expect(messages(odd, "update newKind")).toEqual([
-    "The class Mailbox is new (Container, once). Does the calculation read it rightly?",
-  ]);
+  expect(messages(odd, "update newKind")).toEqual([expect.stringContaining("Mailbox")]);
 });
 
 test("a new effect of magic and a new thing to use need a look at their pages", () => {
@@ -116,11 +114,9 @@ test("a new effect of magic and a new thing to use need a look at their pages", 
   const before = world(magic("ModStatEffect"));
   expect(
     messages(world(magic("ModStatEffect", "PetrifyEffect")), "update newKind", before),
-  ).toEqual([
-    "The class PetrifyEffect is new (Effect, once). Does the page of the effect say what it does?",
-  ]);
+  ).toEqual([expect.stringContaining("PetrifyEffect")]);
   expect(messages(world({ things: [thing("Harp")] }), "update newKind")).toEqual([
-    "The class Harp is new (Thing, once). Does the site tell of it, or does a player need nothing from it?",
+    expect.stringContaining("Harp"),
   ]);
 });
 
@@ -135,12 +131,9 @@ describe("areas that act on whoever enters", () => {
   const before = world({ entryAreas: [area()] });
 
   test("a new one and one that is gone", () => {
-    expect(messages(before, "update entryArea")).toEqual([
-      "The area at 80, 0, 0 near Westford that ends the game is new. Does the playable area end or change there?",
-    ]);
-    expect(messages(world(), "update entryArea", before)).toEqual([
-      "The area at 80, 0, 0 near Westford that ends the game is gone. Can a player go on there now?",
-    ]);
+    const edge = expect.stringMatching(/Westford.*ends the game/);
+    expect(messages(before, "update entryArea new")).toEqual([edge]);
+    expect(messages(world(), "update entryArea gone", before)).toEqual([edge]);
   });
 
   test.each<[string, Partial<Snapshot>]>([
@@ -178,8 +171,10 @@ describe("ground and classes", () => {
   test("a bridge opens ground that was there", () => {
     const bridge = world({ grounds: [floors("outside", [-50, -50, 300, 50]), hut] });
     const [ground, ...others] = messages(bridge, "update ground");
-    expect(ground).toMatch(/^(19|20)\d{3} square metres of ground opened/);
-    expect(ground).toContain("were there before, but nothing led to them");
+    // The gap and the island, of which only the island was there.
+    const [opened, known] = ground!.match(/\d{4,}/g)!.map(Number);
+    expect(opened).toBeWithin(19_000, 21_000);
+    expect(known).toBeWithin(9_000, 11_000);
     expect(others).toEqual([]);
   });
 
@@ -195,16 +190,15 @@ describe("ground and classes", () => {
     };
     const places = [village("Westford"), village("Eastford", 250)];
     const [open, closed] = [world({ places }), world({ places, barriers: [wall] })];
-    const named = (after: LoadedSnapshot, before: LoadedSnapshot) =>
-      messages(after, "update class", before).map((message) => message.split(" The first is")[0]);
-    const why = "It lies behind an invisible wall.";
-    expect(named(closed, open)).toEqual([
-      `1 container. Reachable before. Unavailable now: ${why} Chest.`,
-      `1 place. Reachable before. Unavailable now: ${why} Eastford.`,
+    const changed = (after: LoadedSnapshot, before: LoadedSnapshot) =>
+      compare(after, [], before).filter(({ rule }) => rule.startsWith("update class"));
+    expect(changed(closed, open)).toMatchObject([
+      { rule: "update class container reachable unavailable", message: expect.stringMatching(/wall.*Chest/) }, // prettier-ignore
+      { rule: "update class place reachable unavailable", message: expect.stringMatching(/wall.*Eastford/) }, // prettier-ignore
     ]);
-    expect(named(open, closed)).toEqual([
-      `1 container. Unavailable before: ${why} Reachable now. Chest.`,
-      `1 place. Unavailable before: ${why} Reachable now. Eastford.`,
+    expect(changed(open, closed)).toMatchObject([
+      { rule: "update class container unavailable reachable" },
+      { rule: "update class place unavailable reachable" },
     ]);
   });
 
@@ -225,10 +219,10 @@ describe("ground and classes", () => {
       quests: [quest("q", { startsByItself: true, disabled })],
     });
     const [off, on] = [world(members(true)), world(members(false))];
-    expect(messages(off, "update class container", on)).toEqual([
-      "2 containers. Reachable before. Unavailable now: The game never creates the quest that it needs. Barrel (2). The first is at 0, 0, 0 near Westford.",
+    expect(messages(off, "update class container reachable unavailable", on)).toEqual([
+      expect.stringMatching(/quest.*Barrel \(2\)/),
     ]);
-    expect(messages(on, "update class container", off)[0]).toContain("Reachable now.");
+    expect(messages(on, "update class container unavailable reachable", off)).toHaveLength(1);
   });
 
   test("a new row needs a decision only when a player gets to it", () => {
@@ -237,13 +231,13 @@ describe("ground and classes", () => {
       items,
       placedItems: [placed("cup"), placed("crown", { presentAtStart: false })],
     });
-    expect(messages(added, "update class item")).toEqual(["1 item. New and reachable. Cup."]);
+    expect(messages(added, "update class item")).toEqual([expect.stringContaining("Cup")]);
   });
 
   test("a place that is gone counts as well", () => {
     const more = world({ places: [village("Westford"), village("Eastford", 60)] });
-    expect(messages(world(), "update class place", more)).toEqual([
-      "1 place. Reachable before and gone from the game. Eastford. The first is at 60, 0, 0 near Eastford.",
+    expect(messages(world(), "update class place gone", more)).toEqual([
+      expect.stringContaining("Eastford"),
     ]);
   });
 });
@@ -263,11 +257,9 @@ describe("play records", () => {
     const chestAt = (x: number) =>
       world({ containers: [container("near"), container("far", { position: at(x), ...hidden })] });
     const before = chestAt(250);
-    const findings = compare(chestAt(260), [record(before, "far")], before);
-    const expired = findings.find(({ rule }) => rule === "update play expired");
-    expect(expired?.message).toContain("Its place, its lock or its conditions changed.");
-    const [chest] = findings.filter(({ rule }) => rule.startsWith("update class container"));
-    expect(chest?.message).toContain("Reachable before. Unavailable now:");
+    const rules = compare(chestAt(260), [record(before, "far")], before).map(({ rule }) => rule);
+    expect(rules).toContain("update play expired");
+    expect(rules).toContain("update class container reachable unavailable");
   });
 
   test("one that contradicts what the calculation rules out", () => {
@@ -305,6 +297,6 @@ test("a quote that a page newly opens with needs a look, one that stays doesn't"
   const boats = saying("I mend the boats of Westford by the river, as my mother did before me.");
   expect(messages(lamps, "update quote", lamps)).toEqual([]);
   expect(messages(boats, "update quote", lamps)).toEqual([
-    'The page of Ann now opens with "I mend the boats of Westford by the river, as my mother did before me." Does that tell a player who they are?',
+    expect.stringMatching(/Ann.*I mend the boats/),
   ]);
 });

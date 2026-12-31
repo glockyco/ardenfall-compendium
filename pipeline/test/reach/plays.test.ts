@@ -1,5 +1,4 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync } from "node:fs";
 import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -244,8 +243,8 @@ describe("the files", () => {
   });
 
   test("the folder of the Demo holds only records of public builds", async () => {
-    const folder = join(import.meta.dir, "../../plays");
-    const records = existsSync(folder) ? await readPlays(folder) : [];
+    const records = await readPlays(join(import.meta.dir, "../../plays"));
+    expect(records).not.toBeEmpty();
     for (const { build } of records) expect(PUBLIC_BUILDS).toContainEqual(build);
   });
 });

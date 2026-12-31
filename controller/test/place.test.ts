@@ -98,37 +98,38 @@ test("books keep the model they share, but not the sheet that is also a recipe",
   expect(await place({ models: [books] })).toEqual([]);
 });
 
-test("a newer run replaces the pictures of an older one", async () => {
+test("the newest good picture of a page counts", async () => {
   const [newer, older] = [await run("demo", ["item/cup"]), await run("demo", ["item/cup"])];
-  expect(await place({ models: [newer, older] })).toHaveLength(1);
-  const failed = await run("demo", ["item/cup"], ["It is dark."]);
-  expect(await place({ models: [failed, older] })).toHaveLength(1);
-});
-
-test("a picture with a problem stays away", async () => {
-  expect(await place({ models: [await run("demo", ["item/cup"], ["It is dark."])] })).toEqual([]);
+  const small = await noise(100);
+  const record = JSON.parse(await readFile(join(newer, "models.json"), "utf8"));
+  await writeFile(join(newer, "item/a.png"), small);
+  record.models[0].sha256 = await sha256(join(newer, "item/a.png"));
+  await writeFile(join(newer, "models.json"), JSON.stringify(record));
+  expect(await place({ models: [newer, older] })).toMatchObject([{ width: 100 }]);
+  const dark = await run("demo", ["item/cup"], ["It is dark."]);
+  expect(await place({ models: [dark, older] })).toHaveLength(1);
+  expect(await place({ models: [dark] })).toEqual([]);
 });
 
 test("the public site refuses another build, and nothing overrides that", async () => {
   const models = [await run("main", ["item/cup"])];
   const refusal = () => "It is not public.";
-  expect(place({ models, refusal })).rejects.toThrow("It is not public.");
+  await expect(place({ models, refusal })).rejects.toThrow("It is not public.");
   expect(await place({ models, refusal, audience: "protected" })).toHaveLength(1);
 });
 
 test("a folder never holds the pictures of two games", async () => {
   const [demo, main] = [await run("demo", ["item/cup"]), await run("main", ["item/bowl"])];
-  expect(place({ models: [demo, main] })).rejects.toThrow("two games");
+  await expect(place({ models: [demo, main] })).rejects.toThrow("two games");
   await place({ models: [demo] });
-  expect(place({ models: [main] })).rejects.toThrow("two games");
+  await expect(place({ models: [main] })).rejects.toThrow("two games");
 });
 
 test("a shot that no run has is a mistake in the choice", async () => {
   const models = [await run("demo", ["item/cup"])];
-  expect(place({ models, chosen: { "places/bay/scene": { shot: "bay" } } })).rejects.toThrow(
-    '"bay"',
-  );
-  expect(place({ models, chosen: { "places/bay": { shot: "bay" } } })).rejects.toThrow("no place");
+  const choose = (name: string) => place({ models, chosen: { [name]: { shot: "bay" } } });
+  await expect(choose("places/bay/scene")).rejects.toThrow('"bay"');
+  await expect(choose("places/bay")).rejects.toThrow("no place");
 });
 
 /** A run with one shot, whose right half has this grey and whose left half is black. */
@@ -217,20 +218,22 @@ test("a filmed spell gets its still and both clips", async () => {
 
 test("a clip that is too large or was changed since stays away", async () => {
   const large = await filmed(identity("one"), "spark", CLIP_KILOBYTES * 1000 + 1);
-  expect(place({ clips: [large] })).rejects.toThrow("more than");
+  await expect(place({ clips: [large] })).rejects.toThrow("more than");
   const changed = await filmed(identity("one"), "spark");
   await writeFile(join(changed, "a.webm"), "other");
-  expect(place({ clips: [changed] })).rejects.toThrow("not what was filmed");
+  await expect(place({ clips: [changed] })).rejects.toThrow("not what was filmed");
 });
 
 test("a clip of another build needs the word that the spell looks the same there", async () => {
   const [one, two] = [identity("one"), identity("two")];
   await place({ clips: [await filmed(one, "spark")] });
   const clips = [await filmed(two, "gust")];
-  expect(place({ clips })).rejects.toThrow("gust looks the same");
+  await expect(place({ clips })).rejects.toThrow("gust looks the same");
   const builds = [fingerprint(one), fingerprint(two)];
-  expect(place({ clips, same: { builds, spells: ["spark"] } })).rejects.toThrow("gust");
+  await expect(place({ clips, same: { builds, spells: ["spark"] } })).rejects.toThrow("gust");
   const others = [fingerprint(two), fingerprint(identity("three"))];
-  expect(place({ clips, same: { builds: others, spells: ["gust"] } })).rejects.toThrow("gust");
+  await expect(place({ clips, same: { builds: others, spells: ["gust"] } })).rejects.toThrow(
+    "gust",
+  );
   expect(await place({ clips, same: { builds, spells: ["gust"] } })).toHaveLength(1);
 });

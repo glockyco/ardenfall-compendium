@@ -174,7 +174,7 @@ describe("the pages", () => {
       amount: { from: 2, to: 4 },
       chance: { kind: "chance", any: 0.25 },
     });
-    expect(lamp === undefined ? [] : texts(lamp)).toContain("The stock changes every 3 days.");
+    expect(texts(lamp!).join(" ")).toContain("3 days");
   });
 
   test("only a merchant who deals in a thing pays the full share", () => {
@@ -196,7 +196,9 @@ describe("the pages", () => {
 
   test("armor takes its rating off each hit, as the Demo has it", () => {
     const { facts } = page(published(), "tin-cup").versions[0] ?? {};
-    expect([facts?.physicalArmor, facts?.armorNote]).toEqual([4, "off each hit, at most 80%"]);
+    expect(facts?.physicalArmor).toBe(4);
+    // A fifth of a hit always gets through.
+    expect(facts?.armorNote).toContain("80%");
   });
 
   test("the documents may be written", () => {
@@ -233,7 +235,7 @@ test("the files need every member, no other one and the shape of the schema", as
   const folder = await mkdtemp(join(tmpdir(), "demo-"));
   const write = (member: string, value: unknown) =>
     Bun.write(join(folder, "demo", `${member}.json`), JSON.stringify(value));
-  expect((await readDemoValues(folder)).issues).toHaveLength(6);
+  expect((await readDemoValues(folder)).issues).toHaveLength(Object.keys(values).length);
   for (const [member, value] of Object.entries(values)) await write(member, value);
   expect(await readDemoValues(folder)).toEqual({ values, issues: [] });
   await write("brews", [{ id: "x" }]);

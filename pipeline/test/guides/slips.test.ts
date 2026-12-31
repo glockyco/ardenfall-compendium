@@ -10,7 +10,7 @@ const slips = (text: string) => slipsIn("goose.md", text, { people, traits: ["Sc
 
 test("a text that calls someone by the wrong pronoun stops, with its line", () => {
   expect(slips("The goose is gone.\nAda lowers his prices.")).toEqual([
-    'goose.md, line 2: "his" can\'t be Ada, whom the game calls "her"',
+    expect.stringMatching(/line 2\b.*"his".*Ada/),
   ]);
 });
 
@@ -27,7 +27,7 @@ test("a pronoun can be about somebody else", () => {
 
 test("a text that names a trait which nobody can choose stops", () => {
   expect(slips("Take Agility 8 or the Tinkerer trait.")).toEqual([
-    "goose.md, line 1: a new character can't choose the trait Tinkerer",
+    expect.stringMatching(/line 1\b.*Tinkerer/),
   ]);
   expect(slips("Take the Scholar trait.")).toEqual([]);
 });

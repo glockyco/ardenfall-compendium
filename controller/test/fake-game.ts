@@ -51,8 +51,6 @@ export class FakeGame implements ControllerClient {
   readonly log: string[] = [];
   /** Cells that the build lists and can't load. */
   unloadable: string[] = [];
-  /** What the cells left in memory. */
-  memory: Record<string, unknown> = {};
   state: "booting" | "menu" | "world" = "menu";
   touched = false;
   /** What the mod says about the mods beside it. */
@@ -216,7 +214,6 @@ export class FakeGame implements ControllerClient {
           walked: [],
           pendingCells: FakeGame.CELLS - run!.walked,
           longestHoldMs: 1,
-          memory: this.memory,
         };
       case "export.crossings":
         if (this.state !== "menu") throw refusal("notReady");
