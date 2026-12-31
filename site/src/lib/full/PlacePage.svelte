@@ -66,20 +66,23 @@
 />
 
 {#snippet kind()}
-  {#if data.isSaid}<!-- The sentence below says it. -->
+  {#if data.isSaid}<!-- The sentence below or the line after this says it. -->
   {:else if data.region}
     <span>
       {data.type && data.type !== "Place" ? `${data.type} in` : "In"}
       <a href={data.region.href}>{data.region.name}</a>
     </span>
   {:else if data.type}<span>{data.type}</span>{/if}
+  {#if data.whereabouts.length > 0}<span><Pieces pieces={data.whereabouts} /></span>{/if}
   {#if data.danger}<span>Enemies of {lower(data.danger)}</span>{/if}
 {/snippet}
 {#snippet heading()}
   <Title
     name={data.name}
     addition={data.addition}
-    kind={data.danger || (!data.isSaid && (data.region ?? data.type)) ? kind : undefined}
+    kind={data.danger || data.whereabouts.length > 0 || (!data.isSaid && (data.region ?? data.type))
+      ? kind
+      : undefined}
   />
 {/snippet}
 {#if !data.picture}<div class="title">{@render heading()}</div>{/if}

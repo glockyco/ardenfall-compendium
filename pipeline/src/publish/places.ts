@@ -195,6 +195,10 @@ class PlacePublisher {
       a.name.localeCompare(b.name, "en");
     const inside = ({ where }: { readonly where: string | null }) => (where === null ? 0 : 1);
     const ways = sections.ways.sort((a, b) => inside(a) - inside(b) || byName(a.to, b.to));
+    const opening =
+      type === "Interior"
+        ? wayInOf(ways.filter(({ to }) => to.address !== address))
+        : world.openingOf(page);
     return {
       kind: "place",
       address,
@@ -202,10 +206,8 @@ class PlacePublisher {
       addition,
       type,
       isDungeon: type === "Interior" && this.#dangerous.has(address),
-      opening:
-        type === "Interior"
-          ? wayInOf(ways.filter(({ to }) => to.address !== address))
-          : world.openingOf(page),
+      opening: opening.sentence,
+      whereabouts: opening.line,
       // The written texts come in with the guides.
       about: [],
       region: region === null ? null : world.region(region),
@@ -755,10 +757,10 @@ function either(ways: readonly (readonly Condition[])[]): Condition[] {
 /**
  * Where the ways into an interior are, and what the only one asks for. Null when none is known.
  */
-function wayInOf(ways: readonly Way[]): string | null {
+function wayInOf(ways: readonly Way[]): { sentence: string | null; line: string | null } {
   const into = ways.filter((way) => way.in !== null);
   const spots = [...new Set(into.map(({ to }) => atPlace(to.name)))];
-  if (spots.length === 0) return null;
+  if (spots.length === 0) return { sentence: null, line: null };
   if (spots.length > 1) {
     // "In Westford and west of it" names the place once.
     const inside = spots.find((spot) => spot.startsWith("in "));
@@ -766,12 +768,15 @@ function wayInOf(ways: readonly Way[]): string | null {
     const others = spots.filter((spot) => spot !== inside);
     const isNear = others.length === 1 && others[0]!.endsWith(` of ${own}`);
     const told = isNear ? [inside!, others[0]!.replace(` of ${own}`, " of it")] : spots;
-    return `There are entrances ${listed(told, "and")}.`;
+    return {
+      sentence: `There are entrances ${listed(told, "and")}.`,
+      line: `Entrances ${listed(told, "and")}`,
+    };
   }
   const lock =
     into.length > 1 ? undefined : into[0]?.in?.conditions.find(({ kind }) => kind === "locked");
   const locked = lock?.kind === "locked" ? ` ${lockedInSentence(lock)}` : "";
-  return `The entrance is ${spots[0]}.${locked}`;
+  return { sentence: `The entrance is ${spots[0]}.${locked}`, line: `Entrance ${spots[0]}` };
 }
 
 const lockedInSentence = ({ text }: LockCondition): string => `It is ${uncapitalized(text)}`;
