@@ -17,6 +17,7 @@ The Beacon of Akaga is broken. Find two parts for its keeper Khosh and repair it
 - Sagyo, both fishmongers and the fisherman raise their prices by about 5%. <!-- page: The prices of Metalsmith Sagyo, Fishmonger Yungi, the Fisherman and Fishmonger Payana rise by about 5%. -->
 - Artisan Ayarva no longer sells to you, but she still repairs your things. <!-- page: Artisan Ayarva no longer trades with you. --> <!-- talk 6c83 #25: questState Beneath the Beacon's Glow is succeeded --> <!-- talk 6c83 #26: My wares are not given lightly. --> <!-- talk 6c83 #4: repair speaker -->
 - Kiyasodan Osoga sells you the house near Akaga for 8,000 Diyuul, even if your reputation with Akaga is low. <!-- talk e6a8 #40: questVariable Beneath the Beacon's Glow Global_BeaconFixed is True --> <!-- talk e6a8 #45: changeMoney player -8000 -->
+- The green fog near Akaga's pier disappears. <!-- D: the fog sheet off the pier in the files, off when Global_BeaconFixed is True -->
 - On the roads you can meet a Sazziad Nobleman who trades with you. <!-- page: On the roads you can meet a Sazziad Nobleman who trades with you. -->
 
 ## Way
