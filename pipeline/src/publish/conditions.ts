@@ -40,21 +40,13 @@ import { theOwn } from "./roles.ts";
 import { type Ask, eitherOf, needCondition, textOf } from "./asks.ts";
 import { UNNAMED } from "./unnamed.ts";
 
+/** Pages mark a theft with a word. What a crime costs stands with the rules. */
 export const THEFT: Condition = {
   kind: "theft",
-  text: "Owned by someone, so taking it is stealing.",
+  text: "Theft.",
   short: "Theft",
   ...UNNAMED,
 };
-
-/** What it means to open and empty something with an owner. Each try at the lock counts, if someone sees it. */
-export function theftOf(lock: Lock | null): Condition {
-  if (lock === null || lock.state === "Unlocked" || !lock.canBePicked) return THEFT;
-  return {
-    ...THEFT,
-    text: `${THEFT.text} Picking the lock is a crime too, if someone sees it.`,
-  };
-}
 
 /** For something that a player neither walks, jumps nor swims to. */
 export const wayCondition = (
