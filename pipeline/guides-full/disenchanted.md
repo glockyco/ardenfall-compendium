@@ -13,7 +13,7 @@ Eman, an agent of the Empire, wants you to find a hidden shop that sells illegal
 ## Endings
 
 - **The shop closes**
-  - You get: 300 Diyuul and +30 reputation with the Empire <!-- page: 300 Diyuul --> <!-- page: +30 reputation -->
+  - You get: 300 Diyuul and +30 reputation with the Empire <!-- G: played in 0.8.3.22 --> <!-- page: 300 Diyuul --> <!-- page: +30 reputation -->
   - Shop: closes for good, and everyone in it is gone <!-- page: You can't trade with Magic Fence Kai-eja anymore. --> <!-- page: Eman qul Rasharut, Magic Fence Kai-eja, Outlaw Guard Yorish, Outlaw, Outlaw Scout and Outlaw Guard Acantzi are gone for good. -->
   - Eman: leaves <!-- page: Eman qul Rasharut, Magic Fence Kai-eja, Outlaw Guard Yorish, Outlaw, Outlaw Scout and Outlaw Guard Acantzi are gone for good. -->
 - **The shop stays**
