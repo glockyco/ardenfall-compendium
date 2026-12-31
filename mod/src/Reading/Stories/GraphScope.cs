@@ -36,7 +36,8 @@ internal sealed class GraphScope
     {
         get
         {
-            if (!ThisGame.PlainMacroKnowsQuest && Graph is FlowCanvas.Macros.Macro and not QuestMacroAsset) return false;
+            // `GraphRef.GetGraphType` takes the flag `quest` away from a plain macro.
+            if (Graph is FlowCanvas.Macros.Macro and not QuestMacroAsset) return false;
             var dialogue = Nearest<DialogFlowGraph>();
             return (dialogue != null && dialogue.AttachedQuest != null)
                 || Nearest<QuestFlowGraph>() != null
@@ -51,7 +52,7 @@ internal sealed class GraphScope
     public GraphScope? MacroOf(FlowNode wrapper)
     {
         if (_macros.TryGetValue(wrapper, out var scope)) return scope;
-        var macro = ThisGame.MacroOf(wrapper);
+        var macro = ((IMacroNodeWrapper)wrapper).macro;
         if (macro == null || Contains(macro)) return null;
         return _macros[wrapper] = new GraphScope(macro, this, wrapper);
     }

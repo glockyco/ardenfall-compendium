@@ -4,7 +4,7 @@ using ArdenfallCompendium.Reading;
 using ArdenfallCompendium.Tests.Reading.World;
 using Xunit;
 
-namespace ArdenfallCompendium.Tests.Main;
+namespace ArdenfallCompendium.Tests.Reading.Characters;
 
 public sealed class DifficultyTests
 {
@@ -14,7 +14,7 @@ public sealed class DifficultyTests
         var controller = GameObjects.Alive<PlayerDifficultyController>();
         GameObjects.Set(typeof(PlayerDifficultyController), controller, "easyDamageInMultiplier", 0.75f);
 
-        var numbers = ThisGame.DifficultiesOf(controller).ToDictionary(number => number.Name, number => number.Values[0]);
+        var numbers = WorldNumbersReader.DifficultiesOf(controller).ToDictionary(number => number.Name, number => number.Values[0]);
 
         Assert.Equal(12, numbers.Count);
         Assert.Equal(0.75, numbers["PlayerDifficultyController.easyDamageInMultiplier"]);

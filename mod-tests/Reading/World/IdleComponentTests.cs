@@ -1,11 +1,9 @@
 using Ardenfall;
 using ArdenfallCompendium.Reading;
-using ArdenfallCompendium.Tests.Reading.World;
 using Xunit;
 
-namespace ArdenfallCompendium.Tests.Main;
+namespace ArdenfallCompendium.Tests.Reading.World;
 
-/// <summary>The Demo has breakable things that give something, and a reader for them.</summary>
 public sealed class IdleComponentTests
 {
     [Fact]

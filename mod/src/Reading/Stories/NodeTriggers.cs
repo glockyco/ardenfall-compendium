@@ -282,6 +282,20 @@ internal static partial class NodeTypes
                 };
             },
             starts: true);
+        On<OnCharacterAttackRelationshipChange>((g, s, n) => Of(CheckKind.Hostility, n) with
+        {
+            Who = n.enableCharacterFilter ? g.Who(s, n.characterFilter, Name<OnCharacterAttackRelationshipChange>())
+                : n.enableCharacterGroupFilter ? Group(g, n.characterGroupFilter, n)
+                : Anyone(n, "Character"),
+            Towards = g.Who(s, n.source, Name<OnCharacterAttackRelationshipChange>()),
+            Name = n.relationshipCategory.ToString(),
+        });
+        // The class has no fields and no listener, so it never starts anything.
+        On<OnFactionIsEnemyChanged>((_, _, n) => Of(CheckKind.Never, n));
+        On<OnQuestLoadState>((g, s, n) => Of(CheckKind.QuestCreated, n) with
+        {
+            QuestPart = g.Part(s, n.quest, Name<OnQuestLoadState>()),
+        });
     }
 
     private static Check Equipment(GraphReader g, Check check, bool filtered, Ardenfall.Questing.Nodes.ItemFilter? filter) =>

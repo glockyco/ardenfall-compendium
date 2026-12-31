@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Ardenfall;
@@ -13,12 +14,15 @@ namespace ArdenfallCompendium.Reading;
 /// `OwnedStaticsVolume.ApplyToObjects`. It does so in `Start`, which has not run when a scene is read, so the
 /// fields of the objects alone would miss both.
 /// </summary>
-public sealed partial class OwnedAreas
+public sealed class OwnedAreas
 {
     private static readonly HiddenField<OwnedStaticsVolume, List<OwnedStaticsVolume.IgnoredStaticObject>> Exceptions =
         new("ignoreOwnables");
 
     private static readonly HiddenField<OwnedStaticsVolume, List<GameObject>> Included = new("includeOwnables");
+
+    private static readonly HiddenField<OwnedStaticsVolume, bool> HasOwnersItself = new("selfOwner");
+    private static readonly HiddenField<OwnedStaticsVolume, OwnedObject> OwnersOf = new("owner");
 
     private readonly List<(OwnedStaticsVolume Area, AreaGift Gift)> _areas = new();
 
@@ -54,7 +58,7 @@ public sealed partial class OwnedAreas
 
     public static bool HasOwner(OwnedObject? owned) =>
         owned != null
-        && (ThisGame.HasNamelessOwner(owned) || owned.factionOwners?.Count > 0 || owned.characterOwners?.Count > 0);
+        && (owned.isOwnedGeneric || owned.factionOwners?.Count > 0 || owned.characterOwners?.Count > 0);
 
     /// <summary>The keys that the areas around a locked door or container add to its own.</summary>
     public IEnumerable<ItemData> Keys(Component component) =>
@@ -63,8 +67,15 @@ public sealed partial class OwnedAreas
         from key in entry.Gift.Keys
         select key;
 
+    public static bool GivesOwners(OwnedStaticsVolume.IgnoredStaticObject? exception) =>
+        exception == null || !exception.doNotApplyOwnership;
+
     public static bool GivesKeys(OwnedStaticsVolume.IgnoredStaticObject? exception) =>
         exception == null || !exception.doNotApplyKey;
+
+    /// <summary>An area can name its owners itself. Then the game ignores its record and gives no keys.</summary>
+    internal static AreaGift? Gift(OwnedStaticsVolume area) =>
+        HasOwnersItself.Of(area) ? new AreaGift(OwnersOf.Of(area), Array.Empty<ItemData>()) : RecordGift(area);
 
     /// <summary>What the record of an area gives. The game does nothing for an area whose record is missing.</summary>
     private static AreaGift? RecordGift(OwnedStaticsVolume area) =>
@@ -77,7 +88,7 @@ public sealed partial class OwnedAreas
                     factionOwners = record.OwningFactions,
                     characterOwners = record.OwningCharacters.Select(id => new RecordReference(id)).ToList(),
                 },
-                record.Keys ?? (IReadOnlyList<ItemData>)System.Array.Empty<ItemData>())
+                record.Keys ?? (IReadOnlyList<ItemData>)Array.Empty<ItemData>())
             : null;
 
     private static OwnedStaticsVolume.IgnoredStaticObject? ExceptionFor(OwnedStaticsVolume area, Component component) =>

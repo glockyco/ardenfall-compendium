@@ -43,11 +43,24 @@ internal static partial class NodeTypes
         AddTriggers();
         AddActions();
         AddQuestActions();
-        AddOwn();
+        AddNotYetUsed();
     }
 
-    /// <summary>The nodes that only one of the games has, or that work in another way there.</summary>
-    static partial void AddOwn();
+    /// <summary>
+    /// The build 0.8.3.22 brought small tasks that people give again and again, and quests that are written as code
+    /// instead of as a graph. Only a conversation for testing uses the first, and nothing uses the second.
+    /// </summary>
+    private static void AddNotYetUsed()
+    {
+        foreach (var type in new[]
+                 {
+                     typeof(RollMiniQuestNode), typeof(HasMiniQuestNode), typeof(MiniQuestReadyNode),
+                     typeof(CompleteMiniQuestNode), typeof(MiniQuestsCompletedNode),
+                 })
+            NotYetUsed.Add(GraphReader.ClassName(type), "gives, checks or ends a mini quest");
+        foreach (var type in new[] { typeof(QuestScriptNode), typeof(QuestScriptCondition), typeof(QuestScriptAction) })
+            NotYetUsed.Add(GraphReader.ClassName(type), "calls the code of a quest");
+    }
 
     private static void Add<TNode>(
         Func<GraphReader, GraphScope, TNode, Node, Node> read, bool starts = false, Func<TNode, bool>? applies = null)
@@ -111,8 +124,28 @@ internal static partial class NodeTypes
             },
             starts: true);
         Add<Finish>((_, _, _, node) => node with { Role = NodeRole.End });
+        Add<RumorGreetingFlowNode>(
+            (g, s, n, node) =>
+            {
+                var greeting = g.Greeting(s, n, node);
+                return greeting with
+                {
+                    Condition = Logic.All(new[] { greeting.Condition, GraphReader.SpeakableRumour(n) }, node.GameClass),
+                    Lines = Array.Empty<string>(),
+                    Actions = new[] { TellRumour(n) },
+                };
+            },
+            starts: true);
+        Add<SpeakDialogRumor>((_, _, n, node) => node with { Role = NodeRole.Speech, Actions = new[] { TellRumour(n) } });
+        Add<FinishDialogFlowNode>((_, _, n, node) => node with { Role = NodeRole.End, ClosesConversation = n.closeDialog });
 
         static bool IsForPlayers(TopicFlowNode node) => !GraphReader.Reflected<bool>(node, "isDebugNode");
+
+        static Contract.Action TellRumour(GameNode node) => Do(ActionKind.TellRumour, node) with
+        {
+            Who = Blank.Speaker,
+            From = GraphReader.SpeakableRumour(node),
+        };
     }
 
     private static void Split<TNode>(
@@ -279,6 +312,8 @@ internal static partial class NodeTypes
     {
         [GraphReader.ClassName(typeof(RerouteFlow))] = "a bend in a line",
         [GraphReader.ClassName(typeof(Dummy))] = "a bend in a line",
+        [GraphReader.ClassName(typeof(SetCharacterDialogLookAtPosition))] = "gaze",
+        [GraphReader.ClassName(typeof(PlayMusicNode))] = "music",
         [GraphReader.ClassName(typeof(RelayValueInput<>))] =
             "remembers a value for later in the graph, where its readers are led to the value itself",
         [GraphReader.ClassName(typeof(Split))] = "continues on every output",

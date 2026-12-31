@@ -21,7 +21,12 @@ public sealed class TradeDiscountsReader : IReader<TradeDiscount>
     {
         run.LeftOut(discount.isGlobal, self, "TradeDiscount.isGlobal");
         run.LeftOut(discount.enableItemFilter || discount.enableCategoryFilter, self, "TradeDiscount.itemFilter");
-        ThisGame.WatchDiscount(run, discount, self);
+        run.LeftOut(discount.alwaysActive, self, "TradeDiscount.alwaysActive");
+        run.LeftOut(discount.expires, self, "TradeDiscount.expires");
+        run.LeftOut(
+            discount.npcConditions.Concat(discount.playerConditions).Any() || discount.globalConditions.Any(),
+            self, "TradeDiscount.conditions");
+        run.LeftOut(discount.selfTriggerEvents.Count > 0, self, "TradeDiscount.selfTriggerEvents");
         return new TradeDiscount
         {
             Id = self.Id,

@@ -103,7 +103,7 @@ public static class RoutineReader
                 return routine with
                 {
                     During = During(objects.time),
-                    ExactHours = ThisGame.ExactHours(objects),
+                    ExactHours = objects.exactTime,
                     Uses = tags.Where(tag => tag != null).Select(tag => tag.name).ToList(),
                     NeedsObject = objects.failPackageIfNoObjects,
                     Place = Place(run, objects.area, at, idleRadius, owner),
@@ -112,7 +112,7 @@ public static class RoutineReader
                 return routine with
                 {
                     During = During(wander.time),
-                    ExactHours = ThisGame.ExactHours(wander),
+                    ExactHours = wander.exactTime,
                     Place = Place(run, wander.area, at, idleRadius, owner),
                 };
             case WaypointPackage.WaypointInstanceData walk:
@@ -209,7 +209,7 @@ public static class RoutineReader
                 ObjectId = id,
                 Order = CharacterRows.Private<WaypointPackage.WaypointMode>(package, "mode").ToString(),
                 Points = Array.Empty<Position>(),
-                Spread = ThisGame.Spread(walk),
+                Spread = walk.enableRandomArea ? walk.randomAreaRadius : null,
             };
         }
 

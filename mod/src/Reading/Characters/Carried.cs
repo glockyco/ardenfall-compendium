@@ -16,18 +16,17 @@ namespace ArdenfallCompendium.Reading;
 public static class Carried
 {
     /// <summary>
-    /// The items of a character that the game creates without a seed of its own, at level 1. A higher level can
-    /// change them only in the Demo, which exports that beside.
+    /// The items of a character that the game creates without a seed of its own, at level 1. No list of the game
+    /// gives others at a higher level yet, and the export reports the first that does.
     /// </summary>
     public static IReadOnlyList<CarriedItem> WithoutSeed(ReadingRun run, CharacterData data, int lastLevel, Ref owner)
     {
-        if (!ThisGame.ItemsChangeWithLevel)
-            run.LeftOut(ByLevel(run, data, lastLevel, owner).Count > 1, owner, "CharacterData.GenerateItemList by level");
+        run.LeftOut(ByLevel(run, data, lastLevel, owner).Count > 1, owner, "CharacterData.GenerateItemList by level");
         return data.IsValid() ? At(run, data, new CharacterInstanceData(), 1, owner) : Array.Empty<CarriedItem>();
     }
 
     /// <summary>The same with each level at which something changes, up to the last.</summary>
-    public static IReadOnlyList<(int FromLevel, IReadOnlyList<CarriedItem> Items)> ByLevel(
+    private static IReadOnlyList<(int FromLevel, IReadOnlyList<CarriedItem> Items)> ByLevel(
         ReadingRun run, CharacterData data, int lastLevel, Ref owner)
     {
         var steps = new List<(int FromLevel, IReadOnlyList<CarriedItem> Items)>();
