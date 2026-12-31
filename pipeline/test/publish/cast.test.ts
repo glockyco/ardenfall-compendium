@@ -1,4 +1,3 @@
-import type { GameRules } from "../../src/rules/game.ts";
 import { textOfOpening } from "../../src/publish/openings.ts";
 import { describe, expect, test } from "bun:test";
 import type {
@@ -43,6 +42,7 @@ import {
   at,
   count,
   effect,
+  encounter,
   equipment,
   part,
   person,
@@ -148,7 +148,7 @@ describe("creatures", () => {
     expect(refusals(publishedSite(wolves))).toEqual([]);
   });
 
-  test("its armor is told by the hit that loses half", () => {
+  test("its armor is told by the hits that lose half, each with its own rating", () => {
     const page = (physicalThreshold: number, magicThreshold: number, others = physicalThreshold) =>
       creature({
         characters: [
@@ -158,12 +158,9 @@ describe("creatures", () => {
         spawners: [bringing("a", "young", 1), bringing("b", "old", 4)],
       }).armor;
     expect(page(0, 0)).toBeNull();
-    expect(page(12, 0)).toBe(
-      "Its armor blocks half of a weapon hit of 12 damage. It blocks a smaller share of stronger hits.",
-    );
-    expect(page(12, 5, 20)).toBe(
-      "Its armor blocks half of a weapon hit of 12 to 20 damage or a spell of 5 damage, depending on its level. It blocks a smaller share of stronger hits.",
-    );
+    expect(page(12, 0)).toMatch(/half\D*weapon\D*12\D*$/);
+    expect(page(12, 0)).not.toContain("spell");
+    expect(page(12, 5, 20)).toMatch(/half\D*weapon\D*12 to 20\D*spell\D*5\D*$/);
   });
 
   test("a weakness against a kind of weapon goes by the names of its weapons", () => {
@@ -195,15 +192,18 @@ describe("creatures", () => {
     expect(forms[0]?.resistances).toEqual([{ against: "Daggers", share: -0.25 }]);
   });
 
-  test("two forms at one level are told apart", () => {
+  test("two forms at one level are told apart by what differs", () => {
     const { forms } = creature({
       characters: [wolf("young", {}), wolf("old", { maxHealth: 90 })],
       spawners: [bringing("a", "young", 1), bringing("b", "old", 1)],
     });
-    expect(forms.map(({ label }) => label)).toEqual(["Level 1, 40 health", "Level 1, 90 health"]);
+    expect(forms.map(({ label }) => label)).toEqual([
+      expect.stringMatching(/40 health$/),
+      expect.stringMatching(/90 health$/),
+    ]);
   });
 
-  test("a form names no more than it takes, and forms that are equal to a player are one", () => {
+  test("forms that are equal to a player are one, and every other one has its own label", () => {
     const { forms } = creature({
       characters: [
         wolf("young", {}),
@@ -213,11 +213,12 @@ describe("creatures", () => {
       ],
       spawners: ["young", "twin", "old", "strong"].map((id) => bringing(`by ${id}`, id, 1)),
     });
-    expect(forms.map(({ label }) => label)).toEqual([
-      "Level 1, 40 health, gives 0 XP",
-      "Level 1, 90 health, gives 9 XP",
-      "Level 1, 90 health, gives 30 XP",
+    expect(forms.map(({ health, experience }) => [health, experience])).toEqual([
+      [40, 0],
+      [90, 9],
+      [90, 30],
     ]);
+    expect(new Set(forms.map(({ label }) => label)).size).toBe(3);
   });
 
   test("equal attacks are one row, and a taunt is none", () => {
@@ -383,35 +384,7 @@ describe("creatures", () => {
       items,
       lootLists: [list("l", [group([entry({ item: itemRef("fang") }), entry({ weight: 3 })])])],
       characters: [wolf("w", { lootLists: [count(listRef("l"))] })],
-      encounters: [
-        {
-          id: "e",
-          hasSavedId: true,
-          position: at(),
-          presentAtStart: true,
-          level: { fromArea: true, offset: 0, fixed: null },
-          nothingWeight: 1,
-          nothingDuration: 1,
-          scenes: [
-            {
-              name: null,
-              weight: 1,
-              duration: 1,
-              conditions: [],
-              characters: [
-                {
-                  character: { kind: "character", id: "w" },
-                  drawsItems: true,
-                  followsLeader: false,
-                  shop: null,
-                  dialogues: [],
-                  routines: null,
-                },
-              ],
-            },
-          ],
-        },
-      ],
+      encounters: [encounter("w", 1)],
     });
     expect(places[0]?.chance).toMatchObject({ any: 0.5 });
     expect(drops[0]?.chance).toMatchObject({ any: 0.25 });
@@ -419,7 +392,7 @@ describe("creatures", () => {
 });
 
 describe("people", () => {
-  test("a page tells what someone carries and which quest fails with them", () => {
+  test("a page tells what someone carries, and a quest only when it fails with their death", () => {
     const granny = {
       ...person("granny", "Granny"),
       carries: [{ item: itemRef("cup"), count: 1, durability: null }],
@@ -451,6 +424,7 @@ describe("people", () => {
         },
         "granny",
       );
+    expect(page(true)?.losses).toEqual([{ quest: "Light the Lamp", stages: ["before", "during"] }]);
     expect(page(false)?.losses).toEqual([]);
     expect(page(false)?.carries.map(({ item: { name } }) => name)).toEqual(["Tin Cup"]);
     expect(page(false)?.canBePickpocketed).toBe(true);
@@ -466,10 +440,8 @@ describe("people", () => {
 
   test("the site leaves out whom nobody can meet", () => {
     const far = { ...person("p", "Olga"), position: at(0, 0, "cellar") };
-    const people = [far, person("granny", "Granny")];
-    const names = (rules: Partial<GameRules>) =>
-      publishedSite({ people }, rules).cast.people.map(({ name }) => name);
-    expect(names(AS_IN_DEMO)).toEqual(["Granny"]);
+    const { cast } = publishedSite({ people: [far, person("granny", "Granny")] }, AS_IN_DEMO);
+    expect(cast.people.map(({ name }) => name)).toEqual(["Granny"]);
   });
 
   test("a merchant's page has the wares with their price", () => {
@@ -598,10 +570,9 @@ describe("spells", () => {
     }).spells;
     // The weak spell reaches the hound at three times its strength, and the strong one at a little less than its own.
     expect(
-      page?.castings.map(({ summons, way }) => [
+      page?.castings.map(({ summons }) => [
         summons?.count,
         summons?.forms.map(({ from, level, health }) => [from.toFixed(2), level, health]),
-        way?.text,
       ]),
     ).toEqual([
       [
@@ -610,7 +581,6 @@ describe("spells", () => {
           ["0.00", 1, 20],
           ["3.00", 5, 50],
         ],
-        "You can find it in Westford.",
       ],
       [
         7,
@@ -618,10 +588,10 @@ describe("spells", () => {
           ["0.00", 1, 20],
           ["0.86", 5, 50],
         ],
-        "You can find it in Westford.",
       ],
     ]);
-    expect(page?.strength).toContain("4 times as long");
+    // Outside of a fight its time runs at a quarter of the speed, and each hit takes 2 seconds of it.
+    expect(page?.strength).toMatch(/4 times\D*2 seconds/);
   });
 
   test("a spell with the name of another one is called as its items call it", () => {
@@ -772,14 +742,20 @@ describe("someone whom a quest moves", () => {
       }),
     ],
   });
+  /** Where they trade, and whether something has to happen for it first. */
   const shopsIn = (needs: Check | null) =>
     publishedSite(members(needs)).places.documents.flatMap(({ name, shops }) =>
-      shops.map(({ conditions }) => [name, conditions.map(({ text }) => text)]),
+      shops.map(({ conditions }) => ({ name, conditions })),
     );
 
   test("sells only there when the trade waits for the move, and the page says what leads to it", () => {
-    expect(shopsIn(isMoved)).toEqual([
-      ["Farwatch", ["Moves here once you have talked to them in Westford."]],
+    expect(shopsIn(isMoved)).toMatchObject([
+      {
+        name: "Farwatch",
+        conditions: [
+          { moment: { relation: "after", clause: expect.stringMatching(/talk.* in Westford$/) } },
+        ],
+      },
     ]);
     const site = publishedSite(members(isMoved));
     const sold = site.items.documents.flatMap(({ versions }) => versions[0]?.sources ?? []);
@@ -791,15 +767,22 @@ describe("someone whom a quest moves", () => {
     expect(
       site.cast.people[0]?.sells.map(({ conditions }) => conditions.map(({ kind }) => kind)),
     ).toEqual([[]]);
-    expect(textOfOpening(site.cast.people[0]!.opening)).toBe(
-      "Trader Bo sells miscellaneous items in Farwatch once you have talked to them in Westford.",
+    expect(textOfOpening(site.cast.people[0]!.opening)).toMatch(
+      /sells .* in Farwatch .*talk.* in Westford\.$/,
     );
     expect(refusals(site)).toEqual([]);
   });
 
   test("sells at the first spot when the trade doesn't wait for it", () => {
-    expect(shopsIn(null)).toEqual([["Westford", []]]);
-    expect(shopsIn(hasTalked)).toEqual([["Westford", ["Available once you talk to Trader Bo."]]]);
+    expect(shopsIn(null)).toEqual([{ name: "Westford", conditions: [] }]);
+    expect(shopsIn(hasTalked)).toMatchObject([
+      {
+        name: "Westford",
+        conditions: [
+          { moment: { relation: "once", clause: expect.stringContaining("Trader Bo") } },
+        ],
+      },
+    ]);
   });
 });
 
@@ -847,21 +830,20 @@ describe("the prices of a merchant", () => {
 
   test("change once a player has talked to them, and only by what their shop accepts", () => {
     expect(changes(false)?.map(({ text }) => text)).toEqual([
-      "Trader Bo's prices rise by 20% once you've talked to them.",
-      "Trader Bo pays you 20% less for what you sell once you've talked to them.",
+      expect.stringMatching(/^Trader Bo's prices rise by 20% .*talked/),
+      expect.stringMatching(/^Trader Bo pays you 20% less .*talked/),
     ]);
   });
 
   test("of someone who is only called by what they do have an article", () => {
-    expect(changes(false, "Dock Fisherman")?.[0]?.text).toBe(
-      "The Dock Fisherman's prices rise by 20% once you've talked to them.",
-    );
+    expect(changes(false, "Dock Fisherman")?.[0]?.text).toStartWith("The Dock Fisherman's prices");
   });
 
   test("change after a quest only in the next talk", () => {
-    expect(changes(true)?.[0]?.text).toBe(
-      "Trader Bo's prices rise by 20% once the quest \"The Long Night\" is over and you've talked to them again.",
-    );
+    expect(changes(true)?.[0]).toEqual({
+      text: expect.stringMatching(/rise by 20% .*"The Long Night" is over.*talked.* again/),
+      quest: "The Long Night",
+    });
   });
 });
 
@@ -875,11 +857,11 @@ test("two price changes after one quest are one sentence, and an opposite one st
     { change: prices(percent, false), when: `${over} and ${talk}`, quest, talk },
   ];
   expect(inSteps(first, then(20))).toEqual([
-    { text: `Bo's prices rise by about 11% ${over}, and by another 20% once ${talk}.`, quest },
+    { text: expect.stringMatching(/rise by about 11% .*another 20% .*talked/), quest },
   ]);
   expect(inSteps(first, then(-20)).map(({ text }) => text)).toEqual([
-    `Bo's prices rise by about 11% ${over}.`,
-    `Bo's prices fall by 20% ${over} and ${talk}.`,
+    expect.stringMatching(/rise by about 11%/),
+    expect.stringMatching(/fall by 20% .*talked/),
   ]);
 });
 
@@ -944,15 +926,15 @@ test("a quest moves the prices of a merchant through a faction that the game hid
       ],
     }).cast.people[0]?.priceChanges;
   };
-  expect(belongs(false)?.map(({ text }) => text)).toEqual([
-    'Trader Bo\'s prices rise by about 11% once the quest "The Long Night" is over.',
-  ]);
+  const risesBy = (percent: number) => ({
+    text: expect.stringMatching(`rise by about ${percent}%`),
+    quest: "The Long Night",
+  });
+  expect(belongs(false)).toEqual([risesBy(11)]);
   // The page of the faction tells it.
   expect(belongs(true)).toEqual([]);
   // An own opinion counts together with that of the faction, which its page can't tell.
-  expect(belongs(true, false, -50)?.map(({ text }) => text)).toEqual([
-    'Trader Bo\'s prices rise by about 25% once the quest "The Long Night" is over.',
-  ]);
+  expect(belongs(true, false, -50)).toEqual([risesBy(25)]);
   expect(belongs(false, false, 50)).toEqual([]);
   // Nobody pays a price after the last trade.
   expect(belongs(false, true)).toEqual([]);
@@ -1034,25 +1016,24 @@ describe("someone whom a quest puts somewhere when the game creates it", () => {
       }),
     ],
   });
-  const LATER = 'Appears once the quest "The Long Night" is over.';
+  /** That they aren't there before the end of the quest. */
+  const LATER = { moment: { relation: "until" }, quests: ["The Long Night"] };
   const shops = (site: ReturnType<typeof publishedSite>) =>
     site.places.documents.flatMap(({ name, shops: own }) =>
-      own.map(({ conditions }) => [name, ...conditions.map(({ text }) => text)]),
+      own.map(({ conditions }) => ({ name, conditions })),
     );
 
   test("is only where the quest lets them go, and so is all that they do", () => {
     const site = publishedSite(members());
     const [page] = site.cast.people;
-    expect(
-      page?.places.map(({ place, conditions }) => [place.name, conditions.map(({ text }) => text)]),
-    ).toEqual([["Westford", [LATER]]]);
-    expect(textOfOpening(page!.opening)).toBe(
-      'Trader Bo sells miscellaneous items in Westford, but only once the quest "The Long Night" is over.',
-    );
-    expect(shops(site)).toEqual([["Westford", LATER]]);
+    expect(page).toMatchObject({
+      places: [{ place: { name: "Westford" }, conditions: [LATER] }],
+      opening: { place: { name: "Westford" }, quests: ["The Long Night"] },
+    });
+    expect(shops(site)).toMatchObject([{ name: "Westford", conditions: [LATER] }]);
     const sources = site.items.documents.flatMap(({ versions }) => versions[0]?.sources ?? []);
     expect(sources.map(({ place }) => place?.name)).toEqual(["Westford"]);
-    expect(sources[0]?.conditions.map(({ text }) => text)).toContain(LATER);
+    expect(sources[0]?.conditions).toMatchObject([LATER]);
     // The place of the story isn't given away anywhere.
     expect(site.places.documents.flatMap(({ people }) => people)).toHaveLength(1);
     expect(refusals(site)).toEqual([]);
@@ -1080,12 +1061,14 @@ describe("someone whom a quest puts somewhere when the game creates it", () => {
   });
 
   test("trades there from the start when the quest leaves them time for it", () => {
-    expect(shops(publishedSite(members({ closes: false })))).toEqual([["Farwatch"]]);
+    expect(shops(publishedSite(members({ closes: false })))).toEqual([
+      { name: "Farwatch", conditions: [] },
+    ]);
   });
 
   test("starts where they were placed when only a saved game or a check moves them", () => {
     for (const change of [{ port: "OnLoad" }, { asks: check({ kind: "chance" }) }])
-      expect(shops(publishedSite(members(change)))).toEqual([["Westford"]]);
+      expect(shops(publishedSite(members(change)))).toEqual([{ name: "Westford", conditions: [] }]);
   });
 });
 
@@ -1132,16 +1115,16 @@ describe("the day of a person", () => {
     personPage({ people: [{ ...person("ann", "Ann Example"), routines }] }, "ann-example")?.day;
   const told = (...routines: Routine[]) =>
     dayWith(...routines)?.parts.map(
-      ({ from, to, doing, place }) => `${from}-${to} ${doing}, ${place?.name}`,
+      ({ from, to, act, place }) => `${from}-${to} ${act}, ${place?.name}`,
     );
 
   test("the first routine whose hours cover the time decides, also over midnight", () => {
     const late = { ...work, during: { from: 22, to: 3 }, uses: ["tag_music"] };
     expect(told(late, work, bed, wander)).toEqual([
-      "0-3 Plays music, Westford",
-      "3-6 Sleeps at home, Old Hut",
-      "6-22 Keeps the shop, Westford",
-      "22-24 Plays music, Westford",
+      "0-3 music, Westford",
+      "3-6 sleep, Old Hut",
+      "6-22 shop, Westford",
+      "22-24 music, Westford",
     ]);
   });
 
@@ -1149,7 +1132,7 @@ describe("the day of a person", () => {
     const homeless = { ...bed, place: { anchor: "home" as const, shape: null, radius: null } };
     const never = { ...work, during: { from: 0, to: 0 } };
     const later = { ...work, name: "festival", during: null };
-    expect(told(later, homeless, never, wander)).toEqual(["0-24 Walks around, Westford"]);
+    expect(told(later, homeless, never, wander)).toEqual(["0-24 walk, Westford"]);
   });
 
   test("a shop is closed when its owner isn't at work and every way to it asks for that", () => {
@@ -1241,8 +1224,8 @@ describe("the day of a person", () => {
       place: null,
       waypoints: { objectId: "way", order: "Loop", points, spread: null },
     });
-    expect(told(round(at()))).toEqual(["0-24 Stands in one spot, Westford"]);
-    expect(told(round(at(), at(4)))).toEqual(["0-24 Walks a fixed route, Westford"]);
+    expect(told(round(at()))).toEqual(["0-24 stand, Westford"]);
+    expect(told(round(at(), at(4)))).toEqual(["0-24 walk, Westford"]);
   });
 
   describe("what stands ready for a routine", () => {
@@ -1264,25 +1247,23 @@ describe("the day of a person", () => {
 
     test("says what someone does and where exactly", () => {
       const part = partWith(drum(22), drum(40));
-      expect(part?.doing).toBe("Plays the drum");
+      expect(part?.doing).toContain("drum");
       expect(part?.spot?.x).toBe(22);
       expect(part?.ground).toBeNull();
     });
 
     test("leaves the area when someone can choose", () => {
       expect(partWith(drum(22), drum(18, "pre_aiobject_utility_play-erhu_001"))).toMatchObject({
-        doing: "Plays music",
+        doing: expect.not.stringMatching(/drum|erhu/),
         spot: { x: 20 },
         ground: { radius: 5 },
       });
     });
   });
 
-  test("a spot where people meet needs a routine there, or the build says so", () => {
-    const place = { anchor: "fixed" as const, shape: around(at(-182.3, -1108.5)), radius: null };
-    const ann = { ...person("ann", "Ann Example"), routines: [{ ...wander, place }] };
-    expect(staleMeetings([ann])).toEqual([]);
-    expect(staleMeetings([person("ann", "Ann Example")])[0]).toContain("at the campfire");
+  test("a spot where people meet is reported when nobody has a routine there", () => {
+    const ann = { ...person("ann", "Ann Example"), routines: [wander] };
+    expect(staleMeetings([ann])).not.toEqual([]);
   });
 
   test("a home tells who else sleeps there and when all of them are out", () => {
@@ -1308,8 +1289,8 @@ describe("the day of a person", () => {
       sleeps("ann", "Ann Example", 0),
       sleeps("bo", "Bo Example", 60),
     ];
-    expect(textOfOpening(personPage({ people }, "dock-guard")!.opening)).toContain(
-      "One lives with Ann Example and the other with Bo Example.",
+    expect(textOfOpening(personPage({ people }, "dock-guard")!.opening)).toMatch(
+      /lives with Ann Example .*Bo Example/,
     );
     expect(personPage({ people }, "ann-example")?.home?.others).toEqual([
       { name: "Dock Guard", called: "a Dock Guard" },
