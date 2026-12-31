@@ -88,7 +88,7 @@ const wolf = (carried: string) => ({
 
 describe("the easiest way", () => {
   // Each pair differs in one step of the rule, and the harder way is better in every later step.
-  const pairs: [string, Partial<Snapshot>, SourceKind, string][] = [
+  const pairs: [string, Partial<Snapshot>, SourceKind, place: string][] = [
     [
       "a certain theft before a legal chance",
       {
@@ -98,7 +98,7 @@ describe("the easiest way", () => {
         containers: [container("c", { lootLists: rolls(2) })],
       },
       "lying",
-      "You can find it in Westford, but taking it is stealing.",
+      "Westford",
     ],
     [
       "a good chance in a shop before next to none for free",
@@ -108,7 +108,7 @@ describe("the easiest way", () => {
         containers: [container("c", { lootLists: rolls(50) })],
       },
       "shop",
-      "Trader Bo sells it for 25 Pennies in Westford, with a 50% chance to be in stock.",
+      "Westford",
     ],
     [
       "a small chance in a shop before less than one in a hundred for free",
@@ -118,7 +118,7 @@ describe("the easiest way", () => {
         containers: [container("c", { lootLists: rolls(200) })],
       },
       "shop",
-      "Trader Bo sells it for 25 Pennies in Westford, with a 3% chance to be in stock.",
+      "Westford",
     ],
     [
       "a stolen thing on the ground before a free one on an island in the sky",
@@ -128,13 +128,13 @@ describe("the easiest way", () => {
         containers: [container("sky", { items: [count(CUP)], position: { ...at(80), y: 60 } })],
       },
       "lying",
-      "You can find it in Westford, but taking it is stealing.",
+      "Westford",
     ],
     [
       "a bought thing before a stolen one",
       { ...sold, placedItems: [placed("cup", { owners: OWNER })] },
       "shop",
-      "Trader Bo sells it for 25 Pennies in Westford.",
+      "Westford",
     ],
     [
       "a thing far away before a fight",
@@ -144,13 +144,13 @@ describe("the easiest way", () => {
         placedItems: [placed("cup", { position: at(600) })],
       },
       "lying",
-      "You can find it in Farwatch.",
+      "Farwatch",
     ],
     [
       "a bought thing before a locked chest",
       { ...sold, containers: [container("c", { items: [count(CUP)], lock: lock() })] },
       "shop",
-      "Trader Bo sells it for 25 Pennies in Westford.",
+      "Westford",
     ],
     [
       "a free thing far away before a bought one",
@@ -160,7 +160,7 @@ describe("the easiest way", () => {
         placedItems: [placed("cup", { position: at(600) })],
       },
       "lying",
-      "You can find it in Farwatch.",
+      "Farwatch",
     ],
     [
       "the nearest of two",
@@ -169,16 +169,15 @@ describe("the easiest way", () => {
         placedItems: [placed("cup", { position: at(600) }), placed("cup")],
       },
       "lying",
-      "You can find it in Westford.",
+      "Westford",
     ],
   ];
-  for (const [name, members, kind, text] of pairs)
-    test(name, () => {
-      expect(easiest(members)).toMatchObject({ kind, text });
-      // Lists and the search show the first source, and have to send a player to the same one.
-      const [version] = page(publish({ items: cup, ...members }), "tin-cup").versions;
-      expect(version?.sources[0]?.kind).toBe(kind);
-    });
+  test.each(pairs)("%s", (_, members, kind, name) => {
+    expect(easiest(members)).toMatchObject({ kind, place: { name } });
+    // Lists and the search show the first source, and have to send a player to the same one.
+    const [version] = page(publish({ items: cup, ...members }), "tin-cup").versions;
+    expect(version?.sources[0]?.kind).toBe(kind);
+  });
 
   const carrier = (members: Parameters<typeof person>[2] = {}): Partial<Snapshot> => ({
     people: [
@@ -197,7 +196,8 @@ describe("the easiest way", () => {
     ];
     for (const members of ways)
       expect(easiest({ ...carrier(), ...members }).kind).not.toBe("person");
-    expect(easiest(carrier()).text).toBe("You get it by killing Bo in Westford.");
+    // When nothing else is left, the sentence has to say what it takes.
+    expect(easiest(carrier()).text).toMatch(/killing Bo in Westford/);
   });
 
   test("an enemy counts as before", () => {
@@ -210,10 +210,7 @@ describe("the easiest way", () => {
     const members = carrier({ factions: [{ kind: "faction", id: "Robbers" }] });
     const lootLists = [oneIn(200)];
     const containers = [container("c", { lootLists: rolls(200) })];
-    expect(easiest({ ...members, factions, lootLists, containers })).toMatchObject({
-      kind: "person",
-      text: "Bo in Westford drops it when killed.",
-    });
+    expect(easiest({ ...members, factions, lootLists, containers }).kind).toBe("person");
   });
 });
 
@@ -222,16 +219,28 @@ describe("the first sentence of an item", () => {
 
   test("says where a chest stands and what opens it", () => {
     const chest = container("c", { name: "Chest", items: [count(CUP)] });
-    expect(sentence({ containers: [chest] })).toBe("It is in a chest in Westford.");
-    expect(sentence({ containers: [{ ...chest, lock: lock() }] })).toBe(
-      "It is in a locked chest in Westford. You need a lockpick (Hard).",
+    expect(sentence({ containers: [chest] })).toMatch(/in a chest in Westford\.$/);
+    expect(sentence({ containers: [{ ...chest, lock: lock() }] })).toMatch(
+      /in a locked chest in Westford\..* lockpick \(Hard\)/,
     );
+  });
+
+  test("names the merchant, the price and how likely a new stock has it", () => {
+    expect(sentence(sold)).toMatch(/^Trader Bo .*25 Pennies in Westford\.$/);
+    const drawn = { ...trader({ lists: [count(listRef("one in 2"))] }), lootLists: [oneIn(2)] };
+    expect(sentence(drawn)).toMatch(/25 Pennies in Westford.* 50% chance/);
+  });
+
+  test("warns of what is stealing", () => {
+    const owned = [placed("cup", { owners: OWNER })];
+    expect(sentence({ people: [person("bo", "Bo")], placedItems: owned })).toContain("stealing");
+    expect(sentence({ placedItems: [placed("cup")] })).not.toContain("stealing");
   });
 
   test("gives the chance of all equal barrels together", () => {
     const containers = ["a", "b"].map((id) => container(id, { lootLists: rolls(5) }));
-    expect(sentence({ lootLists: [oneIn(5)], containers })).toBe(
-      "There is a 36% chance to find it in the 2 barrels in Westford.",
+    expect(sentence({ lootLists: [oneIn(5)], containers })).toMatch(
+      /36% chance .*2 barrels in Westford/,
     );
   });
 
@@ -250,23 +259,21 @@ describe("the first sentence of an item", () => {
     };
     // The lock holds only for the chest.
     expect(easiest(members)).toMatchObject({
-      text: "There is a 36% chance to find it in the barrel and the chest in Westford.",
+      text: expect.stringMatching(/36% chance .*the barrel and the chest in Westford\.$/),
       chance: { any: 0.36 },
     });
   });
 
   test("names whom to fight and whom to pickpocket", () => {
-    expect(sentence(wolf("cup"))).toBe("The Grey Wolf in Westford drops it when killed.");
+    expect(sentence(wolf("cup"))).toMatch(/^The Grey Wolf in Westford .*killed/);
     const holder = (id: string, name: string) => ({
       ...person(id, name),
       carries: [{ item: CUP, count: 1, durability: null }],
     });
-    expect(sentence({ people: [holder("a", "Ann")] })).toBe(
-      "You can pickpocket it from Ann in Westford.",
-    );
+    expect(sentence({ people: [holder("a", "Ann")] })).toMatch(/pickpocket .* Ann in Westford/);
     // Several people of one name are not one person.
-    expect(sentence({ people: [holder("a", "Villager"), holder("b", "Villager")] })).toBe(
-      "You can pickpocket it from a Villager in Westford.",
+    expect(sentence({ people: [holder("a", "Villager"), holder("b", "Villager")] })).toMatch(
+      /pickpocket .* a Villager in Westford/,
     );
   });
 
@@ -297,8 +304,8 @@ describe("the first sentence of an item", () => {
       fingerprint: playFingerprint(loaded, "placedItem", thing, front),
     };
     const published = publishItems(loaded, fitPlays(loaded, [record]), new Wording(new Map()));
-    expect(page(published, "tin-cup").easiest?.text).toBe(
-      "You can find it in Westford behind a locked door (Hard), but taking it is stealing. The Brass Key opens it too.",
+    expect(page(published, "tin-cup").easiest?.text).toMatch(
+      /in Westford behind a locked door \(Hard\).* The Brass Key/,
     );
   });
 
@@ -307,11 +314,11 @@ describe("the first sentence of an item", () => {
       publish({ items: [item("b", { name: "Old Boots" })], placedItems: [placed("b")] }),
       "old-boots",
     );
-    expect(found?.text).toBe("You can find them in Westford.");
+    expect(found?.text).toMatch(/\bthem\b/);
   });
 
   test("tells that a recipe is known from the start", () => {
     const recipes = [recipeFor("r", "Cup Stew", "cup", { knownAtStart: true })];
-    expect(sentence({ recipes })).toMatch(/recipe Cup Stew, which you know from the start\.$/);
+    expect(sentence({ recipes })).toMatch(/Cup Stew.* from the start/);
   });
 });

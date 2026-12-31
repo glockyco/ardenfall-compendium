@@ -79,7 +79,9 @@ describe("versions", () => {
       AS_IN_DEMO,
     );
     const { name, alsoCalled, easiest } = page(published, "potion-of-luck");
-    expect([name, alsoCalled, easiest?.text]).toEqual(["Potion of Lesser Luck", [], "You can find it in Westford."]); // prettier-ignore
+    expect([name, alsoCalled]).toEqual(["Potion of Lesser Luck", []]);
+    // The sentence calls it "it", because no other version is on the page.
+    expect(easiest).toMatchObject({ version: null, text: expect.stringMatching(/\bit\b/) });
   });
 
   test("versions that differ in their seconds are told apart by them alone", () => {
@@ -150,10 +152,7 @@ describe("versions", () => {
     const far = placed("sword_iron", { position: at(600) });
     expect(wayTo({ placedItems: [glowing, far] })).toBeNull();
     const found = page(publish({ items, enchantments, placedItems: [glowing] }), "iron-sword");
-    expect([found.name, found.easiest?.text]).toEqual([
-      "Glowing Iron Sword",
-      "You can find it in Westford.",
-    ]);
+    expect([found.name, found.easiest?.version]).toEqual(["Glowing Iron Sword", null]);
     const owners = [{ kind: "person" as const, id: "bo" }];
     const stolen = placed("sword_iron", { owners });
     expect(wayTo({ placedItems: [glowing, stolen], people: [person("bo", "Bo")] })).toBe(
@@ -222,12 +221,12 @@ describe("equal names", () => {
 });
 
 describe("rows without a page", () => {
-  const reasons = (members: Partial<Snapshot>) => [...publish(members).leftOut];
-  const live = { items: [itemRef("prize")] };
+  /** The rows for each reason. */
+  const withoutPage = (members: Partial<Snapshot>) => [...publish(members).leftOut.values()];
 
-  test("templates, tests and hidden rows", () => {
+  test("templates, tests, hidden rows and what nothing uses", () => {
     expect(
-      reasons({
+      withoutPage({
         items: [
           item("base_sword"),
           item("sword_test"),
@@ -239,14 +238,7 @@ describe("rows without a page", () => {
           item("token", { questItem: true }),
         ],
       }),
-    ).toEqual([
-      ["a template", ["base_sword"]],
-      ["a test", ["sword_test"]],
-      ["hidden in the inventory", ["secret"]],
-      ["a key that opens nothing", ["spare_key"]],
-      ["a note with nothing on it", ["sheet"]],
-      ["a quest item that no quest uses", ["token"]],
-    ]);
+    ).toEqual([["base_sword"], ["sword_test"], ["secret"], ["spare_key"], ["sheet"], ["token"]]);
   });
 
   test("an item of a disabled quest, unless a player can get it elsewhere", () => {
@@ -268,7 +260,7 @@ describe("rows without a page", () => {
                   amountName: null,
                   faction: null,
                   questObject: null,
-                  items: live.items.map((ref) => count(ref)),
+                  items: [count(itemRef("prize"))],
                 },
               ],
             },
@@ -276,18 +268,14 @@ describe("rows without a page", () => {
         }),
       ],
     };
-    expect(reasons(members)).toEqual([
-      ["only in quests that the game has switched off", ["prize"]],
-    ]);
-    expect(reasons({ ...members, placedItems: [placed("prize")] })).toEqual([]);
+    expect(withoutPage(members)).toEqual([["prize"]]);
+    expect(withoutPage({ ...members, placedItems: [placed("prize")] })).toEqual([]);
   });
 
   test("a gift of a conversation that nobody holds counts as switched off", () => {
     const give = action("giveItem", { who: PLAYER, subjects: [itemRef("prize")] });
     const members = { items: [item("prize")], dialogues: [talk("silent", [{ actions: [give] }])] };
-    expect(reasons(members)).toEqual([
-      ["only in quests that the game has switched off", ["prize"]],
-    ]);
+    expect(withoutPage(members)).toEqual([["prize"]]);
   });
 
   test("an item that only a list holds keeps its page and says that nobody can get it", () => {

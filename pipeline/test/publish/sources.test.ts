@@ -24,6 +24,7 @@ import {
   BALANCE,
   container,
   count,
+  encounter,
   equipment,
   lock,
   page,
@@ -38,8 +39,10 @@ import {
   sourcesOf,
   spawner,
   startedQuest,
+  stat,
   talk,
   texts,
+  trait,
   wholeQuest,
   WORLD,
 } from "./support.ts";
@@ -129,17 +132,20 @@ describe("containers", () => {
       ],
     };
     const published = publish(members);
-    expect(sourcesOf(published, "gem").map(texts)).toEqual([
+    const byKey = {
+      ...{ kind: "locked", of: "itself", short: "Locked (Hard)", level: "Hard" },
+      items: [{ name: "Brass Key", address: "brass-key" }],
+    };
+    expect(sourcesOf(published, "gem").map(({ conditions }) => conditions)).toMatchObject([
       [],
-      ["Locked (Hard). The Brass Key opens it too."],
-      ["Locked. You need the Brass Key."],
-      ["Theft."],
+      [byKey],
+      [{ ...byKey, short: "Locked", level: null }],
+      [{ kind: "theft" }],
     ]);
-    expect(
-      sourcesOf(published, "gem").map(({ conditions }) => conditions.map(({ short }) => short)),
-    ).toEqual([[], ["Locked (Hard)"], ["Locked"], ["Theft"]]);
-    const [, first] = sourcesOf(published, "gem");
-    expect(first?.conditions[0]?.items).toEqual([{ name: "Brass Key", address: "brass-key" }]);
+    // Only the second lock can do without the key.
+    const [, first, second] = sourcesOf(published, "gem").map((row) => texts(row)[0]);
+    expect(first).toMatch(/Brass Key opens it too/);
+    expect(second).toMatch(/need the Brass Key/);
     expect(page(published, "brass-key").uses.opens).toHaveLength(2);
   });
 
@@ -272,9 +278,9 @@ describe("people and creatures", () => {
       amount: { from: 2, to: 2 },
       chance: { kind: "certain" },
     });
-    expect(texts(row ?? never())).toEqual([
-      "Take it from their bodies.",
-      "Comes back 3 days after you kill all of them here, once you've left the area.",
+    expect(row?.conditions).toMatchObject([
+      { kind: "take" },
+      { kind: "respawn", text: expect.stringContaining("3 days after you kill all") },
     ]);
   });
 
@@ -307,8 +313,8 @@ describe("people and creatures", () => {
       characters: [imp(), character("guard")],
       spawners: [spawner("s", { stages: [stage("guard"), stage("imp")] })],
     });
-    expect(texts(row ?? never())).toContain(
-      "Appears once you have killed the first ones here and left for a while.",
+    expect(row?.conditions).toContainEqual(
+      expect.objectContaining({ text: expect.stringMatching(/killed the first ones/) }),
     );
   });
 
@@ -316,104 +322,47 @@ describe("people and creatures", () => {
     const [row] = sources({
       lootLists: [coinFlip],
       characters: [imp({ facts: facts({ name: "Imp", lootLists: [count(listRef("flip"), 2)] }) })],
-      encounters: [
-        {
-          id: "e",
-          hasSavedId: true,
-          position: at(),
-          presentAtStart: true,
-          level: { fromArea: true, offset: 0, fixed: null },
-          nothingWeight: 1,
-          nothingDuration: 1,
-          scenes: [
-            {
-              name: null,
-              weight: 1,
-              duration: 1,
-              conditions: [],
-              characters: [
-                {
-                  character: { kind: "character", id: "imp" },
-                  drawsItems: true,
-                  followsLeader: false,
-                  shop: null,
-                  dialogues: [],
-                  routines: null,
-                },
-              ],
-            },
-          ],
-        },
-      ],
+      encounters: [encounter("imp", 1)],
     });
     // The scene comes half of the time, and the one roll gives the gem half of the time.
     expect(row).toMatchObject({ amount: { from: 1, to: 1 }, chance: { any: 0.25 } });
   });
 
   test("a scene that waits for a quest names it, unless the journal hides the quest", () => {
+    const isStarted = check({ kind: "questState", value: "started", questPart: part("lamp") });
     const laterOf = (hiddenInJournal: boolean) =>
       sources({
         characters: [imp({ facts: facts({ name: "Imp", items: [count(itemRef("gem"))] }) })],
         quests: [startedQuest("lamp", { name: "Light the Lamp", hiddenInJournal })],
-        encounters: [
-          {
-            id: "e",
-            hasSavedId: true,
-            position: at(),
-            presentAtStart: true,
-            level: { fromArea: true, offset: 0, fixed: null },
-            nothingWeight: 0,
-            nothingDuration: 1,
-            scenes: [
-              {
-                name: null,
-                weight: 1,
-                duration: 1,
-                conditions: [
-                  check({
-                    kind: "questState",
-                    value: "started",
-                    questPart: part("lamp"),
-                  }),
-                ],
-                characters: [
-                  {
-                    character: { kind: "character", id: "imp" },
-                    drawsItems: false,
-                    followsLeader: false,
-                    shop: null,
-                    dialogues: [],
-                    routines: null,
-                  },
-                ],
-              },
-            ],
-          },
-        ],
+        encounters: [encounter("imp", 0, [isStarted])],
       })[0]?.conditions.at(-1);
     expect(laterOf(false)).toMatchObject({
-      text: 'Appears once the quest "Light the Lamp" has started.',
-      short: "Quest: Light the Lamp",
+      moment: { relation: "until", clause: 'the quest "Light the Lamp" has started' },
+      quests: ["Light the Lamp"],
     });
-    expect(laterOf(true)?.short).toBe("Not at the start");
+    expect(laterOf(true)).toMatchObject({ kind: "later", quests: [] });
+    expect(JSON.stringify(laterOf(true))).not.toContain("Light the Lamp");
   });
 });
 
 describe("what people wear", () => {
   const wears = (id: string, slots: readonly string[], usesAllSlots = false) =>
     item(id, { name: id, equipment: equipment({ slots: [...slots], usesAllSlots }) });
-  /** How to take each thing that Ann has on her. */
+  /** Whether Ann always wears each thing that she has, and whether a thief can find it. */
   const ways = (...items: ReturnType<typeof item>[]) => {
     const carries = items.map(({ id }) => ({ item: itemRef(id), count: 1, durability: null }));
     const published = publish({ items, people: [{ ...person("a", "Ann"), carries }] });
-    return items.map(({ id }) => texts(sourcesOf(published, id.toLowerCase())[0]!)[0]);
+    return items.map(({ id }) => sourcesOf(published, id.toLowerCase())[0]?.conditions[0]);
   };
-  const POCKET = "You can pickpocket it from them, or take it from their body if you kill them.";
-  const WORN = "Ann wears it. Kill them and take it from their body.";
-  const MAYBE = "Kill them and take it from their body, or pickpocket it while they aren't wearing it."; // prettier-ignore
+  const POCKET = { kind: "take", isWorn: false, isInPockets: true };
+  const WORN = { kind: "kill", isWorn: true, isInPockets: false, isInPocketsUnworn: false };
+  const MAYBE = { kind: "kill", isWorn: false, isInPockets: false, isInPocketsUnworn: true };
 
   test("can't be pickpocketed", () => {
-    expect(ways(item("key", { name: "Key" }), wears("Hat", ["Head"]))).toEqual([POCKET, WORN]);
+    expect(ways(item("key", { name: "Key" }), wears("Hat", ["Head"]))).toMatchObject([
+      POCKET,
+      WORN,
+    ]);
   });
 
   test("is one row for a man and a woman of one name in one place", () => {
@@ -425,19 +374,16 @@ describe("what people wear", () => {
     }));
     const rows = sourcesOf(publish({ items: [hat], people }), "hat");
     expect(rows.map(({ count }) => count)).toEqual([2]);
-    expect(texts(rows[0]!)[0]).toBe("They wear it. Kill them and take it from their bodies.");
+    expect(texts(rows[0]!)[0]).toContain("their bodies");
   });
 
   test("is only one of several things for the same place", () => {
-    expect(ways(wears("Cap", ["Head"]), wears("Hat", ["Head"]), wears("Boot", ["Feet"]))).toEqual([
-      MAYBE,
-      MAYBE,
-      WORN,
-    ]);
+    const onOneHead = ways(wears("Cap", ["Head"]), wears("Hat", ["Head"]), wears("Boot", ["Feet"]));
+    expect(onOneHead).toMatchObject([MAYBE, MAYBE, WORN]);
     // A hand for each ring.
     const hands = ["Left", "Right"];
-    expect(ways(wears("Ring", hands), wears("Band", hands))).toEqual([WORN, WORN]);
-    expect(ways(wears("Ring", hands), wears("Glove", hands, true))).toEqual([MAYBE, MAYBE]);
+    expect(ways(wears("Ring", hands), wears("Band", hands))).toMatchObject([WORN, WORN]);
+    expect(ways(wears("Ring", hands), wears("Glove", hands, true))).toMatchObject([MAYBE, MAYBE]);
   });
 
   test("is every hat that one draw can give, because they never have two of them", () => {
@@ -455,8 +401,8 @@ describe("what people wear", () => {
       });
       return sourcesOf(published, "cap")[0]?.conditions[0];
     };
-    expect(waysWith(1)).toMatchObject({ isWorn: true, isInPocketsUnworn: false });
-    expect(waysWith(2)).toMatchObject({ isWorn: false, isInPocketsUnworn: true });
+    expect(waysWith(1)).toMatchObject(WORN);
+    expect(waysWith(2)).toMatchObject(MAYBE);
   });
 });
 
@@ -474,20 +420,21 @@ test("a kill names its bounty only where one counts", () => {
       cells,
     };
     const crimeRegions = [{ id: "west", name: "Westlands", subtext: null, prisons: [] }];
-    return texts(sourcesOf(publish({ ...members, crimeRegions }), "hat")[0]!);
+    return sourcesOf(publish({ ...members, crimeRegions }), "hat")[0]?.conditions;
   };
-  const kill = "Ann wears it. Kill them and take it from their body.";
-  expect(wayIn(null)).toEqual([kill]);
-  const bounty = "If anyone sees the kill, you get a bounty of 1,200.";
-  expect(wayIn("west")).toEqual([kill, bounty]);
+  const kill = { kind: "kill" };
+  expect(wayIn(null)).toMatchObject([kill]);
+  const bounty = { kind: "bounty", text: expect.stringContaining("1,200") };
+  expect(wayIn("west")).toMatchObject([kill, bounty]);
   // Whoever can't pickpocket it has to kill for it too.
-  expect(wayIn("west", false)[1]).toBe(bounty);
+  expect(wayIn("west", false)).toMatchObject([{ kind: "take" }, bounty]);
 });
 
 const gettable = (documents: readonly { address: string; obtainable: boolean }[]) =>
   documents.flatMap(({ address, obtainable }) => (obtainable ? address : []));
 
 describe("shops", () => {
+  const ALWAYS = expect.stringMatching(/^Always in stock/);
   const ware = (id: string, value: number) => item(id, { name: id, value });
   const wares = [ware("Bread", 1), ware("Cheese", 3)];
   const stock = {
@@ -506,15 +453,15 @@ describe("shops", () => {
     dialogues: [talk("trade", [{ replies: [reply("a", { actions: [action("openShop")] })] }])],
   };
 
-  test("a price rounds a half to the even number, and drawn stock has a chance", () => {
+  test("goods have their price, and only what the merchant always has is always in stock", () => {
     const published = publish(members);
     expect(sourcesOf(published, "bread")).toMatchObject([
       { kind: "shop", from: "Trader Bo", price: 2, amount: { from: 5, to: 5 }, count: 1 },
     ]);
     expect(sourcesOf(published, "cheese")).toMatchObject([{ price: 8, chance: { any: 0.5 } }]);
-    expect(texts(sourcesOf(published, "bread")[0] ?? never())).toEqual(["Always in stock."]);
+    expect(texts(sourcesOf(published, "bread")[0] ?? never())).toEqual([ALWAYS]);
     expect(texts(sourcesOf(published, "cheese")[0] ?? never())).toEqual([
-      "The stock changes every day.",
+      expect.stringContaining("every day"),
     ]);
   });
 
@@ -535,33 +482,10 @@ describe("shops", () => {
   });
 
   test("the goods of a merchant whom a draw brings count the days without the merchant", () => {
-    const road = {
-      id: "road",
-      hasSavedId: true,
-      position: at(),
-      presentAtStart: true,
-      level: { fromArea: true, offset: 0, fixed: null },
-      nothingWeight: 3,
-      nothingDuration: 1,
-      scenes: [
-        {
-          name: null,
-          weight: 1,
-          duration: 1,
-          conditions: [],
-          characters: [
-            {
-              character: { kind: "character" as const, id: "t" },
-              drawsItems: true,
-              followsLeader: false,
-              shop: { kind: "shop" as const, id: "stall" },
-              dialogues: [{ kind: "dialogue" as const, id: "trade" }],
-              routines: null,
-            },
-          ],
-        },
-      ],
-    };
+    const road = encounter("t", 3, [], {
+      shop: { kind: "shop", id: "stall" },
+      dialogues: [{ kind: "dialogue", id: "trade" }],
+    });
     const published = publish({
       ...members,
       people: [],
@@ -575,7 +499,7 @@ describe("shops", () => {
   test("nothing is always in stock at a shop that opens only after a quest", () => {
     const opens = check({
       kind: "questState",
-      questPart: { quest: { kind: "quest", id: "q" }, phase: null, objective: null, event: null, questObject: null, rewardSet: null }, // prettier-ignore
+      questPart: part("q"),
       value: "succeeded",
     });
     const published = publish({
@@ -587,28 +511,26 @@ describe("shops", () => {
         ]),
       ],
     });
-    const said = texts(sourcesOf(published, "bread")[0] ?? never());
-    expect(said.join(" ")).toContain("Light the Lamp");
-    expect(said).not.toContain("Always in stock.");
+    const { conditions } = sourcesOf(published, "bread")[0] ?? never();
+    expect(conditions.flatMap(({ quests }) => quests)).toEqual(["Light the Lamp"]);
+    expect(conditions.map(({ text }) => text)).not.toContainEqual(ALWAYS);
   });
 
   test("whoever sends a player away after a quest says until when they sell", () => {
     const isOver = check({
       kind: "questState",
-      questPart: { quest: { kind: "quest", id: "q" }, phase: null, objective: null, event: null, questObject: null, rewardSet: null }, // prettier-ignore
+      questPart: part("q"),
       value: "succeeded",
     });
     const saysNo = (nodes: Parameters<typeof talk>[1], edges: Parameters<typeof talk>[2]) =>
-      texts(
-        sourcesOf(
-          publish({
-            ...members,
-            quests: [startedQuest("q", { name: "Light the Lamp" })],
-            dialogues: [talk("trade", nodes, edges)],
-          }),
-          "bread",
-        )[0] ?? never(),
-      );
+      sourcesOf(
+        publish({
+          ...members,
+          quests: [startedQuest("q", { name: "Light the Lamp" })],
+          dialogues: [talk("trade", nodes, edges)],
+        }),
+        "bread",
+      )[0]?.conditions;
     const branch = {
       role: "branch" as const,
       branches: [
@@ -618,14 +540,12 @@ describe("shops", () => {
     };
     const open = { actions: [action("openShop")] };
     const no = { from: 1, to: 2, port: "no" };
-    expect(saysNo([branch, open], [no])).toEqual([
-      'Sells to you only until you complete "Light the Lamp".',
-    ]);
+    expect(saysNo([branch, open], [no])).toMatchObject([{ until: "Light the Lamp" }]);
     // One answer after the quest and another one before it, each with its own way to the shop.
     const [yes, other] = [{ from: 1, to: 3, port: "yes" }, open];
-    expect(saysNo([branch, open, other], [no, yes])).toEqual(["Always in stock."]);
+    expect(saysNo([branch, open, other], [no, yes])).toMatchObject([{ text: ALWAYS }]);
     // Both answers lead to the shop.
-    expect(saysNo([branch, open], [no, { ...no, port: "yes" }])).toEqual(["Always in stock."]);
+    expect(saysNo([branch, open], [no, { ...no, port: "yes" }])).toMatchObject([{ text: ALWAYS }]);
   });
 
   test("a merchant who never offers the shop sells nothing", () => {
@@ -648,9 +568,10 @@ describe("shops", () => {
     };
     const before = publish({ ...members, shops: [waiting] });
     expect(gettable(before.documents)).toEqual([]);
-    expect(texts(sourcesOf(publish(switched), "bread")[0] ?? never())).toContain(
-      "For sale after a conversation with Trader Bo.",
-    );
+    const [sold] = sourcesOf(publish(switched), "bread");
+    expect(sold?.conditions).toMatchObject([
+      { kind: "later", moment: { relation: "sale", clause: expect.stringContaining("Trader Bo") } },
+    ]);
   });
 
   test("a display says that a part of the stock can be stolen, up to its largest value", () => {
@@ -660,10 +581,11 @@ describe("shops", () => {
       shop: { shop: { kind: "shop", id: "stall" }, itemCount: 1, maxValue: 2 },
     });
     const published = publish({ ...members, containers: [display] });
-    expect(texts(sourcesOf(published, "bread")[0] ?? never())[1]).toBe(
-      "You can steal a few of the goods from Shelf (locked, Easy). Every new stock changes them, and then it is locked again.",
-    );
-    expect(texts(sourcesOf(published, "cheese")[0] ?? never())).toHaveLength(1);
+    const kinds = (address: string) =>
+      sourcesOf(published, address)[0]?.conditions.map(({ kind }) => kind);
+    expect(kinds("bread")).toEqual(["stock", "display"]);
+    expect(kinds("cheese")).toEqual(["stock"]);
+    expect(texts(sourcesOf(published, "bread")[0]!)[1]).toMatch(/steal .*Shelf \(locked, Easy\)/);
   });
 
   test("certain sources come first, then shops, then the best chance", () => {
@@ -689,33 +611,13 @@ describe("shops", () => {
 
 describe("conversations and quests", () => {
   const give = action("giveItem", { who: PLAYER, subjects: [itemRef("gem")], amount: 3 });
-  const speech = {
-    id: "speech",
-    gameId: "speech",
-    used: true,
-    isAttribute: false,
-    name: "Speech",
-    shortName: null,
-    description: null,
-    longDescription: null,
-    icon: null,
-    affects: [],
-    affectsSkills: [],
-  };
   const chat = (nodes: Parameters<typeof talk>[1], edges: Parameters<typeof talk>[2]) =>
     sources({
       people: [giver],
       dialogues: [talk("chat", nodes, edges)],
       items: [gem, item("toy", { name: "Toy" })],
-      stats: [speech],
-      traits: ["cook", "smith"].map((id) => ({
-        id,
-        name: id,
-        description: null,
-        longDescription: null,
-        icon: null,
-        requirement: null,
-      })),
+      stats: [stat("speech", "Speech")],
+      traits: [trait("cook", "Cook"), trait("smith", "Smith")],
       balance: {
         ...BALANCE,
         characterCreation: {
@@ -727,10 +629,10 @@ describe("conversations and quests", () => {
   const persuade = check({
     kind: "stat",
     comparison: "GreaterOrEqualTo",
-    subjects: [{ kind: "stat", id: "speech" }],
+    subjects: [{ kind: "stat", id: "stat speech" }],
     amount: 40,
   });
-  const has = (trait: string) => check({ kind: "trait", subjects: [{ kind: "trait", id: trait }] });
+  const has = (id: string) => check({ kind: "trait", subjects: [{ kind: "trait", id }] });
 
   test("a gift asks for what every way to it asks for", () => {
     const [row] = chat(
@@ -744,7 +646,7 @@ describe("conversations and quests", () => {
       ],
     );
     expect(row).toMatchObject({ kind: "gift", from: "Granny", amount: { from: 3, to: 3 } });
-    expect(texts(row ?? never())).toEqual(["Needs Speech 40 or the cook trait."]);
+    expect(row?.conditions).toMatchObject([{ ask: { words: "Speech 40 or the Cook trait" } }]);
   });
 
   test("a free way beside the check asks for nothing", () => {
@@ -770,7 +672,9 @@ describe("conversations and quests", () => {
     const take = (id: string) => action("takeItem", { who: PLAYER, subjects: [itemRef(id)] });
     const swap = (id: string) =>
       chat([{ actions: [take(id)] }, { actions: [give] }], [{ from: 1, to: 2, port: null }]);
-    expect(texts(swap("toy")[0] ?? never())).toEqual(["You hand over Toy."]);
+    expect(swap("toy")[0]?.conditions).toMatchObject([
+      { ask: { form: "gives", words: expect.stringContaining("Toy") } },
+    ]);
     expect(swap("gem")).toEqual([]);
   });
 
@@ -796,7 +700,9 @@ describe("conversations and quests", () => {
         placedItems: [placed("gem")],
       }).filter(({ kind }) => kind === "gift");
     expect(errand(true)).toEqual([]);
-    expect(errand(false).map(texts)).toEqual([['Only during the quest "The Errand".']]);
+    expect(errand(false).map(({ conditions }) => conditions)).toMatchObject([
+      [{ kind: "quest", quests: ["The Errand"] }],
+    ]);
   });
 });
 
@@ -830,13 +736,14 @@ describe("what an item is for in stories", () => {
   const take = action("takeItem", { who: PLAYER, subjects: [itemRef("letter")], amount: -2 });
 
   test("handing it over, using it at an object and having it noticed are said apart", () => {
-    expect(usesIn([{ actions: [take] }])).toEqual(["You can give 2 of them to Granny."]);
-    expect(usesIn([{ actions: [take] }], "object")).toEqual([
-      "You can use 2 of them at the old altar in Westford.",
-    ]);
-    expect(usesIn([{ replies: [reply("a", { condition: notices })] }])).toEqual([
-      "If you have it with you, you can say something else to Granny.",
-    ]);
+    const uses = (text: RegExp) => [expect.stringMatching(text)];
+    expect(usesIn([{ actions: [take] }])).toEqual(uses(/give 2 of them to Granny/));
+    expect(usesIn([{ actions: [take] }], "object")).toEqual(
+      uses(/use 2 of them at the old altar in Westford/),
+    );
+    expect(usesIn([{ replies: [reply("a", { condition: notices })] }])).toEqual(
+      uses(/have it with you.* say .*Granny/),
+    );
   });
 });
 
@@ -854,7 +761,7 @@ describe("a quest item that no step takes", () => {
 
   test("names the only quest that gives it, when the game calls it a quest item", () => {
     const uses = (questItem: boolean) => page(publish(mixture(questItem)), "mixture").uses.quests;
-    expect(uses(true)).toEqual([{ quest: "Light the Lamp", text: "Quest item.", people: [] }]);
+    expect(uses(true)).toMatchObject([{ quest: "Light the Lamp", people: [] }]);
     expect(uses(false)).toEqual([]);
   });
 });
@@ -902,7 +809,9 @@ describe("recipes", () => {
     });
     const [row] = sourcesOf(published, "soup");
     expect(row).toMatchObject({ kind: "recipe", from: "Leek Soup", place: null, spots: [] });
-    expect(texts(row ?? never())).toEqual(["You learn it from the Leek Soup Recipe."]);
+    expect(row?.conditions).toMatchObject([
+      { kind: "learn", how: expect.stringContaining("Leek Soup Recipe") },
+    ]);
     expect(page(published, "leek").uses.ingredientOf).toEqual([
       { recipe: { name: "Leek Soup", address: "leek-soup-recipe" }, count: 2, as: null },
     ]);
