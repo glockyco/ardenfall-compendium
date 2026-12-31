@@ -11,7 +11,7 @@ Metalsmith Sagyo wants to blow up the Beacon of Akaga and needs your help. <!-- 
 ## Endings
 
 - **Khosh lives**
-  - Khosh: moves to Akaga for good, and later he blames you for the loss of the Beacon <!-- talk 8955 #47: Then I'll go --> <!-- page: Khosh qul Zesh stays in Akaga from then on. --> <!-- talk 8955 #68: that Beacon was everything to me... -->
+  - Khosh: moves to Akaga for good and no longer speaks to you <!-- talk 8955 #47: Then I'll go --> <!-- page: Khosh qul Zesh stays in Akaga from then on. --> <!-- G: warned him, and after 48 hours in Akaga he only said "Do not speak to me.", because the warning costs 200 of his opinion -->
 - **Khosh dies**
   - Khosh: dies in the explosion <!-- rule #56: kill Khosh qul Zesh -->
 
