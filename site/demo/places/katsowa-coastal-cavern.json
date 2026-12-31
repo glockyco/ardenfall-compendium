@@ -931,6 +931,124 @@
     },
     {
       "item": {
+        "name": "Hollowhorn Fungus",
+        "address": "hollowhorn-fungus"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2602.8,
+          "y": 34.8,
+          "z": -728.6
+        },
+        {
+          "map": "interior",
+          "x": 2622.8,
+          "y": 34.6,
+          "z": -755.3
+        },
+        {
+          "map": "interior",
+          "x": 2622.3,
+          "y": 34.6,
+          "z": -754.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Isani Mushroom",
+        "address": "isani-mushroom"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 35,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2603.9,
+          "y": 33.4,
+          "z": -726.6
+        },
+        {
+          "map": "interior",
+          "x": 2604.9,
+          "y": 33.4,
+          "z": -729.1
+        },
+        {
+          "map": "interior",
+          "x": 2622.1,
+          "y": 34.4,
+          "z": -753.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
         "name": "Low Quality Wazumo Egg Sac",
         "address": "wazumo-egg-sac"
       },
@@ -1970,6 +2088,5 @@
       ]
     }
   ],
-  "nothing": null,
-  "unconfirmed": null
+  "nothing": null
 }

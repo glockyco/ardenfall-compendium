@@ -76,8 +76,7 @@
       "instead": [],
       "anyOf": [],
       "note": null,
-      "hints": [],
-      "unconfirmed": null
+      "hints": []
     },
     {
       "title": "Return to Chasa",
@@ -116,8 +115,7 @@
       "instead": [],
       "anyOf": [],
       "note": null,
-      "hints": [],
-      "unconfirmed": null
+      "hints": []
     },
     {
       "title": "Push the boat to the sea",
@@ -153,8 +151,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
-                "pages": [],
-                "unconfirmed": null
+                "pages": []
               },
               {
                 "kind": "say",
@@ -163,8 +160,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
-                "pages": [],
-                "unconfirmed": null
+                "pages": []
               },
               {
                 "kind": "say",
@@ -173,8 +169,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
-                "pages": [],
-                "unconfirmed": null
+                "pages": []
               }
             ],
             "ends": false,
@@ -197,8 +192,7 @@
                 "then": [],
                 "place": null,
                 "conditions": [],
-                "pages": [],
-                "unconfirmed": null
+                "pages": []
               }
             ],
             "ends": false,
@@ -256,8 +250,7 @@
       "instead": [],
       "anyOf": [],
       "note": null,
-      "hints": [],
-      "unconfirmed": null
+      "hints": []
     }
   ],
   "shortcuts": [],
@@ -309,7 +302,6 @@
   "ending": [
     "I gave an offering to the sea-spirits and asked for their blessing."
   ],
-  "unconfirmed": null,
   "guide": {
     "banner": null,
     "roles": [

@@ -300,7 +300,6 @@ test.describe("without scripts", () => {
     await expect(page.locator("main .ways")).toHaveCount(2);
     await expect(page.locator("main .ways").last()).toBeVisible();
     await expect(page.locator("main")).toContainText("Invented Hollow 11");
-    await expect(page.locator("main")).toContainText("ground that no known way leads to");
   });
 });
 

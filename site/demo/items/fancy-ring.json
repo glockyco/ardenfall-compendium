@@ -159,9 +159,7 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     },
     {
       "name": "Fancy Ring of Light Touch",
@@ -748,9 +746,7 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     },
     {
       "name": "Fancy Ring of the Wind’s Favor",
@@ -1337,9 +1333,7 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     }
   ],
   "uses": {
@@ -1347,5 +1341,7 @@
     "opens": [],
     "quests": []
   },
-  "unconfirmed": null
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
 }

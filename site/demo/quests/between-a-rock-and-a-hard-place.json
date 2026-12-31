@@ -48,8 +48,7 @@
       "instead": [],
       "anyOf": [],
       "note": null,
-      "hints": [],
-      "unconfirmed": null
+      "hints": []
     },
     {
       "title": "Find a way to remove the creature from the pass",
@@ -86,8 +85,7 @@
       "instead": [],
       "anyOf": [],
       "note": null,
-      "hints": [],
-      "unconfirmed": null
+      "hints": []
     },
     {
       "title": "Find an active ingredient",
@@ -156,8 +154,7 @@
           "instead": [],
           "anyOf": [],
           "note": null,
-          "hints": [],
-          "unconfirmed": null
+          "hints": []
         },
         {
           "title": "Find the 'Blossom of Serenity'",
@@ -193,8 +190,7 @@
           "instead": [],
           "anyOf": [],
           "note": null,
-          "hints": [],
-          "unconfirmed": null
+          "hints": []
         },
         {
           "title": "Find the 'Vine of Chaos'",
@@ -230,13 +226,11 @@
           "instead": [],
           "anyOf": [],
           "note": null,
-          "hints": [],
-          "unconfirmed": null
+          "hints": []
         }
       ],
       "note": null,
-      "hints": [],
-      "unconfirmed": null
+      "hints": []
     },
     {
       "title": "Return to the Creature",
@@ -275,8 +269,7 @@
                   "address": "underground-preservium"
                 },
                 "conditions": [],
-                "pages": [],
-                "unconfirmed": null
+                "pages": []
               },
               {
                 "kind": "kill",
@@ -291,8 +284,7 @@
                     "name": "Giant Creature",
                     "address": "giant-creature"
                   }
-                ],
-                "unconfirmed": null
+                ]
               }
             ],
             "ends": false,
@@ -402,8 +394,7 @@
                     "name": "Giant Creature",
                     "address": "giant-creature"
                   }
-                ],
-                "unconfirmed": null
+                ]
               }
             ],
             "ends": false,
@@ -498,8 +489,7 @@
                     "name": "Giant Creature",
                     "address": "giant-creature"
                   }
-                ],
-                "unconfirmed": null
+                ]
               }
             ],
             "ends": false,
@@ -594,8 +584,7 @@
                     "name": "Giant Creature",
                     "address": "giant-creature"
                   }
-                ],
-                "unconfirmed": null
+                ]
               }
             ],
             "ends": false,
@@ -670,8 +659,7 @@
                     "name": "Giant Creature",
                     "address": "giant-creature"
                   }
-                ],
-                "unconfirmed": null
+                ]
               }
             ],
             "ends": false,
@@ -755,8 +743,7 @@
       "instead": [],
       "anyOf": [],
       "note": null,
-      "hints": [],
-      "unconfirmed": null
+      "hints": []
     }
   ],
   "shortcuts": [
@@ -821,8 +808,7 @@
               "name": "Iago the Old",
               "address": "iago-the-old"
             }
-          ],
-          "unconfirmed": null
+          ]
         },
         {
           "kind": "say",
@@ -855,8 +841,7 @@
               "name": "Iago the Old",
               "address": "iago-the-old"
             }
-          ],
-          "unconfirmed": null
+          ]
         }
       ],
       "after": [
@@ -889,8 +874,7 @@
             "address": "underground-preservium"
           },
           "conditions": [],
-          "pages": [],
-          "unconfirmed": null
+          "pages": []
         }
       ],
       "ends": false,
@@ -988,7 +972,6 @@
     }
   ],
   "ending": [],
-  "unconfirmed": null,
   "guide": {
     "banner": null,
     "roles": [

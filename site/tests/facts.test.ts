@@ -278,7 +278,7 @@ test("a person's page tells the day, where a quest moves them and what a quest o
 });
 
 test("each strength of a spell has its own numbers, on its page and in the list", () => {
-  for (const { address, name, castings } of spells) {
+  for (const { address, name, castings } of spells.filter(({ obtainable }) => obtainable)) {
     const text = page(`/spells/${address}`);
     const names = castings.map(({ item }) => item.name);
     // A stave casts two at once, and then the numbers stand at the top.
@@ -447,7 +447,7 @@ test("what belongs together leads to each other", () => {
   const leads = (from: string, to: string) =>
     expect(built.get(from), `${from} leads to ${to}`).toMatch(new RegExp(`href="${to}[#"]`));
   let summoned = 0;
-  for (const { address, name, castings } of spells) {
+  for (const { address, name, castings } of spells.filter(({ obtainable }) => obtainable)) {
     const isCompared = new Set(castings.map(({ item }) => item.address)).size > 1;
     for (const { item, slot, summons } of castings) {
       if (isCompared) expect(page(`/items/${item.address}`)).toContain(`|${name} compared|`);

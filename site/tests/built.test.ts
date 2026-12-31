@@ -240,6 +240,8 @@ test("every page of a kind stands in the list of its kind", async () => {
       const [, kind, address, more] = path.split("/");
       if (!address || more || address === "kinds" || !pages.has(`/${kind}`)) return false;
       const list = kind === "items" ? goods : pages.get(`/${kind}`)!;
+      // The list has what nobody can get only after a press, and so the script holds it.
+      if (pages.get(path)!.includes("You can't get this ")) return false;
       return !new RegExp(`href="${path}[#"]`).test(list);
     });
     expect(missing).toEqual([]);
@@ -258,7 +260,9 @@ test("the page of each interior with a map shows that map", async () => {
     [documents, fullSite],
   ] as const) {
     const pages = await pagesOf(site);
-    const interiors = await readdir(join(folder, "interiors"));
+    const interiors = (await readdir(join(folder, "interiors"))).map((file) =>
+      file.replace(/\.json$/, ""),
+    );
     expect(interiors.length).toBeGreaterThan(1);
     for (const address of interiors)
       expect(pages.get(`/places/${address}`), address).toContain(`href="/map?inside=${address}`);
@@ -721,9 +725,9 @@ test("what a merchant pays stands on the page of an item and in its list, with w
   const text = (html: string) => html.replace(/<!--.*?-->/gs, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " "); // prettier-ignore
   const seen = { full: 0, less: 0, never: 0 };
   for (const file of await readdir(join(documents, "items"))) {
-    const { address, versions } = JSON.parse(await readFile(join(documents, "items", file), "utf8")) as ItemDocument; // prettier-ignore
+    const { address, versions, obtainable } = JSON.parse(await readFile(join(documents, "items", file), "utf8")) as ItemDocument; // prettier-ignore
     const [version, ...others] = versions;
-    if (others.length > 0) continue;
+    if (others.length > 0 || !obtainable) continue;
     const { facts, dealers } = version!;
     const page = text(await readFile(join(fullSite, `items/${address}.html`), "utf8"));
     if (facts.value === 0 || facts.questItem) {

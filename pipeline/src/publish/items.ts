@@ -300,7 +300,8 @@ function obtainablePart(
     ? null
     : {
         ...page,
-        name: page.stem ?? (onlyProven ? first.name : page.name),
+        // The addresses of the Demo stay as they are.
+        name: onlyProven ? first.name : (page.stem ?? page.name),
         versions,
         isObtainable: true,
       };

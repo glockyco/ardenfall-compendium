@@ -268,9 +268,7 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     },
     {
       "name": "Oceanfrost Dagger",
@@ -1025,9 +1023,7 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     },
     {
       "name": "Steaming Shell Dagger",
@@ -1782,9 +1778,7 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     },
     {
       "name": "Thunder Tide Dagger",
@@ -2539,9 +2533,7 @@
           "name": "Hiamo",
           "address": "hiamo"
         }
-      ],
-      "withoutSource": null,
-      "unconfirmed": null
+      ]
     }
   ],
   "uses": {
@@ -2549,5 +2541,7 @@
     "opens": [],
     "quests": []
   },
-  "unconfirmed": null
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
 }
