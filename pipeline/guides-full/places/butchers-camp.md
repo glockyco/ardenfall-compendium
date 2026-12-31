@@ -1,0 +1,3 @@
+# Butcher's Camp
+
+Three Butchers camp around a fire beside an old tower. <!-- page places/butchers-camp: Butcher --> <!-- G: the picture of the place --> In "The Stolen Queen", you follow the trail of the stolen Ogobi Queen from the Pagitulo Aquafields to this camp. <!-- talk 4104 #3: stole our prized Ogobi Queen --> <!-- near -423, 42, -770: Ogobi Queen Eggs --> Beside the fire, you sometimes find a recipe for a roast, jerky or soup. <!-- page places/butchers-camp: Dunokuno Roast Recipe --> <!-- page places/butchers-camp: Smoked Arohari Jerky Recipe --> <!-- page places/butchers-camp: Spiced Ogobi Soup Recipe -->

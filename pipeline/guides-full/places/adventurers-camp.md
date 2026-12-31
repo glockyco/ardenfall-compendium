@@ -1,0 +1,3 @@
+# Adventurer's Camp
+
+Marihisha and his two friends have only just become adventurers. <!-- talk 9977.8721 #3: We're but the next dashing and heroic band of adventurers! --> <!-- talk 9977.4741 #3: We're learning how to be adventurers --> They want to learn how to pick locks, so they are keeping an agent of the Black Moth in a cage beside their fire until he teaches them. <!-- talk 9977.8721 #3: Captured a Black Moth agent and locked him up to force him to teach us how to pick locks! --> <!-- G: the cage in the picture of the place --> In "An Unlikely Unlocking", you can talk to him on their behalf or take his side. <!-- talk 9977.8721 #51: please go speak with the Black Moth agent --> <!-- talk 9009 #32: Strength 10 -->
