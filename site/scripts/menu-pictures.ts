@@ -3,8 +3,8 @@
 //   bun run --cwd site menu-pictures <recipe.json> <photos> <documents> <images> [captures]
 //
 // The recipe names what stands for each entry. A file in it lies in <photos>, or in [captures] when it starts with
-// "captures/", and is named without its ending. The result goes to <photos>/menu, from which the site and `take-demo` take it. The recipe of the
-// Demo is menu-demo.json beside this file. The one of the full game names what only it has, so it stays out of Git.
+// "captures/", and is named without its ending. The result goes to <photos>/menu, from which the site and `take-demo` take it. The recipes
+// of the full game and of the Demo are menu-main.json and menu-demo.json beside this file.
 import { existsSync } from "node:fs";
 import { mkdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";

@@ -6,16 +6,17 @@
 </script>
 
 <section aria-labelledby="home-map">
-  <div class="ground" style:--shape={world.shape}>
-    {#each world.tiles as { src, right, down, width, height } (src)}
-      <img
-        {src}
-        style="left:{right}%;top:{down}%;width:{width}%;height:{height}%"
-        alt=""
-        loading="lazy"
-        decoding="async"
-      />
-    {/each}
+  <div class="ground" style:--shape={world.picture.width / world.picture.height}>
+    <img
+      src={world.picture.src}
+      srcset={world.picture.srcset}
+      sizes="(max-width: 47.99rem) calc(100vw - 3.25rem), 29rem"
+      width={world.picture.width}
+      height={world.picture.height}
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
     {#each world.towns as { name, href, right, down } (href)}
       <a class="town" {href} style="left:{right}%;top:{down}%">{name}</a>
     {/each}
@@ -44,7 +45,7 @@
     position: relative;
     container-type: inline-size;
     width: calc(100% - 2 * var(--space-2));
-    margin: var(--space-5) 0 var(--space-3);
+    margin: var(--map-top, var(--space-5)) 0 var(--space-3);
     aspect-ratio: var(--shape);
   }
   /* Above the size of a phone it doesn't fill more than a screen. */
@@ -54,9 +55,8 @@
     }
   }
   img {
-    position: absolute;
-    max-width: none;
-    transition: filter var(--calm);
+    width: 100%;
+    height: 100%;
   }
   h2 {
     position: absolute;
@@ -93,8 +93,15 @@
       0 0 1.25rem var(--ground-deep);
   }
   .region {
-    width: min-content;
-    padding: var(--space-2);
+    width: max-content;
+    max-width: 10rem;
+    padding: var(--space-1) var(--space-2);
+    font: var(--font-tile);
+    text-wrap: balance;
+  }
+  /* The edge of the map would cut off a ring outside the name. */
+  :is(.town, .region):focus-visible {
+    outline-offset: -2px;
   }
   .town {
     font: var(--font-tile);
@@ -102,5 +109,12 @@
   }
   a:hover {
     color: var(--beam);
+  }
+  /* The names stand closer on a narrow map. */
+  @media (max-width: 22.5rem) {
+    .town,
+    .region {
+      font: var(--font-label);
+    }
   }
 </style>

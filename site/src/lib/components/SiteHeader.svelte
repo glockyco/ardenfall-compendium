@@ -1,63 +1,37 @@
 <script lang="ts">
   import { page } from "$app/state";
   import { isDemo } from "#lib/build.ts";
-  import {
-    aboutPath,
-    discordUrl,
-    demoUrl,
-    gameUrl,
-    rulesRoute,
-    siteName,
-    supportUrl,
-  } from "#lib/site.ts";
+  import { aboutPath, discordUrl, demoUrl, gameUrl, siteName, supportUrl } from "#lib/site.ts";
   import Search from "#lib/full/Search.svelte";
   import type { MenuEntry } from "../menu.ts";
   import Mark from "./Mark.svelte";
+  import MenuRound from "./MenuRound.svelte";
   import MenuSuns from "./MenuSuns.svelte";
-  import MenuTile from "./MenuTile.svelte";
+  import MenuTiles from "./MenuTiles.svelte";
 
   /** The path of the page that shows the header. */
   const { current }: { current: string } = $props();
 
-  // The icons of Steam and Discord are from Simple Icons, which are in the public domain. The cup has the
-  // shapes of Ko-fi's own logo from https://more.ko-fi.com/brand-assets, filled in one colour like the others.
-  const links = [
-    {
-      ...(isDemo
-        ? { name: "Ardenfall Demo on Steam", short: "Demo on Steam", href: demoUrl }
-        : { name: "Ardenfall on Steam", short: "Steam", href: gameUrl }),
-      icon: "M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z",
-    },
-    {
-      name: "Ardenfall Discord",
-      short: "Discord",
-      href: discordUrl,
-      icon: "M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z",
-    },
-    {
-      name: "Support this site on Ko-fi",
-      short: "Ko-fi",
-      href: supportUrl,
-      icon: "M18.05 3.15C16.53 3 15.47 2.95 11.37 2.95C8.73 2.95 6.51 2.97 4.71 3.2C2.33 3.5 0.3 5.33 0.3 8.69C0.3 12.06 0.48 14.67 1.85 16.98C3.39 19.61 5.97 21.05 9.32 21.05H10.13C14.23 21.05 16.46 18.88 17.57 17.15C18.05 16.39 18.41 15.63 18.64 14.87C21.55 14.62 23.7 12.21 23.7 9.28V8.87C23.7 5.71 21.63 3.5 18.05 3.15H18.05ZM16.85 10.75C16.85 11.12 17.13 11.39 17.61 11.39C19.16 11.39 20.01 10.51 20.01 9.05C20.01 7.59 19.16 6.68 17.61 6.68C17.13 6.68 16.85 6.96 16.85 7.32V10.76V10.75ZM4.68 10.32C4.68 11.81 5.52 13.1 6.58 14.12C7.29 14.8 8.4 15.51 9.16 15.96C9.39 16.09 9.62 16.17 9.87 16.17C10.18 16.17 10.43 16.09 10.63 15.96C11.39 15.51 12.51 14.8 13.19 14.12C14.28 13.1 15.12 11.81 15.12 10.32C15.12 8.69 13.9 7.25 12.15 7.25C11.11 7.25 10.41 7.78 9.87 8.52C9.39 7.78 8.66 7.25 7.62 7.25C5.85 7.25 4.68 8.69 4.68 10.32",
-    },
+  const outside = [
+    { name: "Steam", href: isDemo ? demoUrl : gameUrl },
+    { name: "Discord", href: discordUrl },
+    { name: "Ko-fi", href: supportUrl },
   ];
 
-  const { first, groups, regions } = $derived(page.data.menu!);
-  const isAt = ({ href }: { href: string }) => current === href || current.startsWith(`${href}/`);
+  const { first, groups } = $derived(page.data.menu!);
   /** The list of a kind is more exact than all items, which its address starts with too. */
   const here = $derived(
-    [...groups.flatMap(({ entries }) => entries), ...first, ...regions]
-      .filter(isAt)
+    [...groups.flatMap(({ entries }) => entries), ...first]
+      .filter(({ href }) => current === href || current.startsWith(`${href}/`))
       .toSorted((a, b) => b.href.length - a.href.length)[0]?.href,
   );
-  const holds = (entries: readonly { href: string }[]) => entries.some(({ href }) => href === here);
-
-  /** What the search offers before a reader types, the parts that most of them look for. */
-  const WAYS = ["/places", "/people", "/creatures", "/items", "/spells", rulesRoute];
-  const ways = $derived([
+  const holds = (entries: readonly MenuEntry[]) => entries.some(({ href }) => href === here);
+  /** On a phone and in the search, one round stands for all items. The kinds have a page of their own. */
+  const rounds = $derived([
     ...first,
-    ...WAYS.flatMap((href) => groups.flatMap(({ entries }) => entries.filter((entry) => entry.href === href))), // prettier-ignore
-  ].slice(0, 8).map((entry) => (entry.href === "/items" ? { ...entry, name: "Items" } : entry))); // prettier-ignore
+    ...groups.flatMap(({ entries }) => entries.filter(({ href }) => href === "/items").map((entry) => ({ ...entry, name: "Items" }))), // prettier-ignore
+  ]);
+  const tiled = $derived(groups.filter(({ id }) => id !== "items"));
 
   let nav: HTMLElement;
   const open = () => nav.querySelectorAll<HTMLDetailsElement>("details[open]");
@@ -71,41 +45,16 @@
   function left(target: EventTarget | null) {
     for (const own of open()) if (target instanceof Node && !own.contains(target)) own.open = false;
   }
+  /** The browser keeps a page as it was left, so the button "Back" would show its menu still open. */
+  function onpageshow() {
+    for (const own of open()) own.open = false;
+  }
 </script>
 
-<svelte:window onpointerdown={(event) => left(event.target)} />
-
-{#snippet tiles(entries: MenuEntry[], sizes: string, isBand = false)}
-  {#each entries as entry (entry.href)}
-    <li><MenuTile {entry} isHere={entry.href === here} {sizes} {isBand} /></li>
-  {/each}
-{/snippet}
+<svelte:window onpointerdown={(event) => left(event.target)} {onpageshow} />
 
 {#snippet link({ name, href }: MenuEntry)}
   <a class="page" {href} aria-current={href === here ? "page" : undefined}>{name}</a>
-{/snippet}
-
-{#snippet places(sizes: string)}
-  <ul class="regions">
-    {#each regions as { name, href, scene } (href)}
-      <li>
-        <a {href} aria-current={href === here ? "page" : undefined}>
-          {#if scene}
-            <img
-              src={scene.src}
-              srcset={scene.srcset}
-              {sizes}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              style:object-position="50% {50 + 50 * (scene.sky ?? 0)}%"
-            />
-          {/if}
-          <b>{name}</b>
-        </a>
-      </li>
-    {/each}
-  </ul>
 {/snippet}
 
 <header>
@@ -120,67 +69,50 @@
     {onkeydown}
     onfocusout={(event) => left(event.relatedTarget)}
   >
-    {#each first as entry (entry.href)}{@render link(entry)}{/each}
-    {#each groups as { id, name, entries } (id)}
-      <!-- A panel with a single page would only be a detour to it. -->
-      {#if entries.length === 1}{@render link(entries[0]!)}{:else}<details
-          class="group"
-          name="site"
-        >
-          <summary
-            class="page"
-            class:here={holds(id === "world" ? [...entries, ...regions] : entries)}
-          >
-            {name}
-          </summary>
-          {#if id === "items"}
-            {@const half = Math.ceil(entries.length / 2)}
-            <div class="drawer items">
-              <MenuSuns {entries} at={here} most={[half, half, half, half]} />
+    <div class="bar">
+      {#each first as entry (entry.href)}{@render link(entry)}{/each}
+      {#each groups as { id, name, entries } (id)}
+        <!-- A panel with a single page would only be a detour to it. -->
+        {#if entries.length === 1}{@render link(entries[0]!)}{:else}
+          {@const half = Math.ceil(entries.length / 2)}
+          <details name="site">
+            <summary class="page" class:here={holds(entries)}>{name}</summary>
+            <div class="drawer" class:items={id === "items"}>
+              {#if id === "items"}
+                <MenuSuns {entries} at={here} most={[half, half, half, half]} />
+              {:else}<MenuTiles {entries} {here} isLarge sizes="30rem" />{/if}
             </div>
-          {:else if id === "world"}
-            <div class="drawer world">
-              <ul class="slats">{@render tiles(entries, "25rem")}</ul>
-              {@render places("20rem")}
-            </div>
-          {:else}
-            <ul class="drawer slats {id}">{@render tiles(entries, "30rem")}</ul>
-          {/if}
-        </details>{/if}
-    {/each}
+          </details>
+        {/if}
+      {/each}
+    </div>
     <!-- A narrow screen shows everything at once. -->
     <details class="narrow" name="site">
       <summary class="page">Menu</summary>
       <div class="drawer">
-        <ul class="first">{@render tiles(first, "45vw")}</ul>
-        {#each groups as { id, name, entries } (id)}
-          {#if id === "items"}
-            <h2>{name} <a href="/items">All items</a></h2>
-            <MenuSuns
-              entries={entries.filter(({ href }) => href !== "/items")}
-              at={here}
-              most={[4, 4, 4, 4]}
-            />
-          {:else}
-            {#if id !== "world"}<h2>{name}</h2>{/if}
-            <ul class="bands" class:pairs={id === "world"}>
-              {@render tiles(entries, "60vw", true)}
-            </ul>
-            {#if id === "world"}{@render places("45vw")}{/if}
-          {/if}
+        <ul class="rounds">
+          {#each rounds as entry (entry.href)}
+            <li>
+              <MenuRound
+                {entry}
+                sizes="8rem"
+                isHere={here !== undefined &&
+                  (here === entry.href || (entry.href === "/items" && here.startsWith("/items/")))}
+              />
+            </li>
+          {/each}
+        </ul>
+        {#each tiled as { id, name, entries } (id)}
+          <h2>{name}</h2>
+          <MenuTiles {entries} {here} sizes="(max-width: 48rem) 50vw, 20rem" />
         {/each}
         <ul class="rest">
           <li><a href={aboutPath}>About</a></li>
-          {#each links as { short, href } (href)}<li><a {href}>{short}</a></li>{/each}
+          {#each outside as { name, href } (href)}<li><a {href}>{name}</a></li>{/each}
         </ul>
       </div>
     </details>
-    <Search {ways} />
-    {#each links as link (link.href)}
-      <a class="icon" href={link.href} aria-label={link.name} title={link.name}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={link.icon} /></svg>
-      </a>
-    {/each}
+    <Search {rounds} groups={tiled} />
   </nav>
 </header>
 
@@ -196,6 +128,8 @@
     height: var(--header);
     padding: 0 var(--sides);
     background: var(--ground-deep);
+    /* Bright parts of the page would show as a line between the first strokes of the edge below. */
+    box-shadow: 0 0.4rem var(--ground-deep);
     view-transition-name: header;
   }
   /* The bar is painted over the page, like every other edge of the site. */
@@ -222,7 +156,7 @@
   .name {
     display: grid;
   }
-  b {
+  .brand b {
     font: var(--font-brand);
   }
   i {
@@ -232,25 +166,26 @@
   .brand:hover :is(b, i) {
     color: var(--beam);
   }
-  nav {
+  nav,
+  .bar {
     display: flex;
     align-items: center;
     height: 100%;
-    margin-right: -0.625rem;
+  }
+  .bar {
+    gap: clamp(0rem, 1.4vw - 0.7rem, 0.9rem);
+    margin-right: var(--space-2);
   }
   .page {
     position: relative;
     display: flex;
     align-items: center;
+    gap: var(--space-1);
     height: 100%;
-    margin-right: var(--space-0);
     padding-inline: var(--space-1);
     font: var(--font-tile);
-  }
-  .page:not(summary) + .page,
-  details + .page,
-  details {
-    margin-left: var(--space-2);
+    cursor: pointer;
+    list-style: none;
   }
   .page::after {
     content: "";
@@ -262,13 +197,6 @@
     opacity: 0;
     transform-origin: 0 50%;
     transition: opacity var(--quick);
-  }
-  .page:hover {
-    color: var(--ink);
-  }
-  /* The word is as high as the header, so a ring around it would be cut off. */
-  .page:focus-visible {
-    outline-offset: -3px;
   }
   .page:is(:hover, [aria-current], .here)::after,
   [open] > .page::after {
@@ -287,35 +215,12 @@
     }
   }
   /* While a panel is open, only its own word is marked. */
-  nav:has([open]) details:not([open]) > .here:not(:hover)::after {
+  nav:has([open]) .page:is(.here, [aria-current]):not(:hover, [open] > *)::after {
     opacity: 0;
   }
-  .icon {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    color: var(--ink-soft);
-  }
-  .icon:hover {
-    color: var(--beam);
-  }
-  svg {
-    width: 1.375rem;
-    height: 1.375rem;
-    fill: currentColor;
-    fill-rule: evenodd;
-  }
-  details {
-    height: 100%;
-  }
-  details::details-content {
-    transition: none;
-  }
-  summary {
-    gap: var(--space-1);
-    list-style: none;
-    cursor: pointer;
+  /* The word is as high as the header, so a ring around it would be cut off. */
+  .page:focus-visible {
+    outline-offset: -3px;
   }
   summary::-webkit-details-marker {
     display: none;
@@ -334,220 +239,84 @@
     rotate: 225deg;
     translate: 0 0.1rem;
   }
+  details {
+    height: 100%;
+  }
+  details::details-content {
+    transition: none;
+  }
   .drawer {
+    --tile: clamp(8rem, 14vw, 12.5rem);
     position: absolute;
     top: 100%;
     left: 0;
     width: 100%;
     max-height: calc(100dvh - var(--header));
-    padding: var(--space-3) var(--sides) var(--space-4);
+    padding: var(--space-4) var(--sides) var(--space-5);
     overflow: hidden auto;
     overscroll-behavior: contain;
     background: var(--ground-deep);
     box-shadow: 0 2rem 3rem color-mix(in srgb, var(--ground-deep) 73%, transparent);
   }
-  .slats {
-    display: flex;
-    gap: var(--space-1);
-  }
-  .slats li {
-    flex: 1;
-    min-width: 0;
-    height: clamp(18rem, 34vw, 27rem);
-  }
-  .world {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(14rem, 22vw, 19rem);
-    gap: var(--space-3);
-  }
-  /* The longest name fits into the width of its picture. */
-  /* A strip of its landscape for each region, with the name before the darker side. */
-  .regions {
-    display: grid;
-    grid-auto-rows: minmax(2.75rem, 1fr);
-    gap: var(--space-0);
-  }
-  .regions a {
-    position: relative;
-    display: flex;
-    align-items: center;
-    height: 100%;
-    padding: 0 var(--space-3);
-    overflow: hidden;
-    clip-path: var(--chipped);
-    background: var(--panel);
-  }
-  .regions img {
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: 75%;
-    height: 100%;
-    object-fit: cover;
-    transition: filter var(--quick);
-  }
-  .regions a::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-      90deg,
-      var(--panel) 26%,
-      color-mix(in srgb, var(--panel) 62%, transparent) 62%,
-      transparent
-    );
-  }
-  .regions b {
-    position: relative;
-    z-index: 2;
-    font: var(--font-tile);
-    text-shadow: 0 0 0.4rem var(--ground-deep);
-  }
-  .regions a:is(:hover, [aria-current]) b {
-    color: var(--beam);
-  }
-  .regions a:hover img {
-    filter: brightness(1.15);
-  }
-  .regions a:focus-visible {
-    outline-offset: -4px;
-  }
-  .character li {
-    height: clamp(16rem, 27vw, 22rem);
-  }
   .items {
+    --sun-size: 6.75rem;
     background: linear-gradient(var(--paint-violet-shade), var(--ground-deep));
-    --sun-size: 8.75rem;
   }
-  .narrow {
-    display: none;
-  }
-  /* All pages and the search have to fit beside the name. The footer has the other sites too. */
-  @media (max-width: 84rem) {
-    .page {
-      font: var(--font-tile);
-    }
-    .page:not(summary) + .page,
-    details + .page,
-    details {
-      margin-left: var(--space-0);
-    }
-  }
-  @media (max-width: 77rem) {
-    .icon {
-      display: none;
-    }
-  }
-  @media (max-width: 70rem) {
-    .page {
-      font: var(--font-tile);
-    }
-    nav > a.page,
-    .group {
-      display: none;
-    }
-    .narrow {
-      display: block;
-    }
-    .narrow .drawer {
-      padding: var(--space-0) var(--space-2) var(--space-2);
-      --sun-size: 4.5rem;
-    }
-  }
-  h2 {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    padding: var(--space-3) var(--space-2) var(--space-1);
-  }
-  h2 a {
-    padding-block: var(--space-2);
-    font: var(--font-text);
-    color: var(--accent);
-    text-decoration-line: underline;
-  }
-  h2 a:hover {
-    color: var(--beam);
-  }
-  .first {
+  .rounds {
     display: grid;
     grid-auto-columns: 1fr;
     grid-auto-flow: column;
-    grid-auto-rows: 7rem;
-    gap: var(--space-0);
-    margin-bottom: var(--space-0);
-  }
-  @media (max-width: 40rem) {
-    /* Four names don't fit into one line. */
-    .first:has(> :nth-child(4)) {
-      grid-template-columns: 1fr 1fr;
-      grid-auto-flow: row;
-      grid-auto-rows: 6rem;
-    }
-  }
-  /* The name stands on the left, and the picture fades in beside it. */
-  .bands {
-    display: grid;
-    grid-auto-rows: 5.5rem;
-    gap: var(--space-0);
-    --symbols-at: 50cqh;
-  }
-  /* With the regions below them, the pages of the world take no more room than one below the other. */
-  .pairs {
-    grid-template-columns: 1fr 1fr;
-  }
-  /* Without a neighbour, a page takes the whole line. */
-  .pairs > :global(:last-child:nth-child(odd)) {
-    grid-column: 1 / -1;
-  }
-  .narrow .regions {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: var(--space-0);
-  }
-  @media (max-width: 40rem) {
-    .narrow .regions {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .narrow .regions a {
-      padding: 0 var(--space-2);
-    }
-    .narrow .regions b {
-      font: var(--font-label);
-    }
+    --round: 6rem;
   }
   .rest {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0 var(--space-4);
-    padding: var(--space-1) var(--space-2) 0;
+    margin-top: var(--space-2);
   }
   .rest a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
     color: var(--ink-soft);
+    font: var(--font-small);
   }
   .rest a:hover {
     color: var(--beam);
   }
-  @media (max-width: 40rem) {
-    .icon {
+  h2 {
+    margin: var(--space-3) 0 var(--space-2);
+    font: var(--font-group);
+  }
+  .narrow {
+    display: none;
+  }
+  @media (max-width: 62rem) {
+    .bar {
       display: none;
     }
-    nav,
-    .page {
-      margin-right: 0;
+    .narrow {
+      display: block;
     }
-    details {
-      margin-left: 0;
+    .drawer {
+      --tile: 7.5rem;
+      padding: var(--space-3) var(--gutter) var(--space-4);
     }
   }
-  @media (max-width: 22rem) {
-    header {
-      gap: var(--space-2);
+  /* All of it fits into the window of a phone. */
+  @media (max-width: 47.99rem) {
+    .drawer {
+      --tile: 5.25rem;
     }
-    .brand {
-      gap: var(--space-1);
+    .rounds {
+      --round: 5.5rem;
+    }
+  }
+  /* The rounds of four entries still leave space between them. */
+  @media (max-width: 22.5rem) {
+    .rounds {
+      --round: 4.25rem;
     }
   }
 </style>
