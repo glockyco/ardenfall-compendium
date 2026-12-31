@@ -1,0 +1,98 @@
+[
+  {
+    "kind": "container",
+    "id": "372758b2-404f-4575-affd-f2009f7d3c4a",
+    "shows": "ground",
+    "by": "script",
+    "behind": null,
+    "way": null,
+    "did": "From the ground at 46, 74, -1020, with jumps, to within two metres of the chest.",
+    "on": "2026-12-31",
+    "build": {
+      "productName": "Ardenfall Alpha",
+      "gameVersion": "0.8.3.22",
+      "gameAssemblySha256": "bf46610649ced2c06533f91a523790dc4ae63483dea87eae709cbaf6c0774d89"
+    },
+    "fingerprint": "5b7736377899dca8"
+  },
+  {
+    "kind": "placedItem",
+    "id": "f756599d-c9ff-47b9-892a-19eab991a7fe",
+    "shows": "ground",
+    "by": "script",
+    "behind": null,
+    "way": null,
+    "did": "From the ground at -30, 46, -531, with jumps, to within two metres of the book.",
+    "on": "2026-12-31",
+    "build": {
+      "productName": "Ardenfall Alpha",
+      "gameVersion": "0.8.3.22",
+      "gameAssemblySha256": "bf46610649ced2c06533f91a523790dc4ae63483dea87eae709cbaf6c0774d89"
+    },
+    "fingerprint": "1058a21d309a8fbb"
+  },
+  {
+    "kind": "container",
+    "id": "983b1c02-c7a3-4399-a7d5-dec6a568c46f",
+    "shows": "ground",
+    "by": "script",
+    "behind": null,
+    "way": null,
+    "did": "From the ground at -4, 30, -1133 through the water to within two metres of the crate.",
+    "on": "2026-12-31",
+    "build": {
+      "productName": "Ardenfall Alpha",
+      "gameVersion": "0.8.3.22",
+      "gameAssemblySha256": "bf46610649ced2c06533f91a523790dc4ae63483dea87eae709cbaf6c0774d89"
+    },
+    "fingerprint": "d7d3c1140c32d9c1"
+  },
+  {
+    "kind": "plant",
+    "id": "6bb2740d-996a-4b75-8897-f24c5a1d33a3",
+    "shows": "ground",
+    "by": "script",
+    "behind": null,
+    "way": null,
+    "did": "From the ground at 12, 30, -1130 through the water to within two metres of the plant.",
+    "on": "2026-12-31",
+    "build": {
+      "productName": "Ardenfall Alpha",
+      "gameVersion": "0.8.3.22",
+      "gameAssemblySha256": "bf46610649ced2c06533f91a523790dc4ae63483dea87eae709cbaf6c0774d89"
+    },
+    "fingerprint": "2c7f5d2da680d36b"
+  },
+  {
+    "kind": "placedItem",
+    "id": "a8faf448-5e33-4972-812e-6abee876c9fd",
+    "shows": "thing",
+    "by": "script",
+    "behind": null,
+    "way": null,
+    "did": "Climbed the gully at 52, 41, -516, took the stairs outside the building, jumped over the gap behind the upper door and took the key.",
+    "on": "2026-12-31",
+    "build": {
+      "productName": "Ardenfall Alpha",
+      "gameVersion": "0.8.3.22",
+      "gameAssemblySha256": "bf46610649ced2c06533f91a523790dc4ae63483dea87eae709cbaf6c0774d89"
+    },
+    "fingerprint": "12c0a3d7da1a15b2"
+  },
+  {
+    "kind": "placedItem",
+    "id": "f94b4d85-e0df-42e3-a72a-df6cf70c4fbd",
+    "shows": "thing",
+    "by": "script",
+    "behind": "19c97770-b965-4d5f-8733-9332c1186de2",
+    "way": null,
+    "did": "Opened the tower with its key, floated up along the wall with the door, then from the middle of the upper floor, and took the crystal.",
+    "on": "2026-12-31",
+    "build": {
+      "productName": "Ardenfall Alpha",
+      "gameVersion": "0.8.3.22",
+      "gameAssemblySha256": "bf46610649ced2c06533f91a523790dc4ae63483dea87eae709cbaf6c0774d89"
+    },
+    "fingerprint": "187fcaa170e7e88c36680267db64886e"
+  }
+]
