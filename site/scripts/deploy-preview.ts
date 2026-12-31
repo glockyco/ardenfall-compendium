@@ -160,12 +160,14 @@ if (dryRun) {
 } else {
   const commit = (await Bun.$`git log -1 --format=${"%h %s"}`.cwd(site).text()).trim();
   await run(site, "wrangler", "deploy", "--config", config, "--message", `${commit} (game ${version})`); // prettier-ignore
-  // A new address and a new version can take minutes to reach every location.
-  let open = await openFiles(origin, files);
-  for (let attempt = 1; open.length > 0 && attempt < 40; attempt++) {
+  // A new address can take minutes to answer. One file shows when it does, because every request runs the Worker, and a
+  // free account has 100,000 of those a day for all of its sites.
+  let open = await openFiles(origin, files.slice(0, 1));
+  for (let attempt = 1; open.length > 0 && attempt < 60; attempt++) {
     await Bun.sleep(5000);
-    open = await openFiles(origin, files);
+    open = await openFiles(origin, files.slice(0, 1));
   }
+  if (open.length === 0) open = await openFiles(origin, files);
   if (open.length > 0)
     throw new Error(
       `the preview isn't closed everywhere:\n${open.slice(0, 60).join("\n")}\n\nTake it down with:\n  cd site && bunx wrangler delete --config ${config}`,
