@@ -6,8 +6,16 @@ import { UNNAMED } from "./unnamed.ts";
 
 export function awayCondition(is: AwayCondition["is"], from: number, to = from): AwayCondition {
   const metres = from === to ? `${from} m` : `${from} to ${to} m`;
-  const short = `${metres} ${is} the nearby paths`;
-  return { kind: "away", text: `About ${short}.`, short, ...UNNAMED, is, from, to };
+  const short = `about ${metres} ${is} the paths there`;
+  return {
+    kind: "away",
+    text: `Look ${is === "above" ? "up" : "down"}, ${short}.`,
+    short,
+    ...UNNAMED,
+    is,
+    from,
+    to,
+  };
 }
 
 const isAway = (one: unknown): one is AwayCondition =>

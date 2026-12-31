@@ -29,7 +29,7 @@ import { factionNamed } from "./factionlinks.server.ts";
 import { kindOf, kinds } from "./kinds.ts";
 import { linked, type Piece, textOf, wholeTextOf } from "./links.ts";
 import { photosOf } from "./photos.server.ts";
-import { PART, questLook, questPartsAt, rolesOf } from "./questlinks.server.ts";
+import { questLook, questPartsAt, rolesOf } from "./questlinks.server.ts";
 import {
   conditionText,
   namedIn,
@@ -301,8 +301,8 @@ function questsOf(person: PersonDocument): QuestRole[] {
   return [
     ...shown,
     ...questPartsAt(`/people/${person.address}`, known)
-      .filter(({ name, text }) => text !== PART || !named.has(name))
-      .map(({ text: _, pieces, ...part }) => ({ ...part, isStart: false, lines: [pieces] })),
+      .filter(({ name, lines }) => lines.length > 0 || !named.has(name))
+      .map(({ isReward: _, ...part }) => ({ ...part, isStart: false })),
   ];
 }
 

@@ -122,8 +122,8 @@
   {#if data.quests.length > 0}
     <Part id="quests" title={data.quests.length === 1 ? "Quest" : "Quests"}>
       <Rows>
-        {#each data.quests as { name, href, look, pieces } (href)}
-          <ListRow {name} {href} {look} lines={[pieces]} />
+        {#each data.quests as { name, href, look, lines } (href)}
+          <ListRow {name} {href} {look} {lines} />
         {/each}
       </Rows>
     </Part>

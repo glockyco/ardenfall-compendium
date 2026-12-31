@@ -271,15 +271,15 @@ function questRows({
       },
     ];
   });
-  const parts = steps.map(({ name, href, look, text, pieces }, at) => ({
+  const parts = steps.map(({ name, href, look, lines, isReward }, at) => ({
     ...NOTHING,
     id: `quest-part-${at + 1}`,
     kind: "quests",
     name,
     href,
     ...(look ? { look } : {}),
-    lines: [[...pieces]],
-    isReward: text.startsWith("A reward"),
+    lines,
+    isReward,
   }));
   return [...taken, ...parts];
 }
