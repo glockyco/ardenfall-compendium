@@ -29,18 +29,12 @@ At the moment, `main` can publish the preview but not the real site.
 
 ## 4. Correct what is wrong
 
-- [ ] Say in the search and in the lists when an item depends on a quest. 40 items leave it out. "Goldenflower Boots" says "99% chance" but not that the boots only appear after a choice in "Disenchanted".
-- [ ] Say that you can get the Glowing Cave Jellyfish. "A Lantern for the Sea" needs it, and its page says that nobody can get it.
-- [ ] Bring back the words that are missing in what people say. Khosh says "Did ye' need something, ?", because we drop words that depend on the player's race or gender.
-- [ ] Say on what a combined chance depends. "15% in the 3 chests" of the Haneyura Temple counts two chests that are only there at night.
-- [ ] Give the eight recipes the same numbers as the potions that they make.
 - [ ] Correct the two endings of "An Unlikely Unlocking" whose rewards don't match the code of the game, after we have played them.
 - [ ] Correct the direction to the wagon in "Cart before the Yanaki". It stands east of the Hold, and we send readers north.
 - [ ] Show the damage from the game's inventory beside ours. The Rusted Greataxe has 11 on our page and 27 in the game, so readers will think that we are wrong.
-- [ ] Replace sentences that hide too much, such as "after a step of the quest", and those that tell nobody anything, such as "you can say something else to Metalsmith Sagyo".
+- [ ] Replace sentences that tell nobody anything, such as "you can say something else to Metalsmith Sagyo".
 - [ ] Say on the pages of Zoa and Chasa that they still help you if you break the beam before you ask Iago.
 - [ ] Say that Yoichi Shuncho sells potions, and that Kiyasodan Osoga sells a house. Their pages begin with something else.
-- [ ] Link reputation with Akaga, Bisawa and the Empire to the faction. In several quests, it leads to the town or nowhere.
 - [ ] Name the game's version on every page.
 
 ## 5. Play the full game
