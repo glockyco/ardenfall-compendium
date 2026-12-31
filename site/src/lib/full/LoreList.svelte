@@ -56,7 +56,7 @@
       {/each}
     </ul>
   </Part>
-  <Part id="words" title="Words and languages" href="/words">
+  <Part id="words" title="Language" href="/words">
     <div class="words">
       {#if data.greeting}<Greeting greeting={data.greeting} />{/if}
       <dl>

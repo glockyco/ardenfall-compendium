@@ -92,7 +92,7 @@ Ask for permission before starting the game, and tell the coordinator before and
 
 ## 6. Show the site to the developers
 
-- [ ] Put the full site online at its own address with a password (approved on 31 December). Its link for reporting mistakes must not lead to the public list.
+- [x] Put the full site online at its own address with a password: `ardenfall-preview.compendiums.org`. Its link for reporting mistakes must not lead to the public list.
 - [ ] Johann sends Josh the address and the password. The message asks nothing about the public release.
 - [ ] Once Johann is happy with the site, or Josh brings it up, ask Josh when it may go public.
 - [ ] Post a short update for players, without spoilers.

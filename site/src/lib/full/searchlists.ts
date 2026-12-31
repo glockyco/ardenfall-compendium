@@ -80,7 +80,7 @@ export const lists: readonly Listed[] = [
   { name: "Spells", href: "/spells", kind: "List of spells", words: "spell magic mana cast casting school damage mage start first" }, // prettier-ignore
   { name: "Enchantments", href: enchantmentsPath, kind: "List of items", words: "enchantment enchanted enchant enchanting" }, // prettier-ignore
   { name: "Factions", href: "/factions", kind: "List of factions", words: "faction reputation standing guild" }, // prettier-ignore
-  { name: "Words", href: "/words", kind: "List of words", words: "word language languages dictionary glossary translation translate meaning lore karu" }, // prettier-ignore
+  { name: "Language", href: "/words", kind: "List of words", words: "word language languages dictionary glossary translation translate meaning lore karu" }, // prettier-ignore
   { name: "Map", href: "/map", kind: "Map", words: "world maps" },
   { name: "Achievements", href: "/achievements", kind: "List of achievements", words: "achievement trophy trophies" }, // prettier-ignore
   { name: "About", href: aboutPath, kind: "About this site", words: "contact mistake error bug report kofi donate support discord" }, // prettier-ignore

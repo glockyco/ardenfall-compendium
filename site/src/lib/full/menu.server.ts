@@ -50,7 +50,7 @@ export function menuParts(): MenuParts {
     { name: "Creatures", href: "/creatures", art: painted("creatures", "creature") },
     { name: "Factions", href: "/factions", art: painted("factions", undefined, true) },
     ...(questions.size > 0 ? [{ name: "Lore", href: lorePath, art: painted("lore") }] : []),
-    ...(greeting ? [{ name: "Words", href: wordsPath, art: wordsArt(greeting) }] : []),
+    ...(greeting ? [{ name: "Language", href: wordsPath, art: wordsArt(greeting) }] : []),
   ];
   const character: MenuEntry[] = [
     {
