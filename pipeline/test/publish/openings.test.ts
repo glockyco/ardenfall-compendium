@@ -206,6 +206,9 @@ describe("the first sentence of a place", () => {
     expect(opening("farwatch")).toMatch(/settlement in Westmark, east of Westford\.$/);
     expect(opening("old-mill")).toMatch(/east of Farwatch in Westmark\.$/);
     expect(opening("westford")).toMatch(/new character starts\.$/);
+    const line = (address: string) => placePage({ places }, address).whereabouts;
+    expect(line("farwatch")).toBe("Settlement in Westmark, east of Westford");
+    expect(line("old-mill")).toBe("East of Farwatch, in Westmark");
   });
 
   test("a place within a town is in it", () => {
@@ -213,6 +216,7 @@ describe("the first sentence of a place", () => {
     expect(placePage({ places }, "old-mill").opening).toMatch(/ in Farwatch\.$/);
     const aside = [...places.slice(0, 3), spot("Old Mill", 640)];
     expect(placePage({ places: aside }, "old-mill").opening).toMatch(/ in the east of Farwatch\.$/);
+    expect(placePage({ places: aside }, "old-mill").whereabouts).toBe("In the east of Farwatch");
   });
 
   test("a place without a town or a region around it says nothing", () => {

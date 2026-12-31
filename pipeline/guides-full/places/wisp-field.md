@@ -1,0 +1,3 @@
+# Wisp Field
+
+Wisps, white plants as tall as a man, grow all over this field, and Wisp Harvesters pick them. <!-- G: the picture of the place --> <!-- page places/wisp-field: Wisp Harvester --> Worm Warden Hakiya says that the Arakasha want all the trade in wisps for themselves. <!-- talk 4127 #18: The Arakasha Clan has been cracking down on the plant to corner the market --> The Acidic Wisp that you can use in "Cure the Wazumo" grows here too. <!-- near -370, 39, 95: Acidic Wisp --> The Outlaw Leader camps on the rock in the west and carries the key to the tower in the Korsa Niru Temple Ruins. <!-- near -404, 50, 120: Outlaw Leader --> <!-- page people/outlaw-leader: Mage Tower Key --> <!-- near -459, 35, 78: Mage Tower Key -->

@@ -1,0 +1,3 @@
+# Nasuke Homestead
+
+Kioko and Shojiro Nasuke grow cotton and Ganura on this farm. Kioko weaves the cotton into the blue cloth that Yugen the Silk wants in "The Caravan's New Clothes". <!-- talk a0b0 #5: ganura paddies and a field of seiko cotton --> <!-- talk 11fb #4: I weave it myself, right here at the homestead. --> <!-- near 3, 50, -918: Akagian Fabric --> She has time to talk about it after you clear the Snappers out of her paddies. <!-- talk 3047 #0: The Ganura paddies are crawling with Snappers. --> You get into the farm from the east side. <!-- talk 11fb #21: The exits are on the east end of the property. --> <!-- G: walked through the opening at 28, -902 in 0.8.3.22 -->

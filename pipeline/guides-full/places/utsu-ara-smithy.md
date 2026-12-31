@@ -1,0 +1,3 @@
+# Utsu-Ara Smithy
+
+The swords and arrows of the Arakasha soldiers come from Metalsmith Kita. <!-- talk 4c26 #4: I'm working day and night to supply our soldiers --> <!-- near -375, 45, -182: Metalsmith Kita --> She says that they once tried to pay her too little, so she left and came back only when they begged her. <!-- talk 4c26 #17: I walked away once, and they came back on their knees --> She also sells to you while she works at the furnace, if your reputation with the Arakasha is Neutral or better. <!-- talk 4c26 #2: Come back to me when I'm manning the furnace --> <!-- page people/metalsmith-kita: Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better. -->

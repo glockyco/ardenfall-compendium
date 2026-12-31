@@ -61,6 +61,8 @@
     b {
       left: var(--space-2);
       right: 0;
+      /* "Achievements" in larger letters only just fits here, and other systems draw them a little wider. */
+      font: var(--font-tile);
     }
   }
   @media (min-width: 75.01rem) {
