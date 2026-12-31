@@ -1,5 +1,5 @@
 // Opens every page of finished sites, without scripts and with them, and says what a sample of each kind can't show: a
-// script that throws, a file that is missing and a page that is wider than a narrow phone. Each of them comes from what
+// script that throws, a file that is missing and a page that is wider than the window. Each of them comes from what
 // a single page holds. A word that breaks in the middle shows a text without room, although the page itself is no wider
 // than the window. It also weighs what a phone loads for home.
 //
@@ -11,7 +11,8 @@ import { chromium, type Page } from "@playwright/test";
 import { chromiumArgs, WIDER } from "../playwright.config.ts";
 import { weightFault } from "./weight.ts";
 
-const WIDTHS = [390, 320];
+/** Two phones, and the narrowest window in which the columns stand beside each other. */
+const WIDTHS = [1024, 390, 320];
 /** Pages open at once. */
 const TABS = 4;
 const MISSING = "404.html";
@@ -52,7 +53,7 @@ export async function faultsOf(folder: string): Promise<string[]> {
             page.on("response", (answer) => {
               if (answer.status() >= 400) add(`misses ${new URL(answer.url()).pathname}`);
             });
-            await page.setViewportSize({ width: WIDTHS[0]!, height: 800 });
+            await page.setViewportSize({ width: 390, height: 800 });
             await page.goto(new URL(file === MISSING ? file : file.replace(/(?:^|\/)?(?:index)?\.html$/, ""), server.url).href); // prettier-ignore
             // The search opens by its key only when the scripts of the page have run to their end.
             if (javaScriptEnabled && !(await opensSearch(page))) add("doesn't open the search");
@@ -70,17 +71,16 @@ export async function faultsOf(folder: string): Promise<string[]> {
   return [...found].toSorted();
 }
 
-/** A busy machine can take a while until the page listens, so this presses the key until then. */
+/** One press is enough, because the page keeps the keys that come before its scripts run. */
 async function opensSearch(page: Page): Promise<boolean> {
-  const field = page.locator("input:focus");
-  let isOpen = false;
-  for (let tries = 0; tries < 20 && !isOpen; tries++) {
-    await page.keyboard.press("/");
-    isOpen = await field.waitFor({ timeout: 1000 }).then(
+  await page.keyboard.press("/");
+  const isOpen = await page
+    .locator("input:focus")
+    .waitFor()
+    .then(
       () => true,
       () => false,
     );
-  }
   await page.keyboard.press("Escape");
   return isOpen;
 }

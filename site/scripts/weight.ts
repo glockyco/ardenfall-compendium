@@ -22,6 +22,7 @@ export async function weightFault(
     const bytes = readFileSync(file);
     sizes.set(path, TEXTS.includes(extname(file)) ? Bun.gzipSync(bytes).length : bytes.length);
   });
+  // Home counts with whatever it loads by itself, and only a quiet network says that nothing more comes.
   await page.goto(origin, { waitUntil: "networkidle" });
   await page.close();
   if (sizes.size < 10) throw new Error(`home loaded only ${sizes.size} files`);

@@ -1,4 +1,4 @@
-import { test, type Browser, type Page } from "@playwright/test";
+import { expect, test, type Browser, type Page } from "@playwright/test";
 
 /** For the few tests that also run in Firefox and WebKit before a deployment. */
 export const everywhere = { tag: "@everywhere" };
@@ -38,6 +38,17 @@ export const withoutWebGL = (page: Page) =>
       return String(kind[0]).startsWith("webgl") ? null : Reflect.apply(ask, this, kind);
     } as typeof ask;
   });
+
+/**
+ * Waits until the scripts of the page run, and fails when one has thrown before. Only then does the search open by its
+ * key, which the page keeps until that moment.
+ */
+export async function expectLive(page: Page) {
+  await page.keyboard.press("/");
+  await expect(page.locator("input:focus")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "Search" })).toBeHidden();
+}
 
 /** The ways to get an item or a spell that stand open: those of the only version or of the chosen one. */
 export const waysOn = (page: Page) =>
