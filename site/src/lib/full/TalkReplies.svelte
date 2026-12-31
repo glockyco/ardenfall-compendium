@@ -1,6 +1,7 @@
 <script lang="ts">
   import FoldRow from "./FoldRow.svelte";
   import type { TalkQuestion } from "./talk.ts";
+  import LoreNote from "./LoreNote.svelte";
   import TalkAnswer from "./TalkAnswer.svelte";
 
   /** What a player can say at one point. Each line opens its answer, and what they can say next stands in that. */
@@ -14,7 +15,7 @@
 </script>
 
 <ul class:inner={isInner}>
-  {#each replies as { id, asks, gains, beats }, at (at)}
+  {#each replies as { id, asks, gains, beats, lore }, at (at)}
     <FoldRow {id} {open}>
       {#snippet label()}
         {#each asks as { text, needs } (text)}
@@ -25,6 +26,7 @@
         {#each gains as gain (gain)}<small>{gain}</small>{/each}
       {/snippet}
       <TalkAnswer {beats} {open} />
+      {#if lore}<LoreNote {...lore} />{/if}
     </FoldRow>
   {/each}
 </ul>

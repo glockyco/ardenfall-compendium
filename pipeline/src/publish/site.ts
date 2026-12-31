@@ -5,6 +5,7 @@ import { gameOf } from "../snapshot/identity.ts";
 import type {
   AchievementsDocument,
   EnchantmentDocument,
+  LoreDocument,
   SpellDocument,
   WordDocument,
 } from "./document.ts";
@@ -30,6 +31,8 @@ export interface Published {
   readonly enchantments: readonly EnchantmentDocument[];
   /** Null as long as no written text tells of them. */
   readonly achievements: AchievementsDocument | null;
+  /** The same. */
+  readonly lore: LoreDocument | null;
 }
 
 export function publishSite(loaded: LoadedSnapshot, plays: Plays, wording: Wording): Published {
@@ -49,5 +52,6 @@ export function publishSite(loaded: LoadedSnapshot, plays: Plays, wording: Wordi
     words: gameOf(loaded.snapshot.build) === "demo" ? [] : publishWords({ items, cast }),
     enchantments: publishEnchantments(items),
     achievements: null,
+    lore: null,
   };
 }

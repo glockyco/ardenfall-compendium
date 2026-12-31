@@ -16,6 +16,8 @@ import { usesOf } from "#lib/full/uses.server.ts";
 import { fightingWith } from "#lib/full/weapons.server.ts";
 import { islandsPath } from "#lib/guide/islands.ts";
 
+import { LOST, loreRead } from "#lib/full/lore.server.ts";
+
 const worthOf = (value: number) =>
   value > 0 ? `Worth ${grouped(value)} ${money}.` : "Can't be sold.";
 
@@ -54,7 +56,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
     book: version.facts.book && { pages: version.facts.book.pages, pictureSha256: version.facts.book.pictureSha256 }, // prettier-ignore
     raises: version.facts.book?.raises ?? null,
     teaches: version.facts.teaches,
-    withoutSource: version.withoutSource,
+    withoutSource: version.facts.book && version.withoutSource === "No known source." ? LOST : version.withoutSource, // prettier-ignore
     recipes: recipesOf(version),
     sources: {
       ...sourcesOf(version, at, uses.rows, item.type === "Money"),
@@ -107,6 +109,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
     /** The item itself, as it looks in the game. Several items can share one look, which has no picture. */
     render: pictureOf(address),
     looks,
+    lore: item.versions.map(({ facts }) => loreRead(address, facts.book?.pages ?? [])),
     /** The creatures that an effect names. */
     called: peopleNamed([...new Set(called)]),
     names,

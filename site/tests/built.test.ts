@@ -13,6 +13,7 @@ import type {
   CreationDocument,
   CreatureDocument,
   ItemDocument,
+  LoreDocument,
   PersonDocument,
   PlaceDocument,
   QuestDocument,
@@ -361,6 +362,41 @@ test("someone who looks for a place that nobody gets to learns that", async () =
     const [, after] = pages.get(path!)!.split(`id="${part}"`);
     expect(saidIn(after!)).toContain(name);
     if (beside !== null) expect(saidIn(pages.get(`/places/${beside}`)!)).toContain(opening!);
+  }
+});
+
+test("each answer about the lore leads to the words on the page of the person, and they lead back", async () => {
+  const { questions } = JSON.parse(await readFile(join(documents, "lore.json"), "utf8")) as LoreDocument; // prettier-ignore
+  const pages = await pagesOf(fullSite);
+  let answers = 0;
+  for (const { address, exchanges, pages: about } of questions) {
+    const own = `/lore/${address}`;
+    const html = pages.get(own)!;
+    for (const { person, quote, answer } of exchanges.flat()) {
+      if (person === null || answer === null) continue;
+      const [, part] = new RegExp(`href="/people/${person.address}#([^"]+)"`).exec(html)!;
+      const [, after] = pages.get(`/people/${person.address}`)!.split(`id="${part}"`);
+      const [row] = after!.split('id="ask-');
+      expect(saidIn(row!)).toContain(quote);
+      expect(row).toContain(`href="${own}"`);
+      answers++;
+    }
+    for (const page of about)
+      expect(pages.get(page.split("#")[0]!), page).toContain(`href="${own}"`);
+  }
+  expect(answers).toBeGreaterThan(0);
+});
+
+test("what a quest reveals about the lore stays out of the search and the cards", async () => {
+  const { questions } = JSON.parse(await readFile(join(documents, "lore.json"), "utf8")) as LoreDocument; // prettier-ignore
+  const search = await readFile(join(fullSite, "search.json"), "utf8");
+  const hidden = questions.flatMap(({ address, spoilers }) => spoilers.flatMap(({ exchanges }) => exchanges.flat().map(({ quote }) => ({ address, text: quote })))); // prettier-ignore
+  expect(hidden.length).toBeGreaterThan(0);
+  for (const { address, text } of hidden) {
+    const card = await readFile(join(fullSite, "tips/lore", `${address}.json`), "utf8");
+    expect(card).toContain("What ");
+    // The first word stands nowhere else.
+    for (const file of [card, search]) expect(file.toLowerCase()).not.toContain(wordsOf(text)[0]!);
   }
 });
 
