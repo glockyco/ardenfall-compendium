@@ -1,0 +1,78 @@
+import { describe, expect, test } from "bun:test";
+import { checkTexts } from "../../src/guides/check.ts";
+import { person, publishedSite, reply, talk } from "../publish/support.ts";
+
+// Old Ada and the miller Bert disagree about who took the goose.
+
+const site = publishedSite({
+  people: [
+    person("ada", "Old Ada", { dialogues: [{ kind: "dialogue", id: "aa11.7755" }] }),
+    person("bert", "Bert", { dialogues: [{ kind: "dialogue", id: "bb22.8866" }] }),
+  ],
+  dialogues: [
+    talk(
+      "aa11.7755",
+      [
+        {
+          gameClass: "x.TopicFlowNode",
+          replies: [reply("goose", { text: "Who took the goose?" })],
+        },
+        { entry: false, role: "speech", lines: ["The fox. *She sighs.* It always comes at night, and nobody stops it."] }, // prettier-ignore
+        { entry: false, role: "speech", speakers: [{ role: "named", ref: { kind: "person", id: "bert" }, quest: null, questObject: null, name: null }], lines: ["Geese fly away."] }, // prettier-ignore
+      ],
+      [{ from: 1, port: "goose", to: 2 }],
+    ),
+    talk("bb22.8866", [{ role: "speech", gameClass: "x.GreetingFlowNode", lines: ["Ada ate it herself."] }]), // prettier-ignore
+  ],
+});
+const ADA = `### [Old Ada](/people/old-ada)
+
+Lost her goose
+
+> The fox. _She sighs._ It [the fox] always comes at night [...] <!-- talk 7755 #2 -->
+`;
+const LIST = `# Lore
+
+<!-- description: Who took the goose. -->
+
+> Nobody knows. <!-- post: https://example.org/post | Geese | Blog | 1 May 2026 -->
+
+- Westford
+  - who-took-the-goose
+`;
+const check = (voices: string, list = LIST) =>
+  checkTexts({}, site, {
+    lore: { "list.md": list, "who-took-the-goose.md": `# Who took the goose?\n\n<!-- picture: people/old-ada -->\n\n${voices}` }, // prettier-ignore
+  });
+const bert = (words: string, source: string) =>
+  `### [Bert](/people/bert)\n\nMiller\n\n> ${words} <!-- talk ${source} -->\n`;
+
+describe("a question about the lore", () => {
+  test("keeps the words of two who answer each other and knows which question they answer", () => {
+    const { problems, lore } = check(`${ADA}\n${bert("Ada ate it herself.", "8866 #1")}`);
+    expect(problems).toEqual([]);
+    const [[ada, other] = []] = lore!.questions[0]!.exchanges;
+    expect(ada?.quote).toBe("The fox. *She sighs.* It [the fox] always comes at night [...]");
+    expect(ada?.answer).toEqual({ talk: 0, ask: "Who took the goose?" });
+    expect(other?.person?.address).toBe("bert");
+  });
+
+  test("stops the publication when the game says something else", () => {
+    expect(check(ADA.replace("at night", "at noon")).problems.join()).toContain("Old Ada doesn't say this"); // prettier-ignore
+    expect(check(ADA.replace("The fox. _She sighs._ It [the fox] always comes at night [...]", "It always comes at night [...] The fox.")).problems.join()).toContain("Old Ada doesn't say this"); // prettier-ignore
+  });
+
+  test("stops the publication when somebody else says it", () => {
+    expect(check(bert("The fox.", "7755 #2")).problems.join()).toContain("Old Ada says talk 7755 #2, not Bert"); // prettier-ignore
+    // Bert joins in on her conversation.
+    const during = (voice: string) =>
+      voice.replace("#3 -->", "#3 --> <!-- during: people/old-ada -->");
+    expect(check(during(bert("Geese fly away.", "7755 #3"))).problems).toEqual([]);
+    expect(check(during(ADA.replace(/> .* <!--/, "> Geese fly away. <!--").replace("#2", "#3"))).problems.join()).toContain("Bert says talk 7755 #3, not Old Ada"); // prettier-ignore
+  });
+
+  test("stops the publication at a link to nothing and at a question that no list has", () => {
+    expect(check(ADA.replace("her goose", "[her goose](/items/goose)")).problems.join()).toContain("there is no page items/goose"); // prettier-ignore
+    expect(check(ADA, LIST.replace("who-took-the-goose", "")).problems.join()).not.toBe("");
+  });
+});

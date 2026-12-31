@@ -40,7 +40,7 @@ import { fightsAt, questPartsAt } from "./questlinks.server.ts";
 import type { Row } from "./rows.ts";
 import { stillOf } from "#lib/map/still.ts";
 import { ringOf } from "#lib/map/reach.ts";
-import { odds, secretIn, shareOf, thereOf, told } from "./sources.ts";
+import { eachOdds, odds, secretIn, shareOf, thereOf, told } from "./sources.ts";
 import { beforePlace, and, capitalized, placesInText, spotName, span } from "./words.ts";
 import { conditionText } from "./named.server.ts";
 import { wayOf } from "./ways.server.ts";
@@ -412,7 +412,7 @@ interface Drop {
   look?: Look;
   value: number;
   amount: string | null;
-  /** Such as `Always`, `12%` or `2 of 3` when only some of those in a place carry it. */
+  /** Such as `Always`, `12%`, `At most 12%` or `2 of 3` when only some of those in a place carry it. */
   chance: string;
 }
 /** The most likely first. `count` is how many of them there are, when the rows are about those in one place. */
@@ -431,7 +431,9 @@ function listed(drops: readonly DropRow[], count: number | null): Drop[] {
         amount: most(amounts) > 1 ? range([amount.from, amount.to, ...amounts]) : null,
         chance:
           chance.kind === "chance"
-            ? odds(chance.any)
+            ? isSure || carriers === count
+              ? capitalized(eachOdds(chance.each))
+              : `At most ${odds(chance.each.to)}`
             : isSure
               ? "Always"
               : count === null

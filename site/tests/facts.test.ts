@@ -177,7 +177,7 @@ test("a creature drops each thing with the chance that it has in the place", () 
     for (const { drops } of dropsAt)
       for (const { item, chance, isSure } of drops) {
         rest = between(rest, `|${item.name}|`);
-        if (chance.kind === "certain" && !isSure) continue;
+        if (!isSure) continue;
         const says = chance.kind === "certain" ? "Always" : odds(chance.any);
         expect(rest, `${item.name} from ${address}`).toMatch(new RegExp(`^(?:\\([^|]*\\|)?${says}\\|`)); // prettier-ignore
         seen[chance.kind === "certain" ? "sure" : "lucky"]++;

@@ -8,5 +8,5 @@
     "allowImportingTsExtensions": true,
     "types": ["$app/types", "bun"]
   },
-  "include": ["src", "tests", "scripts", "vite.config.ts", "playwright.config.ts"]
+  "include": ["src", "tests", "scripts", "preview", "vite.config.ts", "playwright.config.ts"]
 }

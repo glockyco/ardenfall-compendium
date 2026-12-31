@@ -6,7 +6,7 @@ import type {
   Shop,
   ShopStock,
 } from "../../../contract/generated/snapshot.ts";
-import { type Amount, Contents } from "../rules/contents.ts";
+import { type Amount, Contents, sharedSlots } from "../rules/contents.ts";
 import { unitsOf } from "../rules/money.ts";
 import { paidBy } from "../rules/quest-rewards.ts";
 import { startingItems } from "../rules/start.ts";
@@ -230,7 +230,7 @@ class Finder {
           isPeaceful,
           ...(isCreature || !facts.canBePickpocketed
             ? { inPockets: "never", isWorn: false }
-            : this.#worn(id, [...carried.keys()])),
+            : this.#worn(id, appearance, [...carried.keys()])),
         };
         this.#add(id, {
           kind: isCreature ? "creature" : "person",
@@ -269,17 +269,19 @@ class Finder {
    * Whether someone wears a thing or has it in their pockets. `CharacterBase.AutoEquipInventory` puts on the best thing for each slot, and
    * `PickpocketController.HidePickpocketItem` hides from a thief what is worn.
    */
-  #worn(itemId: string, carried: readonly string[]): Pick<Taking, "inPockets" | "isWorn"> {
-    const equipmentOf = (id: string) => this.context.loaded.rows.item.get(id)?.equipment ?? null;
-    const own = equipmentOf(itemId);
-    const slots: readonly string[] = own?.slots ?? [];
+  #worn(
+    itemId: string,
+    { carries, level }: Appearance,
+    carried: readonly string[],
+  ): Pick<Taking, "inPockets" | "isWorn"> {
+    const { rows } = this.context.loaded;
+    const slots = rows.item.get(itemId)?.equipment?.slots ?? [];
     if (slots.length === 0) return { inPockets: "always", isWorn: false };
-    const taken = carried.reduce((sum, id) => {
-      const other = id === itemId ? null : equipmentOf(id);
-      const shared = other?.slots.filter((slot) => slots.includes(slot)).length ?? 0;
-      return sum + (other?.usesAllSlots ? shared : Math.min(shared, 1));
-    }, 0);
-    const isWorn = taken + (own?.usesAllSlots ? slots.length : 1) <= slots.length;
+    const taken =
+      "lists" in carries
+        ? this.#contents.mostWorn(carries, level, slots)
+        : carried.reduce((sum, id) => sum + sharedSlots(rows, id, slots), 0);
+    const isWorn = taken <= slots.length;
     return { inPockets: isWorn ? "never" : "sometimes", isWorn };
   }
 

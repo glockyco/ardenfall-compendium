@@ -6,6 +6,7 @@
   import { watchFolds } from "./folds.svelte.ts";
   import Groups from "./Groups.svelte";
   import { textOf } from "./links.ts";
+  import LoreNotes from "./LoreNotes.svelte";
   import { tieMap } from "./maptie.svelte.ts";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
@@ -117,6 +118,7 @@
       <p><a href={data.faction.href}>Your reputation in {data.faction.name}</a></p>
     {/if}
   </Opening>
+  <LoreNotes notes={data.lore} />
   {#if data.entrance}
     <img
       class="entrance"
@@ -148,6 +150,7 @@
   above={(data.opening.length > 0 && !data.isListed) ||
   data.unconfirmed ||
   data.closed.length > 0 ||
+  data.lore.length > 0 ||
   data.faction ||
   data.entrance
     ? above

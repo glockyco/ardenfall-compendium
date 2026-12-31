@@ -281,6 +281,29 @@ describe("people and creatures", () => {
     ]);
   });
 
+  test("a creature that comes back rolls its list each time, and one of a single spot keeps its roll", () => {
+    const chances = (gameClass: string, rules: Partial<GameRules> = {}) => {
+      const lists = facts({ name: "Imp", lootLists: [count(listRef("flip"))] });
+      const members = {
+        stages: [{ weight: null, during: null, size: null, spawns: [spawn(null)] }],
+      };
+      const published = publish(
+        {
+          items: [gem],
+          lootLists: [coinFlip],
+          characters: [imp({ facts: lists, carries: [] })],
+          spawners: [spawner("s", { gameClass, ...members })],
+        },
+        rules,
+      );
+      return sourcesOf(published, "gem").map(({ chance }) => chance);
+    };
+    expect(chances("NPCRandomSpawner")).toMatchObject([{ any: 0.5 }]);
+    expect(chances("LocalNPCSpawner")).toEqual([]);
+    // The game of the Demo has no such seed.
+    expect(chances("NPCRandomSpawner", { rollsAnew: false })).toEqual([]);
+  });
+
   test("a creature of a later stage comes only after the first ones are dead", () => {
     const stage = (id: string) => ({
       weight: null,
@@ -338,7 +361,7 @@ describe("people and creatures", () => {
   test("a scene that waits for a quest names it, unless the journal hides the quest", () => {
     const laterOf = (hiddenInJournal: boolean) =>
       sources({
-        characters: [imp()],
+        characters: [imp({ facts: facts({ name: "Imp", items: [count(itemRef("gem"))] }) })],
         quests: [startedQuest("lamp", { name: "Light the Lamp", hiddenInJournal })],
         encounters: [
           {
@@ -423,6 +446,25 @@ describe("what people wear", () => {
     const hands = ["Left", "Right"];
     expect(ways(wears("Ring", hands), wears("Band", hands))).toEqual([WORN, WORN]);
     expect(ways(wears("Ring", hands), wears("Glove", hands, true))).toEqual([MAYBE, MAYBE]);
+  });
+
+  test("is every hat that one draw can give, because they never have two of them", () => {
+    const hats = [wears("Cap", ["Head"]), wears("Hat", ["Head"])];
+    const draw = group(hats.map(({ id }) => entry({ item: itemRef(id) })));
+    const waysWith = (draws: number) => {
+      const lists = [count(listRef("hats"), draws)];
+      const ann = { name: "Ann", humanoid: true, canBePickpocketed: true, lootLists: lists };
+      const one = { character: { kind: "character" as const, id: "a" }, rule: null };
+      const published = publish({
+        items: hats,
+        lootLists: [list("hats", [draw]), list("more", [draw])],
+        characters: [character("a", { facts: facts(draws === 1 ? ann : { ...ann, lootLists: [count(listRef("hats")), count(listRef("more"))] }) })], // prettier-ignore
+        spawners: [spawner("s", { gameClass: "NPCRandomSpawner", stages: [{ weight: null, during: null, size: null, spawns: [one] }] })], // prettier-ignore
+      });
+      return sourcesOf(published, "cap")[0]?.conditions[0];
+    };
+    expect(waysWith(1)).toMatchObject({ isWorn: true, isInPocketsUnworn: false });
+    expect(waysWith(2)).toMatchObject({ isWorn: false, isInPocketsUnworn: true });
   });
 });
 

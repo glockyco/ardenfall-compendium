@@ -40,6 +40,7 @@ import { textAbout } from "./houses.server.ts";
 import { contentOf } from "./places.server.ts";
 import { regionOf } from "./regions.server.ts";
 import { atPlace, capitalized, lower } from "./words.ts";
+import { lorePath, loreUrl, pictureFor, questions } from "./lore.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { figureOf, type Photo, viewOf, type Look } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
@@ -391,6 +392,13 @@ export function searchIndex(): SearchIndex {
       // Whoever looks for a place or a faction wants its page.
       if (pageNamed(name) === undefined && !closedPlaces.some((place) => place.name === name))
         entries.push([wordUrl(name), name, at(kinds, "Word"), -1, meanings[0]!, [], others.join(" ")]); // prettier-ignore
+  if (questions.size > 0)
+    entries.push([lorePath, "Lore", at(kinds, "List of questions"), -1, "", [], "story history background canon"]); // prettier-ignore
+  for (const question of questions.values()) {
+    const { address, title, intro, exchanges, search } = question;
+    const said = exchanges.flat().flatMap(({ person, book, quote, note }) => [(person ?? book)!.name, quote, note?.text ?? ""]); // prettier-ignore
+    entries.push([loreUrl(address), title, at(kinds, "Lore"), at(icons, viewOf(pictureFor(question))!), "", [], search, toldIn(intro?.text ?? "", ...said)]); // prettier-ignore
+  }
   for (const { name } of closedPlaces)
     entries.push([closedPath, name, at(kinds, "Place"), -1, CLOSED, []]);
   const lost = lostOf();

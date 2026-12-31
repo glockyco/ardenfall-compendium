@@ -158,7 +158,7 @@ export const shareOf = ({ chance }: Pick<Source, "chance">) =>
   chance.kind === "certain" ? 1 : chance.any;
 
 /** "4%" for equal containers, or "25% to 50%" from the worst to the best. */
-function each({ from, to }: Range): string {
+export function eachOdds({ from, to }: Range): string {
   const [worst, best] = [odds(from), odds(to)];
   if (worst === best) return best;
   return from < LEAST ? `at most ${best}` : `${worst} to ${best}`;
@@ -245,7 +245,7 @@ export function eachValueOf(source: Source): ReturnType<typeof valueOf> {
   const { chance, count, amount } = source;
   if (source.kind === "shop" || chance.kind === "certain" || count === 1) return valueOf(source);
   const unit = amount.to > 1 ? `chance of ${range(amount)} each` : "chance each";
-  return { value: each(chance.each), unit };
+  return { value: eachOdds(chance.each), unit };
 }
 /** The same in a few words. Empty for a single one that is always there. */
 export function getting(source: Source): string {

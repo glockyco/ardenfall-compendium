@@ -2,7 +2,14 @@ import { oneItem, theOwn } from "../../../../pipeline/src/publish/roles.ts";
 import { goodsOf } from "../../../../pipeline/src/publish/goods.ts";
 import { isHouseKey } from "../../../../pipeline/src/publish/keys.ts";
 import type { Habitat, PersonDocument, PlaceDocument } from "../../../../pipeline/src/publish/document.ts"; // prettier-ignore
-import { byName, type Card, type CastData, type PlaceGroup, type Shelf } from "./castlist.ts";
+import {
+  byName,
+  type Card,
+  type CastData,
+  type PlaceGroup,
+  type Shelf,
+  sharedHomes,
+} from "./castlist.ts";
 import { countOf, faceOf, habitatsShown, isCutout, isGuard, isSure } from "./cast.server.ts";
 import { levelText, levelsOf } from "./creatures.server.ts"; // prettier-ignore
 import { creatures, items, people, placeDocuments, placeTitle, titleOf } from "./documents.server.ts"; // prettier-ignore
@@ -11,7 +18,7 @@ import { placeNamed, questNamed } from "./named.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { placePath } from "./placelinks.ts";
 import { placesIn, regionsInOrder } from "./regionorder.server.ts";
-import { and, isPlaceName, placeInText } from "./words.ts";
+import { and, placeInText } from "./words.ts";
 import { questPartsAt } from "./questlinks.server.ts";
 import { many, personAt, purposes, purposesOf, type Purpose } from "./people.server.ts";
 
@@ -179,8 +186,6 @@ function personCard(person: PersonDocument): Card {
   };
 }
 
-/** So many people make a place worth a heading of its own. */
-const SEVERAL = 3;
 /**
  * Everyone once, by the region where they are. First come those who do something for a player. A name that people in
  * several regions share belongs to none of them.
@@ -193,12 +198,7 @@ export function peopleList(): CastData {
   }));
   const sorted = all.toSorted((a, b) => Number(a.card.isShared ?? false) - Number(b.card.isShared ?? false) || a.rank - b.rank || byName(a.card, b.card)); // prettier-ignore
   const regions = regionsInOrder();
-  // A place with a few people stands above them instead of on each of their rows.
-  const homes = Map.groupBy(sorted, ({ card }) => card.where?.length === 1 ? card.where[0]!.text : ""); // prettier-ignore
-  for (const [name, own] of homes) {
-    const href = own[0]!.card.where?.[0]?.href;
-    if (href && isPlaceName(name) && own.length >= SEVERAL) for (const { card, regions: around } of own) if (around.size === 1) card.home = { name, href }; // prettier-ignore
-  }
+  for (const [card, home] of sharedHomes(sorted)) card.home = home;
   const placed = new Set<Card>();
   const shelves = regions.map((region): Shelf => {
     const { scene } = photosOf("place", region.address);

@@ -1,5 +1,6 @@
 import type { Named, Piece } from "./links.ts";
 import type { Photo } from "./photos.ts";
+import { isPlaceName } from "./words.ts";
 
 /** Someone in a list, with what a player would look for. */
 export interface Card {
@@ -35,6 +36,24 @@ export interface Shelf {
   href?: string;
   picture?: Photo;
   cards: Card[];
+}
+/** So many people make a place worth a heading of its own. */
+const SEVERAL = 3;
+/**
+ * The place that stands once above several people instead of on each of their rows. Someone who can be in several places
+ * or regions has none.
+ */
+export function sharedHomes(
+  people: readonly { card: Card; regions: ReadonlySet<string> }[],
+): Map<Card, Named> {
+  const settled = people.filter(({ card }) => card.where?.length === 1);
+  const homes = new Map<Card, Named>();
+  for (const [name, own] of Map.groupBy(settled, ({ card }) => card.where![0]!.text)) {
+    const href = own[0]!.card.where![0]!.href;
+    if (!href || !isPlaceName(name) || own.length < SEVERAL) continue;
+    for (const { card, regions } of own) if (regions.size === 1) homes.set(card, { name, href });
+  }
+  return homes;
 }
 /** The cards of a shelf by the place that stands above them, and then those who are alone at theirs. */
 export function byHome(cards: readonly Card[]): { home: Named | undefined; cards: Card[] }[] {
