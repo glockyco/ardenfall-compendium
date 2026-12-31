@@ -94,7 +94,7 @@
       "icon": null,
       "start": 3,
       "startAsMajor": 8,
-      "from": [],
+      "from": [{ "attribute": "agility", "share": 1 }],
       "most": 100
     },
     {
@@ -217,7 +217,7 @@
       "icon": null,
       "start": 3,
       "startAsMajor": 8,
-      "from": [],
+      "from": [{ "attribute": "perception", "share": 1 }],
       "most": 100
     },
     {

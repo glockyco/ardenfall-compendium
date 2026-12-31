@@ -117,11 +117,16 @@ export const wordsOf = (text: string) =>
 /** Words that a reader leaves out or mixes up without meaning anything by it. */
 export const small: ReadonlySet<string> = new Set(["of", "the", "a", "an", "to", "in", "on", "and", "for", "as", "with"]); // prettier-ignore
 /** What a reader writes around the word that counts, as in "how do I heal". A name can hold them too. */
-export const asking: ReadonlySet<string> = new Set(["how", "where", "what", "which", "who", "when", "why", "is", "are", "do", "does", "can", "i", "my", "me", "find", "get", "near", "there", "any", "some", "all", "best", "better", "good", "fast", "list"]); // prettier-ignore
+export const asking: ReadonlySet<string> = new Set(["how", "where", "what", "which", "who", "when", "why", "is", "are", "do", "does", "can", "i", "my", "me", "find", "get", "near", "there", "any", "some", "all", "best", "better", "good", "fast", "list", "too", "something"]); // prettier-ignore
 /** Words that stand in every text. Nobody looks for what a page says by one of them. */
 export const common: ReadonlySet<string> = new Set("about again also and are back because but don each else even every from has have here how into isn its more most not one only other out over than that the their them then there they this too two until was what when who will with you your yourself".split(" ")); // prettier-ignore
 /** A word with the same meaning is worth less than a whole name, and more than a part of one. */
 const MEANT = 0.98;
+/**
+ * The words of a question about lore are the names of whoever answers it. Whoever types such a name wants that person or
+ * place, so the question comes after everything that has the name itself, also after a step of a quest.
+ */
+const ASKED_OF = 0.88;
 /** So much is a word of the text worth. */
 const TOLD = 0.6;
 /** The least that a word has to fit to count without the rest of a name. */
@@ -189,16 +194,18 @@ function typos(a: string, b: string, limit: number, open = false): number {
   return open ? Math.min(...last) : (last[b.length] ?? limit + 1);
 }
 
+/** What a word is worth that has only an "s" more, such as "Bo's" for "bo". */
+const OWNED = 0.98;
 /** How well a typed word fits a word of a name as it is, from 0 to 1. "bow" also finds the bows, such as "shortbow". */
 function fit(typed: string, word: string): number {
   if (typed === word) return 1;
   // Such as "beacon" for "Beacon's", which stands here without its apostrophe.
-  if (word === `${typed}s`) return 0.98;
+  if (word === `${typed}s`) return OWNED;
   if (word.startsWith(typed)) return 0.8 + 0.15 * (typed.length / word.length);
   return isWeaponOf(typed, word) ? 0.94 : 0;
 }
-/** Any other part of a word counts only when nothing else fits. */
-const fitInside = (typed: string, word: string) => fit(typed, word) || (typed.length > 2 && word.includes(typed) ? 0.5 : 0); // prettier-ignore
+/** Any other part of a word counts only when nothing else fits. Three letters stand in too many, such as "orc" in "torch". */
+const fitInside = (typed: string, word: string) => fit(typed, word) || (typed.length > 3 && word.includes(typed) ? 0.5 : 0); // prettier-ignore
 /** The same for a whole word with typos. */
 function fitWhole(typed: string, word: string): number {
   const limit = allowed(typed.length);
@@ -235,6 +242,7 @@ function score(
 ) {
   let sum = 0;
   let counted = 0;
+  let isBegun = false;
   const used = new Set<number>();
   for (const { word, fits } of typed) {
     let [best, at] = [0, -1];
@@ -243,6 +251,8 @@ function score(
     const counts = !small.has(word);
     if (counts && best === 0) return 0;
     used.add(at);
+    // "Bo's Hat" is a hat, so it doesn't begin with what "bo" means.
+    if (at === 0 && best !== OWNED) isBegun = true;
     if (counts) sum += best;
     counted += Number(counts);
   }
@@ -252,8 +262,10 @@ function score(
   // nothing, or the potion with the longest name would come last.
   // Whoever or whatever has a page comes before the part of another one that tells of it.
   const isPart = part !== "" || entry[0]?.includes("#") === true;
-  const lack = isWhole ? (isPart ? 0.01 : 0) : isPart ? 0.1 : 0.06;
-  return sum / counted - lack + (used.has(0) ? 0.03 : 0);
+  // Several words of one name are hardly there by chance, so it comes before a name with one of them in a place with the other.
+  const left = counted > 1 ? 0.03 : 0.06;
+  const lack = isWhole ? (isPart ? 0.01 : 0) : isPart ? left + 0.04 : left;
+  return sum / counted - lack + (isBegun ? 0.03 : 0);
 }
 
 /** The reader may have run words together or split one. */
@@ -269,6 +281,7 @@ function together(joined: string, name: string, limit: number): number {
 }
 
 const isLast = ({ entry }: Name): boolean => entry[8] === UNOBTAINABLE;
+const isLore = ({ entry }: Name): boolean => entry[0]?.startsWith("/lore/") === true;
 const isQuest = ({ entry }: Name): boolean => entry[0]?.startsWith("/quests/") === true;
 
 /** Prepares an index once for all queries of a visit. */
@@ -403,7 +416,8 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
           isMeant ||= value > best || value === own;
           sum += value;
         }
-        if (sum > 0 && isMeant && !isOnlyAround) add(name, (MEANT * sum) / counted.length);
+        if (sum > 0 && isMeant && !isOnlyAround)
+          add(name, ((isLore(name) ? ASKED_OF : MEANT) * sum) / counted.length);
       }
     };
     /** The pages whose whole name the reader has typed, whatever the other words are. */

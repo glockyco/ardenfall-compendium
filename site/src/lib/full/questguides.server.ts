@@ -11,10 +11,10 @@ import { stillOf } from "#lib/map/still.ts";
 import { peopleNamed } from "./named.server.ts";
 import { placePath } from "./placelinks.ts";
 import { castUrl } from "./cast.server.ts";
-import { creatures, people, places, questUrlAt, worldMap } from "./documents.server.ts";
+import { creatures, people, places, quests, questUrlAt, worldMap } from "./documents.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
 import { insidesOf, onWorld, spotsAt } from "./insides.server.ts";
-import type { Piece } from "./links.ts";
+import { type Piece, textOf } from "./links.ts";
 import { slug } from "./marks.ts";
 import { achievementPhoto, photosOf, questPhoto, type PhotoKind } from "./photos.server.ts";
 import type { Photo } from "./photos.ts";
@@ -45,6 +45,8 @@ export interface WayPart {
   /** What only some readers need. */
   folds: WayPart[];
   spots: Row["spots"];
+  /** The items that a player gets there, by their addresses. */
+  gets: readonly string[];
 }
 export interface EndingRow {
   id: string;
@@ -171,6 +173,7 @@ function partsOf(
       texts: part.texts.map((text) => ({ mark: text.mark, pieces: piecesOf(text) })),
       ...(picture ? { picture: { ...picture, alt: part.alt ?? "" } } : {}),
       spots,
+      gets: part.gets,
       parts: areLettered
         ? parts.map((one, index) => ({ ...one, label: `${step}${"abcdefgh".charAt(index)}` }))
         : parts,
@@ -254,3 +257,41 @@ export function guideOf(
   };
 }
 export type WayGuide = NonNullable<ReturnType<typeof guideOf>>;
+
+/** A step of a quest that gets an item, for the page of the item. */
+export interface ItemStep {
+  quest: string;
+  /** Such as `3`, or `3c` for a way within the step. */
+  number: string;
+  href: string;
+  name: string;
+  texts: WayText[];
+  /** The ways of which one is enough. */
+  ways: { name: string; texts: WayText[] }[];
+  picture?: NonNullable<WayPart["picture"]>;
+}
+/** Every step that gets an item, by the address of the item. */
+const stepsFor = new Map<string, ItemStep[]>();
+for (const quest of quests.values()) {
+  const url = questUrlAt(quest.address);
+  // Without a picture above it, the step keeps its own.
+  const { steps } = guideOf(quest, undefined) ?? { steps: [] };
+  const walk = (part: WayPart, step: string): void => {
+    const number = part.label ?? step;
+    const isWays = part.below === "ways";
+    const own: ItemStep = {
+      quest: quest.name,
+      number,
+      href: `${url}#${part.id ?? `step-${step}`}`,
+      name: part.name,
+      // The last sentence can lead over to the endings, which the page of the quest has.
+      texts: part.texts.filter(({ pieces }) => isWays || !textOf(pieces).endsWith(":")),
+      ways: isWays ? part.parts.map(({ name, texts }) => ({ name, texts })) : [],
+      ...(part.picture ? { picture: part.picture } : {}),
+    };
+    for (const address of part.gets) stepsFor.set(address, [...(stepsFor.get(address) ?? []), own]);
+    for (const one of [...part.parts, ...part.folds]) walk(one, step);
+  };
+  for (const [index, step] of steps.entries()) walk(step, `${index + 1}`);
+}
+export const stepsThatGet = (address: string): readonly ItemStep[] => stepsFor.get(address) ?? [];

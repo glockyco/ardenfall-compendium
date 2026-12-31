@@ -36,6 +36,7 @@ import {
   unique,
   withArticle,
 } from "./text.ts";
+import { LOCK_LEVELS } from "./lock-levels.ts";
 import { theOwn } from "./roles.ts";
 import { type Ask, eitherOf, needCondition, textOf } from "./asks.ts";
 import { UNNAMED } from "./unnamed.ts";
@@ -190,18 +191,17 @@ export const sinceTalk = (before: Pick<Until, "text" | "secret">, who: string): 
     : `${since(before.text, before.secret)} and another talk with ${who}`;
 
 /**
- * Whether the ways name what the page of a quest keeps closed until a reader asks for it: something to choose in a
- * conversation, or a task that a player can leave out and that nothing else stands in for.
+ * Whether the only way is something to choose in a conversation, which decides how a quest ends. The page of the quest
+ * keeps that closed until a reader asks for it. Of several ways each leads there, so none of them decides anything.
  */
 const tellsChoice = (ways: readonly Way[], nameOf: QuestNames): boolean =>
-  ways.some((way) =>
-    way.some(
-      (deed) =>
-        nameOf(deed.quest) !== null &&
-        ((deed.kind === "talk" && deed.reply !== null) ||
-          (deed.kind === "step" && deed.isOptional && ways.length === 1)),
-    ),
+  ways.length === 1 &&
+  ways[0]!.some(
+    (deed) => deed.kind === "talk" && deed.reply !== null && nameOf(deed.quest) !== null,
   );
+/** Whether the plain words name a task of the journal or a line of a conversation, which the list words better. */
+const needsWords = (ways: readonly Way[]): boolean =>
+  ways.flat().some((deed) => deed.kind === "step" || (deed.kind === "talk" && deed.reply !== null));
 
 /** Null when we can't tell, or when the pages don't name the quest. What gives a quest away stays in `secret`. */
 export function until(ways: readonly Way[], nameOf: QuestNames, wording: Wording): Until | null {
@@ -210,16 +210,11 @@ export function until(ways: readonly Way[], nameOf: QuestNames, wording: Wording
   if (!tellsChoice(ways, nameOf))
     return {
       ...words,
-      text: wording.of(
-        words.text,
-        words.quests,
-        ways.flat().some(({ kind }) => kind === "step"),
-      ),
+      text: wording.of(words.text, words.quests, needsWords(ways)),
     };
   const names = listed(words.quests.map((name) => `"${name}"`), "and"); // prettier-ignore
   const quests = `the quest${words.quests.length > 1 ? "s" : ""} ${names}`;
-  // Of several ways each leads there, so the quest brings it whatever a player chooses among them.
-  const text = ways.length === 1 ? `a choice in ${quests}` : `a step of ${quests}`;
+  const text = `a choice in ${quests}`;
   const [only, ...others] = words.quests;
   const secret = others.length > 0 || only === undefined ? words.text : inQuest(words.text, only);
   return { ...words, text, secret };
@@ -612,9 +607,6 @@ function behindMixed(hours: string, daily: number, locked: readonly ClosedDoor[]
       : `The other one is always locked${levelIn(only!.ways)}.${rest.text.slice(rest.where.length + 1)}`;
   return { ...rest, where, short: where, opens: `${daytime} ${always}`, text: `${where}. ${daytime} ${always}` }; // prettier-ignore
 }
-
-/** In the order of the game, which counts them from 0. */
-export const LOCK_LEVELS = ["Very Easy", "Easy", "Medium", "Hard", "Very Hard"] as const;
 
 const NUMBERS = ["", "one", "two", "three", "four"];
 const ORDINALS = ["first", "second", "third", "fourth"];

@@ -13,7 +13,7 @@ import type {
   Version,
 } from "./document.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
-import { holdersAt, wholeOf } from "./chances.ts";
+import { holdersAt, partsOf, partsText, wholeOf } from "./chances.ts";
 import { needWords } from "./need-words.ts";
 import { isSeveralThings, pluralOf } from "./plural.ts";
 import { grouped } from "./numbers.ts";
@@ -200,11 +200,21 @@ function mainCondition({ kind: way, conditions }: Source): Condition | null {
     if (way === "shop" && kind === "appears") continue;
     const all = conditions.filter((condition) => condition.kind === kind && !isMet(condition));
     // A lock asks for more than the right hour.
-    const found = all.find((condition) => !isOnlyByHours(condition)) ?? all[0];
+    // What a player has or pays ends the sentence, and other needs take one of their own.
+    const found =
+      all.find((one) => (one.kind === "needs" ? one.ask !== null : !isOnlyByHours(one))) ?? all[0];
     if (found !== undefined) return found;
   }
   return null;
 }
+
+/** What has to happen or hold besides the condition that the sentence names first. */
+const besides = ({ kind: way, conditions }: Source, main: Condition | null): Condition[] =>
+  conditions.filter(
+    (one) =>
+      one !== main &&
+      (/^(?:needs|quest|later)$/.test(one.kind) || (one.kind === "appears" && way !== "shop")),
+  );
 
 /** Whether nobody has to open the lock on the way who comes at the right hour. */
 const isOnlyByHours = (condition: Condition): boolean =>
@@ -276,10 +286,13 @@ function sentence(
       : main === null || isSaid
         ? []
         : [main];
-  const told = untold.map((condition) => afterwards(condition, source, doors.length > 0)).join("");
+  const told = [...untold, ...besides(source, main)]
+    .map((condition) => afterwards(condition, source, doors.length > 0))
+    .join("");
   // Whoever steals knows that already.
   const after = isStolen ? told.replaceAll(/ Opening (?:it|them) is a crime\./g, "") : told;
-  return `${said}${ending}${but}.${after}`;
+  const parts = partsText(partsOf(holders));
+  return `${said}${ending}${but}.${parts === null ? "" : ` ${parts}`}${after}`;
 }
 
 /** The condition as the end of a sentence. Empty for one that needs a sentence of its own. */
@@ -374,7 +387,10 @@ function amongAll(source: Source, holders: readonly Source[], { object }: ItemWo
     const many = `${count} ${pluralOf(name)}`;
     return count === 1 ? `the ${name}` : at === 0 ? `the ${many}` : many;
   });
-  return `There is ${chanceOf(oddsOf(source.chance) ?? 1)} to find ${object} in ${listed(names, "and")}${at(source)}`;
+  // Whoever has no lockpick or comes at the wrong hour has a smaller chance.
+  const odds = chanceOf(oddsOf(source.chance) ?? 1);
+  const most = partsOf(holders).length > 0 && !odds.startsWith("less") ? "up to " : "";
+  return `There is ${most}${odds} to find ${object} in ${listed(names, "and")}${at(source)}`;
 }
 
 function onBody(

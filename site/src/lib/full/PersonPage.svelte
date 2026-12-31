@@ -77,6 +77,7 @@
       data.talks.length +
         data.quests.length +
         data.gifts.length +
+        data.houses.length +
         data.rides.length +
         data.services.length +
         data.losses.length ===
@@ -95,6 +96,7 @@
     day: "Schedule",
     travel: "Travel",
     services: "Services",
+    houses: "House for sale",
     quests: data.quests.length === 1 ? "Quest" : "Quests",
     gifts: "Gifts",
     homes: "Places",
@@ -112,6 +114,7 @@
       day: hasDay,
       travel: data.rides.length > 0,
       services: data.services.length + data.losses.length > 0,
+      houses: data.houses.length > 0,
       quests: data.quests.length > 0,
       gifts: data.gifts.length > 0,
       homes: !isStanding && homes.length > 0,
@@ -253,6 +256,14 @@
   {/if}
 {/snippet}
 {#snippet others()}
+  {#if data.houses.length > 0}
+    <Part id="houses" title={titles.houses}>
+      {#each data.houses as { needed, wares: list }, at (at)}
+        {#each needed as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
+        {@render wares(list)}
+      {/each}
+    </Part>
+  {/if}
   {#if data.quests.length > 0}
     <Part id="quests" title={titles.quests}>
       <Rows>

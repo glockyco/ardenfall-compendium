@@ -261,11 +261,13 @@
         >
           Try again
         </button>
-      {:else if typed && find && results.length === 0}No results.
+      {:else if typed && find && results.length === 0}Nothing found for "{query.trim()}". Try fewer
+        words, or the name of a person, a place or an item.
       {:else if typed && !find}Loading.{/if}
     </p>
     {#if !typed || (find && results.length === 0)}
       <nav aria-label="Parts of the site">
+        {#if typed}<p class="ways">All parts of the site</p>{/if}
         <ul>
           {#each rounds as entry (entry.href)}
             <li><MenuRound {entry} sizes="6rem" onclick={close} /></li>
@@ -446,6 +448,10 @@
   }
   p {
     color: var(--ink-soft);
+  }
+  .ways {
+    color: var(--accent);
+    font: var(--font-group);
   }
   nav {
     min-height: 0;

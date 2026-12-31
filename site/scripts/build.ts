@@ -11,6 +11,7 @@ import { appendFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { compare } from "./compare.ts";
 import { gameData, misfits } from "./gamedata.ts";
+import { unanswered } from "./questions.ts";
 import { strayRedirects } from "./redirects.ts";
 
 const site = join(import.meta.dirname, "..");
@@ -50,9 +51,14 @@ export async function buildSite(parts: Parts) {
   await drawSite(parts);
   refuse(await compare(parts.output, parts.documents, parts.isPublic));
 }
+/** The same for documents of the game. The invented ones answer no question of a player. */
+async function buildGame(parts: Parts) {
+  await buildSite(parts);
+  refuse(unanswered(await Bun.file(join(parts.output, "search.json")).json()));
+}
 /** The same for a folder that holds a release: nothing in it may be missing or left over, and old addresses still lead here. */
 export async function buildRelease(parts: Parts) {
-  await buildSite(parts);
+  await buildGame(parts);
   refuse([
     ...(await misfits(parts.documents, parts.output)),
     ...(await strayRedirects(parts.output)),
@@ -73,7 +79,7 @@ if (import.meta.main) {
   if (documents && images && output) {
     if ([publicBuild, protectedBuild].includes(resolve(output)))
       throw new Error(`${output} can be published, so only the site from game-data goes there`);
-    await buildSite({ documents, images, output, isPublic });
+    await buildGame({ documents, images, output, isPublic });
   } else
     await buildRelease({
       documents: gameData,

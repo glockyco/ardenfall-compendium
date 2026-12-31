@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { Node } from "../../../contract/generated/snapshot.ts";
 import { checkTexts } from "../../src/guides/check.ts";
-import { character, check, facts, item, quest, questObject } from "../snapshot/support.ts";
+import { character, check, faction, facts, item, quest, questObject } from "../snapshot/support.ts";
 import {
   action,
   applied,
@@ -179,6 +179,26 @@ describe("what a quest gives and changes", () => {
   });
 });
 
+describe("the step that gets a quest item", () => {
+  const documents = site.items.documents.map((one) => ({
+    ...one,
+    versions: one.versions.map((own) => ({ ...own, facts: { ...own.facts, questItem: true } })),
+  }));
+  const needed = { ...site, items: { ...site.items, documents } };
+  const step = (setting: string) => checkTexts({ "the-lost-goose.md": `# The Lost Goose\n\n## Way\n\n1. **Go to the pond.** ${setting} Look down. <!-- page: Old Ada -->\n` }, needed); // prettier-ignore
+
+  test("stands in the document, and its text names an item that exists", () => {
+    const { guides, problems } = step("<!-- gets: goose-feather -->");
+    expect(problems).toEqual([]);
+    expect(guides.get("the-lost-goose")?.steps[0]?.gets).toEqual(["goose-feather"]);
+    expect(step("<!-- gets: gander-feather -->").problems[0]).toMatch(/line 5\b.*gander-feather/);
+  });
+
+  test("stops the publication when no text says it", () => {
+    expect(step("").problems).toEqual([expect.stringContaining("Goose Feather")]);
+  });
+});
+
 describe("the form of a written text", () => {
   test("a sentence without a source stops the publication", () => {
     expect(problemsWith("")).toEqual([expect.stringMatching(/line 5\b.*Lie to her/)]);
@@ -338,6 +358,26 @@ describe("the names in a written text", () => {
         },
       ],
       [{ text: "Potion of Luck", item: { address: "potion-of-luck" }, version: null }],
+    ]);
+  });
+
+  test("lead to a faction where a text tells of its opinion, and to the village of its name elsewhere", () => {
+    const { factions } = publishedSite({
+      factions: [faction("Westford"), faction("Eastern Snorfs")],
+      people: ["Westford", "Eastern Snorfs"].map((id) =>
+        person(id, `Ann of ${id}`, { factions: [{ kind: "faction", id }] }),
+      ),
+    });
+    const text = `## Way\n\n1. **Ask in Westford.** You get +5 reputation with the Snorfs, and -3 with Westford. ${page}\n`;
+    const { guides } = checkTexts(
+      { "the-lost-goose.md": `# The Lost Goose\n\n${text}` },
+      { ...site, factions },
+    );
+    const [step] = guides.get("the-lost-goose")!.steps;
+    expect(step!.title!.links).toMatchObject([{ place: { address: "westford" }, faction: null }]);
+    expect(step!.texts.flatMap(({ links }) => links)).toMatchObject([
+      { text: "Snorfs", faction: { address: "eastern-snorfs" } },
+      { text: "Westford", place: null, faction: { address: "westford" } },
     ]);
   });
 

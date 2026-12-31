@@ -20,8 +20,6 @@ type Deed =
       readonly quest: Quest;
       readonly phase: number | null;
       readonly title: string;
-      /** Whether a player can complete the quest without it. */
-      readonly isOptional: boolean;
     }
   | {
       /** So many of some people or creatures. */
@@ -311,7 +309,6 @@ function stepOf(quest: Quest, part: Check["questPart"]): Way {
       quest,
       phase: part?.phase ?? null,
       title: title.replace(/\.$/, ""),
-      isOptional: row?.optional === true,
     },
   ];
 }

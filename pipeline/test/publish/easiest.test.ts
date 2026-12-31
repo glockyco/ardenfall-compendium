@@ -7,6 +7,7 @@ import { fitPlays, playFingerprint, type PlayRecord } from "../../src/reach/play
 import { indexSnapshot } from "../../src/snapshot/load.ts";
 import {
   character,
+  check,
   entry,
   faction,
   facts,
@@ -21,6 +22,7 @@ import {
 import {
   action,
   at,
+  COIN,
   container,
   count,
   door,
@@ -28,9 +30,12 @@ import {
   page,
   person,
   placed,
+  PLAYER,
   publish,
   recipeFor,
+  reply,
   spawner,
+  startedQuest,
   talk,
   village,
   WORLD,
@@ -259,9 +264,32 @@ describe("the first sentence of an item", () => {
     };
     // The lock holds only for the chest.
     expect(easiest(members)).toMatchObject({
-      text: expect.stringMatching(/36% chance .*the barrel and the chest in Westford\.$/),
+      text: expect.stringMatching(/36% chance .*the barrel and the chest in Westford\. .*\bone\b.* locked \(Hard\)/i), // prettier-ignore
       chance: { any: 0.36 },
     });
+  });
+
+  test("names the quest that something needs beside a trait or a price", () => {
+    const give = action("giveItem", { who: PLAYER, subjects: [CUP] });
+    const pays = action("changeMoney", { who: PLAYER, amount: -900 });
+    const rich = check({ kind: "money", comparison: "GreaterOrEqualTo", amount: 900 });
+    const during = (...paid: ReturnType<typeof action>[]) =>
+      sentence({
+        items: [...cup, COIN],
+        people: [person("ann", "Ann", { dialogues: [{ kind: "dialogue", id: "chat" }] })],
+        quests: [startedQuest("lamp", { name: "The Lamp" })],
+        dialogues: [
+          talk(
+            "chat",
+            [{ replies: [reply("buy", { condition: rich })] }, { actions: [give, ...paid] }],
+            [{ from: 1, to: 2, port: "buy" }],
+            { quest: { kind: "quest", id: "lamp" } },
+          ),
+        ],
+      });
+    expect(during()).toMatch(/900 Pennies.*"The Lamp"/);
+    // Money that is gone afterwards is a price.
+    expect(during(pays)).toMatch(/for 900 Pennies.*"The Lamp"/);
   });
 
   test("names whom to fight and whom to pickpocket", () => {

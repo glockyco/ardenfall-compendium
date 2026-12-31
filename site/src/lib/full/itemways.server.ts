@@ -1,5 +1,11 @@
 import { whoseBody } from "../../../../pipeline/src/publish/nameless.ts";
-import { chanceIn, holdersAt, wholeOf } from "../../../../pipeline/src/publish/chances.ts";
+import {
+  chanceIn,
+  holdersAt,
+  partsOf,
+  partsText,
+  wholeOf,
+} from "../../../../pipeline/src/publish/chances.ts";
 import type {
   Condition,
   Range,
@@ -420,15 +426,21 @@ function bulkOf(sources: readonly Source[], id: string, said: ReadonlySet<string
   const names = and(kinds.length > EACH ? [...kinds.slice(0, 2), "more"] : kinds);
   const { place } = best;
   const height = best.conditions.find(({ kind }) => kind === "away");
-  const what = holdersOf(holdersAt(open.find((source) => placeKey(source) === placeKey(best))!, sources)); // prettier-ignore
+  const searched = holdersAt(
+    open.find((source) => placeKey(source) === placeKey(best))!,
+    sources,
+  );
+  const what = holdersOf(searched);
+  const parts = partsText(partsOf(searched));
   const alike = places.filter((source) => told(source) === value).length - 1;
   // One place stands for all with its chance.
   const where =
     places.length === 1
       ? capitalized(what)
-      : `The best of them${isBetterStolen ? " without stealing" : ""}: ${what}`;
-  const counted = (count: number) => `${count} other place${count === 1 ? " is" : "s are"}`;
-  const after = alike > 0 ? `. ${counted(alike)} just as good.` : ".";
+      : `The best chance${isBetterStolen ? " without stealing" : ""}: ${what}`;
+  const others = alike === 1 ? "1 other place has" : `${alike} other places have`;
+  // What only some of them ask for stands before the other places, or "them" would mean those.
+  const after = `.${parts === null ? "" : ` ${parts}`}${alike > 0 ? ` ${others} the same chance.` : ""}`;
   return {
     id,
     name: capitalized(names),

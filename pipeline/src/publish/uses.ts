@@ -87,9 +87,11 @@ function questsWith(
   itemIds: ReadonlySet<string>,
 ): Uses["quests"] {
   const uses = new Map<string, Uses["quests"][number]>();
-  const add = (quest: string | null, text: string, people: readonly string[] = []): void => {
-    uses.set(`${quest}\n${text}`, { quest, text, people });
+  const add = (quest: string | null, text: string | null, people: readonly string[] = []): void => {
+    if (text !== null) uses.set(`${quest}\n${text}`, { quest, text, people });
   };
+  /** The game marks what only a quest needs. Nobody keeps it, so that the quest takes it says nothing. */
+  const isQuestItem = [...itemIds].some((id) => loaded.rows.item.get(id)?.questItem === true);
   const called = (name: string) => (cast.linkOf(name)?.kind === "creature" ? `the ${name}` : name);
   /** Where the objects of a talk are. Of one that belongs to a quest, the page of the quest says it. */
   const placeOf = ({ quest, speakers }: Story): string => {
@@ -115,7 +117,9 @@ function questsWith(
           ? `You can use ${amount} at ${listed(objects.map(placed), "or")}${placeOf(story)}.`
           : story.quest === null
             ? `You can use ${amount} at an unnamed object.`
-            : `The quest takes ${amount} from you.`,
+            : isQuestItem
+              ? null
+              : `The quest takes ${amount} from you.`,
       people,
     );
   }
@@ -125,16 +129,14 @@ function questsWith(
     const people = namesIn(story, true);
     const objects = namesIn(story, false);
     if (people.length > 0) {
-      add(
-        quest,
-        `If you have it with you, you can say something else to ${listed(people.map(called), "or")}.`,
-        people,
-      );
+      // What someone only notices by themselves is nothing that a player does with it.
+      if (!isShown(story, itemIds)) continue;
+      const whom = listed(people.map(called), "or");
+      add(quest, isQuestItem ? `You can show it to ${whom}.` : `You need it for a reply to ${whom}.`, people); // prettier-ignore
     } else if (objects.length > 0)
       add(quest, `You can use it at ${listed(objects.map(placed), "or")}${placeOf(story)}.`);
   }
-  // The game marks what only a quest needs, but no step may say what for.
-  const isQuestItem = [...itemIds].some((id) => loaded.rows.item.get(id)?.questItem === true);
+  // No step may say what a quest item is for.
   if (isQuestItem && uses.size === 0) {
     const giving = stepsOf(stories).filter(
       ({ action }) =>
@@ -155,17 +157,26 @@ function namesIn({ speakers }: Story, isPerson: boolean): string[] {
   return [...new Set(named.flatMap(({ name }) => name ?? []))];
 }
 
-function asksFor({ graph }: Story, itemIds: ReadonlySet<string>): boolean {
-  const asks = (check: Check | null): boolean =>
-    check !== null &&
-    !check.negated &&
-    ((check.kind === "item" && check.subjects.some(({ id }) => itemIds.has(id))) ||
-      check.checks.some(asks));
-  return graph.nodes.some(
-    ({ condition, trigger, replies, branches }) =>
-      asks(condition) ||
-      asks(trigger) ||
-      replies.some((reply) => asks(reply.condition) || asks(reply.check)) ||
-      branches.some((branch) => asks(branch.condition)),
+/** Whether a check asks for one of the items. */
+const asks = (check: Check | null, itemIds: ReadonlySet<string>): boolean =>
+  check !== null &&
+  !check.negated &&
+  ((check.kind === "item" && check.subjects.some(({ id }) => itemIds.has(id))) ||
+    check.checks.some((one) => asks(one, itemIds)));
+/** Whether a player can say something only with the item. */
+const isShown = ({ graph }: Story, itemIds: ReadonlySet<string>): boolean =>
+  graph.nodes.some(({ replies }) =>
+    replies.some((reply) => asks(reply.condition, itemIds) || asks(reply.check, itemIds)),
+  );
+
+function asksFor(story: Story, itemIds: ReadonlySet<string>): boolean {
+  return (
+    isShown(story, itemIds) ||
+    story.graph.nodes.some(
+      ({ condition, trigger, branches }) =>
+        asks(condition, itemIds) ||
+        asks(trigger, itemIds) ||
+        branches.some((branch) => asks(branch.condition, itemIds)),
+    )
   );
 }

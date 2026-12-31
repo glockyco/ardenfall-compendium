@@ -58,6 +58,7 @@ import {
   itemWords,
   lists,
   losable,
+  openProblems,
   pageWords,
   questList,
   restWords,
@@ -71,7 +72,7 @@ import { isTable } from "./track.ts";
 const seenOn = ({ carries, sells }: PersonDocument) =>
   toldIn(
     ...carries.filter(({ type }) => /^(?:Clothing|Mask|.+ Armor)$/.test(type)).map(({ item }) => item.name), // prettier-ignore
-    ...(sells.length > 0 ? ["merchant"] : []),
+    ...(sells.length > 0 ? ["merchant", "shop", ...sells.map(({ type }) => type)] : []),
   );
 
 /** The words of a text that a search can look for, each once. */
@@ -130,8 +131,10 @@ function questParts(quest: Quest): Other[] {
   };
   for (const [at, step] of guide.steps.entries())
     walk(step, step.id ?? `step-${at + 1}`, placeOf(at));
-  for (const { id, name: title, texts } of guide.problems)
-    parts.push([title, id ?? "problems", name, pageWords[`${questUrl(name)}#${id}`] ?? "", toldIn(saidIn(texts)), "problem"]); // prettier-ignore
+  for (const { id, name: title, texts } of guide.problems) {
+    const address = `${questUrl(name)}#${id}`;
+    parts.push([title, id ?? "problems", name, pageWords[address] ?? "", toldIn(saidIn(texts)), openProblems.has(address) ? undefined : "problem"]); // prettier-ignore
+  }
   for (const { id, name: title } of guide.endings.rows)
     parts.push([title, id, name, "", "", "outcome"]);
   return parts;

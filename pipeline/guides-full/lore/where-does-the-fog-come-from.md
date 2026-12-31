@@ -8,7 +8,7 @@
 
 ### [Hiamo](/people/hiamo)
 
-Merchant in [Bisawa](/places/bisawa) <!-- page people/hiamo: Hiamo sells potions, scrolls, slates and more -->
+Merchant in [Bisawa](/places/bisawa) <!-- page people/hiamo: Hiamo sells potions -->
 
 > Folks all say different. The fog's been here since I was small. <!-- talk bd84774a #49 -->
 

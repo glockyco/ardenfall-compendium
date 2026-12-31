@@ -22,10 +22,13 @@ const COMMON =
 /** Where a player stands beside or on something and not in it. */
 const BESIDE =
   /^(?:caravan|docks|field|homestead|lighthouse|merchant|outlook|remains|stream|trader|watchtower)$/i;
-/** The word that says what a place is: `Temple` in `Haneyura Temple of the Flower`. */
+/**
+ * The word that says what a place is: `Temple` in `Haneyura Temple of the Flower`, and `Caravan` in `Traveling Caravan
+ * north of Westford`, as one of several places with a name is called.
+ */
 const kindIn = (name: string) =>
   name
-    .replace(/ (?:of|with) .*$/, "")
+    .replace(/ (?:of|with|in|(?:north|south)(?:east|west)?|east|west) .*$/, "")
     .split(" ")
     .at(-1) ?? "";
 /** `the Wisp Field`, but `Westford` and `Hunter's Camp`. */

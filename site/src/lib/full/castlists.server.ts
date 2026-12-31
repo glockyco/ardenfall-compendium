@@ -66,11 +66,11 @@ function lineOf(person: PersonDocument, purpose: Purpose): string {
       return quest.name;
     }
     case "gift": {
-      const [gift] = page.gifts.flatMap(({ wares }) => wares);
+      const [gift] = [...page.houses, ...page.gifts].flatMap(({ wares }) => wares);
       const key = person.gives.find(({ item }) => item.name === gift?.name)?.item.address;
       const opens = (key && items.get(key)?.uses.opens) || [];
       // The pages of the factions call it so too.
-      return isHouseKey(gift?.name ?? "") && opens.length > 0 ? "Gives you a house" : `Gives you ${oneItem(gift?.name ?? "")}`; // prettier-ignore
+      return isHouseKey(gift?.name ?? "") && opens.length > 0 ? "Sells you a house" : `Gives you ${oneItem(gift?.name ?? "")}`; // prettier-ignore
     }
     case "treasure":
       return `Has ${theOwn([...page.pockets, ...page.worn].find(({ isOnly }) => isOnly)?.name ?? "")}`;
@@ -111,8 +111,8 @@ export const isHelpful = (href: string) => {
 export function namesFor(href: string): Named[] {
   const person = people.get(href.replace("/people/", ""));
   if (!person) return [];
-  const { quests, gifts, pockets, worn } = personAt(person.address);
-  const things = [...gifts.flatMap(({ wares }) => wares), ...pockets, ...worn];
+  const { quests, houses, gifts, pockets, worn } = personAt(person.address);
+  const things = [...[...houses, ...gifts].flatMap(({ wares }) => wares), ...pockets, ...worn];
   return [
     ...[...person.quests.flatMap(({ quest }) => quest), ...quests.map(({ name }) => name)].flatMap(questNamed), // prettier-ignore
     ...person.rides.flatMap(({ to }) => placeNamed(to)),

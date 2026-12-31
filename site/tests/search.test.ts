@@ -89,6 +89,8 @@ test("a part of a word counts only when nothing else fits", () => {
   const names = namesAmong("Shell Ring", "Spring Water");
   expect(names("ring")).toEqual(["Shell Ring"]);
   expect(names("prin")).toEqual(["Spring Water"]);
+  // Three letters stand in too many words to say anything.
+  expect(names("pri")).toEqual([]);
 });
 
 test("an item stands before its versions, each with its own place", () => {
@@ -122,6 +124,31 @@ test("a thing that takes points leads to its place and to the page of its attrib
     for (const { address } of places) expect(found).toContain(`/places/${address}`);
     expect(found).toContain(`/character/${stat}`);
   }
+});
+
+test("a name comes before the question about lore that holds it, and before a thing that belongs to them", () => {
+  const names = namesAmong(
+    ["/lore/war", "Was the War Lost?", 0, -1, "", [], "quill"],
+    "Quill's Hat",
+    ["/people/odo-quill", "Odo Quill", 0, -1, "Westford", []],
+    ["/quests/a-lamp", "A Lamp", 0, -1, "Westford", [["Talk to Quill", "step-1", "A Lamp, step 1"]]], // prettier-ignore
+  );
+  expect(names("quill")).toEqual([
+    "Odo Quill",
+    "Quill's Hat",
+    "Talk to Quill",
+    "Was the War Lost?",
+  ]);
+  expect(names("war")).toEqual(["Was the War Lost?"]);
+});
+
+test("a name with all of the words comes before a name with one of them in a place with the other", () => {
+  const names = namesAmong(
+    ["/items/moss", "Moss", 0, -1, "Old Temple", []],
+    ["/items/fern", "Fern Moss", 0, -1, "Old Temple", []],
+    ["/places/temple", "Zorbly Temple of the Moss", 0, -1, "", []],
+  );
+  expect(names("temple of the moss")[0]).toBe("Zorbly Temple of the Moss");
 });
 
 test("the word for a kind of weapon finds the names that end with it, and no password", () => {

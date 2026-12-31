@@ -93,6 +93,25 @@ describe("what the character changes", () => {
     return documents[0]!.versions[0]!.facts.effects[0]!.text;
   };
 
+  test("a recipe promises what its potion does", () => {
+    const text = "Increases Vigor of Self by 50.";
+    const { row, tooltip } = potion("a", "Odd Brew", text, [applied("vigor", 50)]);
+    const published = publish({
+      items: [row, item("sheet", { name: "Odd Brew Recipe", teachesRecipe: { kind: "recipe", id: "r" } })], // prettier-ignore
+      recipes: [recipeFor("r", "Odd Brew", "a")],
+      placedItems: [placed("sheet")],
+      effects: [effect("vigor")],
+      gameAnswers: [
+        tooltip,
+        { ...tooltip, about: itemRef("sheet") },
+        ...written("effect", "vigor", "Increases Vigor of Self by 1", "Increases Vigor of Self by 10"), // prettier-ignore
+      ],
+    });
+    const [sheet, brew] = ["odd-brew-recipe", "odd-brew"].map((address) => page(published, address).versions[0]?.facts.effects); // prettier-ignore
+    expect(brew).toMatchObject([{ text: "Increases Vigor by 25." }]);
+    expect(sheet).toEqual(brew!);
+  });
+
   test("a potion weakens every effect that its text names, wherever the sentence stands", () => {
     const vigor = ["vigor", 50, "Increases Vigor of Self by 1 for 30 Seconds", "Increases Vigor of Self by 10 for 30 Seconds"] as const; // prettier-ignore
     const breath = ["breath", 50, "Restores 1 Breath for Self for 30 Seconds", "Restores 10 Breath for Self for 30 Seconds"] as const; // prettier-ignore

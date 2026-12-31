@@ -12,6 +12,7 @@
     "achievements": "bun run scripts/achievements.ts",
     "menu-pictures": "bun run scripts/menu-pictures.ts",
     "patterns": "bun run scripts/patterns.ts",
+    "questions": "bun run scripts/questions.ts",
     "preview": "wrangler dev --local --port 8797",
     "build:test": "bun run scripts/build-test.ts",
     "test:built": "bun test --timeout 60000 tests",

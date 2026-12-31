@@ -28,6 +28,7 @@ import { chanceOf } from "./chances.ts";
 import { servicesOf } from "./services.ts";
 import { type Step, stepsOf } from "./stories.ts";
 import { isBehindDoor } from "./conditions.ts";
+import { isHouseKey } from "./keys.ts";
 import { creatureOpening, personOpening, type Services } from "./openings.ts";
 import { shownText, capitalized } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
@@ -108,6 +109,7 @@ class CastPublisher {
     const quests = this.#quests(page);
     const rides = this.#rides(page);
     const sells = this.#listed(page, "shop");
+    const gives = this.#listed(page, "gift");
     const teaches = this.#teaches(page);
     const services = servicesOf(this.items.context, this.#steps, page.appearances);
     const race = shownText(rows.race.get(facts.race?.id ?? "")?.name ?? null);
@@ -129,6 +131,7 @@ class CastPublisher {
           faction: groups[0] ?? null,
           quests: this.#starts(page),
           rides,
+          hasHouse: gives.some(({ item }) => isHouseKey(item.name)),
         },
       ),
       race,
@@ -138,7 +141,7 @@ class CastPublisher {
       sells,
       priceChanges: this.#prices(page, sells),
       buys: sells.length === 0 ? null : this.#purchases(page),
-      gives: this.#listed(page, "gift"),
+      gives,
       takes: this.#takes(page),
       teaches,
       services,

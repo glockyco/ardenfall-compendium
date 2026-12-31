@@ -268,6 +268,11 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
           text: `Once your hits have taken ${stagger.health}% of an enemy's full health, your next heavy attack or arrow stuns it for ${stagger.seconds} seconds. After that, the count starts again.`,
         },
         {
+          id: "inventory-numbers",
+          title: "Damage and armor in the inventory",
+          text: "Your inventory shows the same damage and armor of an item to every character. What a hit really deals and how much armor you really have depend on your skills, so the numbers on this site can differ from those in the game. The page of each weapon and armor shows both.",
+        },
+        {
           id: "stamina",
           title: "Stamina",
           text: `You can't attack with a melee weapon when you have no Stamina left, but you can still shoot. Your Stamina starts to refill ${many(n.running.pause, "second")} after you last used it, or ${n.running.emptyPause} seconds after you ran out of it. ${agility} makes it refill faster.`,
