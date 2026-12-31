@@ -3,11 +3,14 @@ import type { GameRules } from "../../src/rules/game.ts";
 import type {
   Action,
   Cell,
+  Check,
   Container,
   Dialogue,
   Door,
   Edge,
   Effect,
+  Encounter,
+  EncounterCharacter,
   Equipment,
   Item,
   Lock,
@@ -98,6 +101,14 @@ export const stat = (gameId: string, name: string): Snapshot["stats"][number] =>
   icon: null,
   affects: [],
   affectsSkills: [],
+});
+export const trait = (id: string, name: string): Snapshot["traits"][number] => ({
+  id,
+  name,
+  description: null,
+  longDescription: null,
+  icon: null,
+  requirement: null,
 });
 export const STATS = [
   stat("alchemy", "Potion Lore"),
@@ -412,6 +423,34 @@ export function spawner(id: string, members: Partial<Spawner>): Spawner {
     drawsItems: false,
     routines: null,
     ...members,
+  };
+}
+
+/** One scene with one character, drawn against nothing at all, which has this weight. */
+export function encounter(
+  characterId: string,
+  nothingWeight: number,
+  conditions: readonly Check[] = [],
+  members: Partial<EncounterCharacter> = {},
+): Encounter {
+  const someone: EncounterCharacter = {
+    character: { kind: "character", id: characterId },
+    drawsItems: true,
+    followsLeader: false,
+    shop: null,
+    dialogues: [],
+    routines: null,
+    ...members,
+  };
+  return {
+    id: "encounter",
+    hasSavedId: true,
+    position: at(),
+    presentAtStart: true,
+    level: { fromArea: true, offset: 0, fixed: null },
+    nothingWeight,
+    nothingDuration: 1,
+    scenes: [{ name: null, weight: 1, duration: 1, conditions, characters: [someone] }],
   };
 }
 
