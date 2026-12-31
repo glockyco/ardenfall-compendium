@@ -49,7 +49,17 @@ export function drawRound<T extends Guessable>(
         if (round.length === ROUND) break;
         if (one.isEasy !== isEasy || round.includes(one)) continue;
         if (round.filter((each) => each.isEasy === isEasy).length >= most) continue;
-        if (round.every((each) => between(each, one) > apart && (apart === 0 || each.name !== one.name))) round.push(one); // prettier-ignore
+        if (round.every((each) => between(each, one) >= apart && (apart === 0 || each.name !== one.name))) round.push(one); // prettier-ignore
       }
   return round.toSorted((a, b) => Number(b.isEasy) - Number(a.isEasy));
+}
+
+/** The round that an address names, such as `abc.def.ghi.jkl.mno`. Null when one of its pictures is gone. */
+export function sharedRound<T extends Guessable>(
+  text: string | null,
+  all: readonly T[],
+): T[] | null {
+  const known = new Map(all.map((one) => [one.code, one]));
+  const round = [...new Set(text?.split("."))].flatMap((code) => known.get(code) ?? []);
+  return round.length === ROUND ? round : null;
 }
