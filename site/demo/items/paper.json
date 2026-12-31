@@ -727,7 +727,7 @@
             },
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is stealing.",
+              "text": "Theft.",
               "short": "Theft",
               "items": [],
               "factions": [],
@@ -794,7 +794,7 @@
             },
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is stealing.",
+              "text": "Theft.",
               "short": "Theft",
               "items": [],
               "factions": [],
@@ -855,7 +855,7 @@
             },
             {
               "kind": "theft",
-              "text": "Owned by someone, so taking it is stealing.",
+              "text": "Theft.",
               "short": "Theft",
               "items": [],
               "factions": [],
