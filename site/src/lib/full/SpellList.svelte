@@ -41,10 +41,10 @@
     { label: "Needs" },
     { label: "Where to get it", isText: true },
   ];
-  /** Some spells work the same at every skill, but still ask for one. */
-  const isLacking = (school: string | null, skill: number | null) => {
+  /** What the character has of a skill that is too low. Some spells work the same at every skill, but still ask for one. */
+  const lackingIn = (school: string | null, skill: number | null) => {
     const own = character.stats.find(({ name }) => name === school);
-    return skill !== null && own !== undefined && valueOf(own.id) < skill;
+    return skill !== null && own !== undefined && valueOf(own.id) < skill ? `you have ${valueOf(own.id)}` : null; // prettier-ignore
   };
   function rowOf({
     href,
@@ -60,6 +60,7 @@
     school,
     isObtainable,
   }: SpellRow): TableRow {
+    const lacks = lackingIn(school, skill);
     return {
       id: href.replace("/spells/", "spell-"),
       name,
@@ -69,7 +70,7 @@
       cells: [
         { text: linked(effectOf(casts, line, shareFor).text, summonedBy(casts)) },
         `${mana}`,
-        { text: skill === null ? "No skill" : `${skill}`, isLack: isLacking(school, skill) },
+        { text: skill === null ? "No skill" : `${skill}`, note: lacks, isLack: lacks !== null },
         isObtainable
           ? { text: [{ text: tool.name, href: tool.href }, { text: ": " }, ...way], note: more }
           : `${NO_WAY}.`,
@@ -81,6 +82,8 @@
 {#snippet table(rows: readonly SpellRow[], label: string)}
   <Table
     title="Spell"
+    lead="Mana"
+    isKept
     {label}
     {columns}
     groups={[{ id: `${label}-list`, rows: rows.map(rowOf) }]}
@@ -105,11 +108,8 @@
         </p>
       </li>
     </ul>
+    <p><a href={ruleUrl("spells")}>How spells work</a></p>
   </More>
-  <p class="links">
-    <a href={listUrl(kindOf("Slate"))}>All slates, scrolls and staves</a>
-    <a href={ruleUrl("spells")}>How spells work</a>
-  </p>
   {#if stats.length > 0}<YourCharacter {stats} />{/if}
   <ListCount
     count={obtainable.length}
@@ -117,7 +117,9 @@
     unobtainable={everything.length - obtainable.length}
     bind:isAll
     {isReady}
-  />
+  >
+    <a href={listUrl(kindOf("Slate"))}>All slates, scrolls and staves</a>
+  </ListCount>
   {#each shown as { id, title, spells } (id)}
     <Part {id} {title}>{@render table(spells, title)}</Part>
   {/each}
@@ -127,11 +129,5 @@
   ul {
     display: grid;
     gap: var(--space-1);
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
-    margin-block: var(--space-3) var(--space-1);
   }
 </style>

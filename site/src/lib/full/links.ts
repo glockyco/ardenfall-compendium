@@ -59,7 +59,8 @@ const PAIR = 18;
 /** What someone says, with each dash at the end of its line and no short word alone in the last one. */
 export const typeset = <T extends { readonly text: string }>(parts: readonly T[]): T[] =>
   parts.map((part, at) => {
-    const text = part.text.replace(/ (?=- )/g, FIXED);
+    // A hyphen at the end would leave the rest of its word alone in the last line.
+    const text = part.text.replace(/ (?=- )/g, FIXED).replace(/(?<=\S-)(?=\S+$)/, "\u2060");
     const [pair = ""] = at === parts.length - 1 ? (/\S+ \S+$/.exec(text) ?? []) : [];
     const isKept = pair !== "" && pair.length <= PAIR;
     return {

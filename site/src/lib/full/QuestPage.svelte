@@ -140,7 +140,7 @@
   {#if data.near}<MoreQuests near={data.near} />{/if}
 {/snippet}
 
-<Scene picture={data.scene} position="50% {50 + 100 * (data.scene?.sky ?? 0)}%">
+<Scene picture={data.scene} isLow position="50% {50 + 100 * (data.scene?.sky ?? 0)}%">
   <Title name={data.name} {kind} />
 </Scene>
 

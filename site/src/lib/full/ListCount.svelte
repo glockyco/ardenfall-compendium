@@ -39,8 +39,9 @@
     margin-top: var(--space-3);
     color: var(--ink-soft);
     font: var(--font-small);
-  }
-  p :global(.link) {
-    margin-left: var(--space-2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-0) var(--space-3);
   }
 </style>

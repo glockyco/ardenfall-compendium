@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { lackOf, shareFor } from "./character/learned.svelte.ts";
+  import { lackOf, ownSkill, shareFor } from "./character/learned.svelte.ts";
   import type { Caster } from "./spells.server.ts";
   import Table from "./Table.svelte";
   import type { TableRow } from "./table.ts";
@@ -14,6 +14,7 @@
   const hasEffect = $derived(list.some(({ casts }) => strengthOf(casts, shareFor).text !== ""));
   const rowOf = ({ id, name, href, look, casts, mana, skill, way, more }: Caster): TableRow => {
     const scale = scaleOf(casts);
+    const lacks = scale && lackOf(scale) ? ownSkill(scale) : null;
     return {
       id,
       name,
@@ -22,7 +23,7 @@
       cells: [
         ...(hasEffect ? [strengthOf(casts, shareFor).text] : []),
         `${mana}`,
-        { text: skill === null ? "No skill" : `${skill}`, isLack: Boolean(scale && lackOf(scale)) },
+        { text: skill === null ? "No skill" : `${skill}`, note: lacks, isLack: lacks !== null },
         { text: way, note: more },
       ],
     };
@@ -31,6 +32,7 @@
 
 <Table
   title="Name"
+  lead="Mana"
   columns={[
     ...(hasEffect ? [{ label: "Effect", isText: true }] : []),
     { label: "Mana" },

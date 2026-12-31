@@ -3,6 +3,8 @@ import { interiorMaps, names, placeDocuments, typeOf } from "#lib/full/documents
 import { insideOf } from "#lib/full/insides.server.ts";
 import { regionOf } from "#lib/full/regions.server.ts";
 import { factionNamed } from "#lib/full/factionlinks.server.ts";
+import { piecesOf } from "#lib/full/guidetext.server.ts";
+import { joined, type Piece, textOf } from "#lib/full/links.ts";
 import { entranceOf, photosOf } from "#lib/full/photos.server.ts";
 import {
   contentOf,
@@ -27,13 +29,19 @@ export function load({ params: { address } }: { params: { address: string } }) {
 
 function listed(address: string, rest: ReturnType<typeof restOf>) {
   const place = placeAt(address);
-  const { name, addition, type, region, centre, opening, access } = place;
+  const { name, addition, type, region, centre, opening, about, access } = place;
   // The sentence about an interior already says how to get in.
   const sentence = withPlaces(opening ?? access ?? "", address, keysTo(place));
   const isSaid = region
     ? sentence.some(({ href }) => href === placeUrl(region.address))
     : type === "Region" && opening !== null;
   const content = contentOf(place);
+  /** The list beside the map names every entrance, so the sentence about them stands only in search results. */
+  const isListed = content.lists.some(({ id, rows }) => id === "entrances" && rows.length > 0);
+  const shown = isListed ? [] : sentence;
+  // The sentence about where it is can lead to the same page already.
+  const isNew = ({ href }: Piece) => !shown.some((piece) => piece.href === href);
+  const texts = about.map(piecesOf).map((pieces) => pieces.map((piece) => (isNew(piece) ? piece : { text: piece.text }))); // prettier-ignore
   const spots = [...content.lists, ...content.below, ...rest]
     .flatMap(({ rows }) => rows)
     .concat(content.unlisted)
@@ -49,7 +57,9 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     region: region && { name: region.name, href: placeUrl(region.address) },
     danger: dangerOf(place),
     centre,
-    opening: sentence,
+    opening: joined([shown, ...texts]),
+    /** Search engines cut off anything longer. */
+    description: textOf(joined([sentence, ...texts.slice(0, 1)])),
     /** The places behind invisible walls that a player sees from here. */
     closed: closedBeside(address),
     faction: factionNamed(name),
@@ -57,8 +67,6 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     picture: photosOf("place", address).scene,
     entrance: entranceOf(address),
     ...content,
-    /** The list beside the map names every entrance, so the sentence about them stands only in search results. */
-    isListed: content.lists.some(({ id, rows }) => id === "entrances" && rows.length > 0), // prettier-ignore
     rest,
     worldMap: onWorldMap(place),
     /** The ground of an interior, which its map shows. */

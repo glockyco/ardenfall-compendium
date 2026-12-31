@@ -14,7 +14,9 @@ export type Other = [
   words?: string | undefined,
   text?: string | undefined,
   /** What gives a quest away and waits for a reader who asks for just that. */
-  secret?: Secret | undefined,
+  secret?: Secret | null | undefined,
+  /** Its own icon, where it has another than its page. */
+  icon?: number | null | undefined,
 ];
 /**
  * An `outcome` of a quest is a result only for its whole name, with or without its small words. What went wrong in a quest, such as "Bo is dead", takes a
@@ -103,6 +105,7 @@ interface Name {
   /** The words of its place, which count beside another word that fits, as in "Ishgana inn". */
   around: number[];
   secret: Secret | undefined;
+  icon: number;
 }
 
 /** Small letters without accents and apostrophes, split into words. */
@@ -296,7 +299,7 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
     });
   const named = (
     entry: Entry,
-    [text, part, place, words = "", told = "", secret]: Other,
+    [text, part, place, words = "", told = "", secret, icon]: Other,
   ): Name => ({
     entry,
     text,
@@ -308,7 +311,9 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
     kind: part === "" ? numbersOf(kinds[entry[2]] ?? "") : [],
     told: numbersOf(told),
     around: entry[8] === UNOBTAINABLE ? [] : numbersOf(place),
-    secret,
+    // The file holds null for what is missing.
+    secret: secret ?? undefined,
+    icon: icon ?? entry[3],
   });
   const names = entries.flatMap((entry) => [
     named(entry, [entry[1], "", entry[4], entry[6], entry[7]]),
@@ -519,11 +524,11 @@ export function searcher({ kinds, icons, entries }: SearchIndex) {
     const typedName = all.join("");
     const asIs = new Set(best.filter(({ part, joined }) => part === "" && joined === typedName).map(({ entry }) => entry[0])); // prettier-ignore
     const results = best
-      .map(({ entry, text, part, place }) => ({
+      .map(({ entry, text, part, place, icon }) => ({
         url: entry[0] && part ? `${entry[0].replace(/#.*$/, "")}#${part}` : entry[0],
         name: text,
         kind: kinds[entry[2]] ?? "",
-        icon: icons[entry[3]] ?? null,
+        icon: icons[icon] ?? null,
         place,
         isObtainable: entry[8] !== UNOBTAINABLE,
       }))

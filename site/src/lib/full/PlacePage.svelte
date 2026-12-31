@@ -5,7 +5,6 @@
   import Cards from "./Cards.svelte";
   import { watchFolds } from "./folds.svelte.ts";
   import Groups from "./Groups.svelte";
-  import { textOf } from "./links.ts";
   import LoreNotes from "./LoreNotes.svelte";
   import { tieMap } from "./maptie.svelte.ts";
   import Opening from "./Opening.svelte";
@@ -47,9 +46,22 @@
     ...(data.tiles.length > 0 ? [{ id: "places", title: "Places" }] : []),
     ...data.below,
     ...data.groups,
+    ...(data.lore.length > 0 || data.faction ? [{ id: "lore", title: "Lore" }] : []),
     ...(data.near.length > 0 ? [{ id: "near", title: "Nearby" }] : []),
     ...(data.rest.length > 0 ? [{ id: "more", title: everything }] : []),
   ]);
+  /** What stands beside the map when nothing else does. Without anything at all, the map has the whole width. */
+  const stray = $derived(
+    data.lists.length + data.beside.length + data.tiles.length > 0
+      ? undefined
+      : data.below.length > 0
+        ? "below"
+        : data.near.length > 0
+          ? "near"
+          : data.rest.length > 0
+            ? "rest"
+            : undefined,
+  );
   const hasMap = $derived(Boolean(data.worldMap ?? data.insides[0]));
   tieMap({ rows: () => all });
 </script>
@@ -58,8 +70,8 @@
   title={titled(title)}
   description={[
     // The entrance of a cave stands there without the name of the cave.
-    ...(textOf(data.opening).includes(data.name) ? [] : [`${title} is a place in ${game}.`]),
-    textOf(data.opening),
+    ...(data.description.includes(data.name) ? [] : [`${title} is a place in ${game}.`]),
+    data.description,
   ].join(" ")}
   path="/places/{data.address}"
 />
@@ -110,11 +122,8 @@
 {/snippet}
 
 {#snippet opening()}
-  <Opening pieces={data.isListed ? [] : data.opening}>
+  <Opening pieces={data.opening}>
     {#each data.closed as pieces (pieces)}<p><Pieces {pieces} /></p>{/each}
-    {#if data.faction}
-      <p><a href={data.faction.href}>Your reputation in {data.faction.name}</a></p>
-    {/if}
   </Opening>
 {/snippet}
 {#snippet above()}
@@ -132,38 +141,39 @@
       />
     </div>
   {:else}{@render opening()}{/if}
-  <LoreNotes notes={data.lore} />
+{/snippet}
+{#snippet near(isBeside: boolean)}
+  <Part id="near" title="Nearby"><Cards items={data.near} {isBeside} /></Part>
+{/snippet}
+{#snippet others()}<Rest id="more" title={everything} parts={data.rest} />{/snippet}
+{#snippet reputation()}
+  <p><a href={data.faction!.href}>Your reputation in {data.faction!.name}</a></p>
 {/snippet}
 {#snippet below()}
-  {@render lists(data.below)}
+  {#if stray !== "below"}{@render lists(data.below)}{/if}
   {#if data.groups.length > 0}<Groups groups={data.groups} />{/if}
-  {#if data.near.length > 0}
-    <Part id="near" title="Nearby">
-      <Cards items={data.near} />
-    </Part>
-  {/if}
-  {#if data.rest.length > 0}
-    <Rest id="more" title={everything} parts={data.rest} />
-  {/if}
+  <LoreNotes notes={data.lore} children={data.faction ? reputation : undefined} />
+  {#if data.near.length > 0 && stray !== "near"}{@render near(false)}{/if}
+  {#if data.rest.length > 0 && stray !== "rest"}{@render others()}{/if}
 {/snippet}
 
 <Page
   {parts}
-  above={(data.opening.length > 0 && !data.isListed) ||
-  data.closed.length > 0 ||
-  data.lore.length > 0 ||
-  data.faction ||
-  data.entrance
-    ? above
-    : undefined}
+  above={data.opening.length > 0 || data.closed.length > 0 || data.entrance ? above : undefined}
   map={hasMap ? placeMap : undefined}
   isMapMain
   label="Map of {data.name}"
-  below={data.below.length + data.groups.length + data.near.length + data.rest.length > 0
+  below={data.below.length +
+    data.groups.length +
+    data.near.length +
+    data.rest.length +
+    data.lore.length >
+    0 || data.faction
     ? below
     : undefined}
 >
-  {@render lists(data.lists)}
+  {@render lists(stray === "below" ? data.below : data.lists)}
+  {#if stray === "near"}{@render near(true)}{:else if stray === "rest"}{@render others()}{/if}
   {#each data.beside as { id, title: name, cards } (id)}
     <Part {id} title={name}>
       <Cards items={cards} isSlim isBeside />

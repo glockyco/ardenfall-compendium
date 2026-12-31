@@ -9,8 +9,6 @@ export interface Column {
   isText?: boolean | undefined;
   /** Whether a phone says what the words are, where they don't say it themselves. It always does with several such columns. */
   isNamed?: boolean;
-  /** Left out where a row is a block, because a phone shows only what a reader compares. */
-  isExtra?: boolean;
   /** For a list that a reader sorts. */
   sort?: Sorting | undefined;
 }
@@ -20,9 +18,17 @@ export interface Sorting {
   /** Undefined until the page's script runs. The head keeps its height, so the list below it doesn't move. */
   onSort: (() => void) | undefined;
 }
+/** The orders of a list that a phone offers above it, where the table has no room for its whole head. */
+export interface Orders {
+  options: readonly { code: string; label: string }[];
+  value: string;
+  onOrder: (code: string) => void;
+  /** Whether the page's script runs. */
+  isReady: boolean;
+}
 interface Cell {
   text: string | readonly Piece[];
-  /** The reader's character lacks what it asks for. */
+  /** The reader's character lacks what it asks for. The note then says what they have, because a color alone tells nothing. */
   isLack?: boolean;
   /** What else to know of the number, in a few words below it. */
   note?: string | null | undefined;

@@ -8,6 +8,7 @@
   import {
     costOfLack,
     lackOf,
+    ownSkill,
     shareFor,
     statAt,
     statsOf,
@@ -69,7 +70,7 @@
               {
                 label: "Needs",
                 value: skill ?? "No skill",
-                isLack: Boolean(scale && lackOf(scale)),
+                ...(scale && lackOf(scale) ? { isLack: true, note: ownSkill(scale) } : {}),
               },
             ]
           : []),

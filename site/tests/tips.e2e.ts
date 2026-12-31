@@ -137,11 +137,11 @@ test("a picture in a list has a card that leaves all of it in view", async ({ pa
   expect(isApart(await boxOf(picture), await boxOf(card(page)))).toBe(true);
 });
 
-test("the card of a name in a table leaves the numbers of its row in view", async ({ page }) => {
+test("a card in a table leaves the numbers of its row in view", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto(`${fullUrl}/items/kinds/weapons`);
   const row = page.getByRole("row").filter({ has: page.getByRole("cell") }).nth(2); // prettier-ignore
-  await rest(row.getByRole("rowheader").getByRole("link").first());
+  await rest(row.getByRole("cell").getByRole("link").first());
   expect(isApart(await boxOf(row), await boxOf(card(page)))).toBe(true);
 });
 

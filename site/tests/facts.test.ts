@@ -468,6 +468,18 @@ test("a place leads to its quests and says how many of a container it has", () =
   expect(several).toBeGreaterThan(0);
 });
 
+test("a place says what someone wrote about it, also where a list names its entrances", () => {
+  const told = places.filter(({ about }) => about.length > 0);
+  expect(told.some(({ ways }) => ways.length > 1)).toBe(true);
+  for (const { address, about } of told) {
+    const path = `/places/${address}`;
+    for (const { text, links } of about) {
+      expect(page(path).replaceAll("|", " ").replace(/ +/g, " ")).toContain(text);
+      for (const { cast } of links) if (cast) expect(built.get(path)).toContain(`href="/people/${cast.address}"`); // prettier-ignore
+    }
+  }
+});
+
 test("a place that nobody gets to is found by its name, and the search and the pages say so", async () => {
   const closed = await single<ClosedPlaceDocument[]>("closed");
   const { entries } = await search();

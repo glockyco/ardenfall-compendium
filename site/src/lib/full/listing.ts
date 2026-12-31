@@ -108,7 +108,7 @@ interface Sort {
 }
 export interface Listing {
   columns: Column[];
-  /** The number that a player compares, which a phone shows alone. Null where the line below the name has it. */
+  /** The number that a player compares first, which a phone shows alone. Null where the things have none. */
   main: string | null;
   filters: Filter[];
   sort: Sort;
