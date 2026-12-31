@@ -177,6 +177,7 @@
     background: var(--ground-deep);
   }
   .loading {
+    max-width: none;
     font: var(--font-small);
     position: absolute;
     inset: 0;

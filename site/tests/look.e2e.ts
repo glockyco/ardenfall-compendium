@@ -42,8 +42,10 @@ for (const address of [...sample(), chosen])
           )
           .toEqual([]);
         expect.soft(await strayOf(page), `parts beside the lines at ${own} px`).toEqual([]);
+        expect
+          .soft(await page.evaluate(looksOff), `texts beside their role at ${own} px`)
+          .toEqual([]);
       }
-      expect.soft(await page.evaluate(looksOff), "texts beside their role").toEqual([]);
       // Letters of another system are a little wider and cut a ring that only just fits here.
       await page.addStyleTag({ content: WIDER });
       expect.soft(await page.evaluate(cutRings), "rings of focus that are cut off").toEqual([]);

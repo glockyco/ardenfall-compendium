@@ -212,8 +212,9 @@
 />
 
 <style>
+  /* It stands in the opening, but its letters are those of any other text. */
   .note {
-    max-width: var(--reading);
+    --reading: 42rem;
     font: var(--font-text);
   }
 </style>

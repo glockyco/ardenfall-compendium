@@ -656,8 +656,23 @@
             "texts": [
               {
                 "mark": null,
-                "text": "It stands behind the inn.",
-                "links": []
+                "text": "Old Wimble lends you one.",
+                "links": [
+                  {
+                    "text": "Old Wimble",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Old Wimble",
+                      "address": "old-wimble"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "version": null
+                  }
+                ]
               }
             ],
             "picture": null,

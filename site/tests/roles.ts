@@ -63,7 +63,7 @@ export function looksOff(): string[] {
     // A word in bold belongs to the sentence around it.
     const role = known.get(own) ?? (one.matches("b, strong, b *, strong *") ? roleIn(one.parentElement!, own.replace(" 800 ", " 400 ")) : undefined); // prettier-ignore
     // A title with a long word gets smaller letters on a phone, but stays larger than the heading of a part.
-    const isFitted = one.matches("h1") && parseFloat(style.fontSize) >= partSize && roleIn(one.parentElement!, own.replace(/^\S+/, `${titleSize}`)) !== undefined; // prettier-ignore
+    const isFitted = one.matches("h1") && parseFloat(style.fontSize) > partSize && roleIn(one.parentElement!, own.replace(/^\S+/, `${titleSize}`)) !== undefined; // prettier-ignore
     if (role === undefined && !isFitted) add(`has no role (${own})`);
     if (style.color === soft && /--font-(?:text|lead)/.test(role ?? "") && one.matches("p, li, dd"))
       add("is a sentence in the grey of small texts");

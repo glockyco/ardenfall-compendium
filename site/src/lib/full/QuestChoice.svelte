@@ -72,7 +72,7 @@
         {#if option.counted}
           <p>One way to this ending:</p>
           <ol>
-            {#each option.counted.way as reply, index (index)}<li>{reply}</li>{/each}
+            {#each option.counted.way as reply, index (index)}<li><p>{reply}</p></li>{/each}
           </ol>
           <p>{option.counted.rule}</p>
           {#if option.counted.replies.length > 0}
@@ -80,7 +80,7 @@
             <ul class="replies">
               {#each option.counted.replies as { text, needs } (text)}
                 <li>
-                  {text}
+                  <p>{text}</p>
                   {#each needs as pieces, index (index)}<small>
                       <Pieces {pieces} />
                     </small>{/each}
@@ -141,7 +141,7 @@
   {:else if replies.length > 1}
     <p>Then say, one after the other:</p>
     <ol>
-      {#each replies as reply, index (index)}<li>{reply}</li>{/each}
+      {#each replies as reply, index (index)}<li><p>{reply}</p></li>{/each}
     </ol>
   {/if}
 {/snippet}

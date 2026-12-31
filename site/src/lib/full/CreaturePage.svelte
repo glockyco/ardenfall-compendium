@@ -163,7 +163,7 @@
         {#each data.warnings as pieces (textOf(pieces))}<p><Pieces {pieces} /></p>{/each}
         {#if advice.length > 0}
           <ul>
-            {#each advice as pieces, at (at)}<li><Pieces {pieces} /></li>{/each}
+            {#each advice as pieces, at (at)}<li><p><Pieces {pieces} /></p></li>{/each}
           </ul>
         {/if}
         {#if armor}<p>{armor}</p>{/if}
