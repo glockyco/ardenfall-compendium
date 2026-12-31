@@ -344,7 +344,7 @@
                 }
               },
               {
-                "text": "Hiamo's prices rise by about 16%.",
+                "text": "Hiamo's prices rise by up to 16%.",
                 "quest": null,
                 "pages": [
                   {
@@ -439,7 +439,7 @@
                 }
               },
               {
-                "text": "Hiamo's prices rise by about 10%.",
+                "text": "Hiamo's prices rise by up to 10%.",
                 "quest": null,
                 "pages": [
                   {
@@ -919,7 +919,7 @@
           }
         },
         {
-          "text": "Hiamo's prices rise by about 10%.",
+          "text": "Hiamo's prices rise by up to 10%.",
           "quest": null,
           "pages": [
             {
@@ -2402,7 +2402,7 @@
                   },
                   {
                     "mark": null,
-                    "text": "Hiamo's prices then rise by about 10% instead of 16%.",
+                    "text": "Hiamo's prices then rise by up to 10% instead of 16%.",
                     "links": [
                       {
                         "text": "Hiamo",
@@ -2536,7 +2536,7 @@
                   },
                   {
                     "mark": null,
-                    "text": "The pass is clear, but Iago blames you and tells you to leave. He still pays you if you ask for a reward. Mirk attacks you if you talk to him, and Hiamo's prices rise by about 16%.",
+                    "text": "The pass is clear, but Iago blames you and tells you to leave. He still pays you if you ask for a reward. Mirk attacks you if you talk to him, and Hiamo's prices rise by up to 16%.",
                     "links": []
                   }
                 ],
@@ -3896,7 +3896,7 @@
                   },
                   {
                     "mark": null,
-                    "text": "Iago asks you to leave Bisawa, and Hiamo's prices rise by about 10%. You can't ask him for Diyuul after this.",
+                    "text": "Iago asks you to leave Bisawa, and Hiamo's prices rise by up to 10%. You can't ask him for Diyuul after this.",
                     "links": []
                   }
                 ],

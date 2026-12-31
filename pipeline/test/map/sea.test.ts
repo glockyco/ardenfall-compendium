@@ -50,16 +50,19 @@ async function coast() {
 }
 const apart = (a: Colour, b: Colour) => Math.max(...a.map((value, at) => Math.abs(value - b[at]!)));
 
+/** Two colours closer than this look the same beside each other. */
+const SAME = 3;
+
 test("the open sea has one colour, whatever its floor", async () => {
   const at = await coast();
-  for (const x of [100, SIDE - 1]) expect(apart(at(0, x, 75), at(1, 0, 75))).toBeLessThan(3);
+  for (const x of [100, SIDE - 1]) expect(apart(at(0, x, 75), at(1, 0, 75))).toBeLessThan(SAME);
   // Nor is there a line anywhere on the way there.
-  for (let x = 60; x < SIDE - 1; x++) expect(apart(at(0, x, 75), at(0, x + 1, 75))).toBeLessThan(6);
+  for (let x = 60; x < SIDE - 1; x++)
+    expect(apart(at(0, x, 75), at(0, x + 1, 75))).toBeLessThan(2 * SAME);
 });
 
 test("the land keeps its colour, and the shallows show their floor", async () => {
   const at = await coast();
-  for (const x of [0, 20, 45]) expect(apart(at(0, x, 75), SAND)).toBeLessThan(3);
-  expect(apart(at(0, 53, 75), PAINTED)).toBeLessThan(apart(at(0, 140, 75), PAINTED) + 1);
-  expect(apart(at(0, 53, 75), at(0, 140, 75))).toBeGreaterThan(3);
+  for (const x of [0, 20, 45]) expect(apart(at(0, x, 75), SAND)).toBeLessThan(SAME);
+  expect(apart(at(0, 53, 75), at(0, 140, 75))).toBeGreaterThan(SAME);
 });

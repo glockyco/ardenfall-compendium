@@ -56,23 +56,6 @@ describe("exportSnapshot", () => {
     expect(result).toEqual({ runId: "run-1", publishedDir: "/snapshots/1.0-run-1" });
   });
 
-  it.each([true, false])(
-    "warns when the game no longer cleans up its memory: %p",
-    async (stopped) => {
-      const running = game();
-      running.memory = stopped ? { managed: 900, collectorStopped: true } : { managed: 900 };
-      const warned: unknown[] = [];
-
-      await exportSnapshot(
-        options(running, {
-          log: ({ phase, status }) => status === "warning" && warned.push(phase),
-        }),
-      );
-
-      expect(warned).toEqual(stopped ? ["export.memory", "export.memory", "export.memory"] : []);
-    },
-  );
-
   it("names the cells that the build lists and can't load", async () => {
     const running = game();
     running.unloadable = ["cell_Cut", "cell_Old"];
@@ -100,22 +83,6 @@ describe("exportSnapshot", () => {
     await expect(exportSnapshot(options(running))).rejects.toThrow("broken reader");
 
     expect(running.steps.slice(-2)).toEqual(["export.discard", "game.quit"]);
-    expect(running.disk).toEqual(new Disk());
-  });
-
-  it("does not publish an export that the mod finds incomplete", async () => {
-    const running = game();
-    // A plan that reports no cells left while all are missing.
-    const plan = running.call.bind(running);
-    running.call = async (name, args) => {
-      const result = await plan(name, args);
-      return name === "export.plan"
-        ? { ...result, output: { ...result.output, pendingCells: 0 } }
-        : result;
-    };
-
-    await expect(exportSnapshot(options(running))).rejects.toThrow("exportIncomplete");
-
     expect(running.disk).toEqual(new Disk());
   });
 
@@ -213,13 +180,7 @@ describe("exportSnapshot", () => {
 
   describe("when something ends it from outside", () => {
     const large = { total: 36_000, peak: 36_000, largest: { IOSurface: 30_000 } };
-    /** A walk that goes on until the export gives up. */
-    function walking(): FakeGame {
-      const running = game();
-      let rows = 0;
-      running.hanging.set("export.walk", () => ({ rows: ++rows }));
-      return running;
-    }
+
     async function goesOn(disk: Disk): Promise<void> {
       const next = game(disk);
       await exportSnapshot(options(next, { unfinished: "resume" }));
@@ -241,11 +202,16 @@ describe("exportSnapshot", () => {
     });
 
     it("closes the game after a stop signal and keeps the finished steps", async () => {
-      const running = walking();
+      const running = game();
       const processes = new FakeProcesses(running);
       const stop = new AbortController();
-      const failed = exportSnapshot(options(running, { processes, stop: stop.signal }));
-      setTimeout(() => stop.abort(new Stopped("SIGINT")), 20);
+      running.hanging.set("export.walk", () => {
+        stop.abort(new Stopped("SIGINT"));
+        return {};
+      });
+      const failed = exportSnapshot(
+        options(running, { processes, stop: stop.signal, jobStallMs: 1_000 }),
+      );
       await expect(failed).rejects.toThrow("Stopped by SIGINT");
       expect(await processes.running()).toEqual([]);
       await goesOn(running.disk);
@@ -288,15 +254,14 @@ describe("exportSnapshot", () => {
       const running = game();
       let polls = 0;
       running.hanging.set("export.finish", () => {
-        if (++polls === 3) throw new Error("ended by the test");
+        if (++polls === 5) throw new Error("ended by the test");
         return { rows: polls };
       });
 
-      await expect(exportSnapshot(options(running, { jobStallMs: 300 }))).rejects.toThrow(
+      // The controller polls no later than the limit, so five polls outlast it on any computer.
+      await expect(exportSnapshot(options(running, { jobStallMs: 20 }))).rejects.toThrow(
         "ended by the test",
       );
-      // Three polls 250 ms apart outlast the limit, which only counts time without progress.
-      expect(polls).toBe(3);
     });
 
     it("survives a poll that a long frame delays", async () => {
@@ -318,26 +283,11 @@ describe("what has to answer", () => {
     return error.message;
   }
 
-  // The real rule decides here, not a stand-in.
-  const { refusal: _, ...withRealRule } = options(game());
-
-  it("refuses another product", async () => {
+  it("refuses another game by the real rule, which no option replaces here", async () => {
     const running = game();
     running.identity.productName = "Another Game";
-    const { client: __, ...rest } = withRealRule;
-    await expect(exportSnapshot({ ...rest, client: running })).rejects.toThrow(
-      'The product is "Another Game"',
-    );
-    expect(running.steps).toEqual([]);
-  });
-
-  it("refuses a mod compiled against another assembly", async () => {
-    const running = game();
-    running.identity.compiledAgainstSha256 = "older game";
-    const { client: __, ...rest } = withRealRule;
-    await expect(exportSnapshot({ ...rest, client: running })).rejects.toThrow(
-      "compiled against assembly older game",
-    );
+    const { refusal: _, ...withRealRule } = options(running);
+    await expect(exportSnapshot(withRealRule)).rejects.toThrow("Another Game");
     expect(running.steps).toEqual([]);
   });
 

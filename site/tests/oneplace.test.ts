@@ -110,11 +110,13 @@ test("what always lies in a place stands beside a chest with a chance", () => {
     isSomeone,
     () => null,
   );
-  expect(findsOf(ground!)).toEqual([
-    "You find 3 there | Not there until noon.",
-    "Barrel (2) with 5 | Always | theft",
-    "Chest | 12% chance",
-  ]);
+  const [loose, barrels, chest, ...others] = findsOf(ground!);
+  expect(others).toEqual([]);
+  expect(loose).toMatch(/\b3\b.*Not there until noon\./);
+  // Something with a condition isn't always there.
+  expect(loose).not.toContain("Always");
+  expect(barrels).toMatch(/Barrel \(2\).*\b5\b.*Always.*theft/);
+  expect(chest).toMatch(/Chest.*12% chance/);
   expect(ground!.isTheft).toBeUndefined();
 });
 

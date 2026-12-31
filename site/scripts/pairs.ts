@@ -1,5 +1,10 @@
 // Finds two pages of a finished site that say different things about one fact. Each page is right by itself, so a reader
 // only notices when they come from one to the other.
+import type {
+  CreatureDocument,
+  ItemDocument,
+  PlaceLink,
+} from "../../pipeline/src/publish/document.ts";
 import type { CastData } from "../src/lib/full/castlist.ts";
 
 type Pages = ReadonlyMap<string, string>;
@@ -10,16 +15,6 @@ const partOf = (html: string, id: string): string =>
   new RegExp(`<section class="h2[^>]*(?:id|aria-labelledby)="${id}"[^>]*>([\\s\\S]*?)(?=<section class="h2|</main>)`).exec(html)?.[1] ?? ""; // prettier-ignore
 const linksIn = (html: string, folder: string): Set<string> =>
   new Set([...html.matchAll(new RegExp(`href="(/${folder}/[a-z0-9-]+)["#]`, "g"))].map(([, href]) => href!)); // prettier-ignore
-
-/** What a level brings, on the page about the rules and on the page of the character. */
-function levels(pages: Pages): string[] {
-  const saidOn = (path: string) => {
-    const text = pages.get(path)?.split("<main")[1]?.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ") ?? ""; // prettier-ignore
-    return new Set(text.match(/\b(?:Every|You get) [^.]*\b(?:skill points|attribute point)\b[^.]*\./g)); // prettier-ignore
-  };
-  const [rules, own] = [saidOn("game-mechanics.html"), saidOn("character.html")];
-  return [...rules.symmetricDifference(own)].map((said) => `only one of /game-mechanics and /character says "${said}"`); // prettier-ignore
-}
 
 /** The version of a weapon or a piece of armor in the list of all and in the tables on the pages of others. */
 function versions(pages: Pages): string[] {
@@ -74,9 +69,43 @@ function regions(pages: Pages, creatures: CastData): string[] {
   });
 }
 
-/** Every fact about which two pages of the full site disagree. `creatures` is the data of the list of all creatures. */
+/** So much can two chances differ by rounding alone. */
+const ROUNDED = 0.001;
+/**
+ * What a creature drops in its own document against the sources in those of the items, which the pipeline counts apart.
+ * A creature that isn't always there makes the chance of its source smaller, and nothing makes it larger.
+ */
+export function drops(
+  items: readonly Pick<ItemDocument, "versions">[],
+  creatures: readonly Pick<CreatureDocument, "address" | "name" | "drops" | "dropsAt">[],
+): string[] {
+  const placeKey = (place: Pick<PlaceLink, "name" | "address"> | null) => `${place?.name} ${place?.address}`; // prettier-ignore
+  const known = new Map(creatures.map((creature) => [creature.address, creature]));
+  const found: string[] = [];
+  const sourced = new Set<string>();
+  for (const { name, sources } of items.flatMap(({ versions: all }) => all))
+    for (const { kind, page, place, chance } of sources) {
+      const creature = kind === "creature" && page ? known.get(page.address) : undefined;
+      if (!creature) continue;
+      const at = creature.dropsAt.find((one) => placeKey(one.place) === placeKey(place));
+      const drop = (at?.drops ?? creature.drops).find(({ item }) => item.name === name);
+      sourced.add(`${creature.address} ${name}`).add(`${creature.address} ${name} ${placeKey(place)}`); // prettier-ignore
+      const most = (one: typeof chance) => (one.kind === "certain" ? 1 : one.each.to);
+      if (!drop || most(chance) > most(drop.chance) + ROUNDED)
+        found.push(`${name} comes from ${creature.name} in ${place?.name} more often than ${creature.name} drops it`); // prettier-ignore
+    }
+  for (const { address, name, drops: all, dropsAt } of creatures) {
+    for (const { item } of all)
+      if (!sourced.has(`${address} ${item.name}`)) found.push(`${name} drops ${item.name}, which doesn't name it as a source`); // prettier-ignore
+    for (const { place, drops: here } of dropsAt)
+      for (const { item } of here)
+        if (!sourced.has(`${address} ${item.name} ${placeKey(place)}`)) found.push(`${name} drops ${item.name} in ${place.name}, which ${item.name} doesn't say`); // prettier-ignore
+  }
+  return found;
+}
+
+/** Every fact about which two pages of a site disagree. `creatures` is the data of the list of all creatures. */
 export const pairs = (pages: Pages, creatures: CastData): string[] => [
-  ...levels(pages),
   ...versions(pages),
   ...members(pages),
   ...regions(pages, creatures),

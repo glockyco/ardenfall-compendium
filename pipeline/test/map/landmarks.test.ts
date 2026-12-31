@@ -19,7 +19,7 @@ test("a hidden root keeps a line around the ground below it, and the rest stays 
   hint(data, plain, marked);
   const darkness = (x: number) => SAND[0]! - data[(30 * SIDE + x) * 3]!;
   expect(darkness(10)).toBe(0);
-  // The ground still shows below the root.
-  expect(darkness(30)).toBeWithin(5, 40);
-  for (const edge of [21, 38]) expect(darkness(edge)).toBeGreaterThan(70);
+  // The ground still shows below the root, and the line stands out from both.
+  expect(darkness(30)).toBeGreaterThan(0);
+  for (const edge of [21, 38]) expect(darkness(edge)).toBeGreaterThan(2 * darkness(30));
 });

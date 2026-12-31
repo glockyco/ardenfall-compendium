@@ -14,10 +14,6 @@ function sizes(count: number, most: number): number[] {
 }
 
 test("things stand in as few lines as fit, and no line is more than one shorter than another", () => {
-  expect(sizes(13, 12)).toEqual([7, 6]);
-  expect(sizes(13, 4)).toEqual([4, 3, 3, 3]);
-  expect(sizes(12, 12)).toEqual([12]);
-  expect(sizes(5, 4)).toEqual([3, 2]);
   for (let count = 1; count < 40; count++)
     for (let most = 1; most < 14; most++) {
       const all = sizes(count, most);

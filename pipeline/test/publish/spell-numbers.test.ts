@@ -5,7 +5,7 @@ import type {
   Spell,
   SpellAction,
 } from "../../../contract/generated/snapshot.ts";
-import { castText, summonTime } from "../../src/publish/spell-numbers.ts";
+import { castText } from "../../src/publish/spell-numbers.ts";
 import { growthBy, grownTo, type Scale, textAt } from "../../src/rules/scaling.ts";
 import { indexSnapshot } from "../../src/snapshot/load.ts";
 import { balance, character, facts, snapshotOf } from "../snapshot/support.ts";
@@ -18,9 +18,6 @@ const BALANCE = balance([
   { name: "RPGBalance.spellLevelAttrMult", values: [0, 1] },
   { name: "RPGBalance.spellLevelSkillMult", values: [0, 1] },
   { name: "RPGBalance.spellLevelMinimumSkillMultiplier", values: [0.5] },
-  { name: "RPGBalanceLegacy.killTimerAmountIdle", values: [-0.25] },
-  { name: "RPGBalanceLegacy.killTimerAmountCombat", values: [-1] },
-  { name: "RPGBalanceLegacy.killTimerAmountHit", values: [-2] },
 ]);
 const leveled = (slot: number | null, base: number, perLevel: number, rounded = false): LeveledValue => ({ slot, base, perLevel, rounded }); // prettier-ignore
 
@@ -65,7 +62,7 @@ function shown(written: string, action: Partial<SpellAction>, levels = [10, 4]) 
   const text = castText(loaded, scale, cast, written, (number) => unknown.push(number));
   /** Half of the strength, and twice as much. */
   const grown = [0.5, 2].map((times) => textAt(text, () => ({ times, plus: 0 })));
-  return { grown, text, unknown, loaded };
+  return { grown, text, unknown };
 }
 
 describe("the numbers of a spell", () => {
@@ -138,11 +135,5 @@ describe("the numbers of a spell", () => {
     ]);
     const [level] = text.grows?.numbers ?? [];
     expect(grownTo(level!, { times: 0.1, plus: 0 })).toBe(1);
-  });
-
-  test("the note says what the time of a creature means", () => {
-    const note = summonTime(shown("", {}).loaded, "the creature");
-    expect(note).toContain("4 times as long");
-    expect(note).toContain("2 seconds");
   });
 });

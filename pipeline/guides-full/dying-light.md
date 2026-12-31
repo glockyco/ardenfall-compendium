@@ -11,7 +11,7 @@ Metalsmith Sagyo wants to blow up the Beacon of Akaga and needs your help. <!-- 
 ## Endings
 
 - **Khosh lives**
-  - Khosh: moves to Akaga for good, and later he blames you for the loss of the Beacon <!-- talk 8955 #47: Then I'll go --> <!-- page: Khosh qul Zesh stays in Akaga from then on. --> <!-- talk 8955 #68: that Beacon was everything to me... -->
+  - Khosh: moves to Akaga for good and no longer speaks to you <!-- talk 8955 #47: Then I'll go --> <!-- page: Khosh qul Zesh stays in Akaga from then on. --> <!-- G: warned him, and after 48 hours in Akaga he only said "Do not speak to me.", because the warning costs 200 of his opinion -->
 - **Khosh dies**
   - Khosh: dies in the explosion <!-- rule #56: kill Khosh qul Zesh -->
 
@@ -19,10 +19,10 @@ You get 250 Diyuul, 250 XP, +100 reputation with Arakasha Otsoboro, -30 with the
 
 **After the quest**
 
-- Sadegh, the Bookseller and the Sazziad Merchant raise their prices by about 6%, and Fujimaru by about 10%. <!-- page: The prices of Sadegh qul Abaza, the Bookseller and the Sazziad Merchant rise by about 6%. --> <!-- page: The prices of Yoichi Shuncho and Fujimaru Moramoa rise by about 10%. -->
+- Sadegh, the Bookseller and the Sazziad Merchant raise their prices by up to 6%, and Fujimaru by up to 10%. <!-- page: The prices of Sadegh qul Abaza, the Bookseller and the Sazziad Merchant rise by up to 6%. --> <!-- page: The prices of Yoichi Shuncho and Fujimaru Moramoa rise by up to 10%. -->
 - You can't enter the Beacon Room anymore. <!-- page: You can't get into the Beacon Room at the Sazziad Lighthouse anymore. -->
 - Sagyo now also sells weapons with Gunozabyu's Blessings, and his prices fall by 20% once you have talked to him again after the quest. <!-- page: Metalsmith Sagyo's prices fall by 20% once you've talked to him again. --> <!-- page: From then on Metalsmith Sagyo also sells Dagger of Gunozabyu's Blessings -->
-- Yoichi's prices rise by about 10%, and by another 20% once you've talked to him. <!-- page: The prices of Yoichi Shuncho and Fujimaru Moramoa rise by about 10%. --> <!-- page: Yoichi Shuncho's prices rise by another 20% once you've talked to him. -->
+- Yoichi's prices rise by up to 10%, and by another 20% once you've talked to him. <!-- page: The prices of Yoichi Shuncho and Fujimaru Moramoa rise by up to 10%. --> <!-- page: Yoichi Shuncho's prices rise by another 20% once you've talked to him. -->
 - You can start "Between The Lines", and as a Nayyar Elf (Sand Elf) also "Plates Left Bare". <!-- page: Between The Lines --> <!-- page: After this quest, if you are a Nayyar Elf (Sand Elf) -->
 
 ## Way

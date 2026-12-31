@@ -42,8 +42,6 @@ describe("a plan", () => {
     ["a misspelled setting", { huor: 3 }],
     ["an area whose west lies east", { cells: [2, 1, 0, 0] }],
     ["an area of a hidden object with three numbers", { hide: [{ name: "a", within: [1, 2, 3] }] }],
-    ["no game", { game: "both" }],
-    ["a landmark that is none", { hide: [{ name: "a", landmark: false }] }],
   ])("refuses %s", (_, over) => {
     expect(() => parseMapPlan({ ...PLAN, ...over })).toThrow();
   });

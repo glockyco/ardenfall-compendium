@@ -72,9 +72,9 @@ describe("what a standing does", () => {
         { from: 1, to: 5, port: "trade" },
       ],
     );
-    expect(gains.map(({ step, text }) => [step, text])).toEqual([
-      ["Accepted", 'Ann answers your question "What lies below?"'],
-      ["Loved", "Ann repairs your things."],
+    expect(gains).toMatchObject([
+      { step: "Accepted", text: expect.stringMatching(/^Ann answers .*"What lies below\?"/) },
+      { step: "Loved", text: expect.stringMatching(/^Ann repairs/) },
     ]);
     expect(losses).toEqual([]);
   });
@@ -86,7 +86,7 @@ describe("what a standing does", () => {
     );
     expect(gains).toEqual([]);
     expect(losses).toMatchObject([
-      { step: "Hated", isPersonal: true, without: "Ann no longer repairs your things." },
+      { step: "Hated", isPersonal: true, without: expect.stringMatching(/^Ann no longer repairs/) },
     ]);
   });
 
@@ -208,11 +208,9 @@ describe("money that a conversation only asks to see", () => {
   };
 
   test("stays with the player, and a price doesn't", () => {
-    expect(house()).toEqual([
-      "Ann gives you the Brass Key. You need 9,000 Groats with you, but you keep them.",
-    ]);
+    expect(house()).toEqual([expect.stringMatching(/^Ann gives you .* 9,000 Groats .*keep them/)]);
     const pays = action("changeMoney", { who: PLAYER, amount: -9000 });
-    expect(house(pays)).toEqual(["Ann sells you the Brass Key for 9,000 Groats."]);
+    expect(house(pays)).toEqual([expect.stringMatching(/^Ann sells you .* for 9,000 Groats/)]);
   });
 
   test("is no price on the page of the person either", () => {
@@ -235,9 +233,9 @@ describe("money that a conversation only asks to see", () => {
       }).cast;
       return people[0]?.gives.flatMap(({ conditions }) => conditions.map(({ text }) => text));
     };
-    expect(needs()).toEqual(["You need 9,000 Groats with you, but you keep them."]);
+    expect(needs()).toEqual([expect.stringMatching(/9,000 Groats .*keep them/)]);
     const pays = action("changeMoney", { who: PLAYER, amount: -9000 });
-    expect(needs(pays)).toEqual(["Needs 9,000 Groats."]);
+    expect(needs(pays)).toEqual([expect.stringMatching(/9,000 Groats\.$/)]);
   });
 });
 
@@ -262,7 +260,7 @@ test("an object that works again after some hours raises a standing with a note"
     }).raises.map(({ object, reply: said, note }) => [object, said, note]);
   };
   expect(plaque("12:00:00")).toEqual([
-    ["Old Stone", "[Give a coin]", "You can do it again after 12 hours."],
+    ["Old Stone", "[Give a coin]", expect.stringContaining("after 12 hours")],
   ]);
   expect(plaque(null)).toEqual([]);
 });

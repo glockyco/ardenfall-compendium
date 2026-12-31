@@ -47,7 +47,7 @@ The released Demo is an older game with other rules, and the public site shows i
 - A member that the Demo cannot fill is a `Gap` in `demo/Gaps.cs`. Its file stays empty, or the member is null in every row, and a reader of the snapshot refuses it. Mark a contract member that is null for no other reason with `NullOnlyForGap`, and the check of the current game's snapshot fails when it is null there.
 - Where the Demo works by other rules, `demo/Values/` exports results instead of rules into the folder `demo` of the snapshot. `demo/Records.cs` describes them and says what to delete when the full game is out. After a change there, run `dotnet run --project mod/demo/generate -- mod/demo/generated`.
 - `scripts/with-env.sh mod/demo/copy-libs.sh` fills `mod/libs-demo/` from the installed Demo.
-- After a change in `src/`, build both projects and run `dotnet test` on `mod-tests/ArdenfallCompendium.Tests.csproj` and `mod/demo/tests/ArdenfallCompendium.Demo.Tests.csproj`. The second runs the shared tests against the Demo's classes. Tests that only the current game can pass lie in `mod-tests/Main/`.
+- After a change in `src/`, run `scripts/test-mod.sh`. It builds both projects and runs the tests in `mod-tests/` against the classes of each game. Tests that only the current game can pass lie in `mod-tests/Main/`.
 - Each mod refuses every game but its own by product, assembly and, for the Demo, version.
 
 ## Build with HotRepl

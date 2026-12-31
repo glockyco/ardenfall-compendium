@@ -29,3 +29,17 @@ export const saidIn = (html: string) =>
     .replace(/&quot;/g, '"')
     .replace(/\u00a0/g, " ")
     .replace(/\s*(?:\|\s*)+/g, "|");
+
+/** A part of a page. Its id stays when its heading changes, because links from outside lead there. */
+export function partOf(html: string, id: string): string {
+  const [, ...parts] = html.split("</main>")[0]!.split('<section class="h2');
+  const own = parts.find((part) => part.split(">")[0]!.includes(`"${id}"`));
+  if (own === undefined) throw new Error(`the page has no part ${id}`);
+  return own.slice(own.indexOf(">") + 1);
+}
+
+/** The rows that a test needs, or an error that says what the documents lack. */
+export function some<T>(what: string, rows: readonly T[]): readonly T[] {
+  if (rows.length === 0) throw new Error(`the documents hold no ${what}`);
+  return rows;
+}

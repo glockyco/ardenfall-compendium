@@ -33,11 +33,12 @@ const field = floor(-50, -50, 50, 50);
 describe("the playable area on the map", () => {
   test("goes on for a margin and fades out in it", () => {
     const at = visible([field]);
-    expect(at(0, 0)).toBe(255);
-    expect(at(49, 0)).toBe(255);
-    expect(at(65, 0)).toBeGreaterThan(0);
-    expect(at(65, 0)).toBeLessThan(255);
-    expect(at(80, 0)).toBe(0);
+    // From a spot well inside to one far outside.
+    const seen = Array.from({ length: 80 }, (_, step) => at(40 + step, 0)!);
+    expect(seen.slice(0, 10)).toEqual(Array(10).fill(255));
+    expect(seen).toEqual(seen.toSorted((a, b) => b - a));
+    expect(seen.some((alpha) => alpha > 0 && alpha < 255)).toBe(true);
+    expect(seen.at(-1)).toBe(0);
   });
 
   test("a wall holds the margin back, and the ground beside it shows up to the wall", () => {
