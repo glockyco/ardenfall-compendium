@@ -104,6 +104,8 @@ async function checkLocally(files: readonly string[]) {
     const wrong = await enter("a wrong password");
     if (wrong.status !== 401 || wrong.headers.has("Set-Cookie"))
       throw new Error("a wrong password opens the preview");
+    if (!(await wrong.text()).includes(">That password is wrong.<"))
+      throw new Error("the page doesn't say that a password is wrong");
     const right = await enter(password);
     const cookie = right.headers.get("Set-Cookie")?.split(";")[0];
     if (right.status !== 303 || !cookie)
