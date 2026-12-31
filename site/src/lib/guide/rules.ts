@@ -80,7 +80,7 @@ export const ruleKeys: {
       ["Draw or put away a weapon", "R", "B"],
       ["Use a quickslot", "1 to 9 and 0", null],
       ["Quickslot wheel", "Hold G", "Hold Y"],
-      ["Favorites", "F", null],
+      ["Favorites", "F", "Hold A with nothing to use nearby"],
     ],
   },
   {

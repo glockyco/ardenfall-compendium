@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { askOf, eitherOf, needCondition } from "../../src/publish/asks.ts";
+import { askOf, eitherOf, needCondition, plainNeed } from "../../src/publish/asks.ts";
 import { wayCondition } from "../../src/publish/conditions.ts";
 import type { Link } from "../../src/publish/document.ts";
 
@@ -27,4 +27,11 @@ test("the only way to something links its items once they have an address", () =
   const condition = wayCondition(way, (id) => links.get(id) ?? null);
   links.set("flight", { name: "Potion of Flight", address: "potion-of-flight" });
   expect(condition.items).toEqual([{ name: "Potion of Flight", address: "potion-of-flight" }]);
+});
+
+test("a later time behind a demand gets a sentence that fits a person as well as a gate", () => {
+  const once = plainNeed("Only once you have lit the lamp.", []);
+  expect(eitherOf([[needs("Strength 9")], [once]]).text).toBe(
+    "Needs Strength 9. You don't need that once you have lit the lamp.",
+  );
 });
