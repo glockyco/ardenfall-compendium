@@ -82,19 +82,10 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 
 ## 7. Improve the weakest pages
 
-- [ ] Give all lists of items and spells one clear row on a phone. The lists of armor and jewelry are 20 screens long.
-- [ ] Show the map of a place and the walkthrough of a quest earlier. The large picture pushes both below the first screen.
-- [ ] Move the questions about lore on the pages of towns below the quests and people. On Akaga's page, seven parts stand before the map.
-- [ ] Fill or remove the empty half beside the map on the pages of interiors and of people with little content.
 - [ ] Shorten the long lists of sources on item pages.
-- [ ] Find better pictures for the 361 items that show a shared symbol, first for quest items. The Vine of Chaos shows the three dots that the game uses for 72 items, and only the picture of its step shows where it grows.
-- [x] Separate the overview of the skills from the planner on the page Character.
-- [ ] Show no hover card in lists where it covers the rows and repeats them.
-- [ ] Show the reward at the same place on every quest page.
+- [ ] Find better pictures for the items that still show a shared symbol. Recipes show what they make. The 16 quest items without a picture, such as the Vine of Chaos, show the sign of a quest, and only the picture of its step shows where it grows.
 - [ ] Keep the selected mark on the map when someone clicks beside it.
-- [ ] Give "Casting spells" and "How spells work" names that tell them apart, and call "Magic items" the same everywhere.
-- [ ] Repair the small flaws that `StateLook.md` lists in its finding 12.
-- [ ] Keep titles larger than the headings below them on narrow phones, and lines of text short on wide screens. The branch is `steady-widths`.
+- [ ] Give "Casting spells" and "How spells work" names that tell them apart.
 - [ ] Try the hover cards in the browser of Steam's overlay on Windows, because a map once crashed it.
 - [ ] Let VoiceOver in Safari read a page with thirty links that have hover cards.
 
