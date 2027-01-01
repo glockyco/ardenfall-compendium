@@ -797,6 +797,7 @@ const questNote: ShapeOf<QuestNote> = fields({
     kinds: {
       service: serviceFact,
       prices: { kind: code, whose: list(ours), way: code },
+      kept: { kind: code, services: list(fields(serviceFact)) },
       fight: { kind: code, who: ours },
       silence: { kind: code, who: ours },
       death: { kind: code, whose: list(ours) },

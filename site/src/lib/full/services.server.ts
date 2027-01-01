@@ -94,7 +94,10 @@ const listed = (parts: readonly (readonly Piece[])[]): Piece[] =>
     ...part,
   ]);
 /** The button at the end of what only counts some endings, for all of its sentences together. */
-function whichOnes(groups: readonly { title: string; endings: readonly Piece[][] }[]): Piece[] {
+function whichOnes(
+  groups: readonly { title: string; endings: readonly Piece[][] }[],
+  kept: readonly string[] = [],
+): Piece[] {
   const own = groups.filter(({ endings }) => endings.length > 0);
   const count = own.reduce((sum, { endings }) => sum + endings.length, 0);
   if (count === 0) return [];
@@ -104,6 +107,7 @@ function whichOnes(groups: readonly { title: string; endings: readonly Piece[][]
     ...listed(endings),
     { text: "." },
   ]);
+  pieces.push(...kept.map((text) => ({ text: ` ${text}` })));
   return [behind(count === 1 ? "Show which one" : "Show which ones", pieces)];
 }
 
@@ -119,6 +123,29 @@ const STOPS: Record<ServiceFact["service"], string> = {
 interface Loss extends After {
   service: ServiceFact["service"];
   quest: string;
+}
+/** What someone goes on doing. */
+const STILL: Record<ServiceFact["service"], (s: string) => string> = {
+  heal: (s) => `still heal${s} you`,
+  bed: (s) => `still rent${s} you a bed`,
+  repair: (s) => `still repair${s} your things`,
+  shop: (s) => `still trade${s} with you`,
+  training: (s) => `still train${s} you`,
+  travel: (s) => `still take${s} you to other places`,
+};
+/**
+ * The deeds that end a service only once the quest has begun. It names what a player does, so it waits behind the button
+ * that names the endings.
+ */
+function keptBy({ name, gender }: PersonDocument, losses: readonly Loss[]): string[] {
+  const [They, s] = gender === "Male" ? ["He", "s"] : gender === "Female" ? ["She", "s"] : ["They", ""]; // prettier-ignore
+  return losses.flatMap(({ quest, service }) =>
+    (questCalled(quest)?.early ?? []).flatMap(({ ways, changes }) => {
+      const isKept = changes.some(({ about }) => about?.kind === "kept" && about.services.some((one) => one.who === name && one.service === service)); // prettier-ignore
+      const [deed] = ways.flatMap(({ label }) => label ?? []);
+      return isKept && deed ? [`${They} ${STILL[service](s)} if you choose "${deed.replace(/^\[|\]$/g, "")}" before you start the quest.`] : []; // prettier-ignore
+    }),
+  );
 }
 /** What someone no longer does after a quest. */
 function lossesIn({ name, services }: PersonDocument): Loss[] {
@@ -178,10 +205,13 @@ export function servicesOf(person: PersonDocument): Service[] {
       const after = (free?.quests ?? []).map(({ name, isAnyEnd }): After => isAnyEnd ? { when: `after you complete "${name}"`, endings: [] } : afterEndings(questCalled(name) ?? { name, guide: null }, person.name, kind, false)); // prettier-ignore
       const whenFree = and(after.map(({ when }) => when), "or"); // prettier-ignore
       const losses = lossesIn(person).filter((loss) => loss.service === kind);
-      const which = whichOnes([
-        { title: "Free after", endings: after.flatMap(({ endings }) => endings) },
-        { title: "Stops after", endings: losses.flatMap(({ endings }) => endings) },
-      ]);
+      const which = whichOnes(
+        [
+          { title: "Free after", endings: after.flatMap(({ endings }) => endings) },
+          { title: "Stops after", endings: losses.flatMap(({ endings }) => endings) },
+        ],
+        keptBy(person, losses),
+      );
       if (isAfterQuest(service)) {
         const offer = { heal: `${They} ${heal} you`, bed: `You can sleep at ${their} place`, repair: `${They} ${repair} your things` }[kind]; // prettier-ignore
         const when = [...withQuests(`${offer} ${whenFree}.`, names), ...which];

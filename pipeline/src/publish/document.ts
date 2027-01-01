@@ -910,7 +910,8 @@ export interface TalkLater {
   readonly answers: readonly {
     /** The question that gets another answer. Null for a greeting. */
     readonly ask: string | null;
-    readonly when: string | null;
+    /** Such as `If you have freed the goose`. */
+    readonly when: string;
     readonly beats: readonly Beat[];
   }[];
 }
@@ -1541,6 +1542,8 @@ export type NoteFact =
       readonly whose: readonly string[];
       readonly way: "rise" | "fall";
     }
+  /** What goes on, although another way to the same end takes it away. */
+  | { readonly kind: "kept"; readonly services: readonly ServiceFact[] }
   /** They attack a player who talks to them. */
   | { readonly kind: "fight"; readonly who: string }
   /** They don't talk to a player any more. */

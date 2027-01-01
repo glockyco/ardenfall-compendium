@@ -16,7 +16,9 @@ import type { Beat, Talk, TalkAsk, TalkCase, TalkEffect, TalkLater, TalkLine, Ta
 import { amountOf, grouped } from "./numbers.ts";
 import { type Pronouns, pronounsOf } from "./pronouns.ts";
 import { CheckWording, standingOf } from "./stories.ts";
+import { type Later, besidesQuests, isMarked, isPossible, isSameLater, joinedLater, marked, questsIn, whenLater } from "./later.ts"; // prettier-ignore
 import { listed, shownText, unique } from "./text.ts";
+import type { Wording } from "./wording.ts";
 
 // What someone says to a player who has not begun any quest: each question with its answer. The game keeps a
 // conversation as a graph, in which ways part and meet again. Here every node is told once, at the place where a player
@@ -63,18 +65,6 @@ const PEOPLE: Readonly<Record<string, string>> = {
   Adult: "young",
 };
 
-/** When someone says what a quest changes, by the state of the quest that a check asks for. */
-const PHASES: Readonly<Record<string, string>> = {
-  started: "While you're on the quest",
-  completed: "After you complete the quest",
-  succeeded: "After you complete the quest",
-  failed: "If you fail the quest",
-  begun: "After you start the quest",
-};
-/** Stands in a condition for "this quest went on", until `laterIn` has sorted the lines by it. */
-const mark = (quest: string, phase: string | null = null) => `⟦${phase !== null && phase in PHASES ? phase : ""}:${quest}⟧`; // prettier-ignore
-const MARK = /⟦(\w*):([^⟧]*)⟧/g;
-
 /** What a writer left for later. The game shows it all the same. */
 const UNWRITTEN = /^\W*PLACEHOLDER\W*$/i;
 
@@ -112,6 +102,8 @@ export interface TalkContext {
   readonly itemLink: (
     id: string,
   ) => { readonly name: string; readonly address: string | null } | null;
+  /** What a player calls what a quest remembers. */
+  readonly wording: Wording;
 }
 export interface TalkSpeaker {
   readonly name: string | null;
@@ -138,7 +130,7 @@ export function talkOf(
   const told = new Teller(context, speaker, dialogue, gaps).tell();
   const later = new Teller(context, speaker, dialogue, { unread: [], met: 0 }, true).tell();
   const talk = onlyOnce(told ?? { first: [], others: [], topics: [] });
-  const quests = later === null ? [] : laterIn(later, new Set(linesIn(talk)));
+  const quests = later === null ? [] : laterIn(later, new Set(linesIn(talk)), context.wording);
   return told === null && quests.length === 0 ? null : { who: null, ...talk, quests };
 }
 
@@ -156,6 +148,7 @@ const AT = /^The one ((?:in|on|at) )/;
 
 /** Several conditions as one, such as `If you're old and your reputation with Bisawa is Accepted`. */
 function joined(words: readonly string[], last: "and" | "or"): string {
+  if (words.some(isMarked)) return joinedLater(words, last);
   const isShort = last === "and" && /^(?:If|When) /.test(words[0] ?? "");
   return listed(
     words.map((word, at) => (at === 0 ? word : lowered(isShort ? word.replace(/^If /, "") : word))),
@@ -175,6 +168,7 @@ export function publishedTalks(
       const item = link(id);
       return item === null || item.address === null ? null : item;
     },
+    wording: world.moments.wording,
   };
   const seen = new Set<string>();
   const found = people.flatMap((one) =>
@@ -311,8 +305,8 @@ class Teller {
         if (words === null || lines.length === 0) continue;
         // The same words at the first meeting and later are one greeting.
         if (JSON.stringify(first).includes(JSON.stringify(lines).slice(1, -1))) continue;
-        const isTwice = others.some(({ when }) => when === words);
-        others.push({ when: isTwice ? `${words}, when you come back` : words, lines });
+        const isTwice = others.some(({ when }) => isSameLater(when, words));
+        others.push({ when: !isTwice ? words : isMarked(words) ? joined([words, "When you come back"], "and") : `${words}, when you come back`, lines }); // prettier-ignore
       }
     }
     return { first, others: unique(others, (one) => JSON.stringify(one.lines)) };
@@ -389,7 +383,7 @@ class Teller {
       if (check === null) return true;
       if (check.kind === "all" && !check.negated) return check.checks.every(look);
       if (check.kind === "any" && !check.negated) return check.checks.some(look);
-      if (!isVariable(check) || this.#atStart(check)) {
+      if (!isVariable(check) || this.#atStart(check) || this.#isDeed(check)) {
         const truth = this.#truth(check, true);
         return truth !== false && truth !== "unread";
       }
@@ -425,7 +419,7 @@ class Teller {
     if (typeof truth === "object" && !truth.atStart) {
       const { yes } = truth;
       if (yes === null) return null;
-      const need = truth.needs ?? `Only ${lowered(yes)}.`;
+      const need = truth.needs ?? (isMarked(yes) ? yes : `Only ${lowered(yes)}.`);
       this.#answers.set(need, yes);
       needs.push(need);
     }
@@ -538,8 +532,12 @@ class Teller {
     if (check === null) return true;
     if (check.kind === "all") return check.checks.every((one) => this.#canBe(one));
     if (check.kind === "any") return check.checks.some((one) => this.#canBe(one));
-    return !isVariable(check) || this.#atStart(check) || this.#sets(check);
+    return !isVariable(check) || this.#atStart(check) || this.#sets(check) || this.#isDeed(check);
   }
+
+  /** Whether a player brings it about elsewhere in a quest, which only the second telling goes into. */
+  #isDeed = (check: Check): boolean =>
+    this.isLater && check.kind === "questVariable" && !this.#sets(check);
 
   #sets = (check: Check): boolean =>
     [...this.#nodes.values()].some(({ actions, replies }) =>
@@ -564,6 +562,12 @@ class Teller {
       else {
         let isDone = false;
         let otherwise: string | null = null;
+        /** What an earlier branch has taken for itself. */
+        const taken: string[] = [];
+        const add = (when: string, to: number[]) => {
+          if (!isMarked(when) || isPossible(joined([when, ...taken], "and")))
+            ways.push({ when, to });
+        };
         const tested = node.branches.filter(({ condition }) => condition !== null);
         for (const { port, condition } of [
           ...tested,
@@ -578,9 +582,11 @@ class Teller {
             if (otherwise === null) break;
             const more = typeof truth === "object" && !truth.atStart ? truth.yes : null;
             const isWorded = truth === true || (typeof truth === "object" && truth.atStart);
-            if (!this.isLater || isWorded) ways.push({ when: otherwise, to });
-            else if (more !== null) ways.push({ when: `${otherwise} and ${lowered(more)}`, to });
+            if (!this.isLater || isWorded) add(otherwise, to);
+            else if (more !== null) add(joined([otherwise, more], "and"), to);
             if (!this.isLater || truth === true) break;
+            if (typeof truth === "object" && truth.no !== null)
+              otherwise = joined([otherwise, truth.no], "and");
             continue;
           }
           if (truth === true || truth.atStart) {
@@ -588,7 +594,9 @@ class Teller {
             isDone = true;
             if (truth === true) break;
             otherwise = truth.no;
-          } else if (truth.yes !== null) ways.push({ when: truth.yes, to });
+          } else if (truth.yes !== null) add(truth.yes, to);
+          if (typeof truth === "object" && truth.no !== null && isMarked(truth.no))
+            taken.push(truth.no);
         }
       }
     }
@@ -806,8 +814,8 @@ class Teller {
       if (kind === "questVariable" && isGate && this.#sets(check)) return !check.negated;
       const atStart = kind === "questState" ? value === "unstarted" : kind === "questVariable" && compares(check, this.#startOf(check)); // prettier-ignore
       if (!this.isLater || name === null) return atStart;
-      const no = kind === "questState" && value === "unstarted" ? "begun" : null;
-      return { atStart, yes: mark(name, kind === "questState" ? value : null), no: mark(name, no) };
+      const [yes, no] = [true, false].map((is) => marked(laterOf(name, check, is)));
+      return { atStart, yes: yes!, no: no! };
     }
     if (LATER.has(kind)) return false;
     switch (kind) {
@@ -927,14 +935,17 @@ function allOf(parts: readonly Truth[]): Truth {
   if (open.length === 0) return true;
   if (open.length === 1) return open[0]!;
   // What a plain character passes needs no word.
-  const special = open.filter(({ atStart }) => !atStart);
+  const isLater = open.some(({ yes, no }) => isMarked(yes ?? no ?? ""));
+  const special = open.filter(({ atStart, yes }) => !atStart || (isLater && yes !== null && isMarked(yes))); // prettier-ignore
+  const refusals = open.flatMap(({ no }) => (no !== null && isMarked(no) ? [no] : []));
   const words = special.map(({ yes }) => yes);
   return {
-    atStart: special.length === 0,
+    atStart: open.every(({ atStart }) => atStart),
     ...(special.length === 1 && special[0]!.needs !== undefined && { needs: special[0]!.needs }),
     yes: words.includes(null) || words.length === 0 ? null : joined(words as string[], "and"), // prettier-ignore
     // Any of them can fail, but only a quest needs no word about which.
-    no: open.map(({ no }) => no).find((no) => no?.startsWith("⟦")) ?? null,
+    no:
+      refusals.length === 0 ? null : refusals.length === 1 ? refusals[0]! : joined(refusals, "or"),
   };
 }
 
@@ -947,8 +958,22 @@ function anyOf(parts: readonly Truth[]): Truth {
   return {
     atStart: open.some(({ atStart }) => atStart),
     yes: words.includes(null) ? null : joined(words as string[], "or"), // prettier-ignore
-    no: null,
+    no: open.every(({ no }) => no !== null && isMarked(no)) ? joined(open.map(({ no }) => no!), "and") : null, // prettier-ignore
   };
+}
+
+/** What a check asks of a quest. `False` is what a new game gives, so its opposite is the deed. */
+function laterOf(
+  quest: string,
+  { kind, name, value, amount, questPart }: Check,
+  is: boolean,
+): Later {
+  // prettier-ignore
+  if (kind === "questState") return { quest, state: value ?? "", is };
+  if (kind !== "questVariable") return { quest, deed: `${kind === "questPhase" ? "phase" : "task"} ${[questPart?.phase, questPart?.objective].filter((one) => one != null).join(".")}`, is }; // prettier-ignore
+  const isNot = value?.toLowerCase() === "false";
+  const wanted = isNot || value?.toLowerCase() === "true" ? "" : ` is ${value ?? amount}`;
+  return { quest, deed: `${name}${wanted}`, is: is !== isNot };
 }
 
 /** Lines that follow each other as one beat. */
@@ -1145,45 +1170,28 @@ export function linesOf({ first, others, topics }: Talk): SaidLine[] {
 /** What it takes to say something, when nobody can say it without that. */
 const askedOf = (asks: readonly TalkAsk[]) => asks.every(({ needs }) => needs.length > 0) ? asks[0]!.needs : []; // prettier-ignore
 
-const isMarked = (text: string) => text.includes("⟦");
-const questsOf = (text: string): string[] => [...text.matchAll(MARK)].map(([, , name]) => name!);
-/**
- * When it is, in the words of `PHASES`, with what else it takes. What the quest itself remembers, such as `OgobiFreed`,
- * has no words for a player, and the page says for all such answers at once that they depend on the quest.
- */
-function whenLater(text: string): string | null {
-  const phases = new Set([...text.matchAll(MARK)].map(([, phase]) => phase!).filter(Boolean));
-  const [phase] = phases;
-  const other = unmarked(text);
-  if (phase === undefined || phases.size > 1) return other;
-  return other === null ? PHASES[phase]! : joined([PHASES[phase]!, other], "and");
-}
-/** A condition without the quests in it. Null when nothing else is left. */
-function unmarked(text: string): string | null {
-  // The name of a quest can hold an "and" of its own.
-  const parts = text.replace(MARK, "⟦⟧").split(/ (?:and|or) (?=[a-z⟦])/).filter((part) => !isMarked(part)); // prettier-ignore
-  const words = parts.join(" and ");
-  return words === "" ? null : words.charAt(0).toUpperCase() + words.slice(1);
-}
-
 /** What someone says once a quest goes on, by the quest. `known` holds what they say before. */
-function laterIn({ first, others, topics }: Told, known: ReadonlySet<string>): TalkLater[] {
-  const found = new Map<string, (TalkLater["answers"][number] & { other: string | null })[]>();
-  const keep = (marked: string, ask: string | null, beats: readonly Beat[]): void => {
-    const own = beats.map(withoutMarks);
-    if (!beatLines(own).some((line) => !known.has(wordsIn(line)))) return;
-    const [quest] = questsOf(marked);
+function laterIn(
+  { first, others, topics }: Told,
+  known: ReadonlySet<string>,
+  wording: Wording,
+): TalkLater[] {
+  // prettier-ignore
+  const found = new Map<string, { ask: string | null; when: string; beats: readonly Beat[] }[]>();
+  const keep = (when: string, ask: string | null, beats: readonly Beat[]): void => {
+    if (!beatLines(beats).some((line) => !known.has(wordsIn(line)))) return;
+    const [quest] = questsIn(when);
     if (quest === undefined) return;
     const answers = found.get(quest) ?? [];
-    const other = unmarked(marked);
+    const other = besidesQuests(when);
     const heard = (all: readonly Beat[]) => beatLines(all).map(wordsIn).join(" ");
     // The writers copy a greeting and shorten it for a later point of the quest.
-    const same = answers.filter((one) => one.ask === ask && one.other === other);
-    if (same.some(({ beats }) => heard(beats).includes(heard(own)))) return;
+    const same = answers.filter((one) => one.ask === ask && besidesQuests(one.when) === other);
+    if (same.some((one) => heard(one.beats).includes(heard(beats)))) return;
     const rest = answers.filter(
-      (one) => !same.includes(one) || !heard(own).includes(heard(one.beats)),
+      (one) => !same.includes(one) || !heard(beats).includes(heard(one.beats)),
     );
-    found.set(quest, [...rest, { ask, when: whenLater(marked), other, beats: own }]);
+    found.set(quest, [...rest, { ask, when, beats }]);
   };
   const read = (beats: readonly Beat[], ask: string | null): void => {
     for (const beat of beats) {
@@ -1196,8 +1204,8 @@ function laterIn({ first, others, topics }: Told, known: ReadonlySet<string>): T
   };
   const readReply = ({ asks, beats }: TalkReply): void => {
     const [{ text, needs }] = asks as readonly [TalkAsk];
-    const marked = needs.filter(isMarked);
-    if (marked.length > 0) keep(marked.join(""), text, beats);
+    const later = needs.filter(isMarked);
+    if (later.length > 0) keep(joined(later, "and"), text, beats);
     else read(beats, text);
   };
   read(first, null);
@@ -1206,15 +1214,19 @@ function laterIn({ first, others, topics }: Told, known: ReadonlySet<string>): T
   for (const topic of topics) readReply(topic);
   return [...found].map(([quest, answers]) => ({
     quest,
-    answers: answers.map(({ ask, when, beats }) => ({ ask, when, beats })),
+    answers: answers.map(({ ask, when, beats }) => {
+      const words = (text: string) => whenLater(text, quest, wording);
+      return { ask, when: words(when), beats: beats.map((beat) => worded(beat, words)) };
+    }),
   }));
 }
 
-function withoutMarks(beat: Beat): Beat {
+/** The same with words for what it asks of a quest. */
+function worded(beat: Beat, words: (marked: string) => string): Beat {
   if (beat.kind === "cases" || beat.kind === "chance")
-    return { kind: beat.kind, cases: beat.cases.map(({ when, beats }) => ({ when: when !== null && isMarked(when) ? whenLater(when) : when, beats: beats.map(withoutMarks) })) }; // prettier-ignore
+    return { kind: beat.kind, cases: beat.cases.map(({ when, beats }) => ({ when: when !== null && isMarked(when) ? words(when) : when, beats: beats.map((one) => worded(one, words)) })) }; // prettier-ignore
   if (beat.kind === "replies")
-    return { kind: "replies", replies: beat.replies.map(({ asks, beats }) => ({ asks: asks.map(({ text, needs }) => ({ text, needs: needs.flatMap((need) => { const when = isMarked(need) ? whenLater(need) : need; return when === null ? [] : [when.replace(/\.?$/, ".")]; }) })), beats: beats.map(withoutMarks) })) }; // prettier-ignore
+    return { kind: "replies", replies: beat.replies.map(({ asks, beats }) => ({ asks: asks.map(({ text, needs }) => ({ text, needs: needs.map((need) => (isMarked(need) ? words(need) : need).replace(/\.?$/, ".")) })), beats: beats.map((one) => worded(one, words)) })) }; // prettier-ignore
   return beat;
 }
 
