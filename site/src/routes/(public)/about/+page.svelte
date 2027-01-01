@@ -77,27 +77,22 @@
       <li>
         {@render shot(map.src, map.srcset, true)}
         <h3>Game data</h3>
-        <p>
-          My tools extract the items, creatures, prices, drop chances and maps from the
-          game's&nbsp;files.
-        </p>
+        <p>All items, creatures, prices, drop chances and maps come from the game's&nbsp;files.</p>
       </li>
       <li>
         {@render shot(data.played.src, data.played.srcset)}
         <h3>Tests</h3>
-        <p>If the files don't answer something, a script tests it in the game.</p>
+        <p>Some things aren't in the files. I test those in the&nbsp;game.</p>
       </li>
       <li>
         {#if data.written}{@render shot(data.written.src, data.written.srcset)}{/if}
         <h3>Guides</h3>
-        <p>
-          The guides use this data too. After an update, my tools show me which steps&nbsp;changed.
-        </p>
+        <p>After an update of the game, I check the guides against the new&nbsp;data.</p>
       </li>
     </ul>
     <p class="credit">
-      Most pictures are screenshots and item models from the game. A few are from the press kit and
-      the trailer of Spellcast Studios.
+      Most pictures are screenshots and item models from the game. A few are from Spellcast Studios'
+      press kit and trailer.
     </p>
   </Part>
   <Part id="ardenfall" title="About the game">
@@ -105,19 +100,22 @@
       <li id="game">
         <h3>Version</h3>
         <p>
-          All pages are about <a href={gameUrl}>the full game</a>. The data is from version {gameVersion},
-          as it was on {dataDay}.
+          This compendium is for version {gameVersion} of the <a href={gameUrl}>full game</a>. I
+          last updated the data on {dataDay}.
         </p>
       </li>
       <li id="buy">
         <h3>Where to buy it</h3>
-        <p>You can buy Ardenfall on Steam and GOG. Early Access began on 25 January 2027.</p>
+        <p>
+          Ardenfall is available on Steam and GOG. It has been in Early Access since 25&nbsp;January
+          2027.
+        </p>
       </li>
       <li id="languages">
         <h3>Languages</h3>
         <p>
-          The game is only in English. Spellcast Studios plans to add translations during
-          Early&nbsp;Access.
+          Ardenfall is only available in English for now. Spellcast Studios plans to add other
+          languages during Early&nbsp;Access.
         </p>
       </li>
     </ul>
@@ -129,23 +127,24 @@
         {#if isIndexed}
           <!-- prettier-ignore -->
           <p>
-          Message <a href={contactUrl}>wow_much on Discord</a>, comment on the
-          <a href={guideUrl}>Steam guide</a> or <a href={reportUrl}>report a mistake on GitHub</a>.
-          Please tell me the page and what you&nbsp;saw.
+          If you find a mistake or have a question, please let me know. You can message me on <a href={contactUrl}>Discord</a> (wow_much), comment on my <a href={guideUrl}>Steam guide</a> or open an issue on <a href={reportUrl}>GitHub</a>.
         </p>
         {:else}
           <!-- The Steam guide and the list on GitHub are public. -->
           <p>
-            Message me on <a href={contactUrl}>Discord</a>, where I'm wow_much. Please tell me the
-            page and what you&nbsp;saw.
+            If you find a mistake or have a question, please message me on <a href={contactUrl}>
+              Discord
+            </a> (wow_much).
           </p>
         {/if}
       </li>
       <li id="rights">
         <h3>Fan-made project</h3>
         <p>
-          Ardenfall and its artwork belong to Spellcast Studios. This site isn't affiliated with
-          them. You can find the developers on the <a href={discordUrl}>Ardenfall Discord</a>.
+          I'm just a fan and don't work for Spellcast Studios. Ardenfall and its artwork belong to
+          them. If you want to talk to the developers, join the <a href={discordUrl}>
+            Ardenfall Discord
+          </a>.
         </p>
       </li>
     </ul>
