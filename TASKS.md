@@ -42,7 +42,7 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 - [ ] Find out what works against a Kimashi, whether the game has a compass and quest markers, how to assign items with a controller, and whether you can still pass the Giant Creature by sea.
 - [ ] Look at Arakasha Stronghold and Utsu-Ara Smithy, and describe what is there.
 - [ ] Answer what the texts about places couldn't say. The spots are x, height and z:
-  - Small Cavern southwest of Ishgana: does the man inside (-2919, 52, 3650), whom the game calls Takechi Hachiro, admit that the voice outside is his? The heap of bones at (-430, 41, -588) talks and sells. The reply that unmasks the voice didn't appear with Conjuring Magic 30. The export has both talks, but nothing that starts their quest, so our page only shows a nameless stranger.
+  - Small Cavern southwest of Ishgana: what does the heap of bones at (-430, 41, -588) sell, and is the man inside (-2919, 52, 3650) its voice? The export has both talks, but nothing that starts their quest, so our page shows a nameless stranger and no goods. The game gives him a name, but makes it up anew each time.
   - Sari Outlook: where in Akaga does the way up to (-19, 52, -1097) begin?
   - Itsaru Burrow: do the vines at (2746, 75, 3960) and (2723, 75, 3938) close a nest? They yield to fire.
   - Haneyura Temple of the Flower: how do you get to the bandit at (-143, 73, -123), who isn't in the tower?
@@ -50,8 +50,6 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
   - Tsubaki Hold: does the Watchful Eye (-163, 60, -701) shoot at a player who commits a crime there?
   - Korsa Niru Temple Ruins: does the black ball at (-452, 79, 73) shoot? A character near it got the effect Shock, but outlaws are in the tower, too.
   - Waterlogged Cavern: can you reach the Fallen Star at (2462, 13, 25) only after the water has run off?
-  - Chasm: where does the Small Gap at (145, 23, -1026) lead? A script didn't find it in two tries.
-  - Bloodbound Hearts: do people talk to you differently after you have merged with one? The game says that they will.
   - Sharabyu Ruins: where is the way down to the captives at (142, 67, -231)?
   - Bisawa: does the bubble from the vent at (-158, 35, -1049) carry you up, as in the Demo?
   - Falanas-Maro Settlement: is the glowing green plant good for something, and why does nobody live there? The place has no text.
