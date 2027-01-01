@@ -216,12 +216,17 @@
   .groups > :global(section.held:not(:first-child)) {
     margin-top: 0;
   }
+  /* A picture of 16 to 9 would be as high as half a window. */
+  @media (min-width: 40.01rem) {
+    .groups {
+      --alone: 3.03;
+    }
+  }
   @media (min-width: 62.01rem) {
     /* The headings, their lines and the pictures each stand at one height. */
     .groups {
       grid-template: auto auto auto / repeat(2, minmax(0, 1fr));
       row-gap: 0;
-      --alone: 3.03;
     }
     .groups > :global(section) {
       display: grid;
