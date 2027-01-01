@@ -40,12 +40,14 @@
   </div>
 {/snippet}
 <Page {above}>
+  <!-- The title above says it to everyone who sees the page. -->
+  <h2 class="unseen">Bugs in version {gameVersion}</h2>
   <ul>
     {#each data.bugs as { id, title, text, help, how, cause, look, lastSeen } (id)}
       <li {id}>
         {@render picture(look, sizeOf(look))}
         <div class="what">
-          <h2>{title}</h2>
+          <h3>{title}</h3>
           <p><Pieces pieces={text} /></p>
           {#if lastSeen}
             <p class="old">
@@ -89,6 +91,14 @@
 </Page>
 
 <style>
+  .unseen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   li {
     --picture: 4.25rem;
     display: grid;
@@ -101,7 +111,7 @@
     display: grid;
     place-items: start center;
   }
-  h2 {
+  h3 {
     margin-bottom: var(--space-1);
     font: var(--font-group);
   }
