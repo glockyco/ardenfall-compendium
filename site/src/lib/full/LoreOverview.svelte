@@ -3,41 +3,54 @@
   import Cards from "./Cards.svelte";
   import type { Greeting as Line, loreWords } from "./glossary.server.ts";
   import Greeting from "./Greeting.svelte";
-  import { typeset } from "./links.ts";
-  import type { loreList } from "./lore.server.ts";
+  import type { loreOverview } from "./loreoverview.server.ts";
+  import LoreHistory from "./LoreHistory.svelte";
+  import LorePost from "./LorePost.svelte";
+  import LorePowers from "./LorePowers.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
+  import Pieces from "./Pieces.svelte";
+  import Scene from "./Scene.svelte";
   import Title from "./Title.svelte";
 
-  /** The questions about the world, and the books that belong together. */
+  /** What kind of world this is, what happened in it, what people disagree about and where to read on. */
   const {
     data,
   }: {
-    data: ReturnType<typeof loreList> & {
+    data: ReturnType<typeof loreOverview> & {
       greeting: Line | undefined;
       words: ReturnType<typeof loreWords>;
     };
   } = $props();
-  const { post } = $derived(data);
+  const { powers, history, subjects, ...about } = $derived(data.overview);
 </script>
 
 <Head title="Lore" description={data.description} path="/lore" />
 
+<Scene picture={about.picture} isLow position="50% 40%" alt=""><Title name="Lore" /></Scene>
+
 {#snippet above()}
   <div class="top">
-    <div>
-      <Title name="Lore" />
+    <div class="lead">
+      {#each about.intro as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
     </div>
-    <div class="quote">
-      <p class="spoken">"{typeset([{ text: post.quote }])[0]!.text}"</p>
-      <p class="by">{post.title}, <a href={post.href}>{post.site}, {post.date}</a></p>
-    </div>
+    {#if about.post}<div><LorePost {...about.post} /></div>{/if}
   </div>
 {/snippet}
 <Page {above}>
-  {#each data.groups as { id, title, cards } (id)}
-    <Part {id} {title}><Cards items={cards} isLarge /></Part>
-  {/each}
+  <Part id="powers" title={powers.title}><LorePowers {...powers} world={about.world} /></Part>
+  <Part id="history" title={history.title}><LoreHistory {...history} /></Part>
+  {#if subjects.cards.length > 0}
+    <Part id="subjects" title={subjects.title}><Cards items={subjects.cards} /></Part>
+  {/if}
+  <Part id="questions" title="What people disagree about">
+    {#each data.groups as { id, title, cards } (id)}
+      <section {id}>
+        <h3>{title}</h3>
+        <Cards items={cards} heading="h4" />
+      </section>
+    {/each}
+  </Part>
   <Part title="Related books">
     <ul>
       {#each data.books as { books, text } (text)}
@@ -91,14 +104,21 @@
     display: grid;
     gap: var(--space-4) var(--space-5);
   }
-  .quote p {
-    margin: 0;
-    font: var(--font-part);
+  .lead {
+    display: grid;
+    gap: var(--space-2);
   }
-  .quote .by {
-    margin-top: var(--space-2);
-    color: var(--ink-soft);
-    font: var(--font-small);
+  .lead p {
+    --reading: var(--reading-lead);
+    margin: 0;
+    font: var(--font-lead);
+  }
+  section {
+    margin-top: var(--space-4);
+  }
+  h3 {
+    margin-bottom: var(--space-2);
+    font: var(--font-group);
   }
   li {
     display: grid;
@@ -132,7 +152,7 @@
   }
   @media (min-width: 62.01rem) {
     .top {
-      grid-template-columns: 5fr 7fr;
+      grid-template-columns: 7fr 5fr;
       align-items: start;
     }
     /* The two columns of the page. The six words fill the wide one. */

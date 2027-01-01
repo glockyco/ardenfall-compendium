@@ -33,6 +33,10 @@ Tax collector of the [Tsubaki](/factions/tsubaki-otsoboro), asked whether bone c
 
 > Technically, yes. But that law was passed by House Arakasha, and is not part of Tsubaki law. While the Empire decided to adopt it for all of Aruden [Ardenfall], we are only concerned with enforcing Tsubaki regulations here. <!-- talk 3c53ea74.7869 #28 --> <!-- during: quests/a-bone-to-pick -->
 
+## From the developers
+
+> The Tsubaki for example are more interested in simply taxing bone charms at an extraordinary rate, often turning a blind eye towards the crafters themselves. But of course they are not afraid to use the threat of forced labor to ensure they get the taxes they desire. <!-- post: https://discord.com/channels/486819327941804033/1347276089260638390/1513616983243886712 | Spellcast Studios | Discord | 8 June 2026 -->
+
 ## Why does Officer Ajashi give you a bone charm?
 
 <!-- after: Between The Lines -->

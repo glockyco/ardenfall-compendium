@@ -41,6 +41,10 @@ Keeps the shrine in Akaga, speaking to a Sand Elf <!-- talk a9093502 #4: I am ma
 
 > Your people invaded our lands and now lord over us as if we were your subjects. Aruden belongs to the Karu, and our spirits want you gone. <!-- talk a9093502 #27 -->
 
+## From the developers
+
+> Kitaru believes that Ardenfall should return to the way it was, with each house ruling its respective land, and the Empire leaving Aruden forever. <!-- post: https://discord.com/channels/486819327941804033/1347276089260638390/1580659289339592735 | Spellcast Studios | Discord | 10 December 2026 -->
+
 ## More questions
 
 - what-was-the-battle-of-akaga-bay-about
