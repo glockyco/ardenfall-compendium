@@ -338,7 +338,6 @@
   "sight": {
     "day": 17,
     "night": 13,
-    "torch": 16,
     "angle": 60,
     "near": {
       "angle": 90,

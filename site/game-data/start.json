@@ -219,7 +219,7 @@
         "texts": [
           {
             "mark": null,
-            "text": "About 190 m west of the campfire, there is a narrow opening under water, at the bottom of a small trench.",
+            "text": "About 150 m southwest of the campfire, there is a narrow opening at the bottom of a small trench in the sea, 28 m below the surface.",
             "links": []
           },
           {
@@ -238,9 +238,9 @@
         "spots": [
           {
             "map": "world",
-            "x": -584,
-            "y": 24,
-            "z": -1159
+            "x": -527,
+            "y": 2,
+            "z": -1210
           }
         ],
         "below": "points",
@@ -526,6 +526,11 @@
                 "version": null
               }
             ]
+          },
+          {
+            "mark": null,
+            "text": "The red sparks about 10 m east of the bow heal you by about 50 health when you step into them.",
+            "links": []
           }
         ],
         "picture": null,

@@ -63,6 +63,26 @@
           "version": null
         }
       ]
+    },
+    {
+      "mark": null,
+      "text": "The Torch of Shinwa burns on the tower, and its plaque praises a Sovereign who struck down \"the idle roads, the hollow temples, the voices of dissent\".",
+      "links": [
+        {
+          "text": "Torch",
+          "item": {
+            "name": "Torch",
+            "address": "torch"
+          },
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
     }
   ],
   "region": {
@@ -993,5 +1013,6 @@
     }
   ],
   "vines": [],
+  "sparks": [],
   "nothing": null
 }
