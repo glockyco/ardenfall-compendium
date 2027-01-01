@@ -1,0 +1,1154 @@
+[
+  {
+    "address": "akaga-from-sari-outlook",
+    "title": "Akaga from Sari Outlook",
+    "region": "suromi-southern-coast",
+    "kind": "places",
+    "shows": ["places/akaga", "places/sari-outlook", "places/sazziad-lighthouse"],
+    "hour": 10,
+    "camera": {
+      "x": -19,
+      "y": -1097,
+      "heading": 69
+    },
+    "middle": 0.8
+  },
+  {
+    "address": "coral-forest-in-sinang-hollow",
+    "title": "Coral forest in Sinang Hollow",
+    "region": "suromi-southern-coast",
+    "kind": "places",
+    "shows": ["places/sinang-hollow"],
+    "hour": 10,
+    "camera": {
+      "x": -199,
+      "y": -985,
+      "heading": 225
+    },
+    "middle": 0.42
+  },
+  {
+    "address": "giant-creature-in-the-pass",
+    "title": "Giant Creature in the pass",
+    "region": "suromi-southern-coast",
+    "kind": "creatures",
+    "shows": ["creatures/giant-creature", "quests/between-a-rock-and-a-hard-place"],
+    "hour": 10,
+    "camera": {
+      "x": -148,
+      "y": -1073,
+      "heading": 95
+    }
+  },
+  {
+    "address": "mirk-in-bisawa",
+    "title": "Mirk in Bisawa",
+    "region": "suromi-southern-coast",
+    "kind": "people",
+    "shows": ["people/mirk", "places/bisawa"],
+    "hour": 10,
+    "camera": {
+      "x": -203,
+      "y": -1113,
+      "heading": 235
+    }
+  },
+  {
+    "address": "beach-at-bisawa",
+    "title": "Beach at Bisawa",
+    "region": "suromi-southern-coast",
+    "kind": "places",
+    "shows": ["places/bisawa"],
+    "hour": 10,
+    "camera": {
+      "x": -187,
+      "y": -1072,
+      "heading": 225
+    },
+    "middle": 0.72
+  },
+  {
+    "address": "dunokuno-in-the-blue-grass",
+    "title": "Dunokuno in the blue grass",
+    "region": "suromi-southern-coast",
+    "kind": "creatures",
+    "shows": ["creatures/dunokuno", "places/sinang-hollow"],
+    "hour": 10,
+    "camera": {
+      "x": -269,
+      "y": -989,
+      "heading": 256
+    }
+  },
+  {
+    "address": "lake-in-bubbledew-cavern",
+    "title": "Lake in Bubbledew Cavern",
+    "region": "suromi-southern-coast",
+    "kind": "interiors",
+    "shows": ["places/bubbledew-cavern"],
+    "hour": 10,
+    "middle": 0.42
+  },
+  {
+    "address": "akaga-under-a-giant-root",
+    "title": "Akaga under a giant root",
+    "region": "suromi-southern-coast",
+    "kind": "places",
+    "shows": ["places/akaga"],
+    "hour": 10,
+    "camera": {
+      "x": 88,
+      "y": -968,
+      "heading": 225
+    },
+    "middle": 0.42
+  },
+  {
+    "address": "people-around-a-fire-in-akaga",
+    "title": "People around a fire in Akaga",
+    "region": "suromi-southern-coast",
+    "kind": "people",
+    "shows": ["people/tsubaki-blademaster-kenza", "places/akaga"],
+    "hour": 10,
+    "camera": {
+      "x": 69,
+      "y": -995,
+      "heading": 205
+    },
+    "middle": 0.62
+  },
+  {
+    "address": "the-beacon-above-akaga",
+    "title": "The Beacon above Akaga",
+    "region": "suromi-southern-coast",
+    "kind": "places",
+    "shows": ["places/sazziad-lighthouse"],
+    "hour": 10,
+    "camera": {
+      "x": 142,
+      "y": -1120,
+      "heading": 270
+    }
+  },
+  {
+    "address": "giant-shell-in-bubbledew-cavern",
+    "title": "Giant shell in Bubbledew Cavern",
+    "region": "suromi-southern-coast",
+    "kind": "interiors",
+    "shows": ["places/bubbledew-cavern"],
+    "hour": 10,
+    "middle": 0.54
+  },
+  {
+    "address": "courtyard-of-gunozabyu-temple",
+    "title": "Courtyard of Gunozabyu Temple",
+    "region": "suromi-southern-coast",
+    "kind": "places",
+    "shows": ["places/gunozabyu-temple"],
+    "hour": 10,
+    "camera": {
+      "x": 43,
+      "y": -1054,
+      "heading": 45
+    }
+  },
+  {
+    "address": "shrine-maiden-noriko",
+    "title": "Shrine Maiden Noriko",
+    "region": "suromi-southern-coast",
+    "kind": "people",
+    "shows": ["people/shrine-maiden-noriko", "places/gunozabyu-temple"],
+    "hour": 10,
+    "camera": {
+      "x": 75,
+      "y": -1022,
+      "heading": 263
+    }
+  },
+  {
+    "address": "golden-flower-docks",
+    "title": "Golden Flower Docks",
+    "region": "suromi-southern-coast",
+    "kind": "places",
+    "shows": ["places/golden-flower-docks"],
+    "hour": 10,
+    "camera": {
+      "x": 19,
+      "y": -1102,
+      "heading": 45
+    }
+  },
+  {
+    "address": "gunozabyu-temple-from-above",
+    "title": "Gunozabyu Temple from above",
+    "region": "suromi-southern-coast",
+    "kind": "places",
+    "shows": ["places/gunozabyu-temple"],
+    "hour": 10,
+    "camera": {
+      "x": 100,
+      "y": -991,
+      "heading": 218
+    }
+  },
+  {
+    "address": "guro-on-his-mat",
+    "title": "Guro on his mat",
+    "region": "suromi-southern-coast",
+    "kind": "people",
+    "shows": ["people/guro", "places/akaga"],
+    "hour": 10,
+    "camera": {
+      "x": 43,
+      "y": -1037,
+      "heading": 83
+    }
+  },
+  {
+    "address": "huts-in-bisawa",
+    "title": "Huts in Bisawa",
+    "region": "suromi-southern-coast",
+    "kind": "places",
+    "shows": ["places/bisawa"],
+    "hour": 10,
+    "camera": {
+      "x": -194,
+      "y": -1075,
+      "heading": 200
+    },
+    "middle": 0.44
+  },
+  {
+    "address": "below-the-beacon",
+    "title": "Below the Beacon",
+    "region": "suromi-southern-coast",
+    "kind": "places",
+    "shows": ["places/sazziad-lighthouse"],
+    "hour": 10,
+    "camera": {
+      "x": 97,
+      "y": -1141,
+      "heading": 0
+    }
+  },
+  {
+    "address": "ruins-in-katsowa-coastal-cavern",
+    "title": "Ruins in Katsowa Coastal Cavern",
+    "region": "suromi-southern-coast",
+    "kind": "interiors",
+    "shows": ["places/katsowa-coastal-cavern"],
+    "hour": 10,
+    "middle": 0.4
+  },
+  {
+    "address": "coratiba-and-its-planula",
+    "title": "Coratiba and its Planula",
+    "region": "suromi-southern-coast",
+    "kind": "creatures",
+    "shows": ["creatures/coratiba-planula", "creatures/coratiba"],
+    "hour": 10,
+    "camera": {
+      "x": -118,
+      "y": -852,
+      "heading": 180
+    }
+  },
+  {
+    "address": "caravan-at-the-gate-of-akaga",
+    "title": "Caravan at the gate of Akaga",
+    "region": "suromi-southern-coast",
+    "kind": "places",
+    "shows": ["places/traveling-caravan-northeast-of-akaga"],
+    "hour": 10,
+    "camera": {
+      "x": 78,
+      "y": -997,
+      "heading": 0
+    }
+  },
+  {
+    "address": "fishmonger-payana",
+    "title": "Fishmonger Payana",
+    "region": "suromi-southern-coast",
+    "kind": "people",
+    "shows": ["people/fishmonger-payana", "places/akaga"],
+    "hour": 10,
+    "camera": {
+      "x": 60,
+      "y": -976,
+      "heading": 96
+    }
+  },
+  {
+    "address": "coral-on-the-way-out-of-bisawa",
+    "title": "Coral on the way out of Bisawa",
+    "region": "suromi-southern-coast",
+    "kind": "places",
+    "shows": ["places/bisawa"],
+    "hour": 11,
+    "camera": {
+      "x": -171,
+      "y": -1130,
+      "heading": 200
+    },
+    "middle": 0.62
+  },
+  {
+    "address": "takeo-at-the-temple-pond",
+    "title": "Takeo at the temple pond",
+    "region": "suromi-southern-coast",
+    "kind": "people",
+    "shows": ["people/kiyonori-takeo", "places/gunozabyu-temple"],
+    "hour": 10,
+    "camera": {
+      "x": 63,
+      "y": -1024,
+      "heading": 316
+    },
+    "middle": 0.45
+  },
+  {
+    "address": "overburdened-treasured-ogobi",
+    "title": "Overburdened Treasured Ogobi",
+    "region": "suromi-southern-coast",
+    "kind": "creatures",
+    "shows": ["creatures/overburdened-treasured-ogobi"],
+    "hour": 10,
+    "camera": {
+      "x": -106,
+      "y": -1244,
+      "heading": 311
+    }
+  },
+  {
+    "address": "pilgrim-shihan-in-prayer",
+    "title": "Pilgrim Shihan in prayer",
+    "region": "suromi-southern-coast",
+    "kind": "people",
+    "shows": ["people/pilgrim-shihan", "places/gunozabyu-temple"],
+    "hour": 10,
+    "camera": {
+      "x": 65,
+      "y": -1031,
+      "heading": 286
+    },
+    "middle": 0.47
+  },
+  {
+    "address": "akaga-from-the-docks",
+    "title": "Akaga from the docks",
+    "region": "suromi-southern-coast",
+    "kind": "places",
+    "shows": ["places/akaga", "places/golden-flower-docks"],
+    "hour": 17.5,
+    "camera": {
+      "x": 45,
+      "y": -1120,
+      "heading": 0
+    },
+    "isOpening": true
+  },
+  {
+    "address": "jetties-in-bisawa",
+    "title": "Jetties in Bisawa",
+    "region": "suromi-southern-coast",
+    "kind": "places",
+    "shows": ["places/bisawa"],
+    "hour": 10,
+    "camera": {
+      "x": -187,
+      "y": -1157,
+      "heading": 315
+    },
+    "middle": 0.74
+  },
+  {
+    "address": "red-tree-in-lucentmere",
+    "title": "Red tree in Lucentmere",
+    "region": "wahasi-forest",
+    "kind": "places",
+    "shows": ["places/lucentmere"],
+    "hour": 14,
+    "camera": {
+      "x": -318,
+      "y": -877,
+      "heading": 315
+    }
+  },
+  {
+    "address": "meiji-teahouse",
+    "title": "Meiji Teahouse",
+    "region": "wahasi-forest",
+    "kind": "places",
+    "shows": ["places/meiji-teahouse"],
+    "hour": 14,
+    "camera": {
+      "x": -444,
+      "y": -729,
+      "heading": 0
+    }
+  },
+  {
+    "address": "javak-among-mushrooms",
+    "title": "Javak among mushrooms",
+    "region": "wahasi-forest",
+    "kind": "creatures",
+    "shows": ["creatures/javak"],
+    "hour": 10,
+    "camera": {
+      "x": -481,
+      "y": -735,
+      "heading": 205
+    },
+    "middle": 0.53
+  },
+  {
+    "address": "bone-charmer-beside-a-giant-skeleton",
+    "title": "Bone Charmer beside a giant skeleton",
+    "region": "wahasi-forest",
+    "kind": "people",
+    "shows": ["people/bone-charmer"],
+    "hour": 10,
+    "camera": {
+      "x": -504,
+      "y": -703,
+      "heading": 339
+    }
+  },
+  {
+    "address": "shattered-sanctum-under-a-red-sky",
+    "title": "Shattered Sanctum under a red sky",
+    "region": "wahasi-forest",
+    "kind": "places",
+    "shows": ["places/shattered-sanctum"],
+    "hour": 12,
+    "camera": {
+      "x": -546,
+      "y": -892,
+      "heading": 90
+    },
+    "middle": 0.72
+  },
+  {
+    "address": "fire-near-meiji-teahouse",
+    "title": "Fire near Meiji Teahouse",
+    "region": "wahasi-forest",
+    "kind": "places",
+    "shows": ["places/meiji-teahouse"],
+    "hour": 10,
+    "camera": {
+      "x": -412,
+      "y": -739,
+      "heading": 315
+    }
+  },
+  {
+    "address": "nasuke-homestead",
+    "title": "Nasuke Homestead",
+    "region": "yakuvaru",
+    "kind": "places",
+    "shows": ["places/nasuke-homestead"],
+    "hour": 10,
+    "camera": {
+      "x": -37,
+      "y": -918,
+      "heading": 90
+    },
+    "middle": 0.47
+  },
+  {
+    "address": "coral-in-itsaru-burrow",
+    "title": "Coral in Itsaru Burrow",
+    "region": "yakuvaru",
+    "kind": "interiors",
+    "shows": ["places/itsaru-burrow"],
+    "hour": 10,
+    "middle": 0.46
+  },
+  {
+    "address": "kimashi-in-the-pink-grass",
+    "title": "Kimashi in the pink grass",
+    "region": "yakuvaru",
+    "kind": "creatures",
+    "shows": ["creatures/kimashi"],
+    "hour": 10,
+    "camera": {
+      "x": -236,
+      "y": -942,
+      "heading": 288
+    }
+  },
+  {
+    "address": "bridge-of-light-at-night",
+    "title": "Bridge of light at night",
+    "region": "yakuvaru",
+    "kind": "places",
+    "shows": ["quests/disenchanted"],
+    "hour": 22,
+    "camera": {
+      "x": -56,
+      "y": -933,
+      "heading": 270
+    },
+    "middle": 0.3
+  },
+  {
+    "address": "pink-mist-in-itsaru-burrow",
+    "title": "Pink mist in Itsaru Burrow",
+    "region": "yakuvaru",
+    "kind": "interiors",
+    "shows": ["places/itsaru-burrow"],
+    "hour": 10,
+    "middle": 0.48
+  },
+  {
+    "address": "pagitulo-aquafields",
+    "title": "Pagitulo Aquafields",
+    "region": "arawasi-crags",
+    "kind": "places",
+    "shows": ["places/pagitulo-aquafields"],
+    "hour": 14,
+    "camera": {
+      "x": -244,
+      "y": -651,
+      "heading": 270
+    },
+    "middle": 0.68
+  },
+  {
+    "address": "beast-breaker-camp",
+    "title": "Beast Breaker Camp",
+    "region": "arawasi-crags",
+    "kind": "places",
+    "shows": ["places/beast-breaker-camp"],
+    "hour": 14,
+    "camera": {
+      "x": 58,
+      "y": -615,
+      "heading": 180
+    }
+  },
+  {
+    "address": "tamed-laiken-at-the-fire",
+    "title": "Tamed Laiken at the fire",
+    "region": "arawasi-crags",
+    "kind": "creatures",
+    "shows": ["creatures/tamed-laiken", "places/beast-breaker-camp"],
+    "hour": 10,
+    "camera": {
+      "x": 41,
+      "y": -655,
+      "heading": 151
+    }
+  },
+  {
+    "address": "windswept-ogobi-outside-a-cave",
+    "title": "Windswept Ogobi outside a cave",
+    "region": "arawasi-crags",
+    "kind": "creatures",
+    "shows": ["creatures/windswept-ogobi"],
+    "hour": 10,
+    "camera": {
+      "x": -186,
+      "y": -597,
+      "heading": 298
+    }
+  },
+  {
+    "address": "road-to-the-caravan-merchant",
+    "title": "Road to the Caravan Merchant",
+    "region": "arawasi-crags",
+    "kind": "places",
+    "shows": ["places/caravan-merchant"],
+    "hour": 14,
+    "camera": {
+      "x": 118,
+      "y": -545,
+      "heading": 225
+    },
+    "middle": 0.62
+  },
+  {
+    "address": "bones-in-the-red-grass",
+    "title": "Bones in the red grass",
+    "region": "arawasi-crags",
+    "kind": "places",
+    "shows": ["places/wind-beast-remains"],
+    "hour": 10,
+    "camera": {
+      "x": -102,
+      "y": -714,
+      "heading": 0
+    }
+  },
+  {
+    "address": "antiquarian-beside-a-giant-skeleton",
+    "title": "Antiquarian beside a giant skeleton",
+    "region": "arawasi-crags",
+    "kind": "people",
+    "shows": ["people/house-of-wisdom-antiquarian", "places/wind-beast-remains"],
+    "hour": 10,
+    "camera": {
+      "x": -103,
+      "y": -696,
+      "heading": 2
+    }
+  },
+  {
+    "address": "gate-of-the-asagyashu-arohari-ruins",
+    "title": "Gate of the Asagyashu Arohari Ruins",
+    "region": "arawasi-crags",
+    "kind": "places",
+    "shows": ["places/asagyashu-arohari-ruins"],
+    "hour": 14,
+    "camera": {
+      "x": 52,
+      "y": -593,
+      "heading": 315
+    }
+  },
+  {
+    "address": "courtyard-of-the-tsubaki-hold",
+    "title": "Courtyard of the Tsubaki Hold",
+    "region": "arawasi-crags",
+    "kind": "places",
+    "shows": ["places/tsubaki-hold-of-administrative-enforcement"],
+    "hour": 14,
+    "camera": {
+      "x": -117,
+      "y": -681,
+      "heading": 225
+    }
+  },
+  {
+    "address": "fire-in-bone-charmer-cave",
+    "title": "Fire in Bone Charmer Cave",
+    "region": "arawasi-crags",
+    "kind": "interiors",
+    "shows": ["places/bone-charmer-cave"],
+    "hour": 10,
+    "middle": 0.52
+  },
+  {
+    "address": "edge-of-the-blue-forest",
+    "title": "Edge of the blue forest",
+    "region": "arawasi-crags",
+    "kind": "places",
+    "shows": ["places/traveling-caravan-west-of-pagitulo-aquafields"],
+    "hour": 14,
+    "camera": {
+      "x": -403,
+      "y": -595,
+      "heading": 135
+    }
+  },
+  {
+    "address": "snippy-beside-fishing-nets",
+    "title": "Snippy beside fishing nets",
+    "region": "arawasi-crags",
+    "kind": "creatures",
+    "shows": ["creatures/snippy"],
+    "hour": 10,
+    "camera": {
+      "x": -81,
+      "y": -795,
+      "heading": 329
+    }
+  },
+  {
+    "address": "ogobi-in-the-water-at-pagitulo",
+    "title": "Ogobi in the water at Pagitulo",
+    "region": "arawasi-crags",
+    "kind": "creatures",
+    "shows": ["creatures/ogobi", "places/pagitulo-aquafields"],
+    "hour": 10,
+    "camera": {
+      "x": -275,
+      "y": -644,
+      "heading": 205
+    }
+  },
+  {
+    "address": "arawasi-crags-from-above",
+    "title": "Arawasi Crags from above",
+    "region": "arawasi-crags",
+    "kind": "places",
+    "shows": ["places/arawasi-crags"],
+    "hour": 10,
+    "camera": {
+      "x": -14,
+      "y": -577,
+      "heading": 205
+    }
+  },
+  {
+    "address": "wind-towers-of-ishgana",
+    "title": "Wind towers of Ishgana",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/ishgana"],
+    "hour": 10,
+    "camera": {
+      "x": -177,
+      "y": -347,
+      "heading": 228
+    },
+    "middle": 0.87
+  },
+  {
+    "address": "violet-tree-at-hakiya-wazumo-plantation",
+    "title": "Violet tree at Hakiya Wazumo Plantation",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/hakiya-wazumo-plantation"],
+    "hour": 10,
+    "camera": {
+      "x": -525,
+      "y": -68,
+      "heading": 135
+    },
+    "middle": 0.53
+  },
+  {
+    "address": "tame-yanaki-with-their-carts",
+    "title": "Tame Yanaki with their carts",
+    "region": "plains-of-gan",
+    "kind": "creatures",
+    "shows": ["creatures/tame-yanaki", "places/hakiya-wazumo-plantation"],
+    "hour": 10,
+    "camera": {
+      "x": -499,
+      "y": -82,
+      "heading": 131
+    },
+    "middle": 0.62
+  },
+  {
+    "address": "arohari-in-the-high-grass",
+    "title": "Arohari in the high grass",
+    "region": "plains-of-gan",
+    "kind": "creatures",
+    "shows": ["creatures/arohari"],
+    "hour": 10,
+    "camera": {
+      "x": -156,
+      "y": 5,
+      "heading": 180
+    }
+  },
+  {
+    "address": "wisp-field",
+    "title": "Wisp Field",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/wisp-field"],
+    "hour": 10,
+    "camera": {
+      "x": -350,
+      "y": 100,
+      "heading": 270
+    }
+  },
+  {
+    "address": "pilgrim-at-a-shrine",
+    "title": "Pilgrim at a shrine",
+    "region": "plains-of-gan",
+    "kind": "people",
+    "shows": ["people/pilgrim"],
+    "hour": 10,
+    "camera": {
+      "x": -480,
+      "y": -485,
+      "heading": 139
+    },
+    "middle": 0.58
+  },
+  {
+    "address": "korsa-niru-temple-ruins",
+    "title": "Korsa Niru Temple Ruins",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/korsa-niru-temple-ruins"],
+    "hour": 10,
+    "camera": {
+      "x": -400,
+      "y": 78,
+      "heading": 270
+    },
+    "middle": 0.46
+  },
+  {
+    "address": "niko-in-the-chasm",
+    "title": "Niko in the Chasm",
+    "region": "plains-of-gan",
+    "kind": "creatures",
+    "shows": ["creatures/niko", "places/chasm"],
+    "hour": 10
+  },
+  {
+    "address": "haneyura-temple-of-the-flower",
+    "title": "Haneyura Temple of the Flower",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/haneyura-temple-of-the-flower"],
+    "hour": 10,
+    "camera": {
+      "x": -107,
+      "y": -88,
+      "heading": 270
+    }
+  },
+  {
+    "address": "tents-of-ishgana",
+    "title": "Tents of Ishgana",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/ishgana"],
+    "hour": 10,
+    "camera": {
+      "x": -314,
+      "y": -425,
+      "heading": 90
+    },
+    "middle": 0.86
+  },
+  {
+    "address": "tanayu",
+    "title": "Tanayu",
+    "region": "plains-of-gan",
+    "kind": "creatures",
+    "shows": ["creatures/tanayu"],
+    "hour": 10,
+    "camera": {
+      "x": -490,
+      "y": 58,
+      "heading": 177
+    }
+  },
+  {
+    "address": "utsu-ara-watchtower",
+    "title": "Utsu-Ara Watchtower",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/utsu-ara-watchtower"],
+    "hour": 10,
+    "camera": {
+      "x": -358,
+      "y": -150,
+      "heading": 180
+    },
+    "middle": 0.55
+  },
+  {
+    "address": "monk-koi-on-the-road",
+    "title": "Monk Koi on the road",
+    "region": "plains-of-gan",
+    "kind": "people",
+    "shows": ["people/monk-koi", "places/utsu-ara-watchtower"],
+    "hour": 10,
+    "camera": {
+      "x": -357,
+      "y": -192,
+      "heading": 203
+    }
+  },
+  {
+    "address": "flowers-at-korsa-niru",
+    "title": "Flowers at Korsa Niru",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/korsa-niru-temple-ruins"],
+    "hour": 10,
+    "camera": {
+      "x": -449,
+      "y": 38,
+      "heading": 6
+    }
+  },
+  {
+    "address": "merchant-camp",
+    "title": "Merchant Camp",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/merchant-camp"],
+    "hour": 10,
+    "camera": {
+      "x": -243,
+      "y": 43,
+      "heading": 180
+    }
+  },
+  {
+    "address": "fields-of-kawasi-plantation",
+    "title": "Fields of Kawasi Plantation",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/kawasi-plantation"],
+    "hour": 10,
+    "camera": {
+      "x": -492,
+      "y": -229,
+      "heading": 45
+    }
+  },
+  {
+    "address": "scorched-arohari-on-its-nest",
+    "title": "Scorched Arohari on its nest",
+    "region": "plains-of-gan",
+    "kind": "creatures",
+    "shows": ["creatures/scorched-arohari"],
+    "hour": 10,
+    "camera": {
+      "x": -433,
+      "y": 233,
+      "heading": 347
+    },
+    "middle": 0.55
+  },
+  {
+    "address": "red-trees-above-silver-stream",
+    "title": "Red trees above Silver Stream",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/silver-stream"],
+    "hour": 10,
+    "camera": {
+      "x": -330,
+      "y": -347,
+      "heading": 180
+    }
+  },
+  {
+    "address": "chief-renhai-in-her-yurt",
+    "title": "Chief Renhai in her yurt",
+    "region": "plains-of-gan",
+    "kind": "people",
+    "shows": ["people/chief-renhai", "places/ishgana"],
+    "hour": 10,
+    "camera": {
+      "x": -260,
+      "y": -360,
+      "heading": 230
+    },
+    "middle": 0.47
+  },
+  {
+    "address": "flower-trees-over-korsa-niru",
+    "title": "Flower trees over Korsa Niru",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/korsa-niru-temple-ruins"],
+    "hour": 10,
+    "camera": {
+      "x": -370,
+      "y": 98,
+      "heading": 212
+    },
+    "middle": 0.6
+  },
+  {
+    "address": "eggs-in-wazumo-ruin",
+    "title": "Eggs in Wazumo Ruin",
+    "region": "plains-of-gan",
+    "kind": "interiors",
+    "shows": ["places/wazumo-ruin"],
+    "hour": 10,
+    "middle": 0.55
+  },
+  {
+    "address": "shuko-yan",
+    "title": "Shuko-Yan",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/shuko-yan"],
+    "hour": 10,
+    "camera": {
+      "x": -288,
+      "y": -218,
+      "heading": 90
+    },
+    "middle": 0.42
+  },
+  {
+    "address": "caravan-on-the-road-to-ishgana",
+    "title": "Caravan on the road to Ishgana",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/traveling-caravan-northeast-of-ishgana"],
+    "hour": 10,
+    "camera": {
+      "x": -88,
+      "y": -348,
+      "heading": 270
+    }
+  },
+  {
+    "address": "skyleech-on-a-floating-island",
+    "title": "Skyleech on a floating island",
+    "region": "plains-of-gan",
+    "kind": "creatures",
+    "shows": ["creatures/skyleech"],
+    "hour": 10,
+    "camera": {
+      "x": -526,
+      "y": -395,
+      "heading": 19
+    }
+  },
+  {
+    "address": "kawasi-plantation",
+    "title": "Kawasi Plantation",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/kawasi-plantation"],
+    "hour": 10,
+    "camera": {
+      "x": -460,
+      "y": -176,
+      "heading": 180
+    }
+  },
+  {
+    "address": "fara-laiken-in-the-chasm",
+    "title": "Fara Laiken in the Chasm",
+    "region": "plains-of-gan",
+    "kind": "creatures",
+    "shows": ["creatures/fara-laiken", "places/chasm"],
+    "hour": 10,
+    "middle": 0.44
+  },
+  {
+    "address": "lost-vein",
+    "title": "Lost Vein",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/lost-vein"],
+    "hour": 12,
+    "camera": {
+      "x": -69,
+      "y": 86,
+      "heading": 0
+    }
+  },
+  {
+    "address": "towers-of-utsu-ara-smithy",
+    "title": "Towers of Utsu-Ara Smithy",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/utsu-ara-smithy"],
+    "hour": 10,
+    "camera": {
+      "x": -406,
+      "y": -205,
+      "heading": 45
+    }
+  },
+  {
+    "address": "armored-wazumo-in-lost-vein",
+    "title": "Armored Wazumo in Lost Vein",
+    "region": "plains-of-gan",
+    "kind": "creatures",
+    "shows": ["creatures/armored-wazumo", "places/lost-vein"],
+    "hour": 10,
+    "camera": {
+      "x": -59,
+      "y": 107,
+      "heading": 225
+    },
+    "middle": 0.57
+  },
+  {
+    "address": "house-at-hakiya-wazumo-plantation",
+    "title": "House at Hakiya Wazumo Plantation",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/hakiya-wazumo-plantation"],
+    "hour": 10,
+    "camera": {
+      "x": -494,
+      "y": -99,
+      "heading": 122
+    },
+    "middle": 0.3
+  },
+  {
+    "address": "silver-stream-from-above",
+    "title": "Silver Stream from above",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/silver-stream"],
+    "hour": 10,
+    "camera": {
+      "x": -288,
+      "y": -419,
+      "heading": 315
+    }
+  },
+  {
+    "address": "caravan-under-a-green-tree",
+    "title": "Caravan under a green tree",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/traveling-caravan-northeast-of-ishgana"],
+    "hour": 10,
+    "camera": {
+      "x": -111,
+      "y": -348,
+      "heading": 270
+    },
+    "middle": 0.38
+  },
+  {
+    "address": "camp-in-the-canyon",
+    "title": "Camp in the canyon",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/traveling-caravan-north-of-hakiya-wazumo-plantation"],
+    "hour": 10,
+    "camera": {
+      "x": -504,
+      "y": -10,
+      "heading": 270
+    }
+  },
+  {
+    "address": "red-and-orange-treetops",
+    "title": "Red and orange treetops",
+    "region": "shisivi-wood",
+    "kind": "places",
+    "shows": ["places/shisivi-wood"],
+    "hour": 10,
+    "camera": {
+      "x": -102,
+      "y": -190,
+      "heading": 101
+    }
+  },
+  {
+    "address": "red-dome-of-the-sharabyu-ruins",
+    "title": "Red dome of the Sharabyu Ruins",
+    "region": "shisivi-wood",
+    "kind": "places",
+    "shows": ["places/sharabyu-ruins", "places/shisivi-wood"],
+    "hour": 10,
+    "camera": {
+      "x": 36,
+      "y": -218,
+      "heading": 60
+    },
+    "middle": 0.45
+  },
+  {
+    "address": "rotvine-in-the-pink-grass",
+    "title": "Rotvine in the pink grass",
+    "region": "shisivi-wood",
+    "kind": "creatures",
+    "shows": ["creatures/rotvine"],
+    "hour": 10,
+    "camera": {
+      "x": 136,
+      "y": -66,
+      "heading": 13
+    }
+  }
+]
