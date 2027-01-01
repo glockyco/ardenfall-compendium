@@ -309,8 +309,8 @@
         Copy a link to this round for a friend
       </button>
       <p role="status">
-        {#if link === "copied"}Copied. Your friend gets the same pictures and sees your score at the
-          end.
+        {#if link === "copied"}Copied. Whoever opens it gets the same pictures and sees your points
+          at the end.
         {:else if link === "failed"}Your browser didn't copy the link. Here it is: {address()}{/if}
       </p>
     </div>
@@ -325,7 +325,11 @@
   </Scene>
   {#snippet above()}
     <Opening>
-      {#if invitation}<p>A friend has played this round and sent it to you.</p>{/if}
+      {#if invitation}<p>
+          A friend sent you this round. You get the same five pictures{invitation.points === null
+            ? "."
+            : ", and you see their points at the end."}
+        </p>{/if}
       <p>
         Mark on the map where each of the five pictures was taken. The closer your mark is, the more
         points you get.
