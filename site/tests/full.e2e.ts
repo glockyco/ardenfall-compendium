@@ -88,6 +88,9 @@ mapTest(
     await page.mouse.click(box.x + spot.x, box.y + spot.y);
     await expect(mark).toHaveAttribute("aria-pressed", "true");
     await expect(mark).toBeFocused();
+    // A press on the ground beside it is mostly a slip.
+    await page.mouse.click(box.x + 30, box.y + 30);
+    await expect(mark).toHaveAttribute("aria-pressed", "true");
   },
 );
 
