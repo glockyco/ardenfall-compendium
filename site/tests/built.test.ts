@@ -23,7 +23,8 @@ import type { MarkRow } from "../src/lib/full/marks.ts";
 import { wordsOf } from "../src/lib/full/plainwords.ts";
 import { searcher, type SearchIndex } from "../src/lib/full/search.ts";
 import { contrast, ground, meanOf } from "../src/lib/full/contrast.ts";
-import { origin } from "../src/lib/site.ts";
+import { MOST } from "../src/lib/guess.ts";
+import { guessPath, origin } from "../src/lib/site.ts";
 import { documentsIn, pagesOf, partOf, saidIn, some } from "./pages.ts";
 
 const site = join(import.meta.dirname, "..");
@@ -185,6 +186,20 @@ test("no two pages have the same title or description in a search engine", async
       expect(seen.get(words!), `${address} repeats "${words}"`).toBeUndefined();
       seen.set(words!, address);
     }
+});
+
+test("the card of a round names its points and stays out of every search", async () => {
+  const sitemap = await readFile(join(publicSite, "sitemap.xml"), "utf8");
+  expect(sitemap).not.toContain(`${guessPath}/`);
+  for (let points = 0; points <= MOST; points++) {
+    const text = await readFile(join(publicSite, `${guessPath}/${points}.html`), "utf8");
+    expect(text).toContain(`og:title" content="Your friend got ${points} of ${MOST} points.`);
+    expect(text).toContain('<meta name="robots" content="noindex"');
+    // An app that follows such an address would link to the game without the round.
+    expect(text).not.toMatch(/canonical|og:url/);
+    // It is on the screen for a moment only, so it waits for no other file.
+    expect(text).not.toMatch(/<link|<img|src=/);
+  }
 });
 
 test("a link to a page shows a picture in a chat, its own where the page has one", async () => {

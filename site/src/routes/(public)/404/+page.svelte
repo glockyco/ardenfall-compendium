@@ -1,9 +1,16 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import Head from "#lib/components/Head.svelte";
   import { picture } from "#lib/pictures.ts";
+  import { guessPath } from "#lib/site.ts";
 
   const wide = picture("rain-wide");
   const tall = picture("rain-tall");
+
+  // A broken address of a round, such as one with too many points, leads to the start of the game.
+  onMount(() => {
+    if (location.pathname.startsWith(`${guessPath}/`)) location.replace(guessPath);
+  });
 </script>
 
 <Head title="Page not found" description="There is no page at this address." />

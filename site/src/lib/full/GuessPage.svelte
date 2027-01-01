@@ -252,7 +252,7 @@
     scrollTo({ top: 0, behavior: "instant" });
   }
 
-  const address = () => `${location.origin}${guessPath}${invitationTo(round, total)}`;
+  const address = () => location.origin + invitationTo(round, total);
   async function copy() {
     try {
       await navigator.clipboard.writeText(address());
@@ -415,8 +415,7 @@
         Copy a link to this round for a friend
       </button>
       <p role="status">
-        {#if link === "copied"}Copied. Whoever opens it gets the same pictures and sees your points
-          at the end.
+        {#if link === "copied"}Copied. Whoever opens it gets the same pictures and sees your points.
         {:else if link === "failed"}Your browser didn't copy the link. Here it is: {address()}{/if}
       </p>
     </div>
@@ -432,9 +431,9 @@
   {#snippet above()}
     <Opening>
       {#if invitation}<p>
-          A friend sent you this round. You get the same five pictures{invitation.points === null
-            ? "."
-            : ", and you see their points at the end."}
+          A friend sent you this round{invitation.points === null
+            ? ""
+            : ` and got ${pointsText(invitation.points)}`}. You get the same five pictures.
         </p>{/if}
       <p>
         Mark on the map where each of the five pictures was taken. The closer your mark is, the more
