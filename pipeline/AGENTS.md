@@ -18,7 +18,7 @@ Read the skill for your task first:
 
 ## Publish the pages
 
-`bun run pipeline/src/publish.ts <snapshot folder> <plays folder> <guides folder | none> <capture of the map> <output folder>` writes the documents of an accepted snapshot. The output goes to `snapshots/`. The command also prints how many things in the world a player can take, open, use or walk into, and how many of them are `open`, which means that no document tells of them (`publish/things.ts`).
+`bun run pipeline/src/publish.ts <snapshot folder> <plays folder> <guides folder | none> <capture of the map> <output folder>` writes the documents of an accepted snapshot. The output goes to `snapshots/`. The command also prints how many things in the world a player can take, open, use or walk into, and how many of them are `open`, which means that no document tells of them (`publish/things.ts`). `things.json` holds those, and the build of the site stops until each is on the map or stands in [`site/scripts/things.ts`](../site/scripts/things.ts) with the page that tells of it or the reason why none does.
 
 When the search through a quest stops at one of its `LIMITS`, find out why the quest has so many states before you raise the limit.
 

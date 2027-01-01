@@ -3,7 +3,7 @@ import type { SceneKind } from "../reach/keys.ts";
 import { allOf, type Reach } from "../reach/reach.ts";
 import { Contents } from "../rules/contents.ts";
 import { containerName } from "./conditions.ts";
-import type { Spot } from "./document.ts";
+import type { RulesDocument, Spot } from "./document.ts";
 import type { PublishedItems } from "./items.ts";
 import type { PublishedPlaces } from "./places.ts";
 import { cutOffAt, isUnproven } from "./vines.ts";
@@ -20,7 +20,7 @@ export interface Thing {
   readonly spot: Spot;
   /**
    * `shown`: a document has it. `leftOut`: no page needs it, for the reason in `why`. `open`: the documents don't tell
-   * of it, so the site has to, or somebody decides why not. `compare.ts` of the site stops at any other. When it stands
+   * of it, so the site has to, or somebody decides why not. `things.ts` of the site stops at any other. When it stands
    * there and nobody has proven a way to it, `why` says so.
    */
   readonly is: "shown" | "leftOut" | "open";
@@ -50,6 +50,8 @@ export function thingsOf(
     pageOf,
   }: Pick<PublishedItems, "context" | "documents" | "evidence" | "pageOf">,
   places: Pick<PublishedPlaces, "documents">,
+  /** Where the rules say that a player can brew and cook. */
+  stations: RulesDocument["brewing"]["stations"],
 ): Thing[] {
   const { world, loaded } = context;
   const { snapshot, rows } = loaded;
@@ -137,10 +139,26 @@ export function thingsOf(
   };
   for (const vines of snapshot.vines)
     add("vines", "Vines", vines.position, judgeSpot("vines", vines));
-  for (const lift of snapshot.bubbleLifts)
-    add("lift", "Bubble lift", lift.position, judgeSpot("bubbleLift", lift));
-  for (const station of snapshot.craftingStations)
-    add("station", station.name, station.position, judgeSpot("craftingStation", station));
+  // A lift whose vent is blocked is switched off at first. The reply that unblocks the vent switches it on, and only the
+  // spot that they share says so.
+  const switches = new Set(
+    snapshot.dialogues
+      .filter(({ graph }) =>
+        graph.nodes.some(({ actions }) => actions.some(({ kind }) => kind === "changeScene")),
+      )
+      .flatMap(({ speakers }) => speakers.map(({ position }) => keyOf(world.ground(position)))),
+  );
+  for (const lift of snapshot.bubbleLifts) {
+    const isSwitched = switches.has(keyOf(world.ground(lift.position)));
+    const own = isSwitched ? OPEN : judgeSpot("bubbleLift", lift);
+    add("lift", "Bubble lift", lift.position, own);
+  }
+  const benches = spotsOf([{ spots: stations.map(({ spot }) => spot) }]);
+  for (const station of snapshot.craftingStations) {
+    const isShown = benches.has(keyOf(world.ground(station.position)));
+    const own = isShown ? SHOWN : judgeSpot("craftingStation", station);
+    add("station", station.name, station.position, own);
+  }
   const speakers = snapshot.dialogues.flatMap((dialogue) => dialogue.speakers);
   for (const one of new Map(speakers.map((speaker) => [speaker.objectId, speaker])).values())
     add(
