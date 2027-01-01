@@ -44,13 +44,15 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 - [ ] Answer what the texts about places couldn't say. The spots are x, height and z:
   - Small Cavern southwest of Ishgana: does the heap of bones outside (-430, 41, -588) talk and sell spells of necromancy, and does the man inside (-2919, 52, 3650) admit that the voice is his? The export has both talks, but nothing that starts their quest, so our page only shows a nameless stranger.
   - Sari Outlook: where in Akaga does the way up to (-19, 52, -1097) begin?
-  - Itsaru Burrow: do the vines at (2746, 75, 3960) and (2723, 75, 3938) close a nest, and what does it take to cross the loose ground at (2722, 77, 4019) to the reinforced chest?
+  - Itsaru Burrow: do the vines at (2746, 75, 3960) and (2723, 75, 3938) close a nest, and where does the way over the loose ground at (2722, 77, 4019) lead?
   - Haneyura Temple of the Flower: how do you get to the bandit at (-143, 73, -123), who isn't in the tower?
   - Katsowa Coastal Cavern: do the red sparks at (2602, 34, -782) heal, and is the Raider's Cache (2618, 22, -871) beside a statue, as in the Demo?
   - Tsubaki Hold: does the Watchful Eye (-163, 60, -701) shoot at a player who commits a crime there?
   - Korsa Niru Temple Ruins: does the black ball at (-452, 79, 73) shoot, and who is the stranger of level 13 at (-451, 65, 70)?
   - Waterlogged Cavern: does the water run off, and can you reach the Fallen Star at (2462, 13, 25) only then?
-  - Chasm: where does the Small Gap at (145, 23, -1026) lead?
+  - Small Gaps: where do they lead? Chasm (145, 23, -1026), Sinang Hollow (-251, 54, -928), Small Cavern north of Akaga (19, 42, -704), and the four in the Shattered Sanctum: (-541, 42, -896), (-538, 42, -898), (-540, 41, -905) and (-538, 41, -902). The export doesn't say it.
+  - West of Ishgana: where does the Rope Anchor at (-468, 60, -484) lead, and do you lose a Yanaki Hair Rope there? The files say that you get one.
+  - Bloodbound Hearts: merge with the one at (-525, 46, -903) in the Shattered Sanctum (Alteration Magic 25), and destroy one with Strength 10. Does the red dome disappear, do people treat you differently, and can you merge with a second heart?
   - Wazumo Ruin: do the holes in the walls take you to the other halls?
   - Sharabyu Ruins: where is the way down to the captives at (142, 67, -231)?
   - Bisawa: does the bubble from the vent at (-158, 35, -1049) carry you up, as in the Demo?
@@ -59,15 +61,14 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
   - Katsowa Coastal Cavern, for the page about the first hour: see the stave from (2615, 34, -728) break the blue vines at (2581, 41, -886), and try a Scroll of Standard Ice Spike on them. We know from the files that they yield to frost only. Walk hurt into the red sparks at (2602, 34, -782) from outside. The files say that they heal about 50 health when you step in. The page tells of them once somebody has seen it.
   - Pictures for three steps of the first hour, as `photos/quests/first-hour/<name>.png`: `vines` at (-372, 39, -1098) on the beach, `stave` with the camera at (2615, 36, -734) and the look at (2615, 34, -728), and `blue-vines` with the camera at (2580, 40, -878) and the look at (2580, 38, -886). Then name them in `start/first-hour.md`.
   - Katsowa Coastal Cavern: how do you get up to the two Potions of Standard Levitation at (2675, 45, -909)? Jumping over the rocks at (2666, 38, -913) ends at a height of 42.
-  - Strange Cavern under the first beach: what is in the Pirate's Chest at (-580, 31, -1154)? We know the way in, at (-584, 24, -1159).
+  - Strange Cavern under the first beach: what is in the Pirate's Chest at (-580, 31, -1154)? The way in is the opening at (-527, 2, -1210), and you come up at (-584, 24, -1159).
 
 ## 6. Answer the questions that readers have
 
 - [ ] Take over what only the Demo's site tells about its places, once somebody has seen it in the full game (`site/src/lib/guide/places.ts` on the branch `demo`): the way into the Strange Cavern, the places of some 30 chests in words, the houses of Bisawa with their owners, and the Small Gap in the Bubbledew Cavern.
-- [ ] Explain how to get up to the floating islands and down again. 330 pages name one, and none says how. The Demo's site has a page for this.
+- [ ] Explain how to get up to the floating islands and down again. 330 pages name one, and none says how. The Demo's site has a page for this. The 32 winds between (-531, 144, -368) and (-414, 175, -238) near the Kawasi Plantation may be a way up there. Find out where they begin and whether they hurt.
 - [ ] Show the glowing sparks in caves, which the game's files say heal you, make you faster or let you jump higher. The red ones were seen to heal in 0.8.3.22, in the Katsowa Coastal Cavern and the Wazumo Ruin. Those for Mana had no visible effect, and nobody has tried the others. Read their strength from the files, because the export lacks it. The pages show the vines already.
 - [ ] See in the game how Iago the Old rests in Bisawa from 6:00 to 12:00. The object there is only called `rest`, so his page says "Rests". In the Demo he kneeled in front of his house.
-- [ ] Decide what the site should say about the 194 things in the world that a player can use and that no document mentions. Nine of them are benches that the map shows, so let `things.ts` count what the rules, the walkthroughs and the creation page tell. It also says that nothing switches on the two bubble lifts, although unblocking the vents does. Begin with the winds that throw a player from island to island above the plains. First let the pipeline write `things.json` for the full game too, so that the build stops at a new thing that nobody has decided about.
 
 ## 7. Improve the weakest pages
 
