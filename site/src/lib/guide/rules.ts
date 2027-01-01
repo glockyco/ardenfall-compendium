@@ -241,7 +241,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "skills",
           title: "Items above your skill",
-          text: `You can use weapons and armor even if your skill is too low for them, but they only have ${n.belowSkill.item}% of their damage or armor and ${n.belowSkill.enchantments}% of the strength of their enchantments. You can't cast a slate if your skill is too low for it.`,
+          text: `If your skill is too low for a weapon or a piece of armor, you can still use it, but it only has ${n.belowSkill.item}% of its damage or armor and ${n.belowSkill.enchantments}% of the strength of its enchantments. You can't cast a slate if your skill is too low for it.`,
           sign: {
             kind: "symbol",
             symbol: "unmet-skill",
@@ -325,7 +325,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "inventory-numbers",
           title: "Damage and armor in the inventory",
-          text: "Your inventory shows the same damage and armor of an item to every character. What a hit really deals and how much armor you really have depend on your skills. That is why the numbers on this site can differ from those in the game. The page of each weapon and armor shows both.",
+          text: "The damage and armor that your inventory shows for an item don't include your skills. What a hit really deals and how much armor you really have depend on them. That is why the numbers on this site can differ from those in the game. The page of each weapon and armor shows both.",
         },
         {
           id: "stamina",
