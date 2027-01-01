@@ -222,8 +222,8 @@ const weaponTable = () => ({
           id: slug(`${name}s`),
           name,
           cells: [
-            { text: `${seconds} s`, note: `${speed}% attack speed` },
-            { text: `${heavy}x`, note: `${chargeSpeed}% speed` },
+            { text: `${seconds} s`, note: `at ${speed}% attack speed` },
+            { text: `${heavy}x`, note: `${chargeSpeed}% walking speed` },
             critical.chance > 0 ? { text: `${critical.chance}%`, note: `${critical.times}x damage` } : "Never", // prettier-ignore
             bleeds > 0 ? `${bleeds}%` : "Never",
             stuns > 0 ? `${stuns}%` : "Never",

@@ -105,8 +105,7 @@ export const lists: readonly Listed[] = [
 export const losable: Listed = { name: "Quests that you can lose", href: "/quests#lost", kind: "List of quests", words: "missable miss missed lose losing lost fail failed" }; // prettier-ignore
 /** By the id of the list in `kinds.ts`. */
 export const itemWords: Readonly<Record<string, string>> = {
-  weapons:
-    "weapon knife dagger sword axe blade bow critical crit strongest best start starting beginner first early dps",
+  weapons: "weapon knife dagger sword axe blade bow critical crit strongest best dps",
   armor: "armour defense helmet shield",
   clothes: "bag clothes cloth outfit mask pouch",
   jewelry: "jewel ring amulet necklace earring",

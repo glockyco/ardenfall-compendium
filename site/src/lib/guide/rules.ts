@@ -315,7 +315,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "attack-speed",
           title: "Attack speed",
-          text: "Only compare the attack speed of weapons of the same kind, because the kinds have different swings. In the list of weapons, damage per second compares all of them.",
+          text: "Only compare the attack speed of weapons of the same kind, because an attack takes longer with some kinds than with others. To compare weapons of different kinds, use the damage per second in the list of weapons.",
         },
         {
           id: "daggers-stun",
