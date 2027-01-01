@@ -9,7 +9,7 @@ import type {
   CreationDocument,
   ItemDocument,
 } from "../../pipeline/src/publish/document.ts";
-import { expectLive } from "./support.ts";
+import { everywhere, expectLive } from "./support.ts";
 
 test.use({ baseURL: fullUrl });
 
@@ -181,4 +181,22 @@ test("a mouse wheel over a number in use moves the page and keeps the number", a
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before);
     await expect(field).toHaveValue("4");
   }
+});
+
+test("on a phone, the link to the attributes and skills opens their fold", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/character");
+  await expectLive(page);
+  const main = page.getByRole("main");
+  const stat = main.locator(`.fold a[href="/character/${stats[0]!.address}"]`);
+  await expect(stat).toBeHidden();
+  await page.getByRole("navigation", { name: "On this page" }).getByRole("link", { name: "Attributes and skills" }).click(); // prettier-ignore
+  await expect(stat).toBeInViewport();
+});
+
+test("beside the planner, the attributes and skills stand open", everywhere, async ({ page }) => {
+  await page.goto("/character");
+  const list = page.getByRole("main").locator(".fold");
+  await expect(list.getByRole("link").first()).toBeVisible();
+  await expect(list.locator("summary")).toBeHidden();
 });
