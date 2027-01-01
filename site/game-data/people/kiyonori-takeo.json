@@ -645,7 +645,7 @@
           "answers": [
             {
               "ask": "What can you tell me about Akaga?",
-              "when": "After you complete the quest",
+              "when": "After you complete the quest or if the Beacon has exploded",
               "beats": [
                 {
                   "kind": "says",
@@ -767,7 +767,7 @@
         "from": 12,
         "to": 18,
         "act": "fish",
-        "doing": "Fishes",
+        "doing": "Fishes or works in the field",
         "isAtHome": false,
         "place": {
           "kind": "place",
@@ -809,7 +809,7 @@
         "from": 18,
         "to": 24,
         "act": "rest",
-        "doing": "Rests",
+        "doing": "Eats or leans against a wall",
         "isAtHome": false,
         "place": {
           "kind": "place",

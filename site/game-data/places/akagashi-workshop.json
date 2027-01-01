@@ -5,6 +5,7 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": null,
   "opening": "The Akagashi Workshop is in the southwest of Akaga.",
   "whereabouts": "In the southwest of Akaga",
   "about": [
@@ -137,5 +138,6 @@
       ]
     }
   ],
+  "vines": [],
   "nothing": null
 }

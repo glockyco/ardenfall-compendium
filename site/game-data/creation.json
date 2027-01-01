@@ -5457,5 +5457,77 @@
         }
       ]
     }
+  ],
+  "lasting": [
+    {
+      "stat": "alteration_magic",
+      "points": 5,
+      "quest": null,
+      "from": "Bloodbound Heart",
+      "reply": "[You continue, resolute and ready for anything]",
+      "places": [
+        {
+          "place": {
+            "kind": "place",
+            "name": "Shattered Sanctum",
+            "address": "shattered-sanctum"
+          },
+          "needs": {
+            "stat": "alteration_magic",
+            "points": 25
+          }
+        },
+        {
+          "place": {
+            "kind": "place",
+            "name": "West of Lost Vein",
+            "address": "lost-vein"
+          },
+          "needs": {
+            "stat": "alteration_magic",
+            "points": 55
+          }
+        },
+        {
+          "place": {
+            "kind": "place",
+            "name": "Sharabyu Ruins",
+            "address": "sharabyu-ruins"
+          },
+          "needs": {
+            "stat": "alteration_magic",
+            "points": 65
+          }
+        }
+      ],
+      "also": "You also gain 20 Health and lose 2 Charisma."
+    },
+    {
+      "stat": "alteration_magic",
+      "points": 10,
+      "quest": "A Lantern for the Sea",
+      "from": null,
+      "reply": "[...wish for wisdom]",
+      "places": [],
+      "also": null
+    },
+    {
+      "stat": "athletics",
+      "points": 10,
+      "quest": "A Lantern for the Sea",
+      "from": null,
+      "reply": "[...wish for power]",
+      "places": [],
+      "also": null
+    },
+    {
+      "stat": "thievery",
+      "points": 10,
+      "quest": "A Lantern for the Sea",
+      "from": null,
+      "reply": "[...wish for wealth]",
+      "places": [],
+      "also": null
+    }
   ]
 }

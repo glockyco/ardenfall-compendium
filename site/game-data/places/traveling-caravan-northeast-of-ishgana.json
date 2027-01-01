@@ -5,6 +5,16 @@
   "addition": "northeast of Ishgana",
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 5,
+      "to": 9
+    },
+    "most": {
+      "from": 5,
+      "to": 9
+    }
+  },
   "opening": "The Traveling Caravan is northeast of Ishgana in the Plains of Gan.",
   "whereabouts": "Northeast of Ishgana, in the Plains of Gan",
   "about": [],
@@ -144,6 +154,7 @@
         "name": "Traveler Ise",
         "address": "traveler-ise"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -176,6 +187,7 @@
         "name": "Tame Yanaki",
         "address": "tame-yanaki"
       },
+      "attacks": false,
       "forms": [
         "Level 5"
       ]
@@ -216,6 +228,7 @@
         "name": "Alpha Laiken",
         "address": "alpha-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 9, 120 health"
       ]
@@ -256,6 +269,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 5, 65 health"
       ]
@@ -296,6 +310,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 9, 100 health"
       ]
@@ -572,5 +587,6 @@
     }
   ],
   "containers": [],
+  "vines": [],
   "nothing": null
 }

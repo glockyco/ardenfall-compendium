@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Region",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 1,
+      "to": 13
+    },
+    "most": {
+      "from": 7,
+      "to": 10
+    }
+  },
   "opening": null,
   "whereabouts": null,
   "about": [],
@@ -181,6 +191,7 @@
         "name": "Red Ogobi",
         "address": "red-ogobi"
       },
+      "attacks": true,
       "forms": [
         "Level 10, 1 health",
         "Level 8"
@@ -253,5 +264,6 @@
       "conditions": []
     }
   ],
+  "vines": [],
   "nothing": null
 }

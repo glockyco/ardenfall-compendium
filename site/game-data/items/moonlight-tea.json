@@ -80,7 +80,8 @@
               "round": "up"
             },
             "scale": null,
-            "seconds": 60
+            "seconds": 60,
+            "isInRain": false
           }
         ],
         "applies": [

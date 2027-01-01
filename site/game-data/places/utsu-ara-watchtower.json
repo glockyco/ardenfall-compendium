@@ -5,53 +5,27 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 8,
+      "to": 8
+    },
+    "most": {
+      "from": 8,
+      "to": 8
+    }
+  },
   "opening": "The Utsu-Ara Watchtower is northwest of Ishgana in the Plains of Gan.",
   "whereabouts": "Northwest of Ishgana, in the Plains of Gan",
   "about": [
     {
       "mark": null,
-      "text": "The Arakasha, the clan that rules the city of Norakoji, watch over the plains from this tower.",
+      "text": "The Arakasha watch over the plains from this tower.",
       "links": []
     },
     {
       "mark": null,
-      "text": "The Powder Master says that he can give the light at the top any color, and Redashi of Iron Wings gets his news from butterflies.",
-      "links": [
-        {
-          "text": "Powder Master",
-          "item": null,
-          "place": null,
-          "cast": {
-            "kind": "person",
-            "name": "Powder Master",
-            "address": "powder-master"
-          },
-          "spell": null,
-          "quest": null,
-          "achievement": null,
-          "faction": null,
-          "version": null
-        },
-        {
-          "text": "Redashi of Iron Wings",
-          "item": null,
-          "place": null,
-          "cast": {
-            "kind": "person",
-            "name": "Redashi of Iron Wings",
-            "address": "redashi-of-iron-wings"
-          },
-          "spell": null,
-          "quest": null,
-          "achievement": null,
-          "faction": null,
-          "version": null
-        }
-      ]
-    },
-    {
-      "mark": null,
-      "text": "Shrinemaiden Norie tells you that the tower was begun as a temple and never got its bell. She also sends you after bandits in \"Flowers On Their Grave\".",
+      "text": "It was begun as a temple, says Shrinemaiden Norie, and the hook for its bell is still at the top.",
       "links": [
         {
           "text": "Shrinemaiden Norie",
@@ -67,7 +41,13 @@
           "achievement": null,
           "faction": null,
           "version": null
-        },
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "In \"Flowers On Their Grave\", she sends you to drive the bandits out of another temple.",
+      "links": [
         {
           "text": "Flowers On Their Grave",
           "item": null,
@@ -77,41 +57,6 @@
           "quest": {
             "name": "Flowers On Their Grave",
             "address": "flowers-on-their-grave"
-          },
-          "achievement": null,
-          "faction": null,
-          "version": null
-        }
-      ]
-    },
-    {
-      "mark": null,
-      "text": "Officer Ajashi has work for you too, after you complete \"Dying Light\".",
-      "links": [
-        {
-          "text": "Officer Ajashi",
-          "item": null,
-          "place": null,
-          "cast": {
-            "kind": "person",
-            "name": "Officer Ajashi",
-            "address": "officer-ajashi"
-          },
-          "spell": null,
-          "quest": null,
-          "achievement": null,
-          "faction": null,
-          "version": null
-        },
-        {
-          "text": "Dying Light",
-          "item": null,
-          "place": null,
-          "cast": null,
-          "spell": null,
-          "quest": {
-            "name": "Dying Light",
-            "address": "dying-light"
           },
           "achievement": null,
           "faction": null,
@@ -220,6 +165,7 @@
         "name": "Arakasha Guard",
         "address": "arakasha-guard"
       },
+      "attacks": false,
       "forms": [
         "Level 1, 100 health, gives 10 XP",
         "Level 1, 203 health, gives 10 XP",
@@ -252,6 +198,7 @@
         "name": "Bone Charmer Bondservant",
         "address": "bone-charmer-bondservant"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -282,6 +229,7 @@
         "name": "Monk Koi",
         "address": "monk-koi"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -312,6 +260,7 @@
         "name": "Officer Ajashi",
         "address": "officer-ajashi"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -342,6 +291,7 @@
         "name": "Powder Master",
         "address": "powder-master"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -372,6 +322,7 @@
         "name": "Redashi of Iron Wings",
         "address": "redashi-of-iron-wings"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -402,6 +353,7 @@
         "name": "Shrinemaiden Norie",
         "address": "shrinemaiden-norie"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -444,6 +396,7 @@
         "name": "Alpha Laiken",
         "address": "alpha-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 120 health"
       ]
@@ -484,6 +437,7 @@
         "name": "Hollow Horn",
         "address": "hollow-horn"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 60 health"
       ]
@@ -524,6 +478,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 8, Poisonous, 102 health",
         "Level 8, Swift, 102 health"
@@ -565,6 +520,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 100 health"
       ]
@@ -605,6 +561,7 @@
         "name": "Tanayu",
         "address": "tanayu"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 130 health"
       ]
@@ -1035,5 +992,6 @@
       "conditions": []
     }
   ],
+  "vines": [],
   "nothing": null
 }

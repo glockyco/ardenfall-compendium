@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 8,
+      "to": 13
+    },
+    "most": {
+      "from": 8,
+      "to": 10
+    }
+  },
   "opening": "The Korsa Niru Temple Ruins are north of Ishgana in the Plains of Gan.",
   "whereabouts": "North of Ishgana, in the Plains of Gan",
   "about": [
@@ -329,6 +339,7 @@
         "name": "Outlaw",
         "address": "outlaw"
       },
+      "attacks": true,
       "forms": [
         "Level 10, up to 11 damage",
         "Level 10, up to 12 damage",
@@ -362,6 +373,7 @@
         "kind": "certain"
       },
       "page": null,
+      "attacks": true,
       "forms": []
     }
   ],
@@ -392,6 +404,7 @@
         "name": "Tanayu",
         "address": "tanayu"
       },
+      "attacks": true,
       "forms": [
         "Level 10"
       ]
@@ -422,6 +435,7 @@
         "name": "Arohari",
         "address": "arohari"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 163 health"
       ]
@@ -464,6 +478,7 @@
         "name": "Bunayu",
         "address": "bunayu"
       },
+      "attacks": true,
       "forms": [
         "Level 10"
       ]
@@ -507,6 +522,7 @@
         "name": "Bunayu",
         "address": "bunayu"
       },
+      "attacks": true,
       "forms": [
         "Level 10"
       ]
@@ -537,6 +553,7 @@
         "name": "Tanayu",
         "address": "tanayu"
       },
+      "attacks": true,
       "forms": [
         "Level 10"
       ]
@@ -580,6 +597,7 @@
         "name": "Tanayu",
         "address": "tanayu"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 150 health"
       ]
@@ -1275,5 +1293,6 @@
       "conditions": []
     }
   ],
+  "vines": [],
   "nothing": null
 }

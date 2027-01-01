@@ -2938,7 +2938,7 @@
           "answers": [
             {
               "ask": null,
-              "when": "After you complete the quest",
+              "when": "After you complete the quest, if you have freed the captive wizards",
               "beats": [
                 {
                   "kind": "says",
@@ -2976,7 +2976,7 @@
             },
             {
               "ask": null,
-              "when": null,
+              "when": "If you have freed the captive wizards",
               "beats": [
                 {
                   "kind": "says",
@@ -3058,7 +3058,7 @@
                       ]
                     },
                     {
-                      "when": null,
+                      "when": "If you have freed Hunter Ninsei",
                       "beats": [
                         {
                           "kind": "says",

@@ -5,6 +5,7 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": null,
   "opening": "Shuko-Yan is north of Ishgana in the Plains of Gan.",
   "whereabouts": "North of Ishgana, in the Plains of Gan",
   "about": [
@@ -128,6 +129,7 @@
         "name": "Katsura Shuko-Yan",
         "address": "katsura-shuko-yan"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -158,6 +160,7 @@
         "name": "Master of the Herd",
         "address": "master-of-the-herd"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -194,6 +197,7 @@
         "name": "Yan Herder",
         "address": "yan-herder"
       },
+      "attacks": false,
       "forms": [
         "Level 1, 94 health"
       ]
@@ -237,6 +241,7 @@
         "any": 0.3333
       },
       "page": null,
+      "attacks": false,
       "forms": []
     }
   ],
@@ -303,6 +308,7 @@
         "name": "Tame Yanaki",
         "address": "tame-yanaki"
       },
+      "attacks": false,
       "forms": [
         "Level 8"
       ]
@@ -339,6 +345,7 @@
         "name": "Tame Yanaki Baby",
         "address": "tame-yanaki-baby"
       },
+      "attacks": false,
       "forms": [
         "Level 8"
       ]
@@ -1014,5 +1021,6 @@
       "conditions": []
     }
   ],
+  "vines": [],
   "nothing": null
 }

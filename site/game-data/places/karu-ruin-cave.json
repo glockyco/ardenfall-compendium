@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": true,
+  "enemies": {
+    "all": {
+      "from": 5,
+      "to": 5
+    },
+    "most": {
+      "from": 5,
+      "to": 5
+    }
+  },
   "opening": "The entrance is south of the Small Cavern.",
   "whereabouts": "Entrance south of the Small Cavern",
   "about": [
@@ -182,6 +192,7 @@
         "name": "Alpha Laiken",
         "address": "alpha-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 5, attacks with strikes, leaps and bursts"
       ]
@@ -222,6 +233,7 @@
         "name": "Alpha Laiken",
         "address": "alpha-laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 5, attacks with strikes, leaps and bursts"
       ]
@@ -274,6 +286,7 @@
         "name": "Hollow Horn",
         "address": "hollow-horn"
       },
+      "attacks": true,
       "forms": [
         "Level 5, 40 health"
       ]
@@ -320,6 +333,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 5, 52 health"
       ]
@@ -369,6 +383,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 5, 70 health"
       ]
@@ -409,6 +424,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 5, 70 health"
       ]
@@ -445,6 +461,7 @@
         "name": "Laiken",
         "address": "laiken"
       },
+      "attacks": true,
       "forms": [
         "Level 5, 70 health"
       ]
@@ -485,6 +502,7 @@
         "name": "Niko",
         "address": "niko"
       },
+      "attacks": true,
       "forms": [
         "Level 5, attacks with shots, strikes and leaps, 65 health"
       ]
@@ -596,5 +614,6 @@
       ]
     }
   ],
+  "vines": [],
   "nothing": null
 }

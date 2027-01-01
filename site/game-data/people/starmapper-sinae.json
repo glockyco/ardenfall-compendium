@@ -332,7 +332,7 @@
         "from": 18,
         "to": 24,
         "act": "rest",
-        "doing": "Rests",
+        "doing": "Eats, sits on the ground or leans against a wall and smokes",
         "isAtHome": false,
         "place": {
           "kind": "place",

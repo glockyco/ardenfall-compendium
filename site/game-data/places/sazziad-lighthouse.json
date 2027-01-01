@@ -5,6 +5,7 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": null,
   "opening": "The Sazziad Lighthouse is in the southeast of Akaga.",
   "whereabouts": "In the southeast of Akaga",
   "about": [
@@ -191,5 +192,6 @@
   "finds": [],
   "plants": [],
   "containers": [],
+  "vines": [],
   "nothing": null
 }

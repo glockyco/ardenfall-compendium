@@ -809,7 +809,7 @@
           "answers": [
             {
               "ask": null,
-              "when": null,
+              "when": "If you have sent out your boat with a wish",
               "beats": [
                 {
                   "kind": "says",
@@ -833,7 +833,7 @@
             },
             {
               "ask": null,
-              "when": null,
+              "when": "If you have eaten the offering",
               "beats": [
                 {
                   "kind": "says",
@@ -866,7 +866,7 @@
           "answers": [
             {
               "ask": "Tell me more about the sea-spirits.",
-              "when": null,
+              "when": "If you have made the Giant Creature explode or broken the beam in the food store after asking Iago about the creature",
               "beats": [
                 {
                   "kind": "says",
@@ -886,7 +886,7 @@
             },
             {
               "ask": "Can you heal my wounds?",
-              "when": null,
+              "when": "If you have freed the Giant Creature",
               "beats": [
                 {
                   "kind": "says",
@@ -924,7 +924,7 @@
             },
             {
               "ask": "Can you heal my wounds?",
-              "when": null,
+              "when": "If you have made the Giant Creature explode or broken the beam in the food store after asking Iago about the creature",
               "beats": [
                 {
                   "kind": "says",

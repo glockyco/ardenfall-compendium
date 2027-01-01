@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Interior",
   "isDungeon": true,
+  "enemies": {
+    "all": {
+      "from": 3,
+      "to": 3
+    },
+    "most": {
+      "from": 3,
+      "to": 3
+    }
+  },
   "opening": "The entrance is northwest of the Nasuke Homestead.",
   "whereabouts": "Entrance northwest of the Nasuke Homestead",
   "about": [
@@ -138,6 +148,7 @@
         "name": "Elder Itsaru",
         "address": "elder-itsaru"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -168,6 +179,7 @@
         "name": "Gouging Itsaru",
         "address": "gouging-itsaru"
       },
+      "attacks": true,
       "forms": [
         "Level 3, 78 health"
       ]
@@ -198,6 +210,7 @@
         "name": "Itsaru Scout",
         "address": "itsaru-scout"
       },
+      "attacks": true,
       "forms": [
         "Level 3, without an effect, 60 health"
       ]
@@ -403,6 +416,44 @@
           "level": null,
           "isByHours": false,
           "isCrime": false
+        }
+      ]
+    }
+  ],
+  "vines": [
+    {
+      "name": "Vines",
+      "text": "They block the way. Cut them with a weapon for 20 XP.",
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2733.3,
+          "y": 76,
+          "z": 3983.2
+        }
+      ]
+    },
+    {
+      "name": "Vines weak to Fire",
+      "text": "They block the way. You can only break them with Fire, such as a Fireball.",
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2746.4,
+          "y": 74.8,
+          "z": 3959.9
+        }
+      ]
+    },
+    {
+      "name": "Vines weak to Frost",
+      "text": "They block the way. You can only break them with Frost, such as an Ice Spike.",
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2723.4,
+          "y": 74.6,
+          "z": 3938.3
         }
       ]
     }

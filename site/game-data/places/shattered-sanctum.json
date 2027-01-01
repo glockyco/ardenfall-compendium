@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 1,
+      "to": 6
+    },
+    "most": {
+      "from": 1,
+      "to": 3
+    }
+  },
   "opening": "The Shattered Sanctum is northwest of Bisawa in the Wahasi Forest.",
   "whereabouts": "Northwest of Bisawa, in the Wahasi Forest",
   "about": [
@@ -98,6 +108,7 @@
         "name": "Crimson Serpent Invoker",
         "address": "crimson-serpent-invoker"
       },
+      "attacks": true,
       "forms": [
         "Level 3"
       ]
@@ -128,6 +139,7 @@
         "name": "Outlaw",
         "address": "outlaw"
       },
+      "attacks": true,
       "forms": [
         "Level 1, without an effect, 125 health, up to 7 damage"
       ]
@@ -164,6 +176,7 @@
         "name": "Outlaw",
         "address": "outlaw"
       },
+      "attacks": true,
       "forms": [
         "Level 3, up to 6 damage",
         "Level 3, up to 7 damage"
@@ -212,6 +225,7 @@
         "name": "Duno",
         "address": "duno"
       },
+      "attacks": true,
       "forms": [
         "Level 6"
       ]
@@ -252,6 +266,7 @@
         "name": "Dunokuno",
         "address": "dunokuno"
       },
+      "attacks": true,
       "forms": [
         "Level 6, without an effect"
       ]
@@ -1318,5 +1333,6 @@
       "conditions": []
     }
   ],
+  "vines": [],
   "nothing": null
 }

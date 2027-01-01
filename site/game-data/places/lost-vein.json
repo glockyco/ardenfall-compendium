@@ -5,6 +5,16 @@
   "addition": null,
   "type": "Place",
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 8,
+      "to": 8
+    },
+    "most": {
+      "from": 8,
+      "to": 8
+    }
+  },
   "opening": "Lost Vein is north of Ishgana in the Plains of Gan.",
   "whereabouts": "North of Ishgana, in the Plains of Gan",
   "about": [
@@ -92,6 +102,7 @@
         "name": "Yusuf Sherin",
         "address": "yusuf-sherin"
       },
+      "attacks": false,
       "forms": [
         "Level 1"
       ]
@@ -134,6 +145,7 @@
         "name": "Armored Wazumo",
         "address": "armored-wazumo"
       },
+      "attacks": true,
       "forms": [
         "Level 8"
       ]
@@ -174,6 +186,7 @@
         "name": "Wazumo Larvae",
         "address": "wazumo-larvae"
       },
+      "attacks": true,
       "forms": [
         "Level 8"
       ]
@@ -214,6 +227,7 @@
         "name": "Armored Wazumo",
         "address": "armored-wazumo"
       },
+      "attacks": true,
       "forms": [
         "Level 8"
       ]
@@ -254,6 +268,7 @@
         "name": "Javak",
         "address": "javak"
       },
+      "attacks": true,
       "forms": [
         "Level 8, 78 health"
       ]
@@ -284,6 +299,7 @@
         "name": "Tame Yanaki",
         "address": "tame-yanaki"
       },
+      "attacks": false,
       "forms": [
         "Level 8"
       ]
@@ -324,6 +340,7 @@
         "name": "Wazumo Larvae",
         "address": "wazumo-larvae"
       },
+      "attacks": true,
       "forms": [
         "Level 8"
       ]
@@ -820,5 +837,6 @@
       "conditions": []
     }
   ],
+  "vines": [],
   "nothing": null
 }

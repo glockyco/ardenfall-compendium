@@ -1110,7 +1110,23 @@
               "address": "zoa"
             }
           ],
-          "about": null
+          "about": {
+            "kind": "kept",
+            "services": [
+              {
+                "kind": "service",
+                "who": "Chasa",
+                "service": "bed",
+                "isLost": true
+              },
+              {
+                "kind": "service",
+                "who": "Zoa",
+                "service": "heal",
+                "isLost": true
+              }
+            ]
+          }
         }
       ],
       "journal": [

@@ -712,7 +712,7 @@
           "answers": [
             {
               "ask": "You mentioned spirits of the sea. What are they?",
-              "when": null,
+              "when": "If you have made the Giant Creature explode or broken the beam in the food store after asking Iago about the creature",
               "beats": [
                 {
                   "kind": "says",
@@ -741,7 +741,7 @@
           "answers": [
             {
               "ask": "Do you have a place for a wayward traveler to rest?",
-              "when": "After you complete the quest",
+              "when": "After you complete \"A Lantern for the Sea\" or if you have freed or shrunk the Giant Creature in the quest \"Between a rock and a hard place\"",
               "beats": [
                 {
                   "kind": "says",

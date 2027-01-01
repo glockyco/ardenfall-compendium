@@ -2771,7 +2771,24 @@
             "grows": null
           }
         ],
-        "bonuses": [],
+        "bonuses": [
+          {
+            "stat": "stealth",
+            "points": {
+              "by": [
+                5
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null,
+            "isInRain": true
+          }
+        ],
         "applies": [],
         "enchantments": [
           "Downpour"

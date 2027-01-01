@@ -277,7 +277,7 @@
         "from": 0,
         "to": 24,
         "act": "rest",
-        "doing": "Rests",
+        "doing": "Sits on the ground or warms up at a fire",
         "isAtHome": false,
         "place": {
           "kind": "place",

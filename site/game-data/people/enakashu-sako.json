@@ -718,9 +718,9 @@
       },
       {
         "from": 6,
-        "to": 24,
-        "act": "work",
-        "doing": "Works",
+        "to": 18,
+        "act": "fish",
+        "doing": "Fishes, works in the field, cooks or sweeps",
         "isAtHome": false,
         "place": {
           "kind": "place",
@@ -753,6 +753,48 @@
             {
               "x": -9.9,
               "z": -1088.3
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 18,
+        "to": 24,
+        "act": "work",
+        "doing": "Cooks or sweeps",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": -2.2,
+          "y": 33.9,
+          "z": -1113.4
+        },
+        "ground": {
+          "x": -2.2,
+          "z": -1113.4,
+          "radius": null,
+          "corners": [
+            {
+              "x": 3.6,
+              "z": -1104.3
+            },
+            {
+              "x": -7.9,
+              "z": -1104.2
+            },
+            {
+              "x": -8.1,
+              "z": -1122.5
+            },
+            {
+              "x": 3.4,
+              "z": -1122.6
             }
           ]
         },
