@@ -9,6 +9,9 @@ export const guidePath = "/quests/between-a-rock-and-a-hard-place";
  */
 export const rulesRoute = pages[1];
 export const aboutPath = pages[2];
+/** The game with the pictures of places. */
+export const guessPath = "/guess-the-place";
+export const guessName = "Guess the place";
 /** The way through the whole Demo. Pages link to it by `demoPath` in `build.ts`. */
 export const demoRoute = pages[3];
 /** The pages that tell of the Demo alone. */

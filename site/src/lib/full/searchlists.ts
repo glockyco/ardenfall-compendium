@@ -2,7 +2,7 @@
 // map. Each row is one meaning, and `search.ts` lets a whole name win against them. What a page itself says needs no
 // word here, because `search.server.ts` takes that from the page.
 
-import { aboutPath, demoRoute, guidePath, rulesRoute } from "#lib/site.ts";
+import { aboutPath, guessName, guessPath, demoRoute, guidePath, rulesRoute } from "#lib/site.ts";
 import { enchantmentsPath } from "./enchantments.ts";
 import { cavernPath, islandsPath } from "#lib/guide/islands.ts";
 
@@ -93,6 +93,8 @@ export const lists: readonly Listed[] = [
 ];
 /** What About says of the full game. */
 export const described: Listed = { name: "Version of the game", href: `${aboutPath}#game`, kind: "About this site", words: "version patch notes update updates changelog changes changed new build date current data full game" }; // prettier-ignore
+/** The game with the pictures of places. */
+export const guessing: Listed = { name: guessName, href: guessPath, kind: "Game", words: "guess guessing game minigame quiz geoguessr picture pictures screenshot where is this play" }; // prettier-ignore
 /** The quests that a reply or a death ends. The list of the Demo has none. */
 export const losable: Listed = { name: "Quests that you can lose", href: "/quests#lost", kind: "List of quests", words: "missable miss missed lose losing lost fail failed" }; // prettier-ignore
 /** What About says of the Demo and the full game, as long as the site is about the Demo. */

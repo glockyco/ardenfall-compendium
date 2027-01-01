@@ -11,6 +11,7 @@ import type {
   CreatureDocument,
   EnchantmentDocument,
   Group,
+  GuessDocument,
   FactionDocument,
   LoreDocument,
   ItemDocument,
@@ -90,6 +91,8 @@ const loreFile = join(documents, "lore.json");
 const lore = existsSync(loreFile)
   ? (JSON.parse(readFileSync(loreFile, "utf8")) as LoreDocument)
   : null;
+/** The pictures of the guessing game. */
+const guesses = listIn<GuessDocument>("guesses");
 /** The places that the game names and that nobody gets to. The Demo publishes none. */
 const closedPlaces = listIn<ClosedPlaceDocument>("closed");
 /** The game's own map, cut to the playable area. */
@@ -142,6 +145,7 @@ export {
   documentsIn,
   enchantmentGroups,
   factions,
+  guesses,
   interiorMaps,
   items,
   lore,

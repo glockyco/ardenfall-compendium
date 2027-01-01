@@ -460,6 +460,20 @@ export interface PlacesDocument {
   }[];
 }
 
+/** A picture of the guessing game and where it was taken. */
+export interface GuessDocument {
+  /** Letters that don't tell the place, because the address of the picture shows while a player guesses. */
+  readonly address: string;
+  /** The place that it shows, by its address. */
+  readonly place: string;
+  /** The name of the region around the place. */
+  readonly region: string;
+  /** It shows something that stands only there, such as a tower. A round begins with these. */
+  readonly isEasy: boolean;
+  readonly x: number;
+  readonly y: number;
+}
+
 /** A place that the game names and that no player gets to. */
 export interface ClosedPlaceDocument {
   readonly name: string;
