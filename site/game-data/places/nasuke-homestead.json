@@ -2411,6 +2411,58 @@
     },
     {
       "item": {
+        "name": "Bonedrain Greataxe",
+        "address": "crimson-marrow-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 370,
+      "kind": "person",
+      "from": "Outlaw Guard Acantzi",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -60.9,
+          "y": 171,
+          "z": -813.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": true,
+          "isWorn": false,
+          "who": "Outlaw Guard Acantzi",
+          "kind": "kill",
+          "text": "Kill her and take it from her body, or pickpocket it while she isn't holding it.",
+          "also": "You can also kill her and take it from her body, or pickpocket it while she isn't holding it.",
+          "short": "Kill or pickpocket them"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
         "name": "Crimson Marrow Boots",
         "address": "crimson-marrow-boots"
       },

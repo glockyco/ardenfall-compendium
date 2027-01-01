@@ -94,6 +94,39 @@
   "carries": [
     {
       "item": {
+        "name": "Sweeping Petal Greatsword",
+        "address": "goldenflower-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 1380,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": true,
+          "isWorn": false,
+          "who": "Outlaw Guard Yorish",
+          "kind": "kill",
+          "text": "Kill him and take it from his body, or pickpocket it while he isn't holding it.",
+          "also": "You can also kill him and take it from his body, or pickpocket it while he isn't holding it.",
+          "short": "Kill or pickpocket them"
+        }
+      ]
+    },
+    {
+      "item": {
         "name": "Shock Reinforced Arohari Feather Chestplate",
         "address": "arohari-feather-chestplate"
       },
@@ -379,13 +412,13 @@
           "quests": [],
           "people": [],
           "isInPockets": false,
-          "isInPocketsUnworn": false,
+          "isInPocketsUnworn": true,
           "isWorn": false,
           "who": "Outlaw Guard Yorish",
           "kind": "kill",
-          "text": "Outlaw Guard Yorish carries it. Kill him and take it from his body.",
-          "also": "You can also kill him and take it from his body.",
-          "short": "Kill them"
+          "text": "Kill him and take it from his body, or pickpocket it while he isn't holding it.",
+          "also": "You can also kill him and take it from his body, or pickpocket it while he isn't holding it.",
+          "short": "Kill or pickpocket them"
         }
       ]
     },

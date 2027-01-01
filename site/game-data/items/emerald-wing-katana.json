@@ -3433,13 +3433,13 @@
               "quests": [],
               "people": [],
               "isInPockets": false,
-              "isInPocketsUnworn": false,
+              "isInPocketsUnworn": true,
               "isWorn": false,
               "who": "Outlaw Guard Acantzi",
               "kind": "kill",
-              "text": "Outlaw Guard Acantzi carries it. Kill her and take it from her body.",
-              "also": "You can also kill her and take it from her body.",
-              "short": "Kill them"
+              "text": "Kill her and take it from her body, or pickpocket it while she isn't holding it.",
+              "also": "You can also kill her and take it from her body, or pickpocket it while she isn't holding it.",
+              "short": "Kill or pickpocket them"
             }
           ],
           "recipe": null
