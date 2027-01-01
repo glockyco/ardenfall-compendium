@@ -22,8 +22,6 @@ const QUESTIONS: readonly (readonly [query: string, address: string])[] = [
   ["best weapon", "/items/kinds/weapons"],
   ["strongest weapon", "/items/kinds/weapons"],
   ["best armor", "/items/kinds/armor"],
-  ["best weapon at the start", "/items/rusted-katana"],
-  ["best starting weapon", "/first-hour"],
   ["axe", "/items/kinds/weapons?q=greataxe"],
   ["axes", "/items/kinds/weapons?q=greataxe"],
   ["sword", "/items/kinds/weapons?q=greatsword"],

@@ -42,6 +42,7 @@
         "damage": 22,
         "shot": null,
         "attackSeconds": 0.4,
+        "hardlyHits": false,
         "heavyAttackDamage": 33,
         "scale": {
           "curve": "melee",
@@ -165,6 +166,7 @@
         "damage": 25,
         "shot": null,
         "attackSeconds": 0.4,
+        "hardlyHits": false,
         "heavyAttackDamage": 38,
         "scale": {
           "curve": "melee",
@@ -295,6 +297,7 @@
         "damage": 28,
         "shot": null,
         "attackSeconds": 0.4,
+        "hardlyHits": false,
         "heavyAttackDamage": 43,
         "scale": {
           "curve": "melee",

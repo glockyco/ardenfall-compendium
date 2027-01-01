@@ -161,7 +161,7 @@ const properties = ({ item }: Entry) =>
 const schoolOf = (type: string) => /^\S+ Magic(?= )/.exec(type)?.[0] ?? "";
 /** Such as "Light Weapon, both hands". */
 const worn = ({ item, version }: Entry) =>
-  [item.type, version.facts.slot?.toLowerCase()].filter(Boolean).join(", ");
+  [item.type, version.facts.slot?.toLowerCase(), version.facts.hardlyHits && "quick attacks almost never hit"].filter(Boolean).join(", "); // prettier-ignore
 
 const plans: Record<string, Plan> = {
   weapons: {

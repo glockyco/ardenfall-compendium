@@ -47,6 +47,7 @@
         "damage": 14,
         "shot": null,
         "attackSeconds": 0.4,
+        "hardlyHits": false,
         "heavyAttackDamage": 21,
         "scale": {
           "curve": "melee",

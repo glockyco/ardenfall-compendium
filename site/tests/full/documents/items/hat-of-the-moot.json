@@ -47,6 +47,7 @@
         "damage": null,
         "shot": null,
         "attackSeconds": null,
+        "hardlyHits": false,
         "heavyAttackDamage": null,
         "scale": null,
         "magicScale": null,

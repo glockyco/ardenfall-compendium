@@ -25,13 +25,13 @@
     })),
   );
   const worth = ({ perSecond, numbers: [first] }: Shown) =>
-    isTimed ? strengthFor([{ number: perSecond!, scale: first!.scale }], shareFor) : 0;
+    perSecond === null ? 0 : strengthFor([{ number: perSecond, scale: first!.scale }], shareFor);
   /** The skill that all of them ask for. */
   const shared = $derived(
     shown.every(({ skill }) => skill === shown[0]!.skill) ? shown[0]!.skill : null,
   );
   /** What the best one is, as in the list of all weapons. */
-  const isTimed = $derived(shown.every(({ perSecond }) => perSecond !== null));
+  const isTimed = $derived(shown.some(({ perSecond }) => perSecond !== null));
   const columns = $derived([
     ...(isTimed ? [{ label: PER_SECOND }] : []),
     ...rivals.columns.map((label) => ({ label })),
@@ -53,7 +53,7 @@
       look: look ?? "",
       href: at === address ? undefined : href,
       cells: [
-        ...(isTimed ? [reached(perSecond!, first!.scale, shareFor)] : []),
+        ...(isTimed ? [perSecond === null ? "" : reached(perSecond, first!.scale, shareFor)] : []),
         ...rivals.columns.map((_, index) => ({
           text: numbers[index] ? reached(numbers[index].number, numbers[index].scale, shareFor) : "None", // prettier-ignore
           note:

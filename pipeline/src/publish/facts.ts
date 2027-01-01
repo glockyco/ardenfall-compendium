@@ -11,7 +11,7 @@ import type {
 import { balanceNumber } from "../rules/checks.ts";
 import type { Scale } from "../rules/scaling.ts";
 import { RANGED_ENCHANTMENTS } from "../rules/strength.ts";
-import { secondsFor } from "../rules/unexported.ts";
+import { REACHLESS, secondsFor } from "../rules/unexported.ts";
 import type { LoadedSnapshot } from "../snapshot/load.ts";
 import { bonusesOf } from "./bonuses.ts";
 import { growthsOf, grownText, isWritten, type Written, withStatNames } from "./growth.ts";
@@ -223,6 +223,7 @@ export class FactReader {
       damage: weapon === null ? null : rounded(weapon.damage),
       shot: weapon?.kind === "bow" ? this.#shotOf(weapon.damage) : null,
       attackSeconds: this.#attackSeconds(item),
+      hardlyHits: [item, ...this.#ancestors(item)].some(({ id }) => id === REACHLESS.id),
       heavyAttackDamage:
         weapon?.heavyAttackMultiplier == null
           ? null

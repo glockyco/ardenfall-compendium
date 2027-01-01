@@ -47,6 +47,11 @@ export const SWINGS: Readonly<Record<string, Swing>> = {
   "81bdd08b48e4af64697e2771d68e0632.11400000": BOW,
   "908c43a8dc7cb8d4b85c393ec1a5f27b.11400000": BOW,
 };
+/**
+ * The item from which the clubs derive, whose quick attacks hardly ever hit, and the version in which they were tried.
+ * `damagePositioning` is a line along the weapon that hits. For a club both of its ends are in the hand.
+ */
+export const REACHLESS = { id: "1ff928684cab44544b7c51a1d7076fc3.11400000", version: "0.8.3.22" };
 /** The game notices the end of a part in the next frame, and the next part begins one frame later. */
 const FRAME = 1 / 60;
 /** How long it takes on average until someone who clicks ten times a second clicks again. */

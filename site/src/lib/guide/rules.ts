@@ -1,7 +1,7 @@
 // The page "Game Mechanics". rules-sources.md beside this file names the evidence. Every number and
 // every name of a person or an item comes in through `RuleFacts`, so new documents change the page without a change here.
 import type { RulesDocument } from "../../../../pipeline/src/publish/document.ts";
-import { WHIRLPOOLS } from "../../../../pipeline/src/rules/unexported.ts";
+import { REACHLESS, WHIRLPOOLS } from "../../../../pipeline/src/rules/unexported.ts";
 import { and, atPlace } from "../full/words.ts";
 import type { TopicText } from "./topics.ts";
 
@@ -316,6 +316,11 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
           id: "attack-speed",
           title: "Attack speed",
           text: "Only compare the attack speed of weapons of the same kind, because an attack takes longer with some kinds than with others. To compare weapons of different kinds, use the damage per second in the list of weapons. The times here are for a game that runs at 60 frames per second.",
+        },
+        {
+          id: "clubs",
+          title: "Clubs",
+          text: `In version ${REACHLESS.version}, quick attacks with a club almost never hit, not even from right in front of an enemy. The game only checks for a hit around your hand, and not along the club. Heavy attacks do hit from up close.`,
         },
         {
           id: "daggers-stun",

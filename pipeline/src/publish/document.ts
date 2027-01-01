@@ -99,6 +99,8 @@ export interface Facts {
   readonly shot: { readonly arrow: Link; readonly damage: number } | null;
   /** The seconds that a quick attack or a shot takes for someone who attacks without a pause and hits. */
   readonly attackSeconds: number | null;
+  /** Whether a fault of the game makes its quick attacks miss almost always. */
+  readonly hardlyHits: boolean;
   readonly heavyAttackDamage: number | null;
   /** How the damage or the physical armor follows the character. The numbers beside it are those of the tooltip. */
   readonly scale: Scale | null;

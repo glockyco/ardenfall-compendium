@@ -13,12 +13,14 @@ export interface Strength {
 export const damageOf = ({ damage, shot }: Pick<Facts, "damage" | "shot">): number | null =>
   shot?.damage ?? damage;
 
-/** The damage of quick attacks or shots that hit, without a pause between them. Null for what a player throws. */
+/** The damage of quick attacks or shots that hit, without a pause between them. Null for what a player throws and for what hardly hits. */
 export function perSecondOf(
-  facts: Pick<Facts, "damage" | "shot" | "attackSeconds">,
+  facts: Pick<Facts, "damage" | "shot" | "attackSeconds" | "hardlyHits">,
 ): number | null {
   const damage = damageOf(facts);
-  return damage === null || facts.attackSeconds === null ? null : damage / facts.attackSeconds;
+  return damage === null || facts.attackSeconds === null || facts.hardlyHits
+    ? null
+    : damage / facts.attackSeconds;
 }
 
 /** What a page says beside the damage of a shot. */

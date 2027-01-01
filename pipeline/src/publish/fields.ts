@@ -379,6 +379,7 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
         damage: value,
         shot: fields({ arrow: itemLink("concerns"), damage: value } as const),
         attackSeconds: value,
+        hardlyHits: value,
         heavyAttackDamage: value,
         scale,
         magicScale: scale,
