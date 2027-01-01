@@ -68,9 +68,8 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 - [ ] Say how strong the creatures of each region and place are.
 - [ ] Write a page for the first hour of the game, based on what we saw while playing.
 - [ ] Answer questions about the Steam Deck and the whirlpools again, as the Demo's site does.
-- [ ] Say in Game Mechanics what else each kind of weapon does, such as the dash of a dagger, and how much Stamina a block or a shot costs. The Demo's site says it, as it does for the next eight tasks. `spikes/audit/state-1231/DemoPages.md` lists the texts. Check each number in the full game first.
+- [ ] Say in Game Mechanics what else each kind of weapon does, such as the dash of a dagger, and how much Stamina a block or a shot costs. The Demo's site says it, as it does for the next seven tasks. `spikes/audit/state-1231/DemoPages.md` lists the texts. Check each number in the full game first.
 - [ ] Say from how far an enemy hears and sees you, by day and by night, and with how much Stealth. Our bars only compare the ways of walking.
-- [ ] Tell of the Sun Kissed chests and doors, which are there by day. We only tell of the Moon Kissed ones.
 - [ ] Say from when to when a night is dark, how far a torch shines and that the Amulet of The Delver lets you see in the dark.
 - [ ] Say how to sell only a part of a stack.
 - [ ] Show the sparks in caves that heal you or make you faster, and the vines that you can cut for XP.
