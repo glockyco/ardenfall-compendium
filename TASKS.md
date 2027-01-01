@@ -12,7 +12,6 @@ When the studio publishes its next large update, section 10 comes first.
 ## 2. Make sure that nothing can get lost
 
 - [ ] Wait until the first backup of the projects to Google Drive has finished, and then restore one picture from it as a test. Until then, the pictures and exports of the full game exist only on one Mac.
-- [ ] Record which steps we have played, with the version of the game. After an update, only the changed steps then have to be played again.
 - [ ] Move the scripts for exports, pictures and films that we need for every update from the ignored folder `spikes/` into the repository.
 
 ## 3. Build the way to publish the full game
@@ -107,8 +106,7 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 ## 10. Be ready for the next update of the game
 
 - [ ] Notice when Steam has a new version of the game.
-- [ ] Set up Diffodil. A trial with the last update took under a minute. It named each changed value of the items and the places in our code that depend on a changed rule.
-- [ ] Make the page about an update from the list of changed values that Diffodil writes.
+- [ ] Make a page `/updates` that tells players what an update changed, from the first version after the release on. It has a part for each version, the newest on top, and "About" and the version number link to it. Each part says in a sentence which kinds of weapons, armor and spells became stronger or weaker and by how much, with the full list in a fold, and which quests and people changed, without endings. The numbers come from the two exports and are those of the game's inventory, which the page has to say. Somebody writes the sentences about quests by hand.
 - [ ] Export the game again after the studio's large update, and play what changed.
 - [ ] Read the mini quests and the quests written as code, once the game uses them.
 
