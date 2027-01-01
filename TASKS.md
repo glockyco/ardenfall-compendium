@@ -2,28 +2,20 @@
 
 Ardenfall is released on 25 January 2027. By then, the site of the full game should be ready to replace the site of the Demo. This list has all the work until then, in the order in which it should be done. Six audits of 31 December are behind it (`spikes/audit/state-1231`). Finished tasks are in the Git history.
 
-When the studio publishes its next large update, section 9 comes first.
+When the studio publishes its next large update, section 7 comes first.
 
-## 1. Publish what is already corrected
-
-- [ ] Publish the preview for Josh again, after permission. It still has the broken sentence "Most everyone pay these prices" and the old directions in several walkthroughs.
-
-## 2. Make sure that nothing can get lost
+## 1. Make sure that nothing can get lost
 
 - [ ] Wait until the first backup of the projects to Google Drive has finished, and then restore one picture from it as a test. Until then, the pictures and exports of the full game exist only on one Mac.
 - [ ] Move the scripts for exports, pictures and films that we need for every update from the ignored folder `spikes/` into the repository.
 
-## 3. Prepare the switch to the full game
+## 2. Prepare the switch to the full game
 
 - [ ] Prepare the release day: the site goes online with the last version that we have checked, and each page names it. The new version follows as soon as it is exported and compared.
 - [ ] Take over what the comparison of the live Demo with the full game found and left open (`spikes/audit/demo-compare-0101.md`). Part A are suggestions for the pages, and part B are plays with their spots and steps.
 - [ ] Practice the release and the way back to the old site, after permission.
 
-## 4. Correct what is wrong
-
-Nothing is open here.
-
-## 5. Play the full game
+## 3. Play the full game
 
 The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been played in 0.8.3.22, and nearly every session found mistakes.
 
@@ -48,7 +40,7 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
   - Katsowa Coastal Cavern, for the page about the first hour: try a Scroll of Standard Ice Spike on the blue vines at (2581, 41, -886). The stave breaks them.
   - Katsowa Coastal Cavern: how do you get up to the two Potions of Standard Levitation at (2675, 45, -909)? Jumping over the rocks at (2666, 38, -913) ends at a height of 42.
 
-## 6. Answer the questions that readers have
+## 4. Answer the questions that readers have
 
 - [ ] Take over what only the Demo's site tells about its places, once somebody has seen it in the full game (`site/src/lib/guide/places.ts` on the branch `demo`): the dive to the Strange Cavern in words, the places of some 30 chests in words, and what each house of Bisawa holds. Part B of `spikes/audit/demo-compare-0101.md` has the spots and steps.
 - [ ] Find a way up to the floating islands that `/places/floating-islands` lists without one. Near the Kawasi Plantation and the Yanaki Graveyard, 32 winds hang between (-531, 144, -368) and (-414, 175, -238), but two Potions of Standard Levitation from the ground below end 18 m under the lowest. Add each way to `pipeline/guides-full/islands/floating-islands.md` once it has worked.
@@ -56,7 +48,7 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 - [ ] Watch in a game with a window from how far enemies see a player with a torch at night, and say it in "Sight" on `/game-mechanics`. Without a window, a torch made the distance shorter, 8 to 9 m instead of 14 m, because its flame hid the head.
 - [ ] See in the game how Iago the Old rests in Bisawa from 6:00 to 12:00. The object there is only called `rest`, so his page says "Rests". In the Demo he kneeled in front of his house.
 
-## 7. Improve the weakest pages
+## 5. Improve the weakest pages
 
 - [ ] Find better pictures for the items that still show a shared symbol. Recipes show what they make. The 16 quest items without a picture, such as the Vine of Chaos, show the sign of a quest, and only the picture of its step shows where it grows.
 - [ ] Try the hover cards in the browser of Steam's overlay on Windows, because a map once crashed it.
@@ -66,7 +58,7 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
   - Does the next key stop a card at once, and does Escape close it without leaving the link?
   - If the cards are too much, give screen readers only the first sentence.
 
-## 8. Take pictures and films
+## 6. Take pictures and films
 
 - [ ] Film Feed Dead and Starfall Leap once more (`spikes/spells/films-full.md`). Feed Dead had no living companion to feed, and in Starfall Leap the creature vanished for half a second.
 - [ ] Take the pictures of places again that show an empty corridor or hide what they should show. `StateLook.md` names the ten worst.
@@ -75,7 +67,7 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 - [ ] Take pictures of what a text explains badly: the red letters of a crime, the icons of effects, and a Moon Kissed chest at night and at noon.
 - [ ] Take Utsu-Ara Watchtower and the Adventurer's Camp again at 3,840 px for the gallery (`spikes/photos/main-gallery-large.json`).
 
-## 9. Be ready for the next update of the game
+## 7. Be ready for the next update of the game
 
 - [ ] Notice when Steam has a new version of the game, through the common system of all compendiums. The Creator Dashboard has watched for the release since 1 January and then follows every version. Until the release, Diffodil has to add the version of our testers to its hourly job (`spikes/session/updates-0101`).
 - [ ] Make a page `/updates` that tells players what an update changed, from the first version after the release on. It has a part for each version, the newest on top, and "About" and the version number link to it. Each part says in a sentence which kinds of weapons, armor and spells became stronger or weaker and by how much, with the full list in a fold, and which quests and people changed, without endings. The numbers come from the two exports and are those of the game's inventory, which the page has to say. Somebody writes the sentences about quests by hand.
@@ -83,7 +75,7 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 - [ ] Read the mini quests and the quests written as code, once the game uses them.
 - [ ] With the next export, take `gaps` out of the contract. Only the Demo had members that it couldn't export. Then the members marked `[NullOnlyForGap]` can no longer be null, and the checks for them go. `Stacking.addedLevel` and `SpellAction.eachProjectile` go too, because they never differ in the full game.
 
-## 10. Before and on the release day
+## 8. Before and on the release day
 
 - [ ] Read all new sentences, and look at every kind of page on a phone, a tablet and a desktop, in Chrome, Firefox and Safari.
 - [ ] Repeat the test with new simulated readers.
