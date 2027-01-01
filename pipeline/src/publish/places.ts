@@ -41,6 +41,7 @@ import { eitherOf, needCondition } from "./asks.ts";
 import { questName } from "./quests.ts";
 import { formsByAppearance } from "./fights.ts";
 import { chanceOf, meeting } from "./chances.ts";
+import { homeNamed } from "./homes.ts";
 import type { SourceContext } from "./sources.ts";
 import { startsOf } from "./starts.ts";
 import { stepsOf } from "./stories.ts";
@@ -356,10 +357,11 @@ class PlacePublisher {
     const seen: Seen[] = [];
     for (const door of snapshot.doors) {
       if (used?.has(door.id)) continue;
+      const owners = this.context.owners.get(door.id);
       if (this.#there("doors", "door", door) === null) continue;
       const { position } = door;
       seen.push({
-        name: shownText(door.name) ?? "Door",
+        name: owners ? homeNamed(owners) : (shownText(door.name) ?? "Door"),
         position,
         conditions: [...this.#doorConditions(door), ...this.#behind(position, door)],
       });

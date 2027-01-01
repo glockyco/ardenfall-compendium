@@ -573,6 +573,14 @@ export function personAt(address: string) {
   const houses = gives.filter(({ item }) => isHouseKey(item.name));
   const treasures = new Set(treasuresOf(person).map(({ item }) => item.name));
   const day = hoursOf(person);
+  const schedules = person.days.map(({ who, day: own }, at) => ({
+    who,
+    hours: hoursOf({ ...person, day: own }).map((hour) => ({
+      ...hour,
+      id: `${hour.id}-of-${at + 1}`,
+      label: `${who}: ${hour.label}`,
+    })),
+  }));
   /** The first sentence says since when they are there. */
   const isSaid = (text: string) => person.opening.tells.includes(text);
   /** What the first sentence keeps to itself. */
@@ -688,6 +696,8 @@ export function personAt(address: string) {
       ),
     ].map(([needed, rows]) => ({ needed, wares: rows.map(wareOf) })),
     day,
+    /** The days of a few people who share the page. */
+    schedules,
     isMany: countOf(person) > 1,
     gender: person.gender,
     canBePickpocketed,
@@ -697,7 +707,7 @@ export function personAt(address: string) {
     usual: usually,
     /** The row of their shop, when it isn't where they stand at first. */
     shop: isMoving ? shop.id : null,
-    insides: insidesOf([...usually, ...homes, ...day]),
+    insides: insidesOf([...usually, ...homes, ...day, ...schedules.flatMap(({ hours }) => hours)]),
     still: stillOf(worldMap, pointsOf(day.length > 0 ? day : usually)),
     sayings: sayingsOf(name),
     worldMap: worldMapOf("people", name, person.places),

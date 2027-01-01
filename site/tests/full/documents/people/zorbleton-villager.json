@@ -94,6 +94,8 @@
   "losses": [],
   "voice": null,
   "day": null,
+  "days": [],
+  "takesBounty": false,
   "home": null,
   "closed": []
 }

@@ -508,6 +508,8 @@
       }
     ]
   },
+  "days": [],
+  "takesBounty": false,
   "home": {
     "ground": {
       "x": 3,

@@ -241,6 +241,8 @@
       }
     ]
   },
+  "days": [],
+  "takesBounty": false,
   "home": null,
   "closed": []
 }

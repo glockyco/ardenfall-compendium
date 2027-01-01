@@ -31,10 +31,11 @@ import { type Step, stepsOf } from "./stories.ts";
 import { isBehindDoor } from "./conditions.ts";
 import { isHouseKey } from "./keys.ts";
 import { creatureOpening, personOpening, type Services } from "./openings.ts";
+import { factionsThatTakeBounties } from "./bounties.ts";
 import { shownText, capitalized } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
 import { inSteps, pricesAfterQuests, pricesOf, purchasesOf, traderOf } from "./trade.ts";
-import { publishedTalks, type TalkPerson, type Untold } from "./talks.ts";
+import { namesApart, publishedTalks, type TalkPerson, type Untold } from "./talks.ts";
 import { Voices } from "./voices.ts";
 import { versionName } from "./version-name.ts";
 
@@ -62,10 +63,15 @@ export function publishCast(items: PublishedItems, places: PublishedPlaces): Pub
   };
 }
 
+/** So many people who share a name each have a day of their own on their page. */
+const FEW = 4;
+
 class CastPublisher {
   /** What each page gives, with the source on the page of the item. */
   readonly #given = new Map<string, { source: Source; item: CastItem }[]>();
   readonly #steps: readonly Step[];
+  /** The factions whose members take a bounty. */
+  readonly #bounties: ReadonlySet<string>;
   readonly #contents: Contents;
   readonly #voices: Voices;
   readonly untold: Untold[] = [];
@@ -78,6 +84,7 @@ class CastPublisher {
   ) {
     const { loaded, stories, versionOf } = items.context;
     this.#steps = stepsOf(stories);
+    this.#bounties = factionsThatTakeBounties(items.context.loaded);
     this.#places = new Map(places.documents.map(({ address, addition }) => [address, addition]));
     this.#voices = new Voices(loaded.snapshot.dialogues);
     this.#contents = new Contents(loaded.rows, versionOf);
@@ -150,6 +157,7 @@ class CastPublisher {
       takes: this.#takes(page),
       teaches,
       services,
+      takesBounty: page.appearances.length > 0 && page.appearances.every((one) => this.items.context.cast.isPeaceful(one.facts) && one.facts.factions.some(({ id }) => this.#bounties.has(id))), // prettier-ignore
       rides,
       quests,
       fight: enemyOf(
@@ -494,7 +502,7 @@ class CastPublisher {
   #life(
     { appearances, link }: CastPage,
     group: string | null,
-  ): Pick<PersonDocument, "voice" | "talks" | "day" | "home" | "closed"> {
+  ): Pick<PersonDocument, "voice" | "talks" | "day" | "days" | "home" | "closed"> {
     const { loaded, world } = this.items.context;
     const ids = new Set(appearances.map(({ figure: { origin } }) => origin.id));
     const people = [...ids].flatMap((id) => loaded.rows.person.get(id) ?? []);
@@ -502,17 +510,20 @@ class CastPublisher {
     const isOne = ids.size === 1 && person !== undefined;
     const hours = people.map((each) => closedHours(each, loaded.rows.dialogue));
     const closed = hours.filter((each) => each !== null);
+    const speakers = this.#speakers(people, appearances, isOne ? link.name : null, group);
+    const daily = (each: Person) => dayOf(world, each, new Set(this.#places.keys()), loaded.snapshot.usableObjects); // prettier-ignore
     const isAlike = new Set(closed.map((each) => JSON.stringify(each))).size === 1;
     return {
       voice: isOne ? this.#voices.of(person) : null,
-      talks: publishedTalks(
-        this.items.context,
-        this.#speakers(people, appearances, isOne ? link.name : null, group),
-        this.untold,
-      ),
-      day: isOne
-        ? dayOf(world, person, new Set(this.#places.keys()), loaded.snapshot.usableObjects)
-        : null,
+      talks: publishedTalks(this.items.context, speakers, this.untold),
+      day: isOne ? daily(person) : null,
+      days:
+        people.length < 2 || people.length > FEW
+          ? []
+          : namesApart(speakers).flatMap((who, at) => {
+              const day = daily(people[at]!);
+              return day === null || day.parts.length < 2 ? [] : [{ who: who!, day }];
+            }),
       home: isOne ? this.#homeOf(person) : null,
       // All who sell on one page keep the same hours, or the page can't tell any.
       closed: isAlike && people.length === ids.size ? (closed[0] ?? []) : [],
