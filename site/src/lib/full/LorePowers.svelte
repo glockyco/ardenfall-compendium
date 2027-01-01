@@ -131,12 +131,15 @@
     filter: drop-shadow(0 0 0.2rem var(--ground-deep)) drop-shadow(0 0 0.2rem var(--ground-deep));
   }
   @media (min-width: 62.01rem) {
+    /* The two columns of the page. */
     .powers {
-      grid-template-columns: 7fr 5fr;
-      grid-template-rows: auto 1fr;
+      grid-template: auto 1fr / repeat(12, minmax(0, 1fr));
     }
-    .ground {
-      grid-area: 1 / 2 / span 2;
+    .powers > * {
+      grid-column: 1 / span 7;
+    }
+    .powers > .ground {
+      grid-area: 1 / 8 / span 2 / span 5;
       position: sticky;
       top: 6rem;
       width: min(100%, 24rem);
