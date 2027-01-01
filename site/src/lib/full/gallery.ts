@@ -3,6 +3,7 @@ import type { Photo } from "./photos.ts";
 
 /** What a reader can leave out the rest for, by the kind of what a picture is mostly about. */
 export const choices = [
+  { id: "places", title: "Places" },
   { id: "interiors", title: "Caves" },
   { id: "creatures", title: "Creatures" },
   { id: "people", title: "People" },
