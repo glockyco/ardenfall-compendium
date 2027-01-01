@@ -618,6 +618,8 @@ export interface PlaceRow {
 
 export interface Resident extends PlaceRow {
   readonly page: CastLink | null;
+  /** Whether any of them attacks a player on sight. */
+  readonly attacks: boolean;
   /** `count` is the least number, or the least that come together when they may be away. This is the most. */
   readonly most: number;
   readonly level: Range;

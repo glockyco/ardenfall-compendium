@@ -412,6 +412,7 @@ class PlacePublisher {
         this.#of(place.address)[section].push({
           ...resident(this.#row(place, same), same),
           page: pageOf(this.context, same[0]),
+          attacks: same.some(({ facts }) => cast.isHostile(facts)),
           forms: [...new Set(same.flatMap(({ form }) => form ?? []))].sort(),
         });
       }
@@ -737,7 +738,10 @@ function pageOf({ cast }: SourceContext, appearance: Appearance | undefined): Re
     : cast.linkOf(appearance.name, kindOf(appearance.facts));
 }
 
-function resident(row: PlaceRow, same: readonly Appearance[]): Omit<Resident, "page" | "forms"> {
+function resident(
+  row: PlaceRow,
+  same: readonly Appearance[],
+): Omit<Resident, "page" | "attacks" | "forms"> {
   const levels = same.map(({ level }) => level);
   const chance = chanceOf(same);
   const isCertain = chance.kind === "certain";

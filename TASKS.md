@@ -64,7 +64,6 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 - [ ] Take over what only the Demo's site tells about its places, once somebody has seen it in the full game (`site/src/lib/guide/places.ts` on the branch `demo`): the way into the Strange Cavern, the places of some 30 chests in words, the houses of Bisawa with their owners, and the Small Gap in the Bubbledew Cavern.
 - [ ] Say in which order a new player gets to the first places, such as on the page for the first hour.
 - [ ] Explain how to get up to the floating islands and down again. 330 pages name one, and none says how. The Demo's site has a page for this.
-- [ ] Say how strong the creatures of each region and place are.
 - [ ] Write a page for the first hour of the game, based on what we saw while playing.
 - [ ] Answer questions about the Steam Deck and the whirlpools again, as the Demo's site does.
 - [ ] Say in Game Mechanics what else each kind of weapon does, such as the dash of a dagger, and how much Stamina a block or a shot costs. The Demo's site says it, as it does for the next eight tasks. `spikes/audit/state-1231/DemoPages.md` lists the texts. Check each number in the full game first.

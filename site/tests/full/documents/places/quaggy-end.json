@@ -3,6 +3,16 @@
   "addition": null,
   "type": null,
   "isDungeon": false,
+  "enemies": {
+    "all": {
+      "from": 4,
+      "to": 6
+    },
+    "most": {
+      "from": 4,
+      "to": 6
+    }
+  },
   "region": {
     "kind": "place",
     "name": "Invented Fens",
@@ -86,7 +96,8 @@
         "kind": "creature",
         "name": "Snorfblatt",
         "address": "snorfblatt"
-      }
+      },
+      "attacks": true
     }
   ],
   "quests": [],

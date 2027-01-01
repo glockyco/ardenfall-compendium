@@ -304,6 +304,7 @@ const placeRow = {
 const resident = fields({
   ...placeRow,
   page: castLink("holds"),
+  attacks: value,
   most: value,
   level: range,
   chance,
