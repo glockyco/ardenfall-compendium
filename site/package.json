@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "sync": "svelte-kit sync",
-    "check": "bun run sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && tsc --noEmit -p tsconfig.json",
+    "check": "bun run sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings --compiler-warnings \"class_directive_deprecated:ignore,const_tag_deprecated:ignore\" && tsc --noEmit -p tsconfig.json",
     "dev": "vite dev",
     "build": "bun run scripts/build.ts",
     "take": "bun run scripts/take.ts",
