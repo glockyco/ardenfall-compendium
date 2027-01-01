@@ -215,6 +215,11 @@ export class World {
     return isReachable(this.evidence.reachOf(need));
   }
 
+  /** Whether anything in the game leads a player to a node of a conversation, and what is missing otherwise. */
+  spoken(dialogueId: string, node: number): Reach {
+    return this.evidence.reachOf(this.chain.spoken(dialogueId, node));
+  }
+
   /** The rules that say what each thing takes. */
   get chain(): Chain {
     return this.evidence.chain;

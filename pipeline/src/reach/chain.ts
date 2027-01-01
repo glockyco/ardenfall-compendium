@@ -166,6 +166,11 @@ export class Chain {
     return fact(key);
   }
 
+  /** That a player comes to a node of a conversation. */
+  spoken(dialogueId: string, node: number): Need {
+    return fact(nodeKey(node, graphKey("dialogue", dialogueId)));
+  }
+
   /** The facts that come only with a move of someone, by the person and then by the spot. */
   readonly #movedBy = new Map<string, Map<Position, Set<string>>>();
 

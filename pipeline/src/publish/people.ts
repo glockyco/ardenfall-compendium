@@ -33,13 +33,15 @@ import { creatureOpening, personOpening, type Services } from "./openings.ts";
 import { shownText, capitalized } from "./text.ts";
 import { pronounsOf } from "./pronouns.ts";
 import { inSteps, pricesAfterQuests, pricesOf, purchasesOf, traderOf } from "./trade.ts";
-import { publishedTalks, type TalkPerson } from "./talks.ts";
+import { publishedTalks, type TalkPerson, type Untold } from "./talks.ts";
 import { Voices } from "./voices.ts";
 import { versionName } from "./version-name.ts";
 
 export interface PublishedCast {
   readonly people: readonly PersonDocument[];
   readonly creatures: readonly CreatureDocument[];
+  /** The lines of the people with a page that no page tells. */
+  readonly untold: readonly Untold[];
 }
 
 /** The pages of people and creatures. What the pages of items and places know is taken from there. */
@@ -55,6 +57,7 @@ export function publishCast(items: PublishedItems, places: PublishedPlaces): Pub
     creatures: pages
       .filter(({ link }) => link.kind === "creature")
       .map((page) => publisher.creature(page)),
+    untold: publisher.untold,
   };
 }
 
@@ -64,6 +67,7 @@ class CastPublisher {
   readonly #steps: readonly Step[];
   readonly #contents: Contents;
   readonly #voices: Voices;
+  readonly untold: Untold[] = [];
   /** What sets a place with a page apart from its namesakes, by its address. */
   readonly #places: ReadonlyMap<string, string | null>;
 
@@ -461,6 +465,7 @@ class CastPublisher {
       talks: publishedTalks(
         this.items.context,
         this.#speakers(people, appearances, isOne ? link.name : null, group),
+        this.untold,
       ),
       day: isOne
         ? dayOf(world, person, new Set(this.#places.keys()), loaded.snapshot.usableObjects)

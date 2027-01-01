@@ -32,3 +32,12 @@
 - **you have eaten the offering** <!-- deed: AteFood in the quest "A Lantern for the Sea" -->
 - **you have freed or shrunk the Giant Creature** <!-- deed: OgobiFreed or OgobiShrunk in the quest "Between a rock and a hard place" -->
 - **you have freed Hunter Ninsei** <!-- deed: FreedHunter in the quest "Where the Wind Blows" -->
+- **in the Viridian Flame** <!-- spot: Viridian Flame Inn in the quest "Unmarked Interactions of Akaga" --> <!-- spot: Akaga Inn Bed in the quest "Unmarked Interactions of Akaga" -->
+- **in the Gunozabyu Temple** <!-- spot: Temple in the quest "Unmarked Interactions of Akaga" --> <!-- spot: Temple2 in the quest "Unmarked Interactions of Akaga" -->
+- **at the statue of the Great Ogobi** <!-- spot: Great Ogobi Statue in the quest "Unmarked Interactions of Akaga" -->
+- **in the keeper's house** <!-- spot: Keepers house in the quest "Unmarked Interactions of Akaga" -->
+- **at the Beacon** <!-- spot: The Beacon of Akaga in the quest "Beneath the Beacon's Glow" -->
+- **at the Ori Tree in Ishgana** <!-- spot: Festival Resticted Area in the quest "Festival of the Wandering Wind" -->
+- **at the drum in Bisawa** <!-- spot: Drum Spot in the quest "bisawa unmarked" -->
+- **by the fire in Bisawa** <!-- spot: Fire Spot 1 in the quest "bisawa unmarked" --> <!-- spot: Fire Spot 2 in the quest "bisawa unmarked" -->
+- **at the Giant Creature** <!-- spot: Stuck Ogobi in the quest "Between a rock and a hard place" -->

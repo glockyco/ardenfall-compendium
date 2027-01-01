@@ -13,6 +13,7 @@ import { NEUTRAL, passesAt, STANDINGS } from "../rules/standings.ts";
 import type { SourceContext } from "./sources.ts";
 import type { Beat, Talk, TalkAsk, TalkCase, TalkEffect, TalkLater, TalkLine, TalkReply, TalkTopic } from "./document.ts"; // prettier-ignore
 
+import { atPlace } from "./at-place.ts";
 import { amountOf, grouped } from "./numbers.ts";
 import { type Pronouns, pronounsOf } from "./pronouns.ts";
 import { CheckWording, standingOf } from "./stories.ts";
@@ -104,6 +105,8 @@ export interface TalkContext {
   ) => { readonly name: string; readonly address: string | null } | null;
   /** What a player calls what a quest remembers. */
   readonly wording: Wording;
+  /** Whether anything in the game leads a player to a node of a conversation. */
+  readonly canHear: (dialogueId: string, node: number) => boolean;
 }
 export interface TalkSpeaker {
   readonly name: string | null;
@@ -113,22 +116,37 @@ export interface TalkSpeaker {
   readonly level: number;
 }
 
-/** What didn't fit, for the one who checks the talks. */
-export interface TalkGaps {
-  readonly unread: string[];
-  /** Ways that meet at a place where nothing could join them. */
-  met: number;
+/** A line that no page tells. */
+export interface Untold {
+  readonly name: string | null;
+  readonly dialogue: string;
+  readonly node: number;
+  readonly line: string;
+  /**
+   * - `unread`: it waits behind a check that nothing here understands or has words for, which is a fault.
+   * - `closed`: the game never leads a player there.
+   * - `known`: the talk leaves it out on purpose, such as a farewell or what someone says after a murder.
+   */
+  readonly why: "unread" | "closed" | "known";
 }
 
-/** Null for someone who says nothing before a quest. */
+/** Null for someone who says nothing before a quest. What gets lost on the way goes to `untold`. */
 export function talkOf(
   context: TalkContext,
   speaker: TalkSpeaker,
   dialogue: Dialogue,
-  gaps: TalkGaps = { unread: [], met: 0 },
+  untold: Untold[],
 ): Talk | null {
-  const told = new Teller(context, speaker, dialogue, gaps).tell();
-  const later = new Teller(context, speaker, dialogue, { unread: [], met: 0 }, true).tell();
+  const teller = new Teller(context, speaker, dialogue);
+  const told = teller.tell();
+  const further = new Teller(context, speaker, dialogue, true);
+  const later = further.tell();
+  for (const { id, lines } of dialogue.graph.nodes) {
+    const [line] = lines.flatMap((one) => shownText(one) ?? []);
+    if (line === undefined || teller.passed.has(id) || further.passed.has(id)) continue;
+    const why = !context.canHear(dialogue.id, id) ? "closed" : further.isLost(id) ? "unread" : "known"; // prettier-ignore
+    untold.push({ name: speaker.name, dialogue: dialogue.id, node: id, line, why });
+  }
   const talk = onlyOnce(told ?? { first: [], others: [], topics: [] });
   const quests = later === null ? [] : laterIn(later, new Set(linesIn(talk)), context.wording);
   return told === null && quests.length === 0 ? null : { who: null, ...talk, quests };
@@ -149,6 +167,21 @@ const AT = /^The one ((?:in|on|at) )/;
 /** Several conditions as one, such as `If you're old and your reputation with Bisawa is Accepted`. */
 function joined(words: readonly string[], last: "and" | "or"): string {
   if (words.some(isMarked)) return joinedLater(words, last);
+  const [ifs, whens] = [/^If /, /^When /].map((start) => words.filter((word) => start.test(word)));
+  if (
+    last === "and" &&
+    ifs!.length > 0 &&
+    whens!.length > 0 &&
+    ifs!.length + whens!.length === words.length
+  )
+    return `${joined(ifs!, last)}, ${lowered(joined(whens!, last))}`;
+  // "When you talk to him at the mill or in the barn" says what they have in common once.
+  const [shared] = /^(?:When you talk to \w+|If you wear or hold any) /.exec(words[0] ?? "") ?? [];
+  if (last === "or" && shared !== undefined && words.every((word) => word.startsWith(shared)))
+    return `${shared}${listed(
+      words.map((word) => word.slice(shared.length)),
+      last,
+    )}`;
   const isShort = last === "and" && /^(?:If|When) /.test(words[0] ?? "");
   return listed(
     words.map((word, at) => (at === 0 ? word : lowered(isShort ? word.replace(/^If /, "") : word))),
@@ -160,6 +193,7 @@ function joined(words: readonly string[], last: "and" | "or"): string {
 export function publishedTalks(
   { loaded, world, link }: SourceContext,
   people: readonly TalkPerson[],
+  untold: Untold[],
 ): Talk[] {
   const context: TalkContext = {
     loaded,
@@ -169,6 +203,7 @@ export function publishedTalks(
       return item === null || item.address === null ? null : item;
     },
     wording: world.moments.wording,
+    canHear: (id, node) => world.spoken(id, node).kind === "reachable",
   };
   const seen = new Set<string>();
   const found = people.flatMap((one) =>
@@ -176,7 +211,7 @@ export function publishedTalks(
       const dialogue = loaded.rows.dialogue.get(id);
       if (dialogue === undefined || dialogue.quest !== null || seen.has(id)) return [];
       seen.add(id);
-      const talk = talkOf(context, one, dialogue);
+      const talk = talkOf(context, one, dialogue, untold);
       const isShared = people.every(({ person }) => person.facts.dialogues.some((own) => own.id === id)); // prettier-ignore
       return talk === null ? [] : [{ talk, one, isShared }];
     }),
@@ -215,6 +250,10 @@ class Teller {
   /** Every value that the conversation itself gives a variable while it is told. */
   readonly #set = new Map<string, Map<string, string | null>>();
   readonly #told = new Map<number, string | null>();
+  /** The nodes that it came to. */
+  readonly passed = new Set<number>();
+  /** The nodes behind a check that it couldn't read or had no words for. */
+  readonly #lost = new Set<number>();
   /** What an answer says about the need of its question, such as `With the Mystic trait`. */
   readonly #answers = new Map<string, string>();
   readonly #wording: CheckWording;
@@ -225,7 +264,6 @@ class Teller {
     private readonly context: TalkContext,
     private readonly speaker: TalkSpeaker,
     { graph }: Dialogue,
-    private readonly gaps: TalkGaps,
     /** Whether it goes the ways that open once a quest goes on, too. */
     private readonly isLater = false,
   ) {
@@ -251,6 +289,16 @@ class Teller {
     if (opening.first.length === 0 && opening.others.length === 0 && said.length === 0) return null;
     return { ...opening, topics: this.#asOne(said) };
   }
+
+  /** Whether only a check that nobody reads keeps a node out. */
+  isLost(id: number): boolean {
+    for (const one of this.#lost)
+      for (const { to } of this.#edges.get(one) ?? []) this.#lost.add(to);
+    return this.#lost.has(id);
+  }
+  #lose = (nodes: readonly number[]): void => {
+    for (const id of nodes) this.#lost.add(id);
+  };
 
   /**
    * The writers copy a question to give a dwarf or a friend another answer. A reader sees it once, with the answer for
@@ -285,12 +333,16 @@ class Teller {
     const others: { when: string; lines: TalkLine[] }[] = [];
     for (const again of [false, true]) {
       let isDone = false;
+      /** Who doesn't hear the usual greeting. Null when everyone does. */
+      let otherwise: string | null = null;
       for (const node of nodes) {
         const truth = this.#truth(node.condition, again);
+        if (truth === "unread") this.#lose([node.id]);
         if (truth === false || truth === "unread") continue;
         const isPlain = truth === true || truth.atStart;
-        if (isPlain && isDone) continue;
-        if (!again && isPlain) {
+        if (isPlain && isDone && otherwise === null) continue;
+        if (!isDone && typeof truth === "object" && truth.atStart && !isMarked(truth.no ?? "")) otherwise = truth.no; // prettier-ignore
+        if (!again && isPlain && !isDone) {
           first = this.#follow(node.id, null, {
             topic: null,
             ask: null,
@@ -299,9 +351,12 @@ class Teller {
           isDone = true;
           continue;
         }
-        const words = isPlain ? (again ? "When you come back" : null) : (truth as Open).yes;
+        const rest = isDone && isPlain ? otherwise : null;
+        if (rest !== null && truth === true) otherwise = null;
+        const words = rest ?? (isPlain ? "When you come back" : (truth as Open).yes);
         const lines = this.#linesFrom(node);
         if (isPlain) isDone = true;
+        if (words === null) this.#lose([node.id]);
         if (words === null || lines.length === 0) continue;
         // The same words at the first meeting and later are one greeting.
         if (JSON.stringify(first).includes(JSON.stringify(lines).slice(1, -1))) continue;
@@ -318,6 +373,7 @@ class Teller {
     const passed = new Set<number>();
     for (let at: Node | undefined = node; at !== undefined && !passed.has(at.id);) {
       passed.add(at.id);
+      this.passed.add(at.id);
       lines.push(...this.#lines(at));
       if (at.replies.length > 0 || at.branches.length > 0) break;
       const next: number | undefined = this.#edges.get(at.id)?.[0]?.to;
@@ -332,6 +388,8 @@ class Teller {
       node.replies.map((reply) => ({ node, reply, truth: this.#gate(node, reply) })),
     );
     const found: (TalkTopic & { at: number; targets: string; isService: boolean })[] = [];
+    for (const { node, reply, truth } of asked)
+      if (truth === "unread") this.#lose(this.#targets(node.id, reply.port));
     const waiting = new Set(asked.filter(({ truth }) => truth !== false && truth !== "unread"));
     const isSpecial = ({ truth, reply }: (typeof asked)[number]) =>
       (typeof truth === "object" && !truth.atStart) || reply.check !== null;
@@ -349,7 +407,8 @@ class Teller {
         const ask = this.#ask(reply.text);
         if (ask === null) continue;
         const needs = this.#needs(truth, reply);
-        if (needs === null) continue;
+        if (needs === undefined) this.#lose(this.#targets(node.id, reply.port));
+        if (needs == null) continue;
         const targets = JSON.stringify(this.#targets(node.id, reply.port));
         const same = found.find((other) => other.targets === targets && targets !== "[]");
         if (same !== undefined) {
@@ -384,7 +443,7 @@ class Teller {
       if (check.kind === "all" && !check.negated) return check.checks.every(look);
       if (check.kind === "any" && !check.negated) return check.checks.some(look);
       if (!isVariable(check) || this.#atStart(check) || this.#isDeed(check)) {
-        const truth = this.#truth(check, true);
+        const truth = this.#truth(check, null);
         return truth !== false && truth !== "unread";
       }
       const wanted = [...(this.#set.get(variableOf(check)) ?? [])].find(
@@ -408,17 +467,20 @@ class Teller {
   /** Whether a player ever sees a question or a reply. Variables of the conversation wait for `#after`. */
   #gate(node: Node, reply: Reply): Truth {
     return allOf([
-      this.#truth(node.condition, true, true),
-      this.#truth(reply.condition, true, true),
+      this.#truth(node.condition, null, true),
+      this.#truth(reply.condition, null, true),
     ]);
   }
 
-  /** What stands before a reply, such as `Mystic` or `Speech 20`. Null when nobody can ever say it. */
-  #needs(truth: Truth, { check }: Reply): string[] | null {
+  /**
+   * What stands before a reply, such as `Mystic` or `Speech 20`. Null when nobody can ever say it, and undefined when
+   * nothing has words for it.
+   */
+  #needs(truth: Truth, { check }: Reply): string[] | null | undefined {
     const needs: string[] = [];
     if (typeof truth === "object" && !truth.atStart) {
       const { yes } = truth;
-      if (yes === null) return null;
+      if (yes === null) return undefined;
       const need = truth.needs ?? (isMarked(yes) ? yes : `Only ${lowered(yes)}.`);
       this.#answers.set(need, yes);
       needs.push(need);
@@ -465,12 +527,12 @@ class Teller {
       if (node === undefined || path.has(at)) break;
       if (this.#told.has(at) && this.#speaks(at)) {
         const ask = this.#told.get(at) ?? null;
-        if (ask === null || ask === from.ask) this.gaps.met++;
-        else beats.push({ kind: "asked", ask });
+        if (ask !== null && ask !== from.ask) beats.push({ kind: "asked", ask });
         break;
       }
       path.add(at);
       this.#told.set(at, from.ask);
+      this.passed.add(at);
       const lines = this.#lines(node);
       if (lines.length > 0) beats.push({ kind: "says", lines });
       beats.push(...this.#effects(node.actions, telling));
@@ -495,11 +557,13 @@ class Teller {
 
   #replies(node: Node, stop: number | null, telling: Telling) {
     const open = node.replies.flatMap((reply) => {
-      const truth = allOf([this.#truth(reply.condition, true, true)]);
+      const truth = allOf([this.#truth(reply.condition, null, true)]);
+      if (truth === "unread") this.#lose(this.#targets(node.id, reply.port));
       if (truth === false || truth === "unread" || !this.#canBe(reply.condition)) return [];
       const needs = this.#needs(truth, reply);
       const text = this.#ask(reply.text);
-      return needs === null || text === null ? [] : [{ reply, needs, text }];
+      if (needs === undefined) this.#lose(this.#targets(node.id, reply.port));
+      return needs == null || text === null ? [] : [{ reply, needs, text }];
     });
     const targets = (reply: Reply) => this.#targets(node.id, reply.port);
     const same = Map.groupBy(open, ({ reply }) => JSON.stringify([targets(reply), reply.actions]));
@@ -574,9 +638,9 @@ class Teller {
           ...node.branches.filter(({ condition }) => condition === null),
         ]) {
           const to = this.#targets(node.id, port);
-          const truth = this.#truth(condition, true);
-          if (truth === false || to.length === 0) continue;
-          if (truth === "unread") continue;
+          const truth = this.#truth(condition, null);
+          if (truth === "unread") this.#lose(to);
+          if (truth === false || truth === "unread" || to.length === 0) continue;
           if (isDone) {
             // Only who fails the check of the usual way comes to the next one.
             if (otherwise === null) break;
@@ -595,6 +659,7 @@ class Teller {
             if (truth === true) break;
             otherwise = truth.no;
           } else if (truth.yes !== null) add(truth.yes, to);
+          else this.#lose(to);
           if (typeof truth === "object" && truth.no !== null && isMarked(truth.no))
             taken.push(truth.no);
         }
@@ -789,8 +854,27 @@ class Teller {
       });
   }
 
-  /** What a check says about a player in a new game. */
-  #truth(check: Check | null, again: boolean, isGate = false): Truth {
+  #isNever = (questId: string | undefined): boolean =>
+    this.context.loaded.rows.quest.get(questId ?? "")?.disabled === true;
+
+  /** The name of someone else. Null for one whom no name or only a quest that never comes tells. */
+  #nameOf(who: Check["who"]): string | null {
+    const { person, quest } = this.context.loaded.rows;
+    if (who === null || this.#isNever(who.quest?.id)) return null;
+    const object = quest.get(who.quest?.id ?? "")?.objects.find(({ number }) => number === who.questObject); // prettier-ignore
+    return shownText(person.get((who.ref ?? object?.people[0])?.id ?? "")?.facts.name ?? null);
+  }
+
+  /** `name` is null when it is about where the talk itself takes place. */
+  #talkingAt(where: string, name: string | null): Open {
+    const { object } = this.#them;
+    return name === null
+      ? { atStart: false, yes: `When you talk to ${object} ${where}`, no: `When you talk to ${object} elsewhere` } // prettier-ignore
+      : { atStart: false, yes: `While ${name} is ${where}`, no: `While ${name} isn't ${where}` };
+  }
+
+  /** What a check says about a player in a new game. `again` is null where both the first talk and a later one come by. */
+  #truth(check: Check | null, again: boolean | null, isGate = false): Truth {
     if (check === null) return true;
     if (check.kind === "all" || check.kind === "any") {
       const parts = check.checks.map((one) => this.#truth(one, again, isGate));
@@ -799,7 +883,7 @@ class Teller {
     return negate(this.#plainTruth(check, again, isGate), check.negated);
   }
 
-  #plainTruth(check: Check, again: boolean, isGate: boolean): Truth {
+  #plainTruth(check: Check, again: boolean | null, isGate: boolean): Truth {
     const { kind, value, who, subjects, amount } = check;
     const { loaded } = this.context;
     if (
@@ -821,8 +905,40 @@ class Teller {
     switch (kind) {
       case "once":
         return true;
-      case "alreadySpoken":
-        return who?.role === "speaker" || who?.role === "player" ? again : false;
+      case "alreadySpoken": {
+        // The game notes the first talk when it ends, so nothing in it counts as another one.
+        const { object } = this.#them;
+        if (who?.role === "speaker" || who?.role === "player")
+          return again ?? { atStart: false, yes: "When you come back", no: `The first time you talk to ${object}` }; // prettier-ignore
+        const name = this.#nameOf(who);
+        return name === null
+          ? this.#isNever(who?.quest?.id) ? false : "unread"
+          : { atStart: false, yes: `If you've talked to ${name}`, no: `If you haven't talked to ${name} yet` }; // prettier-ignore
+      }
+      case "atPlace": {
+        const place = shownText(loaded.rows.place.get(subjects[0]?.id ?? "")?.name ?? null);
+        return place === null ? "unread" : this.#talkingAt(atPlace(place), null);
+      }
+      case "atQuestLocation": {
+        const quest = loaded.rows.quest.get(check.questPart?.quest.id ?? "");
+        const object = quest?.objects.find(({ number }) => number === check.questPart?.questObject);
+        // A quest that the game never creates has no objects, and the check then fails for everyone.
+        if (this.#isNever(quest?.id) || object?.places.length === 0) return false;
+        if (quest === undefined || object?.name == null) return "unread";
+        const where = this.context.wording.where(object.name, quest.name ?? "");
+        if (value === "Discovered")
+          return { atStart: false, yes: `If you've been ${where}`, no: `If you haven't been ${where} yet` }; // prettier-ignore
+        const isHere = who?.role === "speaker" || who?.role === "player";
+        return this.#talkingAt(where, isHere ? null : this.#nameOf(who));
+      }
+      case "faction":
+        // No step of the game lets a player join one.
+        return who?.role === "player" ? false : "unread";
+      case "effect": {
+        const names = subjects.flatMap(({ id }) => shownText(loaded.rows.effect.get(id)?.name ?? null) ?? []); // prettier-ignore
+        const isKnown = names.length > 0 && who?.role === "player" && check.comparison === null;
+        return isKnown ? { atStart: false, yes: `While you have the effect ${listed(names, "or")}`, no: null } : "unread"; // prettier-ignore
+      }
       case "graphVariable":
         // The questions wait until something has set it, and the replies know what can.
         return isGate ? !check.negated : compares(check, this.#startOf(check));
@@ -881,7 +997,7 @@ class Teller {
         };
       }
       case "money":
-        return amount === null ? "unread" : { atStart: true, yes: null, no: null };
+        return amount === null ? "unread" : { atStart: true, yes: null, no: `If you have less than ${this.#wording.of({ ...check, negated: false }).text}` }; // prettier-ignore
       case "item": {
         const words = who?.role === "player" ? this.#wording.of(check).text : null;
         const isMissing = subjects.length > 0 && subjects.every(({ id }) => this.context.itemLink(id) === null); // prettier-ignore
@@ -893,11 +1009,19 @@ class Teller {
       }
       case "equipped": {
         const names = subjects.flatMap(({ id }) => shownText(loaded.rows.item.get(id)?.name ?? null) ?? []); // prettier-ignore
-        const isKnown = names.length > 0 && !names.some((name) => /\bBASE\b/.test(name));
-        return isKnown ? { atStart: false, yes: `If you wear ${listed(names, "or")}`, no: null } : "unread"; // prettier-ignore
+        // What all gloves have in common is no item that a player finds.
+        const isKind = names.length > 0 && names.every((name) => /\bBASE\b/.test(name));
+        if (isKind) {
+          const kinds = names.map((name) => name.replace(/\s*\bBASE\b\s*/, "").toLowerCase());
+          return {
+            atStart: false,
+            yes: `If you wear or hold any ${listed(kinds, "or")}`,
+            no: null,
+          };
+        }
+        return names.length === 0 ? "unread" : { atStart: false, yes: `If you wear ${listed(names, "or")}`, no: null }; // prettier-ignore
       }
       default:
-        this.gaps.unread.push(kind);
         return "unread";
     }
   }
@@ -951,7 +1075,7 @@ function allOf(parts: readonly Truth[]): Truth {
 
 function anyOf(parts: readonly Truth[]): Truth {
   if (parts.some((part) => part === true)) return true;
-  const open = parts.filter((part) => typeof part === "object");
+  const open = unique(parts.filter((part) => typeof part === "object"), (part) => JSON.stringify(part)); // prettier-ignore
   if (open.length === 0) return parts.some((part) => part === "unread") ? "unread" : false;
   if (open.length === 1) return open[0]!;
   const words = open.map(({ yes }) => yes);
