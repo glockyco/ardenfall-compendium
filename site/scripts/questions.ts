@@ -114,7 +114,7 @@ export function unanswered(index: SearchIndex): string[] {
   ) // prettier-ignore
     .map(([query, address]) => `"${query}" doesn't lead to ${address}`);
   // The questions about lore hold the names of whoever answers them. A page such as "Bone Charmers" has a name of its own.
-  const asked = new Set(index.entries.flatMap(([url, name]) => (url?.startsWith("/lore/") && name.endsWith("?") ? [url] : []))); // prettier-ignore
+  const asked = new Set<string | null | undefined>(index.entries.flatMap(([url, name]) => (url?.startsWith("/lore/") && name.endsWith("?") ? [url] : []))); // prettier-ignore
   const behind = index.entries
     .filter(([url]) => /^\/(?:people|places|creatures)\//.test(url ?? ""))
     .flatMap(([url, name]) =>
@@ -123,7 +123,7 @@ export function unanswered(index: SearchIndex): string[] {
         .flatMap((word) => {
           const found = find(word, Infinity).map((result) => result.url);
           const at = found.indexOf(url);
-          const lore = found.findIndex((one) => one !== undefined && asked.has(one));
+          const lore = found.findIndex((one) => asked.has(one));
           return at >= 0 && lore >= 0 && lore < at ? [`"${word}" finds ${found[lore]} before ${name}`] : []; // prettier-ignore
         }),
     );
