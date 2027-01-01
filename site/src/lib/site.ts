@@ -18,6 +18,8 @@ export const gameUrl = "https://store.steampowered.com/app/1154960/Ardenfall/";
 export const guideUrl = "https://steamcommunity.com/sharedfiles/filedetails/?id=3865831848";
 export const discordUrl = "https://discord.com/invite/cWHusrm";
 
+/** The main page of all compendiums. */
+export const compendiumsUrl = "https://compendiums.org/";
 /** The other compendiums, as compendiums.org lists them. */
 export const compendiums = [
   { name: "Afallon", href: "https://afallon.compendiums.org" },

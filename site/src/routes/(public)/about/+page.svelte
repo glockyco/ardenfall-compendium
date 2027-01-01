@@ -9,6 +9,7 @@
   import { authorPicture, picture } from "#lib/pictures.ts";
   import {
     aboutPath,
+    compendiumsUrl,
     contactUrl,
     discordUrl,
     gameUrl,
@@ -46,8 +47,8 @@
         Studios. I hope you enjoy using it as much as I enjoyed making&nbsp;it!
       </p>
       <p>
-        I also make compendiums for other games, which are at the bottom of every page. If you like
-        them, you can support me <a href={supportUrl}>on&nbsp;Ko-fi</a>.
+        I also make <a href={compendiumsUrl}>compendiums for other games</a>. If you like them, you
+        can support me <a href={supportUrl}>on&nbsp;Ko-fi</a>.
       </p>
     </div>
   </div>
