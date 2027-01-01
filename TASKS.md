@@ -77,7 +77,7 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 - [ ] Show the sparks in caves that heal you or make you faster, and the vines that you can cut for XP.
 - [ ] Show on the page of a skill the quests and spells that raise it, such as the wishes of "A Lantern for the Sea".
 - [ ] Name the best first spells on the page of the spells.
-- [ ] Say what the people of Bisawa really do through the day, such as "Kneels in front of his house" instead of "Works".
+- [ ] See in the game how Iago the Old rests in Bisawa from 6:00 to 12:00. The object there is only called `rest`, so his page says "Rests". In the Demo he kneeled in front of his house.
 - [ ] Decide what the site should say about the 213 things in the world that a player can use and that no page mentions. Begin with the 26 that open a text. First let the pipeline write `things.json` for the full game too, so that the build stops at a new thing that nobody has decided about.
 - [ ] Say on the pages of Chief Renhai, Zoa and others which deed in a quest leads to which answer, and that Tama starts "Where the Wind Blows".
 
