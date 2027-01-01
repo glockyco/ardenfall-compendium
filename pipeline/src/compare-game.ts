@@ -12,6 +12,7 @@ import { mkdir, readdir, readFile, rm, symlink } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { dialoguesWith } from "./guides/sources.ts";
+import { type Played, playedAgain, type Replay } from "./update/played.ts";
 
 interface Change {
   readonly area: "code" | "data";
@@ -53,12 +54,19 @@ const { changes } = JSON.parse(await diffodilWith(["show", "--not-linked", "--js
 const linked = JSON.parse(await diffodilWith(["show", "--linked", "--json"], "pipe")) as { changes: Change[] }; // prettier-ignore
 const files = await textFiles();
 print("Classes that a file names without a member, and that changed", classesIn([...changes]));
-if (old.export === null || now.export === null)
+const [before, after] = await Promise.all([old, now].map(exportIn));
+if (before && after) {
+  print("Guides that quote a changed conversation", talksIn([...changes, ...linked.changes], [...before.dialogues, ...after.dialogues])); // prettier-ignore
+  const steps = playedAgain(files, before, after);
+  printSteps(
+    "Played steps that quote something changed",
+    steps.filter(({ isQuoted }) => isQuoted),
+  );
+  printSteps("Played steps with a change elsewhere in their conversation or quest", steps.filter(({ isQuoted }) => !isQuoted)); // prettier-ignore
+} else
   process.stdout.write(
     "\nThe data isn't compared, because one of the two versions has no export.\n",
   );
-else
-  print("Guides that quote a changed conversation", await talksIn([...changes, ...linked.changes]));
 
 /** The folder of a version in `snapshots/games`. */
 function copyOf(name: string | undefined): string {
@@ -125,10 +133,15 @@ function classesIn(all: readonly Change[]): Map<string, string[]> {
   return placesOf(/`([A-Z]\w+)`/g, (name) => (members.has(name) ? [members.get(name)![0]!.group!] : [])); // prettier-ignore
 }
 
+async function exportIn(version: Version): Promise<Played | null> {
+  if (version.export === null) return null;
+  const read = async (file: string) => JSON.parse(await readFile(join(version.export!, file), "utf8")) as unknown; // prettier-ignore
+  return { version: version.name, dialogues: await read("dialogues.json"), quests: await read("quests.json") } as Played; // prettier-ignore
+}
+
 /** Where a guide quotes a conversation as `talk 7755 #1`. The publication only checks the quoted words. */
-async function talksIn(all: readonly Change[]): Promise<Map<string, string[]>> {
+function talksIn(all: readonly Change[], dialogues: Played["dialogues"]): Map<string, string[]> {
   const changed = new Set(all.flatMap(({ name }) => /^dialogues\/(\S+)/.exec(name)?.[1] ?? []));
-  const dialogues = (await Promise.all([old, now].map(async (version) => version.export === null ? [] : JSON.parse(await readFile(join(version.export, "dialogues.json"), "utf8")) as { id: string }[]))).flat(); // prettier-ignore
   const known = new Map<string, string[]>();
   return placesOf(/talk ([\w.]+) #\d/g, (digits) => {
     if (!known.has(digits)) known.set(digits, [...new Set(dialoguesWith(digits, dialogues).map(({ id }) => id))].filter((id) => changed.has(id)).map((id) => `dialogues/${id}`)); // prettier-ignore
@@ -159,4 +172,9 @@ function print(title: string, places: ReadonlyMap<string, readonly string[]>): v
     ...at.map((one) => `    ${one}`),
   ]);
   process.stdout.write(`\n${title} (${places.size}):\n${lines.join("\n")}\n`);
+}
+
+function printSteps(title: string, steps: readonly Replay[]): void {
+  const lines = steps.flatMap(({ at, text, changed }) => [`  ${at} ${text.length > 90 ? `${text.slice(0, 90)}...` : text}`, `    ${changed.join(", ")}`]); // prettier-ignore
+  process.stdout.write(`\n${title} (${steps.length}):\n${lines.join("\n")}\n`);
 }
