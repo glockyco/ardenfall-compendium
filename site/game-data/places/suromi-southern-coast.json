@@ -17,7 +17,23 @@
   },
   "opening": null,
   "whereabouts": null,
-  "about": [],
+  "about": [
+    {
+      "mark": null,
+      "text": "The game begins on a beach in the west of this coast.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "At the bottom of the sea southwest of that beach, a narrow opening leads into a cave with a Pirate's Chest.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "You need Athletics 10 or the Survivalist trait to swim through.",
+      "links": []
+    }
+  ],
   "region": null,
   "centre": null,
   "places": [
@@ -569,5 +585,6 @@
     }
   ],
   "vines": [],
+  "sparks": [],
   "nothing": null
 }

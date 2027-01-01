@@ -130,6 +130,47 @@
           "version": null
         }
       ]
+    },
+    {
+      "mark": null,
+      "text": "Next to the Vine of Chaos at the north end is a Small Gap, which needs Agility 8 or the Survivalist trait. A chest is about 10 m behind it.",
+      "links": [
+        {
+          "text": "Vine of Chaos",
+          "item": {
+            "name": "Vine of Chaos",
+            "address": "vine-of-chaos"
+          },
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "A Heavy Board near the Bubbledew Cavern covers a chest, and you can move it with Strength 10.",
+      "links": [
+        {
+          "text": "Bubbledew Cavern",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Bubbledew Cavern",
+            "address": "bubbledew-cavern"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
     }
   ],
   "region": {
@@ -1677,5 +1718,6 @@
     }
   ],
   "vines": [],
+  "sparks": [],
   "nothing": null
 }

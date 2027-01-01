@@ -17,7 +17,13 @@
   },
   "opening": "The Small Cavern is north of Akaga in the Arawasi Crags.",
   "whereabouts": "North of Akaga, in the Arawasi Crags",
-  "about": [],
+  "about": [
+    {
+      "mark": null,
+      "text": "West of this cave is a Small Gap, and you need Agility 8 or the Survivalist trait to squeeze through.",
+      "links": []
+    }
+  ],
   "region": {
     "kind": "place",
     "name": "Arawasi Crags",
@@ -703,5 +709,6 @@
     }
   ],
   "vines": [],
+  "sparks": [],
   "nothing": null
 }

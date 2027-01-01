@@ -1,0 +1,309 @@
+{
+  "name": "Floating islands",
+  "guide": {
+    "banner": "quests/disenchanted/bridge",
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Bubbles carry you up to two of the floating islands once you have opened the vents below them. At night, a bridge leads from one of these to a third.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "To get down, drink a Potion of Slowfall before you jump.",
+        "links": [
+          {
+            "text": "Potion of Slowfall",
+            "item": {
+              "name": "Potion of Slowfall",
+              "address": "potion-of-slowfall"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "You don't get hurt when you land in water.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "On the floating island northeast of Bisawa, the unlocked chest on the west side has four Potions of Standard Slowfall.",
+        "links": [
+          {
+            "text": "Bisawa",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Bisawa",
+              "address": "bisawa"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [],
+    "endings": [],
+    "shared": [],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Floating island northeast of Bisawa",
+          "links": [
+            {
+              "text": "Bisawa",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Bisawa",
+                "address": "bisawa"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Open the vent at the northeast edge of Bisawa, next to the small house by the cliff. Blast it open with mana (Intellect 10), smash it (Strength 10) or throw a Throwing Potion of Poison into it.",
+            "links": [
+              {
+                "text": "Throwing Potion of Poison",
+                "item": {
+                  "name": "Throwing Potion of Poison",
+                  "address": "throwing-potion-of-poison"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "A bubble then carries you up. Jump south as soon as it stops.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "You can pick the Blossom of Serenity here for the quest \"Between a rock and a hard place\".",
+            "links": [
+              {
+                "text": "Blossom of Serenity",
+                "item": {
+                  "name": "Blossom of Serenity",
+                  "address": "blossom-of-serenity"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Between a rock and a hard place",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Between a rock and a hard place",
+                  "address": "between-a-rock-and-a-hard-place"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": "none",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -158,
+            "y": 35,
+            "z": -1049
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Floating island southwest of the Nasuke Homestead",
+          "links": [
+            {
+              "text": "Nasuke Homestead",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Nasuke Homestead",
+                "address": "nasuke-homestead"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Open the vent next to the pond west of the Nasuke Homestead. Blast it open with mana (Intellect 10), smash it (Strength 10) or throw a Throwing Potion of Poison into it. Then let a bubble carry you up.",
+            "links": [
+              {
+                "text": "Throwing Potion of Poison",
+                "item": {
+                  "name": "Throwing Potion of Poison",
+                  "address": "throwing-potion-of-poison"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": "none",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -125,
+            "y": 58,
+            "z": -957
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Floating island northwest of the Nasuke Homestead",
+          "links": [
+            {
+              "text": "Nasuke Homestead",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Nasuke Homestead",
+                "address": "nasuke-homestead"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "From 20:00 to 4:00, a bridge leads here from the east side of the floating island southwest of the Nasuke Homestead.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "The quest \"Disenchanted\" sends you to the illegal magic shop here.",
+            "links": [
+              {
+                "text": "Disenchanted",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Disenchanted",
+                  "address": "disenchanted"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": "none",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -76,
+            "y": 169,
+            "z": -939
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": []
+  }
+}

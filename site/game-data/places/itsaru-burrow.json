@@ -77,6 +77,59 @@
       "mark": null,
       "text": "Between the eggs in their nests you find Diyuul, lockpicks and rings that the birds have collected.",
       "links": []
+    },
+    {
+      "mark": null,
+      "text": "The Loose Ground in one of the passages gives way under you.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "To cross it, carry less than 101 weight, cast Fling or Levitation, drink a Potion of Levitation or have the Brute trait.",
+      "links": [
+        {
+          "text": "Fling",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": {
+            "name": "Fling",
+            "address": "fling"
+          },
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Levitation",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": {
+            "name": "Levitation",
+            "address": "levitation"
+          },
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Potion of Levitation",
+          "item": {
+            "name": "Potion of Levitation",
+            "address": "potion-of-levitation"
+          },
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
     }
   ],
   "region": {
@@ -458,5 +511,6 @@
       ]
     }
   ],
+  "sparks": [],
   "nothing": null
 }
