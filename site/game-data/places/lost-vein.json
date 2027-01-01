@@ -57,6 +57,21 @@
       "mark": null,
       "text": "None of the cult is here now, and the dome heals nobody else, so you can leave it and the skulls alone.",
       "links": []
+    },
+    {
+      "mark": null,
+      "text": "You can merge with the Bloodbound Heart in the ruins if you have Alteration Magic 55.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "It gives you 5 Alteration Magic and 20 health for good, but you lose 2 Charisma. This also works if you have already merged with another heart.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "With Strength 11 you can destroy it.",
+      "links": []
     }
   ],
   "region": {
@@ -838,5 +853,6 @@
     }
   ],
   "vines": [],
+  "sparks": [],
   "nothing": null
 }

@@ -51,6 +51,11 @@
     },
     {
       "mark": null,
+      "text": "Once you have crawled through one hole, you can get through the others without them.",
+      "links": []
+    },
+    {
+      "mark": null,
       "text": "The skeleton of a mage is on a ledge in one of these halls, beside a robe and a cup of tea.",
       "links": []
     }
@@ -776,5 +781,19 @@
     }
   ],
   "vines": [],
+  "sparks": [
+    {
+      "name": "Healing sparks",
+      "text": "Step into them to restore about 140 health.",
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2918.7,
+          "y": 31.2,
+          "z": 3197.2
+        }
+      ]
+    }
+  ],
   "nothing": null
 }
