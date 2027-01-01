@@ -16,6 +16,7 @@ import {
   type ItemRoles,
   leftOut,
 } from "./grouping.ts";
+import { ownersOfDoors } from "./homes.ts";
 import { findSources, type SourceContext } from "./sources.ts";
 import { type SpellPage, spellPages } from "./spell-pages.ts";
 import { merchantsOf } from "./merchants.ts";
@@ -83,7 +84,15 @@ export function publishItems(
   const fileFacts = readerWith((id) => fileLinks.get(id) ?? link(id));
   const world = new World(loaded, evidence, link, wording);
   const cast = new Cast(loaded, world);
-  const context = { loaded, world, cast, stories: liveStories(loaded, world, cast), facts, link };
+  const context = {
+    loaded,
+    world,
+    cast,
+    stories: liveStories(loaded, world, cast),
+    owners: ownersOfDoors(loaded),
+    facts,
+    link,
+  };
   const given = findSources({ ...context, versionOf: (itemId) => itemId });
   const roles: ItemRoles = { given: new Set(given.keys()), ...mentions(loaded, context.stories) };
 

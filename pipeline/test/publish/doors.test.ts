@@ -1,5 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import type { AreaShape, Door, Snapshot } from "../../../contract/generated/snapshot.ts";
+import type {
+  AreaShape,
+  Door,
+  Person,
+  Routine,
+  Snapshot,
+} from "../../../contract/generated/snapshot.ts";
 import { faction, floors, item, itemRef, quest, questObject } from "../snapshot/support.ts";
 import {
   action,
@@ -93,6 +99,33 @@ describe("a thing behind a door", () => {
     expect(waysTo("crown", corridor(own))).toMatchObject([[byCrime]]);
     const owned = corridor(own, { placedItems: [placed("key", { position: at(52), owners: [ANN] })] }); // prettier-ignore
     expect(waysTo("brass-key", owned)).toMatchObject([[], [byCrime, theft]]);
+  });
+
+  test("names whose home the door leads to, unless the door has a name of its own or many sleep there", () => {
+    const home: AreaShape = { ...panel, kind: "sphere", position: at(52), radius: 5, width: null, height: null, depth: null }; // prettier-ignore
+    const bed: Routine = {
+      assetName: "sleep",
+      gameClass: "ObjectInteractionPackage",
+      name: null,
+      onAtStart: true,
+      during: { from: 0, to: 6 },
+      exactHours: true,
+      activity: null,
+      uses: ["aio_bed"],
+      needsObject: false,
+      place: { anchor: "home", shape: home, radius: null },
+      waypoints: null,
+    };
+    const sleepers = (...names: string[]) => names.map((name) => ({ ...person(name, name), routines: [bed] })); // prettier-ignore
+    const where = (people: Person[], name: string | null = null) =>
+      waysTo("crown", { ...corridor({ ...locked, name }, { doors: [door("other", { position: at(-5) })] }), people }) // prettier-ignore
+        .flat()
+        .map((condition) => "where" in condition && condition.where);
+    expect(where(sleepers("Bo"))).toEqual(["Behind the locked door (Hard) of Bo's home"]);
+    expect(where(sleepers("Cy", "Bo"))).toEqual(["Behind the locked door (Hard) of Bo and Cy's home"]); // prettier-ignore
+    expect(where(sleepers("Ann", "Bo", "Cy"))).toEqual(["Behind a locked door (Hard)"]);
+    expect(where(sleepers("Bo"), "Westford Store")).toEqual(["Behind a locked door (Hard)"]);
+    expect(where([person("bo", "Bo")])).toEqual(["Behind a locked door (Hard)"]);
   });
 
   test("of the people whose door it is lies in their home, even when an arm reaches it from outside", () => {

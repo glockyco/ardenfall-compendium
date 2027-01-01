@@ -539,11 +539,15 @@ interface LockContext {
 }
 
 /** What the closed doors ask for that someone has to pass to get to a thing. */
-export function behindDoors(context: LockContext, doors: readonly Door[]): Condition[] {
+export function behindDoors(
+  context: LockContext & { readonly owners: ReadonlyMap<string, readonly string[]> },
+  doors: readonly Door[],
+): Condition[] {
   const closed = doors.flatMap((door): ClosedDoor[] => {
     const ways = waysToOpen(context, door.lock);
     // The crime belongs to the door. Whether taking the thing is one too depends on who owns the thing.
-    return ways === null ? [] : [{ ways, hours: door.lockedDuring, isCrime: isCrimeToOpen(door) }];
+    const owners = context.owners.get(door.id) ?? [];
+    return ways === null ? [] : [{ ways, hours: door.lockedDuring, isCrime: isCrimeToOpen(door), owners }]; // prettier-ignore
   });
   const locked = closed.filter(({ hours }) => hours === null);
   const daily = closed.flatMap(({ ways, hours: during }) =>
@@ -568,6 +572,8 @@ interface ClosedDoor {
   readonly ways: WaysToOpen;
   readonly hours: TimeRange | null;
   readonly isCrime: boolean;
+  /** Those who live behind it. */
+  readonly owners: readonly string[];
 }
 const keyNames = ({ keys }: WaysToOpen) => keys.map(({ name }) => theOwn(name));
 
@@ -587,8 +593,10 @@ function besides(ways: WaysToOpen): string[] {
 }
 const CRIME = "Opening it is a crime.";
 
-function behindOne({ ways, isCrime }: ClosedDoor): LockCondition {
-  const where = `Behind a locked door${levelIn(ways)}`;
+function behindOne({ ways, isCrime, owners }: ClosedDoor): LockCondition {
+  const [the, home] =
+    owners.length === 0 ? ["a", ""] : ["the", ` of ${listed(owners, "and")}'s home`];
+  const where = `Behind ${the} locked door${levelIn(ways)}${home}`;
   const opens = [neededFor(ways), ...(isCrime ? [CRIME] : [])].join(" ");
   const text = [`${where}.`, ...(isCrime ? [CRIME] : []), ...besides(ways)].join(" ");
   return { ...lockOf(where, opens, ways), text, of: "door", isCrime };

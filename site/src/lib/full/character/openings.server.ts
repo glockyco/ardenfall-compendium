@@ -12,7 +12,6 @@ import type {
 import type { LockLevel } from "../../../../../pipeline/src/rules/scaling.ts";
 import { character } from "#lib/build.ts";
 import { lookOf } from "../cast.server.ts";
-import { apart } from "../homes.server.ts";
 import { creation, placeDocuments, obtainable } from "../documents.server.ts";
 import type { Piece } from "../links.ts";
 import type { Look } from "../photos.ts";
@@ -271,11 +270,7 @@ function locksIn(place: PlaceDocument): LockRow[] {
       },
     ];
   });
-  return [
-    ...passages,
-    ...rowsOf(place.containers, true),
-    ...rowsOf(place.doors.flatMap(apart), false),
-  ];
+  return [...passages, ...rowsOf(place.containers, true), ...rowsOf(place.doors, false)];
 }
 
 /** Everything that a lockpick opens. What holds something for sure comes first, and what is a crime last. */

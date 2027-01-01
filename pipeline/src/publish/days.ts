@@ -7,7 +7,7 @@ import type {
   UsableObject,
 } from "../../../contract/generated/snapshot.ts";
 import type { Act, Day, DayPart, Household, Reach } from "./document.ts";
-import { homeOf } from "./homes.ts";
+import { homeOf, isIn } from "./homes.ts";
 import { listed, uncapitalized } from "./text.ts";
 import type { World } from "./world.ts";
 
@@ -260,16 +260,6 @@ function groundOf({ position, radius, width, depth }: AreaShape): Reach | null {
   };
 }
 const metres = (value: number) => Math.round(value * 10) / 10;
-
-/** Whether a point lies in an area, seen from above. */
-function isIn({ position, radius, width, depth }: AreaShape, at: Position): boolean {
-  if (at.map.id !== position.map.id) return false;
-  const [x, z] = [at.x - position.x, at.z - position.z];
-  if (radius !== null) return Math.hypot(x, z) <= radius;
-  return [width, depth].every(
-    (edge) => edge !== null && Math.abs(x * edge.x + z * edge.z) <= (edge.x ** 2 + edge.z ** 2) / 2,
-  );
-}
 
 /** The home of someone: who else sleeps there, and the hours in which none of them has a routine in it. */
 export function householdOf(
