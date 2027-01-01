@@ -18,13 +18,19 @@ function islandsCard(): Card[] {
 
 /** Every place, by the region that it lies in, from the start of the game outward. */
 export function placeShelves(): Shelf[] {
-  const regions = regionsInOrder().map((region) => ({
-    id: region.address,
-    title: region.name,
-    href: placeUrl(region.address),
-    line: enemiesLine(region) ?? "",
-    cards: sorted(placesIn(region.address)).map(cardOf),
-  }));
+  const regions = regionsInOrder().map((region) => {
+    const line = enemiesLine(region) ?? "";
+    const cards = sorted(placesIn(region.address)).map(cardOf);
+    // A single card can say all that its region does.
+    const isSaid = cards.length === 1 && cards[0]!.line === line;
+    return {
+      id: region.address,
+      title: region.name,
+      href: placeUrl(region.address),
+      line: isSaid ? "" : line,
+      cards,
+    };
+  });
   const shown = new Set(regions.flatMap(({ id, cards }) => [placeUrl(id), ...cards.map(({ href }) => href)])); // prettier-ignore
   const elsewhere = sorted([...placeDocuments.values()].filter(({ address }) => !shown.has(placeUrl(address)))); // prettier-ignore
   // The islands float above several regions.
