@@ -1,0 +1,609 @@
+{
+  "kind": "person",
+  "address": "khosh-qul-zesh",
+  "name": "Khosh qul Zesh",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 96.5,
+          "y": 43,
+          "z": -1102.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 99.1,
+          "y": 40.7,
+          "z": -1102.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once Metalsmith Sagyo has talked to you after the explosion in the quest \"Dying Light\".",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "until",
+            "clause": "Metalsmith Sagyo has talked to you after the explosion in the quest \"Dying Light\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 34.7,
+          "y": 38.9,
+          "z": -1032.2
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Dying Light"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once Khosh has left the Beacon after your warning in the quest \"Dying Light\".",
+          "short": "Quest: Dying Light",
+          "moment": {
+            "relation": "until",
+            "clause": "Khosh has left the Beacon after your warning in the quest \"Dying Light\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Khosh qul Zesh",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "quests": [
+      "Beneath the Beacon's Glow"
+    ],
+    "tells": [],
+    "first": "Khosh qul Zesh starts the quest \"Beneath the Beacon's Glow\" in Akaga",
+    "others": []
+  },
+  "race": "Sand Elf",
+  "gender": "Male",
+  "age": "Old",
+  "groups": [
+    "Akaga"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [
+    {
+      "quest": "Beneath the Beacon's Glow",
+      "conditions": []
+    }
+  ],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Nayyar Robes",
+        "address": "nayyar-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Khosh qul Zesh",
+          "kind": "kill",
+          "text": "Khosh qul Zesh wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Nayyar Boots",
+        "address": "nayyar-boots"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Khosh qul Zesh",
+          "kind": "kill",
+          "text": "Khosh qul Zesh wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Weathered note",
+        "address": "weathered-note"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Khosh qul Zesh",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Lighthouse Cellar Key",
+        "address": "lighthouse-cellar-key"
+      },
+      "version": null,
+      "type": "Key",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Khosh qul Zesh",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [
+    {
+      "quest": "Beneath the Beacon's Glow",
+      "stages": [
+        "before",
+        "during"
+      ]
+    }
+  ],
+  "voice": "My name is Khosh qul Zesh. I keep the Beacon and the grounds.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "The lighthouse keeper looks at you with little interest.",
+                  "isAct": true
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Did ye' need something, boy/lass?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [
+        {
+          "when": "If your reputation with Akaga is Despised",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Stay away from me. And stay away from the Beacon.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "What do you need?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Tell me about yourself.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "My name is Khosh qul Zesh. I keep the Beacon and the grounds.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What's that strange looking plant next to the Beacon?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Aye, keen-eyed, ye are. That there is a plant native to Saeaqan: the Aq'Shara, also called the Water Thorn.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Once cultivated proper, it draws ground-water through its roots, purifies it, and stores it within its trunk - an organic basin, in plain speech.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Most folk need only bore a tap into the base, as ye see here, and the plant will yield clean water by the cup, the flask, or the barrel, if treated kindly.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 103.6,
+          "y": 44.3,
+          "z": -1085.9
+        },
+        "ground": {
+          "x": 103.6,
+          "z": -1085.9,
+          "radius": null,
+          "corners": [
+            {
+              "x": 107.8,
+              "z": -1091.1
+            },
+            {
+              "x": 110,
+              "z": -1083.9
+            },
+            {
+              "x": 99.3,
+              "z": -1080.7
+            },
+            {
+              "x": 97.2,
+              "z": -1088
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "work",
+        "doing": "Works",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 96.5,
+          "y": 43,
+          "z": -1102.3
+        },
+        "ground": {
+          "x": 96.5,
+          "z": -1102.3,
+          "radius": 9,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": 103.6,
+      "z": -1085.9,
+      "radius": null,
+      "corners": [
+        {
+          "x": 107.8,
+          "z": -1091.1
+        },
+        {
+          "x": 110,
+          "z": -1083.9
+        },
+        {
+          "x": 99.3,
+          "z": -1080.7
+        },
+        {
+          "x": 97.2,
+          "z": -1088
+        }
+      ]
+    },
+    "others": [],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

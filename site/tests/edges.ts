@@ -23,9 +23,9 @@ export const strayOf = (page: Page) =>
     const isOn = (at: number, all: readonly number[]) =>
       all.some((line) => Math.abs(line - at) <= 1);
     const seen = (element: Element) => element.checkVisibility();
-    // What lies in a row, a card, a table or a map has its place from them. A row of buttons scrolls sideways.
+    // What lies in a row, a card, a table, a map or a pair has its place from them. A row of buttons scrolls sideways.
     const isInner = (element: Element) =>
-      element.parentElement!.closest("li, table, figure, dl, nav");
+      element.parentElement!.closest("li, table, figure, dl, nav, [role=group]");
     const parts = [...frame.querySelectorAll("h2, h3, table, ul, ol, dl, details, .map")];
     const stray = parts
       .filter((part) => seen(part) && !isInner(part))

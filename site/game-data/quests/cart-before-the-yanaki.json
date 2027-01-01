@@ -1,0 +1,819 @@
+{
+  "kind": "quest",
+  "address": "cart-before-the-yanaki",
+  "name": "Cart before the Yanaki",
+  "opening": "Tsubaki Clerk Aratsa starts this quest in the Tsubaki Hold of Administrative Enforcement.",
+  "about": "I have been given a task as a Tsubaki Functionary. A caravan owner in the Jagged Peaks has not filled out a document involving the measurement of his wagon's wheels. I must speak to him. His wagon is located north of the Tsubaki Hold, under the fallen bridge.",
+  "starts": [
+    {
+      "name": "Tsubaki Clerk Aratsa",
+      "page": {
+        "kind": "person",
+        "name": "Tsubaki Clerk Aratsa",
+        "address": "tsubaki-clerk-aratsa"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -123.6,
+          "y": 47.1,
+          "z": -707
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [
+    {
+      "text": "If Tsubaki Clerk Aratsa or Takiji dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Tsubaki Clerk Aratsa",
+          "address": "tsubaki-clerk-aratsa"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [
+    {
+      "quest": {
+        "name": "A Bone to Pick",
+        "address": "a-bone-to-pick"
+      },
+      "when": "After this quest"
+    }
+  ],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Speak to the wagon owner",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Takiji",
+          "page": {
+            "kind": "person",
+            "name": "Takiji",
+            "address": "takiji"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Caravan Merchant",
+        "address": "caravan-merchant"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 87.2,
+          "y": 38.3,
+          "z": -580.2
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Measure the wheel",
+      "optional": false,
+      "journal": [
+        "I am now tasked to measure the merchant's wheels."
+      ],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Caravan Merchant",
+        "address": "caravan-merchant"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 88.9,
+          "y": 38.4,
+          "z": -575.8
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Give the wagon owner your ruling",
+      "optional": false,
+      "journal": [
+        "The wheels have been measured. I should deliver the verdict to the merchant."
+      ],
+      "people": [
+        {
+          "name": "Takiji",
+          "page": {
+            "kind": "person",
+            "name": "Takiji",
+            "address": "takiji"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Caravan Merchant",
+        "address": "caravan-merchant"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 87.2,
+          "y": 38.3,
+          "z": -580.2
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "Calm down, I didn't write the regulation - I'm only the messenger. If I don't slap the fine on you, someone else will. You know how House Tsubaki is with enforcing rules.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Takiji",
+                    "address": "takiji"
+                  }
+                ]
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "I take this as a threat. Under Tsubaki law, trying to intimidate a representative on official business by threat of violence is penalized by a doubling of whatever fine has been incurred.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Takiji",
+                    "address": "takiji"
+                  }
+                ]
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "Look, I'm only doing this to pay my own bills. I have no more love for this bureaucracy than you do. What would you say if I just waived the fee?",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Takiji",
+                    "address": "takiji"
+                  }
+                ]
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "Narrow wheels cause more wear on the road, which means it has to be repaired more frequently, which costs House Tsubaki a not insignificant amount of money. They can either charge a fine for violating the wheel-width regulations, or raise taxes. Would you think it fair if a handful of people put additional costs on everyone?",
+                "then": [],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [],
+                    "text": "Needs the Capitalist trait.",
+                    "short": "Capitalist trait",
+                    "kind": "needs",
+                    "ask": {
+                      "form": "has",
+                      "words": "the Capitalist trait",
+                      "isEither": false
+                    },
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Takiji",
+                    "address": "takiji"
+                  }
+                ]
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "Tsubaki law is covered by imperial Sazziad authority - which incidentally also allows me to add additional fines for non-compliance, of any sum I find appropriate. So, will you comply or not?",
+                "then": [],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [],
+                    "text": "Needs a Nayyar Elf (Sand Elf) character.",
+                    "short": "A Nayyar Elf (Sand Elf) character",
+                    "kind": "needs",
+                    "ask": {
+                      "form": "plays",
+                      "words": "a Nayyar Elf (Sand Elf) character",
+                      "isEither": false
+                    },
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Takiji",
+                    "address": "takiji"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "300 Diyuul",
+                "item": null,
+                "standing": null
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "Alright, how about this: you give me half the fee and I'll change a few numbers so the authorities think your wheels are within regulation. Deal?",
+                "then": [],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [],
+                    "text": "Needs the Vagabond trait.",
+                    "short": "Vagabond trait",
+                    "kind": "needs",
+                    "ask": {
+                      "form": "has",
+                      "words": "the Vagabond trait",
+                      "isEither": false
+                    },
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Takiji",
+                    "address": "takiji"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "500 Diyuul",
+                "item": null,
+                "standing": null
+              }
+            ]
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Return to the clerk",
+      "optional": false,
+      "journal": [
+        "I can now return to the Tsubaki Clerk with my findings."
+      ],
+      "people": [
+        {
+          "name": "Tsubaki Clerk Aratsa",
+          "page": {
+            "kind": "person",
+            "name": "Tsubaki Clerk Aratsa",
+            "address": "tsubaki-clerk-aratsa"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -123.6,
+          "y": 47.1,
+          "z": -707
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "300 or 500 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "100 XP",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "+30 reputation with Tsubaki Otsoboro",
+      "item": null,
+      "standing": {
+        "faction": "Tsubaki Otsoboro",
+        "by": 30
+      }
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [
+    "I recieved my payment from the Tsubaki Clerk."
+  ],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Find a merchant for the clerk Aratsa and measure the wheels of his wagon.",
+        "links": [
+          {
+            "text": "Aratsa",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Tsubaki Clerk Aratsa",
+              "address": "tsubaki-clerk-aratsa"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Tsubaki Clerk Aratsa in the Tsubaki Hold of Administrative Enforcement, 6:00 to midnight",
+          "links": [
+            {
+              "text": "Tsubaki Clerk Aratsa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tsubaki Clerk Aratsa",
+                "address": "tsubaki-clerk-aratsa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Tsubaki Hold of Administrative Enforcement",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Tsubaki Hold of Administrative Enforcement",
+                "address": "tsubaki-hold-of-administrative-enforcement"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Good to have",
+        "value": {
+          "mark": null,
+          "text": "The Vagabond trait, for a bribe",
+          "links": []
+        }
+      }
+    ],
+    "endings": [],
+    "shared": [
+      {
+        "mark": null,
+        "text": "You get 300 Diyuul, 100 XP and +30 reputation with Tsubaki Otsoboro, whatever you decide.",
+        "links": [
+          {
+            "text": "Tsubaki Otsoboro",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": {
+              "name": "Tsubaki Otsoboro",
+              "address": "tsubaki-otsoboro"
+            },
+            "version": null
+          }
+        ]
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Take the job from Aratsa",
+          "links": [
+            {
+              "text": "Aratsa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tsubaki Clerk Aratsa",
+                "address": "tsubaki-clerk-aratsa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "document-32a",
+          "measuring-device"
+        ],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He is in the Tsubaki Hold of Administrative Enforcement from 6:00 to midnight.",
+            "links": [
+              {
+                "text": "Tsubaki Hold of Administrative Enforcement",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Tsubaki Hold of Administrative Enforcement",
+                  "address": "tsubaki-hold-of-administrative-enforcement"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Measure the wheel of Takiji's wagon",
+          "links": [
+            {
+              "text": "Takiji",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Takiji",
+                "address": "takiji"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The wagon is on the road next to a fallen bridge northeast of the Hold, although the journal says north.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Talk to Takiji first, then use the wheel to measure it.",
+            "links": []
+          }
+        ],
+        "picture": "none",
+        "at": "people/takiji",
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Fine Takiji or let him go",
+          "links": [
+            {
+              "text": "Takiji",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Takiji",
+                "address": "takiji"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Aratsa pays you the same either way.",
+            "links": [
+              {
+                "text": "Aratsa",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Tsubaki Clerk Aratsa",
+                  "address": "tsubaki-clerk-aratsa"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "With the Vagabond trait, you can also take a bribe of another 200 Diyuul.",
+            "links": []
+          }
+        ],
+        "picture": "people/takiji",
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Go back to Aratsa",
+          "links": [
+            {
+              "text": "Aratsa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tsubaki Clerk Aratsa",
+                "address": "tsubaki-clerk-aratsa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Tell him what you decided.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "He then has another job for you, \"A Bone to Pick\".",
+            "links": [
+              {
+                "text": "A Bone to Pick",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "A Bone to Pick",
+                  "address": "a-bone-to-pick"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Aratsa or Takiji is dead",
+          "links": [
+            {
+              "text": "Aratsa",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tsubaki Clerk Aratsa",
+                "address": "tsubaki-clerk-aratsa"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Takiji",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Takiji",
+                "address": "takiji"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start or complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

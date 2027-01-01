@@ -1,0 +1,257 @@
+{
+  "kind": "spell",
+  "address": "magic-protection",
+  "name": "Magic Protection",
+  "addition": null,
+  "icon": {
+    "sha256": "55d648f3999884b4dcad66abd135aa28f4c61266877c97c0acb63a70d5c4da1f",
+    "tint": "#ea72ffff"
+  },
+  "skill": "Alteration Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Standard Magic Protection",
+        "address": "slate-of-magic-protection"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Creates a Magic Shield.",
+          "grows": null
+        },
+        {
+          "text": "+13 Magic Damage Protection over 14 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  9
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": {
+        "kind": "person",
+        "from": "Cult Leader Hebichi",
+        "page": {
+          "kind": "person",
+          "name": "Cult Leader Hebichi",
+          "address": "cult-leader-hebichi"
+        },
+        "place": {
+          "name": "Sharabyu Ruins",
+          "address": "sharabyu-ruins",
+          "region": "Shisivi Wood",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 161.5,
+            "y": 69.1,
+            "z": -216
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": true,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "Cult Leader Hebichi",
+            "kind": "take",
+            "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+            "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+            "short": "Pickpocket or kill them"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can pickpocket it from Cult Leader Hebichi in the Sharabyu Ruins.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Cult Leader Hebichi",
+          "address": "cult-leader-hebichi"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Sharabyu Ruins",
+          "address": "sharabyu-ruins"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Scroll of Greater Magic Protection",
+        "address": "scroll-of-magic-protection"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Creates a Magic Shield.",
+          "grows": null
+        },
+        {
+          "text": "+19 Magic Damage Protection over 21 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  13
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  15
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": null,
+      "source": {
+        "kind": "lying",
+        "from": null,
+        "page": null,
+        "place": {
+          "name": "Ishgana",
+          "address": "ishgana",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -246.9,
+            "y": 48,
+            "z": -479.7
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "kind": "theft",
+            "text": "Theft.",
+            "short": "Theft",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can find it in Ishgana, but taking it is stealing.",
+        "version": null,
+        "kind": "lying",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 2
+}

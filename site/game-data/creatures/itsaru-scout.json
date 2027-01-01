@@ -1,0 +1,4484 @@
+{
+  "kind": "creature",
+  "address": "itsaru-scout",
+  "name": "Itsaru Scout",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "East of Lucentmere",
+        "address": "lucentmere"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -261.9,
+          "y": 42.1,
+          "z": -837.8
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3, Poisonous, 96 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Itsaru Burrow",
+        "address": "itsaru-burrow"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2741.7,
+          "y": 70.8,
+          "z": 3963.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3, without an effect, 60 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -81.7,
+          "y": 47.3,
+          "z": -859.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3, without an effect, 96 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "East of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -125.4,
+          "y": 47.6,
+          "z": -416.2
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, without an effect, 102 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "East of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -125.4,
+          "y": 47.6,
+          "z": -416.2
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, Poisonous, 96 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "East of the Wind Beast Remains",
+        "address": "wind-beast-remains"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -63.8,
+          "y": 35.5,
+          "z": -686.9
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, without an effect, 96 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "East of the Wind Beast Remains",
+        "address": "wind-beast-remains"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -63.8,
+          "y": 35.5,
+          "z": -686.9
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, Poisonous, 96 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 94.8,
+          "y": 44.9,
+          "z": -481.7
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, without an effect, 96 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 94.8,
+          "y": 44.9,
+          "z": -481.7
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, Poisonous, 96 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -219.6,
+          "y": 36.6,
+          "z": -677
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, without an effect, 96 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -219.6,
+          "y": 36.6,
+          "z": -677
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, Poisonous, 96 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of Lucentmere",
+        "address": "lucentmere"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -302.5,
+          "y": 32.7,
+          "z": -807.9
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, without an effect"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of Lucentmere",
+        "address": "lucentmere"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -302.5,
+          "y": 32.7,
+          "z": -807.9
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, Poisonous"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -378.9,
+          "y": 51.5,
+          "z": -339.1
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, Poisonous, 102 health",
+        "Level 7, Swift, 102 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Yanaki Graveyard",
+        "address": "yanaki-graveyard"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -520.5,
+          "y": 48.2,
+          "z": -337.5
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, without an effect, 102 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Yanaki Graveyard",
+        "address": "yanaki-graveyard"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -520.5,
+          "y": 48.2,
+          "z": -337.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, Poisonous, 96 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -474.5,
+          "y": 44.6,
+          "z": -369
+        },
+        {
+          "map": "world",
+          "x": -471.8,
+          "y": 44.5,
+          "z": -377.6
+        }
+      ],
+      "count": 4,
+      "most": 6,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, without an effect, 102 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -474.5,
+          "y": 44.6,
+          "z": -369
+        },
+        {
+          "map": "world",
+          "x": -471.8,
+          "y": 44.5,
+          "z": -377.6
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, Poisonous, 96 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Utsu-Ara Watchtower",
+        "address": "utsu-ara-watchtower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -354.3,
+          "y": 44.3,
+          "z": -103.5
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, Poisonous, 102 health",
+        "Level 8, Swift, 102 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Kawasi Plantation",
+        "address": "kawasi-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -436.9,
+          "y": 42.7,
+          "z": -165.5
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, without an effect, 102 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Kawasi Plantation",
+        "address": "kawasi-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -436.9,
+          "y": 42.7,
+          "z": -165.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, Poisonous, 96 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of the Merchant Camp",
+        "address": "merchant-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -290.4,
+          "y": 43.4,
+          "z": -31.7
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, Poisonous, 102 health",
+        "Level 8, Swift, 102 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 40.7,
+          "y": 48.3,
+          "z": -166.1
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9, without an effect"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 40.7,
+          "y": 48.3,
+          "z": -166.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9, Poisonous"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 3, without an effect, 60 health",
+      "name": "Itsaru Scout",
+      "level": 3,
+      "health": 60,
+      "physicalArmor": 4,
+      "magicArmor": 6,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 26,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 26,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 13,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 3, Poisonous, 96 health",
+      "name": "Diseased Itsaru Scout",
+      "level": 3,
+      "health": 96,
+      "physicalArmor": 8,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": [
+        "Poisonous"
+      ]
+    },
+    {
+      "label": "Level 3, without an effect, 96 health",
+      "name": "Itsaru Scout",
+      "level": 3,
+      "health": 96,
+      "physicalArmor": 8,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 5, without an effect, 96 health",
+      "name": "Itsaru Scout",
+      "level": 5,
+      "health": 96,
+      "physicalArmor": 8,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 5, Poisonous, 96 health",
+      "name": "Diseased Itsaru Scout",
+      "level": 5,
+      "health": 96,
+      "physicalArmor": 8,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": [
+        "Poisonous"
+      ]
+    },
+    {
+      "label": "Level 5, without an effect, 102 health",
+      "name": "Itsaru Scout",
+      "level": 5,
+      "health": 102,
+      "physicalArmor": 14,
+      "magicArmor": 14,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 6, without an effect",
+      "name": "Itsaru Scout",
+      "level": 6,
+      "health": 96,
+      "physicalArmor": 8,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 6, Poisonous",
+      "name": "Diseased Itsaru Scout",
+      "level": 6,
+      "health": 96,
+      "physicalArmor": 8,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": [
+        "Poisonous"
+      ]
+    },
+    {
+      "label": "Level 7, Poisonous, 96 health",
+      "name": "Diseased Itsaru Scout",
+      "level": 7,
+      "health": 96,
+      "physicalArmor": 8,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": [
+        "Poisonous"
+      ]
+    },
+    {
+      "label": "Level 7, without an effect, 102 health",
+      "name": "Itsaru Scout",
+      "level": 7,
+      "health": 102,
+      "physicalArmor": 14,
+      "magicArmor": 14,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 7, Poisonous, 102 health",
+      "name": "Diseased Itsaru Scout",
+      "level": 7,
+      "health": 102,
+      "physicalArmor": 14,
+      "magicArmor": 14,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": [
+        "Poisonous"
+      ]
+    },
+    {
+      "label": "Level 7, Swift, 102 health",
+      "name": "Swift Itsaru Scout",
+      "level": 7,
+      "health": 102,
+      "physicalArmor": 14,
+      "magicArmor": 14,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": [
+        "Swift"
+      ]
+    },
+    {
+      "label": "Level 8, Poisonous, 96 health",
+      "name": "Diseased Itsaru Scout",
+      "level": 8,
+      "health": 96,
+      "physicalArmor": 8,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": [
+        "Poisonous"
+      ]
+    },
+    {
+      "label": "Level 8, without an effect, 102 health",
+      "name": "Itsaru Scout",
+      "level": 8,
+      "health": 102,
+      "physicalArmor": 14,
+      "magicArmor": 14,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 8, Poisonous, 102 health",
+      "name": "Diseased Itsaru Scout",
+      "level": 8,
+      "health": 102,
+      "physicalArmor": 14,
+      "magicArmor": 14,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": [
+        "Poisonous"
+      ]
+    },
+    {
+      "label": "Level 8, Swift, 102 health",
+      "name": "Swift Itsaru Scout",
+      "level": 8,
+      "health": 102,
+      "physicalArmor": 14,
+      "magicArmor": 14,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": [
+        "Swift"
+      ]
+    },
+    {
+      "label": "Level 9, Poisonous",
+      "name": "Diseased Itsaru Scout",
+      "level": 9,
+      "health": 96,
+      "physicalArmor": 8,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 34,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": [
+        "Poisonous"
+      ]
+    },
+    {
+      "label": "Level 9, without an effect",
+      "name": "Itsaru Scout",
+      "level": 9,
+      "health": 102,
+      "physicalArmor": 14,
+      "magicArmor": 14,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Charge",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Waking",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": "The Itsaru Scout lives east and northeast of Lucentmere, in the Itsaru Burrow and in 12 other places.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 4 to 14 damage or a spell of 6 to 14 damage, depending on its level. It blocks a smaller share of stronger hits.",
+  "armorAt": [
+    {
+      "forms": [
+        "Level 3, Poisonous, 96 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 8 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 3, without an effect, 60 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 4 damage or a spell of 6 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 3, without an effect, 96 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 8 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5, without an effect, 102 health"
+      ],
+      "armor": "Its armor blocks half of a hit of 14 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5, Poisonous, 96 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 8 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5, without an effect, 96 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 8 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 6, without an effect"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 8 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 6, Poisonous"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 8 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 7, Poisonous, 102 health",
+        "Level 7, Swift, 102 health"
+      ],
+      "armor": "Its armor blocks half of a hit of 14 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 7, without an effect, 102 health"
+      ],
+      "armor": "Its armor blocks half of a hit of 14 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 7, Poisonous, 96 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 8 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 8, Poisonous, 102 health",
+        "Level 8, Swift, 102 health"
+      ],
+      "armor": "Its armor blocks half of a hit of 14 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 8, without an effect, 102 health"
+      ],
+      "armor": "Its armor blocks half of a hit of 14 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 8, Poisonous, 96 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 8 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 9, without an effect"
+      ],
+      "armor": "Its armor blocks half of a hit of 14 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 9, Poisonous"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 8 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    }
+  ],
+  "drops": [
+    {
+      "item": {
+        "name": "Common Raw Meat",
+        "address": "raw-meat"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 29
+    },
+    {
+      "item": {
+        "name": "Itsaru Feathers",
+        "address": "itsaru-feathers"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.75,
+          "to": 1
+        },
+        "any": 1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 28
+    },
+    {
+      "item": {
+        "name": "Itsaru Foot",
+        "address": "itsaru-foot"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3333,
+          "to": 1
+        },
+        "any": 1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 29
+    },
+    {
+      "item": {
+        "name": "Itsaru Frill",
+        "address": "itsaru-frill"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 1
+        },
+        "any": 1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 28
+    },
+    {
+      "item": {
+        "name": "Wild Itsaru Egg",
+        "address": "wild-itsaru-egg"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1,
+          "to": 0.1
+        },
+        "any": 0.1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 27
+    }
+  ],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Yanaki Graveyard",
+        "address": "yanaki-graveyard"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Feathers",
+            "address": "itsaru-feathers"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.75,
+              "to": 0.75
+            },
+            "any": 0.75
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Foot",
+            "address": "itsaru-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Frill",
+            "address": "itsaru-frill"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.25,
+              "to": 0.25
+            },
+            "any": 0.25
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Wild Itsaru Egg",
+            "address": "wild-itsaru-egg"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1,
+              "to": 0.1
+            },
+            "any": 0.1
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of Ishgana",
+        "address": "ishgana"
+      },
+      "count": 4,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 4
+        },
+        {
+          "item": {
+            "name": "Itsaru Feathers",
+            "address": "itsaru-feathers"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.75,
+              "to": 0.75
+            },
+            "any": 0.75
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 4
+        },
+        {
+          "item": {
+            "name": "Itsaru Foot",
+            "address": "itsaru-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 4
+        },
+        {
+          "item": {
+            "name": "Itsaru Frill",
+            "address": "itsaru-frill"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.25,
+              "to": 0.25
+            },
+            "any": 0.25
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 4
+        },
+        {
+          "item": {
+            "name": "Wild Itsaru Egg",
+            "address": "wild-itsaru-egg"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1,
+              "to": 0.1
+            },
+            "any": 0.1
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 4
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of Lucentmere",
+        "address": "lucentmere"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Feathers",
+            "address": "itsaru-feathers"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.75,
+              "to": 0.75
+            },
+            "any": 0.75
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Foot",
+            "address": "itsaru-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Frill",
+            "address": "itsaru-frill"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.25,
+              "to": 0.25
+            },
+            "any": 0.25
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Wild Itsaru Egg",
+            "address": "wild-itsaru-egg"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1,
+              "to": 0.1
+            },
+            "any": 0.1
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Feathers",
+            "address": "itsaru-feathers"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.75,
+              "to": 0.75
+            },
+            "any": 0.75
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Foot",
+            "address": "itsaru-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Frill",
+            "address": "itsaru-frill"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.25,
+              "to": 0.25
+            },
+            "any": 0.25
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Wild Itsaru Egg",
+            "address": "wild-itsaru-egg"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1,
+              "to": 0.1
+            },
+            "any": 0.1
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Kawasi Plantation",
+        "address": "kawasi-plantation"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Feathers",
+            "address": "itsaru-feathers"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.75,
+              "to": 0.75
+            },
+            "any": 0.75
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Foot",
+            "address": "itsaru-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Frill",
+            "address": "itsaru-frill"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.25,
+              "to": 0.25
+            },
+            "any": 0.25
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Wild Itsaru Egg",
+            "address": "wild-itsaru-egg"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1,
+              "to": 0.1
+            },
+            "any": 0.1
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Utsu-Ara Watchtower",
+        "address": "utsu-ara-watchtower"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Feathers",
+            "address": "itsaru-feathers"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.75,
+              "to": 0.75
+            },
+            "any": 0.75
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Foot",
+            "address": "itsaru-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Frill",
+            "address": "itsaru-frill"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.25,
+              "to": 0.25
+            },
+            "any": 0.25
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Wild Itsaru Egg",
+            "address": "wild-itsaru-egg"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1,
+              "to": 0.1
+            },
+            "any": 0.1
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "East of Lucentmere",
+        "address": "lucentmere"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Itsaru Feathers",
+            "address": "itsaru-feathers"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.75,
+              "to": 0.75
+            },
+            "any": 0.75
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Itsaru Foot",
+            "address": "itsaru-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Itsaru Frill",
+            "address": "itsaru-frill"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.25,
+              "to": 0.25
+            },
+            "any": 0.25
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Wild Itsaru Egg",
+            "address": "wild-itsaru-egg"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1,
+              "to": 0.1
+            },
+            "any": 0.1
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Feathers",
+            "address": "itsaru-feathers"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.75,
+              "to": 0.75
+            },
+            "any": 0.75
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Foot",
+            "address": "itsaru-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Frill",
+            "address": "itsaru-frill"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.25,
+              "to": 0.25
+            },
+            "any": 0.25
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Wild Itsaru Egg",
+            "address": "wild-itsaru-egg"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1,
+              "to": 0.1
+            },
+            "any": 0.1
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of the Merchant Camp",
+        "address": "merchant-camp"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Feathers",
+            "address": "itsaru-feathers"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.75,
+              "to": 0.75
+            },
+            "any": 0.75
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Foot",
+            "address": "itsaru-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Frill",
+            "address": "itsaru-frill"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.25,
+              "to": 0.25
+            },
+            "any": 0.25
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Wild Itsaru Egg",
+            "address": "wild-itsaru-egg"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1,
+              "to": 0.1
+            },
+            "any": 0.1
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Itsaru Foot",
+            "address": "itsaru-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Itsaru Frill",
+            "address": "itsaru-frill"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "East of the Wind Beast Remains",
+        "address": "wind-beast-remains"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Feathers",
+            "address": "itsaru-feathers"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.75,
+              "to": 0.75
+            },
+            "any": 0.75
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Foot",
+            "address": "itsaru-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Frill",
+            "address": "itsaru-frill"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.25,
+              "to": 0.25
+            },
+            "any": 0.25
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Wild Itsaru Egg",
+            "address": "wild-itsaru-egg"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1,
+              "to": 0.1
+            },
+            "any": 0.1
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "East of Ishgana",
+        "address": "ishgana"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Feathers",
+            "address": "itsaru-feathers"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.75,
+              "to": 0.75
+            },
+            "any": 0.75
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Foot",
+            "address": "itsaru-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Frill",
+            "address": "itsaru-frill"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.25,
+              "to": 0.25
+            },
+            "any": 0.25
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Wild Itsaru Egg",
+            "address": "wild-itsaru-egg"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1,
+              "to": 0.1
+            },
+            "any": 0.1
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Feathers",
+            "address": "itsaru-feathers"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.75,
+              "to": 0.75
+            },
+            "any": 0.75
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Foot",
+            "address": "itsaru-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Frill",
+            "address": "itsaru-frill"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.25,
+              "to": 0.25
+            },
+            "any": 0.25
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Wild Itsaru Egg",
+            "address": "wild-itsaru-egg"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1,
+              "to": 0.1
+            },
+            "any": 0.1
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Feathers",
+            "address": "itsaru-feathers"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.75,
+              "to": 0.75
+            },
+            "any": 0.75
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Foot",
+            "address": "itsaru-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Itsaru Frill",
+            "address": "itsaru-frill"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.25,
+              "to": 0.25
+            },
+            "any": 0.25
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Wild Itsaru Egg",
+            "address": "wild-itsaru-egg"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1,
+              "to": 0.1
+            },
+            "any": 0.1
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Itsaru Burrow",
+        "address": "itsaru-burrow"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Itsaru Feathers",
+            "address": "itsaru-feathers"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Itsaru Foot",
+            "address": "itsaru-foot"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    }
+  ],
+  "rest": {
+    "does": "sleeps",
+    "wakes": null,
+    "sees": 20
+  }
+}

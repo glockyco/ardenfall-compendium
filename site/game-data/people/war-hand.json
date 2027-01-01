@@ -1,0 +1,2460 @@
+{
+  "kind": "person",
+  "address": "war-hand",
+  "name": "War Hand",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -142.9,
+          "y": 47,
+          "z": -712.2
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 26.5,
+          "y": 42.7,
+          "z": -862.3
+        }
+      ],
+      "count": 1,
+      "most": 2,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.3333
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 74.3,
+          "y": 43,
+          "z": -518.4
+        }
+      ],
+      "count": 1,
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.3333
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -83.9,
+          "y": 35.9,
+          "z": -512.4
+        }
+      ],
+      "count": 1,
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.3333
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "War Hand",
+      "level": 1,
+      "health": 140,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 3",
+      "name": "War Hand",
+      "level": 3,
+      "health": 140,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 5",
+      "name": "War Hand",
+      "level": 5,
+      "health": 140,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Tsubaki Hold of Administrative Enforcement",
+      "address": "tsubaki-hold-of-administrative-enforcement"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "There are 8 War Hands",
+    "others": [
+      "You meet them in the Tsubaki Hold of Administrative Enforcement, north of the Nasuke Homestead, and northeast and northwest of the Asagyashu Arohari Ruins."
+    ]
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [
+    "Tsubaki Otsoboro"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Ancient Tsukasa Viewing Lenses",
+        "address": "ancient-tsukasa-viewing-lenses"
+      },
+      "version": null,
+      "type": "Mask",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Verdant Sheen Chestplate",
+        "address": "verdant-sheen-chestplate"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Verdant Sheen Greaves",
+        "address": "verdant-sheen-greaves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Verdant Sheen Helm",
+        "address": "verdant-sheen-helm"
+      },
+      "version": "Less physical armor",
+      "type": "Light Armor",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Greatsword",
+        "address": "shell-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "A War Hand carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Katana",
+        "address": "shell-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "A War Hand carries it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Standard Restore Health",
+        "address": "potion-of-restore-health"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 20,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Amulet",
+        "address": "shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Boots",
+        "address": "yanaki-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Earring",
+        "address": "shell-earring"
+      },
+      "version": null,
+      "type": "Earring",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "A War Hand wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ancient Tsukasa Viewing Lenses",
+        "address": "ancient-tsukasa-viewing-lenses"
+      },
+      "version": null,
+      "type": "Mask",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.3333
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Standard Restore Health",
+        "address": "potion-of-restore-health"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 20,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.3333
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Boots",
+        "address": "yanaki-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.3333
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Verdant Sheen Chestplate",
+        "address": "verdant-sheen-chestplate"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.15,
+          "to": 0.15
+        },
+        "any": 0.315
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Verdant Sheen Greaves",
+        "address": "verdant-sheen-greaves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.15,
+          "to": 0.15
+        },
+        "any": 0.315
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Verdant Sheen Helm",
+        "address": "verdant-sheen-helm"
+      },
+      "version": "Less physical armor",
+      "type": "Light Armor",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.15,
+          "to": 0.15
+        },
+        "any": 0.315
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Amulet",
+        "address": "shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1111,
+          "to": 0.1111
+        },
+        "any": 0.2593
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Earring",
+        "address": "shell-earring"
+      },
+      "version": null,
+      "type": "Earring",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05556,
+          "to": 0.05556
+        },
+        "any": 0.1481
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Earrings",
+        "address": "shell-earrings"
+      },
+      "version": null,
+      "type": "Earring",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05556,
+          "to": 0.05556
+        },
+        "any": 0.1481
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Greataxe",
+        "address": "shell-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05,
+          "to": 0.05
+        },
+        "any": 0.135
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Greatsword",
+        "address": "shell-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05,
+          "to": 0.05
+        },
+        "any": 0.135
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Katana",
+        "address": "shell-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05,
+          "to": 0.05
+        },
+        "any": 0.135
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pureblood Verdant Sheen Chestplate",
+        "address": "verdant-sheen-chestplate"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.008333,
+          "to": 0.008333
+        },
+        "any": 0.02458
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Verdant Sheen Chestplate of Proper Channels",
+        "address": "verdant-sheen-chestplate"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.008333,
+          "to": 0.008333
+        },
+        "any": 0.02458
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Verdant Sheen Greaves of the Haste Edict",
+        "address": "verdant-sheen-greaves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.008333,
+          "to": 0.008333
+        },
+        "any": 0.02458
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Verdant Sheen Greaves of the Unbroken Line",
+        "address": "verdant-sheen-greaves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.008333,
+          "to": 0.008333
+        },
+        "any": 0.02458
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Lineage-Sealed Verdant Sheen Helm",
+        "address": "verdant-sheen-helm"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.008333,
+          "to": 0.008333
+        },
+        "any": 0.02458
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Verdant Sheen Helm of the Ancestral Mandate",
+        "address": "verdant-sheen-helm"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.008333,
+          "to": 0.008333
+        },
+        "any": 0.02458
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Concussive Tide Greatsword",
+        "address": "shell-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 85,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001389,
+          "to": 0.001389
+        },
+        "any": 0.004155
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Forceful Tide Greatsword",
+        "address": "shell-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 85,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001389,
+          "to": 0.001389
+        },
+        "any": 0.004155
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rallying Tide Greatsword",
+        "address": "shell-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 85,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001389,
+          "to": 0.001389
+        },
+        "any": 0.004155
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Tide Bulwark Greatsword",
+        "address": "shell-greatsword"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 85,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001389,
+          "to": 0.001389
+        },
+        "any": 0.004155
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Decisive Tide Katana",
+        "address": "shell-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001389,
+          "to": 0.001389
+        },
+        "any": 0.004155
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Keen Tide Katana",
+        "address": "shell-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001389,
+          "to": 0.001389
+        },
+        "any": 0.004155
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Tide Katana of the Last Stand",
+        "address": "shell-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001389,
+          "to": 0.001389
+        },
+        "any": 0.004155
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Vengeful Tide Katana",
+        "address": "shell-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 70,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001389,
+          "to": 0.001389
+        },
+        "any": 0.004155
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Berserk Tide Greataxe",
+        "address": "shell-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 65,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001389,
+          "to": 0.001389
+        },
+        "any": 0.004155
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bloodthirsty Tide Greataxe",
+        "address": "shell-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 65,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001389,
+          "to": 0.001389
+        },
+        "any": 0.004155
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rampaging Tide Greataxe",
+        "address": "shell-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 65,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001389,
+          "to": 0.001389
+        },
+        "any": 0.004155
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Sundering Shell Greataxe",
+        "address": "shell-greataxe"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 65,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.001389,
+          "to": 0.001389
+        },
+        "any": 0.004155
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a War Hand",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [],
+  "day": null,
+  "home": null,
+  "closed": []
+}

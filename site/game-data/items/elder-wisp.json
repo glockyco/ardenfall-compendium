@@ -1,0 +1,352 @@
+{
+  "kind": "item",
+  "address": "elder-wisp",
+  "name": "Elder Wisp",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Ingredient",
+  "icon": {
+    "sha256": "cdc46075237c978a91ace19b3b56d1a23ae1d8b2392474764cf16fb84b71f83f",
+    "tint": "#ddd976ff"
+  },
+  "easiest": {
+    "text": "It is on the bodies of 2 Wisp Harvesters in the Bone Charmer Cave.",
+    "version": null,
+    "kind": "body",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Bone Charmer Cave",
+      "address": "bone-charmer-cave"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Elder Wisp",
+      "label": null,
+      "icon": {
+        "sha256": "cdc46075237c978a91ace19b3b56d1a23ae1d8b2392474764cf16fb84b71f83f",
+        "tint": "#ddd976ff"
+      },
+      "facts": {
+        "description": "Unlike its standard form, elder wisp has a hardened shell, and upon consumption acts as an addictive substance.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 40,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": true,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "body",
+          "from": "Body of Wisp Harvester",
+          "page": null,
+          "place": {
+            "name": "Bone Charmer Cave",
+            "address": "bone-charmer-cave",
+            "region": null,
+            "entrances": [
+              {
+                "place": "South of Ishgana",
+                "address": "ishgana",
+                "spot": {
+                  "map": "world",
+                  "x": -194.4,
+                  "y": 37.5,
+                  "z": -587.4
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 1583.6,
+              "y": -1.2,
+              "z": 3656.2
+            },
+            {
+              "map": "interior",
+              "x": 1584.5,
+              "y": -1.7,
+              "z": 3663.8
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 3,
+            "to": 3
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Wisp Harvester",
+          "page": null,
+          "place": {
+            "name": "Bone Charmer Cave",
+            "address": "bone-charmer-cave",
+            "region": null,
+            "entrances": [
+              {
+                "place": "South of Ishgana",
+                "address": "ishgana",
+                "spot": {
+                  "map": "world",
+                  "x": -194.4,
+                  "y": 37.5,
+                  "z": -587.4
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 1584.7,
+              "y": -3.1,
+              "z": 3656.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 4,
+            "to": 4
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "East of Shuko-Yan",
+            "address": "shuko-yan",
+            "region": "Shisivi Wood",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -136,
+              "y": 52.4,
+              "z": -204.2
+            },
+            {
+              "map": "world",
+              "x": -135.7,
+              "y": 52.4,
+              "z": -204.2
+            },
+            {
+              "map": "world",
+              "x": -135.8,
+              "y": 52.4,
+              "z": -204
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Outlaw",
+          "page": {
+            "kind": "person",
+            "name": "Outlaw",
+            "address": "outlaw"
+          },
+          "place": {
+            "name": "Outlaw Hideout",
+            "address": "outlaw-hideout",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Northeast of Shuko-Yan",
+                "address": "shuko-yan",
+                "spot": {
+                  "map": "world",
+                  "x": -195.7,
+                  "y": 41.1,
+                  "z": -165.6
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -2328.2,
+              "y": -16.5,
+              "z": 3089
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 10,
+            "to": 10
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": true,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "an Outlaw",
+              "kind": "take",
+              "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+              "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+              "short": "Pickpocket or kill them"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Outlaw",
+          "page": {
+            "kind": "person",
+            "name": "Outlaw",
+            "address": "outlaw"
+          },
+          "place": {
+            "name": "Outlaw Hideout",
+            "address": "outlaw-hideout",
+            "region": null,
+            "entrances": [
+              {
+                "place": "Northeast of Shuko-Yan",
+                "address": "shuko-yan",
+                "spot": {
+                  "map": "world",
+                  "x": -195.7,
+                  "y": 41.1,
+                  "z": -165.6
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": -2332.7,
+              "y": 8.6,
+              "z": 3154.3
+            },
+            {
+              "map": "interior",
+              "x": -2283.6,
+              "y": -20.5,
+              "z": 3116
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 3,
+            "to": 3
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": true,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "an Outlaw",
+              "kind": "take",
+              "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+              "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+              "short": "Pickpocket or kill them"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [
+      {
+        "recipe": {
+          "name": "Potion of Poison Resistance",
+          "address": "potion-of-poison-resistance-recipe"
+        },
+        "count": 2,
+        "as": "Poisonous"
+      },
+      {
+        "recipe": {
+          "name": "Throwing Potion of Poison",
+          "address": "throwing-potion-of-poison-recipe"
+        },
+        "count": 2,
+        "as": "Poisonous"
+      }
+    ],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

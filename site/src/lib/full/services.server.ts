@@ -5,8 +5,7 @@ import type {
   ServiceFact,
 } from "../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../pipeline/src/publish/numbers.ts";
-import { ruleLink } from "./statlinks.ts";
-import { castUrl, isGuard } from "./cast.server.ts";
+import { castUrl } from "./cast.server.ts";
 import { basics, people, quests, questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { behind, linked, type Piece } from "./links.ts";
@@ -33,10 +32,10 @@ export interface Service {
 export const withQuests = (text: string, names: readonly string[]): Piece[] =>
   linked(text, names.flatMap(questNamed));
 
-/** What a night in a rented bed does. The Demo takes XP away instead of adding them. */
+/** What a night in a rented bed does. */
 const bedLine: Piece[] = [
   {
-    text: `Sleeping here restores all of your health. ${"growth" in basics ? `You are then Well Rested and get ${basics.resting.rested.xp}% more XP for ${basics.resting.rested.minutes} minutes.` : "You are then Well Rested for 36 minutes. During that time you only get 1% of the usual XP, for example 1 XP instead of 10 for a Hollow Horn."}`,
+    text: `Sleeping here restores all of your health. You are then Well Rested and get ${basics.resting.rested.xp}% more XP for ${basics.resting.rested.minutes} minutes.`,
   },
 ];
 
@@ -233,20 +232,6 @@ export function servicesOf(person: PersonDocument): Service[] {
         terms: [],
       };
     }),
-    ...(isGuard(person)
-      ? [
-          {
-            title: "Guard of Bisawa",
-            brief: "Lets you pay off a bounty",
-            price: null,
-            lines: [
-              [{ text: `If you have a bounty, you can pay it to ${them} or go to jail.` }],
-              [ruleLink("Crime and bounty", "bounty")],
-            ],
-            terms: [],
-          },
-        ]
-      : []),
   ];
 }
 

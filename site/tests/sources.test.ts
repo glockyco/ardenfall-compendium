@@ -11,7 +11,7 @@ import { amountHere, crimeOf, eachValueOf, easiest, holdersOf, leftOut, odds, ra
 
 const condition = (kind: PlainCondition["kind"], short: string): PlainCondition => ({ kind, text: `${short}.`, short, items: [], factions: [], quests: [], people: [] }); // prettier-ignore
 const taken = (kind: TakeCondition["kind"], members: Partial<TakeCondition> = {}): TakeCondition => ({ ...condition("theft", "Kill them"), kind, isInPockets: false, isInPocketsUnworn: false, isWorn: false, who: null, also: "", ...members }); // prettier-ignore
-const locked = (level: string): LockCondition => ({ ...condition("theft", `Lockpick: ${level}`), kind: "locked", of: "itself", where: "Locked", opens: `Opens with a lockpick (${level}).`, isOpenable: true, level, isByHours: false, isCrime: false }); // prettier-ignore
+const locked = (level: string): LockCondition => ({ ...condition("theft", `Lockpick: ${level}`), kind: "locked", of: "itself", where: "Locked", opens: `Opens with a lockpick (${level}).`, level, isByHours: false, isCrime: false }); // prettier-ignore
 const source = (members: Partial<Source>): Source => ({
   kind: "container",
   from: "Chest",
@@ -176,15 +176,16 @@ test("a row says how many versions and ways it leaves out", () => {
   const cellar = { ...place, name: "Old Cellar", address: "old-cellar" };
   const chest = source({ place });
   const version = (...sources: Source[]) => ({ sources });
-  expect(leftOut(version(chest))).toBeNull();
+  const said = (...asked: Parameters<typeof leftOut>) => leftOut(...asked)?.replace(/\s/g, " ") ?? null; // prettier-ignore
+  expect(said(version(chest))).toBeNull();
   // Two chests of a place are one row of the page, and so are the pockets and the shop of one person.
-  expect(leftOut(version(chest, { ...chest, from: "Barrel" }))).toBeNull();
+  expect(said(version(chest, { ...chest, from: "Barrel" }))).toBeNull();
   const ann = source({ kind: "shop", from: "Ann", place, price: 3 });
-  expect(leftOut(version(chest, ann, { ...ann, kind: "person" }))).toBe("1 more place");
+  expect(said(version(chest, ann, { ...ann, kind: "person" }))).toBe("1 more place");
   // The ways are those to the version of the row, or a reader looks for it where only another one is.
   const others = [version(source({ place: cellar })), version()];
-  expect(leftOut(version(chest, ann), others)).toMatch(/1 more version\b.*1 more place\b/);
-  expect(leftOut(version(chest), others, { called: "item" })).toBe("1 more item");
+  expect(said(version(chest, ann), others)).toMatch(/1 more version\b.*1 more place\b/);
+  expect(said(version(chest), others, { called: "item" })).toBe("1 more item");
 });
 
 test("what the law forbids names the act and the price of it", () => {

@@ -1,0 +1,381 @@
+{
+  "kind": "person",
+  "address": "keeper-of-wazishi",
+  "name": "Keeper of Wazishi",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -588.4,
+          "y": 62.1,
+          "z": -49.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Keeper of Wazishi",
+      "level": 1,
+      "health": 250,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 12,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Northwest of the Hakiya Wazumo Plantation",
+      "address": "hakiya-wazumo-plantation"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find the Keeper of Wazishi northwest of the Hakiya Wazumo Plantation",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Arohari Feather Chestplate",
+        "address": "arohari-feather-chestplate"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Keeper of Wazishi",
+          "kind": "kill",
+          "text": "The Keeper of Wazishi wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Dagger of the Waking Worm",
+        "address": "dagger-of-the-waking-worm"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 165,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "the Keeper of Wazishi",
+          "kind": "kill",
+          "text": "The Keeper of Wazishi carries it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Feather Greaves",
+        "address": "arohari-feather-greaves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 120,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Keeper of Wazishi",
+          "kind": "kill",
+          "text": "The Keeper of Wazishi wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Summon Wazumo",
+        "address": "slate-of-summon-wazumo"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "the Keeper of Wazishi",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wetland Fisher Boots",
+        "address": "wetland-fisher-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Keeper of Wazishi",
+          "kind": "kill",
+          "text": "The Keeper of Wazishi wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wetland Gloves",
+        "address": "wetland-gloves"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Keeper of Wazishi",
+          "kind": "kill",
+          "text": "The Keeper of Wazishi wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 24,
+        "act": "walk",
+        "doing": "Walks around",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Northwest of the Hakiya Wazumo Plantation",
+          "address": "hakiya-wazumo-plantation"
+        },
+        "spot": {
+          "map": "world",
+          "x": -588.4,
+          "y": 62.1,
+          "z": -49.1
+        },
+        "ground": {
+          "x": -588.4,
+          "z": -49.1,
+          "radius": 12,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": null,
+  "closed": []
+}

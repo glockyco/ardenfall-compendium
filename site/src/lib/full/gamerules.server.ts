@@ -10,7 +10,7 @@ import { benches, benchUrl } from "./benches.server.ts";
 import { enchantmentsPath } from "./enchantments.ts";
 import { risenBy, riseOf } from "./character/creation.server.ts";
 import { castUrl, isTaken, lookOf } from "./cast.server.ts";
-import { basics, creation, itemAt, people, placeDocuments, states, titleOf, obtainable } from "./documents.server.ts"; // prettier-ignore
+import { basics, creation, itemAt, people, placeDocuments, states, sure, titleOf, obtainable } from "./documents.server.ts"; // prettier-ignore
 import { withIcons } from "./effects.server.ts";
 import { factionList } from "./factions.server.ts";
 import { itemUrl } from "./itemlinks.server.ts";
@@ -21,17 +21,15 @@ import { photosOf } from "./photos.server.ts";
 import { figureOf } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { placePath } from "./placelinks.ts";
-import { sure } from "./rules.server.ts";
 import { servicesOf } from "./services.server.ts";
 import { levelsOf, money } from "./sources.ts";
 import { ruleUrl } from "./statlinks.ts";
 import type { TableRow } from "./table.ts";
-import { type Emblem, shownTopics } from "./topics.server.ts";
+import { shownTopics } from "./topics.server.ts";
 import { and, atPlace } from "./words.ts";
 
-// The page "Game Mechanics" of the full game. `mechanics.server.ts` builds that of the Demo.
+// The page "Game Mechanics".
 
-if (!("growth" in basics)) throw new Error("basics.json holds the rules of the Demo");
 const n = basics;
 /** The page of an item that the rules name. */
 const itemOf = ({ name, address }: Link) => itemAt(sure(address, `where ${name} is described`));
@@ -87,7 +85,7 @@ const remedies = obtainable.items.flatMap((item) =>
   }),
 );
 type Remedy = (typeof remedies)[number];
-const amountOf = ({ effect }: Remedy) => Number(/[\d,.]+/.exec(textAt(effect, () => ({ times: 1, plus: 0 })))![0]); // prettier-ignore
+const amountOf = ({ effect }: Remedy) => Number(/[\d,.]+/.exec(textAt(effect, () => 1))![0]); // prettier-ignore
 const isPotion = ({ effect }: Remedy) => effect.grows !== null;
 /** Of the food, what a new character can cook, and the two strongest kinds, each by the one that is found most often. */
 function foods(): Remedy[] {
@@ -395,8 +393,7 @@ const rideTable = () => ({
 function facts(): RuleFacts {
   const start = creation.attributePoints;
   const easiest = sure(character.locks.levels[0], "a lock");
-  const { attribute } = character.locks;
-  const chance = lockChance(character.locks, easiest, easiest.from.skill, attribute === null ? 0 : statAt(attribute).start); // prettier-ignore
+  const chance = lockChance(character.locks, easiest, easiest.from.skill, statAt(character.locks.attribute).start); // prettier-ignore
   const picks = sure(offerOf(itemOf(n.lockpick).versions[0]!), "who sells lockpicks");
   if (n.moving.jumpStamina !== 0) throw new Error("the page says that a jump costs no Stamina, and it does"); // prettier-ignore
   const fences = [...people.values()].filter(({ buys }) => buys?.takesStolen).map(({ name }) => name); // prettier-ignore
@@ -416,7 +413,7 @@ function facts(): RuleFacts {
     ),
     lockpicks: { seller: picks.sellers[0]!, price: picks.price },
     lock: { shown: Math.round(chance.shown * 100), real: Math.round(chance.real * 100) },
-    refusedAt: factionList([]).steps[0]!.name,
+    refusedAt: factionList().steps[0]!.name,
     hidden: { melee: stealthOf(false), bow: stealthOf(true) },
   };
 }
@@ -441,11 +438,12 @@ function links(said: RuleFacts): Record<string, string> {
   ]);
 }
 
-const drawn = (icon: Icon | null): Emblem => ({ kind: "finds", icon: icon ? iconUrl(icon) : keys });
-const ofStat = (id: string) => () => drawn(statAt(id).icon);
-const ofState = (name: string) => () => drawn(sure(states.get(name), `what ${name} is`).icon);
-const ofItem = (item: Link) => () => drawn(itemOf(item).icon);
-const EMBLEMS: Record<RuleId, () => Emblem> = {
+const drawn = (icon: Icon | null) => (icon ? iconUrl(icon) : keys);
+const ofStat = (id: string) => drawn(statAt(id).icon);
+const ofState = (name: string) => drawn(sure(states.get(name), `what ${name} is`).icon);
+const ofItem = (item: Link) => drawn(itemOf(item).icon);
+/** What stands for each topic. */
+const icons: Record<RuleId, string> = {
   saving: ofStat("endurance"),
   healing: ofItem(sure(remedies.find(isPotion), "a potion that heals").item),
   resting: ofItem(n.resting.supplies),
@@ -466,12 +464,12 @@ const EMBLEMS: Record<RuleId, () => Emblem> = {
   potions: ofState("Poison"),
   reputation: ofStat("charisma"),
   travel: ofStat("agility"),
-  controls: () => drawn(null),
+  controls: keys,
 };
 
 function drawings() {
   const soap = itemAt("soap");
-  const reputation = factionList([]);
+  const reputation = factionList();
   const lockLevels = new Set(obtainable.items.flatMap(({ versions }) => versions.flatMap(({ sources }) => sources.flatMap(({ conditions }) => levelsOf(conditions))))); // prettier-ignore
   return {
     cures: cures(),
@@ -501,7 +499,9 @@ function drawings() {
 }
 export type RuleDrawings = ReturnType<typeof drawings>;
 
-export function gameRules() {
-  const said = facts();
-  return { topics: shownTopics(ruleTopics(said), EMBLEMS, links(said)), drawings: drawings() };
-}
+const said = facts();
+/** The page "Game Mechanics", which the search and the cards read too. */
+export const rulesPage = {
+  topics: shownTopics(ruleTopics(said), icons, links(said)),
+  drawings: drawings(),
+};

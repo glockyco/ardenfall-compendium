@@ -4,7 +4,6 @@ import { join } from "node:path";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import type { GuidePart, QuestDocument } from "../../pipeline/src/publish/document.ts";
 import { fullUrl } from "../playwright.config.ts";
-import { guidePath } from "../src/lib/site.ts";
 import { withoutWebGL } from "./support.ts";
 
 const folder = join(import.meta.dirname, "full/documents/quests");
@@ -186,26 +185,18 @@ test("the map stays whole beside the walkthrough and ends above the people", asy
   expect(end.y + end.height).toBeLessThanOrEqual((await boxOf(cast)).y);
 });
 
-test.describe("the page at the address of the old guide", () => {
-  test("opens what is folded at an old anchor", async ({ page }) => {
-    await page.goto(`${guidePath}#down`);
-    await expect(page.locator("#down > details")).toHaveAttribute("open", "");
-    await expect(page.locator("#down")).toBeInViewport();
+test.describe("a page with folds and a map", () => {
+  test("an address opens the fold that it names", async ({ page }) => {
+    const { id } = guide.steps.flatMap(({ folds }) => folds).find((fold) => fold.id !== null)!;
+    const fold = page.locator(`#${id}`);
+    await page.goto(`${path}#${id}`);
+    await expect(fold.locator("details").first()).toHaveAttribute("open", "");
+    await expect(fold).toBeInViewport();
     // A link on the page only changes the address.
-    await page.locator("#down summary").click();
-    await page.goto(`${guidePath}#steps`);
-    await page.goto(`${guidePath}#down`);
-    await expect(page.locator("#down > details")).toHaveAttribute("open", "");
-  });
-
-  test("tells no outcome until a reader opens it", async ({ page }) => {
-    await openTold(page, guidePath);
-    const outcomes = page.locator("details").filter({ hasText: "Outcome" });
-    const pictures = outcomes.getByRole("img", { includeHidden: true });
-    await expect(pictures).not.toHaveCount(0);
-    await expect(pictures.filter({ visible: true })).toHaveCount(0);
-    await outcomes.first().locator("summary").click();
-    await expect(outcomes.first().locator("img")).toBeVisible();
+    await fold.locator("summary").first().click();
+    await page.goto(`${path}#steps`);
+    await page.goto(`${path}#${id}`);
+    await expect(fold.locator("details").first()).toHaveAttribute("open", "");
   });
 
   /** The still map shows its ground and every label of the walkthrough, and a pin leads to its step. */
@@ -232,14 +223,14 @@ test.describe("the page at the address of the old guide", () => {
 
   test("keeps a still map without WebGL", async ({ page }) => {
     await withoutWebGL(page);
-    await openTold(page, guidePath);
+    await openTold(page, path);
     await expectStill(page);
   });
 
   test.describe("without scripts", () => {
     test.use({ javaScriptEnabled: false });
     test("keeps a still map", async ({ page }) => {
-      await page.goto(guidePath);
+      await page.goto(path);
       await expectStill(page);
     });
   });

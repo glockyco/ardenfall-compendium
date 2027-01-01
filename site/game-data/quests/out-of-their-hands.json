@@ -1,0 +1,569 @@
+{
+  "kind": "quest",
+  "address": "out-of-their-hands",
+  "name": "Out of their Hands",
+  "opening": "Tai Abaza starts this quest in the Merchant Camp.",
+  "about": "A merchant needs their item back, I better go get it.",
+  "starts": [
+    {
+      "name": "Tai Abaza",
+      "page": {
+        "kind": "person",
+        "name": "Tai Abaza",
+        "address": "tai-abaza"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Merchant Camp",
+        "address": "merchant-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -243,
+          "y": 42.7,
+          "z": 20.7
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [
+    {
+      "text": "If Tai Abaza dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Tai Abaza",
+          "address": "tai-abaza"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Retrieve the artifact",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [
+        {
+          "item": {
+            "name": "Relic Sazziad Spy Glass",
+            "address": "relic-sazziad-spy-glass"
+          },
+          "count": 1,
+          "way": "It is on the Dead Theif south of the Wisp Field.",
+          "from": []
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "South of the Wisp Field",
+        "address": "wisp-field"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -342.9,
+          "y": 43.2,
+          "z": -11.8
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Return to Tai Abaza",
+      "optional": false,
+      "journal": [
+        "I have collected the heirloom spy glass, I should return to the Tai Abaza."
+      ],
+      "people": [
+        {
+          "name": "Tai Abaza",
+          "page": {
+            "kind": "person",
+            "name": "Tai Abaza",
+            "address": "tai-abaza"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Merchant Camp",
+        "address": "merchant-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -243,
+          "y": 42.7,
+          "z": 20.7
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "100 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "50 XP",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "+10 reputation with Tsubaki Otsoboro",
+      "item": null,
+      "standing": {
+        "faction": "Tsubaki Otsoboro",
+        "by": 10
+      }
+    },
+    {
+      "text": "+50 reputation with Tai Abaza",
+      "item": null,
+      "standing": {
+        "faction": "Tai Abaza",
+        "by": 50
+      }
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [
+    "Tai Abaza has been reuinted with his item and has returned to the coast."
+  ],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Get back a spy glass that a thief stole from the merchant Tai Abaza.",
+        "links": [
+          {
+            "text": "spy glass",
+            "item": {
+              "name": "Relic Sazziad Spy Glass",
+              "address": "relic-sazziad-spy-glass"
+            },
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Tai Abaza",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Tai Abaza",
+              "address": "tai-abaza"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Tai Abaza in the Merchant Camp",
+          "links": [
+            {
+              "text": "Tai Abaza",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tai Abaza",
+                "address": "tai-abaza"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Merchant Camp",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Merchant Camp",
+                "address": "merchant-camp"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [],
+    "shared": [
+      {
+        "mark": null,
+        "text": "You get 100 Diyuul, 50 XP, +10 reputation with Tsubaki Otsoboro and +50 reputation with Tai Abaza.",
+        "links": [
+          {
+            "text": "Tsubaki Otsoboro",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": {
+              "name": "Tsubaki Otsoboro",
+              "address": "tsubaki-otsoboro"
+            },
+            "version": null
+          },
+          {
+            "text": "Tai Abaza",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Tai Abaza",
+              "address": "tai-abaza"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Tai Abaza in the Merchant Camp",
+          "links": [
+            {
+              "text": "Tai Abaza",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tai Abaza",
+                "address": "tai-abaza"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Merchant Camp",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Merchant Camp",
+                "address": "merchant-camp"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Ask about the camp, then offer to get the stolen spy glass back.",
+            "links": [
+              {
+                "text": "spy glass",
+                "item": {
+                  "name": "Relic Sazziad Spy Glass",
+                  "address": "relic-sazziad-spy-glass"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Take the Relic Sazziad Spy Glass from the thief's body",
+          "links": [
+            {
+              "text": "Relic Sazziad Spy Glass",
+              "item": {
+                "name": "Relic Sazziad Spy Glass",
+                "address": "relic-sazziad-spy-glass"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "relic-sazziad-spy-glass"
+        ],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The body is in the thief's camp south of the Wisp Field.",
+            "links": [
+              {
+                "text": "Wisp Field",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Wisp Field",
+                  "address": "wisp-field"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "An Arakasha guard watches the camp. The first time he sees you there, he sends you away. If he sees you there again, he attacks.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -342.9,
+            "y": 43.2,
+            "z": -11.8
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Bring it back to Tai Abaza",
+          "links": [
+            {
+              "text": "Tai Abaza",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tai Abaza",
+                "address": "tai-abaza"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Tell her that you recovered the heirloom.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "The spy glass is no longer on the body",
+          "links": [
+            {
+              "text": "spy glass",
+              "item": {
+                "name": "Relic Sazziad Spy Glass",
+                "address": "relic-sazziad-spy-glass"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The guard took it because you told him what you are looking for.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "You can pickpocket it from him.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Tai Abaza is dead",
+          "links": [
+            {
+              "text": "Tai Abaza",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Tai Abaza",
+                "address": "tai-abaza"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start or complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

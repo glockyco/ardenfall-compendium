@@ -1,0 +1,182 @@
+{
+  "kind": "item",
+  "address": "potion-of-enhance-marksman-recipe",
+  "name": "Potion of Enhance Marksman Recipe",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Recipe",
+  "icon": {
+    "sha256": "2690cd77217d63e1257d5fcaafd47ad03ffca5d3e45e51f0aefcb6c6153faae7",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Potion of Enhance Marksman Recipe",
+      "label": null,
+      "icon": {
+        "sha256": "2690cd77217d63e1257d5fcaafd47ad03ffca5d3e45e51f0aefcb6c6153faae7",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": "You can learn this recipe, adding it to your recipe book.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 150,
+        "weight": 0,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": null,
+            "from": null,
+            "text": "Enhances Marksman skill.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": {
+          "name": "Potion of Enhance Marksman",
+          "craft": "Alchemy",
+          "skill": "Alchemy",
+          "products": [
+            {
+              "item": {
+                "name": "Potion of Lesser Enhance Marksman",
+                "address": "potion-of-enhance-marksman"
+              },
+              "skill": {
+                "from": 0,
+                "to": 14
+              }
+            },
+            {
+              "item": {
+                "name": "Potion of Standard Enhance Marksman",
+                "address": "potion-of-enhance-marksman"
+              },
+              "skill": {
+                "from": 15,
+                "to": 29
+              }
+            },
+            {
+              "item": {
+                "name": "Potion of Greater Enhance Marksman",
+                "address": "potion-of-enhance-marksman"
+              },
+              "skill": {
+                "from": 30,
+                "to": 44
+              }
+            },
+            {
+              "item": {
+                "name": "Potion of Supreme Enhance Marksman",
+                "address": "potion-of-enhance-marksman"
+              },
+              "skill": {
+                "from": 45,
+                "to": null
+              }
+            }
+          ],
+          "ingredients": [
+            {
+              "count": 1,
+              "name": "Binding",
+              "items": [
+                {
+                  "name": "Byoyaki Morel",
+                  "address": "byoyaki-morel"
+                },
+                {
+                  "name": "Ganura Seed",
+                  "address": "ganura-seed"
+                },
+                {
+                  "name": "Sweetleaf",
+                  "address": "sweetleaf"
+                },
+                {
+                  "name": "Tomaku Leg",
+                  "address": "tomaku-leg"
+                }
+              ]
+            },
+            {
+              "count": 1,
+              "name": "Swift",
+              "items": [
+                {
+                  "name": "Coral Venuki High",
+                  "address": "coral-venuki"
+                },
+                {
+                  "name": "Coral Venuki Low",
+                  "address": "coral-venuki"
+                },
+                {
+                  "name": "Golden Tear",
+                  "address": "golden-tear"
+                },
+                {
+                  "name": "Itsaru Foot",
+                  "address": "itsaru-foot"
+                },
+                {
+                  "name": "Itsaru Frill",
+                  "address": "itsaru-frill"
+                },
+                {
+                  "name": "Laiken Claws",
+                  "address": "laiken-claws"
+                },
+                {
+                  "name": "Sapling Jaws",
+                  "address": "sapling-jaws"
+                },
+                {
+                  "name": "Venuki Jaw",
+                  "address": "venuki-jaw"
+                },
+                {
+                  "name": "Venuki Leaf",
+                  "address": "venuki-leaf"
+                }
+              ]
+            }
+          ]
+        },
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

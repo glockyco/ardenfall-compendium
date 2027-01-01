@@ -1,0 +1,676 @@
+{
+  "kind": "person",
+  "address": "treefeller-narihari",
+  "name": "Treefeller Narihari",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -240.5,
+          "y": 45.2,
+          "z": -394.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -266.6,
+          "y": 43.2,
+          "z": -418.8
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Treefeller Narihari",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Ishgana",
+      "address": "ishgana"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Treefeller Narihari in Ishgana",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [
+    "Ishgana Wind Wizards"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Arohari Amulet",
+        "address": "arohari-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Treefeller Narihari",
+          "kind": "kill",
+          "text": "Treefeller Narihari wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wind Wizard Robes",
+        "address": "wind-wizard-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Treefeller Narihari",
+          "kind": "kill",
+          "text": "Treefeller Narihari wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Pacifist's Mercy",
+        "address": "scroll-of-pacifists-mercy"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "value": 20,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Treefeller Narihari",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wind Wizard Boots",
+        "address": "wind-wizard-boots"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Treefeller Narihari",
+          "kind": "kill",
+          "text": "Treefeller Narihari wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Saw",
+        "address": "saw"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Treefeller Narihari",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shovel",
+        "address": "shovel"
+      },
+      "version": "Weighs 10",
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Treefeller Narihari",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [
+    {
+      "quest": "A Breath of Fresh Air",
+      "stages": [
+        "before",
+        "during"
+      ]
+    }
+  ],
+  "voice": "I'm a woodsman, more or less. I gather timber and other useful things from the forest.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "I don't think I've seen you before.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Then you'd best understand something quickly: Ishgana has no reason to trust wandering folk. Hooded figures have been stalking our paths, and our kith have vanished after.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "If you've business here, bring it to Renhai. She'll hear you out before others start making guesses.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What is it you do?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I'm a woodsman, more or less. I gather timber and other useful things from the forest.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Wood goes to hearths and ovens around Ishgana, though lately the guards have been taking more for palisades.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The better pieces, I keep for myself. I fancy myself a carver of trinkets, when there's time.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Where the Wind Blows",
+          "answers": [
+            {
+              "ask": null,
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "You have my apologies, [your name]. I looked at you like trouble when you were the one willing to walk into it for us.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Ninsei and Kinji are alive. Our kith are back. Whatever Ishgana owes you, I owe you my thanks beside it.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -245.7,
+          "y": 48.6,
+          "z": -390.6
+        },
+        "ground": {
+          "x": -245.7,
+          "z": -390.6,
+          "radius": null,
+          "corners": [
+            {
+              "x": -241,
+              "z": -396.9
+            },
+            {
+              "x": -239.3,
+              "z": -386
+            },
+            {
+              "x": -250.4,
+              "z": -384.3
+            },
+            {
+              "x": -252.1,
+              "z": -395.3
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 18,
+        "act": "work",
+        "doing": "Works",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -240,
+          "y": 45.2,
+          "z": -393.2
+        },
+        "ground": null,
+        "round": []
+      },
+      {
+        "from": 18,
+        "to": 24,
+        "act": "rest",
+        "doing": "Rests",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -253,
+          "y": 52,
+          "z": -475.5
+        },
+        "ground": {
+          "x": -253,
+          "z": -475.5,
+          "radius": null,
+          "corners": [
+            {
+              "x": -243.9,
+              "z": -460.4
+            },
+            {
+              "x": -268.2,
+              "z": -466.4
+            },
+            {
+              "x": -262.1,
+              "z": -490.7
+            },
+            {
+              "x": -237.8,
+              "z": -484.6
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -245.7,
+      "z": -390.6,
+      "radius": null,
+      "corners": [
+        {
+          "x": -241,
+          "z": -396.9
+        },
+        {
+          "x": -239.3,
+          "z": -386
+        },
+        {
+          "x": -250.4,
+          "z": -384.3
+        },
+        {
+          "x": -252.1,
+          "z": -395.3
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Weaver Ume",
+        "called": "Weaver Ume"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 12
+      },
+      {
+        "from": 18,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

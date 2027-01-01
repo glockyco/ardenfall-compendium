@@ -30,6 +30,20 @@ const COMPARISONS: Readonly<Record<string, string>> = {
 /** Coordinates in a text are rounded to whole metres. */
 const NEAR = 1;
 
+/** The conversations that `talk 7755` or `talk aa11.7755` can mean. */
+export function dialoguesWith<T extends { readonly id: string }>(
+  digits: string,
+  dialogues: readonly T[],
+): T[] {
+  const [first = "", second] = digits.split(".");
+  const begins = (part: number, letters: string) => (id: string) =>
+    id.split(".")[part]?.replace("-", "").startsWith(letters);
+  const where = (...tests: ((id: string) => boolean | undefined)[]) =>
+    dialogues.filter(({ id }) => tests.every((test) => test(id)));
+  const own = second === undefined ? where(begins(1, first)) : [];
+  return own.length > 0 ? own : where(begins(0, first), begins(1, second ?? ""));
+}
+
 /**
  * What the export and the documents say at the places that a written text names, in plain lines:
  *
@@ -116,13 +130,7 @@ export class GuideSources {
   }
 
   #dialogue(digits: string, what: string): Dialogue {
-    const [first = "", second] = digits.split(".");
-    const begins = (part: number, letters: string) => (id: string) =>
-      id.split(".")[part]?.replace("-", "").startsWith(letters);
-    const where = (...tests: ((id: string) => boolean | undefined)[]) =>
-      this.#loaded.snapshot.dialogues.filter(({ id }) => tests.every((test) => test(id)));
-    const own = second === undefined ? where(begins(1, first)) : [];
-    const found = own.length > 0 ? own : where(begins(0, first), begins(1, second ?? ""));
+    const found = dialoguesWith(digits, this.#loaded.snapshot.dialogues);
     if (found.length > 1)
       throw new Error(`these begin with ${digits}: ${found.map(({ id }) => id).join(", ")}`);
     return only(digits === "" ? [] : found, what);

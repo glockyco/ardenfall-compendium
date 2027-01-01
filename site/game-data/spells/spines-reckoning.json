@@ -1,0 +1,192 @@
+{
+  "kind": "spell",
+  "address": "spines-reckoning",
+  "name": "Spine's Reckoning",
+  "addition": null,
+  "icon": {
+    "sha256": "0e357dffe126fe3441317c7266ec6b79955de128b9a5cbaca9891469cc476ca4",
+    "tint": null
+  },
+  "skill": "Conjuring Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Standard Spine's Reckoning",
+        "address": "slate-of-spines-reckoning"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Conjures a twisting spine across the ground.",
+          "grows": null
+        }
+      ],
+      "manaCost": 100,
+      "cooldown": 4,
+      "minimumSkill": 15,
+      "source": {
+        "kind": "person",
+        "from": "Bone Charmer",
+        "page": {
+          "kind": "person",
+          "name": "Bone Charmer",
+          "address": "bone-charmer"
+        },
+        "place": {
+          "name": "Southwest of the Tsubaki Hold of Administrative Enforcement",
+          "address": "tsubaki-hold-of-administrative-enforcement",
+          "region": "Wahasi Forest",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -221.8,
+            "y": 57.9,
+            "z": -813.5
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": true,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "a Bone Charmer",
+            "kind": "take",
+            "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+            "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+            "short": "Pickpocket or kill them"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can pickpocket it from a Bone Charmer southwest of the Tsubaki Hold of Administrative Enforcement.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Bone Charmer",
+          "address": "bone-charmer"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Southwest of the Tsubaki Hold of Administrative Enforcement",
+          "address": "tsubaki-hold-of-administrative-enforcement"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Spine's Reckoning",
+        "address": "slate-of-spines-reckoning"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Conjures a twisting spine across the ground.",
+          "grows": null
+        }
+      ],
+      "manaCost": 150,
+      "cooldown": 4,
+      "minimumSkill": 40,
+      "source": {
+        "kind": "person",
+        "from": "Bone Charmer",
+        "page": {
+          "kind": "person",
+          "name": "Bone Charmer",
+          "address": "bone-charmer"
+        },
+        "place": {
+          "name": "South of the Yanaki Graveyard",
+          "address": "yanaki-graveyard",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -553.2,
+            "y": 52.3,
+            "z": -401.3
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": true,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "a Bone Charmer",
+            "kind": "take",
+            "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+            "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+            "short": "Pickpocket or kill them"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can pickpocket it from a Bone Charmer south of the Yanaki Graveyard.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Bone Charmer",
+          "address": "bone-charmer"
+        },
+        "place": {
+          "kind": "place",
+          "name": "South of the Yanaki Graveyard",
+          "address": "yanaki-graveyard"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 4
+}

@@ -1,0 +1,69 @@
+{
+  "kind": "item",
+  "address": "commentary-on-the-bone-charmers-report",
+  "name": "Commentary on the Bone Charmers Report",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Note",
+  "icon": {
+    "sha256": "7af1970784e251f266da131b74c96a761b2f576b1ef679fd78a90928324fb63d",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Commentary on the Bone Charmers Report",
+      "label": null,
+      "icon": {
+        "sha256": "7af1970784e251f266da131b74c96a761b2f576b1ef679fd78a90928324fb63d",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 2,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "Commentary on the Report on Bone Charmers in the Time of Lord Jigya\n\nIt is known that tolerance for the abominable wretches known as Bone Charmers had increased during the reign of Lord Jigya, who allowed them to practice their blasphemous rites in Arakasha territory without threat of persecution or legal repercussion. Through guile and cunning, they blinded Lord Jigya and his officials to the true extent of their debauchery, which we are now aware of. We shall not repeat the mistake of tolerance in our time.\n\nAn official report from Lord Jigya’s time justified his policy of tolerance, yet the observations we made in our day shed new light on the truth of Bone Charmer behavior.\n\nToday as back then, they live in semi-permanent settlements of wooden huts and tents that can be moved should need arise. They do this not because they live as nomads in the plains and drive their herds from pasture to pasture, like the respected herders of Gan, but only for the purpose of evading the law should anyone figure out the illicit means of their business. Quick as honeybirds they flit from one place to another, constantly evading the authorities they refuse to submit to.\n\nThe charms they trade turn out to be fake more often than not, and once the customers notice they have been scammed, the Bone Charmers move to another place. Several charms carved from yanaki bone – still blasphemous by nature, but not as crassly perverse as those of elf-bone – have been tested by our men and found wanting. We equipped a dozen guards in Norakoji with these charms, yet not one provided the protection it promised. This proves that Bone Charmers exploit the naïve by selling useless trinkets with high promises.\n\nThe use of elf-bone for charms is entirely blasphemous, even if they were to only use the bones of their own ancestors. Is it not the duty of all Karu to honor their ancestors the right way, so their spirits may be pleased Why should this group of outsiders be allowed to violate their own remains Whichever beliefs they may hold, the practice is offensive to their spirits, whether they are aware of it in life or not.\n\nYet far worse is that they are not content with using the bones of their own dead. We received several credible reports of Bone Charmers raiding ancient tombs and using the bones of long-dead elves to carve into their abhorrent charms. Men and women who were laid to eternal rest by dutiful sons have their remains unearthed by blasphemous miscreants and turned into useless trinkets for their own enrichment. This violates every good custom and is a direct insult against the very soul of our people.\n\nThus, while they were once afforded tolerance under the impression that their bone-carving blasphemy did not extend outside of their own communities, we must completely eradicate their presence from our lands to protect the sanctity of ancestral Karu remains and prevent hallowed graves from being robbed. Lord Jigya, due to the turbulence of his time, failed to see behind the mask they so cleverly wore to trick us into believing them righteous. We know the truth and shall act accordingly."
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

@@ -4,7 +4,6 @@
   import Head from "#lib/components/Head.svelte";
   import { character, game, titled } from "#lib/build.ts";
   import { derivedAt } from "../../../../../pipeline/src/rules/scaling.ts";
-  import Opening from "../Opening.svelte";
   import { slug } from "../marks.ts";
   import Page from "../Page.svelte";
   import Part from "../Part.svelte";
@@ -36,7 +35,6 @@
   import { iconUrl } from "../pictures.ts";
   import Pieces from "../Pieces.svelte";
   import Rows from "../Rows.svelte";
-  import { capitalized } from "../words.ts";
   import NumberField from "./NumberField.svelte";
   import Pick from "./Pick.svelte";
   import Races from "./Races.svelte";
@@ -70,7 +68,8 @@
       .filter(({ views }) => views.length > 0),
   );
   const parts = $derived([
-    { id: "effects", title: "Overview" },
+    { id: "effects", title: "Attributes and skills" },
+    { id: "plan", title: "Plan your character" },
     { id: "race", title: "Race" },
     { id: "attributes", title: "Attributes" },
     ...groups.map(({ title }) => ({ id: slug(title), title })),
@@ -120,44 +119,41 @@
 <!-- The line of values stays in view and leads to the parts itself. -->
 <Page {parts} isHeld={false} hasJumps>
   {#snippet above()}
-    <header>
-      <div class="title">
-        <Title name="Character" />
-        <button type="button" disabled={!isMoved(ids) && !isCreated()} onclick={startAnew}>
-          Reset
-        </button>
-      </div>
-      <Opening
-        pieces={[
-          {
-            text: "Choose your race, attributes, skills and traits here. The pages of items, spells and merchants then show the damage and the prices for your character. The hints only name weapons and armor that you always get without a crime.",
-          },
-        ]}
-      />
-    </header>
+    <Title name="Character" />
   {/snippet}
-  <Part id="effects" title="Overview">
-    {#each [{ title: "Attributes", views: attributes }, ...groups] as { title, views } (title)}
-      <Part level="h3" {title}>
-        <Rows>
-          {#each views as { stat, opening } (stat.id)}
-            <ListRow
-              name={stat.name}
-              href="/character/{stat.address}"
-              look={stat.icon ? iconUrl(stat.icon) : ""}
-              lines={[[{ text: capitalized(opening.replace(`${stat.name} `, "")) }]]}
-            />
-          {/each}
-        </Rows>
-      </Part>
-    {/each}
+  <Part id="effects" title="Attributes and skills">
+    <div class="overview">
+      {#each [{ title: "Attributes", views: attributes }, ...groups] as { title, views } (title)}
+        <Part level="h3" {title}>
+          <Rows>
+            {#each views as { stat } (stat.id)}
+              <ListRow
+                name={stat.name}
+                href="/character/{stat.address}"
+                look={stat.icon ? iconUrl(stat.icon) : ""}
+              />
+            {/each}
+          </Rows>
+        </Part>
+      {/each}
+    </div>
   </Part>
-  <p class="level">
-    <label for="level">Your level</label>
-    <span>
-      <NumberField id="level" most={character.most.level} value={levelOf()} onSet={setLevel} />
-    </span>
-  </p>
+  <Part id="plan" title="Plan your character">
+    <p>
+      Choose your race, attributes, skills and traits here. The pages of items, spells and merchants
+      then show the damage and the prices for your character. The hints only name weapons and armor
+      that you always get without a crime.
+    </p>
+    <p class="level">
+      <label for="level">Your level</label>
+      <span>
+        <NumberField id="level" most={character.most.level} value={levelOf()} onSet={setLevel} />
+      </span>
+      <button type="button" disabled={!isMoved(ids) && !isCreated()} onclick={startAnew}>
+        Reset
+      </button>
+    </p>
+  </Part>
   <!-- What the choices below change stays in view. -->
   <dl class="bar" bind:this={bar}>
     {#each values as { name, value } (name)}
@@ -294,20 +290,36 @@
     display: grid;
     gap: var(--space-4) var(--space-5);
   }
+  /* Names alone, because the page of each says what it does. */
+  .overview {
+    --columns: 4;
+  }
+  @media (max-width: 62rem) {
+    .overview {
+      --columns: 3;
+    }
+  }
+  @media (max-width: 40rem) {
+    .overview {
+      --columns: 2;
+    }
+  }
+  /* "Perception" is a word too long for half of the smallest window. */
+  @media (max-width: 22rem) {
+    .overview {
+      --columns: 1;
+    }
+  }
   .level {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    margin-top: var(--space-4);
+  }
+  .level button {
+    margin-left: var(--space-3);
   }
   .level span {
     width: 5rem;
-  }
-  .title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
   }
   .bar {
     position: sticky;

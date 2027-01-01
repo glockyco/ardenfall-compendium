@@ -17,10 +17,9 @@
 <script lang="ts">
   import type { GroundName } from "#lib/map/place.ts";
   import { joined, labelsOf } from "#lib/map/numbers.ts";
-  import type { Dot, Numbered, Path, ShownSpots, Sign, SpotMap } from "#lib/map/spots.ts";
+  import type { Dot, Numbered, Path, ShownSpots, SpotMap } from "#lib/map/spots.ts";
   import type { StillGround } from "#lib/map/still.ts";
   import Floors from "./Floors.svelte";
-  import KindIcon from "./KindIcon.svelte";
   import MapFrame, { type Ground } from "./MapFrame.svelte";
   import { mapTie } from "./maptie.svelte.ts";
   import { kinds } from "./marks.ts";
@@ -46,8 +45,6 @@
     dots: (Dot & Place)[];
     /** The ways that are hard to find. */
     ways?: Path[];
-    /** What the text names besides, such as whirlpools. All of them lie outside. */
-    signs?: readonly Sign[];
     /** The interiors in which some of the pins lie. */
     insides?: readonly InsideMap[];
     names: GroundName[];
@@ -66,7 +63,6 @@
     pins,
     dots,
     ways = [],
-    signs = [],
     insides = [],
     names,
     isShared = false,
@@ -105,15 +101,11 @@
     const own = [...Map.groupBy(marks, ({ label }) => label).values()].map(([first]) => first!);
     return isShared ? joined(own) : own;
   };
-  const signsHere = $derived(inside ? [] : signs);
-  /** The kinds of signs on a map, for the line below it. */
-  const kindsOf = (all: readonly Sign[]) => kinds.filter(({ id }) => all.some(({ kind }) => kind === id)); // prettier-ignore
   const shown = $derived<ShownSpots>({
     inside: inside && drawnOf(inside),
     pins: once(here(pins)),
     dots: here(dots),
     ways: inside ? [] : ways,
-    signs: signsHere,
     lifted,
   });
   const scenes = $derived(scenesOf(insides, pins));
@@ -165,7 +157,7 @@
       onPick: press,
       onPoint: (pin) => tie.point(pin === undefined ? [] : labelsOf(pin).map(idOf)),
       onStack: () => (lifted = nextFloor(lifted, floors)),
-      looks: [...doors, ...kindsOf(signs)].map(({ id, title, tone, drawing }) => ({
+      looks: doors.map(({ id, title, tone, drawing }) => ({
         id,
         title,
         drawing,
@@ -204,7 +196,6 @@
       pins={once(outside(pins))}
       dots={outside(dots)}
       {ways}
-      {signs}
       hrefOf={(label) => `#${idOf(labelsOf(label)[0]!)}`}
     />{/if}
 {/snippet}
@@ -229,9 +220,6 @@
     {/if}
     {#if isUnloaded}<p class="unloaded" role="status">This map didn't load.</p>{/if}
     {#snippet links()}
-      {#each kindsOf(signsHere) as { id, title } (id)}
-        <span class="key"><KindIcon {id} />{title}</span>
-      {/each}
       {#if inside}
         {@const legend = legendOf(inside.floors.length)}
         {#if legend}<p>{legend}</p>{/if}
@@ -282,14 +270,6 @@
   }
   .spots :global(.map-number:is(:hover, .pointed)) {
     box-shadow: 0 0 0 2px var(--ink);
-  }
-  .key {
-    margin-right: var(--space-3);
-    white-space: nowrap;
-  }
-  .key > :global(svg) {
-    margin-right: var(--space-1);
-    vertical-align: -0.45rem;
   }
   a {
     display: inline-block;

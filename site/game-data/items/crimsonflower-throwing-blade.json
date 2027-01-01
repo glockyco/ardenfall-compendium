@@ -1,0 +1,308 @@
+{
+  "kind": "item",
+  "address": "crimsonflower-throwing-blade",
+  "name": "Crimsonflower Throwing Blade",
+  "addition": null,
+  "alsoCalled": [
+    "Barbed Crimsonflower Throwing Blade",
+    "Venom Crimsonflower Throwing Blade"
+  ],
+  "type": "Throwing Blade",
+  "icon": {
+    "sha256": "5e9a0d408dc5c6bf0c882637879490fe604b4e066a41889423793550159b8a41",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Crimsonflower Throwing Blade",
+      "label": "Plain",
+      "icon": {
+        "sha256": "5e9a0d408dc5c6bf0c882637879490fe604b4e066a41889423793550159b8a41",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A slow-flying weapon that can be reused",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 11,
+        "weight": 0,
+        "damage": 16,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "thrown",
+          "attribute": "perception",
+          "skill": "marksman",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Perception",
+        "skill": {
+          "name": "Marksman",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Bleed chance",
+            "value": "100%",
+            "note": "2 damage over 1.5 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "100%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Chance to pick it up again",
+            "value": "100%",
+            "note": null,
+            "remark": null
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Barbed Crimsonflower Throwing Blade",
+      "label": "Barbed Crimsonflower Throwing Blade",
+      "icon": {
+        "sha256": "5e9a0d408dc5c6bf0c882637879490fe604b4e066a41889423793550159b8a41",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A slow-flying weapon that can be reused",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 75,
+        "weight": 0,
+        "damage": 16,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "thrown",
+          "attribute": "perception",
+          "skill": "marksman",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Perception",
+        "skill": {
+          "name": "Marksman",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Bleed chance",
+            "value": "100%",
+            "note": "2 damage over 1.5 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "100%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Chance to pick it up again",
+            "value": "100%",
+            "note": null,
+            "remark": null
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Hit",
+            "from": "Bleed Target",
+            "text": "Applies 2.5 Bleed Damage over 5 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "perception",
+                "skill": "marksman",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    6
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Bleed Target"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Venom Crimsonflower Throwing Blade",
+      "label": "Venom Crimsonflower Throwing Blade",
+      "icon": {
+        "sha256": "5e9a0d408dc5c6bf0c882637879490fe604b4e066a41889423793550159b8a41",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A slow-flying weapon that can be reused",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 75,
+        "weight": 0,
+        "damage": 16,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "thrown",
+          "attribute": "perception",
+          "skill": "marksman",
+          "minimum": 0
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Perception",
+        "skill": {
+          "name": "Marksman",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Bleed chance",
+            "value": "100%",
+            "note": "2 damage over 1.5 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "100%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Chance to pick it up again",
+            "value": "100%",
+            "note": null,
+            "remark": null
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Hit",
+            "from": "Poison",
+            "text": "Applies 2.5 Poison Damage over 5 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "perception",
+                "skill": "marksman",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    6
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Poison"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

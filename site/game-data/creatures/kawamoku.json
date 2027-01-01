@@ -1,0 +1,131 @@
+{
+  "kind": "creature",
+  "address": "kawamoku",
+  "name": "Kawamoku",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island south of Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -193.9,
+          "y": 157.1,
+          "z": -1250.1
+        },
+        {
+          "map": "world",
+          "x": -203.6,
+          "y": 157.3,
+          "z": -1257.6
+        },
+        {
+          "map": "world",
+          "x": -198.5,
+          "y": 157.1,
+          "z": -1246.6
+        },
+        {
+          "map": "world",
+          "x": -206.6,
+          "y": 157.2,
+          "z": -1247.4
+        },
+        {
+          "map": "world",
+          "x": -195.4,
+          "y": 155.8,
+          "z": -1257.8
+        }
+      ],
+      "count": 5,
+      "most": 5,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Waterlogged Cavern",
+        "address": "waterlogged-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2477.2,
+          "y": 27.2,
+          "z": 20.5
+        },
+        {
+          "map": "interior",
+          "x": 2474.9,
+          "y": 27.3,
+          "z": 17.3
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Kawamoku",
+      "level": 1,
+      "health": 1,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 10",
+      "name": "Kawamoku",
+      "level": 10,
+      "health": 1,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": "The Kawamoku lives in the Waterlogged Cavern and on the floating island south of Bisawa.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": null,
+  "armorAt": [],
+  "drops": [],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

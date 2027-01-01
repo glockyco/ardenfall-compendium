@@ -1,6 +1,7 @@
 import { uncheckedRefusal } from "./check.ts";
 import { wordingOf } from "./guides/moments.ts";
 import { mkdir, writeFile } from "node:fs/promises";
+import chosenGuesses from "../guesses.json";
 import { join } from "node:path";
 
 import { checkGuides, withGuides } from "./guides/check.ts";
@@ -11,6 +12,7 @@ import { publishRules } from "./publish/basics.ts";
 import { publishClosedPlaces } from "./publish/closed-places.ts";
 import { publishCharacter } from "./publish/character.ts";
 import { publishCreation } from "./publish/creation.ts";
+import { publishGuesses } from "./publish/guesses.ts";
 import { mapRefusals, refusals, type RuleDocuments, rulesRefusals } from "./publish/refusals.ts";
 import { replaceDocuments } from "./publish/replace.ts";
 import { staleMeetings } from "./publish/days.ts";
@@ -20,17 +22,15 @@ import { publishStates } from "./publish/states.ts";
 import { publishSite } from "./publish/site.ts";
 import { type Thing, thingsOf } from "./publish/things.ts";
 import { rulesRefusal } from "./rules/strength.ts";
-import { fingerprint, gameOf, publicRefusal } from "./snapshot/identity.ts";
+import { fingerprint } from "./snapshot/identity.ts";
 import { loadSnapshot, SnapshotError } from "./snapshot/load.ts";
 
 const USAGE =
-  "usage: bun run pipeline/src/publish.ts <public | protected> <snapshot folder> <plays folder> <guides folder | none> <capture of the map> <output folder>";
+  "usage: bun run pipeline/src/publish.ts <snapshot folder> <plays folder> <guides folder | none> <capture of the map> <output folder>";
 
 async function main(): Promise<number> {
-  const [audience, folder, playsFolder, guidesFolder, capture, output, ...rest] =
-    process.argv.slice(2);
+  const [folder, playsFolder, guidesFolder, capture, output, ...rest] = process.argv.slice(2);
   if (
-    (audience !== "public" && audience !== "protected") ||
     folder === undefined ||
     playsFolder === undefined ||
     guidesFolder === undefined ||
@@ -43,15 +43,12 @@ async function main(): Promise<number> {
   }
   const loaded = await loadSnapshot(folder);
   const { build } = loaded.snapshot;
-  const refusal =
-    (audience === "public" ? publicRefusal(build) : null) ??
-    rulesRefusal(build) ??
-    uncheckedRefusal(loaded);
+  const refusal = rulesRefusal(build) ?? uncheckedRefusal(loaded);
   if (refusal !== null) {
     console.error(`${refusal} Nothing was written.`);
     return 1;
   }
-  const plays = fitPlays(loaded, await playsOf(build.productName, playsFolder));
+  const plays = fitPlays(loaded, await playsOf(playsFolder));
   const plain = publishSite(loaded, plays, await wordingOf(guidesFolder));
   const guides = guidesFolder === "none" ? null : await checkGuides(guidesFolder, plain);
   const site = guides === null ? plain : withGuides(plain, guides);
@@ -67,7 +64,9 @@ async function main(): Promise<number> {
     lore: site.lore,
     closed: publishClosedPlaces(site),
   };
+  const guesses = publishGuesses(chosenGuesses, places.documents);
   const problems = [
+    ...guesses.problems,
     ...refusals(site, guides?.spoken),
     ...rulesRefusals(site, rules, guides?.spoken ?? new Set()),
     ...(guides?.problems ?? []),
@@ -77,8 +76,6 @@ async function main(): Promise<number> {
 
   const drawn: string[] = [];
   const record = {
-    audience,
-    game: gameOf(build),
     build: fingerprint(build),
     version: build.gameVersion,
     // The day on which the mod read the game.
@@ -97,6 +94,7 @@ async function main(): Promise<number> {
       achievements: site.achievements,
       start: site.start,
       places: places.index,
+      guesses: guesses.documents,
       ...rules,
     };
     for (const [name, document] of Object.entries(single))

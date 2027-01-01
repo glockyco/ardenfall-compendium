@@ -1,0 +1,3304 @@
+{
+  "kind": "creature",
+  "address": "javak",
+  "name": "Javak",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2614.6,
+          "y": 33.4,
+          "z": -758.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island north of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 8.6,
+          "y": 112.2,
+          "z": -824.3
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island southwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -102.8,
+          "y": 170.4,
+          "z": -968.8
+        },
+        {
+          "map": "world",
+          "x": -88.3,
+          "y": 170.5,
+          "z": -982
+        }
+      ],
+      "count": 4,
+      "most": 4,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -137.2,
+          "y": 49.8,
+          "z": -931.1
+        },
+        {
+          "map": "world",
+          "x": -112.6,
+          "y": 57.9,
+          "z": -957.7
+        }
+      ],
+      "count": 4,
+      "most": 4,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3180.3,
+          "y": 60.1,
+          "z": 3835.6
+        },
+        {
+          "map": "interior",
+          "x": -3177.8,
+          "y": 60,
+          "z": 3835.2
+        },
+        {
+          "map": "interior",
+          "x": -3178,
+          "y": 60.3,
+          "z": 3837.7
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "forms": [
+        "Level 4"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Karu Ruin Cave",
+        "address": "karu-ruin-cave"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2688.1,
+          "y": 52.5,
+          "z": -291.1
+        },
+        {
+          "map": "interior",
+          "x": -2673.5,
+          "y": 52.5,
+          "z": -280
+        }
+      ],
+      "count": 4,
+      "most": 4,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, 52 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Traveling Caravan",
+        "address": "traveling-caravan-northeast-of-ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -71.2,
+          "y": 51.8,
+          "z": -383.8
+        }
+      ],
+      "count": 3,
+      "most": 4,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, 65 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -46.1,
+          "y": 33.3,
+          "z": -642.1
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, 58 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of Butcher's Camp",
+        "address": "butchers-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -436.3,
+          "y": 32.3,
+          "z": -830.5
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, 58 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of the Meiji Teahouse",
+        "address": "meiji-teahouse"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -482.7,
+          "y": 37.9,
+          "z": -738.2
+        },
+        {
+          "map": "world",
+          "x": -483.4,
+          "y": 37.9,
+          "z": -735.5
+        },
+        {
+          "map": "world",
+          "x": -480.8,
+          "y": 37.9,
+          "z": -736.2
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, 46 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of Butcher's Camp",
+        "address": "butchers-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -461.6,
+          "y": 32.5,
+          "z": -774.8
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, 58 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -268,
+          "y": 53.6,
+          "z": -544.8
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, 65 health"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "25% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "25% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "25%"
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -226.6,
+          "y": 45.3,
+          "z": -579.9
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, 58 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of the Yanaki Graveyard",
+        "address": "yanaki-graveyard"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -571.1,
+          "y": 54,
+          "z": -342.9
+        },
+        {
+          "map": "world",
+          "x": -583.2,
+          "y": 54.6,
+          "z": -348.3
+        }
+      ],
+      "count": 8,
+      "most": 10,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, 78 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of the Yanaki Graveyard",
+        "address": "yanaki-graveyard"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -578.3,
+          "y": 56.1,
+          "z": -311.4
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, 65 health"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.25
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "25% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "25% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "25%"
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -160.3,
+          "y": 39.4,
+          "z": -543.3
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, 58 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Yanaki Graveyard",
+        "address": "yanaki-graveyard"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -526,
+          "y": 50.1,
+          "z": -332.2
+        }
+      ],
+      "count": 3,
+      "most": 4,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, 65 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Merchant Camp",
+        "address": "merchant-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -292.2,
+          "y": 39.5,
+          "z": 69.3
+        },
+        {
+          "map": "world",
+          "x": -281.8,
+          "y": 39.6,
+          "z": 95.4
+        }
+      ],
+      "count": 6,
+      "most": 8,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, 65 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of Lost Vein",
+        "address": "lost-vein"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -82.1,
+          "y": 46.5,
+          "z": 91.3
+        }
+      ],
+      "count": 4,
+      "most": 5,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, 78 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -132.1,
+          "y": 49.6,
+          "z": -283.5
+        },
+        {
+          "map": "world",
+          "x": -134.6,
+          "y": 47.9,
+          "z": -273.2
+        }
+      ],
+      "count": 6,
+      "most": 8,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of Twisted Hollow",
+        "address": "twisted-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -19.1,
+          "y": 43.7,
+          "z": -168.2
+        }
+      ],
+      "count": 3,
+      "most": 4,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of the Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 59.8,
+          "y": 41.3,
+          "z": -304.9
+        }
+      ],
+      "count": 3,
+      "most": 4,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Kawasi Plantation",
+        "address": "kawasi-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -525,
+          "y": 43.4,
+          "z": -191.9
+        }
+      ],
+      "count": 4,
+      "most": 5,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Javak",
+      "level": 1,
+      "health": 46,
+      "physicalArmor": 3,
+      "magicArmor": 4,
+      "experience": 5,
+      "attacks": [
+        {
+          "kind": "Leap",
+          "damage": 14,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 12,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 7,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Poison",
+          "share": 1
+        },
+        {
+          "against": "Shock",
+          "share": -0.5
+        }
+      ],
+      "effects": [
+        "Weakened"
+      ]
+    },
+    {
+      "label": "Level 3",
+      "name": "Javak",
+      "level": 3,
+      "health": 52,
+      "physicalArmor": 4,
+      "magicArmor": 5,
+      "experience": 5,
+      "attacks": [
+        {
+          "kind": "Leap",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 12,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 11,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Poison",
+          "share": 1
+        },
+        {
+          "against": "Shock",
+          "share": -0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 4",
+      "name": "Javak",
+      "level": 4,
+      "health": 46,
+      "physicalArmor": 3,
+      "magicArmor": 4,
+      "experience": 5,
+      "attacks": [
+        {
+          "kind": "Leap",
+          "damage": 20,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 12,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Poison",
+          "share": 1
+        },
+        {
+          "against": "Shock",
+          "share": -0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 5, 52 health",
+      "name": "Javak",
+      "level": 5,
+      "health": 52,
+      "physicalArmor": 4,
+      "magicArmor": 5,
+      "experience": 5,
+      "attacks": [
+        {
+          "kind": "Leap",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 12,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 11,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Poison",
+          "share": 1
+        },
+        {
+          "against": "Shock",
+          "share": -0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 5, 58 health",
+      "name": "Javak",
+      "level": 5,
+      "health": 58,
+      "physicalArmor": 5,
+      "magicArmor": 4,
+      "experience": 8,
+      "attacks": [
+        {
+          "kind": "Leap",
+          "damage": 24,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 12,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 12,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Poison",
+          "share": 1
+        },
+        {
+          "against": "Shock",
+          "share": -0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 5, 65 health",
+      "name": "Javak",
+      "level": 5,
+      "health": 65,
+      "physicalArmor": 7,
+      "magicArmor": 6,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Leap",
+          "damage": 28,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 12,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 14,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Poison",
+          "share": 1
+        },
+        {
+          "against": "Shock",
+          "share": -0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 6, 46 health",
+      "name": "Javak",
+      "level": 6,
+      "health": 46,
+      "physicalArmor": 3,
+      "magicArmor": 4,
+      "experience": 5,
+      "attacks": [
+        {
+          "kind": "Leap",
+          "damage": 20,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 12,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Poison",
+          "share": 1
+        },
+        {
+          "against": "Shock",
+          "share": -0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 6, 58 health",
+      "name": "Javak",
+      "level": 6,
+      "health": 58,
+      "physicalArmor": 5,
+      "magicArmor": 4,
+      "experience": 8,
+      "attacks": [
+        {
+          "kind": "Leap",
+          "damage": 24,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 12,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 12,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Poison",
+          "share": 1
+        },
+        {
+          "against": "Shock",
+          "share": -0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 7, 58 health",
+      "name": "Javak",
+      "level": 7,
+      "health": 58,
+      "physicalArmor": 5,
+      "magicArmor": 4,
+      "experience": 8,
+      "attacks": [
+        {
+          "kind": "Leap",
+          "damage": 24,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 12,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 12,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Poison",
+          "share": 1
+        },
+        {
+          "against": "Shock",
+          "share": -0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 7, 65 health",
+      "name": "Javak",
+      "level": 7,
+      "health": 65,
+      "physicalArmor": 7,
+      "magicArmor": 6,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Leap",
+          "damage": 28,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 12,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 14,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Poison",
+          "share": 1
+        },
+        {
+          "against": "Shock",
+          "share": -0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 7, 78 health",
+      "name": "Javak",
+      "level": 7,
+      "health": 78,
+      "physicalArmor": 9,
+      "magicArmor": 8,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Leap",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 12,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Poison",
+          "share": 1
+        },
+        {
+          "against": "Shock",
+          "share": -0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 8, 65 health",
+      "name": "Javak",
+      "level": 8,
+      "health": 65,
+      "physicalArmor": 7,
+      "magicArmor": 6,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Leap",
+          "damage": 28,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 12,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 14,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Poison",
+          "share": 1
+        },
+        {
+          "against": "Shock",
+          "share": -0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 8, 78 health",
+      "name": "Javak",
+      "level": 8,
+      "health": 78,
+      "physicalArmor": 9,
+      "magicArmor": 8,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Leap",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 12,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Poison",
+          "share": 1
+        },
+        {
+          "against": "Shock",
+          "share": -0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 9",
+      "name": "Javak",
+      "level": 9,
+      "health": 65,
+      "physicalArmor": 7,
+      "magicArmor": 6,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Leap",
+          "damage": 28,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 12,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 14,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Poison",
+          "share": 1
+        },
+        {
+          "against": "Shock",
+          "share": -0.5
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 10",
+      "name": "Javak",
+      "level": 10,
+      "health": 78,
+      "physicalArmor": 9,
+      "magicArmor": 8,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Leap",
+          "damage": 44,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 12,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Poison",
+          "share": 1
+        },
+        {
+          "against": "Shock",
+          "share": -0.5
+        }
+      ],
+      "effects": []
+    }
+  ],
+  "opening": "The Javak lives in the Katsowa Coastal Cavern, west of the Nasuke Homestead and in 20 other places.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 3 to 9 damage or a spell of 4 to 8 damage, depending on its level. It blocks a smaller share of stronger hits.",
+  "armorAt": [
+    {
+      "forms": [
+        "Level 1"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 3 damage or a spell of 4 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 3"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 4 damage or a spell of 5 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 4"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 3 damage or a spell of 4 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5, 52 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 4 damage or a spell of 5 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5, 65 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 7 damage or a spell of 6 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5, 58 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 5 damage or a spell of 4 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 6, 58 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 5 damage or a spell of 4 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 6, 46 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 3 damage or a spell of 4 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 7, 65 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 7 damage or a spell of 6 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 7, 58 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 5 damage or a spell of 4 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 7, 78 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 8 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 8, 65 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 7 damage or a spell of 6 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 8, 78 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 8 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 9"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 7 damage or a spell of 6 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 10"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 8 damage. It blocks a smaller share of stronger hits."
+    }
+  ],
+  "drops": [
+    {
+      "item": {
+        "name": "Javak Skin",
+        "address": "javak-skin"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 35
+    },
+    {
+      "item": {
+        "name": "Common Raw Meat",
+        "address": "raw-meat"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 1
+        },
+        "any": 1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 32
+    }
+  ],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of Butcher's Camp",
+        "address": "butchers-camp"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of the Meiji Teahouse",
+        "address": "meiji-teahouse"
+      },
+      "count": 3,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 3
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 3
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Yanaki Graveyard",
+        "address": "yanaki-graveyard"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of the Yanaki Graveyard",
+        "address": "yanaki-graveyard"
+      },
+      "count": 4,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 4
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 4
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Kawasi Plantation",
+        "address": "kawasi-plantation"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of Butcher's Camp",
+        "address": "butchers-camp"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of Ishgana",
+        "address": "ishgana"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of Ishgana",
+        "address": "ishgana"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northwest of the Merchant Camp",
+        "address": "merchant-camp"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island southwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of the Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Traveling Caravan",
+        "address": "traveling-caravan-northeast-of-ishgana"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of Ishgana",
+        "address": "ishgana"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of Twisted Hollow",
+        "address": "twisted-hollow"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of Lost Vein",
+        "address": "lost-vein"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island north of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of the Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "count": 3,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 3
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Karu Ruin Cave",
+        "address": "karu-ruin-cave"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Javak Skin",
+            "address": "javak-skin"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    }
+  ],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

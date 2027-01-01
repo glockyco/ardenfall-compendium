@@ -1,0 +1,803 @@
+{
+  "kind": "person",
+  "address": "hutsa",
+  "name": "Hutsa",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -268,
+          "y": 53.6,
+          "z": -544.8
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.75
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "75% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "75% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "75%"
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of the Yanaki Graveyard",
+        "address": "yanaki-graveyard"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -578.3,
+          "y": 56.1,
+          "z": -311.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7"
+      ],
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.75
+      },
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "75% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "75% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "75%"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 7",
+      "name": "Hutsa",
+      "level": 7,
+      "health": 125,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Ishgana",
+      "address": "ishgana"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "There are 2 people called Hutsa",
+    "others": [
+      "You meet them in Ishgana and south of the Yanaki Graveyard."
+    ]
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Wind Carved Shortbow",
+        "address": "wind-carved-shortbow"
+      },
+      "version": null,
+      "type": "Shortbow",
+      "value": 500,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.75
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Hutsa",
+          "kind": "kill",
+          "text": "They carry it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "75% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "75% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "75%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hutsa Boots",
+        "address": "hutsa-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.75
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Hutsa",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "75% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "75% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "75%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hutsa Gloves",
+        "address": "hutsa-gloves"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.75
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Hutsa",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "75% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "75% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "75%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hutsa Pants",
+        "address": "hutsa-pants"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.25,
+          "to": 0.25
+        },
+        "any": 0.75
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Hutsa",
+          "kind": "kill",
+          "text": "They wear them. Kill them and take them from their bodies.",
+          "also": "You can also kill them and take them from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "75% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "75% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "75%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hutsa Cuirass",
+        "address": "hutsa-cuirass"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.5
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Hutsa",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "75% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "75% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "75%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 3,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.125,
+          "to": 0.125
+        },
+        "any": 0.375
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": true,
+          "isWorn": false,
+          "who": "Hutsa",
+          "kind": "kill",
+          "text": "Kill them and take it from their bodies, or pickpocket it while they aren't holding it.",
+          "also": "You can also kill them and take it from their bodies, or pickpocket it while they aren't holding it.",
+          "short": "Kill or pickpocket them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "75% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "75% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "75%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Hutsa Shirt",
+        "address": "hutsa-shirt"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.08333,
+          "to": 0.08333
+        },
+        "any": 0.25
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Hutsa",
+          "kind": "kill",
+          "text": "They wear it. Kill them and take it from their bodies.",
+          "also": "You can also kill them and take it from their bodies.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "75% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "75% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "75%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Barbed Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 5,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.03125,
+          "to": 0.03125
+        },
+        "any": 0.09375
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": true,
+          "isWorn": false,
+          "who": "Hutsa",
+          "kind": "kill",
+          "text": "Kill them and take it from their bodies, or pickpocket it while they aren't holding it.",
+          "also": "You can also kill them and take it from their bodies, or pickpocket it while they aren't holding it.",
+          "short": "Kill or pickpocket them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "75% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "75% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "75%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ember Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 5,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.03125,
+          "to": 0.03125
+        },
+        "any": 0.09375
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": true,
+          "isWorn": false,
+          "who": "Hutsa",
+          "kind": "kill",
+          "text": "Kill them and take it from their bodies, or pickpocket it while they aren't holding it.",
+          "also": "You can also kill them and take it from their bodies, or pickpocket it while they aren't holding it.",
+          "short": "Kill or pickpocket them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "75% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "75% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "75%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Rime Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 5,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.03125,
+          "to": 0.03125
+        },
+        "any": 0.09375
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": true,
+          "isWorn": false,
+          "who": "Hutsa",
+          "kind": "kill",
+          "text": "Kill them and take it from their bodies, or pickpocket it while they aren't holding it.",
+          "also": "You can also kill them and take it from their bodies, or pickpocket it while they aren't holding it.",
+          "short": "Kill or pickpocket them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "75% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "75% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "75%"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Spark Steel Wing Arrow",
+        "address": "steel-wing-arrow"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 5,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.03125,
+          "to": 0.03125
+        },
+        "any": 0.09375
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": true,
+          "isWorn": false,
+          "who": "Hutsa",
+          "kind": "kill",
+          "text": "Kill them and take it from their bodies, or pickpocket it while they aren't holding it.",
+          "also": "You can also kill them and take it from their bodies, or pickpocket it while they aren't holding it.",
+          "short": "Kill or pickpocket them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "appears",
+          "text": "75% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "75% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "75%"
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [],
+  "day": null,
+  "home": null,
+  "closed": []
+}

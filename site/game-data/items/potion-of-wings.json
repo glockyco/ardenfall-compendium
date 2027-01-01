@@ -1,0 +1,107 @@
+{
+  "kind": "item",
+  "address": "potion-of-wings",
+  "name": "Potion of Wings",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Potion",
+  "icon": {
+    "sha256": "ea88b1b1b80c123fb4b778482b464f6ee032c89638299b354dd23e100c4edb0b",
+    "tint": "#c28affff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Potion of Wings",
+      "label": null,
+      "icon": {
+        "sha256": "ea88b1b1b80c123fb4b778482b464f6ee032c89638299b354dd23e100c4edb0b",
+        "tint": "#c28affff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "from": null,
+            "text": "Gain the ability to levitate for 15 seconds. Increases Speed by 10% for 15 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                null,
+                {
+                  "by": [
+                    0,
+                    20
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [
+          {
+            "effect": "Levitation",
+            "level": 1,
+            "seconds": 15
+          },
+          {
+            "effect": "Speed",
+            "level": 20,
+            "seconds": 15
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

@@ -1,0 +1,600 @@
+{
+  "kind": "place",
+  "address": "karu-ruin-cave",
+  "name": "Karu Ruin Cave",
+  "addition": null,
+  "type": "Interior",
+  "isDungeon": true,
+  "opening": "The entrance is south of the Small Cavern.",
+  "whereabouts": "Entrance south of the Small Cavern",
+  "about": [
+    {
+      "mark": null,
+      "text": "A door in the upper part of this cave leads down into the hall of an old ruin.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "Javak and Hollow Horns attack you there, and more beasts come once the first ones are dead.",
+      "links": [
+        {
+          "text": "Javak",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Javak",
+            "address": "javak"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Hollow Horns",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Hollow Horn",
+            "address": "hollow-horn"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Yakuvaru",
+    "address": "yakuvaru"
+  },
+  "centre": null,
+  "places": [],
+  "access": "1 entrance, from south of the Small Cavern.",
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Karu Ruin Cave",
+        "address": "karu-ruin-cave"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": -2700.1,
+        "y": 66,
+        "z": -269.1
+      },
+      "there": {
+        "map": "interior",
+        "x": -2701.8,
+        "y": 53.2,
+        "z": -269.2
+      },
+      "out": {
+        "door": "Karu Ruin Cave",
+        "conditions": []
+      },
+      "in": {
+        "door": "Karu Ruin Cave",
+        "conditions": []
+      },
+      "oneWay": null
+    },
+    {
+      "to": {
+        "kind": "place",
+        "name": "South of the Small Cavern",
+        "address": "small-cavern-in-arawasi-crags"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": -2714,
+        "y": 68.4,
+        "z": -295.8
+      },
+      "there": {
+        "map": "world",
+        "x": 66.7,
+        "y": 50.5,
+        "z": -790.8
+      },
+      "out": {
+        "door": "Arawasi Crags",
+        "conditions": []
+      },
+      "in": {
+        "door": "Karu Ruin Cave",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2722.9,
+          "y": 65.6,
+          "z": -307.6
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [],
+  "creatures": [
+    {
+      "name": "Alpha Laiken",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2688.1,
+          "y": 52.5,
+          "z": -291.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 5, attacks with strikes, leaps and bursts"
+      ]
+    },
+    {
+      "name": "Alpha Laiken",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2671.7,
+          "y": 52.6,
+          "z": -299.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 5, attacks with strikes, leaps and bursts"
+      ]
+    },
+    {
+      "name": "Hollow Horn",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2703.2,
+          "y": 52.7,
+          "z": -266.7
+        },
+        {
+          "map": "interior",
+          "x": -2702.7,
+          "y": 52.7,
+          "z": -270.8
+        },
+        {
+          "map": "interior",
+          "x": -2682.2,
+          "y": 52.5,
+          "z": -300.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Hollow Horn",
+        "address": "hollow-horn"
+      },
+      "forms": [
+        "Level 5, 40 health"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2688.1,
+          "y": 52.5,
+          "z": -291.1
+        },
+        {
+          "map": "interior",
+          "x": -2673.5,
+          "y": 52.5,
+          "z": -280
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 4,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 5, 52 health"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2688.1,
+          "y": 52.5,
+          "z": -291.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 5, 70 health"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2671.7,
+          "y": 52.6,
+          "z": -299.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 5, 70 health"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2693.6,
+          "y": 64.9,
+          "z": -268.5
+        },
+        {
+          "map": "interior",
+          "x": -2692.2,
+          "y": 64.9,
+          "z": -270.5
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 5, 70 health"
+      ]
+    },
+    {
+      "name": "Niko",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2666.8,
+          "y": 52.5,
+          "z": -300.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Niko",
+        "address": "niko"
+      },
+      "forms": [
+        "Level 5, attacks with shots, strikes and leaps, 65 health"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2705.3,
+          "y": 65.3,
+          "z": -268.7
+        },
+        {
+          "map": "interior",
+          "x": -2684,
+          "y": 64.3,
+          "z": -303.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 7,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2706.6,
+          "y": 53.3,
+          "z": -267
+        },
+        {
+          "map": "interior",
+          "x": -2706.4,
+          "y": 52.6,
+          "z": -266.7
+        },
+        {
+          "map": "interior",
+          "x": -2706.8,
+          "y": 52.6,
+          "z": -267.5
+        },
+        {
+          "map": "interior",
+          "x": -2698.8,
+          "y": 52.8,
+          "z": -274.7
+        },
+        {
+          "map": "interior",
+          "x": -2700.4,
+          "y": 52.7,
+          "z": -274.3
+        },
+        {
+          "map": "interior",
+          "x": -2683.2,
+          "y": 52.5,
+          "z": -303.7
+        },
+        {
+          "map": "interior",
+          "x": -2683.6,
+          "y": 52.5,
+          "z": -302.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Magically Reinforced Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2679.1,
+          "y": 62.3,
+          "z": -296.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. You need Alteration Magic 70.",
+          "short": "Locked",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "You need Alteration Magic 70.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    }
+  ],
+  "nothing": null
+}

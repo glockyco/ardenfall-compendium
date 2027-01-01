@@ -1,0 +1,220 @@
+{
+  "kind": "place",
+  "address": "silver-stream",
+  "name": "Silver Stream",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Silver Stream is in the northwest of Ishgana.",
+  "whereabouts": "In the northwest of Ishgana",
+  "about": [
+    {
+      "mark": null,
+      "text": "In \"A Breath of Fresh Air\", you collect fresh water at the source of this stream for Shrinemaiden Tama to bless.",
+      "links": [
+        {
+          "text": "A Breath of Fresh Air",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "A Breath of Fresh Air",
+            "address": "a-breath-of-fresh-air"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Shrinemaiden Tama",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Shrinemaiden Tama",
+            "address": "shrinemaiden-tama"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "A piece of Soap lies on the bank, and taking it isn't stealing.",
+      "links": [
+        {
+          "text": "Soap",
+          "item": {
+            "name": "Soap",
+            "address": "soap"
+          },
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "You can use it to get the soot off Flamemaker Hidari in \"Cleaned Up\".",
+      "links": [
+        {
+          "text": "Flamemaker Hidari",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Flamemaker Hidari",
+            "address": "flamemaker-hidari"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Cleaned Up",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Cleaned Up",
+            "address": "cleaned-up"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Plains of Gan",
+    "address": "plains-of-gan"
+  },
+  "centre": {
+    "map": "world",
+    "x": -330.1,
+    "y": 73.1,
+    "z": -378.6
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [],
+  "creatures": [],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Silver Spring Water",
+        "address": "silver-spring-water"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "gift",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -315.8,
+          "y": 50.9,
+          "z": -377.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "A Breath of Fresh Air"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"A Breath of Fresh Air\".",
+          "short": "Quest: A Breath of Fresh Air",
+          "moment": null,
+          "during": "A Breath of Fresh Air"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Brightcap",
+        "address": "brightcap"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -334.3,
+          "y": 58.9,
+          "z": -365
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 3 days.",
+          "short": "Back after 3 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [],
+  "nothing": null
+}

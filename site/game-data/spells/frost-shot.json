@@ -1,0 +1,650 @@
+{
+  "kind": "spell",
+  "address": "frost-shot",
+  "name": "Frost Shot",
+  "addition": null,
+  "icon": {
+    "sha256": "6facdee8185702ced9e8eb3b1bb87c12646ce81350d70bf48248b2cd53404ebe",
+    "tint": "#72cfffff"
+  },
+  "skill": "Elemental Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Stave of Lesser Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        {
+          "text": "Casts a fast moving shard of ice.",
+          "grows": null
+        },
+        {
+          "text": "Applies 5.7 Frost Damage on impact. Slows down and applies 7.1 Frost Damage over 4 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  4
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 12,
+      "cooldown": 0.7,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "Southeast of the Shattered Sanctum",
+          "address": "shattered-sanctum",
+          "region": "Suromi Southern Coast",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -425.4,
+            "y": 77.9,
+            "z": -1018.5
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "An Outlaw carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "An Outlaw southeast of the Shattered Sanctum drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Southeast of the Shattered Sanctum",
+          "address": "shattered-sanctum"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Ragged Stave of Icicle",
+        "address": "ragged-stave-of-icicle"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        {
+          "text": "Casts a fast moving shard of ice.",
+          "grows": null
+        },
+        {
+          "text": "Applies 8.5 Frost Damage on impact. Slows down and applies 7.1 Frost Damage over 4 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 1
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  6
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 10,
+      "cooldown": 0.7,
+      "minimumSkill": 1,
+      "source": {
+        "kind": "lying",
+        "from": null,
+        "page": null,
+        "place": {
+          "name": "Katsowa Coastal Cavern",
+          "address": "katsowa-coastal-cavern",
+          "region": null,
+          "entrances": [
+            {
+              "place": "Near the start of the game",
+              "address": "bisawa",
+              "spot": {
+                "map": "world",
+                "x": -372.5,
+                "y": 36.5,
+                "z": -1098.2
+              }
+            },
+            {
+              "place": "Bisawa",
+              "address": "bisawa",
+              "spot": {
+                "map": "world",
+                "x": -284.2,
+                "y": 31.2,
+                "z": -1086.7
+              }
+            }
+          ]
+        },
+        "spots": [
+          {
+            "map": "interior",
+            "x": 2614.7,
+            "y": 34.2,
+            "z": -727.6
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can find it in the Katsowa Coastal Cavern.",
+        "version": null,
+        "kind": "lying",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Katsowa Coastal Cavern",
+          "address": "katsowa-coastal-cavern"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        {
+          "text": "Casts a fast moving shard of ice.",
+          "grows": null
+        },
+        {
+          "text": "Applies 11 Frost Damage on impact. Slows down and applies 9.3 Frost Damage over 4 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  8
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  6.5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 14,
+      "cooldown": 0.7,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "Asagyashu Arohari Ruins",
+          "address": "asagyashu-arohari-ruins",
+          "region": "Arawasi Crags",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 18.4,
+            "y": 62.7,
+            "z": -586.6
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "An Outlaw carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "An Outlaw in the Asagyashu Arohari Ruins drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Asagyashu Arohari Ruins",
+          "address": "asagyashu-arohari-ruins"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        {
+          "text": "Casts a fast moving shard of ice.",
+          "grows": null
+        },
+        {
+          "text": "Applies 14 Frost Damage on impact. Slows down and applies 11 Frost Damage over 4 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  8
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 28,
+      "cooldown": 0.7,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "Outlaw Hideout",
+          "address": "outlaw-hideout",
+          "region": null,
+          "entrances": [
+            {
+              "place": "Northeast of Shuko-Yan",
+              "address": "shuko-yan",
+              "spot": {
+                "map": "world",
+                "x": -195.7,
+                "y": 41.1,
+                "z": -165.6
+              }
+            }
+          ]
+        },
+        "spots": [
+          {
+            "map": "interior",
+            "x": -2340.1,
+            "y": 11.8,
+            "z": 3157.2
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "An Outlaw carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "An Outlaw in the Outlaw Hideout drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Outlaw Hideout",
+          "address": "outlaw-hideout"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Supreme Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        {
+          "text": "Casts a fast moving shard of ice.",
+          "grows": null
+        },
+        {
+          "text": "Applies 20 Frost Damage on impact. Slows down and applies 13 Frost Damage over 4 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  14
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  9
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 46,
+      "cooldown": 0.7,
+      "minimumSkill": null,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Haneyura Temple of the Flower",
+          "address": "haneyura-temple-of-the-flower",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -171.2,
+            "y": 46.3,
+            "z": -48.9
+          },
+          {
+            "map": "world",
+            "x": -149.8,
+            "y": 73.1,
+            "z": -40.7
+          }
+        ],
+        "count": 2,
+        "amount": {
+          "from": 1,
+          "to": 3
+        },
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.1279,
+            "to": 0.1279
+          },
+          "any": 0.2394
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "kind": "appears",
+            "text": "Only there from 20:00 to 4:00.",
+            "short": "20:00 to 4:00",
+            "hours": "20:00 to 4:00",
+            "share": null
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "There is up to a 29% chance to find it in the 3 chests in the Haneyura Temple of the Flower. Two of them are only there from 20:00 to 4:00, and one is locked (Hard).",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Haneyura Temple of the Flower",
+          "address": "haneyura-temple-of-the-flower"
+        },
+        "price": null,
+        "chance": {
+          "kind": "chance",
+          "each": {
+            "from": 0.06556,
+            "to": 0.1279
+          },
+          "any": 0.2893
+        },
+        "condition": null
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 0
+}

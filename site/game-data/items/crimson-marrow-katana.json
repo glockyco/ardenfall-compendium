@@ -1,0 +1,781 @@
+{
+  "kind": "item",
+  "address": "crimson-marrow-katana",
+  "name": "Crimson Marrow Katana",
+  "addition": null,
+  "alsoCalled": [
+    "Absorbing Bone Katana",
+    "Bone Draining Katana",
+    "Bonebolt Katana",
+    "Burning Marrowblade",
+    "Exhausting Bone Katana",
+    "Frosted Marrowblade"
+  ],
+  "type": "Light Weapon",
+  "icon": {
+    "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Crimson Marrow Katana",
+      "label": "Plain",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A traditional weapon crafted from monster bone and marrow",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 300,
+        "weight": 9,
+        "damage": 28,
+        "shot": null,
+        "heavyAttackDamage": 33.6,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 20
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 20,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 1.3 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Absorbing Bone Katana",
+      "label": "Absorbing Bone Katana",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A traditional weapon crafted from monster bone and marrow",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 350,
+        "weight": 9,
+        "damage": 28,
+        "shot": null,
+        "heavyAttackDamage": 33.6,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 20
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 20,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 1.3 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Heavy Attack",
+            "from": "Absorb Health",
+            "text": "Absorbs 1.7 Health from the target to you over 1 second.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 20
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    14
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Absorb Health"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Bone Draining Katana",
+      "label": "Bone Draining Katana",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A traditional weapon crafted from monster bone and marrow",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 350,
+        "weight": 9,
+        "damage": 28,
+        "shot": null,
+        "heavyAttackDamage": 33.6,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 20
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 20,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 1.3 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Heavy Attack",
+            "from": "Absorb Mana",
+            "text": "Absorbs 0.9 Mana from the target to you over 1 second.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 20
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    7
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Absorb Mana"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Bonebolt Katana",
+      "label": "Bonebolt Katana",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A traditional weapon crafted from monster bone and marrow",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 350,
+        "weight": 9,
+        "damage": 28,
+        "shot": null,
+        "heavyAttackDamage": 33.6,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 20
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 20,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 1.3 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Heavy Attack",
+            "from": "Shock",
+            "text": "Applies 1 Shock Damage and reduces Stamina by 0 over 0.5 seconds. Heavy attack deals Shock Damage.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 20
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    8
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    -0.5556,
+                    4.4444
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Shock"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Burning Marrowblade",
+      "label": "Burning Marrowblade",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A traditional weapon crafted from monster bone and marrow",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 350,
+        "weight": 9,
+        "damage": 28,
+        "shot": null,
+        "heavyAttackDamage": 33.6,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 20
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 20,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 1.3 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Heavy Attack",
+            "from": "Burning",
+            "text": "Applies 1.4 Fire Damage over 3 seconds. Heavy attack deals Fire Damage.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 20
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    11
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Burning"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Exhausting Bone Katana",
+      "label": "Exhausting Bone Katana",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A traditional weapon crafted from monster bone and marrow",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 350,
+        "weight": 9,
+        "damage": 28,
+        "shot": null,
+        "heavyAttackDamage": 33.6,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 20
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 20,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 1.3 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Heavy Attack",
+            "from": "Absorb Stamina",
+            "text": "Absorbs 0.9 Stamina from the target to you over 1 second.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 20
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    7
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Absorb Stamina"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Frosted Marrowblade",
+      "label": "Frosted Marrowblade",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A traditional weapon crafted from monster bone and marrow",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 350,
+        "weight": 9,
+        "damage": 28,
+        "shot": null,
+        "heavyAttackDamage": 33.6,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 20
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 20,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 1.3 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Heavy Attack",
+            "from": "Frost",
+            "text": "Slows down and applies 1.2 Frost Damage over 4 seconds. Heavy attack deals Frost Damage.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 20
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    10
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Frost"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

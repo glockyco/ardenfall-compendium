@@ -1,0 +1,72 @@
+{
+  "kind": "item",
+  "address": "slate-of-poison-trap",
+  "name": "Slate of Poison Trap",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Conjuring Magic Slate",
+  "icon": {
+    "sha256": "eaaac982058459f47efba917d5138e02b3ddc497542b1ef3cebc7d9029393021",
+    "tint": null
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Slate of Poison Trap",
+      "label": null,
+      "icon": {
+        "sha256": "eaaac982058459f47efba917d5138e02b3ddc497542b1ef3cebc7d9029393021",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 5,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Poison Trap",
+            "address": "poison-trap"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

@@ -1,0 +1,619 @@
+{
+  "kind": "place",
+  "address": "pagitulo-aquafields",
+  "name": "Pagitulo Aquafields",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Pagitulo Aquafields are south of Ishgana in the Arawasi Crags.",
+  "whereabouts": "South of Ishgana, in the Arawasi Crags",
+  "about": [
+    {
+      "mark": null,
+      "text": "In the fenced pond of this farm, a family raises Ogobi. The Ogobi Farmer says that they add salt to the water until it tastes like the sea.",
+      "links": [
+        {
+          "text": "Ogobi",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Ogobi",
+            "address": "ogobi"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Ogobi Farmer",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Ogobi Farmer",
+            "address": "ogobi-farmer"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "A few nights ago, outlaws broke in and took the Queen, and the family can't breed more Ogobi without her.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "Offer the farmer your help to begin \"The Stolen Queen\" and go after the outlaws.",
+      "links": [
+        {
+          "text": "The Stolen Queen",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "The Stolen Queen",
+            "address": "the-stolen-queen"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Arawasi Crags",
+    "address": "arawasi-crags"
+  },
+  "centre": {
+    "map": "world",
+    "x": -288.6,
+    "y": 42,
+    "z": -650.6
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -285.3,
+          "y": 36.9,
+          "z": -639.2
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [
+    {
+      "name": "Karu Elf",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -288.6,
+          "y": 36.4,
+          "z": -643.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Karu Elf",
+        "address": "karu-elf"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Ogobi Farmer",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -282.9,
+          "y": 35.3,
+          "z": -655.3
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Ogobi Farmer",
+        "address": "ogobi-farmer"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Ogobi",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -278.2,
+          "y": 33.9,
+          "z": -649.7
+        },
+        {
+          "map": "world",
+          "x": -276.4,
+          "y": 33.9,
+          "z": -659.4
+        },
+        {
+          "map": "world",
+          "x": -281.2,
+          "y": 33.9,
+          "z": -661.8
+        },
+        {
+          "map": "world",
+          "x": -277.9,
+          "y": 33.9,
+          "z": -667.1
+        }
+      ],
+      "conditions": [],
+      "most": 4,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Ogobi",
+        "address": "ogobi"
+      },
+      "forms": [
+        "Level 5"
+      ]
+    },
+    {
+      "name": "Niko",
+      "where": "Southeast of the Pagitulo Aquafields",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -251.1,
+          "y": 34.9,
+          "z": -729.5
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Niko",
+        "address": "niko"
+      },
+      "forms": [
+        "Level 5, attacks with shots, strikes and leaps, 85 health"
+      ]
+    },
+    {
+      "name": "Windswept Ogobi",
+      "where": "South of the Pagitulo Aquafields",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -307.1,
+          "y": 40.9,
+          "z": -703.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Windswept Ogobi",
+        "address": "windswept-ogobi"
+      },
+      "forms": [
+        "Level 6, 132 health"
+      ]
+    },
+    {
+      "name": "Windswept Ogobi",
+      "where": "South of the Pagitulo Aquafields",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -307.1,
+          "y": 40.9,
+          "z": -703.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Windswept Ogobi",
+        "address": "windswept-ogobi"
+      },
+      "forms": [
+        "Level 6, 150 health"
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "quest": "The Stolen Queen",
+      "from": "Ogobi Farmer",
+      "page": {
+        "kind": "person",
+        "name": "Ogobi Farmer",
+        "address": "ogobi-farmer"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -282.9,
+          "y": 35.3,
+          "z": -655.3
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "shops": [],
+  "finds": [],
+  "plants": [
+    {
+      "item": {
+        "name": "Fangspore",
+        "address": "fangspore"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southeast of the Pagitulo Aquafields",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -231.1,
+          "y": 44.3,
+          "z": -694.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fitsu Pod",
+        "address": "fitsu-pod"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "South of the Pagitulo Aquafields",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -301.5,
+          "y": 33.4,
+          "z": -744.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fitsu Pod",
+        "address": "fitsu-pod"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Pagitulo Aquafields",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -350.8,
+          "y": 25.8,
+          "z": -695.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southwest of the Pagitulo Aquafields",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -365.5,
+          "y": 26.3,
+          "z": -702.3
+        },
+        {
+          "map": "world",
+          "x": -366.5,
+          "y": 27.4,
+          "z": -706.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -291.9,
+          "y": 36.4,
+          "z": -639
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Bone Charmer",
+      "where": "Southeast of the Pagitulo Aquafields",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -249.6,
+          "y": 35.4,
+          "z": -723.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Northwest of the Pagitulo Aquafields",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -332,
+          "y": 28.2,
+          "z": -611.4
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Southeast of the Pagitulo Aquafields",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -244.4,
+          "y": 35.4,
+          "z": -720.9
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Easy).",
+          "short": "Locked (Easy)",
+          "of": "itself",
+          "where": "Locked (Easy)",
+          "opens": "You need a lockpick (Easy).",
+          "level": "Easy",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": "Southeast of the Pagitulo Aquafields",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -248.2,
+          "y": 34.9,
+          "z": -725
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

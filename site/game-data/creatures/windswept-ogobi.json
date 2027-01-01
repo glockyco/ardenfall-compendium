@@ -1,0 +1,2050 @@
+{
+  "kind": "creature",
+  "address": "windswept-ogobi",
+  "name": "Windswept Ogobi",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "East of Lucentmere",
+        "address": "lucentmere"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -245.1,
+          "y": 42.1,
+          "z": -802.8
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of Lucentmere",
+        "address": "lucentmere"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -291.7,
+          "y": 32.8,
+          "z": -771
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -155.8,
+          "y": 40.6,
+          "z": -636.6
+        }
+      ],
+      "count": 1,
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, 132 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -155.8,
+          "y": 40.6,
+          "z": -636.6
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, 150 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Beast Breaker Camp",
+        "address": "beast-breaker-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 90.7,
+          "y": 38.5,
+          "z": -625.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, 132 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of Butcher's Camp",
+        "address": "butchers-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -424,
+          "y": 35.7,
+          "z": -743
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, 150 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of Butcher's Camp",
+        "address": "butchers-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -364.3,
+          "y": 32.4,
+          "z": -728.2
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, 150 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -307.1,
+          "y": 40.9,
+          "z": -703.1
+        }
+      ],
+      "count": 1,
+      "most": 2,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, 132 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -307.1,
+          "y": 40.9,
+          "z": -703.1
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, 150 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Appears once you have killed the first ones here and left for a while.",
+          "short": "Appears once you have killed the first ones there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        },
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of Butcher's Camp",
+        "address": "butchers-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -461.7,
+          "y": 33.2,
+          "z": -814.4
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, 150 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bone Charmer Cave",
+        "address": "bone-charmer-cave"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 1621.1,
+          "y": -0.5,
+          "z": 3664.8
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -199.9,
+          "y": 37,
+          "z": -590
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 3",
+      "name": "Windswept Ogobi",
+      "level": 3,
+      "health": 150,
+      "physicalArmor": 10,
+      "magicArmor": 12,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Waking",
+          "damage": 40,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 24,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 2,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 20,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Shock",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": 1
+        },
+        {
+          "against": "Physical",
+          "share": 0.15
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 5, 132 health",
+      "name": "Windswept Ogobi",
+      "level": 5,
+      "health": 132,
+      "physicalArmor": 9,
+      "magicArmor": 10,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Waking",
+          "damage": 36,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 21.6,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 2,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 18,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Shock",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": 1
+        },
+        {
+          "against": "Physical",
+          "share": 0.15
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 5, 150 health",
+      "name": "Windswept Ogobi",
+      "level": 5,
+      "health": 150,
+      "physicalArmor": 10,
+      "magicArmor": 12,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Waking",
+          "damage": 40,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 24,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 2,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 20,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Shock",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": 1
+        },
+        {
+          "against": "Physical",
+          "share": 0.15
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 6, 132 health",
+      "name": "Windswept Ogobi",
+      "level": 6,
+      "health": 132,
+      "physicalArmor": 9,
+      "magicArmor": 10,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Waking",
+          "damage": 36,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 21.6,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 2,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 18,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Shock",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": 1
+        },
+        {
+          "against": "Physical",
+          "share": 0.15
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 6, 150 health",
+      "name": "Windswept Ogobi",
+      "level": 6,
+      "health": 150,
+      "physicalArmor": 10,
+      "magicArmor": 12,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Waking",
+          "damage": 40,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 24,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 2,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 20,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Shock",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": 1
+        },
+        {
+          "against": "Physical",
+          "share": 0.15
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 7",
+      "name": "Windswept Ogobi",
+      "level": 7,
+      "health": 150,
+      "physicalArmor": 10,
+      "magicArmor": 12,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Waking",
+          "damage": 40,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": 2,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 24,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 2,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 20,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Shock",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": 1
+        },
+        {
+          "against": "Physical",
+          "share": 0.15
+        }
+      ],
+      "effects": []
+    }
+  ],
+  "opening": "The Windswept Ogobi lives east and northeast of Lucentmere, north of the Tsubaki Hold of Administrative Enforcement and in 7 other places.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 9 to 10 damage or a spell of 10 to 12 damage, depending on its level. It blocks a smaller share of stronger hits.",
+  "armorAt": [
+    {
+      "forms": [
+        "Level 3"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 10 damage or a spell of 12 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5, 132 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5, 150 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 10 damage or a spell of 12 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 6, 150 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 10 damage or a spell of 12 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 6, 132 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 7"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 10 damage or a spell of 12 damage. It blocks a smaller share of stronger hits."
+    }
+  ],
+  "drops": [
+    {
+      "item": {
+        "name": "Common Raw Meat",
+        "address": "raw-meat"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 1
+        },
+        "any": 1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 11
+    },
+    {
+      "item": {
+        "name": "Ogobi Legs",
+        "address": "ogobi-legs"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 1
+        },
+        "any": 1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 11
+    },
+    {
+      "item": {
+        "name": "Ogobi Shell",
+        "address": "ogobi-shell"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 1
+        },
+        "any": 1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 10
+    },
+    {
+      "item": {
+        "name": "Bubble Sack",
+        "address": "bubble-sack"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3333,
+          "to": 0.3333
+        },
+        "any": 0.3333
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 9
+    }
+  ],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of Butcher's Camp",
+        "address": "butchers-camp"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Legs",
+            "address": "ogobi-legs"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Shell",
+            "address": "ogobi-shell"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Bubble Sack",
+            "address": "bubble-sack"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of Butcher's Camp",
+        "address": "butchers-camp"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Legs",
+            "address": "ogobi-legs"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Shell",
+            "address": "ogobi-shell"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Bubble Sack",
+            "address": "bubble-sack"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Ogobi Legs",
+            "address": "ogobi-legs"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Ogobi Shell",
+            "address": "ogobi-shell"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Bubble Sack",
+            "address": "bubble-sack"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of Butcher's Camp",
+        "address": "butchers-camp"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Legs",
+            "address": "ogobi-legs"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Shell",
+            "address": "ogobi-shell"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Bubble Sack",
+            "address": "bubble-sack"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "East of Lucentmere",
+        "address": "lucentmere"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Legs",
+            "address": "ogobi-legs"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Shell",
+            "address": "ogobi-shell"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Bubble Sack",
+            "address": "bubble-sack"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of Lucentmere",
+        "address": "lucentmere"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Legs",
+            "address": "ogobi-legs"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Shell",
+            "address": "ogobi-shell"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Bubble Sack",
+            "address": "bubble-sack"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Ogobi Legs",
+            "address": "ogobi-legs"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Ogobi Shell",
+            "address": "ogobi-shell"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Bubble Sack",
+            "address": "bubble-sack"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "South of Ishgana",
+        "address": "ishgana"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Shell",
+            "address": "ogobi-shell"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Beast Breaker Camp",
+        "address": "beast-breaker-camp"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Ogobi Legs",
+            "address": "ogobi-legs"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bone Charmer Cave",
+        "address": "bone-charmer-cave"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Ogobi Legs",
+            "address": "ogobi-legs"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 10,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    }
+  ],
+  "rest": {
+    "does": "sleeps",
+    "wakes": 4,
+    "sees": 20
+  }
+}

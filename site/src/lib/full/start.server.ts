@@ -5,11 +5,11 @@ import { firstHourPath } from "../site.ts";
 import { documentsFolder, names } from "./documents.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
 import { guideOf, photoAt } from "./questguides.server.ts";
-import { rulesPage } from "./rulespage.server.ts";
+import { rulesPage } from "./gamerules.server.ts";
 import { ruleUrl } from "./statlinks.ts";
 
 const file = join(documentsFolder, "start.json");
-/** The walkthrough of the start of the game. The Demo has a guide of its own and publishes none. */
+/** The walkthrough of the start of the game. Documents without its text have none. */
 export const start = existsSync(file)
   ? (JSON.parse(readFileSync(file, "utf8")) as StartDocument)
   : undefined;
@@ -38,16 +38,20 @@ const RULES: ReadonlySet<string> = new Set([
   "lockpicking",
 ]);
 
+/** The picture at the top, which the text chooses. */
+export const startScene = () =>
+  start?.guide.banner ? photoAt("first-hour", start.guide.banner) : undefined;
+
 export function startPage() {
   if (!start || !startGuide) throw new Error("the documents hold no way through the first hour");
-  const { banner, intro } = start.guide;
-  const scene = banner === null ? undefined : photoAt(startGuide.address, banner);
+  const { intro } = start.guide;
+  const scene = startScene();
   const { ground, steps, insides, problems } = guideOf(startGuide, scene)!;
   return {
     name: start.name,
     scene,
     intro: intro.map(piecesOf),
-    way: { ground, steps, insides, problems, signs: [] },
+    way: { ground, steps, insides, problems },
     rules: rulesPage.topics
       .filter(({ id }) => RULES.has(id))
       .map(({ id, title }) => ({ href: ruleUrl(id), title })),

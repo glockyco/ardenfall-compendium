@@ -1,0 +1,588 @@
+{
+  "kind": "spell",
+  "address": "shock-wave",
+  "name": "Shock Wave",
+  "addition": null,
+  "icon": {
+    "sha256": "9377d95185534ba90a10c148fadd016c3858dabee717c2a0c7b9202122f8b1fc",
+    "tint": null
+  },
+  "skill": "Elemental Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Stave of Lesser Shock Bolt",
+        "address": "stave-of-shock-bolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        {
+          "text": "Casts a cone of lightning.",
+          "grows": null
+        },
+        {
+          "text": "Deals 8.5 Shock damage. Applies 13 Shock Damage and reduces Stamina by 6.4 over 21 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  6
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  9
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  4.5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  15
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 12,
+      "cooldown": 0.8,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "Suromi Southern Coast",
+          "address": "suromi-southern-coast",
+          "region": null,
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -471.4,
+            "y": 70,
+            "z": -1097.2
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "An Outlaw carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "An Outlaw on the Suromi Southern Coast drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Suromi Southern Coast",
+          "address": "suromi-southern-coast"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Shock Bolt",
+        "address": "stave-of-shock-bolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        {
+          "text": "Casts a cone of lightning.",
+          "grows": null
+        },
+        {
+          "text": "Deals 13 Shock damage. Applies 16 Shock Damage and reduces Stamina by 7.8 over 28 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  9
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  11
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  5.5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  20
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 14,
+      "cooldown": 0.8,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "Asagyashu Arohari Ruins",
+          "address": "asagyashu-arohari-ruins",
+          "region": "Arawasi Crags",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 45.2,
+            "y": 58.3,
+            "z": -534
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "An Outlaw carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "An Outlaw in the Asagyashu Arohari Ruins drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Asagyashu Arohari Ruins",
+          "address": "asagyashu-arohari-ruins"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Shock Bolt",
+        "address": "stave-of-shock-bolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        {
+          "text": "Casts a cone of lightning.",
+          "grows": null
+        },
+        {
+          "text": "Deals 17 Shock damage. Applies 20 Shock Damage and reduces Stamina by 10 over 36 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  12
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  14
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  7
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  25
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 28,
+      "cooldown": 0.8,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "Asagyashu Arohari Ruins",
+          "address": "asagyashu-arohari-ruins",
+          "region": "Arawasi Crags",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 15.4,
+            "y": 62.7,
+            "z": -583.9
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "An Outlaw carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "An Outlaw in the Asagyashu Arohari Ruins drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Asagyashu Arohari Ruins",
+          "address": "asagyashu-arohari-ruins"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Supreme Shock Bolt",
+        "address": "stave-of-shock-bolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        {
+          "text": "Casts a cone of lightning.",
+          "grows": null
+        },
+        {
+          "text": "Deals 20 Shock damage. Applies 24 Shock Damage and reduces Stamina by 12 over 43 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  14
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  17
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  8.5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  30
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 46,
+      "cooldown": 0.8,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Stranger",
+        "page": null,
+        "place": {
+          "name": "Korsa Niru Temple Ruins",
+          "address": "korsa-niru-temple-ruins",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -451.4,
+            "y": 64.7,
+            "z": 69.8
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "the Stranger",
+            "kind": "take",
+            "text": "They carry it, and you can take it from their bodies.",
+            "also": "You can also take it from their bodies.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "A stranger in the Korsa Niru Temple Ruins drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Korsa Niru Temple Ruins",
+          "address": "korsa-niru-temple-ruins"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 0
+}

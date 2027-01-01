@@ -1,0 +1,465 @@
+{
+  "kind": "place",
+  "address": "beast-breaker-camp",
+  "name": "Beast Breaker Camp",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Beast Breaker Camp is north of Akaga in the Arawasi Crags.",
+  "whereabouts": "North of Akaga, in the Arawasi Crags",
+  "about": [
+    {
+      "mark": null,
+      "text": "The Beast Breakers in this camp and their Tamed Laikens attack travelers on the road to the north.",
+      "links": [
+        {
+          "text": "Tamed Laikens",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Tamed Laiken",
+            "address": "tamed-laiken"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "The Beacon Lens that you need for \"Beneath the Beacon's Glow\" lies in their camp.",
+      "links": [
+        {
+          "text": "Beacon Lens",
+          "item": {
+            "name": "Beacon Lens",
+            "address": "beacon-lens"
+          },
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Beneath the Beacon's Glow",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Beneath the Beacon's Glow",
+            "address": "beneath-the-beacons-glow"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "After you kill all the Beast Breakers and Laikens, the driver Kijuro Tetsune dares to travel again and takes you from his caravan near Akaga to Ishgana or the Wahasi Forest.",
+      "links": [
+        {
+          "text": "Laikens",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Laiken",
+            "address": "laiken"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Kijuro Tetsune",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Kijuro Tetsune",
+            "address": "kijuro-tetsune"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Akaga",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Akaga",
+            "address": "akaga"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Ishgana",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Ishgana",
+            "address": "ishgana"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Wahasi Forest",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Wahasi Forest",
+            "address": "wahasi-forest"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Arawasi Crags",
+    "address": "arawasi-crags"
+  },
+  "centre": {
+    "map": "world",
+    "x": 58.1,
+    "y": 43.7,
+    "z": -660.1
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Cell Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 35.7,
+          "y": 40.8,
+          "z": -660.1
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [
+    {
+      "name": "Beast Breaker",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": 72.3,
+          "y": 41,
+          "z": -649
+        },
+        {
+          "map": "world",
+          "x": 37,
+          "y": 41,
+          "z": -660.3
+        },
+        {
+          "map": "world",
+          "x": 69.3,
+          "y": 41,
+          "z": -650.2
+        }
+      ],
+      "conditions": [],
+      "most": 3,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Beast Breaker",
+        "address": "beast-breaker"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Tamed Laiken",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 43,
+          "y": 41,
+          "z": -658.8
+        },
+        {
+          "map": "world",
+          "x": 71.9,
+          "y": 41,
+          "z": -651.2
+        }
+      ],
+      "conditions": [],
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tamed Laiken",
+        "address": "tamed-laiken"
+      },
+      "forms": [
+        "Level 5"
+      ]
+    },
+    {
+      "name": "Windswept Ogobi",
+      "where": "Northeast of the Beast Breaker Camp",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 90.7,
+          "y": 38.5,
+          "z": -625.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Windswept Ogobi",
+        "address": "windswept-ogobi"
+      },
+      "forms": [
+        "Level 5, 132 health"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Paint-smudged Note",
+        "address": "paint-smudged-note"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 46.7,
+          "y": 41.4,
+          "z": -665.1
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Beacon Lens",
+        "address": "beacon-lens"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "lying",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 40,
+          "y": 41,
+          "z": -681
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 6,
+      "spots": [
+        {
+          "map": "world",
+          "x": 67.5,
+          "y": 40.8,
+          "z": -653.9
+        },
+        {
+          "map": "world",
+          "x": 62,
+          "y": 41.3,
+          "z": -672.5
+        },
+        {
+          "map": "world",
+          "x": 43.6,
+          "y": 40.9,
+          "z": -665
+        },
+        {
+          "map": "world",
+          "x": 43,
+          "y": 40.9,
+          "z": -661.2
+        },
+        {
+          "map": "world",
+          "x": 42.8,
+          "y": 40.9,
+          "z": -664.2
+        },
+        {
+          "map": "world",
+          "x": 57.9,
+          "y": 41.2,
+          "z": -668.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Laiken",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 34.4,
+          "y": 40.8,
+          "z": -659.9
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 75,
+          "y": 46,
+          "z": -672.6
+        },
+        {
+          "map": "world",
+          "x": 42.5,
+          "y": 40.7,
+          "z": -681.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 53.6,
+          "y": 41.1,
+          "z": -673
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

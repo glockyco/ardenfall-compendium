@@ -1,0 +1,1349 @@
+{
+  "kind": "item",
+  "address": "potion-of-enhance-conjuration-magic",
+  "name": "Potion of Enhance Conjuration Magic",
+  "addition": null,
+  "alsoCalled": [
+    "Potion of Lesser Enhance Conjuration Magic",
+    "Potion of Standard Enhance Conjuration Magic",
+    "Potion of Greater Enhance Conjuration Magic",
+    "Potion of Supreme Enhance Conjuration Magic"
+  ],
+  "type": "Potion",
+  "icon": {
+    "sha256": "11c11702513a370acbd400ef804a29bc197170a8c7947be11d221300b9b13d67",
+    "tint": "#afff86ff"
+  },
+  "easiest": {
+    "text": "You can brew a Potion of Lesser Enhance Conjuration Magic from the recipe Potion of Enhance Conjuration. You learn the recipe from the Potion of Enhance Conjuration Recipe.",
+    "version": "Potion of Lesser Enhance Conjuration Magic",
+    "kind": "recipe",
+    "page": null,
+    "place": null,
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "kind": "learn",
+      "how": "from the Potion of Enhance Conjuration Recipe",
+      "text": "You learn it from the Potion of Enhance Conjuration Recipe.",
+      "short": "Needs the recipe",
+      "items": [
+        {
+          "name": "Potion of Enhance Conjuration Recipe",
+          "address": "potion-of-enhance-conjuration-recipe"
+        }
+      ],
+      "factions": [],
+      "quests": [],
+      "people": []
+    }
+  },
+  "versions": [
+    {
+      "name": "Potion of Lesser Enhance Conjuration Magic",
+      "label": "Lesser",
+      "icon": {
+        "sha256": "11c11702513a370acbd400ef804a29bc197170a8c7947be11d221300b9b13d67",
+        "tint": "#afff86ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "from": null,
+            "text": "Enhances the Conjuring Magic skill by 3 for 60 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    5
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "conjuring_magic",
+            "points": {
+              "by": [
+                0,
+                5
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "potion",
+              "attribute": null,
+              "skill": "alchemy",
+              "minimum": 0
+            },
+            "seconds": 60
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Enhance Conjuration Magic",
+            "level": 5,
+            "seconds": 60
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "recipe",
+          "from": "Potion of Enhance Conjuration",
+          "page": null,
+          "place": null,
+          "spots": [],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "skill",
+              "text": "With Alchemy up to 14.",
+              "short": "Alchemy up to 14",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isMet": true
+            },
+            {
+              "kind": "learn",
+              "how": "from the Potion of Enhance Conjuration Recipe",
+              "text": "You learn it from the Potion of Enhance Conjuration Recipe.",
+              "short": "Needs the recipe",
+              "items": [
+                {
+                  "name": "Potion of Enhance Conjuration Recipe",
+                  "address": "potion-of-enhance-conjuration-recipe"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": {
+            "name": "Potion of Enhance Conjuration",
+            "craft": "Alchemy",
+            "skill": "Alchemy",
+            "products": [
+              {
+                "item": {
+                  "name": "Potion of Lesser Enhance Conjuration Magic",
+                  "address": "potion-of-enhance-conjuration-magic"
+                },
+                "skill": {
+                  "from": 0,
+                  "to": 14
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Standard Enhance Conjuration Magic",
+                  "address": "potion-of-enhance-conjuration-magic"
+                },
+                "skill": {
+                  "from": 15,
+                  "to": 29
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Greater Enhance Conjuration Magic",
+                  "address": "potion-of-enhance-conjuration-magic"
+                },
+                "skill": {
+                  "from": 30,
+                  "to": 44
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Supreme Enhance Conjuration Magic",
+                  "address": "potion-of-enhance-conjuration-magic"
+                },
+                "skill": {
+                  "from": 45,
+                  "to": null
+                }
+              }
+            ],
+            "ingredients": [
+              {
+                "count": 1,
+                "name": "Binding",
+                "items": [
+                  {
+                    "name": "Byoyaki Morel",
+                    "address": "byoyaki-morel"
+                  },
+                  {
+                    "name": "Ganura Seed",
+                    "address": "ganura-seed"
+                  },
+                  {
+                    "name": "Sweetleaf",
+                    "address": "sweetleaf"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "name": "Magic",
+                "items": [
+                  {
+                    "name": "Hollowhorn Fungus",
+                    "address": "hollowhorn-fungus"
+                  },
+                  {
+                    "name": "Kimashi Strips",
+                    "address": "kimashi-strips"
+                  },
+                  {
+                    "name": "Seashell",
+                    "address": "seashell"
+                  },
+                  {
+                    "name": "Suromi Barnacle",
+                    "address": "suromi-barnacle"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Merchant",
+          "address": "sazziad-merchant"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Nobleman",
+          "address": "sazziad-nobleman"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    },
+    {
+      "name": "Potion of Standard Enhance Conjuration Magic",
+      "label": "Standard",
+      "icon": {
+        "sha256": "11c11702513a370acbd400ef804a29bc197170a8c7947be11d221300b9b13d67",
+        "tint": "#afff86ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "from": null,
+            "text": "Enhances the Conjuring Magic skill by 6 for 60 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    10
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "conjuring_magic",
+            "points": {
+              "by": [
+                0,
+                10
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "potion",
+              "attribute": null,
+              "skill": "alchemy",
+              "minimum": 0
+            },
+            "seconds": 60
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Enhance Conjuration Magic",
+            "level": 10,
+            "seconds": 60
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "recipe",
+          "from": "Potion of Enhance Conjuration",
+          "page": null,
+          "place": null,
+          "spots": [],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "skill",
+              "text": "With Alchemy 15 to 29.",
+              "short": "Alchemy 15 to 29",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isMet": false
+            },
+            {
+              "kind": "learn",
+              "how": "from the Potion of Enhance Conjuration Recipe",
+              "text": "You learn it from the Potion of Enhance Conjuration Recipe.",
+              "short": "Needs the recipe",
+              "items": [
+                {
+                  "name": "Potion of Enhance Conjuration Recipe",
+                  "address": "potion-of-enhance-conjuration-recipe"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": {
+            "name": "Potion of Enhance Conjuration",
+            "craft": "Alchemy",
+            "skill": "Alchemy",
+            "products": [
+              {
+                "item": {
+                  "name": "Potion of Lesser Enhance Conjuration Magic",
+                  "address": "potion-of-enhance-conjuration-magic"
+                },
+                "skill": {
+                  "from": 0,
+                  "to": 14
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Standard Enhance Conjuration Magic",
+                  "address": "potion-of-enhance-conjuration-magic"
+                },
+                "skill": {
+                  "from": 15,
+                  "to": 29
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Greater Enhance Conjuration Magic",
+                  "address": "potion-of-enhance-conjuration-magic"
+                },
+                "skill": {
+                  "from": 30,
+                  "to": 44
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Supreme Enhance Conjuration Magic",
+                  "address": "potion-of-enhance-conjuration-magic"
+                },
+                "skill": {
+                  "from": 45,
+                  "to": null
+                }
+              }
+            ],
+            "ingredients": [
+              {
+                "count": 1,
+                "name": "Binding",
+                "items": [
+                  {
+                    "name": "Byoyaki Morel",
+                    "address": "byoyaki-morel"
+                  },
+                  {
+                    "name": "Ganura Seed",
+                    "address": "ganura-seed"
+                  },
+                  {
+                    "name": "Sweetleaf",
+                    "address": "sweetleaf"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "name": "Magic",
+                "items": [
+                  {
+                    "name": "Hollowhorn Fungus",
+                    "address": "hollowhorn-fungus"
+                  },
+                  {
+                    "name": "Kimashi Strips",
+                    "address": "kimashi-strips"
+                  },
+                  {
+                    "name": "Seashell",
+                    "address": "seashell"
+                  },
+                  {
+                    "name": "Suromi Barnacle",
+                    "address": "suromi-barnacle"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Merchant",
+          "address": "sazziad-merchant"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Nobleman",
+          "address": "sazziad-nobleman"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    },
+    {
+      "name": "Potion of Greater Enhance Conjuration Magic",
+      "label": "Greater",
+      "icon": {
+        "sha256": "11c11702513a370acbd400ef804a29bc197170a8c7947be11d221300b9b13d67",
+        "tint": "#afff86ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 40,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "from": null,
+            "text": "Enhances the Conjuring Magic skill by 8 for 60 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    15
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "conjuring_magic",
+            "points": {
+              "by": [
+                0,
+                15
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "potion",
+              "attribute": null,
+              "skill": "alchemy",
+              "minimum": 0
+            },
+            "seconds": 60
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Enhance Conjuration Magic",
+            "level": 15,
+            "seconds": 60
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "recipe",
+          "from": "Potion of Enhance Conjuration",
+          "page": null,
+          "place": null,
+          "spots": [],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "skill",
+              "text": "With Alchemy 30 to 44.",
+              "short": "Alchemy 30 to 44",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isMet": false
+            },
+            {
+              "kind": "learn",
+              "how": "from the Potion of Enhance Conjuration Recipe",
+              "text": "You learn it from the Potion of Enhance Conjuration Recipe.",
+              "short": "Needs the recipe",
+              "items": [
+                {
+                  "name": "Potion of Enhance Conjuration Recipe",
+                  "address": "potion-of-enhance-conjuration-recipe"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": {
+            "name": "Potion of Enhance Conjuration",
+            "craft": "Alchemy",
+            "skill": "Alchemy",
+            "products": [
+              {
+                "item": {
+                  "name": "Potion of Lesser Enhance Conjuration Magic",
+                  "address": "potion-of-enhance-conjuration-magic"
+                },
+                "skill": {
+                  "from": 0,
+                  "to": 14
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Standard Enhance Conjuration Magic",
+                  "address": "potion-of-enhance-conjuration-magic"
+                },
+                "skill": {
+                  "from": 15,
+                  "to": 29
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Greater Enhance Conjuration Magic",
+                  "address": "potion-of-enhance-conjuration-magic"
+                },
+                "skill": {
+                  "from": 30,
+                  "to": 44
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Supreme Enhance Conjuration Magic",
+                  "address": "potion-of-enhance-conjuration-magic"
+                },
+                "skill": {
+                  "from": 45,
+                  "to": null
+                }
+              }
+            ],
+            "ingredients": [
+              {
+                "count": 1,
+                "name": "Binding",
+                "items": [
+                  {
+                    "name": "Byoyaki Morel",
+                    "address": "byoyaki-morel"
+                  },
+                  {
+                    "name": "Ganura Seed",
+                    "address": "ganura-seed"
+                  },
+                  {
+                    "name": "Sweetleaf",
+                    "address": "sweetleaf"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "name": "Magic",
+                "items": [
+                  {
+                    "name": "Hollowhorn Fungus",
+                    "address": "hollowhorn-fungus"
+                  },
+                  {
+                    "name": "Kimashi Strips",
+                    "address": "kimashi-strips"
+                  },
+                  {
+                    "name": "Seashell",
+                    "address": "seashell"
+                  },
+                  {
+                    "name": "Suromi Barnacle",
+                    "address": "suromi-barnacle"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Merchant",
+          "address": "sazziad-merchant"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Nobleman",
+          "address": "sazziad-nobleman"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    },
+    {
+      "name": "Potion of Supreme Enhance Conjuration Magic",
+      "label": "Supreme",
+      "icon": {
+        "sha256": "11c11702513a370acbd400ef804a29bc197170a8c7947be11d221300b9b13d67",
+        "tint": "#afff86ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 90,
+        "weight": 0.2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Alchemy",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Drink",
+            "from": null,
+            "text": "Enhances the Conjuring Magic skill by 11 for 60 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "potion",
+                "attribute": null,
+                "skill": "alchemy",
+                "minimum": 0
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    20
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": "up"
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "conjuring_magic",
+            "points": {
+              "by": [
+                0,
+                20
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": {
+              "curve": "potion",
+              "attribute": null,
+              "skill": "alchemy",
+              "minimum": 0
+            },
+            "seconds": 60
+          }
+        ],
+        "applies": [
+          {
+            "effect": "Enhance Conjuration Magic",
+            "level": 20,
+            "seconds": 60
+          }
+        ],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "recipe",
+          "from": "Potion of Enhance Conjuration",
+          "page": null,
+          "place": null,
+          "spots": [],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "skill",
+              "text": "With Alchemy 45 or more.",
+              "short": "Alchemy 45 or more",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isMet": false
+            },
+            {
+              "kind": "learn",
+              "how": "from the Potion of Enhance Conjuration Recipe",
+              "text": "You learn it from the Potion of Enhance Conjuration Recipe.",
+              "short": "Needs the recipe",
+              "items": [
+                {
+                  "name": "Potion of Enhance Conjuration Recipe",
+                  "address": "potion-of-enhance-conjuration-recipe"
+                }
+              ],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": {
+            "name": "Potion of Enhance Conjuration",
+            "craft": "Alchemy",
+            "skill": "Alchemy",
+            "products": [
+              {
+                "item": {
+                  "name": "Potion of Lesser Enhance Conjuration Magic",
+                  "address": "potion-of-enhance-conjuration-magic"
+                },
+                "skill": {
+                  "from": 0,
+                  "to": 14
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Standard Enhance Conjuration Magic",
+                  "address": "potion-of-enhance-conjuration-magic"
+                },
+                "skill": {
+                  "from": 15,
+                  "to": 29
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Greater Enhance Conjuration Magic",
+                  "address": "potion-of-enhance-conjuration-magic"
+                },
+                "skill": {
+                  "from": 30,
+                  "to": 44
+                }
+              },
+              {
+                "item": {
+                  "name": "Potion of Supreme Enhance Conjuration Magic",
+                  "address": "potion-of-enhance-conjuration-magic"
+                },
+                "skill": {
+                  "from": 45,
+                  "to": null
+                }
+              }
+            ],
+            "ingredients": [
+              {
+                "count": 1,
+                "name": "Binding",
+                "items": [
+                  {
+                    "name": "Byoyaki Morel",
+                    "address": "byoyaki-morel"
+                  },
+                  {
+                    "name": "Ganura Seed",
+                    "address": "ganura-seed"
+                  },
+                  {
+                    "name": "Sweetleaf",
+                    "address": "sweetleaf"
+                  }
+                ]
+              },
+              {
+                "count": 1,
+                "name": "Magic",
+                "items": [
+                  {
+                    "name": "Hollowhorn Fungus",
+                    "address": "hollowhorn-fungus"
+                  },
+                  {
+                    "name": "Kimashi Strips",
+                    "address": "kimashi-strips"
+                  },
+                  {
+                    "name": "Seashell",
+                    "address": "seashell"
+                  },
+                  {
+                    "name": "Suromi Barnacle",
+                    "address": "suromi-barnacle"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Gekki",
+          "address": "gekki"
+        },
+        {
+          "kind": "person",
+          "name": "Hermit Yogek",
+          "address": "hermit-yogek"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Merchant",
+          "address": "sazziad-merchant"
+        },
+        {
+          "kind": "person",
+          "name": "Sazziad Nobleman",
+          "address": "sazziad-nobleman"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

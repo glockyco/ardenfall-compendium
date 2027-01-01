@@ -1,7 +1,8 @@
 import type { Balance } from "../../../contract/generated/snapshot.ts";
 import { roundHalfToEven } from "./rounding.ts";
 
-export type Difficulty = "low" | "medium" | "high";
+/** A `custom` check compares with a number of its own. */
+export type Difficulty = "low" | "medium" | "high" | "custom";
 
 export interface StatCheck {
   /** The speaker's level, or the level of the cell when the speaker is no person. */
@@ -14,23 +15,23 @@ export interface StatCheck {
 export interface PassedCheck {
   /** As in `StatCheck`. */
   readonly level: number;
-  /** Null for a check of a trait or a race. A `custom` difficulty compares with a number of its own. */
+  /** Null for a check of a trait or a race. */
   readonly stat: {
-    readonly difficulty: Difficulty | "custom";
+    readonly difficulty: Difficulty;
     readonly isAttribute: boolean;
   } | null;
 }
 
-const ATTRIBUTE_RANGE = { low: [5, 7], medium: [7, 12], high: [9, 14] } as const;
-const SKILL_BASE = { low: 30, medium: 60, high: 90 } as const;
-const SKILL_MINIMUM = { low: -Infinity, medium: 10, high: 20 } as const;
+const ATTRIBUTE_RANGE = { low: [5, 7], medium: [7, 12], high: [9, 14], custom: [9, 14] } as const;
+const SKILL_BASE = { low: 30, medium: 60, high: 90, custom: 120 } as const;
+const SKILL_MINIMUM = { low: 0, medium: 10, high: 20, custom: 0 } as const;
 
 const float = Math.fround;
 const clamp = (value: number, low: number, high: number) => Math.min(Math.max(value, low), high);
 
 /**
- * The number a stat has to reach, after `StatCheck.CalculateStatCheck`. A custom check compares with
- * its own number instead. The steps round to 32 bits as the game's floats do, because the last one
+ * The number a stat has to reach, after `StatCheck.CalculateStatCheck`, which also gives a custom check a number that
+ * only its XP follows. The steps round to 32 bits as the game's floats do, because the last one
  * rounds up to a multiple of 5.
  */
 export function checkThreshold(balance: Balance, check: StatCheck): number {
@@ -44,6 +45,13 @@ export function checkThreshold(balance: Balance, check: StatCheck): number {
   const share = clamp(float(check.level / fullLevel), float(0.05), 1);
   const steps = float(float(SKILL_BASE[check.difficulty] * share) / 5);
   return Math.max(Math.ceil(steps) * 5, SKILL_MINIMUM[check.difficulty]);
+}
+
+/** The XP for a passed check, as `ChoiceCheck.TryGiveXP` has it. A trait and a race count like an easy check of a skill. */
+export function checkExperience(balance: Balance, { level, stat }: PassedCheck): number {
+  const { difficulty, isAttribute } = stat ?? { difficulty: "low", isAttribute: false };
+  const asked = checkThreshold(balance, { level, difficulty, isAttribute });
+  return isAttribute ? asked : roundHalfToEven(asked * 1.5);
 }
 
 /** One number of the balance, under the class and field that hold it. */

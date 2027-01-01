@@ -1,0 +1,225 @@
+{
+  "kind": "item",
+  "address": "wind-beasts-horn",
+  "name": "Wind Beast's Horn",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Quest item",
+  "icon": {
+    "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+    "tint": "#6fa4e9ff"
+  },
+  "easiest": {
+    "text": "The House of Wisdom Antiquarian gives it to you at the Wind Beast Remains if you have Speech 45 or Strength 11. Only during the quest \"Horn in one's side\".",
+    "version": null,
+    "kind": "gift",
+    "page": {
+      "kind": "person",
+      "name": "House of Wisdom Antiquarian",
+      "address": "house-of-wisdom-antiquarian"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Wind Beast Remains",
+      "address": "wind-beast-remains"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "kind": "needs",
+      "text": "Needs Speech 45 or Strength 11.",
+      "short": "Speech 45, or Strength 11",
+      "items": [],
+      "factions": [],
+      "quests": [],
+      "people": [],
+      "ask": {
+        "form": "has",
+        "words": "Speech 45 or Strength 11",
+        "isEither": true
+      },
+      "until": null
+    }
+  },
+  "versions": [
+    {
+      "name": "Wind Beast's Horn",
+      "label": null,
+      "icon": {
+        "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+        "tint": "#6fa4e9ff"
+      },
+      "facts": {
+        "description": "A long fallen wind beast's horn",
+        "slot": null,
+        "twoHanded": false,
+        "value": 0,
+        "weight": 0,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": true,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "gift",
+          "from": "House of Wisdom Antiquarian",
+          "page": {
+            "kind": "person",
+            "name": "House of Wisdom Antiquarian",
+            "address": "house-of-wisdom-antiquarian"
+          },
+          "place": {
+            "name": "Wind Beast Remains",
+            "address": "wind-beast-remains",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -102.1,
+              "y": 37.9,
+              "z": -692.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "needs",
+              "text": "Needs Speech 45 or Strength 11.",
+              "short": "Speech 45, or Strength 11",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "ask": {
+                "form": "has",
+                "words": "Speech 45 or Strength 11",
+                "isEither": true
+              },
+              "until": null
+            },
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Horn in one's side"
+              ],
+              "people": [],
+              "kind": "quest",
+              "text": "Only during the quest \"Horn in one's side\".",
+              "short": "Quest: Horn in one's side",
+              "moment": null,
+              "during": "Horn in one's side"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Wind Beast Remains",
+            "address": "wind-beast-remains",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -105.1,
+              "y": 39.7,
+              "z": -691.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Horn in one's side"
+              ],
+              "people": [],
+              "kind": "later",
+              "text": "Appears once the quest \"Horn in one's side\" has started.",
+              "short": "Quest: Horn in one's side",
+              "moment": {
+                "relation": "until",
+                "clause": "the quest \"Horn in one's side\" has started",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": [
+      {
+        "quest": "Horn in one's side",
+        "text": "You can show it to Bone Charmer.",
+        "people": [
+          "Bone Charmer"
+        ]
+      }
+    ]
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

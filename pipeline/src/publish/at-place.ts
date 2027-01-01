@@ -1,10 +1,7 @@
 // The site uses these in the browser too, so they stand apart from what needs Node.
 
 /** Where a player starts, which everyone knows before the first place has a name. */
-export const START_SPOT = {
-  demo: "On the beach where you start",
-  main: "Near the start of the game",
-} as const;
+export const START_SPOT = "Near the start of the game";
 
 const ISLAND = "Floating island ";
 /** The name of an island in the sky, such as `Floating island north of Westford`. */
@@ -14,9 +11,7 @@ export const isFloating = (name: string) => name.startsWith(ISLAND);
 
 /** Whether it is the name of a place itself, and not of a spot near one. A place can be called `Plains of Gan`. */
 export const isPlaceName = (name: string) =>
-  !isFloating(name) &&
-  name !== START_SPOT.demo &&
-  !/^(?:Near|(?:(?:North|South)(?:east|west)?|East|West) of) /.test(name);
+  !isFloating(name) && !/^(?:Near|(?:(?:North|South)(?:east|west)?|East|West) of) /.test(name);
 
 /**
  * What the last word of a name says about its article. The people of the game say "the Wisp Field" and "the Plains of

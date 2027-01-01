@@ -1,0 +1,278 @@
+{
+  "kind": "faction",
+  "address": "akaga",
+  "name": "Akaga",
+  "icon": {
+    "sha256": "af867b71eaa5c02637be7df2584992275647f1d417d85a36d03dad96189cb12b",
+    "tint": null
+  },
+  "about": [
+    {
+      "text": {
+        "mark": null,
+        "text": "The people of Akaga, a fishing village on the coast.",
+        "links": []
+      },
+      "people": [
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        },
+        {
+          "kind": "person",
+          "name": "Tsubaki Blademaster Kenza",
+          "address": "tsubaki-blademaster-kenza"
+        }
+      ],
+      "books": [],
+      "isWord": true
+    },
+    {
+      "text": {
+        "mark": null,
+        "text": "Some of them blame the port of the Sazziad Empire and its lighthouse, the Beacon, for the fish that stay away.",
+        "links": []
+      },
+      "people": [
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        }
+      ],
+      "books": [],
+      "isWord": false
+    },
+    {
+      "text": {
+        "mark": null,
+        "text": "The leader of the village, the Shoksu, answers to the Tsubaki Otsoboro, the clan that rules the Southern Coast.",
+        "links": []
+      },
+      "people": [
+        {
+          "kind": "person",
+          "name": "Kiyasodan Osoga",
+          "address": "kiyasodan-osoga"
+        },
+        {
+          "kind": "person",
+          "name": "Tsubaki Blademaster Kenza",
+          "address": "tsubaki-blademaster-kenza"
+        }
+      ],
+      "books": [],
+      "isWord": false
+    }
+  ],
+  "home": {
+    "kind": "place",
+    "name": "Akaga",
+    "address": "akaga"
+  },
+  "gains": [
+    {
+      "page": {
+        "kind": "person",
+        "name": "Yugen the Silk",
+        "address": "yugen-the-silk"
+      },
+      "item": null,
+      "quests": [
+        "The Caravan's New Clothes"
+      ],
+      "brief": null,
+      "text": "Yugen the Silk gives you another option in the quest \"The Caravan's New Clothes\".",
+      "without": "Yugen the Silk gives you another option in the quest \"The Caravan's New Clothes\".",
+      "only": "Yugen the Silk only gives you another option in the quest \"The Caravan's New Clothes\"",
+      "step": "Loved",
+      "isPersonal": false
+    }
+  ],
+  "losses": [
+    {
+      "page": null,
+      "item": null,
+      "quests": [],
+      "brief": null,
+      "text": "Its people tell you rumors.",
+      "only": "Its people only tell you rumors",
+      "without": "Its people no longer tell you rumors.",
+      "step": "Hated",
+      "isPersonal": true
+    },
+    {
+      "page": {
+        "kind": "person",
+        "name": "Artisan Ayarva",
+        "address": "artisan-ayarva"
+      },
+      "item": null,
+      "quests": [],
+      "brief": "repairs",
+      "text": "Artisan Ayarva repairs your things.",
+      "only": "Artisan Ayarva only repairs your things",
+      "without": "Artisan Ayarva no longer repairs your things.",
+      "step": "Hated",
+      "isPersonal": true
+    }
+  ],
+  "raises": [
+    {
+      "quest": "Plates Left Bare",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        30
+      ]
+    },
+    {
+      "quest": null,
+      "page": null,
+      "reply": "[Donate 5 Diyuul]",
+      "object": "Plaque of Gunozabyu",
+      "place": {
+        "kind": "place",
+        "name": "Gunozabyu Temple",
+        "address": "gunozabyu-temple"
+      },
+      "note": "You can do it again after 12 hours.",
+      "amounts": [
+        5
+      ]
+    },
+    {
+      "quest": "Beneath the Beacon's Glow",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        5
+      ]
+    }
+  ],
+  "lowers": [
+    {
+      "quest": "Dying Light",
+      "page": null,
+      "reply": null,
+      "object": null,
+      "place": null,
+      "note": null,
+      "amounts": [
+        -5
+      ]
+    }
+  ],
+  "worn": [],
+  "members": [
+    {
+      "kind": "person",
+      "name": "Artisan Ayarva",
+      "address": "artisan-ayarva"
+    },
+    {
+      "kind": "person",
+      "name": "Ein Yoshihaida",
+      "address": "ein-yoshihaida"
+    },
+    {
+      "kind": "person",
+      "name": "Enakashu Sako",
+      "address": "enakashu-sako"
+    },
+    {
+      "kind": "person",
+      "name": "Fisherman",
+      "address": "fisherman"
+    },
+    {
+      "kind": "person",
+      "name": "Fishmonger Payana",
+      "address": "fishmonger-payana"
+    },
+    {
+      "kind": "person",
+      "name": "Fishmonger Yungi",
+      "address": "fishmonger-yungi"
+    },
+    {
+      "kind": "person",
+      "name": "Khosh qul Zesh",
+      "address": "khosh-qul-zesh"
+    },
+    {
+      "kind": "person",
+      "name": "Kiyasodan Osoga",
+      "address": "kiyasodan-osoga"
+    },
+    {
+      "kind": "person",
+      "name": "Kiyonori Takeo",
+      "address": "kiyonori-takeo"
+    },
+    {
+      "kind": "person",
+      "name": "Masetake Sako",
+      "address": "masetake-sako"
+    },
+    {
+      "kind": "person",
+      "name": "Metalsmith Sagyo",
+      "address": "metalsmith-sagyo"
+    },
+    {
+      "kind": "person",
+      "name": "Nanami Osoga",
+      "address": "nanami-osoga"
+    },
+    {
+      "kind": "person",
+      "name": "Nobleman",
+      "address": "nobleman"
+    },
+    {
+      "kind": "person",
+      "name": "Port Guard Zeregh",
+      "address": "port-guard-zeregh"
+    },
+    {
+      "kind": "person",
+      "name": "Shrine Maiden Noriko",
+      "address": "shrine-maiden-noriko"
+    }
+  ],
+  "traders": [
+    {
+      "kind": "person",
+      "name": "Artisan Ayarva",
+      "address": "artisan-ayarva"
+    },
+    {
+      "kind": "person",
+      "name": "Fisherman",
+      "address": "fisherman"
+    },
+    {
+      "kind": "person",
+      "name": "Fishmonger Payana",
+      "address": "fishmonger-payana"
+    },
+    {
+      "kind": "person",
+      "name": "Fishmonger Yungi",
+      "address": "fishmonger-yungi"
+    },
+    {
+      "kind": "person",
+      "name": "Metalsmith Sagyo",
+      "address": "metalsmith-sagyo"
+    }
+  ]
+}

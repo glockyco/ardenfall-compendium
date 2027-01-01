@@ -1,0 +1,738 @@
+{
+  "kind": "person",
+  "address": "crimson-serpent-invoker",
+  "name": "Crimson Serpent Invoker",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 88.7,
+          "y": 65.8,
+          "z": -178.4
+        },
+        {
+          "map": "world",
+          "x": 91.2,
+          "y": 65.7,
+          "z": -176.6
+        },
+        {
+          "map": "world",
+          "x": 130.9,
+          "y": 66.8,
+          "z": -187.2
+        },
+        {
+          "map": "world",
+          "x": 90.6,
+          "y": 68.4,
+          "z": -210.9
+        },
+        {
+          "map": "world",
+          "x": 85.7,
+          "y": 62.1,
+          "z": -220
+        },
+        {
+          "map": "world",
+          "x": 125.7,
+          "y": 66.9,
+          "z": -220.5
+        },
+        {
+          "map": "world",
+          "x": 152.5,
+          "y": 69,
+          "z": -177.8
+        },
+        {
+          "map": "world",
+          "x": 155,
+          "y": 69,
+          "z": -177.5
+        }
+      ],
+      "count": 8,
+      "most": 8,
+      "level": {
+        "from": 1,
+        "to": 10
+      },
+      "forms": [
+        "Level 1",
+        "Level 10",
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Shattered Sanctum",
+        "address": "shattered-sanctum"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -524.7,
+          "y": 39.9,
+          "z": -906.3
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -4.1,
+          "y": 43.7,
+          "z": -211.2
+        },
+        {
+          "map": "world",
+          "x": 0.5,
+          "y": 43.8,
+          "z": -205.5
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Crimson Serpent Invoker",
+      "level": 1,
+      "health": 156,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 9,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 3",
+      "name": "Crimson Serpent Invoker",
+      "level": 3,
+      "health": 140,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 8,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 9",
+      "name": "Crimson Serpent Invoker",
+      "level": 9,
+      "health": 156,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 9,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 10",
+      "name": "Crimson Serpent Invoker",
+      "level": 10,
+      "health": 156,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 35,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 9,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Sharabyu Ruins",
+      "address": "sharabyu-ruins"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "There are 11 Crimson Serpent Invokers",
+    "others": [
+      "You meet them in the Sharabyu Ruins, in the Shattered Sanctum and west of the Sharabyu Ruins."
+    ]
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": {
+    "level": {
+      "from": 1,
+      "to": 10
+    },
+    "health": {
+      "from": 140,
+      "to": 156
+    },
+    "hit": null
+  },
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Cultist Robes",
+        "address": "cultist-robes"
+      },
+      "version": "+120 Maximum Mana",
+      "type": "Mage Armor",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "A Crimson Serpent Invoker wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cultist Robes",
+        "address": "cultist-robes"
+      },
+      "version": "+180 Maximum Mana",
+      "type": "Mage Armor",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Accursed Ichor",
+        "address": "stave-of-accursed-ichor"
+      },
+      "version": null,
+      "type": "Alteration Magic Stave",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "They carry it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Accursed Ichor",
+        "address": "stave-of-accursed-ichor"
+      },
+      "version": null,
+      "type": "Alteration Magic Stave",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "A Crimson Serpent Invoker carries it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cultist Mask",
+        "address": "cultist-mask"
+      },
+      "version": "+40 Maximum Mana",
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "A Crimson Serpent Invoker wears it, and you can take it from his body.",
+          "also": "You can also take it from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cultist Mask",
+        "address": "cultist-mask"
+      },
+      "version": "+60 Maximum Mana",
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "They wear it, and you can take it from their bodies.",
+          "also": "You can also take it from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cultist Boots",
+        "address": "cultist-boots"
+      },
+      "version": "+40 Maximum Mana",
+      "type": "Light Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "A Crimson Serpent Invoker wears them, and you can take them from his body.",
+          "also": "You can also take them from his body.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cultist Boots",
+        "address": "cultist-boots"
+      },
+      "version": "+60 Maximum Mana",
+      "type": "Light Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shadowveiled Cultist Boots",
+        "address": "cultist-boots"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "They wear them, and you can take them from their bodies.",
+          "also": "You can also take them from their bodies.",
+          "short": "Dropped when killed"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Greater Poison",
+        "address": "throwing-potion-of-poison"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 16,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Greater Stun",
+        "address": "throwing-potion-of-stun"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 16,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Standard Knockback",
+        "address": "throwing-potion-of-knockback"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 8,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+          "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Throwing Potion of Standard Poison",
+        "address": "throwing-potion-of-poison"
+      },
+      "version": null,
+      "type": "Throwing potion",
+      "value": 8,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "a Crimson Serpent Invoker",
+          "kind": "take",
+          "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+          "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+          "short": "Pickpocket or kill them"
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [],
+  "day": null,
+  "home": null,
+  "closed": []
+}

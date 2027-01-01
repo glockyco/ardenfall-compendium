@@ -29,10 +29,10 @@ import {
   INTERIOR_FIELDS,
   ITEM_FIELDS,
   MAP_FIELDS,
+  GROUPS_FIELDS,
   PERSON_FIELDS,
   PLACE_FIELDS,
   QUEST_FIELDS,
-  ROUTE_FIELDS,
   RULES_FIELDS,
   type Shape,
   SPELL_FIELDS,
@@ -96,8 +96,8 @@ export function refusals(
   reader.read(places.index, INDEX_FIELDS, "places");
   reader.read(published.factions.standings, STANDINGS_FIELDS, "standings");
   if (published.achievements !== null) {
-    const { intro, groups, steps } = published.achievements;
-    reader.read({ intro, groups, steps }, ROUTE_FIELDS, "achievements");
+    const { groups } = published.achievements;
+    reader.read({ groups }, GROUPS_FIELDS, "achievements");
   }
   if (published.start !== null) reader.read(published.start, START_FIELDS, "start");
 

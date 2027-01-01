@@ -1,0 +1,103 @@
+{
+  "kind": "item",
+  "address": "crimsonflower-scimitar",
+  "name": "Crimsonflower Scimitar",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Light Weapon",
+  "icon": {
+    "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Crimsonflower Scimitar",
+      "label": null,
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A weapon crafted in the Golden Forges of the Sazziad Empire",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 1000,
+        "weight": 9,
+        "damage": 32,
+        "shot": null,
+        "heavyAttackDamage": 38.4,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 50
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 50,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 2 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "1,000 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

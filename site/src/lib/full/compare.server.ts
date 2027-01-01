@@ -7,7 +7,7 @@ import { rowUrl } from "./itemlinks.server.ts";
 import { wayBy } from "./named.server.ts";
 import { leftOut, rankOf } from "./sources.ts";
 import { damageOf, type Strength, strengthsOf } from "./shots.ts";
-import { detailsOf, speedLabel } from "./weapons.server.ts";
+import { SPEED } from "./facts.ts";
 
 /** Something that a player could wear or wield instead. */
 export interface Rival {
@@ -27,7 +27,7 @@ interface RivalVersion {
   way: readonly Piece[];
   /** The other versions and the other ways to this one. */
   more: string | null;
-  /** As `speedLabel` says. */
+  /** In percent of the game's own measure. */
   speed: string | null;
   /** Such as `Both hands`, for a weapon. */
   slot: string | null;
@@ -35,7 +35,6 @@ interface RivalVersion {
 export interface Rivals {
   title: string;
   columns: string[];
-  speedLabel: string;
   list: Rival[];
 }
 
@@ -49,7 +48,7 @@ const versionOf = (item: ItemDocument, version: Version): RivalVersion => {
     minimum: facts.skill?.minimum ?? 0,
     way: wayBy(version.sources),
     more: leftOut(version, item.versions.filter((each) => each !== version)), // prettier-ignore
-    speed: detailsOf(item.address, facts).find(({ label }) => label === speedLabel)?.value ?? null,
+    speed: facts.details.find(({ label }) => label === SPEED)?.value ?? null,
     slot: damageOf(facts) === null ? null : facts.slot,
   };
 };
@@ -86,7 +85,6 @@ export function rivalsOf(item: ItemDocument): Rivals | null {
     columns: isWeapon
       ? ["Damage", ...(hasMagic ? ["Heavy attack"] : [])]
       : ["Physical armor", ...(hasMagic ? ["Magic armor"] : [])],
-    speedLabel,
     list,
   };
 }

@@ -1,0 +1,50 @@
+[
+  {
+    "address": "a1a",
+    "place": "zorbleton",
+    "region": "Invented Fens",
+    "isEasy": true,
+    "x": -190,
+    "y": -1070
+  },
+  {
+    "address": "b2b",
+    "place": "zorbleton",
+    "region": "Invented Fens",
+    "isEasy": false,
+    "x": -240,
+    "y": -1100
+  },
+  {
+    "address": "c3c",
+    "place": "quaggy-end",
+    "region": "Invented Fens",
+    "isEasy": true,
+    "x": -300,
+    "y": -420
+  },
+  {
+    "address": "d4d",
+    "place": "quaggy-end",
+    "region": "Invented Fens",
+    "isEasy": false,
+    "x": -340,
+    "y": -380
+  },
+  {
+    "address": "e5e",
+    "place": "sunken-gribble",
+    "region": "Invented Fens",
+    "isEasy": true,
+    "x": -60,
+    "y": -250
+  },
+  {
+    "address": "f6f",
+    "place": "sunken-gribble",
+    "region": "Invented Fens",
+    "isEasy": false,
+    "x": -100,
+    "y": -300
+  }
+]

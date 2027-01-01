@@ -1,0 +1,665 @@
+{
+  "kind": "person",
+  "address": "fujimaru-moramoa",
+  "name": "Fujimaru Moramoa",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 57.8,
+          "y": 44.1,
+          "z": -996.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Fujimaru Moramoa",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "Fujimaru Moramoa rents you a bed in Akaga and sells drinks",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [],
+  "sells": [
+    {
+      "item": {
+        "name": "Rasaki Koji",
+        "address": "rasaki-koji"
+      },
+      "version": null,
+      "type": "Alcohol",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.8683,
+          "to": 0.8683
+        },
+        "any": 0.8683
+      },
+      "price": 94,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Sunran Koji",
+        "address": "sunran-koji"
+      },
+      "version": null,
+      "type": "Alcohol",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.8683,
+          "to": 0.8683
+        },
+        "any": 0.8683
+      },
+      "price": 94,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Tusun Koji",
+        "address": "tusun-koji"
+      },
+      "version": null,
+      "type": "Alcohol",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.8683,
+          "to": 0.8683
+        },
+        "any": 0.8683
+      },
+      "price": 94,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "priceChanges": [
+    {
+      "text": "Fujimaru Moramoa's prices rise by up to 10% once the quest \"Dying Light\" is over.",
+      "quest": "Dying Light"
+    }
+  ],
+  "buys": {
+    "money": 50,
+    "share": 29,
+    "otherShare": null,
+    "takesStolen": false
+  },
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [
+    {
+      "kind": "bed",
+      "price": 50,
+      "free": null,
+      "from": null,
+      "upTo": null
+    }
+  ],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Yushisa Silk Robes",
+        "address": "yushisa-silk-robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Fujimaru Moramoa",
+          "kind": "kill",
+          "text": "Fujimaru Moramoa wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yushisa Silk Shoes",
+        "address": "yushisa-silk-shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Fujimaru Moramoa",
+          "kind": "kill",
+          "text": "Fujimaru Moramoa wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": "I've been running this inn for decades now. It has always been a humble place for travelers to spend a night.",
+  "talks": [
+    {
+      "who": null,
+      "first": [],
+      "others": [
+        {
+          "when": "When you come back",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Hello again. Anything I can do for you?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "when": "If your reputation with Akaga is Loved or better",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Ah, [your name], you're back.",
+                  "isAct": false
+                }
+              ]
+            },
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Was there something I could help you with?",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What did the port do for the inn?",
+              "needs": []
+            }
+          ],
+          "after": "I'd like to know more about the inn.",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Overall, its appearance has been both blessing and curse for Akaga, but it's turned my inn from a sleepy shack on the hill into a guesthouse proud to serve clients from near and far.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "When the port gets particularly busy, I even have to turn customers away for lack of beds - and that is after all the expansions and renovations! Business couldn't be better.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What was the inn named before?",
+              "needs": []
+            }
+          ],
+          "after": "I'd like to know more about the inn.",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The Terrace, after all the ganura terraces you can find in the surroundings. There wasn't much else worth noting in Akaga at the time, beyond the farms and the fisheries.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I thought it sounded a little too provincial after I expanded the inn to accommodate more visitors. Now, with our bustling port, the ganura terraces are no longer Akaga's most defining feature.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Tell me about the inn again.",
+              "needs": []
+            }
+          ],
+          "after": "I'd like to know more about the inn.",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Like I said, I've been running this inn for decades now. It grew from a humble little hut atop the hill to a sizeable lodge for travelers both near and far, all thanks to the Sazziad port. I even changed its name to reflect the growth.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I'd like to know more about the inn.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I've been running this inn for decades now. It has always been a humble place for travelers to spend a night. Now, with the Sazziad port, I've had to expand it a little. Even changed the name not long ago.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Now I receive guests every day, many staying for longer than just a night. For all the issues the port has brought, it has been nothing but a boon for my little inn.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Dying Light",
+          "answers": [
+            {
+              "ask": null,
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The innkeeper barely notices your approach, bent over a ledger crowded with fresh marks and scratched-out sums.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "Oh! Tidings, traveler. Pardon me.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Since the Beacon fell, every number in this book has turned against me. Fewer ships, fewer sailors, fewer rooms filled. But you did not come to hear me fret. How may I serve you?",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": null,
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "The innkeeper barely notices your approach, bent over a ledger crowded with fresh marks and scratched-out sums.",
+                          "isAct": true
+                        },
+                        {
+                          "text": "Yes? What is it?",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": "Will the Beacon's destruction truly affect your business so strongly?",
+              "when": "After you complete the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I wish I could say otherwise. But half the faces in this inn come from the port, and half the rest come to serve those faces.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Sailors, traders, customs men, porters, guards... pull one thread, and the whole cloth begins to loosen.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 63.7,
+          "y": 48.6,
+          "z": -1002.6
+        },
+        "ground": {
+          "x": 63.7,
+          "z": -1002.6,
+          "radius": null,
+          "corners": [
+            {
+              "x": 62.1,
+              "z": -1004.7
+            },
+            {
+              "x": 66,
+              "z": -1003.8
+            },
+            {
+              "x": 65.3,
+              "z": -1000.6
+            },
+            {
+              "x": 61.3,
+              "z": -1001.5
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "shop",
+        "doing": "Keeps the shop",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 57.6,
+          "y": 43.6,
+          "z": -996.8
+        },
+        "ground": null,
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": 63.7,
+      "z": -1002.6,
+      "radius": null,
+      "corners": [
+        {
+          "x": 62.1,
+          "z": -1004.7
+        },
+        {
+          "x": 66,
+          "z": -1003.8
+        },
+        {
+          "x": 65.3,
+          "z": -1000.6
+        },
+        {
+          "x": 61.3,
+          "z": -1001.5
+        }
+      ]
+    },
+    "others": [],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

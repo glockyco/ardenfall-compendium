@@ -1,0 +1,708 @@
+{
+  "kind": "person",
+  "address": "manager-kumanosuki",
+  "name": "Manager Kumanosuki",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -145.8,
+          "y": 51.5,
+          "z": -729.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Very Easy",
+          "isByHours": true,
+          "isCrime": false
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Manager Kumanosuki",
+      "level": 1,
+      "health": 94,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 5,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Tsubaki Hold of Administrative Enforcement",
+      "address": "tsubaki-hold-of-administrative-enforcement"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Manager Kumanosuki in the Tsubaki Hold of Administrative Enforcement",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Old",
+  "groups": [
+    "Tsubaki Otsoboro"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Ancient Tsukasa Viewing Lenses",
+        "address": "ancient-tsukasa-viewing-lenses"
+      },
+      "version": null,
+      "type": "Mask",
+      "value": 100,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Manager Kumanosuki",
+          "kind": "kill",
+          "text": "Manager Kumanosuki wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pearl Lichen Robes",
+        "address": "pearl-lichen-robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Manager Kumanosuki",
+          "kind": "kill",
+          "text": "Manager Kumanosuki wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pearl Lichen Shoes",
+        "address": "pearl-lichen-shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Manager Kumanosuki",
+          "kind": "kill",
+          "text": "Manager Kumanosuki wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Amulet",
+        "address": "shell-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Manager Kumanosuki",
+          "kind": "kill",
+          "text": "Manager Kumanosuki wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Earrings",
+        "address": "shell-earrings"
+      },
+      "version": null,
+      "type": "Earring",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Manager Kumanosuki",
+          "kind": "kill",
+          "text": "Manager Kumanosuki wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "What are you doing here? I take no visitors.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What are you doing here?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I'm the manager of this Hold. If you have issues that need addressing, bring it to the responsible station. Solving them is their job, not mine. My job is to make sure they do theirs.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I saw a large orb floating above a rooftop here. Can you tell me what that is?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Ask the guards responsible for it.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Can you tell me anything about the nearby excavations?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Ask the archaeologists. That's within their area of responsibility.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Is there anything you need help with around here?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Ask the clerk in the public office. He assigns tasks to freelance functionaries if any are available.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "I might have a bureaucratic issue to handle.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Bring it to the clerk in the public office. He handles all bureaucratic matters.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What if I had a theft to report? Would that make you care?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Tell it to the guards. Investigating crimes around the Hold is their job.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "What if someone stole straight from your office?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I would investigate the guards for neglecting their duty.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Catching the thief would still be their job. So report it to the guards, not me. I'll handle the paperwork after.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What would I have to do to sell goods here?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Ask the clerk. He'll give you a mercantile license to conduct business in the Hold.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Tsubaki Hold of Administrative Enforcement",
+          "address": "tsubaki-hold-of-administrative-enforcement"
+        },
+        "spot": {
+          "map": "world",
+          "x": -168.7,
+          "y": 54.3,
+          "z": -718.6
+        },
+        "ground": {
+          "x": -168.7,
+          "z": -718.6,
+          "radius": null,
+          "corners": [
+            {
+              "x": -178.3,
+              "z": -709
+            },
+            {
+              "x": -177.6,
+              "z": -728.9
+            },
+            {
+              "x": -159.2,
+              "z": -728.3
+            },
+            {
+              "x": -159.9,
+              "z": -708.4
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "work",
+        "doing": "Works",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Tsubaki Hold of Administrative Enforcement",
+          "address": "tsubaki-hold-of-administrative-enforcement"
+        },
+        "spot": {
+          "map": "world",
+          "x": -145.8,
+          "y": 51.5,
+          "z": -729.5
+        },
+        "ground": {
+          "x": -145.8,
+          "z": -729.5,
+          "radius": null,
+          "corners": [
+            {
+              "x": -136.4,
+              "z": -721.1
+            },
+            {
+              "x": -155.8,
+              "z": -721.8
+            },
+            {
+              "x": -155.2,
+              "z": -737.8
+            },
+            {
+              "x": -135.8,
+              "z": -737.1
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -168.7,
+      "z": -718.6,
+      "radius": null,
+      "corners": [
+        {
+          "x": -178.3,
+          "z": -709
+        },
+        {
+          "x": -177.6,
+          "z": -728.9
+        },
+        {
+          "x": -159.2,
+          "z": -728.3
+        },
+        {
+          "x": -159.9,
+          "z": -708.4
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Handler Hara",
+        "called": "Handler Hara"
+      },
+      {
+        "name": "War Hand",
+        "called": "a War Hand"
+      },
+      {
+        "name": "Handler Nuru",
+        "called": "Handler Nuru"
+      },
+      {
+        "name": "War Hand",
+        "called": "a War Hand"
+      },
+      {
+        "name": "Tsubaki Clerk Aratsa",
+        "called": "Tsubaki Clerk Aratsa"
+      },
+      {
+        "name": "Stranger (Tsubaki Otsoboro)",
+        "called": "the Stranger (Tsubaki Otsoboro)"
+      },
+      {
+        "name": "Technician Sukaru",
+        "called": "Technician Sukaru"
+      }
+    ],
+    "empty": []
+  },
+  "closed": []
+}

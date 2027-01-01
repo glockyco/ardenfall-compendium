@@ -1,0 +1,119 @@
+{
+  "kind": "place",
+  "address": "arawasi-crags",
+  "name": "Arawasi Crags",
+  "addition": null,
+  "type": "Region",
+  "isDungeon": false,
+  "opening": "The Arawasi Crags are southeast of Ishgana.",
+  "whereabouts": "Region southeast of Ishgana",
+  "about": [
+    {
+      "mark": null,
+      "text": "The Arakasha lost this land to the Tsubaki after the war, and their Officer Ajashi still calls the Tsubaki traitors for it.",
+      "links": [
+        {
+          "text": "Officer Ajashi",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Officer Ajashi",
+            "address": "officer-ajashi"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "Now people from the Sazziad Empire dig here. In \"Between The Lines\", Ajashi wants to know what they are looking for.",
+      "links": [
+        {
+          "text": "Between The Lines",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Between The Lines",
+            "address": "between-the-lines"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": null,
+  "centre": {
+    "map": "world",
+    "x": -55.2,
+    "y": 58.1,
+    "z": -633.6
+  },
+  "places": [
+    {
+      "kind": "place",
+      "name": "Asagyashu Arohari Ruins",
+      "address": "asagyashu-arohari-ruins"
+    },
+    {
+      "kind": "place",
+      "name": "Beast Breaker Camp",
+      "address": "beast-breaker-camp"
+    },
+    {
+      "kind": "place",
+      "name": "Bone Charmer Cave",
+      "address": "bone-charmer-cave"
+    },
+    {
+      "kind": "place",
+      "name": "Caravan Merchant",
+      "address": "caravan-merchant"
+    },
+    {
+      "kind": "place",
+      "name": "Pagitulo Aquafields",
+      "address": "pagitulo-aquafields"
+    },
+    {
+      "kind": "place",
+      "name": "Small Cavern",
+      "address": "small-cavern-in-arawasi-crags"
+    },
+    {
+      "kind": "place",
+      "name": "Traveling Caravan",
+      "address": "traveling-caravan-west-of-pagitulo-aquafields"
+    },
+    {
+      "kind": "place",
+      "name": "Tsubaki Hold of Administrative Enforcement",
+      "address": "tsubaki-hold-of-administrative-enforcement"
+    },
+    {
+      "kind": "place",
+      "name": "Wind Beast Remains",
+      "address": "wind-beast-remains"
+    }
+  ],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [],
+  "creatures": [],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [],
+  "nothing": null
+}

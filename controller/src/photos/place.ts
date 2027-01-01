@@ -58,7 +58,7 @@ export interface Chosen {
 type Cut = readonly [left: number, top: number, width: number, height: number];
 /** Where a chosen picture can stand. `entrance` shows an interior or a place under a dome from outside. */
 const CHOSEN =
-  /^(?:(?:people|creatures|places|items|quests|factions)\/[a-z0-9-]+\/scene|people\/[a-z0-9-]+\/spot|places\/[a-z0-9-]+\/entrance)$/;
+  /^(?:(?:people|creatures|places|items|quests|factions|guesses)\/[a-z0-9-]+\/scene|people\/[a-z0-9-]+\/spot|places\/[a-z0-9-]+\/entrance)$/;
 
 interface Placed {
   /** Below the target, without an ending. */

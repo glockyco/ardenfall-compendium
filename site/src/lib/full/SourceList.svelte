@@ -15,6 +15,8 @@
   const { sources }: { sources: VersionSources } = $props();
   // A page has one for each version, and a reader opens them one at a time.
   linkOnce();
+  /** So many of one kind stand open when a reader asks for all others. They begin with those that take the least effort. */
+  const SOME = 8;
   const others = $derived(sources.rest.reduce((count, { rows }) => count + rows.length, 0));
 </script>
 
@@ -61,27 +63,23 @@
   {#each notes as pieces, at (at)}<p><Pieces {pieces} /></p>{/each}
 {/snippet}
 
-{#snippet flown(isOpen: boolean)}
-  {#if sources.flight?.isOpen === isOpen}
-    <p><Pieces pieces={sources.flight.pieces} /></p>
-  {/if}
-{/snippet}
-
 {#if sources.rows.length > 0}
   <div class="flow">
     {@render above(sources.notes)}
     {@render list(sources.rows)}
-    {@render flown(true)}
   </div>
 {/if}
 {#if others > 0}
   <More count={others} title="{others} more">
     {#each sources.rest as { id, title, notes, rows } (id)}
       <Part {title} level="h3">
+        {@const limit = rows.length - SOME > SOME / 2 ? SOME : rows.length}
         {@render above(notes)}
-        {@render list(rows)}
+        {@render list(rows.slice(0, limit))}
+        {#if rows.length > limit}
+          <More title="{rows.length - limit} more">{@render list(rows.slice(limit))}</More>
+        {/if}
       </Part>
     {/each}
-    {@render flown(false)}
   </More>
 {/if}

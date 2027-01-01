@@ -9,27 +9,28 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 
 ## Choose the part
 
-| For                                                    | Use                                                     |
-| ------------------------------------------------------ | ------------------------------------------------------- |
-| Columns and the place of the map                       | `Page`, with `isMapMain` where readers come for the map |
-| The top of an item, person or spell                    | `Banner`                                                |
-| The top of a creature                                  | `CreatureHero`                                          |
-| The top of a place, faction or quest                   | `Scene`                                                 |
-| A heading with its part                                | `Part`                                                  |
-| Things that have a page and a picture                  | `Cards`, with `isLarge` for fewer than four             |
-| Any other list                                         | `RowList` with `ListRow`                                |
-| Quests to choose from                                  | `QuestRow`, with `Tick` for what the reader has done    |
-| Achievements with what they ask for                    | `AwardRow`                                              |
-| Things that differ in numbers                          | `Table`, with what they share once above it             |
-| A long list of things with numbers                     | `Table` with `lead`, the one number that a phone shows  |
-| Versions of an item or spell with the ways to get them | `Ways`                                                  |
-| The rest of a long list                                | `More` with its `count`, which leaves a few rows open   |
-| Links to the parts of a page with six or more          | `parts` of `Page`, which draws them with `Jumps`        |
-| Long lists one below the other                         | `parts` and `isHeld` of `Page`, with a `Part` for each  |
-| A region above what a list holds from it               | `Part` with its `picture`                               |
-| A crime or another word that sets a row apart          | `Tag`                                                   |
-| A row's place on the map                               | `tieMap` in the page, which gives every row its button  |
-| The way back to something far above on a phone         | `AwayLine`                                              |
+| For                                                    | Use                                                      |
+| ------------------------------------------------------ | -------------------------------------------------------- |
+| Columns and the place of the map                       | `Page`, with `isMapMain` where readers come for the map  |
+| The top of an item, person or spell                    | `Banner`                                                 |
+| The top of a creature                                  | `CreatureHero`                                           |
+| The top of a place, faction or quest                   | `Scene`                                                  |
+| A heading with its part                                | `Part`                                                   |
+| Things that have a page and a picture                  | `Cards`, with `isLarge` for fewer than four              |
+| Any other list                                         | `RowList` with `ListRow`                                 |
+| Quests to choose from                                  | `QuestRow`, with `Tick` for what the reader has done     |
+| Achievements with what they ask for                    | `AwardRow`                                               |
+| Things that differ in numbers                          | `Table`, with what they share once above it              |
+| A long list of things with numbers                     | `Table` with `lead`, the one number that a phone shows   |
+| Versions of an item or spell with the ways to get them | `Ways`                                                   |
+| The rest of a long list                                | `More` with its `count`, which leaves a few rows open    |
+| Links to the parts of a page with six or more          | `parts` of `Page`, which draws them with `Jumps`         |
+| Long lists one below the other                         | `parts` and `isHeld` of `Page`, with a `Part` for each   |
+| A region above what a list holds from it               | `Part` with its `picture`                                |
+| A crime or another word that sets a row apart          | `Tag`                                                    |
+| A row's place on the map                               | `tieMap` in the page, which gives every row its button   |
+| The way back to something far above on a phone         | `AwayLine`                                               |
+| The one thing that a page is for a reader to do now    | `MainButton`, once in view and nowhere for a mere choice |
 
 ## Arrange a page
 
@@ -38,7 +39,7 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 - `Cards` lets the first photo fill the last line of a grid. Settlements come first for that.
 - A place whose name another one shares is shown by `placeTitle`, and compared by its address.
 - A row has its value at the right edge, without dots leading there. The number beside a chest is the chance of that one chest.
-- An item shows its picture or else the symbol of the game, as `lookOf` decides. A quest shows who starts it, as `questLook` decides. Figures stand free before their sun, without a box.
+- An item shows its picture, or else a recipe what it makes, a quest item the sign of a quest and anything else the symbol of the game, as `lookOf` decides. A quest shows who starts it, as `questLook` decides. Figures stand free before their sun, without a box.
 - A page with a map calls [`tieMap`](../../../site/src/lib/full/maptie.svelte.ts) with all of its rows. `ListRow`, `QuestRow`, `Cards` and the steps of a walkthrough then light their marks, get lit by them and show the button "Map" by themselves, which a card with a mouse shows only while the reader is at it. Another kind of row takes `on`, `isPointed` and `Show`, and never a state of its own.
 - One part has one design on every page of a kind, however much it holds. People, creatures and places to recognize are `Cards`, also beside a map with `isBeside`. Quests, goods and ways to get something are rows. `mixedDesigns` in the comparison of a finished site finds a part that breaks this.
 - While a reader is in a part of a long page, its heading stays below the header and opens the list of all parts. Give a heading that a page draws itself no `position: sticky`, because two held lines would lie on each other.

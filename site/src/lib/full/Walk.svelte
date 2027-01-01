@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import type { GroundName } from "#lib/map/place.ts";
-  import type { Sign } from "#lib/map/spots.ts";
   import type { StillGround } from "#lib/map/still.ts";
   import { inOne, type Piece } from "./links.ts";
   import { tieMap } from "./maptie.svelte.ts";
@@ -19,7 +18,6 @@
     way: {
       steps: readonly WayPart[];
       ground: StillGround | undefined;
-      signs: readonly Sign[];
       insides: readonly InsideMap[];
       problems: readonly { name: string; texts: readonly { pieces: Piece[] }[] }[];
     };
@@ -44,9 +42,8 @@
     pins={marks.pins}
     dots={marks.dots}
     ways={marks.ways}
-    signs={way.signs}
     insides={way.insides}
-    isShared={way.insides.length > 0}
+    isShared
     {names}
     ground={way.ground}
   />

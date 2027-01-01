@@ -1,0 +1,180 @@
+{
+  "kind": "item",
+  "address": "scroll-of-friendly-orb",
+  "name": "Scroll of Friendly Orb",
+  "addition": null,
+  "alsoCalled": [
+    "Scroll of Standard Friendly Orb",
+    "Scroll of Greater Friendly Orb"
+  ],
+  "type": "Conjuring Magic Scroll",
+  "icon": {
+    "sha256": "c0ba9fddca1120ca63975c7decf8a573f3ff6a0627831f74f8975116ddf04a9f",
+    "tint": "#d279ffff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Scroll of Standard Friendly Orb",
+      "label": "Standard",
+      "icon": {
+        "sha256": "c0ba9fddca1120ca63975c7decf8a573f3ff6a0627831f74f8975116ddf04a9f",
+        "tint": "#d279ffff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 20,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Summons 1 spirits to protect you for 14 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "conjuring_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                null,
+                {
+                  "by": [
+                    0,
+                    10
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Friendly Orb",
+            "address": "friendly-orb"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Scroll of Greater Friendly Orb",
+      "label": "Greater",
+      "icon": {
+        "sha256": "c0ba9fddca1120ca63975c7decf8a573f3ff6a0627831f74f8975116ddf04a9f",
+        "tint": "#d279ffff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Summons 2 spirits to protect you for 14 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "conjuring_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                null,
+                {
+                  "by": [
+                    0,
+                    10
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Friendly Orb",
+            "address": "friendly-orb"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

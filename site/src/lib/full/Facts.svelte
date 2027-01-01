@@ -1,7 +1,7 @@
 <script lang="ts">
   import { linesOf } from "#lib/lines.ts";
   import type { Fact } from "./facts.ts";
-  import { listed } from "./links.ts";
+  import { listed, type Piece, unbroken } from "./links.ts";
   import Pieces from "./Pieces.svelte";
 
   interface Props {
@@ -16,6 +16,11 @@
    * empty place. On a phone each fact has a line, or two share one when there are many.
    */
   const { facts, isColumn = false, isWide = false }: Props = $props();
+  const kept = (value: string | readonly Piece[]): Piece[] =>
+    (typeof value === "string" ? [{ text: value }] : value).map((piece) => ({
+      ...piece,
+      text: unbroken(piece.text),
+    }));
   const desk = $derived(linesOf(facts.length, isWide ? 6 : 4).across);
   const tablet = $derived(linesOf(facts.length, isWide ? 3 : 4).across);
 </script>
@@ -33,10 +38,10 @@
         {#if href}<a {href}>{label}</a>{:else}{label}{/if}
       </dt>
       {#if isList && typeof value !== "string"}
-        {#each listed(value) as thing, index (index)}<dd><Pieces pieces={thing} /></dd>{/each}
+        {#each listed(kept(value)) as thing, index (index)}<dd><Pieces pieces={thing} /></dd>{/each}
       {:else}
         <dd>
-          <Pieces pieces={typeof value === "string" ? [{ text: value }] : value} />
+          <Pieces pieces={kept(value)} />
           {#if note}<small>
               {#if typeof note === "string"}{note}{:else}<Pieces pieces={note} />{/if}
             </small>{/if}

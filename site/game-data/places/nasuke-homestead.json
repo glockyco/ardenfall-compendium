@@ -1,0 +1,4045 @@
+{
+  "kind": "place",
+  "address": "nasuke-homestead",
+  "name": "Nasuke Homestead",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Nasuke Homestead is north of Akaga in Yakuvaru.",
+  "whereabouts": "North of Akaga, in Yakuvaru",
+  "about": [
+    {
+      "mark": null,
+      "text": "Kioko and Shojiro Nasuke grow cotton and Ganura on this farm. Kioko weaves the cotton into the blue cloth that Yugen the Silk wants in \"The Caravan's New Clothes\".",
+      "links": [
+        {
+          "text": "Kioko",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Kioko Nasuke",
+            "address": "kioko-nasuke"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Shojiro Nasuke",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Shojiro Nasuke",
+            "address": "shojiro-nasuke"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Ganura",
+          "item": {
+            "name": "Ganura",
+            "address": "ganura"
+          },
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Yugen the Silk",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Yugen the Silk",
+            "address": "yugen-the-silk"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "The Caravan's New Clothes",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "The Caravan's New Clothes",
+            "address": "the-caravans-new-clothes"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "She has time to talk about it after you clear the Snappers out of her paddies.",
+      "links": [
+        {
+          "text": "Snappers",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "creature",
+            "name": "Snapper",
+            "address": "snapper"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "You get into the farm from the east side.",
+      "links": []
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Yakuvaru",
+    "address": "yakuvaru"
+  },
+  "centre": {
+    "map": "world",
+    "x": 8,
+    "y": 59.5,
+    "z": -918.1
+  },
+  "places": [],
+  "access": null,
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Itsaru Burrow",
+        "address": "itsaru-burrow"
+      },
+      "where": "Northwest of the Nasuke Homestead",
+      "here": {
+        "map": "world",
+        "x": -88.3,
+        "y": 45,
+        "z": -861.3
+      },
+      "there": {
+        "map": "interior",
+        "x": 2707.7,
+        "y": 77.5,
+        "z": 3994.2
+      },
+      "out": {
+        "door": "Itsaru Burrow",
+        "conditions": []
+      },
+      "in": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Nasuke Farmhouse",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 0.7,
+          "y": 47,
+          "z": -912.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked from midnight to 6:00 (Easy). From the inside, it opens without a key.",
+          "short": "Locked midnight to 6:00",
+          "of": "itself",
+          "where": "Locked from midnight to 6:00 (Easy)",
+          "opens": "You need a lockpick (Easy). From the inside, it opens without a key.",
+          "level": "Easy",
+          "isByHours": true,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -88.9,
+          "y": 51.7,
+          "z": -873.3
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Gate",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -66.6,
+          "y": 47.8,
+          "z": -954.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Door",
+      "where": "Northeast of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 54.6,
+          "y": 41.1,
+          "z": -844.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Akaga House Key",
+              "address": "akaga-house-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. You need the Akaga House Key.",
+          "short": "Locked",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "You need the Akaga House Key.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Gate",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -54.6,
+          "y": 171,
+          "z": -816.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Hard). From the inside, it opens without a key.",
+          "short": "Locked (Hard)",
+          "of": "itself",
+          "where": "Locked (Hard)",
+          "opens": "You need a lockpick (Hard). From the inside, it opens without a key.",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Opening this lock is a crime.",
+          "short": "Crime",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Gate",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -57.3,
+          "y": 170.9,
+          "z": -816.5
+        },
+        {
+          "map": "world",
+          "x": -58.1,
+          "y": 170.6,
+          "z": -806.9
+        },
+        {
+          "map": "world",
+          "x": -57.9,
+          "y": 173.6,
+          "z": -806.6
+        },
+        {
+          "map": "world",
+          "x": -59.5,
+          "y": 174,
+          "z": -809.1
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "people": [
+    {
+      "name": "Buwanag",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -41.1,
+          "y": 49.8,
+          "z": -926.9
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Buwanag",
+        "address": "buwanag"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Kioko Nasuke",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -3.1,
+          "y": 46.5,
+          "z": -905
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Kioko Nasuke",
+        "address": "kioko-nasuke"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Shojiro Nasuke",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -14.9,
+          "y": 46.7,
+          "z": -919
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Shojiro Nasuke",
+        "address": "shojiro-nasuke"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Eman qul Rasharut",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -57.6,
+          "y": 171.4,
+          "z": -831.8
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Eman qul Rasharut"
+          ],
+          "kind": "later",
+          "text": "Appears after a choice in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "until",
+            "clause": "a choice in the quest \"Disenchanted\"",
+            "secret": "you choose \"Send him into the ambush\" when talking to Eman qul Rasharut"
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Eman qul Rasharut",
+        "address": "eman-qul-rasharut"
+      },
+      "forms": [
+        "Level 6"
+      ]
+    },
+    {
+      "name": "Magic Fence Kai-eja",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -53.8,
+          "y": 171,
+          "z": -817.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Magic Fence Kai-eja",
+        "address": "magic-fence-kai-eja"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Outlaw",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -48.5,
+          "y": 171,
+          "z": -817.3
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Outlaw",
+        "address": "outlaw"
+      },
+      "forms": [
+        "Level 1, without an effect, 125 health, up to 12 damage"
+      ]
+    },
+    {
+      "name": "Outlaw Guard Acantzi",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -60.9,
+          "y": 171,
+          "z": -813.6
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Outlaw Guard Acantzi",
+        "address": "outlaw-guard-acantzi"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Outlaw Guard Yorish",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -57.8,
+          "y": 170.1,
+          "z": -818.4
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Outlaw Guard Yorish",
+        "address": "outlaw-guard-yorish"
+      },
+      "forms": [
+        "Level 7"
+      ]
+    },
+    {
+      "name": "Outlaw Scout",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -51.4,
+          "y": 179.1,
+          "z": -826.3
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Outlaw Scout",
+        "address": "outlaw-scout"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Pilgrim",
+      "where": "North of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 26.5,
+          "y": 42.7,
+          "z": -862.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "person",
+        "name": "Pilgrim",
+        "address": "pilgrim"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Sazziad Guard",
+      "where": "North of the Nasuke Homestead",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 26.5,
+          "y": 42.7,
+          "z": -862.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Guard",
+        "address": "sazziad-guard"
+      },
+      "forms": [
+        "Level 3, up to 12 damage",
+        "Level 3, up to 16 damage"
+      ]
+    },
+    {
+      "name": "Sazziad Guard",
+      "where": "North of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 26.5,
+          "y": 42.7,
+          "z": -862.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "29% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "29% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "29%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Guard",
+        "address": "sazziad-guard"
+      },
+      "forms": [
+        "Level 3, up to 16 damage"
+      ]
+    },
+    {
+      "name": "Sazziad Nobleman",
+      "where": "North of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 26.5,
+          "y": 42.7,
+          "z": -862.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "14% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "14% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "14%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1429,
+          "to": 0.1429
+        },
+        "any": 0.1429
+      },
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Nobleman",
+        "address": "sazziad-nobleman"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Stranger",
+      "where": "North of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 26.5,
+          "y": 42.7,
+          "z": -862.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": null,
+      "forms": []
+    },
+    {
+      "name": "Stranger (Tsubaki Otsoboro)",
+      "where": "North of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 26.5,
+          "y": 42.7,
+          "z": -862.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": null,
+      "forms": []
+    },
+    {
+      "name": "Teika",
+      "where": "Northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -52.4,
+          "y": 46.9,
+          "z": -822.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Teika",
+        "address": "teika"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "Teika",
+      "where": "Northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -44.7,
+          "y": 35.2,
+          "z": -833.2
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "The Perch and the Pendant"
+          ],
+          "people": [
+            "Teika"
+          ],
+          "kind": "later",
+          "text": "Appears once you have talked to Teika in the quest \"The Perch and the Pendant\".",
+          "short": "Quest: The Perch and the Pendant",
+          "moment": {
+            "relation": "until",
+            "clause": "you have talked to Teika in the quest \"The Perch and the Pendant\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Teika",
+        "address": "teika"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    },
+    {
+      "name": "War Hand",
+      "where": "North of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 26.5,
+          "y": 42.7,
+          "z": -862.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "33% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "33%"
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.3333
+      },
+      "page": {
+        "kind": "person",
+        "name": "War Hand",
+        "address": "war-hand"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Itsaru",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -10,
+          "y": 46.4,
+          "z": -900.1
+        },
+        {
+          "map": "world",
+          "x": -12.3,
+          "y": 46.4,
+          "z": -902
+        },
+        {
+          "map": "world",
+          "x": -12.8,
+          "y": 46.4,
+          "z": -897.4
+        },
+        {
+          "map": "world",
+          "x": -13.4,
+          "y": 46.6,
+          "z": -899.7
+        }
+      ],
+      "conditions": [],
+      "most": 4,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Itsaru",
+        "address": "itsaru"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Snapper",
+      "where": null,
+      "count": 7,
+      "spots": [
+        {
+          "map": "world",
+          "x": -24.9,
+          "y": 46.8,
+          "z": -928.5
+        },
+        {
+          "map": "world",
+          "x": -32,
+          "y": 46.8,
+          "z": -928.5
+        },
+        {
+          "map": "world",
+          "x": -36.9,
+          "y": 47.4,
+          "z": -942.7
+        },
+        {
+          "map": "world",
+          "x": -41.1,
+          "y": 47.4,
+          "z": -941.9
+        },
+        {
+          "map": "world",
+          "x": -51.2,
+          "y": 47.5,
+          "z": -931
+        },
+        {
+          "map": "world",
+          "x": -41.3,
+          "y": 46.7,
+          "z": -916.8
+        },
+        {
+          "map": "world",
+          "x": -45.6,
+          "y": 46.7,
+          "z": -918.7
+        }
+      ],
+      "conditions": [],
+      "most": 7,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Snapper",
+        "address": "snapper"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Tame Yanaki",
+      "where": null,
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -19,
+          "y": 46.1,
+          "z": -889.3
+        },
+        {
+          "map": "world",
+          "x": -8.6,
+          "y": 47.2,
+          "z": -893.5
+        },
+        {
+          "map": "world",
+          "x": -25.7,
+          "y": 46.1,
+          "z": -894.1
+        },
+        {
+          "map": "world",
+          "x": -18.7,
+          "y": 46.1,
+          "z": -895.6
+        }
+      ],
+      "conditions": [],
+      "most": 4,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Alpha Laiken",
+      "where": "Southwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -47.1,
+          "y": 60.1,
+          "z": -1003.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 3, attacks with strikes, leaps and bursts"
+      ]
+    },
+    {
+      "name": "Alpha Laiken",
+      "where": "Floating island north of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -7.9,
+          "y": 113.1,
+          "z": -815.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Alpha Laiken",
+        "address": "alpha-laiken"
+      },
+      "forms": [
+        "Level 3, attacks with strikes, leaps and bursts"
+      ]
+    },
+    {
+      "name": "Coratiba",
+      "where": "Northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -119.6,
+          "y": 52.3,
+          "z": -862.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Coratiba",
+        "address": "coratiba"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Coratiba Planula",
+      "where": "Northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -119.6,
+          "y": 52.3,
+          "z": -862.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 0.5
+        },
+        "any": 0.5
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Coratiba Planula",
+        "address": "coratiba-planula"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Duno",
+      "where": "Northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -137.8,
+          "y": 44.6,
+          "z": -819.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Duno",
+        "address": "duno"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Duno",
+      "where": "West of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -99.7,
+          "y": 46.5,
+          "z": -878.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Duno",
+        "address": "duno"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Dunokuno",
+      "where": "Northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -137.8,
+          "y": 44.6,
+          "z": -819.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Dunokuno",
+        "address": "dunokuno"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Dunokuno",
+      "where": "West of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -99.7,
+          "y": 46.5,
+          "z": -878.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Dunokuno",
+        "address": "dunokuno"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Dunokuno",
+      "where": "Northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -42.8,
+          "y": 47.2,
+          "z": -846.9
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Dunokuno",
+        "address": "dunokuno"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Hollow Horn",
+      "where": "Southwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -96.5,
+          "y": 60.1,
+          "z": -990
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Hollow Horn",
+        "address": "hollow-horn"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Hollow Horn",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -31,
+          "y": 163.6,
+          "z": -824.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Hollow Horn",
+        "address": "hollow-horn"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Hollow Horn",
+      "where": "Floating island north of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 1.8,
+          "y": 113.7,
+          "z": -816.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Hollow Horn",
+        "address": "hollow-horn"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Itsaru Scout",
+      "where": "Northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -81.7,
+          "y": 47.3,
+          "z": -859.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Itsaru Scout",
+        "address": "itsaru-scout"
+      },
+      "forms": [
+        "Level 3, without an effect, 96 health"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": "West of the Nasuke Homestead",
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -137.2,
+          "y": 49.8,
+          "z": -931.1
+        },
+        {
+          "map": "world",
+          "x": -112.6,
+          "y": 57.9,
+          "z": -957.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 4,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": "Floating island southwest of the Nasuke Homestead",
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -102.8,
+          "y": 170.4,
+          "z": -968.8
+        },
+        {
+          "map": "world",
+          "x": -88.3,
+          "y": 170.5,
+          "z": -982
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 4,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Javak",
+      "where": "Floating island north of the Nasuke Homestead",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 8.6,
+          "y": 112.2,
+          "z": -824.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Javak",
+        "address": "javak"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": "Southwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -47.1,
+          "y": 60.1,
+          "z": -1003.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 3, 70 health"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": "Floating island north of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -7.9,
+          "y": 113.1,
+          "z": -815.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 3, 70 health"
+      ]
+    },
+    {
+      "name": "Laiken",
+      "where": "East of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 86.6,
+          "y": 47.7,
+          "z": -898.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Laiken",
+        "address": "laiken"
+      },
+      "forms": [
+        "Level 3, 65 health"
+      ]
+    },
+    {
+      "name": "Red Ogobi",
+      "where": "Northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -65.8,
+          "y": 42.5,
+          "z": -803.3
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Red Ogobi",
+        "address": "red-ogobi"
+      },
+      "forms": [
+        "Level 3, 98 health"
+      ]
+    },
+    {
+      "name": "Red Ogobi",
+      "where": "West of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -101.8,
+          "y": 52.1,
+          "z": -927.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Red Ogobi",
+        "address": "red-ogobi"
+      },
+      "forms": [
+        "Level 3, 98 health"
+      ]
+    },
+    {
+      "name": "Tame Yanaki",
+      "where": "North of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 26.5,
+          "y": 42.7,
+          "z": -862.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If it isn't there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 3"
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "quest": "The Perch and the Pendant",
+      "from": "Teika",
+      "page": {
+        "kind": "person",
+        "name": "Teika",
+        "address": "teika"
+      },
+      "where": "Northwest of the Nasuke Homestead",
+      "spots": [
+        {
+          "map": "world",
+          "x": -52.4,
+          "y": 46.9,
+          "z": -822.2
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "shops": [
+    {
+      "merchant": "Magic Fence Kai-eja",
+      "page": {
+        "kind": "person",
+        "name": "Magic Fence Kai-eja",
+        "address": "magic-fence-kai-eja"
+      },
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "spots": [
+        {
+          "map": "world",
+          "x": -53.8,
+          "y": 171,
+          "z": -817.7
+        }
+      ],
+      "sells": [
+        "Slates",
+        "Jewelry",
+        "Throwing potions",
+        "Staves",
+        "Scrolls",
+        "Miscellaneous"
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Outlaw Guard Yorish"
+          ],
+          "kind": "quest",
+          "text": "Available once you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "once",
+            "clause": "you have talked to Outlaw Guard Yorish in the quest \"Disenchanted\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "merchant": "Merchant",
+      "page": null,
+      "where": "North of the Nasuke Homestead",
+      "spots": [
+        {
+          "map": "world",
+          "x": 26.5,
+          "y": 42.7,
+          "z": -862.3
+        }
+      ],
+      "sells": [
+        "Weapons",
+        "Arrows",
+        "Drinks",
+        "Throwing weapons",
+        "Miscellaneous"
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "17% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "17% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "17%"
+        }
+      ]
+    },
+    {
+      "merchant": "Sazziad Nobleman",
+      "page": {
+        "kind": "person",
+        "name": "Sazziad Nobleman",
+        "address": "sazziad-nobleman"
+      },
+      "where": "North of the Nasuke Homestead",
+      "spots": [
+        {
+          "map": "world",
+          "x": 26.5,
+          "y": 42.7,
+          "z": -862.3
+        }
+      ],
+      "sells": [
+        "Recipes",
+        "Potions",
+        "Jewelry",
+        "Miscellaneous"
+      ],
+      "conditions": [
+        {
+          "kind": "appears",
+          "text": "14% chance to be there each day. If nobody is there, come back the next day.",
+          "short": "14% each day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "hours": null,
+          "share": "14%"
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Beneath the Beacon's Glow"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\".",
+          "short": "Quest: Beneath the Beacon's Glow",
+          "moment": {
+            "relation": "until",
+            "clause": "you have repaired the Beacon in the quest \"Beneath the Beacon's Glow\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "finds": [
+    {
+      "item": {
+        "name": "Reinforced Cuirass",
+        "address": "reinforced-cuirass"
+      },
+      "version": "Heavy Armor 5",
+      "type": "Heavy Armor",
+      "value": 50,
+      "kind": "person",
+      "from": "Outlaw",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -48.5,
+          "y": 171,
+          "z": -817.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "an Outlaw",
+          "kind": "kill",
+          "text": "An Outlaw wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stormcharged Arohari Plate Gloves",
+        "address": "arohari-plate-gloves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 50,
+      "kind": "person",
+      "from": "Outlaw Guard Acantzi",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -60.9,
+          "y": 171,
+          "z": -813.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Outlaw Guard Acantzi",
+          "kind": "kill",
+          "text": "Outlaw Guard Acantzi wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Crimson Marrow Boots",
+        "address": "crimson-marrow-boots"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "kind": "person",
+      "from": "Outlaw Guard Acantzi",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -60.9,
+          "y": 171,
+          "z": -813.6
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Outlaw Guard Acantzi",
+          "kind": "kill",
+          "text": "Outlaw Guard Acantzi wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        }
+      ],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Vengeful Winged Katana",
+        "address": "steel-wing-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 165,
+      "kind": "lying",
+      "from": null,
+      "where": "Floating island north of the Nasuke Homestead",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 11.7,
+          "y": 114.6,
+          "z": -829.6
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "gear",
+          "text": "Lies here for the taking.",
+          "short": "Free"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Akagian Fabric",
+        "address": "akagian-fabric"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "gift",
+      "from": "Shojiro Nasuke",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -14.9,
+          "y": 46.7,
+          "z": -919
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Yugen's Contract",
+              "address": "yugens-contract"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "You hand over Yugen's Contract.",
+          "short": "Hand over Yugen's Contract",
+          "kind": "needs",
+          "ask": {
+            "form": "gives",
+            "words": "Yugen's Contract",
+            "isEither": false
+          },
+          "until": null
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "The Caravan's New Clothes"
+          ],
+          "people": [
+            "Kioko Nasuke"
+          ],
+          "kind": "quest",
+          "text": "Available once you have killed the Snappers in Kioko's paddies, cleared the bridge for Shojiro or talked to Kioko Nasuke in the quest \"The Caravan's New Clothes\".",
+          "short": "Quest: The Caravan's New Clothes",
+          "moment": {
+            "relation": "once",
+            "clause": "you have killed the Snappers in Kioko's paddies, cleared the bridge for Shojiro or talked to Kioko Nasuke in the quest \"The Caravan's New Clothes\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "more": 3,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Signed Contract",
+        "address": "signed-contract"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "kind": "gift",
+      "from": "Shojiro Nasuke",
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -14.9,
+          "y": 46.7,
+          "z": -919
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Yugen's Contract",
+              "address": "yugens-contract"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "You hand over Yugen's Contract.",
+          "short": "Hand over Yugen's Contract",
+          "kind": "needs",
+          "ask": {
+            "form": "gives",
+            "words": "Yugen's Contract",
+            "isEither": false
+          },
+          "until": null
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "The Caravan's New Clothes"
+          ],
+          "people": [
+            "Kioko Nasuke"
+          ],
+          "kind": "quest",
+          "text": "Available once you have killed the Snappers in Kioko's paddies, cleared the bridge for Shojiro or talked to Kioko Nasuke in the quest \"The Caravan's New Clothes\".",
+          "short": "Quest: The Caravan's New Clothes",
+          "moment": {
+            "relation": "once",
+            "clause": "you have killed the Snappers in Kioko's paddies, cleared the bridge for Shojiro or talked to Kioko Nasuke in the quest \"The Caravan's New Clothes\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ],
+      "more": 1,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Cotton",
+        "address": "cotton"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 6,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -41.2,
+          "y": 46.8,
+          "z": -885.6
+        },
+        {
+          "map": "world",
+          "x": -45.2,
+          "y": 46.5,
+          "z": -890.3
+        },
+        {
+          "map": "world",
+          "x": -46.5,
+          "y": 46.6,
+          "z": -889.4
+        },
+        {
+          "map": "world",
+          "x": -42.5,
+          "y": 46.6,
+          "z": -887.2
+        },
+        {
+          "map": "world",
+          "x": -45.2,
+          "y": 45.9,
+          "z": -887.5
+        },
+        {
+          "map": "world",
+          "x": -43.7,
+          "y": 46.5,
+          "z": -891.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Cotton",
+        "address": "cotton"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 6,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -43.9,
+          "y": 46.2,
+          "z": -888.9
+        },
+        {
+          "map": "world",
+          "x": -43.6,
+          "y": 46.4,
+          "z": -886.1
+        },
+        {
+          "map": "world",
+          "x": -41.8,
+          "y": 47,
+          "z": -884.5
+        },
+        {
+          "map": "world",
+          "x": -42.8,
+          "y": 46.4,
+          "z": -889.7
+        },
+        {
+          "map": "world",
+          "x": -41.1,
+          "y": 46.2,
+          "z": -888.2
+        },
+        {
+          "map": "world",
+          "x": -40,
+          "y": 46.3,
+          "z": -886.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 3 days.",
+          "short": "Back after 3 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -79.5,
+          "y": 45.4,
+          "z": -874.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Ganura Seed",
+        "address": "ganura-seed"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 45,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -19.6,
+          "y": 46.5,
+          "z": -927.1
+        },
+        {
+          "map": "world",
+          "x": -20.2,
+          "y": 46.5,
+          "z": -928.4
+        },
+        {
+          "map": "world",
+          "x": -21.1,
+          "y": 46.5,
+          "z": -929.6
+        },
+        {
+          "map": "world",
+          "x": -21.9,
+          "y": 46.5,
+          "z": -930.6
+        },
+        {
+          "map": "world",
+          "x": -22.4,
+          "y": 46.5,
+          "z": -931.6
+        },
+        {
+          "map": "world",
+          "x": -22.8,
+          "y": 46.5,
+          "z": -932.7
+        },
+        {
+          "map": "world",
+          "x": -27.1,
+          "y": 46.5,
+          "z": -924
+        },
+        {
+          "map": "world",
+          "x": -27.8,
+          "y": 46.5,
+          "z": -925.3
+        },
+        {
+          "map": "world",
+          "x": -28.7,
+          "y": 46.5,
+          "z": -926.5
+        },
+        {
+          "map": "world",
+          "x": -29.4,
+          "y": 46.5,
+          "z": -927.5
+        },
+        {
+          "map": "world",
+          "x": -29.9,
+          "y": 46.5,
+          "z": -928.6
+        },
+        {
+          "map": "world",
+          "x": -30.3,
+          "y": 46.5,
+          "z": -929.7
+        },
+        {
+          "map": "world",
+          "x": -31.1,
+          "y": 46.5,
+          "z": -930.6
+        },
+        {
+          "map": "world",
+          "x": -32.1,
+          "y": 46.5,
+          "z": -931.8
+        },
+        {
+          "map": "world",
+          "x": -33.2,
+          "y": 46.5,
+          "z": -923.2
+        },
+        {
+          "map": "world",
+          "x": -33.8,
+          "y": 46.5,
+          "z": -924.5
+        },
+        {
+          "map": "world",
+          "x": -34.7,
+          "y": 46.5,
+          "z": -925.8
+        },
+        {
+          "map": "world",
+          "x": -35.5,
+          "y": 46.5,
+          "z": -926.7
+        },
+        {
+          "map": "world",
+          "x": -35.9,
+          "y": 46.5,
+          "z": -927.8
+        },
+        {
+          "map": "world",
+          "x": -36.4,
+          "y": 46.5,
+          "z": -928.9
+        },
+        {
+          "map": "world",
+          "x": -37.1,
+          "y": 46.5,
+          "z": -929.8
+        },
+        {
+          "map": "world",
+          "x": -38.1,
+          "y": 46.5,
+          "z": -931
+        },
+        {
+          "map": "world",
+          "x": -24.4,
+          "y": 46.5,
+          "z": -924.5
+        },
+        {
+          "map": "world",
+          "x": -25.1,
+          "y": 46.5,
+          "z": -925.8
+        },
+        {
+          "map": "world",
+          "x": -26,
+          "y": 46.5,
+          "z": -927
+        },
+        {
+          "map": "world",
+          "x": -26.7,
+          "y": 46.5,
+          "z": -928
+        },
+        {
+          "map": "world",
+          "x": -27.2,
+          "y": 46.5,
+          "z": -929
+        },
+        {
+          "map": "world",
+          "x": -27.6,
+          "y": 46.5,
+          "z": -930.2
+        },
+        {
+          "map": "world",
+          "x": -28.4,
+          "y": 46.5,
+          "z": -931.1
+        },
+        {
+          "map": "world",
+          "x": -30.2,
+          "y": 46.5,
+          "z": -923.2
+        },
+        {
+          "map": "world",
+          "x": -30.8,
+          "y": 46.5,
+          "z": -924.5
+        },
+        {
+          "map": "world",
+          "x": -31.7,
+          "y": 46.5,
+          "z": -925.8
+        },
+        {
+          "map": "world",
+          "x": -32.5,
+          "y": 46.5,
+          "z": -926.7
+        },
+        {
+          "map": "world",
+          "x": -33,
+          "y": 46.5,
+          "z": -927.8
+        },
+        {
+          "map": "world",
+          "x": -33.4,
+          "y": 46.5,
+          "z": -928.9
+        },
+        {
+          "map": "world",
+          "x": -34.2,
+          "y": 46.5,
+          "z": -929.8
+        },
+        {
+          "map": "world",
+          "x": -35.2,
+          "y": 46.5,
+          "z": -931
+        },
+        {
+          "map": "world",
+          "x": -21.8,
+          "y": 46.5,
+          "z": -925.7
+        },
+        {
+          "map": "world",
+          "x": -22.4,
+          "y": 46.5,
+          "z": -927
+        },
+        {
+          "map": "world",
+          "x": -23.3,
+          "y": 46.5,
+          "z": -928.3
+        },
+        {
+          "map": "world",
+          "x": -24.1,
+          "y": 46.5,
+          "z": -929.2
+        },
+        {
+          "map": "world",
+          "x": -24.6,
+          "y": 46.5,
+          "z": -930.3
+        },
+        {
+          "map": "world",
+          "x": -25,
+          "y": 46.5,
+          "z": -931.4
+        },
+        {
+          "map": "world",
+          "x": -25.8,
+          "y": 46.5,
+          "z": -932.3
+        },
+        {
+          "map": "world",
+          "x": -26.8,
+          "y": 46.5,
+          "z": -933.5
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Ganura Seed",
+        "address": "ganura-seed"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 1,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -24.6,
+          "y": 46.5,
+          "z": -934.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Sargitsu Jelly",
+        "address": "sargitsu-jelly"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": null,
+      "count": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -40.5,
+          "y": 45.8,
+          "z": -878.4
+        },
+        {
+          "map": "world",
+          "x": -48.3,
+          "y": 47.3,
+          "z": -891.7
+        },
+        {
+          "map": "world",
+          "x": 7.7,
+          "y": 46.3,
+          "z": -929
+        },
+        {
+          "map": "world",
+          "x": 3.5,
+          "y": 45.8,
+          "z": -892.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 6 days.",
+          "short": "Back after 6 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Beruto Flower",
+        "address": "beruto-flower"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "North of the Nasuke Homestead",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -22,
+          "y": 46.1,
+          "z": -842
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Beruto Flower",
+        "address": "beruto-flower"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "Northeast of the Nasuke Homestead",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 42.2,
+          "y": 44.7,
+          "z": -891.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 1 day.",
+          "short": "Back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Byoyaki Morel",
+        "address": "byoyaki-morel"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "North of the Nasuke Homestead",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -4,
+          "y": 47.4,
+          "z": -875
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants don't grow back.",
+          "short": "Grows once",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Fufu Leaf",
+        "address": "fufu-leaf"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "West of the Nasuke Homestead",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -123.4,
+          "y": 47.8,
+          "z": -898.1
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Sargitsu Jelly",
+        "address": "sargitsu-jelly"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "kind": "plant",
+      "from": null,
+      "where": "North of the Nasuke Homestead",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -20.7,
+          "y": 37.3,
+          "z": -800.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 6 days.",
+          "short": "Back after 6 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    },
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Northwest of the Nasuke Homestead",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -134.6,
+          "y": 44.5,
+          "z": -828
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 2.8,
+          "y": 46.9,
+          "z": -896.9
+        },
+        {
+          "map": "world",
+          "x": 3.4,
+          "y": 46.8,
+          "z": -897.4
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Basket",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": 8.5,
+          "y": 47,
+          "z": -910.5
+        },
+        {
+          "map": "world",
+          "x": 8.4,
+          "y": 47,
+          "z": -909.5
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a door that is locked from midnight to 6:00.",
+          "short": "Behind a door that is locked from midnight to 6:00",
+          "of": "door",
+          "where": "Behind a door that is locked from midnight to 6:00",
+          "opens": null,
+          "level": "Easy",
+          "isByHours": true,
+          "isCrime": false
+        },
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Barrel",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -53.9,
+          "y": 171.4,
+          "z": -813.6
+        },
+        {
+          "map": "world",
+          "x": -54.7,
+          "y": 171.4,
+          "z": -813.8
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": "Floating island southwest of the Nasuke Homestead",
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -105.9,
+          "y": 186.2,
+          "z": -955.9
+        },
+        {
+          "map": "world",
+          "x": -83,
+          "y": 166.2,
+          "z": -954.7
+        },
+        {
+          "map": "world",
+          "x": -95.6,
+          "y": 193.3,
+          "z": -965
+        },
+        {
+          "map": "world",
+          "x": -92.1,
+          "y": 183.9,
+          "z": -974.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Southwest of the Nasuke Homestead",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -117,
+          "y": 52.4,
+          "z": -973.6
+        },
+        {
+          "map": "world",
+          "x": -111.4,
+          "y": 66.3,
+          "z": -1013
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Northwest of the Nasuke Homestead",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -116.1,
+          "y": 52.6,
+          "z": -863.2
+        },
+        {
+          "map": "world",
+          "x": -145.9,
+          "y": 45.3,
+          "z": -814
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -44.6,
+          "y": 183.1,
+          "z": -833.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": "Northeast of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 53.7,
+          "y": 41.1,
+          "z": -846.1
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Akaga House Key",
+              "address": "akaga-house-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door. You need the Akaga House Key.",
+          "short": "Behind a locked door",
+          "of": "door",
+          "where": "Behind a locked door",
+          "opens": "You need the Akaga House Key.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": "Floating island north of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 6.3,
+          "y": 125.7,
+          "z": -811
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Floating island southwest of the Nasuke Homestead",
+      "count": 9,
+      "spots": [
+        {
+          "map": "world",
+          "x": -93.2,
+          "y": 170,
+          "z": -980.8
+        },
+        {
+          "map": "world",
+          "x": -92.4,
+          "y": 170,
+          "z": -980.9
+        },
+        {
+          "map": "world",
+          "x": -96.6,
+          "y": 193.7,
+          "z": -959.3
+        },
+        {
+          "map": "world",
+          "x": -83.8,
+          "y": 179.9,
+          "z": -968.8
+        },
+        {
+          "map": "world",
+          "x": -92.8,
+          "y": 170.7,
+          "z": -980.8
+        },
+        {
+          "map": "world",
+          "x": -86.9,
+          "y": 171.9,
+          "z": -974
+        },
+        {
+          "map": "world",
+          "x": -84.8,
+          "y": 179.9,
+          "z": -968.7
+        },
+        {
+          "map": "world",
+          "x": -84.8,
+          "y": 180.6,
+          "z": -968.7
+        },
+        {
+          "map": "world",
+          "x": -97.3,
+          "y": 193.6,
+          "z": -960.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "West of the Nasuke Homestead",
+      "count": 6,
+      "spots": [
+        {
+          "map": "world",
+          "x": -109.6,
+          "y": 60.9,
+          "z": -930.8
+        },
+        {
+          "map": "world",
+          "x": -141.1,
+          "y": 53.8,
+          "z": -934.5
+        },
+        {
+          "map": "world",
+          "x": -129.4,
+          "y": 57,
+          "z": -949.6
+        },
+        {
+          "map": "world",
+          "x": -137.4,
+          "y": 49.8,
+          "z": -927.5
+        },
+        {
+          "map": "world",
+          "x": -132.2,
+          "y": 49.8,
+          "z": -928
+        },
+        {
+          "map": "world",
+          "x": -110.2,
+          "y": 60.2,
+          "z": -926.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Floating island north of the Nasuke Homestead",
+      "count": 5,
+      "spots": [
+        {
+          "map": "world",
+          "x": -5.4,
+          "y": 113.4,
+          "z": -820.5
+        },
+        {
+          "map": "world",
+          "x": 5.7,
+          "y": 113.3,
+          "z": -820.2
+        },
+        {
+          "map": "world",
+          "x": 4.6,
+          "y": 116.3,
+          "z": -806.5
+        },
+        {
+          "map": "world",
+          "x": 11.5,
+          "y": 116.9,
+          "z": -812.7
+        },
+        {
+          "map": "world",
+          "x": 0.4,
+          "y": 121.9,
+          "z": -810.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 4,
+      "spots": [
+        {
+          "map": "world",
+          "x": -54.6,
+          "y": 171,
+          "z": -818.5
+        },
+        {
+          "map": "world",
+          "x": -43.2,
+          "y": 175.1,
+          "z": -834.2
+        },
+        {
+          "map": "world",
+          "x": -29.6,
+          "y": 165.1,
+          "z": -816.8
+        },
+        {
+          "map": "world",
+          "x": -29.8,
+          "y": 171.1,
+          "z": -822.7
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": "Southwest of the Nasuke Homestead",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -112,
+          "y": 58.3,
+          "z": -1013.2
+        },
+        {
+          "map": "world",
+          "x": -112.1,
+          "y": 58.3,
+          "z": -1012
+        },
+        {
+          "map": "world",
+          "x": -111.4,
+          "y": 62.3,
+          "z": -1012.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Northeast of the Nasuke Homestead",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": 62.2,
+          "y": 41.1,
+          "z": -843.9
+        },
+        {
+          "map": "world",
+          "x": 61.6,
+          "y": 41.1,
+          "z": -844.8
+        },
+        {
+          "map": "world",
+          "x": 61.9,
+          "y": 41.8,
+          "z": -844.3
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "North of the Nasuke Homestead",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -28.1,
+          "y": 38.3,
+          "z": -793.7
+        },
+        {
+          "map": "world",
+          "x": -28.1,
+          "y": 39.1,
+          "z": -793.6
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Northwest of the Nasuke Homestead",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -144.9,
+          "y": 46.2,
+          "z": -820.1
+        },
+        {
+          "map": "world",
+          "x": -145,
+          "y": 45.4,
+          "z": -820.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Dead body",
+      "where": "Floating island northwest of the Nasuke Homestead",
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -65.7,
+          "y": 169.5,
+          "z": -835.1
+        },
+        {
+          "map": "world",
+          "x": -54.2,
+          "y": 171.6,
+          "z": -837.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Disenchanted"
+          ],
+          "people": [
+            "Eman qul Rasharut"
+          ],
+          "kind": "later",
+          "text": "Appears after a choice in the quest \"Disenchanted\".",
+          "short": "Quest: Disenchanted",
+          "moment": {
+            "relation": "until",
+            "clause": "a choice in the quest \"Disenchanted\"",
+            "secret": "you choose \"Send him into the ambush\" when talking to Eman qul Rasharut"
+          },
+          "during": null
+        }
+      ]
+    },
+    {
+      "name": "Mannequin",
+      "where": "Northeast of the Nasuke Homestead",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 58.5,
+          "y": 41.1,
+          "z": -842.3
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Akaga House Key",
+              "address": "akaga-house-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Behind a locked door. You need the Akaga House Key.",
+          "short": "Behind a locked door",
+          "of": "door",
+          "where": "Behind a locked door",
+          "opens": "You need the Akaga House Key.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    }
+  ],
+  "nothing": null
+}

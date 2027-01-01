@@ -1,0 +1,266 @@
+{
+  "kind": "spell",
+  "address": "physical-protection",
+  "name": "Physical Protection",
+  "addition": null,
+  "icon": {
+    "sha256": "55d648f3999884b4dcad66abd135aa28f4c61266877c97c0acb63a70d5c4da1f",
+    "tint": "#72ffb0ff"
+  },
+  "skill": "Alteration Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Standard Physical Protection",
+        "address": "slate-of-physical-protection"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Creates a Physical Shield.",
+          "grows": null
+        },
+        {
+          "text": "+13 Physical Damage Protection over 14 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 5
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  9
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": {
+        "kind": "lying",
+        "from": null,
+        "page": null,
+        "place": {
+          "name": "Ishgana",
+          "address": "ishgana",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -246.6,
+            "y": 48,
+            "z": -478.7
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "kind": "theft",
+            "text": "Theft.",
+            "short": "Theft",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can find it in Ishgana, but taking it is stealing.",
+        "version": null,
+        "kind": "lying",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": {
+          "kind": "theft",
+          "text": "Theft.",
+          "short": "Theft",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Physical Protection",
+        "address": "slate-of-physical-protection"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "slot": null,
+      "effects": [
+        {
+          "text": "Creates a Physical Shield.",
+          "grows": null
+        },
+        {
+          "text": "+20 Physical Damage Protection over 23 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "slate",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 15
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  13
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  15
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              }
+            ]
+          }
+        }
+      ],
+      "manaCost": 100,
+      "cooldown": 4,
+      "minimumSkill": 15,
+      "source": {
+        "kind": "person",
+        "from": "House of Wisdom Antiquarian",
+        "page": {
+          "kind": "person",
+          "name": "House of Wisdom Antiquarian",
+          "address": "house-of-wisdom-antiquarian"
+        },
+        "place": {
+          "name": "Wind Beast Remains",
+          "address": "wind-beast-remains",
+          "region": "Arawasi Crags",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -102.1,
+            "y": 37.9,
+            "z": -692.1
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": true,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "the House of Wisdom Antiquarian",
+            "kind": "take",
+            "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+            "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+            "short": "Pickpocket or kill them"
+          },
+          {
+            "kind": "bounty",
+            "text": "If anyone sees the kill, you get a bounty of 1,000.",
+            "short": "bounty of 1,000",
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": []
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "You can pickpocket it from the House of Wisdom Antiquarian at the Wind Beast Remains.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "House of Wisdom Antiquarian",
+          "address": "house-of-wisdom-antiquarian"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Wind Beast Remains",
+          "address": "wind-beast-remains"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 2
+}

@@ -22,8 +22,6 @@
     icon?: string | undefined;
     /** A spell is no thing, so its symbol stands in a painted ring instead of a sun. */
     isRing?: boolean;
-    /** An achievement has a round icon, which fills its ring. */
-    isMedal?: boolean;
     scene?: Photo | undefined;
     /** Without a picture behind it, the figure can be as large as the creature on its page. */
     isLarge?: boolean;
@@ -48,7 +46,6 @@
     kind = "person",
     icon,
     isRing = false,
-    isMedal = false,
     scene,
     isLarge = false,
     isTall = false,
@@ -90,7 +87,7 @@
         />
       </div>
     {:else if icon}
-      <div class="figure symbol" class:sun={!isRing} class:ring={isRing} class:medal={isMedal}>
+      <div class="figure symbol" class:sun={!isRing} class:ring={isRing}>
         <img src={icon} alt="" />
       </div>
     {/if}
@@ -223,12 +220,6 @@
     inset: 0;
     background: var(--line-control);
     mask: url("../assets/brush-ring.svg") 50% 50% / 100% no-repeat;
-  }
-  .medal img {
-    inset: 13%;
-    width: 74%;
-    height: 74%;
-    border-radius: 50%;
   }
   .tall .symbol {
     margin-top: -2.5rem;

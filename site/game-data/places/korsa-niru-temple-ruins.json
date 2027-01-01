@@ -1,0 +1,1279 @@
+{
+  "kind": "place",
+  "address": "korsa-niru-temple-ruins",
+  "name": "Korsa Niru Temple Ruins",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Korsa Niru Temple Ruins are north of Ishgana in the Plains of Gan.",
+  "whereabouts": "North of Ishgana, in the Plains of Gan",
+  "about": [
+    {
+      "mark": null,
+      "text": "A large gang of outlaws camps around the tower of this ruined temple.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "The black ball above the tower looks like the Watchful Eye in the Tsubaki Hold of Administrative Enforcement.",
+      "links": [
+        {
+          "text": "Tsubaki Hold of Administrative Enforcement",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "To get into the tower, you need a key.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "The Outlaw Leader has it, and her camp is northeast of here, by the Wisp Field.",
+      "links": [
+        {
+          "text": "Outlaw Leader",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Outlaw Leader",
+            "address": "outlaw-leader"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Wisp Field",
+          "item": null,
+          "place": {
+            "kind": "place",
+            "name": "Wisp Field",
+            "address": "wisp-field"
+          },
+          "cast": null,
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Plains of Gan",
+    "address": "plains-of-gan"
+  },
+  "centre": {
+    "map": "world",
+    "x": -444.6,
+    "y": 48.5,
+    "z": 78.3
+  },
+  "places": [],
+  "access": null,
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Korsa Niru Temple Ruins",
+        "address": "korsa-niru-temple-ruins"
+      },
+      "where": null,
+      "here": {
+        "map": "world",
+        "x": -454,
+        "y": 49.4,
+        "z": 78.9
+      },
+      "there": {
+        "map": "world",
+        "x": -454.1,
+        "y": 48.4,
+        "z": 79.3
+      },
+      "out": {
+        "door": "Lower Level",
+        "conditions": []
+      },
+      "in": {
+        "door": "Upper level",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [
+    {
+      "name": "Door",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -459.1,
+          "y": 35.5,
+          "z": 77.9
+        }
+      ],
+      "conditions": [
+        {
+          "items": [
+            {
+              "name": "Mage Tower Key",
+              "address": "mage-tower-key"
+            }
+          ],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. You need the Mage Tower Key. From the inside, it opens without a key.",
+          "short": "Locked",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "You need the Mage Tower Key. From the inside, it opens without a key.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "name": "Outlaw",
+      "where": null,
+      "count": 25,
+      "spots": [
+        {
+          "map": "world",
+          "x": -468.6,
+          "y": 34.1,
+          "z": 98.6
+        },
+        {
+          "map": "world",
+          "x": -472.8,
+          "y": 33.1,
+          "z": 100.8
+        },
+        {
+          "map": "world",
+          "x": -452.4,
+          "y": 36.2,
+          "z": 70
+        },
+        {
+          "map": "world",
+          "x": -458.5,
+          "y": 34.7,
+          "z": 112.9
+        },
+        {
+          "map": "world",
+          "x": -462,
+          "y": 34.6,
+          "z": 113.4
+        },
+        {
+          "map": "world",
+          "x": -455.9,
+          "y": 36.2,
+          "z": 75.6
+        },
+        {
+          "map": "world",
+          "x": -465.5,
+          "y": 34.7,
+          "z": 89.7
+        },
+        {
+          "map": "world",
+          "x": -461.4,
+          "y": 35.6,
+          "z": 60.3
+        },
+        {
+          "map": "world",
+          "x": -471,
+          "y": 33.2,
+          "z": 102.1
+        },
+        {
+          "map": "world",
+          "x": -460.6,
+          "y": 34.6,
+          "z": 117.4
+        },
+        {
+          "map": "world",
+          "x": -462.5,
+          "y": 35,
+          "z": 87.2
+        },
+        {
+          "map": "world",
+          "x": -459.2,
+          "y": 35.5,
+          "z": 57.7
+        },
+        {
+          "map": "world",
+          "x": -456.6,
+          "y": 49.1,
+          "z": 69.9
+        },
+        {
+          "map": "world",
+          "x": -462.6,
+          "y": 35.9,
+          "z": 71.7
+        },
+        {
+          "map": "world",
+          "x": -448.2,
+          "y": 36.2,
+          "z": 75.6
+        },
+        {
+          "map": "world",
+          "x": -443.5,
+          "y": 35.9,
+          "z": 103.3
+        },
+        {
+          "map": "world",
+          "x": -440.8,
+          "y": 35.9,
+          "z": 94.1
+        },
+        {
+          "map": "world",
+          "x": -427.9,
+          "y": 35.7,
+          "z": 101.2
+        },
+        {
+          "map": "world",
+          "x": -410.1,
+          "y": 36.1,
+          "z": 57.2
+        },
+        {
+          "map": "world",
+          "x": -448.6,
+          "y": 49.5,
+          "z": 70.3
+        },
+        {
+          "map": "world",
+          "x": -427.9,
+          "y": 35.7,
+          "z": 97.2
+        },
+        {
+          "map": "world",
+          "x": -446.7,
+          "y": 35.9,
+          "z": 97.7
+        },
+        {
+          "map": "world",
+          "x": -449.5,
+          "y": 36.2,
+          "z": 61.6
+        },
+        {
+          "map": "world",
+          "x": -410.5,
+          "y": 40.1,
+          "z": 54.9
+        },
+        {
+          "map": "world",
+          "x": -420.2,
+          "y": 34.8,
+          "z": 114.7
+        }
+      ],
+      "conditions": [],
+      "most": 25,
+      "level": {
+        "from": 8,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Outlaw",
+        "address": "outlaw"
+      },
+      "forms": [
+        "Level 10, up to 11 damage",
+        "Level 10, up to 12 damage",
+        "Level 10, up to 13 damage",
+        "Level 10, up to 16 damage",
+        "Level 8, 187 health, up to 11 damage",
+        "Level 8, 187 health, up to 12 damage",
+        "Level 8, 187 health, up to 13 damage",
+        "Level 8, 187 health, up to 16 damage"
+      ]
+    },
+    {
+      "name": "Stranger",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -451.4,
+          "y": 64.7,
+          "z": 69.8
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 13,
+        "to": 13
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": null,
+      "forms": []
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Tanayu",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -489.4,
+          "y": 44.6,
+          "z": 51.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tanayu",
+        "address": "tanayu"
+      },
+      "forms": [
+        "Level 10"
+      ]
+    },
+    {
+      "name": "Arohari",
+      "where": "North of the Korsa Niru Temple Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -486.5,
+          "y": 101.5,
+          "z": 202
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Arohari",
+        "address": "arohari"
+      },
+      "forms": [
+        "Level 8, 163 health"
+      ]
+    },
+    {
+      "name": "Bunayu",
+      "where": "Northwest of the Korsa Niru Temple Ruins",
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -511.3,
+          "y": 51.7,
+          "z": 113.8
+        },
+        {
+          "map": "world",
+          "x": -507.2,
+          "y": 51.7,
+          "z": 114.2
+        },
+        {
+          "map": "world",
+          "x": -473.2,
+          "y": 57.5,
+          "z": 145.7
+        }
+      ],
+      "conditions": [],
+      "most": 3,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Bunayu",
+        "address": "bunayu"
+      },
+      "forms": [
+        "Level 10"
+      ]
+    },
+    {
+      "name": "Bunayu",
+      "where": "North of the Korsa Niru Temple Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -469.7,
+          "y": 57.5,
+          "z": 147.2
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 7 m above the paths there.",
+          "short": "about 7 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 7,
+          "to": 7
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Bunayu",
+        "address": "bunayu"
+      },
+      "forms": [
+        "Level 10"
+      ]
+    },
+    {
+      "name": "Tanayu",
+      "where": "Northwest of the Korsa Niru Temple Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -514.3,
+          "y": 57.8,
+          "z": 134
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tanayu",
+        "address": "tanayu"
+      },
+      "forms": [
+        "Level 10"
+      ]
+    },
+    {
+      "name": "Tanayu",
+      "where": "North of the Korsa Niru Temple Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -432.6,
+          "y": 56.8,
+          "z": 156.6
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 6 m above the paths there.",
+          "short": "about 6 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 6,
+          "to": 6
+        }
+      ],
+      "most": 1,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tanayu",
+        "address": "tanayu"
+      },
+      "forms": [
+        "Level 8, 150 health"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [],
+  "finds": [
+    {
+      "item": {
+        "name": "Aged Journal Page",
+        "address": "aged-journal-page"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "kind": "lying",
+      "from": null,
+      "where": "North of the Korsa Niru Temple Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -474.7,
+          "y": 102,
+          "z": 204.7
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Muddy Journal Page",
+        "address": "muddy-journal-page"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "kind": "lying",
+      "from": null,
+      "where": "North of the Korsa Niru Temple Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -474.6,
+          "y": 101.9,
+          "z": 203.3
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Torn Journal Page",
+        "address": "torn-journal-page"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "kind": "lying",
+      "from": null,
+      "where": "North of the Korsa Niru Temple Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -474.5,
+          "y": 101.8,
+          "z": 202.4
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Waterlogged Journal Page",
+        "address": "waterlogged-journal-page"
+      },
+      "version": null,
+      "type": "Note",
+      "value": 2,
+      "kind": "lying",
+      "from": null,
+      "where": "North of the Korsa Niru Temple Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -475.4,
+          "y": 101.7,
+          "z": 201.9
+        }
+      ],
+      "conditions": [],
+      "more": 0,
+      "reasons": [
+        {
+          "kind": "only",
+          "text": "No other known source.",
+          "short": "Only here"
+        }
+      ]
+    }
+  ],
+  "plants": [
+    {
+      "item": {
+        "name": "Porani Puff",
+        "address": "porani-puff"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "Southeast of the Korsa Niru Temple Ruins",
+      "count": 1,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -349.9,
+          "y": 40.1,
+          "z": -45.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 5 days.",
+          "short": "Back after 5 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Barrel",
+      "where": null,
+      "count": 19,
+      "spots": [
+        {
+          "map": "world",
+          "x": -463.7,
+          "y": 36,
+          "z": 71.6
+        },
+        {
+          "map": "world",
+          "x": -463.1,
+          "y": 36,
+          "z": 73.1
+        },
+        {
+          "map": "world",
+          "x": -463.3,
+          "y": 35,
+          "z": 91.1
+        },
+        {
+          "map": "world",
+          "x": -462.7,
+          "y": 35,
+          "z": 90.5
+        },
+        {
+          "map": "world",
+          "x": -461.4,
+          "y": 35.5,
+          "z": 57.6
+        },
+        {
+          "map": "world",
+          "x": -461.9,
+          "y": 35.5,
+          "z": 55
+        },
+        {
+          "map": "world",
+          "x": -461.2,
+          "y": 35.5,
+          "z": 54.6
+        },
+        {
+          "map": "world",
+          "x": -469.2,
+          "y": 34.2,
+          "z": 96.9
+        },
+        {
+          "map": "world",
+          "x": -476.1,
+          "y": 32.8,
+          "z": 99.4
+        },
+        {
+          "map": "world",
+          "x": -462.5,
+          "y": 35,
+          "z": 88.4
+        },
+        {
+          "map": "world",
+          "x": -413.6,
+          "y": 35.8,
+          "z": 55.9
+        },
+        {
+          "map": "world",
+          "x": -408.3,
+          "y": 36,
+          "z": 55.8
+        },
+        {
+          "map": "world",
+          "x": -422,
+          "y": 35.1,
+          "z": 114.4
+        },
+        {
+          "map": "world",
+          "x": -421.9,
+          "y": 35.1,
+          "z": 116
+        },
+        {
+          "map": "world",
+          "x": -419,
+          "y": 35.1,
+          "z": 106.5
+        },
+        {
+          "map": "world",
+          "x": -405.6,
+          "y": 36,
+          "z": 59.2
+        },
+        {
+          "map": "world",
+          "x": -407.2,
+          "y": 40.1,
+          "z": 55.8
+        },
+        {
+          "map": "world",
+          "x": -408.3,
+          "y": 40.1,
+          "z": 55.1
+        },
+        {
+          "map": "world",
+          "x": -407.5,
+          "y": 40.1,
+          "z": 55.1
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Basket",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -465.2,
+          "y": 35.7,
+          "z": 64.1
+        },
+        {
+          "map": "world",
+          "x": -426.6,
+          "y": 35.4,
+          "z": 96.5
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Body of Outlaw",
+      "where": null,
+      "count": 3,
+      "spots": [
+        {
+          "map": "world",
+          "x": -445.6,
+          "y": 64.4,
+          "z": 74.3
+        },
+        {
+          "map": "world",
+          "x": -444.9,
+          "y": 64.4,
+          "z": 75.1
+        },
+        {
+          "map": "world",
+          "x": -443.9,
+          "y": 64.4,
+          "z": 76
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 30 m above the paths there.",
+          "short": "about 30 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 30,
+          "to": 30
+        }
+      ]
+    },
+    {
+      "name": "Body of Wisp Harvester",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -450.1,
+          "y": 64.2,
+          "z": 79.5
+        },
+        {
+          "map": "world",
+          "x": -449.7,
+          "y": 64.2,
+          "z": 80.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 30 m above the paths there.",
+          "short": "about 30 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 30,
+          "to": 30
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -460.8,
+          "y": 34.9,
+          "z": 111.4
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Medium).",
+          "short": "Locked (Medium)",
+          "of": "itself",
+          "where": "Locked (Medium)",
+          "opens": "You need a lockpick (Medium).",
+          "level": "Medium",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -468.6,
+          "y": 34.5,
+          "z": 96
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked (Hard).",
+          "short": "Locked (Hard)",
+          "of": "itself",
+          "where": "Locked (Hard)",
+          "opens": "You need a lockpick (Hard).",
+          "level": "Hard",
+          "isByHours": false,
+          "isCrime": false
+        }
+      ]
+    },
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -444.9,
+          "y": 44.9,
+          "z": 65.3
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 9 m above the paths there.",
+          "short": "about 9 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 9,
+          "to": 9
+        }
+      ]
+    },
+    {
+      "name": "Crate",
+      "where": null,
+      "count": 11,
+      "spots": [
+        {
+          "map": "world",
+          "x": -458.2,
+          "y": 36.1,
+          "z": 85.5
+        },
+        {
+          "map": "world",
+          "x": -457.8,
+          "y": 35.5,
+          "z": 85.8
+        },
+        {
+          "map": "world",
+          "x": -477.4,
+          "y": 33.2,
+          "z": 98.7
+        },
+        {
+          "map": "world",
+          "x": -458.2,
+          "y": 35.5,
+          "z": 85
+        },
+        {
+          "map": "world",
+          "x": -458.6,
+          "y": 35.5,
+          "z": 85.8
+        },
+        {
+          "map": "world",
+          "x": -473.9,
+          "y": 33.2,
+          "z": 96.3
+        },
+        {
+          "map": "world",
+          "x": -474.5,
+          "y": 33.2,
+          "z": 97
+        },
+        {
+          "map": "world",
+          "x": -467.1,
+          "y": 35.7,
+          "z": 66.6
+        },
+        {
+          "map": "world",
+          "x": -426.8,
+          "y": 35,
+          "z": 100.1
+        },
+        {
+          "map": "world",
+          "x": -426.2,
+          "y": 35.2,
+          "z": 97.6
+        },
+        {
+          "map": "world",
+          "x": -426.4,
+          "y": 36.6,
+          "z": 100
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Magically Reinforced Chest",
+      "where": null,
+      "count": 2,
+      "spots": [
+        {
+          "map": "world",
+          "x": -480.2,
+          "y": 67.6,
+          "z": 93.5
+        },
+        {
+          "map": "world",
+          "x": -449,
+          "y": 64.3,
+          "z": 66
+        }
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "kind": "locked",
+          "text": "Locked. You need Alteration Magic 70.",
+          "short": "Locked",
+          "of": "itself",
+          "where": "Locked",
+          "opens": "You need Alteration Magic 70.",
+          "level": null,
+          "isByHours": false,
+          "isCrime": false
+        },
+        {
+          "kind": "away",
+          "text": "Look up, about 25 to 30 m above the paths there.",
+          "short": "about 25 to 30 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 25,
+          "to": 30
+        }
+      ]
+    },
+    {
+      "name": "Barrel",
+      "where": "North of the Korsa Niru Temple Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -477.8,
+          "y": 101.3,
+          "z": 202.2
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "Northwest of the Korsa Niru Temple Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -536.9,
+          "y": 58.2,
+          "z": 118.7
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Chest",
+      "where": "North of the Korsa Niru Temple Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -472.9,
+          "y": 102.2,
+          "z": 203.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "North of the Korsa Niru Temple Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -474.5,
+          "y": 101.9,
+          "z": 207.8
+        }
+      ],
+      "conditions": []
+    },
+    {
+      "name": "Crate",
+      "where": "Southeast of the Korsa Niru Temple Ruins",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -396.3,
+          "y": 45.6,
+          "z": 11.4
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

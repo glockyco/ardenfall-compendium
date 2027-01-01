@@ -1,0 +1,861 @@
+{
+  "kind": "item",
+  "address": "slate-of-spines-reckoning",
+  "name": "Slate of Spine's Reckoning",
+  "addition": null,
+  "alsoCalled": [
+    "Slate of Standard Spine's Reckoning",
+    "Slate of Greater Spine's Reckoning"
+  ],
+  "type": "Conjuring Magic Slate",
+  "icon": {
+    "sha256": "0e357dffe126fe3441317c7266ec6b79955de128b9a5cbaca9891469cc476ca4",
+    "tint": null
+  },
+  "easiest": {
+    "text": "You can pickpocket a Slate of Standard Spine's Reckoning from a Bone Charmer southwest of the Tsubaki Hold of Administrative Enforcement.",
+    "version": "Slate of Standard Spine's Reckoning",
+    "kind": "person",
+    "page": {
+      "kind": "person",
+      "name": "Bone Charmer",
+      "address": "bone-charmer"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Southwest of the Tsubaki Hold of Administrative Enforcement",
+      "address": "tsubaki-hold-of-administrative-enforcement"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Slate of Standard Spine's Reckoning",
+      "label": "Standard",
+      "icon": {
+        "sha256": "0e357dffe126fe3441317c7266ec6b79955de128b9a5cbaca9891469cc476ca4",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 40,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 100,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 15,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Conjures a twisting spine across the ground.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Spine's Reckoning",
+            "address": "spines-reckoning"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "kind": "person",
+          "from": "Bone Charmer",
+          "page": {
+            "kind": "person",
+            "name": "Bone Charmer",
+            "address": "bone-charmer"
+          },
+          "place": {
+            "name": "Southwest of the Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -221.8,
+              "y": 57.9,
+              "z": -813.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": true,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Bone Charmer",
+              "kind": "take",
+              "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+              "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+              "short": "Pickpocket or kill them"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Bone Charmer",
+          "page": {
+            "kind": "person",
+            "name": "Bone Charmer",
+            "address": "bone-charmer"
+          },
+          "place": {
+            "name": "East of Adventurer's Camp",
+            "address": "adventurers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -505.1,
+              "y": 46.3,
+              "z": -717.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": true,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Bone Charmer",
+              "kind": "take",
+              "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+              "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+              "short": "Pickpocket or kill them"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Bone Charmer",
+          "page": {
+            "kind": "person",
+            "name": "Bone Charmer",
+            "address": "bone-charmer"
+          },
+          "place": {
+            "name": "Northeast of Adventurer's Camp",
+            "address": "adventurers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -504.1,
+              "y": 46.3,
+              "z": -704.5
+            },
+            {
+              "map": "world",
+              "x": -510.3,
+              "y": 46.3,
+              "z": -698.7
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": true,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Bone Charmer",
+              "kind": "take",
+              "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+              "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+              "short": "Pickpocket or kill them"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Dirisa of Bawasi-Maro",
+          "page": {
+            "kind": "person",
+            "name": "Dirisa of Bawasi-Maro",
+            "address": "dirisa-of-bawasi-maro"
+          },
+          "place": {
+            "name": "Bone Charmer Cave",
+            "address": "bone-charmer-cave",
+            "region": null,
+            "entrances": [
+              {
+                "place": "South of Ishgana",
+                "address": "ishgana",
+                "spot": {
+                  "map": "world",
+                  "x": -194.4,
+                  "y": 37.5,
+                  "z": -587.4
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 1532.9,
+              "y": 2.9,
+              "z": 3653.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": true,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "Dirisa of Bawasi-Maro",
+              "kind": "take",
+              "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+              "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+              "short": "Pickpocket or kill them"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Bone Charmer",
+          "page": {
+            "kind": "person",
+            "name": "Bone Charmer",
+            "address": "bone-charmer"
+          },
+          "place": {
+            "name": "North of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 39.5,
+              "y": 62.7,
+              "z": -404.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": true,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Bone Charmer",
+              "kind": "take",
+              "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+              "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+              "short": "Pickpocket or kill them"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Bone Charmer",
+          "page": {
+            "kind": "person",
+            "name": "Bone Charmer",
+            "address": "bone-charmer"
+          },
+          "place": {
+            "name": "South of the Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 92.4,
+              "y": 44.1,
+              "z": -347.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": true,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Bone Charmer",
+              "kind": "take",
+              "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+              "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+              "short": "Pickpocket or kill them"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Bone Charmer",
+          "page": null,
+          "place": {
+            "name": "West of Lost Vein",
+            "address": "lost-vein",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -72.5,
+              "y": 47.3,
+              "z": 113.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.3333,
+              "to": 0.3333
+            },
+            "any": 0.3333
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    },
+    {
+      "name": "Slate of Greater Spine's Reckoning",
+      "label": "Greater",
+      "icon": {
+        "sha256": "0e357dffe126fe3441317c7266ec6b79955de128b9a5cbaca9891469cc476ca4",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 80,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 150,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 40,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Conjures a twisting spine across the ground.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Spine's Reckoning",
+            "address": "spines-reckoning"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "kind": "person",
+          "from": "Bone Charmer",
+          "page": {
+            "kind": "person",
+            "name": "Bone Charmer",
+            "address": "bone-charmer"
+          },
+          "place": {
+            "name": "South of the Yanaki Graveyard",
+            "address": "yanaki-graveyard",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -553.2,
+              "y": 52.3,
+              "z": -401.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": true,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Bone Charmer",
+              "kind": "take",
+              "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+              "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+              "short": "Pickpocket or kill them"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Bone Charmer",
+          "page": {
+            "kind": "person",
+            "name": "Bone Charmer",
+            "address": "bone-charmer"
+          },
+          "place": {
+            "name": "Yanaki Graveyard",
+            "address": "yanaki-graveyard",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -537.8,
+              "y": 37.7,
+              "z": -270.3
+            },
+            {
+              "map": "world",
+              "x": -540.3,
+              "y": 37.3,
+              "z": -261.2
+            },
+            {
+              "map": "world",
+              "x": -538.3,
+              "y": 37.4,
+              "z": -262.8
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": true,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Bone Charmer",
+              "kind": "take",
+              "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+              "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+              "short": "Pickpocket or kill them"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Bone Charmer",
+          "page": {
+            "kind": "person",
+            "name": "Bone Charmer",
+            "address": "bone-charmer"
+          },
+          "place": {
+            "name": "South of the Sharabyu Ruins",
+            "address": "sharabyu-ruins",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 93.4,
+              "y": 44.1,
+              "z": -351.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": true,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Bone Charmer",
+              "kind": "take",
+              "text": "You can pickpocket it from him, or take it from his body if you kill him.",
+              "also": "You can also pickpocket it from him, or take it from his body if you kill him.",
+              "short": "Pickpocket or kill them"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Bone Charmer",
+          "page": {
+            "kind": "person",
+            "name": "Bone Charmer",
+            "address": "bone-charmer"
+          },
+          "place": {
+            "name": "Southwest of the Falanas-Maro Settlement",
+            "address": "falanas-maro-settlement",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -78.8,
+              "y": 60.2,
+              "z": -6.4
+            },
+            {
+              "map": "world",
+              "x": -81,
+              "y": 60.2,
+              "z": -10.4
+            }
+          ],
+          "count": 2,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": true,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a Bone Charmer",
+              "kind": "take",
+              "text": "You can pickpocket it from them, or take it from their bodies if you kill them.",
+              "also": "You can also pickpocket it from them, or take it from their bodies if you kill them.",
+              "short": "Pickpocket or kill them"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 2
+}

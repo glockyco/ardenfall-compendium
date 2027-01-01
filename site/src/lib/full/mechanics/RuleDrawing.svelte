@@ -13,7 +13,7 @@
   import Prices from "./Prices.svelte";
   import Tables from "./Tables.svelte";
 
-  /** The numbers of a topic in the full game. Some topics have none. */
+  /** The numbers of a topic. Some topics have none. */
   const { id, data }: { id: string; data: RuleDrawings } = $props();
 </script>
 

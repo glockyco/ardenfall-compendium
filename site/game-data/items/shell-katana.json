@@ -1,0 +1,4142 @@
+{
+  "kind": "item",
+  "address": "shell-katana",
+  "name": "Shell Katana",
+  "addition": null,
+  "alsoCalled": [
+    "Decisive Tide Katana",
+    "Keen Tide Katana",
+    "Tide Katana of the Last Stand",
+    "Vengeful Tide Katana"
+  ],
+  "type": "Light Weapon",
+  "icon": {
+    "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": {
+    "text": "Metalsmith Sagyo sells it for 156 Diyuul in Akaga.",
+    "version": null,
+    "kind": "shop",
+    "page": {
+      "kind": "person",
+      "name": "Metalsmith Sagyo",
+      "address": "metalsmith-sagyo"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "price": 156,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Shell Katana",
+      "label": "Plain",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A fragile weapon crafted by the people of the Tsubaki Coast",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 50,
+        "weight": 9,
+        "damage": 19,
+        "shot": null,
+        "heavyAttackDamage": 22.8,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 10
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 10,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 1.2 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "350 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Metalsmith Sagyo",
+          "page": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 16.5,
+              "y": 33.1,
+              "z": -1059.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": 156,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "Always in stock.",
+              "short": "Always in stock",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Suromi Southern Coast",
+            "address": "suromi-southern-coast",
+            "region": null,
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -580.9,
+              "y": 31,
+              "z": -1152.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look down, about 20 m below the paths there.",
+              "short": "about 20 m below the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "below",
+              "from": 20,
+              "to": 20
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Outlaw",
+          "page": null,
+          "place": {
+            "name": "Shattered Sanctum",
+            "address": "shattered-sanctum",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -522.9,
+              "y": 41.2,
+              "z": -876.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.6,
+              "to": 0.6
+            },
+            "any": 0.6
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Outlaw",
+          "page": null,
+          "place": {
+            "name": "South of Butcher's Camp",
+            "address": "butchers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -415,
+              "y": 42.1,
+              "z": -796.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.6,
+              "to": 0.6
+            },
+            "any": 0.6
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "body",
+          "from": "Body of Wisp Harvester",
+          "page": null,
+          "place": {
+            "name": "Bone Charmer Cave",
+            "address": "bone-charmer-cave",
+            "region": null,
+            "entrances": [
+              {
+                "place": "South of Ishgana",
+                "address": "ishgana",
+                "spot": {
+                  "map": "world",
+                  "x": -194.4,
+                  "y": 37.5,
+                  "z": -587.4
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 1584.7,
+              "y": -3.1,
+              "z": 3656.8
+            },
+            {
+              "map": "interior",
+              "x": 1583.6,
+              "y": -1.2,
+              "z": 3656.2
+            },
+            {
+              "map": "interior",
+              "x": 1584.5,
+              "y": -1.7,
+              "z": 3663.8
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.6,
+              "to": 0.6
+            },
+            "any": 0.936
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Outlaw",
+          "page": {
+            "kind": "person",
+            "name": "Outlaw",
+            "address": "outlaw"
+          },
+          "place": {
+            "name": "West of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -47.7,
+              "y": 38.2,
+              "z": -558.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5556,
+              "to": 0.5556
+            },
+            "any": 0.5556
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "an Outlaw",
+              "kind": "take",
+              "text": "An Outlaw carries it, and you can take it from his body.",
+              "also": "You can also take it from his body.",
+              "short": "Dropped when killed"
+            },
+            {
+              "kind": "respawn",
+              "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+              "short": "Comes back after 1 day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Zoa",
+          "page": {
+            "kind": "person",
+            "name": "Zoa",
+            "address": "zoa"
+          },
+          "place": {
+            "name": "Bisawa",
+            "address": "bisawa",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -204.2,
+              "y": 33.6,
+              "z": -1112
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "Zoa",
+              "kind": "kill",
+              "text": "Zoa carries it. Kill him and take it from his body.",
+              "also": "You can also kill him and take it from his body.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Tsubaki Blademaster Kenza",
+          "page": {
+            "kind": "person",
+            "name": "Tsubaki Blademaster Kenza",
+            "address": "tsubaki-blademaster-kenza"
+          },
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 64.8,
+              "y": 44.5,
+              "z": -998.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "Tsubaki Blademaster Kenza",
+              "kind": "kill",
+              "text": "Tsubaki Blademaster Kenza carries it. Kill her and take it from her body.",
+              "also": "You can also kill her and take it from her body.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Tsubaki Warhand Rosanjin",
+          "page": {
+            "kind": "person",
+            "name": "Tsubaki Warhand Rosanjin",
+            "address": "tsubaki-warhand-rosanjin"
+          },
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 64.8,
+              "y": 44.5,
+              "z": -998.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "Tsubaki Warhand Rosanjin",
+              "kind": "kill",
+              "text": "Tsubaki Warhand Rosanjin carries it. Kill him and take it from his body.",
+              "also": "You can also kill him and take it from his body.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Handler Hara",
+          "page": {
+            "kind": "person",
+            "name": "Handler Hara",
+            "address": "handler-hara"
+          },
+          "place": {
+            "name": "Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -160.6,
+              "y": 48.4,
+              "z": -702.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "Handler Hara",
+              "kind": "kill",
+              "text": "Handler Hara carries it. Kill her and take it from her body.",
+              "also": "You can also kill her and take it from her body.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -142.9,
+              "y": 47,
+              "z": -712.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "A War Hand carries it. Kill him and take it from his body.",
+              "also": "You can also kill him and take it from his body.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "North of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 26.5,
+              "y": 42.7,
+              "z": -862.3
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05,
+              "to": 0.05
+            },
+            "any": 0.135
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They carry it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Northwest of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -83.9,
+              "y": 35.9,
+              "z": -512.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05,
+              "to": 0.05
+            },
+            "any": 0.135
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They carry it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Northeast of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 74.3,
+              "y": 43,
+              "z": -518.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.05,
+              "to": 0.05
+            },
+            "any": 0.135
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They carry it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Kita",
+          "address": "metalsmith-kita"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        },
+        {
+          "kind": "person",
+          "name": "Roku Takamaro",
+          "address": "roku-takamaro"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    },
+    {
+      "name": "Decisive Tide Katana",
+      "label": "Decisive Tide Katana",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A fragile weapon crafted by the people of the Tsubaki Coast",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 70,
+        "weight": 9,
+        "damage": 19,
+        "shot": null,
+        "heavyAttackDamage": 22.8,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 10
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 10,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 1.2 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "350 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Decisive Strike",
+            "text": "Heavy attacks deal +2.5% damage",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 10
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    20
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Decisive Strike"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Metalsmith Sagyo",
+          "page": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 16.5,
+              "y": 33.1,
+              "z": -1059.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.125,
+              "to": 0.125
+            },
+            "any": 0.125
+          },
+          "price": 218,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Dying Light"
+              ],
+              "people": [
+                "Metalsmith Sagyo"
+              ],
+              "kind": "later",
+              "text": "For sale once the quest \"Dying Light\" is over and you've talked to Metalsmith Sagyo again.",
+              "short": "Quest: Dying Light",
+              "moment": {
+                "relation": "sale",
+                "clause": "once the quest \"Dying Light\" is over and you've talked to Metalsmith Sagyo again",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Shattered Sanctum",
+            "address": "shattered-sanctum",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -534.3,
+              "y": 39.8,
+              "z": -883.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Lucentmere",
+            "address": "lucentmere",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -348.9,
+              "y": 30.9,
+              "z": -846.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Adventurer's Camp",
+            "address": "adventurers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -544.9,
+              "y": 63.3,
+              "z": -710.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "West of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -42.9,
+              "y": 38.9,
+              "z": -565.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "West of the Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -236.5,
+              "y": 35.3,
+              "z": -738.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Easy).",
+              "short": "Locked (Easy)",
+              "of": "itself",
+              "where": "Locked (Easy)",
+              "opens": "You need a lockpick (Easy).",
+              "level": "Easy",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Magically Reinforced Chest",
+          "page": null,
+          "place": {
+            "name": "Bone Charmer Cave",
+            "address": "bone-charmer-cave",
+            "region": null,
+            "entrances": [
+              {
+                "place": "South of Ishgana",
+                "address": "ishgana",
+                "spot": {
+                  "map": "world",
+                  "x": -194.4,
+                  "y": 37.5,
+                  "z": -587.4
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 1537.8,
+              "y": 2.5,
+              "z": 3649.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked. You need Alteration Magic 45.",
+              "short": "Locked",
+              "of": "itself",
+              "where": "Locked",
+              "opens": "You need Alteration Magic 45.",
+              "level": null,
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Northeast of Butcher's Camp",
+            "address": "butchers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -413.9,
+              "y": 43,
+              "z": -741.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 7 m above the paths there.",
+              "short": "about 7 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 7,
+              "to": 7
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "North of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 26.5,
+              "y": 42.7,
+              "z": -862.3
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.001389,
+              "to": 0.001389
+            },
+            "any": 0.004155
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They carry it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Northwest of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -83.9,
+              "y": 35.9,
+              "z": -512.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.001389,
+              "to": 0.001389
+            },
+            "any": 0.004155
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They carry it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Northeast of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 74.3,
+              "y": 43,
+              "z": -518.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.001389,
+              "to": 0.001389
+            },
+            "any": 0.004155
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They carry it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Kita",
+          "address": "metalsmith-kita"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        },
+        {
+          "kind": "person",
+          "name": "Roku Takamaro",
+          "address": "roku-takamaro"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    },
+    {
+      "name": "Keen Tide Katana",
+      "label": "Keen Tide Katana",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A fragile weapon crafted by the people of the Tsubaki Coast",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 70,
+        "weight": 9,
+        "damage": 19,
+        "shot": null,
+        "heavyAttackDamage": 22.8,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 10
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 10,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 1.2 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "350 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": null,
+            "from": "Keen",
+            "text": "Increases Crit Chance by 1.2%",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 10
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    10
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Keen"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Metalsmith Sagyo",
+          "page": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 16.5,
+              "y": 33.1,
+              "z": -1059.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.125,
+              "to": 0.125
+            },
+            "any": 0.125
+          },
+          "price": 218,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Dying Light"
+              ],
+              "people": [
+                "Metalsmith Sagyo"
+              ],
+              "kind": "later",
+              "text": "For sale once the quest \"Dying Light\" is over and you've talked to Metalsmith Sagyo again.",
+              "short": "Quest: Dying Light",
+              "moment": {
+                "relation": "sale",
+                "clause": "once the quest \"Dying Light\" is over and you've talked to Metalsmith Sagyo again",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Shattered Sanctum",
+            "address": "shattered-sanctum",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -534.3,
+              "y": 39.8,
+              "z": -883.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Lucentmere",
+            "address": "lucentmere",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -348.9,
+              "y": 30.9,
+              "z": -846.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Adventurer's Camp",
+            "address": "adventurers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -544.9,
+              "y": 63.3,
+              "z": -710.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "West of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -42.9,
+              "y": 38.9,
+              "z": -565.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "West of the Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -236.5,
+              "y": 35.3,
+              "z": -738.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Easy).",
+              "short": "Locked (Easy)",
+              "of": "itself",
+              "where": "Locked (Easy)",
+              "opens": "You need a lockpick (Easy).",
+              "level": "Easy",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Magically Reinforced Chest",
+          "page": null,
+          "place": {
+            "name": "Bone Charmer Cave",
+            "address": "bone-charmer-cave",
+            "region": null,
+            "entrances": [
+              {
+                "place": "South of Ishgana",
+                "address": "ishgana",
+                "spot": {
+                  "map": "world",
+                  "x": -194.4,
+                  "y": 37.5,
+                  "z": -587.4
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 1537.8,
+              "y": 2.5,
+              "z": 3649.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked. You need Alteration Magic 45.",
+              "short": "Locked",
+              "of": "itself",
+              "where": "Locked",
+              "opens": "You need Alteration Magic 45.",
+              "level": null,
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Northeast of Butcher's Camp",
+            "address": "butchers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -413.9,
+              "y": 43,
+              "z": -741.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 7 m above the paths there.",
+              "short": "about 7 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 7,
+              "to": 7
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "North of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 26.5,
+              "y": 42.7,
+              "z": -862.3
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.001389,
+              "to": 0.001389
+            },
+            "any": 0.004155
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They carry it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Northwest of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -83.9,
+              "y": 35.9,
+              "z": -512.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.001389,
+              "to": 0.001389
+            },
+            "any": 0.004155
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They carry it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Northeast of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 74.3,
+              "y": 43,
+              "z": -518.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.001389,
+              "to": 0.001389
+            },
+            "any": 0.004155
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They carry it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Kita",
+          "address": "metalsmith-kita"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        },
+        {
+          "kind": "person",
+          "name": "Roku Takamaro",
+          "address": "roku-takamaro"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    },
+    {
+      "name": "Tide Katana of the Last Stand",
+      "label": "Tide Katana of the Last Stand",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A fragile weapon crafted by the people of the Tsubaki Coast",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 70,
+        "weight": 9,
+        "damage": 19,
+        "shot": null,
+        "heavyAttackDamage": 22.8,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 10
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 10,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 1.2 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "350 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "Below 30% Health",
+            "from": "Last Stand",
+            "text": "Increases Damage by 1.9%.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 10
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    15
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Last Stand"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Metalsmith Sagyo",
+          "page": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 16.5,
+              "y": 33.1,
+              "z": -1059.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.125,
+              "to": 0.125
+            },
+            "any": 0.125
+          },
+          "price": 218,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Dying Light"
+              ],
+              "people": [
+                "Metalsmith Sagyo"
+              ],
+              "kind": "later",
+              "text": "For sale once the quest \"Dying Light\" is over and you've talked to Metalsmith Sagyo again.",
+              "short": "Quest: Dying Light",
+              "moment": {
+                "relation": "sale",
+                "clause": "once the quest \"Dying Light\" is over and you've talked to Metalsmith Sagyo again",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Shattered Sanctum",
+            "address": "shattered-sanctum",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -534.3,
+              "y": 39.8,
+              "z": -883.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Lucentmere",
+            "address": "lucentmere",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -348.9,
+              "y": 30.9,
+              "z": -846.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Adventurer's Camp",
+            "address": "adventurers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -544.9,
+              "y": 63.3,
+              "z": -710.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "West of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -42.9,
+              "y": 38.9,
+              "z": -565.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "West of the Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -236.5,
+              "y": 35.3,
+              "z": -738.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Easy).",
+              "short": "Locked (Easy)",
+              "of": "itself",
+              "where": "Locked (Easy)",
+              "opens": "You need a lockpick (Easy).",
+              "level": "Easy",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Magically Reinforced Chest",
+          "page": null,
+          "place": {
+            "name": "Bone Charmer Cave",
+            "address": "bone-charmer-cave",
+            "region": null,
+            "entrances": [
+              {
+                "place": "South of Ishgana",
+                "address": "ishgana",
+                "spot": {
+                  "map": "world",
+                  "x": -194.4,
+                  "y": 37.5,
+                  "z": -587.4
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 1537.8,
+              "y": 2.5,
+              "z": 3649.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked. You need Alteration Magic 45.",
+              "short": "Locked",
+              "of": "itself",
+              "where": "Locked",
+              "opens": "You need Alteration Magic 45.",
+              "level": null,
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Northeast of Butcher's Camp",
+            "address": "butchers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -413.9,
+              "y": 43,
+              "z": -741.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 7 m above the paths there.",
+              "short": "about 7 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 7,
+              "to": 7
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "North of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 26.5,
+              "y": 42.7,
+              "z": -862.3
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.001389,
+              "to": 0.001389
+            },
+            "any": 0.004155
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They carry it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Northwest of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -83.9,
+              "y": 35.9,
+              "z": -512.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.001389,
+              "to": 0.001389
+            },
+            "any": 0.004155
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They carry it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Northeast of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 74.3,
+              "y": 43,
+              "z": -518.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.001389,
+              "to": 0.001389
+            },
+            "any": 0.004155
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They carry it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Kita",
+          "address": "metalsmith-kita"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        },
+        {
+          "kind": "person",
+          "name": "Roku Takamaro",
+          "address": "roku-takamaro"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    },
+    {
+      "name": "Vengeful Tide Katana",
+      "label": "Vengeful Tide Katana",
+      "icon": {
+        "sha256": "8b9a4eb695a1e367b4d23cc6fa3de3fc4f3f6903dd1d7a21e96d6b218060ec28",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A fragile weapon crafted by the people of the Tsubaki Coast",
+        "slot": "Both hands",
+        "twoHanded": true,
+        "value": 70,
+        "weight": 9,
+        "damage": 19,
+        "shot": null,
+        "heavyAttackDamage": 22.8,
+        "scale": {
+          "curve": "melee",
+          "attribute": "agility",
+          "skill": "light_weapon",
+          "minimum": 10
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Agility",
+        "skill": {
+          "name": "Light Weapon",
+          "minimum": 10,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "20%",
+            "note": "1.2x damage",
+            "remark": null
+          },
+          {
+            "label": "Bleed chance",
+            "value": "25%",
+            "note": "heavy attacks only, 1.2 damage over 2 s",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "110%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "350 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "When Hit",
+            "from": "Retribution",
+            "text": "Increases Damage by 1.2% for 3 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "agility",
+                "skill": "light_weapon",
+                "minimum": 10
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    10
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Retribution"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Metalsmith Sagyo",
+          "page": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 16.5,
+              "y": 33.1,
+              "z": -1059.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.125,
+              "to": 0.125
+            },
+            "any": 0.125
+          },
+          "price": 218,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Dying Light"
+              ],
+              "people": [
+                "Metalsmith Sagyo"
+              ],
+              "kind": "later",
+              "text": "For sale once the quest \"Dying Light\" is over and you've talked to Metalsmith Sagyo again.",
+              "short": "Quest: Dying Light",
+              "moment": {
+                "relation": "sale",
+                "clause": "once the quest \"Dying Light\" is over and you've talked to Metalsmith Sagyo again",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Shattered Sanctum",
+            "address": "shattered-sanctum",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -534.3,
+              "y": 39.8,
+              "z": -883.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Lucentmere",
+            "address": "lucentmere",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -348.9,
+              "y": 30.9,
+              "z": -846.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Adventurer's Camp",
+            "address": "adventurers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -544.9,
+              "y": 63.3,
+              "z": -710.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "West of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -42.9,
+              "y": 38.9,
+              "z": -565.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "West of the Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -236.5,
+              "y": 35.3,
+              "z": -738.9
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked (Easy).",
+              "short": "Locked (Easy)",
+              "of": "itself",
+              "where": "Locked (Easy)",
+              "opens": "You need a lockpick (Easy).",
+              "level": "Easy",
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Magically Reinforced Chest",
+          "page": null,
+          "place": {
+            "name": "Bone Charmer Cave",
+            "address": "bone-charmer-cave",
+            "region": null,
+            "entrances": [
+              {
+                "place": "South of Ishgana",
+                "address": "ishgana",
+                "spot": {
+                  "map": "world",
+                  "x": -194.4,
+                  "y": 37.5,
+                  "z": -587.4
+                }
+              }
+            ]
+          },
+          "spots": [
+            {
+              "map": "interior",
+              "x": 1537.8,
+              "y": 2.5,
+              "z": 3649.5
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Locked. You need Alteration Magic 45.",
+              "short": "Locked",
+              "of": "itself",
+              "where": "Locked",
+              "opens": "You need Alteration Magic 45.",
+              "level": null,
+              "isByHours": false,
+              "isCrime": false
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Northeast of Butcher's Camp",
+            "address": "butchers-camp",
+            "region": "Wahasi Forest",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -413.9,
+              "y": 43,
+              "z": -741.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 2
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.01384,
+              "to": 0.01384
+            },
+            "any": 0.01384
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "away",
+              "text": "Look up, about 7 m above the paths there.",
+              "short": "about 7 m above the paths there",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "is": "above",
+              "from": 7,
+              "to": 7
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "North of the Nasuke Homestead",
+            "address": "nasuke-homestead",
+            "region": "Yakuvaru",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 26.5,
+              "y": 42.7,
+              "z": -862.3
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.001389,
+              "to": 0.001389
+            },
+            "any": 0.004155
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They carry it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Northwest of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -83.9,
+              "y": 35.9,
+              "z": -512.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.001389,
+              "to": 0.001389
+            },
+            "any": 0.004155
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They carry it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "War Hand",
+          "page": {
+            "kind": "person",
+            "name": "War Hand",
+            "address": "war-hand"
+          },
+          "place": {
+            "name": "Northeast of the Asagyashu Arohari Ruins",
+            "address": "asagyashu-arohari-ruins",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 74.3,
+              "y": 43,
+              "z": -518.4
+            }
+          ],
+          "count": 3,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.001389,
+              "to": 0.001389
+            },
+            "any": 0.004155
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "a War Hand",
+              "kind": "kill",
+              "text": "They carry it. Kill them and take it from their bodies.",
+              "also": "You can also kill them and take it from their bodies.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            },
+            {
+              "kind": "appears",
+              "text": "33% chance to be there each day. If nobody is there, come back the next day.",
+              "short": "33% each day",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "hours": null,
+              "share": "33%"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Kita",
+          "address": "metalsmith-kita"
+        },
+        {
+          "kind": "person",
+          "name": "Metalsmith Sagyo",
+          "address": "metalsmith-sagyo"
+        },
+        {
+          "kind": "person",
+          "name": "Roku Takamaro",
+          "address": "roku-takamaro"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

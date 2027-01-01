@@ -53,14 +53,21 @@ export function linked(text: string, links: readonly Named[]): Piece[] {
   return pieces;
 }
 
-const FIXED = "\u00a0";
+/** A space at which no line ends. */
+export const FIXED = "\u00a0";
+/** A name such as Utsu-Ara stays in one line. Other words may still break after their hyphen. */
+export const unbroken = (text: string) =>
+  text.replace(/(?<=\p{Lu}[\p{L}']*-)(?=\p{Lu})/gu, "\u2060");
 /** So many letters of the last two words stay together. A longer pair would leave a gap in the line before. */
 const PAIR = 18;
 /** What someone says, with each dash at the end of its line and no short word alone in the last one. */
 export const typeset = <T extends { readonly text: string }>(parts: readonly T[]): T[] =>
   parts.map((part, at) => {
     // A hyphen at the end would leave the rest of its word alone in the last line.
-    const text = part.text.replace(/ (?=- )/g, FIXED).replace(/(?<=\S-)(?=\S+$)/, "\u2060");
+    const text = unbroken(part.text.replace(/ (?=- )/g, FIXED)).replace(
+      /(?<=\S-)(?=[^\s\u2060]\S*$)/,
+      "\u2060",
+    );
     const [pair = ""] = at === parts.length - 1 ? (/\S+ \S+$/.exec(text) ?? []) : [];
     const isKept = pair !== "" && pair.length <= PAIR;
     return {

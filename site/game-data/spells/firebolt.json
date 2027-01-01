@@ -1,0 +1,986 @@
+{
+  "kind": "spell",
+  "address": "firebolt",
+  "name": "Firebolt",
+  "addition": null,
+  "icon": {
+    "sha256": "93c41f16612988fd7c1ca9be9347680c23b0cecf1888e57f121e0ec1f23f5815",
+    "tint": "#ff845fff"
+  },
+  "skill": "Elemental Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Stave of Standard Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        {
+          "text": "Casts a ball of flame.",
+          "grows": null
+        },
+        {
+          "text": "Applies 14 Fire Damage on impact. Applies 7.1 Fire Damage over 3 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 14,
+      "cooldown": null,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "Asagyashu Arohari Ruins",
+          "address": "asagyashu-arohari-ruins",
+          "region": "Arawasi Crags",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 24,
+            "y": 58.3,
+            "z": -540
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "An Outlaw carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "An Outlaw in the Asagyashu Arohari Ruins drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Asagyashu Arohari Ruins",
+          "address": "asagyashu-arohari-ruins"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        {
+          "text": "Casts a volley of short ranged fireballs",
+          "grows": null
+        },
+        {
+          "text": "Applies 2.2 Fire Damage on impact. Applies 0.7 Fire Damage over 3 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  20
+                ],
+                "among": [
+                  0,
+                  9
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  6.5
+                ],
+                "among": [
+                  0,
+                  9
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 14,
+      "cooldown": null,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "Asagyashu Arohari Ruins",
+          "address": "asagyashu-arohari-ruins",
+          "region": "Arawasi Crags",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 24,
+            "y": 58.3,
+            "z": -540
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "An Outlaw carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "An Outlaw in the Asagyashu Arohari Ruins drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Asagyashu Arohari Ruins",
+          "address": "asagyashu-arohari-ruins"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Lesser Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        {
+          "text": "Casts a ball of flame.",
+          "grows": null
+        },
+        {
+          "text": "Applies 17 Fire Damage on impact. Applies 5.7 Fire Damage over 3 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  12
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  4
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 12,
+      "cooldown": null,
+      "minimumSkill": null,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow",
+          "region": "Wahasi Forest",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -265.5,
+            "y": 52.1,
+            "z": -924.2
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "It is in a chest in Sinang Hollow.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Lesser Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        {
+          "text": "Casts a volley of short ranged fireballs",
+          "grows": null
+        },
+        {
+          "text": "Applies 2.3 Fire Damage on impact. Applies 0.6 Fire Damage over 3 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  18
+                ],
+                "among": [
+                  0,
+                  8
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  5
+                ],
+                "among": [
+                  0,
+                  8
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 12,
+      "cooldown": null,
+      "minimumSkill": null,
+      "source": {
+        "kind": "container",
+        "from": "Chest",
+        "page": null,
+        "place": {
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow",
+          "region": "Wahasi Forest",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -265.5,
+            "y": 52.1,
+            "z": -924.2
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "It is in a chest in Sinang Hollow.",
+        "version": null,
+        "kind": "container",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Sinang Hollow",
+          "address": "sinang-hollow"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        {
+          "text": "Casts a ball of flame.",
+          "grows": null
+        },
+        {
+          "text": "Applies 20 Fire Damage on impact. Applies 9.3 Fire Damage over 3 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  14
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  6.5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 28,
+      "cooldown": null,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "Haneyura Temple of the Flower",
+          "address": "haneyura-temple-of-the-flower",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -164.4,
+            "y": 46.3,
+            "z": -48.8
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "An Outlaw carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "An Outlaw in the Haneyura Temple of the Flower drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Haneyura Temple of the Flower",
+          "address": "haneyura-temple-of-the-flower"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        {
+          "text": "Casts a volley of short ranged fireballs",
+          "grows": null
+        },
+        {
+          "text": "Applies 2.4 Fire Damage on impact. Applies 0.8 Fire Damage over 3 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  27
+                ],
+                "among": [
+                  0,
+                  11
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  9
+                ],
+                "among": [
+                  0,
+                  11
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 28,
+      "cooldown": null,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "Haneyura Temple of the Flower",
+          "address": "haneyura-temple-of-the-flower",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -164.4,
+            "y": 46.3,
+            "z": -48.8
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "An Outlaw carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "An Outlaw in the Haneyura Temple of the Flower drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Haneyura Temple of the Flower",
+          "address": "haneyura-temple-of-the-flower"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Supreme Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        {
+          "text": "Casts a ball of flame.",
+          "grows": null
+        },
+        {
+          "text": "Applies 26 Fire Damage on impact. Applies 11 Fire Damage over 3 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  18
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  8
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 46,
+      "cooldown": null,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "Wisp Field",
+          "address": "wisp-field",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -406.1,
+            "y": 35.6,
+            "z": 60.6
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "An Outlaw carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "An Outlaw at the Wisp Field drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Wisp Field",
+          "address": "wisp-field"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Supreme Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        {
+          "text": "Casts a volley of short ranged fireballs",
+          "grows": null
+        },
+        {
+          "text": "Applies 2.7 Fire Damage on impact. Applies 0.8 Fire Damage over 3 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  32
+                ],
+                "among": [
+                  0,
+                  12
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  10
+                ],
+                "among": [
+                  0,
+                  12
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 46,
+      "cooldown": null,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Outlaw",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "name": "Wisp Field",
+          "address": "wisp-field",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -406.1,
+            "y": 35.6,
+            "z": 60.6
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "an Outlaw",
+            "kind": "take",
+            "text": "An Outlaw carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "An Outlaw at the Wisp Field drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Outlaw",
+          "address": "outlaw"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Wisp Field",
+          "address": "wisp-field"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 1
+}

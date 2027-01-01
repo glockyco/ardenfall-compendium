@@ -15,27 +15,19 @@ import {
   restOf,
   withPlaces,
 } from "#lib/full/places.server.ts";
-import { viewFor } from "#lib/full/placepages.server.ts";
-import { CAVERN, dangerOf, hasIslands, ISLANDS } from "#lib/full/placeviews.server.ts";
-
+import { dangerOf } from "#lib/full/danger.server.ts";
 import { startAt } from "#lib/full/start.server.ts";
 import { loreOf } from "#lib/full/lore.server.ts";
 
-export const entries = () =>
-  [...placeDocuments.keys(), ...(hasIslands ? [ISLANDS, CAVERN] : [])].map((address) => ({
-    address,
-  }));
+export const entries = () => [...placeDocuments.keys()].map((address) => ({ address }));
 
 export function load({ params: { address } }: { params: { address: string } }) {
-  const written = viewFor(address);
-  if (written) return { address, written };
   const isRegion = placeDocuments.get(address)?.type === "Region";
   const around = isRegion ? regionOf(address) : null;
   const rest = around?.rest ?? restOf(placeAt(address));
   return { address, listed: listed(address, rest), ...(around ? { around } : {}) };
 }
 
-/** The page of a place that nobody has written about. */
 function listed(address: string, rest: ReturnType<typeof restOf>) {
   const place = placeAt(address);
   const { name, addition, type, region, centre, opening, whereabouts, about, access } = place;

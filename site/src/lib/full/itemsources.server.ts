@@ -10,8 +10,7 @@ import { ruleNamed } from "./statlinks.ts";
 import { questUrl } from "./documents.server.ts";
 import { factionNamed } from "./factionlinks.server.ts";
 import { namedIn, secretsOf } from "./named.server.ts";
-import { isFlight, linksOf, toFly, wayOf } from "./ways.server.ts";
-import { insideOf } from "./houses.server.ts";
+import { linksOf, wayOf } from "./ways.server.ts";
 import { castUrl, faceOf, whoOf } from "./cast.server.ts";
 import { spotsAt } from "./insides.server.ts";
 import type { SourceRow } from "./itemsources.ts";
@@ -61,9 +60,9 @@ function piecesOf(
   const unsaid = things.filter(({ href }) => !pieces.some((piece) => piece.href === href));
   return [...pieces, ...unsaid.flatMap(({ name, href }) => [{ text: " " }, { text: name, href }])];
 }
-/** What a player needs or risks. The page says once how to fly to the islands. */
+/** What a player needs or risks. */
 export const toldOf = (condition: Condition) =>
-  (isFlight(condition) ? toFly : wayOf([condition])) ?? [
+  wayOf([condition]) ?? [
     ...piecesOf(
       told(condition),
       condition.items,
@@ -89,9 +88,6 @@ function sentencesOf(condition: Condition, source: Source): string[] {
   // The chance of a day differs from place to place, and what to do about it doesn't.
   if (condition.kind === "appears" && condition.share !== null)
     return [chanceEachDay(condition.share), tryAgain(source.kind === "creature")];
-  // A row that names the house needs no words for its locked door.
-  if (condition.kind === "locked" && condition.of === "door" && condition.opens && insideOf(source))
-    return [condition.opens];
   const move = sinceIn(condition, "after");
   // Above a list or beside a map, nobody would know who moves.
   return [move === undefined ? condition.text : `${source.from} moves here ${move}.`];
@@ -100,11 +96,8 @@ function sentencesOf(condition: Condition, source: Source): string[] {
 export function commonOf(sources: readonly Source[]): Condition[] {
   const [first, ...others] = sources;
   if (first === undefined || others.length === 0) return [];
-  // Above a list, nobody would know where to fly.
-  return sayable(first).filter(
-    (condition) =>
-      !isFlight(condition) &&
-      others.every((other) => sayable(other).some((each) => isSame(each, condition))),
+  return sayable(first).filter((condition) =>
+    others.every((other) => sayable(other).some((each) => isSame(each, condition))),
   );
 }
 
@@ -121,7 +114,7 @@ function entrancesOf({ place }: Source): Piece[] {
   if (ways.length === 0) return [];
   const named = ways.flatMap(({ place: name, address }, at) => [
     { text: `${at === 0 ? `The entrance${ways.length > 1 ? "s are" : " is"} ` : at === ways.length - 1 ? " and " : ", "}${splitPlace(name)[0]}` }, // prettier-ignore
-    { text: spotName(name), href: placePath({ name, address }) },
+    { text: spotName(name), href: placePath({ address }) },
   ]);
   return [...named, { text: "." }];
 }
@@ -140,10 +133,9 @@ export function rowOf(source: Source, id: string, said: ReadonlySet<string>): So
   /** What the heading of the group doesn't say already. */
   // Nobody gives what lies ready for a quest, and the condition names the quest.
   const thing = kind === "gift" ? (from === null ? "" : "Gift") : kind === "reward" ? "Reward" : someone || /^(?:lying|plant)$/.test(kind) ? "" : giver(source); // prettier-ignore
-  const house = someone ? null : insideOf(source);
   /** Someone gives it to a player at a place, which makes one sentence. */
-  const isGiven = thing === "Gift" && someone && !house && first !== undefined && place !== null;
-  const what = house ? capitalized(`${thing} ${house}`.trim()) : isGiven ? "" : thing;
+  const isGiven = thing === "Gift" && someone && first !== undefined && place !== null;
+  const what = isGiven ? "" : thing;
   const own = sayable(source).filter(({ text }) => !said.has(text));
   const linesFor = (conditions: readonly Condition[]) => {
     const line = joined([

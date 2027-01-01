@@ -10,18 +10,13 @@
     character.locks.levels
       .filter(({ name }) => data.levels.includes(name))
       .map((level) => {
-        const { real } = lockChance(
-          character.locks,
-          level,
-          valueOf(character.locks.skill),
-          attribute === null ? 0 : valueOf(attribute),
-        );
+        const { real } = lockChance(character.locks, level, valueOf(skill), valueOf(attribute));
         return { name: level.name, from: level.from.skill, chance: real };
       }),
   );
 </script>
 
-<YourCharacter stats={attribute === null ? [skill] : [skill, attribute]} />
+<YourCharacter stats={[skill, attribute]} />
 <ul>
   {#each rows as { name, from, chance } (name)}
     {@const opened = Math.round(chance * 10)}

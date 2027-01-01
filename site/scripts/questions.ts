@@ -1,17 +1,21 @@
 // What players typed into the search of the full game or asked on Steam, with the page or the part that answers it. The
 // words that lead there are written by hand in `searchlists.ts` and `rulewords.ts`, so an update of the game or a
-// new name can break them. `build:full` stops then. The rules of the search have their own tests with invented entries.
+// new name can break them. A build of real documents stops then. The rules of the search have their own tests with invented entries.
 //
 //   bun run --cwd site questions <build>
 import { join } from "node:path";
 import { searcher, type SearchIndex, wordsOf } from "../src/lib/full/search.ts";
-import { fullWords, openProblems } from "../src/lib/full/searchlists.ts";
+import { openProblems, pageWords } from "../src/lib/full/searchlists.ts";
+import { guessPath } from "../src/lib/site.ts";
 
 const firstQuest = "/quests/between-a-rock-and-a-hard-place";
 const stuck = `${firstQuest}#you-are-stuck-on-the-island-above-bisawa`;
 /** Each has to stand among the first four results. */
 const QUESTIONS: readonly (readonly [query: string, address: string])[] = [
   ["how do i heal", "/people/zoa"],
+  ["guess", guessPath],
+  ["game", guessPath],
+  ["quiz", guessPath],
   ["too dark", "/game-mechanics#night"],
   ["first spell", "/spells"],
   ["what to do first", "/first-hour"],
@@ -52,11 +56,11 @@ const QUESTIONS: readonly (readonly [query: string, address: string])[] = [
   ["fog", "/lore/where-does-the-fog-come-from"],
 ];
 
-/** What the search of a finished full site no longer answers, a sentence for each. */
+/** What the search of a finished site no longer answers, a sentence for each. */
 export function unanswered(index: SearchIndex): string[] {
   const find = searcher(index);
   const known = new Set(index.entries.flatMap(([url, , , , , others]) => [url, ...others.map(([, part]) => `${url?.replace(/#.*$/, "")}#${part}`)])); // prettier-ignore
-  const gone = [...Object.keys(fullWords), ...openProblems]
+  const gone = [...Object.keys(pageWords), ...openProblems]
     .filter((address) => !known.has(address))
     .map((address) => `searchlists.ts has words for ${address}, which is gone`);
   const missed = QUESTIONS.filter(

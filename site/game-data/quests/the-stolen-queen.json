@@ -1,0 +1,465 @@
+{
+  "kind": "quest",
+  "address": "the-stolen-queen",
+  "name": "The Stolen Queen",
+  "opening": "The Ogobi Farmer starts this quest in the Pagitulo Aquafields.",
+  "about": "A farmer of the Pagitulo Aquafields has had her prized Ogobi Queen stolen by bandits. She has offered coin for the return of her beast, to allow for further breeding. The bandits were seen fleeing south of the Ogobi farm, deep into the forest.",
+  "starts": [
+    {
+      "name": "Ogobi Farmer",
+      "page": {
+        "kind": "person",
+        "name": "Ogobi Farmer",
+        "address": "ogobi-farmer"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -282.9,
+          "y": 35.3,
+          "z": -655.3
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [],
+  "closes": [],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Find the Stolen Ogobi Queen",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Butcher's Camp",
+        "address": "butchers-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -425.1,
+          "y": 42.9,
+          "z": -768.9
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Collect the Queen's final Eggs",
+      "optional": false,
+      "journal": [
+        "Alas, the Ogobi Queen is no more - slaughtered by Butchers. I have however found she has laid one final clutch of eggs - perhaps this will raise the hopes of the ogobi farmer."
+      ],
+      "people": [],
+      "items": [
+        {
+          "item": {
+            "name": "Ogobi Queen Eggs",
+            "address": "ogobi-queen-eggs"
+          },
+          "count": 1,
+          "way": "You can find them in Butcher's Camp.",
+          "from": []
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Butcher's Camp",
+        "address": "butchers-camp"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -423.3,
+          "y": 41.8,
+          "z": -770.3
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Return the Queen's Egg",
+      "optional": false,
+      "journal": [
+        "I have collected the Queen's final clutch. I should return them to the farmer at the Pagitulo Aquafields."
+      ],
+      "people": [
+        {
+          "name": "Ogobi Farmer",
+          "page": {
+            "kind": "person",
+            "name": "Ogobi Farmer",
+            "address": "ogobi-farmer"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -282.9,
+          "y": 35.3,
+          "z": -655.3
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "100 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "50 XP",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "+50 reputation with Ogobi Farmer",
+      "item": null,
+      "standing": {
+        "faction": "Ogobi Farmer",
+        "by": 50
+      }
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [
+    "I have revealed the truth of the Queen's slaughter, and given her eggs to the farmer. She is grieving, but hopeful for the future."
+  ],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Bandits stole the Ogobi Queen from a farmer of the Pagitulo Aquafields.",
+        "links": [
+          {
+            "text": "Ogobi",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "creature",
+              "name": "Ogobi",
+              "address": "ogobi"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Pagitulo Aquafields",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Pagitulo Aquafields",
+              "address": "pagitulo-aquafields"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "The Ogobi Farmer at the Pagitulo Aquafields, 6:00 to midnight",
+          "links": [
+            {
+              "text": "Ogobi Farmer",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Ogobi Farmer",
+                "address": "ogobi-farmer"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Pagitulo Aquafields",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Pagitulo Aquafields",
+                "address": "pagitulo-aquafields"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [],
+    "shared": [
+      {
+        "mark": null,
+        "text": "You get 100 Diyuul, 50 XP and +50 reputation with the Ogobi Farmer.",
+        "links": [
+          {
+            "text": "Ogobi Farmer",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Ogobi Farmer",
+              "address": "ogobi-farmer"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to the Ogobi Farmer",
+          "links": [
+            {
+              "text": "Ogobi Farmer",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Ogobi Farmer",
+                "address": "ogobi-farmer"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Ask whether outlaws often attack such farms, then offer to find her Queen.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "She is at the Pagitulo Aquafields from 6:00 to midnight.",
+            "links": [
+              {
+                "text": "Pagitulo Aquafields",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Pagitulo Aquafields",
+                  "address": "pagitulo-aquafields"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Look for the Queen in Butcher's Camp",
+          "links": [
+            {
+              "text": "Butcher's Camp",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Butcher's Camp",
+                "address": "butchers-camp"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "ogobi-queen-eggs"
+        ],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The camp is in the forest southwest of the farm.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Take the eggs that you find there.",
+            "links": [
+              {
+                "text": "eggs",
+                "item": {
+                  "name": "Ogobi Queen Eggs",
+                  "address": "ogobi-queen-eggs"
+                },
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "You can also take them before you talk to the farmer.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -423.3,
+            "y": 41.8,
+            "z": -770.3
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Bring the eggs to the farmer",
+          "links": [
+            {
+              "text": "eggs",
+              "item": {
+                "name": "Ogobi Queen Eggs",
+                "address": "ogobi-queen-eggs"
+              },
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Tell her what happened to the Queen.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": "people/ogobi-farmer",
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": []
+  }
+}

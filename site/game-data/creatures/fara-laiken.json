@@ -1,0 +1,197 @@
+{
+  "kind": "creature",
+  "address": "fara-laiken",
+  "name": "Fara Laiken",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Chasm",
+        "address": "chasm"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 75.5,
+          "y": 21.2,
+          "z": -1062.5
+        },
+        {
+          "map": "interior",
+          "x": 78,
+          "y": 20.6,
+          "z": -1062.7
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "away",
+          "text": "Look up, about 9 m above the paths there.",
+          "short": "about 9 m above the paths there",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "is": "above",
+          "from": 9,
+          "to": 9
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 9",
+      "name": "Fara Laiken",
+      "level": 9,
+      "health": 130,
+      "physicalArmor": 40,
+      "magicArmor": 12,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 104,
+          "damageType": "Fire",
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 15,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": [
+            {
+              "effect": "Fire",
+              "level": 59.8,
+              "seconds": 3,
+              "helps": false
+            }
+          ]
+        },
+        {
+          "kind": "Melee",
+          "damage": 80,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Katanas and daggers",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": 0.5
+        },
+        {
+          "against": "Greataxes, greatswords, shortbows, throwing stars and throwing blades",
+          "share": 0.15
+        }
+      ],
+      "effects": []
+    }
+  ],
+  "opening": "The Fara Laiken lives in the Chasm.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 40 damage or a spell of 12 damage. It blocks a smaller share of stronger hits.",
+  "armorAt": [],
+  "drops": [
+    {
+      "item": {
+        "name": "Laiken Claws",
+        "address": "laiken-claws"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 2
+    },
+    {
+      "item": {
+        "name": "Common Raw Meat",
+        "address": "raw-meat"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 2
+    }
+  ],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

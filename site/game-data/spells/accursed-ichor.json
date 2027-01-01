@@ -1,0 +1,686 @@
+{
+  "kind": "spell",
+  "address": "accursed-ichor",
+  "name": "Accursed Ichor",
+  "addition": null,
+  "icon": {
+    "sha256": "8b3a47f7f94b74c0ce18b5e3f7a6f1112fb4ab7c395320c8120b12d1b8e63a13",
+    "tint": "#ff6464ff"
+  },
+  "skill": "Alteration Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Stave of Standard Accursed Ichor",
+        "address": "stave-of-accursed-ichor"
+      },
+      "version": null,
+      "type": "Alteration Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        {
+          "text": "Casts a projectile of blood.",
+          "grows": null
+        },
+        {
+          "text": "Applies 20 Bleed Damage on Impact. Applies 7.1 Bleed Damage over 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  14
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 14,
+      "cooldown": 0.8,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Crimson Serpent Invoker",
+        "page": {
+          "kind": "person",
+          "name": "Crimson Serpent Invoker",
+          "address": "crimson-serpent-invoker"
+        },
+        "place": {
+          "name": "Shattered Sanctum",
+          "address": "shattered-sanctum",
+          "region": "Wahasi Forest",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -524.7,
+            "y": 39.9,
+            "z": -906.3
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "a Crimson Serpent Invoker",
+            "kind": "take",
+            "text": "A Crimson Serpent Invoker carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "A Crimson Serpent Invoker in the Shattered Sanctum drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Crimson Serpent Invoker",
+          "address": "crimson-serpent-invoker"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Shattered Sanctum",
+          "address": "shattered-sanctum"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Standard Accursed Ichor",
+        "address": "stave-of-accursed-ichor"
+      },
+      "version": null,
+      "type": "Alteration Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        {
+          "text": "Casts many projectiles of blood.",
+          "grows": null
+        },
+        {
+          "text": "Applies 2 Bleed Damage on Impact. Applies 2 Bleed Damage over 5 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  40
+                ],
+                "among": [
+                  0,
+                  20
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  40
+                ],
+                "among": [
+                  0,
+                  20
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 14,
+      "cooldown": 0.8,
+      "minimumSkill": null,
+      "source": {
+        "kind": "person",
+        "from": "Crimson Serpent Invoker",
+        "page": {
+          "kind": "person",
+          "name": "Crimson Serpent Invoker",
+          "address": "crimson-serpent-invoker"
+        },
+        "place": {
+          "name": "Shattered Sanctum",
+          "address": "shattered-sanctum",
+          "region": "Wahasi Forest",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": -524.7,
+            "y": 39.9,
+            "z": -906.3
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [
+          {
+            "items": [],
+            "factions": [],
+            "quests": [],
+            "people": [],
+            "isInPockets": false,
+            "isInPocketsUnworn": false,
+            "isWorn": false,
+            "who": "a Crimson Serpent Invoker",
+            "kind": "take",
+            "text": "A Crimson Serpent Invoker carries it, and you can take it from his body.",
+            "also": "You can also take it from his body.",
+            "short": "Dropped when killed"
+          }
+        ],
+        "recipe": null
+      },
+      "way": {
+        "text": "A Crimson Serpent Invoker in the Shattered Sanctum drops it when killed.",
+        "version": null,
+        "kind": "person",
+        "page": {
+          "kind": "person",
+          "name": "Crimson Serpent Invoker",
+          "address": "crimson-serpent-invoker"
+        },
+        "place": {
+          "kind": "place",
+          "name": "Shattered Sanctum",
+          "address": "shattered-sanctum"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Accursed Ichor",
+        "address": "stave-of-accursed-ichor"
+      },
+      "version": null,
+      "type": "Alteration Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        {
+          "text": "Casts a projectile of blood.",
+          "grows": null
+        },
+        {
+          "text": "Applies 26 Bleed Damage on Impact. Applies 9.3 Bleed Damage over 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  18
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  6.5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 28,
+      "cooldown": 0.8,
+      "minimumSkill": null,
+      "source": {
+        "kind": "body",
+        "from": "Body of Crimson Serpent Invoker",
+        "page": null,
+        "place": {
+          "name": "North of the Sharabyu Ruins",
+          "address": "sharabyu-ruins",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 139.7,
+            "y": 62.1,
+            "z": -64.8
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "It is on the body of a Crimson Serpent Invoker north of the Sharabyu Ruins.",
+        "version": null,
+        "kind": "body",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "North of the Sharabyu Ruins",
+          "address": "sharabyu-ruins"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Accursed Ichor",
+        "address": "stave-of-accursed-ichor"
+      },
+      "version": null,
+      "type": "Alteration Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        {
+          "text": "Casts many projectiles of blood.",
+          "grows": null
+        },
+        {
+          "text": "Applies 2 Bleed Damage on Impact. Applies 2 Bleed Damage over 5 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  50
+                ],
+                "among": [
+                  0,
+                  25
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  50
+                ],
+                "among": [
+                  0,
+                  25
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 28,
+      "cooldown": 0.8,
+      "minimumSkill": null,
+      "source": {
+        "kind": "body",
+        "from": "Body of Crimson Serpent Invoker",
+        "page": null,
+        "place": {
+          "name": "North of the Sharabyu Ruins",
+          "address": "sharabyu-ruins",
+          "region": "Plains of Gan",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 139.7,
+            "y": 62.1,
+            "z": -64.8
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "It is on the body of a Crimson Serpent Invoker north of the Sharabyu Ruins.",
+        "version": null,
+        "kind": "body",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "North of the Sharabyu Ruins",
+          "address": "sharabyu-ruins"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Supreme Accursed Ichor",
+        "address": "stave-of-accursed-ichor"
+      },
+      "version": null,
+      "type": "Alteration Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        {
+          "text": "Casts a projectile of blood.",
+          "grows": null
+        },
+        {
+          "text": "Applies 30 Bleed Damage on Impact. Applies 11 Bleed Damage over 8 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  21
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  8
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 46,
+      "cooldown": 0.8,
+      "minimumSkill": null,
+      "source": {
+        "kind": "body",
+        "from": "Body of Crimson Serpent Invoker",
+        "page": null,
+        "place": {
+          "name": "Southeast of the Falanas-Maro Settlement",
+          "address": "falanas-maro-settlement",
+          "region": "Shisivi Wood",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 12.8,
+            "y": 34,
+            "z": -74.7
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "It is on the body of a Crimson Serpent Invoker southeast of the Falanas-Maro Settlement.",
+        "version": null,
+        "kind": "body",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Southeast of the Falanas-Maro Settlement",
+          "address": "falanas-maro-settlement"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    },
+    {
+      "item": {
+        "name": "Stave of Supreme Accursed Ichor",
+        "address": "stave-of-accursed-ichor"
+      },
+      "version": null,
+      "type": "Alteration Magic Stave",
+      "slot": "Secondary",
+      "effects": [
+        {
+          "text": "Casts many projectiles of blood.",
+          "grows": null
+        },
+        {
+          "text": "Applies 2 Bleed Damage on Impact. Applies 2 Bleed Damage over 5 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "alteration_magic",
+              "minimum": 0
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  60
+                ],
+                "among": [
+                  0,
+                  30
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  60
+                ],
+                "among": [
+                  0,
+                  30
+                ],
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 46,
+      "cooldown": 0.8,
+      "minimumSkill": null,
+      "source": {
+        "kind": "body",
+        "from": "Body of Crimson Serpent Invoker",
+        "page": null,
+        "place": {
+          "name": "Southeast of the Falanas-Maro Settlement",
+          "address": "falanas-maro-settlement",
+          "region": "Shisivi Wood",
+          "entrances": []
+        },
+        "spots": [
+          {
+            "map": "world",
+            "x": 12.8,
+            "y": 34,
+            "z": -74.7
+          }
+        ],
+        "count": 1,
+        "amount": {
+          "from": 1,
+          "to": 1
+        },
+        "chance": {
+          "kind": "certain"
+        },
+        "price": null,
+        "conditions": [],
+        "recipe": null
+      },
+      "way": {
+        "text": "It is on the body of a Crimson Serpent Invoker southeast of the Falanas-Maro Settlement.",
+        "version": null,
+        "kind": "body",
+        "page": null,
+        "place": {
+          "kind": "place",
+          "name": "Southeast of the Falanas-Maro Settlement",
+          "address": "falanas-maro-settlement"
+        },
+        "price": null,
+        "chance": {
+          "kind": "certain"
+        },
+        "condition": null
+      },
+      "summons": null
+    }
+  ],
+  "obtainable": true,
+  "onlyInFiles": 1
+}
