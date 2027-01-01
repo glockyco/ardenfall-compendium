@@ -57,14 +57,16 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
   - Bisawa: does the bubble from the vent at (-158, 35, -1049) carry you up, as in the Demo?
   - Falanas-Maro Settlement: is the glowing green plant good for something, and why does nobody live there? The place has no text.
   - Kawasi Plantation: what do Ami and Ore Kawasi grow, and how do you get to the chest on the floating island at (-444, 199, -243)? The place has no text.
+  - Katsowa Coastal Cavern, for the page about the first hour: see the stave from (2615, 34, -728) break the blue vines at (2581, 41, -886), and try a Scroll of Standard Ice Spike on them. We know from the files that they yield to frost only. Walk hurt into the red sparks at (2602, 34, -782) from outside. The files say that they heal about 50 health when you step in. The page tells of them once somebody has seen it.
+  - Pictures for three steps of the first hour, as `photos/quests/first-hour/<name>.png`: `vines` at (-372, 39, -1098) on the beach, `stave` with the camera at (2615, 36, -734) and the look at (2615, 34, -728), and `blue-vines` with the camera at (2580, 40, -878) and the look at (2580, 38, -886). Then name them in `start/first-hour.md`.
+  - Katsowa Coastal Cavern: how do you get up to the two Potions of Standard Levitation at (2675, 45, -909)? Jumping over the rocks at (2666, 38, -913) ends at a height of 42.
+  - Strange Cavern under the first beach: what is in the Pirate's Chest at (-580, 31, -1154)? We know the way in, at (-584, 24, -1159).
 
 ## 6. Answer the questions that readers have
 
 - [ ] Take over what only the Demo's site tells about its places, once somebody has seen it in the full game (`site/src/lib/guide/places.ts` on the branch `demo`): the way into the Strange Cavern, the places of some 30 chests in words, the houses of Bisawa with their owners, and the Small Gap in the Bubbledew Cavern.
-- [ ] Say in which order a new player gets to the first places, such as on the page for the first hour.
 - [ ] Explain how to get up to the floating islands and down again. 330 pages name one, and none says how. The Demo's site has a page for this.
 - [ ] Say how strong the creatures of each region and place are.
-- [ ] Write a page for the first hour of the game, based on what we saw while playing.
 - [ ] Answer questions about the Steam Deck and the whirlpools again, as the Demo's site does.
 - [ ] Say in Game Mechanics what else each kind of weapon does, such as the dash of a dagger, and how much Stamina a block or a shot costs. The Demo's site says it, as it does for the next eight tasks. `spikes/audit/state-1231/DemoPages.md` lists the texts. Check each number in the full game first.
 - [ ] Say from how far an enemy hears and sees you, by day and by night, and with how much Stealth. Our bars only compare the ways of walking.

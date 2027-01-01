@@ -3,6 +3,7 @@
 import sharp, { type OverlayOptions, type Sharp } from "sharp";
 import { character, isIndexed } from "#lib/build.ts";
 import type { MenuArt, MenuEntry } from "#lib/menu.ts";
+import { firstHourPath } from "#lib/site.ts";
 import { pictureOf } from "./cast.server.ts";
 import { ground, type Rgb } from "./contrast.ts";
 import { homeScene } from "./creatures.server.ts";
@@ -23,6 +24,7 @@ import type { Photo } from "./photos.ts";
 import { photoFiles, photosOf } from "./photos.server.ts";
 import { hasSharedScene, sceneAt } from "./quests.server.ts";
 import { iconUrl } from "./pictures.ts";
+import { start, startScene } from "./start.server.ts";
 import { worldLayers } from "./worldpicture.server.ts";
 
 const [WIDTH, HEIGHT] = [1200, 630];
@@ -108,6 +110,8 @@ const kinds: Record<string, (address: string) => Preview | undefined> = {
 
 function shownOn(path: string): Preview | undefined {
   if (path === "/map") return { name: "Map of the world", art: "map" };
+  const beach = path === firstHourPath ? startScene() : undefined;
+  if (start && beach) return { name: start.name, art: { scene: beach } };
   const entry = menu.get(path);
   if (entry) return entry;
   const [, kind, address, ...rest] = path.split("/");
