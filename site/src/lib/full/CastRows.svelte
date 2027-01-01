@@ -46,6 +46,7 @@
         {name}
         {href}
         {look}
+        isFace
         lines={[
           ...(line ? [[{ text: line }]] : []),
           ...(where && !home ? [where.map((piece, at) => (at > 0 && piece.href ? { ...piece, text: spotName(piece.text) } : piece))] : []), // prettier-ignore

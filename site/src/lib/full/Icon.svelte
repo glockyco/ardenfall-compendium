@@ -6,7 +6,15 @@
    * always stands beside it, so it has no text. `size` is that of the symbol. A place fills a frame of its own,
    * and a person or a creature stands in the round of its sun.
    */
-  const { look, size }: { look: Look | undefined; size: number } = $props();
+  const {
+    look,
+    size,
+    hasShoulders = false,
+  }: {
+    look: Look | undefined;
+    size: number;
+    /** Whether a person shows more than the head. */ hasShoulders?: boolean;
+  } = $props();
 </script>
 
 {#if typeof look === "string"}
@@ -22,7 +30,7 @@
 {:else if look?.isMedal}
   <img class="medal" style:--size="{size * 1.5}px" src={look.src} alt="" loading="lazy" />
 {:else if look?.figure}
-  <span class="figure {look.figure}" style:--size="{size * 1.5}px">
+  <span class="figure {look.figure}" class:shoulders={hasShoulders} style:--size="{size * 1.5}px">
     <img src={look.src} alt="" loading="lazy" />
   </span>
 {:else if look}
@@ -86,6 +94,10 @@
   .person img {
     scale: 1.45;
     transform-origin: 50% 8%;
+  }
+  .person.shoulders img {
+    scale: 1.15;
+    transform-origin: 50% 20%;
   }
   .sun {
     --sun: var(--sun-thing);
