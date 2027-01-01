@@ -4,7 +4,9 @@ import type {
   LoreAnswersDocument,
   LoreDocument,
   LoreOverviewDocument,
+  LorePageDocument,
   LoreQuestionDocument,
+  LoreSaidDocument,
   LoreText,
   LoreVoiceDocument,
   PersonDocument,
@@ -24,6 +26,7 @@ import {
 } from "./lore-text.ts";
 import { LIST } from "./lists.ts";
 import { parseLoreOverview } from "./lore-overview.ts";
+import { type LoreQuoteText, parseLorePage } from "./lore-pages.ts";
 import { GuideError } from "./parse.ts";
 import type { GuideSources } from "./sources.ts";
 
@@ -33,15 +36,17 @@ import type { GuideSources } from "./sources.ts";
  */
 export function checkLore(
   texts: Readonly<Record<string, string>>,
+  pages: Readonly<Record<string, string>>,
   site: Published,
   sources: GuideSources,
 ): Pick<CheckedGuides, "problems" | "byHand"> & { readonly lore: LoreDocument | null } {
   const { [LIST]: list, [OVERVIEW]: overview, ...files } = texts;
-  if (list === undefined && Object.keys(files).length === 0)
+  if (list === undefined && Object.keys({ ...files, ...pages }).length === 0)
     return { lore: null, problems: [], byHand: [] };
   const checker = new LoreChecker(site, sources, new Set(Object.keys(files).map(addressOf)));
   const questions = Object.entries(files).flatMap(([file, text]) => checker.question(file, text));
-  const lore = checker.list(list, overview, questions);
+  const stories = Object.entries(pages).flatMap(([file, text]) => checker.page(file, text));
+  const lore = checker.list(list, overview, questions, stories);
   return { lore, problems: checker.problems, byHand: checker.byHand };
 }
 
@@ -120,13 +125,27 @@ class LoreChecker {
   }
 
   #voice(at: string, voice: LoreVoiceText): LoreVoiceDocument | undefined {
-    const { line, name, href, who, quote, note, during } = voice;
-    const person = this.#people.get(href);
-    const book = this.#books.get(href);
-    if ((person ?? book)?.name !== name) {
+    const { line, name, href, who, note } = voice;
+    if ((this.#people.get(href) ?? this.#books.get(href))?.name !== name) {
       this.problems.push(`${at}, line ${line}: "${name}" is no name of ${href}`);
       return undefined;
     }
+    return {
+      ...this.#said(at, voice),
+      who: this.#text(at, [who!]),
+      note: note === null ? null : this.#text(at, [note]),
+    };
+  }
+
+  /** The words of someone whose page exists, which has to hold them. */
+  #said(
+    at: string,
+    voice: Pick<LoreVoiceText, "line" | "name" | "href" | "quote" | "where" | "during">,
+  ): LoreSaidDocument {
+    // prettier-ignore
+    const { line, name, href, quote, during } = voice;
+    const person = this.#people.get(href);
+    const book = this.#books.get(href);
     this.#try(at, line, () => {
       if (!this.#isSaid(voice.where, spokenIn(quote)))
         throw new Error(`${name} doesn't say this in ${voice.where}: ${quote}`);
@@ -137,15 +156,16 @@ class LoreChecker {
     return {
       person: link,
       book: book ?? null,
-      who: this.#text(at, [who!]),
       quote,
-      note: note === null ? null : this.#text(at, [note]),
       answer: person === undefined ? null : answerOf(person, quote),
     };
   }
 
   /** The words belong to the person, and not to somebody else with a conversation of their own. */
-  #ownWords(person: PersonDocument, { name, where, quote, during }: LoreVoiceText): void {
+  #ownWords(
+    person: PersonDocument,
+    { name, where, quote, during }: Pick<LoreVoiceText, "name" | "where" | "quote" | "during">,
+  ): void {
     const speakers = this.sources.speakersOf(where);
     if (!speakers.includes(name))
       throw new Error(`${speakers.join(" and ") || "nobody"} says ${where}, not ${name}`);
@@ -211,6 +231,48 @@ class LoreChecker {
       throw new Error(`no player can get ${where}`);
   }
 
+  /** What a page tells about its own subject. Every book in it can be read in the game. */
+  page(file: string, text: string): LorePageDocument[] {
+    const at = `lore-pages/${file}`;
+    const read = this.#try(at, 1, () => parseLorePage(at, text));
+    if (read === undefined) return [];
+    this.#facts(at, read);
+    this.#page(at, 1, `/${read.page}`);
+    this.byHand.push(...read.byHand.map((one) => `${at}, line ${one.line}: ${one.text}`));
+    for (const { line, where } of read.facts) this.#try(at, line, () => this.#canBeRead(where));
+    return [
+      {
+        page: `/${read.page}`,
+        sections: read.sections.map(({ title, blocks }) => ({
+          title,
+          blocks: blocks.flatMap((block) => {
+            const nothing = { text: null, said: null, post: null };
+            if (block.kind === "text") return { ...nothing, text: this.#text(at, [block.text]) };
+            if (block.kind === "post") return { ...nothing, post: block.post };
+            const said = this.#quoted(at, block.quote);
+            return said === undefined ? [] : { ...nothing, said };
+          }),
+        })),
+        books: read.books.flatMap(({ line, page, about }) => {
+          const book = this.#books.get(`/${page}`);
+          if (book === undefined) this.problems.push(`${at}, line ${line}: there is no page ${page}`); // prettier-ignore
+          this.#try(at, line, () => this.#canBeRead(`page ${page}`));
+          return book === undefined ? [] : { book, line: about };
+        }),
+      },
+    ];
+  }
+
+  #quoted(at: string, { line, by, ...words }: LoreQuoteText): LoreSaidDocument | undefined {
+    const name = (this.#people.get(`/${by}`) ?? this.#books.get(`/${by}`))?.name;
+    if (name === undefined) {
+      this.problems.push(`${at}, line ${line}: there is no page ${by}`);
+      return undefined;
+    }
+    this.#try(at, line, () => this.#canBeRead(words.where));
+    return this.#said(at, { line, name, href: `/${by}`, ...words });
+  }
+
   overview(text: string | undefined): LoreOverviewDocument | undefined {
     const at = `lore/${OVERVIEW}`;
     const read = this.#try(at, 1, () => {
@@ -265,6 +327,7 @@ class LoreChecker {
     text: string | undefined,
     about: string | undefined,
     questions: readonly LoreQuestionDocument[],
+    pages: readonly LorePageDocument[],
   ): LoreDocument | null {
     const at = `lore/${LIST}`;
     const read = this.#try(at, 1, () => {
@@ -294,6 +357,7 @@ class LoreChecker {
       groups: groups.map(({ title, questions: own }) => ({ title, questions: own.map((one) => one.text) })), // prettier-ignore
       books,
       questions: [...questions],
+      pages,
     };
   }
 }

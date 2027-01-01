@@ -22,7 +22,7 @@ import { factionUrl } from "./factionlinks.server.ts";
 import { pageNamed, withWords } from "./glossary.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
 import { inOne, linked, type Piece } from "./links.ts";
-import { loreOf } from "./lore.server.ts";
+import { loreOf, storyOf } from "./lore.server.ts";
 import { photosOf } from "./photos.server.ts";
 import type { Look, Photo } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
@@ -392,6 +392,7 @@ export function factionAt(address: string) {
     ...(scene ? { scene } : {}),
     about: aboutOf(faction),
     lore: loreOf(factionUrl(address)),
+    story: storyOf(factionUrl(address)),
     namedBy: namedBy(faction),
     gains: stepsOf(gains, true),
     losses: stepsOf(losses, false),

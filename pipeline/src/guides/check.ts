@@ -68,6 +68,7 @@ export async function checkGuides(folder: string, site: Published): Promise<Chec
     words: await others("words"),
     enchantments: await others("enchantments"),
     lore: await others("lore"),
+    lorePages: await others("lore-pages"),
     start: await others("start"),
     islands: await others("islands"),
   });
@@ -94,6 +95,8 @@ interface OtherTexts {
   readonly enchantments?: Texts;
   /** Without them, the site has no pages about the lore. */
   readonly lore?: Texts;
+  /** Without one, a page tells no lore of its own. */
+  readonly lorePages?: Texts;
   /** Without it, the site has no page about the first hour. */
   readonly start?: Texts;
   /** Without it, the site has no page about the floating islands. */
@@ -103,7 +106,7 @@ interface OtherTexts {
 export function checkTexts(
   texts: Texts,
   site: Published,
-  { achievements: awards = {}, factions: groups = {}, places: sights = {}, words = {}, enchantments = {}, lore: asked = {}, start: begun = {}, islands: aloft = {} }: OtherTexts = {}, // prettier-ignore
+  { achievements: awards = {}, factions: groups = {}, places: sights = {}, words = {}, enchantments = {}, lore: asked = {}, lorePages: subjects = {}, start: begun = {}, islands: aloft = {} }: OtherTexts = {}, // prettier-ignore
 ): CheckedGuides {
   const guides = new Map<string, QuestGuide>();
   const problems: string[] = [];
@@ -186,7 +189,7 @@ export function checkTexts(
     problems.push(...own);
     byHand.push(...hand);
   }
-  const lore = checkLore(asked, site, sources);
+  const lore = checkLore(asked, subjects, site, sources);
   problems.push(...lore.problems);
   byHand.push(...lore.byHand);
   const first = checkStart(begun, site, sources);

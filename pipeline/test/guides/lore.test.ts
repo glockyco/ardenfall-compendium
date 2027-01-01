@@ -78,8 +78,17 @@ Nobody stops the fox. <!-- talk 7755 #2: nobody stops it -->
 
 - [Old Ada](/people/old-ada) | Her goose
 `;
-const check = (voices: string, list = LIST, overview = OVERVIEW) =>
+const PAGE = `<!-- page: people/old-ada -->
+
+## Her goose
+
+The fox takes geese at night. <!-- talk 7755 #2: It always comes at night -->
+
+> Ada ate it herself. <!-- by: people/bert --> <!-- talk 8866 #1 -->
+`;
+const check = (voices: string, list = LIST, overview = OVERVIEW, page = PAGE) =>
   checkTexts({}, site, {
+    lorePages: { "old-ada.md": page },
     lore: { "list.md": list, "overview.md": overview, "who-took-the-goose.md": `# Who took the goose?\n\n<!-- picture: people/old-ada -->\n\n${voices}` }, // prettier-ignore
   });
 const bert = (words: string, source: string) =>
@@ -128,5 +137,16 @@ describe("a question about the lore", () => {
   test("stops the publication at a link to nothing and at a question that no list has", () => {
     expect(check(ADA.replace("her goose", "[her goose](/items/goose)")).problems.join()).toContain("there is no page items/goose"); // prettier-ignore
     expect(check(ADA, LIST.replace("who-took-the-goose", "")).problems.join()).not.toBe("");
+  });
+
+  test("tells the lore of a page only with what the game says and with who says it", () => {
+    const { problems, lore } = check(ADA);
+    expect(problems).toEqual([]);
+    const [{ blocks } = { blocks: [] }] = lore!.pages[0]!.sections;
+    expect(blocks[1]?.said?.person?.address).toBe("bert");
+    const wrong = (from: string, to: string) => check(ADA, LIST, OVERVIEW, PAGE.replace(from, to)).problems.join(); // prettier-ignore
+    expect(wrong("always comes at night", "always comes at noon")).toContain("expected It always comes at noon"); // prettier-ignore
+    expect(wrong("people/bert", "people/old-ada")).toContain("Bert says talk 8866 #1, not Old Ada");
+    expect(wrong("people/old-ada", "people/nobody")).not.toBe("");
   });
 });

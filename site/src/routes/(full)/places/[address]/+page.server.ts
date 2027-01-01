@@ -18,7 +18,7 @@ import {
 } from "#lib/full/places.server.ts";
 import { enemiesInFull } from "#lib/full/danger.ts";
 import { startAt } from "#lib/full/start.server.ts";
-import { loreOf } from "#lib/full/lore.server.ts";
+import { loreOf, storyOf } from "#lib/full/lore.server.ts";
 
 export const entries = () => [...placeDocuments.keys()].map((address) => ({ address }));
 
@@ -67,6 +67,7 @@ function listed(address: string, rest: ReturnType<typeof restOf>) {
     islands: islandsNear(address),
     faction: factionNamed(name),
     lore: loreOf(`/places/${address}`),
+    story: storyOf(`/places/${address}`),
     start: startAt(address),
     picture: photosOf("place", address).scene,
     entrance: entranceOf(address),

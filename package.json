@@ -18,7 +18,7 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit -p . && tsc --noEmit -p pipeline && tsc --noEmit -p controller",
     "test": "bun test --timeout 60000 ./pipeline/test ./controller/test",
-    "check:guide-links": "git ls-files -z -- '*.md' ':(exclude)pipeline/guides-full/lore/**' | xargs -0 remark --frail --quiet --no-stdout --use remark-validate-links --",
+    "check:guide-links": "git ls-files -z -- '*.md' ':(exclude)pipeline/guides-full/lore/**' ':(exclude)pipeline/guides-full/lore-pages/**' | xargs -0 remark --frail --quiet --no-stdout --use remark-validate-links --",
     "snapshot:check": "bun run pipeline/src/check.ts",
     "bepinex:install": "scripts/with-env.sh bash -c ': \"${ARDENFALL_GAME_DIR:?set ARDENFALL_GAME_DIR}\"; bun run scripts/install-bepinex.ts --game \"$ARDENFALL_GAME_DIR\"'",
     "hotrepl:build": "scripts/with-env.sh bash -c ': \"${HOTREPL_REPO:?set HOTREPL_REPO}\"; dotnet build \"$HOTREPL_REPO/src/HotRepl.BepInEx\" --nologo -v q'",

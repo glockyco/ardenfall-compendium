@@ -14,7 +14,7 @@
   <div>
     <p class="who">
       <a {href}>{name}</a>
-      <small><Pieces pieces={who} isRow /></small>
+      {#if who.length > 0}<small><Pieces pieces={who} isRow /></small>{/if}
     </p>
     <!-- prettier-ignore -->
     <blockquote class="spoken">"{#each quote as { text, kind }, at (at)}{#if kind === "act"}<em>{text}</em>{:else if kind === "ours"}<span>{text}</span>{:else}{text}{/if}{/each}"</blockquote>

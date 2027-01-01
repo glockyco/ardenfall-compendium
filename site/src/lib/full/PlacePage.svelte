@@ -164,7 +164,11 @@
 {#snippet below()}
   {#if stray !== "below"}{@render lists(data.below)}{/if}
   {#if data.groups.length > 0}<Groups groups={data.groups} />{/if}
-  <LoreNotes notes={data.lore} children={data.faction ? reputation : undefined} />
+  <LoreNotes
+    notes={data.lore}
+    story={data.story}
+    children={data.faction ? reputation : undefined}
+  />
   {#if data.near.length > 0 && stray !== "near"}{@render near(false)}{/if}
   {#if data.rest.length > 0 && stray !== "rest"}{@render others()}{/if}
 {/snippet}

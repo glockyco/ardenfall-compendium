@@ -1,7 +1,7 @@
 import type { LorePost } from "../../../../pipeline/src/publish/document.ts";
 import type { CardItem } from "./cards.ts";
 import type { Named, Piece } from "./links.ts";
-import type { Photo } from "./photos.ts";
+import type { Look, Photo } from "./photos.ts";
 
 /** Someone, or a book, with what they say about a question. */
 export interface LoreVoiceView {
@@ -10,6 +10,7 @@ export interface LoreVoiceView {
   href: string;
   figure?: Photo;
   isBook: boolean;
+  /** Empty where the text around it says who they are. */
   who: Piece[];
   /** What someone does while they speak stands apart from what they say, and so does a word of ours. */
   quote: readonly { readonly text: string; readonly kind: "said" | "act" | "ours" }[];
@@ -33,6 +34,15 @@ export interface LoreView extends LoreAnswersView {
   focus: number;
   spoilers: (LoreAnswersView & { title: string; quest: Named })[];
   next: CardItem[];
+}
+/** What a page tells about its own subject, with the books to read on. */
+export interface LoreStoryView {
+  sections: {
+    title: string;
+    /** One of the three is there, and the others are null. */
+    blocks: { text: Piece[] | null; said: LoreVoiceView | null; post: LorePost | null }[];
+  }[];
+  books: { name: string; href: string; look: Look | undefined; line: string }[];
 }
 /** A question that someone answers, for the pages of those who speak and of what it is about. */
 export interface LoreLink {

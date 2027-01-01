@@ -1764,21 +1764,24 @@ export interface LoreText {
   readonly text: string;
   readonly links: readonly { readonly text: string; readonly href: string }[];
 }
-/** What a person or a book says about a question. One of the two is null. */
-export interface LoreVoiceDocument {
+/** The words of a person or a book. One of the two is null. */
+export interface LoreSaidDocument {
   readonly person: CastLink | null;
   readonly book: Link | null;
-  /** Who they are, in a few words. */
-  readonly who: LoreText;
   /**
    * `[...]` marks a cut, other words in brackets are ours, and what someone does while they speak stands between
    * stars, as the game has it.
    */
   readonly quote: string;
-  /** What a reader has to know besides. */
-  readonly note: LoreText | null;
   /** The conversation on their page, by its number from 0, and the question that they answer with it. */
   readonly answer: { readonly talk: number; readonly ask: string } | null;
+}
+/** What someone says about a question. */
+export interface LoreVoiceDocument extends LoreSaidDocument {
+  /** Who they are, in a few words. */
+  readonly who: LoreText;
+  /** What a reader has to know besides. */
+  readonly note: LoreText | null;
 }
 /** A public post of the developers. */
 export interface LorePost {
@@ -1865,6 +1868,22 @@ export interface LoreOverviewDocument {
     }[];
   };
 }
+/** What the page of a place, a faction or a creature tells about it. */
+export interface LorePageDocument {
+  /** Such as `/places/ishgana`. */
+  readonly page: string;
+  readonly sections: readonly {
+    readonly title: string;
+    /** One of the three is there, and the others are null. */
+    readonly blocks: readonly {
+      readonly text: LoreText | null;
+      readonly said: LoreSaidDocument | null;
+      readonly post: LorePost | null;
+    }[];
+  }[];
+  /** The books to read on, each with what it is about. */
+  readonly books: readonly { readonly book: Link; readonly line: string }[];
+}
 export interface LoreDocument {
   readonly overview: LoreOverviewDocument;
   readonly description: string;
@@ -1872,6 +1891,7 @@ export interface LoreDocument {
   /** Books that belong together, with what they are about. */
   readonly books: readonly { readonly text: string; readonly books: readonly Link[] }[];
   readonly questions: readonly LoreQuestionDocument[];
+  readonly pages: readonly LorePageDocument[];
 }
 
 /** A heading of ours under which a list puts several things. */

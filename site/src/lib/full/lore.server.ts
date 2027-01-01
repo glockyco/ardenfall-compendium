@@ -2,15 +2,16 @@ import { unobtainable } from "./named.server.ts";
 import type {
   LoreAnswersDocument,
   LoreQuestionDocument,
+  LoreSaidDocument,
   LoreText,
   LoreVoiceDocument,
 } from "../../../../pipeline/src/publish/document.ts";
 import { plain } from "../../../../pipeline/src/guides/facts.ts";
 import type { CardItem } from "./cards.ts";
-import { faceOf, pictureOf } from "./cast.server.ts";
+import { faceOf, lookOf, pictureOf } from "./cast.server.ts";
 import { items, lore, questUrl } from "./documents.server.ts";
 import { type Named, type Piece, typeset } from "./links.ts";
-import type { LoreAnswersView, LoreLink, LoreView, LoreVoiceView } from "./lore.ts";
+import type { LoreAnswersView, LoreLink, LoreStoryView, LoreView, LoreVoiceView } from "./lore.ts";
 import { slug } from "./marks.ts";
 import { namedPhoto, photosOf } from "./photos.server.ts";
 import type { Photo } from "./photos.ts";
@@ -55,10 +56,10 @@ const quoteOf = (quote: string): LoreVoiceView["quote"] =>
       if (/^\*.+\*$/.test(part)) return { text: part.slice(1, -1), kind: "act" };
       return { text: part, kind: /^\[[^\].]+\]$/.test(part) ? "ours" : "said" };
     });
-const pageOf = ({ person, book }: LoreVoiceDocument): string =>
+const pageOf = ({ person, book }: LoreSaidDocument): string =>
   person ? `/people/${person.address}` : `/items/${book!.address}`;
 
-function voiceOf(voice: LoreVoiceDocument): LoreVoiceView {
+function voiceOf(voice: LoreSaidDocument & Partial<LoreVoiceDocument>): LoreVoiceView {
   const { person, book, who, quote, note, answer } = voice;
   const { name } = (person ?? book)!;
   const figure = person ? faceOf("person", person.address) : pictureOf(book!.address);
@@ -68,7 +69,7 @@ function voiceOf(voice: LoreVoiceDocument): LoreVoiceView {
     href: `${pageOf(voice)}${answer ? `#${askId(answer.talk, answer.ask)}` : ""}`,
     ...(figure ? { figure } : {}),
     isBook: book !== null,
-    who: piecesOf(who),
+    who: who ? piecesOf(who) : [],
     quote: typeset(quoteOf(quote)),
     notes: [...(note ? [piecesOf(note)] : []), ...(isLost ? [[{ text: LOST }]] : [])],
   };
@@ -132,6 +133,20 @@ export function linkOf(
 /** The questions about a place, a faction or a word. */
 export const loreOf = (page: string): LoreLink[] =>
   [...questions.values()].filter(({ pages }) => pages.includes(page)).map((one) => linkOf(one));
+
+const stories = new Map(lore.pages.map((one) => [one.page, one]));
+/** What a page tells about its own subject. Null for one without a text. */
+export function storyOf(page: string): LoreStoryView | null {
+  const story = stories.get(page);
+  if (!story) return null;
+  return {
+    sections: story.sections.map(({ title, blocks }) => ({
+      title,
+      blocks: blocks.map(({ text, said, post }) => ({ text: text && piecesOf(text), said: said && voiceOf(said), post })), // prettier-ignore
+    })),
+    books: story.books.map(({ book: { name, address }, line }) => ({ name, href: `/items/${address}`, look: lookOf(address!), line })), // prettier-ignore
+  };
+}
 
 /** The question that each answer of a person belongs to, by the part of the page that holds the answer. */
 export function loreSaid(address: string): ReadonlyMap<string, LoreLink> {
