@@ -1,7 +1,6 @@
 import type {
   CharacterFacts,
   Check,
-  Faction,
   Graph,
   Position,
   Quest,
@@ -11,6 +10,7 @@ import type { Figure } from "../reach/figures.ts";
 import { movesOf, peopleIn, stepsTo } from "../reach/moves.ts";
 import { fact } from "../reach/solver.ts";
 import type { Carried } from "../rules/contents.ts";
+import { hostility } from "../rules/hostility.ts";
 import type { LoadedSnapshot, RowIndex } from "../snapshot/load.ts";
 import type { Drawn } from "./chances.ts";
 import {
@@ -64,7 +64,8 @@ export class Cast {
   /** By the id of the person. */
   readonly people = new Map<string, Appearance>();
   readonly appearances: readonly Appearance[];
-  readonly #enemies: ReadonlySet<string>;
+  /** Whether someone attacks a new character on sight. */
+  readonly isHostile: (facts: Pick<CharacterFacts, "factions">) => boolean;
   /** By the id of a person, the conversations that nobody else has. */
   readonly #talks = new Map<string, Graph[]>();
   readonly #pages: Readonly<Record<CastLink["kind"], ReadonlyMap<string, CastPage>>>;
@@ -73,7 +74,7 @@ export class Cast {
     private readonly loaded: LoadedSnapshot,
     private readonly world: World,
   ) {
-    this.#enemies = enemiesOf(loaded.snapshot.factions);
+    this.isHostile = hostility(loaded.snapshot);
     for (const [id, holders] of world.chain.holders) {
       const people = new Set(holders.map(({ figure }) => figure?.origin.kind === "person" ? figure.origin.id : null)); // prettier-ignore
       const [person] = people;
@@ -110,9 +111,9 @@ export class Cast {
     return [...this.#pages.person.values(), ...this.#pages.creature.values()];
   }
 
-  /** Whether someone leaves a new character alone. Creatures count as wild. */
-  isPeaceful({ humanoid, factions }: Pick<CharacterFacts, "humanoid" | "factions">): boolean {
-    return humanoid && !factions.some(({ id }) => this.#enemies.has(id));
+  /** Whether it is someone who leaves a new character alone. No creature counts, however tame. */
+  isPeaceful(facts: Pick<CharacterFacts, "humanoid" | "factions">): boolean {
+    return facts.humanoid && !this.isHostile(facts);
   }
 
   /** Whether several people share a page, such as the villagers of a place. */
@@ -340,13 +341,4 @@ export function nameOfCharacter(rows: RowIndex, facts: CharacterFacts): string {
     .map(({ id }) => rows.faction.get(id))
     .find((row) => row?.shownToPlayer === true && shownText(row.name) !== null);
   return strangerOf(faction === undefined ? null : shownText(faction.name));
-}
-
-/** The factions whose people attack a player on sight. The game calls that of the player Player. */
-function enemiesOf(factions: readonly Faction[]): Set<string> {
-  const own = factions.find(({ name }) => name === "Player")?.id;
-  if (own === undefined) throw new Error("The export has no faction of the player.");
-  const isEnemy = ({ stances }: Faction) =>
-    stances.some(({ faction, enemy }) => enemy && faction.id === own);
-  return new Set(factions.filter(isEnemy).map(({ id }) => id));
 }

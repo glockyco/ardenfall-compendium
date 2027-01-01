@@ -32,6 +32,8 @@ import type {
   Version,
   Way,
 } from "./document.ts";
+import { isFloating } from "./at-place.ts";
+import { levelsOf } from "../rules/levels.ts";
 import { sharedConditions, sharedKey } from "./hints.ts";
 import { merchantsOf } from "./merchants.ts";
 import type { PublishedItems } from "./items.ts";
@@ -115,8 +117,8 @@ class PlacePublisher {
   private readonly items: readonly ItemDocument[];
   /** By the address of an interior, the doors that everyone has passed who is in it. */
   readonly #passed = new Map<string, readonly Door[]>();
-  /** The addresses of places where someone fights a player without a quest. */
-  readonly #dangerous = new Set<string>();
+  /** By the address of a place, who attacks a player there on sight without a quest. */
+  readonly #attackers = new Map<string, Appearance[]>();
 
   constructor({ context, documents }: Parameters<typeof publishPlaces>[0]) {
     this.context = context;
@@ -205,7 +207,8 @@ class PlacePublisher {
       name,
       addition,
       type,
-      isDungeon: type === "Interior" && this.#dangerous.has(address),
+      isDungeon: type === "Interior" && this.#attackers.has(address),
+      enemies: this.#enemies([address, ...(type === "Region" ? places : []).map((place) => place.address)]), // prettier-ignore
       opening: opening.sentence,
       whereabouts: opening.line,
       // The written texts come in with the guides.
@@ -369,12 +372,15 @@ class PlacePublisher {
 
   #residents(): void {
     const { loaded, cast } = this.context;
-    for (const { facts, conditions, position } of cast.appearances)
-      if (
-        !cast.isPeaceful(facts) &&
-        !conditions.some(({ kind }) => kind === "quest" || kind === "later")
-      )
-        this.#dangerous.add(this.#link(position).address);
+    for (const one of cast.appearances) {
+      const { address, name } = this.#link(one.position);
+      const isLater = one.conditions.some(({ kind }) => kind === "quest" || kind === "later");
+      // Nobody meets what lives on an island in the sky on the way through the place below it.
+      if (!cast.isHostile(one.facts) || isLater || isFloating(name)) continue;
+      const others = this.#attackers.get(address);
+      if (others === undefined) this.#attackers.set(address, [one]);
+      else others.push(one);
+    }
     for (const person of loaded.snapshot.people) {
       if (cast.people.has(person.id)) this.#show("people", person.id);
       else this.#there("people", "person", { ...person, presentAtStart: true });
@@ -652,6 +658,14 @@ class PlacePublisher {
   #spots(same: readonly { readonly position: Position }[]): Spot[] {
     const spots = same.map(({ position }) => this.context.world.spot(position));
     return [...new Map(spots.map((spot) => [JSON.stringify(spot), spot])).values()];
+  }
+
+  /** Null where nobody attacks a player on sight. */
+  #enemies(addresses: readonly string[]): PlaceDocument["enemies"] {
+    const all = addresses.flatMap((address) => this.#attackers.get(address) ?? []);
+    return all.length === 0
+      ? null
+      : levelsOf(all.map(({ level, most, chance }) => ({ level, count: most * chance })));
   }
 
   #link(position: Position): PlaceLink {

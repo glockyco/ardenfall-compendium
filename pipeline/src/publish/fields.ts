@@ -455,6 +455,7 @@ export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
   addition: ours,
   type: term,
   isDungeon: value,
+  enemies: fields({ all: range, most: range } as const),
   opening: ours,
   whereabouts: ours,
   about: list(guideText),
