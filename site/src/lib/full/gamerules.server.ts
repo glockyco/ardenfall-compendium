@@ -221,7 +221,7 @@ const weaponTable = () => ({
         name,
         cells: [
           { text: `${heavy}x`, note: `${chargeSpeed}% speed` },
-          { text: `${critical.chance}%`, note: `${critical.times}x damage` },
+          critical.chance > 0 ? { text: `${critical.chance}%`, note: `${critical.times}x damage` } : "Never", // prettier-ignore
           bleeds > 0 ? `${bleeds}%` : "Never",
           stuns > 0 ? `${stuns}%` : "Never",
           { text: `${stamina.attack}`, note: `heavy ${stamina.heavy}` },

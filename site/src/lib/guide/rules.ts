@@ -305,7 +305,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
       title: "Weapon kinds",
       short: "Weapons",
       advice: "While you hold the button for a heavy attack, most weapons slow you down.",
-      lead: `Daggers and katanas follow ${agility}, greatswords and greataxes follow ${strength}, and everything that you shoot or throw follows ${perception}. Melee weapons only cause bleeding or a stun with a heavy attack.`,
+      lead: `Daggers and katanas follow ${agility}, greatswords, greataxes and clubs follow ${strength}, and everything that you shoot or throw follows ${perception}. Melee weapons only cause bleeding or a stun with a heavy attack.`,
       notes: [
         {
           id: "heavy-attacks",

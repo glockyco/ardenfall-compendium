@@ -185,6 +185,23 @@
         "block": 5
       },
       "chargeSpeed": 70
+    },
+    {
+      "name": "Club",
+      "heavy": 1.6,
+      "critical": {
+        "chance": 0,
+        "times": 1.4
+      },
+      "stealth": 1.4,
+      "bleeds": 0,
+      "stuns": 0,
+      "stamina": {
+        "attack": 6,
+        "heavy": 18,
+        "block": 5
+      },
+      "chargeSpeed": 70
     }
   ],
   "running": {

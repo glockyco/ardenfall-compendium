@@ -20,15 +20,16 @@ const HITS = [10, 20, 40, 80];
 /** How much of a stealthy walk the page compares. */
 const STEALTH = [3, 10, 25];
 
+/** The item from which the clubs derive. */
+const CLUB = "1ff928684cab44544b7c51a1d7076fc3.11400000";
 /** The items from which every weapon of a kind derives. The game has no name for a kind that a player reads. */
 const KINDS = [
   ["Dagger", "dagger", "881c2d82a6a69c94cbfdfd9511a1c649.11400000"],
   ["Katana", "katana", "aa6d0f3ffd50ae2439bbf38619d3b548.11400000"],
   ["Greatsword", "greatsword", "0921d365b43aac34cb396121ae56c7a7.11400000"],
   ["Greataxe", "greataxe", "c1ce3ed3f09f1b543aef923d28e8cb21.11400000"],
+  ["Club", "club", CLUB],
 ] as const;
-/** The item from which the clubs derive. */
-const CLUB = "1ff928684cab44544b7c51a1d7076fc3.11400000";
 /** What the code of the game names itself: `ClockUI.campingSuppliesItem`, and the effects that it puts on a player. */
 const SUPPLIES = "b65a6fa6f53a1474e83f202c0a8cd6dd.11400000";
 const WELL_RESTED = "785d912034ad5a7418f958d6b2d559b8.11400000";
