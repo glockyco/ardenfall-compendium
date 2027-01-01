@@ -5,7 +5,7 @@
   import { galleryName, galleryPath, guessName, guessPath } from "#lib/site.ts";
   import Cards from "./Cards.svelte";
   import Chips from "./Chips.svelte";
-  import { choices, ON_MAP } from "./gallery.ts";
+  import { choiceIn, choices, type GalleryCard, queryOf } from "./gallery.ts";
   import type { GalleryPageData } from "./gallery.server.ts";
   import { tieMap } from "./maptie.svelte.ts";
   import Page from "./Page.svelte";
@@ -18,36 +18,45 @@
 
   const { data }: { data: GalleryPageData } = $props();
 
-  /** The id of the choice, or `map`. Nothing shows all of them. */
+  /** The id of the kind that the page shows. Nothing shows all of them. */
   let show = $state("");
+  let isMap = $state(false);
   /** Without scripts the page shows all pictures and no choice. */
   let isReady = $state(false);
 
   const all = $derived(data.regions.flatMap(({ pictures }) => pictures));
   const chosen = $derived(choices.find(({ id }) => id === show));
-  const isMap = $derived(show === ON_MAP);
-  const some = $derived(chosen ? all.filter(({ kind }) => kind === chosen.id) : []);
+  const isShown = ({ kind }: { kind: string }) => !chosen || kind === chosen.id;
+  const some = $derived(all.filter(isShown));
   const chips = $derived([
-    { href: "?", title: "All", count: all.length, isCurrent: !chosen && !isMap },
+    { href: queryOf("", isMap) || "?", title: "All", count: all.length, isCurrent: !chosen },
     ...choices.map(({ id, title }) => ({
-      href: `?show=${id}`,
+      href: queryOf(id, isMap),
       title,
       count: all.filter(({ kind }) => kind === id).length,
       isCurrent: id === show,
     })),
-    { href: `?show=${ON_MAP}`, title: "Show on a map", isCurrent: isMap },
   ]);
 
-  const pick = (href: string) => {
-    show = new URLSearchParams(href).get("show") ?? "";
-    history.replaceState(history.state, "", location.pathname + (show ? `?show=${show}` : ""));
-  };
+  function pick(query: string) {
+    ({ show, isMap } = choiceIn(query));
+    history.replaceState(history.state, "", location.pathname + queryOf(show, isMap));
+  }
   onMount(() => {
-    const asked = new URLSearchParams(location.search).get("show") ?? "";
-    if (asked === ON_MAP || choices.some(({ id }) => id === asked)) show = asked;
+    ({ show, isMap } = choiceIn(location.search));
     isReady = true;
   });
-  tieMap({ rows: () => (isMap ? all : []) });
+  const tie = tieMap<GalleryCard>({ rows: () => marks });
+  /** Whatever a picture shows, its mark says only that it was taken there. The view of each would hide the others. */
+  const marks: GalleryCard[] = $derived(
+    isMap
+      ? some.map((one) => ({
+          ...one,
+          kind: "pictures",
+          round: one.id === tie.chosen ? one.round : [],
+        }))
+      : [],
+  );
 </script>
 
 <Head
@@ -63,7 +72,20 @@
   </Title>
 </Scene>
 {#snippet above()}
-  <div class:for-scripts={!isReady}><Chips label="Show" {chips} onPick={pick} /></div>
+  <div class="choose" class:for-scripts={!isReady}>
+    <Chips label="Show" {chips} onPick={pick} />
+    <div class="views" role="group" aria-label="Show the pictures as">
+      {#each [["List", false], ["Map", true]] as const as [name, isOn] (name)}
+        <button
+          type="button"
+          aria-pressed={isMap === isOn}
+          onclick={() => pick(queryOf(show, isOn))}
+        >
+          {name}
+        </button>
+      {/each}
+    </div>
+  </div>
 {/snippet}
 {#snippet game_()}
   <Part title={guessName} href={guessPath}>
@@ -74,23 +96,26 @@
 {#if isMap}
   {#snippet map()}
     <PlaceMap
-      rows={all}
+      rows={marks}
       centre={undefined}
       name={galleryName}
       names={data.names}
       whole="Show all pictures"
       worldMap={null}
-      legend="Each mark stands where the camera stood. For a cave, it is the entrance."
+      legend="Each mark stands where the camera stood, or at the entrance of a cave."
     />
   {/snippet}
   <Page {above} {map} isMapKept label="Where the pictures were taken">
     {#each data.regions as { id, title, href, pictures } (id)}
-      <Part {id} {title} {href}><Cards items={pictures} isBeside /></Part>
+      {@const own = pictures
+        .filter(isShown)
+        .map((one) => ({ ...one, href: one.href + queryOf(show) }))}
+      {#if own.length > 0}<Part {id} {title} {href}><Cards items={own} isBeside /></Part>{/if}
     {/each}
   </Page>
 {:else if chosen}
   <Page {above} below={game_}>
-    <Part title={chosen.title}><PictureLines pictures={some} query="?show={chosen.id}" /></Part>
+    <Part title={chosen.title}><PictureLines pictures={some} query={queryOf(chosen.id)} /></Part>
   </Page>
 {:else}
   <Page
@@ -109,3 +134,54 @@
     {/each}
   </Page>
 {/if}
+
+<style>
+  .choose {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .views {
+    display: flex;
+    flex: none;
+    gap: 2px;
+    margin-top: var(--space-3);
+    overflow: hidden;
+    clip-path: var(--chipped);
+  }
+  .views button {
+    min-width: 5.5rem;
+    min-height: 2.75rem;
+    padding: 0 var(--space-3);
+    border: 0;
+    background: var(--panel);
+    color: var(--ink-soft);
+    font: var(--font-name);
+    cursor: pointer;
+  }
+  .views button:hover {
+    color: var(--beam);
+  }
+  .views button:focus-visible {
+    outline-offset: -4px;
+  }
+  .views [aria-pressed="true"] {
+    background: var(--panel-raised);
+    box-shadow: inset 0 -4px var(--beam);
+    color: var(--ink);
+  }
+  /* A phone has the switch first, as wide as the page, because the kinds below it lie in a line that a finger moves. */
+  @media (max-width: 40rem) {
+    .choose {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .views {
+      order: -1;
+    }
+    .views button {
+      flex: 1;
+    }
+  }
+</style>

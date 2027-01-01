@@ -8,8 +8,20 @@ export const choices = [
   { id: "creatures", title: "Creatures" },
   { id: "people", title: "People" },
 ] as const;
-/** The word in the address for all pictures on a map. */
-export const ON_MAP = "map";
+/** What the address says after a reader chose a kind or the map, such as `?show=people&view=map`. */
+export const queryOf = (show: string, isMap = false) => {
+  const query = new URLSearchParams({ ...(show && { show }), ...(isMap && { view: "map" }) });
+  return query.size > 0 ? `?${query}` : "";
+};
+/** The same the other way around. Nothing for `show` are all kinds. */
+export function choiceIn(text: string): { show: string; isMap: boolean } {
+  const query = new URLSearchParams(text);
+  const asked = query.get("show");
+  return {
+    show: choices.find(({ id }) => id === asked)?.id ?? "",
+    isMap: query.get("view") === "map",
+  };
+}
 
 /** A picture on the page of all, which is also a mark on the map there. */
 export interface GalleryCard extends CardItem {
