@@ -20,16 +20,49 @@ async function guess(page: Page) {
   await press(page, /^Guess$/);
 }
 
-mapTest("a round goes on to its score with the keyboard alone", async ({ page }) => {
+const round = "a1a.c3c.b2b.d4d.f6f";
+
+mapTest(
+  "a round from a friend goes on to both scores with the keyboard alone",
+  async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto(`${fullUrl}${guessPath}?round=${round}&points=310`);
+    await expectLive(page);
+    await press(page, "Play");
+    for (let at = 1; at <= 5; at++) {
+      await guess(page);
+      await press(page, at < 5 ? "Next picture" : "See your score");
+    }
+    const title = page.getByRole("heading", { level: 1 });
+    await expect(title).toHaveText(/^[1-9]\d* of 500 points$/);
+    // The tab remembers the points of the friend with the round.
+    await page.reload();
+    await expect(page.getByText("Your friend got 310 points")).toBeVisible();
+    // The way back to the friend holds the same round with the own points.
+    const own = (await title.innerText()).split(" ")[0]!;
+    await press(page, "Copy a link");
+    await expect(page.getByText("Copied.")).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      `${fullUrl}${guessPath}?round=${round}&points=${own}`,
+    );
+    await press(page, "Play again");
+    await expect(page.getByText("Picture 1 of 5")).toBeVisible();
+  },
+);
+
+mapTest("a player who cancels a round can still go on with it", async ({ page }) => {
   await page.goto(fullUrl + guessPath);
   await expectLive(page);
   await press(page, "Play");
-  for (let at = 1; at <= 5; at++) {
-    await guess(page);
-    await press(page, at < 5 ? "Next picture" : "See your score");
-  }
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^[1-9]\d* of 500 points$/);
-  await press(page, "Play again");
+  await guess(page);
+  await press(page, "Next picture");
+  await press(page, "Cancel round");
+  await expect(page.getByRole("button", { name: "Play", exact: true })).toBeFocused();
+  await page.reload();
+  await press(page, "Go on with your last round");
+  await expect(page.getByText("Picture 2 of 5")).toBeVisible();
+  await press(page, "Cancel round");
+  await press(page, "Play");
   await expect(page.getByText("Picture 1 of 5")).toBeVisible();
 });
 
