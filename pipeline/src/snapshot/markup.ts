@@ -16,6 +16,21 @@ export function plainText(text: string): string {
 const CHOICE =
   /<(\w+) *(!?=)=? *([^<>?"]*?) *\? *(?:"([^"<>]*)" *: *"([^"<>]*)"|"([^"<>]*?) *: *"([^"<>]*)") *>/g;
 
+/** The version that someone says, where the game picks one by their own age or gender. The rest stays as it is. */
+export function spokenBy(
+  text: string,
+  { age, gender }: { readonly age: string | null; readonly gender: string | null },
+): string {
+  const own: Record<string, string | null> = { npc_age: age, npc_gender: gender };
+  return text.replace(CHOICE, (whole: string, ...found: (string | undefined)[]) => {
+    const [name, sign, value, one, other, loose, last] = found;
+    const fact = own[name!];
+    if (!fact) return whole;
+    const isIt = (fact.toLowerCase() === value!.toLowerCase()) === (sign === "=");
+    return (isIt ? (one ?? loose) : (other ?? last)) ?? "";
+  });
+}
+
 /** So many words are a form of address or a name, and more are a sentence. */
 const FEW = 3;
 

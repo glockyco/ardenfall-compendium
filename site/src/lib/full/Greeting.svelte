@@ -2,7 +2,14 @@
   import type { Greeting } from "./glossary.server.ts";
 
   /** A whole line of words that the site explains, each with what it means, and who says it. */
-  const { greeting }: { greeting: Greeting } = $props();
+  const {
+    greeting,
+    isOnPicture = false,
+  }: {
+    greeting: Greeting;
+    /** Whether it stands before a view that shows who says it. */
+    isOnPicture?: boolean;
+  } = $props();
   /** The comma or the full stop that belongs to a word of the greeting. */
   const after = (at: number) => {
     const next = greeting.words[at + 1];
@@ -11,7 +18,7 @@
 </script>
 
 <div class="greeting">
-  {#if greeting.figure}
+  {#if greeting.figure && !isOnPicture}
     <div class="figure sun">
       <img
         src={greeting.figure.src}
@@ -83,8 +90,9 @@
     gap: var(--space-2) var(--space-4);
     margin: 0;
   }
+  /* As the game colors the words that it explains. */
   blockquote > a {
-    color: var(--ink);
+    color: var(--tone-plant);
     font: var(--font-poster);
     text-decoration: none;
   }
@@ -94,8 +102,8 @@
   blockquote > a small {
     display: block;
     margin-top: var(--space-1);
-    color: var(--tone-plant);
-    font: var(--font-lead);
+    color: var(--ink);
+    font: var(--font-text);
   }
   .by {
     margin-top: var(--space-3);
