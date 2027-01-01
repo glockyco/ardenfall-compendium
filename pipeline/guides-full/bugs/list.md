@@ -1,5 +1,6 @@
 # The order of the known bugs
 
+- giant-creature-scene
 - stolen-items
 - korsa-niru-trapdoor
 - clubs-miss
