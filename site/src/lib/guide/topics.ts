@@ -14,6 +14,7 @@ export interface TopicText<Id extends string = string> {
   notes: readonly {
     id: string;
     title: string;
+    /** Empty for one that only tells of a known bug. It goes away with the bug. */
     text: string;
   }[];
 }

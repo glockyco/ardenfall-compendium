@@ -46,6 +46,8 @@ export interface GuideItem {
   readonly isFolded: boolean;
   /** Whether it is something to say or do that ends the quest for good, or an achievement that can become impossible. */
   readonly losesQuest: boolean;
+  /** Whether it tells of a bug of the game. */
+  readonly isBug: boolean;
   /** What the title rests on when it says something by itself. */
   readonly facts: readonly Fact[];
   readonly passages: readonly Passage[];
@@ -101,7 +103,7 @@ export const BY_HAND = /^[DCTGI]: /;
 const COMMENT = /<!-- (.+?) -->/g;
 /** Comments that say something about a point and not what it rests on. */
 const SETTING =
-  /<!-- (?:(for|picture|at|id|path|key|in|gets): (.+?)|(optional|folded|secret|lost)) -->/g;
+  /<!-- (?:(for|picture|at|id|path|key|in|gets): (.+?)|(optional|folded|secret|lost|bug)) -->/g;
 const NAMED = /^<!-- name: (.+) = (none|[a-z]+\/[a-z0-9-]+) -->$/;
 const BANNER = /^<!-- banner: ([a-z]+(?:\/[a-z0-9-]+)+) -->$/;
 
@@ -259,6 +261,7 @@ function itemOf(file: string, line: number, isNumbered: boolean, words: string):
     }),
     isFolded: settings.has("folded"),
     losesQuest: settings.has("lost"),
+    isBug: settings.has("bug"),
     facts: [...own.matchAll(COMMENT)].map(([, comment]) => factOf(file, line, comment!)),
     passages: passagesOf(file, line, rest.slice(own.length)),
     items: [],

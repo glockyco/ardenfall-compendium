@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import type { ShownTopic } from "../topics.server.ts";
+  import BugNote from "../BugNote.svelte";
   import Part from "../Part.svelte";
   import Pieces from "../Pieces.svelte";
 
@@ -22,10 +23,15 @@
     <div class="drawing">{@render drawing(id)}</div>
     {#if notes.length > 0}
       <ul class="notes" style:--notes={Math.min(notes.length, 3)}>
-        {#each notes as { id: noteId, title: name, pieces } (noteId)}
+        {#each notes as { id: noteId, title: name, pieces, bugs } (noteId)}
           <li>
             <Part id={noteId} title={name} level="h3">
-              <p><Pieces {pieces} /></p>
+              {#if pieces.length > 0}<p><Pieces {pieces} /></p>{/if}
+              {#each bugs as { href, text, lastSeen } (href)}<BugNote
+                  {href}
+                  pieces={[{ text }]}
+                  {lastSeen}
+                />{/each}
             </Part>
           </li>
         {/each}

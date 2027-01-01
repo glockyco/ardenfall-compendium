@@ -18,6 +18,7 @@
   import { fullStep, reached, stepsOf } from "./character/steps.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import Banner from "./Banner.svelte";
+  import BugNote from "./BugNote.svelte";
   import Casters from "./Casters.svelte";
   import Compare from "./Compare.svelte";
   import { aboutOf, type Fact, NEEDS, scalesOf, skillTable } from "./facts.ts";
@@ -330,7 +331,9 @@
 >
   <div class="does">
     {#if item.unobtainable}<Unobtainable text={item.unobtainable} />{/if}
-    {#if item.warning}<Unobtainable text={item.warning} />{/if}
+    {#each item.bugs as { href, text, lastSeen } (href)}
+      <BugNote {href} pieces={[{ text }]} {lastSeen} />
+    {/each}
     {#each about.lines as { when, text }, index (index)}
       <p>
         {#if when}<b>{when}:</b>{/if}

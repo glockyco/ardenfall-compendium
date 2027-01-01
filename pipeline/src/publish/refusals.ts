@@ -17,6 +17,7 @@ import type {
 } from "./document.ts";
 import {
   ACHIEVEMENT_FIELDS,
+  BUG_FIELDS,
   CHARACTER_FIELDS,
   CREATION_FIELDS,
   CREATURE_FIELDS,
@@ -104,6 +105,7 @@ export function refusals(
   }
   if (published.start !== null) reader.read(published.start, WRITTEN_FIELDS, "start");
   if (published.islands !== null) reader.read(published.islands, WRITTEN_FIELDS, "islands");
+  for (const bug of published.bugs) reader.read(bug, BUG_FIELDS, `bugs ${bug.id}`);
 
   for (const { kind, documents } of kinds) {
     for (const [address, same] of Map.groupBy(documents, (document) => document.address)) {

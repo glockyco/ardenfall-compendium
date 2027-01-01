@@ -7,6 +7,7 @@ import type {
   QuestDocument,
   QuestGuide,
 } from "../../../../pipeline/src/publish/document.ts";
+import { type BugNote, bugNotesOn, partsWithBugs } from "./bugs.server.ts";
 import { stillOf } from "#lib/map/still.ts";
 import { peopleNamed } from "./named.server.ts";
 import { placePath } from "./placelinks.ts";
@@ -50,6 +51,8 @@ export interface WayPart {
   /** Such as `3a` for one of the ways within a step, when the map shows where they are. */
   label: string | null;
   path: [x: number, y: number][];
+  /** What goes wrong there in the game. */
+  bugs: BugNote[];
   /** What only some readers need. */
   folds: WayPart[];
   spots: Row["spots"];
@@ -171,8 +174,10 @@ function partsOf(
     const spots = part.spots.length > 0 ? spotsAt(part.spots, interiorOf(quest, part.spots)) : isBranch && !part.at ? [] : spot === null ? [] : spotsOf(spot); // prettier-ignore
     const parts = part.parts.map((one) => partOf(one, part.below !== "steps", null));
     const areLettered = step !== null && part.below !== "steps" && parts.some(isSomewhere);
+    const id = idOf(part);
     return {
-      id: idOf(part),
+      id,
+      bugs: id === null ? [] : bugNotesOn(`quests/${address}#${id}`),
       label: null,
       path: part.path.map(({ x, y }): [number, number] => [x, y]),
       folds: part.folds.map((one) => partOf(one, true, null)),
@@ -236,6 +241,9 @@ export function guideOf(
   if (guide === null) return undefined;
   const idOf = idsOf(guide);
   const steps = partsOf(quest, guide.steps, top, idOf);
+  const ids = allOf(steps).map(({ id }) => id);
+  for (const part of partsWithBugs(`quests/${quest.address}`))
+    if (!ids.includes(part)) throw new Error(`a known bug has a note for ${quest.address}#${part}, which doesn't exist`); // prettier-ignore
   const { dots, ways } = marksOf(steps, guide.endings.map(({ id }) => id), undefined); // prettier-ignore
   return {
     intro: guide.intro.map(piecesOf),
@@ -265,6 +273,7 @@ export function guideOf(
       id: idOf(part),
       name: part.title?.text ?? "",
       texts: part.texts.map((text) => ({ mark: text.mark, pieces: piecesOf(text) })),
+      isBug: part.isBug,
     })),
   };
 }

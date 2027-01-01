@@ -6,6 +6,7 @@ import { expect, test } from "bun:test";
 import { spotName } from "../../pipeline/src/publish/at-place.ts";
 import { spanOf } from "../../pipeline/src/publish/numbers.ts";
 import type {
+  BugDocument,
   CharacterDocument,
   ClosedPlaceDocument,
   CreationDocument,
@@ -662,4 +663,33 @@ test("a creature's page names its weaknesses, and how close a player gets before
   const sleeping = creatures.flatMap(({ address, rest }) => (rest.does === "sleeps" && rest.wakes !== null ? [{ address, wakes: rest.wakes }] : [])); // prettier-ignore
   for (const { address, wakes } of some("sleeping creature", sleeping))
     expect(part(`/creatures/${address}`, "fight")).toMatch(new RegExp(`sleeps\\b[^.]*\\b${wakes} m\\b`)); // prettier-ignore
+});
+
+// Otherwise a page warns of something that the game has repaired, or claims a bug for a version in which nobody saw it.
+test("a known bug stands on the pages that it is about until it is fixed, with the version in which it was last seen", async () => {
+  const bugs = await single<BugDocument[]>("bugs");
+  const { version } = await single<{ version: string }>("release");
+  const entry = (path: string, id: string) =>
+    saidIn(
+      built
+        .get(path)!
+        .split(` id="${id}"`)[1]!
+        .replace(/^[^>]*>|<\/li>.*/gs, ""),
+    );
+  const isOpen = ({ fixed }: BugDocument) => fixed === null;
+  for (const bug of bugs) {
+    const own = entry("/known-bugs", bug.id);
+    expect(own).toContain(bug.title);
+    expect(own.includes(`Last seen in version ${bug.seen}`)).toBe(
+      isOpen(bug) && bug.seen !== version,
+    );
+    expect(own.includes(`Fixed in version ${bug.fixed}`)).toBe(!isOpen(bug));
+    for (const { page: address, text } of bug.notes) {
+      const [path = "", id] = `/${address}`.split("#");
+      const said = id === undefined ? page(path) : entry(path, id);
+      expect(said.includes(text)).toBe(isOpen(bug));
+      expect(said.includes(`Last seen in version ${bug.seen}`)).toBe(isOpen(bug) && bug.seen !== version); // prettier-ignore
+    }
+  }
+  expect(new Set(bugs.map((bug) => [isOpen(bug), bug.seen === version].join())).size).toBe(3);
 });

@@ -3,6 +3,7 @@ import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import type {
   AchievementsDocument,
+  BugDocument,
   EnchantmentDocument,
   GuidePart,
   PlaceText,
@@ -17,6 +18,7 @@ import type {
   WordDocument,
 } from "../publish/document.ts";
 import { checkAchievements, linksOf } from "./achievements.ts";
+import { checkBugs } from "./bugs.ts";
 import type { Published } from "../publish/site.ts";
 import { checkFactions, saidOf, withSaid } from "./factions.ts";
 import { checkPlaces, withAbout } from "./places.ts";
@@ -47,6 +49,8 @@ export interface CheckedGuides {
   readonly start: WrittenDocument | null;
   /** The ways up to the floating islands. The same. */
   readonly islands: WrittenDocument | null;
+  /** The known bugs of the game, in the order of their list. */
+  readonly bugs: readonly BugDocument[];
   /** What the export says differently, each with its file and line. */
   readonly problems: readonly string[];
   /** What only a person can look up again after an update. */
@@ -71,6 +75,7 @@ export async function checkGuides(folder: string, site: Published): Promise<Chec
     lorePages: await others("lore-pages"),
     start: await others("start"),
     islands: await others("islands"),
+    bugs: await others("bugs"),
   });
 }
 
@@ -101,12 +106,14 @@ interface OtherTexts {
   readonly start?: Texts;
   /** Without it, the site has no page about the floating islands. */
   readonly islands?: Texts;
+  /** Without them, the site knows of no bugs. */
+  readonly bugs?: Texts;
 }
 
 export function checkTexts(
   texts: Texts,
   site: Published,
-  { achievements: awards = {}, factions: groups = {}, places: sights = {}, words = {}, enchantments = {}, lore: asked = {}, lorePages: subjects = {}, start: begun = {}, islands: aloft = {} }: OtherTexts = {}, // prettier-ignore
+  { achievements: awards = {}, factions: groups = {}, places: sights = {}, words = {}, enchantments = {}, lore: asked = {}, lorePages: subjects = {}, start: begun = {}, islands: aloft = {}, bugs: known = {} }: OtherTexts = {}, // prettier-ignore
 ): CheckedGuides {
   const guides = new Map<string, QuestGuide>();
   const problems: string[] = [];
@@ -163,14 +170,14 @@ export function checkTexts(
       problems.push(`no step of a quest says \`gets: ${address}\`, so the page of ${name} can't show where to get it`); // prettier-ignore
   problems.push(...site.items.context.world.moments.wording.problems());
   const { snapshot, rows } = site.items.context.loaded;
-  const known = {
+  const spelled = {
     people: site.cast.people,
     traits: snapshot.balance.characterCreation.traitChoices.flatMap(({ id }) => rows.trait.get(id)?.name ?? []), // prettier-ignore
   };
-  for (const [file, text] of [texts, awards, groups, sights, begun, aloft].flatMap((all) =>
+  for (const [file, text] of [texts, awards, groups, sights, begun, aloft, known].flatMap((all) =>
     Object.entries(all),
   ))
-    problems.push(...slipsIn(file, text, known));
+    problems.push(...slipsIn(file, text, spelled));
   const told = checkAchievements(awards, site, sources, guides);
   problems.push(...told.problems);
   byHand.push(...told.byHand);
@@ -194,7 +201,8 @@ export function checkTexts(
   byHand.push(...lore.byHand);
   const first = checkStart(begun, site, sources);
   const islands = checkIslands(aloft, site, sources);
-  for (const one of [first, islands]) {
+  const bugs = checkBugs(known, site, sources);
+  for (const one of [first, islands, bugs]) {
     for (const name of one.spoken) spoken.add(name);
     problems.push(...one.problems);
     byHand.push(...one.byHand);
@@ -209,6 +217,7 @@ export function checkTexts(
     lore: lore.lore,
     start: first.document,
     islands: islands.document,
+    bugs: bugs.bugs,
     problems,
     byHand,
     spoken,
@@ -281,7 +290,8 @@ export function withGuides(
     lore,
     start,
     islands,
-  }: Pick<CheckedGuides, "guides" | "achievements" | "factions" | "places" | "words" | "enchantments" | "lore" | "start" | "islands">, // prettier-ignore
+    bugs,
+  }: Pick<CheckedGuides, "guides" | "achievements" | "factions" | "places" | "words" | "enchantments" | "lore" | "start" | "islands" | "bugs">, // prettier-ignore
 ): Published {
   const documents = site.quests.documents.map((quest) => {
     const guide = guides.get(quest.address) ?? null;
@@ -295,6 +305,7 @@ export function withGuides(
     lore,
     start,
     islands,
+    bugs,
     factions: { ...site.factions, factions: withSaid(site.factions.factions, factions) },
     places: { ...site.places, documents: withAbout(site.places.documents, places) },
     quests: { ...site.quests, documents },

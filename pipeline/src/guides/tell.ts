@@ -94,6 +94,7 @@ export function tellGuide(
       title: titled,
       isOptional: item.isOptional,
       losesQuest: item.losesQuest,
+      isBug: item.isBug,
       gets: item.gets.map((address) => (names.has(`items/${address}`) ? address : stop(line, `there is no item "${address}"`))), // prettier-ignore
       endings: endings.map(idOf),
       texts,

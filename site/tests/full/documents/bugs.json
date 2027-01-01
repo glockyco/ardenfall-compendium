@@ -1,0 +1,140 @@
+[
+  {
+    "id": "brambles-miss",
+    "title": "Bramble clubs miss",
+    "text": [
+      {
+        "mark": null,
+        "text": "Quick attacks with a bramble club almost never hit.",
+        "links": []
+      }
+    ],
+    "secret": null,
+    "help": [
+      {
+        "mark": null,
+        "text": "Swing slowly.",
+        "links": []
+      }
+    ],
+    "how": [
+      {
+        "mark": null,
+        "text": "Hit a scarecrow ten times.",
+        "links": []
+      }
+    ],
+    "cause": [
+      {
+        "mark": null,
+        "text": "The club ends in the hand.",
+        "links": []
+      }
+    ],
+    "notes": [
+      {
+        "page": "items/bramble-club",
+        "text": "Quick attacks with this club almost never hit."
+      },
+      {
+        "page": "game-mechanics#clubs-miss",
+        "text": "Quick attacks with a club almost never hit."
+      }
+    ],
+    "picture": "items/bramble-club",
+    "search": "bramble mace",
+    "seen": "0.1.2",
+    "fixed": null
+  },
+  {
+    "id": "merla-forgets",
+    "title": "Merla forgets her promise",
+    "text": [
+      {
+        "mark": null,
+        "text": "Merla promises a teapot and never gives it.",
+        "links": []
+      }
+    ],
+    "secret": {
+      "title": "Show when",
+      "texts": [
+        {
+          "mark": null,
+          "text": "She promises it after the boat has sunk.",
+          "links": []
+        }
+      ]
+    },
+    "help": [],
+    "how": [
+      {
+        "mark": null,
+        "text": "Ask her for the teapot.",
+        "links": []
+      }
+    ],
+    "cause": [
+      {
+        "mark": null,
+        "text": "Her bag has no teapot.",
+        "links": []
+      }
+    ],
+    "notes": [
+      {
+        "page": "items/camp-kettle",
+        "text": "Merla never gives you this kettle."
+      },
+      {
+        "page": "places/invented-fens",
+        "text": "Merla never gives you the kettle that lies here."
+      },
+      {
+        "page": "quests/between-a-rock-and-a-hard-place#dive-yourself",
+        "text": "Merla forgets you while you dive."
+      }
+    ],
+    "picture": "people/merla-thistlewick",
+    "search": "teapot",
+    "seen": "0.1.1",
+    "fixed": null
+  },
+  {
+    "id": "soap-burns",
+    "title": "Soap burns your hands",
+    "text": [
+      {
+        "mark": null,
+        "text": "Soap takes health when you wash.",
+        "links": []
+      }
+    ],
+    "secret": null,
+    "help": [],
+    "how": [
+      {
+        "mark": null,
+        "text": "Wash your hands.",
+        "links": []
+      }
+    ],
+    "cause": [
+      {
+        "mark": null,
+        "text": "The soap counts as lava.",
+        "links": []
+      }
+    ],
+    "notes": [
+      {
+        "page": "items/soap",
+        "text": "This soap burns your hands."
+      }
+    ],
+    "picture": "items/soap",
+    "search": "soap",
+    "seen": "0.1.1",
+    "fixed": "0.1.2"
+  }
+]

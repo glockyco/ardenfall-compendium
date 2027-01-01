@@ -9,6 +9,7 @@ import type {
   CastLink,
   Chance,
   ChangedStanding,
+  BugDocument,
   CharacterDocument,
   Condition,
   CreationDocument,
@@ -920,6 +921,7 @@ const guidePart: { readonly fields: FieldsOf<GuidePart> } = {
       return list(guidePart);
     },
     losesQuest: value,
+    isBug: value,
     gets: list(code),
   },
 };
@@ -948,6 +950,20 @@ export const ACHIEVEMENT_FIELDS: FieldsOf<AchievementDocument> = {
   isMissable: value,
 };
 export const WRITTEN_FIELDS: FieldsOf<WrittenDocument> = { name: written, guide };
+export const BUG_FIELDS: FieldsOf<BugDocument> = {
+  id: code,
+  title: written,
+  text: list(guideText),
+  secret: fields({ title: written, texts: list(guideText) } as const),
+  help: list(guideText),
+  how: list(guideText),
+  cause: list(guideText),
+  notes: list(fields({ page: code, text: written } as const)),
+  picture: code,
+  search: written,
+  seen: code,
+  fixed: code,
+};
 /** The groups in which the achievements stand. */
 export const GROUPS_FIELDS = {
   groups: list(fields({ id: code, heading: written, texts: list(guideText) } as const)),

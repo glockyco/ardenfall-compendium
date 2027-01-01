@@ -58,7 +58,7 @@ const without: readonly [path: RegExp, reason: string][] = [
     /^\/(?:about|first-hour|guess-the-place|map|places\/floating-islands)$/,
     "It is a page to read or to use, and its name says which",
   ],
-  [/^\/(?:items(?:\/kinds\/[^/]+|\/enchantments)?|spells|creatures|people|places|quests|achievements|lore)$/, "It is a list, and its name says of what"], // prettier-ignore
+  [/^\/(?:items(?:\/kinds\/[^/]+|\/enchantments)?|spells|creatures|people|places|quests|achievements|lore|known-bugs)$/, "It is a list, and its name says of what"], // prettier-ignore
   [/^\/gallery(?:\/[^/]+)?$/, "Its picture already stands there, or it is the page of all of them"],
   [/^\/photos\//, "It is a film to play or a picture to keep"],
   [/^\/(?:character|factions|words|game-mechanics)$/, "Only its parts are things"],

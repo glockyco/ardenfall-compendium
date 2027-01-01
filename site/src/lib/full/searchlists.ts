@@ -96,7 +96,7 @@ export const lists: readonly Listed[] = [
   { name: "Language", href: "/words", kind: "List of words", words: "word language languages dictionary glossary translation translate meaning lore karu" }, // prettier-ignore
   { name: "Map", href: "/map", kind: "Map", words: "world maps" },
   { name: "Achievements", href: "/achievements", kind: "List of achievements", words: "achievement trophy trophies" }, // prettier-ignore
-  { name: "About", href: aboutPath, kind: "About this site", words: "contact mistake error bug report kofi donate support discord" }, // prettier-ignore
+  { name: "About", href: aboutPath, kind: "About this site", words: "contact mistake error report kofi donate support discord" }, // prettier-ignore
   { name: "Where to buy the game", href: `${aboutPath}#buy`, kind: "About this site", words: "gog steam buy store drm price download" }, // prettier-ignore
   { name: "Languages of the game", href: `${aboutPath}#languages`, kind: "About this site", words: "translation translations translated localization localisation language languages german french spanish portuguese russian chinese polish" }, // prettier-ignore
   { name: galleryName, href: galleryPath, kind: "Gallery", words: "gallery picture image photo screenshot screenshots wallpaper wallpapers background art" }, // prettier-ignore

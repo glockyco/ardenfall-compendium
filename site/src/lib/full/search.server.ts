@@ -1,3 +1,4 @@
+import { bugs } from "./bugs.server.ts";
 import type {
   CreatureDocument,
   ItemDocument,
@@ -29,7 +30,7 @@ import { enchantmentsPath } from "./enchantments.ts";
 import { enchantments, purposeOf } from "./enchantments.server.ts";
 import { factionUrl } from "./factionlinks.server.ts";
 import { character } from "#lib/build.ts";
-import { rulesRoute } from "#lib/site.ts";
+import { bugsPath, bugsTitle, rulesRoute } from "#lib/site.ts";
 import { title as rulesTitle } from "#lib/guide/topics.ts";
 import { type Piece, textOf } from "./links.ts";
 import { islandNames, islandsText } from "./islandnames.server.ts";
@@ -56,6 +57,7 @@ import {
 import { questLook } from "./questlinks.server.ts";
 import { guideOf, type WayPart, type WayText } from "./questguides.server.ts";
 import { rulesPage } from "./gamerules.server.ts";
+import { saidIn as toldByNote } from "./topics.server.ts";
 import {
   asking,
   common,
@@ -399,10 +401,11 @@ export function searchIndex(): SearchIndex {
       at(kinds, rulesTitle),
       at(icons, icon),
       "",
-      (id === "effects" ? effects : notes.map((note) => ({ ...note, look: undefined }))).map((note): Other => [note.title, note.id, title, pageWords[`${rulesRoute}#${note.id}`] ?? "", toldIn(textOf(note.pieces)), undefined, note.look ? at(icons, note.look) : undefined]), // prettier-ignore
+      (id === "effects" ? effects : notes.map((note) => ({ ...note, look: undefined }))).map((note): Other => [note.title, note.id, title, pageWords[`${rulesRoute}#${note.id}`] ?? "", toldIn(textOf("bugs" in note ? toldByNote(note) : note.pieces)), undefined, note.look ? at(icons, note.look) : undefined]), // prettier-ignore
       "",
       toldIn(inAll([advice, lead])),
     ]);
+  entries.push([bugsPath, bugsTitle, at(kinds, "List of bugs"), -1, "", bugs.map(({ id, title, search }): Other => [title, id, "", search]), "bug bugs glitch glitches broken stuck error"]); // prettier-ignore
   entries.push([questList.href, questList.name, at(kinds, questList.kind), -1, "", [], questList.words]); // prettier-ignore
   for (const person of people.values()) {
     const { name, address, services, teaches, takesBounty } = person;
