@@ -8,7 +8,6 @@
   import { choices, ON_MAP } from "./gallery.ts";
   import type { GalleryPageData } from "./gallery.server.ts";
   import { tieMap } from "./maptie.svelte.ts";
-  import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
   import { viewOf } from "./photos.ts";
@@ -59,14 +58,11 @@
 
 <!-- After a choice its pictures or the map begin at once. -->
 <Scene picture={chosen || isMap ? undefined : data.scene} isLow>
-  <Title name={galleryName} />
+  <Title name={galleryName}>
+    {#snippet kind()}{all.length} screenshots from the game{/snippet}
+  </Title>
 </Scene>
 {#snippet above()}
-  {#if !chosen && !isMap}
-    <Opening>
-      <p>Screenshots from the game. Each one leads to its place and is there as a wallpaper.</p>
-    </Opening>
-  {/if}
   <div class:for-scripts={!isReady}><Chips label="Show" {chips} onPick={pick} /></div>
 {/snippet}
 {#snippet game_()}

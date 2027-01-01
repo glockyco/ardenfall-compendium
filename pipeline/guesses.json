@@ -102,5 +102,18 @@
   { "address": "nxa", "place": "twisted-hollow", "isEasy": true, "x": -99.7, "y": -126.3 },
   { "address": "ff8", "place": "utsu-ara-smithy", "isEasy": true, "x": -354.2, "y": -155.9 },
   { "address": "r5s", "place": "wisp-field", "x": -369.4, "y": 71.4 },
-  { "address": "zni", "place": "yanaki-graveyard", "x": -585.3, "y": -249.5 }
+  { "address": "zni", "place": "yanaki-graveyard", "x": -585.3, "y": -249.5 },
+  { "address": "rkd", "place": "asagyashu-arohari-ruins", "x": 19.8, "y": -539.3 },
+  { "address": "uem", "place": "wind-beast-remains", "x": -86, "y": -676.5 },
+  { "address": "yva", "place": "wind-beast-remains", "x": -69.8, "y": -723.9 },
+  { "address": "l6h", "place": "kawasi-plantation", "x": -444.7, "y": -213.2 },
+  { "address": "nbs", "place": "kawasi-plantation", "x": -415.3, "y": -197.6 },
+  { "address": "tea", "place": "korsa-niru-temple-ruins", "isEasy": true, "x": -436.1, "y": 117.9 },
+  { "address": "l6n", "place": "lost-vein", "isEasy": true, "x": -80.4, "y": 112.5 },
+  { "address": "aah", "place": "traveling-caravan-northeast-of-ishgana", "x": -132.8, "y": -370.4 },
+  { "address": "qoj", "place": "traveling-caravan-northeast-of-ishgana", "x": -120, "y": -314.5 },
+  { "address": "krs", "place": "gunozabyu-temple", "x": 36.1, "y": -1011 },
+  { "address": "oyg", "place": "sazziad-lighthouse", "isEasy": true, "x": 68.7, "y": -1091.5 },
+  { "address": "6zg", "place": "meiji-teahouse", "x": -459.8, "y": -723.1 },
+  { "address": "4a4", "place": "meiji-teahouse", "x": -415.1, "y": -679.5 }
 ]

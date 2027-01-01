@@ -179,6 +179,19 @@
     }
   },
   {
+    "address": "gunozabyu-temple-from-above",
+    "title": "Gunozabyu Temple from above",
+    "region": "suromi-southern-coast",
+    "kind": "places",
+    "shows": ["places/gunozabyu-temple"],
+    "hour": 10,
+    "camera": {
+      "x": 100,
+      "y": -991,
+      "heading": 218
+    }
+  },
+  {
     "address": "guro-on-his-mat",
     "title": "Guro on his mat",
     "region": "suromi-southern-coast",
@@ -204,6 +217,19 @@
       "heading": 200
     },
     "middle": 0.44
+  },
+  {
+    "address": "below-the-beacon",
+    "title": "Below the Beacon",
+    "region": "suromi-southern-coast",
+    "kind": "places",
+    "shows": ["places/sazziad-lighthouse"],
+    "hour": 10,
+    "camera": {
+      "x": 97,
+      "y": -1141,
+      "heading": 0
+    }
   },
   {
     "address": "ruins-in-katsowa-coastal-cavern",
@@ -404,6 +430,19 @@
     "middle": 0.72
   },
   {
+    "address": "fire-near-meiji-teahouse",
+    "title": "Fire near Meiji Teahouse",
+    "region": "wahasi-forest",
+    "kind": "places",
+    "shows": ["places/meiji-teahouse"],
+    "hour": 10,
+    "camera": {
+      "x": -412,
+      "y": -739,
+      "heading": 315
+    }
+  },
+  {
     "address": "nasuke-homestead",
     "title": "Nasuke Homestead",
     "region": "yakuvaru",
@@ -528,6 +567,19 @@
       "heading": 225
     },
     "middle": 0.62
+  },
+  {
+    "address": "bones-in-the-red-grass",
+    "title": "Bones in the red grass",
+    "region": "arawasi-crags",
+    "kind": "places",
+    "shows": ["places/wind-beast-remains"],
+    "hour": 10,
+    "camera": {
+      "x": -102,
+      "y": -714,
+      "heading": 0
+    }
   },
   {
     "address": "antiquarian-beside-a-giant-skeleton",
@@ -801,6 +853,19 @@
     }
   },
   {
+    "address": "flowers-at-korsa-niru",
+    "title": "Flowers at Korsa Niru",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/korsa-niru-temple-ruins"],
+    "hour": 10,
+    "camera": {
+      "x": -449,
+      "y": 38,
+      "heading": 6
+    }
+  },
+  {
     "address": "merchant-camp",
     "title": "Merchant Camp",
     "region": "plains-of-gan",
@@ -811,6 +876,19 @@
       "x": -243,
       "y": 43,
       "heading": 180
+    }
+  },
+  {
+    "address": "fields-of-kawasi-plantation",
+    "title": "Fields of Kawasi Plantation",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/kawasi-plantation"],
+    "hour": 10,
+    "camera": {
+      "x": -492,
+      "y": -229,
+      "heading": 45
     }
   },
   {
@@ -890,6 +968,19 @@
       "heading": 90
     },
     "middle": 0.42
+  },
+  {
+    "address": "caravan-on-the-road-to-ishgana",
+    "title": "Caravan on the road to Ishgana",
+    "region": "plains-of-gan",
+    "kind": "places",
+    "shows": ["places/traveling-caravan-northeast-of-ishgana"],
+    "hour": 10,
+    "camera": {
+      "x": -88,
+      "y": -348,
+      "heading": 270
+    }
   },
   {
     "address": "skyleech-on-a-floating-island",
