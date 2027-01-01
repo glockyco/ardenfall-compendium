@@ -252,6 +252,12 @@
       margin-left: auto;
     }
   }
+  /* "Suromi Southern Coast" and the button need more than the smallest phone has. */
+  @media (max-width: 23rem) {
+    .pictured > .now :global(h2) {
+      font: var(--font-group);
+    }
+  }
 
   /* The text goes below a painted edge, as it does below the header. */
   .held > .heading::after {
