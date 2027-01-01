@@ -10,6 +10,7 @@ import type {
   Source,
   Spot,
 } from "../../../../pipeline/src/publish/document.ts";
+import { WHIRLPOOLS } from "../../../../pipeline/src/rules/unexported.ts";
 import { benches } from "./benches.server.ts";
 import { castUrl, isTaken, lookOf, whoOf } from "./cast.server.ts";
 import { sentenceFor } from "./castlists.server.ts";
@@ -50,6 +51,7 @@ import type { WayPart } from "./questguides.server.ts";
 import { idOfLabel, isOpenable } from "./track.ts";
 import type { RowSpot } from "./rows.ts";
 import { servicesIn } from "./services.server.ts";
+import { ruleUrl } from "./statlinks.ts";
 import {
   markOf,
   crimeOf,
@@ -297,6 +299,16 @@ export function markRows(): MarkRow[] {
       ...leadInto(address),
       spots: outdoors(entrances.map(({ spot }) => spot)),
     });
+  add({
+    kind: "whirlpools",
+    name: "Whirlpool",
+    where: "In the sea",
+    lines: [
+      `Appears when you come within ${WHIRLPOOLS.within} m of it. Each hit takes ${WHIRLPOOLS.damage} health and throws you back.`,
+    ],
+    href: ruleUrl("whirlpools"),
+    spots: [...WHIRLPOOLS.at],
+  });
   for (const place of placeDocuments.values())
     rows.push(...rowsOf(place, (spots) => ({ spots: outdoors(spots) })));
   return rows;

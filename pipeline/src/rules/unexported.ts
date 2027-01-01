@@ -44,3 +44,19 @@ export const IN_RAIN: Readonly<
   // Storm Cloak brings Enhance Stealth.
   "c480f46fa7122364696d483469c0e595.11400000": { effect: "b2934a06f4124a34a944338603c3d98c.11400000", level: 5 }, // prettier-ignore
 };
+
+/**
+ * `SpawningWhirlpool` in the sea and the `DamageTrigger` in each: from how many metres beside it a player makes it
+ * appear, the health that a hit takes at every level, and where each one is, as x and z on the world map.
+ */
+export const WHIRLPOOLS = {
+  within: 12,
+  damage: 20,
+  // prettier-ignore
+  at: [
+    [-301.8, -1221.2], [-410.5, -1230], [-353.3, -1244.1], [-335.8, -1279],
+    [-381.5, -1217.5], [-300.6, -1321.2], [-298.7, -1263.5], [-181.2, -1266],
+    [-33.5, -1200.6], [-18.4, -1221.6], [-74.7, -1285.5], [-22.2, -1135],
+    [-66.3, -1186.8], [-62.9, -1149.1], [-18.3, -1166.9], [33.3, -1187.2],
+  ] satisfies readonly [x: number, z: number][],
+};
