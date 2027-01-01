@@ -61,7 +61,7 @@
                   : isLarge
                     ? `(max-width: 40rem) 92vw, ${items.length < 3 ? 42 : 28}rem`
                     : at < 2
-                      ? `(max-width: 40rem) 92vw, ${items.length === 5 ? 50 : 42}rem`
+                      ? `(max-width: 40rem) 92vw, 42rem`
                       : "(max-width: 40rem) 45vw, 22rem"}
               alt=""
               loading="lazy"
@@ -298,40 +298,25 @@
     gap: var(--space-1);
   }
   /*
-   * Photos are equally wide: three to a line where their number allows it, and else four. Only where a place in the last
-   * line would stay empty, the first one or two are wider. In a list of places those are the towns, where most of what a
-   * player looks for is. A wide one is as high as those next to it.
+   * Lines of different cards keep a long list lively, so the first one or two take the room that would stay empty in the
+   * last line. They are the towns, where most of what a player looks for is. Next to others, the wide one is as high as
+   * they are. Three fill a single line, where a wide one would only look more important than the other two.
    */
   ul:not(.large):has(.scene) > .card:only-child {
     grid-column: span 2;
     aspect-ratio: 3.03;
   }
   @container (min-width: 58rem) {
-    ul:not(.large):has(.scene):has(> .card:nth-child(2):last-child) {
-      --most: 2;
-    }
-    ul:not(.large):has(.scene):has(> .card:nth-child(3n):last-child):not(
-        :has(> .card:nth-child(4n):last-child)
-      ),
-    ul:not(.large):has(.scene):has(> .card:nth-child(5):last-child) {
+    ul:not(.large):has(.scene):has(> .card:nth-child(3):last-child) {
       --most: 3;
     }
-    ul:not(.large):has(.scene):has(> .card:nth-child(2):last-child) > .card {
-      aspect-ratio: 3.03;
-    }
-    /* Of thirteen, which three lines of four would leave alone, the first one takes four places. */
-    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(12n + 13),
-    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(12n + 17) {
+    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(4n + 5) {
       grid-area: span 2 / span 2;
       aspect-ratio: auto;
     }
-    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(5),
-    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(12n + 7),
-    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(12n + 11),
-    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(12n + 10),
-    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(12n + 10) + .card,
-    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(12n + 14),
-    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(12n + 14) + .card {
+    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(4n + 2),
+    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(4n + 2) + .card,
+    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(4n + 7) {
       grid-column: span 2;
       aspect-ratio: 3.03;
     }
@@ -340,17 +325,11 @@
     ul:has(.scene) {
       --most: 3;
     }
-    ul:not(.large):has(.scene):is(
-        :has(> .card:nth-child(2):last-child),
-        :has(> .card:nth-child(4):last-child)
-      ) {
-      --most: 2;
-    }
-    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(3n + 7) {
+    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(3n + 4) {
       grid-column: 1 / -1;
       aspect-ratio: 4;
     }
-    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(3n + 5) {
+    ul:not(.large):has(.scene) > .card:first-child:nth-last-child(3n + 2) {
       grid-column: span 2;
       aspect-ratio: 3.03;
     }
