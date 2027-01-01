@@ -147,6 +147,7 @@
   }
   .word small {
     font: var(--font-label);
+    white-space: nowrap;
   }
   dd {
     margin: 0;
