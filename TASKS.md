@@ -2,7 +2,7 @@
 
 Ardenfall is released on 25 January 2027. By then, the site of the full game should be ready to replace the site of the Demo. This list has all the work until then, in the order in which it should be done. Six audits of 31 December are behind it (`spikes/audit/state-1231`). Finished tasks are in the Git history.
 
-When the studio publishes its next large update, section 10 comes first.
+When the studio publishes its next large update, section 9 comes first.
 
 ## 1. Publish what is already corrected
 
@@ -13,22 +13,15 @@ When the studio publishes its next large update, section 10 comes first.
 - [ ] Wait until the first backup of the projects to Google Drive has finished, and then restore one picture from it as a test. Until then, the pictures and exports of the full game exist only on one Mac.
 - [ ] Move the scripts for exports, pictures and films that we need for every update from the ignored folder `spikes/` into the repository.
 
-## 3. Build the way to publish the full game
+## 3. Prepare the switch to the full game
 
-At the moment, `main` can publish the preview but not the real site.
-
-- [x] Let `deploy` build and publish the full game. It refuses today, and its commands only know the Demo.
-- [x] Store the published documents and pictures where GitHub and a second computer can get them, once the place is decided.
 - [ ] Prepare the release day: the site goes online with the last version that we have checked, and each page names it. The new version follows as soon as it is exported and compared.
-- [x] Accept a new name of the game. Our tools only accept "Ardenfall Alpha".
-- [x] Lead the 35 addresses that only the Demo has to the closest page. Our Steam guide links to one of them, `/demo-guide`.
 - [ ] Compare each page of the live Demo with the full game, so that nothing else gets lost in the switch.
 - [ ] Practice the release and the way back to the old site, after permission.
 
 ## 4. Correct what is wrong
 
 - [ ] Tell nobody to open a lock for a quest when the quest can't notice it. The cage in "An Unlikely Unlocking" stays without effect, because the quest's link to its door is deleted in the game. The export has such links without an object and a position.
-- [x] Name the game's version on every page.
 
 ## 5. Play the full game
 
@@ -76,36 +69,22 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 
 ## 8. Take pictures and films
 
-- [ ] Film the spells. The Demo's site shows 15 of them with a film, and the full site only 3.
+- [ ] Film Feed Dead and Starfall Leap once more (`spikes/spells/films-full.md`). Feed Dead had no living companion to feed, and in Starfall Leap the creature vanished for half a second.
 - [ ] Take the pictures of places again that show an empty corridor or hide what they should show. `StateLook.md` names the ten worst.
 - [ ] Take pictures for steps of quests where a reader can't find something from the text and the map.
 - [ ] Take pictures of the entrances of caves.
 - [ ] Take pictures of what a text explains badly: the red letters of a crime, the icons of effects, and a Moon Kissed chest at night and at noon.
-- [ ] Take the pictures for the gallery and the guessing game in the same sessions (`spikes/public-site/gallery/shots.md`).
+- [ ] Take Utsu-Ara Watchtower and the Adventurer's Camp again at 3,840 px for the gallery (`spikes/photos/main-gallery-large.json`).
 
-## 9. Build the gallery and the guessing game
-
-- [ ] Give the game more character. The page after a guess is bland, with a half empty lower part. The rest of the draft is approved (`spikes/public-site/gallery/concept.md`).
-- [ ] Build the gallery. The tile "Language" in the menu then makes room for "Pictures".
-- [ ] Build the game in which you guess where a picture was taken.
-
-## 10. Be ready for the next update of the game
+## 9. Be ready for the next update of the game
 
 - [ ] Notice when Steam has a new version of the game, through the common system of all compendiums. The Creator Dashboard has watched for the release since 1 January and then follows every version. Until the release, Diffodil has to add the version of our testers to its hourly job (`spikes/session/updates-0101`).
 - [ ] Make a page `/updates` that tells players what an update changed, from the first version after the release on. It has a part for each version, the newest on top, and "About" and the version number link to it. Each part says in a sentence which kinds of weapons, armor and spells became stronger or weaker and by how much, with the full list in a fold, and which quests and people changed, without endings. The numbers come from the two exports and are those of the game's inventory, which the page has to say. Somebody writes the sentences about quests by hand.
 - [ ] Export the game again after the studio's large update, and play what changed.
 - [ ] Read the mini quests and the quests written as code, once the game uses them.
-
-## 11. Remove the Demo from `main`
-
-The branch `demo` keeps the live site, so nothing on `main` has to work for the Demo. This starts now, beside the other sections, because every leftover makes other work slower.
-
-- [x] Remove the Demo guide, all texts about the Demo and every `isDemo` from the site. Some pages of the full game still use the Demo's texts and icons.
 - [ ] With the next export, take `gaps` out of the contract. Only the Demo had members that it couldn't export. Then the members marked `[NullOnlyForGap]` can no longer be null, and the checks for them go. `Stacking.addedLevel` and `SpellAction.eachProjectile` go too, because they never differ in the full game.
-- [x] Remove the check that searches the public site for beta content, once the full game is public.
-- [x] Update the README, the agent instructions and the skills.
 
-## 12. Before and on the release day
+## 10. Before and on the release day
 
 - [ ] Read all new sentences, and look at every kind of page on a phone, a tablet and a desktop, in Chrome, Firefox and Safari.
 - [ ] Repeat the test with new simulated readers.
