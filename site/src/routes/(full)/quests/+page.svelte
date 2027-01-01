@@ -1,21 +1,20 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import { useDone } from "#lib/full/done.svelte.ts";
   import { tieMap } from "#lib/full/maptie.svelte.ts";
   import Page from "#lib/full/Page.svelte";
   import NewHere from "#lib/full/NewHere.svelte";
   import PlaceMap from "#lib/full/PlaceMap.svelte";
   import { viewOf } from "#lib/full/photos.ts";
-  import ListRow from "#lib/full/ListRow.svelte";
   import Part from "#lib/full/Part.svelte";
+  import QuestLosses from "#lib/full/QuestLosses.svelte";
   import QuestShelf from "#lib/full/QuestShelf.svelte";
-  import Rows from "#lib/full/Rows.svelte";
   import Title from "#lib/full/Title.svelte";
 
   const { data } = $props();
-  const BESIDES = "Services and achievements you can lose";
+  const BESIDES = "What you can lose";
   const done = useDone();
   const all = $derived(data.regions.flatMap(({ quests }) => quests));
   const count = $derived(all.filter(({ id }) => done.has(id)).length);
@@ -37,6 +36,8 @@
   const shelves = $derived(
     isShort ? regions.filter(({ quests }) => quests.some(({ id }) => !done.has(id))) : regions,
   );
+  /** A quest that is done can take nothing more. */
+  const besides = $derived(isShort ? data.besides.filter(({ id }) => !done.has(id)) : data.besides);
   const marked = $derived(isShort ? listed.filter(({ id }) => !done.has(id)) : listed);
 
   tieMap({ rows: () => all });
@@ -56,7 +57,7 @@
 </script>
 
 <Head
-  title={titled("Quests")}
+  title="Quests"
   description="All {all.length} quests in {game}: where they start, what you get for them and which ones you can't complete together."
   path="/quests"
 />
@@ -105,7 +106,7 @@
   {above}
   parts={[
     ...shelves.map(({ id, name, picture }) => ({ id, title: name, look: viewOf(picture) })),
-    ...(data.besides.length > 0 ? [{ id: "besides", title: BESIDES }] : []),
+    ...(besides.length > 0 ? [{ id: "besides", title: BESIDES }] : []),
   ]}
   isHeld
   hasJumps={false}
@@ -114,13 +115,9 @@
   isMapKept
 >
   {#each shelves as region (region.id)}<QuestShelf {region} {isShort} />{/each}
-  {#if data.besides.length > 0}
+  {#if besides.length > 0}
     <Part id="besides" title={BESIDES}>
-      <Rows>
-        {#each data.besides as { name, href, look, lines } (href)}
-          <ListRow {name} {href} look={look ?? ""} {lines} />
-        {/each}
-      </Rows>
+      <QuestLosses quests={besides} />
     </Part>
   {/if}
 </Page>

@@ -1,5 +1,5 @@
 // A player who can't finish a round has lost all five guesses.
-import { expect, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { fullUrl } from "../playwright.config.ts";
 import { guessPath } from "../src/lib/site.ts";
 import { expectLive, mapTest } from "./support.ts";
@@ -26,7 +26,13 @@ mapTest(
   "a round from a friend goes on to both scores with the keyboard alone",
   async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.goto(`${fullUrl}${guessPath}?round=${round}&points=310`);
+    await page.goto(`${fullUrl}/about`);
+    await page.goto(`${fullUrl}${guessPath}/310?round=${round}`);
+    await expect(page.getByText("got 310 points")).toBeVisible();
+    // The small page with the card isn't on the way back, or it would send the player here again.
+    await page.goBack();
+    await expect(page).toHaveURL(/\/about$/);
+    await page.goForward();
     await expectLive(page);
     await press(page, "Play");
     for (let at = 1; at <= 5; at++) {
@@ -43,12 +49,20 @@ mapTest(
     await press(page, "Copy a link");
     await expect(page.getByText("Copied.")).toBeVisible();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      `${fullUrl}${guessPath}?round=${round}&points=${own}`,
+      `${fullUrl}${guessPath}/${own}?round=${round}`,
     );
     await press(page, "Play again");
     await expect(page.getByText("Picture 1 of 5")).toBeVisible();
   },
 );
+
+test("a broken address of a round leads to the start of the game", async ({ page }) => {
+  for (const broken of ["/501", "/many", "/310?round=gone.a1a", "/310"]) {
+    await page.goto(`${fullUrl}${guessPath}${broken}`);
+    await expect(page).toHaveURL(new RegExp(`${guessPath}(\\?|$)`));
+    await expect(page.getByRole("button", { name: "Play", exact: true })).toBeVisible();
+  }
+});
 
 mapTest("a player who cancels a round can still go on with it", async ({ page }) => {
   await page.goto(fullUrl + guessPath);

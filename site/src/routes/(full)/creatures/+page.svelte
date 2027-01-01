@@ -1,6 +1,6 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import CastList from "#lib/full/CastList.svelte";
   import CreatureTable from "#lib/full/CreatureTable.svelte";
 
@@ -8,7 +8,7 @@
 </script>
 
 <Head
-  title={titled("Creatures")}
+  title="Creatures"
   description="The creatures of {game}: where they live, how strong they are and what they drop."
   path="/creatures"
 />

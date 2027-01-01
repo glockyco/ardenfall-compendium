@@ -1,6 +1,6 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import Face from "./Face.svelte";
   import type { Glossary } from "./glossary.server.ts";
   import Greeting from "./Greeting.svelte";
@@ -17,7 +17,7 @@
 </script>
 
 <Head
-  title={titled("Language")}
+  title="Language"
   description="What the words of {game} mean, such as viasha, Otsoboro and Zin Greshi, and who says them."
   path="/words"
 />

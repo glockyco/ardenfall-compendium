@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/places/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
   import { useDone } from "./done.svelte.ts";
   import KindIcon from "./KindIcon.svelte";
@@ -25,8 +25,10 @@
   const { data }: { data: Data } = $props();
   const { quests, helpers, beasts } = $derived(data.around);
   const isInside = ({ kind }: { kind: string }) => kind === "interiors";
-  const outside = $derived(data.tiles.filter((tile) => !isInside(tile)));
-  const inside = $derived(data.tiles.filter(isInside));
+  /** A single one stands with the others, because it would fill a line of its own. Its card says what it is. */
+  const isApart = $derived(Math.min(data.tiles.filter(isInside).length, data.tiles.filter((tile) => !isInside(tile)).length) > 1); // prettier-ignore
+  const outside = $derived(isApart ? data.tiles.filter((tile) => !isInside(tile)) : data.tiles);
+  const inside = $derived(isApart ? data.tiles.filter(isInside) : []);
   const done = useDone();
   const count = $derived(quests.filter(({ id }) => done.has(id)).length);
 
@@ -52,7 +54,7 @@
 </script>
 
 <Head
-  title={titled(data.name)}
+  title={data.name}
   description={[
     data.description || `${data.name} is a region in ${game}.`,
     `Places there: ${someOf(data.tiles.map(({ name }) => placeInText(name)))}.`,

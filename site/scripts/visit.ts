@@ -9,6 +9,8 @@ import { readdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { chromium, type Page } from "@playwright/test";
 import { chromiumArgs, WIDER } from "../playwright.config.ts";
+import { isCard } from "../src/lib/guess.ts";
+import { addressOf } from "./files.ts";
 import { weightFault } from "./weight.ts";
 
 /** Two phones, and the narrowest window in which the columns stand beside each other. */
@@ -22,7 +24,8 @@ const REDRAWN = 10_000;
 /** Each fault with the page on which it is. */
 export async function faultsOf(folder: string): Promise<string[]> {
   const files = await readdir(folder, { recursive: true });
-  const pages = files.filter((file) => file.endsWith(".html")).toSorted();
+  // The cards for a round of the game are not pages to read, and `guess.e2e.ts` opens one.
+  const pages = files.filter((file) => file.endsWith(".html") && !isCard(addressOf(`/${file}`))).toSorted(); // prettier-ignore
   if (pages.length === 0) throw new Error(`${folder} holds no pages`);
   const fileAt = (path: string) =>
     [path, `${path}.html`, join(path, "index.html")]

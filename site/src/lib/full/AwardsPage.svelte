@@ -4,7 +4,7 @@
   import { SvelteSet } from "svelte/reactivity";
   import Head from "#lib/components/Head.svelte";
   import Medallion from "#lib/components/Medallion.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import type { Awards } from "./achievements.server.ts";
   import AwardRow from "./AwardRow.svelte";
   import { inOne } from "./links.ts";
@@ -38,7 +38,7 @@
 
 <svelte:window onhashchange={() => follow(location.hash.slice(1))} />
 <Head
-  title={titled("Achievements")}
+  title="Achievements"
   description="All {data.count} achievements in {game} and how to get them."
   path={data.listPath}
 />

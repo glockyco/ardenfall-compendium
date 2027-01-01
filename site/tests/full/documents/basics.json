@@ -221,6 +221,11 @@
     "emptyPause": 5
   },
   "overburdened": 45,
+  "dirty": 7,
+  "journal": [
+    { "kills": 6, "names": ["Marsh Coot", "Snorfblatt"] },
+    { "kills": 9, "names": ["Oxbow Eel"] }
+  ],
   "hearing": {
     "steps": [
       {

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Head from "../components/Head.svelte";
-  import { game, titled } from "../build.ts";
+  import { game } from "../build.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import { statsOf } from "./character/learned.svelte.ts";
   import Chips from "./Chips.svelte";
@@ -100,7 +100,7 @@
 </script>
 
 <Head
-  title={titled("Enchantments")}
+  title="Enchantments"
   description="All {enchantments.length} enchantments in {game}: what they do, how strong they are and which items have them."
   path={enchantmentsPath}
 />

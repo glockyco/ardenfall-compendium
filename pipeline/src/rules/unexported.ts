@@ -120,6 +120,9 @@ export const IN_RAIN: Readonly<
   "c480f46fa7122364696d483469c0e595.11400000": { effect: "b2934a06f4124a34a944338603c3d98c.11400000", level: 5 }, // prettier-ignore
 };
 
+/** `AlarmBell`, which the game calls Gong: how many metres its sound reaches, and how many are at which place. */
+export const GONGS = { metres: 50, at: [["Ishgana", 3], ["Beast Breaker Camp", 1]] } as const; // prettier-ignore
+
 /**
  * `SpawningWhirlpool` in the sea and the `DamageTrigger` in each: from how many metres beside it a player makes it
  * appear, the health that a hit takes at every level, and where each one is, as x and z on the world map.

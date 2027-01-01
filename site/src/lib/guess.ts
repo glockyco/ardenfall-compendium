@@ -1,10 +1,13 @@
 // The rules of the guessing game: which pictures make a round, and what a guess brings.
 import { grouped } from "../../../pipeline/src/publish/numbers.ts";
 import type { Point } from "./map/camera.ts";
+import { guessPath } from "./site.ts";
 
 /** How many pictures a round has, and the most points that one of them brings. */
 export const ROUND = 5;
 export const FULL = 100;
+/** The most points of a round. */
+export const MOST = ROUND * FULL;
 
 export interface Guessable extends Point {
   code: string;
@@ -71,6 +74,12 @@ export function invitationIn<T extends Guessable>(
   const points = /^\d{1,3}$/.test(query.get("points") ?? "") ? Number(query.get("points")) : null;
   return { round, points: points !== null && points <= ROUND * FULL ? points : null };
 }
-/** The end of an address that gives a friend the same pictures, such as `?round=abc.def.ghi.jkl.mno&points=248`. */
+/**
+ * The address for a friend, such as `/guess-the-place/310?round=abc.def.ghi.jkl.mno`. The build writes a small page for
+ * each score, because a chat app draws its card from the file and no code runs for a request. That page leads on to the
+ * round.
+ */
 export const invitationTo = (round: readonly Guessable[], points: number) =>
-  `?round=${round.map(({ code }) => code).join(".")}&points=${points}`;
+  `${guessPath}/${points}?round=${round.map(({ code }) => code).join(".")}`;
+/** Whether an address belongs to one of these pages. They differ only in a number, so most checks leave them out. */
+export const isCard = (path: string) => new RegExp(`^${guessPath}/\\d+$`).test(path);

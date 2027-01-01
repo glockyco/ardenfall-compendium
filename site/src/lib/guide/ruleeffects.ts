@@ -31,7 +31,7 @@ export const ruleEffects = (n: RulesDocument, soap: string): readonly EffectGrou
       {
         id: "dirty",
         name: "Dirty",
-        text: `You have 1 less Charisma until you get wet or use ${soap}.`,
+        text: `You have 1 less Charisma until you get wet or use ${soap}. Every physical hit you take has a ${n.dirty}% chance to make you Dirty. A fall from more than ${n.moving.fall.free} m can do it too, even if it doesn't hurt you.`,
       },
     ],
   },

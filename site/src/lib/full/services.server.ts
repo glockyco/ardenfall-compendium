@@ -188,6 +188,36 @@ const stoppingBy = (own: readonly Loss[]): Piece[] => [
   ...stopping(own),
   ...whichOnes([{ title: "", endings: own.flatMap(({ endings }) => endings) }]),
 ];
+/** What a quest takes from whoever offers it, and when. */
+export interface Taken {
+  quest: string;
+  what: string;
+  when: Piece[];
+}
+const WHAT: Record<ServiceFact["service"], string> = {
+  heal: "Healing",
+  bed: "Bed",
+  repair: "Repairs",
+  shop: "Shop",
+  training: "Training",
+  travel: "Travel",
+};
+/** A sentence about a quest, for a place that names the quest already. */
+export const withoutQuest = (text: string, quest: string) =>
+  text.replace(` of "${quest}"`, "").replace(`"${quest}"`, "the quest");
+export function takenFrom(person: PersonDocument): Taken[] {
+  const until = person.sells.flatMap(({ conditions }) => conditions.flatMap((one) => (one.kind === "needs" && one.until !== null ? [one.until] : []))); // prettier-ignore
+  return [
+    ...[...new Set(until)].map((quest) => ({ quest, what: WHAT.shop, when: [{ text: "You lose it once you complete the quest." }] })), // prettier-ignore
+    ...lossesIn(person)
+      .filter(({ service, quest }) => service !== "shop" || !until.includes(quest))
+      .map(({ quest, service, when, endings }) => ({
+        quest,
+        what: WHAT[service],
+        when: [{ text: `You lose it ${withoutQuest(when, quest)}.` }, ...whichOnes([{ title: "", endings }])], // prettier-ignore
+      })),
+  ];
+}
 const sentencesOf = (own: readonly Loss[]): Piece[][] =>
   [...Map.groupBy(own, ({ service }) => service).values()].map(stoppingBy);
 

@@ -1,6 +1,6 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import { enchantmentsPath } from "#lib/full/enchantments.ts";
   import Cards from "#lib/full/Cards.svelte";
   import Page from "#lib/full/Page.svelte";
@@ -10,7 +10,7 @@
 </script>
 
 <Head
-  title={titled("Items")}
+  title="Items"
   description="Look up any item in {game}: weapons, armor, potions, books and more, and where to get them."
   path="/items"
 />

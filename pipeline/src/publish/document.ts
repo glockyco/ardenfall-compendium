@@ -2067,6 +2067,10 @@ export interface RulesDocument {
   };
   /** The speed of someone who carries too much. */
   readonly overburdened: number;
+  /** The chance that a physical hit or a deep fall makes a player Dirty. */
+  readonly dirty: number;
+  /** The creatures about which the journal says more after every so many that a player kills. */
+  readonly journal: readonly { readonly kills: number; readonly names: readonly string[] }[];
   /** What a heavy attack does besides its damage. Distances are in metres. */
   readonly heavyAttacks: {
     readonly dash: { readonly dagger: number; readonly katana: number };
