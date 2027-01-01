@@ -11,6 +11,8 @@ Guards [Akaga](/places/akaga) for the [Tsubaki](/factions/tsubaki-otsoboro) <!--
 
 > Aruden [Ardenfall] is divided into four regions, each ruled by an Otsoboro [a clan of lords]. You have Tsubaki in the south, Arakasha and Shinwa in the north, and Kitaru in the west. <!-- talk e8cdb25c #31 -->
 
+Nobody else names a clan called Shinwa. In other texts, Shinwa is a [dead lord of the Arakasha](/lore/how-did-lord-shinwa-die). <!-- D: a search of all texts of the export for Shinwa -->
+
 ---
 
 ### [Tai Abaza](/people/tai-abaza)

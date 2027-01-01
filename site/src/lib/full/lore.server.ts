@@ -35,8 +35,8 @@ const questionAt = (address: string): LoreQuestionDocument => {
   return question;
 };
 
-const KINDS = { places: "place", people: "person", factions: "faction", creatures: "creature" } as Record<string, "place" | "person" | "faction" | "creature">; // prettier-ignore
-/** The scene of a place, a person, a faction or a creature, or a view of its own such as `places/westford/fog`. */
+const KINDS = { places: "place", people: "person", factions: "faction", creatures: "creature", gallery: "gallery" } as Record<string, "place" | "person" | "faction" | "creature" | "gallery">; // prettier-ignore
+/** The scene of a place, a person, a faction or a creature, a picture of the gallery, or a view of its own such as `places/westford/fog`. */
 export function pictureFor({ picture }: Pick<LoreQuestionDocument, "picture">): Photo {
   const [kind, address = "", own] = picture.split("/");
   const scene = own ? namedPhoto(picture) : photosOf(KINDS[kind!]!, address).scene; // prettier-ignore

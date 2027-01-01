@@ -9,7 +9,7 @@ In the evening, [Shrine Maiden Noriko](/people/shrine-maiden-noriko) puts out fo
 
 ## Who attacked the village
 
-Raiders once attacked Akaga, and Gunozabyu fought them. The stories don't agree on where they came from. Noriko says that they came from the Mai Ri islands. The plaque on the statue of Gunozabyu says that they came from the north, and it calls them "men of metal and fire". The developers write that the raiders brought war machines from the south. <!-- talk a9093502 #37: raiders from the Mai Ri islands came to Akaga --> <!-- talk ffd19033 #2: when men of metal and fire rose from the north --> <!-- D: The World of Ardenfall #1, The raiders brought great war machines from the southern reaches -->
+Raiders once attacked Akaga, and Gunozabyu fought them. The stories don't agree on where they came from. Noriko says that they came from the [Mai Ri islands](/lore/lands-across-the-sea). The plaque on the statue of Gunozabyu says that they came from the north, and it calls them "men of metal and fire". The developers write that the raiders brought war machines from the south. <!-- talk a9093502 #37: raiders from the Mai Ri islands came to Akaga --> <!-- talk ffd19033 #2: when men of metal and fire rose from the north --> <!-- D: The World of Ardenfall #1, The raiders brought great war machines from the southern reaches -->
 
 > They assailed Gunozabyu's body with their weapons, cracking stone and slashing limbs until he collapsed from exhaustion. <!-- by: people/shrine-maiden-noriko --> <!-- talk a9093502 #37 -->
 
@@ -17,6 +17,6 @@ Raiders once attacked Akaga, and Gunozabyu fought them. The stories don't agree 
 
 ## The quarrel in Akaga
 
-The roof of the innkeeper [Fujimaru Moramoa](/people/fujimaru-moramoa) was leaking, and he paid for the repair with money from the Empire. In a quarrel on the street, he said that the port had done more for him than Gunozabyu. Noriko heard it. He regrets it now: <!-- talk 2348e173.6163 #59: when the rain came through my roof, it was Sazziad coin that paid for the mending --> <!-- talk 2348e173.6163 #59: That port has done more for me than the Great Ogobi ever did. -->
+The roof of the innkeeper [Fujimaru Moramoa](/people/fujimaru-moramoa) was leaking, and he paid for the repair with money from the Empire. In a quarrel on the street, he said that [the port had done more for him](/lore/has-the-port-been-good-for-akaga) than Gunozabyu. Noriko heard it. He regrets it now: <!-- talk 2348e173.6163 #59: when the rain came through my roof, it was Sazziad coin that paid for the mending --> <!-- talk 2348e173.6163 #59: That port has done more for me than the Great Ogobi ever did. -->
 
 > I meant no insult to the Great Ogobi. But it was Sazziad coin that mended my roof, and I said as much - before a soldier, with the shrine maiden listening. That was foolish of me. <!-- by: people/fujimaru-moramoa --> <!-- talk 2348e173.9198 #3 --> <!-- during: places/akaga -->

@@ -5,13 +5,13 @@
 Ardenfall is an island of elves. It is the home of the [Karu Elves](/words#word-karu), and they call it Aruden. The [Sazziad Empire](/factions/sazziad-empire) came across the sea to conquer it. <!-- page items/the-wall-of-islands: we had been given the order to depart for the island of Aruden, which would become part of our beloved empire --> <!-- talk a9093502 #27: Aruden belongs to the Karu --> <!-- word Sazziad Empire: A powerful Sand Elf empire from the unforgiving dunes of Saeaqan. -->
 The Empire won a war against the Tsubaki clan. About ten years ago, it built a port in the fishing village of [Akaga](/places/akaga). Your ship sinks off the coast, and your game begins on the beach of [Bisawa](/places/bisawa). <!-- talk 01d1a0d5 #34: After House Tsubaki lost the Battle of Akaga Bay, they parceled off our land to the Sazziads. --> <!-- talk e4838c10 #14: The port? Near ten years. --> <!-- talk 46b774f9 #20: We are protected by the basic laws of Sazziad -->
 
-> 'Ardenfall' is actually not even the name of the country. Its called 'Aruden' by the Karu. Ardenfall is a bastardization/misinterpretation by the Nayyar that people have gotten used to. <!-- post: https://discord.com/channels/486819327941804033/1347276089260638390/1477432129427341654 | Spellcast Studios | Discord | 28 February 2026 -->
+> 'Ardenfall' is actually not even the name of the country. Its called 'Aruden' by the Karu. Ardenfall is a bastardization/misinterpretation by the Nayyar [the Sand Elves] that people have gotten used to. <!-- post: https://discord.com/channels/486819327941804033/1347276089260638390/1477432129427341654 | Spellcast Studios | Discord | 28 February 2026 -->
 
 ## Who rules the island
 
 <!-- part: powers -->
 
-Three big clans of Karu Elves rule the island: the Tsubaki, the Arakasha and the Kitaru. The Empire wants to rule all of it. <!-- D: the developers on Discord, 9 April 2026, name these three. Kenza (e8cdb25c #31) also names Shinwa, which is the name of a dead lord of the Arakasha in every other text --> <!-- talk d98e344c.4427 #29: the Empire wants it dearly, as they want all of Aruden -->
+Three big clans of Karu Elves rule the island: the Tsubaki, the Arakasha and the Kitaru. The Empire [wants to rule all of it](/lore/who-rules-ardenfall). <!-- D: the developers on Discord, 9 April 2026, name these three. Kenza (e8cdb25c #31) also names Shinwa, which is the name of a dead lord of the Arakasha in every other text --> <!-- talk d98e344c.4427 #29: the Empire wants it dearly, as they want all of Aruden -->
 
 ### [Tsubaki](/factions/tsubaki-otsoboro)
 
@@ -63,7 +63,7 @@ The Tsukasa are an old empire of Karu Elves. The Tsubaki call them their ancesto
 <!-- when: More than 200 years ago -->
 <!-- picture: places/gunozabyu-temple -->
 
-Raiders attack the village. Gunozabyu, the spirit of a giant Ogobi, fights them until he collapses. His rock falls on the raiders and crushes them, says [Shrine Maiden Noriko](/people/shrine-maiden-noriko). <!-- talk a9093502 #37: His great rock fell upon the invaders and crushed them under its weight --> Old stories say that the village lies below his legs. <!-- talk a9093502 #37: over two hundred they are now in number, raiders from the Mai Ri islands came to Akaga --> <!-- talk a9093502 #37: until he collapsed from exhaustion --> <!-- talk 50752f29 #38: Our village is said to rest beneath his very legs to this day -->
+Raiders attack the village. Gunozabyu, the spirit of a giant [Ogobi](/creatures/ogobi), fights them until he collapses. His rock falls on the raiders and crushes them, says [Shrine Maiden Noriko](/people/shrine-maiden-noriko). <!-- talk a9093502 #37: His great rock fell upon the invaders and crushed them under its weight --> Old stories say that the village lies below his legs. <!-- talk a9093502 #37: over two hundred they are now in number, raiders from the Mai Ri islands came to Akaga --> <!-- talk a9093502 #37: until he collapsed from exhaustion --> <!-- talk 50752f29 #38: Our village is said to rest beneath his very legs to this day -->
 
 #### The Battle of Akaga Bay
 
@@ -114,7 +114,7 @@ Jigya, the son of Shinwa, becomes lord at seventeen. He stops paying for most te
 <!-- when: Today, under Lord Zeku -->
 <!-- picture: people/shrinemaiden-norie -->
 
-[Shrinemaiden Norie](/people/shrinemaiden-norie) wants to hang a bell of the clan in every ruin. Lord Zeku drove out the [Bone Charmers](/lore/bone-charmers), who carve magic charms from bones. Those who stayed [have to work without pay](/lore/are-the-bondservants-slaves). [Their charms are forbidden](/lore/why-are-bone-charms-forbidden). <!-- talk fab2f4cf.4427 #50: Lord Zeku rules now. What his forebears built and abandoned, he restores and claims for House Arakasha. --> <!-- talk fab2f4cf.4427 #13: No temple shall stand unclaimed. Each shall bear our bronze bell --> <!-- talk fab2f4cf.4427 #54: He drove them from our lands. Those who would not leave now serve House Arakasha. -->
+[Shrinemaiden Norie](/people/shrinemaiden-norie) wants to hang a bell of the clan in every ruin. Lord Zeku drove out the [Bone Charmers](/lore/bone-charmers), who carve magic charms from bones. Those who keep this tradition [have to work without pay](/lore/are-the-bondservants-slaves). [Their charms are forbidden](/lore/why-are-bone-charms-forbidden). <!-- talk fab2f4cf.4427 #50: Lord Zeku rules now. What his forebears built and abandoned, he restores and claims for House Arakasha. --> <!-- talk fab2f4cf.4427 #13: No temple shall stand unclaimed. Each shall bear our bronze bell --> <!-- talk 46b774f9 #12: has forced my people to choose between abandoning our ways and serving him --> <!-- talk fab2f4cf.4427 #54: He drove them from our lands. Those who would not leave now serve House Arakasha. -->
 
 ## Lore by subject
 
@@ -122,6 +122,9 @@ Jigya, the son of Shinwa, becomes lord at seventeen. He stops paying for most te
 
 - [Spirits](/lore/spirits) | What the Karu Elves believe in
 - [Bone Charmers](/lore/bone-charmers) | A people who carve charms into bones
+- [Blood Cult](/lore/blood-cult) | It hunts the people of Ishgana
+- [The Sky](/lore/the-sky) | One sun, three moons and many stars
+- [Lands Across the Sea](/lore/lands-across-the-sea) | Where Sand Elves and dwarves come from
 - [Gunozabyu](/places/gunozabyu-temple) | The spirit of a giant Ogobi
 - [Ishgana](/places/ishgana) | The village of Lord Ishgana
 - [Asagyashu](/places/asagyashu-arohari-ruins) | A ruined temple for the Arohari birds

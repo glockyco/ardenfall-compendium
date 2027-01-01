@@ -7,10 +7,10 @@
   const { name, href, figure, isBook, who, quote, notes, isAnswer = false }: LoreVoiceView & { isAnswer?: boolean } = $props(); // prettier-ignore
 </script>
 
-<li class:answer={isAnswer}>
+<li class:answer={isAnswer} class:bare={isBook && !figure}>
   {#if isBook && figure}
     <img src={figure.src} srcset={figure.srcset} sizes="7rem" alt="" loading="lazy" />
-  {:else}<Face picture={figure} isLarge />{/if}
+  {:else if !isBook}<Face picture={figure} isLarge />{/if}
   <div>
     <p class="who">
       <a {href}>{name}</a>
@@ -37,6 +37,13 @@
   }
   .answer > div {
     grid-area: 1 / 1;
+  }
+  /* The game has no picture of some notes. */
+  .bare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bare > div {
+    grid-area: auto;
   }
   img {
     width: clamp(4rem, 10vw, 7rem);

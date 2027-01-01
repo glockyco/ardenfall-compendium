@@ -18,7 +18,7 @@ A book of the Empire says that the Motherflower whispered to a woman. This woman
 
 ## The war for Ardenfall
 
-The Empire and the [Tsubaki](/factions/tsubaki-otsoboro) first fought at sea, near the Mai Ri islands. Small boats of the Tsubaki attacked the ships of the Empire there. The last battle was in the bay of [Akaga](/places/akaga). <!-- page items/the-wall-of-islands: We were heading towards the first islands of the chain --> <!-- page items/the-wall-of-islands: They kept harassing us with their agile patrol ships --> <!-- talk 01d1a0d5 #36: Then one day the war came crawling back to our own bay. -->
+The Empire and the [Tsubaki](/factions/tsubaki-otsoboro) first fought at sea, near the [Mai Ri islands](/lore/lands-across-the-sea). Small boats of the Tsubaki attacked the ships of the Empire there. The [last battle](/lore/what-was-the-battle-of-akaga-bay-about) was in the bay of [Akaga](/places/akaga). <!-- page items/the-wall-of-islands: We were heading towards the first islands of the chain --> <!-- page items/the-wall-of-islands: They kept harassing us with their agile patrol ships --> <!-- talk 01d1a0d5 #36: Then one day the war came crawling back to our own bay. -->
 
 ## Read more
 

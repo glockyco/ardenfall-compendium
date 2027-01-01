@@ -93,8 +93,7 @@ class LoreChecker {
     const { title, settings, next } = read;
     const pages = (settings.get("shown") ?? "").split(", ").filter((page) => page !== "");
     for (const page of pages) this.#page(at, 1, `/${page}`);
-    // The site knows whether there is a picture. A third part names a view of its own.
-    this.#page(at, 1, `/${settings.get("picture")!.split("/").slice(0, 2).join("/")}`);
+    this.#picture(at, 1, settings.get("picture")!);
     for (const one of next) this.#question(at, one);
     const spoilers = read.spoilers.map((one) => {
       this.#try(at, one.line, () => {
@@ -203,6 +202,11 @@ class LoreChecker {
       });
   }
 
+  /** The site knows whether there is a picture, also one of its gallery. A third part names a view of its own. */
+  #picture(at: string, line: number, picture: string): void {
+    if (!picture.startsWith("gallery/")) this.#page(at, line, `/${picture.split("/").slice(0, 2).join("/")}`); // prettier-ignore
+  }
+
   #page(at: string, line: number, href: string): void {
     this.#try(at, line, () => {
       const [, word] = /^\/words(?:#word-(.+))?$/.exec(href) ?? [];
@@ -281,7 +285,7 @@ class LoreChecker {
   ): LorePageDocument["head"] {
     // prettier-ignore
     const picture = settings.get("picture")!;
-    this.#page(at, 1, `/${picture.split("/").slice(0, 2).join("/")}`);
+    this.#picture(at, 1, picture);
     const pages = (settings.get("shown") ?? "").split(", ").filter((page) => page !== "");
     for (const page of pages) this.#page(at, 1, `/${page}`);
     return {
@@ -318,7 +322,7 @@ class LoreChecker {
     type Entry = typeof head;
     const pictureOf = ({ line, settings }: Entry): string => {
       const picture = settings.get("picture")!;
-      this.#page(at, line, `/${picture.split("/").slice(0, 2).join("/")}`);
+      this.#picture(at, line, picture);
       return picture;
     };
     const rulesOf = ({ line, settings }: Entry): string[] => {
