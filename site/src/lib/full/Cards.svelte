@@ -302,8 +302,8 @@
    * player looks for is. Next to others, the wide one is as high as they are.
    */
   ul:not(.large):has(.scene) > .card:only-child {
-    grid-column: 1 / -1;
-    aspect-ratio: 4;
+    grid-column: span 2;
+    aspect-ratio: 3.03;
   }
   @container (min-width: 58rem) {
     ul:not(.large):has(.scene) > .card:first-child:nth-last-child(4n + 5) {
@@ -333,7 +333,8 @@
   /* Beside a map, a single one is as wide as a list and needs some height. */
   @container (max-width: 57.99rem) {
     ul:not(.large):has(.scene) > .card:only-child {
-      aspect-ratio: 16 / 9;
+      grid-column: 1 / -1;
+      aspect-ratio: var(--alone, 16 / 9);
     }
   }
   @container (max-width: 33.99rem) {

@@ -25,8 +25,10 @@
   const { data }: { data: Data } = $props();
   const { quests, helpers, beasts } = $derived(data.around);
   const isInside = ({ kind }: { kind: string }) => kind === "interiors";
-  const outside = $derived(data.tiles.filter((tile) => !isInside(tile)));
-  const inside = $derived(data.tiles.filter(isInside));
+  /** A single one stands with the others, because it would fill a line of its own. Its card says what it is. */
+  const isApart = $derived(Math.min(data.tiles.filter(isInside).length, data.tiles.filter((tile) => !isInside(tile)).length) > 1); // prettier-ignore
+  const outside = $derived(isApart ? data.tiles.filter((tile) => !isInside(tile)) : data.tiles);
+  const inside = $derived(isApart ? data.tiles.filter(isInside) : []);
   const done = useDone();
   const count = $derived(quests.filter(({ id }) => done.has(id)).length);
 

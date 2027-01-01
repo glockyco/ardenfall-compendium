@@ -55,6 +55,17 @@
   const shown = $derived(filtered(shelves, { typed, place, kind }));
   /** A card without a picture shows the mark of its kind. */
   const drawn = (some: readonly Card[]) => some.map((card) => ({ kind: noun[1], ...card }));
+  /** Two shelves with a single place share a line, where each would stretch its picture over all of it. */
+  const lines = $derived.by(() => {
+    const all: Shelf[][] = [];
+    const isSmall = ({ cards, picture }: Shelf) => !isRows && !isPicked && !picture && cards.length === 1; // prettier-ignore
+    for (const one of shown) {
+      const last = all.at(-1);
+      if (last?.length === 1 && isSmall(last[0]!) && isSmall(one)) last.push(one);
+      else all.push([one]);
+    }
+    return all;
+  });
   const isFiltered = $derived(Boolean(typed || place));
   const counted = (count: number) => `${count} ${noun[count === 1 ? 0 : 1]}`;
   const found = $derived(shown.reduce((sum, shelf) => sum + shelf.cards.length, 0));
@@ -102,6 +113,13 @@
 {#snippet list(some: readonly Card[], name: string, heading: "h2" | "h3")}
   {#if isRows}<CastRows cards={some} {name} isWhole={typed.trim() !== ""} />
   {:else}<Cards items={drawn(some)} {heading} isSlim={isPicked} />{/if}
+{/snippet}
+
+{#snippet shelf({ id, title: name, href, picture, line, cards: some }: Shelf)}
+  <Part {id} title={name} {href} {picture} note={picture && counted(some.length)}>
+    {#if line}<p class="line">{line}</p>{/if}
+    {@render list(some, name, "h3")}
+  </Part>
 {/snippet}
 
 <Page
@@ -164,11 +182,11 @@
     {#if last}<Part id="all" title="All {noun[1]}">{@render list(cards, title, "h3")}</Part>
     {:else}<div class="everyone">{@render list(cards, title, "h2")}</div>{/if}
   {:else}
-    {#each shown as { id, title: name, href, picture, line, cards: some } (id)}
-      <Part {id} title={name} {href} {picture} note={picture && counted(some.length)}>
-        {#if line}<p class="line">{line}</p>{/if}
-        {@render list(some, name, "h3")}
-      </Part>
+    {#each lines as line (line[0]!.id)}
+      {#if line.length > 1}<div class="groups">
+          {#each line as one (one.id)}{@render shelf(one)}{/each}
+        </div>
+      {:else}{@render shelf(line[0]!)}{/if}
     {/each}
   {/if}
   {#if last}<Part id={last.id} title={last.title}>{@render last.content()}</Part>{/if}
@@ -187,6 +205,42 @@
     margin: 0 0 var(--space-3);
     color: var(--ink-soft);
     font: var(--font-small);
+  }
+  .groups {
+    display: grid;
+    /* A heading that is held has room above it. */
+    --above: calc(var(--space-part) - var(--space-3));
+    gap: var(--above) var(--space-5);
+    margin-top: var(--above);
+  }
+  .groups > :global(section.held:not(:first-child)) {
+    margin-top: 0;
+  }
+  @media (min-width: 62.01rem) {
+    /* The headings, their lines and the pictures each stand at one height. */
+    .groups {
+      grid-template: auto auto auto / repeat(2, minmax(0, 1fr));
+      row-gap: 0;
+      --alone: 3.03;
+    }
+    .groups > :global(section) {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 3;
+    }
+    .groups > :global(section > .cards) {
+      grid-row: 3;
+      margin-top: 0;
+    }
+    /* Two next to each other can't both be held below the header. */
+    .groups > :global(.held > .heading) {
+      position: relative;
+      top: 0;
+    }
+    .groups > :global(.held > .heading::after),
+    .groups > :global(.held > .heading button) {
+      display: none;
+    }
   }
   .link {
     margin-left: var(--space-2);
