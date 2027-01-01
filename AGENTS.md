@@ -7,7 +7,7 @@ This repository builds a map and reference for players of Ardenfall. [`ROADMAP.m
 - Run commands inside `nix develop`, or let direnv enter it. `flake.nix` and `.github/workflows/ci.yml` pin tool versions separately, so check both when one moves.
 - Install with `bun install --frozen-lockfile`. [`package.json`](package.json) and [`site/package.json`](site/package.json) define the scripts, and [CI](.github/workflows/ci.yml) shows which ones have to pass.
 - `bun run test` tests the pipeline and the controller. The tests of the site read two finished builds, so run `bun run --cwd site build` and `build:test` before them, or they test an old one. `test:built` checks the files in seconds, `visit` opens every page, and `test` uses the pages in Chromium.
-- The hook before a push runs everything but `test`. GitHub runs that too, and `deploy` runs the ones for Firefox and WebKit.
+- The hook before a push runs everything but `test`. GitHub runs that too, and the tests for Firefox and WebKit.
 - After a change in `contract/src`, run `dotnet run --project contract/generate -- contract/generated` and commit the result. CI fails when the generated files differ.
 - Test the mod with [`scripts/test-mod.sh`](scripts/test-mod.sh). The hook before a push does it when a C# file has changed. CI can't, because the mod compiles against the files of the game.
 - Keep TypeScript below 6.1, because `typescript-eslint` doesn't support later versions.

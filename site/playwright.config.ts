@@ -47,7 +47,15 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"], launchOptions },
       testIgnore: "**/phone.e2e.ts",
     },
-    { name: "firefox", use: devices["Desktop Firefox"], grep: /@everywhere/ },
+    {
+      name: "firefox",
+      // Firefox's check of the graphics card sometimes gives up on GitHub's computers, which have none.
+      use: {
+        ...devices["Desktop Firefox"],
+        launchOptions: drawsInSoftware ? { firefoxUserPrefs: { "webgl.force-enabled": true } } : {},
+      },
+      grep: /@everywhere/,
+    },
     { name: "webkit", use: devices["Desktop Safari"], grep: /@everywhere/ },
     {
       name: "phone",
