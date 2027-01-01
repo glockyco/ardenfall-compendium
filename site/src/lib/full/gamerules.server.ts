@@ -319,12 +319,28 @@ const spellTable = () => {
     ],
   };
 };
-const hearing = () =>
-  n.hearing.map(({ isCrouched, stealth, share }) => ({
-    name: `${isCrouched ? "Crouched" : "Walking upright"}, ${statAt("stealth").name} ${stealth}`,
-    share: share / 100,
-    value: `${share}%`,
-  }));
+const hearingTable = () => {
+  const from = (metres: number) => (metres === 0 ? "Never" : `${metres} m`);
+  return {
+    title: statAt("stealth").name,
+    label: "How far away enemies can hear your steps",
+    columns: [{ label: "Crouching" }, { label: "Normal pace" }, { label: "Running" }],
+    groups: [
+      {
+        id: "steps",
+        rows: n.hearing.steps.map(({ stealth, crouched, usual, running }) =>
+          row(`${stealth}`, [crouched, usual, running].map(from), { id: `steps-${stealth}` }),
+        ),
+      },
+    ],
+  };
+};
+/** Where a player finds an item for sure, without a theft or a lock. */
+function lyingOf(item: Link, kind: "lying" | "container") {
+  const all = itemOf(item).versions.flatMap(({ sources }) => sources);
+  const own = all.find((source) => source.kind === kind && source.chance.kind === "certain" && source.conditions.length === 0); // prettier-ignore
+  return own?.place ? { name: item.name, count: own.count, place: own.place.name } : null;
+}
 
 /** Where a player can brew and cook, one row for each place. */
 const benchTable = () => ({
@@ -414,18 +430,28 @@ function facts(): RuleFacts {
     lockpicks: { seller: picks.sellers[0]!, price: picks.price },
     lock: { shown: Math.round(chance.shown * 100), real: Math.round(chance.real * 100) },
     refusedAt: factionList().steps[0]!.name,
+    torches: sure(lyingOf(n.night.torch.item, "lying"), "where a torch is"),
+    eyes: sure(
+      n.night.eyes.flatMap((item) => lyingOf(item, "container") ?? [])[0],
+      "what lets a player see in the dark",
+    ),
     hidden: { melee: stealthOf(false), bow: stealthOf(true) },
   };
 }
 
+const placeNamedIn = (names: readonly string[]) =>
+  [...placeDocuments.values()]
+    .filter(({ name }) => names.includes(name))
+    .map((place) => [place.name, placePath(place)] as const);
 /** The names that lead to a page, for all texts of this one. */
 function links(said: RuleFacts): Record<string, string> {
   const linkOf = ({ name, href }: Named) => [name, href] as const;
   const { supplies } = n.resting;
   return Object.fromEntries([
     ...[...placeDocuments.values()].filter(({ type, addition }) => type === "Settlement" && !addition).map((place) => [place.name, placePath(place)] as const), // prettier-ignore
+    ...placeNamedIn([said.torches.place, said.eyes.place]),
     ...peopleNamed([said.lockpicks.seller, ...[...people.values()].filter(({ buys, teaches }) => buys?.takesStolen || teaches.length > 0).map(({ name }) => name)]).map(linkOf), // prettier-ignore
-    ...[supplies, ...n.brewing.known.map(({ item }) => item), ...n.brewing.carried.map(({ item }) => item)].map((item) => linkOf(linkOfItem(item.name, itemOf(item)))), // prettier-ignore
+    ...[supplies, ...n.brewing.known.map(({ item }) => item), ...n.brewing.carried.map(({ item }) => item), ...n.night.eyes.filter(({ name }) => name === said.eyes.name)].map((item) => linkOf(linkOfItem(item.name, itemOf(item)))), // prettier-ignore
     ...obtainable.spells.filter(({ name }) => ["Mark", "Recall", "Levitation"].includes(name)).map(({ name, address }) => [name, `/spells/${address}`] as const), // prettier-ignore
     ["skill points", "/character"],
     ["traits", "/character#traits"],
@@ -481,7 +507,7 @@ function drawings() {
     casting: spellTable(),
     effects: withIcons(ruleEffects(n, soap.name), { [soap.name]: itemUrl(soap)! }),
     moving: movingTables(),
-    hearing: hearing(),
+    hearing: hearingTable(),
     locks: {
       levels: character.locks.levels.flatMap(({ name }) => (lockLevels.has(name) ? name : [])),
       icon: iconUrl(sure(itemOf(n.lockpick).icon, "how a lockpick looks")),

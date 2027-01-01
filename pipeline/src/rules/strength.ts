@@ -64,7 +64,7 @@ export function strengthRules(balance: Balance): StrengthRules {
 
 /**
  * The builds in whose code somebody has read the rules, as `fingerprint` computes them. After an update, compare the
- * named methods of the old and the new build, also those in standings.ts, crimes.ts and starting-effects.ts, before you
+ * named methods of the old and the new build, also those in standings.ts, crimes.ts and starting-effects.ts, and the values in unexported.ts, before you
  * add the new one.
  */
 const READ_BUILDS: readonly string[] = [
@@ -77,6 +77,6 @@ export function rulesRefusal(build: ReleasedBuild): string | null {
   const offered = fingerprint(build);
   return READ_BUILDS.includes(offered)
     ? null
-    : `Nobody has compared the rules in strength.ts, standings.ts, crimes.ts and starting-effects.ts with "${build.productName}" ${build.gameVersion}. ` +
-        `Read the methods that they name in that build, then add ${offered}.`;
+    : `Nobody has compared the rules in strength.ts, standings.ts, crimes.ts, starting-effects.ts and unexported.ts with "${build.productName}" ${build.gameVersion}. ` +
+        `Read the methods and the values that they name in that build, then add ${offered}.`;
 }

@@ -1,7 +1,10 @@
 <script lang="ts">
   import { picture } from "#lib/pictures.ts";
+  import NewHere from "#lib/full/NewHere.svelte";
+  import type { StartLink } from "#lib/full/start.server.ts";
   import { siteName } from "#lib/site.ts";
 
+  const { start }: { start: StartLink | undefined } = $props();
   /** The harbor with the name of the site and its search. It leaves room for what follows in the first screen. */
   const wide = picture("harbor-wide");
   const tall = picture("harbor-tall");
@@ -38,6 +41,7 @@
       </svg>
       Search for a quest, an item or a place
     </button>
+    {#if start}<NewHere {start} />{/if}
   </div>
 </section>
 
@@ -77,7 +81,7 @@
   span {
     color: var(--paint-dawn);
   }
-  p {
+  h1 + p {
     /* It stands in one line in the middle of a wide window. */
     max-width: none;
     margin-top: var(--space-2);
@@ -133,9 +137,6 @@
     }
     h1 span {
       display: block;
-    }
-    p {
-      font: var(--font-lead);
     }
     .search {
       gap: var(--space-2);

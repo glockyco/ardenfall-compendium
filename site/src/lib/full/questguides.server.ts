@@ -11,9 +11,17 @@ import { stillOf } from "#lib/map/still.ts";
 import { peopleNamed } from "./named.server.ts";
 import { placePath } from "./placelinks.ts";
 import { castUrl } from "./cast.server.ts";
-import { creatures, people, places, quests, questUrlAt, worldMap } from "./documents.server.ts";
+import {
+  creatures,
+  interiorMaps,
+  people,
+  places,
+  quests,
+  questUrlAt,
+  worldMap,
+} from "./documents.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
-import { insidesOf, onWorld, spotsAt } from "./insides.server.ts";
+import { insidesOf, isDrawn, onWorld, spotsAt } from "./insides.server.ts";
 import { type Piece, textOf } from "./links.ts";
 import { slug } from "./marks.ts";
 import { achievementPhoto, photosOf, questPhoto, type PhotoKind } from "./photos.server.ts";
@@ -132,12 +140,16 @@ export function photoAt(address: string, path: string): Photo | undefined {
   return scene ?? (kind === "item" ? cutout : undefined);
 }
 
-/** The interior in which the game marks these spots for a task of the quest. */
+/** The interior in which the game marks these spots for a task of the quest, or else the one whose map holds them. */
 const interiorOf = ({ steps }: Pick<QuestDocument, "steps">, [first]: GuidePart["spots"]): string =>
   steps
     .flatMap((step) => [step, ...step.anyOf])
     .find(({ spots }) => spots.some(({ x, z }) => x === first?.x && z === first.z))?.place
-    ?.address ?? "";
+    ?.address ??
+  (first && first.map !== "world"
+    ? [...interiorMaps.keys()].find((address) => isDrawn(address, first))
+    : undefined) ??
+  "";
 
 function partsOf(
   quest: Pick<QuestDocument, "address" | "steps">,

@@ -292,6 +292,7 @@ export class GuideSources {
       ...snapshot.plants,
       ...snapshot.doors,
       ...snapshot.containers,
+      ...snapshot.spawners,
       ...snapshot.entryAreas,
       ...snapshot.dialogues.flatMap(({ speakers }) => speakers),
       ...snapshot.quests.flatMap(({ objects }) => objects.flatMap(({ places }) => places)),

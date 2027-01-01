@@ -30,7 +30,10 @@
           "also": [],
           "instead": [],
           "places": [],
-          "experience": { "from": 9, "to": 9 }
+          "experience": {
+            "from": 9,
+            "to": 9
+          }
         }
       ]
     },
@@ -47,7 +50,10 @@
           "item": null,
           "from": "Merla Thistlewick",
           "reply": "(Snorf Friend) \"Your snorf looks well fed.\"",
-          "experience": { "from": 9, "to": 9 },
+          "experience": {
+            "from": 9,
+            "to": 9
+          },
           "page": {
             "kind": "person",
             "name": "Merla Thistlewick",
@@ -209,6 +215,29 @@
           "experience": null
         }
       ]
+    }
+  ],
+  "lasting": [
+    {
+      "stat": "strength",
+      "points": 4,
+      "quest": null,
+      "from": "Clogged Pump",
+      "reply": "[Kick the pump]",
+      "places": [
+        {
+          "place": {
+            "kind": "place",
+            "name": "Zorbleton",
+            "address": "zorbleton"
+          },
+          "needs": {
+            "stat": "strength",
+            "points": 7
+          }
+        }
+      ],
+      "also": "You also lose 1 Charisma."
     }
   ]
 }

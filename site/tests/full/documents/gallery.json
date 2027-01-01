@@ -1,0 +1,73 @@
+[
+  {
+    "address": "zorbleton-in-the-fog",
+    "title": "Zorbleton in the fog",
+    "region": "invented-fens",
+    "kind": "places",
+    "shows": ["places/zorbleton"],
+    "hour": 10.5,
+    "camera": {
+      "x": -210,
+      "y": -1060,
+      "heading": 90
+    },
+    "middle": 0.5,
+    "isOpening": true
+  },
+  {
+    "address": "merla-at-the-gate",
+    "title": "Merla at the gate",
+    "region": "invented-fens",
+    "kind": "people",
+    "shows": ["people/merla-thistlewick", "places/zorbleton"],
+    "hour": 10.5,
+    "camera": {
+      "x": -180,
+      "y": -1090,
+      "heading": 200
+    },
+    "middle": 0.1,
+    "isOpening": false
+  },
+  {
+    "address": "snorfblatt-in-the-reeds",
+    "title": "Snorfblatt in the reeds",
+    "region": "invented-fens",
+    "kind": "creatures",
+    "shows": ["creatures/snorfblatt"],
+    "hour": 10.5,
+    "camera": {
+      "x": -300,
+      "y": -410,
+      "heading": 10
+    },
+    "middle": 0.95,
+    "isOpening": false
+  },
+  {
+    "address": "water-in-zorbleton-cellar",
+    "title": "Water in Zorbleton Cellar",
+    "region": "invented-fens",
+    "kind": "interiors",
+    "shows": ["places/zorbleton-cellar"],
+    "hour": 10.5,
+    "camera": null,
+    "middle": 0.5,
+    "isOpening": false
+  },
+  {
+    "address": "old-wimble-alone",
+    "title": "Old Wimble alone",
+    "region": "invented-fens",
+    "kind": "people",
+    "shows": ["people/old-wimble"],
+    "hour": 10.5,
+    "camera": {
+      "x": -60,
+      "y": -250,
+      "heading": 300
+    },
+    "middle": 0.5,
+    "isOpening": false
+  }
+]

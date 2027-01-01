@@ -7,6 +7,7 @@
   import Groups from "./Groups.svelte";
   import LoreNotes from "./LoreNotes.svelte";
   import { tieMap } from "./maptie.svelte.ts";
+  import NewHere from "./NewHere.svelte";
   import Opening from "./Opening.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
@@ -127,6 +128,7 @@
 {#snippet opening()}
   <Opening pieces={data.opening}>
     {#each data.closed as pieces (pieces)}<p><Pieces {pieces} /></p>{/each}
+    {#if data.start}<NewHere start={data.start} />{/if}
   </Opening>
 {/snippet}
 {#snippet above()}

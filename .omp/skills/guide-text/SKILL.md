@@ -47,6 +47,10 @@ People in this game contradict each other on purpose. Before you state something
 - Open the picture of the place before you describe how it looks, and compare the direction of a thing with the spots in the export.
 - What only the Demo or nobody has shown goes into `TASKS.md` with its spot and the question, so that the next session in the game answers it.
 
+## Write about the first hour
+
+`start/first-hour.md` leads a new player from the beach to Bisawa, in the form of a walkthrough without endings. The places that its introduction names link to it. It names what is worth taking and where, and leaves the quests to their own walkthroughs.
+
 ## Sort the words and the enchantments
 
 The game puts neither into groups, so `words/list.md` and `enchantments/list.md` in the guides of the full game do. A point with others below it is the heading of a group, and `<!-- id: loud -->` gives it an address of its own. The publication stops when the game has a word or an enchantment that stands in no group, or the list one that the game lost.

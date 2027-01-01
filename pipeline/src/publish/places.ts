@@ -49,6 +49,8 @@ import { versionName } from "./version-name.ts";
 import type { PlacePage, World } from "./world.ts";
 import type { Crossing } from "../reach/evidence.ts";
 import { reasonsFor } from "./worthwhile.ts";
+import { vinesIn } from "./vines.ts";
+import type { Evidence } from "../reach/evidence.ts";
 import { UNNAMED } from "./unnamed.ts";
 
 const KINDS = [
@@ -87,7 +89,8 @@ type Section =
   | "shops"
   | "finds"
   | "plants"
-  | "containers";
+  | "containers"
+  | "vines";
 type Sections = { -readonly [S in Section]: PlaceDocument[S][number][] };
 
 /** One spot of a row, before equal ones in a place become one. */
@@ -98,7 +101,7 @@ interface Seen {
 }
 
 export function publishPlaces(
-  published: Pick<PublishedItems, "context" | "documents">,
+  published: Pick<PublishedItems, "context" | "documents" | "evidence">,
 ): PublishedPlaces {
   return new PlacePublisher(published).publish();
 }
@@ -113,14 +116,16 @@ class PlacePublisher {
 
   private readonly context: SourceContext;
   private readonly items: readonly ItemDocument[];
+  private readonly evidence: Evidence;
   /** By the address of an interior, the doors that everyone has passed who is in it. */
   readonly #passed = new Map<string, readonly Door[]>();
   /** The addresses of places where someone fights a player without a quest. */
   readonly #dangerous = new Set<string>();
 
-  constructor({ context, documents }: Parameters<typeof publishPlaces>[0]) {
+  constructor({ context, documents, evidence }: Parameters<typeof publishPlaces>[0]) {
     this.context = context;
     this.items = documents;
+    this.evidence = evidence;
     this.#pages = new Map(context.world.pages.map((page) => [page.address, page]));
     for (const address of this.#pages.keys()) {
       this.#sections.set(address, {
@@ -134,6 +139,7 @@ class PlacePublisher {
         finds: [],
         plants: [],
         containers: [],
+        vines: [],
       });
     }
   }
@@ -149,6 +155,7 @@ class PlacePublisher {
     this.#rides();
     this.#finds();
     this.#containers();
+    this.#vines();
     this.#named();
     const totals: Record<CountedKind, number> = {
       places: snapshot.places.length,
@@ -234,6 +241,7 @@ class PlacePublisher {
       containers: sections.containers.sort(
         (a, b) => inside(a) - inside(b) || byName(a, b) || b.count - a.count,
       ),
+      vines: sections.vines.sort(byName),
       nothing: isEmpty && places.length === 0 ? "No entries for this place." : null,
     };
   }
@@ -613,6 +621,15 @@ class PlacePublisher {
       seen.push({ name: containerName(rows, container), position, conditions });
     }
     this.#addRows("containers", seen);
+  }
+
+  #vines(): void {
+    // A part of the world without a page has no row for them.
+    const placed = vinesIn(this.context, this.evidence).filter(({ position }) =>
+      this.#sections.has(this.#link(position).address),
+    );
+    for (const [place, same] of this.#grouped(placed, ({ row }) => row))
+      this.#of(place.address).vines.push({ ...same[0]!.row, spots: this.#spots(same) });
   }
 
   #addRows(section: "doors" | "containers", seen: readonly Seen[]): void {
