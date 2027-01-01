@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// The build is served by Wrangler, so addresses, headers and the 404 page answer as on Cloudflare.
+// `serve.ts` serves the build, so addresses, headers and the 404 page answer as on Cloudflare.
 const port = Number(process.env.SITE_TEST_PORT ?? 8798);
 const fullPort = port + 1;
 export const fullUrl = `http://127.0.0.1:${fullPort}`;
@@ -57,12 +57,12 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: `wrangler dev --local --port ${port}`,
+      command: `node scripts/serve.ts --port ${port}`,
       url: `http://127.0.0.1:${port}`,
       reuseExistingServer: false,
     },
     {
-      command: `wrangler dev --local --port ${fullPort} --assets ${fullBuild}`,
+      command: `node scripts/serve.ts --port ${fullPort} --assets ${fullBuild}`,
       url: fullUrl,
       reuseExistingServer: false,
     },

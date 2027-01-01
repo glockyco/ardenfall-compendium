@@ -1,4 +1,4 @@
-# Serves a finished site on this computer as Cloudflare does, for `preview` and the tests. It has no address, so a
+# `scripts/serve.ts` serves a finished site with it as Cloudflare does, for `preview` and the tests. It has no address, so a
 # `wrangler deploy` without another configuration shows nothing to anyone. `live/wrangler.toml` and
 # `preview/wrangler.toml` belong to the published sites.
 name = "ardenfall-compendium-local"
