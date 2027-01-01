@@ -1,0 +1,171 @@
+{
+  "kind": "place",
+  "address": "utsu-ara-smithy",
+  "name": "Utsu-Ara Smithy",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Utsu-Ara Smithy is northwest of Ishgana in the Plains of Gan.",
+  "whereabouts": "Northwest of Ishgana, in the Plains of Gan",
+  "about": [
+    {
+      "mark": null,
+      "text": "The swords and arrows of the Arakasha soldiers come from Metalsmith Kita.",
+      "links": [
+        {
+          "text": "Metalsmith Kita",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Metalsmith Kita",
+            "address": "metalsmith-kita"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "She says that they once tried to pay her too little, so she left and came back only when they begged her.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "She also sells to you while she works at the furnace, if your reputation with the Arakasha is Neutral or better.",
+      "links": []
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Plains of Gan",
+    "address": "plains-of-gan"
+  },
+  "centre": {
+    "map": "world",
+    "x": -374.3,
+    "y": 46.4,
+    "z": -173.2
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [
+    {
+      "name": "Arakasha Guard",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -367.1,
+          "y": 45.2,
+          "z": -183.1
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Arakasha Guard",
+        "address": "arakasha-guard"
+      },
+      "forms": [
+        "Level 1, 203 health, gives 25 XP"
+      ]
+    },
+    {
+      "name": "Metalsmith Kita",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": -374.7,
+          "y": 45.2,
+          "z": -182.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Metalsmith Kita",
+        "address": "metalsmith-kita"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    }
+  ],
+  "creatures": [],
+  "quests": [],
+  "shops": [
+    {
+      "merchant": "Metalsmith Kita",
+      "page": {
+        "kind": "person",
+        "name": "Metalsmith Kita",
+        "address": "metalsmith-kita"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": -374.7,
+          "y": 45.2,
+          "z": -182.2
+        }
+      ],
+      "sells": [
+        "Weapons",
+        "Armor",
+        "Throwing weapons",
+        "Arrows"
+      ],
+      "conditions": [
+        {
+          "items": [],
+          "factions": [
+            "Arakasha Otsoboro"
+          ],
+          "quests": [],
+          "people": [],
+          "text": "Only sells to you if your reputation with Arakasha Otsoboro is Neutral or better.",
+          "short": "If your reputation with Arakasha Otsoboro is Neutral or better",
+          "kind": "needs",
+          "ask": {
+            "form": "if",
+            "words": "your reputation with Arakasha Otsoboro is Neutral or better",
+            "isEither": false
+          },
+          "until": null
+        }
+      ]
+    }
+  ],
+  "finds": [],
+  "plants": [],
+  "containers": [],
+  "nothing": null
+}

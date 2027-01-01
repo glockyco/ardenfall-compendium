@@ -1,0 +1,191 @@
+{
+  "kind": "item",
+  "address": "ye-who-supped-of-sazzian-lethe",
+  "name": "Ye Who Supped of Sazzian Lethe",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Note",
+  "icon": {
+    "sha256": "7af1970784e251f266da131b74c96a761b2f576b1ef679fd78a90928324fb63d",
+    "tint": "#92e96fff"
+  },
+  "easiest": {
+    "text": "You can find it at the Wind Beast Remains.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Wind Beast Remains",
+      "address": "wind-beast-remains"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Ye Who Supped of Sazzian Lethe",
+      "label": null,
+      "icon": {
+        "sha256": "7af1970784e251f266da131b74c96a761b2f576b1ef679fd78a90928324fb63d",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 2,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "O ye who supped of Sazzian lethe, drank deep of that draught of glittering promise: did its shining allure blind your seeing eyes, turn away your inward vision? Ye who proudly claim most ancient blood, who say with head raised high: I am our precursors’ progeny, blood of the greatest elves who trod these lands! Would those whose name you invoke be proud if they saw you? Or is the howling wind that plagues your shores the breath of their spirits, the accusatory wail of souls betrayed?\nA thousand thousand steps trod the feet of your ancestors across our blessed lands. Now in their tracks follow the boots of foreign men, and with your sanction they tread upon holy ground sold not for glory but gold! Is it the weight of that wealth which makes you walk with crooked backs, or is it guilt? Does still blood, that ancient blood, run through your veins or did the cup you drained wash it out?\nTheir promise glitters golden, yet is dry as sand. Keep drinking, and so shall you wither, until your dust blows to the beaches on breath of wind to be forgotten among a million million grains beyond count.\nYet hark! All is not lost, accursed drinker! Drink ye instead the honeyed wine of clarity, born from our lands, carried upon wings of home – stand firm on holy ground, turn your sight inward, and be again compelled by ancient blood of which you speak: not tongue, but hand must confess!\nSo sayeth ~The One Whose Blood Is Wine~"
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Wind Beast Remains",
+            "address": "wind-beast-remains",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -115.8,
+              "y": 47.4,
+              "z": -702.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

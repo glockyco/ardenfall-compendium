@@ -1,0 +1,739 @@
+{
+  "kind": "item",
+  "address": "crimson-marrow-greatsword",
+  "name": "Crimson Marrow Greatsword",
+  "addition": null,
+  "alsoCalled": [
+    "Bone Bleed Greatsword",
+    "Bone Whimper Greatsword",
+    "Bonebolt Greatsword",
+    "Burning Marrow Greatsword",
+    "Draining Bone Greatsword",
+    "Frosted Marrow Greatsword"
+  ],
+  "type": "Heavy Weapon",
+  "icon": {
+    "sha256": "2f1e45d823f9b9de160392e6f875c1f2bfe50160875f04bbee3204c21f1836fa",
+    "tint": "#7ae9c7ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Crimson Marrow Greatsword",
+      "label": "Plain",
+      "icon": {
+        "sha256": "2f1e45d823f9b9de160392e6f875c1f2bfe50160875f04bbee3204c21f1836fa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A traditional weapon crafted from monster bone and marrow",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 300,
+        "weight": 10,
+        "damage": 60,
+        "shot": null,
+        "heavyAttackDamage": 90,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 20
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Strength",
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 20,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "10%",
+            "note": "1.3x damage",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "200%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Bone Bleed Greatsword",
+      "label": "Bone Bleed Greatsword",
+      "icon": {
+        "sha256": "2f1e45d823f9b9de160392e6f875c1f2bfe50160875f04bbee3204c21f1836fa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A traditional weapon crafted from monster bone and marrow",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 350,
+        "weight": 10,
+        "damage": 60,
+        "shot": null,
+        "heavyAttackDamage": 90,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 20
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Strength",
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 20,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "10%",
+            "note": "1.3x damage",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "200%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Heavy Attack",
+            "from": "Absorb Health",
+            "text": "Absorbs 4 Health from the target to you over 1 second.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_weapon",
+                "minimum": 20
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    32
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Absorb Health"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Bone Whimper Greatsword",
+      "label": "Bone Whimper Greatsword",
+      "icon": {
+        "sha256": "2f1e45d823f9b9de160392e6f875c1f2bfe50160875f04bbee3204c21f1836fa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A traditional weapon crafted from monster bone and marrow",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 350,
+        "weight": 10,
+        "damage": 60,
+        "shot": null,
+        "heavyAttackDamage": 90,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 20
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Strength",
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 20,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "10%",
+            "note": "1.3x damage",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "200%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Heavy Attack",
+            "from": "Absorb Stamina",
+            "text": "Absorbs 2 Stamina from the target to you over 1 second.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_weapon",
+                "minimum": 20
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    16
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Absorb Stamina"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Bonebolt Greatsword",
+      "label": "Bonebolt Greatsword",
+      "icon": {
+        "sha256": "2f1e45d823f9b9de160392e6f875c1f2bfe50160875f04bbee3204c21f1836fa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A traditional weapon crafted from monster bone and marrow",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 350,
+        "weight": 10,
+        "damage": 60,
+        "shot": null,
+        "heavyAttackDamage": 90,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 20
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Strength",
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 20,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "10%",
+            "note": "1.3x damage",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "200%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Heavy Attack",
+            "from": "Shock",
+            "text": "Applies 2.1 Shock Damage and reduces Stamina by 1 over 0.5 seconds. Heavy attack deals Shock Damage.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_weapon",
+                "minimum": 20
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    17
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                {
+                  "by": [
+                    0,
+                    8
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Shock"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Burning Marrow Greatsword",
+      "label": "Burning Marrow Greatsword",
+      "icon": {
+        "sha256": "2f1e45d823f9b9de160392e6f875c1f2bfe50160875f04bbee3204c21f1836fa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A traditional weapon crafted from monster bone and marrow",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 350,
+        "weight": 10,
+        "damage": 60,
+        "shot": null,
+        "heavyAttackDamage": 90,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 20
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Strength",
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 20,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "10%",
+            "note": "1.3x damage",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "200%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Heavy Attack",
+            "from": "Burning",
+            "text": "Applies 2 Fire Damage over 3 seconds. Heavy attack deals Fire Damage.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_weapon",
+                "minimum": 20
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    16
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Burning"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Draining Bone Greatsword",
+      "label": "Draining Bone Greatsword",
+      "icon": {
+        "sha256": "2f1e45d823f9b9de160392e6f875c1f2bfe50160875f04bbee3204c21f1836fa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A traditional weapon crafted from monster bone and marrow",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 350,
+        "weight": 10,
+        "damage": 60,
+        "shot": null,
+        "heavyAttackDamage": 90,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 20
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Strength",
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 20,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "10%",
+            "note": "1.3x damage",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "200%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Heavy Attack",
+            "from": "Absorb Mana",
+            "text": "Absorbs 2 Mana from the target to you over 1 second.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_weapon",
+                "minimum": 20
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    16
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Absorb Mana"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Frosted Marrow Greatsword",
+      "label": "Frosted Marrow Greatsword",
+      "icon": {
+        "sha256": "2f1e45d823f9b9de160392e6f875c1f2bfe50160875f04bbee3204c21f1836fa",
+        "tint": "#7ae9c7ff"
+      },
+      "facts": {
+        "description": "A traditional weapon crafted from monster bone and marrow",
+        "slot": "One hand",
+        "twoHanded": false,
+        "value": 350,
+        "weight": 10,
+        "damage": 60,
+        "shot": null,
+        "heavyAttackDamage": 90,
+        "scale": {
+          "curve": "melee",
+          "attribute": "strength",
+          "skill": "heavy_weapon",
+          "minimum": 20
+        },
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": "Strength",
+        "skill": {
+          "name": "Heavy Weapon",
+          "minimum": 20,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Critical hit",
+            "value": "10%",
+            "note": "1.3x damage",
+            "remark": null
+          },
+          {
+            "label": "Stealth attack",
+            "value": "1.5x damage",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Attack speed",
+            "value": "200%",
+            "note": null,
+            "remark": null
+          },
+          {
+            "label": "Durability",
+            "value": "750 hits",
+            "note": "and then only half the damage",
+            "remark": "Once it breaks, it does half its damage."
+          }
+        ],
+        "effects": [
+          {
+            "when": "On Heavy Attack",
+            "from": "Frost",
+            "text": "Slows down and applies 2 Frost Damage over 4 seconds. Heavy attack deals Frost Damage.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": "strength",
+                "skill": "heavy_weapon",
+                "minimum": 20
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    16
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                },
+                null
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Frost"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

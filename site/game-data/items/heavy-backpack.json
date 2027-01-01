@@ -1,0 +1,96 @@
+{
+  "kind": "item",
+  "address": "heavy-backpack",
+  "name": "Heavy Backpack",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Backpack",
+  "icon": {
+    "sha256": "bf53de0d2f31f679c179c534d09bc045f1a1e20acf3eba9f84b75a8a7b6a82c7",
+    "tint": "#e9a46fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Heavy Backpack",
+      "label": null,
+      "icon": {
+        "sha256": "bf53de0d2f31f679c179c534d09bc045f1a1e20acf3eba9f84b75a8a7b6a82c7",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Back",
+        "twoHanded": false,
+        "value": 1000,
+        "weight": 0,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Fortitude",
+          "minimum": 8,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "On Equip",
+            "from": "Carry Weight",
+            "text": "+30 Max Carry Weight.",
+            "grows": {
+              "scale": {
+                "curve": "enchantment",
+                "attribute": null,
+                "skill": "endurance",
+                "minimum": 8
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    100
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Carry Weight"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

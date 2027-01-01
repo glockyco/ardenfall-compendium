@@ -1,0 +1,79 @@
+{
+  "kind": "creature",
+  "address": "gorash",
+  "name": "Gorash",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -448.7,
+          "y": 23.8,
+          "z": -410.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 7",
+      "name": "Gorash",
+      "level": 7,
+      "health": 120,
+      "physicalArmor": 14,
+      "magicArmor": 14,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 11,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": "The Gorash is west of Ishgana.",
+  "isPlaced": true,
+  "boss": false,
+  "armor": "Its armor blocks half of a hit of 14 damage. It blocks a smaller share of stronger hits.",
+  "armorAt": [],
+  "drops": [],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

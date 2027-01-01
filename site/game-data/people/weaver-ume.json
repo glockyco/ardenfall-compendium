@@ -1,0 +1,631 @@
+{
+  "kind": "person",
+  "address": "weaver-ume",
+  "name": "Weaver Ume",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -245.7,
+          "y": 48.6,
+          "z": -390.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -262.5,
+          "y": 43.3,
+          "z": -415.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "later",
+          "text": "Appears once the festival has started in the quest \"Festival of the Wandering Wind\".",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "until",
+            "clause": "the festival has started in the quest \"Festival of the Wandering Wind\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Weaver Ume",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Ishgana",
+      "address": "ishgana"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Weaver Ume in Ishgana",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Old",
+  "groups": [
+    "Ishgana Wind Wizards"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [
+    {
+      "item": {
+        "name": "Wish Charm",
+        "address": "wish-charm"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Festival of the Wandering Wind"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Festival of the Wandering Wind\", once the festival has started.",
+          "short": "Quest: Festival of the Wandering Wind",
+          "moment": {
+            "relation": "once",
+            "clause": "the festival has started",
+            "secret": null
+          },
+          "during": "Festival of the Wandering Wind"
+        }
+      ]
+    }
+  ],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Renhai's Wind Wizard Robes",
+        "address": "renhais-wind-wizard-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Weaver Ume",
+          "kind": "kill",
+          "text": "Weaver Ume wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Pacifist's Mercy",
+        "address": "scroll-of-pacifists-mercy"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "value": 20,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Weaver Ume",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [
+    {
+      "quest": "A Breath of Fresh Air",
+      "stages": [
+        "before",
+        "during"
+      ]
+    }
+  ],
+  "voice": "I weave garments for our wizards, delighting in bright colors and loose robes that flow freely in the wind.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Please, leave me alone. I don't want any trouble...",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Tell me about what you do.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I weave garments for our wizards, delighting in bright colors and loose robes that flow freely in the wind.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": [
+        {
+          "quest": "Where the Wind Blows",
+          "answers": [
+            {
+              "ask": null,
+              "when": "While you're on the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I hear you've taken on the task of locating our missing Wind Wizards.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I pray for your success, outsider. May whatever power remains in the Ori Tree guide and bless you in your quest.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "I have but garments to offer, though I will assist you in any way I can.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": null,
+              "when": null,
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "Thank you for doing what you could to reunite us with our missing kith.",
+                          "isAct": false
+                        }
+                      ]
+                    },
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "We all owe you a debt of gratitude for what you've done - to rescue those you didn't know and to bring life back to the Ori Tree.",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "ask": null,
+              "when": "While you're on the quest",
+              "beats": [
+                {
+                  "kind": "says",
+                  "lines": [
+                    {
+                      "speaker": null,
+                      "parts": [
+                        {
+                          "text": "What can I help you with, viasha?",
+                          "isAct": false
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -245.7,
+          "y": 48.6,
+          "z": -390.6
+        },
+        "ground": {
+          "x": -245.7,
+          "z": -390.6,
+          "radius": null,
+          "corners": [
+            {
+              "x": -241,
+              "z": -396.9
+            },
+            {
+              "x": -239.3,
+              "z": -386
+            },
+            {
+              "x": -250.4,
+              "z": -384.3
+            },
+            {
+              "x": -252.1,
+              "z": -395.3
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 12,
+        "act": "rest",
+        "doing": "Rests",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -255.4,
+          "y": 44.9,
+          "z": -425
+        },
+        "ground": {
+          "x": -255.4,
+          "z": -425,
+          "radius": null,
+          "corners": [
+            {
+              "x": -268.7,
+              "z": -434.7
+            },
+            {
+              "x": -242.1,
+              "z": -434.7
+            },
+            {
+              "x": -242.1,
+              "z": -415.3
+            },
+            {
+              "x": -268.7,
+              "z": -415.3
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 12,
+        "to": 18,
+        "act": "work",
+        "doing": "Works at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -245.7,
+          "y": 48.6,
+          "z": -390.6
+        },
+        "ground": {
+          "x": -245.7,
+          "z": -390.6,
+          "radius": null,
+          "corners": [
+            {
+              "x": -241,
+              "z": -396.9
+            },
+            {
+              "x": -239.3,
+              "z": -386
+            },
+            {
+              "x": -250.4,
+              "z": -384.3
+            },
+            {
+              "x": -252.1,
+              "z": -395.3
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 18,
+        "to": 24,
+        "act": "rest",
+        "doing": "Rests",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -253,
+          "y": 52,
+          "z": -475.5
+        },
+        "ground": {
+          "x": -253,
+          "z": -475.5,
+          "radius": null,
+          "corners": [
+            {
+              "x": -243.9,
+              "z": -460.4
+            },
+            {
+              "x": -268.2,
+              "z": -466.4
+            },
+            {
+              "x": -262.1,
+              "z": -490.7
+            },
+            {
+              "x": -237.8,
+              "z": -484.6
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -245.7,
+      "z": -390.6,
+      "radius": null,
+      "corners": [
+        {
+          "x": -241,
+          "z": -396.9
+        },
+        {
+          "x": -239.3,
+          "z": -386
+        },
+        {
+          "x": -250.4,
+          "z": -384.3
+        },
+        {
+          "x": -252.1,
+          "z": -395.3
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Treefeller Narihari",
+        "called": "Treefeller Narihari"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 12
+      },
+      {
+        "from": 18,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

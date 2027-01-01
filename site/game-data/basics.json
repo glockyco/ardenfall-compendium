@@ -1,0 +1,517 @@
+{
+  "headshot": 1.5,
+  "bounties": {
+    "theftTimes": 2,
+    "theftLeast": 10,
+    "lock": 50,
+    "assault": 50,
+    "kill": 1000
+  },
+  "guards": {
+    "stopAt": 500,
+    "bountyForDay": 100
+  },
+  "fullAlchemy": 63,
+  "belowSkill": {
+    "item": 50,
+    "enchantments": 30
+  },
+  "broken": {
+    "item": 50,
+    "enchantments": 30
+  },
+  "levels": [
+    {
+      "level": 1,
+      "xp": 80
+    },
+    {
+      "level": 2,
+      "xp": 89
+    },
+    {
+      "level": 3,
+      "xp": 142
+    },
+    {
+      "level": 4,
+      "xp": 197
+    },
+    {
+      "level": 5,
+      "xp": 255
+    },
+    {
+      "level": 6,
+      "xp": 315
+    },
+    {
+      "level": 7,
+      "xp": 375
+    },
+    {
+      "level": 8,
+      "xp": 438
+    },
+    {
+      "level": 9,
+      "xp": 501
+    },
+    {
+      "level": 10,
+      "xp": 566
+    },
+    {
+      "level": 11,
+      "xp": 631
+    },
+    {
+      "level": 12,
+      "xp": 697
+    },
+    {
+      "level": 13,
+      "xp": 765
+    },
+    {
+      "level": 14,
+      "xp": 832
+    },
+    {
+      "level": 15,
+      "xp": 901
+    },
+    {
+      "level": 16,
+      "xp": 971
+    },
+    {
+      "level": 17,
+      "xp": 1041
+    },
+    {
+      "level": 18,
+      "xp": 1111
+    },
+    {
+      "level": 19,
+      "xp": 1183
+    }
+  ],
+  "moving": {
+    "runSpeed": 200,
+    "crouchSpeed": 71,
+    "heavyArmorSpeed": 90,
+    "jumpStamina": 0,
+    "dodgeStamina": 20,
+    "refill": {
+      "from": 2.4,
+      "to": 4.5
+    },
+    "fall": {
+      "free": 10,
+      "least": 5,
+      "eachMeter": 2
+    },
+    "breath": {
+      "seconds": 10,
+      "eachEndurance": 1,
+      "damage": 8
+    }
+  },
+  "saving": {
+    "minutes": 5,
+    "kept": 4,
+    "enemies": 15
+  },
+  "difficulties": [
+    {
+      "name": "Exploration",
+      "dealt": 150,
+      "taken": 75
+    },
+    {
+      "name": "Balanced",
+      "dealt": 100,
+      "taken": 100
+    }
+  ],
+  "resting": {
+    "supplies": {
+      "name": "Camping Supplies",
+      "address": "camping-supplies"
+    },
+    "day": 29,
+    "rested": {
+      "xp": 1,
+      "minutes": 36
+    }
+  },
+  "growth": {
+    "lastLevel": 20,
+    "attribute": {
+      "start": 10,
+      "most": 15
+    },
+    "majorSkill": 1
+  },
+  "blocking": {
+    "damage": 50,
+    "parrySeconds": 0.3,
+    "parryStuns": 1.5,
+    "above": 3,
+    "chance": 25
+  },
+  "stagger": {
+    "health": 30,
+    "seconds": 0.8
+  },
+  "armor": {
+    "least": 25,
+    "ratings": [
+      5,
+      10,
+      20
+    ],
+    "hits": [
+      {
+        "hit": 10,
+        "left": [
+          7,
+          5,
+          3
+        ]
+      },
+      {
+        "hit": 20,
+        "left": [
+          16,
+          13,
+          10
+        ]
+      },
+      {
+        "hit": 40,
+        "left": [
+          36,
+          32,
+          27
+        ]
+      },
+      {
+        "hit": 80,
+        "left": [
+          75,
+          71,
+          64
+        ]
+      }
+    ]
+  },
+  "weapons": [
+    {
+      "name": "Dagger",
+      "heavy": 1.2,
+      "critical": {
+        "chance": 20,
+        "times": 1.2
+      },
+      "stealth": 1.5,
+      "bleeds": 40,
+      "stuns": 0,
+      "stamina": {
+        "attack": 7,
+        "heavy": 20,
+        "block": 8
+      },
+      "chargeSpeed": 80
+    },
+    {
+      "name": "Katana",
+      "heavy": 1.2,
+      "critical": {
+        "chance": 20,
+        "times": 1.2
+      },
+      "stealth": 1.5,
+      "bleeds": 25,
+      "stuns": 0,
+      "stamina": {
+        "attack": 7,
+        "heavy": 24,
+        "block": 8
+      },
+      "chargeSpeed": 60
+    },
+    {
+      "name": "Greatsword",
+      "heavy": 1.5,
+      "critical": {
+        "chance": 10,
+        "times": 1.3
+      },
+      "stealth": 1.5,
+      "bleeds": 0,
+      "stuns": 0,
+      "stamina": {
+        "attack": 12,
+        "heavy": 26,
+        "block": 1
+      },
+      "chargeSpeed": 100
+    },
+    {
+      "name": "Greataxe",
+      "heavy": 1.5,
+      "critical": {
+        "chance": 10,
+        "times": 1.3
+      },
+      "stealth": 1.5,
+      "bleeds": 0,
+      "stuns": 30,
+      "stamina": {
+        "attack": 12,
+        "heavy": 28,
+        "block": 1
+      },
+      "chargeSpeed": 40
+    }
+  ],
+  "running": {
+    "light": 5,
+    "heavy": 10,
+    "pause": 1,
+    "emptyPause": 4
+  },
+  "overburdened": 50,
+  "hearing": [
+    {
+      "isCrouched": false,
+      "stealth": 3,
+      "share": 100
+    },
+    {
+      "isCrouched": false,
+      "stealth": 10,
+      "share": 100
+    },
+    {
+      "isCrouched": false,
+      "stealth": 25,
+      "share": 64
+    },
+    {
+      "isCrouched": true,
+      "stealth": 3,
+      "share": 25
+    },
+    {
+      "isCrouched": true,
+      "stealth": 10,
+      "share": 9
+    },
+    {
+      "isCrouched": true,
+      "stealth": 25,
+      "share": 1
+    }
+  ],
+  "crime": {
+    "refusal": 100,
+    "attackAt": 5000,
+    "keeps": [
+      {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      }
+    ]
+  },
+  "offences": {
+    "failedCheck": 25,
+    "kill": 100,
+    "hit": 30,
+    "hitForGood": 10,
+    "theft": {
+      "least": 5,
+      "most": 60
+    },
+    "theftForGood": 10
+  },
+  "lockpick": {
+    "name": "Lockpick",
+    "address": "lockpick"
+  },
+  "repair": {
+    "cost": 1,
+    "kit": {
+      "name": "Repair Kit",
+      "address": "repair-kit"
+    },
+    "uses": 5,
+    "points": 5,
+    "share": 10
+  },
+  "merchants": {
+    "goods": 1,
+    "money": 2
+  },
+  "brewing": {
+    "stations": [
+      {
+        "craft": "cooking",
+        "name": "Cooking Pot",
+        "place": {
+          "kind": "place",
+          "name": "Meiji Teahouse",
+          "address": "meiji-teahouse"
+        },
+        "spot": {
+          "map": "world",
+          "x": -438.9,
+          "y": 27.6,
+          "z": -706.2
+        }
+      },
+      {
+        "craft": "alchemy",
+        "name": "Alchemy Bench",
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -201.1,
+          "y": 32.9,
+          "z": -1120.3
+        }
+      },
+      {
+        "craft": "cooking",
+        "name": "Cooking Pot",
+        "place": {
+          "kind": "place",
+          "name": "Bisawa",
+          "address": "bisawa"
+        },
+        "spot": {
+          "map": "world",
+          "x": -219.3,
+          "y": 32.3,
+          "z": -1115.2
+        }
+      },
+      {
+        "craft": "cooking",
+        "name": "Cooking Pot",
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -239.9,
+          "y": 47,
+          "z": -473.5
+        }
+      },
+      {
+        "craft": "alchemy",
+        "name": "Alchemy Bench",
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -254.4,
+          "y": 47,
+          "z": -483.6
+        }
+      },
+      {
+        "craft": "cooking",
+        "name": "Cooking Pot",
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": -2.3,
+          "y": 32.5,
+          "z": -1078.5
+        }
+      },
+      {
+        "craft": "alchemy",
+        "name": "Alchemy Bench",
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 24,
+          "y": 40.1,
+          "z": -1040
+        }
+      },
+      {
+        "craft": "cooking",
+        "name": "Cooking Pot",
+        "place": {
+          "kind": "place",
+          "name": "Outlaw Hideout",
+          "address": "outlaw-hideout"
+        },
+        "spot": {
+          "map": "interior",
+          "x": -2341.2,
+          "y": 11.8,
+          "z": 3161.5
+        }
+      },
+      {
+        "craft": "alchemy",
+        "name": "Alchemy Bench",
+        "place": {
+          "kind": "place",
+          "name": "Outlaw Hideout",
+          "address": "outlaw-hideout"
+        },
+        "spot": {
+          "map": "interior",
+          "x": -2339.3,
+          "y": 11.8,
+          "z": 3155.7
+        }
+      }
+    ],
+    "carried": [
+      {
+        "craft": "cooking",
+        "item": {
+          "name": "Cooking Backpack",
+          "address": "cooking-backpack"
+        }
+      }
+    ],
+    "known": [
+      {
+        "craft": "cooking",
+        "item": {
+          "name": "Common Cooked Meat",
+          "address": "cooked-meat"
+        }
+      }
+    ]
+  }
+}

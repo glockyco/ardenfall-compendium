@@ -1,0 +1,765 @@
+{
+  "kind": "person",
+  "address": "shrinemaiden-norie",
+  "name": "Shrinemaiden Norie",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Utsu-Ara Watchtower",
+        "address": "utsu-ara-watchtower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -349.9,
+          "y": 46.7,
+          "z": -201.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Shrinemaiden Norie",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Utsu-Ara Watchtower",
+      "address": "utsu-ara-watchtower"
+    },
+    "quests": [
+      "Flowers On Their Grave"
+    ],
+    "tells": [],
+    "first": "Shrinemaiden Norie starts the quest \"Flowers On Their Grave\" at the Utsu-Ara Watchtower",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Old",
+  "groups": [
+    "Arakasha Otsoboro"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [
+    {
+      "item": {
+        "name": "Arakasha Hierarchical Symbol",
+        "address": "arakasha-hierarchical-symbol"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Flowers On Their Grave"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Flowers On Their Grave\".",
+          "short": "Quest: Flowers On Their Grave",
+          "moment": null,
+          "during": "Flowers On Their Grave"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arakasha Hierarchical Symbol",
+        "address": "arakasha-hierarchical-symbol"
+      },
+      "version": null,
+      "type": "Quest item",
+      "value": 0,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Flowers On Their Grave"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Available once you have killed the bandits at the Haneyura Temple of the Flower in the quest \"Flowers On Their Grave\".",
+          "short": "Quest: Flowers On Their Grave",
+          "moment": {
+            "relation": "once",
+            "clause": "you have killed the bandits at the Haneyura Temple of the Flower in the quest \"Flowers On Their Grave\"",
+            "secret": null
+          },
+          "during": null
+        }
+      ]
+    }
+  ],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [
+    {
+      "quest": "Flowers On Their Grave",
+      "conditions": []
+    }
+  ],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Robes",
+        "address": "robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Shrinemaiden Norie",
+          "kind": "kill",
+          "text": "Shrinemaiden Norie wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [
+    {
+      "quest": "Flowers On Their Grave",
+      "stages": [
+        "before",
+        "during"
+      ]
+    }
+  ],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Welcome to the threefold shrine of Arshakazi, traveler.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Arshakazi? Who or what is that?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The great spirit of Sky and Wind, in whose breath dances Taihosho with his consorts, giving us days and nights, seasons and years. He is the mover of all and sees worship in every temple of Arakasha.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "You are ignorant, I see - ask what you wish to know, and I will enlighten.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "Taihosho and his consorts? Who are they?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Taihosho is the sun, who is also Arshakazi's eye. In the day he watches and dances in the Great Wind's breath. His consorts are the moons, who are also Arshakazi's eyes. They watch and dance at night.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Only the third moon, the third eye is closed, like our own. She is the keeper of secrets, hidden from even Arshakazi himself.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "replies",
+                      "replies": [
+                        {
+                          "asks": [
+                            {
+                              "text": "How can Taihosho be both a spirit of his own, and the eye of Arshakazi?",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "In sacred symmetry, all things are two. We have two eyes, two hands, two feet. We also have two ears, two nostrils, two arms and two legs, and two lungs to keep the breath of life in our chests. Just so, all things have two natures. The sun is both eye and spirit, both part of something greater and a thing upon itself.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "It is the same for all of us. I am Karu, part of my people. Together, we all form a great body, and each of us is an organ that fulfills a purpose. But I am also myself, whole of being, with individual want and will.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "In each of us, we can observe the sacred two and three. The sacred pairs - three together, two of each. All threes consist of twos, and all twos come to form threes. From two natures comes one, and together they are three. Ponder upon it, and find enlightenment.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "What do you mean by our own third eye being closed?",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "When our race was young, we had a third eye between the two, which could see what the others cannot. Yet long ago, in times before memory, our third eye closed, for it saw too much. True enlightenment would overwhelm our minds. Only when we prepare it shall our third eye again open.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Like you teach a man to read letter by letter, so must we attain enlightenment truth by truth. Only when we have learned all letters can we read and grasp what is written in a book. Just so, when we have grasped all truths shall our third eye open and reveal to us what was hidden.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "Why is the third moon hidden from Arshakazi?",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "She is the dark consort, the silent consort, the hidden consort, both unseeing and unseen. Three in one and two, as all things are.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "For Taihosho is truth come to light, among his consorts there must be truth hidden in dark, to preserve his sacred symmetry. She represents all that is good in darkness: if you keep secrets, reveal them to her; she shall keep them with you and grant you comfort.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "She is the refuge of secret lovers, who discovered would suffer shame. She is the refuge of scholars whose knowledge is too dangerous to share. She is the refuge of all truths the world cannot bear, the one who gives solace in the night without holding judgment.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "I have other questions about the spirits.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Ask what you wish, and I shall give answer.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "What do you mean by the mover of all?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Arshakazi is the sky and the wind: all that moves moves by his breath. The sun and the moons move across the sky because he breathes. The running water of rivers and the waves of the seas, trees that drop their seeds to be carried to new soil, the very air that courses through our lungs and gives us life.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "There is no life in stillness: all that lives is in motion. Even the mountain rock, hard and solid under our feet, shudders in the wind and comes alive with rockfall. Wherever Arshakazi breathes, there is life. All the world moves at his behest, and in his voice we hear the song that shapes what is.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "Every temple in Arakasha territory worships the same spirit?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Every temple in Aruden worships Arshakazi, whether they know it or not. He is the mover of all things, and the spirits of the land are the hands that work his will. Even if you give offerings to the lowliest of spirits, you do praise to the highest of them all.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Those at the coast... what is the name of their town? Akaga? They worship the Great Ogobi, a spirit of the land who gave protection in times of calamity. Did he not act in Arshakazi's will? If so, by giving him worship, they give it also to Arshakazi, just as when you honor the messenger of a lord, you honor the master he serves.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "replies",
+                      "replies": [
+                        {
+                          "asks": [
+                            {
+                              "text": "Are you saying all spirits serve your Arshakazi?",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Serve is not the word I would use, but yes. Arshakazi is the one who has bestowed upon this world its rules. Things fall to the ground instead of floating to the sky because this is what he decreed. You see a distant light before you hear a distant sound because he made one faster than the other.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Can you break the laws of the world? Not even the greatest sorcerer can undo what Arshakazi decreed. All that lives, all that exists follows his rules, whether they are aware of it or not. And so, you can say that every spirit, small or great, does his bidding.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "You speak of low and high spirits. Is there a difference between them?",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Of course. Like all things in the world, so do the spirits have a hierarchy. And like all things that are well-ordered, it is split in three, just like the three elements and the three sacred pairs of our bodies.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "On the highest level thrones Arshakazi, the great mover of all things, along with Taihosho who is his right eye, and his consorts who are the left. They are thought and sense and mind of the world.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Below are the spirits of the land, those you find worshipped at local shrines across Aruden. Spirits of mountains, of rivers, of the sea and the soil. They are the hands that act, the children of the wind who manifest his will, the fire of life that courses through the world.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "At the bottom are the spirits of our ancestors, the ones that came before. They are the feet that root us to the soil, they are the memory that makes us remember who we are, they are the earth we walk upon. All you see around us was shaped by their hands, and their legacy remains to inspire us.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Thus are the spirits divided in three, like our bodies are divided in three, and the elements are divided in three, and all good order is divided in three.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "asks": [
+                            {
+                              "text": "I have other questions about the spirits.",
+                              "needs": []
+                            }
+                          ],
+                          "beats": [
+                            {
+                              "kind": "says",
+                              "lines": [
+                                {
+                                  "speaker": null,
+                                  "parts": [
+                                    {
+                                      "text": "Ask what you wish, and I shall give answer.",
+                                      "isAct": false
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Utsu-Ara Watchtower",
+          "address": "utsu-ara-watchtower"
+        },
+        "spot": {
+          "map": "world",
+          "x": -333.1,
+          "y": 52,
+          "z": -191.3
+        },
+        "ground": {
+          "x": -333.1,
+          "z": -191.3,
+          "radius": null,
+          "corners": [
+            {
+              "x": -339.4,
+              "z": -198.4
+            },
+            {
+              "x": -326.8,
+              "z": -198.4
+            },
+            {
+              "x": -326.8,
+              "z": -184.3
+            },
+            {
+              "x": -339.4,
+              "z": -184.3
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "walk",
+        "doing": "Walks around",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Utsu-Ara Watchtower",
+          "address": "utsu-ara-watchtower"
+        },
+        "spot": {
+          "map": "world",
+          "x": -349.9,
+          "y": 46.7,
+          "z": -201.5
+        },
+        "ground": {
+          "x": -349.9,
+          "z": -201.5,
+          "radius": 12,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -333.1,
+      "z": -191.3,
+      "radius": null,
+      "corners": [
+        {
+          "x": -339.4,
+          "z": -198.4
+        },
+        {
+          "x": -326.8,
+          "z": -198.4
+        },
+        {
+          "x": -326.8,
+          "z": -184.3
+        },
+        {
+          "x": -339.4,
+          "z": -184.3
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Monk Koi",
+        "called": "Monk Koi"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

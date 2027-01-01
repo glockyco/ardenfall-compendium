@@ -1,0 +1,357 @@
+{
+  "kind": "person",
+  "address": "begari-qul-begari",
+  "name": "Begari qul Begari",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 71.4,
+          "y": 48.8,
+          "z": -996.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Begari qul Begari",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Begari qul Begari in Akaga",
+    "others": []
+  },
+  "race": "Sand Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Expensive Sazziad Hat",
+        "address": "expensive-sazziad-hat"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 150,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Begari qul Begari",
+          "kind": "kill",
+          "text": "Begari qul Begari wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Sazziad Robes",
+        "address": "expensive-sazziad-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Begari qul Begari",
+          "kind": "kill",
+          "text": "Begari qul Begari wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Sazziad Boots",
+        "address": "expensive-sazziad-boots"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Begari qul Begari",
+          "kind": "kill",
+          "text": "Begari qul Begari wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 71.4,
+          "y": 48.8,
+          "z": -996.6
+        },
+        "ground": {
+          "x": 71.4,
+          "z": -996.6,
+          "radius": null,
+          "corners": [
+            {
+              "x": 69.7,
+              "z": -998.6
+            },
+            {
+              "x": 73.8,
+              "z": -997.6
+            },
+            {
+              "x": 73.1,
+              "z": -994.7
+            },
+            {
+              "x": 69,
+              "z": -995.7
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "rest",
+        "doing": "Leans against a wall and smokes at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 70.1,
+          "y": 47.6,
+          "z": -997.5
+        },
+        "ground": {
+          "x": 71.4,
+          "z": -996.6,
+          "radius": null,
+          "corners": [
+            {
+              "x": 69.7,
+              "z": -998.6
+            },
+            {
+              "x": 73.8,
+              "z": -997.6
+            },
+            {
+              "x": 73.1,
+              "z": -994.7
+            },
+            {
+              "x": 69,
+              "z": -995.7
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": 71.4,
+      "z": -996.6,
+      "radius": null,
+      "corners": [
+        {
+          "x": 69.7,
+          "z": -998.6
+        },
+        {
+          "x": 73.8,
+          "z": -997.6
+        },
+        {
+          "x": 73.1,
+          "z": -994.7
+        },
+        {
+          "x": 69,
+          "z": -995.7
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Yi'toya",
+        "called": "Yi'toya"
+      },
+      {
+        "name": "Thorne Abazar",
+        "called": "Thorne Abazar"
+      },
+      {
+        "name": "Pilgrim Shihan",
+        "called": "Pilgrim Shihan"
+      },
+      {
+        "name": "Eman qul Rasharut",
+        "called": "Eman qul Rasharut"
+      }
+    ],
+    "empty": []
+  },
+  "closed": []
+}

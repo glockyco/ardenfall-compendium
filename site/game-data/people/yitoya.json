@@ -1,0 +1,462 @@
+{
+  "kind": "person",
+  "address": "yitoya",
+  "name": "Yi'toya",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Golden Flower Docks",
+        "address": "golden-flower-docks"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 58.4,
+          "y": 33.1,
+          "z": -1071.2
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Yi'toya",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Golden Flower Docks",
+      "address": "golden-flower-docks"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Yi'toya at the Golden Flower Docks",
+    "others": []
+  },
+  "race": "Obsidian Dwarf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Ostiiko Slate Chestplate",
+        "address": "ostiiko-slate-chestplate"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 400,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Yi'toya",
+          "kind": "kill",
+          "text": "Yi'toya wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ostiiko Slate Greaves",
+        "address": "ostiiko-slate-greaves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 250,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Yi'toya",
+          "kind": "kill",
+          "text": "Yi'toya wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ostiiko Slate Boots",
+        "address": "ostiiko-slate-boots"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Yi'toya",
+          "kind": "kill",
+          "text": "Yi'toya wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ostiiko Slate Gloves",
+        "address": "ostiiko-slate-gloves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Yi'toya",
+          "kind": "kill",
+          "text": "Yi'toya wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 71.4,
+          "y": 48.8,
+          "z": -996.6
+        },
+        "ground": {
+          "x": 71.4,
+          "z": -996.6,
+          "radius": null,
+          "corners": [
+            {
+              "x": 69.7,
+              "z": -998.6
+            },
+            {
+              "x": 73.8,
+              "z": -997.6
+            },
+            {
+              "x": 73.1,
+              "z": -994.7
+            },
+            {
+              "x": 69,
+              "z": -995.7
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 18,
+        "act": "walk",
+        "doing": "Walks a fixed route",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Golden Flower Docks",
+          "address": "golden-flower-docks"
+        },
+        "spot": {
+          "map": "world",
+          "x": 58.4,
+          "y": 33.1,
+          "z": -1071.2
+        },
+        "ground": null,
+        "round": [
+          {
+            "map": "world",
+            "x": 58.4,
+            "y": 33.1,
+            "z": -1071.2
+          },
+          {
+            "map": "world",
+            "x": 44.3,
+            "y": 35.3,
+            "z": -1057.5
+          },
+          {
+            "map": "world",
+            "x": 57.5,
+            "y": 44.9,
+            "z": -974.8
+          },
+          {
+            "map": "world",
+            "x": 34,
+            "y": 40.8,
+            "z": -1015.8
+          },
+          {
+            "map": "world",
+            "x": 37.4,
+            "y": 38.1,
+            "z": -1036.4
+          },
+          {
+            "map": "world",
+            "x": 37,
+            "y": 41.8,
+            "z": -1002.2
+          },
+          {
+            "map": "world",
+            "x": 75.2,
+            "y": 44.7,
+            "z": -959.4
+          }
+        ]
+      },
+      {
+        "from": 18,
+        "to": 24,
+        "act": "rest",
+        "doing": "Rests",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Akaga",
+          "address": "akaga"
+        },
+        "spot": {
+          "map": "world",
+          "x": 64.8,
+          "y": 44.5,
+          "z": -998.2
+        },
+        "ground": {
+          "x": 64.8,
+          "z": -998.2,
+          "radius": null,
+          "corners": [
+            {
+              "x": 58.4,
+              "z": -1005.2
+            },
+            {
+              "x": 73.6,
+              "z": -1001.6
+            },
+            {
+              "x": 71.2,
+              "z": -991.2
+            },
+            {
+              "x": 56,
+              "z": -994.8
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": 71.4,
+      "z": -996.6,
+      "radius": null,
+      "corners": [
+        {
+          "x": 69.7,
+          "z": -998.6
+        },
+        {
+          "x": 73.8,
+          "z": -997.6
+        },
+        {
+          "x": 73.1,
+          "z": -994.7
+        },
+        {
+          "x": 69,
+          "z": -995.7
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Begari qul Begari",
+        "called": "Begari qul Begari"
+      },
+      {
+        "name": "Thorne Abazar",
+        "called": "Thorne Abazar"
+      },
+      {
+        "name": "Pilgrim Shihan",
+        "called": "Pilgrim Shihan"
+      },
+      {
+        "name": "Eman qul Rasharut",
+        "called": "Eman qul Rasharut"
+      }
+    ],
+    "empty": []
+  },
+  "closed": []
+}

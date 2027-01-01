@@ -1,0 +1,489 @@
+{
+  "kind": "person",
+  "address": "monk-koi",
+  "name": "Monk Koi",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Utsu-Ara Watchtower",
+        "address": "utsu-ara-watchtower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -354.1,
+          "y": 46.7,
+          "z": -201.8
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Monk Koi",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Utsu-Ara Watchtower",
+      "address": "utsu-ara-watchtower"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Monk Koi at the Utsu-Ara Watchtower",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [
+    "Arakasha Otsoboro"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Simple Cuirass",
+        "address": "simple-cuirass"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Monk Koi",
+          "kind": "kill",
+          "text": "Monk Koi wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Gloves",
+        "address": "simple-gloves-worn-on-the-feet"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Monk Koi",
+          "kind": "kill",
+          "text": "Monk Koi wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Gloves",
+        "address": "simple-gloves-worn-on-the-hands"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Monk Koi",
+          "kind": "kill",
+          "text": "Monk Koi wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Simple Pants",
+        "address": "simple-pants"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Monk Koi",
+          "kind": "kill",
+          "text": "Monk Koi wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Disturb me not, wanderer. I must remain clear of mind.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What do you do here?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I perform the Three Meditations of Alignment. Thrice a day, twice in a row, as tradition has taught us.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "The three meditations of alignment?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "If you have questions about matters of faith, ask the shrine maiden to elucidate. I can't afford to waste my attention on ignorant wanderers, but must direct it wholly towards the spirits and their inscrutable essence.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Please, leave me to my meditations. I have no time for idle chatter.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "Who are you?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "A humble devotee to the spirits that guide us. More you need not know.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Utsu-Ara Watchtower",
+          "address": "utsu-ara-watchtower"
+        },
+        "spot": {
+          "map": "world",
+          "x": -333.1,
+          "y": 52,
+          "z": -191.3
+        },
+        "ground": {
+          "x": -333.1,
+          "z": -191.3,
+          "radius": null,
+          "corners": [
+            {
+              "x": -339.4,
+              "z": -198.4
+            },
+            {
+              "x": -326.8,
+              "z": -198.4
+            },
+            {
+              "x": -326.8,
+              "z": -184.3
+            },
+            {
+              "x": -339.4,
+              "z": -184.3
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "walk",
+        "doing": "Walks around",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Utsu-Ara Watchtower",
+          "address": "utsu-ara-watchtower"
+        },
+        "spot": {
+          "map": "world",
+          "x": -354.1,
+          "y": 46.7,
+          "z": -201.8
+        },
+        "ground": {
+          "x": -354.1,
+          "z": -201.8,
+          "radius": 12,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -333.1,
+      "z": -191.3,
+      "radius": null,
+      "corners": [
+        {
+          "x": -339.4,
+          "z": -198.4
+        },
+        {
+          "x": -326.8,
+          "z": -198.4
+        },
+        {
+          "x": -326.8,
+          "z": -184.3
+        },
+        {
+          "x": -339.4,
+          "z": -184.3
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Shrinemaiden Norie",
+        "called": "Shrinemaiden Norie"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

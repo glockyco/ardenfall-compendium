@@ -1,0 +1,1966 @@
+{
+  "kind": "quest",
+  "address": "the-caravans-new-clothes",
+  "name": "The Caravan's New Clothes",
+  "opening": "Yugen the Silk starts this quest in Akaga.",
+  "about": "Yugen the Silk has asked that I secure a sample of Akagian Cotton - no ordinary cloth, by his telling, but a rare weave grown and spun only by the Nasuke family. Their homestead lies just beyond the outskirts of Akaga. If I am to get anywhere with this, I should begin by speaking with the Nasuke family. Perhaps I can find some leeway where Yugen could not.",
+  "starts": [
+    {
+      "name": "Yugen the Silk",
+      "page": {
+        "kind": "person",
+        "name": "Yugen the Silk",
+        "address": "yugen-the-silk"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 81.8,
+          "y": 45.2,
+          "z": -965.5
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [
+    {
+      "text": "Needs Speech 10 or a reputation of Accepted or better with Akaga.",
+      "quest": null,
+      "pages": [],
+      "about": null
+    }
+  ],
+  "closes": [
+    {
+      "text": "If Kioko Nasuke dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Kioko Nasuke",
+          "address": "kioko-nasuke"
+        }
+      ],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Clear the Nasuke Homestead's Ganura paddies of Snappers",
+      "optional": true,
+      "journal": [],
+      "people": [
+        {
+          "name": "Snapper",
+          "page": {
+            "kind": "creature",
+            "name": "Snapper",
+            "address": "snapper"
+          },
+          "count": 7,
+          "part": "fight"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -24.9,
+          "y": 46.8,
+          "z": -928.5
+        },
+        {
+          "map": "world",
+          "x": -32,
+          "y": 46.8,
+          "z": -928.5
+        },
+        {
+          "map": "world",
+          "x": -36.9,
+          "y": 47.4,
+          "z": -942.7
+        },
+        {
+          "map": "world",
+          "x": -41.1,
+          "y": 47.4,
+          "z": -941.9
+        },
+        {
+          "map": "world",
+          "x": -51.2,
+          "y": 47.5,
+          "z": -931
+        },
+        {
+          "map": "world",
+          "x": -41.3,
+          "y": 46.7,
+          "z": -916.8
+        },
+        {
+          "map": "world",
+          "x": -45.6,
+          "y": 46.7,
+          "z": -918.7
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Clear the Ogobi at the bridge where Shojiro likes to fish",
+      "optional": true,
+      "journal": [],
+      "people": [
+        {
+          "name": "Snippy",
+          "page": {
+            "kind": "creature",
+            "name": "Snippy",
+            "address": "snippy"
+          },
+          "count": 1,
+          "part": "fight"
+        },
+        {
+          "name": "Red Ogobi",
+          "page": {
+            "kind": "creature",
+            "name": "Red Ogobi",
+            "address": "red-ogobi"
+          },
+          "count": 4,
+          "part": "fight"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -88.8,
+          "y": 36.1,
+          "z": -781.2
+        },
+        {
+          "map": "world",
+          "x": -39.6,
+          "y": 39.3,
+          "z": -788.6
+        },
+        {
+          "map": "world",
+          "x": -55.7,
+          "y": 40.7,
+          "z": -782.7
+        },
+        {
+          "map": "world",
+          "x": -65.8,
+          "y": 42.5,
+          "z": -803.3
+        },
+        {
+          "map": "world",
+          "x": -66.7,
+          "y": 36.4,
+          "z": -767.3
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Acquire a sample of Akagian Cotton for Yugen the Silk",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [
+        {
+          "item": {
+            "name": "Akagian Fabric",
+            "address": "akagian-fabric"
+          },
+          "count": 1,
+          "way": "Shojiro Nasuke gives it to you at the Nasuke Homestead for Yugen's Contract.",
+          "from": []
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -14.9,
+          "y": 46.7,
+          "z": -919
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [
+        {
+          "title": "Talk to Kioko Nasuke about Yugen's offer",
+          "optional": false,
+          "journal": [],
+          "people": [
+            {
+              "name": "Kioko Nasuke",
+              "page": {
+                "kind": "person",
+                "name": "Kioko Nasuke",
+                "address": "kioko-nasuke"
+              },
+              "count": 1,
+              "part": "talk"
+            }
+          ],
+          "items": [],
+          "place": {
+            "kind": "place",
+            "name": "Nasuke Homestead",
+            "address": "nasuke-homestead"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -3.1,
+              "y": 46.5,
+              "z": -905
+            }
+          ],
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "text": "Needs Speech 20.",
+              "short": "Speech 20",
+              "kind": "needs",
+              "ask": {
+                "form": "has",
+                "words": "Speech 20",
+                "isEither": false
+              },
+              "until": null
+            }
+          ],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": null,
+          "hints": []
+        },
+        {
+          "title": "Talk to Kioko's husband about Yugen's proposal",
+          "optional": false,
+          "journal": [],
+          "people": [
+            {
+              "name": "Shojiro Nasuke",
+              "page": {
+                "kind": "person",
+                "name": "Shojiro Nasuke",
+                "address": "shojiro-nasuke"
+              },
+              "count": 1,
+              "part": "talk"
+            }
+          ],
+          "items": [],
+          "place": {
+            "kind": "place",
+            "name": "Nasuke Homestead",
+            "address": "nasuke-homestead"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -14.9,
+              "y": 46.7,
+              "z": -919
+            }
+          ],
+          "conditions": [],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": "Do step 2 first.",
+          "hints": []
+        }
+      ],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Talk to Yugen",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Yugen the Silk",
+          "page": {
+            "kind": "person",
+            "name": "Yugen the Silk",
+            "address": "yugen-the-silk"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 81.8,
+          "y": 45.2,
+          "z": -965.5
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "Here's the Akagian Cotton. I, uh, was unable to retrieve a signature at this time.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Yugen the Silk",
+                    "address": "yugen-the-silk"
+                  }
+                ]
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "Here's the Akagian Cotton and a signed contract.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Yugen the Silk",
+                    "address": "yugen-the-silk"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": "Now, let's keep this between us, shall we? Some things are better left unwritten.",
+            "outcome": [],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": []
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "There'll be no deal, Yugen. I've come back empty-handed.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Yugen the Silk",
+                    "address": "yugen-the-silk"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": true,
+            "note": "Before that, say \"Surely the promise of gold will sway you?\" to Kioko Nasuke and say \"Yugen the Silk would like to sell your wife's cotton all over Ardenfall - but she's not cooperating.\" to Shojiro Nasuke.",
+            "counted": null,
+            "answer": null,
+            "outcome": [
+              {
+                "text": "The quest fails.",
+                "quest": null,
+                "pages": [],
+                "about": null
+              }
+            ],
+            "changes": [],
+            "journal": [
+              "I was unable to come to a deal with Kioko or find a piece of Akagian Cotton to give to Yugen."
+            ],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "30 Diyuul",
+                "item": null,
+                "standing": null
+              },
+              {
+                "text": "50 XP",
+                "item": null,
+                "standing": null
+              }
+            ]
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "200 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "100 XP",
+      "item": null,
+      "standing": null
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [
+    {
+      "ways": [
+        {
+          "kind": "say",
+          "before": [
+            "This town trusts me, to an extent.",
+            "(Akagian Cotton) I do believe I have already obtained a sample of such a cotton."
+          ],
+          "label": "[Give fabric] I trust you'll put it to better use than I ever could. Though, if anyone asks - you and I never spoke.",
+          "then": [],
+          "place": {
+            "kind": "place",
+            "name": "Akaga",
+            "address": "akaga"
+          },
+          "conditions": [
+            {
+              "items": [],
+              "factions": [
+                "Akaga"
+              ],
+              "quests": [],
+              "people": [],
+              "text": "Needs a reputation of Accepted with Akaga.",
+              "short": "A reputation of Accepted with Akaga",
+              "kind": "needs",
+              "ask": {
+                "form": "has",
+                "words": "a reputation of Accepted with Akaga",
+                "isEither": false
+              },
+              "until": null
+            }
+          ],
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Yugen the Silk",
+              "address": "yugen-the-silk"
+            }
+          ]
+        }
+      ],
+      "ends": false,
+      "fails": false,
+      "note": "You need Akagian Fabric for it.",
+      "counted": null,
+      "answer": null,
+      "outcome": [],
+      "changes": [],
+      "journal": [
+        "Yugen will now be able to sell Akagian Cotton to the rest of Ardenfall."
+      ],
+      "steps": [],
+      "rewards": [
+        {
+          "text": "200 Diyuul",
+          "item": null,
+          "standing": null
+        },
+        {
+          "text": "100 XP",
+          "item": null,
+          "standing": null
+        }
+      ]
+    },
+    {
+      "ways": [
+        {
+          "kind": "say",
+          "before": [],
+          "label": "(Akagian Cotton) I do believe I have already obtained a sample of such a cotton.",
+          "then": [
+            "[Sell fabric] I certainly won't just hand it over.",
+            "Um. I don't know, let's say ... 50 Diyuul?"
+          ],
+          "place": {
+            "kind": "place",
+            "name": "Akaga",
+            "address": "akaga"
+          },
+          "conditions": [
+            {
+              "items": [],
+              "factions": [
+                "Akaga"
+              ],
+              "quests": [],
+              "people": [],
+              "text": "Needs a reputation of Accepted with Akaga.",
+              "short": "A reputation of Accepted with Akaga",
+              "kind": "needs",
+              "ask": {
+                "form": "has",
+                "words": "a reputation of Accepted with Akaga",
+                "isEither": false
+              },
+              "until": null
+            }
+          ],
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Yugen the Silk",
+              "address": "yugen-the-silk"
+            }
+          ]
+        }
+      ],
+      "ends": false,
+      "fails": false,
+      "note": "You need Akagian Fabric for it.",
+      "counted": null,
+      "answer": null,
+      "outcome": [],
+      "changes": [],
+      "journal": [
+        "Yugen will now be able to sell Akagian Cotton to the rest of Ardenfall."
+      ],
+      "steps": [],
+      "rewards": [
+        {
+          "text": "250 Diyuul",
+          "item": null,
+          "standing": null
+        },
+        {
+          "text": "100 XP",
+          "item": null,
+          "standing": null
+        }
+      ]
+    },
+    {
+      "ways": [
+        {
+          "kind": "say",
+          "before": [
+            "This town trusts me, to an extent."
+          ],
+          "label": "(Akagian Cotton) I do believe I have already obtained a sample of such a cotton.",
+          "then": [
+            "[Sell fabric] I certainly won't just hand it over.",
+            "This rare and precious commodity is yours for just 400 Diyuul."
+          ],
+          "place": {
+            "kind": "place",
+            "name": "Akaga",
+            "address": "akaga"
+          },
+          "conditions": [
+            {
+              "items": [],
+              "factions": [
+                "Akaga"
+              ],
+              "quests": [],
+              "people": [],
+              "text": "Needs a reputation of Accepted with Akaga.",
+              "short": "A reputation of Accepted with Akaga",
+              "kind": "needs",
+              "ask": {
+                "form": "has",
+                "words": "a reputation of Accepted with Akaga",
+                "isEither": false
+              },
+              "until": null
+            },
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "text": "Needs the Capitalist trait.",
+              "short": "Capitalist trait",
+              "kind": "needs",
+              "ask": {
+                "form": "has",
+                "words": "the Capitalist trait",
+                "isEither": false
+              },
+              "until": null
+            }
+          ],
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Yugen the Silk",
+              "address": "yugen-the-silk"
+            }
+          ]
+        },
+        {
+          "kind": "say",
+          "before": [
+            "This town trusts me, to an extent.",
+            "(Akagian Cotton) I do believe I have already obtained a sample of such a cotton.",
+            "[Sell fabric] I certainly won't just hand it over."
+          ],
+          "label": "Well. A cotton of this quality could sell for hundreds of Diyuul a spool. At 400, you'll make your money back soon enough.",
+          "then": [],
+          "place": {
+            "kind": "place",
+            "name": "Akaga",
+            "address": "akaga"
+          },
+          "conditions": [
+            {
+              "items": [],
+              "factions": [
+                "Akaga"
+              ],
+              "quests": [],
+              "people": [],
+              "text": "Needs a reputation of Accepted with Akaga.",
+              "short": "A reputation of Accepted with Akaga",
+              "kind": "needs",
+              "ask": {
+                "form": "has",
+                "words": "a reputation of Accepted with Akaga",
+                "isEither": false
+              },
+              "until": null
+            },
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "text": "Needs the Aristocrat trait.",
+              "short": "Aristocrat trait",
+              "kind": "needs",
+              "ask": {
+                "form": "has",
+                "words": "the Aristocrat trait",
+                "isEither": false
+              },
+              "until": null
+            }
+          ],
+          "pages": [
+            {
+              "kind": "person",
+              "name": "Yugen the Silk",
+              "address": "yugen-the-silk"
+            }
+          ]
+        }
+      ],
+      "ends": false,
+      "fails": false,
+      "note": "You need Akagian Fabric for it.",
+      "counted": null,
+      "answer": null,
+      "outcome": [],
+      "changes": [],
+      "journal": [
+        "Yugen will now be able to sell Akagian Cotton to the rest of Ardenfall."
+      ],
+      "steps": [],
+      "rewards": [
+        {
+          "text": "700 Diyuul",
+          "item": null,
+          "standing": null
+        },
+        {
+          "text": "100 XP",
+          "item": null,
+          "standing": null
+        }
+      ]
+    }
+  ],
+  "ending": [
+    "Yugen will now be able to sell Akagian Cotton to the rest of Ardenfall."
+  ],
+  "guide": {
+    "banner": null,
+    "roles": [
+      {
+        "page": "people/yugen-the-silk",
+        "text": {
+          "mark": null,
+          "text": "After the quest, he leaves Akaga for good once you have killed the Beast Breakers north of the town and are far enough away from Akaga. You can't buy from him anymore then.",
+          "links": [
+            {
+              "text": "Akaga",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Akaga",
+                "address": "akaga"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "fight": null
+      },
+      {
+        "page": "people/toyoshi-seiesnsui",
+        "text": {
+          "mark": null,
+          "text": "He drives Yugen's caravan. After the quest, both of them leave Akaga for good once you have killed the Beast Breakers north of the town and are far enough away from Akaga.",
+          "links": [
+            {
+              "text": "Yugen",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Yugen the Silk",
+                "address": "yugen-the-silk"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Akaga",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Akaga",
+                "address": "akaga"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "fight": null
+      }
+    ],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Yugen the Silk, a merchant in Akaga, wants a cloth that only the Nasuke family weaves.",
+        "links": [
+          {
+            "text": "Yugen the Silk",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Yugen the Silk",
+              "address": "yugen-the-silk"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Akaga",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Yugen the Silk in Akaga",
+          "links": [
+            {
+              "text": "Yugen the Silk",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Yugen the Silk",
+                "address": "yugen-the-silk"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Akaga",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Akaga",
+                "address": "akaga"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Needs",
+        "value": {
+          "mark": null,
+          "text": "Speech 10 or a reputation of Accepted or better with Akaga",
+          "links": [
+            {
+              "text": "Akaga",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": {
+                "name": "Akaga",
+                "address": "akaga"
+              },
+              "version": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [
+      {
+        "id": "yugen-gets-the-cloth",
+        "name": "Yugen gets the cloth",
+        "facts": [
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "200 Diyuul and 100 XP, with or without a signed contract",
+              "links": []
+            }
+          }
+        ],
+        "services": []
+      },
+      {
+        "id": "you-sell-him-the-cloth-on-the-spot",
+        "name": "You sell him the cloth on the spot",
+        "facts": [
+          {
+            "label": "Needs",
+            "value": {
+              "mark": null,
+              "text": "The cloth before you first talk to him",
+              "links": []
+            }
+          },
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "100 XP and 200, 250 or 700 Diyuul",
+              "links": []
+            }
+          }
+        ],
+        "services": []
+      },
+      {
+        "id": "you-give-up",
+        "name": "You give up",
+        "facts": [
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "30 Diyuul and 50 XP, and the quest fails",
+              "links": []
+            }
+          }
+        ],
+        "services": []
+      },
+      {
+        "id": "you-keep-the-cloth",
+        "name": "You keep the cloth",
+        "facts": [
+          {
+            "label": "You get",
+            "value": {
+              "mark": null,
+              "text": "No reward, and the quest fails",
+              "links": []
+            }
+          },
+          {
+            "label": "Kioko",
+            "value": {
+              "mark": null,
+              "text": "Thanks you once Yugen has left Akaga, if you still have the cloth",
+              "links": [
+                {
+                  "text": "Yugen",
+                  "item": null,
+                  "place": null,
+                  "cast": {
+                    "kind": "person",
+                    "name": "Yugen the Silk",
+                    "address": "yugen-the-silk"
+                  },
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                },
+                {
+                  "text": "Akaga",
+                  "item": null,
+                  "place": {
+                    "kind": "place",
+                    "name": "Akaga",
+                    "address": "akaga"
+                  },
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          }
+        ],
+        "services": []
+      }
+    ],
+    "shared": [],
+    "changes": [
+      {
+        "mark": null,
+        "text": "Yugen and Toyoshi, who drives his caravan, leave Akaga for good after you kill the Beast Breakers north of the town and go away from Akaga.",
+        "links": [
+          {
+            "text": "Yugen",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Yugen the Silk",
+              "address": "yugen-the-silk"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Toyoshi",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Toyoshi Seiesnsui",
+              "address": "toyoshi-seiesnsui"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Akaga",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Yugen in Akaga",
+          "links": [
+            {
+              "text": "Yugen",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Yugen the Silk",
+                "address": "yugen-the-silk"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Akaga",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Akaga",
+                "address": "akaga"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "yugens-contract"
+        ],
+        "endings": [
+          "yugen-gets-the-cloth",
+          "you-sell-him-the-cloth-on-the-spot",
+          "you-give-up",
+          "you-keep-the-cloth"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He only wants your help if you have Speech 10 or a reputation of Accepted or better with Akaga.",
+            "links": [
+              {
+                "text": "Akaga",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": {
+                  "name": "Akaga",
+                  "address": "akaga"
+                },
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "He gives you a contract for the Nasuke family to sign.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Bring the cloth along",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "you-sell-him-the-cloth-on-the-spot"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Steal the cloth before you talk to Yugen for the first time. Step 2 says where it is. Then tell him that you already have it.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "You get 200 Diyuul if you give it away and 250 if you ask for a little. With the Capitalist or the Aristocrat trait, you can ask for 400 and get 700.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Get the cloth from the Nasuke Homestead",
+          "links": [
+            {
+              "text": "Nasuke Homestead",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Nasuke Homestead",
+                "address": "nasuke-homestead"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "akagian-fabric"
+        ],
+        "endings": [
+          "yugen-gets-the-cloth",
+          "you-give-up",
+          "you-keep-the-cloth"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The farm is northwest of Akaga.",
+            "links": [
+              {
+                "text": "Akaga",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Akaga",
+                  "address": "akaga"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "You can get the cloth in any of these ways:",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "ways",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Steal it",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "yugen-gets-the-cloth",
+              "you-give-up",
+              "you-keep-the-cloth"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Take the blue cloth from the line above the loom, on the ground floor of the farmhouse.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "Kioko and Shojiro are outside from 6:00 to midnight, and the door is only locked at night.",
+                "links": [
+                  {
+                    "text": "Kioko",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Kioko Nasuke",
+                      "address": "kioko-nasuke"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  },
+                  {
+                    "text": "Shojiro",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Shojiro Nasuke",
+                      "address": "shojiro-nasuke"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": "none",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": 2.6,
+                "y": 50,
+                "z": -918.1
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Ask Kioko",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [
+              "signed-contract"
+            ],
+            "endings": [
+              "yugen-gets-the-cloth",
+              "you-give-up",
+              "you-keep-the-cloth"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "She only listens to you after you have killed the 7 Snappers in her paddies.",
+                "links": [
+                  {
+                    "text": "Snappers",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "creature",
+                      "name": "Snapper",
+                      "address": "snapper"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "Offer to do that when you first talk to her. Don't offer her money, or she never talks to you about the cloth again.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "Before you go back to her, repair the loom in the house, which takes Agility 8 or Strength 10.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "When you tell her about the repair, she gives you some cloth.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "With Speech 10 or the Apothecary trait, you can also get her to sign the contract.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "If you haven't repaired the loom, you need Speech 20 to convince her.",
+                "links": []
+              }
+            ],
+            "picture": "people/kioko-nasuke",
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Ask her husband Shojiro",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [
+              "signed-contract"
+            ],
+            "endings": [
+              "yugen-gets-the-cloth",
+              "you-give-up",
+              "you-keep-the-cloth"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "He listens to you once Kioko has turned you down.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "Agree to clear the bridge where he fishes, kill the 5 Ogobi there and go back to him.",
+                "links": [
+                  {
+                    "text": "Ogobi",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "creature",
+                      "name": "Red Ogobi",
+                      "address": "red-ogobi"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "To get to the bridge, leave the farm to the east, turn left there and follow the road north.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "When the Ogobi are dead, Shojiro signs the contract and gives you the cloth.",
+                "links": []
+              },
+              {
+                "mark": null,
+                "text": "With the Capitalist trait, you don't have to kill them.",
+                "links": []
+              }
+            ],
+            "picture": "people/shojiro-nasuke",
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": -59.2,
+                "y": 38.1,
+                "z": -772.7
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Go back to Yugen",
+          "links": [
+            {
+              "text": "Yugen",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Yugen the Silk",
+                "address": "yugen-the-silk"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "yugen-gets-the-cloth",
+          "you-give-up",
+          "you-keep-the-cloth"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He pays you the same with or without the signed contract.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Give him the cloth",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "yugen-gets-the-cloth"
+            ],
+            "texts": [],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Keep the cloth",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "you-keep-the-cloth"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "If Kioko gave you the cloth because you repaired her loom, you can tell Yugen that you will keep it.",
+                "links": [
+                  {
+                    "text": "Kioko",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Kioko Nasuke",
+                      "address": "kioko-nasuke"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Give up",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "you-give-up"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "If Kioko and Shojiro have both turned you down, you can tell Yugen that you've come back empty-handed.",
+                "links": [
+                  {
+                    "text": "Shojiro",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Shojiro Nasuke",
+                      "address": "shojiro-nasuke"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "If you don't want to give up, steal the cloth instead.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You told Yugen that you came back empty-handed",
+          "links": [
+            {
+              "text": "Yugen",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Yugen the Silk",
+                "address": "yugen-the-silk"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": true,
+        "gets": [],
+        "endings": [
+          "yugen-gets-the-cloth",
+          "you-sell-him-the-cloth-on-the-spot",
+          "you-give-up",
+          "you-keep-the-cloth"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The quest fails, and you can't bring him the cloth anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You broke the loom",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "yugen-gets-the-cloth",
+          "you-sell-him-the-cloth-on-the-spot",
+          "you-give-up",
+          "you-keep-the-cloth"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't repair it anymore.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "You then need Speech 20 to convince Kioko, or you can ask Shojiro instead.",
+            "links": [
+              {
+                "text": "Kioko",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Kioko Nasuke",
+                  "address": "kioko-nasuke"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Shojiro",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Shojiro Nasuke",
+                  "address": "shojiro-nasuke"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Shojiro won't deal with you",
+          "links": [
+            {
+              "text": "Shojiro",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shojiro Nasuke",
+                "address": "shojiro-nasuke"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "yugen-gets-the-cloth",
+          "you-sell-him-the-cloth-on-the-spot",
+          "you-give-up",
+          "you-keep-the-cloth"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He doesn't do business with a Nayyar Elf (Sand Elf).",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Yugen has no use for you at the start",
+          "links": [
+            {
+              "text": "Yugen",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Yugen the Silk",
+                "address": "yugen-the-silk"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "yugen-gets-the-cloth",
+          "you-sell-him-the-cloth-on-the-spot",
+          "you-give-up",
+          "you-keep-the-cloth"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Come back once your reputation with Akaga is Accepted or better.",
+            "links": [
+              {
+                "text": "Akaga",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": {
+                  "name": "Akaga",
+                  "address": "akaga"
+                },
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Kioko is dead",
+          "links": [
+            {
+              "text": "Kioko",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Kioko Nasuke",
+                "address": "kioko-nasuke"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "yugen-gets-the-cloth",
+          "you-sell-him-the-cloth-on-the-spot",
+          "you-give-up",
+          "you-keep-the-cloth"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start or complete the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

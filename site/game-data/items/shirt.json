@@ -1,0 +1,275 @@
+{
+  "kind": "item",
+  "address": "shirt",
+  "name": "Shirt",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Clothing",
+  "icon": {
+    "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+    "tint": "#e9a46fff"
+  },
+  "easiest": {
+    "text": "You get it by killing Metalsmith Sagyo in Akaga.",
+    "version": null,
+    "kind": "person",
+    "page": {
+      "kind": "person",
+      "name": "Metalsmith Sagyo",
+      "address": "metalsmith-sagyo"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "Shirt",
+      "label": null,
+      "icon": {
+        "sha256": "96ab6355e1d25b7127f6f78a1c297a62b0054c299ba1766407603cb3029539f6",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Chest, under armor",
+        "twoHanded": false,
+        "value": 4,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": 0,
+        "magicArmor": 0,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "person",
+          "from": "Metalsmith Sagyo",
+          "page": {
+            "kind": "person",
+            "name": "Metalsmith Sagyo",
+            "address": "metalsmith-sagyo"
+          },
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 16.5,
+              "y": 33.1,
+              "z": -1059.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "Metalsmith Sagyo",
+              "kind": "kill",
+              "text": "Metalsmith Sagyo wears it. Kill him and take it from his body.",
+              "also": "You can also kill him and take it from his body.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Artisan Ayarva",
+          "page": {
+            "kind": "person",
+            "name": "Artisan Ayarva",
+            "address": "artisan-ayarva"
+          },
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 18.5,
+              "y": 33,
+              "z": -1060.3
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": false,
+              "isInPocketsUnworn": false,
+              "isWorn": true,
+              "who": "Artisan Ayarva",
+              "kind": "kill",
+              "text": "Artisan Ayarva wears it. Kill her and take it from her body.",
+              "also": "You can also kill her and take it from her body.",
+              "short": "Kill them"
+            },
+            {
+              "kind": "bounty",
+              "text": "If anyone sees the kill, you get a bounty of 1,000.",
+              "short": "bounty of 1,000",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yugen the Silk",
+          "address": "yugen-the-silk"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

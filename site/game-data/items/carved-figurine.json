@@ -1,0 +1,166 @@
+{
+  "kind": "item",
+  "address": "carved-figurine",
+  "name": "Carved Figurine",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Quest item",
+  "icon": {
+    "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+    "tint": "#6fa4e9ff"
+  },
+  "easiest": {
+    "text": "Alchemist Kazuki gives it to you in Ishgana if you have the Aristocrat trait. Only during the quest \"Snooping Around\".",
+    "version": null,
+    "kind": "gift",
+    "page": {
+      "kind": "person",
+      "name": "Alchemist Kazuki",
+      "address": "alchemist-kazuki"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Ishgana",
+      "address": "ishgana"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "items": [],
+      "factions": [],
+      "quests": [],
+      "people": [],
+      "text": "Needs the Aristocrat trait.",
+      "short": "Aristocrat trait",
+      "kind": "needs",
+      "ask": {
+        "form": "has",
+        "words": "the Aristocrat trait",
+        "isEither": false
+      },
+      "until": null
+    }
+  },
+  "versions": [
+    {
+      "name": "Carved Figurine",
+      "label": null,
+      "icon": {
+        "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+        "tint": "#6fa4e9ff"
+      },
+      "facts": {
+        "description": "A beautiful carved figurine of a powerful wizard",
+        "slot": null,
+        "twoHanded": false,
+        "value": 0,
+        "weight": 0,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": true,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "gift",
+          "from": "Alchemist Kazuki",
+          "page": {
+            "kind": "person",
+            "name": "Alchemist Kazuki",
+            "address": "alchemist-kazuki"
+          },
+          "place": {
+            "name": "Ishgana",
+            "address": "ishgana",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -252,
+              "y": 47.9,
+              "z": -482.7
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "text": "Needs the Aristocrat trait.",
+              "short": "Aristocrat trait",
+              "kind": "needs",
+              "ask": {
+                "form": "has",
+                "words": "the Aristocrat trait",
+                "isEither": false
+              },
+              "until": null
+            },
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Snooping Around"
+              ],
+              "people": [],
+              "kind": "quest",
+              "text": "Only during the quest \"Snooping Around\".",
+              "short": "Quest: Snooping Around",
+              "moment": null,
+              "during": "Snooping Around"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": [
+      {
+        "quest": "Snooping Around",
+        "text": "Quest item.",
+        "people": []
+      }
+    ]
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

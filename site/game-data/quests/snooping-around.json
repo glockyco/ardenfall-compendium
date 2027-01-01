@@ -1,0 +1,695 @@
+{
+  "kind": "quest",
+  "address": "snooping-around",
+  "name": "Snooping Around",
+  "opening": "Clayformer Eri starts this quest in Ishgana.",
+  "about": "Eri, the clayformer, tells me strange sounds have been coming from Narihari's work tent after dark. Perhaps I should look into this at night.",
+  "starts": [
+    {
+      "name": "Clayformer Eri",
+      "page": {
+        "kind": "person",
+        "name": "Clayformer Eri",
+        "address": "clayformer-eri"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -236.5,
+          "y": 46.9,
+          "z": -405.9
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [
+    {
+      "text": "Start the quest \"Where the Wind Blows\" first.",
+      "quest": {
+        "name": "Where the Wind Blows",
+        "address": "where-the-wind-blows"
+      },
+      "pages": [],
+      "about": {
+        "kind": "first",
+        "does": "start",
+        "isForSome": false
+      }
+    }
+  ],
+  "closes": [],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Investigate Narihari's work tent at night",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Alchemist Kazuki",
+          "page": {
+            "kind": "person",
+            "name": "Alchemist Kazuki",
+            "address": "alchemist-kazuki"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -252,
+          "y": 47.9,
+          "z": -482.7
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "So that is what brings you here. Strange, certainly - but not cruel. Your secret stays with me.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Alchemist Kazuki",
+                    "address": "alchemist-kazuki"
+                  }
+                ]
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "You should tell him the truth. He deserves to know.",
+                "then": [
+                  "Then at least be quieter about it. You've been noticed. Tonight, I caught you - who will tomorrow?"
+                ],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Alchemist Kazuki",
+                    "address": "alchemist-kazuki"
+                  }
+                ]
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "Adorable story, but you'll be discovered sooner or later if you keep sneaking like this. Your gait is too noticeable, both noise and shape.",
+                "then": [
+                  "Perhaps I shall demonstrate. Watch and learn."
+                ],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [],
+                    "text": "Needs Stealth 10.",
+                    "short": "Stealth 10",
+                    "kind": "needs",
+                    "ask": {
+                      "form": "has",
+                      "words": "Stealth 10",
+                      "isEither": false
+                    },
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Alchemist Kazuki",
+                    "address": "alchemist-kazuki"
+                  }
+                ]
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "The Ori Tree gave you a purpose. For how much longer do you want to defy its will?",
+                "then": [],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [],
+                    "text": "Needs the Scholar trait.",
+                    "short": "Scholar trait",
+                    "kind": "needs",
+                    "ask": {
+                      "form": "has",
+                      "words": "the Scholar trait",
+                      "isEither": false
+                    },
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Alchemist Kazuki",
+                    "address": "alchemist-kazuki"
+                  }
+                ]
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "I know what it is to be drawn to a craft. Your secret is safe with me.",
+                "then": [],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [],
+                    "text": "Needs the Aristocrat trait.",
+                    "short": "Aristocrat trait",
+                    "kind": "needs",
+                    "ask": {
+                      "form": "has",
+                      "words": "the Aristocrat trait",
+                      "isEither": false
+                    },
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Alchemist Kazuki",
+                    "address": "alchemist-kazuki"
+                  }
+                ]
+              },
+              {
+                "kind": "say",
+                "before": [],
+                "label": "As one artist to another, I cannot approve of this. If he thinks the spirits mend every flaw, he'll never learn from his own hand.",
+                "then": [
+                  "Then at least be quieter about it. You've been noticed. Tonight, I caught you - who will tomorrow?"
+                ],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [],
+                    "text": "Needs the Aristocrat trait.",
+                    "short": "Aristocrat trait",
+                    "kind": "needs",
+                    "ask": {
+                      "form": "has",
+                      "words": "the Aristocrat trait",
+                      "isEither": false
+                    },
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Alchemist Kazuki",
+                    "address": "alchemist-kazuki"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "200 Diyuul",
+                "item": null,
+                "standing": null
+              }
+            ]
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "[Blackmail] I saw nothing, heard nothing, and remember very little. A few diyuul would help keep it that way.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Alchemist Kazuki",
+                    "address": "alchemist-kazuki"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [],
+            "steps": [],
+            "rewards": [
+              {
+                "text": "300 Diyuul",
+                "item": null,
+                "standing": null
+              }
+            ]
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [],
+  "rewards": [
+    {
+      "text": "200 or 300 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "50 XP",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "+10 reputation with Ishgana Wind Wizards",
+      "item": null,
+      "standing": {
+        "faction": "Ishgana Wind Wizards",
+        "by": 10
+      }
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [
+    "The nightly visitor to Narihari's work tent turned out to be Waotoka, the alchemist. One way or another, the matter is settled."
+  ],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Clayformer Eri hears strange sounds from Narihari's work tent after dark. Find out who is in there.",
+        "links": [
+          {
+            "text": "Clayformer Eri",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Clayformer Eri",
+              "address": "clayformer-eri"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Narihari",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Treefeller Narihari",
+              "address": "treefeller-narihari"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Clayformer Eri in Ishgana, 6:00 to 18:00",
+          "links": [
+            {
+              "text": "Clayformer Eri",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Clayformer Eri",
+                "address": "clayformer-eri"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Ishgana",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Ishgana",
+                "address": "ishgana"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Unlocked by",
+        "value": {
+          "mark": null,
+          "text": "The start of \"Where the Wind Blows\"",
+          "links": [
+            {
+              "text": "Where the Wind Blows",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "Where the Wind Blows",
+                "address": "where-the-wind-blows"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      }
+    ],
+    "endings": [],
+    "shared": [
+      {
+        "mark": null,
+        "text": "You get 200 Diyuul, 50 XP and +10 reputation with the Ishgana Wind Wizards.",
+        "links": [
+          {
+            "text": "Ishgana Wind Wizards",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": {
+              "name": "Ishgana Wind Wizards",
+              "address": "ishgana-wind-wizards"
+            },
+            "version": null
+          }
+        ]
+      },
+      {
+        "mark": null,
+        "text": "If you blackmail the man in the tent, you get 300 Diyuul in all.",
+        "links": []
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Talk to Eri in Ishgana",
+          "links": [
+            {
+              "text": "Eri",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Clayformer Eri",
+                "address": "clayformer-eri"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Ishgana",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Ishgana",
+                "address": "ishgana"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "She is at home from 6:00 to 18:00.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "She only gives you the quest after you have started \"Where the Wind Blows\". If she only thanks you for your help, talk to her again.",
+            "links": [
+              {
+                "text": "Where the Wind Blows",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Where the Wind Blows",
+                  "address": "where-the-wind-blows"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Go to Narihari's work tent at night",
+          "links": [
+            {
+              "text": "Narihari",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Treefeller Narihari",
+                "address": "treefeller-narihari"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "carved-figurine"
+        ],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "The sounds start around 20:00.",
+            "links": []
+          },
+          {
+            "mark": null,
+            "text": "Talk to whoever is in there.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": null,
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "You can keep his secret, tell him to stop or tell him to come clean. You complete the quest with each of these replies.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": null,
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [],
+            "texts": [
+              {
+                "mark": null,
+                "text": "If you blackmail him, you get 100 Diyuul more, but Narihari won't make the flutes for you in \"A Breath of Fresh Air\".",
+                "links": [
+                  {
+                    "text": "A Breath of Fresh Air",
+                    "item": null,
+                    "place": null,
+                    "cast": null,
+                    "spell": null,
+                    "quest": {
+                      "name": "A Breath of Fresh Air",
+                      "address": "a-breath-of-fresh-air"
+                    },
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Nobody is in the tent",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Come back after 20:00.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

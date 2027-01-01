@@ -1,0 +1,288 @@
+{
+  "kind": "place",
+  "address": "caravan-merchant",
+  "name": "Caravan Merchant",
+  "addition": null,
+  "type": "Place",
+  "isDungeon": false,
+  "opening": "The Caravan Merchant is southeast of Ishgana in the Arawasi Crags.",
+  "whereabouts": "Southeast of Ishgana, in the Arawasi Crags",
+  "about": [
+    {
+      "mark": null,
+      "text": "Under a fallen bridge, Takiji sells spells from his wagon.",
+      "links": [
+        {
+          "text": "Takiji",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Takiji",
+            "address": "takiji"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "The rules of the Tsubaki say how wide the wheels of a wagon have to be, so Tsubaki Clerk Aratsa sends you here to measure his in \"Cart before the Yanaki\".",
+      "links": [
+        {
+          "text": "Tsubaki Clerk Aratsa",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Tsubaki Clerk Aratsa",
+            "address": "tsubaki-clerk-aratsa"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        },
+        {
+          "text": "Cart before the Yanaki",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Cart before the Yanaki",
+            "address": "cart-before-the-yanaki"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": {
+    "kind": "place",
+    "name": "Arawasi Crags",
+    "address": "arawasi-crags"
+  },
+  "centre": {
+    "map": "world",
+    "x": 86.1,
+    "y": 43.3,
+    "z": -576.7
+  },
+  "places": [],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [
+    {
+      "name": "Takiji",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 87.2,
+          "y": 38.3,
+          "z": -580.2
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "person",
+        "name": "Takiji",
+        "address": "takiji"
+      },
+      "forms": [
+        "Level 1"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "name": "Tame Yanaki",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 83.4,
+          "y": 36.9,
+          "z": -581.3
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Tame Yanaki",
+        "address": "tame-yanaki"
+      },
+      "forms": [
+        "Level 5"
+      ]
+    },
+    {
+      "name": "Hollow Horn",
+      "where": "Northeast of the Caravan Merchant",
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 123.7,
+          "y": 42.6,
+          "z": -518.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": {
+        "kind": "creature",
+        "name": "Hollow Horn",
+        "address": "hollow-horn"
+      },
+      "forms": [
+        "Level 5, 55 health"
+      ]
+    }
+  ],
+  "quests": [],
+  "shops": [
+    {
+      "merchant": "Takiji",
+      "page": {
+        "kind": "person",
+        "name": "Takiji",
+        "address": "takiji"
+      },
+      "where": null,
+      "spots": [
+        {
+          "map": "world",
+          "x": 87.2,
+          "y": 38.3,
+          "z": -580.2
+        }
+      ],
+      "sells": [
+        "Potions",
+        "Jewelry",
+        "Miscellaneous",
+        "Armor",
+        "Slates",
+        "Weapons",
+        "Arrows",
+        "Throwing weapons",
+        "Staves",
+        "Throwing potions"
+      ],
+      "conditions": []
+    }
+  ],
+  "finds": [],
+  "plants": [
+    {
+      "item": {
+        "name": "Silver Fara",
+        "address": "silver-fara"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "kind": "plant",
+      "from": null,
+      "where": "North of the Caravan Merchant",
+      "count": 2,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 81.2,
+          "y": 40,
+          "z": -554
+        },
+        {
+          "map": "world",
+          "x": 82.3,
+          "y": 39,
+          "z": -556.9
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "regrows",
+          "text": "Picked plants grow back after 4 days.",
+          "short": "Back after 4 days",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ],
+      "more": 0,
+      "reasons": []
+    }
+  ],
+  "containers": [
+    {
+      "name": "Chest",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "world",
+          "x": 86.8,
+          "y": 38.5,
+          "z": -575.7
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "nothing": null
+}

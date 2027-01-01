@@ -1,0 +1,94 @@
+{
+  "kind": "place",
+  "address": "yakuvaru",
+  "name": "Yakuvaru",
+  "addition": null,
+  "type": "Region",
+  "isDungeon": false,
+  "opening": "Yakuvaru is north of Akaga.",
+  "whereabouts": "Region north of Akaga",
+  "about": [
+    {
+      "mark": null,
+      "text": "Islands float above this forest. One of them has an illegal shop, where Magic Fence Kai-eja also buys stolen things.",
+      "links": [
+        {
+          "text": "Magic Fence Kai-eja",
+          "item": null,
+          "place": null,
+          "cast": {
+            "kind": "person",
+            "name": "Magic Fence Kai-eja",
+            "address": "magic-fence-kai-eja"
+          },
+          "spell": null,
+          "quest": null,
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    },
+    {
+      "mark": null,
+      "text": "The bridge to the island appears only at night.",
+      "links": []
+    },
+    {
+      "mark": null,
+      "text": "In \"Disenchanted\", you find out how to get up to it.",
+      "links": [
+        {
+          "text": "Disenchanted",
+          "item": null,
+          "place": null,
+          "cast": null,
+          "spell": null,
+          "quest": {
+            "name": "Disenchanted",
+            "address": "disenchanted"
+          },
+          "achievement": null,
+          "faction": null,
+          "version": null
+        }
+      ]
+    }
+  ],
+  "region": null,
+  "centre": {
+    "map": "world",
+    "x": 29.3,
+    "y": 51,
+    "z": -872.6
+  },
+  "places": [
+    {
+      "kind": "place",
+      "name": "Itsaru Burrow",
+      "address": "itsaru-burrow"
+    },
+    {
+      "kind": "place",
+      "name": "Karu Ruin Cave",
+      "address": "karu-ruin-cave"
+    },
+    {
+      "kind": "place",
+      "name": "Nasuke Homestead",
+      "address": "nasuke-homestead"
+    }
+  ],
+  "access": null,
+  "ways": [],
+  "rides": [],
+  "doors": [],
+  "people": [],
+  "creatures": [],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [],
+  "nothing": null
+}

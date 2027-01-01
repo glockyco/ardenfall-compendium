@@ -1,0 +1,212 @@
+{
+  "kind": "item",
+  "address": "scroll-of-fortify-fortitude",
+  "name": "Scroll of Fortify Fortitude",
+  "addition": null,
+  "alsoCalled": [
+    "Scroll of Standard Fortify Fortitude",
+    "Scroll of Greater Fortify Fortitude"
+  ],
+  "type": "Alteration Magic Scroll",
+  "icon": {
+    "sha256": "fe7409bbe949c7d10a5f663f0a2ce898599cefb0899256e53c235abde76f5b2b",
+    "tint": "#99ff88ff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Scroll of Standard Fortify Fortitude",
+      "label": "Standard",
+      "icon": {
+        "sha256": "fe7409bbe949c7d10a5f663f0a2ce898599cefb0899256e53c235abde76f5b2b",
+        "tint": "#99ff88ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 10,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 20,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Alteration Magic",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Enhances the Fortitude attribute by 1 for 85 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "alteration_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                null,
+                {
+                  "by": [
+                    0,
+                    60
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "endurance",
+            "points": {
+              "by": [
+                1
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          }
+        ],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Fortify Fortitude",
+            "address": "fortify-fortitude"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Scroll of Greater Fortify Fortitude",
+      "label": "Greater",
+      "icon": {
+        "sha256": "fe7409bbe949c7d10a5f663f0a2ce898599cefb0899256e53c235abde76f5b2b",
+        "tint": "#99ff88ff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 0.1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Alteration Magic",
+          "minimum": 0,
+          "isRequired": false
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Enhances the Fortitude attribute by 2 for 85 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "spell",
+                "attribute": "intelligence",
+                "skill": "alteration_magic",
+                "minimum": 0
+              },
+              "numbers": [
+                null,
+                {
+                  "by": [
+                    0,
+                    60
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "endurance",
+            "points": {
+              "by": [
+                2
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          }
+        ],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Fortify Fortitude",
+            "address": "fortify-fortitude"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

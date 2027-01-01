@@ -1,0 +1,110 @@
+{
+  "kind": "item",
+  "address": "sun-kissed-amulet",
+  "name": "Sun Kissed Amulet",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Amulet",
+  "icon": {
+    "sha256": "14f978c1a8730900770ae16d51da9488982901b8fc3eecb1a09e5cd7e100d196",
+    "tint": "#e9a46fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Sun Kissed Amulet",
+      "label": null,
+      "icon": {
+        "sha256": "14f978c1a8730900770ae16d51da9488982901b8fc3eecb1a09e5cd7e100d196",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": "Kissed by the Golden Sun, this amulet is charged with crackling energy.",
+        "slot": "Neck",
+        "twoHanded": false,
+        "value": 100,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": 0,
+        "magicArmor": 0,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": null,
+            "from": "Enhance Elemental",
+            "text": "Enhances the Elemental Magic skill by 10.",
+            "grows": null
+          },
+          {
+            "when": null,
+            "from": "Athletics",
+            "text": "Enhances the Athletics skill by 10.",
+            "grows": null
+          }
+        ],
+        "bonuses": [
+          {
+            "stat": "elemental_magic",
+            "points": {
+              "by": [
+                10
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          },
+          {
+            "stat": "athletics",
+            "points": {
+              "by": [
+                10
+              ],
+              "among": null,
+              "isInverse": false,
+              "least": null,
+              "most": null,
+              "round": "up"
+            },
+            "scale": null,
+            "seconds": null
+          }
+        ],
+        "applies": [],
+        "enchantments": [
+          "Enhance Elemental",
+          "Athletics"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

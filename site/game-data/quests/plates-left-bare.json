@@ -1,0 +1,1377 @@
+{
+  "kind": "quest",
+  "address": "plates-left-bare",
+  "name": "Plates Left Bare",
+  "opening": "Shrine Maiden Noriko starts this quest in the Gunozabyu Temple.",
+  "about": "The Shrine Maiden of Akaga asked me to find out who is stealing the shrine offerings. She suggested asking the villagers if they saw anything.",
+  "starts": [
+    {
+      "name": "Shrine Maiden Noriko",
+      "page": {
+        "kind": "person",
+        "name": "Shrine Maiden Noriko",
+        "address": "shrine-maiden-noriko"
+      },
+      "place": {
+        "kind": "place",
+        "name": "Gunozabyu Temple",
+        "address": "gunozabyu-temple"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 75.4,
+          "y": 44,
+          "z": -1020.7
+        }
+      ],
+      "conditions": []
+    }
+  ],
+  "needs": [
+    {
+      "text": "As a Nayyar Elf (Sand Elf), you have to complete the quest \"Dying Light\" first.",
+      "quest": {
+        "name": "Dying Light",
+        "address": "dying-light"
+      },
+      "pages": [],
+      "about": {
+        "kind": "first",
+        "does": "complete",
+        "isForSome": true
+      }
+    }
+  ],
+  "closes": [
+    {
+      "text": "You can't start it anymore after the step \"Repair the Beacon's Lens\" of the quest \"Beneath the Beacon's Glow\".",
+      "quest": {
+        "name": "Beneath the Beacon's Glow",
+        "address": "beneath-the-beacons-glow"
+      },
+      "pages": [],
+      "about": null
+    },
+    {
+      "text": "If Shrine Maiden Noriko dies, the quest fails and you can't start it anymore.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Shrine Maiden Noriko",
+          "address": "shrine-maiden-noriko"
+        }
+      ],
+      "about": null
+    },
+    {
+      "text": "You can't start it anymore once Guro is dead.",
+      "quest": null,
+      "pages": [
+        {
+          "kind": "person",
+          "name": "Guro",
+          "address": "guro"
+        }
+      ],
+      "about": null
+    },
+    {
+      "text": "You can't start it anymore after the reply \"That's not my concern.\"",
+      "quest": null,
+      "pages": [],
+      "about": null
+    }
+  ],
+  "leadsTo": [],
+  "blocks": [],
+  "steps": [
+    {
+      "title": "Find the missing offerings",
+      "optional": false,
+      "journal": [],
+      "people": [],
+      "items": [
+        {
+          "item": {
+            "name": "Shrine Offering",
+            "address": "shrine-offering"
+          },
+          "count": 1,
+          "way": "It is in a basket in Akaga.",
+          "from": []
+        }
+      ],
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 47,
+          "y": 38.2,
+          "z": -1038.6
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [
+        {
+          "title": "Question the locals about the missing offerings",
+          "optional": false,
+          "journal": [],
+          "people": [
+            {
+              "name": "Nanami Osoga",
+              "page": {
+                "kind": "person",
+                "name": "Nanami Osoga",
+                "address": "nanami-osoga"
+              },
+              "count": 1,
+              "part": "talk"
+            }
+          ],
+          "items": [],
+          "place": {
+            "kind": "place",
+            "name": "Akaga",
+            "address": "akaga"
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 20.5,
+              "y": 49.6,
+              "z": -985.9
+            }
+          ],
+          "conditions": [],
+          "choice": null,
+          "instead": [],
+          "anyOf": [],
+          "note": null,
+          "hints": []
+        }
+      ],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Confront Guro",
+      "optional": false,
+      "journal": [],
+      "people": [
+        {
+          "name": "Guro",
+          "page": {
+            "kind": "person",
+            "name": "Guro",
+            "address": "guro"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Akaga",
+        "address": "akaga"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 46.5,
+          "y": 38.7,
+          "z": -1037.2
+        }
+      ],
+      "conditions": [],
+      "choice": null,
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    },
+    {
+      "title": "Return to the Shrine Maiden",
+      "optional": false,
+      "journal": [
+        "Guro agreed to work at the shrine to repay his debt. I should tell the Shrine Maiden."
+      ],
+      "people": [
+        {
+          "name": "Shrine Maiden Noriko",
+          "page": {
+            "kind": "person",
+            "name": "Shrine Maiden Noriko",
+            "address": "shrine-maiden-noriko"
+          },
+          "count": 1,
+          "part": "talk"
+        }
+      ],
+      "items": [],
+      "place": {
+        "kind": "place",
+        "name": "Gunozabyu Temple",
+        "address": "gunozabyu-temple"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 75.4,
+          "y": 44,
+          "z": -1020.7
+        }
+      ],
+      "conditions": [],
+      "choice": {
+        "options": [
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "He did not realize the offerings were for the spirits. He offered to work here to pay off his debt.",
+                "then": [],
+                "place": null,
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Shrine Maiden Noriko",
+                    "address": "shrine-maiden-noriko"
+                  }
+                ]
+              }
+            ],
+            "ends": true,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [
+              {
+                "text": "Guro works in Gunozabyu Temple from then on.",
+                "quest": null,
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Guro",
+                    "address": "guro"
+                  }
+                ],
+                "about": null
+              }
+            ],
+            "journal": [
+              "Guro has been caught taking the missing offerings. He has agreed to work in the shrine to pay his debts to the spirits."
+            ],
+            "steps": [],
+            "rewards": []
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "He is apologetic and wants nothing more than to beg the spirits for forgiveness.",
+                "then": [],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [],
+                    "text": "Needs Speech 10.",
+                    "short": "Speech 10",
+                    "kind": "needs",
+                    "ask": {
+                      "form": "has",
+                      "words": "Speech 10",
+                      "isEither": false
+                    },
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Shrine Maiden Noriko",
+                    "address": "shrine-maiden-noriko"
+                  }
+                ]
+              }
+            ],
+            "ends": true,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [
+              "Guro has been caught taking the missing offerings. I convinced the shrine maiden to let him off, for he seemed apologetic."
+            ],
+            "steps": [],
+            "rewards": []
+          },
+          {
+            "ways": [
+              {
+                "kind": "say",
+                "before": [],
+                "label": "He committed a crime. The reasons do not matter. He should pay for his actions.",
+                "then": [],
+                "place": null,
+                "conditions": [
+                  {
+                    "items": [],
+                    "factions": [],
+                    "quests": [],
+                    "people": [],
+                    "text": "Needs the Mercenary trait.",
+                    "short": "Mercenary trait",
+                    "kind": "needs",
+                    "ask": {
+                      "form": "has",
+                      "words": "the Mercenary trait",
+                      "isEither": false
+                    },
+                    "until": null
+                  }
+                ],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Shrine Maiden Noriko",
+                    "address": "shrine-maiden-noriko"
+                  }
+                ]
+              }
+            ],
+            "ends": true,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [
+              "Guro has been caught taking the missing offerings. He will serve his sentence in the Akaga prison."
+            ],
+            "steps": [],
+            "rewards": []
+          },
+          {
+            "ways": [
+              {
+                "kind": "kill",
+                "before": [],
+                "label": "Guro",
+                "then": [],
+                "place": {
+                  "kind": "place",
+                  "name": "Akaga",
+                  "address": "akaga"
+                },
+                "conditions": [],
+                "pages": [
+                  {
+                    "kind": "person",
+                    "name": "Guro",
+                    "address": "guro"
+                  }
+                ]
+              }
+            ],
+            "ends": false,
+            "fails": false,
+            "note": null,
+            "counted": null,
+            "answer": null,
+            "outcome": [],
+            "changes": [],
+            "journal": [],
+            "steps": [
+              {
+                "title": "Return to the Shrine Maiden",
+                "optional": false,
+                "journal": [
+                  "Guro, the believed thief of the offerings, is now dead. I should report this to the Shrine Maiden."
+                ],
+                "people": [
+                  {
+                    "name": "Shrine Maiden Noriko",
+                    "page": {
+                      "kind": "person",
+                      "name": "Shrine Maiden Noriko",
+                      "address": "shrine-maiden-noriko"
+                    },
+                    "count": 1,
+                    "part": "talk"
+                  }
+                ],
+                "items": [],
+                "place": {
+                  "kind": "place",
+                  "name": "Gunozabyu Temple",
+                  "address": "gunozabyu-temple"
+                },
+                "spots": [
+                  {
+                    "map": "world",
+                    "x": 75.4,
+                    "y": 44,
+                    "z": -1020.7
+                  }
+                ],
+                "conditions": [],
+                "choice": null,
+                "instead": [],
+                "anyOf": [],
+                "note": null,
+                "hints": []
+              }
+            ],
+            "rewards": []
+          }
+        ]
+      },
+      "instead": [],
+      "anyOf": [],
+      "note": null,
+      "hints": []
+    }
+  ],
+  "shortcuts": [
+    "You can skip step 2 for \"Kill Guro\"."
+  ],
+  "rewards": [
+    {
+      "text": "50 Diyuul",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "100 XP",
+      "item": null,
+      "standing": null
+    },
+    {
+      "text": "+30 reputation with Akaga",
+      "item": null,
+      "standing": {
+        "faction": "Akaga",
+        "by": 30
+      }
+    },
+    {
+      "text": "+30 reputation with Shrine Maiden Noriko",
+      "item": null,
+      "standing": {
+        "faction": "Shrine Maiden Noriko",
+        "by": 30
+      }
+    }
+  ],
+  "bargains": [],
+  "afterwards": [],
+  "changes": [],
+  "early": [],
+  "ending": [],
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Someone is stealing the offerings from Shrine Maiden Noriko's shrine in Akaga. Find out who it is.",
+        "links": [
+          {
+            "text": "Shrine Maiden Noriko",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Shrine Maiden Noriko",
+              "address": "shrine-maiden-noriko"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          },
+          {
+            "text": "Akaga",
+            "item": null,
+            "place": {
+              "kind": "place",
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "label": "Quest giver",
+        "value": {
+          "mark": null,
+          "text": "Shrine Maiden Noriko at the Gunozabyu Temple, 6:00 to midnight",
+          "links": [
+            {
+              "text": "Shrine Maiden Noriko",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrine Maiden Noriko",
+                "address": "shrine-maiden-noriko"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            },
+            {
+              "text": "Gunozabyu Temple",
+              "item": null,
+              "place": {
+                "kind": "place",
+                "name": "Gunozabyu Temple",
+                "address": "gunozabyu-temple"
+              },
+              "cast": null,
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Unlocked by",
+        "value": {
+          "mark": null,
+          "text": "\"Dying Light\", but only if you play a Nayyar Elf (Sand Elf)",
+          "links": [
+            {
+              "text": "Dying Light",
+              "item": null,
+              "place": null,
+              "cast": null,
+              "spell": null,
+              "quest": {
+                "name": "Dying Light",
+                "address": "dying-light"
+              },
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        }
+      },
+      {
+        "label": "Good to have",
+        "value": {
+          "mark": null,
+          "text": "Speech 10 or the Mercenary trait",
+          "links": []
+        }
+      }
+    ],
+    "endings": [
+      {
+        "id": "guro-works-at-the-shrine",
+        "name": "Guro works at the shrine",
+        "facts": [
+          {
+            "label": "Guro",
+            "value": {
+              "mark": null,
+              "text": "Cleans the shrine from then on",
+              "links": []
+            }
+          }
+        ],
+        "services": []
+      },
+      {
+        "id": "guro-goes-free",
+        "name": "Guro goes free",
+        "facts": [
+          {
+            "label": "Needs",
+            "value": {
+              "mark": null,
+              "text": "Speech 10",
+              "links": []
+            }
+          },
+          {
+            "label": "Guro",
+            "value": {
+              "mark": null,
+              "text": "Stays at home",
+              "links": []
+            }
+          }
+        ],
+        "services": []
+      },
+      {
+        "id": "guro-goes-to-prison",
+        "name": "Guro goes to prison",
+        "facts": [
+          {
+            "label": "Needs",
+            "value": {
+              "mark": null,
+              "text": "The Mercenary trait",
+              "links": []
+            }
+          },
+          {
+            "label": "Guro",
+            "value": {
+              "mark": null,
+              "text": "Is locked up in Akaga",
+              "links": [
+                {
+                  "text": "Akaga",
+                  "item": null,
+                  "place": {
+                    "kind": "place",
+                    "name": "Akaga",
+                    "address": "akaga"
+                  },
+                  "cast": null,
+                  "spell": null,
+                  "quest": null,
+                  "achievement": null,
+                  "faction": null,
+                  "version": null
+                }
+              ]
+            }
+          }
+        ],
+        "services": []
+      },
+      {
+        "id": "guro-dies",
+        "name": "Guro dies",
+        "facts": [],
+        "services": []
+      }
+    ],
+    "shared": [
+      {
+        "mark": null,
+        "text": "You always get 50 Diyuul, 100 XP and +30 reputation with Akaga and with Shrine Maiden Noriko.",
+        "links": [
+          {
+            "text": "Akaga",
+            "item": null,
+            "place": null,
+            "cast": null,
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": {
+              "name": "Akaga",
+              "address": "akaga"
+            },
+            "version": null
+          },
+          {
+            "text": "Shrine Maiden Noriko",
+            "item": null,
+            "place": null,
+            "cast": {
+              "kind": "person",
+              "name": "Shrine Maiden Noriko",
+              "address": "shrine-maiden-noriko"
+            },
+            "spell": null,
+            "quest": null,
+            "achievement": null,
+            "faction": null,
+            "version": null
+          }
+        ]
+      }
+    ],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Ask Noriko whether you can help",
+          "links": [
+            {
+              "text": "Noriko",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrine Maiden Noriko",
+                "address": "shrine-maiden-noriko"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "guro-works-at-the-shrine",
+          "guro-goes-free",
+          "guro-goes-to-prison",
+          "guro-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "She is at the Gunozabyu Temple from 6:00 to midnight.",
+            "links": [
+              {
+                "text": "Gunozabyu Temple",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Gunozabyu Temple",
+                  "address": "gunozabyu-temple"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          },
+          {
+            "mark": null,
+            "text": "As a Nayyar Elf (Sand Elf), you have to complete \"Dying Light\" first and tell her about it.",
+            "links": [
+              {
+                "text": "Dying Light",
+                "item": null,
+                "place": null,
+                "cast": null,
+                "spell": null,
+                "quest": {
+                  "name": "Dying Light",
+                  "address": "dying-light"
+                },
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Find out who takes the offerings",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [
+          "shrine-offering"
+        ],
+        "endings": [
+          "guro-works-at-the-shrine",
+          "guro-goes-free",
+          "guro-goes-to-prison",
+          "guro-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Ask Nanami Osoga in Akaga whether she saw anything, or look for the offerings yourself.",
+            "links": [
+              {
+                "text": "Nanami Osoga",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Nanami Osoga",
+                  "address": "nanami-osoga"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              },
+              {
+                "text": "Akaga",
+                "item": null,
+                "place": {
+                  "kind": "place",
+                  "name": "Akaga",
+                  "address": "akaga"
+                },
+                "cast": null,
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": "people/nanami-osoga",
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": 47,
+            "y": 38.2,
+            "z": -1038.6
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Where the offerings are",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "guro-works-at-the-shrine",
+              "guro-goes-free",
+              "guro-goes-to-prison",
+              "guro-dies"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "In the basket by Guro's home.",
+                "links": [
+                  {
+                    "text": "Guro",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Guro",
+                      "address": "guro"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [
+              {
+                "map": "world",
+                "x": 47,
+                "y": 38.2,
+                "z": -1038.6
+              }
+            ],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ]
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Confront the thief",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "guro-works-at-the-shrine",
+          "guro-goes-free",
+          "guro-goes-to-prison",
+          "guro-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "He is at home all day, and he admits the theft at once.",
+            "links": []
+          }
+        ],
+        "picture": "none",
+        "at": "people/guro",
+        "spots": [],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Kill him",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "guro-dies"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "If he dies before you have found the offerings, take one from his basket as well, because Noriko only listens to you after that.",
+                "links": [
+                  {
+                    "text": "Noriko",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Shrine Maiden Noriko",
+                      "address": "shrine-maiden-noriko"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              },
+              {
+                "mark": null,
+                "text": "Tell her about his death.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Who the thief is",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "guro-works-at-the-shrine",
+              "guro-goes-free",
+              "guro-goes-to-prison",
+              "guro-dies"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "Guro, who lives in Akaga.",
+                "links": [
+                  {
+                    "text": "Guro",
+                    "item": null,
+                    "place": null,
+                    "cast": {
+                      "kind": "person",
+                      "name": "Guro",
+                      "address": "guro"
+                    },
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  },
+                  {
+                    "text": "Akaga",
+                    "item": null,
+                    "place": {
+                      "kind": "place",
+                      "name": "Akaga",
+                      "address": "akaga"
+                    },
+                    "cast": null,
+                    "spell": null,
+                    "quest": null,
+                    "achievement": null,
+                    "faction": null,
+                    "version": null
+                  }
+                ]
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ]
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Tell Noriko",
+          "links": [
+            {
+              "text": "Noriko",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrine Maiden Noriko",
+                "address": "shrine-maiden-noriko"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "guro-works-at-the-shrine",
+          "guro-goes-free",
+          "guro-goes-to-prison"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "What you tell her decides what happens to the thief.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "decision",
+        "isNumbered": false,
+        "parts": [
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Say that he wants to work",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "guro-works-at-the-shrine"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "He offered to work off his debt at the shrine.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Say that he is sorry",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "guro-goes-free"
+            ],
+            "texts": [
+              {
+                "mark": null,
+                "text": "He begs the spirits for forgiveness.",
+                "links": []
+              }
+            ],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          },
+          {
+            "id": null,
+            "alt": null,
+            "path": [],
+            "title": {
+              "mark": null,
+              "text": "Say that he should pay for it",
+              "links": []
+            },
+            "isOptional": false,
+            "losesQuest": false,
+            "gets": [],
+            "endings": [
+              "guro-goes-to-prison"
+            ],
+            "texts": [],
+            "picture": null,
+            "at": null,
+            "spots": [],
+            "below": "points",
+            "isNumbered": false,
+            "parts": [],
+            "folds": []
+          }
+        ],
+        "folds": []
+      }
+    ],
+    "problems": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You repaired the lens of the Beacon",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "guro-works-at-the-shrine",
+          "guro-goes-free",
+          "guro-goes-to-prison",
+          "guro-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Noriko no longer wants your help, so you can't start the quest anymore.",
+            "links": [
+              {
+                "text": "Noriko",
+                "item": null,
+                "place": null,
+                "cast": {
+                  "kind": "person",
+                  "name": "Shrine Maiden Noriko",
+                  "address": "shrine-maiden-noriko"
+                },
+                "spell": null,
+                "quest": null,
+                "achievement": null,
+                "faction": null,
+                "version": null
+              }
+            ]
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "You told Noriko that it's not your concern",
+          "links": [
+            {
+              "text": "Noriko",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrine Maiden Noriko",
+                "address": "shrine-maiden-noriko"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": true,
+        "gets": [],
+        "endings": [
+          "guro-works-at-the-shrine",
+          "guro-goes-free",
+          "guro-goes-to-prison",
+          "guro-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "She never offers you the quest again.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      },
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Noriko is dead, or the thief was dead before you met her",
+          "links": [
+            {
+              "text": "Noriko",
+              "item": null,
+              "place": null,
+              "cast": {
+                "kind": "person",
+                "name": "Shrine Maiden Noriko",
+                "address": "shrine-maiden-noriko"
+              },
+              "spell": null,
+              "quest": null,
+              "achievement": null,
+              "faction": null,
+              "version": null
+            }
+          ]
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [
+          "guro-works-at-the-shrine",
+          "guro-goes-free",
+          "guro-goes-to-prison",
+          "guro-dies"
+        ],
+        "texts": [
+          {
+            "mark": null,
+            "text": "You can't start the quest anymore.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ]
+  }
+}

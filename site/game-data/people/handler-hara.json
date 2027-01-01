@@ -1,0 +1,677 @@
+{
+  "kind": "person",
+  "address": "handler-hara",
+  "name": "Handler Hara",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Tsubaki Hold of Administrative Enforcement",
+        "address": "tsubaki-hold-of-administrative-enforcement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -160.6,
+          "y": 48.4,
+          "z": -702.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Handler Hara",
+      "level": 1,
+      "health": 156,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Tsubaki Hold of Administrative Enforcement",
+      "address": "tsubaki-hold-of-administrative-enforcement"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "You can find Handler Hara in the Tsubaki Hold of Administrative Enforcement",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [
+    "Tsubaki Otsoboro"
+  ],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Ancient Tsukasa Viewing Lenses",
+        "address": "ancient-tsukasa-viewing-lenses"
+      },
+      "version": null,
+      "type": "Mask",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Handler Hara",
+          "kind": "kill",
+          "text": "Handler Hara wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Verdant Sheen Chestplate",
+        "address": "verdant-sheen-chestplate"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Handler Hara",
+          "kind": "kill",
+          "text": "Handler Hara wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Verdant Sheen Greaves",
+        "address": "verdant-sheen-greaves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Handler Hara",
+          "kind": "kill",
+          "text": "Handler Hara wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Verdant Sheen Helm",
+        "address": "verdant-sheen-helm"
+      },
+      "version": "More physical armor",
+      "type": "Light Armor",
+      "value": 80,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Handler Hara",
+          "kind": "kill",
+          "text": "Handler Hara wears it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shell Katana",
+        "address": "shell-katana"
+      },
+      "version": null,
+      "type": "Light Weapon",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Handler Hara",
+          "kind": "kill",
+          "text": "Handler Hara carries it. Kill her and take it from her body.",
+          "also": "You can also kill her and take it from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Verdant Sheen Boots",
+        "address": "verdant-sheen-boots"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 30,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Handler Hara",
+          "kind": "kill",
+          "text": "Handler Hara wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Standard Restore Health",
+        "address": "potion-of-restore-health"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 20,
+      "amount": {
+        "from": 2,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Handler Hara",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Cause no trouble, visitor. The Eye is watchful.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "What is that giant orb on the roof?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The Watchful Eye that remains ever vigilant even when our eyes close for sleep. If you ask my colleague, he will call it an ancient device forged by our Tsukasa precursors, but it is much more than that.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Can a device understand your words? Does a device have a temperament? No. The Eye does. What does that make it, do you think?",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "A particularly sophisticated device. Much ancient technology is beyond what we can make today.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "She shakes her head.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "Another who dismisses this ancient wonder as naught but a tool. It's alive with an inner spirit, it can think and feel! It is designed to take commands from all authorized personnel, but some do better with it than others.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "An ensouled being, perhaps? Something with a spirit?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Exactly! It was forged by the ancient Tsukasa, but not all that is forged is a mere tool. Are we not also forged from flesh and blood? Why then could a thing forged of metal not have a spirit, too?",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I have no trouble getting it to do what I want, because I know how to connect to its spirit. My colleague who sits watch at night calls it a frustrating machine because it keeps misinterpreting his orders. What kind of machine does that?",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "No, you must work with it, allow it room to breathe. It's no use treating it as a simple tool. It's as alive as the birds in the sky and the fish in the sea, and you would not think to command a tamed beast by levers and buttons, either.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 12,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Tsubaki Hold of Administrative Enforcement",
+          "address": "tsubaki-hold-of-administrative-enforcement"
+        },
+        "spot": {
+          "map": "world",
+          "x": -168.7,
+          "y": 54.3,
+          "z": -718.6
+        },
+        "ground": {
+          "x": -168.7,
+          "z": -718.6,
+          "radius": null,
+          "corners": [
+            {
+              "x": -178.3,
+              "z": -709
+            },
+            {
+              "x": -177.6,
+              "z": -728.9
+            },
+            {
+              "x": -159.2,
+              "z": -728.3
+            },
+            {
+              "x": -159.9,
+              "z": -708.4
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 12,
+        "to": 24,
+        "act": "guard",
+        "doing": "Stands guard",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Tsubaki Hold of Administrative Enforcement",
+          "address": "tsubaki-hold-of-administrative-enforcement"
+        },
+        "spot": {
+          "map": "world",
+          "x": -160.6,
+          "y": 48.4,
+          "z": -702.5
+        },
+        "ground": {
+          "x": -160.6,
+          "z": -702.5,
+          "radius": null,
+          "corners": [
+            {
+              "x": -165.1,
+              "z": -693.6
+            },
+            {
+              "x": -170.4,
+              "z": -704
+            },
+            {
+              "x": -156.2,
+              "z": -711.3
+            },
+            {
+              "x": -150.8,
+              "z": -701
+            }
+          ]
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -168.7,
+      "z": -718.6,
+      "radius": null,
+      "corners": [
+        {
+          "x": -178.3,
+          "z": -709
+        },
+        {
+          "x": -177.6,
+          "z": -728.9
+        },
+        {
+          "x": -159.2,
+          "z": -728.3
+        },
+        {
+          "x": -159.9,
+          "z": -708.4
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "War Hand",
+        "called": "a War Hand"
+      },
+      {
+        "name": "Handler Nuru",
+        "called": "Handler Nuru"
+      },
+      {
+        "name": "War Hand",
+        "called": "a War Hand"
+      },
+      {
+        "name": "Manager Kumanosuki",
+        "called": "Manager Kumanosuki"
+      },
+      {
+        "name": "Tsubaki Clerk Aratsa",
+        "called": "Tsubaki Clerk Aratsa"
+      },
+      {
+        "name": "Stranger (Tsubaki Otsoboro)",
+        "called": "the Stranger (Tsubaki Otsoboro)"
+      },
+      {
+        "name": "Technician Sukaru",
+        "called": "Technician Sukaru"
+      }
+    ],
+    "empty": []
+  },
+  "closed": []
+}

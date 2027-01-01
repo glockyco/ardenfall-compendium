@@ -1,0 +1,1632 @@
+{
+  "kind": "creature",
+  "address": "hollow-horn",
+  "name": "Hollow Horn",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island southeast of Bisawa",
+        "address": "bisawa"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -105.1,
+          "y": 121.7,
+          "z": -1239
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1, without an effect"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Katsowa Coastal Cavern",
+        "address": "katsowa-coastal-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2574.2,
+          "y": 39.1,
+          "z": -920
+        },
+        {
+          "map": "interior",
+          "x": 2586.4,
+          "y": 40.4,
+          "z": -915.9
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1, Weakened"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island north of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 1.8,
+          "y": 113.7,
+          "z": -816.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Floating island northwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -31,
+          "y": 163.6,
+          "z": -824.6
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Sinang Hollow",
+        "address": "sinang-hollow"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -215,
+          "y": 39.6,
+          "z": -1001.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of the Nasuke Homestead",
+        "address": "nasuke-homestead"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -96.5,
+          "y": 60.1,
+          "z": -990
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 3,
+        "to": 3
+      },
+      "forms": [
+        "Level 3"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3238,
+          "y": 23,
+          "z": 3792.2
+        },
+        {
+          "map": "interior",
+          "x": -3245.4,
+          "y": 23,
+          "z": 3780.9
+        },
+        {
+          "map": "interior",
+          "x": -3136.7,
+          "y": 37.9,
+          "z": 3803.2
+        },
+        {
+          "map": "interior",
+          "x": -3145.6,
+          "y": 39.7,
+          "z": 3801.3
+        },
+        {
+          "map": "interior",
+          "x": -3249.3,
+          "y": 23,
+          "z": 3792.9
+        },
+        {
+          "map": "interior",
+          "x": -3240.4,
+          "y": 23,
+          "z": 3785.6
+        },
+        {
+          "map": "interior",
+          "x": -3138,
+          "y": 39.3,
+          "z": 3818.8
+        },
+        {
+          "map": "interior",
+          "x": -3149.7,
+          "y": 39,
+          "z": 3821.2
+        }
+      ],
+      "count": 8,
+      "most": 8,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "forms": [
+        "Level 4"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Karu Ruin Cave",
+        "address": "karu-ruin-cave"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2703.2,
+          "y": 52.7,
+          "z": -266.7
+        },
+        {
+          "map": "interior",
+          "x": -2702.7,
+          "y": 52.7,
+          "z": -270.8
+        },
+        {
+          "map": "interior",
+          "x": -2682.2,
+          "y": 52.5,
+          "z": -300.8
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, 40 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Caravan Merchant",
+        "address": "caravan-merchant"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 123.7,
+          "y": 42.6,
+          "z": -518.9
+        }
+      ],
+      "count": 1,
+      "most": 2,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, 55 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Traveling Caravan",
+        "address": "traveling-caravan-west-of-pagitulo-aquafields"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -362,
+          "y": 49.2,
+          "z": -602.6
+        }
+      ],
+      "count": 3,
+      "most": 4,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, 60 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of Lucentmere",
+        "address": "lucentmere"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -404,
+          "y": 32.1,
+          "z": -881.8
+        }
+      ],
+      "count": 1,
+      "most": 2,
+      "level": {
+        "from": 6,
+        "to": 6
+      },
+      "forms": [
+        "Level 6, 55 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -375.9,
+          "y": 52.2,
+          "z": -345
+        }
+      ],
+      "count": 3,
+      "most": 4,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, 60 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Northeast of the Traveling Caravan",
+        "address": "traveling-caravan-west-of-pagitulo-aquafields"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -343.1,
+          "y": 49.7,
+          "z": -590.5
+        }
+      ],
+      "count": 3,
+      "most": 4,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, 60 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -161.6,
+          "y": 37.8,
+          "z": -551.4
+        }
+      ],
+      "count": 1,
+      "most": 2,
+      "level": {
+        "from": 7,
+        "to": 7
+      },
+      "forms": [
+        "Level 7, 55 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Falanas-Maro Settlement",
+        "address": "falanas-maro-settlement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -35.3,
+          "y": 71.2,
+          "z": -6.3
+        },
+        {
+          "map": "world",
+          "x": -40.8,
+          "y": 70.9,
+          "z": 17
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 8,
+        "to": 9
+      },
+      "forms": [
+        "Level 8, 65 health",
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "North of the Utsu-Ara Watchtower",
+        "address": "utsu-ara-watchtower"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -342.2,
+          "y": 42.9,
+          "z": -94.7
+        }
+      ],
+      "count": 3,
+      "most": 4,
+      "level": {
+        "from": 8,
+        "to": 8
+      },
+      "forms": [
+        "Level 8, 60 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Chasm",
+        "address": "chasm"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 72.8,
+          "y": 27.3,
+          "z": -1044
+        },
+        {
+          "map": "interior",
+          "x": 122,
+          "y": 11.3,
+          "z": -1064.7
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Waterlogged Cavern",
+        "address": "waterlogged-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 2471.3,
+          "y": 36.2,
+          "z": 78.6
+        },
+        {
+          "map": "interior",
+          "x": 2481.5,
+          "y": 36.4,
+          "z": 93.2
+        },
+        {
+          "map": "interior",
+          "x": 2463.1,
+          "y": 27.9,
+          "z": 35.4
+        },
+        {
+          "map": "interior",
+          "x": 2474.2,
+          "y": 25.2,
+          "z": 58.1
+        },
+        {
+          "map": "interior",
+          "x": 2481,
+          "y": 36.1,
+          "z": 80
+        }
+      ],
+      "count": 5,
+      "most": 5,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10, 55 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "West of the Kawasi Plantation",
+        "address": "kawasi-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -525.3,
+          "y": 41.9,
+          "z": -201.7
+        }
+      ],
+      "count": 3,
+      "most": 4,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10, 60 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Yanaki Graveyard",
+        "address": "yanaki-graveyard"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -572.8,
+          "y": 34.1,
+          "z": -242.7
+        }
+      ],
+      "count": 3,
+      "most": 4,
+      "level": {
+        "from": 10,
+        "to": 10
+      },
+      "forms": [
+        "Level 10, 60 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1, without an effect",
+      "name": "Hollow Horn",
+      "level": 1,
+      "health": 40,
+      "physicalArmor": 2,
+      "magicArmor": 4,
+      "experience": 3,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 15.6,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 1, Weakened",
+      "name": "Hollow Horn",
+      "level": 1,
+      "health": 40,
+      "physicalArmor": 2,
+      "magicArmor": 4,
+      "experience": 3,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 7.8,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": [
+        "Weakened"
+      ]
+    },
+    {
+      "label": "Level 3",
+      "name": "Hollow Horn",
+      "level": 3,
+      "health": 40,
+      "physicalArmor": 2,
+      "magicArmor": 4,
+      "experience": 3,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 15.6,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 4",
+      "name": "Hollow Horn",
+      "level": 4,
+      "health": 40,
+      "physicalArmor": 2,
+      "magicArmor": 4,
+      "experience": 3,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 15.6,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 5, 40 health",
+      "name": "Hollow Horn",
+      "level": 5,
+      "health": 40,
+      "physicalArmor": 2,
+      "magicArmor": 4,
+      "experience": 3,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 15.6,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 5, 55 health",
+      "name": "Hollow Horn",
+      "level": 5,
+      "health": 55,
+      "physicalArmor": 4,
+      "magicArmor": 7,
+      "experience": 8,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 19.5,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 6, 55 health",
+      "name": "Hollow Horn",
+      "level": 6,
+      "health": 55,
+      "physicalArmor": 4,
+      "magicArmor": 7,
+      "experience": 8,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 19.5,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 6, 60 health",
+      "name": "Hollow Horn",
+      "level": 6,
+      "health": 60,
+      "physicalArmor": 7,
+      "magicArmor": 9,
+      "experience": 12,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 22.1,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 19.89,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 7, 55 health",
+      "name": "Hollow Horn",
+      "level": 7,
+      "health": 55,
+      "physicalArmor": 4,
+      "magicArmor": 7,
+      "experience": 8,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 19.5,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 7, 60 health",
+      "name": "Hollow Horn",
+      "level": 7,
+      "health": 60,
+      "physicalArmor": 7,
+      "magicArmor": 9,
+      "experience": 12,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 22.1,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 19.89,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 8, 60 health",
+      "name": "Hollow Horn",
+      "level": 8,
+      "health": 60,
+      "physicalArmor": 7,
+      "magicArmor": 9,
+      "experience": 12,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 22.1,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 19.89,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 8, 65 health",
+      "name": "Hollow Horn",
+      "level": 8,
+      "health": 65,
+      "physicalArmor": 10,
+      "magicArmor": 9,
+      "experience": 14,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 26,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 23.4,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 9",
+      "name": "Hollow Horn",
+      "level": 9,
+      "health": 65,
+      "physicalArmor": 10,
+      "magicArmor": 9,
+      "experience": 14,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 26,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 23.4,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 10, 55 health",
+      "name": "Hollow Horn",
+      "level": 10,
+      "health": 55,
+      "physicalArmor": 4,
+      "magicArmor": 7,
+      "experience": 8,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 19.5,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 10, 60 health",
+      "name": "Hollow Horn",
+      "level": 10,
+      "health": 60,
+      "physicalArmor": 7,
+      "magicArmor": 9,
+      "experience": 12,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 22.1,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Ranged",
+          "damage": 19.89,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 3,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 20,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": "The Hollow Horn lives in the Katsowa Coastal Cavern, in Sinang Hollow and in 18 other places.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 2 to 10 damage or a spell of 4 to 9 damage, depending on its level. It blocks a smaller share of stronger hits.",
+  "armorAt": [
+    {
+      "forms": [
+        "Level 1, without an effect"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 2 damage or a spell of 4 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 1, Weakened"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 2 damage or a spell of 4 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 3"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 2 damage or a spell of 4 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 4"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 2 damage or a spell of 4 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5, 40 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 2 damage or a spell of 4 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5, 55 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 4 damage or a spell of 7 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 6, 60 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 7 damage or a spell of 9 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 6, 55 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 4 damage or a spell of 7 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 7, 60 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 7 damage or a spell of 9 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 7, 55 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 4 damage or a spell of 7 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 8, 65 health",
+        "Level 9"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 10 damage or a spell of 9 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 8, 60 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 7 damage or a spell of 9 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 9"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 10 damage or a spell of 9 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 10, 55 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 4 damage or a spell of 7 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 10, 60 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 7 damage or a spell of 9 damage. It blocks a smaller share of stronger hits."
+    }
+  ],
+  "drops": [
+    {
+      "item": {
+        "name": "Hollowhorn Sack",
+        "address": "hollowhorn-sack"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 36
+    }
+  ],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

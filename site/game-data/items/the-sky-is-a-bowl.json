@@ -1,0 +1,69 @@
+{
+  "kind": "item",
+  "address": "the-sky-is-a-bowl",
+  "name": "The Sky Is a Bowl",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Book",
+  "icon": {
+    "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+    "tint": "#92e96fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "The Sky Is a Bowl",
+      "label": null,
+      "icon": {
+        "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "The Wind has taken me far above the highest of clouds, to a world few souls have seen. In the day, the sun shines brightly, an endless blue aura wrapped around me. But at night, that is a magical place to be. Stars not only above, but in every direction, feeling as if I could reach out and touch them. A sea of stars, with our world in the middle, like the inside of a bowl. I believe if I had enough mana, I could fly to the edges of the bowl, graze my fingers against its surface, and float amongst the stars painted along its edges. But no matter my strength, I inevitably fall into the clouds in time, landing upon the Kivara once more. Perhaps it is our place as elves - to see the stars above, but to never touch them, to gaze upon the world beyond, and yet always anchored in our own. I have gained much power - more than most - and yet I am no closer to touching the edge than the smallest of creatures. The sky is a bowl, and we are forever trapped inside. It is, however, a very beautiful bowl."
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

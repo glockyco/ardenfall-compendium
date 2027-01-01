@@ -1,0 +1,2398 @@
+{
+  "kind": "person",
+  "address": "trader-shono",
+  "name": "Trader Shono",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Ishgana",
+        "address": "ishgana"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -246,
+          "y": 47.9,
+          "z": -473.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Trader Shono",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Ishgana",
+      "address": "ishgana"
+    },
+    "quests": [],
+    "tells": [],
+    "first": "Trader Shono sells slates, armor, jewelry and more in Ishgana",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Female",
+  "age": "Adult",
+  "groups": [
+    "Ishgana Wind Wizards"
+  ],
+  "sells": [
+    {
+      "item": {
+        "name": "Camping Supplies",
+        "address": "camping-supplies"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 15,
+      "amount": {
+        "from": 10,
+        "to": 20
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": 47,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "Always in stock.",
+          "short": "Always in stock",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Ring",
+        "address": "expensive-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.9688,
+          "to": 0.9688
+        },
+        "any": 0.9688
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Woven Robes",
+        "address": "arohari-woven-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 400,
+      "amount": {
+        "from": 1,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.9437,
+          "to": 0.9437
+        },
+        "any": 0.9437
+      },
+      "price": 1247,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Woven Hood",
+        "address": "arohari-woven-hood"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.9437,
+          "to": 0.9437
+        },
+        "any": 0.9437
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Woven Gloves",
+        "address": "arohari-woven-gloves"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.9437,
+          "to": 0.9437
+        },
+        "any": 0.9437
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Woven Shoes",
+        "address": "arohari-woven-shoes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.9437,
+          "to": 0.9437
+        },
+        "any": 0.9437
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Amulet",
+        "address": "arohari-amulet"
+      },
+      "version": null,
+      "type": "Amulet",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.7627,
+          "to": 0.7627
+        },
+        "any": 0.7627
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Metal Ring",
+        "address": "metal-ring"
+      },
+      "version": null,
+      "type": "Ring",
+      "value": 20,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.7627,
+          "to": 0.7627
+        },
+        "any": 0.7627
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Lockpick",
+        "address": "lockpick"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 2,
+      "amount": {
+        "from": 2,
+        "to": 25
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.7627,
+          "to": 0.7627
+        },
+        "any": 0.7627
+      },
+      "price": 6,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Spool",
+        "address": "spool"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5981,
+          "to": 0.5981
+        },
+        "any": 0.5981
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Feather Chestplate",
+        "address": "arohari-feather-chestplate"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 624,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Plate Cuirass",
+        "address": "arohari-plate-cuirass"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 624,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Feather Greaves",
+        "address": "arohari-feather-greaves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 120,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 374,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Plate Greaves",
+        "address": "arohari-plate-greaves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 120,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 374,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Feather Helmet",
+        "address": "arohari-feather-helmet"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Plate Helm",
+        "address": "arohari-plate-helm"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Feather Boots",
+        "address": "arohari-feather-boots"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Feather Gloves",
+        "address": "arohari-feather-gloves"
+      },
+      "version": null,
+      "type": "Light Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Plate Boots",
+        "address": "arohari-plate-boots"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Plate Gloves",
+        "address": "arohari-plate-gloves"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4095,
+          "to": 0.4095
+        },
+        "any": 0.4095
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Spindle",
+        "address": "spindle"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.3528,
+          "to": 0.3528
+        },
+        "any": 0.3528
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Low Quality Haro Ink",
+        "address": "haro-ink"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.2262,
+          "to": 0.2262
+        },
+        "any": 0.2262
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ink Brush",
+        "address": "ink-brush"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.2262,
+          "to": 0.2262
+        },
+        "any": 0.2262
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ink Dish",
+        "address": "ink-dish"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.2262,
+          "to": 0.2262
+        },
+        "any": 0.2262
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wooden Jar",
+        "address": "wooden-jar"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1993,
+          "to": 0.1993
+        },
+        "any": 0.1993
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wooden Plate",
+        "address": "wooden-plate"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1993,
+          "to": 0.1993
+        },
+        "any": 0.1993
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Firebolt",
+        "address": "stave-of-firebolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 200,
+      "amount": {
+        "from": 4,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1597,
+          "to": 0.1597
+        },
+        "any": 0.1597
+      },
+      "price": 624,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Frost Shot",
+        "address": "stave-of-frost-shot"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 200,
+      "amount": {
+        "from": 4,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1597,
+          "to": 0.1597
+        },
+        "any": 0.1597
+      },
+      "price": 624,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Stave of Greater Shock Bolt",
+        "address": "stave-of-shock-bolt"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "value": 200,
+      "amount": {
+        "from": 4,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1597,
+          "to": 0.1597
+        },
+        "any": 0.1597
+      },
+      "price": 624,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Quality Haro Ink",
+        "address": "haro-ink"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1559,
+          "to": 0.1559
+        },
+        "any": 0.1559
+      },
+      "price": 312,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ganu Pipe",
+        "address": "ganu-pipe"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1559,
+          "to": 0.1559
+        },
+        "any": 0.1559
+      },
+      "price": 31,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bottle",
+        "address": "bottle"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1528,
+          "to": 0.1528
+        },
+        "any": 0.1528
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wooden Spoon",
+        "address": "wooden-spoon"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1528,
+          "to": 0.1528
+        },
+        "any": 0.1528
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Dig Attack",
+        "address": "slate-of-dig-attack"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "value": 80,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 249,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Fireball",
+        "address": "slate-of-fireball"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "value": 80,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 249,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Fortify Agility",
+        "address": "slate-of-fortify-agility"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 80,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 249,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Fortify Charisma",
+        "address": "slate-of-fortify-charisma"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 80,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 249,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Fortify Fortitude",
+        "address": "slate-of-fortify-fortitude"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 80,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 249,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Fortify Strength",
+        "address": "slate-of-fortify-strength"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 80,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 249,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Ice Spike",
+        "address": "slate-of-ice-spike"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "value": 80,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 249,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Lightning Spirit",
+        "address": "slate-of-lightning-spirit"
+      },
+      "version": null,
+      "type": "Elemental Magic Slate",
+      "value": 80,
+      "amount": {
+        "from": 2,
+        "to": 4
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1211,
+          "to": 0.1211
+        },
+        "any": 0.1211
+      },
+      "price": 249,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Chopsticks",
+        "address": "chopsticks"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1041,
+          "to": 0.1041
+        },
+        "any": 0.1041
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cloth",
+        "address": "cloth"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1041,
+          "to": 0.1041
+        },
+        "any": 0.1041
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Wooden Cup",
+        "address": "wooden-cup"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1041,
+          "to": 0.1041
+        },
+        "any": 0.1041
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Expensive Haro Ink",
+        "address": "haro-ink"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 200,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0806,
+          "to": 0.0806
+        },
+        "any": 0.0806
+      },
+      "price": 624,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shini",
+        "address": "shini"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.0806,
+          "to": 0.0806
+        },
+        "any": 0.0806
+      },
+      "price": 156,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Bowl",
+        "address": "bowl"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05318,
+          "to": 0.05318
+        },
+        "any": 0.05318
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Cutting Board",
+        "address": "cutting-board"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05318,
+          "to": 0.05318
+        },
+        "any": 0.05318
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Parchment",
+        "address": "parchment"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 1,
+      "amount": {
+        "from": 1,
+        "to": 5
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.05318,
+          "to": 0.05318
+        },
+        "any": 0.05318
+      },
+      "price": 3,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Levitation",
+        "address": "slate-of-levitation"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 80,
+      "amount": {
+        "from": 4,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.04123,
+          "to": 0.04123
+        },
+        "any": 0.04123
+      },
+      "price": 249,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Raise Nearby Dead",
+        "address": "slate-of-raise-nearby-dead"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "value": 80,
+      "amount": {
+        "from": 4,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.04123,
+          "to": 0.04123
+        },
+        "any": 0.04123
+      },
+      "price": 249,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Greater Wind Force",
+        "address": "slate-of-wind-force"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 80,
+      "amount": {
+        "from": 4,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.04123,
+          "to": 0.04123
+        },
+        "any": 0.04123
+      },
+      "price": 249,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Supreme Fling",
+        "address": "slate-of-fling"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 80,
+      "amount": {
+        "from": 4,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.04123,
+          "to": 0.04123
+        },
+        "any": 0.04123
+      },
+      "price": 249,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Storm Cloak",
+        "address": "slate-of-storm-cloak"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 40,
+      "amount": {
+        "from": 4,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.04123,
+          "to": 0.04123
+        },
+        "any": 0.04123
+      },
+      "price": 125,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Marking",
+        "address": "slate-of-marking"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 4,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.04123,
+          "to": 0.04123
+        },
+        "any": 0.04123
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Slate of Recall",
+        "address": "slate-of-recall"
+      },
+      "version": null,
+      "type": "Alteration Magic Slate",
+      "value": 20,
+      "amount": {
+        "from": 4,
+        "to": 8
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.04123,
+          "to": 0.04123
+        },
+        "any": 0.04123
+      },
+      "price": 62,
+      "conditions": [
+        {
+          "kind": "stock",
+          "text": "The stock changes every day.",
+          "short": "New stock daily",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "priceChanges": [],
+  "buys": {
+    "money": 500,
+    "share": 29,
+    "otherShare": null,
+    "takesStolen": false
+  },
+  "gives": [
+    {
+      "item": {
+        "name": "Potion of Standard Restore Health",
+        "address": "potion-of-restore-health"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 20,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": null,
+          "during": "Where the Wind Blows"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Potion of Standard Restore Mana",
+        "address": "potion-of-restore-mana"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 20,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "Needs Elemental Magic 10.",
+          "short": "Elemental Magic 10",
+          "kind": "needs",
+          "ask": {
+            "form": "has",
+            "words": "Elemental Magic 10",
+            "isEither": false
+          },
+          "until": null
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": null,
+          "during": "Where the Wind Blows"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Ganura",
+        "address": "ganura"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 10,
+        "to": 10
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": null,
+          "during": "Where the Wind Blows"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Arohari Feather",
+        "address": "arohari-feather"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 2,
+      "amount": {
+        "from": 30,
+        "to": 30
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "text": "Needs Marksman 10.",
+          "short": "Marksman 10",
+          "kind": "needs",
+          "ask": {
+            "form": "has",
+            "words": "Marksman 10",
+            "isEither": false
+          },
+          "until": null
+        },
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": null,
+          "during": "Where the Wind Blows"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Lockpick",
+        "address": "lockpick"
+      },
+      "version": null,
+      "type": "Miscellaneous",
+      "value": 2,
+      "amount": {
+        "from": 5,
+        "to": 5
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": null,
+          "during": "Where the Wind Blows"
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Antidote of Poison",
+        "address": "antidote-of-poison"
+      },
+      "version": null,
+      "type": "Potion",
+      "value": 0,
+      "amount": {
+        "from": 3,
+        "to": 3
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [
+            "Where the Wind Blows"
+          ],
+          "people": [],
+          "kind": "quest",
+          "text": "Only during the quest \"Where the Wind Blows\".",
+          "short": "Quest: Where the Wind Blows",
+          "moment": null,
+          "during": "Where the Wind Blows"
+        }
+      ]
+    }
+  ],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Wind Wizard Robes",
+        "address": "wind-wizard-robes"
+      },
+      "version": null,
+      "type": "Mage Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Trader Shono",
+          "kind": "kill",
+          "text": "Trader Shono wears them. Kill her and take them from her body.",
+          "also": "You can also kill her and take them from her body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Scroll of Pacifist's Mercy",
+        "address": "scroll-of-pacifists-mercy"
+      },
+      "version": null,
+      "type": "Alteration Magic Scroll",
+      "value": 20,
+      "amount": {
+        "from": 4,
+        "to": 4
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": true,
+          "isInPocketsUnworn": false,
+          "isWorn": false,
+          "who": "Trader Shono",
+          "kind": "take",
+          "text": "You can pickpocket it from her, or take it from her body if you kill her.",
+          "also": "You can also pickpocket it from her, or take it from her body if you kill her.",
+          "short": "Pickpocket or kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": null,
+  "talks": [
+    {
+      "who": null,
+      "first": [],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "I'd like to see your wares.",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "She smiles",
+                      "isAct": true
+                    },
+                    {
+                      "text": "Whether you are looking for armor or spells, I'll certainly have something that will catch your eye.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -215.9,
+          "y": 46.2,
+          "z": -397
+        },
+        "ground": {
+          "x": -215.9,
+          "z": -397,
+          "radius": null,
+          "corners": [
+            {
+              "x": -223.3,
+              "z": -391.4
+            },
+            {
+              "x": -223.5,
+              "z": -402.4
+            },
+            {
+              "x": -208.5,
+              "z": -402.6
+            },
+            {
+              "x": -208.4,
+              "z": -391.5
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "shop",
+        "doing": "Keeps the shop",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Ishgana",
+          "address": "ishgana"
+        },
+        "spot": {
+          "map": "world",
+          "x": -245.1,
+          "y": 47,
+          "z": -473.6
+        },
+        "ground": null,
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -215.9,
+      "z": -397,
+      "radius": null,
+      "corners": [
+        {
+          "x": -223.3,
+          "z": -391.4
+        },
+        {
+          "x": -223.5,
+          "z": -402.4
+        },
+        {
+          "x": -208.5,
+          "z": -402.6
+        },
+        {
+          "x": -208.4,
+          "z": -391.5
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Hunter Ninsei",
+        "called": "Hunter Ninsei"
+      }
+    ],
+    "empty": [
+      {
+        "from": 6,
+        "to": 24
+      }
+    ]
+  },
+  "closed": []
+}

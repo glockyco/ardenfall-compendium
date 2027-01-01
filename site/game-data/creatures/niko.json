@@ -1,0 +1,1241 @@
+{
+  "kind": "creature",
+  "address": "niko",
+  "name": "Niko",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -3209.6,
+          "y": 29.7,
+          "z": 3792.2
+        },
+        {
+          "map": "interior",
+          "x": -3142.1,
+          "y": 57.7,
+          "z": 3845.1
+        },
+        {
+          "map": "interior",
+          "x": -3212.7,
+          "y": 29.7,
+          "z": 3785.3
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 4,
+        "to": 4
+      },
+      "forms": [
+        "Level 4"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 49.1,
+          "y": 57.5,
+          "z": -586.4
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, attacks with shots, strikes and leaps, 85 health",
+        "Level 5, attacks with strikes, 45 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Karu Ruin Cave",
+        "address": "karu-ruin-cave"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2666.8,
+          "y": 52.5,
+          "z": -300.4
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, attacks with shots, strikes and leaps, 65 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -251.1,
+          "y": 34.9,
+          "z": -729.5
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 5,
+        "to": 5
+      },
+      "forms": [
+        "Level 5, attacks with shots, strikes and leaps, 85 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Chasm",
+        "address": "chasm"
+      },
+      "spots": [
+        {
+          "map": "interior",
+          "x": 69.5,
+          "y": 27.4,
+          "z": -1047.2
+        },
+        {
+          "map": "interior",
+          "x": 67.1,
+          "y": 27.4,
+          "z": -1050.6
+        },
+        {
+          "map": "interior",
+          "x": 120.1,
+          "y": 11,
+          "z": -1059
+        }
+      ],
+      "count": 3,
+      "most": 3,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9, attacks with shots, strikes and leaps, 100 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of the Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": 22.3,
+          "y": 48.9,
+          "z": -271.4
+        }
+      ],
+      "count": 2,
+      "most": 3,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9, attacks with shots, strikes and leaps, 90 health",
+        "Level 9, attacks with strikes, 50 health"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 4",
+      "name": "Niko",
+      "level": 4,
+      "health": 65,
+      "physicalArmor": 5,
+      "magicArmor": 6,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 16.9,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 100,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 13,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Planar",
+          "share": -0.5
+        },
+        {
+          "against": "Bleed",
+          "share": 1
+        },
+        {
+          "against": "Greatswords and greataxes",
+          "share": 0.15
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 5, attacks with strikes, 45 health",
+      "name": "Niko",
+      "level": 5,
+      "health": 45,
+      "physicalArmor": 4,
+      "magicArmor": 2.5,
+      "experience": 5,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 5, attacks with shots, strikes and leaps, 65 health",
+      "name": "Niko",
+      "level": 5,
+      "health": 65,
+      "physicalArmor": 5,
+      "magicArmor": 6,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 16.9,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 100,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 13,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Planar",
+          "share": -0.5
+        },
+        {
+          "against": "Bleed",
+          "share": 1
+        },
+        {
+          "against": "Greatswords and greataxes",
+          "share": 0.15
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 5, attacks with shots, strikes and leaps, 85 health",
+      "name": "Niko",
+      "level": 5,
+      "health": 85,
+      "physicalArmor": 9,
+      "magicArmor": 10,
+      "experience": 15,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 22.1,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 100,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 17,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Planar",
+          "share": -0.5
+        },
+        {
+          "against": "Bleed",
+          "share": 1
+        },
+        {
+          "against": "Greatswords and greataxes",
+          "share": 0.15
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 9, attacks with strikes, 50 health",
+      "name": "Niko",
+      "level": 9,
+      "health": 50,
+      "physicalArmor": 8,
+      "magicArmor": 6,
+      "experience": 8,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    },
+    {
+      "label": "Level 9, attacks with shots, strikes and leaps, 90 health",
+      "name": "Niko",
+      "level": 9,
+      "health": 90,
+      "physicalArmor": 14,
+      "magicArmor": 14,
+      "experience": 20,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 28.6,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 100,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 22,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Planar",
+          "share": -0.5
+        },
+        {
+          "against": "Bleed",
+          "share": 1
+        },
+        {
+          "against": "Greatswords and greataxes",
+          "share": 0.15
+        }
+      ],
+      "effects": []
+    },
+    {
+      "label": "Level 9, attacks with shots, strikes and leaps, 100 health",
+      "name": "Niko",
+      "level": 9,
+      "health": 100,
+      "physicalArmor": 18,
+      "magicArmor": 20,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 32.5,
+          "damageType": null,
+          "isMagic": true,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 100,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 25,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Leap",
+          "damage": null,
+          "damageType": null,
+          "isMagic": false,
+          "hits": null,
+          "shots": [],
+          "range": 10,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Planar",
+          "share": -0.5
+        },
+        {
+          "against": "Bleed",
+          "share": 1
+        },
+        {
+          "against": "Greatswords and greataxes",
+          "share": 0.15
+        }
+      ],
+      "effects": []
+    }
+  ],
+  "opening": "The Niko lives in the Bubbledew Cavern, in the Asagyashu Arohari Ruins and in 4 other places.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": "Its armor blocks half of a weapon hit of 4 to 18 damage or a spell of 3 to 20 damage, depending on its level. It blocks a smaller share of stronger hits.",
+  "armorAt": [
+    {
+      "forms": [
+        "Level 4"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 5 damage or a spell of 6 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5, attacks with shots, strikes and leaps, 85 health",
+        "Level 5, attacks with strikes, 45 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 4 to 9 damage or a spell of 3 to 10 damage, depending on its level. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5, attacks with shots, strikes and leaps, 65 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 5 damage or a spell of 6 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 5, attacks with shots, strikes and leaps, 85 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 9 damage or a spell of 10 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 9, attacks with shots, strikes and leaps, 100 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 18 damage or a spell of 20 damage. It blocks a smaller share of stronger hits."
+    },
+    {
+      "forms": [
+        "Level 9, attacks with shots, strikes and leaps, 90 health",
+        "Level 9, attacks with strikes, 50 health"
+      ],
+      "armor": "Its armor blocks half of a weapon hit of 8 to 14 damage or a spell of 6 to 14 damage, depending on its level. It blocks a smaller share of stronger hits."
+    }
+  ],
+  "drops": [
+    {
+      "item": {
+        "name": "Niko Claw",
+        "address": "niko-claw"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.5,
+          "to": 1
+        },
+        "any": 1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 8
+    },
+    {
+      "item": {
+        "name": "Common Raw Meat",
+        "address": "raw-meat"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 1
+        },
+        "any": 1
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 7
+    },
+    {
+      "item": {
+        "name": "Niko Teeth",
+        "address": "niko-teeth"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 3
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.6667,
+          "to": 0.6667
+        },
+        "any": 0.6667
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 2
+    },
+    {
+      "item": {
+        "name": "Niko Wing",
+        "address": "niko-wing"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 25,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.1667,
+          "to": 0.1667
+        },
+        "any": 0.1667
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": false,
+      "carriers": 2
+    }
+  ],
+  "dropsAt": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southeast of the Pagitulo Aquafields",
+        "address": "pagitulo-aquafields"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Niko Claw",
+            "address": "niko-claw"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Asagyashu Arohari Ruins",
+        "address": "asagyashu-arohari-ruins"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Niko Teeth",
+            "address": "niko-teeth"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.6667,
+              "to": 0.6667
+            },
+            "any": 0.6667
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Niko Claw",
+            "address": "niko-claw"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1667,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Niko Wing",
+            "address": "niko-wing"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1667,
+              "to": 0.1667
+            },
+            "any": 0.1667
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Southwest of the Sharabyu Ruins",
+        "address": "sharabyu-ruins"
+      },
+      "count": 2,
+      "drops": [
+        {
+          "item": {
+            "name": "Niko Teeth",
+            "address": "niko-teeth"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 3
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.6667,
+              "to": 0.6667
+            },
+            "any": 0.6667
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Niko Claw",
+            "address": "niko-claw"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1667,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 2
+        },
+        {
+          "item": {
+            "name": "Niko Wing",
+            "address": "niko-wing"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.1667,
+              "to": 0.1667
+            },
+            "any": 0.1667
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Bubbledew Cavern",
+        "address": "bubbledew-cavern"
+      },
+      "count": 3,
+      "drops": [
+        {
+          "item": {
+            "name": "Niko Claw",
+            "address": "niko-claw"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": false,
+          "carriers": 2
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Karu Ruin Cave",
+        "address": "karu-ruin-cave"
+      },
+      "count": 1,
+      "drops": [
+        {
+          "item": {
+            "name": "Niko Claw",
+            "address": "niko-claw"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        },
+        {
+          "item": {
+            "name": "Common Raw Meat",
+            "address": "raw-meat"
+          },
+          "version": null,
+          "type": "Food",
+          "value": 15,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "chance",
+            "each": {
+              "from": 0.5,
+              "to": 0.5
+            },
+            "any": 0.5
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 1
+        }
+      ]
+    },
+    {
+      "place": {
+        "kind": "place",
+        "name": "Chasm",
+        "address": "chasm"
+      },
+      "count": 3,
+      "drops": [
+        {
+          "item": {
+            "name": "Niko Claw",
+            "address": "niko-claw"
+          },
+          "version": null,
+          "type": "Ingredient",
+          "value": 25,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "isSure": true,
+          "carriers": 3
+        }
+      ]
+    }
+  ],
+  "rest": {
+    "does": "mixed",
+    "wakes": null,
+    "sees": 20
+  }
+}

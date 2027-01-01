@@ -1,0 +1,255 @@
+{
+  "kind": "item",
+  "address": "slate-of-feed-dead",
+  "name": "Slate of Lesser Feed Dead",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Conjuring Magic Slate",
+  "icon": {
+    "sha256": "c15391302301ff988969ac15d770107bc262ed60e6b142e40cca15809d22effa",
+    "tint": null
+  },
+  "easiest": {
+    "text": "You can find it in Akaga behind a locked door (Medium), but taking it is stealing.",
+    "version": null,
+    "kind": "lying",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "Akaga",
+      "address": "akaga"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "items": [],
+      "factions": [],
+      "quests": [],
+      "people": [],
+      "kind": "locked",
+      "text": "Behind a locked door (Medium). Opening it is a crime.",
+      "short": "Behind a locked door (Medium)",
+      "of": "door",
+      "where": "Behind a locked door (Medium)",
+      "opens": "You need a lockpick (Medium). Opening it is a crime.",
+      "level": "Medium",
+      "isByHours": false,
+      "isCrime": true
+    }
+  },
+  "versions": [
+    {
+      "name": "Slate of Lesser Feed Dead",
+      "label": null,
+      "icon": {
+        "sha256": "c15391302301ff988969ac15d770107bc262ed60e6b142e40cca15809d22effa",
+        "tint": null
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 10,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Conjuring Magic",
+          "minimum": 5,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Destroys targeted dead body to add 24 seconds to necromanced companion lifetime",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "conjuring_magic",
+                "minimum": 5
+              },
+              "numbers": [
+                {
+                  "by": [
+                    10,
+                    10
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Feed Dead",
+            "address": "feed-dead"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 29.4,
+              "y": 53.4,
+              "z": -963.2
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "kind": "locked",
+              "text": "Behind a locked door (Medium). Opening it is a crime.",
+              "short": "Behind a locked door (Medium)",
+              "of": "door",
+              "where": "Behind a locked door (Medium)",
+              "opens": "You need a lockpick (Medium). Opening it is a crime.",
+              "level": "Medium",
+              "isByHours": false,
+              "isCrime": true
+            },
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 3
+}

@@ -1,0 +1,85 @@
+{
+  "kind": "place",
+  "address": "small-cavern-in-plains-of-gan",
+  "name": "Small Cavern",
+  "addition": "in the Plains of Gan",
+  "type": "Interior",
+  "isDungeon": false,
+  "opening": "The entrance is southwest of Ishgana.",
+  "whereabouts": "Entrance southwest of Ishgana",
+  "about": [],
+  "region": {
+    "kind": "place",
+    "name": "Plains of Gan",
+    "address": "plains-of-gan"
+  },
+  "centre": null,
+  "places": [],
+  "access": "1 entrance, from southwest of Ishgana.",
+  "ways": [
+    {
+      "to": {
+        "kind": "place",
+        "name": "Southwest of Ishgana",
+        "address": "ishgana"
+      },
+      "where": null,
+      "here": {
+        "map": "interior",
+        "x": -2916.2,
+        "y": 51.5,
+        "z": 3644.9
+      },
+      "there": {
+        "map": "world",
+        "x": -427.7,
+        "y": 40.9,
+        "z": -586.7
+      },
+      "out": {
+        "door": "Ardenfall",
+        "conditions": []
+      },
+      "in": {
+        "door": "Small Cavern",
+        "conditions": []
+      },
+      "oneWay": null
+    }
+  ],
+  "rides": [],
+  "doors": [],
+  "people": [
+    {
+      "name": "Stranger",
+      "where": null,
+      "count": 1,
+      "spots": [
+        {
+          "map": "interior",
+          "x": -2919.4,
+          "y": 51.9,
+          "z": 3649.7
+        }
+      ],
+      "conditions": [],
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "page": null,
+      "forms": []
+    }
+  ],
+  "creatures": [],
+  "quests": [],
+  "shops": [],
+  "finds": [],
+  "plants": [],
+  "containers": [],
+  "nothing": null
+}

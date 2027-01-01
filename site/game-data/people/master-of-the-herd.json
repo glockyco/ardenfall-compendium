@@ -1,0 +1,637 @@
+{
+  "kind": "person",
+  "address": "master-of-the-herd",
+  "name": "Master of the Herd",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Shuko-Yan",
+        "address": "shuko-yan"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -247.9,
+          "y": 41.7,
+          "z": -201.8
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Master of the Herd",
+      "level": 1,
+      "health": 187,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 25,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 20,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Shuko-Yan",
+      "address": "shuko-yan"
+    },
+    "quests": [
+      "Restless Spirits"
+    ],
+    "tells": [],
+    "first": "The Master of the Herd starts the quest \"Restless Spirits\" in Shuko-Yan",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Old",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [
+    {
+      "quest": "Restless Spirits",
+      "conditions": []
+    }
+  ],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Yanaki Plate Chestplate",
+        "address": "yanaki-plate-chestplate"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 100,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Master of the Herd",
+          "kind": "kill",
+          "text": "The Master of the Herd wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Plate Helmet",
+        "address": "yanaki-plate-helmet"
+      },
+      "version": null,
+      "type": "Heavy Armor",
+      "value": 50,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Master of the Herd",
+          "kind": "kill",
+          "text": "The Master of the Herd wears it. Kill him and take it from his body.",
+          "also": "You can also kill him and take it from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Club of Yanaki's Brawn",
+        "address": "club-of-yanakis-brawn"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": true,
+          "isWorn": false,
+          "who": "the Master of the Herd",
+          "kind": "kill",
+          "text": "Kill him and take it from his body, or pickpocket it while he isn't holding it.",
+          "also": "You can also kill him and take it from his body, or pickpocket it while he isn't holding it.",
+          "short": "Kill or pickpocket them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yan Herder Club",
+        "address": "yan-herder-club"
+      },
+      "version": null,
+      "type": "Heavy Weapon",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": true,
+          "isWorn": false,
+          "who": "the Master of the Herd",
+          "kind": "kill",
+          "text": "Kill him and take it from his body, or pickpocket it while he isn't holding it.",
+          "also": "You can also kill him and take it from his body, or pickpocket it while he isn't holding it.",
+          "short": "Kill or pickpocket them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Yanaki Boots",
+        "address": "yanaki-boots"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Master of the Herd",
+          "kind": "kill",
+          "text": "The Master of the Herd wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Pants",
+        "address": "pants-clothing"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 3,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "the Master of the Herd",
+          "kind": "kill",
+          "text": "The Master of the Herd wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [],
+  "voice": "Of their skin we make our tents, of their horns and bones our tools. With their sinew, all things are tied together, just like our lives are tied to the herd.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Welcome to our herd, wanderer.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Who are you?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "I am Turoyo Shuko-Yan, master of this herd. I am like a father unto the yanaki, and they are like my children. I lead them to green pastures and keep them safe under my watchful eye. If you dare harm them, you shall suffer my wrath.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Nothing against you, traveler. I speak this warning to all outsiders. Too often has our herd been driven away by the follies of city-dwellers.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "What do you do here?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "We guide and protect our herd of yanaki. Every day they give us milk, and when their time has come they give us meat and leather, too.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Of their skin we make our tents, of their horns and bones our tools. With their sinew, all things are tied together, just like our lives are tied to the herd. The city-dwellers would do well to remember this.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "Why did you pick this place in particular?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "It has good soil and good grass. The nearby lake provides us with fresh water. When the sun gets too hot, we can seek shelter in the shade of the floating island above. Here, our herd can thrive.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "When the city-dwellers and sand-skinned foreigners warred with each other, we had to leave for less fertile pastures. Their soldiers kept stealing our yanaki. Now that their foolishness is over, we came back.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I am not very fond of that tower across the lake, but its occupants don't bother us. We'll remain here until our yanaki lose their taste for the grass. Then we'll go wherever it is better.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "So everything you use is made from yanaki?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Not everything. We also take honey from local honeybird hives and share the drinks we brew from it with the birds in gratitude.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Whatever else we need, we trade for with the nearby farm. They grow plants. We grow yanaki. They have some things we need. We have some things they need.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "It's a fruitful relationship. They don't bother us, we don't bother them, both of us benefit from the produce we share. If only all relations with building-dwellers could be this way.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 6,
+        "act": "sleep",
+        "doing": "Sleeps at home",
+        "isAtHome": true,
+        "place": {
+          "kind": "place",
+          "name": "Shuko-Yan",
+          "address": "shuko-yan"
+        },
+        "spot": {
+          "map": "world",
+          "x": -261.9,
+          "y": 41.6,
+          "z": -232.2
+        },
+        "ground": {
+          "x": -261.9,
+          "z": -232.2,
+          "radius": null,
+          "corners": [
+            {
+              "x": -264.2,
+              "z": -239.8
+            },
+            {
+              "x": -254.4,
+              "z": -234.6
+            },
+            {
+              "x": -259.7,
+              "z": -224.7
+            },
+            {
+              "x": -269.5,
+              "z": -229.9
+            }
+          ]
+        },
+        "round": []
+      },
+      {
+        "from": 6,
+        "to": 24,
+        "act": "stand",
+        "doing": "Stands around",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Shuko-Yan",
+          "address": "shuko-yan"
+        },
+        "spot": {
+          "map": "world",
+          "x": -247.9,
+          "y": 41.7,
+          "z": -201.8
+        },
+        "ground": null,
+        "round": []
+      }
+    ]
+  },
+  "home": {
+    "ground": {
+      "x": -261.9,
+      "z": -232.2,
+      "radius": null,
+      "corners": [
+        {
+          "x": -264.2,
+          "z": -239.8
+        },
+        {
+          "x": -254.4,
+          "z": -234.6
+        },
+        {
+          "x": -259.7,
+          "z": -224.7
+        },
+        {
+          "x": -269.5,
+          "z": -229.9
+        }
+      ]
+    },
+    "others": [
+      {
+        "name": "Katsura Shuko-Yan",
+        "called": "Katsura Shuko-Yan"
+      }
+    ],
+    "empty": []
+  },
+  "closed": []
+}

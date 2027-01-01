@@ -1,0 +1,252 @@
+{
+  "kind": "item",
+  "address": "slate-of-ice-wall",
+  "name": "Slate of Ice Wall",
+  "addition": null,
+  "alsoCalled": [
+    "Slate of Lesser Ice Wall",
+    "Slate of Standard Ice Wall",
+    "Slate of Greater Ice Wall",
+    "Slate of Supreme Ice Wall"
+  ],
+  "type": "Elemental Magic Slate",
+  "icon": {
+    "sha256": "0d1142c83a6d15b385f7c3991d150b42a5aadd28fef2a7531a8368a859dce864",
+    "tint": "#72cfffff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Slate of Lesser Ice Wall",
+      "label": "Lesser",
+      "icon": {
+        "sha256": "0d1142c83a6d15b385f7c3991d150b42a5aadd28fef2a7531a8368a859dce864",
+        "tint": "#72cfffff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 20,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Elemental Magic",
+          "minimum": 5,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Forms an Ice Wall at the place you aim at.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Ice Wall",
+            "address": "ice-wall"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Slate of Standard Ice Wall",
+      "label": "Standard",
+      "icon": {
+        "sha256": "0d1142c83a6d15b385f7c3991d150b42a5aadd28fef2a7531a8368a859dce864",
+        "tint": "#72cfffff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 40,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 100,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Elemental Magic",
+          "minimum": 15,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Forms an Ice Wall at the place you aim at.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Ice Wall",
+            "address": "ice-wall"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Slate of Greater Ice Wall",
+      "label": "Greater",
+      "icon": {
+        "sha256": "0d1142c83a6d15b385f7c3991d150b42a5aadd28fef2a7531a8368a859dce864",
+        "tint": "#72cfffff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 80,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 150,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Elemental Magic",
+          "minimum": 40,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Forms an Ice Wall at the place you aim at.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Ice Wall",
+            "address": "ice-wall"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Slate of Supreme Ice Wall",
+      "label": "Supreme",
+      "icon": {
+        "sha256": "0d1142c83a6d15b385f7c3991d150b42a5aadd28fef2a7531a8368a859dce864",
+        "tint": "#72cfffff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 120,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 200,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Elemental Magic",
+          "minimum": 75,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Forms an Ice Wall at the place you aim at.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Ice Wall",
+            "address": "ice-wall"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

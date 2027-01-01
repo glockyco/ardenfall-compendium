@@ -1,0 +1,230 @@
+{
+  "kind": "creature",
+  "address": "dusk-arohari",
+  "name": "Dusk Arohari",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Falanas-Maro Settlement",
+        "address": "falanas-maro-settlement"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -33.9,
+          "y": 71.2,
+          "z": -25
+        }
+      ],
+      "count": 2,
+      "most": 2,
+      "level": {
+        "from": 9,
+        "to": 9
+      },
+      "forms": [
+        "Level 9"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": [
+        {
+          "kind": "respawn",
+          "text": "Comes back 1 day after you kill all of them here, once you've left the area.",
+          "short": "Comes back after 1 day",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 9",
+      "name": "Dusk Arohari",
+      "level": 9,
+      "health": 338,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 30,
+      "attacks": [
+        {
+          "kind": "Ranged",
+          "damage": 88,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [
+            {
+              "volley": 1,
+              "volleys": 2,
+              "isAround": false,
+              "eachHurts": false
+            },
+            {
+              "volley": 7,
+              "volleys": 1,
+              "isAround": false,
+              "eachHurts": false
+            }
+          ],
+          "range": 30,
+          "block": "nobody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        },
+        {
+          "kind": "Melee",
+          "damage": 80,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 2,
+            "to": 2
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": true,
+          "pierceChance": null,
+          "stunChance": null,
+          "applies": []
+        }
+      ],
+      "resistances": [
+        {
+          "against": "Magic",
+          "share": 0.3
+        },
+        {
+          "against": "Frost",
+          "share": -0.25
+        },
+        {
+          "against": "Fire",
+          "share": -0.25
+        }
+      ],
+      "effects": [
+        "Blinding Hit"
+      ]
+    }
+  ],
+  "opening": "The Dusk Arohari lives in the Falanas-Maro Settlement.",
+  "isPlaced": false,
+  "boss": false,
+  "armor": null,
+  "armorAt": [],
+  "drops": [
+    {
+      "item": {
+        "name": "Common Raw Meat",
+        "address": "raw-meat"
+      },
+      "version": null,
+      "type": "Food",
+      "value": 15,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 1
+    },
+    {
+      "item": {
+        "name": "Arohari Foot",
+        "address": "arohari-foot"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 2
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.75,
+          "to": 0.75
+        },
+        "any": 0.75
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 1
+    },
+    {
+      "item": {
+        "name": "Arohari Feather",
+        "address": "arohari-feather"
+      },
+      "version": null,
+      "type": "Arrow",
+      "value": 2,
+      "amount": {
+        "from": 2,
+        "to": 10
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.4375,
+          "to": 0.4375
+        },
+        "any": 0.4375
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 1
+    },
+    {
+      "item": {
+        "name": "Arohari Head",
+        "address": "arohari-head"
+      },
+      "version": null,
+      "type": "Ingredient",
+      "value": 10,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "chance",
+        "each": {
+          "from": 0.04762,
+          "to": 0.04762
+        },
+        "any": 0.04762
+      },
+      "price": null,
+      "conditions": [],
+      "isSure": true,
+      "carriers": 1
+    }
+  ],
+  "dropsAt": [],
+  "rest": {
+    "does": "stands",
+    "wakes": null,
+    "sees": 20
+  }
+}

@@ -1,0 +1,519 @@
+{
+  "kind": "person",
+  "address": "worm-warden-hakiya",
+  "name": "Worm Warden Hakiya",
+  "places": [
+    {
+      "place": {
+        "kind": "place",
+        "name": "Hakiya Wazumo Plantation",
+        "address": "hakiya-wazumo-plantation"
+      },
+      "spots": [
+        {
+          "map": "world",
+          "x": -482,
+          "y": 45.4,
+          "z": -101.1
+        }
+      ],
+      "count": 1,
+      "most": 1,
+      "level": {
+        "from": 1,
+        "to": 1
+      },
+      "forms": [
+        "Level 1"
+      ],
+      "chance": {
+        "kind": "certain"
+      },
+      "conditions": []
+    }
+  ],
+  "forms": [
+    {
+      "label": "Level 1",
+      "name": "Worm Warden Hakiya",
+      "level": 1,
+      "health": 100,
+      "physicalArmor": null,
+      "magicArmor": null,
+      "experience": 10,
+      "attacks": [
+        {
+          "kind": "Melee",
+          "damage": 10,
+          "damageType": null,
+          "isMagic": false,
+          "hits": {
+            "from": 1,
+            "to": 1
+          },
+          "shots": [],
+          "range": null,
+          "block": "everybody",
+          "canParry": false,
+          "pierceChance": null,
+          "stunChance": 0.25,
+          "applies": []
+        }
+      ],
+      "resistances": [],
+      "effects": []
+    }
+  ],
+  "opening": {
+    "place": {
+      "kind": "place",
+      "name": "Hakiya Wazumo Plantation",
+      "address": "hakiya-wazumo-plantation"
+    },
+    "quests": [
+      "Cure the Wazumo"
+    ],
+    "tells": [],
+    "first": "Worm Warden Hakiya starts the quest \"Cure the Wazumo\" in the Hakiya Wazumo Plantation",
+    "others": []
+  },
+  "race": "Karu Elf",
+  "gender": "Male",
+  "age": "Adult",
+  "groups": [],
+  "sells": [],
+  "priceChanges": [],
+  "buys": null,
+  "gives": [],
+  "takes": [],
+  "teaches": [],
+  "services": [],
+  "rides": [],
+  "quests": [
+    {
+      "quest": "Cure the Wazumo",
+      "conditions": []
+    }
+  ],
+  "fight": null,
+  "canBePickpocketed": true,
+  "carries": [
+    {
+      "item": {
+        "name": "Robes",
+        "address": "robes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 40,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Worm Warden Hakiya",
+          "kind": "kill",
+          "text": "Worm Warden Hakiya wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    },
+    {
+      "item": {
+        "name": "Shoes",
+        "address": "shoes"
+      },
+      "version": null,
+      "type": "Clothing",
+      "value": 4,
+      "amount": {
+        "from": 1,
+        "to": 1
+      },
+      "chance": {
+        "kind": "certain"
+      },
+      "price": null,
+      "conditions": [
+        {
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": [],
+          "isInPockets": false,
+          "isInPocketsUnworn": false,
+          "isWorn": true,
+          "who": "Worm Warden Hakiya",
+          "kind": "kill",
+          "text": "Worm Warden Hakiya wears them. Kill him and take them from his body.",
+          "also": "You can also kill him and take them from his body.",
+          "short": "Kill them"
+        },
+        {
+          "kind": "bounty",
+          "text": "If anyone sees the kill, you get a bounty of 1,000.",
+          "short": "bounty of 1,000",
+          "items": [],
+          "factions": [],
+          "quests": [],
+          "people": []
+        }
+      ]
+    }
+  ],
+  "losses": [
+    {
+      "quest": "Cure the Wazumo",
+      "stages": [
+        "before",
+        "during"
+      ]
+    }
+  ],
+  "voice": "Naturally, the Arakasha are our most valued clients. My father did business with them and his father before him, and my family remains loyal to the clan and their cause.",
+  "talks": [
+    {
+      "who": null,
+      "first": [
+        {
+          "kind": "says",
+          "lines": [
+            {
+              "speaker": null,
+              "parts": [
+                {
+                  "text": "Can you not tell I have matters to attend to? The silk does not produce itself.",
+                  "isAct": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "others": [],
+      "topics": [
+        {
+          "asks": [
+            {
+              "text": "Who are you?",
+              "needs": []
+            }
+          ],
+          "after": null,
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Tatsukomo Hakiya, warden and owner of this Wazumo plantation. We produce the highest quality silk in all of Aruden, as you can see. If you want to buy, I'll have you put on the waitlist. We should have a batch available by next month - until then, everything we produce is already taken.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "If you're looking to buy single bolts of cloth, this is not the place for you. My interest is in large-scale commercial partnership, not small-time shopkeeping.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "asks": [
+            {
+              "text": "You produce silk? How is it made?",
+              "needs": []
+            }
+          ],
+          "after": "Who are you?",
+          "beats": [
+            {
+              "kind": "says",
+              "lines": [
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "Interested in my business, are you? Of course, why wouldn't you be. The Wazumo are fascinating creatures, aren't they? Quite resilient. Ravenous. Dangerous if not managed right. That's why their silk is so expensive.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "The beasts have to be crippled at just the right age to prevent them from growing beyond our control. Grisly business, but necessary. I do that myself, as the slaves can't be trusted with such a vital step. I can barely get them to operate the looms without crushing their fingers.",
+                      "isAct": false
+                    }
+                  ]
+                },
+                {
+                  "speaker": null,
+                  "parts": [
+                    {
+                      "text": "At the looms, raw strands of silk are woven into cloth that is then sold to clothiers across Aruden and beyond. If you ever purchased a garment of Wazumo silk, chances are the fabric came from our plantation.",
+                      "isAct": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "replies",
+              "replies": [
+                {
+                  "asks": [
+                    {
+                      "text": "The Wazumo on your plantation are crippled? That sounds cruel.",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "He raises an eyebrow.",
+                              "isAct": true
+                            },
+                            {
+                              "text": "They're insects. Why feel pity for lowly beasts that lack our depth of feeling? The natural philosophers at the House of Wisdom agree that insects have no conscious thought, as they lack brains. They are like natural automatons, only performing the functions their biology wrote into their flesh.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "They hiss when the acid touches them, yes, but that's only the sound of chitin getting warped as it burns, not a scream of pain like some claim. Truly, had the beasts any capacity for thought, they should be grateful, as we turn their nature towards a higher purpose.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "You say your silk is sold across Aruden and beyond. Who are your buyers?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Naturally, the Arakasha are our most valued clients. My father did business with them and his father before him, and my family remains loyal to the clan and their cause. Wazumo silk production is a venerable Karu tradition, after all, and we are most eager to uphold our old traditions.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "That said, in these days of peace brought to us by the Sazziad Empire, I have acquired many business contacts outside of Arakasha territory. As much as I disagree with the follies of Tsubaki vainglory, they make for good customers.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I have about twice as many business partners among the Tsubaki than among Arakasha, and they pay generously for quality products. Their willingness to agree to a price is refreshing - as much as I value Arakasha traditions, hours-long haggling becomes tiresome after a while.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "The reputation of our Wazumo silk has even reached the courts of the Sazziad Empire, and I've had several Nayyar merchants travel all the way here to make a purchase. Of course, I charge them more than my Karu clients. House Arakasha disapproves of business with the outsiders, yet ultimately, if their money ends up in our pockets, it is we who become wealthier.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "I am quite confident my silk will soon find its way into the imperial court itself, where perhaps even the Emperor and High Priestess will have their royal garments fashioned from Aruden cloth. Would that not be a grand triumph for us?",
+                              "isAct": false
+                            },
+                            {
+                              "text": "He shows you a satisfied smile, yet his eyes gleam with ambition.",
+                              "isAct": true
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "I noticed the smell outside. What do you feed these creatures with?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Ah, the slop. Unpleasant to a cultivated nose, but the beasts love it and the slaves don't mind. Their nostrils are used to stench, unlike ours.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Wazumo eat everything they get their jaws on. We collect leftovers from nearby farms and settlements, as well as the nomadic Gan herders. Any organic material they have no use for we gladly take off their hands. Rotten fruit, ganura chaff, even excrement will do. Wazumo aren't picky.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Of course, this mass of half-rotten organic material does not come with a pleasant scent. Luckily, the winds that pass through our little valley carry the fumes away from our manor and the slaves' living quarters. We don't have any buildings downwind for that reason.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "asks": [
+                    {
+                      "text": "If the slaves can't operate the looms very well, why don't you hire skilled workers?",
+                      "needs": []
+                    }
+                  ],
+                  "beats": [
+                    {
+                      "kind": "says",
+                      "lines": [
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "We used to have skilled workers on our plantation before Arakasha implemented the new policy for civilizing the bone charmers. They did better work, that much is true, but with the Sazziad currency reforms, they demanded an adjustment of their wages which I simply wasn't able to pay.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "These bone charmer slaves can be purchased for a handful of coin and all I need to provide them with is shelter and enough food to keep them from collapsing. Sure, the weave of our cloth used to be more regular when we had skilled workers, but the impact on its quality is marginal.",
+                              "isAct": false
+                            }
+                          ]
+                        },
+                        {
+                          "speaker": null,
+                          "parts": [
+                            {
+                              "text": "Besides, by teaching them to do honest work, we lift these savages from barbarism. A few years of hard labor and tough discipline will turn them into productive members of society. It's not an easy task, but what is burden to us will be boon to them. Perhaps one day they can live as free elves, no longer held down by superstition and savagery.",
+                              "isAct": false
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "quests": []
+    }
+  ],
+  "day": {
+    "parts": [
+      {
+        "from": 0,
+        "to": 24,
+        "act": "walk",
+        "doing": "Walks around",
+        "isAtHome": false,
+        "place": {
+          "kind": "place",
+          "name": "Hakiya Wazumo Plantation",
+          "address": "hakiya-wazumo-plantation"
+        },
+        "spot": {
+          "map": "world",
+          "x": -482,
+          "y": 45.4,
+          "z": -101.1
+        },
+        "ground": {
+          "x": -482,
+          "z": -101.1,
+          "radius": 12,
+          "corners": []
+        },
+        "round": []
+      }
+    ]
+  },
+  "home": null,
+  "closed": []
+}

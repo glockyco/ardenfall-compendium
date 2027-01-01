@@ -1,0 +1,73 @@
+{
+  "kind": "spell",
+  "address": "firelight",
+  "name": "Firelight",
+  "addition": null,
+  "icon": {
+    "sha256": "93c41f16612988fd7c1ca9be9347680c23b0cecf1888e57f121e0ec1f23f5815",
+    "tint": "#ff845fff"
+  },
+  "skill": "Elemental Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Stave of Candlelight",
+        "address": "stave-of-candlelight"
+      },
+      "version": null,
+      "type": "Elemental Magic Stave",
+      "slot": "Primary",
+      "effects": [
+        {
+          "text": "Casts a ball of flame.",
+          "grows": null
+        },
+        {
+          "text": "Applies 8.5 Fire Damage on impact. Applies 3.6 Fire Damage over 3 seconds.",
+          "grows": {
+            "scale": {
+              "curve": "spell",
+              "attribute": "intelligence",
+              "skill": "elemental_magic",
+              "minimum": 1
+            },
+            "numbers": [
+              {
+                "by": [
+                  0,
+                  6
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              {
+                "by": [
+                  0,
+                  2.5
+                ],
+                "among": null,
+                "isInverse": false,
+                "least": null,
+                "most": null,
+                "round": null
+              },
+              null
+            ]
+          }
+        }
+      ],
+      "manaCost": 10,
+      "cooldown": null,
+      "minimumSkill": 1,
+      "source": null,
+      "way": null,
+      "summons": null
+    }
+  ],
+  "obtainable": false,
+  "onlyInFiles": 0
+}

@@ -1,0 +1,84 @@
+{
+  "kind": "item",
+  "address": "sazziad-gloves",
+  "name": "Sazziad Gloves",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Mage Armor",
+  "icon": {
+    "sha256": "f3d724060292f96c01e6ced867fbf18fbce00656de19610918a645fc9ff77837",
+    "tint": "#e9a46fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Sazziad Gloves",
+      "label": null,
+      "icon": {
+        "sha256": "f3d724060292f96c01e6ced867fbf18fbce00656de19610918a645fc9ff77837",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Hands",
+        "twoHanded": false,
+        "value": 80,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": {
+          "curve": "armor",
+          "attribute": null,
+          "skill": "mage_armor",
+          "minimum": 30
+        },
+        "magicScale": {
+          "curve": "magicArmor",
+          "attribute": null,
+          "skill": "mage_armor",
+          "minimum": 30
+        },
+        "addsToBow": false,
+        "physicalArmor": 4,
+        "magicArmor": 2,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": {
+          "name": "Mage Armor",
+          "minimum": 30,
+          "isRequired": false
+        },
+        "details": [
+          {
+            "label": "Durability",
+            "value": "600 hits",
+            "note": "and then only half the armor",
+            "remark": "Once it breaks, it gives half its armor."
+          }
+        ],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

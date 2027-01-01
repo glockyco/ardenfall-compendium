@@ -1,0 +1,32 @@
+{
+  "kind": "spell",
+  "address": "poison-trap",
+  "name": "Poison Trap",
+  "addition": null,
+  "icon": {
+    "sha256": "eaaac982058459f47efba917d5138e02b3ddc497542b1ef3cebc7d9029393021",
+    "tint": null
+  },
+  "skill": "Conjuring Magic",
+  "strength": null,
+  "castings": [
+    {
+      "item": {
+        "name": "Slate of Poison Trap",
+        "address": "slate-of-poison-trap"
+      },
+      "version": null,
+      "type": "Conjuring Magic Slate",
+      "slot": null,
+      "effects": [],
+      "manaCost": 40,
+      "cooldown": 4,
+      "minimumSkill": 5,
+      "source": null,
+      "way": null,
+      "summons": null
+    }
+  ],
+  "obtainable": false,
+  "onlyInFiles": 0
+}

@@ -1,0 +1,254 @@
+{
+  "kind": "item",
+  "address": "slate-of-edict-of-silence",
+  "name": "Slate of Edict of Silence",
+  "addition": null,
+  "alsoCalled": [
+    "Slate of Greater Edict of Silence",
+    "Slate of Supreme Edict of Silence"
+  ],
+  "type": "Psychic Magic Slate",
+  "icon": {
+    "sha256": "63b47f9aeac2036b1963d2ad7e9aaa7da7cbb300d82f701b9cb63e8a03fee0d3",
+    "tint": "#99b2ffff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Slate of Edict of Silence",
+      "label": "Slate of Edict of Silence",
+      "icon": {
+        "sha256": "63b47f9aeac2036b1963d2ad7e9aaa7da7cbb300d82f701b9cb63e8a03fee0d3",
+        "tint": "#99b2ffff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 150,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 40,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Psychic Magic",
+          "minimum": 5,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Witnesses cannot spread crimes committed by you to others for 43 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "psychic_magic",
+                "minimum": 5
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    30
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Edict of Silence",
+            "address": "edict-of-silence"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Slate of Greater Edict of Silence",
+      "label": "Greater",
+      "icon": {
+        "sha256": "63b47f9aeac2036b1963d2ad7e9aaa7da7cbb300d82f701b9cb63e8a03fee0d3",
+        "tint": "#99b2ffff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 300,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 100,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Psychic Magic",
+          "minimum": 15,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Witnesses cannot spread crimes committed by you to others for 91 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "psychic_magic",
+                "minimum": 15
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    60
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Edict of Silence",
+            "address": "edict-of-silence"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Slate of Supreme Edict of Silence",
+      "label": "Supreme",
+      "icon": {
+        "sha256": "63b47f9aeac2036b1963d2ad7e9aaa7da7cbb300d82f701b9cb63e8a03fee0d3",
+        "tint": "#99b2ffff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 500,
+        "weight": 1,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": 150,
+        "cooldown": 4,
+        "attribute": "Intellect",
+        "skill": {
+          "name": "Psychic Magic",
+          "minimum": 40,
+          "isRequired": true
+        },
+        "details": [],
+        "effects": [
+          {
+            "when": "Primary",
+            "from": null,
+            "text": "Witnesses cannot spread crimes committed by you to others for 155 seconds.",
+            "grows": {
+              "scale": {
+                "curve": "slate",
+                "attribute": "intelligence",
+                "skill": "psychic_magic",
+                "minimum": 40
+              },
+              "numbers": [
+                {
+                  "by": [
+                    0,
+                    90
+                  ],
+                  "among": null,
+                  "isInverse": false,
+                  "least": null,
+                  "most": null,
+                  "round": null
+                }
+              ]
+            }
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": [
+          {
+            "name": "Edict of Silence",
+            "address": "edict-of-silence"
+          }
+        ]
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

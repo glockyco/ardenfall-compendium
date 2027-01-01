@@ -1,0 +1,748 @@
+{
+  "outdoors": [
+    {
+      "name": "Adventurer's Camp",
+      "address": "adventurers-camp",
+      "isRegion": false,
+      "region": "Wahasi Forest",
+      "centre": {
+        "map": "world",
+        "x": -545.5,
+        "y": 64.1,
+        "z": -723.6
+      }
+    },
+    {
+      "name": "Akaga",
+      "address": "akaga",
+      "isRegion": false,
+      "region": "Suromi Southern Coast",
+      "centre": {
+        "map": "world",
+        "x": 45.1,
+        "y": 44,
+        "z": -1010.2
+      }
+    },
+    {
+      "name": "Akagashi Workshop",
+      "address": "akagashi-workshop",
+      "isRegion": false,
+      "region": "Suromi Southern Coast",
+      "centre": {
+        "map": "world",
+        "x": 10.3,
+        "y": 34.1,
+        "z": -1054.3
+      }
+    },
+    {
+      "name": "Arawasi Crags",
+      "address": "arawasi-crags",
+      "isRegion": true,
+      "region": null,
+      "centre": {
+        "map": "world",
+        "x": -55.2,
+        "y": 58.1,
+        "z": -633.6
+      }
+    },
+    {
+      "name": "Asagyashu Arohari Ruins",
+      "address": "asagyashu-arohari-ruins",
+      "isRegion": false,
+      "region": "Arawasi Crags",
+      "centre": {
+        "map": "world",
+        "x": 6.2,
+        "y": 137.3,
+        "z": -559
+      }
+    },
+    {
+      "name": "Beast Breaker Camp",
+      "address": "beast-breaker-camp",
+      "isRegion": false,
+      "region": "Arawasi Crags",
+      "centre": {
+        "map": "world",
+        "x": 58.1,
+        "y": 43.7,
+        "z": -660.1
+      }
+    },
+    {
+      "name": "Bisawa",
+      "address": "bisawa",
+      "isRegion": false,
+      "region": "Suromi Southern Coast",
+      "centre": {
+        "map": "world",
+        "x": -229.7,
+        "y": 36.1,
+        "z": -1114.4
+      }
+    },
+    {
+      "name": "Butcher's Camp",
+      "address": "butchers-camp",
+      "isRegion": false,
+      "region": "Wahasi Forest",
+      "centre": {
+        "map": "world",
+        "x": -426.4,
+        "y": 42.5,
+        "z": -764.9
+      }
+    },
+    {
+      "name": "Caravan Merchant",
+      "address": "caravan-merchant",
+      "isRegion": false,
+      "region": "Arawasi Crags",
+      "centre": {
+        "map": "world",
+        "x": 86.1,
+        "y": 43.3,
+        "z": -576.7
+      }
+    },
+    {
+      "name": "Falanas-Maro Settlement",
+      "address": "falanas-maro-settlement",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -33.4,
+        "y": 78.3,
+        "z": 13.9
+      }
+    },
+    {
+      "name": "Golden Flower Docks",
+      "address": "golden-flower-docks",
+      "isRegion": false,
+      "region": "Suromi Southern Coast",
+      "centre": {
+        "map": "world",
+        "x": 51,
+        "y": 39.7,
+        "z": -1070.3
+      }
+    },
+    {
+      "name": "Gunozabyu Temple",
+      "address": "gunozabyu-temple",
+      "isRegion": false,
+      "region": "Suromi Southern Coast",
+      "centre": {
+        "map": "world",
+        "x": 74.9,
+        "y": 42.8,
+        "z": -1022.6
+      }
+    },
+    {
+      "name": "Hakiya Wazumo Plantation",
+      "address": "hakiya-wazumo-plantation",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -493.6,
+        "y": 45.2,
+        "z": -99.4
+      }
+    },
+    {
+      "name": "Haneyura Temple of the Flower",
+      "address": "haneyura-temple-of-the-flower",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -152,
+        "y": 47,
+        "z": -88
+      }
+    },
+    {
+      "name": "Ishgana",
+      "address": "ishgana",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -254.4,
+        "y": 68.3,
+        "z": -424.8
+      }
+    },
+    {
+      "name": "Kawasi Plantation",
+      "address": "kawasi-plantation",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -466.3,
+        "y": 92.1,
+        "z": -217.9
+      }
+    },
+    {
+      "name": "Korsa Niru Temple Ruins",
+      "address": "korsa-niru-temple-ruins",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -444.6,
+        "y": 48.5,
+        "z": 78.3
+      }
+    },
+    {
+      "name": "Lost Vein",
+      "address": "lost-vein",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -40,
+        "y": 82.5,
+        "z": 110.1
+      }
+    },
+    {
+      "name": "Lucentmere",
+      "address": "lucentmere",
+      "isRegion": false,
+      "region": "Wahasi Forest",
+      "centre": {
+        "map": "world",
+        "x": -350.2,
+        "y": 34,
+        "z": -845.3
+      }
+    },
+    {
+      "name": "Meiji Teahouse",
+      "address": "meiji-teahouse",
+      "isRegion": false,
+      "region": "Wahasi Forest",
+      "centre": {
+        "map": "world",
+        "x": -444.2,
+        "y": 29.2,
+        "z": -707.7
+      }
+    },
+    {
+      "name": "Merchant Camp",
+      "address": "merchant-camp",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -240.5,
+        "y": 39.1,
+        "z": 37.5
+      }
+    },
+    {
+      "name": "Nasuke Homestead",
+      "address": "nasuke-homestead",
+      "isRegion": false,
+      "region": "Yakuvaru",
+      "centre": {
+        "map": "world",
+        "x": 8,
+        "y": 59.5,
+        "z": -918.1
+      }
+    },
+    {
+      "name": "Pagitulo Aquafields",
+      "address": "pagitulo-aquafields",
+      "isRegion": false,
+      "region": "Arawasi Crags",
+      "centre": {
+        "map": "world",
+        "x": -288.6,
+        "y": 42,
+        "z": -650.6
+      }
+    },
+    {
+      "name": "Sari Outlook",
+      "address": "sari-outlook",
+      "isRegion": false,
+      "region": "Suromi Southern Coast",
+      "centre": {
+        "map": "world",
+        "x": -19.3,
+        "y": 52.3,
+        "z": -1097.3
+      }
+    },
+    {
+      "name": "Sazziad Lighthouse",
+      "address": "sazziad-lighthouse",
+      "isRegion": false,
+      "region": "Suromi Southern Coast",
+      "centre": {
+        "map": "world",
+        "x": 96.7,
+        "y": 76.7,
+        "z": -1120.4
+      }
+    },
+    {
+      "name": "Sharabyu Ruins",
+      "address": "sharabyu-ruins",
+      "isRegion": false,
+      "region": "Shisivi Wood",
+      "centre": {
+        "map": "world",
+        "x": 126.3,
+        "y": 70.3,
+        "z": -217.2
+      }
+    },
+    {
+      "name": "Shattered Sanctum",
+      "address": "shattered-sanctum",
+      "isRegion": false,
+      "region": "Wahasi Forest",
+      "centre": {
+        "map": "world",
+        "x": -531.4,
+        "y": 50.9,
+        "z": -898
+      }
+    },
+    {
+      "name": "Shisivi Wood",
+      "address": "shisivi-wood",
+      "isRegion": true,
+      "region": null,
+      "centre": {
+        "map": "world",
+        "x": 37,
+        "y": 59.6,
+        "z": -219.9
+      }
+    },
+    {
+      "name": "Shuko-Yan",
+      "address": "shuko-yan",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -242.7,
+        "y": 44.2,
+        "z": -218.5
+      }
+    },
+    {
+      "name": "Silver Stream",
+      "address": "silver-stream",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -330.1,
+        "y": 73.1,
+        "z": -378.6
+      }
+    },
+    {
+      "name": "Sinang Hollow",
+      "address": "sinang-hollow",
+      "isRegion": false,
+      "region": "Suromi Southern Coast",
+      "centre": {
+        "map": "world",
+        "x": -217.8,
+        "y": 45.1,
+        "z": -1002.3
+      }
+    },
+    {
+      "name": "Small Cavern",
+      "address": "small-cavern-in-arawasi-crags",
+      "isRegion": false,
+      "region": "Arawasi Crags",
+      "centre": {
+        "map": "world",
+        "x": 46.4,
+        "y": 40,
+        "z": -715.7
+      }
+    },
+    {
+      "name": "Traveling Caravan",
+      "address": "traveling-caravan-northeast-of-akaga",
+      "isRegion": false,
+      "region": "Suromi Southern Coast",
+      "centre": {
+        "map": "world",
+        "x": 78,
+        "y": 48.7,
+        "z": -951.7
+      }
+    },
+    {
+      "name": "Traveling Caravan",
+      "address": "traveling-caravan-west-of-pagitulo-aquafields",
+      "isRegion": false,
+      "region": "Arawasi Crags",
+      "centre": {
+        "map": "world",
+        "x": -371.2,
+        "y": 47.8,
+        "z": -626.4
+      }
+    },
+    {
+      "name": "Traveling Caravan",
+      "address": "traveling-caravan-northeast-of-ishgana",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -132.5,
+        "y": 57.1,
+        "z": -353.1
+      }
+    },
+    {
+      "name": "Traveling Caravan",
+      "address": "traveling-caravan-north-of-hakiya-wazumo-plantation",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -528.2,
+        "y": 52,
+        "z": -10
+      }
+    },
+    {
+      "name": "Tsubaki Hold of Administrative Enforcement",
+      "address": "tsubaki-hold-of-administrative-enforcement",
+      "isRegion": false,
+      "region": "Arawasi Crags",
+      "centre": {
+        "map": "world",
+        "x": -148.5,
+        "y": 58.1,
+        "z": -713
+      }
+    },
+    {
+      "name": "Twisted Hollow",
+      "address": "twisted-hollow",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -56.7,
+        "y": 41.5,
+        "z": -104
+      }
+    },
+    {
+      "name": "Utsu-Ara Smithy",
+      "address": "utsu-ara-smithy",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -374.3,
+        "y": 46.4,
+        "z": -173.2
+      }
+    },
+    {
+      "name": "Utsu-Ara Watchtower",
+      "address": "utsu-ara-watchtower",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -358.2,
+        "y": 68.3,
+        "z": -194.9
+      }
+    },
+    {
+      "name": "Wahasi Forest",
+      "address": "wahasi-forest",
+      "isRegion": true,
+      "region": null,
+      "centre": {
+        "map": "world",
+        "x": -410,
+        "y": 90.7,
+        "z": -837.2
+      }
+    },
+    {
+      "name": "Wind Beast Remains",
+      "address": "wind-beast-remains",
+      "isRegion": false,
+      "region": "Arawasi Crags",
+      "centre": {
+        "map": "world",
+        "x": -101.6,
+        "y": 42.4,
+        "z": -696.2
+      }
+    },
+    {
+      "name": "Wisp Field",
+      "address": "wisp-field",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -370.5,
+        "y": 51.5,
+        "z": 98.5
+      }
+    },
+    {
+      "name": "Yakuvaru",
+      "address": "yakuvaru",
+      "isRegion": true,
+      "region": null,
+      "centre": {
+        "map": "world",
+        "x": 29.3,
+        "y": 51,
+        "z": -872.6
+      }
+    },
+    {
+      "name": "Yanaki Graveyard",
+      "address": "yanaki-graveyard",
+      "isRegion": false,
+      "region": "Plains of Gan",
+      "centre": {
+        "map": "world",
+        "x": -575,
+        "y": 64.3,
+        "z": -249.5
+      }
+    }
+  ],
+  "interiors": [
+    {
+      "name": "Arakasha Stronghold",
+      "address": "arakasha-stronghold",
+      "entrances": [
+        {
+          "place": "Utsu-Ara Watchtower",
+          "address": "utsu-ara-watchtower",
+          "spot": {
+            "map": "world",
+            "x": -362.8,
+            "y": 48.9,
+            "z": -226.2
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bone Charmer Cave",
+      "address": "bone-charmer-cave",
+      "entrances": [
+        {
+          "place": "South of Ishgana",
+          "address": "ishgana",
+          "spot": {
+            "map": "world",
+            "x": -194.4,
+            "y": 37.5,
+            "z": -587.4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bubbledew Cavern",
+      "address": "bubbledew-cavern",
+      "entrances": [
+        {
+          "place": "Sinang Hollow",
+          "address": "sinang-hollow",
+          "spot": {
+            "map": "world",
+            "x": -274.4,
+            "y": 42.3,
+            "z": -974.2
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chasm",
+      "address": "chasm",
+      "entrances": [
+        {
+          "place": "East of the Merchant Camp",
+          "address": "merchant-camp",
+          "spot": {
+            "map": "world",
+            "x": -151.8,
+            "y": 39.8,
+            "z": 50.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "Itsaru Burrow",
+      "address": "itsaru-burrow",
+      "entrances": [
+        {
+          "place": "Northwest of the Nasuke Homestead",
+          "address": "nasuke-homestead",
+          "spot": {
+            "map": "world",
+            "x": -88.3,
+            "y": 45,
+            "z": -861.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Karu Ruin Cave",
+      "address": "karu-ruin-cave",
+      "entrances": [
+        {
+          "place": "South of the Small Cavern",
+          "address": "small-cavern-in-arawasi-crags",
+          "spot": {
+            "map": "world",
+            "x": 66.7,
+            "y": 50.5,
+            "z": -790.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "Katsowa Coastal Cavern",
+      "address": "katsowa-coastal-cavern",
+      "entrances": [
+        {
+          "place": "Near the start of the game",
+          "address": "bisawa",
+          "spot": {
+            "map": "world",
+            "x": -372.5,
+            "y": 36.5,
+            "z": -1098.2
+          }
+        },
+        {
+          "place": "Bisawa",
+          "address": "bisawa",
+          "spot": {
+            "map": "world",
+            "x": -284.2,
+            "y": 31.2,
+            "z": -1086.7
+          }
+        }
+      ]
+    },
+    {
+      "name": "Outlaw Hideout",
+      "address": "outlaw-hideout",
+      "entrances": [
+        {
+          "place": "Northeast of Shuko-Yan",
+          "address": "shuko-yan",
+          "spot": {
+            "map": "world",
+            "x": -195.7,
+            "y": 41.1,
+            "z": -165.6
+          }
+        }
+      ]
+    },
+    {
+      "name": "Small Cavern",
+      "address": "small-cavern-in-plains-of-gan",
+      "entrances": [
+        {
+          "place": "Southwest of Ishgana",
+          "address": "ishgana",
+          "spot": {
+            "map": "world",
+            "x": -427.7,
+            "y": 40.9,
+            "z": -586.7
+          }
+        }
+      ]
+    },
+    {
+      "name": "Underground Preservium",
+      "address": "underground-preservium",
+      "entrances": [
+        {
+          "place": "East of Bisawa",
+          "address": "bisawa",
+          "spot": {
+            "map": "world",
+            "x": -95,
+            "y": 43.3,
+            "z": -1065
+          }
+        }
+      ]
+    },
+    {
+      "name": "Waterlogged Cavern",
+      "address": "waterlogged-cavern",
+      "entrances": [
+        {
+          "place": "Lucentmere",
+          "address": "lucentmere",
+          "spot": {
+            "map": "world",
+            "x": -357.7,
+            "y": 24,
+            "z": -836.7
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wazumo Ruin",
+      "address": "wazumo-ruin",
+      "entrances": [
+        {
+          "place": "West of Ishgana",
+          "address": "ishgana",
+          "spot": {
+            "map": "world",
+            "x": -492.2,
+            "y": 46.8,
+            "z": -413.4
+          }
+        }
+      ]
+    }
+  ]
+}

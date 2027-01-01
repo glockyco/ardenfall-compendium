@@ -1,0 +1,254 @@
+{
+  "kind": "item",
+  "address": "a-true-and-unembelleshed-encounter",
+  "name": "A True and Unembelleshed Encounter",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Book",
+  "icon": {
+    "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+    "tint": "#92e96fff"
+  },
+  "easiest": {
+    "text": "The Bookseller sells it for 156 Diyuul in the Tsubaki Hold of Administrative Enforcement.",
+    "version": null,
+    "kind": "shop",
+    "page": {
+      "kind": "person",
+      "name": "Bookseller",
+      "address": "bookseller"
+    },
+    "place": {
+      "kind": "place",
+      "name": "Tsubaki Hold of Administrative Enforcement",
+      "address": "tsubaki-hold-of-administrative-enforcement"
+    },
+    "price": 156,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": null
+  },
+  "versions": [
+    {
+      "name": "A True and Unembelleshed Encounter",
+      "label": null,
+      "icon": {
+        "sha256": "98deecb9d162a0a3ffedfabede84c3b675b28ae14f0a778825b121f0baeef01b",
+        "tint": "#92e96fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": null,
+        "twoHanded": false,
+        "value": 50,
+        "weight": 2,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": false,
+        "illegal": false,
+        "book": {
+          "pages": [
+            "It was in the seventh year of Arudenvahl’s integration into the Empire that I boarded a ship headed towards Akaga, a small harbor town on the province’s southern coast. At that time, it saw little traffic and the new lighthouse did not yet stand. Mayhap it was our own tragedy that inspired the honored Ghoriz qul Uzzuk to finance the construction of aforesaid tower whose light is a star to guide errant ships!\nOur ship had sailed along the coastline without incident, and we were only a day away from our destination when a heavy storm pulled us out to sea. Within mere minutes, the ship was drowned in an emerald fog, swirling with a fury I had never seen before. The captain and his crew fought it with all their might, yet the lack of a guiding light made them lose sight of the shore, and we were left to fight in darkness. The storm raged all night long and ravaged our sails like a savage beast.\nWhen day came, the storm finally left us, and we could see the shore again. It was much further than we had expected, merely a thin line against the horizon. Crewmen patched the sails as best they could and we resumed our journey towards Akaga, yet this far from the shore, monstrous things lurked in the deep.\nA sense of unease settled over me as our ship sailed across the deep ocean. All things that dwell below are abominable, but the creatures of the sea are among the worst, for its floor is far deeper than any cave on land. Perhaps it was merely my natural apprehension towards the sea, or perhaps I sensed the approaching doom, but I leaned over the railing and chanced a glance into the sea.\nMy eyes spied shadowy tendrils writhing beneath us, and I called out a warning. Too late. A mass of appendages, too chaotic in shape and movement to count, burst through the surface and enveloped our vessel in their hideous grasp. The captain shouted orders as his crew panicked; they grabbed axes and hewed at the slimy limbs wrapping themselves around our vessel, yet their strikes merely enraged the beast. It emitted a gurgling roar, like a thousand rocks tumbling through a flooded cave!\nEach limb was as long as our ship’s masts, a writhing snake with tough, rubbery skin. And each of these serpentine limbs had a hundred little arms shaped like forked tongues. They reached for the crewmen, grabbed them, tore them apart with their tiny yet razor-sharp claws! Men screamed as their skin was cut to ribbons, their flesh sliced from their bones. They died without knowing their killer’s face, for all we saw of the beast were its arms and naught else.\nIts body remained below our ship, a gargantuan mass of flesh that rocked the vessel back and forth. Many men fell into the sea, to be claimed by the raging waters, their souls forever trapped in the depths below! I held on to the railing with all my might, ducked low to keep the beast from noticing my presence.\nAn ear-splitting groan went through the ship as it broke. The beast tore it apart with its raging limbs and ravenous jaws; I looked below as the deck split below me and stared into the abomination’s gargantuan eyes. Large and round they were, of shining silver like a palace guard’s ceremonial shield, their pupils black pits of abyssal darkness that swallowed all light they gazed upon. Its jaws were as wide as the High Temple’s imposing gates, allowing a hundred men to be swallowed abreast. Razor-sharp teeth as long and curved as a soldier’s scimitar filled the entirety of its mouth.\nI closed my eyes and held on to the railing for dear life. The beast’s arms tore the masts off our ship, and I soon was robbed of my consciousness when a large piece of wood connected with the back of my head.\nWhen I came to, I still found myself on the broken remains of the ship. I did not know how many hours had passed, but the sun was close to its zenith, so it was closer to midday than the horrifying event of early morning. As I glanced about me, I scarcely believed my luck. The gods had blessed me that day, for a welcome tide had brought the ravaged ship ashore, and me with it. The others had not been so lucky, for I found myself the lone survivor. The beast had devoured them all, their flesh a tasty morsel for its sword-studded mouth.\nSailors often tell tales of strange beasts upon the high seas, and many listeners dismiss them as fictions of fancy; yet I have seen such a beast with mine own two eyes and survived to tell the tale! It is all true, every word of it, and there is good reason ships rarely stray far from the coast. The depths house beasts even the bravest warrior and wisest wizard would flee from in terror!"
+          ],
+          "pictureSha256": null,
+          "raises": null
+        },
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "shop",
+          "from": "Bookseller",
+          "page": {
+            "kind": "person",
+            "name": "Bookseller",
+            "address": "bookseller"
+          },
+          "place": {
+            "name": "Tsubaki Hold of Administrative Enforcement",
+            "address": "tsubaki-hold-of-administrative-enforcement",
+            "region": "Arawasi Crags",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -132.7,
+              "y": 46.6,
+              "z": -707.1
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": 156,
+          "conditions": [
+            {
+              "kind": "stock",
+              "text": "Always in stock.",
+              "short": "Always in stock",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "lying",
+          "from": null,
+          "page": null,
+          "place": {
+            "name": "Akaga",
+            "address": "akaga",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": 101.1,
+              "y": 42.6,
+              "z": -1082.4
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "kind": "theft",
+              "text": "Theft.",
+              "short": "Theft",
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": []
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": [
+        {
+          "kind": "person",
+          "name": "Alchemist Kazuki",
+          "address": "alchemist-kazuki"
+        },
+        {
+          "kind": "person",
+          "name": "Artisan Ayarva",
+          "address": "artisan-ayarva"
+        },
+        {
+          "kind": "person",
+          "name": "Bookseller",
+          "address": "bookseller"
+        },
+        {
+          "kind": "person",
+          "name": "Enchanter Kinji",
+          "address": "enchanter-kinji"
+        },
+        {
+          "kind": "person",
+          "name": "Fisherman",
+          "address": "fisherman"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Payana",
+          "address": "fishmonger-payana"
+        },
+        {
+          "kind": "person",
+          "name": "Fishmonger Yungi",
+          "address": "fishmonger-yungi"
+        },
+        {
+          "kind": "person",
+          "name": "Fujimaru Moramoa",
+          "address": "fujimaru-moramoa"
+        },
+        {
+          "kind": "person",
+          "name": "Hiamo",
+          "address": "hiamo"
+        },
+        {
+          "kind": "person",
+          "name": "Hunter Ninsei",
+          "address": "hunter-ninsei"
+        },
+        {
+          "kind": "person",
+          "name": "Takiji",
+          "address": "takiji"
+        },
+        {
+          "kind": "person",
+          "name": "Trader Shono",
+          "address": "trader-shono"
+        },
+        {
+          "kind": "person",
+          "name": "Traveling Businessman",
+          "address": "traveling-businessman"
+        },
+        {
+          "kind": "person",
+          "name": "Yan Herder",
+          "address": "yan-herder"
+        },
+        {
+          "kind": "person",
+          "name": "Yoichi Shuncho",
+          "address": "yoichi-shuncho"
+        },
+        {
+          "kind": "person",
+          "name": "Yurtkeeper Nori",
+          "address": "yurtkeeper-nori"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

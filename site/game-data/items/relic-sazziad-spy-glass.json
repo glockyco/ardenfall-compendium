@@ -1,0 +1,213 @@
+{
+  "kind": "item",
+  "address": "relic-sazziad-spy-glass",
+  "name": "Relic Sazziad Spy Glass",
+  "addition": null,
+  "alsoCalled": [],
+  "type": "Quest item",
+  "icon": {
+    "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+    "tint": "#6fa4e9ff"
+  },
+  "easiest": {
+    "text": "It is on the Dead Theif south of the Wisp Field. Appears once the quest \"Out of their Hands\" has started.",
+    "version": null,
+    "kind": "body",
+    "page": null,
+    "place": {
+      "kind": "place",
+      "name": "South of the Wisp Field",
+      "address": "wisp-field"
+    },
+    "price": null,
+    "chance": {
+      "kind": "certain"
+    },
+    "condition": {
+      "items": [],
+      "factions": [],
+      "quests": [
+        "Out of their Hands"
+      ],
+      "people": [],
+      "kind": "later",
+      "text": "Appears once the quest \"Out of their Hands\" has started.",
+      "short": "Quest: Out of their Hands",
+      "moment": {
+        "relation": "until",
+        "clause": "the quest \"Out of their Hands\" has started",
+        "secret": null
+      },
+      "during": null
+    }
+  },
+  "versions": [
+    {
+      "name": "Relic Sazziad Spy Glass",
+      "label": null,
+      "icon": {
+        "sha256": "b98e6596104f696915f5d84af14e2a0a522e0de2c033e60e4430f8500d3f31c4",
+        "tint": "#6fa4e9ff"
+      },
+      "facts": {
+        "description": "By the look of it, this object has crossed countless years and distant lands to find its way here. lands to reach this place.",
+        "slot": null,
+        "twoHanded": false,
+        "value": 0,
+        "weight": 5,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [],
+        "questItem": true,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [
+        {
+          "kind": "body",
+          "from": "Dead Theif",
+          "page": null,
+          "place": {
+            "name": "South of the Wisp Field",
+            "address": "wisp-field",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -342.9,
+              "y": 43.2,
+              "z": -11.8
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Out of their Hands"
+              ],
+              "people": [],
+              "kind": "later",
+              "text": "Appears once the quest \"Out of their Hands\" has started.",
+              "short": "Quest: Out of their Hands",
+              "moment": {
+                "relation": "until",
+                "clause": "the quest \"Out of their Hands\" has started",
+                "secret": null
+              },
+              "during": null
+            }
+          ],
+          "recipe": null
+        },
+        {
+          "kind": "person",
+          "from": "Arakasha Guard Kata",
+          "page": {
+            "kind": "person",
+            "name": "Arakasha Guard Kata",
+            "address": "arakasha-guard-kata"
+          },
+          "place": {
+            "name": "South of the Wisp Field",
+            "address": "wisp-field",
+            "region": "Plains of Gan",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -348.1,
+              "y": 43.4,
+              "z": -7.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 1,
+            "to": 1
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [
+            {
+              "items": [],
+              "factions": [],
+              "quests": [],
+              "people": [],
+              "isInPockets": true,
+              "isInPocketsUnworn": false,
+              "isWorn": false,
+              "who": "Arakasha Guard Kata",
+              "kind": "take",
+              "text": "You can pickpocket it from them, or take it from their body if you kill them.",
+              "also": "You can also pickpocket it from them, or take it from their body if you kill them.",
+              "short": "Pickpocket or kill them"
+            },
+            {
+              "items": [],
+              "factions": [],
+              "quests": [
+                "Out of their Hands"
+              ],
+              "people": [],
+              "kind": "quest",
+              "text": "Only during the quest \"Out of their Hands\".",
+              "short": "Quest: Out of their Hands",
+              "moment": null,
+              "during": "Out of their Hands"
+            }
+          ],
+          "recipe": null
+        }
+      ],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": [
+      {
+        "quest": "Out of their Hands",
+        "text": "You can show it to Tai Abaza.",
+        "people": [
+          "Tai Abaza"
+        ]
+      }
+    ]
+  },
+  "obtainable": true,
+  "whyNot": null,
+  "onlyInFiles": 0
+}

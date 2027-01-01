@@ -1,0 +1,124 @@
+{
+  "kind": "item",
+  "address": "potion-pouch",
+  "name": "Potion Pouch",
+  "addition": null,
+  "alsoCalled": [
+    "Small Potion Pouch",
+    "Large Potion Pouch"
+  ],
+  "type": "Pouch",
+  "icon": {
+    "sha256": "b532d62c772a527dfba70c8c3e38e928c1672aa9bf2774f869b07dc00fdfaf5e",
+    "tint": "#e9a46fff"
+  },
+  "easiest": null,
+  "versions": [
+    {
+      "name": "Small Potion Pouch",
+      "label": "Small",
+      "icon": {
+        "sha256": "b532d62c772a527dfba70c8c3e38e928c1672aa9bf2774f869b07dc00fdfaf5e",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Belt",
+        "twoHanded": false,
+        "value": 0,
+        "weight": 5,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Equip",
+            "from": "Potion Pouch",
+            "text": "+10 Weight Capacity for Potion.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Potion Pouch"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    },
+    {
+      "name": "Large Potion Pouch",
+      "label": "Large",
+      "icon": {
+        "sha256": "b532d62c772a527dfba70c8c3e38e928c1672aa9bf2774f869b07dc00fdfaf5e",
+        "tint": "#e9a46fff"
+      },
+      "facts": {
+        "description": null,
+        "slot": "Belt",
+        "twoHanded": false,
+        "value": 0,
+        "weight": 5,
+        "damage": null,
+        "shot": null,
+        "heavyAttackDamage": null,
+        "scale": null,
+        "magicScale": null,
+        "addsToBow": false,
+        "physicalArmor": null,
+        "magicArmor": null,
+        "addedMana": null,
+        "manaCost": null,
+        "cooldown": null,
+        "attribute": null,
+        "skill": null,
+        "details": [],
+        "effects": [
+          {
+            "when": "On Equip",
+            "from": "Potion Pouch",
+            "text": "+30 Weight Capacity for Potion.",
+            "grows": null
+          }
+        ],
+        "bonuses": [],
+        "applies": [],
+        "enchantments": [
+          "Potion Pouch"
+        ],
+        "questItem": false,
+        "illegal": false,
+        "book": null,
+        "teaches": null,
+        "spells": []
+      },
+      "sources": [],
+      "dealers": []
+    }
+  ],
+  "uses": {
+    "ingredientOf": [],
+    "opens": [],
+    "quests": []
+  },
+  "obtainable": false,
+  "whyNot": null,
+  "onlyInFiles": 0
+}
