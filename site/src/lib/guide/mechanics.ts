@@ -422,7 +422,7 @@ export function topicsOf(n: Numbers): Topic[] {
         {
           id: "saves",
           title: "Demo saves",
-          text: "You can't load a save from the Demo in Early Access, but don't delete it when you move on. Players of the Demo get a small reward there, and the game looks for a file in the folder of your saves to give it to you. On Windows, the folder is %USERPROFILE%\\AppData\\LocalLow\\Spellcast Studios\\Ardenfall Demo 2025\\Saves.",
+          text: "You can't load a save from the Demo in the Early Access version. If you found a plushie or finished the Endings Challenge in the Demo during Steam Next Fest, from 23 February to 3 March 2026, you get a reward in the Early Access version. It is too late to earn one now. If you have earned one, don't delete your saves of the Demo, because the game looks for a file in their folder. You can uninstall the Demo itself. On Windows, the folder is %USERPROFILE%\\AppData\\LocalLow\\Spellcast Studios\\Ardenfall Demo 2025\\Saves.",
         },
         {
           id: "controller",
