@@ -1,4 +1,5 @@
 import { sinceMoment } from "../../../../pipeline/src/publish/since.ts";
+import { FIXED } from "./links.ts";
 import type {
   Condition,
   ItemDocument,
@@ -351,7 +352,8 @@ export function leftOut(
 ): string | null {
   const found = others.filter(({ sources }) => sources.length > 0).length;
   const more = (count: number, word: string) =>
-    count > 0 ? [`${count} more ${word}${count === 1 ? "" : "s"}`] : [];
+    // Together, so that no line ends with the number.
+    count > 0 ? [`${count}${FIXED}more${FIXED}${word}${count === 1 ? "" : "s"}`] : [];
   const ways = new Set(version.sources.map(goalOf)).size;
   const besides =
     names.length > 0
@@ -387,18 +389,20 @@ export function easiestVersion({
 
 /**
  * The first source in a few words: who has it, where, and what it takes. `version` stands behind it where a list or the
- * search shows it for an item with several. `isInside` is for a line in which something stands before it.
+ * search shows it for an item with several. `isInside` is for a line in which something stands before it, and `isBrief`
+ * for a row of a long list, whose item has the whole sentence on its page.
  */
 export function easiest(
   sources: readonly Source[],
   version: string | null = null,
   isInside = false,
+  isBrief = false,
 ): string {
   const [source] = sources;
   if (!source) return NO_WAY;
   const way = source.recipe
     ? `${source.recipe.craft} recipe`
-    : wayOf(source, sources, isInside ? lower : (verb) => verb);
+    : wayOf(source, sources, isInside ? lower : (verb) => verb, isBrief);
   return version === null ? way : `${way} (${version})`;
 }
 /** Of the containers of a place the most common kinds stand by name. */
@@ -482,7 +486,12 @@ export const doing = ({ kind, isInPockets, isInPocketsUnworn }: TakeCondition): 
   return isInPockets ? "Pickpocket or kill" : "Dropped by";
 };
 /** `start` puts the first word of a sentence into the case that it needs. A name keeps its own. */
-function wayOf(first: Source, all: readonly Source[], start: (verb: string) => string): string {
+function wayOf(
+  first: Source,
+  all: readonly Source[],
+  start: (verb: string) => string,
+  isBrief: boolean,
+): string {
   const source = wholeOf(first, all);
   const { kind, from, place, chance, conditions } = source;
   const where =
@@ -524,10 +533,17 @@ function wayOf(first: Source, all: readonly Source[], start: (verb: string) => s
     kind === "gift" && from !== null && !isTrade ? "as a gift" : null,
     // A list with a column for it leaves the price out.
     kind === "shop" && source.price !== null ? getting(source) : null,
-    kind === "shop" && chance.kind !== "certain" ? lower(stockOf(source)!) : null,
+    kind === "shop" && chance.kind !== "certain"
+      ? isBrief
+        ? `${odds(chance.any)} chance`
+        : lower(stockOf(source)!)
+      : null,
     kind === "shop" ? null : luck,
-    by,
-    ...takes,
+    // "Up to" says already that it differs.
+    isBrief ? null : by,
+    ...takes.map((text) =>
+      isBrief ? text.replace(/^behind a door that is (?=locked from )/, "") : text,
+    ),
   ]
     .filter(Boolean)
     .join(", ");

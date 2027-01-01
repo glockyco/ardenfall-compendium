@@ -20,7 +20,7 @@ import type { TipTool } from "./tips.ts";
 import { type Casts, columnsOf } from "./versions.ts";
 import { lookOf } from "./cast.server.ts";
 import type { Look } from "./photos.ts";
-import { and } from "./words.ts";
+import { and, capitalized } from "./words.ts";
 import { idOf, leftOut, rankOf } from "./sources.ts";
 import { isSameForAll } from "./needs.ts";
 import { reachOf } from "./reach.server.ts";
@@ -279,7 +279,12 @@ export interface SpellRow {
   name: string;
   look: string;
   line: string;
-  tool: { name: string; href: string; look: Look | undefined };
+  tool: {
+    name: string;
+    /** Without the name of the spell. */ short: string;
+    href: string;
+    look: Look | undefined;
+  };
   way: readonly Piece[];
   /** What the row leaves out of all things that cast it and of all ways to them. */
   more: string | null;
@@ -302,6 +307,11 @@ const easeOf = (casting: Casting) => rankOf(sourcesFor(casting)) + (casting.type
 const easiestOf = (spell: SpellDocument): Casting =>
   spell.castings.toSorted((a, b) => easeOf(a) - easeOf(b))[0]!;
 
+/** `Lesser slate` for the Slate of Lesser Fireball in the row of Fireball, whose name stands there already. */
+function withoutSpell(item: string, spell: string): string {
+  const [, form, grade] = item.endsWith(` ${spell}`) ? (/^(Slate|Scroll|Stave) of (?:(\w+) )?$/.exec(item.slice(0, -spell.length)) ?? []) : []; // prettier-ignore
+  return form === undefined ? item : capitalized(`${grade ?? ""} ${form.toLowerCase()}`.trim());
+}
 export function rowOf(spell: SpellDocument): SpellRow {
   const casting = easiestOf(spell);
   const { item, summons } = casting;
@@ -315,8 +325,13 @@ export function rowOf(spell: SpellDocument): SpellRow {
     name: titleOf(spell),
     look: iconOfSpell(spell) ?? "",
     line: lineOf(spell),
-    tool: { name: item.name, href: itemUrl(item)!, look: lookOf(item.address ?? "") },
-    way: wayBy(sourcesFor(casting)),
+    tool: {
+      name: item.name,
+      short: withoutSpell(item.name, spell.name),
+      href: itemUrl(item)!,
+      look: lookOf(item.address ?? ""),
+    },
+    way: wayBy(sourcesFor(casting), null, true),
     more: leftOut(versionOf(casting)!, others, { called: "item" }),
     casts: { attacks: own.map(({ effects }) => ({ effects })), summons },
     mana: manaOf(casting),

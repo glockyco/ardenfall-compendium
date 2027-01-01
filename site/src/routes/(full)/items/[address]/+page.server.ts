@@ -1,6 +1,6 @@
 import type { ItemDocument } from "../../../../../../pipeline/src/publish/document.ts";
 import { grouped } from "../../../../../../pipeline/src/publish/numbers.ts";
-import { lookOf, pictureOf } from "#lib/full/cast.server.ts";
+import { lookOf, madeBy, pictureOf } from "#lib/full/cast.server.ts";
 import { itemAt, items, names, spells } from "#lib/full/documents.server.ts";
 import { rivalsOf } from "#lib/full/compare.server.ts";
 import { aboutVersions } from "#lib/full/itemabout.server.ts";
@@ -78,6 +78,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
       tool.address === address && summons?.page ? [summons.page.name] : [],
     ),
   );
+  const look = lookOf(address);
   // The one that lists and the search name.
   const start = easiestVersion(item);
   return {
@@ -89,7 +90,8 @@ export function load({ params: { address } }: { params: { address: string } }) {
       way: item.easiest?.text,
       /** What search engines show when nobody knows where to get it. */
       worth: worthOf(item.versions[0]!.facts.value),
-      icon: item.icon,
+      /** What stands for it without a picture of its own, as in every list. */
+      icon: typeof look === "string" ? look : undefined,
       uses,
       steps: stepsThatGet(address),
       ingredientOf: item.uses.ingredientOf,
@@ -111,7 +113,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
     },
     first: start ? item.versions.indexOf(start) : 0,
     /** The item itself, as it looks in the game. Several items can share one look, which has no picture. */
-    render: pictureOf(address),
+    render: pictureOf(address) ?? pictureOf(madeBy(item)),
     looks,
     /** Those of its enchantments that the page about them has. It leaves out what only the files have. */
     enchantments: item.versions

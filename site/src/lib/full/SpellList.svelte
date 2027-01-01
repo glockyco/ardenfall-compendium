@@ -86,7 +86,7 @@
         `${mana.spent}`,
         { text: skill === null ? "No skill" : `${skill}`, note: lacks, isLack: lacks !== null },
         isObtainable
-          ? { text: [{ text: tool.name, href: tool.href }, { text: ": " }, ...way], note: more }
+          ? { text: [{ text: tool.short, href: tool.href }, { text: ": " }, ...way], note: more }
           : `${NO_WAY}.`,
       ],
     };
