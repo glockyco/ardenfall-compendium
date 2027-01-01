@@ -93,7 +93,7 @@
 <Page parts={shown} isHeld hasJumps={false}>
   <Title name="Spells" />
   <Jumps parts={shown} />
-  <More title="Casting spells">
+  <More title="How to cast a spell">
     <ul>
       <li>
         <p>
@@ -108,7 +108,7 @@
         </p>
       </li>
     </ul>
-    <p><a href={ruleUrl("spells")}>How spells work</a></p>
+    <p><a href={ruleUrl("mana")}>How Mana works</a></p>
   </More>
   {#if stats.length > 0}<YourCharacter {stats} />{/if}
   <ListCount
