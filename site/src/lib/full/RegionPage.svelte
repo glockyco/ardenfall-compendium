@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/places/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
   import { useDone } from "./done.svelte.ts";
   import KindIcon from "./KindIcon.svelte";
@@ -52,7 +52,7 @@
 </script>
 
 <Head
-  title={titled(data.name)}
+  title={data.name}
   description={[
     data.description || `${data.name} is a region in ${game}.`,
     `Places there: ${someOf(data.tiles.map(({ name }) => placeInText(name)))}.`,

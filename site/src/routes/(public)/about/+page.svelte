@@ -1,6 +1,6 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { dataDay, gameVersion, isIndexed, titled } from "#lib/build.ts";
+  import { dataDay, gameVersion, isIndexed } from "#lib/build.ts";
   import MenuArt from "#lib/components/MenuArt.svelte";
   import Page from "#lib/full/Page.svelte";
   import Part from "#lib/full/Part.svelte";
@@ -24,7 +24,7 @@
 </script>
 
 <Head
-  title={titled("About")}
+  title="About"
   description="WoW_Much makes the Ardenfall Compendium, a fan-made wiki with data from the game's files. It isn't affiliated with Spellcast Studios."
   path={aboutPath}
 />

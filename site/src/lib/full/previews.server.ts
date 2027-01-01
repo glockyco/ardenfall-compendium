@@ -4,7 +4,7 @@ import sharp, { type OverlayOptions, type Sharp } from "sharp";
 import { character, isIndexed } from "#lib/build.ts";
 import type { MenuArt, MenuEntry } from "#lib/menu.ts";
 import { firstHourPath } from "#lib/site.ts";
-import { pictureOf } from "./cast.server.ts";
+import { castUrl, pictureOf } from "./cast.server.ts";
 import { ground, type Rgb } from "./contrast.ts";
 import { homeScene } from "./creatures.server.ts";
 import {
@@ -18,6 +18,8 @@ import {
   spells,
 } from "./documents.server.ts";
 import { drawn } from "./drawings.server.ts";
+import { enchantmentsPath } from "./enchantments.ts";
+import { enchantments } from "./enchantments.server.ts";
 import { islandsPage } from "./islands.server.ts";
 import { pictureFor, questions } from "./lore.server.ts";
 import { menuParts } from "./menu.server.ts";
@@ -63,7 +65,12 @@ const kinds: Record<string, (address: string) => Preview | undefined> = {
     const item = items.get(address);
     if (!item) return undefined;
     const cutout = pictureOf(address);
-    return { name: item.name, art: cutout ? { cutout, sun: "thing" } : iconOf(item.icon) };
+    if (cutout || item.icon)
+      return { name: item.name, art: cutout ? { cutout, sun: "thing" } : iconOf(item.icon) };
+    // Something that the game doesn't draw shows who has it or where it is.
+    const source = item.easiest?.page;
+    const shown = shownOn((source && castUrl(source)) ?? "");
+    return shown && { ...shown, name: item.name };
   },
   places(address) {
     const place = placeDocuments.get(address);
@@ -85,7 +92,9 @@ const kinds: Record<string, (address: string) => Preview | undefined> = {
     const spell = spells.get(address);
     if (!spell) return undefined;
     const { scene } = photosOf("spell", address);
-    return { name: spell.name, art: scene ? { scene } : iconOf(spell.icon) };
+    // The game can have a symbol only for the slate that casts it.
+    const icon = spell.icon ?? spell.castings.map(({ item }) => items.get(item.address ?? "")?.icon).find(Boolean); // prettier-ignore
+    return { name: spell.name, art: scene ? { scene } : iconOf(icon ?? null) };
   },
   quests(address) {
     const quest = quests.get(address);
@@ -123,6 +132,8 @@ function shownOn(path: string): Preview | undefined {
     const { name, picture } = islandsPage();
     return picture && { name, art: { scene: picture } };
   }
+  const look = path === enchantmentsPath && enchantments.find((one) => one.look)?.look;
+  if (look) return { name: "Enchantments", art: { symbol: look, sun: "thing" } };
   const entry = menu.get(path);
   if (entry) return entry;
   const [, kind, address, ...rest] = path.split("/");

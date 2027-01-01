@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import { useDone } from "#lib/full/done.svelte.ts";
   import { tieMap } from "#lib/full/maptie.svelte.ts";
   import Page from "#lib/full/Page.svelte";
@@ -56,7 +56,7 @@
 </script>
 
 <Head
-  title={titled("Quests")}
+  title="Quests"
   description="All {all.length} quests in {game}: where they start, what you get for them and which ones you can't complete together."
   path="/quests"
 />

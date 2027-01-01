@@ -1,6 +1,6 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import MenuSuns from "#lib/components/MenuSuns.svelte";
   import RuleDrawing from "#lib/full/mechanics/RuleDrawing.svelte";
   import Topic from "#lib/full/mechanics/Topic.svelte";
@@ -14,7 +14,7 @@
 </script>
 
 <Head
-  title={titled(`${title} and controls`)}
+  title={`${title} and controls`}
   description="How to heal, save, pick locks, cast spells, get rid of a bounty and brew in {game}, with all controls."
   path={rulesRoute}
 />

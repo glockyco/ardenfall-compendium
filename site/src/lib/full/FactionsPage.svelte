@@ -2,7 +2,7 @@
   import { textAt } from "../../../../pipeline/src/rules/scaling.ts";
   import type { PageData } from "../../routes/(full)/factions/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
   import { shareFor, statsOf } from "./character/learned.svelte.ts";
   import { scaleIn } from "./character/steps.ts";
@@ -25,7 +25,7 @@
 </script>
 
 <Head
-  title={titled("Factions")}
+  title="Factions"
   description="The {data.tiles
     .length} factions of {game}. Merchants charge less if they like you, and people who despise you won't talk or trade with you."
   path="/factions"

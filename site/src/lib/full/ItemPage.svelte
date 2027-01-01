@@ -3,7 +3,7 @@
   import { FULL, type Scale, skillForFull } from "../../../../pipeline/src/rules/scaling.ts";
   import Head from "#lib/components/Head.svelte";
   import ItemSteps from "./ItemSteps.svelte";
-  import { character, game, titled } from "#lib/build.ts";
+  import { character, game } from "#lib/build.ts";
   import {
     costOfLack,
     lackOf,
@@ -255,7 +255,7 @@
 </script>
 
 <Head
-  title={titled(called)}
+  title={called}
   description="{called}{isNamed ? '' : ` (${item.type})`} in {game}. {item.way ??
     (isRead ? 'You can read all of its text here.' : item.worth)}"
   path="/items/{item.address}"

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { afterNavigate } from "$app/navigation";
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import Groups from "./Groups.svelte";
   import { textOf } from "./links.ts";
   import ListRow from "./ListRow.svelte";
@@ -62,7 +62,7 @@
 </script>
 
 <Head
-  title={titled(`${data.name} walkthrough`)}
+  title={`${data.name} walkthrough`}
   description={["Walkthrough for the quest", data.name, `in ${game}.`, textOf(data.opening)]
     .join(" ")
     .trim()}

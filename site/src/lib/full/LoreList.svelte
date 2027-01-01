@@ -1,6 +1,5 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { titled } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
   import type { Greeting as Line, loreWords } from "./glossary.server.ts";
   import Greeting from "./Greeting.svelte";
@@ -22,7 +21,7 @@
   const { post } = $derived(data);
 </script>
 
-<Head title={titled("Lore")} description={data.description} path="/lore" />
+<Head title="Lore" description={data.description} path="/lore" />
 
 {#snippet above()}
   <div class="top">

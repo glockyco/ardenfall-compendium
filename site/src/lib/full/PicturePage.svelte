@@ -1,7 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Head from "#lib/components/Head.svelte";
-  import { titled } from "#lib/build.ts";
   import { galleryName, galleryPath } from "#lib/site.ts";
   import Cards from "./Cards.svelte";
   import Facts from "./Facts.svelte";
@@ -78,7 +77,7 @@
 
 <svelte:window {onkeydown} />
 <Head
-  title={titled(`${data.title}, a picture`)}
+  title={`${data.title}, a picture`}
   description="{data.title}, a picture from Ardenfall to look at or to take as a wallpaper."
   path="{galleryPath}/{data.address}"
 />
