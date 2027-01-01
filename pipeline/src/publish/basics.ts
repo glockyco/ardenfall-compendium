@@ -159,8 +159,8 @@ function sight(snapshot: Snapshot): RulesDocument["sight"] {
   const { distance, angle, nearAngle, nearDistance } = given(usual, "how far enemies see");
   const { sightShare } = mapsOf(snapshot).outside;
   if (Math.round(distance * sightShare) !== SEEN.ahead) throw new Error("Enemies see another distance than the one for which unexported.ts has its numbers."); // prettier-ignore
-  const { day, night, torch } = SEEN;
-  return { day, night, torch, angle, near: { angle: nearAngle, metres: nearDistance } };
+  const { day, night } = SEEN;
+  return { day, night, angle, near: { angle: nearAngle, metres: nearDistance } };
 }
 
 /** What a player does and takes in each difficulty of `OptionsGamePanel`, in percent. */

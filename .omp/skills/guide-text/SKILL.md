@@ -51,6 +51,10 @@ People in this game contradict each other on purpose. Before you state something
 
 `start/first-hour.md` leads a new player from the beach to Bisawa, in the form of a walkthrough without endings. The places that its introduction names link to it. It names what is worth taking and where, and leaves the quests to their own walkthroughs.
 
+## Write about the floating islands
+
+`islands/floating-islands.md` says how to get up to the islands in the sky. Its first paragraph opens the page, and the others stand below "The way down". Each step has the name of one island, such as "Floating island south of Westford", and `at:` the spot where the way begins. Add a step only once somebody has taken that way in the full game, because the page lists every other island below "We don't know yet how to get up to these islands."
+
 ## Sort the words and the enchantments
 
 The game puts neither into groups, so `words/list.md` and `enchantments/list.md` in the guides of the full game do. A point with others below it is the heading of a group, and `<!-- id: loud -->` gives it an address of its own. The publication stops when the game has a word or an enchantment that stands in no group, or the list one that the game lost.

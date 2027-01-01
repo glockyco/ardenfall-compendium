@@ -128,6 +128,15 @@ export const kinds: readonly Kind[] = [
     drawing: "M4 1.500h8V14.500H4zM9.5 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2z",
   },
   {
+    // Only on the map of an interior.
+    id: "sparks",
+    title: "Sparks",
+    one: "Sparks",
+    tone: "--tone-flower",
+    drawing:
+      "M8 1.500l1.300 3.700L13 6.500 9.300 7.800 8 11.500 6.700 7.800 3 6.500l3.700-1.300zM12.500 10l.700 1.800 1.800.7-1.800.7-.7 1.800-.7-1.800-1.800-.7 1.800-.7zM4 10.500l.5 1.500 1.500.5-1.500.5-.5 1.500-.5-1.500L2 12.500l1.500-.5z",
+  },
+  {
     // Only on the world map.
     id: "whirlpools",
     title: "Whirlpools",

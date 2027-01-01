@@ -437,7 +437,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "sight",
           title: "How far enemies see",
-          text: `Most enemies can see you from about ${sight.day} m away by day and about ${sight.night} m at night. If you hold a torch at night, they can see you from about ${sight.torch} m. They see ${sight.angle} degrees to each side, and ${sight.near.angle} degrees when you are within ${sight.near.metres} m. Crouching and ${stealth} shorten these distances by less than 1 m.`,
+          text: `Most enemies can see you from about ${sight.day} m away by day and about ${sight.night} m at night. They see ${sight.angle} degrees to each side, and ${sight.near.angle} degrees when you are within ${sight.near.metres} m. Crouching and ${stealth} shorten these distances by less than 1 m.`,
         },
       ],
     },

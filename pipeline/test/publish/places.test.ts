@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { HEALING_SPARKS } from "../../src/rules/unexported.ts";
 import type { Snapshot } from "../../../contract/generated/snapshot.ts";
 import {
   character,
@@ -34,6 +35,7 @@ import {
   startedQuest,
   stat,
   village,
+  effect,
 } from "./support.ts";
 
 const through = (id: string) => ({ portal: { kind: "portal" as const, id } });
@@ -598,6 +600,42 @@ test("what a player finds first says so, and what is on an island in the sky nam
     ["Chest", "Floating island east of Westford"],
     ["Crate", START_SPOT],
     ["Urn", "East of Westford"],
+  ]);
+});
+
+test("red sparks say how much they heal, and no page names the others", () => {
+  const sparks = (id: string, x: number, effect: string) => ({
+    id,
+    hasSavedId: false,
+    gameClass: "DamageTrigger",
+    position: at(x),
+    presentAtStart: true,
+    shapes: [],
+    graph: null,
+    node: null,
+    effects: [
+      {
+        kind: "appliesEffect" as const,
+        on: "enter" as const,
+        when: null,
+        after: null,
+        targets: [],
+        subjects: [{ kind: "effect" as const, id: effect }],
+        text: null,
+        node: null,
+        gameClass: "DamageTrigger",
+      },
+    ],
+  });
+  const { sparks: shown } = placePage(
+    {
+      effects: [effect(HEALING_SPARKS.effect), effect("another")],
+      entryAreas: [sparks("red", 1, HEALING_SPARKS.effect), sparks("unseen", 3, "another")],
+    },
+    "westford",
+  );
+  expect(shown.map(({ text, spots }) => [text, spots.map(({ x }) => x)])).toEqual([
+    [expect.stringContaining(`${HEALING_SPARKS.health} health`), [1]],
   ]);
 });
 

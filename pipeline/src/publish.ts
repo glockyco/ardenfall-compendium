@@ -105,6 +105,7 @@ async function main(): Promise<number> {
       standings: factions.standings,
       achievements: site.achievements,
       start: site.start,
+      islands: site.islands,
       places: places.index,
       gallery: gallery.documents,
       guesses: guesses.documents,

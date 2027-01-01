@@ -18,6 +18,7 @@ import {
   spells,
 } from "./documents.server.ts";
 import { drawn } from "./drawings.server.ts";
+import { islandsPage } from "./islands.server.ts";
 import { pictureFor, questions } from "./lore.server.ts";
 import { menuParts } from "./menu.server.ts";
 import { backdropOf } from "./people.server.ts";
@@ -25,6 +26,7 @@ import type { Photo } from "./photos.ts";
 import { photoFiles, photosOf } from "./photos.server.ts";
 import { hasSharedScene, sceneAt } from "./quests.server.ts";
 import { iconUrl } from "./pictures.ts";
+import { islandsPath } from "./placelinks.ts";
 import { start, startScene } from "./start.server.ts";
 import { worldLayers } from "./worldpicture.server.ts";
 
@@ -117,6 +119,10 @@ function shownOn(path: string): Preview | undefined {
   if (path === "/map") return { name: "Map of the world", art: "map" };
   const beach = path === firstHourPath ? startScene() : undefined;
   if (start && beach) return { name: start.name, art: { scene: beach } };
+  if (path === islandsPath) {
+    const { name, picture } = islandsPage();
+    return picture && { name, art: { scene: picture } };
+  }
   const entry = menu.get(path);
   if (entry) return entry;
   const [, kind, address, ...rest] = path.split("/");

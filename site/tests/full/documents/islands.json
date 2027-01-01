@@ -1,0 +1,61 @@
+{
+  "name": "Floating islands",
+  "guide": {
+    "banner": null,
+    "roles": [],
+    "intro": [
+      {
+        "mark": null,
+        "text": "Geese carry you up to one of the islands in the sky.",
+        "links": []
+      },
+      {
+        "mark": null,
+        "text": "Hold on to a feather to get down.",
+        "links": []
+      }
+    ],
+    "glance": [],
+    "endings": [],
+    "shared": [],
+    "changes": [],
+    "steps": [
+      {
+        "id": null,
+        "alt": null,
+        "path": [],
+        "title": {
+          "mark": null,
+          "text": "Floating island south of Quaggy End",
+          "links": []
+        },
+        "isOptional": false,
+        "losesQuest": false,
+        "gets": [],
+        "endings": [],
+        "texts": [
+          {
+            "mark": null,
+            "text": "Whistle three times, and a goose carries you up.",
+            "links": []
+          }
+        ],
+        "picture": null,
+        "at": null,
+        "spots": [
+          {
+            "map": "world",
+            "x": -300,
+            "y": 20,
+            "z": -330
+          }
+        ],
+        "below": "points",
+        "isNumbered": false,
+        "parts": [],
+        "folds": []
+      }
+    ],
+    "problems": []
+  }
+}

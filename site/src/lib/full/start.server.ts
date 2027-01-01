@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { StartDocument } from "../../../../pipeline/src/publish/document.ts";
+import type { WrittenDocument } from "../../../../pipeline/src/publish/document.ts";
 import { firstHourPath } from "../site.ts";
 import { documentsFolder, names } from "./documents.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
@@ -11,7 +11,7 @@ import { ruleUrl } from "./statlinks.ts";
 const file = join(documentsFolder, "start.json");
 /** The walkthrough of the start of the game. Documents without its text have none. */
 export const start = existsSync(file)
-  ? (JSON.parse(readFileSync(file, "utf8")) as StartDocument)
+  ? (JSON.parse(readFileSync(file, "utf8")) as WrittenDocument)
   : undefined;
 
 /** What the search reads as if it were a quest without a journal. */

@@ -2,7 +2,8 @@ import type { Position } from "../../../contract/generated/snapshot.ts";
 import type { Evidence } from "../reach/evidence.ts";
 import type { SceneKind } from "../reach/keys.ts";
 import type { Reach } from "../reach/reach.ts";
-import type { PlaceVines } from "./document.ts";
+import { HEALING_SPARKS } from "../rules/unexported.ts";
+import type { PlaceSparks, PlaceVines } from "./document.ts";
 import type { SourceContext } from "./sources.ts";
 
 /** Whether nobody has proven a way, while nothing named closes one. */
@@ -24,17 +25,32 @@ export function cutOffAt(
   return reach.kind === "unavailable" && !isUnproven(reach) ? reach.cut.reason : null;
 }
 
-/** Vines at one spot, before equal ones in a place become one row. */
-interface Seen {
+/** Vines or sparks at one spot, before equal ones in a place become one row. */
+interface Seen<Row> {
   readonly position: Position;
-  readonly row: Omit<PlaceVines, "spots">;
+  readonly row: Omit<Row, "spots">;
+}
+
+/** The sparks that were seen to help. The export names others, for which nobody knows yet whether they do. */
+export function sparksIn({ loaded }: SourceContext, evidence: Evidence): Seen<PlaceSparks>[] {
+  return loaded.snapshot.entryAreas.flatMap((area) => {
+    const isHealing = area.effects.some(({ subjects }) => subjects.some(({ id }) => id === HEALING_SPARKS.effect)); // prettier-ignore
+    if (area.graph !== null || !isHealing || cutOffAt(evidence, "entryArea", area) !== null) return []; // prettier-ignore
+    const health = HEALING_SPARKS.others[area.id] ?? HEALING_SPARKS.health;
+    return [
+      {
+        position: area.position,
+        row: { name: "Healing sparks", text: `Step into them to restore about ${health} health.` },
+      },
+    ];
+  });
 }
 
 /** A spell of each element that breaks vines, as an example. */
 const BREAKERS: Readonly<Record<string, string>> = { Frost: "an Ice Spike", Fire: "a Fireball" };
 
 /** The vines that block a way. */
-export function vinesIn({ loaded }: SourceContext, evidence: Evidence): Seen[] {
+export function vinesIn({ loaded }: SourceContext, evidence: Evidence): Seen<PlaceVines>[] {
   return loaded.snapshot.vines.flatMap((vines) => {
     if (cutOffAt(evidence, "vines", vines) !== null) return [];
     const { harmedBy, weakTo, experience } = vines;

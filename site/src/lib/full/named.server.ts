@@ -27,7 +27,7 @@ export const questNamed = (name: string): Named[] => to(name, questUrl(name));
 export const placeNamed = ({ name, address }: Pick<PlaceLink, "name" | "address">): Named[] =>
   [...new Set([name, spotName(name)])].map((each) => ({
     name: each,
-    href: placePath({ address }),
+    href: placePath({ name, address }),
   }));
 
 /** The places whose name no other one has, so that a text can link them. */

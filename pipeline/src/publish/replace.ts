@@ -15,6 +15,7 @@ const OWN: ReadonlySet<string> = new Set([
     "gallery",
     "guesses",
     "interiors",
+    "islands",
     "lore",
     "map",
     "places",
