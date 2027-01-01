@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { HEALING_SPARKS } from "../../src/rules/unexported.ts";
+import { SPARKS } from "../../src/rules/unexported.ts";
 import type { Snapshot } from "../../../contract/generated/snapshot.ts";
 import {
   character,
@@ -603,7 +603,7 @@ test("what a player finds first says so, and what is on an island in the sky nam
   ]);
 });
 
-test("red sparks say how much they heal, and no page names the others", () => {
+test("sparks say what they do, and no page names those that nobody has seen work", () => {
   const sparks = (id: string, x: number, effect: string) => ({
     id,
     hasSavedId: false,
@@ -627,15 +627,16 @@ test("red sparks say how much they heal, and no page names the others", () => {
       },
     ],
   });
+  const [known] = Object.keys(SPARKS) as [string];
   const { sparks: shown } = placePage(
     {
-      effects: [effect(HEALING_SPARKS.effect), effect("another")],
-      entryAreas: [sparks("red", 1, HEALING_SPARKS.effect), sparks("unseen", 3, "another")],
+      effects: [effect(known), effect("another")],
+      entryAreas: [sparks("red", 1, known), sparks("unseen", 3, "another")],
     },
     "westford",
   );
   expect(shown.map(({ text, spots }) => [text, spots.map(({ x }) => x)])).toEqual([
-    [expect.stringContaining(`${HEALING_SPARKS.health} health`), [1]],
+    [expect.stringContaining(SPARKS[known]!.does), [1]],
   ]);
 });
 

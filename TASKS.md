@@ -67,8 +67,8 @@ The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been pla
 
 - [ ] Take over what only the Demo's site tells about its places, once somebody has seen it in the full game (`site/src/lib/guide/places.ts` on the branch `demo`): the way into the Strange Cavern, the places of some 30 chests in words, the houses of Bisawa with their owners, and the Small Gap in the Bubbledew Cavern.
 - [ ] Find a way up to the six floating islands that `/places/floating-islands` lists without one. The ways to try stand in `spikes/session/plays-plan.md`, such as the 32 winds between (-531, 144, -368) and (-414, 175, -238) near the Kawasi Plantation. Add each to `pipeline/guides-full/islands/floating-islands.md` once it has worked.
-- [ ] Show the sparks in caves that, by the game's files, make you faster, let you jump or levitate, or add Intellect or Strength, once somebody has seen them work. The pages show the red ones, which heal. Those for Mana had no visible effect in 0.8.3.22. Read the strengths from the files and add them to `unexported.ts`, because the export lacks them.
-- [ ] Measure from how far enemies see a player with a torch at night, and say it in "Sight" on `/game-mechanics`.
+- [ ] Show the sparks in caves that, by the game's files, let you levitate or add Intellect or Strength, once somebody has seen them work. Those for Mana had no visible effect in 0.8.3.22. Add each that works to `SPARKS` in `unexported.ts`.
+- [ ] Watch in a game with a window from how far enemies see a player with a torch at night, and say it in "Sight" on `/game-mechanics`. Without a window, a torch made the distance shorter, 8 to 9 m instead of 14 m, because its flame hid the head.
 - [ ] See in the game how Iago the Old rests in Bisawa from 6:00 to 12:00. The object there is only called `rest`, so his page says "Rests". In the Demo he kneeled in front of his house.
 
 ## 7. Improve the weakest pages
