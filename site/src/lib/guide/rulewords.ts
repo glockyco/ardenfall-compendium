@@ -42,7 +42,7 @@ const words: Readonly<Record<string, string>> = {
   bows: "bow aim arrow arrows ammo archery headshot longbow shortbow range",
   throwing: "throw star knife headshot",
   armor: "armour defense defence threshold reduction protection rating shield",
-  clubs: "club mace miss misses hit bug broken",
+  "clubs-miss": "club mace miss misses hit bug broken",
   "attack-speed": "fast faster dps damage per second swing rate percent",
   "armor-kinds": "light heavy mage speed slow",
   durability:

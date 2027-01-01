@@ -91,7 +91,7 @@ export function load({ params: { address } }: { params: { address: string } }) {
       unobtainable: item.obtainable ? null : unobtainable("this", item.whyNot),
       warning:
         item.obtainable && item.versions.some(({ facts }) => facts.hardlyHits)
-          ? `In version ${REACHLESS.version}, quick attacks with this weapon almost never hit, not even from right in front of an enemy. The game only checks for a hit around your hand, and not along the weapon. Heavy attacks do hit from up close.`
+          ? `In version ${REACHLESS.version}, quick attacks with this weapon almost never hit, not even from right in front of an enemy. The game only checks for a hit around your hand, and not along the weapon. From up close, heavy attacks hit anyway.`
           : null,
       leftOut: onlyInFiles(item.onlyInFiles, "version", "versions"),
       about: aboutVersions(item),

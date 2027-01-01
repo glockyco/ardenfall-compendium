@@ -12,7 +12,7 @@ export const entries = () => kinds.map(({ id }) => ({ kind: id }));
 /** What a reader has to know before the rows. */
 const NOTES: Record<string, readonly Piece[]> = {
   weapons: [
-    { text: "Damage per second is for quick attacks or shots without a pause, until your " },
+    { text: "Damage per second assumes that you attack or shoot without a pause and always hit, until your " },
     { text: "Stamina", href: ruleUrl("weapons") },
     { text: " runs out. It leaves out critical hits, heavy attacks and the armor of the enemy. " },
     ...(bowNote ?? []),
