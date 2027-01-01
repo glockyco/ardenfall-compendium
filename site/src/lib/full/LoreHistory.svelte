@@ -17,7 +17,7 @@
 </script>
 
 {#if post}<LorePost {...post} />{/if}
-<div class="lines">
+<div class="lines groups">
   {#each lines as { title, events } (title)}
     <section>
       <h3>{title}</h3>
@@ -76,15 +76,9 @@
     margin-block: var(--space-0) var(--space-1);
   }
   @media (min-width: 62.01rem) {
-    /* The two columns of the page. */
+    /* Two lists of the same kind are equally wide. */
     .lines {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-    }
-    section {
-      grid-column: span 7;
-    }
-    section:nth-child(even) {
-      grid-column: span 5;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>
