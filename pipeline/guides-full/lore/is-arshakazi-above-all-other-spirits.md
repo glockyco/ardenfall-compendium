@@ -2,7 +2,7 @@
 
 <!-- picture: places/gunozabyu-temple -->
 <!-- search: god gods religion faith reinuku reinoku kuwanag gunozabyu ogobi highest spirit temple shrine wind -->
-<!-- shown: lore/spirits, places/gunozabyu-temple, places/utsu-ara-watchtower, places/shuko-yan, words#word-gunozabyu -->
+<!-- shown: lore/spirits, lore/the-sky, places/gunozabyu-temple, places/utsu-ara-watchtower, places/shuko-yan, words#word-gunozabyu -->
 
 Arshakazi is the spirit of the sky and the wind. <!-- talk 54bb1c9b #14: Arshakazi is the sky and the wind -->
 
@@ -16,7 +16,7 @@ She is taking over the [Haneyura Temple](/places/haneyura-temple-of-the-flower),
 
 ### [Shrine Maiden Noriko](/people/shrine-maiden-noriko)
 
-Serves Gunozabyu, the Great Ogobi, in [Akaga](/places/akaga), asked what she worships <!-- talk a9093502 #4: I am maiden to the shrine of Gunozabyu, the Great Ogobi -->
+Serves [Gunozabyu](/places/gunozabyu-temple), the Great Ogobi, in [Akaga](/places/akaga), asked what she worships <!-- talk a9093502 #4: I am maiden to the shrine of Gunozabyu, the Great Ogobi -->
 
 > The Great Ogobi Gunozabyu, who protected our people in the hour of greatest need. His spirit watches over Akaga, and unlike the devices of the invaders, his vigilance never breaks. <!-- talk a9093502 #35 -->
 

@@ -5,7 +5,7 @@
 <!-- search: bone charmer charms carve carving magic law ban illegal ancestors grave spirit protection act -->
 <!-- shown: lore/bone-charmers, places/yanaki-graveyard, places/bone-charmer-cave, factions/arakasha-otsoboro -->
 
-Under the law of the [Arakasha](/factions/arakasha-otsoboro), anyone who carves bone charms has to do [seven years of hard labor](/items/spirit-protection-act). <!-- page items/spirit-protection-act: strictly forbidding the carving of curses into the bones of once-living beings [...] will be sentenced to seven years of hard labor -->
+Under the law of the [Arakasha](/factions/arakasha-otsoboro), anyone who carves bone charms, as the [Bone Charmers](/lore/bone-charmers) do, has to do [seven years of hard labor](/items/spirit-protection-act). <!-- page items/spirit-protection-act: strictly forbidding the carving of curses into the bones of once-living beings [...] will be sentenced to seven years of hard labor -->
 
 ### [Report on the Bone Charmers](/items/report-on-the-bone-charmers)
 

@@ -4,7 +4,7 @@
 
 ## The founder
 
-Lord Ishgana came to the valley alone. Later, lost travelers found him and stayed. He married three women. Everyone in the village descends from him and his wives. <!-- talk d6e70426 #108: In time, lost travelers wandered into the valley and found him. Together they raised the first yurts of cloth and timber, and he took three wives --> <!-- talk d6e70426 #108: Every soul in Ishgana carries their blood. -->
+[Lord Ishgana](/lore/who-was-lord-ishgana) came to the valley alone. Later, lost travelers found him and stayed. He married three women. Everyone in the village descends from him and his wives. <!-- talk d6e70426 #108: In time, lost travelers wandered into the valley and found him. Together they raised the first yurts of cloth and timber, and he took three wives --> <!-- talk d6e70426 #108: Every soul in Ishgana carries their blood. -->
 
 > When at last he grew ancient, his spirit joined the Everwind. His body was burned upon a branch of the Ori, and the wind carried his ashes across the Ingihoto. <!-- by: people/watcher-keitaro --> <!-- talk d6e70426 #108 -->
 
@@ -16,7 +16,7 @@ Lord Ishgana planted the tree. It lit up the village for centuries, but now its 
 
 ## The law
 
-[Chief Renhai](/people/chief-renhai) leads the village and keeps the Black Book with the laws of Lord Ishgana. Nobody may spill blood unless a life depends on it. Nobody may use their power to show off or to conquer. <!-- talk b437b148 #8: I am the direct line of Lord Ishgana. --> <!-- talk b437b148 #25: Ishgana follows the laws left to us by Lord Ishgana, and carried in the Black Book. --> <!-- talk b437b148 #25: No blood is to be spilled unless life itself demands it, and no power is to be used for vanity, conquest, or hunger. -->
+[Chief Renhai](/people/chief-renhai) leads the village and keeps the Black Book with the laws of Lord Ishgana. Nobody may [spill blood](/lore/should-the-village-of-ishgana-fight-back) unless a life depends on it. Nobody may use their power to show off or to conquer. <!-- talk b437b148 #8: I am the direct line of Lord Ishgana. --> <!-- talk b437b148 #25: Ishgana follows the laws left to us by Lord Ishgana, and carried in the Black Book. --> <!-- talk b437b148 #25: No blood is to be spilled unless life itself demands it, and no power is to be used for vanity, conquest, or hunger. -->
 
 ## The wind
 

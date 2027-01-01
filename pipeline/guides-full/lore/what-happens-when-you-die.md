@@ -2,7 +2,7 @@
 
 <!-- picture: places/wind-beast-remains -->
 <!-- search: death dead die afterlife soul spirit ghost ancestor ancestors burial bury funeral star stars wind tree -->
-<!-- shown: lore/spirits, lore/bone-charmers, words#word-karu -->
+<!-- shown: lore/spirits, lore/the-sky, lore/bone-charmers, words#word-karu -->
 
 ### [Shrine Maiden Noriko](/people/shrine-maiden-noriko)
 
@@ -42,7 +42,7 @@ Serves a shrine of the [Arakasha](/factions/arakasha-otsoboro) clan, asked about
 
 Carves bones in the [Yanaki Graveyard](/places/yanaki-graveyard) <!-- talk 53d20d33.1497 #2: A graveyard of animals amidst the endless plains -->
 
-> We honor the dead with our rituals. By carving the bones, we imbue them with power. Through our carvings, the dead speak again. <!-- talk 53d20d33.1497 #28 --> <!-- during: quests/restless-spirits -->
+> Through our ancient rituals, the power of living flesh returns to that which is dead. We preserve an ancient tradition, and through it, we honor the deceased. <!-- talk 53d20d33.1497 #28 --> <!-- during: quests/restless-spirits -->
 
 ## From the developers
 

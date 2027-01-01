@@ -3,9 +3,9 @@
 <!-- picture: people/chief-renhai -->
 <!-- focus: 54 -->
 <!-- search: blood cult cultists wind wizards kidnapped missing renhai tetsuya chief peace law defend -->
-<!-- shown: places/ishgana, factions/ishgana-wind-wizards, words#word-blood-cultists -->
+<!-- shown: lore/blood-cult, places/ishgana, factions/ishgana-wind-wizards, words#word-blood-cultists -->
 
-Two people from [Ishgana](/places/ishgana) have disappeared, and some in the village blame a blood cult. <!-- talk 88d6244d #26: By a Blood Cult - beasts in human skin --> <!-- talk 88d6244d #38: Kinji and Ninsei... both good Karu -->
+Two people from [Ishgana](/places/ishgana) have disappeared, and some in the village blame a [blood cult](/lore/blood-cult). <!-- talk 88d6244d #26: By a Blood Cult - beasts in human skin --> <!-- talk 88d6244d #38: Kinji and Ninsei... both good Karu -->
 
 ### [Watcher Tetsuya](/people/watcher-tetsuya)
 

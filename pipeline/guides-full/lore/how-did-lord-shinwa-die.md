@@ -14,7 +14,7 @@ A book that praises Jigya and calls the temples of Shinwa folly <!-- page items/
 
 ### [Arohari Chronicle](/items/arohari-chronicle)
 
-Written by monks who received gifts from Shinwa <!-- page items/arohari-chronicle: 1 golden Arohari statuette from Lord Shinwa Arakasha -->
+Written by the monks of [Asagyashu](/places/asagyashu-arohari-ruins), who received gifts from Shinwa <!-- page items/arohari-chronicle: 1 golden Arohari statuette from Lord Shinwa Arakasha -->
 
 > Lord Shinwa Arakasha passed to the spirits in the final month of the year. We sent gifts & a congregation to attend his funeral. May his successor be as devoted to the spirits as was he. <!-- page items/arohari-chronicle -->
 

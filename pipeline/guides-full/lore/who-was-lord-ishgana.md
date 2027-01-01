@@ -2,7 +2,7 @@
 
 <!-- picture: places/ishgana -->
 <!-- search: founder wizard ori tree black book ishgana -->
-<!-- shown: places/ishgana, factions/ishgana-wind-wizards -->
+<!-- shown: lore/blood-cult, places/ishgana, factions/ishgana-wind-wizards -->
 
 The village of [Ishgana](/places/ishgana) still lives by the laws of the wizard who founded it. <!-- talk b437b148 #31: shaped the laws by which we still live -->
 
@@ -24,7 +24,7 @@ Leads the village, asked about the black book in her hands <!-- page people/chie
 
 ### [Cult Leader Hebichi](/people/cult-leader-hebichi)
 
-Kills people from Ishgana for their blood <!-- talk 8963db17.780817 #141: Ishgana's blood, however thinned, bodes vigor beyond anything I have ever seen. They are a necessary sacrifice -->
+Leads a [blood cult](/lore/blood-cult) that kills people from Ishgana <!-- talk 8963db17.780817 #141: Ishgana's blood, however thinned, bodes vigor beyond anything I have ever seen. They are a necessary sacrifice -->
 
 > The great wizard, Ishgana - _he spits out the name like poison_ - he had a different name once. Rakasag. Flesh Eater. He ended more lives than you or I could ever imagine. And he did it under the banner of the Flesh Wraughters. He tried to run from his past, but that did little to mend the villages he had left in his wake. <!-- talk 8963db17.780817 #111 --> <!-- during: quests/where-the-wind-blows -->
 
