@@ -296,8 +296,8 @@ export function servicesOf(person: PersonDocument): Service[] {
     ...(takesBounty
       ? [
           {
-            title: "Takes your bounty",
-            brief: "Takes your bounty",
+            title: "Lets you pay off a bounty",
+            brief: "Lets you pay off a bounty",
             price: null,
             lines: [linked(`If you have a bounty in the region, you can pay it to ${them} or choose to go to jail.`, [{ name: "bounty", href: ruleUrl("bounty") }])], // prettier-ignore
             terms: [],
