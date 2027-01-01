@@ -1,6 +1,7 @@
 # The order of the known bugs
 
 - stolen-items
+- korsa-niru-trapdoor
 - clubs-miss
 - bow-attack-speed
 - daggers-dont-stun
