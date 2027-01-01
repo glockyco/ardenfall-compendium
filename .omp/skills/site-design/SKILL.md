@@ -38,7 +38,7 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 - `Cards` lets the first photo fill the last line of a grid. Settlements come first for that.
 - A place whose name another one shares is shown by `placeTitle`, and compared by its address.
 - A row has its value at the right edge, without dots leading there. The number beside a chest is the chance of that one chest.
-- An item shows its picture or else the symbol of the game, as `lookOf` decides. A quest shows who starts it, as `questLook` decides. Figures stand free before their sun, without a box.
+- An item shows its picture, or else a recipe what it makes, a quest item the sign of a quest and anything else the symbol of the game, as `lookOf` decides. A quest shows who starts it, as `questLook` decides. Figures stand free before their sun, without a box.
 - A page with a map calls [`tieMap`](../../../site/src/lib/full/maptie.svelte.ts) with all of its rows. `ListRow`, `QuestRow`, `Cards` and the steps of a walkthrough then light their marks, get lit by them and show the button "Map" by themselves, which a card with a mouse shows only while the reader is at it. Another kind of row takes `on`, `isPointed` and `Show`, and never a state of its own.
 - One part has one design on every page of a kind, however much it holds. People, creatures and places to recognize are `Cards`, also beside a map with `isBeside`. Quests, goods and ways to get something are rows. `mixedDesigns` in the comparison of a finished site finds a part that breaks this.
 - While a reader is in a part of a long page, its heading stays below the header and opens the list of all parts. Give a heading that a page draws itself no `position: sticky`, because two held lines would lie on each other.
