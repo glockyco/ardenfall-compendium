@@ -22,3 +22,9 @@ export function releaseOf(documents: string): Release {
     throw new Error(`${path} is missing, so nobody knows which version of the game it is about`);
   return JSON.parse(readFileSync(path, "utf8")) as Release;
 }
+
+export const unreleased =
+  "Nobody has agreed yet that the full game may go public. scripts/release.ts says when that changes.";
+
+// The workflow that publishes the site runs this file, so that nobody can start it too early.
+if (import.meta.main && !isReleased) throw new Error(unreleased);

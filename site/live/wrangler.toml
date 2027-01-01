@@ -1,4 +1,4 @@
-# The site that everyone sees. Only `scripts/deploy.ts` publishes it, because it refuses what may not go live.
+# The site that everyone sees. Publish it only through `scripts/deploy.ts`, which refuses what may not go live.
 name = "ardenfall-compendium-site"
 compatibility_date = "2026-05-07"
 workers_dev = false
