@@ -34,7 +34,7 @@ function fileOf(name: string): string {
   const isCapture = name.startsWith("captures/");
   if (isCapture && !captures) throw new Error(`${name} needs the folder of the captures`);
   const path = isCapture ? join(captures!, name.slice("captures/".length)) : join(photos!, name);
-  const file = ["png", "webp", "jpg"].map((ending) => `${path}.${ending}`).find(existsSync);
+  const file = ["png", "avif", "webp", "jpg"].map((ending) => `${path}.${ending}`).find(existsSync);
   if (!file) throw new Error(`there is no picture ${path}`);
   return file;
 }

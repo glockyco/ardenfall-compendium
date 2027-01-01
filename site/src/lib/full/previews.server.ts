@@ -10,6 +10,7 @@ import { homeScene } from "./creatures.server.ts";
 import {
   creatures,
   factions,
+  gallery,
   items,
   people,
   placeDocuments,
@@ -105,6 +106,11 @@ const kinds: Record<string, (address: string) => Preview | undefined> = {
   lore(address) {
     const question = questions.get(address);
     return question && { name: question.title, art: { scene: pictureFor(question) } };
+  },
+  gallery(address) {
+    const { scene } = photosOf("gallery", address);
+    const title = gallery.find((one) => one.address === address)?.title;
+    return title === undefined || !scene ? undefined : { name: title, art: { scene } };
   },
   achievements(address) {
     const { name, scene } = achievementPage(address);

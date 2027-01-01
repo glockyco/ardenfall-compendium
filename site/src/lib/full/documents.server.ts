@@ -11,6 +11,7 @@ import type {
   CreatureDocument,
   EnchantmentDocument,
   Group,
+  GalleryDocument,
   GuessDocument,
   FactionDocument,
   LoreDocument,
@@ -91,6 +92,8 @@ const loreFile = join(documents, "lore.json");
 const lore = existsSync(loreFile)
   ? (JSON.parse(readFileSync(loreFile, "utf8")) as LoreDocument)
   : null;
+/** The pictures of the gallery. */
+const gallery = listIn<GalleryDocument>("gallery");
 /** The pictures of the guessing game. */
 const guesses = listIn<GuessDocument>("guesses");
 /** The places that the game names and that nobody gets to. The Demo publishes none. */
@@ -145,6 +148,7 @@ export {
   documentsIn,
   enchantmentGroups,
   factions,
+  gallery,
   guesses,
   interiorMaps,
   items,

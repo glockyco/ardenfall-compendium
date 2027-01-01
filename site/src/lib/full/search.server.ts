@@ -13,6 +13,7 @@ import {
   creation,
   creatures,
   factions,
+  gallery,
   guesses,
   items,
   people,
@@ -65,6 +66,7 @@ import {
   described,
   early,
   fullWords,
+  gallery as galleryList,
   guessing,
   handWords,
   itemWords,
@@ -415,6 +417,7 @@ export function searchIndex(): SearchIndex {
   const own = isDemo
     ? [early]
     : [
+        ...(gallery.length > 0 ? [galleryList] : []),
         ...(guesses.length > 0 ? [guessing] : []),
         described,
         ...(lost.isMostly || lost.atRisk > 0 ? [losable] : []),

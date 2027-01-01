@@ -1,9 +1,9 @@
 import { demoPath } from "../build.ts";
-import { guessName, guessPath, rulesRoute } from "../site.ts";
+import { galleryName, galleryPath, guessName, guessPath, rulesRoute } from "../site.ts";
 import type { MenuArt, MenuEntry, MenuParts } from "../menu.ts";
 import { picture } from "../pictures.ts";
 import { achievements, listPath, shownMedals } from "./achievementlinks.server.ts";
-import { guesses, obtainable } from "./documents.server.ts";
+import { gallery, guesses, obtainable } from "./documents.server.ts";
 import { greeting, wordsPath } from "./glossary.server.ts";
 import { kindOf, kindsWith, listUrl } from "./kinds.ts";
 import { lorePath, questions } from "./lore.server.ts";
@@ -55,6 +55,9 @@ export function menuParts(): MenuParts {
     { name: "Factions", href: "/factions", art: painted("factions", undefined, true) },
     ...(questions.size > 0 ? [{ name: "Lore", href: lorePath, art: painted("lore") }] : []),
     ...(greeting ? [{ name: "Language", href: wordsPath, art: wordsArt(greeting) }] : []),
+    ...(gallery.length > 0
+      ? [{ name: galleryName, href: galleryPath, art: painted("gallery") }]
+      : []),
     ...[guessEntry()].filter((entry) => entry !== null),
   ];
   const character: MenuEntry[] = [
