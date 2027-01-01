@@ -87,7 +87,7 @@ Build pages from the shared parts in [`src/lib/full`](../../../site/src/lib/full
 
 ## Show a state
 
-- Under the pointer, a word turns green and a row, card or step lies on `--panel`, with an outline around its sign "Map" and its number.
+- Under the pointer, a word turns green and a row, card or step lies on `--panel`, with a dark ground behind its sign "Map" and an outline around its number. A sign that is filled already gets nothing more.
 - What the map shows lies on `--lit`, and its sign, number and mark are filled with `--beam`. That stays when the pointer leaves. [`Show`](../../../site/src/lib/full/Show.svelte) and the parts that use it do this.
 - Whatever opens in its place has the class `opens`, which draws the arrow.
 - A ring of focus lies outside the control, or inside where something would cut it off.

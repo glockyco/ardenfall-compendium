@@ -81,6 +81,11 @@
     pointer-events: none;
   }
   .guess :global(.map-name.own) {
+    width: max-content;
+    max-width: 13rem;
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
     color: var(--ink);
     font: var(--font-tile);
   }

@@ -60,7 +60,7 @@
     border-color: var(--accent);
     background: var(--accent);
   }
-  label:hover input {
+  label:hover input:not(:checked) {
     border-color: var(--beam);
   }
   svg {

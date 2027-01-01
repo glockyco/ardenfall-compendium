@@ -359,7 +359,7 @@
   .chosen > .lanes > .number {
     background: var(--beam);
   }
-  .pointed > .lanes > .number {
+  .pointed:not(.chosen) > .lanes > .number {
     box-shadow:
       0 0 0 2px var(--ground),
       0 0 0 4px var(--ink);

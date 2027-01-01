@@ -4,7 +4,16 @@
   import Head from "#lib/components/Head.svelte";
   import { titled } from "#lib/build.ts";
   import { guessName as NAME, guessPath } from "#lib/site.ts";
-  import { between, drawRound, FULL, metres, pointsAt, ROUND, sharedRound } from "#lib/guess.ts";
+  import {
+    between,
+    drawRound,
+    FULL,
+    metres,
+    pointsAt,
+    ROUND,
+    invitationIn,
+    invitationTo,
+  } from "#lib/guess.ts";
   import type { Point } from "#lib/map/camera.ts";
   import Cards from "./Cards.svelte";
   import Facts from "./Facts.svelte";
@@ -32,23 +41,33 @@
   }
   /** `ask` waits for a mark, and `way` shows the picture travelling to its place. */
   let stage = $state<"start" | "ask" | "way" | "answer" | "end">("start");
-  /** A round as the tab remembers it. `asked` is the one that the address of a friend named. */
+  /** A round as the tab remembers it. */
   interface Kept {
-    asked: string | null;
+    /** The end of the address that a friend sent. */
+    friend: string | null;
     codes: string[];
     marks: Point[];
     mark?: Point;
     stage: "ask" | "answer" | "end";
     before: number;
     left: readonly string[];
+    /** The player went back to the start of the game and can still go on. */
+    isCancelled?: true;
   }
-  let asked: string | null = null;
   let round = $state.raw<Guess[]>([]);
   let tries = $state.raw<Try[]>([]);
   let mark = $state.raw<Point>();
   /** How far the picture has travelled, from 0 to 1. */
   let share = $state(0);
   let isReady = $state(false);
+  /** The end of the address that a friend sent, until the player draws a round of their own. */
+  let friend = $state<string | null>(null);
+  const friendIn = (search: string) => invitationIn(new URLSearchParams(search), data.guesses);
+  const invitation = $derived(friend === null ? null : friendIn(friend));
+  /** The round that the player left for the start of the game. */
+  let cancelled = $state.raw<Kept>();
+  /** What became of the link for a friend. */
+  let link = $state<"copied" | "failed">();
   /** The best score, and the one before this round. */
   let best = $state(0);
   let before = $state(0);
@@ -86,16 +105,13 @@
     const away = between(spot, guess);
     return { guess, mark: spot, away, points: pointsAt(away) };
   };
-  /** Goes on with the round of this tab, unless the address names another one. */
-  function resume() {
-    asked = new URLSearchParams(location.search).get("round");
-    const kept = read<Kept | null>(LEFT, null, sessionStorage);
-    if (!kept || (asked !== null && asked !== kept.asked)) return;
+  const codesOf = (guesses: readonly Guess[]) => guesses.map(({ code }) => code);
+  function goOn(kept: Kept) {
     const codes = new Map(data.guesses.map((guess) => [guess.code, guess]));
     const pictures = kept.codes.flatMap((code) => codes.get(code) ?? []);
     // A new version of the site can lack one of its pictures.
     if (pictures.length !== ROUND) return;
-    asked = kept.asked;
+    friend = kept.friend;
     [round, left, before] = [pictures, kept.left, kept.before];
     tries = kept.marks.map((spot, at) => tryAt(pictures[at]!, spot));
     mark = kept.mark;
@@ -104,7 +120,15 @@
   }
   onMount(() => {
     best = read(BEST, 0);
-    resume();
+    const named = friendIn(location.search);
+    const kept = read<Kept | null>(LEFT, null, sessionStorage);
+    if (named) friend = location.search;
+    // The round of this tab goes on, unless the address names another one.
+    const isSame = !named || codesOf(named.round).join() === (kept?.friend ? codesOf(friendIn(kept.friend)?.round ?? []).join() : ""); // prettier-ignore
+    if (kept && isSame) {
+      if (kept.isCancelled) [cancelled, left] = [kept, kept.left];
+      else goOn(kept);
+    }
     isReady = true;
   });
   // SvelteKit scrolls back while the shorter start of the game still stands there.
@@ -116,19 +140,22 @@
       scrollTo({ top, behavior: "instant" });
     },
   });
+  const kept = $derived.by((): Kept | undefined =>
+    stage === "start"
+      ? undefined
+      : {
+          friend,
+          codes: codesOf(round),
+          marks: tries.map(({ mark }) => mark),
+          ...(stage === "ask" && mark && { mark }),
+          // The picture doesn't travel again.
+          stage: stage === "way" ? "answer" : stage,
+          before,
+          left,
+        },
+  );
   $effect(() => {
-    if (!isReady || stage === "start") return;
-    const kept: Kept = {
-      asked,
-      codes: round.map(({ code }) => code),
-      marks: tries.map(({ mark }) => mark),
-      ...(stage === "ask" && mark && { mark }),
-      // The picture doesn't travel again.
-      stage: stage === "way" ? "answer" : stage,
-      before,
-      left,
-    };
-    keep(LEFT, kept, sessionStorage);
+    if (isReady && kept) keep(LEFT, kept, sessionStorage);
   });
 
   /** What a distance brings, while the player still looks for the place. */
@@ -163,10 +190,27 @@
     ];
   });
 
+  /** The next round is one of the player's own. */
+  function leaveFriend() {
+    if (!friend) return;
+    friend = null;
+    history.replaceState(history.state, "", location.pathname);
+  }
+  /** Leads back to the start, which offers to go on with the round. So a press by mistake loses nothing. */
+  async function cancel() {
+    if (!kept) return;
+    cancelled = { ...kept, isCancelled: true };
+    keep(LEFT, cancelled, sessionStorage);
+    leaveFriend();
+    stage = "start";
+    scrollTo({ top: 0, behavior: "instant" });
+    await tick();
+    main?.focus({ preventScroll: true });
+  }
   function play() {
-    // The round of the address is the first one, and "Play again" draws a new one.
-    const shared = stage === "start" ? sharedRound(asked, data.guesses) : null;
-    round = shared ?? drawRound(open, read<string[]>(SEEN, []));
+    if (stage === "end") leaveFriend();
+    round = invitation?.round ?? drawRound(open, read<string[]>(SEEN, []));
+    link = undefined;
     tries = [];
     ask();
   }
@@ -209,6 +253,16 @@
     scrollTo({ top: 0, behavior: "instant" });
   }
 
+  const address = () => `${location.origin}${guessPath}${invitationTo(round, total)}`;
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(address());
+      link = "copied";
+    } catch {
+      link = "failed";
+    }
+  }
+
   const shown = $derived(
     stage === "end"
       ? tries.map(({ guess, mark: { x, y }, away, points }) => ({
@@ -236,7 +290,12 @@
   path={guessPath}
 />
 
-{#snippet count()}Picture {tries.length + (stage === "ask" ? 1 : 0)} of {round.length}{/snippet}
+{#snippet count()}
+  <span class="count">
+    Picture {tries.length + (stage === "ask" ? 1 : 0)} of {round.length}
+    <button type="button" class="link" onclick={() => void cancel()}>Cancel round</button>
+  </span>
+{/snippet}
 {#snippet choice()}
   <div class="regions">
     {#each regions as region (region)}
@@ -271,6 +330,20 @@
             : facts}
           isWide
         />
+        {#if stage === "ask"}
+          <ol class="slots" aria-label="Your round">
+            {#each round as { code, name, picture }, at (code)}
+              {@const done = tries[at]}
+              <li class:now={at === tries.length}>
+                <div>
+                  {#if done}<img src={picture.srcset.split(" ")[0]} alt={name} />{:else}{at +
+                      1}{/if}
+                </div>
+                {#if done}<p>{pointsText(done.points)}</p>{/if}
+              </li>
+            {/each}
+          </ol>
+        {/if}
         <p class="heard" role="status">
           {#if isTold && latest}{now.name}, {metres(latest.away)} away, {pointsText(
               latest.points,
@@ -325,14 +398,29 @@
     />
   {/snippet}
   {#snippet score()}
-    {#if before > 0 && total !== before}
+    {@const isBetter = before > 0 && total !== before}
+    {@const other = invitation?.points ?? null}
+    {#if isBetter || other !== null}
       <Opening>
-        <p>
-          {total < best ? `Your best score is ${best} points.` : "This is your new best score."}
-        </p>
+        {#if other !== null}<p>Your friend got {pointsText(other)} with the same pictures.</p>{/if}
+        {#if isBetter}
+          <p>
+            {total < best ? `Your best score is ${best} points.` : "This is your new best score."}
+          </p>
+        {/if}
       </Opening>
     {/if}
     <div class="begin"><MainButton onclick={play}>Play again</MainButton></div>
+    <div class="send">
+      <button type="button" class="link" onclick={() => void copy()}>
+        Copy a link to this round for a friend
+      </button>
+      <p role="status">
+        {#if link === "copied"}Copied. Whoever opens it gets the same pictures and sees your points
+          at the end.
+        {:else if link === "failed"}Your browser didn't copy the link. Here it is: {address()}{/if}
+      </p>
+    </div>
   {/snippet}
   <Page above={score} map={endMap} label="Where the pictures were taken" isMapKept>
     <Part id="guesses" title="Your guesses"><Cards items={shown} isLarge /></Part>
@@ -344,17 +432,27 @@
   </Scene>
   {#snippet above()}
     <Opening>
+      {#if invitation}<p>
+          A friend sent you this round. You get the same five pictures{invitation.points === null
+            ? "."
+            : ", and you see their points at the end."}
+        </p>{/if}
       <p>
         Mark on the map where each of the five pictures was taken. The closer your mark is, the more
         points you get.
       </p>
     </Opening>
-    <div class="begin" class:hidden={!isReady || open.length < ROUND}>
-      <MainButton onclick={play}>Play</MainButton>
+    <div class="begin" class:hidden={!isReady || (!invitation && open.length < ROUND)}>
+      <MainButton bind:element={main} onclick={play}>Play</MainButton>
+      {#if cancelled}
+        <button type="button" class="link" onclick={() => cancelled && goOn(cancelled)}>
+          Go on with your last round
+        </button>
+      {/if}
     </div>
   {/snippet}
   <Page {above}>
-    <Part id="regions" title="Pictures from">{@render choice()}</Part>
+    {#if !invitation}<Part id="regions" title="Pictures from">{@render choice()}</Part>{/if}
   </Page>
 {/if}
 
@@ -372,6 +470,51 @@
   }
   .begin:first-child {
     margin-top: 0;
+  }
+  .send {
+    max-width: 34rem;
+    margin-top: var(--space-3);
+    overflow-wrap: anywhere;
+  }
+  .begin > .link {
+    display: block;
+    min-height: 2.75rem;
+    margin-top: var(--space-2);
+  }
+  .count > .link {
+    min-height: 2.75rem;
+    margin-left: var(--space-3);
+  }
+  /* The pictures of the round on the free ground below the facts. A narrow window has the map there. */
+  .slots {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .slots div {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    background: var(--panel);
+    color: var(--ink-soft);
+    font: var(--font-group);
+  }
+  .slots img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .slots .now div {
+    color: var(--ink);
+    box-shadow: inset 0 -3px var(--beam);
+  }
+  .slots p {
+    margin: var(--space-1) 0 0;
+    color: var(--ink-soft);
+    font: var(--font-small);
   }
   .play {
     container-type: inline-size;
