@@ -460,6 +460,27 @@ export interface PlacesDocument {
   }[];
 }
 
+/** A picture of the gallery. */
+export interface GalleryDocument {
+  readonly address: string;
+  /** What it shows, in the words of the person who chose it. */
+  readonly title: string;
+  /** The address of the region in which it was taken. */
+  readonly region: string;
+  /** What it is mostly about. A cave is an interior. */
+  readonly kind: "places" | "interiors" | "creatures" | "people";
+  /** The pages of what it shows, such as `people/mirk`. The first one matters most. */
+  readonly shows: readonly string[];
+  /** The time in the game, from 0 to 24. */
+  readonly hour: number;
+  /** Where the camera stood, and where it looked in degrees from north through east. Null in an interior. */
+  readonly camera: { readonly x: number; readonly y: number; readonly heading: number } | null;
+  /** Where an upright cut has its middle, from 0 at the left to 1. */
+  readonly middle: number;
+  /** The one at the top of the page. */
+  readonly isOpening: boolean;
+}
+
 /** A picture of the guessing game and where it was taken. */
 export interface GuessDocument {
   /** Letters that don't tell the place, because the address of the picture shows while a player guesses. */

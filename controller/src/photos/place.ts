@@ -58,14 +58,14 @@ export interface Chosen {
 type Cut = readonly [left: number, top: number, width: number, height: number];
 /** Where a chosen picture can stand. `entrance` shows an interior or a place under a dome from outside. */
 const CHOSEN =
-  /^(?:(?:people|creatures|places|items|quests|factions|guesses)\/[a-z0-9-]+\/scene|people\/[a-z0-9-]+\/spot|places\/[a-z0-9-]+\/entrance)$/;
+  /^(?:(?:people|creatures|places|items|quests|factions|guesses|gallery)\/[a-z0-9-]+\/scene|people\/[a-z0-9-]+\/spot|places\/[a-z0-9-]+\/entrance)$/;
 
 interface Placed {
   /** Below the target, without an ending. */
   name: string;
   from: string;
   cut?: Cut | undefined;
-  budget: keyof typeof BUDGETS;
+  budget: keyof typeof BUDGETS | "whole";
 }
 
 /**
@@ -130,7 +130,8 @@ export async function placePictures(options: PlaceOptions) {
     const from = shots.get(run === undefined ? shot : `${run}/${shot}`);
     if (from === undefined)
       throw new Error(`${run ?? "No run"} has ${run === undefined ? "the" : "no"} picture "${shot}" for ${name}.`); // prettier-ignore
-    found.set(name, { name, from, cut, budget: "scene" });
+    if (cut && name.startsWith("gallery/")) throw new Error(`${name} shows all of its shot.`);
+    found.set(name, { name, from, cut, budget: name.startsWith("gallery/") ? "whole" : "scene" });
   }
 
   const films = new Map<string, { from: string; to: string }>();
@@ -153,6 +154,14 @@ export async function placePictures(options: PlaceOptions) {
   }
   const placed: { name: string; width: number; kilobytes: number }[] = [];
   for (const { name, from, cut, budget } of found.values()) {
+    if (budget === "whole") {
+      // A reader can take it as a wallpaper, so it keeps all of its pixels. The site makes the smaller ones from it.
+      const file = join(options.to, `${name}.avif`);
+      await mkdir(dirname(file), { recursive: true });
+      const { width, size } = await sharp(from).avif({ quality: 55, effort: 4 }).toFile(file);
+      placed.push({ name, width, kilobytes: Math.ceil(size / 1000) });
+      continue;
+    }
     const { picture, width, bytes } = await within(from, BUDGETS[budget], cut);
     const file = join(options.to, `${name}.png`);
     await mkdir(dirname(file), { recursive: true });
