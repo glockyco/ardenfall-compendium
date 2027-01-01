@@ -1,9 +1,9 @@
 import { demoPath } from "../build.ts";
-import { rulesRoute } from "../site.ts";
+import { guessName, guessPath, rulesRoute } from "../site.ts";
 import type { MenuArt, MenuEntry, MenuParts } from "../menu.ts";
 import { picture } from "../pictures.ts";
 import { achievements, listPath, shownMedals } from "./achievementlinks.server.ts";
-import { obtainable } from "./documents.server.ts";
+import { guesses, obtainable } from "./documents.server.ts";
 import { greeting, wordsPath } from "./glossary.server.ts";
 import { kindOf, kindsWith, listUrl } from "./kinds.ts";
 import { lorePath, questions } from "./lore.server.ts";
@@ -41,6 +41,10 @@ function wordsArt({ scene, figure }: NonNullable<typeof greeting>): MenuArt {
   return { ...(scene && { scene }), ...(figure && { cutout: figure, sun: "person", isStanding: true }) }; // prettier-ignore
 }
 
+/** The game that asks where a picture was taken. Without pictures for it there is none. */
+export const guessEntry = (): MenuEntry | null =>
+  guesses.length > 0 ? { name: guessName, href: guessPath, art: painted("guesses") } : null;
+
 /** The pages of the menu in their order, each with what stands for it. */
 export function menuParts(): MenuParts {
   const kinds = kindsWith(obtainable.items.map(({ type }) => type));
@@ -51,6 +55,7 @@ export function menuParts(): MenuParts {
     { name: "Factions", href: "/factions", art: painted("factions", undefined, true) },
     ...(questions.size > 0 ? [{ name: "Lore", href: lorePath, art: painted("lore") }] : []),
     ...(greeting ? [{ name: "Language", href: wordsPath, art: wordsArt(greeting) }] : []),
+    ...[guessEntry()].filter((entry) => entry !== null),
   ];
   const character: MenuEntry[] = [
     {

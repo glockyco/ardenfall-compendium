@@ -13,6 +13,7 @@ import {
   creation,
   creatures,
   factions,
+  guesses,
   items,
   people,
   placeDocuments,
@@ -64,6 +65,7 @@ import {
   described,
   early,
   fullWords,
+  guessing,
   handWords,
   itemWords,
   lists,
@@ -412,7 +414,11 @@ export function searchIndex(): SearchIndex {
   const lost = lostOf();
   const own = isDemo
     ? [early]
-    : [described, ...(lost.isMostly || lost.atRisk > 0 ? [losable] : [])];
+    : [
+        ...(guesses.length > 0 ? [guessing] : []),
+        described,
+        ...(lost.isMostly || lost.atRisk > 0 ? [losable] : []),
+      ];
   for (const { name, href, kind, words: told } of [...lists, ...own])
     if ((isServed || href !== travelList) && (achievements.length > 0 || href !== listPath) && (words.length > 0 || href !== wordsPath)) entries.push([href, name, at(kinds, kind), -1, "", href === listPath ? secrets : href === enchantmentsPath ? each : [], told]); // prettier-ignore
   // A list of the same name stands before the rule.

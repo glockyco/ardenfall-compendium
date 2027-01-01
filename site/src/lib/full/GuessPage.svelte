@@ -2,6 +2,7 @@
   import { onMount, tick } from "svelte";
   import Head from "#lib/components/Head.svelte";
   import { titled } from "#lib/build.ts";
+  import { guessName as NAME, guessPath } from "#lib/site.ts";
   import { between, drawRound, FULL, metres, pointsAt, ROUND, sharedRound } from "#lib/guess.ts";
   import type { Point } from "#lib/map/camera.ts";
   import Cards from "./Cards.svelte";
@@ -20,7 +21,6 @@
   import Title from "./Title.svelte";
 
   const { data }: { data: GuessPageData } = $props();
-  const NAME = "Where is this?";
   const [SEEN, BEST] = ["where-seen", "where-best"];
 
   interface Try {
@@ -175,7 +175,11 @@
   const closest = $derived(tries.toSorted((a, b) => b.points - a.points)[0]);
 </script>
 
-<Head title={titled(NAME)} description="Guess where five pictures of Ardenfall were taken." />
+<Head
+  title={titled(NAME)}
+  description="Guess where five pictures of Ardenfall were taken."
+  path={guessPath}
+/>
 
 {#snippet count()}Picture {tries.length + (stage === "ask" ? 1 : 0)} of {round.length}{/snippet}
 {#snippet choice()}
@@ -200,7 +204,9 @@
     <div class="grid">
       <div class="shot">
         <Scene picture={now.picture} isBeside alt={isTold ? now.name : "The place to find"}>
-          <div bind:this={head}><Title name={isTold ? now.name : NAME} kind={count} /></div>
+          <div bind:this={head}>
+            <Title name={isTold ? now.name : "Where is this?"} kind={count} />
+          </div>
         </Scene>
       </div>
       <div class="told" class:scale={stage === "ask"}>

@@ -21,6 +21,9 @@
       "light": 1.25
     }
   },
+  "guesses": {
+    "scene": { "from": "guesses/s1x/scene", "part": [0, 0.08, 1, 0.72] }
+  },
   "character": {
     "scene": { "from": "people/sazziad-guard/scene", "part": [0.15, 0.25, 0.46, 0.5] }
   },
