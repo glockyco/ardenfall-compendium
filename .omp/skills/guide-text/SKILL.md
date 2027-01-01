@@ -71,6 +71,8 @@ Each file in `lore` asks one question that several people or books of the game a
 
 Merchants, people and things come once a player has done something in a quest. Pages say what has happened in the world, such as "once you have repaired the Beacon", because nobody remembers the names in the journal. `moments/list.md` has these words. A point's bold text is what a player says, in a form that fits behind "once", and each `<!-- moment: ... -->` is a clause of the journal for which it stands. The pages add the name of the quest. The publication stops for a clause without words and for one that no page needs anymore. Name no ending and nobody whom the quest hides.
 
+People also answer by what a player has done in a quest. The game keeps that under a name such as `FreedGoose`, and `<!-- deed: FreedGoose in the quest "Lost Goose" -->` gives it the words of a point, in a form that fits behind "if" too. These answers wait below "During and after quests", so the words may name what an ending brings. Two names that a reader can't tell apart get one point with both, as in `LitBefore or LitAfter`. Follow the name to the step that sets it before you word it. The publication stops for a deed without words as well.
+
 ## Write about an achievement
 
 The texts about achievements lie in the folder `achievements` of the guides, in the same form and with the same sources. Without that folder the site has no page about them.

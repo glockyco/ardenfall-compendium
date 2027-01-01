@@ -5,8 +5,36 @@
  */
 export class Wording {
   readonly #asked = new Map<string, boolean>();
+  readonly #deeds = new Set<string>();
 
-  constructor(private readonly said: ReadonlyMap<string, string>) {}
+  constructor(
+    private readonly said: ReadonlyMap<string, string>,
+    /** The same for what a quest remembers, such as `FreedGoose in the quest "Lost Goose"`. */
+    private readonly done: ReadonlyMap<string, string> = new Map(),
+  ) {}
+
+  /**
+   * What a player has done, by what a quest remembers of it. Two of them that differ only for the game, such as
+   * `LitBefore or LitAfter`, can have words together. One without words keeps the name that the game gives it, and
+   * `problems` tells.
+   */
+  deeds(quest: string, deeds: readonly string[], last: "and" | "or"): string[] {
+    const clauseOf = (deed: string) => `${deed} in the quest "${quest}"`;
+    const lists = [...this.done.keys()]
+      .flatMap((clause) =>
+        clause.endsWith(clauseOf("")) ? [clause.slice(0, -clauseOf("").length).split(" or ")] : [],
+      ) // prettier-ignore
+      .filter((all) => last === "or" && all.length > 1)
+      // A shorter list can be a part of a longer one.
+      .toSorted((a, b) => b.length - a.length);
+    const rest = new Set(deeds);
+    const together = lists.filter((all) => all.every((one) => rest.has(one)) && all.every((one) => rest.delete(one))); // prettier-ignore
+    return [...new Set([...together.map((all) => all.join(" or ")), ...rest])].map((deed) => {
+      const clause = clauseOf(deed);
+      this.#deeds.add(clause);
+      return this.done.get(clause) ?? deed;
+    });
+  }
 
   /** The words for a clause of one quest or several. A list that says nothing about it leaves it as it is. */
   of(clause: string, quests: readonly string[], namesTask: boolean): string {
@@ -22,12 +50,14 @@ export class Wording {
 
   /** What the list has to say after an update of the game. Nothing without a list. */
   problems(): string[] {
-    if (this.said.size === 0) return [];
+    if (this.said.size + this.done.size === 0) return [];
     const untold = [...this.#asked].filter(([clause, isTask]) => isTask && !this.said.has(clause));
     const old = [...this.said.keys()].filter((clause) => !this.#asked.has(clause));
     return [
       ...untold.map(([clause]) => `moments: nothing says how a player calls "moment: ${clause}"`),
       ...old.map((clause) => `moments: no page needs "moment: ${clause}" anymore`),
+      ...[...this.#deeds].filter((clause) => !this.done.has(clause)).map((clause) => `moments: nothing says how a player calls "deed: ${clause}"`), // prettier-ignore
+      ...[...this.done.keys()].filter((clause) => !this.#deeds.has(clause)).map((clause) => `moments: no page needs "deed: ${clause}" anymore`), // prettier-ignore
     ];
   }
 }

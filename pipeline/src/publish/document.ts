@@ -878,7 +878,8 @@ export interface TalkLater {
   readonly answers: readonly {
     /** The question that gets another answer. Null for a greeting. */
     readonly ask: string | null;
-    readonly when: string | null;
+    /** Such as `If you have freed the goose`. */
+    readonly when: string;
     readonly beats: readonly Beat[];
   }[];
 }

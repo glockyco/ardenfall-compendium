@@ -76,7 +76,6 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
 - [ ] Name the best first spells on the page of the spells.
 - [ ] Say what the people of Bisawa really do through the day, such as "Kneels in front of his house" instead of "Works".
 - [ ] Decide what the site should say about the 213 things in the world that a player can use and that no page mentions. Begin with the 26 that open a text. First let the pipeline write `things.json` for the full game too, so that the build stops at a new thing that nobody has decided about.
-- [ ] Say on the pages of Chief Renhai, Zoa and others which deed in a quest leads to which answer, and that Tama starts "Where the Wind Blows".
 
 ## 7. Improve the weakest pages
 
