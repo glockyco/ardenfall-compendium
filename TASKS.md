@@ -20,6 +20,7 @@ When the studio publishes its next large update, section 7 comes first.
 The plan is in `spikes/session/plays-plan.md`. All 25 walkthroughs have been played in 0.8.3.22, and nearly every session found mistakes.
 
 - [ ] Play the single replies and ways of the walkthroughs that nobody has tried yet.
+- [ ] Find a way to get the achievement "Rule Breaker" that a player can repeat. Swimming from Bisawa to the docks of Akaga works in about 70 seconds and costs some health at a whirlpool, but we found no place to climb out of the water there. The achievement itself comes as soon as you are in Akaga while the Giant Creature still blocks the pass. Our page only says what to do and not how.
 - [ ] Check the other walkthroughs for directions and things in buildings before playing them, because most mistakes were of that kind.
 - [ ] Answer the 22 open questions about the rules (`spikes/audit/ea-1229/RulesOpen.md`), and check the slam of a greataxe and the reach of a dagger.
 - [ ] Go to the things that no path leads to, and look for the Rusty Key and the Pearl Lichen (`spikes/audit/ea-1230/PlaysToMake.md`).
