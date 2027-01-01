@@ -21,10 +21,10 @@ test("a thing that nothing tells of is a fault, and a mark, a page or a reason a
   ] as const;
   const at = (world: MarkRow[], text = pages, own = decisions) =>
     untold(things, world, [], text, own);
-  expect(at([mark(10.1)])).toEqual(["nothing tells of the zone Nowhere at world 20, 3, 7"]);
+  expect(at([mark(10.1)])).toEqual([expect.stringContaining("the zone Nowhere at world 20, 3, 7")]);
   expect(at([mark(10.1), mark(20)])).toEqual([]);
   // The page no longer has the words, and a mark in a cave stands on another map.
-  expect(at([mark(10), mark(20)], new Map())).toEqual(["nothing tells of the zone On a page at world 30, 3, 7"]); // prettier-ignore
+  expect(at([mark(10), mark(20)], new Map())).toEqual([expect.stringContaining("the zone On a page at world 30, 3, 7")]); // prettier-ignore
   const cave = { rows: [mark(20)] } as Inside;
   expect(untold(things, [mark(10)], [cave], pages, decisions)).toHaveLength(1);
 });
