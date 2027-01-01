@@ -155,6 +155,7 @@ export class ChangeReader {
         case "prices":
         case "death":
         case "first":
+        case "kept":
           return [];
       }
     });
@@ -164,6 +165,7 @@ export class ChangeReader {
           note(
             `Unlike during the quest, ${listed(kept, "and")}.`,
             notes.flatMap(({ pages }) => pages),
+            { kind: "kept", services: notes.flatMap(({ about }) => (about?.kind === "service" && about.isLost ? [about] : [])) }, // prettier-ignore
           ),
         ];
   }

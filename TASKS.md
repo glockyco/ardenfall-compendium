@@ -28,7 +28,6 @@ At the moment, `main` can publish the preview but not the real site.
 
 ## 4. Correct what is wrong
 
-- [ ] Say on the pages of Zoa and Chasa that they still help you if you break the beam before you ask Iago.
 - [ ] Tell nobody to open a lock for a quest when the quest can't notice it. The cage in "An Unlikely Unlocking" stays without effect, because the quest's link to its door is deleted in the game. The export has such links without an object and a position.
 - [x] Name the game's version on every page.
 
