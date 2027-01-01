@@ -9,6 +9,7 @@ import type {
   Quest,
   QuestObjective,
   QuestPhase,
+  QuestPlace,
   RewardSet,
   Snapshot,
 } from "../../../contract/generated/snapshot.ts";
@@ -840,6 +841,36 @@ describe("a choice", () => {
         { label: "Trust me a lot.", conditions: [{ ask: { words: "Speech 60" } }] },
       ],
     ]);
+  });
+
+  test("a rule that waits for the lock of a deleted thing is no choice", () => {
+    const graph = rulesWith(
+      [
+        {
+          gameClass: "OnUnlockNode",
+          role: "trigger",
+          entry: true,
+          trigger: check({
+            kind: "lock",
+            value: "Unlocked",
+            questPart: { ...part(LOST), questObject: 2 },
+          }),
+        },
+        { entry: false, actions: [setState("failed")] },
+      ],
+      [edge(7, 8)],
+    );
+    const optionsWith = (place: Pick<QuestPlace, "objectId" | "position">) => {
+      const [own] = goose().quests?.[0]?.objects ?? [];
+      const cage = questObject({
+        number: 2,
+        places: [{ objectName: "Cage", who: null, ...place }],
+      });
+      const { steps } = page(goose({ graph, objects: [own!, cage] }));
+      return steps.flatMap(({ choice }) => choice?.options ?? []).filter(({ fails }) => fails);
+    };
+    expect(optionsWith({ objectId: "cage", position: at(20, 5) })).toHaveLength(1);
+    expect(optionsWith({ objectId: null, position: null })).toEqual([]);
   });
 
   test("an attack counts as one choice, also when the rules wait for several hits", () => {

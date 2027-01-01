@@ -59,6 +59,19 @@ function waitingOf(trigger: Check): Waiting {
   return TRIGGERS[trigger.kind] ?? "left";
 }
 
+/**
+ * Whether a rule waits for a thing that somebody deleted from the world. The quest still has its name, but the export
+ * finds neither the thing nor a position. The game never tells such a rule of anything, so a player who opens the lock
+ * of what stands there now gets nowhere.
+ */
+function isBlind(trigger: Check, rules: QuestRules): boolean {
+  const parts = [trigger, ...trigger.checks].flatMap(({ questPart }) => questPart ?? []);
+  return parts.some((part) => {
+    const places = rules.object(part)?.places ?? [];
+    return places.length > 0 && places.every(({ objectId, position }) => objectId === null && position === null); // prettier-ignore
+  });
+}
+
 const actionsOf = ({ nodes }: Graph): Action[] =>
   nodes.flatMap(({ actions, replies }) => [
     ...actions,
@@ -159,7 +172,8 @@ export function sceneOf(
           continue;
         deaths.add(key);
         happenings.push({ kind: "death", people });
-      } else if (waitingOf(trigger) === "aside") asides.push({ scope, node });
+      } else if (isBlind(trigger, rules)) continue;
+      else if (waitingOf(trigger) === "aside") asides.push({ scope, node });
       else if (waitingOf(trigger) === "deed" && !leaves(own.graph, node.id))
         happenings.push({ kind: "trigger", scope, node });
     }
