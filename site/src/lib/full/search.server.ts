@@ -37,6 +37,7 @@ import { islandId, islandsPath } from "./placelinks.ts";
 import { contentOf } from "./places.server.ts";
 import { regionOf } from "./regions.server.ts";
 import { atPlace, capitalized, lower, NO_WAY } from "./words.ts";
+import { listingOf } from "./lists.server.ts";
 import { lorePath, loreUrl, pictureFor, questions } from "./lore.server.ts";
 import { photosOf } from "./photos.server.ts";
 import { piecesOf } from "./guidetext.server.ts";
@@ -339,7 +340,8 @@ export function searchIndex(): SearchIndex {
     ]);
   for (const kind of kindsWith(kinds)) {
     const words = itemWords[kind.id] ?? "";
-    entries.push([listUrl(kind), kind.title, at(kinds, "List of items"), -1, "", [], words]);
+    const near: Other[] = listingOf(kind).first.length > 0 ? [[`${kind.title} near the start`, "first", kind.title, "best starting beginner early"]] : []; // prettier-ignore
+    entries.push([listUrl(kind), kind.title, at(kinds, "List of items"), -1, "", near, words]);
     // The list can show one of these alone, such as heavy armor.
     if (!/^(?:weapons|armor|jewelry)$/.test(kind.id)) continue;
     for (const type of kind.types.filter((one) => [...items.values()].some((item) => item.type === one))) // prettier-ignore

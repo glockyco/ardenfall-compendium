@@ -6,8 +6,7 @@ import type { Piece } from "./links.ts";
 import { rowUrl } from "./itemlinks.server.ts";
 import { wayBy } from "./named.server.ts";
 import { leftOut, rankOf } from "./sources.ts";
-import { damageOf, type Strength, strengthsOf } from "./shots.ts";
-import { SPEED } from "./facts.ts";
+import { damageOf, perSecondOf, type Strength, strengthsOf } from "./shots.ts";
 
 /** Something that a player could wear or wield instead. */
 export interface Rival {
@@ -27,8 +26,8 @@ interface RivalVersion {
   way: readonly Piece[];
   /** The other versions and the other ways to this one. */
   more: string | null;
-  /** In percent of the game's own measure. */
-  speed: string | null;
+  /** The damage in a second, which follows the same rule as the first number. Null for what nobody swings or shoots. */
+  perSecond: number | null;
   /** Such as `Both hands`, for a weapon. */
   slot: string | null;
 }
@@ -48,7 +47,7 @@ const versionOf = (item: ItemDocument, version: Version): RivalVersion => {
     minimum: facts.skill?.minimum ?? 0,
     way: wayBy(version.sources),
     more: leftOut(version, item.versions.filter((each) => each !== version)), // prettier-ignore
-    speed: facts.details.find(({ label }) => label === SPEED)?.value ?? null,
+    perSecond: perSecondOf(facts),
     slot: damageOf(facts) === null ? null : facts.slot,
   };
 };

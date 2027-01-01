@@ -199,7 +199,7 @@ export const typeWords: Readonly<Record<string, string>> = {
 
 /** By the id of the list in `kinds.ts`. */
 export const itemWords: Readonly<Record<string, string>> = {
-  weapons: "weapon blade gear critical crit strongest best",
+  weapons: "weapon blade gear critical crit strongest best dps",
   armor: "armour defense defence shield gear strongest best",
   clothes: "clothes cloth clothing outfit",
   jewelry: "jewel jewels jewellery",

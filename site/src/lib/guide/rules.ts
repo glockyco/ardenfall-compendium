@@ -1,7 +1,7 @@
 // The page "Game Mechanics". rules-sources.md beside this file names the evidence. Every number and
 // every name of a person or an item comes in through `RuleFacts`, so new documents change the page without a change here.
 import type { RulesDocument } from "../../../../pipeline/src/publish/document.ts";
-import { WHIRLPOOLS } from "../../../../pipeline/src/rules/unexported.ts";
+import { REACHLESS, WHIRLPOOLS } from "../../../../pipeline/src/rules/unexported.ts";
 import { and, atPlace } from "../full/words.ts";
 import type { TopicText } from "./topics.ts";
 
@@ -305,12 +305,22 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
       title: "Weapon kinds",
       short: "Weapons",
       advice: "While you hold the button for a heavy attack, most weapons slow you down.",
-      lead: `Daggers and katanas follow ${agility}, greatswords and greataxes follow ${strength}, and everything that you shoot or throw follows ${perception}. Melee weapons only cause bleeding or a stun with a heavy attack.`,
+      lead: `Daggers and katanas follow ${agility}, greatswords, greataxes and clubs follow ${strength}, and everything that you shoot or throw follows ${perception}. Melee weapons only cause bleeding or a stun with a heavy attack.`,
       notes: [
         {
           id: "heavy-attacks",
           title: "Heavy attacks",
           text: `You dash about ${heavyAttacks.dash.dagger} m forward when you make a heavy attack with a dagger, and about ${heavyAttacks.dash.katana} m with a katana. The dash ends in front of the first person or creature in your way. A heavy attack with a greataxe also hits everyone within ${heavyAttacks.slam.metres} m of where the axe comes down. If the blade itself misses them, they take ${heavyAttacks.slam.share === 50 ? "half" : `${heavyAttacks.slam.share}% of`} the damage.`,
+        },
+        {
+          id: "attack-speed",
+          title: "Attack speed",
+          text: "Compare attack speed only between weapons of the same kind. At the same attack speed, an attack still takes longer with some kinds than with others. To compare weapons of different kinds, use the damage per second in the list of weapons. The times of the attacks are for a game that runs at 60 frames per second, and they differ a little at other frame rates.",
+        },
+        {
+          id: "clubs-miss",
+          title: "Clubs",
+          text: `In version ${REACHLESS.version}, quick attacks with a club almost never hit, not even from right in front of an enemy. The game only checks for a hit around your hand, and not along the club. From up close, heavy attacks hit anyway.`,
         },
         {
           id: "daggers-stun",
@@ -320,7 +330,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "bows",
           title: "Bows",
-          text: `You need arrows, and their damage is added to that of the bow. Shortbows are faster to aim, and longbows deal more damage. An arrow in the head deals ${n.headshot} times the damage. Most bows do nothing beyond their range, which their pages show. A shot costs ${shot}.`,
+          text: `You need arrows, and their damage is added to that of the bow. Shooting an arrow takes as long with a shortbow as with a longbow. An arrow in the head deals ${n.headshot} times the damage. Most bows do nothing beyond their range, which their pages show. A shot costs ${shot}.`,
         },
         {
           id: "throwing",

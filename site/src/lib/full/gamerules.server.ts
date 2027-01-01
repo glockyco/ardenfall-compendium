@@ -207,26 +207,30 @@ function movingTables() {
 const weaponTable = () => ({
   title: "Weapon",
   columns: [
+    { label: "Quick attack" },
     { label: "Heavy attack" },
     { label: "Critical hits" },
     { label: "Bleeding" },
     { label: "Stun" },
-    { label: "Stamina" },
+    { label: "Stamina for each attack" },
   ],
   groups: [
     {
       id: "weapon-kinds",
-      rows: n.weapons.map(({ name, heavy, critical, bleeds, stuns, stamina, chargeSpeed }) => ({
-        id: slug(`${name}s`),
-        name,
-        cells: [
-          { text: `${heavy}x`, note: `${chargeSpeed}% speed` },
-          { text: `${critical.chance}%`, note: `${critical.times}x damage` },
-          bleeds > 0 ? `${bleeds}%` : "Never",
-          stuns > 0 ? `${stuns}%` : "Never",
-          { text: `${stamina.attack}`, note: `heavy ${stamina.heavy}` },
-        ],
-      })),
+      rows: n.weapons.map(
+        ({ name, speed, seconds, heavy, critical, bleeds, stuns, stamina, chargeSpeed }) => ({
+          id: slug(`${name}s`),
+          name,
+          cells: [
+            { text: `${seconds} s`, note: `at ${speed}% attack speed` },
+            { text: `${heavy}x`, note: `${chargeSpeed}% walking speed` },
+            critical.chance > 0 ? { text: `${critical.chance}%`, note: `${critical.times}x damage` } : "Never", // prettier-ignore
+            bleeds > 0 ? `${bleeds}%` : "Never",
+            stuns > 0 ? `${stuns}%` : "Never",
+            { text: `${stamina.attack}`, note: `heavy ${stamina.heavy}` },
+          ],
+        }),
+      ),
     },
   ],
 });

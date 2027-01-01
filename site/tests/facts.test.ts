@@ -111,6 +111,23 @@ test("a weapon and a piece of armor have the number of a character without the s
   }
 });
 
+test("the list of weapons goes by the damage in the same time, so a quick weapon can beat a strong one", () => {
+  const list = built.get("/items/kinds/weapons")!;
+  const equal = items
+    .filter(({ obtainable, versions }) => obtainable && versions.length === 1)
+    .flatMap(({ address, versions: [version] }) => {
+      const { damage, attackSeconds, scale } = version!.facts;
+      return damage && attackSeconds && scale?.skill === "light_weapon" && scale.minimum === 0
+        ? [{ address, damage, rate: damage / attackSeconds }]
+        : [];
+    });
+  const names = (by: "damage" | "rate") =>
+    equal.toSorted((a, b) => b[by] - a[by]).map(({ address }) => address);
+  expect(names("rate")).not.toEqual(names("damage"));
+  const at = (address: string) => list.lastIndexOf(`href="/items/${address}"`);
+  expect(names("rate").toSorted((a, b) => at(a) - at(b))).toEqual(names("rate"));
+});
+
 test("a recipe says how many of each ingredient it takes", () => {
   const recipes = items.flatMap(
     ({ address, versions }) =>

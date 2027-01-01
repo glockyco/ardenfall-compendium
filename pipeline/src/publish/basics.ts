@@ -9,7 +9,7 @@ import { balanceNumber } from "../rules/checks.ts";
 import { newCharacter } from "../rules/prices.ts";
 import { FULL, type Learned, shareOf as shareAt, skillForFull } from "../rules/scaling.ts";
 import { FAILED_CHECK } from "../rules/standings.ts";
-import { DARK, DASHES, NIGHT_EYE, ON_STUNNED, SEEN, SHOTS, SLAM, TORCH } from "../rules/unexported.ts"; // prettier-ignore
+import { DARK, DASHES, NIGHT_EYE, ON_STUNNED, SEEN, secondsFor, SHOTS, SLAM, TORCH } from "../rules/unexported.ts"; // prettier-ignore
 import type { Link, RulesDocument } from "./document.ts";
 import type { Published } from "./site.ts";
 import { shownText, unique } from "./text.ts";
@@ -20,15 +20,16 @@ const HITS = [10, 20, 40, 80];
 /** How much of a stealthy walk the page compares. */
 const STEALTH = [3, 10, 25];
 
+/** The item from which the clubs derive. */
+const CLUB = "1ff928684cab44544b7c51a1d7076fc3.11400000";
 /** The items from which every weapon of a kind derives. The game has no name for a kind that a player reads. */
 const KINDS = [
   ["Dagger", "dagger", "881c2d82a6a69c94cbfdfd9511a1c649.11400000"],
   ["Katana", "katana", "aa6d0f3ffd50ae2439bbf38619d3b548.11400000"],
   ["Greatsword", "greatsword", "0921d365b43aac34cb396121ae56c7a7.11400000"],
   ["Greataxe", "greataxe", "c1ce3ed3f09f1b543aef923d28e8cb21.11400000"],
+  ["Club", "club", CLUB],
 ] as const;
-/** The item from which the clubs derive. */
-const CLUB = "1ff928684cab44544b7c51a1d7076fc3.11400000";
 /** What the code of the game names itself: `ClockUI.campingSuppliesItem`, and the effects that it puts on a player. */
 const SUPPLIES = "b65a6fa6f53a1474e83f202c0a8cd6dd.11400000";
 const WELL_RESTED = "785d912034ad5a7418f958d6b2d559b8.11400000";
@@ -36,6 +37,7 @@ const OVERBURDENED = "df51e587cf5149a47b8a6f93314a8c3c.11400000";
 
 const whole = (share: number) => Math.round(share * 100);
 const tenths = (value: number) => Math.round(value * 10) / 10;
+const hundredths = (value: number) => Math.round(value * 100) / 100;
 const DAY = 24 * 60 * 60;
 
 function given<T>(value: T | null | undefined, what: string): T {
@@ -315,6 +317,8 @@ export function publishRules({ items }: Published): RulesDocument {
       const of = (value: number | null) => given(value, `every number of a ${kind}`);
       return {
         name,
+        speed: whole(of(weapon.speedMultiplier)),
+        seconds: hundredths(given(secondsFor(id, weapon.speedMultiplier), `how long an attack with a ${kind} takes`)), // prettier-ignore
         heavy: tenths(of(weapon.heavyAttackMultiplier)),
         critical: {
           chance: whole(of(weapon.criticalChance)),

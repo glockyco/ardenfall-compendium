@@ -4,12 +4,13 @@
   import { lackOf, ownSkill, shareFor, statsOf } from "./character/learned.svelte.ts";
   import { askedFor, paidFor, tradeStats } from "./character/selling.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
-  import { type Counted, countedFor, filtered, type Listing, queryOf, scalesIn, sorted } from "./listing.ts"; // prettier-ignore
+  import { type Counted, countedFor, filtered, type Listing, queryOf, type Row, scalesIn, sorted } from "./listing.ts"; // prettier-ignore
   import { linked, type Named } from "./links.ts";
   import ListCount from "./ListCount.svelte";
   import Table from "./Table.svelte";
   import type { Sorting, TableRow } from "./table.ts";
   import { NO_WAY } from "./words.ts";
+  import Part from "./Part.svelte";
 
   interface Props {
     listing: Listing;
@@ -18,7 +19,10 @@
     more?: Named | undefined;
   }
   const { listing, label, more }: Props = $props();
-  const { columns, filters, rows } = $derived(listing);
+  const { columns, filters, rows, first } = $derived(listing);
+  const NEAR = $derived(`${label} near the start`);
+  /** What a new character compares. */
+  const few = $derived(columns.flatMap(({ id }, at) => (/^(?:per-second|damage|skill)$/.test(id) ? [at] : []))); // prettier-ignore
 
   let typed = $state("");
   let picked = $state<Record<string, string>>({});
@@ -34,11 +38,9 @@
   let ready = $state(false);
 
   /** With the numbers of the reader's character, by which the list also sorts. */
-  const counted = $derived(
-    rows.map((row) =>
-      countedFor(row, shareFor, (scale) => lackOf(scale) !== null, paidFor, askedFor),
-    ),
-  );
+  const count = (row: Row) => countedFor(row, shareFor, (scale) => lackOf(scale) !== null, paidFor, askedFor); // prettier-ignore
+  const counted = $derived(rows.map(count));
+  const near = $derived(sorted(first.map(count), columns, listing.sort));
   const found = $derived(sorted(filtered(counted, picked, typed), columns, sort));
   const obtainable = $derived(found.filter(({ source }) => source));
   const shown = $derived(isAll ? found : obtainable);
@@ -110,7 +112,8 @@
   /** The word for the number of the column, such as "armor" for the physical one, because a list can show another number. */
   function laterOf(cells: Counted["cells"]): string | undefined {
     const at = cells.findIndex(({ asks, note }) => !asks && note);
-    const word = listing.columns[at]?.label.split(" ").at(-1)!.toLowerCase();
+    const name = listing.columns[at]?.label.toLowerCase();
+    const word = name?.includes(" per ") ? name : name?.split(" ").at(-1);
     return word && cells[at]!.note!.replace(" with ", ` ${word} with `);
   }
   const rowOf = ({
@@ -152,6 +155,30 @@
   }
 </script>
 
+{#if near.length > 0}
+  <Part id="first" title={NEAR}>
+    <Table
+      title="Name"
+      label={NEAR}
+      lead={columns[few[0]!]?.label ?? null}
+      columns={[
+        ...few.map((at) => ({ label: columns[at]!.label })),
+        { label: "Where to get it", isText: true },
+      ]}
+      groups={[
+        {
+          id: "first-list",
+          rows: near.map(rowOf).map((row) => ({
+            ...row,
+            id: `first-${row.id}`,
+            cells: [...few.map((at) => row.cells[at]!), row.cells.at(-1)!],
+          })),
+        },
+      ]}
+    />
+  </Part>
+  <h2 class="all">All {label.toLowerCase()}</h2>
+{/if}
 {#if rows.length > 12}
   <Filters label="Filter {label}" bind:unfolded isReady={ready}>
     <label class="typed">
@@ -217,6 +244,9 @@
 {/if}
 
 <style>
+  .all {
+    margin-top: var(--space-part);
+  }
   .unfold {
     display: none;
   }
