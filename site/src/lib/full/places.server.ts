@@ -591,6 +591,7 @@ function partsOf(place: PlaceDocument): Part[] {
   const creatures = part("creatures", "Creatures", "creatures", someone("creatures", animals, levels)); // prettier-ignore
   const plants = part("plants", "Plants", "plants", plantRows(place));
   const containers = part("containers", "Containers", "containers", objects("containers", boxes)); // prettier-ignore
+  const vines = part("vines", "Vines", "vines", place.vines.map(({ name, text, spots }) => row("vines", name, [{ where: null, spots, conditions: [] }], { lines: [textOf(text)] }))); // prettier-ignore
   const doors = part("doors", "Locked doors", "doors", doorRows(place));
   // In a region a player looks for its places, and in a cave for what is there to take and to fight.
   const order =
@@ -606,10 +607,11 @@ function partsOf(place: PlaceDocument): Part[] {
           creatures,
           plants,
           containers,
+          vines,
           doors,
         ]
       : isInside
-        ? [quests, shops, ...finds, creatures, people, plants, containers, doors, ways]
+        ? [quests, shops, ...finds, creatures, people, plants, containers, vines, doors, ways]
         : [
             quests,
             shops,
@@ -620,6 +622,7 @@ function partsOf(place: PlaceDocument): Part[] {
             creatures,
             plants,
             containers,
+            vines,
             doors,
             within,
           ];
@@ -720,6 +723,7 @@ export function contentOf(place: PlaceDocument): {
     ...(place.type === "Interior"
       ? list("entrances", "Entrances", isOnlyWay ? [] : entrances)
       : list("ways", "Caves and dungeons", rowsOf("ways"))),
+    ...list("vines", "Vines", rowsOf("vines")),
     // Whoever has a page stands among the people.
     ...list(
       "travel",

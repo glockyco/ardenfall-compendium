@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
   import { character } from "#lib/build.ts";
   import { ruleUrl } from "./statlinks.ts";
+  import { derivedAt } from "../../../../pipeline/src/rules/scaling.ts";
   import { shareFor, statsOf, valueOf } from "./character/learned.svelte.ts";
   import YourCharacter from "./character/YourCharacter.svelte";
   import Jumps from "./Jumps.svelte";
@@ -11,14 +12,28 @@
   import More from "./More.svelte";
   import Page from "./Page.svelte";
   import Part from "./Part.svelte";
-  import type { School, SpellRow } from "./spells.server.ts";
+  import type { FirstSpell, School, SpellRow } from "./spells.server.ts";
   import Table from "./Table.svelte";
   import type { TableRow } from "./table.ts";
   import Title from "./Title.svelte";
   import { effectOf, scaleOf, summonedBy } from "./versions.ts";
+  import { money } from "./sources.ts";
   import { NO_WAY } from "./words.ts";
 
-  const { schools }: { schools: readonly School[] } = $props();
+  const { schools, first }: { schools: readonly School[]; first: readonly FirstSpell[] } = $props();
+  /** What a new character has, for the spells near the start. */
+  const mana = character.derived.find(({ name }) => name === "Mana")!;
+  const startOf = (id: string) => character.stats.find((stat) => stat.id === id)!.start;
+  const [intellect] = mana.attributes.map((id) => character.stats.find((stat) => stat.id === id)!);
+  const asked = $derived(Math.max(0, ...first.flatMap(({ needs }) => needs?.points ?? [])));
+  /** A major skill starts high enough for all of them. */
+  const isEnough = $derived(
+    asked > 0 &&
+      first.every(({ needs }) => {
+        const own = character.stats.find(({ name }) => name === needs?.skill);
+        return needs === null || (needs.points === asked && (own?.startAsMajor ?? 0) >= asked);
+      }),
+  );
   /** Whether the list shows what nobody can get, too. */
   let isAll = $state(false);
   let isReady = $state(false);
@@ -35,6 +50,7 @@
   );
   const stats = $derived(statsOf(shown.flatMap(({ spells }) => spells.flatMap(({ casts }) => scaleOf(casts) ?? [])))); // prettier-ignore
 
+  const [FIRST, NEAR] = ["first", "Spells near the start"];
   const columns = [
     { label: "Effect", isText: true },
     { label: "Mana" },
@@ -90,9 +106,13 @@
   />
 {/snippet}
 
-<Page parts={shown} isHeld hasJumps={false}>
+<Page
+  parts={[...(first.length > 0 ? [{ id: FIRST, title: NEAR }] : []), ...shown]}
+  isHeld
+  hasJumps={false}
+>
   <Title name="Spells" />
-  <Jumps parts={shown} />
+  <Jumps parts={[...(first.length > 0 ? [{ id: FIRST, title: NEAR }] : []), ...shown]} />
   <More title="How to cast a spell">
     <ul>
       <li>
@@ -120,6 +140,42 @@
   >
     <a href={listUrl(kindOf("Slate"))}>All slates, scrolls and staves</a>
   </ListCount>
+  {#if first.length > 0}
+    <Part id={FIRST} title={NEAR}>
+      <p>
+        You don't have to pay {money} for any of these. A new character with {intellect!.name}
+        {intellect!.start} has {derivedAt(mana, 1, startOf)} Mana.
+        {#if isEnough}Each slate needs {asked} in its skill. You start with that if you choose the skill
+          as a major skill.{/if}
+      </p>
+      <Table
+        title="Spell"
+        lead="Mana"
+        label={NEAR}
+        columns={[
+          { label: "Mana" },
+          { label: "Needs", isText: true },
+          { label: "Where", isText: true },
+        ]}
+        groups={[
+          {
+            id: "first-list",
+            rows: first.map(({ id, name, href, look, count, mana: cost, needs, way }) => ({
+              id,
+              name: count > 1 ? `${name} (${count})` : name,
+              href,
+              look,
+              cells: [
+                `${cost}`,
+                needs === null ? "No skill" : `${needs.skill} ${needs.points}`,
+                { text: way },
+              ],
+            })),
+          },
+        ]}
+      />
+    </Part>
+  {/if}
   {#each shown as { id, title, spells } (id)}
     <Part {id} {title}>{@render table(spells, title)}</Part>
   {/each}

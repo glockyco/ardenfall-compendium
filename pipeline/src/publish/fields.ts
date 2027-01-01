@@ -389,7 +389,9 @@ export const ITEM_FIELDS: FieldsOf<ItemDocument> = {
         skill: fields({ name: term, minimum: value, isRequired: value } as const),
         details: list(fields({ label: term, value: ours, note: ours, remark: ours } as const)),
         effects: list(fields({ when: game, from: term, text: game, grows } as const)),
-        bonuses: list(fields({ stat: code, points: growth, scale, seconds: value } as const)),
+        bonuses: list(
+          fields({ stat: code, points: growth, scale, seconds: value, isInRain: value } as const),
+        ),
         applies: applied,
         enchantments: list(term),
         questItem: value,
@@ -509,6 +511,7 @@ export const PLACE_FIELDS: FieldsOf<PlaceDocument> = {
   finds: list(find),
   plants: list(find),
   containers: list(fields(placeRow)),
+  vines: list(fields({ name: ours, text: ours, spots: list(spot) } as const)),
   nothing: ours,
 };
 
@@ -1169,6 +1172,22 @@ export const CREATION_FIELDS: FieldsOf<CreationDocument> = {
     } as const),
   ),
   openings: list(fields({ stat: code, points: value, rewards } as const)),
+  lasting: list(
+    fields({
+      stat: code,
+      points: value,
+      quest: text("quest"),
+      from: ours,
+      reply: game,
+      places: list(
+        fields({
+          place: placeLink("liesIn"),
+          needs: fields({ stat: code, points: value } as const),
+        } as const),
+      ),
+      also: ours,
+    } as const),
+  ),
 };
 
 const curve: ShapeOf<Curve> = fields({
@@ -1294,6 +1313,7 @@ export const RULES_FIELDS: FieldsOf<RulesDocument> = {
     parryStuns: value,
     above: value,
     chance: value,
+    club: value,
   } as const),
   stagger: fields({ health: value, seconds: value } as const),
   armor: fields({
@@ -1315,7 +1335,31 @@ export const RULES_FIELDS: FieldsOf<RulesDocument> = {
   ),
   running: fields({ light: value, heavy: value, pause: value, emptyPause: value } as const),
   overburdened: value,
-  hearing: list(fields({ isCrouched: value, stealth: value, share: value } as const)),
+  heavyAttacks: fields({
+    dash: fields({ dagger: value, katana: value } as const),
+    slam: fields({ metres: value, share: value } as const),
+  } as const),
+  onStunned: range,
+  shots: list(fields({ name: term, stamina: value } as const)),
+  hearing: fields({
+    steps: list(fields({ stealth: value, crouched: value, usual: value, running: value } as const)),
+    silentFrom: value,
+    inside: value,
+    hidden: value,
+  } as const),
+  sight: fields({
+    day: value,
+    night: value,
+    torch: value,
+    angle: value,
+    near: fields({ angle: value, metres: value } as const),
+  } as const),
+  night: fields({
+    from: value,
+    to: value,
+    torch: fields({ item: itemLink("needs"), metres: value } as const),
+    eyes: list(itemLink("needs")),
+  } as const),
   crime: fields({
     refusal: value,
     attackAt: value,
