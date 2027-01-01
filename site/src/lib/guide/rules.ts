@@ -315,7 +315,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "attack-speed",
           title: "Attack speed",
-          text: "Only compare the attack speed of weapons of the same kind, because an attack takes longer with some kinds than with others. To compare weapons of different kinds, use the damage per second in the list of weapons.",
+          text: "Only compare the attack speed of weapons of the same kind, because an attack takes longer with some kinds than with others. To compare weapons of different kinds, use the damage per second in the list of weapons. The times here are for a game that runs at 60 frames per second.",
         },
         {
           id: "daggers-stun",
@@ -325,7 +325,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "bows",
           title: "Bows",
-          text: `You need arrows, and their damage is added to that of the bow. Shortbows are faster to aim, and longbows deal more damage. An arrow in the head deals ${n.headshot} times the damage. Most bows do nothing beyond their range, which their pages show. A shot costs ${shot}.`,
+          text: `You need arrows, and their damage is added to that of the bow. Shortbows and longbows shoot equally fast. An arrow in the head deals ${n.headshot} times the damage. Most bows do nothing beyond their range, which their pages show. A shot costs ${shot}.`,
         },
         {
           id: "throwing",

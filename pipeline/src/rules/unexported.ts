@@ -11,35 +11,53 @@ export const SHOTS: readonly {
   { name: "longbow", id: "908c43a8dc7cb8d4b85c393ec1a5f27b.11400000", times: 0.5 },
 ];
 
+/** What the events in the animations of a weapon say about its quick attacks. All times are seconds at a speed of 1. */
+interface Swing {
+  /** When each part ends and the next one can begin: the attacks of a group, or the aiming and the shot of a bow. */
+  readonly parts: readonly number[];
+  /** How many attacks these parts make. */
+  readonly attacks: number;
+  /** Whether the player has to click again after them, because only clicks within a group wait for their turn. */
+  readonly isGroup: boolean;
+  /**
+   * How much longer an attack takes that hits, whatever the speed, as measured in 0.8.3.22. `hitStopTime` is only 0.1 and
+   * 0.15, but the blade can still be in the target when the animation goes on, and then the game stops it again.
+   */
+  readonly pause: number;
+}
+const LONG = { parts: [0.873, 0.937], attacks: 2, isGroup: false } as const;
+const BOW: Swing = { parts: [0.761, 0.538], attacks: 1, isGroup: false, pause: 0 };
 /**
- * How long quick attacks take in first person for someone who attacks again at once, by the item from which a weapon
- * derives. The times are those of the events in the animations of `MeleeHandStateHandler` and `AimingHandStateHandler`:
- * `combo` ends each attack but the last one of `maxCombos`, which goes on until `attackcomplete`. `attackSpeed` of the
- * item divides them. A hit stops the animation for `hitStopTime`, whatever the speed.
+ * The quick attacks in first person by the item from which a weapon derives, from `MeleeHandStateHandler` and
+ * `AimingHandStateHandler`. `combo` ends each attack but the last one of `maxCombos`, which goes on until
+ * `attackcomplete`. The speed of a bow never counts.
  */
-export const SWINGS: Readonly<
-  Record<string, { readonly attacks: readonly number[]; readonly pause: number }>
-> = {
+export const SWINGS: Readonly<Record<string, Swing>> = {
   // Dagger
-  "881c2d82a6a69c94cbfdfd9511a1c649.11400000": { attacks: [0.45, 0.407, 0.45, 0.85], pause: 0 },
+  "881c2d82a6a69c94cbfdfd9511a1c649.11400000": { parts: [0.45, 0.407, 0.45, 0.85], attacks: 4, isGroup: true, pause: 0 }, // prettier-ignore
   // Katana
-  "aa6d0f3ffd50ae2439bbf38619d3b548.11400000": { attacks: [0.518, 0.503, 1.033], pause: 0 },
+  "aa6d0f3ffd50ae2439bbf38619d3b548.11400000": { parts: [0.518, 0.503, 1.033], attacks: 3, isGroup: true, pause: 0 }, // prettier-ignore
   // Greatsword
-  "0921d365b43aac34cb396121ae56c7a7.11400000": { attacks: [0.873, 0.937], pause: 0.1 },
+  "0921d365b43aac34cb396121ae56c7a7.11400000": { ...LONG, pause: 0.11 },
   // Greataxe
-  "c1ce3ed3f09f1b543aef923d28e8cb21.11400000": { attacks: [1.114, 1.239], pause: 0.15 },
+  "c1ce3ed3f09f1b543aef923d28e8cb21.11400000": { parts: [1.114, 1.239], attacks: 2, isGroup: false, pause: 0.24 }, // prettier-ignore
   // Club, with the animations of the greatsword
-  "1ff928684cab44544b7c51a1d7076fc3.11400000": { attacks: [0.873, 0.937], pause: 0 },
-  // Shortbow and longbow: aiming until the arrow can fly, and the shot. Their speed never counts.
-  "81bdd08b48e4af64697e2771d68e0632.11400000": { attacks: [0.761 + 0.538], pause: 0 },
-  "908c43a8dc7cb8d4b85c393ec1a5f27b.11400000": { attacks: [0.761 + 0.538], pause: 0 },
+  "1ff928684cab44544b7c51a1d7076fc3.11400000": { ...LONG, pause: 0 },
+  // Shortbow and longbow
+  "81bdd08b48e4af64697e2771d68e0632.11400000": BOW,
+  "908c43a8dc7cb8d4b85c393ec1a5f27b.11400000": BOW,
 };
-/** The seconds that one attack takes with a weapon that hits. `speed` is null for a bow. */
+/** The game notices the end of a part in the next frame, and the next part begins one frame later. */
+const FRAME = 1 / 60;
+/** How long it takes on average until someone who clicks ten times a second clicks again. */
+const CLICK = 0.05;
+/** The seconds that one attack takes with a weapon that hits, at 60 frames a second. `speed` is null for a bow. */
 export function secondsFor(base: string, speed: number | null): number | null {
   const swing = SWINGS[base];
   if (swing === undefined) return null;
-  const { attacks, pause } = swing;
-  return attacks.reduce((sum, one) => sum + one, 0) / attacks.length / (speed || 1) + pause;
+  const { parts, attacks, isGroup, pause } = swing;
+  const frames = parts.reduce((sum, part) => sum + Math.ceil(part / (speed || 1) / FRAME) + 1, 0);
+  return (frames * FRAME + (isGroup ? CLICK : 0)) / attacks + pause;
 }
 
 /** `KatanaAttackEnchantmentEffect`: how far a heavy attack carries its bearer, in metres for each of the enchantments. */
