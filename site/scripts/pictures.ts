@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { chromium } from "@playwright/test";
 import sharp, { type Region, type Sharp } from "sharp";
 import { mapImage, type Area } from "../src/lib/map/area.ts";
+import { SCREEN, screens, stacked } from "../src/lib/guide/screens.ts";
 import { compendiums } from "../src/lib/site.ts";
 
 const [capturesDir, studioDir, ...wanted] = Bun.argv.slice(2);
@@ -159,7 +160,7 @@ const surroundings: [number, number][] = [
 ];
 
 /** Writes a crop in several widths, as `<name>-<width>.avif`. */
-async function write(picture: Sharp, name: string, widths: number[], quality: number) {
+async function write(picture: Sharp, name: string, widths: readonly number[], quality: number) {
   const whole = await picture.png().toBuffer();
   for (const width of widths)
     await sharp(whole)
@@ -248,6 +249,38 @@ const drawViews = () =>
       light: 1.15,
     },
   ]);
+
+/** The game's own screens and symbols on Game Mechanics. A phone has the parts with words, one below the other. */
+const drawScreens = async () => {
+  const width = 1200;
+  for (const { id, cuts } of screens) {
+    const screen = sharp(capture(`screen-${id}`)).flatten();
+    await write(screen, `screen-${id}`, [1280, 1920], 55);
+    const scale = (await screen.metadata()).width / SCREEN.width;
+    const { tops, height } = stacked(cuts);
+    const parts = await Promise.all(
+      cuts.map(async (cut, at) => ({
+        input: await screen
+          .clone()
+          .extract({
+            left: Math.round(cut.left * scale),
+            top: Math.round(cut.top * scale),
+            width: Math.round(cut.width * scale),
+            height: Math.round(cut.height * scale),
+          })
+          .resize(width)
+          .png()
+          .toBuffer(),
+        left: 0,
+        top: Math.round(tops[at]! * width),
+      })),
+    );
+    const ground = { width, height: Math.ceil(height * width), channels: 4, background: "#0000" } as const; // prettier-ignore
+    await write(sharp({ create: ground }).composite(parts), `screen-${id}-phone`, [800, width], 55);
+  }
+  for (const name of ["sign-unmet-skill", "sign-reputation-neutral"])
+    await write(sharp(capture(name)).trim(), name, [72], 70);
+};
 
 /** The marks that the other compendiums use for themselves, as compendiums.org shows them. */
 async function drawCompendiums() {
@@ -352,6 +385,7 @@ const drawings = {
   harbor: drawHarbor,
   scenes: drawScenes,
   views: drawViews,
+  screens: drawScreens,
   compendiums: drawCompendiums,
   mark: drawMark,
 };

@@ -3,6 +3,7 @@
   import { game } from "#lib/build.ts";
   import MenuSuns from "#lib/components/MenuSuns.svelte";
   import RuleDrawing from "#lib/full/mechanics/RuleDrawing.svelte";
+  import Screens from "#lib/full/mechanics/Screens.svelte";
   import Topic from "#lib/full/mechanics/Topic.svelte";
   import Page from "#lib/full/Page.svelte";
   import Scene from "#lib/full/Scene.svelte";
@@ -29,13 +30,14 @@
       sizes="9rem"
     />
   </div>
+  <Screens screens={data.screens} />
   {#each data.topics as topic (topic.id)}<Topic {topic} {drawing} />{/each}
 {/snippet}
 
 <Scene
   picture={data.scene}
   position="50% 68%"
-  alt="Someone blocks the hit of a feathered creature with a glowing sword"
+  alt="A stave stands in a rock between burning torches in a cave"
   isLow
 >
   <Title name={title} />

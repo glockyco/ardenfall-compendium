@@ -18,6 +18,7 @@ import { kindsWith, listUrl } from "./kinds.ts";
 import { joined, linked, type Named, type Piece } from "./links.ts";
 import { conditionText, peopleNamed, placeNamed } from "./named.server.ts";
 import { photosOf } from "./photos.server.ts";
+import { picture } from "#lib/pictures.ts";
 import { figureOf } from "./photos.ts";
 import { iconUrl } from "./pictures.ts";
 import { placePath } from "./placelinks.ts";
@@ -25,6 +26,7 @@ import { servicesOf } from "./services.server.ts";
 import { levelsOf, money } from "./sources.ts";
 import { ruleUrl } from "./statlinks.ts";
 import type { TableRow } from "./table.ts";
+import { shownScreens } from "./screens.server.ts";
 import { shownTopics } from "./topics.server.ts";
 import { and, atPlace, capitalized } from "./words.ts";
 
@@ -449,7 +451,7 @@ function facts(): RuleFacts {
       teaches.map(({ skill, price, upTo }) => `${name} trains ${skill} up to ${upTo}${price === null ? "" : `. Each point costs up to ${count(price)} ${money}`}`), // prettier-ignore
     ),
     lockpicks: { seller: picks.sellers[0]!, price: picks.price },
-    lock: { shown: Math.round(chance.shown * 100), real: Math.round(chance.real * 100) },
+    lockHides: Math.round((chance.real - chance.shown) * 100),
     refusedAt: factionList().steps[0]!.name,
     torches: sure(lyingOf(n.night.torch.item, "lying"), "where a torch is"),
     eyes: sure(
@@ -490,6 +492,9 @@ const drawn = (icon: Icon | null) => (icon ? iconUrl(icon) : keys);
 const ofStat = (id: string) => drawn(statAt(id).icon);
 const ofState = (name: string) => drawn(sure(states.get(name), `what ${name} is`).icon);
 const ofItem = (item: Link) => drawn(itemOf(item).icon);
+/** What the game draws before a check or behind a name: the symbol of a stat, or one that only the game's windows show. */
+const symbolOf = (id: string) =>
+  character.stats.some((stat) => stat.id === id) ? ofStat(id) : picture(`sign-${id}`).src;
 /** What stands for each topic. */
 const icons: Record<RuleId, string> = {
   saving: ofStat("endurance"),
@@ -548,8 +553,10 @@ function drawings() {
 export type RuleDrawings = ReturnType<typeof drawings>;
 
 const said = facts();
+const texts = ruleTopics(said);
 /** The page "Game Mechanics", which the search and the cards read too. */
 export const rulesPage = {
-  topics: shownTopics(ruleTopics(said), icons, links(said)),
+  topics: shownTopics(texts, icons, links(said), symbolOf),
+  screens: shownScreens(texts),
   drawings: drawings(),
 };

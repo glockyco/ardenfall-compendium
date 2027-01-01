@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import KindIcon from "./KindIcon.svelte";
   import type { Scene } from "./scenes.ts";
+  import Tabs from "./Tabs.svelte";
 
   interface Props {
     scenes: readonly Scene[];
@@ -30,59 +30,18 @@
     </select>
   </label>
 {/if}
-<div class="scenes" class:many={scenes.length > 2} role="group" aria-label="Maps">
-  {#each scenes as { address, name } (address)}
-    <button
-      type="button"
-      disabled={!isReady}
-      aria-pressed={address === now}
-      onclick={() => onChoose(address)}
-    >
-      {#if address}<KindIcon id="interiors" />{/if}
-      {name}
-    </button>
-  {/each}
+<div class="scenes" class:many={scenes.length > 2}>
+  <Tabs
+    label="Maps"
+    tabs={scenes.map(({ address, name }) => ({ id: address, name, kind: address && "interiors" }))}
+    {now}
+    {onChoose}
+  />
 </div>
 
 <style>
   .scenes {
-    position: relative;
-    display: flex;
     flex: none;
-    flex-wrap: wrap;
-    gap: 2px;
-    background: var(--ground-deep);
-  }
-  button {
-    display: flex;
-    /* Each line fills the width of the map. */
-    flex: auto;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-1);
-    min-height: 2.75rem;
-    padding: 0 var(--space-3);
-    border: 0;
-    background: var(--panel);
-    color: var(--ink-soft);
-    font: var(--font-small);
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  [aria-pressed="true"] {
-    background: var(--panel-raised);
-    color: var(--ink);
-    font: var(--font-label);
-  }
-  button:hover {
-    color: var(--beam);
-  }
-  button:focus-visible {
-    outline-offset: -4px;
-  }
-  button :global(svg) {
-    width: 1.25rem;
-    height: 1.25rem;
   }
   .menu {
     display: none;

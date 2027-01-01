@@ -4,6 +4,8 @@ export interface Piece {
   href?: string;
   /** Such a part has no text of its own, so that whatever only shows texts leaves it out. */
   secret?: Secret;
+  /** Whether the game writes it in red, because it is a crime. The words around it have to say so too. */
+  isCrime?: boolean;
   /** The values of the things behind a price. The page then writes what merchants ask the reader's character. */
   asks?: readonly number[];
 }
