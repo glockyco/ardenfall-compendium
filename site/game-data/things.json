@@ -1141,66 +1141,6 @@
   },
   {
     "kind": "zone",
-    "name": "Enhance Intelligence",
-    "spot": {
-      "map": "world",
-      "x": -452.3,
-      "y": 78.1,
-      "z": 72
-    },
-    "is": "open",
-    "why": null
-  },
-  {
-    "kind": "zone",
-    "name": "Enhance Intelligence",
-    "spot": {
-      "map": "world",
-      "x": -451.9,
-      "y": 66.3,
-      "z": 78.2
-    },
-    "is": "open",
-    "why": null
-  },
-  {
-    "kind": "zone",
-    "name": "Enhance Intelligence",
-    "spot": {
-      "map": "world",
-      "x": -451,
-      "y": 36,
-      "z": 72.5
-    },
-    "is": "open",
-    "why": null
-  },
-  {
-    "kind": "zone",
-    "name": "Enhance Intelligence",
-    "spot": {
-      "map": "world",
-      "x": -451,
-      "y": 53,
-      "z": 72.5
-    },
-    "is": "open",
-    "why": null
-  },
-  {
-    "kind": "zone",
-    "name": "Enhance Intelligence",
-    "spot": {
-      "map": "world",
-      "x": -451,
-      "y": 68.5,
-      "z": 72.5
-    },
-    "is": "open",
-    "why": null
-  },
-  {
-    "kind": "zone",
     "name": "DamageTrigger",
     "spot": {
       "map": "world",
@@ -1279,18 +1219,6 @@
       "x": -443.2,
       "y": 167.7,
       "z": -230.9
-    },
-    "is": "open",
-    "why": null
-  },
-  {
-    "kind": "zone",
-    "name": "Enhance Intelligence",
-    "spot": {
-      "map": "world",
-      "x": -442.9,
-      "y": 37.7,
-      "z": 98.2
     },
     "is": "open",
     "why": null

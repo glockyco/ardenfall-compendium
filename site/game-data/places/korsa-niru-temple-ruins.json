@@ -1294,6 +1294,49 @@
     }
   ],
   "vines": [],
-  "sparks": [],
+  "sparks": [
+    {
+      "name": "Intellect sparks",
+      "text": "Step into them to get +5 Intellect for 20 seconds.",
+      "spots": [
+        {
+          "map": "world",
+          "x": -442.9,
+          "y": 37.7,
+          "z": 98.2
+        },
+        {
+          "map": "world",
+          "x": -451,
+          "y": 36,
+          "z": 72.5
+        },
+        {
+          "map": "world",
+          "x": -451,
+          "y": 53,
+          "z": 72.5
+        },
+        {
+          "map": "world",
+          "x": -451,
+          "y": 68.5,
+          "z": 72.5
+        },
+        {
+          "map": "world",
+          "x": -451.9,
+          "y": 66.3,
+          "z": 78.2
+        },
+        {
+          "map": "world",
+          "x": -452.3,
+          "y": 78.1,
+          "z": 72
+        }
+      ]
+    }
+  ],
   "nothing": null
 }
