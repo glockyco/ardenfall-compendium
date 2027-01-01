@@ -2,7 +2,7 @@
   import { onMount } from "svelte";
   import type { PageData } from "../../../routes/(full)/character/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { character, game, titled } from "#lib/build.ts";
+  import { character, game } from "#lib/build.ts";
   import { derivedAt } from "../../../../../pipeline/src/rules/scaling.ts";
   import { slug } from "../marks.ts";
   import { openFold } from "../folds.ts";
@@ -107,7 +107,7 @@
 </script>
 
 <Head
-  title={titled("Character creation, attributes and skills")}
+  title="Character creation, attributes and skills"
   description="Plan your character for {game}. Choose a race, attributes, skills and traits, and see what each point changes."
   path="/character"
 />

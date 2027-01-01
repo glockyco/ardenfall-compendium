@@ -695,6 +695,10 @@
     "shot": "person-yurtkeeper-nori-again",
     "run": "run-20261225-212433"
   },
+  "people/yusuf-sherin/scene": {
+    "shot": "yusuf-low-minus-60",
+    "run": "run-20270101-091555"
+  },
   "people/zoa/scene": {
     "shot": "person-zoa",
     "run": "run-20261224-people"

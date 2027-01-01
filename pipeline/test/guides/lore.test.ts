@@ -19,8 +19,13 @@ const site = publishedSite({
         },
         { entry: false, role: "speech", lines: ["The fox. *She sighs.* It always comes at night, and nobody stops it."] }, // prettier-ignore
         { entry: false, role: "speech", speakers: [{ role: "named", ref: { kind: "person", id: "bert" }, quest: null, questObject: null, name: null }], lines: ["Geese fly away."] }, // prettier-ignore
+        // Nothing leads here, like the answer to a question that no step of the game opens.
+        { entry: false, role: "speech", lines: ["I ate it."] },
       ],
-      [{ from: 1, port: "goose", to: 2 }],
+      [
+        { from: 1, port: "goose", to: 2 },
+        { from: 2, port: null, to: 3 },
+      ],
     ),
     talk("bb22.8866", [{ role: "speech", gameClass: "x.GreetingFlowNode", lines: ["Ada ate it herself."] }]), // prettier-ignore
   ],
@@ -69,6 +74,11 @@ describe("a question about the lore", () => {
       voice.replace("#3 -->", "#3 --> <!-- during: people/old-ada -->");
     expect(check(during(bert("Geese fly away.", "7755 #3"))).problems).toEqual([]);
     expect(check(during(ADA.replace(/> .* <!--/, "> Geese fly away. <!--").replace("#2", "#3"))).problems.join()).toContain("Bert says talk 7755 #3, not Old Ada"); // prettier-ignore
+  });
+
+  test("stops the publication at words that the game never lets a player hear", () => {
+    const unheard = ADA.replace(/> .* <!--/, "> I ate it. <!--").replace("#2", "#4");
+    expect(check(unheard).problems.join()).toContain("no player can hear talk 7755 #4");
   });
 
   test("stops the publication at a link to nothing and at a question that no list has", () => {

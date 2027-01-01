@@ -1,6 +1,6 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import CastList from "#lib/full/CastList.svelte";
   import Opening from "#lib/full/Opening.svelte";
 
@@ -8,7 +8,7 @@
 </script>
 
 <Head
-  title={titled("People")}
+  title="People"
   description="The people of {game}: where to find them, what they sell and which quests they give."
   path="/people"
 />

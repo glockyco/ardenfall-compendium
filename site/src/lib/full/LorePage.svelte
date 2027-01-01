@@ -1,6 +1,5 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { titled } from "#lib/build.ts";
   import Cards from "./Cards.svelte";
   import type { LoreView } from "./lore.ts";
   import LoreTexts from "./LoreTexts.svelte";
@@ -16,7 +15,7 @@
   const { about, exchanges, post, spoilers, next } = $derived(data);
 </script>
 
-<Head title={titled(data.title)} description={data.description} path="/lore/{data.address}" />
+<Head title={data.title} description={data.description} path="/lore/{data.address}" />
 
 {#snippet kind()}<span>Lore of <a href={about.href}>{about.name}</a></span>{/snippet}
 <Scene picture={data.picture} isLow position="50% {data.focus}%" alt="">

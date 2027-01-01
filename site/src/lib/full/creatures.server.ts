@@ -561,6 +561,28 @@ export function sayingsOf(name: string): Saying[] {
   return found.toSorted((a, b) => b.text.length - a.text.length).slice(0, 3);
 }
 
+export interface JournalNotes {
+  /** Each with how many kills it takes. */
+  notes: { text: string; kills: number }[];
+  /** What a player does for them. */
+  intro: Piece[];
+}
+function notesOf({ notes }: CreatureDocument): JournalNotes | null {
+  if (!notes) return null;
+  const { texts, kills, others } = notes;
+  const counted = others.flatMap(({ name: other, address }, at) => [
+    { text: at === 0 ? "" : at === others.length - 1 ? " and " : ", " },
+    { text: other, href: `/creatures/${address}` },
+  ]);
+  return {
+    notes: texts.map((text, at) => ({ text, kills: kills * (at + 1) })),
+    intro: [
+      { text: `For every ${kills} you kill, the game adds one of these notes to your journal.` },
+      ...(counted.length > 0 ? [{ text: " Kills of " }, ...counted, { text: " count too." }] : []),
+    ],
+  };
+}
+
 /** Everything of these rows that the world map shows, with the edges of its ground. */
 export const pointsOf = (rows: readonly Row[]) =>
   rows.flatMap(({ spots, reaches = [], round = [] }) =>
@@ -668,6 +690,7 @@ export function creatureAt(address: string) {
     still: stillOf(worldMap, pointsOf(homes)),
     insides: insidesOf(homes),
     worldMap: worldMapOf("creatures", creature.name, creature.places),
+    notes: notesOf(creature),
     sayings: sayingsOf(creature.name),
   };
 }

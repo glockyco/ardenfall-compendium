@@ -27,6 +27,7 @@
 
 <Head
   title="{siteName} - Wiki & Interactive Map"
+  isWhole
   description="A fan-made wiki and interactive map for {game}. Look up items, creatures and quests, or plan your character."
   path="/"
 />

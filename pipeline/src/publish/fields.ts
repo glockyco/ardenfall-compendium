@@ -740,6 +740,7 @@ export const CREATURE_FIELDS: FieldsOf<CreatureDocument> = {
   kind: code,
   ...someone,
   opening: ours,
+  notes: fields({ texts: list(game), kills: value, others: list(castLink("concerns")) } as const),
   isPlaced: value,
   boss: value,
   armor: ours,
@@ -1345,6 +1346,8 @@ export const RULES_FIELDS: FieldsOf<RulesDocument> = {
   ),
   running: fields({ light: value, heavy: value, pause: value, emptyPause: value } as const),
   overburdened: value,
+  dirty: value,
+  journal: list(fields({ kills: value, names: list(term) } as const)),
   heavyAttacks: fields({
     dash: fields({ dagger: value, katana: value } as const),
     slam: fields({ metres: value, share: value } as const),

@@ -9,7 +9,7 @@
   - **Anzetoru** Anzetoru. <!-- page people/ogobi-farmer: Ogobi Farmer --> <!-- talk e82a9739 #1: Anzetoru. -->
   - **Zin Greshi** Zin Greshi, viasha! <!-- page people/jazemae-shuncho: Jazemae Shuncho --> <!-- talk ec50db61 #7: Zin Greshi, viasha! -->
 - **Strangers and friends**
-  - **Viasha** Viasha! The Ori's burning bright again - and so is my flyer! Ha! <!-- page people/flyer-mochihiro: Flyer Mochihiro --> <!-- talk 0d14e1d5 #28: Viasha! The Ori's burning bright again - and so is my flyer! Ha! -->
+  - **Viasha** Be careful where you tread, viasha. <!-- page people/shrine-maiden-noriko: Shrine Maiden Noriko --> <!-- talk a9093502 #5: Be careful where you tread, viasha. -->
   - **Ameki** Greetings, Ameki. <!-- page people/teabrewer-meiji: Teabrewer Meiji --> <!-- talk d79119d5 #4: Greetings, Ameki. -->
 - **Insults**
   - **Iramata** Or perhaps a Iramata looking for trouble? <!-- page people/hutsa: Hutsa --> <!-- talk 295e69c3 #19: Or perhaps a Iramata looking for trouble? -->

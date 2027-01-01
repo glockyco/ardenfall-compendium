@@ -23,5 +23,5 @@ export function wordingIn(at: string, text: string): Wording {
         ),
       ),
     );
-  return new Wording(wordsFor("moment"), wordsFor("deed"));
+  return new Wording(wordsFor("moment"), wordsFor("deed"), wordsFor("spot"));
 }

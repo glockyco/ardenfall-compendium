@@ -1066,8 +1066,20 @@ export interface Rest {
   readonly sees: number | null;
 }
 
+/** What the journal says about a creature once a player has killed enough of them. */
+export interface CreatureNotes {
+  /** In the order in which the game gives them. */
+  readonly texts: readonly string[];
+  /** How many a player kills for the first note, and then again for each further one. */
+  readonly kills: number;
+  /** Other creatures whose deaths count as well. */
+  readonly others: readonly CastLink[];
+}
+
 export interface CreatureDocument extends CastDocument {
   readonly kind: "creature";
+  /** Null for a creature about which the journal says nothing. */
+  readonly notes: CreatureNotes | null;
   /** The first sentence of the page: where it lives. */
   readonly opening: string;
   /** Whether all of them were placed by hand, such as for a quest. */
@@ -2010,6 +2022,10 @@ export interface RulesDocument {
   };
   /** The speed of someone who carries too much. */
   readonly overburdened: number;
+  /** The chance that a physical hit or a deep fall makes a player Dirty. */
+  readonly dirty: number;
+  /** The creatures about which the journal says more after every so many that a player kills. */
+  readonly journal: readonly { readonly kills: number; readonly names: readonly string[] }[];
   /** What a heavy attack does besides its damage. Distances are in metres. */
   readonly heavyAttacks: {
     readonly dash: { readonly dagger: number; readonly katana: number };

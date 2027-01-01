@@ -9,6 +9,7 @@ import {
   invitationIn,
   invitationTo,
 } from "../src/lib/guess.ts";
+import { guessPath } from "../src/lib/site.ts";
 
 /** Twelve invented pictures of six places in a row, two of each. Those of the first two places are easy. */
 const pictures = Array.from({ length: 12 }, (_, at) => ({
@@ -44,11 +45,14 @@ describe("a round", () => {
 test("the link of a finished round gives a friend the same pictures in the same order, and the points", () => {
   const round = drawRound(pictures, []);
   const read = (text: string) => invitationIn(new URLSearchParams(text), pictures);
-  expect(read(invitationTo(round, 248))).toEqual({ round, points: 248 });
+  const address = new URL(invitationTo(round, 248), "https://site");
+  expect(address.pathname).toBe(`${guessPath}/248`);
+  expect(read(address.search)?.round).toEqual(round);
   // One of its pictures has gone since, or someone changed it by hand. The page then draws a round of its own.
   expect(read("?round=p7.p0.p10.p3.gone&points=248")).toBeNull();
   expect(read("?round=p7.p7.p7.p7.p7")).toBeNull();
   expect(read("")).toBeNull();
+  expect(read("?round=p7.p0.p10.p3.p5&points=248")?.points).toBe(248);
   // Nobody can get these points, so the page names none.
   for (const points of ["999", "-5", "many", ""])
     expect(read(`?round=p7.p0.p10.p3.p5&points=${points}`)?.points).toBeNull();

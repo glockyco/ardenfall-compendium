@@ -1,6 +1,6 @@
 <script lang="ts">
   import Head from "#lib/components/Head.svelte";
-  import { dataDay, gameVersion, isIndexed, titled } from "#lib/build.ts";
+  import { dataDay, gameVersion, isIndexed } from "#lib/build.ts";
   import MenuArt from "#lib/components/MenuArt.svelte";
   import Page from "#lib/full/Page.svelte";
   import Part from "#lib/full/Part.svelte";
@@ -24,7 +24,7 @@
 </script>
 
 <Head
-  title={titled("About")}
+  title="About"
   description="WoW_Much makes the Ardenfall Compendium, a fan-made wiki with data from the game's files. It isn't affiliated with Spellcast Studios."
   path={aboutPath}
 />
@@ -100,15 +100,30 @@
       the trailer of Spellcast Studios.
     </p>
   </Part>
-  <Part id="project" title="About the site">
+  <Part id="ardenfall" title="About the game">
     <ul class="three">
       <li id="game">
-        <h3>The game</h3>
+        <h3>Version</h3>
         <p>
           All pages are about <a href={gameUrl}>the full game</a>. The data is from version {gameVersion},
           as it was on {dataDay}.
         </p>
       </li>
+      <li id="buy">
+        <h3>Where to buy it</h3>
+        <p>You can buy Ardenfall on Steam and GOG. Early Access began on 25 January 2027.</p>
+      </li>
+      <li id="languages">
+        <h3>Languages</h3>
+        <p>
+          The game is only in English. Spellcast Studios plans to add translations during
+          Early&nbsp;Access.
+        </p>
+      </li>
+    </ul>
+  </Part>
+  <Part id="project" title="About the site">
+    <ul class="three">
       <li id="mistakes">
         <h3>Questions and mistakes</h3>
         {#if isIndexed}

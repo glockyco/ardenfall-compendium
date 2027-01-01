@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { PageData } from "../../routes/(full)/factions/[address]/$types.js";
   import Head from "#lib/components/Head.svelte";
-  import { game, titled } from "#lib/build.ts";
+  import { game } from "#lib/build.ts";
   import ChangeRows from "./ChangeRows.svelte";
   import Face from "./Face.svelte";
   import { linked } from "./links.ts";
@@ -25,7 +25,7 @@
 </script>
 
 <Head
-  title={titled(`${data.name} reputation`)}
+  title={`${data.name} reputation`}
   description="Quests, replies and other actions that raise or lower your reputation with {data.name} in {game}."
   path="/factions/{data.address}"
 />

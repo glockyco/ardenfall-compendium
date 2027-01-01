@@ -342,6 +342,14 @@ export function publishRules({ items }: Published): RulesDocument {
       emptyPause: number("staminaPauseOnEmptyTime"),
     },
     overburdened: whole(1 - strengthOf(OVERBURDENED, 1)),
+    dirty: whole(Number(given(
+      snapshot.quests.flatMap(({ variables }) => variables).find(({ name }) => name === "DirtyChance")?.startValue,
+      "how likely a hit makes a player Dirty",
+    ))), // prettier-ignore
+    // `KnowledgeManager.OnCharacterKill`
+    journal: [...Map.groupBy(snapshot.knowledge.filter(({ defeatsNeeded }) => defeatsNeeded !== null), ({ defeatsNeeded }) => defeatsNeeded!)]
+      .map(([kills, creatures]) => ({ kills, names: creatures.map(({ name }) => given(name, "what the journal calls a creature")).toSorted() }))
+      .toSorted((a, b) => a.kills - b.kills), // prettier-ignore
     heavyAttacks: {
       dash: { dagger, katana },
       slam: { metres: SLAM.metres, share: shareOf(SLAM.enchantment) },
