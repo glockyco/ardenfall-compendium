@@ -36,6 +36,9 @@ contract/*/bin/
 contract/*/obj/
 mod/libs/
 
+# The last comparison of two versions, with code of the game
+.diffodil/
+
 # Snapshots and ad-hoc
 snapshots/
 spikes/

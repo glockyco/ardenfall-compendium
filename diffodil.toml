@@ -1,0 +1,35 @@
+# What `bun run game:compare` compares after an update of the game. `diffodil guide` explains each key.
+[game]
+app = 1154960 # Ardenfall in Steam
+
+# The export of the mod runs in the game, so build it against the old version before the update.
+[mods]
+files = ["mod/bin/Debug/netstandard2.1/ArdenfallCompendium.dll"]
+
+# A comment that rests on a method names it as `Class.Method`. Diffodil finds no class alone, so `compare-game.ts` does.
+[text]
+files = [
+  "mod/src/**/*.cs",
+  "pipeline/src/**/*.ts",
+  "pipeline/guides-full/**/*.md",
+  "site/src/lib/**/*.ts",
+  "site/src/lib/**/*.md",
+  "site/src/lib/**/*.svelte",
+  ".omp/skills/**/*.md",
+]
+
+# `compare-game.ts` puts a link to the last export of each version there.
+[data]
+export = "snapshots/exports/{build}"
+
+[[data.ignore]]
+tables = ["build", "problems"]
+reason = "They say when and how our mod made the export."
+
+[[data.ignore]]
+tables = ["gameAnswers"]
+reason = "They repeat the values of the items in the words of the game, and `snapshot:check` compares the two."
+
+[[data.ignore]]
+tables = ["crossings", "grounds"]
+reason = "They follow from the shapes of the land, and `update.ts` says which ground is new to a player."

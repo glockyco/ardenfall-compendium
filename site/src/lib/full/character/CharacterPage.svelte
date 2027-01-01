@@ -304,6 +304,12 @@
       --columns: 2;
     }
   }
+  /* "Perception" is a word too long for half of the smallest window. */
+  @media (max-width: 22rem) {
+    .overview {
+      --columns: 1;
+    }
+  }
   .level {
     display: flex;
     align-items: center;
