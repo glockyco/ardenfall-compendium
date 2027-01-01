@@ -20,7 +20,7 @@ When the studio publishes its next large update, section 10 comes first.
 At the moment, `main` can publish the preview but not the real site.
 
 - [x] Let `deploy` build and publish the full game. It refuses today, and its commands only know the Demo.
-- [ ] Store the published documents and pictures where GitHub and a second computer can get them, once the place is decided.
+- [x] Store the published documents and pictures where GitHub and a second computer can get them, once the place is decided.
 - [ ] Prepare the release day: the site goes online with the last version that we have checked, and each page names it. The new version follows as soon as it is exported and compared.
 - [x] Accept a new name of the game. Our tools only accept "Ardenfall Alpha".
 - [x] Lead the 35 addresses that only the Demo has to the closest page. Our Steam guide links to one of them, `/demo-guide`.

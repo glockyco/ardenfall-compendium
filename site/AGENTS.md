@@ -21,6 +21,8 @@ Read the skill for your task first:
 
 - `deploy` refuses until `isReleased` in [`release.ts`](scripts/release.ts) is true. Change it only once the developers and Johann have agreed that the full game may go public. Tests use invented documents.
 - Never edit `game-data` by hand. It comes from a publication, as `site-release` describes.
+- Take `game-data` again once for a group of merged branches and never in a branch, because each take adds its changed pictures and documents to the history for good. Whoever merges the branches does it, before the push, and commits the folder alone. The build and its tests fail until then when the merged code reads a member that the old documents lack.
+- To check the pages of a branch whose documents changed, publish them into `snapshots/`, link the chosen pictures there as `photos`, and build that folder with `build <documents> <images> <output>`. For `dev`, name the two folders in `COMPENDIUM_DOCUMENTS` and `COMPENDIUM_IMAGES`. A change of the site alone needs neither, because `dev` and `build` read `game-data`.
 - Fix the wording of a document in `pipeline/src/publish`. The site shows it as it is. To decide something, read the facts beside a text and never search the text with a pattern.
 - A number that depends on an attribute or a skill has its formula in the documents. Calculate it with [`scaling.ts`](../pipeline/src/rules/scaling.ts), for the reader's character, on every page and in every list.
 - A list and a page that give the same number take it from the same function.

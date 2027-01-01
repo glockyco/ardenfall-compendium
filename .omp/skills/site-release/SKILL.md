@@ -13,7 +13,7 @@ Ask before a deployment or a rollback, because both replace the live site. Ask b
 2. Make the pictures of the menu: `bun run --cwd site menu-pictures scripts/menu.json <photos> <documents> <images>`.
 3. Put both into `site/game-data`: `bun run --cwd site take <documents> <images> <photos>`. The images are those of the snapshot, and the photos the chosen pictures of the same version, with a folder for each kind of page. The command makes the pictures as small as the site shows them, builds the site once and leaves out what no page shows. It stops when a picture is missing that the site had before.
 4. Read the sentences of all spells once. A line of the game that [`spelltext.ts`](../../../site/src/lib/full/spelltext.ts) doesn't know stays as the game has it.
-5. Commit `site/game-data` alone.
+5. Commit `site/game-data` alone, once for a group of merged branches, as the [site guide](../../../site/AGENTS.md#facts-and-documents) says.
 
 ## Deploy
 
