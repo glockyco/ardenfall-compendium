@@ -94,7 +94,7 @@ mapTest("the numbers and drops of a creature are those of the chosen place", asy
     `${common.forms.find((form) => form.level === level.from)!.health}`;
   const health = page.getByRole("term").filter({ hasText: /^Health$/ }).locator("xpath=following-sibling::dd"); // prettier-ignore
   await expect(health).toHaveText(healthAt(weak));
-  const button = page.getByRole("button", { name: new RegExp(`^Map: ${strong.place.name}`) }); // prettier-ignore
+  const button = page.getByRole("button", { name: new RegExp(`^Map: (?:the )?${strong.place.name}`, "i") }); // prettier-ignore
   await button.click();
   await expect(health).toHaveText(healthAt(strong));
   const drops = page.getByRole("region", { name: "Drops" }).getByRole("listitem");
