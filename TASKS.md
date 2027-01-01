@@ -59,6 +59,7 @@ Ask the coordinator for a time before starting the game. The plan is in `spikes/
   - Falanas-Maro Settlement: is the glowing green plant good for something, and why does nobody live there? The place has no text.
   - Kawasi Plantation: what do Ami and Ore Kawasi grow, and how do you get to the chest on the floating island at (-444, 199, -243)? The place has no text.
   - Katsowa Coastal Cavern, for the page about the first hour: see the stave from (2615, 34, -728) break the blue vines at (2581, 41, -886), and try a Scroll of Standard Ice Spike on them. We know from the files that they yield to frost only. Walk hurt into the red sparks at (2602, 34, -782) from outside. The files say that they heal about 50 health when you step in. The page tells of them once somebody has seen it.
+  - Pictures for three steps of the first hour, as `photos/quests/first-hour/<name>.png`: `vines` at (-372, 39, -1098) on the beach, `stave` with the camera at (2615, 36, -734) and the look at (2615, 34, -728), and `blue-vines` with the camera at (2580, 40, -878) and the look at (2580, 38, -886). Then name them in `start/first-hour.md`.
   - Katsowa Coastal Cavern: how do you get up to the two Potions of Standard Levitation at (2675, 45, -909)? Jumping over the rocks at (2666, 38, -913) ends at a height of 42.
   - Strange Cavern under the first beach: what is in the Pirate's Chest at (-580, 31, -1154)? We know the way in, at (-584, 24, -1159).
 
