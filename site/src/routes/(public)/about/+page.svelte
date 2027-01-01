@@ -78,35 +78,28 @@
       <li>
         {@render shot(map.src, map.srcset, true)}
         <h3>Game data</h3>
-        <p>
-          My tools extract the items, creatures, prices, drop chances and maps from the
-          game's&nbsp;files.
-        </p>
+        <p>All items, creatures, prices, drop chances and maps come from the game's&nbsp;files.</p>
       </li>
       <li>
         {#if data.played}{@render shot(data.played.src, data.played.srcset)}{/if}
         <h3>Tests</h3>
         <p>
           {#if isDemo}
-            If the files don't answer something, a script tests it in the Demo, such as the way into <a
-              href={cavernPath}
-            >
+            Some things aren't in the files, such as the way into <a href={cavernPath}>
               a hidden cave
-            </a>.
-          {:else}If the files don't answer something, a script tests it in the game.{/if}
+            </a>. I test those in the&nbsp;Demo.
+          {:else}Some things aren't in the files. I test those in the&nbsp;game.{/if}
         </p>
       </li>
       <li>
         {#if data.written}{@render shot(data.written.src, data.written.srcset)}{/if}
         <h3>Guides</h3>
-        <p>
-          The guides use this data too. After an update, my tools show me which steps&nbsp;changed.
-        </p>
+        <p>After an update of the game, I check the guides against the new&nbsp;data.</p>
       </li>
     </ul>
     <p class="credit">
-      Most pictures are screenshots and item models from the game. A few are from the studio's press
-      kit and trailer.
+      Most pictures are screenshots and item models from the game. A few are from Spellcast Studios'
+      press kit and trailer.
     </p>
   </Part>
   <Part id="project" title="About the site">
@@ -115,24 +108,30 @@
         <h3>{isDemo ? "Demo and full game" : "The game"}</h3>
         <p>
           {#if isDemo}
-            All pages are about the <a href={demoUrl}>Ardenfall Demo</a>, which is free on Steam.
-            The full game follows once Early Access starts, planned for 25&nbsp;January 2027.
+            This compendium is for the free <a href={demoUrl}>Ardenfall Demo</a>. I plan to update
+            it for the full game when Early Access starts on 25&nbsp;January 2027.
           {:else}All pages are about the full game.{/if}
         </p>
       </li>
       <li id="mistakes">
         <h3>Questions and mistakes</h3>
         <p>
-          Message <a href={contactUrl}>wow_much on Discord</a>, comment on the
-          <a href={guideUrl}>Steam guide</a> or <a href={reportUrl}>report a mistake on GitHub</a>.
-          Please tell me the page and what you&nbsp;saw.
+          If you find a mistake or have a question, please let me know. You can message me on <a
+            href={contactUrl}
+          >
+            Discord
+          </a>
+          (wow_much), comment on my <a href={guideUrl}>Steam guide</a> or open an issue on
+          <a href={reportUrl}>GitHub</a>.
         </p>
       </li>
       <li id="rights">
         <h3>Fan-made project</h3>
         <p>
-          Ardenfall and its artwork belong to Spellcast Studios. This site isn't affiliated with
-          them. You can find the developers on the <a href={discordUrl}>Ardenfall Discord</a>.
+          I'm just a fan and don't work for Spellcast Studios. Ardenfall and its artwork belong to
+          them. If you want to talk to the developers, join the <a href={discordUrl}>
+            Ardenfall Discord
+          </a>.
         </p>
       </li>
     </ul>
