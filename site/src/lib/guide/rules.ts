@@ -333,7 +333,7 @@ export function ruleTopics(n: RuleFacts): TopicText<RuleId>[] {
         {
           id: "clubs-miss",
           title: "Clubs",
-          text: `In version ${REACHLESS.version}, quick attacks with a club almost never hit, not even from right in front of an enemy. The game only checks for a hit around your hand, and not along the club. From up close, heavy attacks hit anyway.`,
+          text: `In version ${REACHLESS.version}, quick attacks with a club almost never hit, not even from right in front of an enemy. The game only checks for a hit around your hand, and not along the club. Heavy attacks hit, but only if the enemy is right in front of you.`,
         },
         {
           id: "daggers-stun",
