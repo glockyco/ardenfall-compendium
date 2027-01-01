@@ -3,6 +3,7 @@ import type {
   Link,
   LoreAnswersDocument,
   LoreDocument,
+  LoreOverviewDocument,
   LoreQuestionDocument,
   LoreText,
   LoreVoiceDocument,
@@ -22,6 +23,7 @@ import {
   spokenIn,
 } from "./lore-text.ts";
 import { LIST } from "./lists.ts";
+import { parseLoreOverview } from "./lore-overview.ts";
 import { GuideError } from "./parse.ts";
 import type { GuideSources } from "./sources.ts";
 
@@ -34,15 +36,16 @@ export function checkLore(
   site: Published,
   sources: GuideSources,
 ): Pick<CheckedGuides, "problems" | "byHand"> & { readonly lore: LoreDocument | null } {
-  const { [LIST]: list, ...files } = texts;
+  const { [LIST]: list, [OVERVIEW]: overview, ...files } = texts;
   if (list === undefined && Object.keys(files).length === 0)
     return { lore: null, problems: [], byHand: [] };
   const checker = new LoreChecker(site, sources, new Set(Object.keys(files).map(addressOf)));
   const questions = Object.entries(files).flatMap(([file, text]) => checker.question(file, text));
-  const lore = checker.list(list, questions);
+  const lore = checker.list(list, overview, questions);
   return { lore, problems: checker.problems, byHand: checker.byHand };
 }
 
+const OVERVIEW = "overview.md";
 const addressOf = (file: string) => file.replace(/\.md$/, "");
 
 class LoreChecker {
@@ -166,7 +169,7 @@ class LoreChecker {
     return true;
   }
 
-  #facts(at: string, { facts }: LoreQuestionText): void {
+  #facts(at: string, { facts }: Pick<LoreQuestionText, "facts">): void {
     for (const { line, where, value } of facts)
       this.#try(at, line, () => {
         if (!this.#isSaid(where, spokenIn(value)))
@@ -179,6 +182,8 @@ class LoreChecker {
       const [, word] = /^\/words(?:#word-(.+))?$/.exec(href) ?? [];
       if (word !== undefined) {
         if (!this.site.words.some(({ name }) => slug(name) === word)) throw new Error(`there is no word ${href}`); // prettier-ignore
+      } else if (href.startsWith("/lore/")) {
+        if (!this.known.has(href.slice("/lore/".length))) throw new Error(`there is no question ${href}`); // prettier-ignore
       } else this.sources.at(`page ${href.slice(1)}`, "");
     });
   }
@@ -199,13 +204,70 @@ class LoreChecker {
     return { text: sentences.map(({ text }) => text.replace(LINK, "$1")).join(" "), links };
   }
 
-  list(text: string | undefined, questions: readonly LoreQuestionDocument[]): LoreDocument | null {
+  /** A question says below a quotation when nobody can get its book, and a sentence of ours can't say that. */
+  #canBeRead(where: string): void {
+    const address = /^page items\/(\S+)$/.exec(where)?.[1];
+    if (this.site.items.documents.some((one) => one.address === address && !one.obtainable))
+      throw new Error(`no player can get ${where}`);
+  }
+
+  overview(text: string | undefined): LoreOverviewDocument | undefined {
+    const at = `lore/${OVERVIEW}`;
+    const read = this.#try(at, 1, () => {
+      if (text === undefined) throw new Error("the page of the lore has no overview");
+      return parseLoreOverview(at, text);
+    });
+    if (read === undefined) return undefined;
+    this.#facts(at, read);
+    for (const { line, where } of read.facts) this.#try(at, line, () => this.#canBeRead(where));
+    this.byHand.push(...read.byHand.map((one) => `${at}, line ${one.line}: ${one.text}`));
+    const { head, powers, history, subjects } = read;
+    type Entry = typeof head;
+    const pictureOf = ({ line, settings }: Entry): string => {
+      const picture = settings.get("picture")!;
+      this.#page(at, line, `/${picture.split("/").slice(0, 2).join("/")}`);
+      return picture;
+    };
+    const textOf = ({ text: own }: Entry) => this.#text(at, own);
+    for (const { line, href } of [...powers.all, ...subjects.all])
+      if (href !== null) this.#page(at, line, href);
+    return {
+      picture: pictureOf(head),
+      intro: head.text.map((one) => this.#text(at, [one])),
+      post: head.post,
+      powers: {
+        title: powers.name,
+        text: powers.text.length === 0 ? null : textOf(powers),
+        post: powers.post,
+        all: powers.all.map((one) => ({ name: one.name, href: one.href, text: textOf(one), post: one.post })), // prettier-ignore
+      },
+      history: {
+        title: history.name,
+        post: history.post,
+        lines: history.lines.map(({ name: title, events }) => ({
+          title,
+          events: events.map((one) => ({ name: one.name, when: one.settings.get("when")!, picture: pictureOf(one), text: textOf(one) })), // prettier-ignore
+        })),
+      },
+      subjects: {
+        title: subjects.name,
+        all: subjects.all.map(({ name, href, about }) => ({ name, href, line: about })),
+      },
+    };
+  }
+
+  list(
+    text: string | undefined,
+    about: string | undefined,
+    questions: readonly LoreQuestionDocument[],
+  ): LoreDocument | null {
     const at = `lore/${LIST}`;
     const read = this.#try(at, 1, () => {
       if (text === undefined) throw new Error("the page of the lore has no list");
       return parseLoreList(at, text);
     });
-    if (read === undefined) return null;
+    const overview = this.overview(about);
+    if (read === undefined || overview === undefined) return null;
     const { description, post, groups } = read;
     const listed = groups.flatMap((group) => group.questions);
     for (const one of listed) this.#question(at, one);
@@ -222,6 +284,7 @@ class LoreChecker {
       }),
     }));
     return {
+      overview,
       description,
       post,
       groups: groups.map(({ title, questions: own }) => ({ title, questions: own.map((one) => one.text) })), // prettier-ignore

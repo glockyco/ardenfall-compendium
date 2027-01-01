@@ -45,9 +45,44 @@ const LIST = `# Lore
 - Westford
   - who-took-the-goose
 `;
-const check = (voices: string, list = LIST) =>
+const OVERVIEW = `# Lore
+
+<!-- picture: people/old-ada -->
+
+A fox lives near Westford. <!-- talk 7755 #2: The fox. -->
+
+## Who eats geese
+
+<!-- part: powers -->
+
+### [Old Ada](/people/old-ada)
+
+She [asks about it](/lore/who-took-the-goose). <!-- talk 8866 #1: Ada ate it herself. -->
+
+> She has an alibi. <!-- post: https://example.org/alibi | Geese | Blog | 2 May 2026 -->
+
+## What happened
+
+<!-- part: history -->
+
+### In Westford
+
+#### The goose goes missing
+
+<!-- when: Last night -->
+<!-- picture: people/old-ada -->
+
+Nobody stops the fox. <!-- talk 7755 #2: nobody stops it -->
+
+## More
+
+<!-- part: subjects -->
+
+- [Old Ada](/people/old-ada) | Her goose
+`;
+const check = (voices: string, list = LIST, overview = OVERVIEW) =>
   checkTexts({}, site, {
-    lore: { "list.md": list, "who-took-the-goose.md": `# Who took the goose?\n\n<!-- picture: people/old-ada -->\n\n${voices}` }, // prettier-ignore
+    lore: { "list.md": list, "overview.md": overview, "who-took-the-goose.md": `# Who took the goose?\n\n<!-- picture: people/old-ada -->\n\n${voices}` }, // prettier-ignore
   });
 const bert = (words: string, source: string) =>
   `### [Bert](/people/bert)\n\nMiller\n\n> ${words} <!-- talk ${source} -->\n`;
@@ -79,6 +114,17 @@ describe("a question about the lore", () => {
   test("stops the publication at words that the game never lets a player hear", () => {
     const unheard = ADA.replace(/> .* <!--/, "> I ate it. <!--").replace("#2", "#4");
     expect(check(unheard).problems.join()).toContain("no player can hear talk 7755 #4");
+  });
+
+  test("tells the overview with what the developers add, and only from what the game says", () => {
+    const { problems, lore } = check(ADA);
+    expect(problems).toEqual([]);
+    const { powers, history } = lore!.overview;
+    expect(powers.all[0]).toMatchObject({ name: "Old Ada", post: { quote: "She has an alibi." } });
+    expect(history.lines[0]?.events[0]).toMatchObject({ when: "Last night", text: { text: "Nobody stops the fox." } }); // prettier-ignore
+    const wrong = OVERVIEW.replace("nobody stops it", "a dog stops it");
+    expect(check(ADA, LIST, wrong).problems.join()).toContain("expected a dog stops it");
+    expect(check(ADA, LIST, OVERVIEW.replace("lore/who-took-the-goose", "lore/who-took-the-hen")).problems.join()).toContain("there is no question"); // prettier-ignore
   });
 
   test("stops the publication at a link to nothing and at a question that no list has", () => {

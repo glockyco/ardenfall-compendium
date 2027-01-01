@@ -6,10 +6,17 @@
   const { quote, href, title, site, date }: LorePost = $props();
 </script>
 
-<blockquote class="spoken">"{typeset([{ text: quote }])[0]!.text}"</blockquote>
-<p class="from"><a {href}>{title}</a>, {site}, {date}</p>
+<div>
+  <blockquote class="spoken">"{typeset([{ text: quote }])[0]!.text}"</blockquote>
+  <p class="from"><a {href}>{title}</a>, {site}, {date}</p>
+</div>
 
 <style>
+  /* It tells the words of the developers from what the game says. */
+  div {
+    padding-left: var(--space-3);
+    border-left: 3px solid var(--accent);
+  }
   blockquote,
   p {
     margin: 0;

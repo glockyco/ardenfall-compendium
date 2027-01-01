@@ -1,4 +1,71 @@
 {
+  "overview": {
+    "picture": "places/quaggy-end/mud",
+    "intro": [
+      {
+        "text": "Nobody has seen the bottom of the marsh.",
+        "links": []
+      }
+    ],
+    "post": {
+      "quote": "The marsh has no name.",
+      "href": "https://example.org/name",
+      "title": "Marsh Makers",
+      "site": "Blog",
+      "date": "2 May 2026"
+    },
+    "powers": {
+      "title": "Who owns the marsh",
+      "text": null,
+      "post": null,
+      "all": [
+        {
+          "name": "The frogs",
+          "href": null,
+          "text": {
+            "text": "They live at Quaggy End.",
+            "links": [
+              {
+                "text": "Quaggy End",
+                "href": "/places/quaggy-end"
+              }
+            ]
+          },
+          "post": {
+            "quote": "They pay no rent.",
+            "href": "https://example.org/rent",
+            "title": "Marsh Makers",
+            "site": "Blog",
+            "date": "3 May 2026"
+          }
+        }
+      ]
+    },
+    "history": {
+      "title": "What happened",
+      "post": null,
+      "lines": [
+        {
+          "title": "In the marsh",
+          "events": [
+            {
+              "name": "The carts sink",
+              "when": "Last winter",
+              "picture": "places/quaggy-end/mud",
+              "text": {
+                "text": "Three carts go under.",
+                "links": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subjects": {
+      "title": "Lore by subject",
+      "all": []
+    }
+  },
   "description": "What people say about the marsh.",
   "post": {
     "quote": "We never measured it.",
