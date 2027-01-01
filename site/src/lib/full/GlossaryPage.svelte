@@ -14,6 +14,8 @@
   /** A small dictionary: each word with what it means and a line in which someone says it. */
   const { data }: { data: Glossary } = $props();
   const { greeting, groups } = $derived(data);
+  type Word = Glossary["groups"][number]["words"][number];
+  const isSaid = ({ quotes, lore }: Word) => quotes.length + lore.length > 0;
 </script>
 
 <Head
@@ -35,30 +37,42 @@
   </div>
 {/snippet}
 
+{#snippet word({
+  name,
+  href,
+  language,
+  emblem,
+}: Pick<Word, "name" | "href" | "language" | "emblem">)}
+  <span class="word">
+    {#if emblem}<img class="emblem" src={emblem} alt="" />{/if}
+    {#if href}<a {href}>{name}</a>{:else}{name}{/if}
+    {#if language}<small style:color="var({language.tone})">{language.name}</small>{/if}
+  </span>
+{/snippet}
+
 <Page {above} parts={groups}>
   {#each groups as { id, title, words } (id)}
+    {@const unsaid = words.filter((word) => !isSaid(word))}
     <Part {id} {title}>
-      <dl class:views={words.some(({ scene }) => scene)}>
-        {#each words as { id: own, name, href, language, meaning, scene, emblem, quotes, lore } (own)}
-          <div id={own} class:pictured={scene}>
-            {#if scene}
-              <img
-                class="scene"
-                src={scene.src}
-                srcset={scene.srcset}
-                sizes="(max-width: 40rem) 92vw, 28rem"
-                alt=""
-                loading="lazy"
-                style:object-position="50% {50 + 60 * (scene.sky ?? 0)}%"
-              />
-            {/if}
+      <dl>
+        {#each words.filter(isSaid) as { id: own, name, href, language, meaning, scene, emblem, quotes, lore } (own)}
+          <div id={own}>
             <dt>
-              {#if emblem}<img class="emblem" src={emblem} alt="" />{/if}
-              {#if href}<a {href}>{name}</a>{:else}{name}{/if}
-              {#if language}<small style:color="var({language.tone})">{language.name}</small>{/if}
+              {@render word({ name, href, language, emblem })}
+              {#if scene}
+                <img
+                  class="scene"
+                  src={scene.src}
+                  srcset={scene.srcset}
+                  sizes="(max-width: 40rem) 92vw, 20rem"
+                  alt=""
+                  loading="lazy"
+                  style:object-position="50% {50 + 60 * (scene.sky ?? 0)}%"
+                />
+              {/if}
             </dt>
-            <dd>
-              <p class="meaning">{meaning}</p>
+            <dd class="meaning">{meaning}</dd>
+            <dd class="said">
               {#each quotes as { text, by, face } (by.href)}
                 <blockquote>
                   {#if face}<Face picture={face} />{/if}
@@ -72,6 +86,16 @@
           </div>
         {/each}
       </dl>
+      {#if unsaid.length > 0}
+        <dl class="brief">
+          {#each unsaid as { id: own, meaning, ...one } (own)}
+            <div id={own}>
+              <dt>{@render word(one)}</dt>
+              <dd class="meaning">{meaning}</dd>
+            </div>
+          {/each}
+        </dl>
+      {/if}
     </Part>
   {/each}
 </Page>
@@ -88,15 +112,40 @@
     }
   }
   dl {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    gap: var(--space-4) var(--space-5);
     margin: 0;
   }
-  dt {
+  dl > div {
+    display: grid;
+    gap: var(--space-1) var(--space-5);
+    padding-block: var(--space-2);
+    border-top: 1px solid var(--line);
+  }
+  /* A dictionary: the word, what it means and who says it, each at the same height down the page. */
+  @media (min-width: 40.01rem) {
+    dl > div {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr);
+      align-items: start;
+    }
+  }
+  /* Words that nobody says have no third column, so they share a line in the same columns. */
+  @media (min-width: 40.01rem) {
+    .brief {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr);
+      column-gap: var(--space-5);
+      border-top: 1px solid var(--line);
+    }
+    .brief > div {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      border-top: 0;
+    }
+  }
+  .word {
+    display: block;
     font: var(--font-group);
   }
-  dt small {
+  .word small {
     font: var(--font-label);
   }
   dd {
@@ -110,26 +159,28 @@
   }
   .scene {
     width: 100%;
+    margin-top: var(--space-2);
     aspect-ratio: 2;
     object-fit: cover;
     clip-path: var(--chipped);
   }
-  dt {
-    margin-bottom: var(--space-0);
-  }
   .meaning {
     font: var(--font-text);
   }
-  .scene + dt {
-    margin-top: var(--space-2);
+  .said {
+    display: grid;
+    gap: var(--space-2);
   }
-  dd blockquote {
-    margin: var(--space-2) 0 0;
+  blockquote {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
     align-items: center;
+    gap: var(--space-2);
+    margin: 0;
     color: var(--ink-soft);
     font: var(--font-small);
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--space-2);
+  }
+  blockquote p {
+    grid-column: 2;
   }
 </style>
