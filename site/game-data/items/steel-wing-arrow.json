@@ -46,6 +46,8 @@
         "weight": 0.1,
         "damage": 10,
         "shot": null,
+        "attackSeconds": null,
+        "hardlyHits": false,
         "heavyAttackDamage": null,
         "scale": {
           "curve": "bow",
@@ -988,6 +990,8 @@
         "weight": 0.1,
         "damage": 10,
         "shot": null,
+        "attackSeconds": null,
+        "hardlyHits": false,
         "heavyAttackDamage": null,
         "scale": {
           "curve": "bow",
@@ -2696,6 +2700,8 @@
         "weight": 0.1,
         "damage": 10,
         "shot": null,
+        "attackSeconds": null,
+        "hardlyHits": false,
         "heavyAttackDamage": null,
         "scale": {
           "curve": "bow",
@@ -4362,6 +4368,8 @@
         "weight": 0.1,
         "damage": 10,
         "shot": null,
+        "attackSeconds": null,
+        "hardlyHits": false,
         "heavyAttackDamage": null,
         "scale": {
           "curve": "bow",
@@ -6028,6 +6036,8 @@
         "weight": 0.1,
         "damage": 10,
         "shot": null,
+        "attackSeconds": null,
+        "hardlyHits": false,
         "heavyAttackDamage": null,
         "scale": {
           "curve": "bow",

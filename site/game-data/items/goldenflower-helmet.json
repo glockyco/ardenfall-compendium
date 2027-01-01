@@ -63,6 +63,8 @@
         "weight": 6,
         "damage": null,
         "shot": null,
+        "attackSeconds": null,
+        "hardlyHits": false,
         "heavyAttackDamage": null,
         "scale": {
           "curve": "armor",
@@ -1550,6 +1552,8 @@
         "weight": 6,
         "damage": null,
         "shot": null,
+        "attackSeconds": null,
+        "hardlyHits": false,
         "heavyAttackDamage": null,
         "scale": {
           "curve": "armor",
@@ -2783,6 +2787,8 @@
         "weight": 6,
         "damage": null,
         "shot": null,
+        "attackSeconds": null,
+        "hardlyHits": false,
         "heavyAttackDamage": null,
         "scale": {
           "curve": "armor",

@@ -44,6 +44,8 @@
         "weight": 0.2,
         "damage": null,
         "shot": null,
+        "attackSeconds": null,
+        "hardlyHits": false,
         "heavyAttackDamage": null,
         "scale": null,
         "magicScale": null,
@@ -4752,6 +4754,8 @@
         "weight": 0.2,
         "damage": null,
         "shot": null,
+        "attackSeconds": null,
+        "hardlyHits": false,
         "heavyAttackDamage": null,
         "scale": null,
         "magicScale": null,
@@ -4792,6 +4796,36 @@
         "spells": []
       },
       "sources": [
+        {
+          "kind": "container",
+          "from": "Chest",
+          "page": null,
+          "place": {
+            "name": "Floating island northeast of Bisawa",
+            "address": "bisawa",
+            "region": "Suromi Southern Coast",
+            "entrances": []
+          },
+          "spots": [
+            {
+              "map": "world",
+              "x": -174.2,
+              "y": 112.3,
+              "z": -1065.6
+            }
+          ],
+          "count": 1,
+          "amount": {
+            "from": 4,
+            "to": 4
+          },
+          "chance": {
+            "kind": "certain"
+          },
+          "price": null,
+          "conditions": [],
+          "recipe": null
+        },
         {
           "kind": "recipe",
           "from": "Potion of Slowfall",
@@ -4897,36 +4931,6 @@
               }
             ]
           }
-        },
-        {
-          "kind": "container",
-          "from": "Chest",
-          "page": null,
-          "place": {
-            "name": "Floating island northeast of Bisawa",
-            "address": "bisawa",
-            "region": "Suromi Southern Coast",
-            "entrances": []
-          },
-          "spots": [
-            {
-              "map": "world",
-              "x": -174.2,
-              "y": 112.3,
-              "z": -1065.6
-            }
-          ],
-          "count": 1,
-          "amount": {
-            "from": 4,
-            "to": 4
-          },
-          "chance": {
-            "kind": "certain"
-          },
-          "price": null,
-          "conditions": [],
-          "recipe": null
         },
         {
           "kind": "creature",
